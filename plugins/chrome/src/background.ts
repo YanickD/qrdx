@@ -1,44 +1,7 @@
+import { createMenus, MENU_ITEMS } from "./menus";
 import { type PendingSource, setPendingValue } from "./storage";
 
-const MENU_ITEMS: {
-  id: string;
-  title: string;
-  context: `${chrome.contextMenus.ContextType}`;
-  source: PendingSource;
-}[] = [
-  {
-    id: "qrdx-link",
-    title: "QR code for this link",
-    context: "link",
-    source: "link",
-  },
-  {
-    id: "qrdx-image",
-    title: "QR code for this image",
-    context: "image",
-    source: "image",
-  },
-  {
-    id: "qrdx-selection",
-    title: "QR code for selected text",
-    context: "selection",
-    source: "selection",
-  },
-];
-
 const FALLBACK_WINDOW = { width: 640, height: 600 };
-
-function createMenus() {
-  chrome.contextMenus.removeAll(() => {
-    for (const item of MENU_ITEMS) {
-      chrome.contextMenus.create({
-        id: item.id,
-        title: item.title,
-        contexts: [item.context],
-      });
-    }
-  });
-}
 
 chrome.runtime.onInstalled.addListener(createMenus);
 // Safari forgets extension menus when it quits, so make them again whenever the
