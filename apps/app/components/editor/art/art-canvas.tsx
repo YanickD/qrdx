@@ -12,8 +12,8 @@ import { Button } from "@repo/design-system/components/ui/button";
 import { useIsMobile } from "@repo/design-system/hooks/use-mobile";
 import { cn } from "@repo/design-system/lib/utils";
 import {
+  ArchiveBox,
   ArrowLeft,
-  DocumentDownload,
   Gallery,
   Import,
   Scan,
@@ -38,17 +38,22 @@ import {
 } from "@/components/sections/ai-art/config";
 import {
   checkScannable,
-  createPrintImage,
   downloadImage,
   pickBestScannable,
-  saveBlob,
 } from "@/components/sections/ai-art/image-utils";
 import { useAIArtRun } from "@/components/sections/ai-art/use-ai-art-run";
 import { useControlsTabFromUrl } from "@/lib/hooks/use-controls-tab-from-url";
 import { soundEvent } from "@/lib/sound/emit";
 import { useArtSessionStore } from "@/store/art-session-store";
 import { useQREditorStore } from "@/store/editor-store";
+import { useArtPrint } from "./ai-art-download-print";
 import { artRequestFor } from "./ai-art-intent";
+import {
+  ArtViewTabs,
+  artViewPanelProps,
+  PlainCodeImage,
+  useArtView,
+} from "./art-view-tabs";
 
 const displayLink = (text: string) => text.replace(/^https?:\/\//, "");
 
@@ -149,7 +154,7 @@ export async function applyResultAsImageQR(imageUrl: string): Promise<void> {
   session.setCanvasOpen(false);
 }
 
-/** Download PNG, Print PNG, Use as Image QR and Retry clearer for one result. */
+/** Download PNG, Print pack, Use as Image QR and Retry clearer for one result. */
 export function ArtResultActions({
   result,
   variant,
@@ -160,35 +165,15 @@ export function ArtResultActions({
   className?: string;
 }) {
   const t = useTranslations("editor.art.artCanvas");
+  const tp = useTranslations("editor.art.artPrint");
   const art = useAIArtRun({ store: useArtSessionStore });
-  const [busy, setBusy] = useState<"print" | "image-qr" | null>(null);
+  const [busy, setBusy] = useState<"image-qr" | null>(null);
+  const print = useArtPrint("playground");
+  const working = busy !== null || print.busy !== null;
 
   const download = () => {
     downloadImage(variant.imageUrl, `qrdx-ai-art-${variant.seed}`);
     track("qr_downloaded", { format: "ai-art", source: "playground" });
-  };
-
-  const downloadPrint = async () => {
-    setBusy("print");
-    try {
-      const blob = await createPrintImage(
-        variant.imageUrl,
-        result.text,
-        ART_PRINT_SIZE,
-      );
-      if (!blob) {
-        toast.error(t("thePrintSizeCopyDidnt"), {
-          description: t("downloadTheWidthPxImage", { width: variant.width }),
-        });
-        return;
-      }
-      saveBlob(blob, `qrdx-ai-art-${variant.seed}-${ART_PRINT_SIZE}px`);
-      track("qr_downloaded", { format: "ai-art-print", source: "playground" });
-    } catch {
-      toast.error(t("couldntPrepareThePrintSize"));
-    } finally {
-      setBusy(null);
-    }
   };
 
   const turnIntoImageQR = async () => {
@@ -224,18 +209,17 @@ export function ArtResultActions({
         {t("downloadPng")}
       </Button>
       <Button
-        aria-label={t("printPngArtPrintSize", { ART_PRINT_SIZE })}
-        disabled={busy !== null}
-        onClick={downloadPrint}
+        disabled={working}
+        onClick={() => void print.download("pack", result, variant)}
         size="sm"
-        title={t("artPrintSizePxChecked", { ART_PRINT_SIZE })}
+        title={tp("printPackDetail")}
         variant="outline"
       >
-        {busy === "print" ? <ModuleOrbit /> : <DocumentDownload />}
-        {t("printPng")}
+        {print.busy ? <ModuleOrbit /> : <ArchiveBox />}
+        {print.busy ? print.stepLabel : tp("printPack")}
       </Button>
       <Button
-        disabled={busy !== null}
+        disabled={working}
         onClick={turnIntoImageQR}
         size="sm"
         variant="outline"
@@ -318,9 +302,11 @@ export function ArtCanvas() {
   const setCanvasOpen = useArtSessionStore((state) => state.setCanvasOpen);
   const { results, best } = useRunChecks(shown.result);
   const progress = useArtModeProgress(useArtSessionStore);
+  const artView = useArtView();
 
   if (!shown.visible) return null;
   const { result, variant, generating } = shown;
+  const viewing = Boolean(result && variant && !generating);
   const check = results[selected];
   const back = () => setCanvasOpen(false);
 
@@ -338,6 +324,7 @@ export function ArtCanvas() {
             </p>
           )}
         </div>
+        {viewing && <ArtViewTabs state={artView} />}
         {isMobile ? (
           <Button
             aria-label={t("backToCode")}
@@ -362,8 +349,16 @@ export function ArtCanvas() {
             width: "min(100cqw, 100cqh)",
             height: "min(100cqw, 100cqh)",
           }}
+          {...(viewing ? artViewPanelProps(artView) : {})}
         >
-          {variant && result ? (
+          {variant && result && viewing && artView.view === "code" ? (
+            <PlainCodeImage
+              imageUrl={variant.imageUrl}
+              mode={result.mode}
+              side={variant.width}
+              text={result.text}
+            />
+          ) : variant && result ? (
             <img
               alt={t("aiGeneratedQrCodeArtwork", { text: result.text })}
               className="size-full object-cover"

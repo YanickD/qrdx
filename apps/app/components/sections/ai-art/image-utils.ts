@@ -147,30 +147,3 @@ export function saveBlob(blob: Blob, fileName: string): void {
 export function downloadImage(imageUrl: string, fileName: string): void {
   saveBlob(dataUrlToBlob(imageUrl), fileName);
 }
-
-/**
- * The print-size copy: the artwork resampled to `size` px in the browser,
- * then decoded again. Null when that copy doesn't scan to `expected`.
- */
-export async function createPrintImage(
-  imageUrl: string,
-  expected: string,
-  size: number,
-): Promise<Blob | null> {
-  const img = await loadImage(imageUrl);
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Could not get a canvas context");
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(img, 0, 0, size, size);
-  const blob = await new Promise<Blob | null>((resolve) =>
-    canvas.toBlob(resolve, "image/png"),
-  );
-  canvas.remove();
-  if (!blob) return null;
-  const check = await getImageScanScore(blob);
-  return check.data === expected ? blob : null;
-}
