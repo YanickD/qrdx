@@ -9,8 +9,8 @@
  * (app/providers.tsx).
  *
  * The frame (qa- prefix): a 248 px side column on the raised grey with the
- * logo and the workspace switcher in its 56 px top row, then the areas'
- * links in 40 px rows, then the notices and the Collapse row; a 56 px top
+ * logo in its 56 px top row, then the areas' links in 40 px rows, then its
+ * foot: the workspace switcher, the notices and the Collapse row; a 56 px top
  * bar over the page column only; the page head and its sections. Below
  * 1180 px the column is a 64 px rail of icons (and at any width when
  * someone collapses it); below 768 px it is a drawer behind the menu
@@ -133,7 +133,7 @@
   flex-direction: column;
 }
 
-/* The top row: the logo's square, then the workspace switcher; a hairline under, at the top bar's height. */
+/* The top row: the logo and the product's name, at the top bar's height, a hairline under; the rail keeps the logo. */
 .qa-brand {
   display: flex;
   height: var(--qa-top);
@@ -141,36 +141,44 @@
   border-bottom: 1px solid var(--hc-line);
 }
 .qa-logo {
-  display: grid;
-  width: var(--qa-top);
-  flex: none;
-  place-items: center;
-  border-inline-end: 1px solid var(--hc-line);
-  color: var(--hc-blue);
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 14px;
+  font: 600 17px / 24px var(--hc-disp);
+  letter-spacing: -0.02em;
+  color: var(--hc-ink);
   outline: none;
   transition: background-color var(--t-colour) ease;
 }
 .qa-logo svg {
   width: 22px;
   height: 22px;
-  fill: currentColor;
+  flex: none;
+  fill: var(--hc-blue);
 }
 .qa-logo:focus-visible {
   box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
 }
 .qa-rail .qa-logo {
-  width: 100%;
-  border-inline-end: 0;
-}
-.qa-brand > .qa-ws {
-  flex: 1;
-  min-width: 0;
+  justify-content: center;
+  padding-inline: 0;
 }
 
-/* The workspace switcher's trigger: the tile, the name and the plan, the up-down mark. */
+/* The workspace switcher, the foot's first row (its menu opens upward): the tile, the name and the plan, the up-down
+   mark, at the top row's height. In the rail, the tile alone, its name in a tooltip. */
+.qa-ws-row {
+  display: flex;
+  flex: none;
+  border-top: 1px solid var(--hc-line);
+}
 .qa-ws {
   display: flex;
+  height: var(--qa-top);
   min-width: 0;
+  flex: 1;
   align-items: center;
   gap: 10px;
   padding-inline: 14px 12px;
@@ -181,16 +189,16 @@
 .qa-ws b {
   display: block;
   overflow: hidden;
-  font: 500 14px / 1.2 var(--hc-sans);
+  font: 500 14px / 18px var(--hc-sans);
   color: var(--hc-ink);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .qa-ws small {
   display: block;
-  margin-top: 3px;
+  margin-top: 1px;
   overflow: hidden;
-  font: 400 12.5px / 1 var(--hc-sans);
+  font: 400 12.5px / 16px var(--hc-sans);
   color: var(--hc-dim);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -204,13 +212,9 @@
 .qa-ws:focus-visible {
   box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
 }
-/* In the rail the switcher is its tile alone, a square under the logo. */
 .qa-ws[data-collapsed] {
-  width: 100%;
-  height: 52px;
   justify-content: center;
   padding: 0;
-  border-bottom: 1px solid var(--hc-line);
 }
 @media (hover: hover) and (pointer: fine) {
   .qa-logo:hover,
@@ -219,7 +223,7 @@
   }
 }
 
-/* The areas' links scroll between the top row and the notices; a fade where there is more. */
+/* The areas' links scroll between the top row and the foot; a fade where there is more. */
 .qa-nav {
   position: relative;
   min-height: 0;
@@ -284,7 +288,8 @@
   background: var(--hc-line);
 }
 
-/* A row: 40 px, the icon and the label; the open page on the selection grey with a blue edge and a blue icon. */
+/* A row: 40 px, the icon and the label; the open page on the selection grey with a blue edge and a blue icon. The
+   label's line is 20 px: it clips (it ends in "…" when long), and a shorter line would cut its descenders. */
 .qa-it {
   position: relative;
   display: flex;
@@ -293,7 +298,7 @@
   align-items: center;
   gap: 12px;
   padding-inline: 16px;
-  font: 400 14px / 1 var(--hc-sans);
+  font: 400 14px / 20px var(--hc-sans);
   color: var(--hc-mute);
   text-align: start;
   outline: none;
@@ -367,7 +372,7 @@
   display: none;
 }
 
-/* The notices at the foot: Upgrade, a limit near full. */
+/* The notices at the foot, under the switcher: the codes used, Upgrade, a limit near full. */
 .qa-foot {
   display: grid;
   flex: none;
@@ -478,12 +483,13 @@
 .qa-crumb {
   min-width: 0;
 }
+/* Each part clips (the page's name ends in "…"), so its line is tall enough for descenders. */
 .qa-crumb ol {
   display: flex;
   min-width: 0;
   align-items: center;
   gap: 8px;
-  font: 400 14px / 1 var(--hc-sans);
+  font: 400 14px / 20px var(--hc-sans);
   white-space: nowrap;
 }
 .qa-crumb li {
@@ -520,7 +526,7 @@
   padding-inline: 12px 6px;
   border: 1px solid var(--hc-line2);
   background: var(--hc-bg);
-  font: 400 13.5px / 1 var(--hc-sans);
+  font: 400 13.5px / 20px var(--hc-sans);
   color: var(--hc-dim);
   text-align: start;
   outline: none;
@@ -934,9 +940,11 @@
   font-family: var(--hc-mono);
 }
 
-/* The phone drawer: the side column at 288 px; its close button sits in the top row beside the switcher. */
+/* The phone drawer: the side column at 288 px; its close button sits in the top row beside the logo, and its foot
+   clears the home indicator. */
 .qa-drawer .qa-col {
   height: 100%;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 .qa-drawer .qa-brand {
   padding-inline-end: 44px;

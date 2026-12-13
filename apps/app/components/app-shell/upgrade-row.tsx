@@ -32,7 +32,7 @@ export function showsSidebarUpgrade({
   return plan === "free" && upgradeTo("pro", canUpgrade, checkoutOpen) !== null;
 }
 
-/** A quiet row above the workspace switcher, linking to /pricing. */
+/** A quiet row under the workspace switcher, linking to /pricing. */
 export function UpgradeRow({
   collapsed,
   onNavigate,

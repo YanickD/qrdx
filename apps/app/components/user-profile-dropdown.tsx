@@ -173,7 +173,7 @@ export function UserProfileDropdown({
           <DropdownMenuLabel className="font-normal">
             <div className="flex flex-col space-y-0.5">
               <div className="flex items-center justify-between gap-2">
-                <p className="truncate text-sm leading-tight font-medium">
+                <p className="truncate text-sm leading-5 font-medium">
                   {session.user.name}
                 </p>
                 {badge && (
