@@ -2037,7 +2037,8 @@
       "featured": "Featured",
       "all": "All",
       "someStyles": "{shown, number} of {total, number} styles.",
-      "allStyles": "{total, number} styles."
+      "allStyles": "{total, number} styles.",
+      "aboutStyle": "About the {name} style"
     },
     "aiArtResult": {
       "yourQrArtWillAppear": "Your QR art will appear here",
@@ -2646,6 +2647,45 @@
         "couldntPrepareThePrintSize": "Couldn't prepare the print-size image",
         "nowAnImageQrCode": "Now an Image QR code",
         "couldntTurnThisImageInto": "Couldn't turn this image into an Image QR code"
+      },
+      "artPrint": {
+        "printPng": "Print PNG",
+        "printPngDetail": "{size, number, ::group-off} px, {cm, number, ::precision-integer} cm",
+        "printPack": "Print pack",
+        "printPackDetail": "ZIP, 5 files",
+        "downloadPrintPng": "Download print PNG",
+        "downloadPrintPack": "Download print pack",
+        "description": "AI art is an image: the PNG, a print-size copy, or the print pack with a PDF and the plain code as SVG. For the art itself as SVG, PDF or EPS, use Use as Image QR.",
+        "printNote": "{cm, number, ::precision-integer} cm wide at 300 dpi. The code is made sharp again at that size and checked to scan before you get it. Made in your browser, in a few seconds.",
+        "packNote": "With it: the same image as a PDF page, a {web, number, ::group-off} px JPG for the web, the plain code as SVG and a README.",
+        "didntPass": "The print-size copy didn't pass the scan check",
+        "downloadDelivered": "Download the {width, number, ::group-off} px image instead.",
+        "couldntPrepare": "Couldn't prepare the print files",
+        "step": {
+          "locate": "Finding the code…",
+          "resample": "Enlarging the art…",
+          "correct": "Sharpening the code…",
+          "check": "Checking it scans…",
+          "encode": "Writing the PNG…",
+          "pack": "Packing the files…"
+        },
+        "view": "View",
+        "art": "Art",
+        "plainCode": "Plain code",
+        "plainCodeAlt": "The plain QR code this artwork carries, encoding {text}",
+        "readme": {
+          "title": "{brand} AI art print pack",
+          "inside": "What's inside:",
+          "png": "{file}: the artwork, {size, number, ::group-off} × {size, number, ::group-off} px at 300 dpi, {cm, number, ::precision-integer} cm ({inches, number, ::.#} in) wide in print. Its code was made sharp again at this size and checked to scan.",
+          "pdf": "{file}: the same image on a {cm, number, ::precision-integer} × {cm, number, ::precision-integer} cm page, for a print shop.",
+          "jpg": "{file}: a {size, number, ::group-off} px copy for websites and social posts.",
+          "svg": "{file}: the plain QR code the artwork carries, as vector art, for when you need the code on its own.",
+          "self": "{file}: this note.",
+          "distance": "Printed {cm, number, ::precision-integer} cm wide, phones read the code from about {metres, number, ::.#} m ({feet, number, ::precision-integer} ft) away. Printed smaller, they need to be closer.",
+          "larger": "To print it larger, scale the PNG or the PDF up in your print or layout app. The code stays sharp and scans from further away, but the picture gets softer, since it's enlarged from a {source, number, ::group-off} px image: at {largerCm, number, ::precision-integer} cm wide it prints at {largerDpi, number} dpi, fine for a poster seen from a few steps away.",
+          "opens": "The code opens: {text}",
+          "madeWith": "Made with {brand}."
+        }
       },
       "aiArtPanel": {
         "style": "Style",
@@ -6714,12 +6754,7 @@
           "hostedPage": "Hosted page",
           "thePageThisCodeOpened": "The page this code opened was deleted, so scans show \"not found\". Use Change type to point it at a website link or a new page.",
           "scansOpenTitle": "Scans open “{title}” ({label}).",
-          "scansOpenYourPage": "Scans open your page ({label}).",
-          "view": "View",
-          "editItAnytimeThePrinted": "Edit it anytime; the printed code stays the same.",
-          "thePrintedCodeAlwaysOpens": "The printed code always opens its latest version.",
-          "editPage": "Edit page",
-          "openPage": "Open page"
+          "scansOpenYourPage": "Scans open your page ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Access & schedule",
@@ -7091,7 +7126,9 @@
           "copyScansFromZero": "New short link {link}. Scans start from zero.",
           "movedToTrash": "Moved to trash",
           "codeRestored": "Code restored",
-          "frozen": "Frozen: the link, design and settings can't be changed"
+          "frozen": "Frozen: the link, design and settings can't be changed",
+          "downloadJpg": "Download JPG",
+          "changeType": "Change type"
         },
         "codeOptions": {
           "on": "(on)",
@@ -7147,17 +7184,19 @@
           "shortLinkEncodedInThe": "Short link (encoded in the QR code)",
           "opens": "Opens",
           "editDesignInPlayground": "Edit design in playground",
-          "printReadyFile": "Print-ready PDF or EPS",
           "shortLinkCopied": "Short link copied",
           "frozenNote": "Frozen: this workspace is on Free with more active codes than Free includes, so this code keeps redirecting and recording scans, but it can't be changed and its analytics need an upgrade to view. Pausing, resuming, archiving and downloading still work.",
           "frozenUpgrade": "Upgrade",
           "frozenChoose": "Choose which codes to keep",
-          "howItWorks": "How it works"
+          "howItWorks": "How it works",
+          "editPage": "Edit page",
+          "openPage": "Open page"
         },
         "codeQr": {
-          "moreFormats": "More",
           "gifWouldNotScan": "A GIF holds 256 colors, and this design needs more: reduced to 256, it would no longer scan. Download a PNG instead.",
-          "downloadFailedPleaseTryAgain": "Download failed. Please try again."
+          "downloadFailedPleaseTryAgain": "Download failed. Please try again.",
+          "printReady": "Print-ready PDF or EPS…",
+          "download": "Download"
         },
         "codesCards": {
           "favorite": "Favorite",
@@ -9102,9 +9141,7 @@
           "theValuePlanIncludesLimit": "The {value} plan includes {limit, number} saved themes. Upgrade to Pro for unlimited themes. Existing themes stay editable.",
           "yourSavedDesignsAndThe": "Your saved designs and the ones shared with {name}. New codes here start from its default.",
           "savedQrDesignsColorsPatterns": "Saved QR designs: colors, patterns and logo. New codes start from your default theme.",
-          "themes": "Themes",
-          "lengthLimitSaved": "{length, number} / {limit, number} saved",
-          "lengthSaved": "{length, number} saved"
+          "themes": "Themes"
         },
         "themeCard": {
           "default": "Default",
@@ -9159,16 +9196,13 @@
           "searchThemes": "Search themes",
           "searchThemes2": "Search themes...",
           "sortThemes": "Sort themes",
-          "sharedWithEveryoneInName": "Shared with everyone in {name}. As an owner or admin you can edit them and pick its default.",
-          "sharedWithEveryoneInName2": "Shared with everyone in {name}. You have view-only access here; its owners and admins edit them.",
-          "sharedWithEveryoneInName3": "Shared with everyone in {name}. Its owners and admins can edit them.",
           "sharedThemes": "Shared themes",
-          "savedInYourOwnWorkspace": "Saved in your own workspace. You can pick them in every workspace.",
           "yourThemes": "Your themes",
           "noSharedThemesYetUse": "No shared themes yet. Use \"Copy to this workspace\" on one of your themes below.",
           "noSharedThemesYetOwners": "No shared themes yet. Owners and admins can share themes here.",
           "askAWorkspaceOwnerTo": "Ask a workspace owner to upgrade.",
-          "showMoreThemes": "Show more themes"
+          "showMoreThemes": "Show more themes",
+          "onlyOwnersAndAdminsEdit": "Only owners and admins can edit these."
         }
       },
       "home": {
@@ -9227,15 +9261,10 @@
         "inviteCard": {
           "title": "Know someone who prints QR codes?",
           "body": "When a friend signs up through your link and makes their first dynamic code, you both get {count, number} more dynamic codes.",
-          "messageLabel": "Message to send:",
-          "message": "I make my QR codes with QRdx. They're free, and dynamic codes keep working whatever happens to your plan. Sign up through my link and make a dynamic code, and we both get {count, number} more: {link}",
-          "copyMessage": "Copy message",
           "copyLink": "Copy link",
           "copied": "Copied",
           "linkCopied": "Link copied",
-          "messageCopied": "Message copied",
           "couldntCopy": "Couldn't copy. Select the text and copy it yourself.",
-          "howItWorks": "How it works",
           "hide": "Hide"
         },
         "whereHeard": {
@@ -11355,6 +11384,398 @@
       "scanReport": "Scan report",
       "scansOverTimePlacesAndDevices": "Scans over time, places and devices",
       "madeWithQrdx": "Made with QRdx"
+    }
+  },
+  "aiArtStyles": {
+    "metaTitle": "{name} QR Code: AI Art That Scans",
+    "metaDescription": "A QR code painted by AI in the {name} style and checked to scan before you download it. Free accounts get {free, number} images a month.",
+    "categoryMetaTitle": "{name} QR Code Art: {count, number} AI Styles",
+    "categoryMetaDescription": "{count, number} AI art styles for QR codes in {name}, each with a preview that scans. Pick one and QRdx paints your link in it.",
+    "crumb": "AI QR art",
+    "title": "{name} QR code",
+    "more": "Open the studio with this style picked and add your link. QRdx decodes every image before you get it, and one that doesn't scan is never delivered or counted.",
+    "make": "Make one in this style",
+    "allStyles": "All {count, number} styles",
+    "facts": {
+      "free": "Free accounts get {count, number} images a month",
+      "checked": "Every image decoded before you download it"
+    },
+    "previewName": "{name} QR code art",
+    "previewAlt": "A QR code painted in the {name} style",
+    "previewCaption": "This preview scans: it opens {link}.",
+    "howTitle": "Make your {name} QR code",
+    "steps": {
+      "open": {
+        "title": "Open the studio",
+        "text": "The button above opens the AI art studio with {name} picked and its description filled in."
+      },
+      "link": {
+        "title": "Add your link",
+        "text": "Type the link or text the code opens. Change the description if you want a different scene."
+      },
+      "download": {
+        "title": "Download it",
+        "text": "QRdx paints the code and decodes each image. Test the one you pick with a phone camera before you print it."
+      }
+    },
+    "relatedTitle": "More {category} styles",
+    "relatedSub": "Each one has a page like this, with a preview that scans.",
+    "seeCategory": "All {category} styles",
+    "categoryTitle": "{name} QR code art",
+    "categoryTitleRest": "{count, plural, one {# AI style} other {# AI styles}}",
+    "categoryStyles": "{name} styles",
+    "openStudio": "Open the AI art studio",
+    "otherCategories": "More categories",
+    "otherCategoriesSub": "Every category of AI art styles, with how many styles it has.",
+    "og": {
+      "label": "AI QR art style",
+      "categoryLabel": "AI QR art styles",
+      "footer": "Checked to scan"
+    },
+    "categories": {
+      "nature": {
+        "name": "Nature",
+        "description": "Landscapes, flowers and water, from coral reefs and meadows to mountain lakes and the northern lights. They suit garden centers, outdoor brands, farm shops and anything printed for spring or summer."
+      },
+      "animals": {
+        "name": "Animals",
+        "description": "Pets and wildlife, from cats and puppies to foxes, tigers and penguins. They suit pet shops, vets, zoos, nature charities and children's events."
+      },
+      "places": {
+        "name": "Places",
+        "description": "Towns and cities people know on sight, such as a Greek island village, Paris rooftops, Venice and a Tokyo alley at night. They suit restaurants, hotels, tours and travel agencies."
+      },
+      "architecture": {
+        "name": "Architecture",
+        "description": "Buildings as the subject: lighthouses, temples, arches, libraries, villas and raw concrete. They suit hotels, museums, architects, real estate and any place whose building is the story."
+      },
+      "painting": {
+        "name": "Painting",
+        "description": "Scenes painted by hand in oil, gouache, watercolor, pastel or ink, and in the look of older schools of painting. They suit galleries, art classes, wineries and printed invitations."
+      },
+      "illustration": {
+        "name": "Illustration",
+        "description": "Drawn and modeled worlds: storybook scenes, pixel art, flat vector, low poly, clay and stickers. They suit games, apps, children's brands and playful packaging."
+      },
+      "photo": {
+        "name": "Photography",
+        "description": "Photographs with a technique you can see, such as drone views, tilt-shift, infrared, long exposures, film grain and sun prints. They suit travel, photography and night events."
+      },
+      "craft": {
+        "name": "Craft & texture",
+        "description": "Handmade textures: stained glass, mosaic, yarn, quilting, embroidery, paper, wood and marble. They suit makers, craft fairs, home goods and gift shops."
+      },
+      "pattern": {
+        "name": "Abstract & pattern",
+        "description": "Flat patterns and abstract surfaces, from color blocks and Bauhaus shapes to textile prints, holographic foil and poured paint. They suit design studios, fashion tags and packaging."
+      },
+      "retro": {
+        "name": "Retro & graphic",
+        "description": "Looks from past decades: 50s diners, 70s swirls, 80s synthwave, 90s vaporwave and Y2K chrome, with pop art and blueprints. They suit bars, music nights, vintage shops and streetwear."
+      },
+      "food": {
+        "name": "Food & drink",
+        "description": "Food and drink as it looks on the table, from fruit and bread to ramen, sushi, tacos, coffee and matcha. They suit menus, table tents, takeout bags and food labels."
+      },
+      "culture": {
+        "name": "World traditions",
+        "description": "Crafts and patterns from around the world, such as Talavera pottery, zellige and azulejo tiles, wax print, shibori and batik. They suit restaurants, fabric and tile shops, and festivals."
+      },
+      "seasonal": {
+        "name": "Seasonal",
+        "description": "Holidays and seasons, from Christmas, Lunar New Year, Diwali and Ramadan to Halloween, Easter and Holi. Use them for cards, invitations, festive menus and seasonal sales."
+      },
+      "fantasy": {
+        "name": "Fantasy & sci-fi",
+        "description": "Places that don't exist: sunken cities, floating islands, dragons' caves, potion shops and alien planets. They suit games, books, escape rooms and themed parties."
+      }
+    },
+    "styles": {
+      "coral-reef": "Turquoise water, coral and tropical fish, with sun rays coming down through the sea. It suits a dive shop's flyer, an aquarium ticket or a beach bar's menu.",
+      "sunflowers": "Tall yellow sunflowers against a deep blue summer sky, in crisp detail. It works on a farm stand sign, a summer market poster or a seed packet.",
+      "autumn-forest": "Red and gold leaves over a winding path, with soft fog and beams of sun. Use it on an autumn event poster, a trail sign or a café's seasonal menu.",
+      "desert-dunes": "Rolling sand dunes at sunset, seen from above, with long shadows and rippled sand. It fits travel flyers, desert tours and warm-toned packaging.",
+      "maple-leaves": "A canopy of red and orange maple leaves lit from behind by the autumn sun. It suits a tea shop, a Japanese restaurant's menu or an autumn invitation.",
+      "lavender-fields": "Rows of purple lavender at golden hour, with one tree on the horizon. It works on soap and candle labels, a florist's card or a summer wedding invitation.",
+      "tulip-fields": "Stripes of red, pink, yellow and white tulips under a spring sky, with a windmill far off. Use it for a garden center, a flower show or a spring sale poster.",
+      "wildflower-meadow": "Poppies, daisies and lavender in a dense meadow, with bees and a soft blur. It suits honey jars, seed packets and a florist's labels. The soft pastels are low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "zen-garden": "A koi pond, cherry blossom, stone lanterns and moss in calm morning light. It works for a spa, a yoga studio, a tea house or a Japanese restaurant.",
+      "lotus-pond": "Pink lotus flowers and round leaves on a still pond in morning mist. It suits a spa, a meditation class or a wellness label. The mist softens the contrast, so raise QR visibility if a phone is slow to read it.",
+      "succulents": "Succulent rosettes in sage green, dusty pink and lilac, seen from above. It fits a plant shop's tags, a garden café's menu or pastel packaging.",
+      "mountain-lake": "A clear alpine lake with snowy peaks and pines reflected in it at golden hour. Use it for a hotel, a ski school, an outdoor shop or a hiking trail sign.",
+      "northern-lights": "Green and purple aurora over a frozen lake and a snowy forest at night. It works on a travel poster, a winter tour ticket or a night event flyer.",
+      "cozy-cats": "Two fluffy cats curled up on a knitted blanket by a sunny window. It suits a cat café, a pet shop, a vet's reminder card or a rescue's adoption flyer.",
+      "puppies": "A basket of golden retriever puppies in a spring garden. It works for a dog groomer, a pet food label, a vet clinic or a puppy class poster.",
+      "red-fox": "A red fox in a snowy meadow at golden hour, its winter coat lit from behind. It fits a wildlife park, an outdoor brand or a winter greeting card.",
+      "parrots": "Scarlet macaws and parrots among tropical leaves, in vivid red, blue and yellow. Use it for a zoo, a tropical bar's menu or a summer festival poster.",
+      "hummingbirds": "Shimmering hummingbirds around red and orange tropical flowers. It suits a garden shop, a nature reserve's signs or a florist's card.",
+      "highland-cow": "A shaggy ginger highland cow in purple heather on a misty hill. It works for a farm shop, a Scottish product label, a pub menu or a countryside B&B.",
+      "koi-pond": "Orange, white and black koi among lily pads, seen from above. It fits a sushi bar, a Japanese garden, a pond supplier or a calm restaurant menu.",
+      "peacock-feathers": "A close-up of peacock feathers in teal, emerald and gold. It suits a jeweler, a boutique's labels, an evening invitation or luxury packaging.",
+      "panda": "A giant panda eating bamboo in a misty green forest. It works for a zoo, a Chinese restaurant, a children's event or a wildlife charity.",
+      "snowy-owl": "A white snowy owl on a frosted branch, with snow falling in the forest. Use it on a winter card or a bookshop display. White on white is low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "hedgehog": "A tiny hedgehog among autumn leaves and mushrooms, in warm light. It suits a children's shop, a woodland walk, an autumn fair or a stationery label.",
+      "flamingos": "A flock of pink flamingos wading in a turquoise lagoon. It works for a beach bar, a summer party invitation, a cocktail menu or swimwear tags.",
+      "honeybees": "Bees on golden honeycomb dripping with honey, in warm amber light. It fits honey jars, a beekeeper's stall, a bakery or a farm shop.",
+      "tiger": "A Bengal tiger resting in green jungle leaves, its orange and black stripes in dappled sun. Use it for a zoo, a sports team, a wildlife charity or bold packaging.",
+      "penguins": "A colony of penguins on blue icebergs in crisp polar light. It suits an aquarium, a winter sale, a children's event or a cold drink label.",
+      "mediterranean-town": "White houses with blue domes on a cliff above the sea, with bougainvillea in bright sun. It works for a Greek restaurant, a travel agency or a summer menu.",
+      "paris-rooftops": "Zinc rooftops and chimneys under a pink sunrise, with iron balconies. It suits a French bakery or café, a bookshop or a travel poster.",
+      "alpine-village": "A snowy mountain village at dusk, its windows glowing among the pines. It fits a ski resort, a chalet's booking card, a Christmas market or a winter menu.",
+      "marrakech-souk": "A Moroccan market with brass lanterns, rugs, spice cones and baskets in warm light. Use it for a Moroccan restaurant, a rug or spice shop, or a travel flyer.",
+      "cliffside-village": "Colorful houses stacked above a small harbor, with fishing boats on a turquoise sea. It suits an Italian restaurant, a coastal hotel or a summer travel poster.",
+      "lisbon-tram": "A yellow tram climbing a cobbled street past tiled fronts and terracotta roofs. It works for a Portuguese café, a city tour, a travel guide or a souvenir shop.",
+      "aerial-farmland": "Patchwork fields in soft greens and golds, hedgerows and a winding river, seen from a drone. It fits a farm or a food label. The soft colors are low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "havana-street": "Pastel colonial fronts, wooden shutters and a vintage convertible in warm Caribbean light. It suits a Cuban bar, a salsa night, a music venue or a travel flyer.",
+      "venice-canals": "A quiet canal with gondolas, pastel palaces and small bridges, mirrored in green water. It works for an Italian restaurant, a wedding invitation or a travel poster.",
+      "tokyo-alley": "A narrow Tokyo alley at night, with paper lanterns, small shopfronts and wet cobbles. It fits a ramen bar, an izakaya's menu or a night market poster.",
+      "city-skyline": "Skyscrapers at blue hour with glowing windows reflected in a river. It suits an office, a real estate sign, a conference badge or a city tour.",
+      "neon-city": "A rainy city street of the future at night, full of neon signs and reflections. It works for a gaming event, a bar, a tech meetup or a club flyer.",
+      "lighthouse": "A red and white lighthouse on a green headland above a deep blue sea. It suits a seaside café, a sailing club, a coastal hotel or a harbor tour.",
+      "painted-townhouses": "A sunny street of townhouses painted pink, mint, yellow and sky blue. It works for a real estate agent, a neighborhood guide, a paint store or a street fair.",
+      "onion-domes": "Striped and swirled onion domes in red, green, blue and gold against a winter sky. It fits an Eastern European restaurant, a winter fair or a travel poster.",
+      "pagoda-temple": "A red wooden pagoda among autumn maples, with stone lanterns and a mossy path. It suits a Japanese restaurant, a tea shop, a travel guide or a temple visit.",
+      "moorish-arches": "Carved horseshoe arches, colored tiles and a reflecting pool in warm golden light. It works for a Spanish or Moroccan restaurant, a hotel or a tour.",
+      "grand-library": "Tall wooden bookshelves, rolling ladders and brass lamps under an arched ceiling. It fits a bookshop, a library event, a school, a reading club or a book's back cover.",
+      "modern-villa": "A glass-walled villa with an infinity pool, white stone terraces and olive trees. It suits a holiday rental, an architect, a real estate listing or a hotel.",
+      "classical-columns": "White marble columns of an ancient temple against a deep blue sky. It works for a museum, a law firm, a university or a Greek restaurant.",
+      "brutalist": "A concrete building with repeating balconies, deep shadows and raw texture. It fits an architecture talk, a design studio, a gallery or a monochrome brand.",
+      "gothic-cathedral": "The front of a gothic cathedral in dark stone, with twin spires, a rose window and pointed doorways against a pale sky. It suits a church, a choir concert, a heritage tour or a history museum.",
+      "oil-painting": "A lighthouse on a rocky coast at sunset in thick oil paint, with visible brush strokes. It suits a gallery, an art class, a framing shop or a coastal restaurant.",
+      "fauvist": "A harbor town painted in bold, unnatural pinks, greens and oranges, with loose brushwork. It works for an art fair, a gallery poster or colorful packaging.",
+      "gouache-hills": "Rolling hills, cypress trees and a winding road in flat gouache: saturated greens, ochre and blue. It suits a winery, an Italian deli, a travel poster or a book cover.",
+      "ukiyo-e": "A great wave with a mountain far off, as a Japanese woodblock print in blue and cream. It fits a sushi bar, a surf shop, a Japanese café or a print shop.",
+      "botanical-watercolor": "Wildflowers and leaves in soft watercolor on textured paper. It works for a wedding invitation, a florist, or tea and soap labels. The pale wash is low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "soft-pastel": "A sunflower field drawn in soft chalk pastels, with grainy strokes on toned paper. It suits a children's book, an art class or a greeting card. The soft tones lower the contrast, so raise QR visibility if a phone is slow to read it.",
+      "impressionist": "A water lily pond and a small wooden bridge in soft, broken brush strokes and pastel greens and pinks. It fits a garden, a gallery, a wedding or a café menu.",
+      "persian-miniature": "A walled garden with cypresses, fountains and blossom, painted with gold leaf and jewel colors. It suits a Persian restaurant, a carpet shop, a museum or an ornate invitation.",
+      "bird-and-flower": "Magnolia branches and songbirds in fine ink lines and soft colors on silk. It works for a tea house, a Chinese restaurant, a gallery or an elegant invitation.",
+      "cubist-still-life": "A guitar, a fruit bowl and a bottle broken into overlapping planes in ochre, blue and brown. It fits a music venue, a gallery, a wine bar or an art school.",
+      "dutch-still-life": "A full bouquet of tulips, roses and peonies on a stone ledge, in the dark warm tones of old oil paintings. It suits a florist, a wine label, a museum or a formal dinner.",
+      "seaside-sketch": "A harbor with sailboats painted quickly outdoors, in fresh blues and whites. It works for a seaside café, a sailing school, a summer festival or an art class.",
+      "ink-wash": "Misty mountains and pines in black ink on rice paper, with soft gray gradients. It suits a tea shop, a calligraphy class, a spa or a black and white brand.",
+      "graffiti-wall": "A brick wall covered in a spray-painted mural of bubbles, arrows, stars and drips in magenta, lime and electric blue. It works for a skate shop, a street festival, a youth center or a music night.",
+      "brush-flourishes": "Sweeping black brush strokes, loops and ink splashes on cream rice paper, like calligraphy without letters. It suits a calligraphy class, a tea house, a design studio or a black and white brand.",
+      "storybook": "A fox family in a cozy burrow, painted like a children's book in warm lamplight. It works for a bookshop, a nursery, a children's party or a story time poster.",
+      "voxel-island": "A small floating island built from cubes, with trees, a waterfall and a tiny house. It fits a game studio, a gaming night, a kids' coding class or a toy store.",
+      "retro-poster": "Mountains and a river as an old travel poster: flat colors with a screen print texture. It suits a national park, an outdoor shop, a brewery or a travel agency.",
+      "anime-sky": "A hillside town under a huge summer sky of towering clouds, drawn as anime background art. It works for a comic shop, an anime club, a summer event or a youth festival.",
+      "kawaii-sweets": "Cakes, mochi and macarons with happy faces in pastel pink and mint. It suits a dessert shop, a bubble tea bar, a kids' party or cute packaging. The pastels are low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "pixel-art": "A castle, waterfalls and a forest in 16-bit video game pixels with a bright palette. It fits a game studio, an arcade, a retro gaming night or a tech meetup.",
+      "paper-collage": "A tropical scene in layered cut paper, with torn edges, a sun and waves in bold flat colors. It suits a craft shop, a kids' workshop, a summer menu or a festival flyer.",
+      "isometric-city": "A miniature city block in isometric 3D, with tiny cars, trees and shops in pastel colors. It works for a startup, a city guide, an app or a real estate sign.",
+      "flat-vector": "Rolling hills, a winding road and a small town in clean flat shapes and smooth gradients. It fits an app, a website, a startup's flyer or a modern brand.",
+      "low-poly": "Mountains, pines and a lake in faceted low poly 3D with soft pastel light. It suits a tech brand, an outdoor app, a game or a modern poster.",
+      "cottage-garden": "A thatched cottage with a picket fence, climbing roses and a flower garden in watercolor and ink. It works for a garden center, a tea room, a B&B or a wedding.",
+      "sticker-sheet": "Glossy die-cut stickers of plants, coffee cups, stars and clouds with white borders. It fits a stationery shop, a café, a laptop sticker or a kids' brand.",
+      "treasure-map": "An old treasure map on aged parchment, with islands, a compass rose and sea serpents. It suits an escape room, a museum trail, a scavenger hunt or a pirate party.",
+      "clay-diorama": "A tiny handmade clay village with boats and a lighthouse, lit like a stop-motion set. It works for a toy store, an animation studio, a kids' event or playful packaging.",
+      "comic-book": "A city street at dusk drawn as a comic panel, with bold black inks, flat colors, halftone dots and speed lines. It fits a comic shop, a convention, a game night or a kids' event.",
+      "toy-bricks": "A little harbor town built from glossy plastic toy bricks, with red roofs, trees and boats in primary colors. It suits a toy shop, a kids' party, a maker club or a family day out.",
+      "isometric-garden": "A tiny walled garden on a floating block of soil in isometric 3D, with a greenhouse, a lily pond and fruit trees. It works for a garden center, a plant shop, a gardening app or a farmers' market.",
+      "line-art": "Leaves and flowers in a vase drawn as one continuous black line on warm white paper. It suits a florist, a stationery brand, a wedding invitation or a calm, minimal shop sign.",
+      "hot-air-balloons": "Colorful hot air balloons over a valley of rock formations at sunrise. It suits a travel agency, a festival, a celebration invitation or a tour booking.",
+      "aerial-beach": "Turquoise waves rolling onto white sand, seen from a drone, with a few umbrellas. It works for a beach club, a surf school, a hotel or sunscreen packaging.",
+      "tilt-shift": "A seaside town and harbor photographed so it looks like a miniature model. It fits a city tour, a toy store, a tourist office or a travel guide.",
+      "infrared": "A lake with trees in pink and white foliage and deep teal water, as an infrared photo. It suits a photo gallery or a music release. The pale leaves lower the contrast, so raise QR visibility if a phone is slow to read it.",
+      "light-trails": "Red and white streaks of traffic winding along a mountain road at dusk. It works for a car dealer, a taxi or delivery firm, a night race or a road trip guide.",
+      "film-35mm": "Pastel beach huts on a seaside boardwalk, shot on warm 35mm film with soft grain. It fits a photo lab, a vintage shop or an album cover. The faded colors are low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "milky-way": "The Milky Way arching over a desert of rock formations, with thousands of stars in a dark sky. It suits a planetarium, a stargazing tour, a campsite or a night event.",
+      "dew-drops": "Dew drops on a spider web and grass at sunrise, with sparkling light and a soft green blur. It works for skincare, a garden shop, a spa or an eco brand.",
+      "cyanotype": "Ferns and wildflowers as a Prussian blue sun print on textured paper. It fits a botanical garden, a print workshop, a stationery shop or a blue and white brand.",
+      "neon-signs": "Glowing neon tubes shaped like a palm tree, a flamingo, a heart and a moon on a dark brick wall. It suits a bar, a nightclub, a late-night diner or a summer party.",
+      "minimal-black-white": "A single white calla lily against a deep black background, in crisp black and white studio light. It works for a gallery, a florist, a photographer, a fashion label or an elegant event.",
+      "stained-glass": "A cathedral window of flowers and birds in glowing jewel tones and dark lead lines. It suits a church, a concert, a glass studio or a museum.",
+      "yarn-balls": "A basket of yarn balls in coral, mustard, teal and pink with wooden needles. It works for a yarn shop, a knitting club, a craft fair or a pattern booklet.",
+      "mosaic": "Dolphins and waves in small stone tiles of terracotta and blue, as an ancient Roman floor. It fits a museum, a tile shop, a Mediterranean restaurant or a pool.",
+      "blown-glass": "Blown glass vases and bowls in amber, cobalt and emerald on a sunny windowsill. It suits a glass studio, a gallery shop, a gift shop or a home decor label.",
+      "patchwork-quilt": "A handmade patchwork quilt of floral and gingham fabrics with visible stitching. It works for a fabric store, a quilting group, a country fair or home goods tags.",
+      "embroidery": "A floral wreath hand-stitched in colored silk thread on linen. It fits a tailor, a craft shop, a wedding invitation or clothing tags.",
+      "papercut": "A forest with deer in layered paper, with soft shadows between the layers in teal and orange. It suits a paper shop, a children's book, a nature center or a greeting card.",
+      "knitted-wool": "A chunky knitted blanket in caramel and cream, with large cable stitches. It works for a wool shop, a winter clothing label or a cozy café. The pale tones are low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "felted-wool": "A needle-felted meadow with sheep, mushrooms and flowers, all soft and fuzzy. It fits a craft shop, a children's brand, a farm shop or a handmade gift tag.",
+      "wood-inlay": "Flowers and geometric borders inlaid in polished oak, walnut and maple. It suits a carpenter, a furniture store, a guitar maker or a wine box.",
+      "macrame": "A cream macramé wall hanging with knots, fringes and wooden beads on a beige wall. It works for a yoga studio or a home decor label. Cream on beige is low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "origami": "Folded paper cranes, flowers and boats in pastel paper on a white table. It fits a stationery brand, a kids' workshop or a wedding table. Pastels on white are low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "marble": "Polished white marble with veins of gold and gray. It suits a jeweler, a salon, a hotel, a cosmetics label or a wedding invitation. White marble is low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "paper-quilling": "Flowers, leaves and vines made from tightly rolled coils of paper in coral, teal and mustard, standing on white card. It suits a craft shop, a stationery brand, a kids' workshop or a gift tag.",
+      "marble-sculpture": "A carved white marble relief of acanthus leaves, roses and flowing drapery, with deep chiseled shadows. It suits a museum, a stonemason, a classical concert or a grand hotel.",
+      "color-blocks": "Overlapping blocks of saturated red, cobalt, orange and pink, flat and modern. It works for a design studio, an exhibition poster, a fashion tag or bold packaging.",
+      "tropical-print": "Monstera and palm leaves with pink hibiscus, as a bold flat textile print. It fits a beach bar, a swimwear label, a summer menu or a party invitation.",
+      "lemon-print": "Yellow lemons and green leaves repeated on a bright blue background. It suits a lemonade stand, an Italian deli, a summer menu or a kitchen textile label.",
+      "bauhaus": "Circles, semicircles and squares in primary red, yellow and blue on cream. It works for a design school, a gallery, an architecture firm or a modern poster.",
+      "memphis": "Squiggles, triangles, dots and confetti shapes in pastel and bold colors. It fits a party, a kids' brand, a creative agency or 80s-themed packaging.",
+      "holographic": "An iridescent foil surface with shifting rainbow pastels and a crinkled texture. It suits a beauty brand, a music release, a club night or Y2K-style packaging. The pale pastels are low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "geode": "A sliced agate geode with bands of lavender, blue and cream around sparkling crystals. It works for a crystal shop, a jeweler, a museum shop or a wellness brand.",
+      "kaleidoscope": "Jewel-toned glass fragments, flowers and shards arranged in a symmetrical pattern. It fits a music festival, a gallery, a yoga studio or a colorful label.",
+      "fluid-art": "Swirling cells of teal, gold, white and coral in glossy poured acrylic. It suits an art studio, a cosmetics label, a café or a modern brand.",
+      "toile": "Pastoral scenes of trees, cottages and birds in fine blue lines on cream, as French toile fabric. It works for a wedding, a bakery, a home goods store or a classic label.",
+      "mandala": "A symmetrical mandala of layered petals and dot work painted in turquoise, coral, saffron and indigo on warm cream. It suits a yoga studio, a meditation class, a spice shop or a festival stall.",
+      "ink-doodles": "A dense pattern of spirals, fish scales, petals, checks and woven bands drawn by hand in black ink on white paper. It works for a sketchbook brand, an art class, a coloring book or a bookshop.",
+      "synthwave": "An 80s sunset with a striped sun over a neon grid and palm silhouettes, in magenta and cyan. It suits a retro gaming night, a club, a music release or an arcade.",
+      "pop-art": "A cherry sundae in bold black outlines, comic halftone dots and bright primary colors. It works for an ice cream shop, a diner, a comic shop or a party flyer.",
+      "vaporwave": "A marble bust, a checkered floor and palm trees under a pastel pink and teal sky. It fits a music release, a streetwear label, a club night or a design zine.",
+      "groovy-70s": "Wavy flowers and swirling rainbows in orange, mustard, brown and pink. It suits a vintage shop, a record store, a 70s party or a music festival.",
+      "retro-pool": "A mid-century pool with turquoise water, pink loungers, palms and a striped umbrella. It works for a motel, a pool party, a summer menu or a swimwear brand.",
+      "vintage-circus": "Red and cream striped tents, bunting, carousel horses and lights in warm, old-fashioned colors. It fits a fair, a kids' party, a popcorn stand or a theater poster.",
+      "fifties-diner": "A 1950s diner with red booths, a checkered floor, chrome stools and a jukebox. It suits a burger bar, a milkshake menu, a rock and roll night or a retro café.",
+      "y2k": "Bubbly chrome shapes, clear plastic and butterflies in baby blue and silver. It works for a fashion label, a music release or a party invite. Pale blue and silver are low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "glitch-art": "A pastel sunset broken up by RGB splits, sorted pixels and scan lines. It fits a tech event, an electronic music night, a game studio or a digital agency.",
+      "blueprint": "A vintage sailboat drawn in fine white lines on a cyan-blue grid. It suits an engineer, an architect, a maker space, a sailing club or a hardware store.",
+      "botanical-engraving": "Plant specimens engraved in fine cross-hatched lines, hand-tinted on aged paper. It works for an apothecary, a herbal tea label, a garden center or a bookshop.",
+      "art-deco": "Gold sunbursts, stepped arches, fans and chevrons inlaid on black and emerald lacquer, in 1920s art deco style. It suits a cocktail bar, a theater, a jazz night or a wedding.",
+      "art-nouveau": "Irises, lilies and flowing vines inside an ornate arched frame, in soft sage, ochre and cream with an antique print texture. It works for a florist, a tea room, a perfume label or a bookshop.",
+      "tattoo-flash": "An old school tattoo flash sheet of roses, swallows, an anchor, a panther and a sacred heart in bold outlines and flat colors. It suits a tattoo studio, a barbershop, a record shop or a biker event.",
+      "retro-futurism": "A 1960s city of the future with dome houses, a monorail, flying saucer cars and rocket towers in teal, cream and orange. It works for a science museum, a retro diner, a sci-fi convention or a vintage store.",
+      "strawberries": "A bowl of ripe red strawberries with green leaves on white linen. It suits a fruit farm, a jam label, a dessert menu or a summer market stall.",
+      "vineyard": "Rows of grapevines in Tuscany at golden hour, with cypress trees and rolling hills. It works for a winery, a wine label, a tasting event or an Italian restaurant.",
+      "fruit-market": "A market stall piled with oranges, lemons, grapes and melons. It fits a grocer, a juice bar, a farmers' market or a food delivery flyer.",
+      "macarons": "Rows of pastel macarons in pink, pistachio, lavender and lemon on a marble counter. It suits a patisserie, a dessert menu or a wedding favor. The pastels are low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "ramen": "A steaming bowl of ramen with a soft egg, chashu, scallions and nori, seen from above. It works for a ramen bar, a noodle shop's menu or a food truck.",
+      "latte-art": "A café table from above, with latte art, croissants and coffee beans on dark wood. It fits a coffee shop's table tent, a loyalty card, a roaster's bag or a breakfast menu.",
+      "sushi": "An overhead sushi platter of salmon, tuna and rolls on slate, with chopsticks. It suits a sushi restaurant's menu, a delivery bag or a takeout box.",
+      "citrus-slices": "Slices of orange, lemon, lime and grapefruit on a deep teal plate. It works for a juice bar, a cocktail menu, a soft drink label or a summer market.",
+      "breakfast-bowl": "Yogurt with blueberries, strawberries, granola and mint, seen from above. It fits a brunch café, a health food store, a granola label or a gym's snack bar.",
+      "matcha": "A bowl of bright green matcha with a bamboo whisk and sweets on linen. It suits a tea shop, a Japanese café, a matcha label or a calm brunch menu.",
+      "bakery-bread": "Sourdough loaves and baguettes with golden crusts and a dusting of flour on linen. It works for a bakery, a bread bag, a farmers' market stall or a deli menu.",
+      "street-tacos": "Tacos with radishes, cilantro, lime and salsa on a bright tiled table. It fits a taqueria, a food truck, a Mexican restaurant's menu or a street food festival.",
+      "spice-market": "Bowls and mounds of turmeric, paprika, saffron and cardamom at a market stall, seen from above. It suits an Indian restaurant, a spice shop or a cooking class.",
+      "dim-sum": "Bamboo steamers of dumplings, buns and shumai with tea cups and rising steam. It works for a dim sum restaurant, a Chinese takeout, a tea house or a food festival.",
+      "talavera": "Glossy white pottery painted with bold flowers in cobalt, yellow and green, as Mexican Talavera. It suits a Mexican restaurant, a pottery shop, a tile seller or a market stall.",
+      "papel-picado": "Rows of colorful cut paper banners with floral cutouts strung across a sunny courtyard. It works for a fiesta, a Mexican restaurant, a Day of the Dead event or a party invite.",
+      "zellige": "Glossy handmade tiles in emerald, cobalt and white forming eight-pointed stars, as Moroccan zellige. It fits a tile shop, a Moroccan restaurant, a hammam or a guesthouse.",
+      "azulejo": "Hand-painted blue and white tiles with ornate flowers, as Portuguese azulejos. It suits a Portuguese café, a tile shop, a seafood restaurant or a travel guide.",
+      "wax-print": "Bold circles, leaves and shapes in orange, teal, yellow and black, as West African wax print fabric. It works for a fashion label, a fabric store, a festival or a restaurant.",
+      "truck-art": "Bright flowers, peacocks and geometric borders in glossy red, green, yellow and blue, as South Asian truck art. It fits a street food stall, a chai shop, a festival or a colorful brand.",
+      "iznik": "Ottoman tiles with tulips, carnations and leaves in turquoise, cobalt and tomato red on white. It suits a Turkish restaurant, a ceramics shop, a museum or a heritage tour.",
+      "blue-white-porcelain": "Lotus scrolls and clouds painted in cobalt on glossy white porcelain. It works for a Chinese restaurant, a tea house, an antiques shop or a museum.",
+      "shibori": "Indigo-dyed cotton with folded and bound patterns in deep blue and white, as Japanese shibori. It fits a textile studio, a clothing label, a Japanese shop or a dye workshop.",
+      "batik": "Wax-resist flowers and birds in indigo, brown and cream with fine crackle lines, as Indonesian batik. It suits a fabric store, an Indonesian restaurant, a fashion label or a craft fair.",
+      "christmas-ornaments": "Glass baubles, pine branches, red berries and golden fairy lights in a soft blur. It works for a Christmas card, a holiday menu, a gift tag or a December sale.",
+      "winter-cabin": "A snowy log cabin at night with warm lights, Christmas trees and falling snow. It fits a Christmas invitation, a ski lodge, a winter market or a holiday rental.",
+      "halloween": "Glowing jack-o'-lanterns in a pumpkin patch under a full moon, spooky but cute. It suits a Halloween party, a haunted house, a costume shop or an October menu.",
+      "spring-blossom": "Cherry trees in full bloom along a canal, with petals drifting in soft pink light. It works for a spring festival, a florist or a wedding. The soft pinks are low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "diwali": "Hundreds of glowing oil lamps, rangoli patterns and marigold garlands in a courtyard at night. It fits a Diwali card, a sweets box, a festival menu or a community celebration.",
+      "lunar-new-year": "Red paper lanterns and plum blossoms with gold accents in warm festive light. It suits a Lunar New Year card, a red envelope, a restaurant's festive menu or a parade.",
+      "valentines": "Red and pink roses, petals and heart-shaped chocolates on cream silk. It works for a Valentine's card, a florist, a chocolate box or a dinner for two.",
+      "easter-eggs": "Pastel painted eggs in a nest with tulips and daisies in soft morning light. It fits an Easter egg hunt, a bakery or a spring sale. The pastels are low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "holi": "Clouds of pink, yellow, green and blue color powder bursting against a white wall. It suits a Holi party, a spring festival, a dance event or a colorful brand.",
+      "summer-beach": "Striped umbrellas, a surfboard and seashells by clear turquoise water on a sunny day. It works for a beach bar, an ice cream stand, a surf school or a summer sale.",
+      "harvest-table": "Pumpkins, apples, wheat, candles and fall leaves on linen in warm golden light. It fits a Thanksgiving dinner, a harvest festival, a farm shop or an autumn menu.",
+      "mid-autumn": "Glowing paper lanterns, mooncakes and osmanthus flowers under a full moon. It suits a Mid-Autumn Festival card, a mooncake box, a bakery or a lantern walk.",
+      "ramadan-lanterns": "Ornate brass lanterns glowing beside a crescent moon, dates and soft fabric. It works for an iftar invitation, an Eid card, a restaurant's Ramadan menu or a box of dates.",
+      "hanukkah": "A glowing menorah with blue and white candles, silver dreidels and gold coins. It fits a Hanukkah card, a party invitation, a gift tag or a holiday sale.",
+      "new-year-fireworks": "Golden fireworks bursting over a city skyline at midnight, reflected in a river. It suits a New Year's Eve party, a countdown event, a bar or a greeting card.",
+      "winter-frost": "Frost crystals and snowflakes on a window in icy blue and white. It works for a winter sale, a skating rink or a holiday card. Pale blue on white is low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "sunken-city": "Marble columns of a sunken city among coral and fish, with sun rays from the surface. It suits an aquarium, a fantasy book, a dive shop or a themed party.",
+      "floating-islands": "Floating islands with waterfalls, green slopes and ancient ruins in a bright sky. It works for a game, a fantasy book, a theme park or a gaming event.",
+      "sky-castle": "A white castle with tall spires on a cloud above a golden sunset. It fits a fantasy novel, a children's party, a wedding or a game launch.",
+      "dragon-lair": "A sleeping dragon on a hoard of gold coins in a vast cave lit by glowing crystals. It suits a board game shop, a fantasy book, a tabletop club or a gaming night.",
+      "crystal-cave": "A vast cave of giant violet and blue crystals with shafts of light. It works for a crystal shop, a fantasy game, a magic show or a nightclub.",
+      "glowing-mushrooms": "An enchanted forest of glowing mushrooms, fireflies and moss at twilight. It fits a fantasy book, a festival, a kids' story time or an escape room.",
+      "steampunk": "A machine room of brass gears, copper pipes and gauges in warm lamplight. It suits a watchmaker, a maker space, a steampunk convention or a craft brewery.",
+      "space-nebula": "A colorful nebula with stars and a ringed planet in deep space. It works for a planetarium, a science fair, a sci-fi book or a tech launch.",
+      "ice-palace": "A shimmering ice palace with frozen towers and icicles in pale blue light and drifting snow. It fits a winter party or a skating show. The pale blues are low in contrast, so raise QR visibility if a phone is slow to read it.",
+      "alien-planet": "A strange planet with coral-like plants, two moons and a pastel sky. It suits a sci-fi book, a game, a science museum or a space-themed party.",
+      "potion-shop": "A wizard's shop with shelves of glowing potion bottles, dried herbs, candles and old books. It works for a cocktail bar, an escape room, a bookshop or a Halloween party.",
+      "fairy-village": "Mushroom houses with round doors, lanterns and flowers in a mossy garden. It fits a children's party, a toy store, a garden center or a kids' book.",
+      "surreal-dreamscape": "A staircase into pink clouds, a lone doorway on a still sea and a huge pale moon. It suits a gallery, a music release or a poetry night. Pastels are low in contrast, so raise QR visibility if a phone is slow to read it."
+    }
+  },
+  "mockups": {
+    "seeItOn": "See it on…",
+    "title": "See it in place",
+    "description": "Your code on real things, at the size each one prints it. Download any of them as a PNG.",
+    "sceneOf": "{index, number} of {count, number}",
+    "previous": "Previous scene",
+    "next": "Next scene",
+    "preparing": "Placing your code…",
+    "couldntMake": "Couldn't place your code in the scene. Try again.",
+    "printedAtCm": "Printed {width, number} cm wide",
+    "printedAtIn": "Printed {width, number} in wide",
+    "scansFrom": {
+      "cm": "scans from about {distance, number} cm",
+      "m": "scans from about {distance, number} m",
+      "in": "scans from about {distance, number} in",
+      "ft": "scans from about {distance, number} ft"
+    },
+    "tooDense": "At this size each dot is {module, number} mm, under the {min, number} mm phones need. Shorten the content or print it bigger.",
+    "downloadSize": "PNG, {width, number, ::group-off} × {height, number, ::group-off} px",
+    "download": "Download PNG",
+    "downloaded": "Mockup downloaded",
+    "subjects": {
+      "tableTent": {
+        "name": "Table tent",
+        "alt": "A folded table tent on a café table with your QR code printed on its front"
+      },
+      "menu": {
+        "name": "Menu",
+        "alt": "A menu card on a slate restaurant table with your QR code printed near the bottom"
+      },
+      "poster": {
+        "name": "Poster",
+        "alt": "A framed A2 poster on a wall with your QR code printed on it"
+      },
+      "flyer": {
+        "name": "Flyer",
+        "alt": "An A5 flyer pinned to a cork board with your QR code printed on it"
+      },
+      "businessCard": {
+        "name": "Business card",
+        "alt": "A business card with your QR code printed on it"
+      },
+      "productLabel": {
+        "name": "Product label",
+        "alt": "A kraft product box with your QR code on a square label on its front"
+      },
+      "shippingBox": {
+        "name": "Shipping box",
+        "alt": "A cardboard shipping box with your QR code on the label on its top"
+      },
+      "tee": {
+        "name": "T-shirt",
+        "alt": "A grey t-shirt laid flat with your QR code printed on the chest"
+      },
+      "toteBag": {
+        "name": "Tote bag",
+        "alt": "A canvas tote bag hanging on a wall with your QR code printed on its front"
+      },
+      "laptopSticker": {
+        "name": "Laptop sticker",
+        "alt": "A closed laptop with your QR code on a square sticker on its lid"
+      },
+      "shopWindow": {
+        "name": "Shop window",
+        "alt": "A shop window with your QR code on a decal on the glass"
+      },
+      "sidewalkSign": {
+        "name": "Sidewalk sign",
+        "alt": "A wooden sidewalk sign outside a café with your QR code on its poster"
+      },
+      "eventTicket": {
+        "name": "Event ticket",
+        "alt": "A paper event ticket with your QR code printed on its stub"
+      },
+      "weddingInvitation": {
+        "name": "Wedding invitation",
+        "alt": "A cream wedding invitation on a linen tablecloth with your QR code printed on it"
+      },
+      "nameBadge": {
+        "name": "Name badge",
+        "alt": "A name badge on a lanyard with your QR code printed on its card"
+      },
+      "coaster": {
+        "name": "Coaster",
+        "alt": "A drink coaster on a bar counter with your QR code printed on it"
+      },
+      "wifiCard": {
+        "name": "Wi-Fi card",
+        "alt": "A small card in a wooden holder on a café counter with your QR code printed on it"
+      },
+      "postcard": {
+        "name": "Postcard",
+        "alt": "A postcard on a desk with your QR code printed on it"
+      }
     }
   }
 }

@@ -156,8 +156,8 @@
         "short": "Gidsen en nieuws"
       },
       "changelog": {
-        "description": "Nieuw in QRdx",
-        "short": "Nieuw"
+        "description": "Elke QRdx-release en wat er veranderde",
+        "short": "Release-notes"
       },
       "tools": {
         "description": "Scanner, scancontrole, printformaat en meer",
@@ -6215,12 +6215,7 @@
           "hostedPage": "Gehoste pagina",
           "thePageThisCodeOpened": "De pagina die deze code opende is verwijderd, dus scans tonen “niet gevonden”. Gebruik Type wijzigen om de code naar een websitelink of een nieuwe pagina te laten verwijzen.",
           "scansOpenTitle": "Scans openen “{title}” ({label}).",
-          "scansOpenYourPage": "Scans openen je pagina ({label}).",
-          "view": "Bekijken",
-          "editItAnytimeThePrinted": "Bewerk hem wanneer je wilt; de gedrukte code blijft hetzelfde.",
-          "thePrintedCodeAlwaysOpens": "De gedrukte code opent altijd de nieuwste versie.",
-          "editPage": "Pagina bewerken",
-          "openPage": "Pagina openen"
+          "scansOpenYourPage": "Scans openen je pagina ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Toegang en planning",
@@ -6592,7 +6587,9 @@
           "copyScansFromZero": "Nieuwe korte link {link}. Scans beginnen bij nul.",
           "movedToTrash": "Naar prullenbak verplaatst",
           "codeRestored": "Code hersteld",
-          "frozen": "Bevroren: de link, het ontwerp en de instellingen kunnen niet worden gewijzigd"
+          "frozen": "Bevroren: de link, het ontwerp en de instellingen kunnen niet worden gewijzigd",
+          "downloadJpg": "Download JPG",
+          "changeType": "Type wijzigen"
         },
         "codeOptions": {
           "on": "(aan)",
@@ -6648,17 +6645,19 @@
           "shortLinkEncodedInThe": "Korte link (in de QR-code gecodeerd)",
           "opens": "Opent",
           "editDesignInPlayground": "Ontwerp bewerken in Playground",
-          "printReadyFile": "Printklare PDF of EPS",
           "shortLinkCopied": "Korte link gekopieerd",
           "frozenNote": "Bevroren: deze werkruimte staat op Gratis met meer actieve codes dan Gratis bevat. Deze code blijft daarom doorsturen en scans vastleggen, maar kan niet worden gewijzigd en voor de analyses is een upgrade nodig. Pauzeren, hervatten, archiveren en downloaden werken nog steeds.",
           "frozenUpgrade": "Upgraden",
           "frozenChoose": "Kies welke codes je houdt",
-          "howItWorks": "Hoe het werkt"
+          "howItWorks": "Hoe het werkt",
+          "editPage": "Pagina bewerken",
+          "openPage": "Pagina openen"
         },
         "codeQr": {
-          "moreFormats": "Meer",
           "gifWouldNotScan": "Een GIF bevat 256 kleuren en dit ontwerp heeft er meer nodig: teruggebracht tot 256 is de code niet meer te scannen. Download in plaats daarvan een PNG.",
-          "downloadFailedPleaseTryAgain": "Downloaden mislukt. Probeer het opnieuw."
+          "downloadFailedPleaseTryAgain": "Downloaden mislukt. Probeer het opnieuw.",
+          "printReady": "Drukklare PDF of EPS…",
+          "download": "Downloaden"
         },
         "codesCards": {
           "favorite": "Favoriet",
@@ -8603,9 +8602,7 @@
           "theValuePlanIncludesLimit": "Het {value}-abonnement bevat {limit, number} opgeslagen thema’s. Upgrade naar Pro voor onbeperkt aantal thema’s. Bestaande thema’s blijven bewerkbaar.",
           "yourSavedDesignsAndThe": "Je opgeslagen ontwerpen en de ontwerpen die met {name} zijn gedeeld. Nieuwe codes hier starten met het standaardthema.",
           "savedQrDesignsColorsPatterns": "Opgeslagen QR-ontwerpen: kleuren, patronen en logo. Nieuwe codes starten met je standaardthema.",
-          "themes": "Thema’s",
-          "lengthLimitSaved": "{length, number} / {limit, number} opgeslagen",
-          "lengthSaved": "{length, number} opgeslagen"
+          "themes": "Thema’s"
         },
         "themeCard": {
           "default": "Standaard",
@@ -8660,16 +8657,13 @@
           "searchThemes": "Thema’s zoeken",
           "searchThemes2": "Thema’s zoeken...",
           "sortThemes": "Thema’s sorteren",
-          "sharedWithEveryoneInName": "Gedeeld met iedereen in {name}. Als eigenaar of beheerder kun je ze bewerken en de standaard kiezen.",
-          "sharedWithEveryoneInName2": "Gedeeld met iedereen in {name}. Je hebt hier alleen leestoegang; de eigenaren en beheerders bewerken ze.",
-          "sharedWithEveryoneInName3": "Gedeeld met iedereen in {name}. Eigenaren en beheerders kunnen ze bewerken.",
           "sharedThemes": "Gedeelde thema’s",
-          "savedInYourOwnWorkspace": "Opgeslagen in je eigen workspace. Je kunt ze in elke workspace kiezen.",
           "yourThemes": "Jouw thema’s",
           "noSharedThemesYetUse": "Nog geen gedeelde thema’s. Gebruik “Kopiëren naar deze workspace” bij een van je thema’s hieronder.",
           "noSharedThemesYetOwners": "Nog geen gedeelde thema’s. Eigenaren en beheerders kunnen hier thema’s delen.",
           "askAWorkspaceOwnerTo": "Vraag een workspace-eigenaar om te upgraden.",
-          "showMoreThemes": "Meer thema’s tonen"
+          "showMoreThemes": "Meer thema’s tonen",
+          "onlyOwnersAndAdminsEdit": "Alleen eigenaren en beheerders kunnen deze bewerken."
         }
       },
       "home": {
@@ -8728,15 +8722,10 @@
         "inviteCard": {
           "title": "Ken je iemand die QR-codes print?",
           "body": "Als een vriend zich aanmeldt via jouw link en zijn eerste dynamische QR-code maakt, krijgen jullie allebei {count, number} extra dynamische QR-codes.",
-          "messageLabel": "Bericht om te versturen:",
-          "message": "Ik maak mijn QR-codes met QRdx. Ze zijn gratis en dynamische codes blijven werken, wat er ook met je abonnement gebeurt. Meld je aan via mijn link en maak een dynamische code, dan krijgen we allebei {count, number} extra: {link}",
-          "copyMessage": "Kopieer bericht",
           "copyLink": "Kopieer link",
           "copied": "Gekopieerd",
           "linkCopied": "Link gekopieerd",
-          "messageCopied": "Bericht gekopieerd",
           "couldntCopy": "Kopiëren mislukt. Selecteer de tekst en kopieer hem zelf.",
-          "howItWorks": "Hoe het werkt",
           "hide": "Verberg"
         },
         "whereHeard": {

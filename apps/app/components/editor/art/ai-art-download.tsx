@@ -19,33 +19,34 @@ import {
   ToggleGroupItem,
 } from "@repo/design-system/components/ui/toggle-group";
 import { cn } from "@repo/design-system/lib/utils";
-import { Gallery, Image, Import, Printer } from "iconsax-reactjs";
+import { ArchiveBox, Gallery, Image, Import, Printer } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toggleTileClass } from "@/components/editor/control-sections/toggle-tile";
 import { DialogCloseButton } from "@/components/editor/dialog-close-button";
+import { SeeItOnButton } from "@/components/mockups/see-it-on";
 import type { AIArtRun } from "@/components/sections/ai-art/ai-art-run";
 import {
   type AIArtVariant,
   ART_PRINT_SIZE,
 } from "@/components/sections/ai-art/config";
-import {
-  createPrintImage,
-  downloadImage,
-  saveBlob,
-} from "@/components/sections/ai-art/image-utils";
+import { downloadImage } from "@/components/sections/ai-art/image-utils";
+import { ART_PRINT_DPI, ART_WEB_SIZE, printFacts } from "@/lib/art-print/pack";
+import { artMockupCode } from "@/lib/mockups/codes";
 import { soundEvent } from "@/lib/sound/emit";
+import { useArtPrint } from "./ai-art-download-print";
 import { applyResultAsImageQR } from "./art-canvas";
 
-/** Why the dialog offers only PNG while AI art is shown. */
-export const AI_ART_DOWNLOAD_REASON =
-  "AI art is an image; for SVG, PDF or EPS use Use as Image QR";
+type ArtFormat = "png" | "print" | "pack";
 
-type ArtFormat = "png" | "print";
+/** The print copy's width, cm (the same for every result). */
+const PRINT_CM = printFacts(ART_PRINT_SIZE, ART_PRINT_DPI, 1).widthMm / 10;
 
 /**
  * The download dialog while an AI art result covers the preview: the image as
- * PNG, or the print-size PNG (resampled and checked to scan again).
+ * PNG, the print-size PNG, or the print pack (lib/art-print: enlarged, its
+ * code sharpened again and checked to scan, with a PDF, a web JPG and the
+ * plain code as SVG).
  */
 export function AIArtDownloadDialog({
   open,
@@ -59,8 +60,11 @@ export function AIArtDownloadDialog({
   variant: AIArtVariant;
 }) {
   const t = useTranslations("editor.art.aiArtDownload");
+  const tp = useTranslations("editor.art.artPrint");
   const [format, setFormat] = useState<ArtFormat>("png");
-  const [busy, setBusy] = useState<"download" | "image-qr" | null>(null);
+  const [busy, setBusy] = useState<"image-qr" | null>(null);
+  const print = useArtPrint("playground");
+  const working = busy !== null || print.busy !== null;
 
   const download = async () => {
     if (format === "png") {
@@ -69,27 +73,12 @@ export function AIArtDownloadDialog({
       onOpenChange(false);
       return;
     }
-    setBusy("download");
-    try {
-      const blob = await createPrintImage(
-        variant.imageUrl,
-        result.text,
-        ART_PRINT_SIZE,
-      );
-      if (!blob) {
-        toast.error(t("thePrintSizeCopyDidnt"), {
-          description: t("downloadTheWidthPxImage", { width: variant.width }),
-        });
-        return;
-      }
-      saveBlob(blob, `qrdx-ai-art-${variant.seed}-${ART_PRINT_SIZE}px`);
-      track("qr_downloaded", { format: "ai-art-print", source: "playground" });
-      onOpenChange(false);
-    } catch {
-      toast.error(t("couldntPrepareThePrintSize"));
-    } finally {
-      setBusy(null);
-    }
+    const done = await print.download(
+      format === "pack" ? "pack" : "png",
+      result,
+      variant,
+    );
+    if (done) onOpenChange(false);
   };
 
   const turnIntoImageQR = async () => {
@@ -115,7 +104,7 @@ export function AIArtDownloadDialog({
           <div className="min-w-0 flex-1 space-y-1">
             <ResponsiveDialogTitle>{t("downloadAiArt")}</ResponsiveDialogTitle>
             <ResponsiveDialogDescription>
-              {AI_ART_DOWNLOAD_REASON}.
+              {tp("description")}
             </ResponsiveDialogDescription>
           </div>
           <DialogCloseButton className="-mt-1 -me-2 hidden sm:inline-flex" />
@@ -132,7 +121,7 @@ export function AIArtDownloadDialog({
           <div className="min-w-0 space-y-4">
             <ToggleGroup
               aria-label={t("format")}
-              className="grid w-full grid-cols-2"
+              className="grid w-full grid-cols-3"
               onValueChange={(next) => next && setFormat(next as ArtFormat)}
               spacing={2}
               type="single"
@@ -156,26 +145,57 @@ export function AIArtDownloadDialog({
               >
                 <span className="flex items-center gap-1.5 text-xs font-medium">
                   <Printer className="size-4" />
-                  {t("printPng")}
+                  {tp("printPng")}
                 </span>
                 <span className="text-muted-foreground text-[11px] tabular-nums">
-                  {t("artPrintSizePxChecked", { ART_PRINT_SIZE })}
+                  {tp("printPngDetail", { size: ART_PRINT_SIZE, cm: PRINT_CM })}
+                </span>
+              </ToggleGroupItem>
+              <ToggleGroupItem
+                className={cn(toggleTileClass, "h-16 flex-col gap-0.5 px-2")}
+                value="pack"
+              >
+                <span className="flex items-center gap-1.5 text-xs font-medium">
+                  <ArchiveBox className="size-4" />
+                  {tp("printPack")}
+                </span>
+                <span className="text-muted-foreground text-[11px]">
+                  {tp("printPackDetail")}
                 </span>
               </ToggleGroupItem>
             </ToggleGroup>
+            {format !== "png" && (
+              <p className="text-muted-foreground text-xs text-pretty">
+                {tp("printNote", { cm: PRINT_CM })}
+                {format === "pack" &&
+                  ` ${tp("packNote", { web: ART_WEB_SIZE })}`}
+              </p>
+            )}
             <div className="flex flex-col gap-2">
-              <Button disabled={busy !== null} onClick={download}>
-                {busy === "download" ? <ModuleOrbit aria-hidden /> : <Import />}
-                {format === "png" ? t("downloadPng") : t("downloadPrintPng")}
+              <Button disabled={working} onClick={download}>
+                {print.busy ? <ModuleOrbit aria-hidden /> : <Import />}
+                {print.busy
+                  ? print.stepLabel
+                  : format === "png"
+                    ? t("downloadPng")
+                    : format === "pack"
+                      ? tp("downloadPrintPack")
+                      : tp("downloadPrintPng")}
               </Button>
               <Button
-                disabled={busy !== null}
+                disabled={working}
                 onClick={turnIntoImageQR}
                 variant="outline"
               >
                 {busy === "image-qr" ? <ShapeMorph aria-hidden /> : <Gallery />}
                 {t("useAsImageQr")}
               </Button>
+              <SeeItOnButton
+                disabled={working}
+                getCode={() => artMockupCode(variant.imageUrl, result)}
+                source="playground"
+                variant="ghost"
+              />
             </div>
           </div>
         </div>
