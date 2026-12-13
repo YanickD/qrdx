@@ -7561,12 +7561,12 @@
           "yourLogoWasTooLarge": "Your logo was too large to save with the page's code."
         },
         "readyArtCard": {
-        "title": "Ready-made AI art",
-        "description": "This code carries a design from the ready-made gallery. The file here has no Preview tag, so it scans.",
-        "download": "Download PNG ({size, number} px)",
-        "designPage": "Design page"
-      },
-      "nfcCard": {
+          "title": "Ready-made AI art",
+          "description": "This code carries a design from the ready-made gallery. The file here has no Preview tag, so it scans.",
+          "download": "Download PNG ({size, number} px)",
+          "designPage": "Design page"
+        },
+        "nfcCard": {
           "nfcBusinessCard": "NFC business card",
           "putThisCardOnAn": "Put this card on an NFC card or sticker. A tap opens it, counted apart from scans.",
           "writeThisCodesLinkTo": "Write this code's link to an NFC tag. A tap opens it, counted apart from scans.",
@@ -11358,8 +11358,8 @@
       "scanValue": "{score, number} of 100, {grade, select, great {Great} ok {OK} other {Risky}}",
       "scanHow": "Kept only after it scanned three ways: the art pipeline's own check, zbar, and the scan score a phone camera is graded on.",
       "codeAlt": "The plain QR code under the art, for {link}, with a Preview tag over one corner",
-        "previewTag": "Preview",
-        "previewNote": "The Preview tag keeps the pictures here from scanning until the design is claimed. The file you get has no tag.",
+      "previewTag": "Preview",
+      "previewNote": "The Preview tag keeps the pictures here from scanning until the design is claimed. The file you get has no tag.",
       "artAlt": "{description} A working QR code is worked into the picture.",
       "getTitle": "What you get",
       "get": {
