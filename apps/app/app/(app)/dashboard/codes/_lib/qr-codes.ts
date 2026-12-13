@@ -91,6 +91,7 @@ import {
   isUniqueViolation,
   scopeForDomain,
 } from "@/lib/slug-claims";
+import { reservedDesignSlugs } from "@/lib/ready-art/reserved-slugs";
 import { UnauthorizedError } from "@/types/errors";
 import { type ThemeStyles, themeStylePropsSchema } from "@/types/theme";
 import {
@@ -1000,6 +1001,13 @@ export interface CreateCodesOptions {
    * admin's growth numbers. Left out, the column stays NULL.
    */
   via?: CodeCreatedVia;
+  /**
+   * A claimed ready-made art design's short link (lib/ready-art/server.ts):
+   * the one code of the request gets this slug on the shared link, on any
+   * plan, though the slug is reserved for everyone else. The caller has
+   * already claimed the design for this workspace.
+   */
+  readyArtSlug?: string;
 }
 
 export interface CreatedCodes {
@@ -1028,10 +1036,23 @@ export async function createCodes(
 export async function createCodesBatch(
   scope: ActiveScope,
   inputs: (CreateCodeInput & { pageId?: string })[],
-  { idempotencyKey = null, screenBudgetMs, via }: CreateCodesOptions = {},
+  {
+    idempotencyKey = null,
+    screenBudgetMs,
+    via,
+    readyArtSlug,
+  }: CreateCodesOptions = {},
 ): Promise<CreatedCodes> {
   assertCan(scope, "content.write");
   if (inputs.length === 0) return { codes: [], created: 0 };
+  if (
+    readyArtSlug !== undefined &&
+    (inputs.length !== 1 || inputs[0]?.slug || inputs[0]?.domainId)
+  ) {
+    throw new Error(
+      "A ready-made design's code is one code on the shared short link",
+    );
+  }
   const total = inputs.length;
 
   const plan = await getPlanForScope(scope);
@@ -1179,7 +1200,9 @@ export async function createCodesBatch(
     }
 
     // Generated slugs: distinct within the batch and free where they live.
-    const generatedCount = todo.filter(({ input }) => !input.slug).length;
+    const generatedCount = readyArtSlug
+      ? 0
+      : todo.filter(({ input }) => !input.slug).length;
     const domainIds = [
       ...new Set(
         todo.flatMap(({ input }) => (input.domainId ? [input.domainId] : [])),
@@ -1201,12 +1224,13 @@ export async function createCodesBatch(
     let nextGenerated = 0;
     const rows: InsertRow[] = todo.map(({ input, index }) => {
       const id = ids[index] as string;
-      if (input.slug) chosen.add(id);
+      if (input.slug || readyArtSlug) chosen.add(id);
       return {
         id,
         userId: scope.userId,
         organizationId: scope.organizationId,
-        slug: input.slug || (generated[nextGenerated++] as string),
+        slug:
+          readyArtSlug ?? (input.slug || (generated[nextGenerated++] as string)),
         // Generated slugs always live in the shared namespace.
         slugScope: input.slug
           ? scopeForDomain(input.domainId ?? null)
@@ -1327,10 +1351,19 @@ async function slugChange(
       chosen: true,
     };
   }
+  // Back on the shared link: never a ready-made art design's short link
+  // (lib/ready-art/reserved-slugs.ts), unless this code claimed it.
+  const candidates = keep
+    ? [{ slug: current.slug, slugScope: nextScope }, ...generated]
+    : generated;
+  const reserved = await reservedDesignSlugs(
+    candidates.map((candidate) => candidate.slug as string),
+    { exceptCodeId: current.id },
+  );
   return {
-    candidates: keep
-      ? [{ slug: current.slug, slugScope: nextScope }, ...generated]
-      : generated,
+    candidates: candidates.filter(
+      (candidate) => !reserved.has(candidate.slug as string),
+    ),
     chosen: false,
   };
 }

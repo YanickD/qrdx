@@ -1504,6 +1504,7 @@ export const CODE_CREATED_VIA = [
   "page",
   "duplicate",
   "migrate",
+  "ready-art",
 ] as const;
 export type CodeCreatedVia = (typeof CODE_CREATED_VIA)[number];
 
@@ -2326,6 +2327,89 @@ export const barcode = pgTable(
     index("barcode_user_id_idx").on(table.userId),
     index("barcode_organization_id_idx").on(table.organizationId),
     index("barcode_folder_id_idx").on(table.folderId),
+  ]
+);
+
+/** ready_art_design.status: in the gallery, taken by a workspace, or withdrawn. */
+export const READY_ART_STATUSES = ["available", "claimed", "retired"] as const;
+export type ReadyArtStatus = (typeof READY_ART_STATUSES)[number];
+
+/** The three image files of a ready-made design (keys in the image store). */
+export interface ReadyArtImages {
+  /** The delivered PNG, as the art pipeline made it (what a claimer downloads) */
+  full: { key: string; width: number; height: number; bytes: number };
+  /** WebP for the design's page */
+  display: { key: string; width: number; height: number; bytes: number };
+  /** Small WebP for the gallery's grid */
+  thumb: { key: string; width: number; height: number; bytes: number };
+}
+
+/**
+ * Ready-made AI art designs (apps/app/lib/ready-art): finished art codes in
+ * the gallery (/ai/art/gallery), each painted over its own short link
+ * (qrdx.dev/q/<slug>). The slug is reserved from the moment the row exists:
+ * lib/slug-claims refuses it for anyone but the code that claimed it, and a
+ * row is never deleted or put back ("available") once claimed, so a printed
+ * copy can never lead to someone else's page. Who claimed it is plain text
+ * (no foreign keys): deleting the code, the workspace or the account keeps
+ * the row, and the slug, reserved.
+ */
+export const readyArtDesign = pgTable(
+  "ready_art_design",
+  {
+    id: text("id").primaryKey(),
+    // 7 base62 characters, like generated slugs; the art encodes
+    // <short link base>/q/<slug>. Unique here and never reused.
+    slug: text("slug").notNull(),
+    status: text("status", { enum: READY_ART_STATUSES })
+      .notNull()
+      .default("available"),
+    // What the picture shows, in plain words (the page's title and alt text)
+    title: text("title").notNull(),
+    description: text("description").notNull(),
+    // The AI art style preset it was made in (components/sections/ai-art/presets.ts)
+    presetId: text("preset_id").notNull(),
+    // The preset's category, kept for filtering
+    category: text("category").notNull(),
+    // How the code sits in the art: "code" or "scene" (AIArtResult.mode)
+    mode: text("mode").notNull().default("code"),
+    // The description the art was painted from
+    prompt: text("prompt"),
+    subjectTags: jsonb("subject_tags").$type<string[]>().notNull().default([]),
+    useCases: jsonb("use_cases").$type<string[]>().notNull().default([]),
+    // Hex colours, the strongest first, and the colour names they fall in
+    colors: jsonb("colors").$type<string[]>().notNull().default([]),
+    colorNames: jsonb("color_names").$type<string[]>().notNull().default([]),
+    images: jsonb("images").$type<ReadyArtImages>().notNull(),
+    // The in-browser image scan score (qrdx getImageScanScore), 0-100, and
+    // how the pipeline made it scan ("none", "least", "image-qr")
+    scanScore: integer("scan_score").notNull(),
+    blend: text("blend").notNull().default("none"),
+    claimedByUserId: text("claimed_by_user_id"),
+    claimedByOrganizationId: text("claimed_by_organization_id"),
+    claimedCodeId: text("claimed_code_id"),
+    // The workspace's plan at the claim (Free counts claims made on Free)
+    claimedPlan: text("claimed_plan"),
+    claimedAt: timestamp("claimed_at"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("ready_art_design_slug_unique").on(table.slug),
+    // The gallery: what's available, newest first.
+    index("ready_art_design_status_created_at_idx").on(
+      table.status,
+      table.createdAt.desc().nullsFirst()
+    ),
+    // Claims counted against a plan's allowance.
+    index("ready_art_design_claimed_by_user_idx").on(
+      table.claimedByUserId,
+      table.claimedAt
+    ),
+    index("ready_art_design_claimed_by_org_idx").on(
+      table.claimedByOrganizationId,
+      table.claimedAt
+    ),
+    index("ready_art_design_claimed_code_id_idx").on(table.claimedCodeId),
   ]
 );
 
