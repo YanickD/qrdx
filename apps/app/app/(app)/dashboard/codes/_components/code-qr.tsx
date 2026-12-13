@@ -7,10 +7,11 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@repo/design-system/components/ui/dropdown-menu";
 import { cn } from "@repo/design-system/lib/utils";
-import { Import as Download } from "iconsax-reactjs";
+import { ArrowDown2, Import as Download, Printer } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import {
   DOWNLOAD_FORMATS,
@@ -31,23 +32,27 @@ import type { ThemeStyles } from "@/types/theme";
 const DOWNLOAD_SIZE = 1024;
 
 /**
- * The files a saved code downloads as; WebP is lossless, BMP an uncompressed
- * 24-bit bitmap (a transparent background comes out white), ICO a favicon
- * with the code at 16, 32, 48 and 256 px, GIF holds at most 256 colors (a
- * design that would stop scanning when reduced to them is refused).
+ * The files a saved code downloads as; WebP is lossless, JPG and BMP (an
+ * uncompressed 24-bit bitmap) can't keep a transparent background, so it
+ * comes out white, ICO a favicon with the code at 16, 32, 48 and 256 px,
+ * GIF holds at most 256 colors (a design that would stop scanning when
+ * reduced to them is refused).
  */
 export type CodeImageFormat =
   | "png"
   | "webp"
+  | "jpg"
   | "gif"
   | "bmp"
   | "ico"
   | "tiff"
   | "tiff-cmyk"
   | "svg";
-const FORMATS: CodeImageFormat[] = ["png", "webp", "svg"];
-/** Formats beyond the buttons, in a "More" menu. */
-const MORE_FORMATS: CodeImageFormat[] = [
+/** The Download button's menu: every format but PNG, its main half's. */
+const MENU_FORMATS: CodeImageFormat[] = [
+  "webp",
+  "svg",
+  "jpg",
   "gif",
   "bmp",
   "ico",
@@ -57,6 +62,7 @@ const MORE_FORMATS: CodeImageFormat[] = [
 const FORMAT_LABELS: Record<CodeImageFormat, string> = {
   png: "PNG",
   webp: "WebP",
+  jpg: "JPG",
   gif: "GIF",
   bmp: "BMP",
   ico: "ICO",
@@ -168,11 +174,19 @@ export async function downloadCodeQr(
   });
 }
 
+/**
+ * One Download button for a saved code: its main half saves a PNG at
+ * DOWNLOAD_SIZE, its menu every other format and, with `onPrintReady`,
+ * the playground's print-ready PDF or EPS.
+ */
 export function CodeDownloadButtons({
   code,
+  onPrintReady,
   className,
 }: {
   code: { slug: string; shortLink: string; style: ThemeStyles | null };
+  /** Opens the print-ready flow; left out, the menu has no print item */
+  onPrintReady?: () => void;
   className?: string;
 }) {
   const t = useTranslations("app.dashboard.codes.codeQr");
@@ -195,33 +209,46 @@ export function CodeDownloadButtons({
   };
 
   return (
-    <div className={cn("flex gap-2", className)}>
-      {FORMATS.map((format) => (
-        <Button
-          className="flex-1"
-          disabled={pending !== null}
-          key={format}
-          onClick={() => download(format)}
-          size="sm"
-          variant="outline"
-        >
-          <Download />
-          {FORMAT_LABELS[format]}
-        </Button>
-      ))}
+    // Two halves on one edge: the menu's half drops its start border.
+    <div className={cn("qc-dl flex w-full", className)}>
+      <Button
+        className="min-w-0 flex-1"
+        disabled={pending !== null}
+        onClick={() => download("png")}
+        size="sm"
+        variant="outline"
+      >
+        <Download />
+        {t("downloadPng")}
+      </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button disabled={pending !== null} size="sm" variant="outline">
-            {t("moreFormats")}
+          <Button
+            aria-label={t("otherFormats")}
+            className="w-8 shrink-0 px-0"
+            disabled={pending !== null}
+            size="sm"
+            variant="outline"
+          >
+            <ArrowDown2 />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          {MORE_FORMATS.map((format) => (
+        <DropdownMenuContent align="end" className="w-56">
+          {MENU_FORMATS.map((format) => (
             <DropdownMenuItem key={format} onSelect={() => download(format)}>
               <Download />
               {FORMAT_LABELS[format]}
             </DropdownMenuItem>
           ))}
+          {onPrintReady && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={onPrintReady}>
+                <Printer />
+                {t("printReady")}
+              </DropdownMenuItem>
+            </>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

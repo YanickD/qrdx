@@ -9,7 +9,6 @@ import {
   ExportSquare as ExternalLink,
   ColorSwatch as Palette,
   Edit2 as Pencil,
-  Printer,
 } from "iconsax-reactjs";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -35,13 +34,29 @@ const STATUS_NOTES = {
     "Disabled by QRdx: this code was turned off by moderation and does not redirect. Contact support if you think this is a mistake.",
 } as const;
 
+/** The hosted page a code opens, for its page's head. */
+export interface CodeHostedPage {
+  /** The page's editor in the dashboard */
+  editHref: string;
+  /** The page as people see it after a scan */
+  viewHref: string;
+}
+
 /**
  * The code page's summary, above its tabs (styles/clean-calm.css .qc-code):
  * the code itself, its name and status, the short link it encodes (copy)
- * and what it opens; Edit link is the screen's one filled button, Change
- * type and the menu stay quiet.
+ * and what it opens. Edit link is the screen's one filled button, Change
+ * type and the menu stay quiet. A code that opens a hosted page leads with
+ * Edit page instead; its link and type are edited from the menu, and what
+ * it opens is the page itself (the link with ↗ views it).
  */
-export function CodeHeader({ code }: { code: QrCodeView }) {
+export function CodeHeader({
+  code,
+  hostedPage,
+}: {
+  code: QrCodeView;
+  hostedPage?: CodeHostedPage | null;
+}) {
   const t = useTranslations("app.dashboard.codes.codeOverview");
   const tNotice = useTranslations("app.dashboard.codes.frozenNotice");
   const inWorkspace = useWorkspaceHref();
@@ -55,6 +70,9 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
   const canEdit = canWrite && !frozen;
   // Website link ⇄ hosted page, same short link (code-kind.ts).
   const [changingType, setChangingType] = useState(false);
+  const opens = hostedPage?.viewHref ?? code.destinationUrl;
+  // Buttons beside the menu: the edit pair, or the hosted page's own.
+  const hasButtons = canEdit || Boolean(hostedPage);
 
   return (
     <div className="space-y-3">
@@ -63,7 +81,7 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
       <div
         className={cn(
           "flex gap-3",
-          canEdit
+          hasButtons
             ? "flex-col sm:flex-row sm:items-start sm:justify-between"
             : "items-start justify-between",
         )}
@@ -108,12 +126,12 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
                 />
                 <a
                   className="qc-code-dest truncate"
-                  href={code.destinationUrl}
+                  href={opens}
                   rel="noopener noreferrer nofollow"
                   target="_blank"
-                  title={code.destinationUrl}
+                  title={opens}
                 >
-                  {displayUrl(code.destinationUrl)}
+                  {displayUrl(opens)}
                 </a>
                 <ExternalLink
                   aria-hidden
@@ -124,21 +142,37 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          {canEdit && (
-            <Button onClick={() => openCodeBuilder({ mode: "edit", code })}>
-              <Pencil />
-              {t("editLink")}
+          {hostedPage ? (
+            // Viewers and billing members open the page read-only.
+            <Button asChild variant={canWrite ? "default" : "outline"}>
+              <Link href={hostedPage.editHref}>
+                <Pencil />
+                {canWrite ? t("editPage") : t("openPage")}
+              </Link>
             </Button>
-          )}
-          {canEdit && (
-            <Button onClick={() => setChangingType(true)} variant="ghost">
-              <ArrowSwapHorizontal />
-              {t("changeType")}
-            </Button>
+          ) : (
+            canEdit && (
+              <>
+                <Button
+                  onClick={() => openCodeBuilder({ mode: "edit", code })}
+                >
+                  <Pencil />
+                  {t("editLink")}
+                </Button>
+                <Button onClick={() => setChangingType(true)} variant="ghost">
+                  <ArrowSwapHorizontal />
+                  {t("changeType")}
+                </Button>
+              </>
+            )
           )}
           <CodeActionsMenu
             afterDelete={inWorkspace("/codes")}
             code={code}
+            codePage
+            onChangeType={
+              hostedPage && canEdit ? () => setChangingType(true) : undefined
+            }
             showAnalyticsLink={false}
           />
         </div>
@@ -222,30 +256,25 @@ export function CodeOverview({
           style={code.style}
           value={code.shortLink}
         />
-        <CodeDownloadButtons code={code} />
-        {canWrite && (
-          <>
-            <Button
-              className="w-full"
-              onClick={() => openInPlayground(code, { print: true })}
-              size="sm"
-              variant="outline"
-            >
-              <Printer />
-              {t("printReadyFile")}
-            </Button>
-            {!(code.status === "active" && code.frozen) && (
-              <Button
-                className="w-full"
-                onClick={() => openInPlayground(code)}
-                size="sm"
-                variant="ghost"
-              >
-                <Palette />
-                {t("editDesignInPlayground")}
-              </Button>
-            )}
-          </>
+        {/* One Download: PNG, or any other format and print-ready from its menu. */}
+        <CodeDownloadButtons
+          code={code}
+          onPrintReady={
+            canWrite
+              ? () => openInPlayground(code, { print: true })
+              : undefined
+          }
+        />
+        {canWrite && !(code.status === "active" && code.frozen) && (
+          <Button
+            className="w-full"
+            onClick={() => openInPlayground(code)}
+            size="sm"
+            variant="ghost"
+          >
+            <Palette />
+            {t("editDesignInPlayground")}
+          </Button>
         )}
       </div>
 

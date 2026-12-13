@@ -6615,12 +6615,7 @@
           "hostedPage": "Hosted page",
           "thePageThisCodeOpened": "The page this code opened was deleted, so scans show \"not found\". Use Change type to point it at a website link or a new page.",
           "scansOpenTitle": "Scans open “{title}” ({label}).",
-          "scansOpenYourPage": "Scans open your page ({label}).",
-          "view": "View",
-          "editItAnytimeThePrinted": "Edit it anytime; the printed code stays the same.",
-          "thePrintedCodeAlwaysOpens": "The printed code always opens its latest version.",
-          "editPage": "Edit page",
-          "openPage": "Open page"
+          "scansOpenYourPage": "Scans open your page ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Access & schedule",
@@ -6992,7 +6987,9 @@
           "copyScansFromZero": "New short link {link}. Scans start from zero.",
           "movedToTrash": "Moved to trash",
           "codeRestored": "Code restored",
-          "frozen": "Frozen: the link, design and settings can't be changed"
+          "frozen": "Frozen: the link, design and settings can't be changed",
+          "downloadJpg": "Download JPG",
+          "changeType": "Change type"
         },
         "codeOptions": {
           "on": "(on)",
@@ -7048,17 +7045,20 @@
           "shortLinkEncodedInThe": "Short link (encoded in the QR code)",
           "opens": "Opens",
           "editDesignInPlayground": "Edit design in playground",
-          "printReadyFile": "Print-ready PDF or EPS",
           "shortLinkCopied": "Short link copied",
           "frozenNote": "Frozen: this workspace is on Free with more active codes than Free includes, so this code keeps redirecting and recording scans, but it can't be changed and its analytics need an upgrade to view. Pausing, resuming, archiving and downloading still work.",
           "frozenUpgrade": "Upgrade",
           "frozenChoose": "Choose which codes to keep",
-          "howItWorks": "How it works"
+          "howItWorks": "How it works",
+          "editPage": "Edit page",
+          "openPage": "Open page"
         },
         "codeQr": {
-          "moreFormats": "More",
           "gifWouldNotScan": "A GIF holds 256 colors, and this design needs more: reduced to 256, it would no longer scan. Download a PNG instead.",
-          "downloadFailedPleaseTryAgain": "Download failed. Please try again."
+          "downloadFailedPleaseTryAgain": "Download failed. Please try again.",
+          "downloadPng": "Download PNG",
+          "otherFormats": "Other formats",
+          "printReady": "Print-ready PDF or EPS…"
         },
         "codesCards": {
           "favorite": "Favorite",
