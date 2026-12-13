@@ -83,7 +83,7 @@ export async function readyArtViewer(slug: string): Promise<ReadyArtViewer> {
         ? {
             workspace: owner.name,
             codeHref: workspaceHref(owner.slug, `/codes/${design.claimedCodeId}`),
-            downloadHref: `/api/ready-art/${encodeURIComponent(design.id)}/full`,
+            downloadHref: `/ready-art/${encodeURIComponent(design.id)}/full`,
           }
         : null,
   };

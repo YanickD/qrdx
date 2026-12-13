@@ -39,7 +39,7 @@ export function readyArtImageUrl(
     const url = publicUrl(design.images[file].key);
     if (url) return url;
   }
-  return `/api/ready-art/${encodeURIComponent(design.id)}/${file}`;
+  return `/ready-art/${encodeURIComponent(design.id)}/${file}`;
 }
 
 /** A key's bytes from the local stand-in, or null. */

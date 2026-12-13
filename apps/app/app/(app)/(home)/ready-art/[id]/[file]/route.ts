@@ -11,7 +11,9 @@ import { isClaimedBy } from "@/lib/ready-art/server";
 import { getClientIp } from "@/lib/request-guards";
 import { isStorageConfigured, presignDownload } from "@/lib/storage/r2";
 
-// A ready-made design's images (lib/ready-art/images.ts): the page's
+// A ready-made design's images (lib/ready-art/images.ts), at
+// /ready-art/<id>/<file> rather than under /api/ so crawlers may fetch the
+// pictures (robots.txt disallows /api/): the page's
 // pictures while the design is available, and the full PNG for members of
 // the workspace that claimed it. A redirect to a short-lived signed URL, or
 // in development the bytes from READY_ART_LOCAL_DIR.
