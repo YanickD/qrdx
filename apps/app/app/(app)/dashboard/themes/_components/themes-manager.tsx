@@ -113,17 +113,18 @@ function ThemeGrid({
   );
 }
 
+/** A group's title; a muted line under it only where it changes what you can do. */
 function SectionHeading({
   title,
   description,
 }: {
   title: string;
-  description: string;
+  description?: string;
 }) {
   return (
     <div className="qd-sh">
       <h2>{title}</h2>
-      <p>{description}</p>
+      {description && <p>{description}</p>}
     </div>
   );
 }
@@ -200,13 +201,10 @@ export function ThemesManager({
 
       {team && !noMatches && (
         <section className="space-y-4">
+          {/* Owners and admins edit them; everyone else is told so. */}
           <SectionHeading
             description={
-              team.canManage
-                ? t("sharedWithEveryoneInName", { name: team.name })
-                : team.readOnly
-                  ? t("sharedWithEveryoneInName2", { name: team.name })
-                  : t("sharedWithEveryoneInName3", { name: team.name })
+              team.canManage ? undefined : t("onlyOwnersAndAdminsEdit")
             }
             title={t("sharedThemes")}
           />
@@ -263,12 +261,7 @@ export function ThemesManager({
 
       {!noMatches && (
         <section className="space-y-4">
-          {team && (
-            <SectionHeading
-              description={t("savedInYourOwnWorkspace")}
-              title={t("yourThemes")}
-            />
-          )}
+          {team && <SectionHeading title={t("yourThemes")} />}
           {shownPersonal.length > 0 ? (
             <ThemeGrid
               canCopyToTeam={canCopyToTeam}

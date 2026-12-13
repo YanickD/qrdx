@@ -156,8 +156,8 @@
         "short": "指南和新闻"
       },
       "changelog": {
-        "description": "QRdx 的最新动态",
-        "short": "最新动态"
+        "description": "QRdx 的每次发布及更新内容",
+        "short": "发布说明"
       },
       "tools": {
         "description": "扫描器、扫描检查器、打印尺寸等",
@@ -6215,12 +6215,7 @@
           "hostedPage": "托管页面",
           "thePageThisCodeOpened": "此二维码原本打开的页面已被删除，因此扫描后会显示“未找到”。请使用“更改类型”，将其指向网站链接或新页面。",
           "scansOpenTitle": "扫描将打开“{title}”（{label}）。",
-          "scansOpenYourPage": "扫描将打开你的页面（{label}）。",
-          "view": "查看",
-          "editItAnytimeThePrinted": "可随时编辑，已印刷的二维码保持不变。",
-          "thePrintedCodeAlwaysOpens": "已印刷的二维码始终会打开其最新版本。",
-          "editPage": "编辑页面",
-          "openPage": "打开页面"
+          "scansOpenYourPage": "扫描将打开你的页面（{label}）。"
         },
         "lifecyclePanelForm": {
           "accessSchedule": "访问与排期",
@@ -6592,7 +6587,9 @@
           "copyScansFromZero": "新的短链接：{link}。扫描次数从零开始计算。",
           "movedToTrash": "已移至回收站",
           "codeRestored": "二维码已恢复",
-          "frozen": "冻结：无法更改链接、设计和设置"
+          "frozen": "冻结：无法更改链接、设计和设置",
+          "downloadJpg": "下载 JPG",
+          "changeType": "更改类型"
         },
         "codeOptions": {
           "on": "（已开启）",
@@ -6648,17 +6645,19 @@
           "shortLinkEncodedInThe": "短链接（编码在二维码中）",
           "opens": "打开",
           "editDesignInPlayground": "在 Playground 中编辑设计",
-          "printReadyFile": "可直接印刷的 PDF 或 EPS",
           "shortLinkCopied": "短链接已复制",
           "frozenNote": "冻结：此工作区使用免费版，活跃二维码数量超出免费版包含的数量，因此该二维码仍会继续跳转并记录扫描，但无法修改，其分析数据需升级后才能查看。暂停、恢复、归档和下载仍可使用。",
           "frozenUpgrade": "升级",
           "frozenChoose": "选择要保留的二维码",
-          "howItWorks": "工作原理"
+          "howItWorks": "工作原理",
+          "editPage": "编辑页面",
+          "openPage": "打开页面"
         },
         "codeQr": {
-          "moreFormats": "更多",
           "gifWouldNotScan": "GIF 仅支持 256 种颜色，而此设计需要更多颜色：缩减到 256 色后将无法扫描。请改为下载 PNG。",
-          "downloadFailedPleaseTryAgain": "下载失败，请重试。"
+          "downloadFailedPleaseTryAgain": "下载失败，请重试。",
+          "printReady": "可印刷的 PDF 或 EPS…",
+          "download": "下载"
         },
         "codesCards": {
           "favorite": "收藏",
@@ -8603,9 +8602,7 @@
           "theValuePlanIncludesLimit": "{value} 套餐包含 {limit, number} 个已保存的主题。升级到 Pro 即可使用不限数量的主题。现有主题仍可编辑。",
           "yourSavedDesignsAndThe": "您保存的设计，以及与 {name} 共享的设计。这里的新二维码将以其默认主题为起点。",
           "savedQrDesignsColorsPatterns": "已保存的二维码设计：颜色、图案和徽标。新二维码将以您的默认主题为起点。",
-          "themes": "主题",
-          "lengthLimitSaved": "已保存 {length, number} / {limit, number}",
-          "lengthSaved": "已保存 {length, number} 个"
+          "themes": "主题"
         },
         "themeCard": {
           "default": "默认",
@@ -8660,16 +8657,13 @@
           "searchThemes": "搜索主题",
           "searchThemes2": "搜索主题...",
           "sortThemes": "主题排序",
-          "sharedWithEveryoneInName": "已与 {name} 中的所有人共享。作为所有者或管理员，你可以编辑这些主题并选择默认主题。",
-          "sharedWithEveryoneInName2": "已与 {name} 中的所有人共享。你在此仅有查看权限，编辑由所有者和管理员负责。",
-          "sharedWithEveryoneInName3": "已与 {name} 中的所有人共享。所有者和管理员可以编辑这些主题。",
           "sharedThemes": "共享主题",
-          "savedInYourOwnWorkspace": "保存在你自己的工作区中。你可以在所有工作区中选用这些主题。",
           "yourThemes": "你的主题",
           "noSharedThemesYetUse": "还没有共享主题。请对下方你的某个主题使用“复制到此工作区”。",
           "noSharedThemesYetOwners": "还没有共享主题。所有者和管理员可以在此共享主题。",
           "askAWorkspaceOwnerTo": "请联系工作区所有者升级。",
-          "showMoreThemes": "显示更多主题"
+          "showMoreThemes": "显示更多主题",
+          "onlyOwnersAndAdminsEdit": "只有所有者和管理员可以编辑这些内容。"
         }
       },
       "home": {
@@ -8728,15 +8722,10 @@
         "inviteCard": {
           "title": "认识会打印二维码的人吗？",
           "body": "好友通过你的链接注册并制作第一个动态二维码后，你们双方都可以多获得 {count, number} 个动态二维码。",
-          "messageLabel": "要发送的消息：",
-          "message": "我用 QRdx 制作二维码。它是免费的，而且无论你的套餐如何变化，动态二维码都能继续使用。通过我的链接注册并制作一个动态二维码，我们双方都可以多获得 {count, number} 个：{link}",
-          "copyMessage": "复制消息",
           "copyLink": "复制链接",
           "copied": "已复制",
           "linkCopied": "链接已复制",
-          "messageCopied": "消息已复制",
           "couldntCopy": "无法复制。请选中文本后自行复制。",
-          "howItWorks": "运作方式",
           "hide": "隐藏"
         },
         "whereHeard": {

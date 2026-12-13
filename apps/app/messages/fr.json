@@ -156,8 +156,8 @@
         "short": "Guides et actualités"
       },
       "changelog": {
-        "description": "Les nouveautés de QRdx",
-        "short": "Nouveautés"
+        "description": "Chaque version de QRdx et ses changements",
+        "short": "Notes de version"
       },
       "tools": {
         "description": "Scanner, vérificateur de scan, taille d’impression et plus encore",
@@ -6215,12 +6215,7 @@
           "hostedPage": "Page hébergée",
           "thePageThisCodeOpened": "La page ouverte par ce code a été supprimée : les scans affichent donc « introuvable ». Utilisez Changer de type pour le rediriger vers un lien de site web ou une nouvelle page.",
           "scansOpenTitle": "Les scans ouvrent «\\u00a0{title}\\u00a0» ({label}).",
-          "scansOpenYourPage": "Les scans ouvrent votre page ({label}).",
-          "view": "Voir",
-          "editItAnytimeThePrinted": "Modifiez-la à tout moment ; le code imprimé reste identique.",
-          "thePrintedCodeAlwaysOpens": "Le code imprimé ouvre toujours sa dernière version.",
-          "editPage": "Éditer la page",
-          "openPage": "Ouvrir la page"
+          "scansOpenYourPage": "Les scans ouvrent votre page ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Accès et planification",
@@ -6592,7 +6587,9 @@
           "copyScansFromZero": "Nouveau lien court {link}. Les scans repartent de zéro.",
           "movedToTrash": "Mis à la corbeille",
           "codeRestored": "Code restauré",
-          "frozen": "Gelé : le lien, le design et les réglages ne peuvent pas être modifiés"
+          "frozen": "Gelé : le lien, le design et les réglages ne peuvent pas être modifiés",
+          "downloadJpg": "Télécharger en JPG",
+          "changeType": "Changer de type"
         },
         "codeOptions": {
           "on": "(activé)",
@@ -6648,17 +6645,19 @@
           "shortLinkEncodedInThe": "Lien court (encodé dans le QR code)",
           "opens": "Ouvre",
           "editDesignInPlayground": "Modifier le design dans Playground",
-          "printReadyFile": "PDF ou EPS prêt à imprimer",
           "shortLinkCopied": "Lien court copié",
           "frozenNote": "Gelé : cet espace de travail est sur le plan Gratuit avec plus de codes actifs que ce plan n’en inclut. Ce code continue donc de rediriger et d’enregistrer les scans, mais il ne peut pas être modifié et ses statistiques nécessitent une mise à niveau pour être consultées. La mise en pause, la reprise, l’archivage et le téléchargement fonctionnent toujours.",
           "frozenUpgrade": "Améliorer",
           "frozenChoose": "Choisir les codes à garder",
-          "howItWorks": "Comment ça marche"
+          "howItWorks": "Comment ça marche",
+          "editPage": "Modifier la page",
+          "openPage": "Ouvrir la page"
         },
         "codeQr": {
-          "moreFormats": "Plus",
           "gifWouldNotScan": "Un GIF contient 256 couleurs et ce design en demande davantage : réduit à 256, il ne serait plus scannable. Téléchargez plutôt un PNG.",
-          "downloadFailedPleaseTryAgain": "Échec du téléchargement. Veuillez réessayer."
+          "downloadFailedPleaseTryAgain": "Échec du téléchargement. Veuillez réessayer.",
+          "printReady": "PDF ou EPS prêt à imprimer…",
+          "download": "Télécharger"
         },
         "codesCards": {
           "favorite": "Favori",
@@ -8603,9 +8602,7 @@
           "theValuePlanIncludesLimit": "Le forfait {value} inclut {limit, number} thèmes enregistrés. Passez à Pro pour des thèmes illimités. Les thèmes existants restent modifiables.",
           "yourSavedDesignsAndThe": "Vos designs enregistrés et ceux partagés avec {name}. Les nouveaux codes ici partent de son thème par défaut.",
           "savedQrDesignsColorsPatterns": "Designs de QR code enregistrés : couleurs, motifs et logo. Les nouveaux codes partent de votre thème par défaut.",
-          "themes": "Thèmes",
-          "lengthLimitSaved": "{length, number} / {limit, number} enregistrés",
-          "lengthSaved": "{length, number} enregistrés"
+          "themes": "Thèmes"
         },
         "themeCard": {
           "default": "Par défaut",
@@ -8660,16 +8657,13 @@
           "searchThemes": "Rechercher des thèmes",
           "searchThemes2": "Rechercher des thèmes...",
           "sortThemes": "Trier les thèmes",
-          "sharedWithEveryoneInName": "Partagés avec tous les membres de {name}. En tant que propriétaire ou administrateur, vous pouvez les modifier et choisir son thème par défaut.",
-          "sharedWithEveryoneInName2": "Partagés avec tous les membres de {name}. Vous avez ici un accès en lecture seule\\u00a0; ses propriétaires et administrateurs les modifient.",
-          "sharedWithEveryoneInName3": "Partagés avec tous les membres de {name}. Ses propriétaires et administrateurs peuvent les modifier.",
           "sharedThemes": "Thèmes partagés",
-          "savedInYourOwnWorkspace": "Enregistrés dans votre propre espace de travail. Vous pouvez les choisir dans tous les espaces de travail.",
           "yourThemes": "Vos thèmes",
           "noSharedThemesYetUse": "Aucun thème partagé pour le moment. Utilisez «\\u00a0Copier vers cet espace de travail\\u00a0» sur l’un de vos thèmes ci-dessous.",
           "noSharedThemesYetOwners": "Aucun thème partagé pour le moment. Les propriétaires et administrateurs peuvent partager des thèmes ici.",
           "askAWorkspaceOwnerTo": "Demandez à un propriétaire de passer à l’offre supérieure.",
-          "showMoreThemes": "Afficher plus de thèmes"
+          "showMoreThemes": "Afficher plus de thèmes",
+          "onlyOwnersAndAdminsEdit": "Seuls les propriétaires et les administrateurs peuvent les modifier."
         }
       },
       "home": {
@@ -8728,15 +8722,10 @@
         "inviteCard": {
           "title": "Vous connaissez quelqu’un qui imprime des QR codes ?",
           "body": "Quand un ami s’inscrit via votre lien et crée son premier QR code dynamique, vous recevez tous les deux {count, number} QR codes dynamiques de plus.",
-          "messageLabel": "Message à envoyer :",
-          "message": "Je crée mes QR codes avec QRdx. Ils sont gratuits, et les QR codes dynamiques continuent de fonctionner quoi qu’il arrive à votre formule. Inscrivez-vous via mon lien et créez un QR code dynamique, et nous en recevons tous les deux {count, number} de plus : {link}",
-          "copyMessage": "Copier le message",
           "copyLink": "Copier le lien",
           "copied": "Copié",
           "linkCopied": "Lien copié",
-          "messageCopied": "Message copié",
           "couldntCopy": "Copie impossible. Sélectionnez le texte et copiez-le vous-même.",
-          "howItWorks": "Comment ça marche",
           "hide": "Masquer"
         },
         "whereHeard": {

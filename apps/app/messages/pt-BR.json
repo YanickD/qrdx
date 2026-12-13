@@ -156,8 +156,8 @@
         "short": "Guias e novidades"
       },
       "changelog": {
-        "description": "Novidades do QRdx",
-        "short": "Novidades"
+        "description": "Todas as versões do QRdx e o que mudou",
+        "short": "Notas de versão"
       },
       "tools": {
         "description": "Leitor, verificador de leitura, tamanho de impressão e mais",
@@ -6215,12 +6215,7 @@
           "hostedPage": "Página hospedada",
           "thePageThisCodeOpened": "A página que este código abria foi excluída, então as leituras mostram \"não encontrada\". Use Alterar tipo para apontá-lo para um link de site ou uma nova página.",
           "scansOpenTitle": "Leituras abrem “{title}” ({label}).",
-          "scansOpenYourPage": "Leituras abrem sua página ({label}).",
-          "view": "Ver",
-          "editItAnytimeThePrinted": "Edite quando quiser; o código impresso continua o mesmo.",
-          "thePrintedCodeAlwaysOpens": "O código impresso sempre abre a versão mais recente.",
-          "editPage": "Editar página",
-          "openPage": "Abrir página"
+          "scansOpenYourPage": "Leituras abrem sua página ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Acesso e agenda",
@@ -6592,7 +6587,9 @@
           "copyScansFromZero": "Novo link curto {link}. As leituras começam do zero.",
           "movedToTrash": "Movido para a lixeira",
           "codeRestored": "Código restaurado",
-          "frozen": "Congelado: o link, o design e as configurações não podem ser alterados"
+          "frozen": "Congelado: o link, o design e as configurações não podem ser alterados",
+          "downloadJpg": "Baixar JPG",
+          "changeType": "Mudar o tipo"
         },
         "codeOptions": {
           "on": "(ativado)",
@@ -6648,17 +6645,19 @@
           "shortLinkEncodedInThe": "Link curto (codificado no QR code)",
           "opens": "Abre",
           "editDesignInPlayground": "Editar design no Playground",
-          "printReadyFile": "PDF ou EPS pronto para impressão",
           "shortLinkCopied": "Link curto copiado",
           "frozenNote": "Congelado: este espaço de trabalho está no plano Grátis com mais códigos ativos do que o Grátis inclui. Por isso, este código continua redirecionando e registrando leituras, mas não pode ser alterado e suas análises exigem um upgrade para serem vistas. Pausar, retomar, arquivar e baixar continuam funcionando.",
           "frozenUpgrade": "Upgrade",
           "frozenChoose": "Escolher quais códigos manter",
-          "howItWorks": "Como funciona"
+          "howItWorks": "Como funciona",
+          "editPage": "Editar página",
+          "openPage": "Abrir página"
         },
         "codeQr": {
-          "moreFormats": "Mais",
           "gifWouldNotScan": "Um GIF comporta 256 cores, e este design precisa de mais: reduzido a 256, ele não seria mais lido. Baixe um PNG.",
-          "downloadFailedPleaseTryAgain": "Falha no download. Tente novamente."
+          "downloadFailedPleaseTryAgain": "Falha no download. Tente novamente.",
+          "printReady": "PDF ou EPS para impressão…",
+          "download": "Baixar"
         },
         "codesCards": {
           "favorite": "Favorito",
@@ -8603,9 +8602,7 @@
           "theValuePlanIncludesLimit": "O plano {value} inclui {limit, number} temas salvos. Faça upgrade para o Pro e tenha temas ilimitados. Os temas existentes continuam editáveis.",
           "yourSavedDesignsAndThe": "Seus designs salvos e os compartilhados com {name}. Os novos códigos aqui começam com o tema padrão dele.",
           "savedQrDesignsColorsPatterns": "Designs de QR salvos: cores, padrões e logo. Os novos códigos começam com o seu tema padrão.",
-          "themes": "Temas",
-          "lengthLimitSaved": "{length, number} / {limit, number} salvos",
-          "lengthSaved": "{length, number} salvos"
+          "themes": "Temas"
         },
         "themeCard": {
           "default": "Padrão",
@@ -8660,16 +8657,13 @@
           "searchThemes": "Buscar temas",
           "searchThemes2": "Buscar temas...",
           "sortThemes": "Ordenar temas",
-          "sharedWithEveryoneInName": "Compartilhados com todos em {name}. Como proprietário ou admin, você pode editá-los e escolher o padrão.",
-          "sharedWithEveryoneInName2": "Compartilhados com todos em {name}. Aqui você só pode ver; os proprietários e admins é que editam.",
-          "sharedWithEveryoneInName3": "Compartilhados com todos em {name}. Os proprietários e admins podem editá-los.",
           "sharedThemes": "Temas compartilhados",
-          "savedInYourOwnWorkspace": "Salvos no seu próprio espaço de trabalho. Você pode escolhê-los em qualquer espaço de trabalho.",
           "yourThemes": "Seus temas",
           "noSharedThemesYetUse": "Ainda não há temas compartilhados. Use \"Copiar para este espaço de trabalho\" em um dos seus temas abaixo.",
           "noSharedThemesYetOwners": "Ainda não há temas compartilhados. Proprietários e admins podem compartilhar temas aqui.",
           "askAWorkspaceOwnerTo": "Peça a um proprietário do workspace para fazer upgrade.",
-          "showMoreThemes": "Mostrar mais temas"
+          "showMoreThemes": "Mostrar mais temas",
+          "onlyOwnersAndAdminsEdit": "Só proprietários e admins podem editar isto."
         }
       },
       "home": {
@@ -8728,15 +8722,10 @@
         "inviteCard": {
           "title": "Conhece alguém que imprime QR codes?",
           "body": "Quando um amigo se cadastra pelo seu link e cria o primeiro QR code dinâmico, vocês dois ganham mais {count, number} QR codes dinâmicos.",
-          "messageLabel": "Mensagem para enviar:",
-          "message": "Eu faço meus QR codes com o QRdx. Eles são grátis, e os QR codes dinâmicos continuam funcionando aconteça o que acontecer com o seu plano. Cadastre-se pelo meu link e crie um QR code dinâmico, e nós dois ganhamos mais {count, number}: {link}",
-          "copyMessage": "Copiar mensagem",
           "copyLink": "Copiar link",
           "copied": "Copiado",
           "linkCopied": "Link copiado",
-          "messageCopied": "Mensagem copiada",
           "couldntCopy": "Não foi possível copiar. Selecione o texto e copie manualmente.",
-          "howItWorks": "Como funciona",
           "hide": "Ocultar"
         },
         "whereHeard": {

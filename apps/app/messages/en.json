@@ -6615,12 +6615,7 @@
           "hostedPage": "Hosted page",
           "thePageThisCodeOpened": "The page this code opened was deleted, so scans show \"not found\". Use Change type to point it at a website link or a new page.",
           "scansOpenTitle": "Scans open “{title}” ({label}).",
-          "scansOpenYourPage": "Scans open your page ({label}).",
-          "view": "View",
-          "editItAnytimeThePrinted": "Edit it anytime; the printed code stays the same.",
-          "thePrintedCodeAlwaysOpens": "The printed code always opens its latest version.",
-          "editPage": "Edit page",
-          "openPage": "Open page"
+          "scansOpenYourPage": "Scans open your page ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Access & schedule",
@@ -6992,7 +6987,9 @@
           "copyScansFromZero": "New short link {link}. Scans start from zero.",
           "movedToTrash": "Moved to trash",
           "codeRestored": "Code restored",
-          "frozen": "Frozen: the link, design and settings can't be changed"
+          "frozen": "Frozen: the link, design and settings can't be changed",
+          "downloadJpg": "Download JPG",
+          "changeType": "Change type"
         },
         "codeOptions": {
           "on": "(on)",
@@ -7048,17 +7045,19 @@
           "shortLinkEncodedInThe": "Short link (encoded in the QR code)",
           "opens": "Opens",
           "editDesignInPlayground": "Edit design in playground",
-          "printReadyFile": "Print-ready PDF or EPS",
           "shortLinkCopied": "Short link copied",
           "frozenNote": "Frozen: this workspace is on Free with more active codes than Free includes, so this code keeps redirecting and recording scans, but it can't be changed and its analytics need an upgrade to view. Pausing, resuming, archiving and downloading still work.",
           "frozenUpgrade": "Upgrade",
           "frozenChoose": "Choose which codes to keep",
-          "howItWorks": "How it works"
+          "howItWorks": "How it works",
+          "editPage": "Edit page",
+          "openPage": "Open page"
         },
         "codeQr": {
-          "moreFormats": "More",
           "gifWouldNotScan": "A GIF holds 256 colors, and this design needs more: reduced to 256, it would no longer scan. Download a PNG instead.",
-          "downloadFailedPleaseTryAgain": "Download failed. Please try again."
+          "downloadFailedPleaseTryAgain": "Download failed. Please try again.",
+          "printReady": "Print-ready PDF or EPS…",
+          "download": "Download"
         },
         "codesCards": {
           "favorite": "Favorite",
@@ -9003,9 +9002,7 @@
           "theValuePlanIncludesLimit": "The {value} plan includes {limit, number} saved themes. Upgrade to Pro for unlimited themes. Existing themes stay editable.",
           "yourSavedDesignsAndThe": "Your saved designs and the ones shared with {name}. New codes here start from its default.",
           "savedQrDesignsColorsPatterns": "Saved QR designs: colors, patterns and logo. New codes start from your default theme.",
-          "themes": "Themes",
-          "lengthLimitSaved": "{length, number} / {limit, number} saved",
-          "lengthSaved": "{length, number} saved"
+          "themes": "Themes"
         },
         "themeCard": {
           "default": "Default",
@@ -9060,16 +9057,13 @@
           "searchThemes": "Search themes",
           "searchThemes2": "Search themes...",
           "sortThemes": "Sort themes",
-          "sharedWithEveryoneInName": "Shared with everyone in {name}. As an owner or admin you can edit them and pick its default.",
-          "sharedWithEveryoneInName2": "Shared with everyone in {name}. You have view-only access here; its owners and admins edit them.",
-          "sharedWithEveryoneInName3": "Shared with everyone in {name}. Its owners and admins can edit them.",
           "sharedThemes": "Shared themes",
-          "savedInYourOwnWorkspace": "Saved in your own workspace. You can pick them in every workspace.",
           "yourThemes": "Your themes",
           "noSharedThemesYetUse": "No shared themes yet. Use \"Copy to this workspace\" on one of your themes below.",
           "noSharedThemesYetOwners": "No shared themes yet. Owners and admins can share themes here.",
           "askAWorkspaceOwnerTo": "Ask a workspace owner to upgrade.",
-          "showMoreThemes": "Show more themes"
+          "showMoreThemes": "Show more themes",
+          "onlyOwnersAndAdminsEdit": "Only owners and admins can edit these."
         }
       },
       "home": {
@@ -9128,15 +9122,10 @@
         "inviteCard": {
           "title": "Know someone who prints QR codes?",
           "body": "When a friend signs up through your link and makes their first dynamic code, you both get {count, number} more dynamic codes.",
-          "messageLabel": "Message to send:",
-          "message": "I make my QR codes with QRdx. They're free, and dynamic codes keep working whatever happens to your plan. Sign up through my link and make a dynamic code, and we both get {count, number} more: {link}",
-          "copyMessage": "Copy message",
           "copyLink": "Copy link",
           "copied": "Copied",
           "linkCopied": "Link copied",
-          "messageCopied": "Message copied",
           "couldntCopy": "Couldn't copy. Select the text and copy it yourself.",
-          "howItWorks": "How it works",
           "hide": "Hide"
         },
         "whereHeard": {

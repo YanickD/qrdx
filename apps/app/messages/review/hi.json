@@ -336,11 +336,11 @@
     "status": "reviewed"
   },
   "nav.items.changelog.description": {
-    "source": "3a7d3aa5b71f",
+    "source": "c7d83949f906",
     "status": "machine"
   },
   "nav.items.changelog.short": {
-    "source": "135e912e8905",
+    "source": "1254829bd999",
     "status": "machine"
   },
   "nav.items.tools.description": {
@@ -19907,26 +19907,6 @@
     "source": "eab7a3b348e7",
     "status": "machine"
   },
-  "app.dashboard.codes.landingPagePanel.view": {
-    "source": "dcc839a4015c",
-    "status": "machine"
-  },
-  "app.dashboard.codes.landingPagePanel.editItAnytimeThePrinted": {
-    "source": "99f326b2f023",
-    "status": "machine"
-  },
-  "app.dashboard.codes.landingPagePanel.thePrintedCodeAlwaysOpens": {
-    "source": "ed9d57fb51e7",
-    "status": "machine"
-  },
-  "app.dashboard.codes.landingPagePanel.editPage": {
-    "source": "5d2c6743b87c",
-    "status": "machine"
-  },
-  "app.dashboard.codes.landingPagePanel.openPage": {
-    "source": "af0303342a01",
-    "status": "machine"
-  },
   "app.dashboard.codes.lifecyclePanelForm.accessSchedule": {
     "source": "9ee6f86b7f2f",
     "status": "machine"
@@ -21255,6 +21235,14 @@
     "source": "f2b2b8bbc86a",
     "status": "machine"
   },
+  "app.dashboard.codes.codeActionsMenu.downloadJpg": {
+    "source": "d26f08034681",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeActionsMenu.changeType": {
+    "source": "2ce93e285f3f",
+    "status": "machine"
+  },
   "app.dashboard.codes.codeOptions.on": {
     "source": "ad6fe5958276",
     "status": "machine"
@@ -21395,10 +21383,6 @@
     "source": "b80841795011",
     "status": "machine"
   },
-  "app.dashboard.codes.codeOverview.printReadyFile": {
-    "source": "b5e1b58b95d0",
-    "status": "machine"
-  },
   "app.dashboard.codes.codeOverview.shortLinkCopied": {
     "source": "6b62bcc79bd7",
     "status": "machine"
@@ -21419,8 +21403,12 @@
     "source": "9c870aa6e5e9",
     "status": "machine"
   },
-  "app.dashboard.codes.codeQr.moreFormats": {
-    "source": "d47d7cb0e4f8",
+  "app.dashboard.codes.codeOverview.editPage": {
+    "source": "5d2c6743b87c",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeOverview.openPage": {
+    "source": "af0303342a01",
     "status": "machine"
   },
   "app.dashboard.codes.codeQr.gifWouldNotScan": {
@@ -21429,6 +21417,14 @@
   },
   "app.dashboard.codes.codeQr.downloadFailedPleaseTryAgain": {
     "source": "d2bde7afd757",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeQr.printReady": {
+    "source": "56e2316d56ee",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeQr.download": {
+    "source": "d6eafe823591",
     "status": "machine"
   },
   "app.dashboard.codes.codesCards.favorite": {
@@ -27915,14 +27911,6 @@
     "source": "43ae3265b99f",
     "status": "machine"
   },
-  "app.dashboard.themes.page.lengthLimitSaved": {
-    "source": "a58a63ad6a02",
-    "status": "machine"
-  },
-  "app.dashboard.themes.page.lengthSaved": {
-    "source": "ba8d95a803ab",
-    "status": "machine"
-  },
   "app.dashboard.themes.themeCard.default": {
     "source": "21b111cbfe6e",
     "status": "machine"
@@ -28123,24 +28111,8 @@
     "source": "e825613cc85e",
     "status": "machine"
   },
-  "app.dashboard.themes.themesManager.sharedWithEveryoneInName": {
-    "source": "3da0a8bb85ee",
-    "status": "machine"
-  },
-  "app.dashboard.themes.themesManager.sharedWithEveryoneInName2": {
-    "source": "c17307ab360f",
-    "status": "machine"
-  },
-  "app.dashboard.themes.themesManager.sharedWithEveryoneInName3": {
-    "source": "c797ec617863",
-    "status": "machine"
-  },
   "app.dashboard.themes.themesManager.sharedThemes": {
     "source": "dd4475678bf3",
-    "status": "machine"
-  },
-  "app.dashboard.themes.themesManager.savedInYourOwnWorkspace": {
-    "source": "32e3acf5ab81",
     "status": "machine"
   },
   "app.dashboard.themes.themesManager.yourThemes": {
@@ -28161,6 +28133,10 @@
   },
   "app.dashboard.themes.themesManager.showMoreThemes": {
     "source": "c34f9f979d32",
+    "status": "machine"
+  },
+  "app.dashboard.themes.themesManager.onlyOwnersAndAdminsEdit": {
+    "source": "898d3e6b6cfe",
     "status": "machine"
   },
   "app.dashboard.home.homeView.recentCodes": {
@@ -28339,18 +28315,6 @@
     "source": "a0d71b98008e",
     "status": "machine"
   },
-  "app.dashboard.home.inviteCard.messageLabel": {
-    "source": "5bf26c82ed0a",
-    "status": "machine"
-  },
-  "app.dashboard.home.inviteCard.message": {
-    "source": "f38b5be1ea49",
-    "status": "machine"
-  },
-  "app.dashboard.home.inviteCard.copyMessage": {
-    "source": "457efe538b25",
-    "status": "machine"
-  },
   "app.dashboard.home.inviteCard.copyLink": {
     "source": "dbf362d4f210",
     "status": "machine"
@@ -28363,16 +28327,8 @@
     "source": "d12860c21e78",
     "status": "machine"
   },
-  "app.dashboard.home.inviteCard.messageCopied": {
-    "source": "ed112278453f",
-    "status": "machine"
-  },
   "app.dashboard.home.inviteCard.couldntCopy": {
     "source": "0508bc67f635",
-    "status": "machine"
-  },
-  "app.dashboard.home.inviteCard.howItWorks": {
-    "source": "9c870aa6e5e9",
     "status": "machine"
   },
   "app.dashboard.home.inviteCard.hide": {
