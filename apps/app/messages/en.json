@@ -1951,6 +1951,7 @@
       "copyFailed": "Couldn't copy the link. Copy it from the address bar instead.",
       "share": "Share",
       "shareTitle": "A QR code scene",
+      "shareFailed": "Sharing didn't open. Copy the link instead.",
       "downloadLegend": "Download",
       "downloadPicture": "Picture",
       "downloadPictureNote": "What you see now, {size, number} × {size, number} pixels",

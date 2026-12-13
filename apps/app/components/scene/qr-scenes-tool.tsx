@@ -159,7 +159,7 @@ export function QrScenesTool() {
         shareError.name === "AbortError"
       )
         return;
-      toast.error(t("copyFailed"));
+      toast.error(t("shareFailed"));
     }
   };
 
