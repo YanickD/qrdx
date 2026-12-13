@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "Mehr erfahren"
+      "learnMore": "Mehr erfahren",
+      "upgradeTo": "Auf {plan} upgraden"
     }
   },
   "community": {
@@ -6224,7 +6225,6 @@
           "whilePausedScansGoTo": "Solange der Code pausiert ist, leiten Scans zu deiner Fallback-URL oder zu einer neutralen Seite „Diese Kampagne ist pausiert“. In jedem Tarif verfügbar.",
           "lifecycleOnPlan": "Passwörter, Start- und Enddaten, Scan-Limits und Fallback-URLs sind Teil von {plan}.",
           "lifecycleOnPaidPlan": "Passwörter, Start- und Enddaten, Scan-Limits und Fallback-URLs sind Teil eines kostenpflichtigen Tarifs.",
-          "upgrade": "Upgraden",
           "removePassword": "Passwort entfernen",
           "visitorsTypeItOnceThat": "Besucher geben es einmal ein, danach bleibt dieser Browser 6 Stunden lang freigeschaltet. Mindestens 4 Zeichen.",
           "clear": "Löschen",
@@ -6333,7 +6333,6 @@
           "preciseLocationTurnedOff": "Genauer Standort ausgeschaltet"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "Genaue Scan-Standorte von Scannern, die sie teilen möchten, sind Teil von {value}.",
           "preciseLocationsCouldntBeLoaded": "Genaue Standorte konnten gerade nicht geladen werden.",
           "turnItOnInSettings": "In den Einstellungen aktivieren",
           "noOneSharedTheirLocation": "In diesem Zeitraum hat niemand seinen Standort geteilt.",
@@ -6347,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, one {Im letzten Monat hat noch kein Scan nach einem Standort gefragt.} other {In den letzten # Monaten hat noch kein Scan nach einem Standort gefragt.}}",
           "thisCodeDoesntAskScanners": "Dieser Code fragt Scanner nicht nach ihrem Standort.",
           "sharedByScannersWhoAllowedSince": "Von Scannenden geteilt, die es erlaubt haben, auf etwa 100 m gerundet. Getrennt von den IP-basierten Ländern und Städten oben. Seit {date}.",
-          "noScansAskedForASince": "Seit {date} hat noch kein Scan nach einem Standort gefragt."
+          "noScansAskedForASince": "Seit {date} hat noch kein Scan nach einem Standort gefragt.",
+          "gateTitle": "Genaue Scan-Standorte",
+          "gateBody": "Wenn ein Code danach fragt, können Scannende wählen, ob sie ihren Standort teilen. Ihre Punkte erscheinen dann hier, auf etwa 100 m gerundet. Der genaue Standort ist Teil von {plan}."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "Genaue Scan-Standorte, auf etwa 100 m gerundet",
@@ -8416,10 +8417,8 @@
           "page": {
             "theClientPortalIsntAvailable": "Das Kundenportal ist auf diesem Server noch nicht verfügbar.",
             "theClientPortalIsOff": "Das Kundenportal ist auf diesem Server nicht verfügbar, deshalb können Kunden es nicht öffnen. Du kannst sie trotzdem entfernen.",
-            "theClientPortalIsPart": "Das Kundenportal ist Teil von {business}",
             "inviteAClientByEmail": "Lade einen Kunden per E-Mail ein und wähle die Ordner aus, die er sieht: seine Codes, Scan-Analysen und gehosteten Seiten, schreibgeschützt, unter deinem Namen, Logo und deiner Farbe.",
             "askAWorkspaceOwnerOr": "Bitte einen Workspace-Inhaber oder ein Mitglied mit Abrechnungsrechten, das Upgrade durchzuführen.",
-            "howTheClientPortalWorks": "So funktioniert das Kundenportal",
             "thisWorkspacesPlanNoLonger": "Der Tarif dieses Workspace enthält das Kundenportal nicht mehr. Kunden können es erst wieder öffnen, wenn der Workspace wieder {business} nutzt. Du kannst sie weiterhin entfernen.",
             "portalAddress": "Portaladresse",
             "clientsSignInHereWith": "Kunden melden sich hier mit einem Einmalcode an, der an die eingeladene Adresse gesendet wird. Sie sehen nur ihre Ordner und können nichts ändern.",
@@ -8430,7 +8429,9 @@
             "giveClientsAReadOnly": "Gib deinen Kunden eine reine Leseansicht auf die Ordner, die du auswählst, unter deinem eigenen Namen und Logo.",
             "clientPortal": "Kundenportal",
             "openThePortal": "Portal öffnen",
-            "portalLinkCopied": "Portal-Link kopiert"
+            "portalLinkCopied": "Portal-Link kopiert",
+            "gateTitle": "Ein Portal für deine Kunden",
+            "gatePlan": "Das Kundenportal ist Teil von {plan}."
           },
           "statsBrandingSection": {
             "clientBranding": "Kunden-Branding",
@@ -8546,7 +8547,8 @@
             "whoCanWorkInName": "Wer in {name} arbeiten kann und was diese Personen tun dürfen.",
             "team": "Team",
             "membersArePartOfPro": "Mitglieder sind Teil von {pro} und {business}.",
-            "askAWorkspaceOwnerOr": "Bitte einen Eigentümer oder ein Abrechnungsmitglied des Workspace, das Abo zu upgraden, um Mitglieder hinzuzufügen."
+            "askAWorkspaceOwnerOr": "Bitte einen Eigentümer oder ein Abrechnungsmitglied des Workspace, das Abo zu upgraden, um Mitglieder hinzuzufügen.",
+            "inviteGateBody": "Lade Personen per E-Mail ein, in diesem Workspace Codes zu erstellen und zu verwalten, jeweils mit einer Rolle, die festlegt, was sie ändern dürfen."
           }
         },
         "usage": {
@@ -8583,16 +8585,15 @@
             "all": "Alle",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} Endpunkte",
             "docs": "Doku",
-            "webhooksArePartOfBusiness": "Webhooks sind Teil von Business",
-            "getASignedHttpsRequest": "Erhalte eine signierte HTTPS-Anfrage, sobald etwas passiert: Scans (minütlich gebündelt), Scan-Meilensteine, neue oder geänderte Codes und Formulareinsendungen. Verbinde Zapier, Make oder n8n über REST-Hooks und sende Benachrichtigungen an Slack oder Discord.",
             "teamFeaturesFollowThePlan": "Team-Funktionen richten sich nach dem Tarif der Team-Inhaber. Wenn ein Team-Inhaber Business hat, werden Webhooks für das Team freigeschaltet.",
-            "howWebhooksWork": "So funktionieren Webhooks",
             "yourEndpointsAreKeptBut": "Deine Endpunkte bleiben erhalten, aber es wird nichts gesendet, bis der Workspace wieder Business hat. Du kannst sie weiterhin löschen.",
             "onlyTeamOwnersAndAdmins": "Nur Team-Inhaber und Admins können Endpunkte hinzufügen, ändern oder testen.",
             "sendScansNewAndChanged": "Sende Scans, neue und geänderte Codes und Formularantworten an deinen eigenen Server, Zapier oder Make.",
             "thisTeamsPlanNoLonger": "Der Tarif dieses Teams enthält keine Webhooks mehr.",
             "yourPlanNoLongerIncludes": "Dein Tarif enthält keine Webhooks mehr.",
-            "keptFor30Days": "Neueste zuerst, 30 Tage lang gespeichert. Fehlgeschlagene Zustellungen werden bis zu {MAX_DELIVERY_ATTEMPTS, number}-mal mit zunehmenden Wartezeiten wiederholt."
+            "keptFor30Days": "Neueste zuerst, 30 Tage lang gespeichert. Fehlgeschlagene Zustellungen werden bis zu {MAX_DELIVERY_ATTEMPTS, number}-mal mit zunehmenden Wartezeiten wiederholt.",
+            "gateTitle": "Webhooks für Scans und Änderungen",
+            "gateBody": "Erhalte eine signierte HTTPS-Anfrage, wenn deine Codes gescannt, erstellt oder geändert werden oder ein Formular gesendet wird, und verbinde Zapier, Make oder n8n. Webhooks sind Teil von {plan}."
           }
         }
       },

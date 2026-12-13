@@ -1,4 +1,3 @@
-import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
   Empty,
@@ -18,16 +17,19 @@ import {
 } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { DomainsManager } from "@/app/(app)/dashboard/domains/_components/domains-manager";
+import { DomainsSample } from "@/app/(app)/dashboard/domains/_components/domains-sample";
 import { getDomainsOverview } from "@/app/(app)/dashboard/domains/_lib/domains";
 import { UpgradeButton } from "@/app/(app)/dashboard/team/_components/small-actions";
 import { InfoHint } from "@/components/help/info-hint";
+import { UpgradeGate } from "@/components/limits/upgrade-gate";
+import { getCheckoutOpen } from "@/lib/checkout-availability";
 import { getDomainConnectOffers } from "@/lib/domain-connect/offers";
 import { parseConnectReturn } from "@/lib/domain-connect/return";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { isOwnWorkspaceScope } from "@/lib/own-workspace";
-import { PLAN_LIMITS } from "@/lib/plans";
-import { PLAN_NAMES } from "@/lib/pricing";
+import { cheapestPlanWith, PLAN_LIMITS } from "@/lib/plans";
+import { type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
 import { SHORT_LINK_BASE } from "@/lib/short-links";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -45,7 +47,11 @@ export default async function DomainsPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const t = await getAppTranslations("app.dashboard.settings.domains.page");
+  const [t, tManager, tGate] = await Promise.all([
+    getAppTranslations("app.dashboard.settings.domains.page"),
+    getAppTranslations("app.dashboard.domains.domainsManager"),
+    getAppTranslations("limits.upgradeGate"),
+  ]);
   const scope = await requireDashboardScope();
   const { mode, plan, limit, domains, canManage } =
     await getDomainsOverview(scope);
@@ -92,40 +98,41 @@ export default async function DomainsPage({
     );
   }
 
+  // Nothing connected yet: a faded sample of the page under the gate. A
+  // team's plan is its owners', so only an own workspace is offered the upgrade.
   if (limit === 0 && domains.length === 0) {
+    const gatePlan = (cheapestPlanWith((limits) => limits.customDomains > 0) ??
+      "pro") as PaidPlan;
     return (
       <>
         {header}
-        <Empty>
-          <EmptyHeader>
-            <HairlineFigure
-              className="mx-auto mb-2 h-28 w-40"
-              figure="Domain"
-            />
-            <EmptyTitle>{t("useYourOwnDomainFor")}</EmptyTitle>
-            <EmptyDescription>
+        <UpgradeGate
+          action={tGate("upgradeTo", { plan: PLAN_NAMES[gatePlan] })}
+          body={
+            <>
               {t("withProYourDynamicCodes", {
                 host: new URL(SHORT_LINK_BASE).host,
                 proLimit,
               })}
-            </EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
-            {isTeam ? (
-              <p className="text-muted-foreground text-sm">
-                {t("teamFeaturesFollowThePlan")}
-              </p>
-            ) : (
-              <UpgradeButton />
-            )}
-            <Link
-              className="text-muted-foreground text-xs underline"
-              href={DOCS_HREF}
-            >
-              {t("howCustomDomainsWork")}
-            </Link>
-          </EmptyContent>
-        </Empty>
+              {isTeam && <> {t("teamFeaturesFollowThePlan")}</>}
+            </>
+          }
+          canUpgrade={!isTeam && getCheckoutOpen()[gatePlan]}
+          figure="Domain"
+          learnMoreHref={DOCS_HREF}
+          plan={gatePlan}
+          preview={
+            <DomainsSample
+              addDomain={tManager("addDomain")}
+              addHint={tManager("aSubdomainSuchAsGo")}
+              addTitle={tManager("addADomain")}
+              checkDns={tManager("checkDns")}
+              verified={tManager("verified")}
+            />
+          }
+          surface="domains_gate"
+          title={t("useYourOwnDomainFor")}
+        />
       </>
     );
   }

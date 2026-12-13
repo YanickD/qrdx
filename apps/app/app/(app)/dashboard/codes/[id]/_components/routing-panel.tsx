@@ -189,7 +189,7 @@ export function PlanLock({
       </p>
       <Button
         className="shrink-0"
-        onClick={() => openUpgradeDialog(plan)}
+        onClick={() => openUpgradeDialog(plan, { surface: "code_options" })}
         size="sm"
       >
         <Gem />

@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "Daha fazla bilgi"
+      "learnMore": "Daha fazla bilgi",
+      "upgradeTo": "{plan} planına geçin"
     }
   },
   "community": {
@@ -6224,7 +6225,6 @@
           "whilePausedScansGoTo": "Duraklatıldığında taramalar yedek URL’nize veya tarafsız bir \"bu kampanya duraklatıldı\" sayfasına yönlenir. Tüm planlarda kullanılabilir.",
           "lifecycleOnPlan": "Parolalar, başlangıç ve bitiş tarihleri, tarama sınırları ve yedek URL’ler {plan} planına dahildir.",
           "lifecycleOnPaidPlan": "Parolalar, başlangıç ve bitiş tarihleri, tarama sınırları ve yedek URL’ler ücretli planlara dahildir.",
-          "upgrade": "Yükselt",
           "removePassword": "Parolayı kaldır",
           "visitorsTypeItOnceThat": "Ziyaretçiler bunu bir kez girer; o tarayıcının kilidi 6 saat açık kalır. En az 4 karakter.",
           "clear": "Temizle",
@@ -6333,7 +6333,6 @@
           "preciseLocationTurnedOff": "Hassas konum kapatıldı"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "Paylaşmayı seçen tarayıcılardan gelen hassas tarama konumları {value} kapsamındadır.",
           "preciseLocationsCouldntBeLoaded": "Hassas konumlar şu anda yüklenemedi.",
           "turnItOnInSettings": "Ayarlar’dan açın",
           "noOneSharedTheirLocation": "Bu dönemde kimse konumunu paylaşmadı.",
@@ -6347,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, one {Son ayda henüz hiçbir tarama konum istemedi.} other {Son # ayda henüz hiçbir tarama konum istemedi.}}",
           "thisCodeDoesntAskScanners": "Bu kod, tarayanlardan konumlarını istemez.",
           "sharedByScannersWhoAllowedSince": "İzin veren tarayıcılar tarafından paylaşılır, yaklaşık 100 m’ye yuvarlanır. Yukarıdaki IP tabanlı ülke ve şehirlerden ayrıdır. {date} tarihinden beri.",
-          "noScansAskedForASince": "{date} tarihinden beri henüz konum sorulan bir tarama yok."
+          "noScansAskedForASince": "{date} tarihinden beri henüz konum sorulan bir tarama yok.",
+          "gateTitle": "Kesin tarama konumları",
+          "gateBody": "Bir kod istediğinde, tarayanlar bulundukları yeri paylaşmayı seçebilir; bu noktalar burada yaklaşık 100 m’ye yuvarlanarak gösterilir. Kesin konum, {plan} planının bir parçasıdır."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "Yaklaşık 100 m’ye yuvarlanmış hassas tarama konumları",
@@ -8416,10 +8417,8 @@
           "page": {
             "theClientPortalIsntAvailable": "Müşteri portalı bu sunucuda henüz kullanılamıyor.",
             "theClientPortalIsOff": "Müşteri portalı bu sunucuda kullanılamadığı için müşteriler portalı açamaz. Yine de onları kaldırabilirsiniz.",
-            "theClientPortalIsPart": "Müşteri portalı {business} planına dahildir",
             "inviteAClientByEmail": "Bir müşteriyi e-postayla davet edin ve görecekleri klasörleri seçin: kodları, tarama analitiği ve barındırılan sayfaları, yalnızca okunabilir şekilde, sizin adınız, logonuz ve renginizle.",
             "askAWorkspaceOwnerOr": "Lütfen bir çalışma alanı sahibinden veya faturalandırma üyesinden planı yükseltmesini isteyin.",
-            "howTheClientPortalWorks": "Müşteri portalı nasıl çalışır",
             "thisWorkspacesPlanNoLonger": "Bu çalışma alanının planı artık müşteri portalını içermiyor. Çalışma alanı yeniden {business} planına geçene kadar müşteriler portalı açamaz. Yine de onları kaldırabilirsiniz.",
             "portalAddress": "Portal adresi",
             "clientsSignInHereWith": "Müşteriler buradan, davet ettiğiniz adrese gönderilen tek kullanımlık kodla giriş yapar. Yalnızca kendi klasörlerini görür ve hiçbir şeyi değiştiremez.",
@@ -8430,7 +8429,9 @@
             "giveClientsAReadOnly": "Müşterilere, seçtiğiniz klasörlerin yalnızca okunabilir bir görünümünü kendi adınız ve logonuzla sunun.",
             "clientPortal": "Müşteri portalı",
             "openThePortal": "Portalı aç",
-            "portalLinkCopied": "Portal bağlantısı kopyalandı"
+            "portalLinkCopied": "Portal bağlantısı kopyalandı",
+            "gateTitle": "Müşterileriniz için bir portal",
+            "gatePlan": "Müşteri portalı {plan} planının bir parçasıdır."
           },
           "statsBrandingSection": {
             "clientBranding": "Müşteri markası",
@@ -8546,7 +8547,8 @@
             "whoCanWorkInName": "{name} içinde kimlerin çalışabileceği ve neler yapabilecekleri.",
             "team": "Ekip",
             "membersArePartOfPro": "Üyeler {pro} ve {business} planlarına dahildir.",
-            "askAWorkspaceOwnerOr": "Üye eklemek için bir çalışma alanı sahibinden veya faturalandırma üyesinden planı yükseltmesini isteyin."
+            "askAWorkspaceOwnerOr": "Üye eklemek için bir çalışma alanı sahibinden veya faturalandırma üyesinden planı yükseltmesini isteyin.",
+            "inviteGateBody": "İnsanları e-posta ile davet edin; bu çalışma alanında kod oluştursunlar ve yönetsinler. Her birinin neyi değiştirebileceğini belirleyen bir rolü olur."
           }
         },
         "usage": {
@@ -8583,16 +8585,15 @@
             "all": "Tümü",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} uç nokta",
             "docs": "Belgeler",
-            "webhooksArePartOfBusiness": "Webhook’lar Business’a dahildir",
-            "getASignedHttpsRequest": "Bir şey olduğu anda imzalı bir HTTPS isteği alın: taramalar (her dakika toplu halde), tarama dönüm noktaları, yeni veya değişen kodlar ve form gönderimleri. Zapier, Make veya n8n’i REST hook’larla bağlayın ve uyarıları Slack ya da Discord’a gönderin.",
             "teamFeaturesFollowThePlan": "Ekip özellikleri ekip sahiplerinin planını izler. Business planındaki bir ekip sahibi, ekip için webhook’ların kilidini açar.",
-            "howWebhooksWork": "Webhook’lar nasıl çalışır",
             "yourEndpointsAreKeptBut": "Uç noktalarınız korunur ancak çalışma alanı yeniden Business planına geçene kadar hiçbir şey gönderilmez. Yine de bunları silebilirsiniz.",
             "onlyTeamOwnersAndAdmins": "Uç noktaları yalnızca ekip sahipleri ve yöneticiler ekleyebilir, değiştirebilir veya test edebilir.",
             "sendScansNewAndChanged": "Taramaları, yeni ve değişen kodları ve form yanıtlarını kendi sunucunuza, Zapier’e veya Make’e gönderin.",
             "thisTeamsPlanNoLonger": "Bu ekibin planı artık webhook’ları içermiyor.",
             "yourPlanNoLongerIncludes": "Planınız artık webhook içermiyor.",
-            "keptFor30Days": "En yeni en üstte, 30 gün saklanır. Başarısız teslimatlar, giderek uzayan bekleme süreleriyle en fazla {MAX_DELIVERY_ATTEMPTS, number} kez yeniden denenir."
+            "keptFor30Days": "En yeni en üstte, 30 gün saklanır. Başarısız teslimatlar, giderek uzayan bekleme süreleriyle en fazla {MAX_DELIVERY_ATTEMPTS, number} kez yeniden denenir.",
+            "gateTitle": "Taramalar ve değişiklikler için webhook’lar",
+            "gateBody": "Kodlarınız tarandığında, oluşturulduğunda veya değiştirildiğinde ya da bir form gönderildiğinde imzalı bir HTTPS isteği alın ve Zapier, Make veya n8n ile bağlantı kurun. Webhook’lar {plan} planının bir parçasıdır."
           }
         }
       },

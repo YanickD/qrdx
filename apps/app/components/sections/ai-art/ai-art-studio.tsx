@@ -232,6 +232,7 @@ export function AIArtStudio({
           <AIArtPresetGallery
             activePresetId={presetId}
             disabled={busy}
+            linkStylePages
             onSelect={(picked) => {
               setPreset(picked);
               setPrompt(picked.prompt);

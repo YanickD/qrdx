@@ -9,12 +9,15 @@ import {
 } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { UpgradeGate } from "@/components/limits/upgrade-gate";
 import { getSsoOverview } from "@/ee/sso/connections";
 import { SsoManager } from "@/ee/sso/sso-manager";
+import { SsoSample } from "@/ee/sso/sso-sample";
 import { currentSession } from "@/lib/account/confirmation-server";
+import { getCheckoutOpen } from "@/lib/checkout-availability";
 import { forbiddenMessage } from "@/lib/permissions";
 import { cheapestPlanWith } from "@/lib/plans";
-import { PLAN_NAMES } from "@/lib/pricing";
+import { type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Single sign-on",
@@ -33,7 +36,8 @@ export default async function SsoSettingsPage() {
     session ? { sessionId: session.sessionId, email: session.email } : null,
   );
   const { plan, licensed, allowed, canManage, connection } = overview;
-  const ssoPlan = cheapestPlanWith((limits) => limits.sso);
+  const gatePlan = (cheapestPlanWith((limits) => limits.sso) ??
+    "business") as PaidPlan;
 
   return (
     <>
@@ -58,16 +62,30 @@ export default async function SsoSettingsPage() {
           </SettingsNotice>
         )}
 
-        {licensed && !allowed && (
+        {licensed && !allowed && connection && (
           <SettingsNotice>
-            {connection
-              ? "This workspace's plan no longer includes single sign-on, so nobody can sign in with it. Members can still use an email code, Google or GitHub. You can remove the connection below."
-              : `Single sign-on comes with the ${ssoPlan ? PLAN_NAMES[ssoPlan] : "Business"} plan.`}{" "}
+            This workspace's plan no longer includes single sign-on, so nobody
+            can sign in with it. Members can still use an email code, Google or
+            GitHub. You can remove the connection below.{" "}
             {/* Inline padding widens the tap target without moving the text. */}
             <a className="py-3 underline" href="/pricing">
               See plans
             </a>
           </SettingsNotice>
+        )}
+        {/* Nothing set up yet: a faded sample of the setup under the gate. */}
+        {licensed && !allowed && !connection && (
+          <UpgradeGate
+            action={`Upgrade to ${PLAN_NAMES[gatePlan]}`}
+            body={`Members sign in with your company's identity provider, over OIDC or SAML, and you can require it for everyone in the workspace. Single sign-on is part of ${PLAN_NAMES[gatePlan]}.`}
+            canUpgrade={getCheckoutOpen()[gatePlan]}
+            figure="AuthorizedApp"
+            learnMoreHref={DOCS_HREF}
+            plan={gatePlan}
+            preview={<SsoSample />}
+            surface="sso_gate"
+            title="Sign in with your identity provider"
+          />
         )}
 
         {!canManage && (allowed || connection) && (

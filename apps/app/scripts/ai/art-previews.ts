@@ -7,7 +7,9 @@
  * A preview is kept only when the delivered image scans three ways: the
  * pipeline's own gate (jsQR plus the phone-camera model), zbarimg, and the
  * in-browser image scan score at "Great" (qrdx getImageScanScore in headless
- * Chrome, the score the AI art result card shows). A preset that fails gets
+ * Chrome, the score the AI art result card shows). A preset's preview also
+ * has to scan itself: the 256 px WebP on a 16 px pure-white border, the way
+ * the style pages show it, in zbarimg. A preset that fails gets
  * one re-roll (--attempts). Kept previews go to
  * public/images/ai-art-styles/<id>.webp (256 px), which the preset picker
  * loads lazily.
@@ -19,7 +21,7 @@
  * (128 px, for the chips).
  *
  * Usage (from apps/app, with the engine built: bun run --filter qrdx build:inplace;
- * needs zbarimg and cwebp: brew install zbar webp):
+ * needs zbarimg, cwebp and ImageMagick: brew install zbar webp imagemagick):
  *   AI_GATEWAY_API_KEY=... bun x tsx --conditions=react-server scripts/ai/art-previews.ts \
  *     [--looks] [--missing | --ids zen-garden,coral-reef | --all] [--attempts 2] \
  *     [--max-cost 5] [--ledger ./art-previews-spend.json] [--out ./art-previews-out] \
@@ -37,6 +39,7 @@
 
 import { spawnSync } from "node:child_process";
 import {
+  copyFileSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -93,6 +96,8 @@ interface Attempt {
   grade: string | null;
   /** The browser decoded exactly PAYLOAD */
   decodes: boolean | null;
+  /** zbarimg read the 256 px preview on a white border (presets only) */
+  previewZbar: boolean | null;
   costUsd: number | null;
   costEstimated: boolean;
   latencyMs: number | null;
@@ -134,7 +139,11 @@ function zbar(file: string): boolean {
 }
 
 const passes = (a: Attempt) =>
-  a.delivered && a.zbar === true && a.decodes === true && a.grade === "great";
+  a.delivered &&
+  a.zbar === true &&
+  a.decodes === true &&
+  a.grade === "great" &&
+  a.previewZbar !== false;
 
 function readJson<T>(file: string, fallback: T): T {
   return existsSync(file)
@@ -250,8 +259,8 @@ async function scoreInBrowser(
   return scores;
 }
 
-function writePreview(delivered: string, id: string, kind: PreviewKind) {
-  mkdirSync(PREVIEW_DIR[kind], { recursive: true });
+/** Encodes the preview of a delivered image (crop, resize, WebP) to `file`. */
+function encodePreview(delivered: string, file: string, kind: PreviewKind) {
   const run = spawnSync(
     "cwebp",
     [
@@ -270,11 +279,26 @@ function writePreview(delivered: string, id: string, kind: PreviewKind) {
       String(PREVIEW_SIZE[kind]),
       delivered,
       "-o",
-      join(PREVIEW_DIR[kind], `${id}.webp`),
+      file,
     ],
     { encoding: "utf8" },
   );
-  if (run.status !== 0) fail(`cwebp failed for ${id}: ${run.stderr}`);
+  if (run.status !== 0) fail(`cwebp failed for ${file}: ${run.stderr}`);
+}
+
+/**
+ * The preview on a 16 px pure-white border, as the style pages show it, read
+ * by zbarimg. Some that scanned at 1024 px and alone didn't (13 Dec).
+ */
+function previewScans(preview: string): boolean {
+  const padded = preview.replace(/\.webp$/, "-border.png");
+  const run = spawnSync(
+    "magick",
+    [preview, "-bordercolor", "white", "-border", "16", padded],
+    { encoding: "utf8" },
+  );
+  if (run.status !== 0) fail(`magick failed for ${preview}: ${run.stderr}`);
+  return zbar(padded);
 }
 
 async function main() {
@@ -293,8 +317,16 @@ async function main() {
       "dry-run": { type: "boolean", default: false },
     },
   });
-  if (!(hasTool("zbarimg", "--version") && hasTool("cwebp", "-version"))) {
-    fail("needs zbarimg and cwebp (brew install zbar webp)");
+  if (
+    !(
+      hasTool("zbarimg", "--version") &&
+      hasTool("cwebp", "-version") &&
+      hasTool("magick", "-version")
+    )
+  ) {
+    fail(
+      "needs zbarimg, cwebp and ImageMagick (brew install zbar webp imagemagick)",
+    );
   }
   const dryRun = values["dry-run"];
   const rescore = values.rescore ? resolve(values.rescore) : null;
@@ -364,6 +396,14 @@ async function main() {
   };
   const fileOf = (id: string, attempt: number, kind: "raw" | "delivered") =>
     join(out, id, `${attempt}-${kind}.png`);
+  const previewOf = (id: string, attempt: number) =>
+    join(out, id, `${attempt}-preview.webp`);
+  /** Presets only: the preview is encoded and checked before it can be kept. */
+  const checkPreview = (id: string, attempt: number, delivered: string) => {
+    if (kind !== "presets") return null;
+    encodePreview(delivered, previewOf(id, attempt), kind);
+    return previewScans(previewOf(id, attempt));
+  };
 
   const wanted = values.ids?.split(",").map((id) => id.trim());
   const targets = candidates.filter((preset) =>
@@ -439,6 +479,7 @@ async function main() {
       score: null,
       grade: null,
       decodes: null,
+      previewZbar: null,
       costUsd: null,
       costEstimated: false,
       latencyMs: null,
@@ -471,6 +512,7 @@ async function main() {
       const delivered = fileOf(preset.id, attempt, "delivered");
       writeFileSync(delivered, fromDataUrl(variant.imageUrl));
       entry.zbar = zbar(delivered);
+      entry.previewZbar = checkPreview(preset.id, attempt, delivered);
     } catch (error) {
       const coded = error as { code?: string; message?: string };
       entry.error = coded.code ?? coded.message ?? String(error);
@@ -510,12 +552,15 @@ async function main() {
       }
     }
     const scores = await scoreInBrowser(pending.map((p) => p.file));
-    for (const { entry, file } of pending) {
+    for (const { record, entry, file } of pending) {
       const score = scores.get(file);
       entry.score = score?.score ?? null;
       entry.grade = score?.grade ?? null;
       entry.decodes = score ? score.data === PAYLOAD : false;
-      if (rescore) entry.zbar = zbar(file);
+      if (rescore) {
+        entry.zbar = zbar(file);
+        entry.previewZbar = checkPreview(record.id, entry.attempt, file);
+      }
     }
     save();
   };
@@ -530,11 +575,17 @@ async function main() {
         .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0];
       record.kept = Boolean(best);
       if (best && !dryRun) {
-        writePreview(
-          fileOf(record.id, best.attempt, "delivered"),
-          record.id,
-          kind,
-        );
+        const file = join(PREVIEW_DIR[kind], `${record.id}.webp`);
+        mkdirSync(PREVIEW_DIR[kind], { recursive: true });
+        // A preset's preview is the file its check read; a look's is made now.
+        if (kind === "presets")
+          copyFileSync(previewOf(record.id, best.attempt), file);
+        else
+          encodePreview(
+            fileOf(record.id, best.attempt, "delivered"),
+            file,
+            kind,
+          );
       }
     }
     save();
@@ -581,7 +632,7 @@ async function main() {
   const firstTry = done.filter((r) => r.attempts[0] && passes(r.attempts[0]));
   const attempts = done.flatMap((r) => r.attempts);
   console.log(
-    `\nKept ${kept.length} of ${done.length} ${kind} (${firstTry.length} on the first try). Attempts: ${attempts.length}, delivered ${attempts.filter((a) => a.delivered).length}, zbar ${attempts.filter((a) => a.zbar).length}, Great ${attempts.filter((a) => a.grade === "great" && a.decodes).length}, all three ${attempts.filter(passes).length}.`,
+    `\nKept ${kept.length} of ${done.length} ${kind} (${firstTry.length} on the first try). Attempts: ${attempts.length}, delivered ${attempts.filter((a) => a.delivered).length}, zbar ${attempts.filter((a) => a.zbar).length}, Great ${attempts.filter((a) => a.grade === "great" && a.decodes).length}${kind === "presets" ? `, preview on white ${attempts.filter((a) => a.previewZbar).length}` : ""}, all ${attempts.filter(passes).length}.`,
   );
   if (skippedForCost)
     console.log(`${skippedForCost} calls not made: --max-cost reached.`);

@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "詳しく見る"
+      "learnMore": "詳しく見る",
+      "upgradeTo": "{plan}にアップグレード"
     }
   },
   "community": {
@@ -6224,7 +6225,6 @@
           "whilePausedScansGoTo": "一時停止中は、スキャンするとフォールバックURL、または「このキャンペーンは一時停止中です」という中立的なページに移動します。全プランでご利用いただけます。",
           "lifecycleOnPlan": "パスワード、開始日・終了日、スキャン数の上限、フォールバックURLは{plan}に含まれます。",
           "lifecycleOnPaidPlan": "パスワード、開始日・終了日、スキャン数の上限、フォールバックURLは有料プランに含まれます。",
-          "upgrade": "アップグレード",
           "removePassword": "パスワードを削除",
           "visitorsTypeItOnceThat": "訪問者が一度入力すると、そのブラウザーは6時間ロック解除の状態が続きます。4文字以上で設定してください。",
           "clear": "クリア",
@@ -6333,7 +6333,6 @@
           "preciseLocationTurnedOff": "正確な位置情報をオフにしました"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "共有を選んだスキャン者からの正確なスキャン位置は、{value}に含まれます。",
           "preciseLocationsCouldntBeLoaded": "現在、正確な位置情報を読み込めませんでした。",
           "turnItOnInSettings": "設定でオンにする",
           "noOneSharedTheirLocation": "この期間に位置情報を共有した人はいません。",
@@ -6347,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, one {過去1か月に位置情報を求めたスキャンはまだありません。} other {過去#か月に位置情報を求めたスキャンはまだありません。}}",
           "thisCodeDoesntAskScanners": "このコードはスキャン者に位置情報を確認しません。",
           "sharedByScannersWhoAllowedSince": "位置情報の共有を許可したスキャン元からのもので、約100 mに丸めています。上記のIPベースの国や都市とは別です。{date}以降。",
-          "noScansAskedForASince": "{date}以降、位置情報を求めたスキャンはまだありません。"
+          "noScansAskedForASince": "{date}以降、位置情報を求めたスキャンはまだありません。",
+          "gateTitle": "正確なスキャン位置",
+          "gateBody": "コードから求められた場合、スキャンした人は自分の位置情報を共有するかどうかを選べます。共有された地点は約100 m単位に丸めてここに表示されます。正確な位置情報は{plan}に含まれています。"
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "約100 m単位に丸めた正確なスキャン位置",
@@ -8416,10 +8417,8 @@
           "page": {
             "theClientPortalIsntAvailable": "クライアントポータルは、このサーバーではまだ利用できません。",
             "theClientPortalIsOff": "このサーバーではクライアントポータルをご利用いただけないため、クライアントはポータルを開けません。クライアントの削除は引き続き可能です。",
-            "theClientPortalIsPart": "クライアントポータルは{business}に含まれています",
             "inviteAClientByEmail": "メールでクライアントを招待し、表示するフォルダーを選択します。クライアントは、あなたの名前、ロゴ、カラーのもとで、フォルダー内のコード、スキャン分析、ホスト型ページを閲覧のみで確認できます。",
             "askAWorkspaceOwnerOr": "アップグレードについては、ワークスペースのオーナーまたは課金担当メンバーにお問い合わせください。",
-            "howTheClientPortalWorks": "クライアントポータルの仕組み",
             "thisWorkspacesPlanNoLonger": "このワークスペースのプランには、クライアントポータルが含まれなくなりました。ワークスペースが再び{business}になるまで、クライアントはポータルを開けません。クライアントの削除は引き続き可能です。",
             "portalAddress": "ポータルのアドレス",
             "clientsSignInHereWith": "クライアントは、招待されたアドレスに送信されるワンタイムコードでここからサインインします。表示されるのは自分のフォルダーのみで、変更はできません。",
@@ -8430,7 +8429,9 @@
             "giveClientsAReadOnly": "選択したフォルダーの閲覧専用ビューを、お客様自身の名前とロゴでクライアントに提供できます。",
             "clientPortal": "クライアントポータル",
             "openThePortal": "ポータルを開く",
-            "portalLinkCopied": "ポータルのリンクをコピーしました"
+            "portalLinkCopied": "ポータルのリンクをコピーしました",
+            "gateTitle": "クライアント向けのポータル",
+            "gatePlan": "クライアントポータルは{plan}に含まれています。"
           },
           "statsBrandingSection": {
             "clientBranding": "クライアントブランド",
@@ -8546,7 +8547,8 @@
             "whoCanWorkInName": "{name} で作業できる人と、その人にできることです。",
             "team": "チーム",
             "membersArePartOfPro": "メンバー機能は {pro} と {business} に含まれます。",
-            "askAWorkspaceOwnerOr": "メンバーを追加するには、ワークスペースのオーナーまたは請求担当メンバーにアップグレードを依頼してください。"
+            "askAWorkspaceOwnerOr": "メンバーを追加するには、ワークスペースのオーナーまたは請求担当メンバーにアップグレードを依頼してください。",
+            "inviteGateBody": "メールで招待すると、このワークスペースでコードを作成・管理できます。変更できる内容は、メンバーごとのロールで決まります。"
           }
         },
         "usage": {
@@ -8583,16 +8585,15 @@
             "all": "すべて",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} エンドポイント",
             "docs": "ドキュメント",
-            "webhooksArePartOfBusiness": "WebhookはBusinessに含まれます",
-            "getASignedHttpsRequest": "スキャン（1分ごとにまとめて送信）、スキャンの節目、コードの新規作成や変更、フォーム送信など、何かが起きた瞬間に署名付きHTTPSリクエストを受け取れます。REST hookでZapier、Make、n8nと連携し、SlackやDiscordにアラートを送信できます。",
             "teamFeaturesFollowThePlan": "チーム機能はチームオーナーのプランに従います。BusinessプランのオーナーがいるとチームでWebhookを利用できます。",
-            "howWebhooksWork": "Webhookの仕組み",
             "yourEndpointsAreKeptBut": "エンドポイントは保持されますが、ワークスペースが再びBusinessになるまで何も送信されません。削除は引き続き可能です。",
             "onlyTeamOwnersAndAdmins": "エンドポイントの追加、変更、テストができるのは、チームのオーナーと管理者のみです。",
             "sendScansNewAndChanged": "スキャン、新規コードや変更されたコード、フォームの回答を、ご自身のサーバー、ZapierまたはMakeに送信します。",
             "thisTeamsPlanNoLonger": "このチームのプランには、Webhookは含まれなくなりました。",
             "yourPlanNoLongerIncludes": "現在のプランには、Webhookは含まれなくなりました。",
-            "keptFor30Days": "新しい順に表示し、30日間保持されます。配信に失敗した場合は、待ち時間を徐々に延ばしながら最大{MAX_DELIVERY_ATTEMPTS, number}回まで再試行されます。"
+            "keptFor30Days": "新しい順に表示し、30日間保持されます。配信に失敗した場合は、待ち時間を徐々に延ばしながら最大{MAX_DELIVERY_ATTEMPTS, number}回まで再試行されます。",
+            "gateTitle": "スキャンや変更を通知するWebhook",
+            "gateBody": "コードのスキャン、作成、変更、またはフォームの送信があると、署名付きのHTTPSリクエストを受け取れます。Zapier、Make、n8nとも連携できます。Webhookは{plan}に含まれています。"
           }
         }
       },

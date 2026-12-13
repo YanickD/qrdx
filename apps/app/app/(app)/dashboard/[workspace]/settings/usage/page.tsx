@@ -8,8 +8,12 @@ import {
 import { formatDate } from "@/app/(app)/dashboard/codes/_components/format";
 import { FrozenNotice } from "@/app/(app)/dashboard/codes/_components/frozen-notice";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
+import { SettingsSection } from "@/app/(app)/settings/account/_components/settings-section";
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
-import { PlanActions } from "@/app/(app)/settings/usage/_components/plan-actions";
+import {
+  PlanActions,
+  PlanTrialNote,
+} from "@/app/(app)/settings/usage/_components/plan-actions";
 import { UsageMeters } from "@/app/(app)/settings/usage/_components/usage-meters";
 import { getMeterIntl } from "@/app/(app)/settings/usage/_lib/meter-intl";
 import {
@@ -166,10 +170,11 @@ export default async function UsagePage({
           </SettingsNotice>
         )}
 
-        {/* The plan: its name large, the line under it, its buttons on the right. */}
-        <PageSection
+        {/* The plan card: its name large and the line under it; its buttons in the footer, the trial's terms beside them. */}
+        <SettingsSection
           className="qs-plan"
-          action={
+          description={planLine}
+          footer={
             (usage.hasBillingHistory || upgrade || offerPreview) && (
               <PlanActions
                 manageBilling={
@@ -180,22 +185,7 @@ export default async function UsagePage({
                       }
                     : null
                 }
-                preview={
-                  offerPreview
-                    ? {
-                        source: previewSource,
-                        // Under its button, not in the plan line across the section.
-                        note: tPreview("note", {
-                          price: trialPrice,
-                          interval: "month",
-                          reminderDays: PRO_TRIAL_REMINDER_DAYS,
-                        }),
-                        whenItEnds: tPreview("whenItEnds", {
-                          freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
-                        }),
-                      }
-                    : null
-                }
+                preview={offerPreview ? { source: previewSource } : null}
                 upgrade={
                   upgrade
                     ? {
@@ -211,8 +201,21 @@ export default async function UsagePage({
               />
             )
           }
-          description={planLine}
           id="plan"
+          note={
+            offerPreview && (
+              <PlanTrialNote
+                note={tPreview("note", {
+                  price: trialPrice,
+                  interval: "month",
+                  reminderDays: PRO_TRIAL_REMINDER_DAYS,
+                })}
+                whenItEnds={tPreview("whenItEnds", {
+                  freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
+                })}
+              />
+            )
+          }
           title={
             previewEnds || onTrial
               ? t("proPreview.title")
@@ -220,7 +223,7 @@ export default async function UsagePage({
           }
         >
           {previewEnds && (
-            <div className="space-y-3 text-sm">
+            <div className="space-y-3 py-5 text-sm">
               <p className="text-muted-foreground text-pretty">
                 {t("proPreview.whenItEnds", {
                   freezeFromDate: PRODUCT_FACTS.freezeFromDate,
@@ -236,7 +239,7 @@ export default async function UsagePage({
               )}
             </div>
           )}
-          <p className="text-muted-foreground text-sm">
+          <p className="text-muted-foreground py-5 text-sm">
             {t.rich("limitsOnlyStopNewThings", {
               link: (chunks) => (
                 <Link
@@ -248,7 +251,7 @@ export default async function UsagePage({
               ),
             })}
           </p>
-        </PageSection>
+        </SettingsSection>
 
         {/* Nothing while no code is frozen (the block then hides). */}
         <div className="qs-block">

@@ -1,12 +1,4 @@
-import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
 import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyTitle,
-} from "@repo/design-system/components/ui/empty";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -15,9 +7,10 @@ import {
   SettingsTag,
 } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
-import { UpgradePlanButton } from "@/app/(app)/dashboard/webhooks/_components/upgrade-plan-button";
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { UpgradeGate } from "@/components/limits/upgrade-gate";
 import { getAuditLogAccess } from "@/ee/audit-log/access";
+import { AuditLogSample } from "@/ee/audit-log/audit-log-sample";
 import { AuditLogView } from "@/ee/audit-log/audit-log-view";
 import { auditFilterQuery, parseAuditFilter } from "@/ee/audit-log/filter";
 import { isMissingTableError } from "@/ee/audit-log/missing-table";
@@ -29,6 +22,7 @@ import {
   listAuditEvents,
 } from "@/ee/audit-log/queries";
 import { AUDIT_RETENTION_DAYS } from "@/ee/audit-log/retention";
+import { getCheckoutOpen } from "@/lib/checkout-availability";
 import { isOwnWorkspaceScope } from "@/lib/own-workspace";
 import { forbiddenMessage } from "@/lib/permissions";
 import { cheapestPlanWith } from "@/lib/plans";
@@ -72,38 +66,28 @@ export default async function AuditLogSettingsPage({
     </SettingsHeader>
   );
 
+  // A faded sample of the log under the gate. A team's plan is its owners',
+  // so only an own workspace is offered the upgrade.
   if (!access.entitled) {
+    const own = isOwnWorkspaceScope(scope);
     return (
       <>
         {header}
-        <Empty>
-          <EmptyHeader>
-            <HairlineFigure className="mx-auto mb-2 h-28 w-40" figure="Loupe" />
-            <EmptyTitle>The audit log is part of {PLAN_NAMES[plan]}</EmptyTitle>
-            <EmptyDescription>
-              See who created, changed or deleted codes and pages, who joined or
-              left the team, and changes to single sign-on, API keys, webhooks
-              and domains, with the time, IP address and device. Filter it and
-              export it as CSV.
-            </EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
-            {isOwnWorkspaceScope(scope) ? (
-              <UpgradePlanButton plan={plan} />
-            ) : (
-              <p className="text-muted-foreground text-sm">
-                Team features follow the plan of the team's owners. A team owner
-                on {PLAN_NAMES[plan]} turns on the audit log for the team.
-              </p>
-            )}
-            <Link
-              className="text-muted-foreground py-2 text-xs underline"
-              href={DOCS_HREF}
-            >
-              What the audit log records
-            </Link>
-          </EmptyContent>
-        </Empty>
+        <UpgradeGate
+          action={`Upgrade to ${PLAN_NAMES[plan]}`}
+          body={
+            own
+              ? `See who created, changed or deleted codes and pages, who joined or left the team, and changes to single sign-on, API keys, webhooks and domains, with the time, IP address and device. The audit log is part of ${PLAN_NAMES[plan]}.`
+              : `See who created, changed or deleted codes and pages, who joined or left the team, and more. Team features follow the plan of the team's owners: a team owner on ${PLAN_NAMES[plan]} turns on the audit log for the team.`
+          }
+          canUpgrade={own && getCheckoutOpen()[plan]}
+          figure="Loupe"
+          learnMoreHref={DOCS_HREF}
+          plan={plan}
+          preview={<AuditLogSample />}
+          surface="audit_log_gate"
+          title="Workspace audit log"
+        />
       </>
     );
   }

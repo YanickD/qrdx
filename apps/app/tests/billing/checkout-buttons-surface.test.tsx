@@ -202,6 +202,35 @@ describe("the main buttons and links name their own surface", () => {
       "app/(app)/dashboard/analytics/_components/analytics-view.tsx",
       'surface="analytics_lock"',
     ],
+    // The upgrade gates over a part of a page the plan doesn't include.
+    [
+      "app/(app)/dashboard/codes/[id]/_components/precise-locations-card.tsx",
+      'surface="precise_locations_gate"',
+    ],
+    [
+      "app/(app)/dashboard/[workspace]/settings/webhooks/(list)/page.tsx",
+      'surface="webhooks_gate"',
+    ],
+    [
+      "app/(app)/dashboard/[workspace]/settings/domains/page.tsx",
+      'surface="domains_gate"',
+    ],
+    [
+      "app/(app)/dashboard/[workspace]/settings/team/page.tsx",
+      'surface="team_gate"',
+    ],
+    ["ee/audit-log/settings-page.tsx", 'surface="audit_log_gate"'],
+    ["ee/sso/settings-page.tsx", 'surface="sso_gate"'],
+    ["ee/client-portal/settings-page.tsx", 'surface="client_portal_gate"'],
+    // A code option's lock row (PlanLock) and the access panel's upgrade.
+    [
+      "app/(app)/dashboard/codes/[id]/_components/routing-panel.tsx",
+      'surface: "code_options"',
+    ],
+    [
+      "app/(app)/dashboard/codes/[id]/_components/lifecycle-panel-form.tsx",
+      'surface: "code_options"',
+    ],
     ["components/limits/limit-dialog.tsx", 'surface="limit_dialog"'],
     ["components/limits/inline-limit.tsx", 'surface="inline_limit"'],
     [
