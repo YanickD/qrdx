@@ -4,10 +4,7 @@ import { QrdxLogo } from "@repo/design-system/components/brand/qrdx-logo";
 import { cn } from "@repo/design-system/lib/utils";
 import { ActionBarButtons } from "@/components/editor/action-bar/action-bar-buttons";
 import { useCodeDialogStore } from "@/components/editor/action-bar/code-dialog-store";
-import {
-  DownloadButton,
-  useDownloadAction,
-} from "@/components/editor/action-bar/download-button";
+import { DownloadButton } from "@/components/editor/action-bar/download-button";
 import { DownloadDialog } from "@/components/editor/action-bar/download-dialog";
 import { useDownloadDialogStore } from "@/components/editor/action-bar/download-dialog-store";
 import { KeepDesignsNudge } from "@/components/editor/action-bar/keep-designs-nudge";
@@ -18,8 +15,6 @@ import { GetProCTA } from "@/components/get-pro-cta";
 import { HeaderMobileMenu } from "@/components/header-mobile-nav";
 import { HorizontalScrollArea } from "@/components/horizontal-scroll-area";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
-import { stepOfPane } from "@/components/playground/steps";
-import { usePane } from "@/components/playground/use-pane";
 import { UserProfileDropdown } from "@/components/user-profile-dropdown";
 import { useAIQRGenerationCore } from "@/lib/hooks/use-ai-qr-generation-core";
 import { useDialogActions } from "@/lib/hooks/use-dialog-actions";
@@ -31,12 +26,17 @@ interface ActionBarProps {
   layout?: "desktop" | "mobile";
 }
 
-/** The way back to the site: the mark in the bar's first cell, linking home. */
+/** The way back to the site: the mark and the name, linking home. */
 function BrandLink() {
   return (
-    <Link className="qx-pg-brand" href="/">
-      <QrdxLogo aria-hidden className="size-6" />
-      <span className="qx-pg-brand-name">QRdx</span>
+    <Link
+      className="focus-visible:ring-ring/50 flex shrink-0 items-center gap-2 rounded-full outline-none focus-visible:ring-[3px]"
+      href="/"
+    >
+      <QrdxLogo className="fill-secondary-foreground size-6" />
+      <span className="text-secondary-foreground text-base font-semibold">
+        QRdx
+      </span>
     </Link>
   );
 }
@@ -57,15 +57,14 @@ export function ActionBar({ layout = "desktop" }: ActionBarProps) {
   const setCodeDialogOpen = useCodeDialogStore((state) => state.setOpen);
   // Docked at the right (25rem): the actions stay in view beside it.
   const communityOpen = useCommunitySheetStore((state) => state.open);
-  const download = useDownloadAction();
-  // The Download step has its own blue Download: the bar's goes quiet there
-  const onDownloadStep = stepOfPane(usePane().pane) === "download";
 
   usePlaygroundShortcuts({
     onSave: () => handleSaveClick(),
     onShare: () => handleShareClick(),
-    // On the sample it asks for the content first, as the button does.
-    onDownload: download.run,
+    // Nothing to download while the preview is a sample.
+    onDownload: () => {
+      if (useQREditorStore.getState().value.trim()) setDownloadOpen(true);
+    },
     onCode: () => setCodeDialogOpen(true),
     onReset: () => resetToCurrentPreset(),
   });
@@ -79,39 +78,35 @@ export function ActionBar({ layout = "desktop" }: ActionBarProps) {
     />
   );
 
-  // One quiet row: the brand and the history at the start, the design's
-  // actions, Get Pro and the account at the end, then Download, the one
-  // blue button (styles/clean-playground.css).
   return (
-    <div className="qx-pg-topwrap">
+    <div className="border-b">
       {layout === "mobile" ? (
-        <div className="qx-pg-top" data-layout="mobile">
+        <div className="flex h-14 items-center gap-2 px-3">
           <HeaderMobileMenu />
           <BrandLink />
-          <div className="qx-pg-top-end">
+          <div className="ms-auto flex items-center gap-1">
             {buttons}
             <UserProfileDropdown />
           </div>
         </div>
       ) : (
         <div
-          className={cn("qx-pg-top", communityOpen && "md:pe-[25rem]")}
-          data-layout="desktop"
+          className={cn(
+            "flex h-14 items-center gap-3 pe-4 ps-5",
+            communityOpen && "md:pe-[26rem]",
+          )}
         >
           <BrandLink />
-          <div className="qx-pg-top-midwrap">
-            <HorizontalScrollArea className="qx-pg-top-mid">
+          <div className="min-w-0 flex-1">
+            <HorizontalScrollArea className="flex h-14 w-full items-center justify-end gap-2 px-2">
               {buttons}
             </HorizontalScrollArea>
           </div>
-          <div className="qx-pg-top-end">
-            <GetProCTA className="qx-pg-pro" />
+          <span aria-hidden className="bg-border h-7 w-px shrink-0" />
+          <div className="flex shrink-0 items-center gap-3">
+            <GetProCTA className="h-8" />
             <UserProfileDropdown />
           </div>
-          <DownloadButton
-            className={cn("qx-pg-dl", onDownloadStep && "qx-pg-dl-quiet")}
-            size="default"
-          />
         </div>
       )}
       <KeepDesignsNudge />
@@ -127,14 +122,15 @@ export function MobileActionBar() {
   const { isGenerating } = useAIQRGenerationCore();
 
   return (
-    <div className="qx-pg-bottom">
+    <div className="bg-background flex shrink-0 items-center gap-2 border-t px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
       <ShareButton
+        className="h-10 px-4"
         disabled={isGenerating}
         labelled
         onClick={() => handleShareClick()}
         variant="outline"
       />
-      <DownloadButton className="qx-pg-dl" tooltip={false} />
+      <DownloadButton className="h-10 flex-1" tooltip={false} />
     </div>
   );
 }

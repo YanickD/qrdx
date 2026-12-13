@@ -229,7 +229,11 @@ export const TYPE_MARK_HIGHLIGHT =
 const tintOf = (color: string, percent: number) =>
   `color-mix(in srgb, ${color} ${percent}%, transparent)`;
 
-/** A QR type's app-icon tile: its colour, its real mark or an iconsax glyph. */
+/**
+ * A QR type's tile: its colour, its real mark or an iconsax glyph. Square,
+ * as the app draws every tile (owner, 13 Dec 2026), in the dashboard, the
+ * playground and the type picker alike.
+ */
 export function TypeMark({
   type,
   pageType,
@@ -250,7 +254,6 @@ export function TypeMark({
       ? {
           width: size,
           height: size,
-          borderRadius: Math.round(size * 0.28),
           "--mark-ink": inks.light,
           "--mark-ink-dark": inks.dark,
           "--mark-bg": tintOf(fill, 12),
@@ -259,7 +262,6 @@ export function TypeMark({
       : {
           width: size,
           height: size,
-          borderRadius: Math.round(size * 0.28),
           backgroundColor: fill,
           backgroundImage: TYPE_MARK_HIGHLIGHT,
           color: ink,

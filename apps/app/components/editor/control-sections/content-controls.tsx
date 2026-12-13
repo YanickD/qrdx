@@ -170,16 +170,8 @@ export const FORMS: Record<ContentType, React.ComponentType> = {
 
 const QUICK_STYLE_COUNT = 8;
 
-/**
- * A grid of built-in presets, so a first-time user gets a look in one
- * click: the playground's Style pane (components/qr-control-panel.tsx).
- */
-export function QuickStyles({
-  count = QUICK_STYLE_COUNT,
-}: {
-  /** How many presets, the default look first. */
-  count?: number;
-}) {
+/** A row of built-in presets, so a first-time user gets a look in one click. */
+function QuickStyles() {
   const t = useTranslations("editor.controlSections.contentControls");
   const presets = useThemePresetStore((store) => store.presets);
   const activePreset = useQREditorStore((state) => state.themeState.preset);
@@ -194,8 +186,9 @@ export function QuickStyles({
     [presets],
   );
   const ids = useMemo(
-    () => ["default", ...seasonalPresetsFirst(builtIn)].slice(0, count),
-    [builtIn, count],
+    () =>
+      ["default", ...seasonalPresetsFirst(builtIn)].slice(0, QUICK_STYLE_COUNT),
+    [builtIn],
   );
 
   return (
@@ -214,7 +207,7 @@ export function QuickStyles({
         </Button>
         <ThemeGallery onOpenChange={setGalleryOpen} open={galleryOpen} />
       </div>
-      <div className="qx-pg-looks grid grid-cols-4 gap-2">
+      <div className="qp-looks grid grid-cols-4 gap-2">
         {ids.map((id) => {
           const style = getPresetThemeStyles(id);
           const label =
@@ -227,7 +220,7 @@ export function QuickStyles({
               // On the panel's surface: the code's own preview takes the
               // ring when chosen, the tile only a soft fill.
               className={cn(
-                "group flex min-w-0 flex-col items-center gap-1.5 rounded-xl p-1.5 pb-2 transition-[background-color,transform] outline-none active:scale-[0.97]",
+                "qp-look group flex min-w-0 flex-col items-center gap-1.5 rounded-xl p-1.5 pb-2 transition-[background-color,transform] outline-none active:scale-[0.97]",
                 "hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
                 selected && "bg-foreground/5",
               )}
@@ -241,7 +234,7 @@ export function QuickStyles({
             >
               <span
                 className={cn(
-                  "grid aspect-square w-full place-items-center overflow-hidden rounded-[10px] p-1.5 ring-1 ring-black/5 transition-shadow dark:ring-white/10",
+                  "qp-look-art grid aspect-square w-full place-items-center overflow-hidden rounded-[10px] p-1.5 ring-1 ring-black/5 transition-shadow dark:ring-white/10",
                   selected && "ring-2 ring-foreground dark:ring-foreground",
                 )}
               >
@@ -261,7 +254,7 @@ export function QuickStyles({
               </span>
               <span
                 className={cn(
-                  "text-muted-foreground w-full truncate text-center text-[11px] leading-tight font-medium",
+                  "qp-look-name text-muted-foreground w-full truncate text-center text-[11px] leading-tight font-medium",
                   selected && "text-foreground",
                 )}
               >
@@ -276,9 +269,9 @@ export function QuickStyles({
 }
 
 /**
- * The Content pane: what the code opens (type, form and, for a website, the
- * Static/Dynamic choice), then a hand-off to the Style pane, which starts
- * with the same quick looks (QuickStyles) this pane used to end with.
+ * The Content tab: what the code opens (type, form and, for a website, the
+ * Static/Dynamic choice), then a quick look to start from and a hand-off to
+ * the Design tab.
  */
 export function ContentControls({ onNext }: { onNext?: () => void }) {
   const t = useTranslations("editor.controlSections.contentControls");
@@ -291,6 +284,10 @@ export function ContentControls({ onNext }: { onNext?: () => void }) {
         <div className="space-y-5">
           <ContentTypeSelector />
           <ExampleForm Form={Form} key={contentType} type={contentType} />
+        </div>
+
+        <div className="border-t pt-5">
+          <QuickStyles />
         </div>
       </div>
       {onNext && (

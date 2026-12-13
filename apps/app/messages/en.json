@@ -5077,7 +5077,9 @@
           "showMyProfilePicture": "Show my profile picture",
           "addAProfilePictureAbove": "Add a profile picture above to show one",
           "savedYourProfileIsAt": "Saved. Your profile is at /community/@{handle}",
-          "saved": "Saved."
+          "saved": "Saved.",
+          "publicPage": "Public page",
+          "noPublicPage": "No public page"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Delete your account?",
@@ -5102,7 +5104,6 @@
           "theDownloadWasInterruptedPlease": "The download was interrupted. Please try again."
         },
         "profileSection": {
-          "remove": "Remove",
           "save": "Save",
           "yourNameOrTheName": "Your name or the name your team knows you by.",
           "verified": "Verified",
@@ -5113,16 +5114,11 @@
           "yourName": "Your name",
           "howYouAppearInQrdx": "How you appear in QRdx and to people in your teams.",
           "profile": "Profile",
-          "shownInTheHeaderAnd": "Shown in the header and in team member lists.",
           "picture": "Picture",
           "name": "Name",
           "signInCodesAndTeam": "Sign-in codes and team invitations go here.",
           "email": "Email",
-          "changePicture": "Change picture",
-          "uploadPicture": "Upload picture",
-          "pngJpegOrWebpWe": "PNG, JPEG or WebP. We crop it to a square.",
           "pictureUploadsArentSetUp": "Picture uploads aren't set up on this server.",
-          "yourInitialsAreShownPicture": "Your initials are shown. Picture uploads aren't set up on this server.",
           "chooseAPictureUnder10": "Choose a picture under 10 MB.",
           "weCouldntReadThatPicture": "We couldn't read that picture. Try a PNG or JPEG.",
           "thatPictureIsTooLarge": "That picture is too large. Try a smaller one.",
@@ -5319,7 +5315,11 @@
           "linkCopied": "Link copied",
           "couldntCopySelectTheLink": "Couldn't copy. Select the link and copy it yourself.",
           "paypalEmailSaved": "PayPal email saved",
-          "codeSaved": "Code saved"
+          "codeSaved": "Code saved",
+          "copyLink": "Copy link",
+          "download": "Download",
+          "downloadQrCode": "Download QR code",
+          "downloadFailed": "The download didn't work. Please try again."
         },
         "page": {
           "none": "None",
@@ -5341,7 +5341,6 @@
           "affiliateProgram": "Affiliate program",
           "shareQrdxAndEarnA": "Share QRdx and earn a commission on what the people you refer pay.",
           "youreNotAnAffiliateYet": "You're not an affiliate yet",
-          "apply": "Apply",
           "thanksForApplyingWeReview": "Thanks for applying. We review each application by hand and you'll see the answer here.",
           "yourApplicationWasntAcceptedSo": "Your application wasn't accepted, so there's no referral link for this account.",
           "yourApplicationIsBeingReviewed": "Your application is being reviewed",
@@ -5351,7 +5350,6 @@
           "shareThisLinkPeopleWho": "Share this link. People who create a QRdx account through it are your referrals.",
           "yourReferralLink": "Your referral link",
           "aSignUpCountsWhen": "A sign-up counts when it happens in the same visit as the click. Visits are counted without cookies; repeat visits count again.",
-          "link": "Link",
           "youChoseThisCodeLinks": "You chose this code. Links with your first code ({previousCode}) still work.",
           "yourCodeIsRandomYou": "Your code is random. You can change it once to one you choose; links with this one keep working.",
           "code": "Code",
@@ -5373,7 +5371,34 @@
           "notSet": "Not set",
           "pagePageOfPagecount": "Page {page, number} of {pageCount, number}",
           "previous": "Previous",
-          "next": "Next"
+          "next": "Next",
+          "viewTerms": "View terms",
+          "commissionTerm": "{percent, number}% of each payment for {months, number} months",
+          "payoutTerm": "Paid by {method} from {minimum}",
+          "holdTerm": "{days, number}-day holding period",
+          "qrForYourLink": "Your referral link as a QR code",
+          "payoutSettings": "Payout settings",
+          "tabs": {
+            "overview": "Overview",
+            "commissions": "Commissions",
+            "payouts": "Payouts",
+            "settings": "Settings"
+          },
+          "shareYourLink": "Share your link",
+          "shareYourLinkBody": "Post it, send it or put it in a newsletter. People who sign up through it are your referrals.",
+          "printYourCode": "Print your code",
+          "printYourCodeBody": "Your link as a QR code, for a flyer, a table tent or a shop window.",
+          "getPaid": "Get paid",
+          "getPaidBody": "We pay by {method} once a month, when what's payable reaches {minimum}.",
+          "addPaypalEmail": "Add PayPal email",
+          "paypalEmailAdded": "PayPal email added",
+          "questionsReadHowItWorks": "Questions? <link>Read how it works</link>.",
+          "activity": "Activity",
+          "activityDescription": "Sign-ups through your link each week, and the totals so far.",
+          "noVisitsYet": "No visits yet",
+          "noVisitsYetBody": "Share your link. Sign-ups through it show here week by week.",
+          "noSignUpsYet": "No sign-ups yet",
+          "noSignUpsYetBody": "Your link has visits. Sign-ups through it show here week by week."
         }
       },
       "authorizedApps": {
@@ -8826,20 +8851,13 @@
           },
           "brandFields": {
             "logo": "Logo",
-            "imageUrl": "Image URL",
-            "remove": "Remove",
-            "use": "Use",
-            "squareWorksBest": "Square works best.",
             "accentColor": "Accent color",
             "usedSparinglyTheChartAnd": "Used sparingly: the chart and the logo tile. Leave it empty to stay monochrome.",
             "cancel": "Cancel",
             "logoImageUrl": "Logo image URL",
             "pickTheAccentColor": "Pick the accent color",
             "none": "None",
-            "noAccentColor": "No accent color",
-            "change": "Change",
-            "upload": "Upload",
-            "uploadsAreCroppedToA": "Uploads are cropped to a square."
+            "noAccentColor": "No accent color"
           },
           "portalClientsManager": {
             "noFoldersYetMakeOne": "No folders yet. Make one in Codes, put the client's codes in it, then share it here.",
@@ -9592,16 +9610,7 @@
       },
       "workspaceLogoField": {
         "logo": "Logo",
-        "useAnImageUrl": "Use an image URL",
-        "remove": "Remove",
-        "save": "Save",
-        "squareWorksBestShownIn": "Square works best. Shown in the workspace switcher and settings.",
         "logoImageUrl": "Logo image URL",
-        "changeLogo": "Change logo",
-        "uploadLogo": "Upload logo",
-        "theWorkspacesLogo": "The workspace's logo.",
-        "noLogoYetTheSwitcher": "No logo yet: the switcher shows the first letter.",
-        "uploadsAreCroppedToA": " Uploads are cropped to a square.",
         "chooseAPictureUnder10": "Choose a picture under 10 MB.",
         "weCouldntReadThatPicture": "We couldn't read that picture. Try a PNG or JPEG.",
         "thatPictureIsTooLarge": "That picture is too large. Try a smaller one."
@@ -9621,6 +9630,18 @@
         "moreWorkspacesArePartOf": "More workspaces are part of {pro} and {business}.",
         "planName": "{planName} plan",
         "workspace": "Workspace"
+      },
+      "imageField": {
+        "change": "Change",
+        "chooseAnImage": "Choose an image",
+        "imageOptions": "Image options",
+        "useAnImageUrl": "Use an image URL",
+        "remove": "Remove",
+        "use": "Use",
+        "cancel": "Cancel",
+        "sizeHint": "Square, at least {pixels, number} px, up to {megabytes, number} MB.",
+        "failed": "That didn't work. Please try again.",
+        "sizeHintUrl": "Square, at least {pixels, number} px."
       }
     },
     "invite": {
