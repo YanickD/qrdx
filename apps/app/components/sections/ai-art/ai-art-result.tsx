@@ -22,6 +22,8 @@ import {
 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { SeeItOnButton } from "@/components/mockups/see-it-on";
+import { artMockupCode } from "@/lib/mockups/codes";
 import type { AIArtRun } from "./ai-art-run";
 import { type AIArtVariant, ART_PRINT_SIZE, ART_QR_VISIBILITY } from "./config";
 import {
@@ -271,6 +273,10 @@ export function AIArtResultPanel({
               {t("printSize")}
               {ART_PRINT_SIZE} {t("px")}
             </Button>
+            <SeeItOnButton
+              getCode={() => artMockupCode(variant.imageUrl, result)}
+              source="ai_art"
+            />
             {result.visibility < ART_QR_VISIBILITY.max && (
               <Button onClick={() => onRetryClearer(variant)} variant="outline">
                 <ScanBarcode />
