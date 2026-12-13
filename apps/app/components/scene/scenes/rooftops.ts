@@ -246,11 +246,11 @@ export const rooftops: SceneDefinition = {
 
     // Round the village, past the quiet zone: drifts and a few lamps
     const half = size / 2 + QUIET_ZONE;
-    for (let i = 0; i < 46; i++) {
+    for (let i = 0; i < 40; i++) {
       const angle = rand() * Math.PI * 2;
-      const r = half + 0.8 + rand() * 5;
+      const r = half + 0.7 + rand() * 3.5;
       const drift = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), snow);
-      drift.scale.set(0.8 + rand() * 1.8, 0.18 + rand() * 0.22, 0.6 + rand() * 1.2);
+      drift.scale.set(0.5 + rand() * 0.8, 0.08 + rand() * 0.1, 0.4 + rand() * 0.5);
       drift.position.set(
         Math.max(-r, Math.min(r, Math.cos(angle) * r * 1.3)),
         0,
@@ -261,7 +261,7 @@ export const rooftops: SceneDefinition = {
       drift.castShadow = true;
       group.add(drift);
     }
-    group.add(perimeterLamps(half, rand));
+    group.add(perimeterLamps(half, rand, { count: 8, height: 0.9 }));
 
     group.userData.onTurn = (t: number) => {
       const left = 1 - smooth(0.35, 0.8, t);

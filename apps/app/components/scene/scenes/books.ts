@@ -11,15 +11,16 @@ import type { SceneDefinition } from "./types";
 export const books: SceneDefinition = {
   id: "books",
   limits: { maxW: 3, maxH: 2 },
-  angled: { yaw: 30, pitch: 30, fov: 30, zoom: 1.24, targetY: 0.3 },
+  angled: { yaw: 30, pitch: 30, fov: 30, zoom: 1.1, targetY: 0.3 },
   sun: { azimuth: -70, elevation: 22, color: 0xff_ec_d4, intensity: 2.4 },
   hemisphere: { sky: 0xf3_f2_ef, bounce: 0xf7_f5_f0, intensity: 2.1 },
   bed: 0x1c_1d_22,
   sky: { top: 0xe4_e1_db, horizon: 0xf4_f1_ea },
-  ground: 0xf4_f0_e8,
-  // A pale oak table: long faint grain
+  ground: 0xf5_f3_ef,
+  // A pale oak table: long, very faint grain (strong grain inside a light
+  // module reads as an edge to a camera)
   groundMap: () =>
-    grainTexture("#f3eee5", Math.random, { spread: 10, streaks: true }),
+    grainTexture("#f4f2ee", Math.random, { spread: 3, streaks: true }),
   snow: 0,
   build({ blocks, rand, size }) {
     const group = new THREE.Group();

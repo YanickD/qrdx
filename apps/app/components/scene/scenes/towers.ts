@@ -1,6 +1,5 @@
 import * as THREE from "three";
-import { QUIET_ZONE } from "../matrix";
-import { footprint, grainTexture, perimeterLamps, worldUVs } from "./parts";
+import { footprint, grainTexture, worldUVs } from "./parts";
 import type { SceneDefinition } from "./types";
 
 /**
@@ -17,7 +16,7 @@ export const towers: SceneDefinition = {
   sun: { azimuth: 50, elevation: 20, color: 0xff_ea_d2, intensity: 2.6 },
   hemisphere: { sky: 0xe4_ea_f8, bounce: 0xff_ff_ff, intensity: 2.2 },
   bed: 0x2a_2c_32,
-  sky: { top: 0x7c_8b_ab, horizon: 0xec_e3_dd },
+  sky: { top: 0x9a_a7_c2, horizon: 0xee_e6_e1 },
   ground: 0xf1_f2_f4,
   groundMap: () => grainTexture("#f0f1f3", Math.random, { spread: 6 }),
   snow: 0,
@@ -123,7 +122,6 @@ export const towers: SceneDefinition = {
         group.add(mast);
       }
     }
-    group.add(perimeterLamps(size / 2 + QUIET_ZONE, rand, { count: 18 }));
     return group;
   },
 };

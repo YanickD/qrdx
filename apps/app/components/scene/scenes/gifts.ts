@@ -11,7 +11,7 @@ import type { SceneDefinition } from "./types";
 export const gifts: SceneDefinition = {
   id: "gifts",
   limits: { maxW: 3, maxH: 3 },
-  angled: { yaw: 32, pitch: 33, fov: 28, zoom: 1.24, targetY: 0.4 },
+  angled: { yaw: 32, pitch: 33, fov: 28, zoom: 1.12, targetY: 0.4 },
   sun: { azimuth: -40, elevation: 34, color: 0xff_f4_e8, intensity: 2.2 },
   hemisphere: { sky: 0xf0_f3_fa, bounce: 0xff_ff_ff, intensity: 2.2 },
   bed: 0x24_26_2c,
