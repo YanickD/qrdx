@@ -543,8 +543,19 @@ function sourceProps(props: QRProps): QRProps {
     backdrop: _backdrop,
     isOGContext: _og,
     frameLabelMarkers: _labels,
+    // Not drawing props: the same ones the SVG export drops
+    hideLogo: _hideLogo,
+    url: _url,
+    logo: _logo,
+    scale: _scale,
     ...rest
-  } = props as QRProps & { frameLabelMarkers?: boolean };
+  } = props as QRProps & {
+    frameLabelMarkers?: boolean;
+    hideLogo?: unknown;
+    url?: unknown;
+    logo?: unknown;
+    scale?: unknown;
+  };
   return rest;
 }
 
@@ -889,8 +900,8 @@ export function toIsometricSVGString(
     drawSides(pieces, groups, ink, true);
     drawTops(ink, raised);
   } else {
-    // ── Pocket floors, pocket sides, the raised surface with holes, the logo ──
-    drawTops(ink, ground);
+    // ── The raised surface, each pocket's floor and sides seen through its
+    // opening, the logo ──
     const groups = new Map<string, WallGroup>();
     const pieces = sideFaces(ink, inkUnion, cam, {
       inward: false,
@@ -909,37 +920,7 @@ export function toIsometricSVGString(
         return key;
       },
     });
-    // The pocket sides belong to the raised surface: the plate's paint
     if (plate.length > 0) {
-      drawSides(pieces, groups, plate, true);
-    }
-    if (plate.length > 0) {
-      const maskId = `qrdx-iso-mask-${nextId++}`;
-      // One path for the holes: separate paths leave a faint seam of the
-      // surface where two holes meet, which reads as a light line
-      const joined = ink
-        .filter((shape) => !shape.evenOdd)
-        .map((shape) => pathOf(shape.segments, raised))
-        .join("");
-      const holes = [
-        joined ? `<path d="${joined}" fill="#000000"/>` : "",
-        ...ink
-          .filter((shape) => shape.evenOdd)
-          .map(
-            (shape) =>
-              `<path d="${pathOf(shape.segments, raised)}" fill="#000000" fill-rule="evenodd"/>`
-          ),
-      ].join("");
-      const solid = plate
-        .map(
-          (shape) =>
-            `<path d="${pathOf(shape.segments, raised)}" fill="#ffffff"${shape.evenOdd ? ` fill-rule="evenodd"` : ""}/>`
-        )
-        .join("");
-      defs.push(
-        `<mask id="${maskId}" maskUnits="userSpaceOnUse" x="-100000" y="-100000" width="200000" height="200000">${solid}${holes}</mask>`
-      );
-      out.push(`<g mask="url(#${maskId})">`);
       for (const shape of plate) {
         painted(
           pathOf(shape.segments, raised),
@@ -948,7 +929,36 @@ export function toIsometricSVGString(
           shape.evenOdd ? ` fill-rule="evenodd"` : ""
         );
       }
+      // The pockets are drawn clipped to their openings rather than the
+      // surface masked around them: a masked edge comes out a little darker
+      // than a filled one, which zbar reads as wider dark modules. The
+      // openings go in one path: separate paths leave a faint seam where two
+      // openings meet.
+      const clipId = `qrdx-iso-clip-${nextId++}`;
+      const joined = ink
+        .filter((shape) => !shape.evenOdd)
+        .map((shape) => pathOf(shape.segments, raised))
+        .join("");
+      const openings = [
+        joined ? `<path d="${joined}"/>` : "",
+        ...ink
+          .filter((shape) => shape.evenOdd)
+          .map(
+            (shape) =>
+              `<path d="${pathOf(shape.segments, raised)}" clip-rule="evenodd"/>`
+          ),
+      ].join("");
+      defs.push(`<clipPath id="${clipId}">${openings}</clipPath>`);
+      out.push(`<g clip-path="url(#${clipId})">`);
+      // A backing in the dark colour first: where a side meets its floor,
+      // two filled edges would let the surface show through as a light line
+      drawTops(ink, raised);
+      drawTops(ink, ground);
+      // The pocket sides belong to the raised surface: the plate's paint
+      drawSides(pieces, groups, plate, true);
       out.push("</g>");
+    } else {
+      drawTops(ink, ground);
     }
     for (const logo of logos) {
       out.push(
