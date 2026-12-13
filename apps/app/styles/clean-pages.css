@@ -1073,6 +1073,135 @@
   }
 }
 
+/* ---------- the AI art style pages (app/[lang]/(home)/ai/art/styles) ---------- */
+
+/* the hero's preview: the art at 1.5× its 256 px, square, a hairline, a line under it */
+.qx-clean .qx-style-hero {
+  display: flex;
+  width: min(100%, 384px);
+  flex-direction: column;
+  gap: 12px;
+}
+.qx-clean .qx-style-hero .qx-art-pic {
+  display: block;
+}
+.qx-clean .qx-style-hero figcaption {
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--hc-mute);
+}
+/* a grid of styles: each cell is its style's link, the whole cell */
+.qx-clean .qx-style-grid > li {
+  padding: 0;
+}
+.qx-clean .qx-style-tile {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 24px 28px;
+  transition: background var(--t-colour) ease;
+}
+.qx-clean .qx-style-tile:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: -2px;
+}
+.qx-clean .qx-style-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 500;
+  color: var(--hc-ink);
+}
+.qx-clean .qx-style-name .hc-ix {
+  width: 15px;
+  height: 15px;
+  margin-inline-start: auto;
+  color: var(--hc-dim);
+  transition:
+    transform var(--t-state) var(--ease-out),
+    color var(--t-colour) ease;
+}
+[dir="rtl"] .qx-clean .qx-style-name .hc-ix {
+  transform: scaleX(-1);
+}
+.qx-clean .qx-style-text {
+  margin-top: -6px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-style-tile:hover {
+    background: var(--hc-bg2);
+  }
+  .qx-clean .qx-style-tile:hover .hc-ix {
+    color: var(--hc-ink);
+    transform: translateX(3px);
+  }
+  [dir="rtl"] .qx-clean .qx-style-tile:hover .hc-ix {
+    transform: scaleX(-1) translateX(3px);
+  }
+}
+@media (max-width: 720px) {
+  .qx-clean .qx-style-tile {
+    padding: 16px 14px 20px;
+  }
+}
+/* the empty cells that finish a grid's last row (style-grid.tsx fillerCells) */
+.qx-clean .qx-style-grid > .qx-style-fill:not([data-wide]) {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .qx-clean .qx-style-grid > .qx-style-fill[data-wide] {
+    display: none;
+  }
+  .qx-clean .qx-style-grid > .qx-style-fill[data-narrow] {
+    display: block;
+  }
+}
+/* the other categories: a hairline cell each, its name and how many styles */
+.qx-clean .qx-style-cats-row {
+  padding-block: 28px 36px;
+}
+.qx-clean .qx-style-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.qx-clean .qx-style-cats a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--hc-line2);
+  font-size: 14px;
+  color: var(--hc-ink2);
+  transition:
+    border-color var(--t-colour) ease,
+    color var(--t-colour) ease;
+}
+.qx-clean .qx-style-cats a span {
+  font: 400 12px / 1 var(--hc-mono);
+  color: var(--hc-dim);
+  font-variant-numeric: tabular-nums;
+}
+.qx-clean .qx-style-cats a:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-style-cats a:hover {
+    border-color: var(--hc-ink);
+    color: var(--hc-ink);
+  }
+}
+
 /* ---------- the scanner page (app/[lang]/(home)/scan) ---------- */
 
 /* the idle camera box's example (components/scanner/viewfinder-demo.tsx): a real code, brackets, one pass of a line */

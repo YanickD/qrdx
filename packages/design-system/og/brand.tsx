@@ -99,7 +99,15 @@ interface FrameProps {
   footerEnd?: ReactNode;
   /** A picture at the end of the top row, level with the wordmark. */
   mark?: ReactNode;
+  /**
+   * A square picture at the end of the title block (PICTURE px), the words
+   * beside it: an AI art style's preview, say.
+   */
+  picture?: ReactNode;
 }
+
+/** The side of the title block's picture, in pixels. */
+export const OG_PICTURE_SIZE = 320;
 
 /** The card: the frame, the wordmark row, the title block and the captions row. */
 function Frame({
@@ -109,8 +117,11 @@ function Frame({
   footer,
   footerEnd,
   mark,
+  picture,
 }: FrameProps) {
   const width = ogSize.width - 2 * SIDE - RULE;
+  // With a picture the words keep what the picture and its gap leave.
+  const wordsWidth = picture ? width - 2 * PAD - OG_PICTURE_SIZE - PAD : 1000;
   return (
     <div
       style={{
@@ -177,10 +188,19 @@ function Frame({
           width,
           height: BOTTOM - TOP - RULE,
           padding: `0 ${PAD}px`,
-          flexDirection: "column",
-          justifyContent: "center",
+          alignItems: "center",
+          gap: PAD,
         }}
       >
+        <div
+          style={{
+            display: "flex",
+            flex: 1,
+            minWidth: 0,
+            flexDirection: "column",
+            justifyContent: "center",
+          }}
+        >
         {eyebrow ? (
           <div
             style={{
@@ -203,7 +223,7 @@ function Frame({
             fontWeight: 500,
             lineHeight: 1.08,
             letterSpacing: title.length > 48 ? -1.4 : -1.8,
-            maxWidth: 1000,
+            maxWidth: wordsWidth,
           }}
         >
           {truncate(title, 90)}
@@ -215,10 +235,25 @@ function Frame({
               fontSize: 26,
               lineHeight: 1.42,
               color: MUTE,
-              maxWidth: 940,
+              maxWidth: Math.min(940, wordsWidth),
             }}
           >
             {truncate(description, 140)}
+          </div>
+        ) : null}
+        </div>
+        {picture ? (
+          <div
+            style={{
+              display: "flex",
+              width: OG_PICTURE_SIZE,
+              height: OG_PICTURE_SIZE,
+              flex: "none",
+              border: `${RULE}px solid ${LINE}`,
+              overflow: "hidden",
+            }}
+          >
+            {picture}
           </div>
         ) : null}
       </div>
@@ -255,6 +290,8 @@ interface BrandOgImageProps {
    * type's mark, about 96 px).
    */
   mark?: ReactNode;
+  /** A square picture beside the title (OG_PICTURE_SIZE px). */
+  picture?: ReactNode;
 }
 
 export function BrandOgImage({
@@ -263,6 +300,7 @@ export function BrandOgImage({
   label,
   footer = "Free · Open source · No signup",
   mark,
+  picture,
 }: BrandOgImageProps) {
   return (
     <Frame
@@ -270,6 +308,7 @@ export function BrandOgImage({
       eyebrow={label}
       footer={footer}
       mark={mark}
+      picture={picture}
       title={title}
     />
   );
