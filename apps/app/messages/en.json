@@ -8987,7 +8987,8 @@
             "whoCanWorkInName": "Who can work in {name}, and what they can do.",
             "team": "Team",
             "membersArePartOfPro": "Members are part of {pro} and {business}.",
-            "askAWorkspaceOwnerOr": "Ask a workspace owner or billing member to upgrade to add members."
+            "askAWorkspaceOwnerOr": "Ask a workspace owner or billing member to upgrade to add members.",
+            "inviteGateBody": "Invite people by email to make and manage codes in this workspace, each with a role that sets what they can change."
           }
         },
         "usage": {
