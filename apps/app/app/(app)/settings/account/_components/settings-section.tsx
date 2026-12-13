@@ -3,38 +3,82 @@ import type { ReactNode } from "react";
 import { PageSection } from "@/components/app-shell/page-section";
 
 /**
- * A titled settings section: a hairline panel (styles/clean-account-settings.css,
- * inside a page's .qs root) with the label row on top and ruled rows under
- * it. A destructive section (`tone="danger"`) shows its title in the
- * destructive colour and keeps its destructive button, with no red box.
+ * A titled settings section as a card (styles/clean-settings-cards.css), on
+ * every settings page, account and workspace alike: one hairline box with
+ * the title, an optional status pill beside it and the description under
+ * it; the rows under a hairline; and an optional footer strip on the sunken
+ * grey with the section's one main action at the right and a short muted
+ * note at the left (the button goes full width under the note on phones).
+ * A section with no rows has no body. A destructive section
+ * (`tone="danger"`) shows its title in the destructive colour and keeps its
+ * destructive button in the footer, with no red box.
  */
 export function SettingsSection({
   id,
   title,
   description,
+  status,
   action,
+  footer,
+  note,
   tone,
+  className,
   children,
 }: {
   id: string;
   title: ReactNode;
   description?: ReactNode;
-  /** Shown at the top right (stacks under the title on phones) */
+  /** Beside the title: a SettingsPill with a state the code knows */
+  status?: ReactNode;
+  /** At the top right, for the rare section whose action isn't a footer's */
   action?: ReactNode;
+  /** The section's main action, at the right of the footer strip */
+  footer?: ReactNode;
+  /** A short muted line at the left of the footer strip */
+  note?: ReactNode;
   tone?: "danger";
-  children: ReactNode;
+  className?: string;
+  children?: ReactNode;
 }) {
   return (
     <PageSection
       action={action}
-      className="space-y-0"
+      aside={status}
+      className={cn("qs-card space-y-0", className)}
       description={description}
       id={id}
       title={title}
       tone={tone}
     >
-      <div className="qs-rows divide-y">{children}</div>
+      {children && <div className="qs-rows qs-card-body divide-y">{children}</div>}
+      {(footer || note) && (
+        <div className="qs-card-foot">
+          {note && <p className="qs-card-note">{note}</p>}
+          {footer && <div className="qs-card-acts">{footer}</div>}
+        </div>
+      )}
     </PageSection>
+  );
+}
+
+/**
+ * A section's state beside its title: a muted chip ("Off", "Hidden", "2
+ * passkeys"), with a small blue square before the word when the state is on.
+ * Only for states the code knows.
+ */
+export function SettingsPill({
+  on,
+  title,
+  children,
+}: {
+  on?: boolean;
+  title?: string;
+  children: ReactNode;
+}) {
+  return (
+    <span className="qs-pill" data-on={on ? "" : undefined} title={title}>
+      {children}
+    </span>
   );
 }
 

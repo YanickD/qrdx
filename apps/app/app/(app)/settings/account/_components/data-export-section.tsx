@@ -6,7 +6,7 @@ import { Button } from "@repo/design-system/components/ui/button";
 import { DocumentDownload } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { SettingsRow, SettingsSection } from "./settings-section";
+import { SettingsSection } from "./settings-section";
 
 const EXPORT_URL = "/settings/account/export";
 
@@ -55,14 +55,7 @@ export function DataExportSection() {
   return (
     <SettingsSection
       description={t("takeACopyOfEverything")}
-      id="data"
-      title={t("yourData")}
-    >
-      <SettingsRow
-        description={t("upTo3DownloadsAn")}
-        end
-        label={t("downloadMyData")}
-      >
+      footer={
         <Button disabled={preparing} onClick={download} variant="outline">
           {preparing ? (
             <ModuleOrbit aria-hidden />
@@ -71,8 +64,12 @@ export function DataExportSection() {
           )}
           {preparing ? t("preparingYourData") : t("downloadMyData")}
         </Button>
-      </SettingsRow>
-      {/* What the ZIP holds: under the row, the panel's full width. */}
+      }
+      id="data"
+      note={t("upTo3DownloadsAn")}
+      title={t("yourData")}
+    >
+      {/* What the ZIP holds. */}
       <p className="qs-help text-muted-foreground py-4 text-sm text-pretty">
         {t("aZipOfYourProfile")}
       </p>

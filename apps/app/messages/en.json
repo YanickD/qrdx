@@ -5074,7 +5074,9 @@
           "showMyProfilePicture": "Show my profile picture",
           "addAProfilePictureAbove": "Add a profile picture above to show one",
           "savedYourProfileIsAt": "Saved. Your profile is at /community/@{handle}",
-          "saved": "Saved."
+          "saved": "Saved.",
+          "publicPage": "Public page",
+          "noPublicPage": "No public page"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Delete your account?",
