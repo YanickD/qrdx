@@ -1509,6 +1509,14 @@ async function revealGroup(page: Page, group: string) {
     );
     await sleep(300);
   }
+  // A library that loads (the frames) draws its tiles as loading bars first:
+  // wait for the group itself rather than a fixed pause.
+  await page
+    .waitFor(
+      `() => [...document.querySelectorAll("[role=group],[role=radiogroup],fieldset[aria-label]")].some((el) => el.getAttribute("aria-label") === ${JSON.stringify(group)} && __e2e.visible(el))`,
+      { timeout: 15_000 },
+    )
+    .catch(() => undefined);
 }
 
 async function testDesignPickers(page: Page) {
