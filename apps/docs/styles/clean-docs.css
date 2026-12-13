@@ -1942,6 +1942,77 @@ a.dx-card:focus-visible {
 [role="dialog"] [role="tablist"].overflow-x-auto > [role="tab"] {
   flex-shrink: 0;
 }
+/* the reference's own tabs (fumadocs-openapi's, Base UI: a response's status codes, the playground's): the app's
+   box tabs as the docs' other tabs have them; the sliding pill steps aside */
+:is(#nd-page[data-full="true"], [role="dialog"])
+  [role="tablist"][data-orientation="horizontal"]:not(
+    [data-docs-codetabs] *,
+    [data-docs-tabs] *,
+    .dx-seg *
+  ) {
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--hc-line2);
+  border-radius: 0;
+  background: var(--hc-bg);
+}
+:is(#nd-page[data-full="true"], [role="dialog"])
+  [role="tablist"][data-orientation="horizontal"]
+  > [role="presentation"] {
+  display: none;
+}
+:is(#nd-page[data-full="true"], [role="dialog"])
+  [role="tablist"][data-orientation="horizontal"]
+  > [role="tab"] {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 0;
+  color: var(--hc-mute);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    color var(--t-colour) ease,
+    background-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+:is(#nd-page[data-full="true"], [role="dialog"])
+  [role="tablist"][data-orientation="horizontal"]
+  > [role="tab"]
+  + [role="tab"] {
+  border-inline-start: 1px solid var(--hc-line2);
+}
+:is(#nd-page[data-full="true"], [role="dialog"])
+  [role="tablist"][data-orientation="horizontal"]
+  > [role="tab"][aria-selected="true"] {
+  background: var(--hc-bg3);
+  color: var(--hc-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(#nd-page[data-full="true"], [role="dialog"])
+    [role="tablist"][data-orientation="horizontal"]
+    > [role="tab"]:not([aria-selected="true"]):hover {
+    background: var(--hc-bg2);
+    color: var(--hc-ink);
+  }
+}
+:is(#nd-page[data-full="true"], [role="dialog"])
+  [role="tablist"][data-orientation="horizontal"]
+  > [role="tab"]:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--hc-blue);
+}
+:is(#nd-page[data-full="true"], [role="dialog"])
+  [role="tablist"][data-orientation="horizontal"]
+  > [role="tab"]:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#nd-page[data-full="true"], [role="dialog"])
+    [role="tablist"][data-orientation="horizontal"]
+    > [role="tab"]:active {
+    transform: none;
+  }
+}
 /* panels, selects and inputs: hairlines, square, Funnel Sans */
 #nd-page[data-full="true"] :is(input, select, textarea),
 [role="dialog"] :is(input:not([type="checkbox"]), textarea) {
