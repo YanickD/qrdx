@@ -11242,5 +11242,39 @@
       "scansOverTimePlacesAndDevices": "Scans over time, places and devices",
       "madeWithQrdx": "Made with QRdx"
     }
+  },
+  "mockups": {
+    "seeItOn": "See it on…",
+    "title": "See it in place",
+    "description": "Your code on real things, at the size each one prints it. Download any of them as a PNG.",
+    "sceneStyle": "Scene style",
+    "photos": "Photos",
+    "drawings": "Drawings",
+    "sceneOf": "{index, number} of {count, number}",
+    "previous": "Previous scene",
+    "next": "Next scene",
+    "preparing": "Placing your code…",
+    "couldntMake": "Couldn't place your code in the scene. Try again.",
+    "printedAt": "Printed {width, number} cm wide",
+    "scansFromCm": "scans from about {distance, number} cm",
+    "scansFromM": "scans from about {distance, number} m",
+    "tooDense": "At {width, number} cm wide each dot is {module, number} mm, under the {min, number} mm phones need. Shorten the content or print it bigger.",
+    "downloadSize": "PNG, {width, number, ::group-off} × {height, number, ::group-off} px",
+    "download": "Download PNG",
+    "downloaded": "Mockup downloaded",
+    "subjects": {
+      "tableTent": {
+        "name": "Table tent",
+        "alt": "A folded table tent on a café table with your QR code printed on its front"
+      },
+      "poster": {
+        "name": "Poster",
+        "alt": "A framed A2 poster on a wall with your QR code printed on it"
+      },
+      "businessCard": {
+        "name": "Business card",
+        "alt": "A business card with your QR code printed on it"
+      }
+    }
   }
 }
