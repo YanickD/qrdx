@@ -30,6 +30,7 @@ import {
 import { CodeQr } from "@/app/(app)/dashboard/codes/_components/code-qr";
 import { ScansChart } from "@/app/(app)/dashboard/codes/_components/scans-chart";
 import { ConfirmIdentityProvider } from "@/components/confirm-identity/provider";
+import { loadSignUpWeeks } from "@/lib/affiliates/activity-server";
 import { referralLink } from "@/lib/affiliates/links";
 import {
   type AffiliateDashboard,
@@ -163,6 +164,8 @@ const VOID_LABELS: Record<string, string> = {
   admin: "Cancelled",
 };
 
+type SignUpWeek = { date: string; count: number };
+
 /** The tabs under the summary, each its own URL (?tab=), rendered on the server. */
 const TABS = ["overview", "commissions", "payouts", "settings"] as const;
 type Tab = (typeof TABS)[number];
@@ -193,9 +196,16 @@ export default async function AffiliateSettingsPage({
   // ?page= pages the commissions table; the totals cover every commission.
   const params = await searchParams;
   const page = first(params.page);
-  const loaded = await loadAffiliateDashboard(session.user.id, new Date(), {
+  const now = new Date();
+  const loaded = await loadAffiliateDashboard(session.user.id, now, {
     page: parsePage(page),
   });
+  // The Activity chart: only for an affiliate with a link.
+  const row = loaded.ready ? loaded.value.affiliate : null;
+  const signUpWeeks =
+    row && (row.status === "approved" || row.status === "suspended")
+      ? await loadSignUpWeeks(row.id, now)
+      : [];
 
   return (
     <ConfirmIdentityProvider>
@@ -212,6 +222,7 @@ export default async function AffiliateSettingsPage({
         ) : (
           <Dashboard
             dashboard={loaded.value}
+            signUpWeeks={signUpWeeks}
             tab={tabOf(first(params.tab), page)}
           />
         )}
@@ -222,9 +233,11 @@ export default async function AffiliateSettingsPage({
 
 function Dashboard({
   dashboard,
+  signUpWeeks,
   tab,
 }: {
   dashboard: AffiliateDashboard;
+  signUpWeeks: SignUpWeek[];
   tab: Tab;
 }) {
   const t = use(getAppTranslations("app.settings.affiliate.page"));
@@ -338,7 +351,7 @@ function Dashboard({
       </section>
 
       <div className="qa-ref-row">
-        <Activity dashboard={dashboard} />
+        <Activity dashboard={dashboard} weeks={signUpWeeks} />
         <SettingsSection
           footer={
             <Button asChild size="sm" variant="outline">
@@ -503,7 +516,13 @@ function Dashboard({
  * Sign-ups week by week (lib/affiliates/activity.ts) over the totals. Visits
  * have no dates (a running count), so they're a total only.
  */
-function Activity({ dashboard }: { dashboard: AffiliateDashboard }) {
+function Activity({
+  dashboard,
+  weeks,
+}: {
+  dashboard: AffiliateDashboard;
+  weeks: SignUpWeek[];
+}) {
   const t = use(getAppTranslations("app.settings.affiliate.page"));
   const empty = dashboard.signUps === 0;
   return (
@@ -533,7 +552,7 @@ function Activity({ dashboard }: { dashboard: AffiliateDashboard }) {
           </div>
         ) : (
           <ScansChart
-            data={dashboard.signUpWeeks}
+            data={weeks}
             interval="week"
             label={t("signUps")}
             tickInterval="day"

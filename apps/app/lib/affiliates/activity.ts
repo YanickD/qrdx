@@ -2,7 +2,8 @@
 // Activity chart). Visits to the link are a running count without dates
 // (affiliate.click_count: no cookie, nothing stored per visit), so only
 // sign-ups, which each have a referral row with its date, can be drawn over
-// time. Pure, so the weeks can be tested without a database.
+// time. Pure, so the weeks can be tested without a database; the query is
+// activity-server.ts.
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
