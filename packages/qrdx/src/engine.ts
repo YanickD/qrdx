@@ -93,6 +93,15 @@ export { DEFAULT_SIZE } from "./constants";
 export * from "./detection";
 export * from "./download";
 export {
+  downloadQRAs3DPrint,
+  downloadQRAsIsometric,
+  getQRAs3DPrint,
+  getQRAsIsometricPNG,
+  getQRAsIsometricSVG,
+  type IsometricFormat,
+  type Print3DFormat,
+} from "./download-3d";
+export {
   downloadPrintEPS,
   EPS_IMAGE_FILL_REASON,
   type EPSOptions,
@@ -176,6 +185,15 @@ export {
 } from "./helpers";
 export * from "./ico";
 export {
+  ISOMETRIC_DEFAULTS,
+  ISOMETRIC_HEIGHT_LIMITS,
+  ISOMETRIC_VIEWS,
+  type IsometricOptions,
+  type IsometricRaise,
+  type IsometricView,
+  toIsometricSVGString,
+} from "./isometric";
+export {
   Fragment,
   h,
   isQRNode,
@@ -250,6 +268,22 @@ export {
 } from "./part-markers";
 export { getQRAsSVGNode } from "./plain";
 export * from "./print";
+export {
+  getPrint3DDefaultWidth,
+  getQR3DModel,
+  getQRAs3MF,
+  getQRAsSTL,
+  meshToSTL,
+  PRINT_3D_DEFAULTS,
+  PRINT_3D_FORMATS,
+  PRINT_3D_LIMITS,
+  PRINT_3D_MIN_MODULE_MM,
+  PRINT_3D_MIN_QUIET_ZONE,
+  type Print3DOptions,
+  type Print3DRaise,
+  type QR3DModel,
+  type QRMesh,
+} from "./print-3d";
 export {
   getQRCodeData,
   getQRCodeSVGProps,

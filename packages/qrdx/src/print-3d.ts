@@ -643,9 +643,10 @@ export async function getQRAs3MF(props: QRProps, options: Print3DOptions = {}): 
   const { strToU8, zipSync } = await import("fflate");
   return zipSync(
     {
+      // Flat paths: no folder entries, which some package readers refuse
       "[Content_Types].xml": strToU8(CONTENT_TYPES),
-      _rels: { ".rels": strToU8(RELATIONSHIPS) },
-      "3D": { "3dmodel.model": strToU8(model3MFXml(model)) },
+      "_rels/.rels": strToU8(RELATIONSHIPS),
+      "3D/3dmodel.model": strToU8(model3MFXml(model)),
     },
     { level: 6 }
   );

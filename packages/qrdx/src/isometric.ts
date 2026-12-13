@@ -115,9 +115,10 @@ export const ISOMETRIC_SIDE_MIX = { left: 0.7, right: 0.85 } as const;
 
 /**
  * The same for the walls inside the pockets when the light modules rise:
- * they sit inside the dark modules, so they lean further to the dark colour.
+ * they sit inside the dark modules, so they lean further to the dark colour
+ * (zbar missed a coloured code with a half-module height at 0.7 and 0.85).
  */
-export const ISOMETRIC_POCKET_MIX = { left: 0.7, right: 0.85 } as const;
+export const ISOMETRIC_POCKET_MIX = { left: 0.85, right: 0.93 } as const;
 
 // ── Geometry helpers ───────────────────────────────────────────────────────
 

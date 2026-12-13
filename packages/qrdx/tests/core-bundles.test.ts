@@ -71,7 +71,7 @@ describe("React-free bundles", () => {
     if (!existsSync(dist("vanilla.browser.mjs"))) return;
     const code = read("vanilla.browser.mjs");
     // Only the optional, on-demand imports a page maps itself
-    expect(imports(code)).toEqual(["jspdf", "jsqr"]);
+    expect(imports(code)).toEqual(["fflate", "jspdf", "jsqr"]);
     expect(code).not.toMatch(/\bfrom\s*["']/);
     // The official frame library's data stays out (it ships next to it)
     expect(code).not.toMatch(/allergen-info/);
