@@ -41,6 +41,7 @@ import {
   Gallery,
   Global,
   Grid2,
+  I3Dcube,
   type Icon,
   Image,
   Import,
@@ -105,6 +106,16 @@ import { useAuthStore } from "@/store/auth-store";
 import { useQREditorStore } from "@/store/editor-store";
 import { usePreferencesStore } from "@/store/preferences-store";
 import type { DownloadOptions as DownloadOptionsType } from "@/types/theme";
+import {
+  downloadThreeD,
+  THREE_D_DEFAULTS,
+  ThreeDOptions,
+  ThreeDPreview,
+  type ThreeDSettings,
+  ThreeDSummary,
+  threeDFilename,
+  threeDPrintError,
+} from "./download-3d";
 import { useDownloadDialogStore } from "./download-dialog-store";
 import { BULK_FROM_EDITOR_HREF } from "./more-menu";
 
@@ -255,6 +266,10 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
   const [printBleed, setPrintBleed] = React.useState(0);
   const [cropMarks, setCropMarks] = React.useState(false);
   const [colorMode, setColorMode] = React.useState<PrintColorMode>("rgb");
+  // "3D" under More formats (download-3d.tsx): kept for the visit, not saved
+  const [threeD, setThreeD] = React.useState(false);
+  const [threeDSettings, setThreeDSettings] =
+    React.useState<ThreeDSettings>(THREE_D_DEFAULTS);
 
   // What the "Scanned from about" field shows while it differs from the
   // width's own distance: someone typing, or a link's printDistance.
@@ -560,6 +575,34 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
     }
   };
 
+  // The 3D picture and print files draw the code on its own background
+  const threeDName = threeDFilename(printProps, threeDSettings);
+  const threeDError = threeD
+    ? threeDPrintError(printProps, threeDSettings, t)
+    : "";
+  const handleThreeDDownload = async () => {
+    if (threeDError) return;
+    setIsDownloading(true);
+    try {
+      await downloadThreeD(printProps, threeDSettings, threeDName);
+      emitSound("download");
+      track("qr_downloaded", {
+        format: `3d-${threeDSettings.kind === "picture" ? threeDSettings.pictureFile : threeDSettings.printFile}`,
+        source: "playground",
+        ...downloadedProps(),
+      });
+      toast.success(t("downloadedFilename", { filename: threeDName }));
+      afterDownload();
+    } catch (error) {
+      console.error("Error downloading the 3D file:", error);
+      toast.error(
+        error instanceof Error ? error.message : t("failedToDownloadQrCode"),
+      );
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
   const copySvg = async () => {
     try {
       await navigator.clipboard.writeText(await getSVGString(qrProps));
@@ -577,12 +620,14 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
       <div
         className="mx-auto grid aspect-square w-full max-w-36 place-items-center overflow-hidden rounded-[14px] border p-3 sm:max-w-none [&_svg]:h-auto [&_svg]:max-h-full [&_svg]:max-w-full"
         style={
-          tab === "image" && transparent
+          tab === "image" && (transparent || threeD)
             ? CHECKERBOARD
             : { backgroundColor: "#ffffff" }
         }
       >
-        {value ? (
+        {value && tab === "image" && threeD ? (
+          <ThreeDPreview props={printProps} settings={threeDSettings} />
+        ) : value ? (
           <QRCodeSVG {...(tab === "print" ? printProps : qrProps)} size={220} />
         ) : (
           <p className="text-muted-foreground px-4 text-center text-xs">
@@ -591,7 +636,9 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
         )}
       </div>
       <dl className="text-muted-foreground grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-xs">
-        {tab === "image" ? (
+        {tab === "image" && threeD ? (
+          <ThreeDSummary props={printProps} settings={threeDSettings} />
+        ) : tab === "image" ? (
           <>
             <dt>{t("format")}</dt>
             <dd className="text-foreground text-end">
@@ -695,13 +742,16 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                     aria-labelledby="dl-format"
                     className="grid w-full grid-cols-6"
                     onValueChange={(next) => {
-                      if (next)
-                        updateDownloadOption("format", next as ImageFormat);
+                      if (!next) return;
+                      setThreeD(false);
+                      updateDownloadOption("format", next as ImageFormat);
                     }}
                     spacing={2}
                     type="single"
                     value={
-                      FORMATS.some((item) => item.id === format) ? format : ""
+                      !threeD && FORMATS.some((item) => item.id === format)
+                        ? format
+                        : ""
                     }
                   >
                     {FORMATS.map((item) => (
@@ -731,15 +781,19 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                     aria-labelledby="dl-more-formats"
                     className="grid w-full grid-cols-6"
                     onValueChange={(next) => {
-                      if (next)
+                      if (!next) return;
+                      setThreeD(next === "3d");
+                      if (next !== "3d")
                         updateDownloadOption("format", next as ImageFormat);
                     }}
                     spacing={2}
                     type="single"
                     value={
-                      MORE_FORMATS.some((item) => item.id === format)
-                        ? format
-                        : ""
+                      threeD
+                        ? "3d"
+                        : MORE_FORMATS.some((item) => item.id === format)
+                          ? format
+                          : ""
                     }
                   >
                     {MORE_FORMATS.map((item) => (
@@ -758,9 +812,23 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                         </span>
                       </ToggleGroupItem>
                     ))}
+                    <ToggleGroupItem
+                      className={cn(
+                        toggleTileClass,
+                        "h-auto min-h-14 flex-col gap-1 px-1 py-1.5 text-xs font-medium",
+                      )}
+                      value="3d"
+                    >
+                      <I3Dcube className="size-4" />
+                      <span className="whitespace-normal text-center leading-tight">
+                        {t("threeD.tile")}
+                      </span>
+                    </ToggleGroupItem>
                   </ToggleGroup>
                   <p className="text-muted-foreground mt-2 text-xs text-pretty">
-                    {t(`formatHints.${formatInfo?.id ?? "png"}`)}
+                    {threeD
+                      ? t("threeD.hint")
+                      : t(`formatHints.${formatInfo?.id ?? "png"}`)}
                   </p>
                   {epsBlocked && (
                     <p className="text-muted-foreground mt-1 text-xs text-pretty">
@@ -769,7 +837,7 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                   )}
                 </section>
 
-                {!iconSizes && (
+                {!(iconSizes || threeD) && (
                   <section>
                     <span className={sectionLabel} id="dl-size">
                       {t("size")}
@@ -848,7 +916,20 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                   </section>
                 )}
 
-                <section className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                {threeD && (
+                  <ThreeDOptions
+                    onChange={setThreeDSettings}
+                    props={printProps}
+                    settings={threeDSettings}
+                  />
+                )}
+
+                <section
+                  className={cn(
+                    "flex flex-wrap items-center justify-between gap-x-6 gap-y-3",
+                    threeD && "hidden",
+                  )}
+                >
                   {!iconSizes && (
                     <div className="flex items-center gap-2.5">
                       <span
@@ -913,7 +994,7 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                   </div>
                 </section>
 
-                {printIntent && (
+                {printIntent && !threeD && (
                   <div className="flex items-start gap-3">
                     <Printer
                       aria-hidden
@@ -935,20 +1016,27 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                   </div>
                 )}
 
-                {sizeError && (
+                {sizeError && !threeD && (
                   <p className="text-destructive flex items-center gap-1.5 text-sm">
                     <InfoCircle className="size-4 shrink-0" />
                     {sizeError}
                   </p>
                 )}
 
-                {format === "gif" && gifRefusal && (
+                {!threeD && format === "gif" && gifRefusal && (
                   <p
                     className="text-destructive flex items-start gap-1.5 text-sm"
                     role="alert"
                   >
                     <InfoCircle className="mt-0.5 size-4 shrink-0" />
                     {gifRefusalText}
+                  </p>
+                )}
+
+                {threeDError && (
+                  <p className="text-destructive flex items-center gap-1.5 text-sm">
+                    <InfoCircle className="size-4 shrink-0" />
+                    {threeDError}
                   </p>
                 )}
               </TabsContent>
@@ -978,7 +1066,20 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
             </div>
 
             <div className="flex flex-col-reverse gap-2 border-t px-6 py-4 sm:flex-row sm:items-center">
-              {tab === "image" ? (
+              {tab === "image" && threeD ? (
+                <Button
+                  className="min-w-0 sm:flex-1"
+                  disabled={isDownloading || !!threeDError || !value}
+                  onClick={handleThreeDDownload}
+                >
+                  {isDownloading ? <ModuleOrbit aria-hidden /> : <Import />}
+                  <span className="truncate">
+                    {isDownloading
+                      ? t("preparing")
+                      : t("downloadFilename", { filename: threeDName })}
+                  </span>
+                </Button>
+              ) : tab === "image" ? (
                 <>
                   <Button
                     disabled={!value}

@@ -137,7 +137,9 @@ export function checkMesh(mesh: ReadMesh): MeshReport {
     const corner = [0, 1, 2].map(
       (k) => shared[mesh.triangles[t * 3 + k] as number] as number
     ) as [number, number, number];
-    const [a, b, c] = corner.map((id) => points[id] as [number, number, number]) as [
+    const [a, b, c] = corner.map(
+      (id) => points[id] as [number, number, number]
+    ) as [
       [number, number, number],
       [number, number, number],
       [number, number, number],
@@ -181,7 +183,10 @@ export function checkMesh(mesh: ReadMesh): MeshReport {
       crowded++;
     }
     const [from, to] = pair.split(",");
-    if ((directed.get(`${from},${to}`) ?? 0) > 1 || (directed.get(`${to},${from}`) ?? 0) > 1) {
+    if (
+      (directed.get(`${from},${to}`) ?? 0) > 1 ||
+      (directed.get(`${to},${from}`) ?? 0) > 1
+    ) {
       flipped++;
     }
   }
@@ -203,8 +208,16 @@ export function checkMesh(mesh: ReadMesh): MeshReport {
   for (let t = 0; t < count; t++) {
     roots.add(find(t));
   }
-  const min: [number, number, number] = [Infinity, Infinity, Infinity];
-  const max: [number, number, number] = [-Infinity, -Infinity, -Infinity];
+  const min: [number, number, number] = [
+    Number.POSITIVE_INFINITY,
+    Number.POSITIVE_INFINITY,
+    Number.POSITIVE_INFINITY,
+  ];
+  const max: [number, number, number] = [
+    Number.NEGATIVE_INFINITY,
+    Number.NEGATIVE_INFINITY,
+    Number.NEGATIVE_INFINITY,
+  ];
   for (const point of points) {
     for (let k = 0; k < 3; k++) {
       min[k] = Math.min(min[k] as number, point[k] as number);
@@ -246,10 +259,10 @@ export function renderTopDown(
   pixels: number,
   colorOf: (mesh: ReadMesh, z: number) => [number, number, number]
 ): { data: Uint8ClampedArray; width: number; height: number } {
-  let minX = Infinity;
-  let minY = Infinity;
-  let maxX = -Infinity;
-  let maxY = -Infinity;
+  let minX = Number.POSITIVE_INFINITY;
+  let minY = Number.POSITIVE_INFINITY;
+  let maxX = Number.NEGATIVE_INFINITY;
+  let maxY = Number.NEGATIVE_INFINITY;
   for (const mesh of meshes) {
     for (let i = 0; i < mesh.positions.length; i += 3) {
       minX = Math.min(minX, mesh.positions[i] as number);
@@ -262,16 +275,14 @@ export function renderTopDown(
   const margin = Math.round(pixels * 0.08);
   const size = pixels + 2 * margin;
   const scale = pixels / span;
-  const depth = new Float64Array(size * size).fill(-Infinity);
+  const depth = new Float64Array(size * size).fill(Number.NEGATIVE_INFINITY);
   const data = new Uint8ClampedArray(size * size * 4).fill(255);
   for (const mesh of meshes) {
     const p = mesh.positions;
     for (let t = 0; t < mesh.triangles.length; t += 3) {
-      const [a, b, c] = [0, 1, 2].map((k) => (mesh.triangles[t + k] as number) * 3) as [
-        number,
-        number,
-        number,
-      ];
+      const [a, b, c] = [0, 1, 2].map(
+        (k) => (mesh.triangles[t + k] as number) * 3
+      ) as [number, number, number];
       const ax = p[a] as number;
       const ay = p[a + 1] as number;
       const bx = p[b] as number;
@@ -283,7 +294,9 @@ export function renderTopDown(
       if (area <= 1e-12) {
         continue;
       }
-      const z = ((p[a + 2] as number) + (p[b + 2] as number) + (p[c + 2] as number)) / 3;
+      const z =
+        ((p[a + 2] as number) + (p[b + 2] as number) + (p[c + 2] as number)) /
+        3;
       const color = colorOf(mesh, z);
       const toPixel = (x: number, y: number): [number, number] => [
         margin + (x - minX) * scale,
@@ -296,8 +309,14 @@ export function renderTopDown(
       const x1 = Math.min(size - 1, Math.ceil(Math.max(px0, px1, px2)));
       const y0 = Math.max(0, Math.floor(Math.min(py0, py1, py2)));
       const y1 = Math.min(size - 1, Math.ceil(Math.max(py0, py1, py2)));
-      const edge = (xa: number, ya: number, xb: number, yb: number, x: number, y: number) =>
-        (xb - xa) * (y - ya) - (yb - ya) * (x - xa);
+      const edge = (
+        xa: number,
+        ya: number,
+        xb: number,
+        yb: number,
+        x: number,
+        y: number
+      ) => (xb - xa) * (y - ya) - (yb - ya) * (x - xa);
       const total = edge(px0, py0, px1, py1, px2, py2);
       for (let y = y0; y <= y1; y++) {
         for (let x = x0; x <= x1; x++) {

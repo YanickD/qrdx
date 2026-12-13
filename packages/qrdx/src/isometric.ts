@@ -376,7 +376,8 @@ function serialize(node: SvgNode, attrs: Record<string, string> = {}): string {
     .map(([name, value]) => ` ${name}="${escapeXml(value)}"`)
     .join("");
   const inner =
-    escapeXml(node.text) + node.children.map((child) => serialize(child)).join("");
+    escapeXml(node.text) +
+    node.children.map((child) => serialize(child)).join("");
   return `<${node.name}${written}>${inner}</${node.name}>`;
 }
 
@@ -804,7 +805,12 @@ export function toIsometricSVGString(
   };
 
   /** Side faces, a backing of each group first, then back to front. */
-  const drawSides = (pieces: Piece[], groups: Map<string, WallGroup>, shapes: Shape[], tuck: boolean) => {
+  const drawSides = (
+    pieces: Piece[],
+    groups: Map<string, WallGroup>,
+    shapes: Shape[],
+    tuck: boolean
+  ) => {
     const paintOf = (group: WallGroup) => {
       const shape = shapes[group.shape] as Shape;
       const mid = (group.top + group.bottom) / 2;
@@ -822,8 +828,7 @@ export function toIsometricSVGString(
         byGroup.set(piece.group, [piece]);
       }
     }
-    const top = (group: WallGroup) =>
-      group.top + (tuck ? TUCK * UNIT : 0);
+    const top = (group: WallGroup) => group.top + (tuck ? TUCK * UNIT : 0);
     // The backing hides the hairline seams between pieces drawn apart
     for (const [key, list] of byGroup) {
       const group = groups.get(key) as WallGroup;
@@ -921,7 +926,14 @@ export function toIsometricSVGString(
         const s = ink[shape] as Shape;
         const key = `${side}|${isUrl(s.fill) ? `${s.fill}|${matrixKey(s.matrix)}` : s.fill}|${s.alpha}`;
         if (!groups.has(key)) {
-          groups.set(key, { shape, side, bottom: 0, top: h, stand: groundColor, mix: ISOMETRIC_SIDE_MIX });
+          groups.set(key, {
+            shape,
+            side,
+            bottom: 0,
+            top: h,
+            stand: groundColor,
+            mix: ISOMETRIC_SIDE_MIX,
+          });
         }
         return key;
       },
@@ -1009,7 +1021,8 @@ export function toIsometricSVGString(
           shape.fill !== first.fill ||
           shape.alpha !== first.alpha ||
           shape.evenOdd !== first.evenOdd ||
-          (isUrl(shape.fill) && matrixKey(shape.matrix) !== matrixKey(first.matrix))
+          (isUrl(shape.fill) &&
+            matrixKey(shape.matrix) !== matrixKey(first.matrix))
         ) {
           break;
         }

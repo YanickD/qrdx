@@ -285,7 +285,10 @@ function gridMesh(
     return nw === se && ne === sw && nw !== ne;
   };
   // Grid point (i, j) to millimetres: x across, y up (the code's top row last)
-  const point = (i: number, j: number): Point2 => [i * moduleMm, (n - j) * moduleMm];
+  const point = (i: number, j: number): Point2 => [
+    i * moduleMm,
+    (n - j) * moduleMm,
+  ];
   const gap = PRINT_3D_CORNER_GAP;
   const toward = (from: Point2, to: Point2): Point2 => [
     from[0] + (to[0] - from[0]) * gap,
@@ -382,7 +385,11 @@ function edgeSideOf(
 }
 
 /** The parts of `range` not filled by `across`, cut at every level in `bands`. */
-function exposed(range: [number, number], across: Interval, bands: number[]): [number, number][] {
+function exposed(
+  range: [number, number],
+  across: Interval,
+  bands: number[]
+): [number, number][] {
   const parts: [number, number][] = [];
   const [lo, hi] = range;
   const pieces: [number, number][] = across
@@ -404,7 +411,13 @@ function exposed(range: [number, number], across: Interval, bands: number[]): [n
 }
 
 /** A box from z0 to z1 over [0, width]². */
-function boxMesh(width: number, z0: number, z1: number, name: string, color: string): QRMesh {
+function boxMesh(
+  width: number,
+  z0: number,
+  z1: number,
+  name: string,
+  color: string
+): QRMesh {
   const mesh = new MeshBuilder();
   const square: Point2[] = [
     [0, 0],
@@ -422,12 +435,20 @@ function boxMesh(width: number, z0: number, z1: number, name: string, color: str
 
 function solidColor(value: QRProps["fgColor"], fallback: string): string {
   const parsed = parseColor(getSolidColor(value, fallback));
-  return parsed && parsed.a > 0 ? toHex6({ ...parsed, a: 1 }) : toHex6(parseColor(fallback) ?? { r: 255, g: 255, b: 255, a: 1 });
+  return parsed && parsed.a > 0
+    ? toHex6({ ...parsed, a: 1 })
+    : toHex6(parseColor(fallback) ?? { r: 255, g: 255, b: 255, a: 1 });
 }
 
-function checkRange(name: string, value: number, limits: { min: number; max: number }) {
+function checkRange(
+  name: string,
+  value: number,
+  limits: { min: number; max: number }
+) {
   if (!(Number.isFinite(value) && value >= limits.min && value <= limits.max)) {
-    throw new RangeError(`${name} must be between ${limits.min} and ${limits.max} mm`);
+    throw new RangeError(
+      `${name} must be between ${limits.min} and ${limits.max} mm`
+    );
   }
 }
 
@@ -438,11 +459,15 @@ function checkRange(name: string, value: number, limits: { min: number; max: num
  * (the light modules rising swap them); gradients print as their first
  * colour. Throws a RangeError for sizes outside `PRINT_3D_LIMITS`.
  */
-export function getQR3DModel(props: QRProps, options: Print3DOptions = {}): QR3DModel {
+export function getQR3DModel(
+  props: QRProps,
+  options: Print3DOptions = {}
+): QR3DModel {
   const { modules: grid, quietZone } = getPrint3DGrid(props);
   const count = grid.length;
   const widthMm = options.widthMm ?? getPrint3DDefaultWidth(props);
-  const moduleHeightMm = options.moduleHeightMm ?? PRINT_3D_DEFAULTS.moduleHeightMm;
+  const moduleHeightMm =
+    options.moduleHeightMm ?? PRINT_3D_DEFAULTS.moduleHeightMm;
   const baseMm = options.baseMm ?? PRINT_3D_DEFAULTS.baseMm;
   const raise = options.raise ?? PRINT_3D_DEFAULTS.raise;
   checkRange("Width", widthMm, PRINT_3D_LIMITS.widthMm);
@@ -452,7 +477,9 @@ export function getQR3DModel(props: QRProps, options: Print3DOptions = {}): QR3D
     throw new RangeError('raise must be "dark" or "light"');
   }
   const moduleMm = widthMm / count;
-  const raised = grid.map((row) => row.map((dark) => (raise === "dark" ? dark : !dark)));
+  const raised = grid.map((row) =>
+    row.map((dark) => (raise === "dark" ? dark : !dark))
+  );
   const ink = solidColor(props.fgColor, DEFAULT_FGCOLOR);
   const paper = solidColor(props.bgColor, DEFAULT_BGCOLOR);
   const plateColor = raise === "dark" ? paper : ink;
@@ -496,7 +523,10 @@ function addCutFloors(
 ) {
   const n = raised.length;
   const at = (c: number, r: number) => Boolean(raised[r]?.[c]);
-  const point = (i: number, j: number): Point2 => [i * moduleMm, (n - j) * moduleMm];
+  const point = (i: number, j: number): Point2 => [
+    i * moduleMm,
+    (n - j) * moduleMm,
+  ];
   const gap = PRINT_3D_CORNER_GAP;
   for (let j = 1; j < n; j++) {
     for (let i = 1; i < n; i++) {
@@ -509,7 +539,15 @@ function addCutFloors(
       }
       const here = point(i, j);
       // Each raised cell's corner at (i, j): its neighbours along its two edges
-      const cells: [number, number][] = nw ? [[i - 1, j - 1], [i, j]] : [[i, j - 1], [i - 1, j]];
+      const cells: [number, number][] = nw
+        ? [
+            [i - 1, j - 1],
+            [i, j],
+          ]
+        : [
+            [i, j - 1],
+            [i - 1, j],
+          ];
       for (const [c, r] of cells) {
         const corners: [number, number][] = [
           [c, r + 1],
@@ -520,8 +558,14 @@ function addCutFloors(
         const k = corners.findIndex(([ci, cj]) => ci === i && cj === j);
         const before = point(...(corners[(k + 3) % 4] as [number, number]));
         const after = point(...(corners[(k + 1) % 4] as [number, number]));
-        const a = [here[0] + (before[0] - here[0]) * gap, here[1] + (before[1] - here[1]) * gap] as Point2;
-        const b = [here[0] + (after[0] - here[0]) * gap, here[1] + (after[1] - here[1]) * gap] as Point2;
+        const a = [
+          here[0] + (before[0] - here[0]) * gap,
+          here[1] + (before[1] - here[1]) * gap,
+        ] as Point2;
+        const b = [
+          here[0] + (after[0] - here[0]) * gap,
+          here[1] + (after[1] - here[1]) * gap,
+        ] as Point2;
         mesh.triangle(
           mesh.vertex(a[0], a[1], z1),
           mesh.vertex(here[0], here[1], z1),
@@ -583,7 +627,10 @@ export function meshToSTL(mesh: QRMesh, header = "QRdx 3D print"): Uint8Array {
  * The code as a binary STL for 3D printing: the plate and the raised
  * modules as one solid (see `getQR3DModel`), in millimetres.
  */
-export function getQRAsSTL(props: QRProps, options: Print3DOptions = {}): Uint8Array {
+export function getQRAsSTL(
+  props: QRProps,
+  options: Print3DOptions = {}
+): Uint8Array {
   return meshToSTL(getQR3DModel(props, options).solid);
 }
 
@@ -638,7 +685,10 @@ const RELATIONSHIPS =
  * printer with two filaments prints them in two colours. The zip is written
  * with fflate, loaded when this is called.
  */
-export async function getQRAs3MF(props: QRProps, options: Print3DOptions = {}): Promise<Uint8Array> {
+export async function getQRAs3MF(
+  props: QRProps,
+  options: Print3DOptions = {}
+): Promise<Uint8Array> {
   const model = getQR3DModel(props, options);
   const { strToU8, zipSync } = await import("fflate");
   return zipSync(

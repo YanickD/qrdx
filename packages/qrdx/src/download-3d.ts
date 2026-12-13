@@ -48,9 +48,15 @@ export async function getQRAsIsometricPNG(
   const svg = await getQRAsIsometricSVG(props, options);
   const width = Math.round(options.size ?? ISOMETRIC_DEFAULTS.size);
   // The picture's height follows its viewBox (x y width height)
-  const box = svg.match(/viewBox="([^"]+)"/)?.[1]?.split(" ").map(Number);
+  const [, , boxWidth = 0, boxHeight = 0] =
+    svg
+      .match(/viewBox="([^"]+)"/)?.[1]
+      ?.split(" ")
+      .map(Number) ?? [];
   const height =
-    box && box[2] && box[3] ? Math.max(Math.round((width * box[3]) / box[2]), 1) : width;
+    boxWidth > 0 && boxHeight > 0
+      ? Math.max(Math.round((width * boxHeight) / boxWidth), 1)
+      : width;
   const image = new Image();
   const bytes = new TextEncoder().encode(svg);
   const binary = Array.from(bytes, (byte) => String.fromCharCode(byte)).join(

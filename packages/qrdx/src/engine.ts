@@ -272,6 +272,7 @@ export { getQRAsSVGNode } from "./plain";
 export * from "./print";
 export {
   getPrint3DDefaultWidth,
+  getPrint3DGrid,
   getQR3DModel,
   getQRAs3MF,
   getQRAsSTL,

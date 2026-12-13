@@ -89,7 +89,10 @@ export async function getQRAsIsometricPNG(
     : null;
   let props: QRProps = qrProps;
   if (imageSettings && logo) {
-    props = { ...qrProps, imageSettings: { ...imageSettings, src: logo.dataUrl } };
+    props = {
+      ...qrProps,
+      imageSettings: { ...imageSettings, src: logo.dataUrl },
+    };
   } else if (imageSettings) {
     const { imageSettings: _left, ...withoutLogo } = qrProps;
     props = withoutLogo;
