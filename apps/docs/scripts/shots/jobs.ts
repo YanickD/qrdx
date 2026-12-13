@@ -923,7 +923,7 @@ export const JOBS: Job[] = [
     id: "account-security",
     look: "window",
     title: "Profile and security",
-    alt: "The security part of the Profile & security page: two-step verification with its Turn on button, passkeys with one named Work laptop, and the devices signed in to the account.",
+    alt: "The security part of the Profile & security page: the Two-step verification card, marked Off, with passkeys (one named Work laptop), the authenticator app and the Turn on button in its footer, then the Sessions card with Sign out everywhere else in its head.",
     pages: [
       "/docs/help/privacy-and-security/account-security",
       "/docs/help/privacy-and-security/two-step-verification",
@@ -959,7 +959,7 @@ export const JOBS: Job[] = [
     id: "passkeys",
     look: "window",
     title: "Passkeys on the account",
-    alt: "The Two-step verification section of Profile & security, where passkeys live: the Passkeys row with a passkey named Work laptop, when it was added, its options menu and the Add passkey button, between the two-step verification switch and the authenticator app.",
+    alt: "The Two-step verification card of Profile & security, where passkeys live: the Passkeys row with a passkey named Work laptop, when it was added, its options menu and the Add passkey button, above the authenticator app and the card's Turn on footer.",
     pages: ["/docs/help/privacy-and-security/passkeys"],
     route: "/settings/account",
     steps: async (page) => {
@@ -1294,7 +1294,7 @@ export const JOBS: Job[] = [
     id: "workspace-switcher",
     look: "focus",
     title: "The workspace switcher",
-    alt: "The workspace switcher at the top of the sidebar, open: the person's own workspace and Harbor Lane Coffee, Create workspace, and links to Plan & usage, Team members and Settings.",
+    alt: "The workspace switcher at the foot of the sidebar, opened upward: the person's own workspace and Harbor Lane Coffee, Create workspace, and links to Plan & usage, Team members and Settings.",
     pages: ["/docs/teams", "/docs/help/teams/create-and-invite"],
     route: "{ws}",
     steps: async (page) => {
@@ -1333,7 +1333,7 @@ export const JOBS: Job[] = [
     id: "workspace-danger-zone",
     look: "window",
     title: "Leaving or deleting a workspace",
-    alt: "The Danger zone at the bottom of a workspace's General settings for its only owner: Leave workspace, with the note to make another member an owner first, and Delete workspace, with what deleting does and its button.",
+    alt: "The Danger zone at the bottom of a workspace's General settings for its only owner, a card edged in red: Leave workspace, with the note to make another member an owner first, and Delete workspace, with what deleting does, and its button in the card's footer.",
     pages: ["/docs/help/teams/seats"],
     route: "{ws}/settings",
     steps: async (page) => {
@@ -1355,18 +1355,20 @@ export const JOBS: Job[] = [
     id: "affiliate-settings",
     look: "window",
     title: "The affiliate program page",
-    alt: "The Affiliate program page in Settings for an approved affiliate: the referral link with its Copy button, the code with Change once, counts of link visits, sign-ups and paying customers, and the earnings on hold, payable and paid.",
+    alt: "The Affiliate program page in Settings for an approved affiliate: the referral link with its Copy button, the terms and the link as a QR code with Download; sign-ups per week with counts of link visits, sign-ups and paying customers; the earnings on hold, payable and paid with Payout settings; and the Overview, Commissions, Payouts and Settings tabs with the Share your link, Print your code and Get paid cards.",
     pages: ["/docs/help/account-and-billing/affiliate-program"],
     route: "/settings/affiliate",
     // Tall enough for the Overview tab's cards under the tabs.
     viewport: { width: 1440, height: 1400 },
     steps: async (page) => {
       await page.waitText("Your referral link");
-      // The link as a code beside it encodes this server's address.
+      // The link as a code, beside it and on the Print your code card,
+      // encodes this server's address.
       const code = await page.evaluate<string>(
         `() => { const match = document.body.innerText.match(/\\/r\\/([\\w-]+)/); if (!match) throw new Error("No referral link"); return match[1]; }`,
       );
       await codeOnQrdx(page, "Your referral link as a QR code", `/r/${code}`);
+      await codeOnQrdx(page, "Print your code", `/r/${code}`);
     },
   },
   {
@@ -1414,7 +1416,7 @@ export const JOBS: Job[] = [
     id: "two-step-card",
     look: "window",
     title: "The Two-step verification card",
-    alt: "The Two-step verification section in Profile & security: two-step verification off with its Turn on button, and under it the passkeys and the authenticator app that can be the second step.",
+    alt: "The Two-step verification card in Profile & security, marked Off: the passkeys (one named Work laptop) and the authenticator app that can be the second step, and the Turn on button in the card's footer.",
     pages: ["/docs/help/privacy-and-security/two-step-verification"],
     route: "/settings/account",
     steps: async (page) => {
@@ -1452,7 +1454,7 @@ export const JOBS: Job[] = [
     id: "sessions-card",
     look: "window",
     title: "Where you are signed in",
-    alt: "The Sessions section in Profile & security: the devices signed in to the account and the Sign out everywhere else button.",
+    alt: "The Sessions card in Profile & security: the one device signed in to the account, this one, and the Sign out everywhere else button in the card's head, unavailable while no other device is signed in.",
     pages: ["/docs/help/privacy-and-security/account-security"],
     route: "/settings/account",
     steps: async (page) => {
