@@ -9,6 +9,8 @@ const DEG = Math.PI / 180;
 const FACED_FOV = 1.2;
 
 export interface Stage {
+  /** True when frames change over time (falling snow): keep drawing */
+  readonly animated: boolean;
   /** Parts drawn, one per block (for checks) */
   readonly blockCount: number;
   dispose: () => void;
@@ -17,6 +19,18 @@ export interface Stage {
   resize: () => void;
   /** 0 = at an angle, 1 = facing the viewer (the readable code) */
   setTurn: (turn: number) => void;
+  /**
+   * Draws the current view once at `width` × `height` pixels and returns it
+   * as a PNG data URL (for downloads); the canvas keeps its size.
+   */
+  snapshot: (width: number, height: number, time?: number) => string;
+}
+
+export interface StageOptions {
+  link: string;
+  /** False for reduced motion: no falling snow */
+  motion?: boolean;
+  scene: SceneDefinition;
 }
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -24,7 +38,7 @@ const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 
 export function createStage(
   canvas: HTMLCanvasElement,
-  { link, scene: definition }: { link: string; scene: SceneDefinition }
+  { link, motion = true, scene: definition }: StageOptions
 ): Stage {
   const matrix = getSceneMatrix(link);
   const rand = createRandom(seedFrom(`${definition.id}:${link}`));
@@ -73,9 +87,15 @@ export function createStage(
 
   scene.add(createGround(definition.ground, half));
   scene.add(createBed(matrix.dark, definition.bed));
-  const parts = definition.build({ blocks, rand, size: matrix.size });
+  const parts = definition.build({
+    blocks,
+    dark: matrix.dark,
+    rand,
+    size: matrix.size,
+  });
   scene.add(parts);
-  const snow = definition.snow > 0 ? createSnow(definition.snow, half) : null;
+  const snow =
+    motion && definition.snow > 0 ? createSnow(definition.snow, half) : null;
   if (snow) {
     scene.add(snow.points);
   }
@@ -93,7 +113,9 @@ export function createStage(
     const radius = lerp(half * angled.zoom, half * 1.0, t);
     const pitch = lerp(angled.pitch, 90, t);
     const yaw = lerp(angled.yaw, 0, t);
-    const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+    const aspect =
+      aspectOverride ??
+      canvas.clientWidth / Math.max(1, canvas.clientHeight);
     const tanV = Math.tan((fov / 2) * DEG);
     const distance = radius / Math.min(tanV, tanV * aspect);
     camera.fov = fov;
@@ -130,6 +152,7 @@ export function createStage(
     }
   };
 
+  let aspectOverride: number | null = null;
   const resize = () => {
     renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
     applyTurn();
@@ -137,7 +160,26 @@ export function createStage(
   resize();
 
   return {
+    animated: snow !== null,
     blockCount: blocks.length,
+    snapshot(width, height, time = 0) {
+      const ratio = renderer.getPixelRatio();
+      const previous = new THREE.Vector2();
+      renderer.getSize(previous);
+      renderer.setPixelRatio(1);
+      renderer.setSize(width, height, false);
+      aspectOverride = width / height;
+      applyTurn();
+      snow?.update(time);
+      renderer.render(scene, camera);
+      const url = canvas.toDataURL("image/png");
+      aspectOverride = null;
+      renderer.setPixelRatio(ratio);
+      renderer.setSize(previous.x, previous.y, false);
+      applyTurn();
+      renderer.render(scene, camera);
+      return url;
+    },
     setTurn(next) {
       turn = clamp01(next);
       applyTurn();

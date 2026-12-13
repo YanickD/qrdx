@@ -4,6 +4,8 @@ import type { Block, BlockLimits } from "../partition";
 /** What a scene builder gets: the parts to draw and the code's size. */
 export interface BuildContext {
   blocks: Block[];
+  /** The code's modules, row by row, `true` for dark (no quiet zone) */
+  dark: readonly (readonly boolean[])[];
   rand: () => number;
   /** Modules across the symbol, without the quiet zone */
   size: number;
