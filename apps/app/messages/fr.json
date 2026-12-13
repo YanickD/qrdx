@@ -235,7 +235,7 @@
       "start": "Essayez Pro gratuitement pendant {days, number} jours",
       "note": "Une carte est nécessaire. Après l’essai, Pro est facturé {interval, select, year {{price} par an} other {{price} par mois}}, sauf si vous résiliez dans Gérer la facturation avant la fin de l’essai. Vous recevez un e-mail de rappel {reminderDays, number} jours avant.",
       "noteNoPrice": "Une carte est nécessaire. Après l’essai, le prix de Pro est facturé, sauf si vous résiliez dans Gérer la facturation avant la fin de l’essai. Vous recevez un e-mail de rappel {reminderDays, number} jours avant.",
-      "whenItEnds": "Pendant l’essai, l’art IA et le chat IA restent au quota du plan Gratuit. Si vous résiliez, vous passez au plan Gratuit et vos codes continuent de rediriger. À partir du {freezeFromDate}, les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver.",
+      "whenItEnds": "Pendant l’essai, l’art IA et le chat IA restent limités au quota du plan Gratuit. Si vous annulez, vous passez au plan Gratuit et vos codes continuent de rediriger ; à partir du {freezeFromDate}, les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver : ils continuent d’enregistrer les scans, mais pour les consulter, il faut passer à un plan supérieur.",
       "started": "Votre essai de Pro court jusqu’au {date}. Ensuite, {interval, select, year {{price} par an} other {{price} par mois}}, sauf si vous résiliez dans Gérer la facturation avant cette date.",
       "errors": {
         "alreadyUsed": "Ce compte a déjà bénéficié d’un essai gratuit, d’un aperçu de Pro ou d’un abonnement, il ne peut donc pas démarrer d’essai. Vous pouvez toujours passer à Pro.",
@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Archivez-en un pour libérer de la place.} landingPages {Supprimez-en une pour libérer de la place.} storage {Supprimez les fichiers dont vous n’avez plus besoin pour libérer de la place.} teamSeats {Révoquez une invitation en attente pour libérer de la place.} customDomains {Retirez-en un pour libérer de la place.} savedThemes {Supprimez-en un pour libérer de la place.} oauthApps {Supprimez-en une pour libérer de la place.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Les codes existants continuent de rediriger.} landingPages {Les pages existantes restent en ligne.} formResponses {Les pages restent en ligne. Les formulaires acceptent de nouveau des réponses après la réinitialisation.} storage {Les fichiers que vous avez importés restent disponibles.} customDomains {Les domaines connectés continuent de fonctionner.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "En savoir plus"
     }
   },
   "community": {
@@ -5223,7 +5226,7 @@
           "couldntSaveDomain": "Impossible d’enregistrer le domaine."
         },
         "dataConnectionPanel": {
-          "aNewSpreadsheetWithEvery": "Une nouvelle feuille de calcul avec chaque scan des codes de l’espace de travail (du plus ancien au plus récent, jusqu’à 50 000) : heure, code, pays, ville, appareil, OS, navigateur, référent et langue. Pour un seul code, utilisez Exporter sur la page du code ; pour les réponses d’un formulaire, sur l’écran Réponses de la page.",
+          "aNewSpreadsheetWithEvery": "Une nouvelle feuille de calcul avec chaque scan des codes de l’espace de travail (du plus ancien au plus récent, jusqu’à 50 000) : heure, code, pays, ville, appareil, OS, navigateur, référent et langue. Les codes au-delà de la limite de l’offre Gratuit sont exclus tant que l’espace de travail n’est pas passé à une offre supérieure. Pour un seul code, utilisez Exporter sur la page du code ; pour les réponses d’un formulaire, sur l’écran Réponses de la page.",
           "lastExport": "Dernier export :",
           "rows": "lignes.",
           "openSheet": "Ouvrir la feuille",
@@ -5669,8 +5672,9 @@
           "botsAndLinkPreviewsAre": "Les robots et les aperçus de liens ne sont pas comptés. Les localisations proviennent de l’adresse IP du visiteur, qui n’est jamais stockée.",
           "scansAcrossEveryDynamicCode": "Scans de tous les codes dynamiques de cet espace de travail.",
           "dateRange": "Période",
-          "yourPlanKeepsAShorter": "Votre offre conserve un historique de scans plus court",
+          "yourPlanKeepsAShorter": "Votre offre affiche un historique de scans plus court",
           "comparePlans": "Comparer les offres",
+          "frozenLeftOut": "{count, plural, one {# code au-delà de la limite de l’offre Gratuit : <link>passez à une offre supérieure pour voir ses scans</link>} other {# codes au-delà de la limite de l’offre Gratuit : <link>passez à une offre supérieure pour voir leurs scans</link>}}",
           "dynamicCodes": "Codes dynamiques",
           "totalScans": "Total des scans",
           "scansInRange": "Scans sur la période",
@@ -6009,7 +6013,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Quand les gens scannent",
           "lastDays": "{days, number} derniers jours, {timeZone}",
+          "lastMonths": "{months, plural, one {Dernier mois} other {# derniers mois}}, {timeZone}",
           "lastDaysBusiest": "{days, number} derniers jours, {timeZone} · heure de pointe {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {Dernier mois} other {# derniers mois}}, {timeZone} · heure de pointe {hour}:00",
           "hourOfDay": "Heure du jour",
           "dayOfWeek": "Jour de la semaine",
           "aBSplit": "Répartition A/B",
@@ -6037,10 +6043,11 @@
         },
         "analyticsTab": {
           "exportCsv": "Exporter en CSV",
-          "yourPlanKeepsValueValue2": "Votre offre conserve {value}. {value2} <link>Comparer les offres</link>",
+          "yourPlanKeepsValueValue2": "Votre offre affiche {value}. {value2} <link>Comparer les offres</link>",
           "useWithNfc": "Utiliser avec NFC",
           "scansOverTime": "Scans dans le temps",
           "scansPerDayLastDays": "Scans par jour, {days, number} derniers jours (UTC)",
+          "scansPerDayLastMonths": "{months, plural, one {Scans par jour, dernier mois (UTC)} other {Scans par jour, {months} derniers mois (UTC)}}",
           "botsAndLinkPreviewsAre": "Les robots et les aperçus de liens ne sont pas comptés. Les pays et les villes proviennent de l’adresse IP du visiteur, qui n’est jamais stockée ; les positions précises proviennent uniquement des personnes qui ont choisi de les partager.",
           "dateRange": "Période",
           "totalScans": "Total des scans",
@@ -6048,6 +6055,7 @@
           "uniqueVisitors": "Visiteurs uniques",
           "lastScan": "Dernier scan",
           "lastDaysDaysTapsCome": "{days, number} derniers jours. Les taps passent par le lien NFC du code.",
+          "lastMonthsTapsCome": "{months, plural, one {Dernier mois.} other {# derniers mois.}} Les contacts arrivent par le lien NFC du code.",
           "topCountries": "Principaux pays",
           "topCities": "Principales villes",
           "devices": "Appareils",
@@ -6058,13 +6066,22 @@
           "unknown": "Inconnu",
           "everyScan": "chaque scan",
           "daysDaysOfScanHistory": "{days, number} jours d’historique des scans",
-          "valueKeepsValue2": "{value} conserve {value2}",
+          "monthsOfScanHistory": "{months, plural, one {# mois d’historique des scans} other {# mois d’historique des scans}}",
+          "valueKeepsValue2": "{value} affiche {value2}",
           "valueAndValue2": "{value} et {value2}.",
           "yearsOfScanHistory": "{years, plural, one {# an d’historique de scans} other {# ans d’historique de scans}}",
           "allTime": "Depuis toujours",
           "sinceDateUtc": "Depuis le {date} (UTC)",
           "sinceDateTapsCome": "Depuis le {date}. Les contacts NFC passent par le lien NFC du code.",
           "scansPerIntervalSince": "Scans par {interval, select, week {semaine} month {mois} other {jour}}, depuis le {date} (UTC)"
+        },
+        "analyticsLock": {
+          "title": "Les statistiques de ce code exigent une mise à niveau",
+          "body": "Il dépasse la limite de codes actifs du plan Gratuit. Chaque scan est toujours enregistré : passez à une offre supérieure pour voir ses graphiques et ses répartitions.",
+          "stillRecorded": "Chaque scan est toujours enregistré",
+          "upgrade": "Passer à une offre supérieure",
+          "askUpgrade": "Demandez à un propriétaire de l’espace de travail ou à un membre chargé de la facturation de changer d’offre.",
+          "dataDownload": "<link>Télécharger mes données</link> dans les Paramètres inclut toujours chaque scan des codes que vous avez créés."
         },
         "changeTypeDialog": {
           "theyStaySavedAndWork": "Ils restent enregistrés et refonctionnent si vous revenez en arrière.",
@@ -6294,10 +6311,12 @@
           "noOneSharedTheirLocation": "Personne n’a partagé sa position sur cette période.",
           "preciseLocations": "Positions précises",
           "sharedByScannersWhoAllowed": "Partagées par les personnes qui ont accepté, arrondies à environ 100 m. Distinctes des pays et villes basés sur l’adresse IP ci-dessus. {days, number} derniers jours.",
+          "sharedByScannersWhoAllowedMonths": "Partagée par les personnes qui ont autorisé le partage, arrondie à environ 100 m. Distincte des pays et des villes déterminés par adresse IP ci-dessus. {months, plural, one {Dernier mois.} other {# derniers mois.}}",
           "asked": "Demandées",
           "shared": "Partagées",
           "allowed": "Autorisées",
           "noScansAskedForA": "Aucun scan n’a encore demandé de position au cours des {days, number} derniers jours.",
+          "noScansAskedForAMonths": "{months, plural, one {Aucun scan n’a encore demandé de position au cours du dernier mois.} other {Aucun scan n’a encore demandé de position au cours des # derniers mois.}}",
           "thisCodeDoesntAskScanners": "Ce code ne demande pas leur position aux personnes qui scannent.",
           "sharedByScannersWhoAllowedSince": "Partagé par les utilisateurs qui ont autorisé le scan avec localisation, arrondi à environ 100 m. Distinct des pays et villes déterminés par IP ci-dessus. Depuis le {date}.",
           "noScansAskedForASince": "Aucun scan n’a demandé de localisation depuis le {date}."
@@ -6598,7 +6617,7 @@
           "editDesignInPlayground": "Modifier le design dans Playground",
           "printReadyFile": "PDF ou EPS prêt à imprimer",
           "shortLinkCopied": "Lien court copié",
-          "frozenNote": "Gelé : cet espace de travail est sur l’offre Gratuit avec plus de codes actifs que Gratuit n’en comprend, donc ce code continue de rediriger mais ne peut pas être modifié et ses scans ne sont pas enregistrés. La mise en pause, la reprise, l’archivage, l’export et le téléchargement restent possibles.",
+          "frozenNote": "Gelé : cet espace de travail est sur le plan Gratuit avec plus de codes actifs que ce plan n’en inclut. Ce code continue donc de rediriger et d’enregistrer les scans, mais il ne peut pas être modifié et ses statistiques nécessitent une mise à niveau pour être consultées. La mise en pause, la reprise, l’archivage et le téléchargement fonctionnent toujours.",
           "frozenUpgrade": "Améliorer",
           "frozenChoose": "Choisir les codes à garder",
           "howItWorks": "Comment ça marche"
@@ -7190,7 +7209,7 @@
           "held": "Contrôle sécurité",
           "heldTitle": "En attente de vérification de sécurité avant sa mise en ligne. Des questions ? {email}",
           "frozen": "Gelé",
-          "frozenTitle": "Gelé au-delà de la limite Gratuit : il continue de rediriger, mais ne peut pas être modifié et ses scans ne sont pas enregistrés tant que vous n’avez pas amélioré votre offre ou choisi les codes à garder",
+          "frozenTitle": "Gelé au-delà de la limite de l’offre Gratuit : il continue de rediriger et d’enregistrer les scans, mais il ne peut pas être modifié et ses statistiques nécessitent une offre supérieure pour être consultées, tant que vous ne changez pas d’offre ou ne choisissez pas les codes à conserver",
           "expired": "Expiré",
           "expiredTitle": "Expiré : sa date de fin est passée, les scans mènent donc vers l’URL de secours ou une page neutre tant que vous n’avez pas effacé la date",
           "scanLimit": "Limite de scans atteinte",
@@ -7234,7 +7253,7 @@
         },
         "frozenNotice": {
           "title": "{frozen, plural, one {# code est gelé} other {# codes sont gelés}}",
-          "body": "Avec l’offre Gratuit, cet espace de travail garde {limit, plural, one {# code dynamique actif modifiable et mesuré} other {# codes dynamiques actifs modifiables et mesurés}}. Les autres continuent de rediriger, mais ne peuvent pas être modifiés et leurs scans ne sont pas enregistrés tant que vous n’avez pas amélioré votre offre ou choisi les codes à garder.",
+          "body": "Avec l’offre Gratuit, cet espace de travail conserve {limit, plural, one {# QR code dynamique actif modifiable} other {# QR codes dynamiques actifs modifiables}}, avec leurs statistiques. Les autres continuent de rediriger et d’enregistrer les scans, mais ne peuvent pas être modifiés et leurs statistiques nécessitent une offre supérieure pour être consultées, tant que vous ne changez pas d’offre ou ne choisissez pas les codes à conserver.",
           "choose": "Choisir les codes à garder",
           "upgrade": "Améliorer",
           "howItWorks": "Comment ça marche",
@@ -7246,9 +7265,9 @@
           "allCodes": "Tous les codes",
           "title": "Choisir les codes à garder",
           "unlimited": "L’offre de cet espace de travail n’impose aucune limite de codes actifs : aucun code n’est gelé.",
-          "intro": "Avec l’offre Gratuit, cet espace de travail garde {limit, plural, one {# code dynamique actif modifiable et mesuré} other {# codes dynamiques actifs modifiables et mesurés}}, et {counted, number} comptent dans cette limite. Cochez les codes à garder ; un code ne peut être gardé qu’une fois un autre abandonné, et les autres continuent de rediriger mais sont gelés. <link>Comment ça marche</link>",
-          "introReadOnly": "Avec l’offre Gratuit, cet espace de travail garde {limit, plural, one {# code dynamique actif modifiable et mesuré} other {# codes dynamiques actifs modifiables et mesurés}}, et {counted, number} comptent dans cette limite. Un propriétaire, un administrateur ou un membre de cet espace de travail peut choisir lesquels garder ; les autres continuent de rediriger mais sont gelés. <link>Comment ça marche</link>",
-          "nothingFrozen": "Aucun code n’est gelé, il n’y a donc rien à choisir ici. Si cet espace de travail a un jour plus de codes actifs que ce que l’offre Gratuit permet de garder ({limit, number}), les codes ayant le plus de scans restent modifiables et mesurés et vous pouvez en choisir d’autres ici. <link>Comment ça marche</link>",
+          "intro": "Avec l’offre Gratuit, cet espace de travail conserve {limit, plural, one {# QR code dynamique actif modifiable} other {# QR codes dynamiques actifs modifiables}}, avec leurs statistiques, et {counted, number} sont comptés dans cette limite. Cochez les codes à conserver ; un code ne peut être conservé qu’après en avoir abandonné un autre, et les autres continuent de rediriger et d’enregistrer les scans mais sont gelés. <link>Comment ça marche</link>",
+          "introReadOnly": "Avec l’offre Gratuit, cet espace de travail conserve {limit, plural, one {# QR code dynamique actif modifiable} other {# QR codes dynamiques actifs modifiables}}, avec leurs statistiques, et {counted, number} sont comptés dans cette limite. Un propriétaire, un administrateur ou un membre de cet espace de travail peut choisir lesquels conserver ; les autres continuent de rediriger et d’enregistrer les scans mais sont gelés. <link>Comment ça marche</link>",
+          "nothingFrozen": "Aucun code n’est gelé, il n’y a donc rien à choisir ici. Si cet espace de travail a un jour plus de codes actifs que l’offre Gratuit n’en permet ({limit, number}), les codes comptant le plus de scans restent modifiables, avec leurs statistiques, et vous pouvez en choisir d’autres ici. <link>Comment ça marche</link>",
           "chosenOfLimit": "{chosen, number} sur {limit, number} conservés",
           "viewOnly": "Vous disposez d’un accès en lecture seule, ce paramètre ne peut donc pas être modifié.",
           "scans": "{formatted} {count, plural, one {scan} other {scans}}",
@@ -8513,7 +8532,7 @@
             "proPreview": {
               "title": "Essai Pro",
               "endsOn": "Se termine le {date}.",
-              "whenItEnds": "À la fin de l’essai, vos codes continuent de rediriger et les nouveaux éléments comptent de nouveau dans les limites du plan Gratuit. À partir du {freezeFromDate}, si vous avez plus de codes actifs que le plan Gratuit n’en inclut à la fin de l’essai, seuls ce nombre de codes restent modifiables et mesurés, et les autres sont gelés, comme à la fin d’un plan payant. L’art IA et le chat IA restent limités au quota du plan Gratuit pendant l’essai.",
+              "whenItEnds": "À la fin, vos codes continuent de rediriger et les nouveaux éléments comptent de nouveau dans les limites de l’offre Gratuit. À partir du {freezeFromDate}, si vous avez plus de codes actifs que l’offre Gratuit n’en inclut à la fin, seul ce nombre reste modifiable, avec leurs statistiques, et les autres sont gelés, comme à la fin d’une offre payante : ils continuent d’enregistrer les scans, et pour les consulter, il faut passer à une offre supérieure. L’art IA et le chat IA restent au quota de l’offre Gratuit pendant l’essai.",
               "buyToKeep": "Pour conserver Pro ensuite, achetez-le ici."
             },
             "teamPlan": "Le forfait de cet espace de travail provient de l’abonnement d’un propriétaire ou d’un membre chargé de la facturation.",
@@ -8650,7 +8669,7 @@
           "customSlug": "Une fin de lien que vous choisissez au lieu d’une fin aléatoire",
           "scanEmails": "E-mails au premier scan d’un code et à {first, number}, {second, number} et {third, number} scans, plus un récapitulatif hebdomadaire",
           "linkControls": "Mots de passe, dates de début et de fin, et limites de scans",
-          "fullHistory": "Consultez l’historique de tous vos scans, pas seulement {years, plural, one {celui de la dernière année} other {celui des # dernières années}}",
+          "fullHistory": "Revoyez tous les scans, pas seulement ceux {months, plural, one {du dernier mois} other {des # derniers mois}}",
           "price": "Pro coûte {month} par mois ou {year} par an.",
           "seePro": "Voir Pro",
           "hide": "Masquer",
@@ -8988,17 +9007,23 @@
       },
       "scanLabels": {
         "rangeDays": "{days, plural, one {# jour} other {# jours}}",
+        "rangeMonths": "{months, plural, one {# mois} other {# mois}}",
         "rangeYears": "{years, plural, one {# an} other {# ans}}",
         "lastDaysUtc": "{days, number} derniers jours (UTC)",
+        "lastMonthsUtc": "{months, plural, one {Dernier mois (UTC)} other {# derniers mois (UTC)}}",
         "lastYearsUtc": "{years, plural, one {Dernière année (UTC)} other {# dernières années (UTC)}}",
         "allCodesLastDays": "Tous les codes, {days, number} derniers jours",
+        "allCodesLastMonths": "{months, plural, one {Tous les codes, dernier mois} other {Tous les codes, # derniers mois}}",
         "allCodesLastYears": "{years, plural, one {Tous les codes, dernière année} other {Tous les codes, # dernières années}}",
         "allCodesPerDayLastDays": "Tous les codes, par jour, {days, number} derniers jours (UTC)",
+        "allCodesPerDayLastMonths": "{months, plural, one {Tous les codes, par jour, dernier mois (UTC)} other {Tous les codes, par jour, # derniers mois (UTC)}}",
         "allCodesPerDayLastYears": "{years, plural, one {Tous les codes, par jour, dernière année (UTC)} other {Tous les codes, par jour, # dernières années (UTC)}}",
         "sinceTheCodeWasCreated": "Depuis la création du code",
         "sinceEachCodeWasCreated": "Depuis la création de chaque code",
         "eachVisitorCountsOncePerDay": "Chaque visiteur compte une fois par jour",
         "directNoReferrer": "Direct (sans référent)",
+        "olderScansLocked": "{months, plural, one {Scans datant de plus de # mois : <link>passez à une offre supérieure pour les voir</link>} other {Scans datant de plus de # mois : <link>passez à une offre supérieure pour les voir</link>}}",
+        "olderScansLockedDays": "Scans datant de plus de {days, number} jours : <link>passez à une offre supérieure pour les voir</link>",
         "devices": {
           "mobile": "Mobile",
           "tablet": "Tablette",
@@ -9898,7 +9923,7 @@
       "greeting": "Bonjour {name},",
       "ends": "Votre essai gratuit de Pro se termine le {date}. Rien ne vous sera facturé.",
       "after": "Rien de ce que vous avez créé ne cesse de fonctionner : vos QR codes dynamiques continuent de rediriger et vos pages restent en ligne. Votre compte repasse à Gratuit : les nouveaux codes, pages et autres éléments sont de nouveau soumis aux limites du plan Gratuit.",
-      "overLimit": "Si, à la fin, vous avez plus de codes actifs que ce que le plan Gratuit inclut, seul ce nombre de codes reste modifiable et mesuré (ceux que vous choisissez, sinon les plus scannés) ; les autres continuent de rediriger mais sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez les codes à conserver.",
+      "overLimit": "Si vous avez, à son terme, plus de codes actifs que n’en inclut le plan Gratuit, seul ce nombre de codes reste modifiable, avec leurs statistiques (ceux que vous choisissez, sinon les plus scannés) ; les autres continuent de rediriger et d’enregistrer les scans, mais sont gelés, et consulter leurs scans nécessite une mise à niveau, jusqu’à ce que vous passiez à un plan supérieur ou choisissiez les codes à conserver.",
       "keep": "Si vous souhaitez conserver Pro, vous pouvez l’acheter avant ou après la fin de l’essai.",
       "button": "Voir les prix de Pro",
       "reply": "Si quelque chose vous a gêné, répondez à cet e-mail. Une personne lit chaque réponse.",
@@ -9944,7 +9969,7 @@
       "scanLimitMax": "La limite de scans est trop élevée",
       "planRequired": "Les mots de passe, les planifications, les limites de scans et les URL de secours font partie de Pro.",
       "endBeforeStart": "La date de fin doit être postérieure à la date de début",
-      "frozen": "Ce code est gelé : l’espace de travail est sur le plan Gratuit avec plus de codes actifs que ce plan n’en inclut, donc sa destination, son design et ses options ne peuvent pas être modifiés. Passez l’espace de travail à un plan supérieur, ou choisissez ce code parmi ceux à conserver (Codes → Choisir les codes à garder). La mise en pause, la reprise, l’archivage, l’export, le téléchargement et la suppression restent possibles."
+      "frozen": "Ce code est gelé : l’espace de travail est sur Gratuit avec plus de codes actifs que Gratuit n’en inclut, donc sa destination, son design et ses options ne peuvent pas être modifiés. Passez l’espace de travail à un plan supérieur, ou choisissez celui-ci parmi les codes à conserver (Codes → Choisir les codes à conserver). La mise en pause, la reprise, l’archivage, le téléchargement et la suppression restent disponibles."
     },
     "marketing": {
       "signIn": "Connectez-vous pour gérer ce code.",
@@ -9963,7 +9988,7 @@
         "conversions": "{plan, select, pro {Le suivi des conversions est une fonctionnalité Pro.} business {Le suivi des conversions est une fonctionnalité Business.} other {Le suivi des conversions n’est pas inclus dans votre offre.}} Vous pouvez toujours désactiver ou supprimer ce qui est déjà configuré.",
         "preciseLocation": "{plan, select, pro {La localisation précise des scans est une fonctionnalité Pro.} business {La localisation précise des scans est une fonctionnalité Business.} other {La localisation précise des scans n’est pas incluse dans votre offre.}} Vous pouvez toujours désactiver ou supprimer ce qui est déjà configuré."
       },
-      "frozen": "Ce code est gelé : l’espace de travail est sur le plan Gratuit avec plus de codes actifs que ce plan n’en inclut, donc sa destination, son design et ses options ne peuvent pas être modifiés. Passez l’espace de travail à un plan supérieur, ou choisissez ce code parmi ceux à conserver (Codes → Choisir les codes à garder). La mise en pause, la reprise, l’archivage, l’export, le téléchargement et la suppression restent possibles."
+      "frozen": "Ce code est gelé : l’espace de travail est sur Gratuit avec plus de codes actifs que Gratuit n’en inclut, donc sa destination, son design et ses options ne peuvent pas être modifiés. Passez l’espace de travail à un plan supérieur, ou choisissez celui-ci parmi les codes à conserver (Codes → Choisir les codes à conserver). La mise en pause, la reprise, l’archivage, le téléchargement et la suppression restent disponibles."
     },
     "landingPages": {
       "signIn": "Connectez-vous pour gérer les pages.",
@@ -9980,7 +10005,7 @@
       "signIn": "Connectez-vous pour gérer les QR codes dynamiques.",
       "failed": "Une erreur s’est produite.",
       "nothingToUpdate": "Rien à mettre à jour",
-      "frozen": "Ce code est gelé : l’espace de travail est sur le plan Gratuit avec plus de codes actifs que ce plan n’en inclut, donc sa destination, son design et ses options ne peuvent pas être modifiés. Passez l’espace de travail à un plan supérieur, ou choisissez ce code parmi ceux à conserver (Codes → Choisir les codes à garder). La mise en pause, la reprise, l’archivage, l’export, le téléchargement et la suppression restent possibles."
+      "frozen": "Ce code est gelé : l’espace de travail est sur Gratuit avec plus de codes actifs que Gratuit n’en inclut, donc sa destination, son design et ses options ne peuvent pas être modifiés. Passez l’espace de travail à un plan supérieur, ou choisissez celui-ci parmi les codes à conserver (Codes → Choisir les codes à conserver). La mise en pause, la reprise, l’archivage, le téléchargement et la suppression restent disponibles."
     },
     "customDomains": {
       "signIn": "Connectez-vous pour gérer les domaines personnalisés.",

@@ -235,7 +235,7 @@
       "start": "Wypróbuj Pro za darmo przez {days, number} dni",
       "note": "Wymagana jest karta. Po okresie próbnym Pro kosztuje {interval, select, year {{price} rocznie} other {{price} miesięcznie}}, chyba że anulujesz w Manage billing przed jego końcem. {reminderDays, number} dni przed końcem dostaniesz e-mail z przypomnieniem.",
       "noteNoPrice": "Wymagana jest karta. Po okresie próbnym zostanie pobrana opłata za Pro, chyba że anulujesz w Manage billing przed jego końcem. {reminderDays, number} dni przed końcem dostaniesz e-mail z przypomnieniem.",
-      "whenItEnds": "Podczas okresu próbnego AI art i AI chat działają w limicie planu Darmowy. Jeśli anulujesz, przejdziesz na plan Darmowy, a Twoje kody nadal będą przekierowywać. Od {freezeFromDate} kody ponad limit planu Darmowy są zamrożone, dopóki nie przejdziesz na wyższy plan albo nie wybierzesz, które zachować.",
+      "whenItEnds": "Grafiki AI i czat AI mieszczą się w okresie próbnym w limicie planu Darmowy. Jeśli anulujesz, przechodzisz na plan Darmowy, a twoje kody nadal przekierowują. Od {freezeFromDate} kody ponad limitem planu Darmowy są zamrożone, dopóki nie przejdziesz na wyższy plan albo nie wybierzesz, które zachować. Nadal rejestrują skany, ale ich podgląd wymaga wyższego planu.",
       "started": "Twój okres próbny Pro trwa do {date}. Potem {interval, select, year {{price} rocznie} other {{price} miesięcznie}}, chyba że wcześniej anulujesz w Manage billing.",
       "errors": {
         "alreadyUsed": "To konto korzystało już z darmowego okresu próbnego, podglądu Pro lub subskrypcji, więc nie może rozpocząć okresu próbnego. Nadal możesz przejść na Pro.",
@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Zarchiwizuj jeden, aby zrobić miejsce.} landingPages {Usuń jedną, aby zrobić miejsce.} storage {Usuń niepotrzebne pliki, aby zrobić miejsce.} teamSeats {Cofnij oczekujące zaproszenie, aby zrobić miejsce.} customDomains {Usuń jedną, aby zrobić miejsce.} savedThemes {Usuń jeden, aby zrobić miejsce.} oauthApps {Usuń jedną, aby zrobić miejsce.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Istniejące kody nadal przekierowują.} landingPages {Istniejące strony pozostają aktywne.} formResponses {Strony pozostają aktywne. Formularze znowu przyjmują odpowiedzi po resecie.} storage {Przesłane pliki nadal są dostępne.} customDomains {Połączone domeny nadal działają.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "Dowiedz się więcej"
     }
   },
   "community": {
@@ -5223,7 +5226,7 @@
           "couldntSaveDomain": "Nie udało się zapisać domeny."
         },
         "dataConnectionPanel": {
-          "aNewSpreadsheetWithEvery": "Nowy arkusz z każdym skanem kodów z przestrzeni roboczej (od najstarszych, do 50 000): czas, kod, kraj, miasto, urządzenie, system, przeglądarka, źródło odwołania i język. Dla jednego kodu użyj Eksportu na stronie kodu, a dla odpowiedzi z formularzy – na ekranie Odpowiedzi danej strony.",
+          "aNewSpreadsheetWithEvery": "Nowy arkusz ze wszystkimi skanami kodów przestrzeni roboczej (od najstarszych, maksymalnie 50000): czas, kod, kraj, miasto, urządzenie, system operacyjny, przeglądarka, strona odsyłająca i język. Kody ponad limit planu Darmowy są pomijane do czasu ulepszenia planu przestrzeni. Dla jednego kodu użyj opcji Eksportuj na stronie kodu; dla odpowiedzi z formularza – na ekranie Odpowiedzi danej strony.",
           "lastExport": "Ostatni eksport:",
           "rows": "wierszy.",
           "openSheet": "Otwórz arkusz",
@@ -5669,8 +5672,9 @@
           "botsAndLinkPreviewsAre": "Boty i podglądy linków nie są liczone. Lokalizacje pochodzą z adresu IP odwiedzającego, który nigdy nie jest zapisywany.",
           "scansAcrossEveryDynamicCode": "Skany wszystkich dynamicznych kodów w tej przestrzeni roboczej.",
           "dateRange": "Zakres dat",
-          "yourPlanKeepsAShorter": "Twój plan przechowuje krótszą historię skanów",
+          "yourPlanKeepsAShorter": "Twój plan pokazuje krótszą historię skanów",
           "comparePlans": "Porównaj plany",
+          "frozenLeftOut": "{count, plural, one {# kod ponad limit planu Darmowy: <link>ulepsz plan, aby zobaczyć jego skany</link>} few {# kody ponad limit planu Darmowy: <link>ulepsz plan, aby zobaczyć ich skany</link>} many {# kodów ponad limit planu Darmowy: <link>ulepsz plan, aby zobaczyć ich skany</link>} other {# kodu ponad limit planu Darmowy: <link>ulepsz plan, aby zobaczyć ich skany</link>}}",
           "dynamicCodes": "Kody dynamiczne",
           "totalScans": "Skany łącznie",
           "scansInRange": "Skany w zakresie",
@@ -6009,7 +6013,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Kiedy ludzie skanują",
           "lastDays": "Ostatnie {days, number} dni, {timeZone}",
+          "lastMonths": "{months, plural, one {Ostatni miesiąc} few {Ostatnie # miesiące} many {Ostatnie # miesięcy} other {Ostatnie # miesiąca}}, {timeZone}",
           "lastDaysBusiest": "Ostatnie {days, number} dni, {timeZone} · najbardziej ruchliwa godzina {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {Ostatni miesiąc} few {Ostatnie # miesiące} many {Ostatnie # miesięcy} other {Ostatnie # miesiąca}}, {timeZone} · najbardziej ruchliwa godzina {hour}:00",
           "hourOfDay": "Godzina doby",
           "dayOfWeek": "Dzień tygodnia",
           "aBSplit": "Podział A/B",
@@ -6037,10 +6043,11 @@
         },
         "analyticsTab": {
           "exportCsv": "Eksportuj CSV",
-          "yourPlanKeepsValueValue2": "Twój plan zachowuje {value}. {value2} <link>Porównaj plany</link>",
+          "yourPlanKeepsValueValue2": "Twój plan pokazuje {value}. {value2} <link>Porównaj plany</link>",
           "useWithNfc": "Użyj z NFC",
           "scansOverTime": "Skany w czasie",
           "scansPerDayLastDays": "Skany dziennie, ostatnie {days, number} dni (UTC)",
+          "scansPerDayLastMonths": "{months, plural, one {Skany dziennie, ostatni miesiąc (UTC)} few {Skany dziennie, ostatnie # miesiące (UTC)} many {Skany dziennie, ostatnie # miesięcy (UTC)} other {Skany dziennie, ostatnie # miesiąca (UTC)}}",
           "botsAndLinkPreviewsAre": "Boty i podglądy linków nie są liczone. Kraje i miasta pochodzą z adresu IP odwiedzającego, który nigdy nie jest zapisywany; dokładne lokalizacje tylko od osób skanujących, które zdecydowały się je udostępnić.",
           "dateRange": "Zakres dat",
           "totalScans": "Wszystkie skany",
@@ -6048,6 +6055,7 @@
           "uniqueVisitors": "Unikalni odwiedzający",
           "lastScan": "Ostatni skan",
           "lastDaysDaysTapsCome": "Ostatnie {days, number} dni. Stuknięcia docierają przez link NFC kodu.",
+          "lastMonthsTapsCome": "{months, plural, one {Ostatni miesiąc.} few {Ostatnie # miesiące.} many {Ostatnie # miesięcy.} other {Ostatnie # miesiąca.}} Stuknięcia pochodzą z linku NFC kodu.",
           "topCountries": "Główne kraje",
           "topCities": "Główne miasta",
           "devices": "Urządzenia",
@@ -6058,13 +6066,22 @@
           "unknown": "Nieznane",
           "everyScan": "każdy skan",
           "daysDaysOfScanHistory": "{days, number} dni historii skanów",
-          "valueKeepsValue2": "{value} zachowuje {value2}",
+          "monthsOfScanHistory": "{months, plural, one {# miesiąc historii skanów} few {# miesiące historii skanów} many {# miesięcy historii skanów} other {# miesiąca historii skanów}}",
+          "valueKeepsValue2": "{value} pokazuje {value2}",
           "valueAndValue2": "{value} i {value2}.",
           "yearsOfScanHistory": "{years, plural, one {# rok historii skanów} few {# lata historii skanów} many {# lat historii skanów} other {# roku historii skanów}}",
           "allTime": "Cały okres",
           "sinceDateUtc": "Od {date} (UTC)",
           "sinceDateTapsCome": "Od {date}. Stuknięcia docierają przez link NFC kodu.",
           "scansPerIntervalSince": "Skany na {interval, select, week {tydzień} month {miesiąc} other {dzień}}, od {date} (UTC)"
+        },
+        "analyticsLock": {
+          "title": "Analityka tego kodu wymaga wyższego planu",
+          "body": "Kod przekracza limit aktywnych kodów planu Darmowy. Każdy skan nadal jest rejestrowany: przejdź na wyższy plan, aby zobaczyć jego wykresy i zestawienia.",
+          "stillRecorded": "Każdy skan nadal jest rejestrowany",
+          "upgrade": "Ulepsz, aby zobaczyć",
+          "askUpgrade": "Poproś właściciela przestrzeni roboczej lub członka odpowiedzialnego za rozliczenia o ulepszenie planu.",
+          "dataDownload": "<link>Pobierz moje dane</link> w Ustawieniach zawsze obejmuje każdy skan utworzonych przez Ciebie kodów."
         },
         "changeTypeDialog": {
           "theyStaySavedAndWork": "Pozostają zapisane i znowu działają, jeśli przełączysz z powrotem.",
@@ -6294,10 +6311,12 @@
           "noOneSharedTheirLocation": "W tym okresie nikt nie udostępnił swojej lokalizacji.",
           "preciseLocations": "Dokładne lokalizacje",
           "sharedByScannersWhoAllowed": "Udostępnione przez osoby skanujące, które się zgodziły, zaokrąglone do około 100 m. Osobno od krajów i miast na podstawie IP powyżej. Ostatnie {days, number} dni.",
+          "sharedByScannersWhoAllowedMonths": "Udostępniane przez osoby skanujące, które się na to zgodziły, zaokrąglone do około 100 m. Osobno od krajów i miast ustalanych na podstawie adresu IP powyżej. {months, plural, one {Ostatni miesiąc.} few {Ostatnie # miesiące.} many {Ostatnie # miesięcy.} other {Ostatnie # miesiąca.}}",
           "asked": "Zapytano",
           "shared": "Udostępnili",
           "allowed": "Zgoda",
           "noScansAskedForA": "W ciągu ostatnich {days, number} dni żaden skan jeszcze nie pytał o lokalizację.",
+          "noScansAskedForAMonths": "{months, plural, one {W ostatnim miesiącu żaden skan nie poprosił jeszcze o lokalizację.} few {W ostatnich # miesiącach żaden skan nie poprosił jeszcze o lokalizację.} many {W ostatnich # miesiącach żaden skan nie poprosił jeszcze o lokalizację.} other {W ostatnich # miesiąca żaden skan nie poprosił jeszcze o lokalizację.}}",
           "thisCodeDoesntAskScanners": "Ten kod nie prosi osób skanujących o lokalizację.",
           "sharedByScannersWhoAllowedSince": "Udostępnione przez osoby skanujące, które się zgodziły, zaokrąglone do około 100 m. Osobno od krajów i miast na podstawie IP powyżej. Od {date}.",
           "noScansAskedForASince": "Od {date} żaden skan jeszcze nie pytał o lokalizację."
@@ -6598,7 +6617,7 @@
           "editDesignInPlayground": "Edytuj projekt w Playground",
           "printReadyFile": "PDF lub EPS do druku",
           "shortLinkCopied": "Skopiowano krótki link",
-          "frozenNote": "Zamrożony: ta przestrzeń robocza korzysta z planu Darmowy i ma więcej aktywnych kodów, niż obejmuje ten plan, więc ten kod nadal przekierowuje, ale nie można go zmienić, a jego skany nie są rejestrowane. Wstrzymywanie, wznawianie, archiwizowanie, eksportowanie i pobieranie nadal działają.",
+          "frozenNote": "Zamrożony: ta przestrzeń robocza jest w planie Darmowy i ma więcej aktywnych kodów, niż on obejmuje, więc ten kod nadal przekierowuje i rejestruje skany, ale nie można go zmieniać, a aby zobaczyć jego analitykę, trzeba przejść na wyższy plan. Wstrzymywanie, wznawianie, archiwizowanie i pobieranie nadal działają.",
           "frozenUpgrade": "Ulepsz plan",
           "frozenChoose": "Wybierz kody do zachowania",
           "howItWorks": "Jak to działa"
@@ -7190,7 +7209,7 @@
           "held": "Kontrola bezpieczeństwa",
           "heldTitle": "Czeka na kontrolę bezpieczeństwa przed uruchomieniem. Pytania: {email}",
           "frozen": "Zamrożony",
-          "frozenTitle": "Zamrożony po przekroczeniu limitu planu Darmowy: nadal przekierowuje, ale nie można go zmienić, a jego skany nie są zapisywane, dopóki nie przejdziesz na wyższy plan lub nie wybierzesz kodów do zachowania",
+          "frozenTitle": "Zamrożony ponad limit planu Darmowy: nadal przekierowuje i rejestruje skany, ale nie można go zmieniać, a wyświetlenie jego analityki wymaga ulepszenia planu, dopóki nie ulepszysz planu lub nie wybierzesz kodów do zachowania",
           "expired": "Wygasł",
           "expiredTitle": "Wygasł: minęła jego data zakończenia, więc skany trafiają na zapasowy adres URL lub neutralną stronę, dopóki nie usuniesz daty",
           "scanLimit": "Osiągnięto limit skanów",
@@ -7234,7 +7253,7 @@
         },
         "frozenNotice": {
           "title": "{frozen, plural, one {# kod jest zamrożony} few {# kody są zamrożone} many {# kodów jest zamrożonych} other {# kodu jest zamrożone}}",
-          "body": "W planie Darmowy ta przestrzeń robocza zachowuje {limit, plural, one {# aktywny dynamiczny kod} few {# aktywne dynamiczne kody} many {# aktywnych dynamicznych kodów} other {# aktywnego dynamicznego kodu}} z możliwością edycji i pomiarów. Pozostałe nadal przekierowują, ale nie można ich zmieniać, a ich skany nie są rejestrowane, dopóki nie przejdziesz na wyższy plan lub nie wybierzesz, które kody zachować.",
+          "body": "W planie Darmowy w tej przestrzeni roboczej można edytować {limit, plural, one {# aktywny kod dynamiczny} few {# aktywne kody dynamiczne} many {# aktywnych kodów dynamicznych} other {# aktywnego kodu dynamicznego}} wraz z ich analityką. Pozostałe nadal przekierowują i rejestrują skany, ale nie można ich zmieniać, a wyświetlenie ich analityki wymaga ulepszenia planu, dopóki nie ulepszysz planu lub nie wybierzesz kodów do zachowania.",
           "choose": "Wybierz kody do zachowania",
           "upgrade": "Ulepsz",
           "howItWorks": "Jak to działa",
@@ -7246,9 +7265,9 @@
           "allCodes": "Wszystkie kody",
           "title": "Wybierz kody do zachowania",
           "unlimited": "Plan tej przestrzeni roboczej nie ma limitu aktywnych kodów, więc żaden kod nie jest zamrożony.",
-          "intro": "W planie Darmowy ta przestrzeń robocza zachowuje {limit, plural, one {# aktywny dynamiczny kod} few {# aktywne dynamiczne kody} many {# aktywnych dynamicznych kodów} other {# aktywnego dynamicznego kodu}} z możliwością edycji i pomiarów. Do limitu wlicza się kodów: {counted, number}. Zaznacz kody do zachowania; kod można zachować dopiero po odznaczeniu innego, a pozostałe nadal przekierowują, ale są zamrożone. <link>Jak to działa</link>",
-          "introReadOnly": "W planie Darmowy ta przestrzeń robocza zachowuje {limit, plural, one {# aktywny dynamiczny kod} few {# aktywne dynamiczne kody} many {# aktywnych dynamicznych kodów} other {# aktywnego dynamicznego kodu}} z możliwością edycji i pomiarów. Do limitu wlicza się kodów: {counted, number}. Właściciel, administrator lub członek tej przestrzeni roboczej może wybrać, które zachować; pozostałe nadal przekierowują, ale są zamrożone. <link>Jak to działa</link>",
-          "nothingFrozen": "Żaden kod nie jest zamrożony, więc nie ma tu nic do wyboru. Jeśli ta przestrzeń robocza kiedykolwiek będzie mieć więcej aktywnych kodów, niż może zachować w planie Darmowy ({limit, number}), kody z największą liczbą skanów pozostaną edytowalne i mierzone, a tutaj możesz wybrać inne. <link>Jak to działa</link>",
+          "intro": "W planie Darmowy w tej przestrzeni roboczej można edytować {limit, plural, one {# aktywny kod dynamiczny} few {# aktywne kody dynamiczne} many {# aktywnych kodów dynamicznych} other {# aktywnego kodu dynamicznego}} wraz z ich analityką, a do tego limitu wlicza się {counted, number}. Zaznacz kody do zachowania; kod można zachować dopiero po odrzuceniu innego, a pozostałe nadal przekierowują i rejestrują skany, ale są zamrożone. <link>Jak to działa</link>",
+          "introReadOnly": "W planie Darmowy w tej przestrzeni roboczej można edytować {limit, plural, one {# aktywny kod dynamiczny} few {# aktywne kody dynamiczne} many {# aktywnych kodów dynamicznych} other {# aktywnego kodu dynamicznego}} wraz z ich analityką, a do tego limitu wlicza się {counted, number}. Właściciel, administrator lub członek tej przestrzeni roboczej może wybrać, które kody zachować; pozostałe nadal przekierowują i rejestrują skany, ale są zamrożone. <link>Jak to działa</link>",
+          "nothingFrozen": "Żaden kod nie jest zamrożony, więc nie ma tu czego wybierać. Jeśli w tej przestrzeni roboczej kiedyś będzie więcej aktywnych kodów, niż można zachować w planie Darmowy ({limit, number}), edytowalne wraz z analityką pozostaną kody z największą liczbą skanów, a inne możesz wybrać tutaj. <link>Jak to działa</link>",
           "chosenOfLimit": "Zachowano {chosen, number} z {limit, number}",
           "viewOnly": "Masz dostęp tylko do odczytu, więc nie można tego zmienić.",
           "scans": "{formatted} {count, plural, one {skan} few {skany} many {skanów} other {skanu}}",
@@ -8513,7 +8532,7 @@
             "proPreview": {
               "title": "Wersja próbna Pro",
               "endsOn": "Kończy się {date}.",
-              "whenItEnds": "Gdy się skończy, Twoje kody nadal będą przekierowywać, a nowe rzeczy znów będą wliczane do limitów planu Darmowy. Od {freezeFromDate}, jeśli po zakończeniu okresu próbnego masz więcej aktywnych kodów, niż obejmuje plan Darmowy, tylko tyle z nich pozostanie edytowalnych i mierzonych, a pozostałe zostaną zamrożone, tak jak po zakończeniu płatnego planu. Grafiki AI i czat AI działają w trakcie okresu próbnego w ramach limitu planu Darmowy.",
+              "whenItEnds": "Gdy się skończy, Twoje kody nadal będą przekierowywać, a nowe elementy znów będą wliczane do limitów planu Darmowy. Od {freezeFromDate}, jeśli po jego zakończeniu masz więcej aktywnych kodów, niż obejmuje plan Darmowy, edytowalnych pozostanie tylko tyle, wraz z ich analityką, a reszta zostanie zamrożona, tak jak po zakończeniu płatnego planu: nadal rejestrują skany, a ich wyświetlenie wymaga ulepszenia planu. Grafika AI i czat AI w okresie próbnym pozostają przy limicie planu Darmowy.",
               "buyToKeep": "Aby zachować Pro po tym terminie, kup go tutaj."
             },
             "teamPlan": "Plan tego obszaru roboczego pochodzi z subskrypcji właściciela lub członka odpowiedzialnego za płatności.",
@@ -8650,7 +8669,7 @@
           "customSlug": "Końcówka linku wybrana przez Ciebie zamiast losowej",
           "scanEmails": "E-maile przy pierwszym skanie kodu oraz przy {first, number}, {second, number} i {third, number} skanach, a także tygodniowe podsumowanie",
           "linkControls": "Hasła, daty rozpoczęcia i zakończenia oraz limity skanów",
-          "fullHistory": "Wgląd we wszystkie skany, nie tylko z {years, plural, one {ostatniego roku} few {ostatnich # lat} many {ostatnich # lat} other {ostatnich # lat}}",
+          "fullHistory": "Przejrzyj każdy skan, nie tylko z {months, plural, one {ostatniego miesiąca} few {ostatnich # miesięcy} many {ostatnich # miesięcy} other {ostatnich # miesięcy}}",
           "price": "Pro kosztuje {month} miesięcznie lub {year} rocznie.",
           "seePro": "Zobacz Pro",
           "hide": "Ukryj",
@@ -8988,17 +9007,23 @@
       },
       "scanLabels": {
         "rangeDays": "{days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+        "rangeMonths": "{months, plural, one {# miesiąc} few {# miesiące} many {# miesięcy} other {# miesiąca}}",
         "rangeYears": "{years, plural, one {# rok} few {# lata} many {# lat} other {# roku}}",
         "lastDaysUtc": "Ostatnie {days, number} dni (UTC)",
+        "lastMonthsUtc": "{months, plural, one {Ostatni miesiąc (UTC)} few {Ostatnie # miesiące (UTC)} many {Ostatnie # miesięcy (UTC)} other {Ostatnie # miesiąca (UTC)}}",
         "lastYearsUtc": "{years, plural, one {Ostatni rok (UTC)} few {Ostatnie # lata (UTC)} many {Ostatnie # lat (UTC)} other {Ostatnie # roku (UTC)}}",
         "allCodesLastDays": "Wszystkie kody, ostatnie {days, number} dni",
+        "allCodesLastMonths": "{months, plural, one {Wszystkie kody, ostatni miesiąc} few {Wszystkie kody, ostatnie # miesiące} many {Wszystkie kody, ostatnie # miesięcy} other {Wszystkie kody, ostatnie # miesiąca}}",
         "allCodesLastYears": "{years, plural, one {Wszystkie kody, ostatni rok} few {Wszystkie kody, ostatnie # lata} many {Wszystkie kody, ostatnie # lat} other {Wszystkie kody, ostatnie # roku}}",
         "allCodesPerDayLastDays": "Wszystkie kody, dziennie, ostatnie {days, number} dni (UTC)",
+        "allCodesPerDayLastMonths": "{months, plural, one {Wszystkie kody, dziennie, ostatni miesiąc (UTC)} few {Wszystkie kody, dziennie, ostatnie # miesiące (UTC)} many {Wszystkie kody, dziennie, ostatnie # miesięcy (UTC)} other {Wszystkie kody, dziennie, ostatnie # miesiąca (UTC)}}",
         "allCodesPerDayLastYears": "{years, plural, one {Wszystkie kody, dziennie, ostatni rok (UTC)} few {Wszystkie kody, dziennie, ostatnie # lata (UTC)} many {Wszystkie kody, dziennie, ostatnie # lat (UTC)} other {Wszystkie kody, dziennie, ostatnie # roku (UTC)}}",
         "sinceTheCodeWasCreated": "Od utworzenia kodu",
         "sinceEachCodeWasCreated": "Od utworzenia każdego kodu",
         "eachVisitorCountsOncePerDay": "Każdy odwiedzający liczy się raz dziennie",
         "directNoReferrer": "Bezpośrednio (bez referera)",
+        "olderScansLocked": "{months, plural, one {Skany starsze niż # miesiąc: <link>ulepsz plan, aby zobaczyć</link>} few {Skany starsze niż # miesiące: <link>ulepsz plan, aby zobaczyć</link>} many {Skany starsze niż # miesięcy: <link>ulepsz plan, aby zobaczyć</link>} other {Skany starsze niż # miesiąca: <link>ulepsz plan, aby zobaczyć</link>}}",
+        "olderScansLockedDays": "Skany starsze niż {days, number} dni: <link>ulepsz plan, aby zobaczyć</link>",
         "devices": {
           "mobile": "Telefon",
           "tablet": "Tablet",
@@ -9898,7 +9923,7 @@
       "greeting": "Cześć {name},",
       "ends": "Twój darmowy okres próbny Pro kończy się {date}. Nic nie zostanie pobrane.",
       "after": "Nic z tego, co już masz, nie przestanie działać: Twoje dynamiczne kody nadal przekierowują, a strony pozostają aktywne. Twoje konto wraca do planu Darmowy, więc nowe kody, strony i inne rzeczy znów liczą się do limitów planu Darmowy.",
-      "overLimit": "Jeśli po zakończeniu okresu próbnego będziesz mieć więcej aktywnych kodów, niż obejmuje plan Darmowy, tylko tyle pozostanie edytowalnych i mierzonych (te, które wybierzesz, a w razie braku wyboru najczęściej skanowane); pozostałe nadal będą przekierowywać, ale będą zamrożone, dopóki nie przejdziesz na wyższy plan lub nie wybierzesz kodów do zachowania.",
+      "overLimit": "Jeśli po jego zakończeniu masz więcej aktywnych kodów, niż obejmuje plan Darmowy, edytować możesz tylko tyle kodów, razem z ich analityką (te, które wybierzesz, a jeśli nie wybierzesz – najczęściej skanowane). Pozostałe nadal przekierowują i rejestrują skany, ale są zamrożone, a podgląd ich skanów wymaga ulepszenia planu, dopóki nie ulepszysz planu lub nie wybierzesz kodów do zachowania.",
       "keep": "Jeśli chcesz zostać przy Pro, możesz go kupić przed zakończeniem okresu próbnego lub po nim.",
       "button": "Zobacz ceny Pro",
       "reply": "Jeśli coś stanęło Ci na przeszkodzie, odpowiedz na ten e-mail. Każdą odpowiedź czyta człowiek.",
@@ -9944,7 +9969,7 @@
       "scanLimitMax": "Limit skanów jest za wysoki",
       "planRequired": "Hasła, harmonogramy, limity skanów i zapasowe adresy URL są dostępne w planie Pro.",
       "endBeforeStart": "Data zakończenia musi być późniejsza niż data rozpoczęcia",
-      "frozen": "Ten kod jest zamrożony: przestrzeń robocza korzysta z planu Darmowy i ma więcej aktywnych kodów, niż obejmuje ten plan, więc nie można zmienić jego miejsca docelowego, wyglądu ani opcji. Przejdź na wyższy plan w tej przestrzeni roboczej albo wybierz ten kod jako jeden z kodów do zachowania (Kody → Wybierz kody do zachowania). Wstrzymywanie, wznawianie, archiwizowanie, eksportowanie, pobieranie i usuwanie nadal działają."
+      "frozen": "Ten kod jest zamrożony: przestrzeń robocza korzysta z planu Darmowy i ma więcej aktywnych kodów, niż obejmuje ten plan, więc nie można zmienić jego miejsca docelowego, projektu ani opcji. Przejdź na wyższy plan albo wybierz ten kod jako jeden z kodów do zachowania (Kody → Wybierz kody do zachowania). Wstrzymywanie, wznawianie, archiwizowanie, pobieranie i usuwanie nadal działają."
     },
     "marketing": {
       "signIn": "Zaloguj się, aby zarządzać tym kodem.",
@@ -9963,7 +9988,7 @@
         "conversions": "{plan, select, pro {Śledzenie konwersji to funkcja planu Pro.} business {Śledzenie konwersji to funkcja planu Business.} other {Śledzenie konwersji nie jest w Twoim planie.}} Nadal możesz wyłączyć lub usunąć to, co już skonfigurowano.",
         "preciseLocation": "{plan, select, pro {Dokładna lokalizacja skanu to funkcja planu Pro.} business {Dokładna lokalizacja skanu to funkcja planu Business.} other {Dokładna lokalizacja skanu nie jest w Twoim planie.}} Nadal możesz wyłączyć lub usunąć to, co już skonfigurowano."
       },
-      "frozen": "Ten kod jest zamrożony: przestrzeń robocza korzysta z planu Darmowy i ma więcej aktywnych kodów, niż obejmuje ten plan, więc nie można zmienić jego miejsca docelowego, wyglądu ani opcji. Przejdź na wyższy plan w tej przestrzeni roboczej albo wybierz ten kod jako jeden z kodów do zachowania (Kody → Wybierz kody do zachowania). Wstrzymywanie, wznawianie, archiwizowanie, eksportowanie, pobieranie i usuwanie nadal działają."
+      "frozen": "Ten kod jest zamrożony: przestrzeń robocza korzysta z planu Darmowy i ma więcej aktywnych kodów, niż obejmuje ten plan, więc nie można zmienić jego miejsca docelowego, projektu ani opcji. Przejdź na wyższy plan albo wybierz ten kod jako jeden z kodów do zachowania (Kody → Wybierz kody do zachowania). Wstrzymywanie, wznawianie, archiwizowanie, pobieranie i usuwanie nadal działają."
     },
     "landingPages": {
       "signIn": "Zaloguj się, aby zarządzać stronami.",
@@ -9980,7 +10005,7 @@
       "signIn": "Zaloguj się, aby zarządzać dynamicznymi kodami QR.",
       "failed": "Coś poszło nie tak.",
       "nothingToUpdate": "Brak zmian do zapisania",
-      "frozen": "Ten kod jest zamrożony: przestrzeń robocza ma plan Darmowy i więcej aktywnych kodów, niż obejmuje ten plan, więc nie można zmienić jego miejsca docelowego, wyglądu ani opcji. Przejdź na wyższy plan w przestrzeni roboczej albo wybierz ten kod jako jeden z kodów do zachowania (Kody → Wybierz kody do zachowania). Wstrzymywanie, wznawianie, archiwizowanie, eksportowanie, pobieranie i usuwanie nadal działają."
+      "frozen": "Ten kod jest zamrożony: przestrzeń robocza korzysta z planu Darmowy i ma więcej aktywnych kodów, niż obejmuje ten plan, więc nie można zmienić jego miejsca docelowego, projektu ani opcji. Przejdź na wyższy plan albo wybierz ten kod jako jeden z kodów do zachowania (Kody → Wybierz kody do zachowania). Wstrzymywanie, wznawianie, archiwizowanie, pobieranie i usuwanie nadal działają."
     },
     "customDomains": {
       "signIn": "Zaloguj się, aby zarządzać domenami własnymi.",

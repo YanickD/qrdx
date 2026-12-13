@@ -76,7 +76,7 @@ export function CodeLiveCard({
   const featureText = (feature: CodeLiveCardData["features"][number]) => {
     switch (feature) {
       case "fullHistory":
-        return t("fullHistory", { years: card.freeHistoryYears });
+        return t("fullHistory", { months: card.freeHistoryMonths });
       case "scanEmails":
         return t("scanEmails", { first, second, third });
       default:

@@ -34,6 +34,7 @@ import {
 // NFC (feat/nfc): QR scans and NFC taps.
 import { ScanSourceCard } from "@/app/(app)/dashboard/codes/_components/scan-source-card";
 import { ScansChart } from "@/app/(app)/dashboard/codes/_components/scans-chart";
+import { UpgradeDialogLink } from "@/app/(app)/dashboard/codes/_components/upgrade-dialog-button";
 import {
   type BreakdownMark,
   countryMark,
@@ -43,6 +44,7 @@ import {
   LanguagesCard,
   TimeCard,
 } from "@/app/(app)/dashboard/codes/[id]/_components/analytics-extra";
+import { OlderScansLock } from "@/app/(app)/dashboard/codes/[id]/_components/analytics-tab";
 import { PageSection } from "@/components/app-shell/page-section";
 import { InfoHint } from "@/components/help/info-hint";
 import { LocaleLink } from "@/components/i18n/locale-link";
@@ -78,6 +80,12 @@ export interface AnalyticsData {
   retentionDays: number;
   /** "Compare plans" by the locked ranges */
   upgrade: boolean;
+  /** Pro is on sale here: locked ranges and scans open the upgrade */
+  onSale: boolean;
+  /** Codes frozen over a Free limit, left out of every figure (lib/freeze) */
+  frozenLeftOut: number;
+  /** Some scans are older than the plan's window: they're shown as locked */
+  olderLocked: boolean;
   /** The range's first day and its length in days */
   from: Date;
   days: number;
@@ -130,12 +138,19 @@ export function AnalyticsView({ data }: { data: AnalyticsData }) {
   const { compare: _compare, ...withoutCompare } = params;
   const dates = seriesDates(from, days, interval);
   const rangeLabel = (key: ScanRange) => labels.range(key, t("allTime"));
-  // "Last 30 days", "Last year", "Last 3 years": whole sentences per unit.
+  // "Last 30 days", "Last 6 months", "Last year", "Last 3 years": whole
+  // sentences per unit.
   const length = scanRangeLength(range) ?? { days };
   const lastRangeText = (
     days: "lastDaysUtc" | "allCodesLastDays" | "allCodesPerDayLastDays",
+    months: "lastMonthsUtc" | "allCodesLastMonths" | "allCodesPerDayLastMonths",
     years: "lastYearsUtc" | "allCodesLastYears" | "allCodesPerDayLastYears",
-  ) => ("years" in length ? labels.t(years, length) : labels.t(days, length));
+  ) =>
+    "years" in length
+      ? labels.t(years, length)
+      : "months" in length
+        ? labels.t(months, length)
+        : labels.t(days, length);
 
   const header = (
     <PageHeader
@@ -149,7 +164,7 @@ export function AnalyticsView({ data }: { data: AnalyticsData }) {
     />
   );
 
-  if (overview.codes === 0) {
+  if (overview.codes === 0 && data.frozenLeftOut === 0) {
     return (
       <div className="qd-an">
         {header}
@@ -189,15 +204,28 @@ export function AnalyticsView({ data }: { data: AnalyticsData }) {
         <nav aria-label={t("dateRange")} className="qd-seg">
           {SCAN_RANGE_KEYS.map((key) =>
             SCAN_RANGES[key] > retentionDays ? (
-              <button
-                disabled
-                key={key}
-                title={t("yourPlanKeepsAShorter")}
-                type="button"
-              >
-                {rangeLabel(key)}
-                <Lock aria-hidden />
-              </button>
+              // Longer than the plan shows: locked, with the upgrade where Pro is sold.
+              data.onSale ? (
+                <UpgradeDialogLink
+                  className=""
+                  key={key}
+                  surface="analytics_locked"
+                  title={t("yourPlanKeepsAShorter")}
+                >
+                  {rangeLabel(key)}
+                  <Lock aria-hidden />
+                </UpgradeDialogLink>
+              ) : (
+                <button
+                  disabled
+                  key={key}
+                  title={t("yourPlanKeepsAShorter")}
+                  type="button"
+                >
+                  {rangeLabel(key)}
+                  <Lock aria-hidden />
+                </button>
+              )
             ) : (
               <Link
                 aria-current={key === range ? "true" : undefined}
@@ -221,6 +249,26 @@ export function AnalyticsView({ data }: { data: AnalyticsData }) {
           )}
       </div>
 
+      {/* Codes frozen over a Free limit (lib/freeze): left out of every figure below, and said so. */}
+      {data.frozenLeftOut > 0 && (
+        <p className="text-muted-foreground flex items-start gap-2 pb-3 text-sm text-pretty">
+          <Lock aria-hidden className="mt-0.5 size-4 shrink-0" />
+          <span>
+            {t.rich("frozenLeftOut", {
+              count: data.frozenLeftOut,
+              link: (chunks) =>
+                data.onSale ? (
+                  <UpgradeDialogLink surface="analytics_lock">
+                    {chunks}
+                  </UpgradeDialogLink>
+                ) : (
+                  chunks
+                ),
+            })}
+          </span>
+        </p>
+      )}
+
       {/* One grid: the figures, the trend leading, QR vs NFC, where and on what, when, then comparing codes. */}
       <div className="qd-grid" data-cols="2">
         <div className="qd-kpis qd-span">
@@ -237,7 +285,7 @@ export function AnalyticsView({ data }: { data: AnalyticsData }) {
             hint={
               allTime
                 ? t("sinceDateUtc", { date: since })
-                : lastRangeText("lastDaysUtc", "lastYearsUtc")
+                : lastRangeText("lastDaysUtc", "lastMonthsUtc", "lastYearsUtc")
             }
             label={t("scansInRange")}
             value={formatNumber(overview.total, locale)}
@@ -256,6 +304,7 @@ export function AnalyticsView({ data }: { data: AnalyticsData }) {
               ? t("allCodesPerIntervalSince", { interval, date: since })
               : lastRangeText(
                   "allCodesPerDayLastDays",
+                  "allCodesPerDayLastMonths",
                   "allCodesPerDayLastYears",
                 )
           }
@@ -264,6 +313,13 @@ export function AnalyticsView({ data }: { data: AnalyticsData }) {
           {/* One block while loading: a chart has nothing to draw line by line. */}
           <div className="qd-chart" skullet-block="">
             <ScansChart data={overview.series} interval={overview.interval} />
+            {data.olderLocked && (
+              <OlderScansLock
+                labels={labels}
+                onSale={data.onSale}
+                retentionDays={retentionDays}
+              />
+            )}
           </div>
         </PageSection>
 
@@ -273,7 +329,11 @@ export function AnalyticsView({ data }: { data: AnalyticsData }) {
           description={
             allTime
               ? t("allCodesSince", { date: since })
-              : lastRangeText("allCodesLastDays", "allCodesLastYears")
+              : lastRangeText(
+                  "allCodesLastDays",
+                  "allCodesLastMonths",
+                  "allCodesLastYears",
+                )
           }
           sources={overview.sources}
         />

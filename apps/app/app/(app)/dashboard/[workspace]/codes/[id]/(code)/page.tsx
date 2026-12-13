@@ -12,13 +12,20 @@ import {
   getCode,
   requireDashboardScope,
 } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
+import {
+  AnalyticsLock,
+  type AnalyticsLockAccess,
+} from "@/app/(app)/dashboard/codes/[id]/_components/analytics-lock";
 import { AnalyticsTab } from "@/app/(app)/dashboard/codes/[id]/_components/analytics-tab";
 import { CodeTabsNav } from "@/app/(app)/dashboard/codes/[id]/_components/code-tabs-nav";
 import { OverviewTab } from "@/app/(app)/dashboard/codes/[id]/_components/overview-tab";
 import { SettingsTab } from "@/app/(app)/dashboard/codes/[id]/_components/settings-tab";
 import { ViewOnly } from "@/components/workspaces/view-only";
+import { getCheckoutOpen } from "@/lib/checkout-availability";
 import { HttpError } from "@/lib/error-response";
+import { isAnalyticsLocked } from "@/lib/freeze/server";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { logError } from "@/lib/log-error";
 import { can } from "@/lib/permissions";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
 import { workspaceHref } from "@/lib/workspace-paths";
@@ -61,6 +68,22 @@ export default async function CodeDetailPage({
   const code = plan === "free" ? loaded : { ...loaded, frozen: false };
   const tab = resolveCodeTab(query);
   const plans = codeOptionPlansFor(plan);
+  // A frozen code's analytics wait behind an upgrade (lib/freeze); a row
+  // left stale by a plan change is brought in line first. If that fails,
+  // the row decides.
+  const locked =
+    tab === "analytics" &&
+    code.frozen === true &&
+    (await isAnalyticsLocked(scope, code).catch((error: unknown) => {
+      logError(error as Error, { action: "freeze.analytics_lock" });
+      return true;
+    }));
+  const lock: AnalyticsLockAccess | null = locked
+    ? {
+        canUpgrade: can(scope.role, "billing.manage"),
+        onSale: getCheckoutOpen().pro,
+      }
+    : null;
   // Viewers and billing members see the settings, disabled (the server
   // refuses every save too).
   const readOnly = !can(scope.role, "content.write");
@@ -86,13 +109,16 @@ export default async function CodeDetailPage({
             plans={plans}
           />
         )}
-        {tab === "analytics" && (
-          <AnalyticsTab
-            code={code}
-            query={query}
-            retentionDays={getPlanLimits(plan).analyticsRetentionDays}
-          />
-        )}
+        {tab === "analytics" &&
+          (lock ? (
+            <AnalyticsLock access={lock} code={code} />
+          ) : (
+            <AnalyticsTab
+              code={code}
+              query={query}
+              retentionDays={getPlanLimits(plan).analyticsRetentionDays}
+            />
+          ))}
         {tab === "settings" && (
           // Shared by the routing, UTM and pixels panels (streams in).
           <ViewOnly

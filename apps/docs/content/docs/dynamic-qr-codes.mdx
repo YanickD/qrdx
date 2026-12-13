@@ -73,7 +73,7 @@ Codes belong to the workspace they're created in. Owners, admins and members cre
 
 ## Scan analytics
 
-A code's **Analytics** tab shows scans over time, unique visitors, QR scans and NFC taps, top countries and cities, devices, operating systems, browsers and referrers for the last 7, 30 or 90 days, 1 year or 3 years, or for all time since the first scan. Free shows the last {facts.freeScanHistoryYears} year; Pro and Business show everything. **Export CSV** downloads the scans in the selected range.
+A code's **Analytics** tab shows scans over time, unique visitors, QR scans and NFC taps, top countries and cities, devices, operating systems, browsers and referrers for the last 7, 30 or 90 days, {facts.freeScanHistoryMonths} months, 1 year or 3 years, or for all time since the first scan. Free shows the last {facts.freeScanHistoryMonths} months; the longer ranges show as locked, with an upgrade. Pro and Business show everything. **Export CSV** downloads the scans in the selected range. A code frozen over Free's limit shows a lock with its total scans instead, until the workspace upgrades or keeps it.
 
 <Shot id="code-analytics" />
 
@@ -85,13 +85,13 @@ Each scan records the time (UTC), the country, region and city from the network,
 | --- | --- | --- | --- |
 | Active dynamic codes | 10 | Unlimited | Unlimited |
 | Scans | Unlimited | Unlimited | Unlimited |
-| Scan history | {facts.freeScanHistoryYears} year | All | All |
+| Scan history | {facts.freeScanHistoryMonths} months | All | All |
 | Custom back-halves | No | Yes | Yes |
 | CSV import | 1 row | Up to {facts.importRows} rows | Up to {facts.importRows} rows |
 | Bulk creation through the API | No | Up to {facts.apiBatchCodes} per request | Up to {facts.apiBatchCodes} per request |
 
 <Callout type="info" title="Codes never die">
-  Downgrading never turns off existing codes. Over the limit you can't create or restore more until you're under it; you can archive codes. From {facts.freezeFromDate}, a workspace that moves to Free over the limit keeps as many codes as Free includes for the workspace editable and measured and the rest frozen, still redirecting. See [What happens to your codes if you stop paying](/docs/help/account-and-billing/never-hostage).
+  Downgrading never turns off existing codes. Over the limit you can't create or restore more until you're under it; you can archive codes. From {facts.freezeFromDate}, a workspace that moves to Free over the limit keeps as many codes as Free includes for the workspace editable and the rest frozen: still redirecting and recording scans, with their analytics locked until you upgrade. See [What happens to your codes if you stop paying](/docs/help/account-and-billing/never-hostage).
 </Callout>
 
 ## For developers [#rest-api]

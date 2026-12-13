@@ -1,8 +1,8 @@
 // How far back each plan's scan analytics reach, in days. Infinity is the
 // whole history. lib/plans.ts reads these as `analyticsRetentionDays`; they
 // live in this light, client-safe module so copy can quote them too: the
-// upgrade dialog, the home page and `{facts.freeScanHistoryYears}` in MDX
-// (lib/product-facts.ts).
+// upgrade dialog, the analytics pages and `{facts.freeScanHistoryMonths}` in
+// MDX (lib/product-facts.ts).
 //
 // It's only a limit on how far back analytics can be read. Scans themselves
 // are kept as long as their code exists: nothing deletes them or rolls them
@@ -11,41 +11,63 @@
 
 import type { Plan } from "./pricing";
 
+/** Free's history, in calendar months: the number copy shows ("6 months"). */
+export const FREE_SCAN_HISTORY_MONTHS = 6;
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * The most days `months` calendar months in a row can have (6 → 184, 12 →
+ * 366), so a history counted in days never reaches less far back than the
+ * same number of calendar months does, whichever month it starts in. Every
+ * start month of a leap year and the three years after it covers every case.
+ */
+export function longestMonthsInDays(months: number): number {
+  let longest = 0;
+  for (let start = 0; start < 48; start += 1) {
+    const days =
+      (Date.UTC(2024, start + months, 1) - Date.UTC(2024, start, 1)) / DAY_MS;
+    longest = Math.max(longest, days);
+  }
+  return longest;
+}
+
 export const SCAN_HISTORY_DAYS: Readonly<Record<Plan, number>> = {
-  free: 365,
+  free: longestMonthsInDays(FREE_SCAN_HISTORY_MONTHS),
   pro: Number.POSITIVE_INFINITY,
   business: Number.POSITIVE_INFINITY,
 };
 
-const YEAR = 365;
-
 /**
- * Whole years of history, for copy that says "1 year": null when `days`
- * isn't a whole number of years (or is unlimited).
+ * Whole calendar months of history, for copy that says "6 months": null when
+ * `days` isn't the longest run of a whole number of months (or is unlimited).
  */
-export function scanHistoryYears(days: number): number | null {
-  return Number.isFinite(days) && days % YEAR === 0 ? days / YEAR : null;
+export function scanHistoryMonths(days: number): number | null {
+  if (!Number.isFinite(days) || days <= 0) return null;
+  for (let months = 1; months <= 120; months += 1) {
+    const longest = longestMonthsInDays(months);
+    if (longest === days) return months;
+    if (longest > days) return null;
+  }
+  return null;
 }
 
-/** "1 year", "2 years", "90 days" or "unlimited", as English copy writes it. */
+/** "6 months", "90 days", "3 years" or "unlimited", as English copy writes it. */
 export function scanHistoryLabel(days: number): string {
   if (!Number.isFinite(days)) return "unlimited";
-  const years = scanHistoryYears(days);
-  if (years !== null) return `${years} year${years === 1 ? "" : "s"}`;
+  const months = scanHistoryMonths(days);
+  if (months !== null) return `${months} month${months === 1 ? "" : "s"}`;
+  if (days % 365 === 0) {
+    const years = days / 365;
+    return `${years} year${years === 1 ? "" : "s"}`;
+  }
   return `${days} day${days === 1 ? "" : "s"}`;
 }
 
-/**
- * Free's history in whole years, the number translated copy shows ("1 year"
- * in its own plural form). Free's history is a whole number of years; a
- * value that isn't fails here, so copy can't silently say "0.5 years".
- */
-export const FREE_SCAN_HISTORY_YEARS: number = (() => {
-  const years = scanHistoryYears(SCAN_HISTORY_DAYS.free);
-  if (years === null) {
-    throw new Error(
-      "SCAN_HISTORY_DAYS.free must be a whole number of years: copy writes it in years (lib/scan-history.ts).",
-    );
-  }
-  return years;
-})();
+// Free's window is a whole number of months: copy writes it in months, so a
+// value that isn't fails here rather than reading "5.9 months".
+if (scanHistoryMonths(SCAN_HISTORY_DAYS.free) !== FREE_SCAN_HISTORY_MONTHS) {
+  throw new Error(
+    "SCAN_HISTORY_DAYS.free must be FREE_SCAN_HISTORY_MONTHS calendar months: copy writes it in months (lib/scan-history.ts).",
+  );
+}

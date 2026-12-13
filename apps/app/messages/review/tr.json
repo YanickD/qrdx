@@ -560,7 +560,7 @@
     "status": "machine"
   },
   "nav.proPreview.whenItEnds": {
-    "source": "a5900e6c2c73",
+    "source": "c63730f2b35c",
     "status": "machine"
   },
   "nav.proPreview.started": {
@@ -13375,6 +13375,10 @@
     "source": "a44a85998197",
     "status": "machine"
   },
+  "limits.upgradeGate.learnMore": {
+    "source": "1445799c033a",
+    "status": "machine"
+  },
   "community.browseLayout.filters": {
     "source": "546ebb8eb993",
     "status": "machine"
@@ -16576,7 +16580,7 @@
     "status": "machine"
   },
   "app.settings.integrations.dataConnectionPanel.aNewSpreadsheetWithEvery": {
-    "source": "cf43ead27b47",
+    "source": "d556bea2146a",
     "status": "machine"
   },
   "app.settings.integrations.dataConnectionPanel.lastExport": {
@@ -18056,11 +18060,15 @@
     "status": "machine"
   },
   "app.dashboard.analytics.page.yourPlanKeepsAShorter": {
-    "source": "e12b39eee816",
+    "source": "3284a9c98cc8",
     "status": "machine"
   },
   "app.dashboard.analytics.page.comparePlans": {
     "source": "30d9abfd7c7a",
+    "status": "machine"
+  },
+  "app.dashboard.analytics.page.frozenLeftOut": {
+    "source": "396115149bd8",
     "status": "machine"
   },
   "app.dashboard.analytics.page.dynamicCodes": {
@@ -19215,8 +19223,16 @@
     "source": "d9a8cd7b8943",
     "status": "machine"
   },
+  "app.dashboard.codes.analyticsExtra.lastMonths": {
+    "source": "bc6c2dd9149c",
+    "status": "machine"
+  },
   "app.dashboard.codes.analyticsExtra.lastDaysBusiest": {
     "source": "d4ba5627e88f",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsExtra.lastMonthsBusiest": {
+    "source": "b5b269b3da1a",
     "status": "machine"
   },
   "app.dashboard.codes.analyticsExtra.hourOfDay": {
@@ -19320,7 +19336,7 @@
     "status": "machine"
   },
   "app.dashboard.codes.analyticsTab.yourPlanKeepsValueValue2": {
-    "source": "de6afed6b48e",
+    "source": "83e61d62d30e",
     "status": "machine"
   },
   "app.dashboard.codes.analyticsTab.useWithNfc": {
@@ -19333,6 +19349,10 @@
   },
   "app.dashboard.codes.analyticsTab.scansPerDayLastDays": {
     "source": "a7ac0571414e",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsTab.scansPerDayLastMonths": {
+    "source": "6fbc023fe0a6",
     "status": "machine"
   },
   "app.dashboard.codes.analyticsTab.botsAndLinkPreviewsAre": {
@@ -19361,6 +19381,10 @@
   },
   "app.dashboard.codes.analyticsTab.lastDaysDaysTapsCome": {
     "source": "6f6fa36c7f03",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsTab.lastMonthsTapsCome": {
+    "source": "783fcb1c5003",
     "status": "machine"
   },
   "app.dashboard.codes.analyticsTab.topCountries": {
@@ -19403,8 +19427,12 @@
     "source": "547070b83713",
     "status": "machine"
   },
+  "app.dashboard.codes.analyticsTab.monthsOfScanHistory": {
+    "source": "5a19f89e5109",
+    "status": "machine"
+  },
   "app.dashboard.codes.analyticsTab.valueKeepsValue2": {
-    "source": "d577ce2ecbe7",
+    "source": "5e810271dbc5",
     "status": "machine"
   },
   "app.dashboard.codes.analyticsTab.valueAndValue2": {
@@ -19429,6 +19457,30 @@
   },
   "app.dashboard.codes.analyticsTab.scansPerIntervalSince": {
     "source": "f9cd42739d13",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsLock.title": {
+    "source": "6d26bed9d187",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsLock.body": {
+    "source": "7738a1384418",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsLock.stillRecorded": {
+    "source": "8e8168739730",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsLock.upgrade": {
+    "source": "d43012df4f9e",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsLock.askUpgrade": {
+    "source": "367621bce527",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsLock.dataDownload": {
+    "source": "cd96e8f57518",
     "status": "machine"
   },
   "app.dashboard.codes.changeTypeDialog.theyStaySavedAndWork": {
@@ -20203,6 +20255,10 @@
     "source": "6466d274c932",
     "status": "machine"
   },
+  "app.dashboard.codes.preciseLocationsCard.sharedByScannersWhoAllowedMonths": {
+    "source": "337d423129a5",
+    "status": "machine"
+  },
   "app.dashboard.codes.preciseLocationsCard.asked": {
     "source": "821c038b7a77",
     "status": "machine"
@@ -20217,6 +20273,10 @@
   },
   "app.dashboard.codes.preciseLocationsCard.noScansAskedForA": {
     "source": "5f7ac8b9fc78",
+    "status": "machine"
+  },
+  "app.dashboard.codes.preciseLocationsCard.noScansAskedForAMonths": {
+    "source": "05407021f1b5",
     "status": "machine"
   },
   "app.dashboard.codes.preciseLocationsCard.thisCodeDoesntAskScanners": {
@@ -21252,7 +21312,7 @@
     "status": "machine"
   },
   "app.dashboard.codes.codeOverview.frozenNote": {
-    "source": "2031db70f79a",
+    "source": "1e648fcf789b",
     "status": "machine"
   },
   "app.dashboard.codes.codeOverview.frozenUpgrade": {
@@ -23340,7 +23400,7 @@
     "status": "machine"
   },
   "app.dashboard.codes.statusBadge.frozenTitle": {
-    "source": "01a1566ce673",
+    "source": "7be2b51d6c34",
     "status": "machine"
   },
   "app.dashboard.codes.statusBadge.expired": {
@@ -23492,7 +23552,7 @@
     "status": "machine"
   },
   "app.dashboard.codes.frozenNotice.body": {
-    "source": "cc195d57c82c",
+    "source": "228d4a45daf5",
     "status": "machine"
   },
   "app.dashboard.codes.frozenNotice.choose": {
@@ -23532,15 +23592,15 @@
     "status": "machine"
   },
   "app.dashboard.codes.keep.intro": {
-    "source": "b2fa47e7d169",
+    "source": "e85ce87d1a74",
     "status": "machine"
   },
   "app.dashboard.codes.keep.introReadOnly": {
-    "source": "759c3e794db0",
+    "source": "3cacd9348d2a",
     "status": "machine"
   },
   "app.dashboard.codes.keep.nothingFrozen": {
-    "source": "9dc1487f0c4d",
+    "source": "eecd613dec34",
     "status": "machine"
   },
   "app.dashboard.codes.keep.chosenOfLimit": {
@@ -27676,7 +27736,7 @@
     "status": "machine"
   },
   "app.dashboard.settings.usage.page.proPreview.whenItEnds": {
-    "source": "8ca3379be77a",
+    "source": "5782b5d3bced",
     "status": "machine"
   },
   "app.dashboard.settings.usage.page.proPreview.buyToKeep": {
@@ -28128,7 +28188,7 @@
     "status": "machine"
   },
   "app.dashboard.home.codeLiveCard.fullHistory": {
-    "source": "89d856daf615",
+    "source": "5c9a975b76f9",
     "status": "machine"
   },
   "app.dashboard.home.codeLiveCard.price": {
@@ -29259,12 +29319,20 @@
     "source": "0096f49edf5f",
     "status": "machine"
   },
+  "app.dashboard.scanLabels.rangeMonths": {
+    "source": "d7a43bb380d0",
+    "status": "machine"
+  },
   "app.dashboard.scanLabels.rangeYears": {
     "source": "c4229bbc0986",
     "status": "machine"
   },
   "app.dashboard.scanLabels.lastDaysUtc": {
     "source": "5a0fb4ec995d",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.lastMonthsUtc": {
+    "source": "f5729017f330",
     "status": "machine"
   },
   "app.dashboard.scanLabels.lastYearsUtc": {
@@ -29275,12 +29343,20 @@
     "source": "182de9fb37cc",
     "status": "machine"
   },
+  "app.dashboard.scanLabels.allCodesLastMonths": {
+    "source": "915770c2da36",
+    "status": "machine"
+  },
   "app.dashboard.scanLabels.allCodesLastYears": {
     "source": "6f7dfd77a9a8",
     "status": "machine"
   },
   "app.dashboard.scanLabels.allCodesPerDayLastDays": {
     "source": "ac743509a496",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.allCodesPerDayLastMonths": {
+    "source": "bd48ba80f52f",
     "status": "machine"
   },
   "app.dashboard.scanLabels.allCodesPerDayLastYears": {
@@ -29301,6 +29377,14 @@
   },
   "app.dashboard.scanLabels.directNoReferrer": {
     "source": "05cdfccce736",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.olderScansLocked": {
+    "source": "68e99d02a650",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.olderScansLockedDays": {
+    "source": "f0895bcb57a4",
     "status": "machine"
   },
   "app.dashboard.scanLabels.devices.mobile": {
@@ -32060,7 +32144,7 @@
     "status": "machine"
   },
   "emails.proPreviewEnding.overLimit": {
-    "source": "94ccbdbafd29",
+    "source": "38285e1d44e5",
     "status": "machine"
   },
   "emails.proPreviewEnding.keep": {
@@ -32212,7 +32296,7 @@
     "status": "machine"
   },
   "codeActions.lifecycle.frozen": {
-    "source": "942f97b4b42c",
+    "source": "5c783aaede0b",
     "status": "machine"
   },
   "codeActions.marketing.signIn": {
@@ -32272,7 +32356,7 @@
     "status": "machine"
   },
   "codeActions.marketing.frozen": {
-    "source": "942f97b4b42c",
+    "source": "5c783aaede0b",
     "status": "machine"
   },
   "codeActions.landingPages.signIn": {
@@ -32316,7 +32400,7 @@
     "status": "machine"
   },
   "codeActions.qrCodes.frozen": {
-    "source": "942f97b4b42c",
+    "source": "5c783aaede0b",
     "status": "machine"
   },
   "codeActions.customDomains.signIn": {

@@ -63,6 +63,7 @@ import { and, eq, inArray, or, sql } from "drizzle-orm";
 import { after } from "next/server";
 import { getConnection } from "@/lib/connected-accounts/server";
 import { scheduleWorkerRun } from "@/lib/events/worker-due";
+import { leavesFrozenOut } from "@/lib/freeze/server";
 import { loadResponses, loadScans, syncPauseReason } from "./data";
 import { dataCallsAllowed } from "./server";
 
@@ -316,6 +317,8 @@ async function deliverToSegment(
       codeId: null,
       cursor: state.cursor,
       limit: SYNC_BATCH_SIZE,
+      // Codes frozen over a Free limit aren't sent (lib/freeze).
+      withoutFrozen: await leavesFrozenOut(scope),
     });
     if (scans.length === 0) return NOTHING_READ;
     return {
@@ -363,6 +366,8 @@ async function deliverBatch(
       codeId: target.codeId,
       cursor: state.cursor,
       limit: SYNC_BATCH_SIZE,
+      // Codes frozen over a Free limit aren't sent (lib/freeze).
+      withoutFrozen: await leavesFrozenOut(scope),
     });
     if (scans.length === 0) {
       return { result: { delivered: 0, skipped: 0, cursor: null }, read: 0 };
