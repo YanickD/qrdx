@@ -79,6 +79,9 @@ export function WorkspaceLogoField({
         return;
       }
       done(result.logo, "Logo updated");
+    } catch {
+      // The request itself failed (offline, the server down): say so under the image.
+      setError(tField("failed"));
     } finally {
       setBusy(false);
     }
@@ -100,6 +103,10 @@ export function WorkspaceLogoField({
       }
       done(result.logo, "Logo updated");
       return true;
+    } catch {
+      // The request itself failed (offline, the server down): say so under the image.
+      setError(tField("failed"));
+      return false;
     } finally {
       setBusy(false);
     }
@@ -115,6 +122,9 @@ export function WorkspaceLogoField({
         return;
       }
       done(null, "Logo removed");
+    } catch {
+      // The request itself failed (offline, the server down): say so under the image.
+      setError(tField("failed"));
     } finally {
       setBusy(false);
     }

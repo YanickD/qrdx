@@ -112,6 +112,9 @@ function AvatarField({ profile }: { profile: ProfileView }) {
       }
       setImage(result.image ?? null);
       done("Picture updated");
+    } catch {
+      // The request itself failed (offline, the server down): say so under the image.
+      setError(tField("failed"));
     } finally {
       setBusy(false);
     }
@@ -128,6 +131,9 @@ function AvatarField({ profile }: { profile: ProfileView }) {
       }
       setImage(null);
       done("Picture removed");
+    } catch {
+      // The request itself failed (offline, the server down): say so under the image.
+      setError(tField("failed"));
     } finally {
       setBusy(false);
     }

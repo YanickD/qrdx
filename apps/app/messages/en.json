@@ -9638,7 +9638,8 @@
         "remove": "Remove",
         "use": "Use",
         "cancel": "Cancel",
-        "sizeHint": "Square, at least {pixels, number} px, up to {megabytes, number} MB."
+        "sizeHint": "Square, at least {pixels, number} px, up to {megabytes, number} MB.",
+        "failed": "That didn't work. Please try again."
       }
     },
     "invite": {
