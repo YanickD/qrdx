@@ -41,13 +41,13 @@ export const scanLabels = cache(async (locale: Locale) => {
   });
   return {
     t,
-    /** "30 days", "1 year"; `allTime` for "all" */
+    /** "30 days", "6 months", "1 year"; `allTime` for "all" */
     range(key: ScanRange, allTime: string): string {
       const length = scanRangeLength(key);
       if (!length) return allTime;
-      return "days" in length
-        ? t("rangeDays", length)
-        : t("rangeYears", length);
+      if ("days" in length) return t("rangeDays", length);
+      if ("months" in length) return t("rangeMonths", length);
+      return t("rangeYears", length);
     },
     /** "Germany" for "DE" */
     country: namer(new Intl.DisplayNames([tag], { type: "region" })),

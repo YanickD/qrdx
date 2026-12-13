@@ -212,6 +212,25 @@ describe("sharing a code's analytics", () => {
     expect(await loadPublicStats(tokenOf(share.url), "30d")).toBeNull();
   });
 
+  it("is off while the code is frozen over a Free limit (the page is a 404)", async () => {
+    const share = await enablePublicStats(owner, "c_menu");
+    const code = fakeDb.find("qrCode", { id: "c_menu" }) as Record<
+      string,
+      unknown
+    >;
+    code.frozenAt = new Date("2026-12-16T00:00:00Z");
+    expect(await loadPublicStats(tokenOf(share.url), "30d")).toBeNull();
+    // Nothing about its scans was read for the page.
+    expect(analytics.calls).toEqual([]);
+    // A row left frozen on a paid plan is stale: the page shows.
+    plan.value = "pro";
+    expect(await loadPublicStats(tokenOf(share.url), "30d")).not.toBeNull();
+    // Kept again on Free (or upgraded): the same link works again.
+    plan.value = "free";
+    code.frozenAt = null;
+    expect(await loadPublicStats(tokenOf(share.url), "30d")).not.toBeNull();
+  });
+
   it("lets only owners and editors share, and only their own workspace's codes", async () => {
     await expect(enablePublicStats(viewer, "c_menu")).rejects.toMatchObject({
       status: 403,

@@ -230,8 +230,8 @@ class QrdxClient {
       QrdxDeleted(_data(await _json('DELETE', '/codes/${_seg(id)}')));
 
   /// A code's scan analytics (`GET /codes/{id}/scans`). `range` is `7d`,
-  /// `30d`, `90d`, `365d`, `1095d` or `all`; `limit` adds individual scans,
-  /// paged with `before`.
+  /// `30d`, `90d`, `6m`, `365d`, `1095d` or `all`; `limit` adds individual
+  /// scans, paged with `before`.
   Future<QrdxScanAnalytics> getCodeScans(String id,
           {String? range, int? limit, String? before}) async =>
       QrdxScanAnalytics(

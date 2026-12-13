@@ -14,7 +14,7 @@ CodeKind = Literal["redirect", "page"]
 HookEvent = Literal[
     "scan.created", "scan.milestone", "code.created", "code.updated", "form.submitted"
 ]
-ScanRange = Literal["7d", "30d", "90d", "365d", "1095d", "all"]
+ScanRange = Literal["7d", "30d", "90d", "6m", "365d", "1095d", "all"]
 QRImageFormat = Literal["svg", "png", "webp", "bmp", "ico", "gif", "tiff", "tiff-cmyk", "eps"]
 BarcodeImageType = Literal["png", "jpg", "webp", "avif", "bmp", "svg", "pdf", "eps"]
 BarcodeFormat = Literal[

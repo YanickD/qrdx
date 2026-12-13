@@ -6,6 +6,7 @@
 
 import type { PlanLimits } from "@/lib/plans";
 import type { Plan } from "@/lib/pricing";
+import { scanHistoryMonths } from "@/lib/scan-history";
 
 export type CodeLiveFeature =
   | "customDomain"
@@ -30,8 +31,8 @@ export interface CodeLiveCardInput {
 
 export interface CodeLiveCard {
   features: CodeLiveFeature[];
-  /** Whole years of scan history Free shows (for "fullHistory") */
-  freeHistoryYears: number;
+  /** Calendar months of scan history Free shows (for "fullHistory") */
+  freeHistoryMonths: number;
 }
 
 /**
@@ -60,13 +61,11 @@ export function codeLiveCard({
     features.push("scanEmails");
   }
   if (pro.linkControls && !free.linkControls) features.push("linkControls");
-  const freeHistoryYears = Math.round(free.analyticsRetentionDays / 365);
-  if (
-    !Number.isFinite(pro.analyticsRetentionDays) &&
-    Number.isFinite(free.analyticsRetentionDays) &&
-    freeHistoryYears >= 1
-  ) {
+  const freeHistoryMonths = scanHistoryMonths(free.analyticsRetentionDays);
+  if (!Number.isFinite(pro.analyticsRetentionDays) && freeHistoryMonths) {
     features.push("fullHistory");
   }
-  return features.length > 0 ? { features, freeHistoryYears } : null;
+  return features.length > 0
+    ? { features, freeHistoryMonths: freeHistoryMonths ?? 0 }
+    : null;
 }

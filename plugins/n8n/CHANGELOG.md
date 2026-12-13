@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+Scan → Range has Last 6 Months: six calendar months, the longest range the Free plan shows (longer ranges on Free get 30 days, as before).
+
 QR Image → Generate can return TIFF at 300 dpi (transparency kept) and CMYK TIFF for print (black as black ink only, a transparent background white, no color profile).
 
 Barcode Image → Generate's AVIF option no longer says it makes the smallest files: for barcodes, lossless WebP does, and AVIF is there for systems that ask for it.

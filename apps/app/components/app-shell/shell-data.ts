@@ -13,7 +13,6 @@ import {
   meterCapsFor,
 } from "@/app/(app)/settings/usage/_lib/plan-usage";
 import type { ShellLimits } from "@/components/limits/plan-limits-provider";
-import { getChangelogSeen } from "@/lib/changelog-feed-server";
 import { getCheckoutOpen } from "@/lib/checkout-availability";
 import { dynamicCodeLimit } from "@/lib/code-limit";
 import { canStillEarnFromInvites } from "@/lib/invites/bonus";
@@ -31,10 +30,10 @@ import {
 import { getProPreviewSummary } from "@/lib/pro-preview";
 import { getActiveWorkspace, TwoFactorRequiredError } from "@/lib/scope";
 import { logError } from "@/lib/shared";
+import { getSpotlightsSeen } from "@/lib/spotlights-server";
 import { workspaceHref } from "@/lib/workspace-paths";
 import { loadWorkspaces, type Workspace } from "@/lib/workspaces";
 import { UnauthorizedError } from "@/types/errors";
-import type { WhatsNewSeen } from "./whats-new";
 
 export type ShellWorkspace = Pick<
   Workspace,
@@ -68,8 +67,12 @@ export interface ShellData {
   codes: { used: number; limit: number; unlimitedPlan: Plan | null } | null;
   /** The plan's caps, upgrade rules and checkout, for limit cards */
   limits: ShellLimits;
-  /** What "What's new" the person has seen (null when it couldn't be read) */
-  changelogSeen: WhatsNewSeen | null;
+  /**
+   * The spotlights the signed-in person has seen
+   * (components/app-shell/feature-spotlight.tsx); null when they couldn't be
+   * read, and then none show.
+   */
+  spotlights: { viewerId: string; seen: string[] } | null;
 }
 
 const toShellWorkspace = ({
@@ -109,9 +112,9 @@ export async function getShellData(): Promise<ShellData | null> {
       // AI chat's allowance: Free's during a trial (lib/plans.ts getAiPlan).
       getAiPlan(scope.userId),
       loadWorkspaces(user),
-      // Without it nothing is marked new; the rest of the chrome still works.
-      getChangelogSeen(scope.userId).catch((error: unknown) => {
-        logError(error as Error, { action: "app-shell.changelogSeen" });
+      // Without it no spotlight shows; the rest of the chrome still works.
+      getSpotlightsSeen(scope.userId).catch((error: unknown) => {
+        logError(error as Error, { action: "app-shell.spotlightsSeen" });
         return null;
       }),
       // Without it no preview is offered; the rest still works.
@@ -167,7 +170,7 @@ export async function getShellData(): Promise<ShellData | null> {
         inviteOffer,
         proPreview,
       },
-      changelogSeen: seen && { viewerId: scope.userId, ...seen },
+      spotlights: seen && { viewerId: scope.userId, seen },
     };
   } catch (error) {
     // Next's own signals (a request-time API during prerendering, a

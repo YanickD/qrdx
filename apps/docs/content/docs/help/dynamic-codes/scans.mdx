@@ -25,12 +25,16 @@ In the Codes sidebar, click **Analytics**. The page shows totals for every code,
 
 ## Date ranges and history
 
-Pick **7 days**, **30 days**, **90 days**, **1 year**, **3 years** or **All time**. All time starts on the day of the code's first scan, or of the workspace's first scan on the **Analytics** page. How far back you can look depends on your plan:
+Pick **7 days**, **30 days**, **90 days**, **{facts.freeScanHistoryMonths} months**, **1 year**, **3 years** or **All time**. All time starts on the day of the code's first scan, or of the workspace's first scan on the **Analytics** page. How far back you can look depends on your plan:
 
-- **Free**: {facts.freeScanHistoryYears} year.
+- **Free**: the last {facts.freeScanHistoryMonths} months. Longer ranges show as locked, with an upgrade, and when a code has older scans the tab says so instead of leaving them out.
 - **Pro** and **Business**: all of it, including **All time**.
 
-Scans your plan doesn't show aren't deleted. They show again after an upgrade.
+Scans your plan doesn't show aren't deleted. They show again after an upgrade, and the [full export](/docs/help/account-and-billing/export-your-data) includes them on every plan.
+
+## Codes over Free's limit
+
+From {facts.freezeFromDate}, when a workspace moves to Free with more active dynamic codes than Free includes, the codes over the limit are [frozen](/docs/help/account-and-billing/never-hostage). They keep recording every scan, and their total scans and last scan stay on the code. Their **Analytics** tab shows a lock with the total scans so far and an upgrade, and **Export CSV** is locked too. The **Analytics** page leaves them out and says how many there are. Upgrading, or choosing a code as one to keep, shows its analytics again, with every scan recorded while it was frozen.
 
 ## Download your scans
 
@@ -48,7 +52,7 @@ QRdx never stores a scanner's IP address. See [What QRdx records when someone sc
 
 ### Scans you expect are missing
 
-On Free, the charts stop {facts.freeScanHistoryYears} year back. Scans from one network beyond 20 a minute, and visits by bots and link previews, aren't counted either.
+On Free, the charts show the last {facts.freeScanHistoryMonths} months; older scans show as locked until you upgrade. A code frozen over Free's limit shows a lock instead of its charts. Scans from one network beyond 20 a minute, and visits by bots and link previews, aren't counted either.
 
 ### Unique visitors is much lower than total scans
 

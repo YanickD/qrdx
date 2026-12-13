@@ -9,6 +9,7 @@ import {
 import { searchCodeOptions } from "@/app/(app)/dashboard/analytics/_lib/queries";
 import { codeActionText } from "@/lib/code-actions/messages-server";
 import { HttpError } from "@/lib/error-response";
+import { readFreezeStatus } from "@/lib/freeze/server";
 import { enforceRateLimits } from "@/lib/request-guards";
 import { getActiveScope } from "@/lib/scope";
 import { logError } from "@/lib/shared";
@@ -45,8 +46,11 @@ export async function searchCompareCodes(input: {
         error: (await codeActionText({ userId })).analytics.searchTooLong,
       };
     }
+    // Codes frozen over a Free limit aren't offered (lib/freeze).
+    const freeze = await readFreezeStatus(scope);
     const { options, more } = await searchCodeOptions(scope, {
       q: parsed.data.q,
+      withoutFrozen: freeze.frozen > 0,
     });
     return { ok: true, data: { options: options.map(toCompareOption), more } };
   } catch (error) {
