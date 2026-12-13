@@ -13379,6 +13379,10 @@
     "source": "1445799c033a",
     "status": "machine"
   },
+  "limits.upgradeGate.upgradeTo": {
+    "source": "fcc19175c100",
+    "status": "machine"
+  },
   "community.browseLayout.filters": {
     "source": "546ebb8eb993",
     "status": "machine"
@@ -19931,10 +19935,6 @@
     "source": "bbbe6e2eff94",
     "status": "machine"
   },
-  "app.dashboard.codes.lifecyclePanelForm.upgrade": {
-    "source": "7ec0261b8e8a",
-    "status": "machine"
-  },
   "app.dashboard.codes.lifecyclePanelForm.removePassword": {
     "source": "ddaf79e10a50",
     "status": "machine"
@@ -20303,10 +20303,6 @@
     "source": "97333ea946e2",
     "status": "machine"
   },
-  "app.dashboard.codes.preciseLocationsCard.preciseScanLocationsFromScanners": {
-    "source": "2766fbb81472",
-    "status": "machine"
-  },
   "app.dashboard.codes.preciseLocationsCard.preciseLocationsCouldntBeLoaded": {
     "source": "37f0b3b7c577",
     "status": "machine"
@@ -20361,6 +20357,14 @@
   },
   "app.dashboard.codes.preciseLocationsCard.noScansAskedForASince": {
     "source": "f89057bfcd2b",
+    "status": "machine"
+  },
+  "app.dashboard.codes.preciseLocationsCard.gateTitle": {
+    "source": "962e86941d47",
+    "status": "machine"
+  },
+  "app.dashboard.codes.preciseLocationsCard.gateBody": {
+    "source": "89542dea4796",
     "status": "machine"
   },
   "app.dashboard.codes.preciseLocationsTable.preciseScanLocationsRoundedTo": {
@@ -27319,20 +27323,12 @@
     "source": "5794745bfe8d",
     "status": "machine"
   },
-  "app.dashboard.settings.clients.page.theClientPortalIsPart": {
-    "source": "46d7a98dddf7",
-    "status": "machine"
-  },
   "app.dashboard.settings.clients.page.inviteAClientByEmail": {
     "source": "7bc05346f728",
     "status": "machine"
   },
   "app.dashboard.settings.clients.page.askAWorkspaceOwnerOr": {
     "source": "367621bce527",
-    "status": "machine"
-  },
-  "app.dashboard.settings.clients.page.howTheClientPortalWorks": {
-    "source": "eba701f82986",
     "status": "machine"
   },
   "app.dashboard.settings.clients.page.thisWorkspacesPlanNoLonger": {
@@ -27377,6 +27373,14 @@
   },
   "app.dashboard.settings.clients.page.portalLinkCopied": {
     "source": "8075ac93888b",
+    "status": "machine"
+  },
+  "app.dashboard.settings.clients.page.gateTitle": {
+    "source": "682b3e9a4084",
+    "status": "machine"
+  },
+  "app.dashboard.settings.clients.page.gatePlan": {
+    "source": "7c7426c049ad",
     "status": "machine"
   },
   "app.dashboard.settings.clients.statsBrandingSection.clientBranding": {
@@ -27747,6 +27751,10 @@
     "source": "500e4255e7bc",
     "status": "machine"
   },
+  "app.dashboard.settings.team.page.inviteGateBody": {
+    "source": "17a7b304adb0",
+    "status": "machine"
+  },
   "app.dashboard.settings.usage.page.billingPortalIsUnavailableRight": {
     "source": "f2fbf9499120",
     "status": "machine"
@@ -27851,20 +27859,8 @@
     "source": "7af023c43013",
     "status": "machine"
   },
-  "app.dashboard.settings.webhooks.page.webhooksArePartOfBusiness": {
-    "source": "7d854048e043",
-    "status": "machine"
-  },
-  "app.dashboard.settings.webhooks.page.getASignedHttpsRequest": {
-    "source": "3aacfb02660b",
-    "status": "machine"
-  },
   "app.dashboard.settings.webhooks.page.teamFeaturesFollowThePlan": {
     "source": "e27482525916",
-    "status": "machine"
-  },
-  "app.dashboard.settings.webhooks.page.howWebhooksWork": {
-    "source": "53c0190b7544",
     "status": "machine"
   },
   "app.dashboard.settings.webhooks.page.yourEndpointsAreKeptBut": {
@@ -27889,6 +27885,14 @@
   },
   "app.dashboard.settings.webhooks.page.keptFor30Days": {
     "source": "2a9dcb2310cc",
+    "status": "machine"
+  },
+  "app.dashboard.settings.webhooks.page.gateTitle": {
+    "source": "cf86e2ad2de8",
+    "status": "machine"
+  },
+  "app.dashboard.settings.webhooks.page.gateBody": {
+    "source": "06c71b63da3e",
     "status": "machine"
   },
   "app.dashboard.themes.page.newTheme": {

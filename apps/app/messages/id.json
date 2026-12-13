@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "Pelajari lebih lanjut"
+      "learnMore": "Pelajari lebih lanjut",
+      "upgradeTo": "Upgrade ke {plan}"
     }
   },
   "community": {
@@ -6224,7 +6225,6 @@
           "whilePausedScansGoTo": "Saat dijeda, pemindaian diarahkan ke URL cadangan Anda, atau ke halaman netral \"kampanye ini dijeda\". Tersedia di setiap paket.",
           "lifecycleOnPlan": "Kata sandi, tanggal mulai dan berakhir, batas pemindaian, serta URL cadangan termasuk dalam {plan}.",
           "lifecycleOnPaidPlan": "Kata sandi, tanggal mulai dan berakhir, batas pemindaian, serta URL cadangan termasuk dalam paket berbayar.",
-          "upgrade": "Upgrade",
           "removePassword": "Hapus kata sandi",
           "visitorsTypeItOnceThat": "Pengunjung cukup mengetiknya sekali; browser tersebut tetap terbuka selama 6 jam. Minimal 4 karakter.",
           "clear": "Hapus",
@@ -6333,7 +6333,6 @@
           "preciseLocationTurnedOff": "Lokasi presisi dinonaktifkan"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "Lokasi pemindaian presisi, dari pemindai yang memilih membagikannya, termasuk dalam {value}.",
           "preciseLocationsCouldntBeLoaded": "Lokasi presisi tidak dapat dimuat saat ini.",
           "turnItOnInSettings": "Aktifkan di Pengaturan",
           "noOneSharedTheirLocation": "Tidak ada yang membagikan lokasinya pada periode ini.",
@@ -6347,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, other {Belum ada pemindaian yang meminta lokasi dalam # bulan terakhir.}}",
           "thisCodeDoesntAskScanners": "Kode ini tidak meminta lokasi dari pemindai.",
           "sharedByScannersWhoAllowedSince": "Dibagikan oleh pemindai yang mengizinkannya, dibulatkan hingga sekitar 100 m. Terpisah dari negara dan kota berbasis IP di atas. Sejak {date}.",
-          "noScansAskedForASince": "Belum ada pemindaian yang meminta lokasi sejak {date}."
+          "noScansAskedForASince": "Belum ada pemindaian yang meminta lokasi sejak {date}.",
+          "gateTitle": "Lokasi pemindaian yang presisi",
+          "gateBody": "Saat sebuah kode memintanya, pemindai dapat memilih untuk membagikan lokasi mereka, dan titiknya muncul di sini, dibulatkan hingga sekitar 100 m. Lokasi presisi termasuk dalam {plan}."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "Lokasi pemindaian presisi, dibulatkan hingga sekitar 100 m",
@@ -8416,10 +8417,8 @@
           "page": {
             "theClientPortalIsntAvailable": "Portal klien belum tersedia di server ini.",
             "theClientPortalIsOff": "Portal klien tidak tersedia di server ini, sehingga klien tidak dapat membukanya. Anda tetap dapat menghapus mereka.",
-            "theClientPortalIsPart": "Portal klien merupakan bagian dari {business}",
             "inviteAClientByEmail": "Undang klien melalui email dan pilih folder yang dapat mereka lihat: kode, analitik pemindaian, dan halaman yang di-hosting milik mereka, hanya-baca, dengan nama, logo, dan warna Anda.",
             "askAWorkspaceOwnerOr": "Minta pemilik workspace atau anggota penagihan untuk melakukan upgrade.",
-            "howTheClientPortalWorks": "Cara kerja portal klien",
             "thisWorkspacesPlanNoLonger": "Paket workspace ini tidak lagi mencakup portal klien. Klien tidak dapat membukanya sampai workspace kembali menggunakan {business}. Anda tetap dapat menghapus mereka.",
             "portalAddress": "Alamat portal",
             "clientsSignInHereWith": "Klien masuk di sini dengan kode sekali pakai yang dikirim ke alamat yang Anda undang. Mereka hanya melihat folder mereka dan tidak dapat mengubah apa pun.",
@@ -8430,7 +8429,9 @@
             "giveClientsAReadOnly": "Berikan klien tampilan hanya-baca untuk folder yang Anda pilih, dengan nama dan logo Anda sendiri.",
             "clientPortal": "Portal klien",
             "openThePortal": "Buka portal",
-            "portalLinkCopied": "Tautan portal disalin"
+            "portalLinkCopied": "Tautan portal disalin",
+            "gateTitle": "Portal untuk klien Anda",
+            "gatePlan": "Portal klien termasuk dalam {plan}."
           },
           "statsBrandingSection": {
             "clientBranding": "Branding klien",
@@ -8546,7 +8547,8 @@
             "whoCanWorkInName": "Siapa saja yang dapat bekerja di {name}, dan apa yang dapat mereka lakukan.",
             "team": "Tim",
             "membersArePartOfPro": "Anggota tersedia di paket {pro} dan {business}.",
-            "askAWorkspaceOwnerOr": "Minta pemilik workspace atau anggota penagihan untuk melakukan upgrade agar dapat menambah anggota."
+            "askAWorkspaceOwnerOr": "Minta pemilik workspace atau anggota penagihan untuk melakukan upgrade agar dapat menambah anggota.",
+            "inviteGateBody": "Undang orang melalui email untuk membuat dan mengelola kode di workspace ini, masing-masing dengan peran yang menentukan apa yang dapat mereka ubah."
           }
         },
         "usage": {
@@ -8583,16 +8585,15 @@
             "all": "Semua",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} endpoint",
             "docs": "Dokumen",
-            "webhooksArePartOfBusiness": "Webhook adalah bagian dari Business",
-            "getASignedHttpsRequest": "Dapatkan permintaan HTTPS bertanda tangan begitu sesuatu terjadi: pemindaian (dikelompokkan setiap menit), pencapaian pemindaian, kode baru atau yang diubah, serta pengiriman formulir. Hubungkan Zapier, Make, atau n8n dengan REST hook, dan kirim notifikasi ke Slack atau Discord.",
             "teamFeaturesFollowThePlan": "Fitur tim mengikuti paket milik pemilik tim. Pemilik tim dengan paket Business membuka webhook untuk tim.",
-            "howWebhooksWork": "Cara kerja webhook",
             "yourEndpointsAreKeptBut": "Endpoint Anda tetap disimpan, tetapi tidak ada yang dikirim sampai ruang kerja kembali menggunakan Business. Anda masih dapat menghapusnya.",
             "onlyTeamOwnersAndAdmins": "Hanya pemilik dan admin tim yang dapat menambah, mengubah, atau menguji endpoint.",
             "sendScansNewAndChanged": "Kirim pemindaian, kode baru dan yang diubah, serta respons formulir ke server Anda sendiri, Zapier, atau Make.",
             "thisTeamsPlanNoLonger": "Paket tim ini tidak lagi mencakup webhook.",
             "yourPlanNoLongerIncludes": "Paket Anda tidak lagi mencakup webhook.",
-            "keptFor30Days": "Yang terbaru di atas, disimpan selama 30 hari. Pengiriman yang gagal dicoba ulang hingga {MAX_DELIVERY_ATTEMPTS, number} kali dengan jeda yang makin lama."
+            "keptFor30Days": "Yang terbaru di atas, disimpan selama 30 hari. Pengiriman yang gagal dicoba ulang hingga {MAX_DELIVERY_ATTEMPTS, number} kali dengan jeda yang makin lama.",
+            "gateTitle": "Webhook untuk pemindaian dan perubahan",
+            "gateBody": "Dapatkan permintaan HTTPS bertanda tangan saat kode Anda dipindai, dibuat, atau diubah, atau saat formulir dikirim, lalu hubungkan Zapier, Make, atau n8n. Webhook termasuk dalam {plan}."
           }
         }
       },

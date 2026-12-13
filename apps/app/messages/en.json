@@ -4683,7 +4683,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "Learn more"
+      "learnMore": "Learn more",
+      "upgradeTo": "Upgrade to {plan}"
     }
   },
   "community": {
@@ -6664,7 +6665,6 @@
           "whilePausedScansGoTo": "While paused, scans go to your fallback URL, or to a neutral \"this campaign is paused\" page. Available on every plan.",
           "lifecycleOnPlan": "Passwords, start and end dates, scan limits and fallback URLs are part of {plan}.",
           "lifecycleOnPaidPlan": "Passwords, start and end dates, scan limits and fallback URLs are part of a paid plan.",
-          "upgrade": "Upgrade",
           "removePassword": "Remove password",
           "visitorsTypeItOnceThat": "Visitors type it once; that browser stays unlocked for 6 hours. At least 4 characters.",
           "clear": "Clear",
@@ -6773,7 +6773,6 @@
           "preciseLocationTurnedOff": "Precise location turned off"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "Precise scan locations, from scanners who choose to share them, are part of {value}.",
           "preciseLocationsCouldntBeLoaded": "Precise locations couldn't be loaded right now.",
           "turnItOnInSettings": "Turn it on in Settings",
           "noOneSharedTheirLocation": "No one shared their location in this period.",
@@ -6787,7 +6786,9 @@
           "noScansAskedForAMonths": "{months, plural, one {No scans asked for a location in the last month yet.} other {No scans asked for a location in the last # months yet.}}",
           "thisCodeDoesntAskScanners": "This code doesn't ask scanners for their location.",
           "sharedByScannersWhoAllowedSince": "Shared by scanners who allowed it, rounded to about 100 m. Separate from the IP-based countries and cities above. Since {date}.",
-          "noScansAskedForASince": "No scans asked for a location since {date} yet."
+          "noScansAskedForASince": "No scans asked for a location since {date} yet.",
+          "gateTitle": "Precise scan locations",
+          "gateBody": "When a code asks, scanners can choose to share where they are, and their points show here, rounded to about 100 m. Precise location is part of {plan}."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "Precise scan locations, rounded to about 100 m",
@@ -8856,10 +8857,8 @@
           "page": {
             "theClientPortalIsntAvailable": "The client portal isn't available on this server yet.",
             "theClientPortalIsOff": "The client portal isn't available on this server, so clients can't open it. You can still remove them.",
-            "theClientPortalIsPart": "The client portal is part of {business}",
             "inviteAClientByEmail": "Invite a client by email and choose the folders they see: their codes, scan analytics and hosted pages, read-only, under your name, logo and color.",
             "askAWorkspaceOwnerOr": "Ask a workspace owner or billing member to upgrade.",
-            "howTheClientPortalWorks": "How the client portal works",
             "thisWorkspacesPlanNoLonger": "This workspace's plan no longer includes the client portal. Clients can't open it until the workspace is on {business} again. You can still remove them.",
             "portalAddress": "Portal address",
             "clientsSignInHereWith": "Clients sign in here with a one-time code sent to the address you invited. They see only their folders, and can't change anything.",
@@ -8870,7 +8869,9 @@
             "giveClientsAReadOnly": "Give clients a read-only view of the folders you choose, under your own name and logo.",
             "clientPortal": "Client portal",
             "openThePortal": "Open the portal",
-            "portalLinkCopied": "Portal link copied"
+            "portalLinkCopied": "Portal link copied",
+            "gateTitle": "A portal for your clients",
+            "gatePlan": "The client portal is part of {plan}."
           },
           "statsBrandingSection": {
             "clientBranding": "Client branding",
@@ -8986,7 +8987,8 @@
             "whoCanWorkInName": "Who can work in {name}, and what they can do.",
             "team": "Team",
             "membersArePartOfPro": "Members are part of {pro} and {business}.",
-            "askAWorkspaceOwnerOr": "Ask a workspace owner or billing member to upgrade to add members."
+            "askAWorkspaceOwnerOr": "Ask a workspace owner or billing member to upgrade to add members.",
+            "inviteGateBody": "Invite people by email to make and manage codes in this workspace, each with a role that sets what they can change."
           }
         },
         "usage": {
@@ -9023,16 +9025,15 @@
             "all": "All",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} endpoints",
             "docs": "Docs",
-            "webhooksArePartOfBusiness": "Webhooks are part of Business",
-            "getASignedHttpsRequest": "Get a signed HTTPS request the moment something happens: scans (batched every minute), scan milestones, new or changed codes and form submissions. Connect Zapier, Make or n8n with REST hooks, and post alerts to Slack or Discord.",
             "teamFeaturesFollowThePlan": "Team features follow the plan of the team's owners. A team owner on Business unlocks webhooks for the team.",
-            "howWebhooksWork": "How webhooks work",
             "yourEndpointsAreKeptBut": "Your endpoints are kept but nothing is sent until the workspace is on Business again. You can still delete them.",
             "onlyTeamOwnersAndAdmins": "Only team owners and admins can add, change or test endpoints.",
             "sendScansNewAndChanged": "Send scans, new and changed codes, and form responses to your own server, Zapier or Make.",
             "thisTeamsPlanNoLonger": "This team's plan no longer includes webhooks.",
             "yourPlanNoLongerIncludes": "Your plan no longer includes webhooks.",
-            "keptFor30Days": "Newest first, kept for 30 days. Failed deliveries are retried up to {MAX_DELIVERY_ATTEMPTS, number} times with growing waits."
+            "keptFor30Days": "Newest first, kept for 30 days. Failed deliveries are retried up to {MAX_DELIVERY_ATTEMPTS, number} times with growing waits.",
+            "gateTitle": "Webhooks for scans and changes",
+            "gateBody": "Get a signed HTTPS request when your codes are scanned, created or changed, or a form is sent, and connect Zapier, Make or n8n. Webhooks are part of {plan}."
           }
         }
       },

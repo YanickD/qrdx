@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "למידע נוסף"
+      "learnMore": "למידע נוסף",
+      "upgradeTo": "שדרוג ל-{plan}"
     }
   },
   "community": {
@@ -6224,7 +6225,6 @@
           "whilePausedScansGoTo": "בזמן ההשהיה, סריקות מופנות לכתובת הגיבוי שלך, או לדף ניטרלי עם הכיתוב “הקמפיין הזה מושהה”. זמין בכל התוכניות.",
           "lifecycleOnPlan": "סיסמאות, תאריכי התחלה וסיום, מגבלות סריקה וכתובות גיבוי כלולים בתוכנית {plan}.",
           "lifecycleOnPaidPlan": "סיסמאות, תאריכי התחלה וסיום, מגבלות סריקה וכתובות גיבוי כלולים בתוכנית בתשלום.",
-          "upgrade": "שדרוג",
           "removePassword": "הסרת סיסמה",
           "visitorsTypeItOnceThat": "המבקרים מקלידים אותה פעם אחת; הגישה מהדפדפן הזה תישאר פתוחה למשך 6 שעות. לפחות 4 תווים.",
           "clear": "ניקוי",
@@ -6333,7 +6333,6 @@
           "preciseLocationTurnedOff": "המיקום המדויק כובה"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "מיקומי סריקה מדויקים, מסורקים שבוחרים לשתף אותם, כלולים בתוכנית {value}.",
           "preciseLocationsCouldntBeLoaded": "לא ניתן לטעון כרגע את המיקומים המדויקים.",
           "turnItOnInSettings": "להפעלה בהגדרות",
           "noOneSharedTheirLocation": "אף אחד לא שיתף מיקום בתקופה הזו.",
@@ -6347,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, one {עדיין אין סריקות שביקשו מיקום בחודש האחרון.} other {עדיין אין סריקות שביקשו מיקום ב-# החודשים האחרונים.}}",
           "thisCodeDoesntAskScanners": "הקוד הזה לא מבקש מהסורקים את המיקום שלהם.",
           "sharedByScannersWhoAllowedSince": "משותפים על ידי סורקים שאישרו זאת, מעוגלים לכ-100 מטר. נפרדים מהמדינות והערים מבוססות ה-IP שלמעלה. מאז {date}.",
-          "noScansAskedForASince": "עדיין אין סריקות שנשאלו על מיקום מאז {date}."
+          "noScansAskedForASince": "עדיין אין סריקות שנשאלו על מיקום מאז {date}.",
+          "gateTitle": "מיקומי סריקה מדויקים",
+          "gateBody": "כשקוד מבקש זאת, הסורקים יכולים לבחור לשתף את מיקומם, והנקודות שלהם מוצגות כאן, מעוגלות לכ-100 מטר. מיקום מדויק הוא חלק מ-{plan}."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "מיקומי סריקה מדויקים, מעוגלים לכ-100 מטר",
@@ -8416,10 +8417,8 @@
           "page": {
             "theClientPortalIsntAvailable": "פורטל הלקוחות עדיין לא זמין בשרת הזה.",
             "theClientPortalIsOff": "פורטל הלקוחות לא זמין בשרת הזה, ולכן לקוחות לא יכולים לפתוח אותו. עדיין אפשר להסיר אותם.",
-            "theClientPortalIsPart": "פורטל הלקוחות הוא חלק מתוכנית {business}",
             "inviteAClientByEmail": "להזמין לקוח באימייל ולבחור אילו תיקיות הוא יראה: הקודים שלו, ניתוח הסריקות והדפים המתארחים, לקריאה בלבד, תחת השם, הלוגו והצבע שלך.",
             "askAWorkspaceOwnerOr": "יש לבקש מבעל סביבת העבודה או מחבר צוות עם הרשאות חיוב לשדרג.",
-            "howTheClientPortalWorks": "איך פורטל הלקוחות עובד",
             "thisWorkspacesPlanNoLonger": "התוכנית של סביבת העבודה הזו כבר אינה כוללת את פורטל הלקוחות. לקוחות לא יכולים לפתוח אותו עד שסביבת העבודה תחזור לתוכנית {business}. עדיין אפשר להסיר אותם.",
             "portalAddress": "כתובת הפורטל",
             "clientsSignInHereWith": "לקוחות נכנסים כאן באמצעות קוד חד-פעמי שנשלח לכתובת שהוזמנה. הם רואים רק את התיקיות שלהם ולא יכולים לשנות דבר.",
@@ -8430,7 +8429,9 @@
             "giveClientsAReadOnly": "לאפשר ללקוחות תצוגה לקריאה בלבד של התיקיות שתבחר, תחת השם והלוגו שלך.",
             "clientPortal": "פורטל לקוחות",
             "openThePortal": "פתיחת הפורטל",
-            "portalLinkCopied": "קישור הפורטל הועתק"
+            "portalLinkCopied": "קישור הפורטל הועתק",
+            "gateTitle": "פורטל ללקוחות שלך",
+            "gatePlan": "פורטל הלקוחות הוא חלק מ-{plan}."
           },
           "statsBrandingSection": {
             "clientBranding": "מיתוג לקוח",
@@ -8546,7 +8547,8 @@
             "whoCanWorkInName": "מי יכול לעבוד ב-{name}, ומה מותר לו לעשות.",
             "team": "צוות",
             "membersArePartOfPro": "חברי צוות כלולים בתוכניות {pro} ו-{business}.",
-            "askAWorkspaceOwnerOr": "יש לבקש מבעלים או מחבר חיוב בסביבת העבודה לשדרג כדי להוסיף חברים."
+            "askAWorkspaceOwnerOr": "יש לבקש מבעלים או מחבר חיוב בסביבת העבודה לשדרג כדי להוסיף חברים.",
+            "inviteGateBody": "הזמנת אנשים באימייל כדי ליצור ולנהל קודים בסביבת העבודה הזו, כל אחד עם תפקיד שקובע מה הוא יכול לשנות."
           }
         },
         "usage": {
@@ -8583,16 +8585,15 @@
             "all": "הכול",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} נקודות קצה",
             "docs": "תיעוד",
-            "webhooksArePartOfBusiness": "Webhooks כלולים ב-Business",
-            "getASignedHttpsRequest": "קבל בקשת HTTPS חתומה ברגע שמשהו קורה: סריקות (באצווה כל דקה), אבני דרך של סריקות, קודים חדשים או ששונו ושליחות של טפסים. אפשר לחבר את Zapier, Make או n8n באמצעות REST hooks, ולשלוח התראות ל-Slack או ל-Discord.",
             "teamFeaturesFollowThePlan": "יכולות הצוות נקבעות לפי התוכנית של בעלי הצוות. בעלים של צוות בתוכנית Business פותח Webhooks עבור הצוות.",
-            "howWebhooksWork": "איך Webhooks עובדים",
             "yourEndpointsAreKeptBut": "נקודות הקצה שלך נשמרות, אך שום דבר לא נשלח עד שסביבת העבודה תחזור להיות ב-Business. עדיין אפשר למחוק אותן.",
             "onlyTeamOwnersAndAdmins": "רק בעלים ומנהלים של הצוות יכולים להוסיף, לשנות או לבדוק נקודות קצה.",
             "sendScansNewAndChanged": "שליחת סריקות, קודים חדשים ושונו ותגובות לטפסים לשרת שלך, ל-Zapier או ל-Make.",
             "thisTeamsPlanNoLonger": "התוכנית של הצוות הזה כבר לא כוללת Webhooks.",
             "yourPlanNoLongerIncludes": "התוכנית שלך אינה כוללת עוד webhooks.",
-            "keptFor30Days": "החדשים ראשונים, נשמרים למשך 30 ימים. משלוחים שנכשלו נשלחים מחדש עד {MAX_DELIVERY_ATTEMPTS, number} פעמים, עם המתנה הולכת וגדלה."
+            "keptFor30Days": "החדשים ראשונים, נשמרים למשך 30 ימים. משלוחים שנכשלו נשלחים מחדש עד {MAX_DELIVERY_ATTEMPTS, number} פעמים, עם המתנה הולכת וגדלה.",
+            "gateTitle": "Webhooks לסריקות ולשינויים",
+            "gateBody": "קבלת בקשת HTTPS חתומה כשהקודים שלך נסרקים, נוצרים או משתנים, או כשנשלח טופס, וחיבור ל-Zapier, ל-Make או ל-n8n. Webhooks הם חלק מ-{plan}."
           }
         }
       },

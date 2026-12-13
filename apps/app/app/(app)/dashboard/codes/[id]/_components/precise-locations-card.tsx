@@ -3,14 +3,19 @@ import { formatNumber } from "@/app/(app)/dashboard/codes/_components/format";
 import { codeTabHref } from "@/app/(app)/dashboard/codes/_lib/code-tabs";
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { PageSection } from "@/components/app-shell/page-section";
+import { UpgradeGate } from "@/components/limits/upgrade-gate";
+import { getCheckoutOpen } from "@/lib/checkout-availability";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { cheapestPlanWith, getPlanForScope, getPlanLimits } from "@/lib/plans";
 import { type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
 import { scanHistoryMonths } from "@/lib/scan-history";
 import { getPreciseLocations, type PreciseLocationSummary } from "@/lib/scans";
 import { getActiveScope } from "@/lib/scope";
+import { PreciseLocationsSample } from "./precise-locations-sample";
 import { PreciseLocationsTable } from "./precise-locations-table";
-import { PlanLock } from "./routing-panel";
+
+/** The precise location docs page (apps/docs precise-location.mdx) */
+const DOCS_HREF = "/docs/precise-location";
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
@@ -46,9 +51,11 @@ export async function PreciseLocationsCard({
   slug: string | null;
 }) {
   const locale = await getAppLocale();
-  const t = await getAppTranslations(
-    "app.dashboard.codes.preciseLocationsCard",
-  );
+  const [t, tTable, tGate] = await Promise.all([
+    getAppTranslations("app.dashboard.codes.preciseLocationsCard"),
+    getAppTranslations("app.dashboard.codes.preciseLocationsTable"),
+    getAppTranslations("limits.upgradeGate"),
+  ]);
   // "Last 6 months" for a range of whole months, as its button says.
   const months = scanHistoryMonths(days);
   const plan = await getPlanForScope(await getActiveScope());
@@ -70,12 +77,30 @@ export async function PreciseLocationsCard({
 
   let body: React.ReactNode;
   if (!included) {
+    // A faded sample of the figures and the table under the gate; the
+    // upgrade where the plan is sold here.
     body = upgradePlan ? (
-      <PlanLock plan={upgradePlan}>
-        {t("preciseScanLocationsFromScanners", {
-          value: PLAN_NAMES[upgradePlan],
-        })}
-      </PlanLock>
+      <UpgradeGate
+        action={tGate("upgradeTo", { plan: PLAN_NAMES[upgradePlan] })}
+        body={t("gateBody", { plan: PLAN_NAMES[upgradePlan] })}
+        canUpgrade={getCheckoutOpen()[upgradePlan]}
+        figure="ScanPhone"
+        learnMoreHref={DOCS_HREF}
+        plan={upgradePlan}
+        preview={
+          <PreciseLocationsSample
+            columns={[
+              tTable("location"),
+              tTable("columns.count"),
+              tTable("columns.accuracy"),
+              tTable("columns.last"),
+            ]}
+            stats={[t("asked"), t("shared"), t("allowed")]}
+          />
+        }
+        surface="precise_locations_gate"
+        title={t("gateTitle")}
+      />
     ) : null;
   } else if (!summary) {
     body = (

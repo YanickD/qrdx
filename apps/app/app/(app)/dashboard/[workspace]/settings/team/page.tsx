@@ -9,13 +9,13 @@ import {
 } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { InviteForm } from "@/app/(app)/dashboard/team/_components/invite-form";
+import { InviteSample } from "@/app/(app)/dashboard/team/_components/invite-sample";
 import {
   JoinLinkCard,
   type JoinLinkView,
 } from "@/app/(app)/dashboard/team/_components/join-link-card";
 import { MembersTable } from "@/app/(app)/dashboard/team/_components/members-table";
 import { PendingInvitations } from "@/app/(app)/dashboard/team/_components/pending-invitations";
-import { UpgradeButton } from "@/app/(app)/dashboard/team/_components/small-actions";
 import { TwoFactorRequirementCard } from "@/app/(app)/dashboard/team/_components/two-factor-requirement-card";
 import {
   getTeam,
@@ -32,6 +32,8 @@ import { loadTwoFactorRequirement } from "@/app/(app)/dashboard/team/_lib/two-fa
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
 import { PageSection } from "@/components/app-shell/page-section";
 import { ConfirmIdentityProvider } from "@/components/confirm-identity/provider";
+import { UpgradeGate } from "@/components/limits/upgrade-gate";
+import { getCheckoutOpen } from "@/lib/checkout-availability";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import {
@@ -39,10 +41,17 @@ import {
   forbiddenMessage,
   WORKSPACE_ROLE_DESCRIPTIONS,
 } from "@/lib/permissions";
-import { getOwnerPlanForOrganization, getPlanLimits } from "@/lib/plans";
-import { PLAN_NAMES } from "@/lib/pricing";
+import {
+  cheapestPlanWith,
+  getOwnerPlanForOrganization,
+  getPlanLimits,
+} from "@/lib/plans";
+import { type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
 import { getCurrentUser, logError } from "@/lib/shared";
 import { getJoinLink, JoinLinksUnavailableError } from "@/lib/workspace-join";
+
+/** How to create a team and invite people (apps/docs) */
+const INVITE_DOCS_HREF = "/docs/help/teams/create-and-invite";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getAppTranslations("app.pageTitles");
@@ -93,7 +102,11 @@ async function loadSsoRejoinDomains(organizationId: string) {
 /** The workspace's members, invitations and seats. */
 export default async function TeamPage() {
   const locale = await getAppLocale();
-  const t = await getAppTranslations("app.dashboard.settings.team.page");
+  const [t, tInvite, tGate] = await Promise.all([
+    getAppTranslations("app.dashboard.settings.team.page"),
+    getAppTranslations("app.dashboard.team.inviteForm"),
+    getAppTranslations("limits.upgradeGate"),
+  ]);
   const scope = await requireDashboardScope();
   const canManage = can(scope.role, "members.manage");
   const [user, team, members, invitations, teamPlan, joinLink, ssoDomains] =
@@ -116,6 +129,9 @@ export default async function TeamPage() {
     loadTwoFactorRequirement(scope.organizationId, teamPlan, scope.userId),
   ]);
   const seats = getPlanLimits(teamPlan).teamMembers;
+  // The cheapest plan with more than one seat: the invite gate's.
+  const seatsPlan = (cheapestPlanWith((limits) => limits.teamMembers > 1) ??
+    "pro") as PaidPlan;
   const ownWorkspace = isOwnWorkspaceOf(team.id, scope.userId);
 
   // Role changes, removals, admin invitations and admin join links ask
@@ -247,25 +263,41 @@ export default async function TeamPage() {
               </PageSection>
             </>
           ) : (
-            <PageSection
-              className="qs-row"
-              description={
-                ownWorkspace || can(scope.role, "billing.manage")
-                  ? t("membersArePartOfPro", {
-                      pro: PLAN_NAMES.pro,
-                      business: PLAN_NAMES.business,
-                    })
-                  : t("askAWorkspaceOwnerOr")
-              }
-              id="invite"
-              title={t("inviteYourColleagues")}
-            >
-              {can(scope.role, "billing.manage") && (
-                <div>
-                  <UpgradeButton size="sm" />
-                </div>
-              )}
-            </PageSection>
+            // A faded sample of inviting people under the gate.
+            <section className="scroll-mt-20" id="invite">
+              <UpgradeGate
+                action={tGate("upgradeTo", { plan: PLAN_NAMES[seatsPlan] })}
+                body={
+                  <>
+                    {t("inviteGateBody")}{" "}
+                    {ownWorkspace || can(scope.role, "billing.manage")
+                      ? t("membersArePartOfPro", {
+                          pro: PLAN_NAMES.pro,
+                          business: PLAN_NAMES.business,
+                        })
+                      : t("askAWorkspaceOwnerOr")}
+                  </>
+                }
+                canUpgrade={
+                  can(scope.role, "billing.manage") &&
+                  getCheckoutOpen()[seatsPlan]
+                }
+                figure="Stack"
+                learnMoreHref={INVITE_DOCS_HREF}
+                plan={seatsPlan}
+                preview={
+                  <InviteSample
+                    createInviteLink={tInvite("createInviteLink")}
+                    email={tInvite("email")}
+                    emailPlaceholder={tInvite("teammateCompanyCom")}
+                    pendingInvitations={t("pendingInvitations")}
+                    role={tInvite("role")}
+                  />
+                }
+                surface="team_gate"
+                title={t("inviteYourColleagues")}
+              />
+            </section>
           ))}
 
         {canManage && seats > 1 && (

@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "Más información"
+      "learnMore": "Más información",
+      "upgradeTo": "Pasa a {plan}"
     }
   },
   "community": {
@@ -6224,7 +6225,6 @@
           "whilePausedScansGoTo": "Mientras está en pausa, los escaneos van a tu URL alternativa o a una página neutra de \"esta campaña está en pausa\". Disponible en todos los planes.",
           "lifecycleOnPlan": "Las contraseñas, las fechas de inicio y fin, los límites de escaneos y las URL de respaldo forman parte de {plan}.",
           "lifecycleOnPaidPlan": "Las contraseñas, las fechas de inicio y fin, los límites de escaneos y las URL de respaldo forman parte de un plan de pago.",
-          "upgrade": "Mejorar plan",
           "removePassword": "Quitar contraseña",
           "visitorsTypeItOnceThat": "Los visitantes la escriben una vez y ese navegador queda desbloqueado durante 6 horas. Mínimo 4 caracteres.",
           "clear": "Borrar",
@@ -6333,7 +6333,6 @@
           "preciseLocationTurnedOff": "Ubicación precisa desactivada"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "Las ubicaciones precisas de escaneo, de quienes eligen compartirlas, forman parte de {value}.",
           "preciseLocationsCouldntBeLoaded": "No se pudieron cargar las ubicaciones precisas en este momento.",
           "turnItOnInSettings": "Actívala en Ajustes",
           "noOneSharedTheirLocation": "Nadie compartió su ubicación en este periodo.",
@@ -6347,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, one {Aún no hay escaneos que hayan pedido una ubicación en el último mes.} other {Aún no hay escaneos que hayan pedido una ubicación en los últimos # meses.}}",
           "thisCodeDoesntAskScanners": "Este código no pide la ubicación a quienes lo escanean.",
           "sharedByScannersWhoAllowedSince": "Compartida por quienes escanearon y lo permitieron, redondeada a unos 100 m. Es independiente de los países y ciudades basados en la IP que aparecen arriba. Desde el {date}.",
-          "noScansAskedForASince": "Ningún escaneo ha pedido la ubicación desde el {date}."
+          "noScansAskedForASince": "Ningún escaneo ha pedido la ubicación desde el {date}.",
+          "gateTitle": "Ubicaciones exactas de escaneo",
+          "gateBody": "Cuando un código lo solicita, quienes lo escanean pueden elegir compartir dónde están, y sus puntos aparecen aquí, redondeados a unos 100 m. La ubicación precisa forma parte de {plan}."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "Ubicaciones precisas de escaneo, redondeadas a unos 100 m",
@@ -8416,10 +8417,8 @@
           "page": {
             "theClientPortalIsntAvailable": "El portal de clientes aún no está disponible en este servidor.",
             "theClientPortalIsOff": "El portal de clientes no está disponible en este servidor, así que los clientes no pueden abrirlo. Aun así, puedes eliminarlos.",
-            "theClientPortalIsPart": "El portal de clientes forma parte de {business}",
             "inviteAClientByEmail": "Invita a un cliente por correo electrónico y elige las carpetas que ve: sus códigos, analíticas de escaneo y páginas alojadas, en solo lectura, con tu nombre, logo y color.",
             "askAWorkspaceOwnerOr": "Pide a un propietario del espacio de trabajo o a un miembro de facturación que actualice el plan.",
-            "howTheClientPortalWorks": "Cómo funciona el portal de clientes",
             "thisWorkspacesPlanNoLonger": "El plan de este espacio de trabajo ya no incluye el portal de clientes. Los clientes no podrán abrirlo hasta que el espacio de trabajo vuelva a estar en {business}. Aun así, puedes eliminarlos.",
             "portalAddress": "Dirección del portal",
             "clientsSignInHereWith": "Los clientes inician sesión aquí con un código de un solo uso enviado a la dirección con la que los invitaste. Solo ven sus carpetas y no pueden cambiar nada.",
@@ -8430,7 +8429,9 @@
             "giveClientsAReadOnly": "Ofrece a tus clientes una vista de solo lectura de las carpetas que elijas, con tu propio nombre y logotipo.",
             "clientPortal": "Portal de clientes",
             "openThePortal": "Abrir el portal",
-            "portalLinkCopied": "Enlace del portal copiado"
+            "portalLinkCopied": "Enlace del portal copiado",
+            "gateTitle": "Un portal para tus clientes",
+            "gatePlan": "El portal de clientes forma parte de {plan}."
           },
           "statsBrandingSection": {
             "clientBranding": "Marca del cliente",
@@ -8546,7 +8547,8 @@
             "whoCanWorkInName": "Quién puede trabajar en {name} y qué puede hacer.",
             "team": "Equipo",
             "membersArePartOfPro": "Los miembros forman parte de {pro} y {business}.",
-            "askAWorkspaceOwnerOr": "Pide a un propietario o miembro de facturación del espacio de trabajo que mejore el plan para añadir miembros."
+            "askAWorkspaceOwnerOr": "Pide a un propietario o miembro de facturación del espacio de trabajo que mejore el plan para añadir miembros.",
+            "inviteGateBody": "Invita a personas por correo electrónico para crear y gestionar códigos en este espacio de trabajo, cada una con un rol que define lo que puede cambiar."
           }
         },
         "usage": {
@@ -8583,16 +8585,15 @@
             "all": "Todos",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} endpoints",
             "docs": "Docs",
-            "webhooksArePartOfBusiness": "Los webhooks forman parte de Business",
-            "getASignedHttpsRequest": "Recibe una solicitud HTTPS firmada en el momento en que ocurra algo: escaneos (agrupados cada minuto), hitos de escaneo, códigos nuevos o modificados y envíos de formularios. Conecta Zapier, Make o n8n con REST hooks y publica alertas en Slack o Discord.",
             "teamFeaturesFollowThePlan": "Las funciones de equipo siguen el plan de los propietarios del equipo. Si un propietario del equipo tiene Business, se desbloquean los webhooks para el equipo.",
-            "howWebhooksWork": "Cómo funcionan los webhooks",
             "yourEndpointsAreKeptBut": "Tus endpoints se conservan, pero no se enviará nada hasta que el espacio de trabajo vuelva a estar en Business. Aún puedes eliminarlos.",
             "onlyTeamOwnersAndAdmins": "Solo los propietarios y administradores del equipo pueden añadir, cambiar o probar endpoints.",
             "sendScansNewAndChanged": "Envía escaneos, códigos nuevos y modificados, y respuestas de formularios a tu propio servidor, Zapier o Make.",
             "thisTeamsPlanNoLonger": "El plan de este equipo ya no incluye webhooks.",
             "yourPlanNoLongerIncludes": "Tu plan ya no incluye webhooks.",
-            "keptFor30Days": "Los más recientes primero, se conservan durante 30 días. Las entregas fallidas se reintentan hasta {MAX_DELIVERY_ATTEMPTS, number} veces con esperas cada vez mayores."
+            "keptFor30Days": "Los más recientes primero, se conservan durante 30 días. Las entregas fallidas se reintentan hasta {MAX_DELIVERY_ATTEMPTS, number} veces con esperas cada vez mayores.",
+            "gateTitle": "Webhooks para escaneos y cambios",
+            "gateBody": "Recibe una solicitud HTTPS firmada cuando tus códigos se escaneen, se creen o se modifiquen, o cuando se envíe un formulario, y conecta Zapier, Make o n8n. Los webhooks forman parte de {plan}."
           }
         }
       },
