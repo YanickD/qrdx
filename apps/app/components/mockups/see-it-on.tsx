@@ -11,10 +11,6 @@ import {
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
 } from "@repo/design-system/components/ui/revola";
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@repo/design-system/components/ui/toggle-group";
 import { cn } from "@repo/design-system/lib/utils";
 import {
   ArrowLeft2,
@@ -29,18 +25,18 @@ import { DialogCloseButton } from "@/components/editor/dialog-close-button";
 import { saveBlob } from "@/components/sections/ai-art/image-utils";
 import type { MockupCode } from "@/lib/mockups/codes";
 import type { Pixels } from "@/lib/mockups/composite";
-import { printedSize } from "@/lib/mockups/placement";
+import {
+  printedSize,
+  type SizeUnit,
+  sizeReadout,
+} from "@/lib/mockups/placement";
 import {
   canvasToPng,
   codePixels,
   MOCKUP_DOWNLOAD_WIDTH,
   renderMockup,
 } from "@/lib/mockups/render";
-import {
-  MOCKUP_SCENES,
-  type MockupKind,
-  type MockupScene,
-} from "@/lib/mockups/scenes";
+import { MOCKUP_SCENES, type MockupScene } from "@/lib/mockups/scenes";
 import { MIN_MODULE_MM } from "@/lib/print-size";
 
 export type { MockupCode } from "@/lib/mockups/codes";
@@ -51,11 +47,6 @@ export type MockupSource = "playground" | "ai_art";
 /** The stage's canvas width: sharp at up to about 720 CSS px on a 2× screen. */
 const STAGE_WIDTH = 1440;
 const THUMB_WIDTH = 384;
-
-const KINDS: readonly MockupKind[] = ["photo", "drawing"];
-
-const scenesOf = (kind: MockupKind) =>
-  MOCKUP_SCENES.filter((scene) => scene.kind === kind);
 
 /** Draws `from` onto the visible canvas `to`, sized to it. */
 function paint(to: HTMLCanvasElement | null, from: HTMLCanvasElement) {
@@ -68,27 +59,29 @@ function paint(to: HTMLCanvasElement | null, from: HTMLCanvasElement) {
 /**
  * Flip through the scenes with the code in place and download one. Takes
  * any code picture, so the playground, AI art and the ready-made gallery
- * share it.
+ * share it. `unit` is the Print-ready tab's, for the printed-size line.
  */
 export function MockupView({
   code,
   source,
+  unit = "mm",
 }: {
   code: MockupCode;
   source: MockupSource;
+  unit?: SizeUnit;
 }) {
   const t = useTranslations("mockups");
-  const [kind, setKind] = React.useState<MockupKind>("photo");
   const [index, setIndex] = React.useState(0);
   const [pixels, setPixels] = React.useState<Pixels | null>(null);
   const [failed, setFailed] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const [placementMm, setPlacementMm] = React.useState<number | null>(null);
   const stage = React.useRef<HTMLCanvasElement>(null);
+  const strip = React.useRef<HTMLDivElement>(null);
   const rendered = React.useRef(new Map<string, HTMLCanvasElement>());
 
-  const scenes = scenesOf(kind);
-  const scene = scenes[Math.min(index, scenes.length - 1)];
+  const scenes = MOCKUP_SCENES;
+  const scene = scenes[index];
 
   React.useEffect(() => {
     let current = true;
@@ -107,21 +100,16 @@ export function MockupView({
   React.useEffect(() => {
     if (!(pixels && scene)) return;
     let current = true;
-    const key = `${scene.id}:${STAGE_WIDTH}`;
-    const known = rendered.current.get(key);
+    const known = rendered.current.get(scene.id);
     if (known) {
       paint(stage.current, known);
-      setPlacementMm(
-        Number(known.dataset.widthMm) > 0
-          ? Number(known.dataset.widthMm)
-          : null,
-      );
+      setPlacementMm(Number(known.dataset.widthMm) || null);
       return;
     }
     renderMockup(scene, pixels, STAGE_WIDTH).then(
       ({ canvas, placement }) => {
         canvas.dataset.widthMm = String(placement.widthMm);
-        rendered.current.set(key, canvas);
+        rendered.current.set(scene.id, canvas);
         if (!current) return;
         paint(stage.current, canvas);
         setPlacementMm(placement.widthMm);
@@ -132,6 +120,13 @@ export function MockupView({
       current = false;
     };
   }, [pixels, scene]);
+
+  // The arrows and keys move through a strip longer than the view.
+  React.useEffect(() => {
+    strip.current
+      ?.querySelector<HTMLElement>(`[data-scene-index="${index}"]`)
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [index]);
 
   const step = (by: number) =>
     setIndex((previous) => (previous + by + scenes.length) % scenes.length);
@@ -159,7 +154,8 @@ export function MockupView({
     placementMm && code.modulesAcross
       ? printedSize(placementMm, code.modulesAcross)
       : null;
-  const widthCm = Math.round(placementMm ?? 0) / 10;
+  const readout =
+    size && placementMm ? sizeReadout(placementMm, size.scanMm, unit) : null;
   const subject = scene ? t(`subjects.${scene.subject}.name`) : "";
   const downloadHeight = scene
     ? Math.round((MOCKUP_DOWNLOAD_WIDTH * scene.height) / scene.width)
@@ -170,38 +166,15 @@ export function MockupView({
     <div
       className="flex min-w-0 flex-col gap-4"
       onKeyDown={(event) => {
-        // The style toggle moves its own focus with the arrow keys.
-        if (
-          event.target instanceof Element &&
-          event.target.closest("input, [data-mockup-kinds]")
-        ) {
-          return;
-        }
         if (event.key === "ArrowLeft") step(-1);
         if (event.key === "ArrowRight") step(1);
       }}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <ToggleGroup
-          aria-label={t("sceneStyle")}
-          data-mockup-kinds=""
-          onValueChange={(next) => {
-            if (!next) return;
-            setKind(next as MockupKind);
-            setIndex(0);
-          }}
-          size="sm"
-          type="single"
-          value={kind}
-          variant="outline"
-        >
-          {KINDS.map((item) => (
-            <ToggleGroupItem className="px-3 text-xs" key={item} value={item}>
-              {item === "photo" ? t("photos") : t("drawings")}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
-        <div className="flex items-center gap-1">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-foreground min-w-0 truncate text-sm font-medium">
+          {subject}
+        </p>
+        <div className="flex shrink-0 items-center gap-1">
           <span
             aria-live="polite"
             className="text-muted-foreground me-1 text-xs tabular-nums"
@@ -254,34 +227,32 @@ export function MockupView({
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
         <div className="flex min-h-9 min-w-0 flex-1 flex-col gap-1 text-xs">
-          <p className="text-foreground font-medium">{subject}</p>
-          {size &&
-            (size.tooDense ? (
-              <p className="text-foreground flex items-start gap-1.5">
-                <Warning2 className="mt-px size-4 shrink-0" />
-                <span>
-                  {t("tooDense", {
-                    width: widthCm,
-                    module: Math.round(size.moduleMm * 100) / 100,
-                    min: MIN_MODULE_MM,
+          {readout && size && (
+            <p className="text-muted-foreground">
+              {readout.widthUnit === "in"
+                ? t("printedAtIn", { width: readout.width })
+                : t("printedAtCm", { width: readout.width })}
+              {readout.distance !== null && readout.distanceUnit && (
+                <>
+                  {" · "}
+                  {t(`scansFrom.${readout.distanceUnit}`, {
+                    distance: readout.distance,
                   })}
-                </span>
-              </p>
-            ) : (
-              <p className="text-muted-foreground">
-                {t("printedAt", { width: widthCm })}
-                {size.scanCm !== null && (
-                  <>
-                    {" · "}
-                    {size.scanCm < 100
-                      ? t("scansFromCm", { distance: Math.round(size.scanCm) })
-                      : t("scansFromM", {
-                          distance: Math.round(size.scanCm / 10) / 10,
-                        })}
-                  </>
-                )}
-              </p>
-            ))}
+                </>
+              )}
+            </p>
+          )}
+          {size?.tooDense && (
+            <p className="text-foreground flex items-start gap-1.5">
+              <Warning2 className="mt-px size-4 shrink-0" />
+              <span>
+                {t("tooDense", {
+                  module: Math.round(size.moduleMm * 100) / 100,
+                  min: MIN_MODULE_MM,
+                })}
+              </span>
+            </p>
+          )}
         </div>
         <div className="flex shrink-0 flex-col gap-1 sm:items-end">
           <Button disabled={!pixels || busy} onClick={download}>
@@ -297,10 +268,14 @@ export function MockupView({
         </div>
       </div>
 
-      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pt-1 pb-1">
+      <div
+        className="-mx-1 flex gap-2 overflow-x-auto px-1 pt-1 pb-1"
+        ref={strip}
+      >
         {scenes.map((item, itemIndex) => (
           <SceneThumb
             active={itemIndex === index}
+            index={itemIndex}
             key={item.id}
             label={t(`subjects.${item.subject}.name`)}
             onSelect={() => setIndex(itemIndex)}
@@ -315,12 +290,14 @@ export function MockupView({
 
 function SceneThumb({
   scene,
+  index,
   pixels,
   label,
   active,
   onSelect,
 }: {
   scene: MockupScene;
+  index: number;
   pixels: Pixels | null;
   label: string;
   active: boolean;
@@ -346,6 +323,7 @@ function SceneThumb({
         "bg-muted/40 relative aspect-[3/2] w-24 shrink-0 overflow-hidden border outline-offset-2 transition-colors sm:w-28",
         active ? "border-foreground" : "hover:border-foreground/40",
       )}
+      data-scene-index={index}
       onClick={onSelect}
       type="button"
     >
@@ -360,11 +338,13 @@ export function SeeItOnDialog({
   onOpenChange,
   code,
   source,
+  unit,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   code: MockupCode | null;
   source: MockupSource;
+  unit?: SizeUnit;
 }) {
   const t = useTranslations("mockups");
   return (
@@ -382,7 +362,7 @@ export function SeeItOnDialog({
           </ResponsiveDialogHeader>
           <div className="min-h-0 overflow-y-auto px-6 py-5">
             {code ? (
-              <MockupView code={code} source={source} />
+              <MockupView code={code} source={source} unit={unit} />
             ) : (
               <div className="text-muted-foreground grid aspect-[3/2] place-items-center border text-xs">
                 <span className="flex items-center gap-2">
@@ -405,18 +385,19 @@ export function SeeItOnDialog({
 export function SeeItOnButton({
   getCode,
   source,
+  unit,
   disabled,
   className,
   variant = "outline",
-  size,
 }: {
   getCode: () => Promise<MockupCode> | MockupCode;
   source: MockupSource;
+  /** The Print-ready tab's unit, where there is one; cm otherwise. */
+  unit?: SizeUnit;
   disabled?: boolean;
   className?: string;
   /** "text": a small muted link, for a dialog's footer strip. */
   variant?: "outline" | "ghost" | "text";
-  size?: "default" | "sm";
 }) {
   const t = useTranslations("mockups");
   const [open, setOpen] = React.useState(false);
@@ -453,7 +434,6 @@ export function SeeItOnButton({
           className={className}
           disabled={disabled}
           onClick={start}
-          size={size}
           type="button"
           variant={variant}
         >
@@ -466,6 +446,7 @@ export function SeeItOnButton({
         onOpenChange={setOpen}
         open={open}
         source={source}
+        unit={unit}
       />
     </>
   );

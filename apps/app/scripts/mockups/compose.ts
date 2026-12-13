@@ -23,12 +23,8 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-async function raw(
-  input: Buffer | string,
-  width?: number,
-  density?: number,
-): Promise<Pixels> {
-  const { data, info } = await sharp(input, density ? { density } : {})
+async function raw(input: Buffer | string, width?: number): Promise<Pixels> {
+  const { data, info } = await sharp(input)
     .resize(width ? { width, kernel: "lanczos3" } : undefined)
     .ensureAlpha()
     .raw()
@@ -64,12 +60,7 @@ async function main() {
         ),
       );
   const code = await raw(codeBytes);
-  // A drawing is rasterized at about the output size (72 dpi is its own size).
-  const picture = await raw(
-    `public${scene.src}`,
-    width,
-    scene.src.endsWith(".svg") ? (72 * width) / scene.width : undefined,
-  );
+  const picture = await raw(`public${scene.src}`, width);
   const placement = placeCode(scene.area, scene.code, code.height / code.width);
   const quad = scaleQuad(placement.quad, picture.width / scene.width);
   const started = performance.now();

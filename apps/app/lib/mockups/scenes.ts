@@ -1,39 +1,38 @@
-// The scenes "See it on…" puts a code into: each one a picture of a real
-// thing with one blank area where a code is printed, the area's corners in
-// the picture's own pixels, its real size, and the code's printed width and
-// place on it. Names and alt texts are the `mockups.subjects` strings in
+// The scenes "See it on…" puts a code into: each a photograph of a real thing
+// with one flat blank area where a code is printed, the area's corners in the
+// photo's own pixels, its real size, and the code's printed width and place
+// on it. Names and alt texts are the `mockups.subjects` strings in
 // messages/en.json, keyed by `subject`.
 //
-// Photographs: made once by scripts/mockups/photo-scenes.ts (the art image
-// model, no text, brands or faces), corners refined from rough ones by
-// scripts/mockups/corners.ts, saved as public/images/mockups/photo/<id>.webp
-// (cwebp -q 84 -m 6 -sharp_yuv) and <id>-thumb.webp (384 px, -q 74).
-// Drawings: written by scripts/mockups/drawn-scenes.ts, which also writes
-// their corners (./drawn-geometry.ts).
+// The photos were made once by scripts/mockups/photo-scenes.ts (the art image
+// model; no text, brands or faces). Their corners were refined from rough
+// ones by scripts/mockups/corners.ts, and they're saved as
+// public/images/mockups/photo/<id>.webp (cwebp -q 84 -m 6 -sharp_yuv) with a
+// 384 px <id>-thumb.webp (-q 74).
 
-import { DRAWN_GEOMETRY } from "./drawn-geometry";
 import type { CodeSpot, PrintArea } from "./placement";
 
 export const MOCKUP_SUBJECTS = ["tableTent", "poster", "businessCard"] as const;
 export type MockupSubject = (typeof MOCKUP_SUBJECTS)[number];
 
-export type MockupKind = "photo" | "drawing";
-
 export interface MockupScene {
   /** Unique; names the files. */
   id: string;
   subject: MockupSubject;
-  kind: MockupKind;
-  /** The picture without a code, full size (what the download is made from). */
+  /** The photo without a code, full size (what the download is made from). */
   src: string;
   /** A small copy for the scene strip. */
   thumb: string;
-  /** The picture's size in pixels: the corners are in these. */
+  /** The photo's size in pixels: the corners are in these. */
   width: number;
   height: number;
   area: PrintArea;
   code: CodeSpot;
 }
+
+/** Every photo is made at this size (photo-scenes.ts --size 1536x1024). */
+export const SCENE_WIDTH = 1536;
+export const SCENE_HEIGHT = 1024;
 
 const photo = (
   id: string,
@@ -43,33 +42,13 @@ const photo = (
 ): MockupScene => ({
   id,
   subject,
-  kind: "photo",
   src: `/images/mockups/photo/${id}.webp`,
   thumb: `/images/mockups/photo/${id}-thumb.webp`,
-  width: 1536,
-  height: 1024,
+  width: SCENE_WIDTH,
+  height: SCENE_HEIGHT,
   area,
   code,
 });
-
-const drawing = (
-  id: keyof typeof DRAWN_GEOMETRY,
-  subject: MockupSubject,
-  code: CodeSpot,
-): MockupScene => {
-  const geometry = DRAWN_GEOMETRY[id];
-  return {
-    id,
-    subject,
-    kind: "drawing",
-    src: `/images/mockups/drawn/${id}.svg`,
-    thumb: `/images/mockups/drawn/${id}.svg`,
-    width: geometry.width,
-    height: geometry.height,
-    area: geometry.area,
-    code,
-  };
-};
 
 export const MOCKUP_SCENES: readonly MockupScene[] = [
   photo(
@@ -119,12 +98,6 @@ export const MOCKUP_SCENES: readonly MockupScene[] = [
     },
     { widthMm: 24, center: [66, 27.5] },
   ),
-  drawing("table-tent-drawing", "tableTent", { widthMm: 62 }),
-  drawing("poster-drawing", "poster", { widthMm: 170 }),
-  drawing("business-card-drawing", "businessCard", {
-    widthMm: 24,
-    center: [66, 27.5],
-  }),
 ];
 
 export function sceneById(id: string): MockupScene | undefined {

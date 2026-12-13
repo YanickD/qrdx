@@ -1061,6 +1061,7 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                 disabled={!value}
                 getCode={() => editorMockupCode(printProps)}
                 source="playground"
+                unit={printUnit}
                 variant="text"
               />
               <Link

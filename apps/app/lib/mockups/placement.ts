@@ -80,8 +80,8 @@ export interface PrintedSize {
   moduleMm: number;
   /** Modules this small don't print reliably (lib/print-size MIN_MODULE_MM). */
   tooDense: boolean;
-  /** About how far it scans from, in centimetres; null when too dense. */
-  scanCm: number | null;
+  /** About how far it scans from, in millimetres; null when too dense. */
+  scanMm: number | null;
 }
 
 /**
@@ -101,8 +101,54 @@ export function printedSize(
   return {
     moduleMm,
     tooDense,
-    scanCm: tooDense
-      ? null
-      : fromMillimeters(scanDistanceForModule(moduleMm), "cm"),
+    scanMm: tooDense ? null : scanDistanceForModule(moduleMm),
+  };
+}
+
+/** The Print-ready tab's units: millimetres (shown as cm here) or inches. */
+export type SizeUnit = "mm" | "in";
+
+export interface SizeReadout {
+  /** The printed width, to one decimal. */
+  width: number;
+  widthUnit: "cm" | "in";
+  /** The scan distance, rounded the way the Print-ready tab rounds it. */
+  distance: number | null;
+  distanceUnit: "cm" | "m" | "in" | "ft" | null;
+}
+
+/**
+ * A printed width and scan distance in the Print-ready tab's unit: cm and
+ * cm or m (from 1 m), or inches and inches or feet (from 24 in), rounded as
+ * that tab's "Scans from up to about" line rounds them.
+ */
+export function sizeReadout(
+  widthMm: number,
+  scanMm: number | null,
+  unit: SizeUnit,
+): SizeReadout {
+  const tenth = (value: number) => Math.round(value * 10) / 10;
+  if (unit === "in") {
+    const inches = scanMm === null ? null : fromMillimeters(scanMm, "in");
+    const feet = inches !== null && inches >= 24;
+    return {
+      width: tenth(fromMillimeters(widthMm, "in")),
+      widthUnit: "in",
+      distance:
+        inches === null ? null : feet ? tenth(inches / 12) : Math.round(inches),
+      distanceUnit: inches === null ? null : feet ? "ft" : "in",
+    };
+  }
+  const metres = scanMm !== null && scanMm >= 1000;
+  return {
+    width: tenth(fromMillimeters(widthMm, "cm")),
+    widthUnit: "cm",
+    distance:
+      scanMm === null
+        ? null
+        : metres
+          ? tenth(fromMillimeters(scanMm, "m"))
+          : Math.round(fromMillimeters(scanMm, "cm")),
+    distanceUnit: scanMm === null ? null : metres ? "m" : "cm",
   };
 }
