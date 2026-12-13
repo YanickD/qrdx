@@ -50,7 +50,9 @@ const SAMPLES: [name: string, node: ReactElement, shows: string[]][] = [
     <WebhooksSample
       addEndpoint={en.app.dashboard.webhooks.webhooksManager.addEndpoint}
       key="webhooks"
-      lede={en.app.dashboard.webhooks.webhooksManager.eventsFromThisWorkspaceAre}
+      lede={
+        en.app.dashboard.webhooks.webhooksManager.eventsFromThisWorkspaceAre
+      }
     />,
     ["Add endpoint"],
   ],
@@ -96,11 +98,14 @@ const SAMPLES: [name: string, node: ReactElement, shows: string[]][] = [
 ];
 
 describe("the upgrade gates' samples", () => {
-  it.each(SAMPLES)("%s: the real labels, and no digit anywhere", (_, node, shows) => {
-    const text = words(node);
-    for (const label of shows) expect(text).toContain(label);
-    expect(text).not.toMatch(/\d/);
-  });
+  it.each(SAMPLES)(
+    "%s: the real labels, and no digit anywhere",
+    (_, node, shows) => {
+      const text = words(node);
+      for (const label of shows) expect(text).toContain(label);
+      expect(text).not.toMatch(/\d/);
+    },
+  );
 
   it.each(SAMPLES)("%s: nothing to press or follow", (_, node) => {
     const html = renderToStaticMarkup(node);

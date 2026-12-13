@@ -39,10 +39,7 @@ export function SampleList({
   return (
     <ul className="qs-list">
       {rows.map((width) => (
-        <li
-          className="flex items-start justify-between gap-3 py-5"
-          key={width}
-        >
+        <li className="flex items-start justify-between gap-3 py-5" key={width}>
           <div className="min-w-0 flex-1 space-y-2.5">
             <SampleBar className={cn("h-2.5", width)} />
             <div className="flex flex-wrap gap-1.5">
@@ -50,7 +47,6 @@ export function SampleList({
                 Array.from({ length: chips }, (_, chip) => (
                   <span
                     className="bg-secondary inline-block h-5 w-16 rounded-md"
-                    // biome-ignore lint/suspicious/noArrayIndexKey: fixed sample chips
                     key={chip}
                   />
                 ))
@@ -129,7 +125,6 @@ export function SampleTable({
                   columns[index]?.end && "text-end",
                   columns[index]?.className,
                 )}
-                // biome-ignore lint/suspicious/noArrayIndexKey: a fixed sample's cells
                 key={index}
               >
                 <SampleBar className={width} />

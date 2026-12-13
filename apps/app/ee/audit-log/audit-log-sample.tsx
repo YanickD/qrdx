@@ -1,6 +1,6 @@
 import { SettingsTag } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
-import { AUDIT_CATEGORY_LABELS } from "@/ee/audit-log/catalogue";
 import { SampleBar } from "@/components/limits/gate-sample";
+import { AUDIT_CATEGORY_LABELS } from "@/ee/audit-log/catalogue";
 
 /** Each sample row: the sentence's bar width and its category. */
 const ROWS = [

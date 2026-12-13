@@ -1,8 +1,8 @@
 import { use } from "react";
 import { LoadingRegion } from "@/app/(app)/dashboard/_components/loading-skeletons";
 import { SettingsStack } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
-import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
 import { SettingsSection } from "@/app/(app)/settings/account/_components/settings-section";
+import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
 import { PlanActions } from "@/app/(app)/settings/usage/_components/plan-actions";
 import { UsageMeters } from "@/app/(app)/settings/usage/_components/usage-meters";
 import { getMeterIntl } from "@/app/(app)/settings/usage/_lib/meter-intl";

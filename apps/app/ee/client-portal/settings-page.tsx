@@ -31,13 +31,13 @@ import {
   ClientBrandsUnavailableError,
   findPortalBrand,
 } from "@/ee/client-portal/brands";
+import { ClientPortalSample } from "@/ee/client-portal/client-portal-sample";
 import {
   listPortalClients,
   type PortalClientView,
   PortalUnavailableError,
   portalUrlFor,
 } from "@/ee/client-portal/manage";
-import { ClientPortalSample } from "@/ee/client-portal/client-portal-sample";
 import { portalPath } from "@/ee/client-portal/paths";
 import { PortalBrandingForm } from "@/ee/client-portal/portal-branding-form";
 import { PortalClientsManager } from "@/ee/client-portal/portal-clients-manager";

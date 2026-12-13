@@ -8,8 +8,8 @@ import {
 import { formatDate } from "@/app/(app)/dashboard/codes/_components/format";
 import { FrozenNotice } from "@/app/(app)/dashboard/codes/_components/frozen-notice";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
-import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
 import { SettingsSection } from "@/app/(app)/settings/account/_components/settings-section";
+import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
 import {
   PlanActions,
   PlanTrialNote,
