@@ -21,7 +21,7 @@ export function CodeTabsNav({
 }) {
   const t = use(getAppTranslations("app.dashboard.codes.codeTabsNav"));
   return (
-    <nav aria-label={t("codeSections")} className="border-b">
+    <nav aria-label={t("codeSections")} className="qx-tabnav border-b">
       <ul className="-mb-px flex gap-1">
         {CODE_TABS.map((tab) => {
           const active = tab === current;
@@ -30,7 +30,8 @@ export function CodeTabsNav({
               <Link
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  // The open tab: ink on the one blue underline (the clean look).
+                  // In the clean look the row is the box tabs (.qx-tabnav,
+                  // styles/clean-tabs.css): the open tab on the selection grey.
                   "focus-visible:ring-ring/50 inline-flex h-11 items-center border-b-2 px-3 text-sm transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-inset",
                   active
                     ? "border-primary text-foreground font-medium"

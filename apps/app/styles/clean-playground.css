@@ -10,15 +10,16 @@
 /* =================== the panel's tabs: the app's segmented cells, edge to edge =================== */
 
 /* Content, Design, Art and Generate as cells sharing their hairlines (the dashboard's segmented tabs, .qd-seg),
-   across the panel under the top bar's line: the open one on the selection grey. */
+   across the panel under the top bar's line: the open one on the selection grey. Edge to edge, so the box of
+   clean-tabs.css (every other tab strip) gives way here: these rules outrank it. */
 .qx-play .qp-tabs {
   padding-inline: 0;
 }
-.qx-play .qp-tablist[data-slot="tabs-list"] {
+.qx-play .qp-tabs .qp-tablist[data-slot="tabs-list"] {
   border: 0;
   background: transparent;
 }
-.qx-play .qp-tab[data-slot="tabs-trigger"] {
+.qx-play .qp-tabs .qp-tab[data-slot="tabs-trigger"] {
   gap: 7px;
   border: 0;
   border-radius: 0;
@@ -29,23 +30,23 @@
     background-color var(--t-colour) ease,
     color var(--t-colour) ease;
 }
-.qx-play .qp-tab[data-slot="tabs-trigger"] + .qp-tab[data-slot="tabs-trigger"] {
+.qx-play .qp-tabs .qp-tab[data-slot="tabs-trigger"] + .qp-tab[data-slot="tabs-trigger"] {
   border-inline-start: 1px solid var(--hc-line);
 }
-.qx-play .qp-tab[data-slot="tabs-trigger"][data-state="active"] {
+.qx-play .qp-tabs .qp-tab[data-slot="tabs-trigger"][data-state="active"] {
   background: var(--qa-sel);
   color: var(--hc-ink);
 }
-.qx-play .qp-tab[data-slot="tabs-trigger"] > svg {
+.qx-play .qp-tabs .qp-tab[data-slot="tabs-trigger"] > svg {
   width: 15px;
   height: 15px;
 }
-.qx-play .qp-tab[data-slot="tabs-trigger"]:focus-visible {
+.qx-play .qp-tabs .qp-tab[data-slot="tabs-trigger"]:focus-visible {
   outline: none;
   box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
 }
 @media (hover: hover) and (pointer: fine) {
-  .qx-play .qp-tab[data-slot="tabs-trigger"]:not([data-state="active"]):hover {
+  .qx-play .qp-tabs .qp-tab[data-slot="tabs-trigger"]:not([data-state="active"]):hover {
     background: var(--qa-hov);
     color: var(--hc-ink);
   }
