@@ -156,8 +156,8 @@
         "short": "Rehberler ve haberler"
       },
       "changelog": {
-        "description": "QRdx'te neler yeni",
-        "short": "Yenilikler"
+        "description": "Tüm QRdx sürümleri ve neler değişti",
+        "short": "Sürüm notları"
       },
       "tools": {
         "description": "Tarayıcı, tarama denetleyici, baskı boyutu ve daha fazlası",
@@ -235,7 +235,7 @@
       "start": "Pro’yu {days, number} gün ücretsiz deneyin",
       "note": "Kart gereklidir. Deneme süresinden sonra, bitmeden önce Manage billing bölümünden iptal etmezseniz Pro {interval, select, year {yılda {price}} other {ayda {price}}} olarak ücretlendirilir ve bitmesinden {reminderDays, number} gün önce bir hatırlatma e-postası alırsınız.",
       "noteNoPrice": "Kart gereklidir. Deneme süresinden sonra, bitmeden önce Manage billing bölümünden iptal etmezseniz Pro’nun ücreti tahsil edilir ve bitmesinden {reminderDays, number} gün önce bir hatırlatma e-postası alırsınız.",
-      "whenItEnds": "Deneme süresince yapay zekâ ile sanat ve yapay zekâ sohbeti Ücretsiz plandaki kullanım hakkında kalır. İptal ederseniz Ücretsiz plana geçersiniz ve kodlarınız yönlendirmeye devam eder; {freezeFromDate} tarihinden itibaren Ücretsiz planın sınırını aşan kodlar, yükseltme yapana ya da hangilerini tutacağınızı seçene kadar dondurulmuş olur.",
+      "whenItEnds": "Deneme süresince yapay zeka sanatı ve yapay zeka sohbeti Ücretsiz planın kullanım hakkıyla sınırlı kalır. İptal ederseniz Ücretsiz plana geçersiniz ve kodlarınız yönlendirmeye devam eder; {freezeFromDate} tarihinden itibaren Ücretsiz planın sınırını aşan kodlar, planınızı yükseltene veya hangilerini tutacağınızı seçene kadar dondurulur: taramaları kaydetmeye devam ederler, ancak bu taramaları görmek için yükseltme gerekir.",
       "started": "Pro denemeniz {date} tarihine kadar sürer. Sonrasında, o tarihten önce Manage billing bölümünden iptal etmezseniz {interval, select, year {yılda {price}} other {ayda {price}}} ücretlendirilirsiniz.",
       "errors": {
         "alreadyUsed": "Bu hesap daha önce ücretsiz deneme, Pro önizlemesi ya da abonelik kullandığı için deneme başlatamaz. Yine de Pro’ya yükseltebilirsiniz.",
@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Yer açmak için birini arşivleyin.} landingPages {Yer açmak için birini silin.} storage {Yer açmak için ihtiyacınız olmayan dosyaları silin.} teamSeats {Yer açmak için bekleyen bir daveti iptal edin.} customDomains {Yer açmak için birini kaldırın.} savedThemes {Yer açmak için birini silin.} oauthApps {Yer açmak için birini silin.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Mevcut kodlar yönlendirmeye devam eder.} landingPages {Mevcut sayfalar yayında kalır.} formResponses {Sayfalar yayında kalır. Formlar sıfırlamanın ardından yeniden yanıt kabul eder.} storage {Yüklediğiniz dosyalar erişilebilir kalır.} customDomains {Bağlı alan adları çalışmaya devam eder.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "Daha fazla bilgi"
     }
   },
   "community": {
@@ -4674,7 +4677,9 @@
           "showMyProfilePicture": "Profil fotoğrafımı göster",
           "addAProfilePictureAbove": "Göstermek için yukarıya bir profil fotoğrafı ekleyin",
           "savedYourProfileIsAt": "Kaydedildi. Profiliniz /community/@{handle} adresinde",
-          "saved": "Kaydedildi."
+          "saved": "Kaydedildi.",
+          "publicPage": "Herkese açık sayfa",
+          "noPublicPage": "Herkese açık sayfa yok"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Hesabınız silinsin mi?",
@@ -4910,7 +4915,11 @@
           "linkCopied": "Bağlantı kopyalandı",
           "couldntCopySelectTheLink": "Kopyalanamadı. Bağlantıyı seçip kendiniz kopyalayın.",
           "paypalEmailSaved": "PayPal e-postası kaydedildi",
-          "codeSaved": "Kod kaydedildi"
+          "codeSaved": "Kod kaydedildi",
+          "copyLink": "Bağlantıyı kopyala",
+          "download": "İndir",
+          "downloadQrCode": "QR kodu indir",
+          "downloadFailed": "İndirme çalışmadı. Lütfen tekrar deneyin."
         },
         "page": {
           "none": "Yok",
@@ -4962,7 +4971,34 @@
           "notSet": "Ayarlanmadı",
           "pagePageOfPagecount": "Sayfa {page, number} / {pageCount, number}",
           "previous": "Önceki",
-          "next": "Sonraki"
+          "next": "Sonraki",
+          "viewTerms": "Koşulları gör",
+          "commissionTerm": "Her ödemenin %{percent, number} oranı, {months, number} ay boyunca",
+          "payoutTerm": "{minimum} tutarından itibaren {method} ile ödenir",
+          "holdTerm": "{days, number} günlük bekleme süresi",
+          "qrForYourLink": "Tavsiye bağlantınız QR kod olarak",
+          "payoutSettings": "Ödeme ayarları",
+          "tabs": {
+            "overview": "Genel bakış",
+            "commissions": "Komisyonlar",
+            "payouts": "Ödemeler",
+            "settings": "Ayarlar"
+          },
+          "shareYourLink": "Bağlantınızı paylaşın",
+          "shareYourLinkBody": "Paylaşın, gönderin ya da bir bültene ekleyin. Bağlantı üzerinden kaydolanlar sizin tavsiye ettiğiniz kişilerdir.",
+          "printYourCode": "Kodunuzu yazdırın",
+          "printYourCodeBody": "Bağlantınız QR kod olarak; bir broşür, masa standı ya da mağaza vitrini için.",
+          "getPaid": "Ödemenizi alın",
+          "getPaidBody": "Ödenecek tutar {minimum} değerine ulaştığında ayda bir kez {method} ile ödeme yaparız.",
+          "addPaypalEmail": "PayPal e-postası ekle",
+          "paypalEmailAdded": "PayPal e-postası eklendi",
+          "questionsReadHowItWorks": "Sorularınız mı var? <link>Nasıl çalıştığını okuyun</link>.",
+          "activity": "Etkinlik",
+          "activityDescription": "Bağlantınız üzerinden her hafta yapılan kayıtlar ve şimdiye kadarki toplamlar.",
+          "noVisitsYet": "Henüz ziyaret yok",
+          "noVisitsYetBody": "Bağlantınızı paylaşın. Bağlantı üzerinden yapılan kayıtlar burada hafta hafta görünür.",
+          "noSignUpsYet": "Henüz kayıt yok",
+          "noSignUpsYetBody": "Bağlantınız ziyaret alıyor. Bağlantı üzerinden yapılan kayıtlar burada hafta hafta görünür."
         }
       },
       "authorizedApps": {
@@ -5223,7 +5259,7 @@
           "couldntSaveDomain": "Alan adı kaydedilemedi."
         },
         "dataConnectionPanel": {
-          "aNewSpreadsheetWithEvery": "Çalışma alanındaki kodların her taraması için yeni bir e-tablo (en eskiden başlayarak, en fazla 50.000): zaman, kod, ülke, şehir, cihaz, işletim sistemi, tarayıcı, yönlendiren ve dil. Tek bir kod için kodun sayfasındaki Dışa aktar'ı, form yanıtları için sayfanın Yanıtlar ekranındaki Dışa aktar'ı kullanın.",
+          "aNewSpreadsheetWithEvery": "Çalışma alanındaki kodların her taraması için yeni bir e-tablo (en eskiden başlayarak, en fazla 50.000): zaman, kod, ülke, şehir, cihaz, işletim sistemi, tarayıcı, yönlendiren ve dil. Ücretsiz plan sınırını aşan kodlar, çalışma alanı planını yükseltene kadar dışarıda bırakılır. Tek bir kod için kodun sayfasındaki Dışa aktar seçeneğini, form yanıtları için sayfanın Yanıtlar ekranındaki aynı seçeneği kullanın.",
           "lastExport": "Son dışa aktarma:",
           "rows": "satır.",
           "openSheet": "E-tabloyu aç",
@@ -5669,8 +5705,9 @@
           "botsAndLinkPreviewsAre": "Botlar ve bağlantı önizlemeleri sayılmaz. Konumlar, hiçbir zaman saklanmayan ziyaretçi IP adresinden gelir.",
           "scansAcrossEveryDynamicCode": "Bu çalışma alanındaki tüm dinamik kodların taramaları.",
           "dateRange": "Tarih aralığı",
-          "yourPlanKeepsAShorter": "Planınız daha kısa bir tarama geçmişi tutar",
+          "yourPlanKeepsAShorter": "Planınız daha kısa bir tarama geçmişi gösteriyor",
           "comparePlans": "Planları karşılaştır",
+          "frozenLeftOut": "{count, plural, one {Ücretsiz plan sınırını aşan # kod: <link>taramalarını görmek için yükseltin</link>} other {Ücretsiz plan sınırını aşan # kod: <link>taramalarını görmek için yükseltin</link>}}",
           "dynamicCodes": "Dinamik kodlar",
           "totalScans": "Toplam tarama",
           "scansInRange": "Aralıktaki tarama",
@@ -6009,7 +6046,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Taramaların zamanı",
           "lastDays": "Son {days, number} gün, {timeZone}",
+          "lastMonths": "{months, plural, one {Son ay} other {Son # ay}}, {timeZone}",
           "lastDaysBusiest": "Son {days, number} gün, {timeZone} · en yoğun saat {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {Son ay} other {Son # ay}}, {timeZone} · en yoğun saat {hour}:00",
           "hourOfDay": "Günün saati",
           "dayOfWeek": "Haftanın günü",
           "aBSplit": "A/B dağılımı",
@@ -6037,10 +6076,11 @@
         },
         "analyticsTab": {
           "exportCsv": "CSV olarak dışa aktar",
-          "yourPlanKeepsValueValue2": "Planınız {value} saklar. {value2} <link>Planları karşılaştırın</link>",
+          "yourPlanKeepsValueValue2": "Planınız {value} gösteriyor. {value2} <link>Planları karşılaştırın</link>",
           "useWithNfc": "NFC ile kullan",
           "scansOverTime": "Zaman içinde tarama",
           "scansPerDayLastDays": "Günlük tarama, son {days, number} gün (UTC)",
+          "scansPerDayLastMonths": "{months, plural, one {Günlük tarama, son ay (UTC)} other {Günlük tarama, son # ay (UTC)}}",
           "botsAndLinkPreviewsAre": "Botlar ve bağlantı önizlemeleri sayılmaz. Ülkeler ve şehirler ziyaretçinin hiçbir zaman saklanmayan IP adresinden alınır; kesin konumlar yalnızca paylaşmayı seçen tarayıcılardan gelir.",
           "dateRange": "Tarih aralığı",
           "totalScans": "Toplam tarama",
@@ -6048,6 +6088,7 @@
           "uniqueVisitors": "Tekil ziyaretçi",
           "lastScan": "Son tarama",
           "lastDaysDaysTapsCome": "Son {days, number} gün. Dokunmalar kodun NFC bağlantısı üzerinden gelir.",
+          "lastMonthsTapsCome": "{months, plural, one {Son ay.} other {Son # ay.}} Dokunmalar kodun NFC bağlantısı üzerinden gelir.",
           "topCountries": "Başlıca ülkeler",
           "topCities": "Başlıca şehirler",
           "devices": "Cihazlar",
@@ -6058,13 +6099,22 @@
           "unknown": "Bilinmiyor",
           "everyScan": "her tarama",
           "daysDaysOfScanHistory": "{days, number} günlük tarama geçmişi",
-          "valueKeepsValue2": "{value}, {value2} saklar",
+          "monthsOfScanHistory": "{months, plural, one {# aylık tarama geçmişi} other {# aylık tarama geçmişi}}",
+          "valueKeepsValue2": "{value} {value2} gösteriyor",
           "valueAndValue2": "{value} ve {value2}.",
           "yearsOfScanHistory": "{years, plural, one {# yıllık tarama geçmişi} other {# yıllık tarama geçmişi}}",
           "allTime": "Tüm zamanlar",
           "sinceDateUtc": "{date} tarihinden beri (UTC)",
           "sinceDateTapsCome": "{date} tarihinden beri. Dokunmalar kodun NFC bağlantısı üzerinden gelir.",
           "scansPerIntervalSince": "{interval, select, week {Haftalık} month {Aylık} other {Günlük}} tarama sayısı, {date} tarihinden beri (UTC)"
+        },
+        "analyticsLock": {
+          "title": "Bu kodun analitiği için yükseltme gerekiyor",
+          "body": "Ücretsiz planın etkin kod sınırını aşıyor. Her tarama yine de kaydedilir: grafiklerini ve dökümlerini görmek için yükseltin.",
+          "stillRecorded": "Her tarama yine de kaydedilir",
+          "upgrade": "Görmek için yükseltin",
+          "askUpgrade": "Çalışma alanı sahibinden veya faturalandırma üyesinden yükseltme yapmasını isteyin.",
+          "dataDownload": "Ayarlar bölümündeki <link>Verilerimi indir</link> seçeneği, oluşturduğunuz kodların her taramasını her zaman içerir."
         },
         "changeTypeDialog": {
           "theyStaySavedAndWork": "Kayıtlı kalırlar ve geri dönerseniz yeniden çalışırlar.",
@@ -6165,12 +6215,7 @@
           "hostedPage": "Barındırılan sayfa",
           "thePageThisCodeOpened": "Bu kodun açtığı sayfa silindi, bu yüzden taramalarda \"bulunamadı\" görünür. Kodu bir web sitesi bağlantısına veya yeni bir sayfaya yönlendirmek için Tür değiştir’i kullanın.",
           "scansOpenTitle": "Taramalar “{title}” sayfasını açar ({label}).",
-          "scansOpenYourPage": "Taramalar sayfanızı açar ({label}).",
-          "view": "Görüntüle",
-          "editItAnytimeThePrinted": "İstediğiniz zaman düzenleyin; basılı kod aynı kalır.",
-          "thePrintedCodeAlwaysOpens": "Basılı kod her zaman en son sürümünü açar.",
-          "editPage": "Sayfayı düzenle",
-          "openPage": "Sayfayı aç"
+          "scansOpenYourPage": "Taramalar sayfanızı açar ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Erişim ve zamanlama",
@@ -6294,10 +6339,12 @@
           "noOneSharedTheirLocation": "Bu dönemde kimse konumunu paylaşmadı.",
           "preciseLocations": "Hassas konumlar",
           "sharedByScannersWhoAllowed": "İzin veren tarayıcılar tarafından paylaşılır, yaklaşık 100 m’ye yuvarlanır. Yukarıdaki IP tabanlı ülke ve şehirlerden ayrıdır. Son {days, number} gün.",
+          "sharedByScannersWhoAllowedMonths": "İzin veren kullanıcılar tarafından paylaşılır, yaklaşık 100 m’ye yuvarlanır. Yukarıdaki IP tabanlı ülke ve şehirlerden ayrıdır. {months, plural, one {Son ay.} other {Son # ay.}}",
           "asked": "Sorulan",
           "shared": "Paylaşılan",
           "allowed": "İzin verilen",
           "noScansAskedForA": "Son {days, number} günde henüz konum sorulan bir tarama yok.",
+          "noScansAskedForAMonths": "{months, plural, one {Son ayda henüz hiçbir tarama konum istemedi.} other {Son # ayda henüz hiçbir tarama konum istemedi.}}",
           "thisCodeDoesntAskScanners": "Bu kod, tarayanlardan konumlarını istemez.",
           "sharedByScannersWhoAllowedSince": "İzin veren tarayıcılar tarafından paylaşılır, yaklaşık 100 m’ye yuvarlanır. Yukarıdaki IP tabanlı ülke ve şehirlerden ayrıdır. {date} tarihinden beri.",
           "noScansAskedForASince": "{date} tarihinden beri henüz konum sorulan bir tarama yok."
@@ -6540,7 +6587,9 @@
           "copyScansFromZero": "Yeni kısa bağlantı: {link}. Taramalar sıfırdan başlar.",
           "movedToTrash": "Çöp kutusuna taşındı",
           "codeRestored": "Kod geri yüklendi",
-          "frozen": "Dondurulmuş: bağlantı, tasarım ve ayarlar değiştirilemez"
+          "frozen": "Dondurulmuş: bağlantı, tasarım ve ayarlar değiştirilemez",
+          "downloadJpg": "JPG indir",
+          "changeType": "Türü değiştir"
         },
         "codeOptions": {
           "on": "(açık)",
@@ -6596,17 +6645,19 @@
           "shortLinkEncodedInThe": "Kısa bağlantı (QR koda kodlanır)",
           "opens": "Açılış",
           "editDesignInPlayground": "Tasarımı Playground’da düzenle",
-          "printReadyFile": "Baskıya hazır PDF veya EPS",
           "shortLinkCopied": "Kısa bağlantı kopyalandı",
-          "frozenNote": "Dondurulmuş: bu çalışma alanı Ücretsiz planda ve Ücretsiz planın içerdiğinden fazla etkin koda sahip. Bu nedenle bu kod yönlendirmeye devam eder ancak değiştirilemez ve taramaları kaydedilmez. Duraklatma, devam ettirme, arşivleme, dışa aktarma ve indirme işlemleri çalışmaya devam eder.",
+          "frozenNote": "Dondurulmuş: bu çalışma alanı Ücretsiz planda ve Ücretsiz planın içerdiğinden daha fazla etkin koda sahip. Bu nedenle bu kod yönlendirmeye ve taramaları kaydetmeye devam eder, ancak değiştirilemez ve analitiğini görüntülemek için yükseltme gerekir. Duraklatma, devam ettirme, arşivleme ve indirme yine de çalışır.",
           "frozenUpgrade": "Yükselt",
           "frozenChoose": "Hangi kodların kalacağını seçin",
-          "howItWorks": "Nasıl çalışır"
+          "howItWorks": "Nasıl çalışır",
+          "editPage": "Sayfayı düzenle",
+          "openPage": "Sayfayı aç"
         },
         "codeQr": {
-          "moreFormats": "Diğer",
           "gifWouldNotScan": "Bir GIF 256 renk içerir ve bu tasarımın daha fazlasına ihtiyacı var: 256 renge düşürülürse artık taranamaz. Bunun yerine PNG indirin.",
-          "downloadFailedPleaseTryAgain": "İndirme başarısız oldu. Lütfen tekrar deneyin."
+          "downloadFailedPleaseTryAgain": "İndirme başarısız oldu. Lütfen tekrar deneyin.",
+          "printReady": "Baskıya hazır PDF veya EPS…",
+          "download": "İndir"
         },
         "codesCards": {
           "favorite": "Favori",
@@ -7190,7 +7241,7 @@
           "held": "Güvenlik kontrolü",
           "heldTitle": "Yayına girmeden önce güvenlik kontrolü bekleniyor. Sorularınız için: {email}",
           "frozen": "Dondurulmuş",
-          "frozenTitle": "Ücretsiz plan sınırı aşıldığı için dondurulmuş: yönlendirmeye devam eder, ancak planınızı yükseltene veya saklanacak kodları seçene kadar değiştirilemez ve taramaları kaydedilmez",
+          "frozenTitle": "Ücretsiz plan sınırını aştığı için dondurulmuş: yönlendirmeye ve taramaları kaydetmeye devam eder, ancak değiştirilemez ve siz yükseltene ya da hangi kodların tutulacağını seçene kadar analizlerini görmek için yükseltme gerekir",
           "expired": "Süresi doldu",
           "expiredTitle": "Süresi doldu: bitiş tarihi geçti, bu yüzden tarihi kaldırana kadar taramalar yedek URL’ye veya tarafsız bir sayfaya yönlenir",
           "scanLimit": "Tarama sınırına ulaşıldı",
@@ -7234,7 +7285,7 @@
         },
         "frozenNotice": {
           "title": "{frozen, plural, one {# kod dondurulmuş} other {# kod dondurulmuş}}",
-          "body": "Ücretsiz planda bu çalışma alanında {limit, plural, one {# etkin dinamik kod} other {# etkin dinamik kod}} düzenlenebilir ve ölçülebilir durumda kalır. Diğerleri yönlendirmeye devam eder, ancak planı yükseltene ya da hangi kodları tutacağınızı seçene kadar değiştirilemez ve taramaları kaydedilmez.",
+          "body": "Ücretsiz planda bu çalışma alanı {limit, plural, one {# etkin dinamik QR kodunu} other {# etkin dinamik QR kodunu}} analizleriyle birlikte düzenlenebilir tutar. Kalanlar yönlendirmeye ve taramaları kaydetmeye devam eder, ancak değiştirilemez ve siz yükseltene ya da hangi kodların tutulacağını seçene kadar analizlerini görmek için yükseltme gerekir.",
           "choose": "Tutulacak kodları seçin",
           "upgrade": "Yükselt",
           "howItWorks": "Nasıl çalışır",
@@ -7246,9 +7297,9 @@
           "allCodes": "Tüm kodlar",
           "title": "Tutulacak kodları seçin",
           "unlimited": "Bu çalışma alanının planında etkin kodlar için sınır yok, bu yüzden hiçbir kod dondurulmaz.",
-          "intro": "Ücretsiz planda bu çalışma alanında {limit, plural, one {# etkin dinamik kod} other {# etkin dinamik kod}} düzenlenebilir ve ölçülebilir durumda kalır; bunun için {counted, number} kod sayılıyor. Tutmak istediğiniz kodları işaretleyin; başka bir kod bırakıldığında bir kod tutulabilir, kalanlar yönlendirmeye devam eder ancak dondurulur. <link>Nasıl çalışır</link>",
-          "introReadOnly": "Ücretsiz planda bu çalışma alanında {limit, plural, one {# etkin dinamik kod} other {# etkin dinamik kod}} düzenlenebilir ve ölçülebilir durumda kalır; bunun için {counted, number} kod sayılıyor. Bu çalışma alanının bir sahibi, yöneticisi veya üyesi hangilerinin tutulacağını seçebilir; kalanlar yönlendirmeye devam eder ancak dondurulur. <link>Nasıl çalışır</link>",
-          "nothingFrozen": "Hiçbir kod dondurulmadığı için burada seçilecek bir şey yok. Bu çalışma alanında Ücretsiz planda tutulabilecek sayıdan ({limit, number}) fazla etkin kod olursa, en çok taramaya sahip kodlar düzenlenebilir ve ölçülebilir durumda kalır; burada başkalarını seçebilirsiniz. <link>Nasıl çalışır</link>",
+          "intro": "Ücretsiz planda bu çalışma alanı {limit, plural, one {# etkin dinamik QR kodunu} other {# etkin dinamik QR kodunu}} analizleriyle birlikte düzenlenebilir tutar ve bunun {counted, number} tanesi bu sınıra sayılır. Tutulacak kodları işaretleyin; başka bir kod bırakıldığında bir kod tutulabilir, kalanlar yönlendirmeye ve taramaları kaydetmeye devam eder ancak dondurulur. <link>Nasıl çalışır</link>",
+          "introReadOnly": "Ücretsiz planda bu çalışma alanı {limit, plural, one {# etkin dinamik QR kodunu} other {# etkin dinamik QR kodunu}} analizleriyle birlikte düzenlenebilir tutar ve bunun {counted, number} tanesi bu sınıra sayılır. Bu çalışma alanının bir sahibi, yöneticisi veya üyesi hangilerinin tutulacağını seçebilir; kalanlar yönlendirmeye ve taramaları kaydetmeye devam eder ancak dondurulur. <link>Nasıl çalışır</link>",
+          "nothingFrozen": "Hiçbir kod dondurulmamış, bu yüzden burada seçilecek bir şey yok. Bu çalışma alanında Ücretsiz planda tutulabilecekten ({limit, number}) fazla etkin kod olursa, en çok taranan kodlar analizleriyle birlikte düzenlenebilir kalır ve buradan başkalarını seçebilirsiniz. <link>Nasıl çalışır</link>",
           "chosenOfLimit": "{chosen, number} / {limit, number} tutuluyor",
           "viewOnly": "Yalnızca görüntüleme erişiminiz var, bu yüzden bu değiştirilemez.",
           "scans": "{formatted} {count, plural, one {tarama} other {tarama}}",
@@ -8513,7 +8564,7 @@
             "proPreview": {
               "title": "Pro deneme",
               "endsOn": "Bitiş: {date}.",
-              "whenItEnds": "Deneme sona erdiğinde kodlarınız yönlendirmeye devam eder ve yeni öğeler yeniden Ücretsiz planın sınırlarına sayılır. {freezeFromDate} tarihinden itibaren, deneme sona erdiğinde Ücretsiz planın içerdiğinden daha fazla etkin kodunuz varsa yalnızca o kadarı düzenlenebilir ve ölçülür durumda kalır, geri kalanı ücretli bir plan sona erdiğinde olduğu gibi dondurulmuş olur. Deneme süresince yapay zeka görselleri ve yapay zeka sohbeti Ücretsiz planın hakkında kalır.",
+              "whenItEnds": "Sona erdiğinde kodlarınız yönlendirmeye devam eder ve yeni öğeler yeniden Ücretsiz plan sınırlarına sayılır. {freezeFromDate} tarihinden itibaren, sona erdiğinde Ücretsiz planın içerdiğinden fazla etkin kodunuz varsa yalnızca o kadarı analizleriyle birlikte düzenlenebilir kalır, kalanlar ücretli bir plan sona erdiğinde olduğu gibi dondurulur: taramaları kaydetmeye devam ederler ve bu taramaları görmek için yükseltme gerekir. Deneme süresince yapay zeka sanatı ve yapay zeka sohbeti Ücretsiz plan kotasında kalır.",
               "buyToKeep": "Bundan sonra Pro’yu korumak için buradan satın alın."
             },
             "teamPlan": "Bu çalışma alanının planı, bir sahibin veya faturalandırma üyesinin aboneliğinden gelir.",
@@ -8551,9 +8602,7 @@
           "theValuePlanIncludesLimit": "{value} planı {limit, number} kayıtlı tema içerir. Sınırsız tema için Pro’ya yükseltin. Mevcut temalar düzenlenebilir kalır.",
           "yourSavedDesignsAndThe": "Kayıtlı tasarımlarınız ve {name} ile paylaşılanlar. Buradaki yeni kodlar onun varsayılanıyla başlar.",
           "savedQrDesignsColorsPatterns": "Kayıtlı QR tasarımları: renkler, desenler ve logo. Yeni kodlar varsayılan temanızla başlar.",
-          "themes": "Temalar",
-          "lengthLimitSaved": "{length, number} / {limit, number} kayıtlı",
-          "lengthSaved": "{length, number} kayıtlı"
+          "themes": "Temalar"
         },
         "themeCard": {
           "default": "Varsayılan",
@@ -8608,16 +8657,13 @@
           "searchThemes": "Tema ara",
           "searchThemes2": "Tema ara...",
           "sortThemes": "Temaları sırala",
-          "sharedWithEveryoneInName": "{name} içindeki herkesle paylaşıldı. Sahip veya yönetici olarak bunları düzenleyebilir ve varsayılanı seçebilirsiniz.",
-          "sharedWithEveryoneInName2": "{name} içindeki herkesle paylaşıldı. Burada yalnızca görüntüleme erişiminiz var; bunları sahipleri ve yöneticileri düzenler.",
-          "sharedWithEveryoneInName3": "{name} içindeki herkesle paylaşılır. Sahipleri ve yöneticileri bunları düzenleyebilir.",
           "sharedThemes": "Paylaşılan temalar",
-          "savedInYourOwnWorkspace": "Kendi çalışma alanınıza kaydedilir. Her çalışma alanında seçebilirsiniz.",
           "yourThemes": "Temalarınız",
           "noSharedThemesYetUse": "Henüz paylaşılan tema yok. Aşağıdaki temalarınızdan birinde \"Bu çalışma alanına kopyala\" seçeneğini kullanın.",
           "noSharedThemesYetOwners": "Henüz paylaşılan tema yok. Sahipler ve yöneticiler temaları buradan paylaşabilir.",
           "askAWorkspaceOwnerTo": "Bir çalışma alanı sahisinden yükseltme yapmasını isteyin.",
-          "showMoreThemes": "Daha fazla tema göster"
+          "showMoreThemes": "Daha fazla tema göster",
+          "onlyOwnersAndAdminsEdit": "Bunları yalnızca sahipler ve yöneticiler düzenleyebilir."
         }
       },
       "home": {
@@ -8650,7 +8696,7 @@
           "customSlug": "Rastgele olanın yerine sizin seçtiğiniz bir bağlantı sonu",
           "scanEmails": "Bir kodun ilk taramasında ve {first, number}, {second, number} ve {third, number}. taramalarda e-postalar, ayrıca haftalık özet",
           "linkControls": "Parolalar, başlangıç ve bitiş tarihleri ile tarama limitleri",
-          "fullHistory": "Yalnızca son {years, plural, one {yılı} other {# yılı}} değil, tüm taramalara geriye dönük bakın",
+          "fullHistory": "Yalnızca son {months, plural, one {ayı} other {# ayı}} değil, tüm taramalara geri dönüp bakın",
           "price": "Pro, ayda {month} veya yılda {year}.",
           "seePro": "Pro’yu gör",
           "hide": "Gizle",
@@ -8676,15 +8722,10 @@
         "inviteCard": {
           "title": "QR kod yazdıran birini tanıyor musunuz?",
           "body": "Bir arkadaşınız bağlantınızla kaydolup ilk dinamik QR kodunu oluşturduğunda, ikinizin de hesabına {count, number} dinamik kod daha eklenir.",
-          "messageLabel": "Gönderilecek mesaj:",
-          "message": "QR kodlarımı QRdx ile yapıyorum. Ücretsiz ve dinamik kodlar planınıza ne olursa olsun çalışmaya devam ediyor. Bağlantımla kaydolup bir dinamik kod oluşturursan ikimiz de {count, number} kod daha kazanıyoruz: {link}",
-          "copyMessage": "Mesajı kopyala",
           "copyLink": "Bağlantıyı kopyala",
           "copied": "Kopyalandı",
           "linkCopied": "Bağlantı kopyalandı",
-          "messageCopied": "Mesaj kopyalandı",
           "couldntCopy": "Kopyalanamadı. Metni seçip kendiniz kopyalayın.",
-          "howItWorks": "Nasıl çalışır",
           "hide": "Gizle"
         },
         "whereHeard": {
@@ -8988,17 +9029,23 @@
       },
       "scanLabels": {
         "rangeDays": "{days, plural, one {# gün} other {# gün}}",
+        "rangeMonths": "{months, plural, one {# ay} other {# ay}}",
         "rangeYears": "{years, plural, one {# yıl} other {# yıl}}",
         "lastDaysUtc": "Son {days, number} gün (UTC)",
+        "lastMonthsUtc": "{months, plural, one {Son ay (UTC)} other {Son # ay (UTC)}}",
         "lastYearsUtc": "{years, plural, one {Son 1 yıl (UTC)} other {Son # yıl (UTC)}}",
         "allCodesLastDays": "Tüm kodlar, son {days, number} gün",
+        "allCodesLastMonths": "{months, plural, one {Tüm kodlar, son ay} other {Tüm kodlar, son # ay}}",
         "allCodesLastYears": "{years, plural, one {Tüm kodlar, son 1 yıl} other {Tüm kodlar, son # yıl}}",
         "allCodesPerDayLastDays": "Tüm kodlar, günlük, son {days, number} gün (UTC)",
+        "allCodesPerDayLastMonths": "{months, plural, one {Tüm kodlar, günlük, son ay (UTC)} other {Tüm kodlar, günlük, son # ay (UTC)}}",
         "allCodesPerDayLastYears": "{years, plural, one {Tüm kodlar, günlük, son 1 yıl (UTC)} other {Tüm kodlar, günlük, son # yıl (UTC)}}",
         "sinceTheCodeWasCreated": "Kodun oluşturulmasından beri",
         "sinceEachCodeWasCreated": "Her kodun oluşturulduğu tarihten beri",
         "eachVisitorCountsOncePerDay": "Her ziyaretçi günde bir kez sayılır",
         "directNoReferrer": "Doğrudan (yönlendiren yok)",
+        "olderScansLocked": "{months, plural, one {# aydan eski taramalar: <link>görmek için yükseltin</link>} other {# aydan eski taramalar: <link>görmek için yükseltin</link>}}",
+        "olderScansLockedDays": "{days, number} günden eski taramalar: <link>görmek için yükseltin</link>",
         "devices": {
           "mobile": "Mobil",
           "tablet": "Tablet",
@@ -9065,7 +9112,6 @@
         "moreToCreate": "Daha fazlasını oluştur"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Yardım, {value} yeni güncelleme",
         "help": "Yardım"
       },
       "limitNotice": {
@@ -9078,20 +9124,6 @@
         "navigation": "Gezinme",
         "dashboardAndSettingsPages": "Panel ve ayar sayfaları",
         "openNavigation": "Gezinmeyi aç"
-      },
-      "whatsNew": {
-        "new": "Yeni",
-        "whatsNew": "Yenilikler",
-        "newFeaturesAndFixesIn": "QRdx’teki yeni özellikler ve düzeltmeler.",
-        "seeAllUpdates": "Tüm güncellemeleri gör",
-        "newFeatures": "Yeni özellikler",
-        "dismissTitle": "{title} öğesini kapat",
-        "previousUpdate": "Önceki güncelleme",
-        "nextUpdate": "Sonraki güncelleme",
-        "positionOfTotal": "{position, number} / {total, number}",
-        "readOnTheChangelog": "Değişiklik günlüğünde oku",
-        "tryIt": "Dene",
-        "close": "Kapat"
       },
       "spotlight": {
         "new": "Yeni",
@@ -9120,7 +9152,6 @@
       "helpLinks": {
         "docs": "Belgeler",
         "help": "Yardım merkezi",
-        "changelog": "Yenilikler",
         "support": "Destekle iletişime geçin"
       }
     },
@@ -9172,6 +9203,18 @@
         "moreWorkspacesArePartOf": "Daha fazla çalışma alanı {pro} ve {business} planlarına dahildir.",
         "planName": "{planName} planı",
         "workspace": "Çalışma alanı"
+      },
+      "imageField": {
+        "change": "Değiştir",
+        "chooseAnImage": "Görsel seçin",
+        "imageOptions": "Görsel seçenekleri",
+        "useAnImageUrl": "Görsel URL’si kullan",
+        "remove": "Kaldır",
+        "use": "Kullan",
+        "cancel": "İptal",
+        "sizeHint": "Kare olmalı, en az {pixels, number} px, en fazla {megabytes, number} MB.",
+        "failed": "Bu işlem çalışmadı. Lütfen tekrar deneyin.",
+        "sizeHintUrl": "Kare olmalı, en az {pixels, number} px."
       }
     },
     "invite": {
@@ -9898,7 +9941,7 @@
       "greeting": "Merhaba {name},",
       "ends": "Ücretsiz Pro önizlemeniz {date} tarihinde sona eriyor. Herhangi bir ücret alınmaz.",
       "after": "Oluşturduğunuz hiçbir şey çalışmayı bırakmaz: dinamik QR kodlarınız yönlendirmeye devam eder, sayfalarınız yayında kalır. Hesabınız Ücretsiz plana döner; yeni kodlar, sayfalar ve diğer öğeler yeniden Ücretsiz planın sınırlarına sayılır.",
-      "overLimit": "Önizleme sona erdiğinde Ücretsiz planın içerdiğinden fazla etkin kodunuz varsa yalnızca o kadarı düzenlenebilir ve ölçülür durumda kalır (seçtikleriniz, seçmezseniz en çok taranan kodlar). Kalanlar yönlendirmeye devam eder ancak planınızı yükseltene ya da hangi kodları tutacağınızı seçene kadar dondurulmuş olur.",
+      "overLimit": "Bu süre sona erdiğinde Ücretsiz planın içerdiğinden daha fazla etkin kodunuz varsa, yalnızca o kadarı analizleriyle birlikte düzenlenebilir kalır (sizin seçtikleriniz, seçmezseniz en çok taranan kodlar). Geri kalanlar yönlendirmeye ve taramaları kaydetmeye devam eder ancak dondurulur ve bunların taramalarını görmek için yükseltme yapmanız gerekir. Bu durum, yükseltme yapana veya hangi kodları tutacağınızı seçene kadar sürer.",
       "keep": "Pro’yu korumak isterseniz önizleme bitmeden önce ya da sonra satın alabilirsiniz.",
       "button": "Pro fiyatlarını görün",
       "reply": "Bir şey yolunda gitmediyse bu e-postayı yanıtlayın. Her yanıtı bir insan okur.",
@@ -9944,7 +9987,7 @@
       "scanLimitMax": "Tarama sınırı çok yüksek",
       "planRequired": "Parolalar, zamanlamalar, tarama sınırları ve yedek URL’ler Pro planına dahildir.",
       "endBeforeStart": "Bitiş tarihi başlangıç tarihinden sonra olmalıdır",
-      "frozen": "Bu kod dondurulmuş: çalışma alanı Ücretsiz planda ve Ücretsiz planın içerdiğinden fazla etkin koda sahip, bu yüzden hedefi, tasarımı ve seçenekleri değiştirilemez. Çalışma alanının planını yükseltin ya da bunu saklanacak kodlardan biri olarak seçin (Kodlar → Saklanacak kodları seçin). Duraklatma, devam ettirme, arşivleme, dışa aktarma, indirme ve silme işlemleri yine de çalışır."
+      "frozen": "Bu kod dondurulmuş durumda: çalışma alanı Ücretsiz planda ve Ücretsiz planın kapsadığından fazla etkin kod içeriyor, bu nedenle hedefi, tasarımı ve seçenekleri değiştirilemez. Çalışma alanını yükseltin veya bu kodu tutulacak kodlardan biri olarak seçin (Kodlar → Tutulacak kodları seçin). Duraklatma, devam ettirme, arşivleme, indirme ve silme işlemleri çalışmaya devam eder."
     },
     "marketing": {
       "signIn": "Bu kodu yönetmek için oturum açın.",
@@ -9963,7 +10006,7 @@
         "conversions": "{plan, select, pro {Dönüşüm takibi bir Pro özelliğidir.} business {Dönüşüm takibi bir Business özelliğidir.} other {Dönüşüm takibi planınızda yok.}} Önceden ayarlananları yine de kapatabilir veya kaldırabilirsiniz.",
         "preciseLocation": "{plan, select, pro {Hassas tarama konumu bir Pro özelliğidir.} business {Hassas tarama konumu bir Business özelliğidir.} other {Hassas tarama konumu planınızda yok.}} Önceden ayarlananları yine de kapatabilir veya kaldırabilirsiniz."
       },
-      "frozen": "Bu kod dondurulmuş: çalışma alanı Ücretsiz planda ve Ücretsiz planın içerdiğinden fazla etkin koda sahip, bu yüzden hedefi, tasarımı ve seçenekleri değiştirilemez. Çalışma alanının planını yükseltin ya da bunu saklanacak kodlardan biri olarak seçin (Kodlar → Saklanacak kodları seçin). Duraklatma, devam ettirme, arşivleme, dışa aktarma, indirme ve silme işlemleri yine de çalışır."
+      "frozen": "Bu kod dondurulmuş durumda: çalışma alanı Ücretsiz planda ve Ücretsiz planın kapsadığından fazla etkin kod içeriyor, bu nedenle hedefi, tasarımı ve seçenekleri değiştirilemez. Çalışma alanını yükseltin veya bu kodu tutulacak kodlardan biri olarak seçin (Kodlar → Tutulacak kodları seçin). Duraklatma, devam ettirme, arşivleme, indirme ve silme işlemleri çalışmaya devam eder."
     },
     "landingPages": {
       "signIn": "Sayfaları yönetmek için oturum açın.",
@@ -9980,7 +10023,7 @@
       "signIn": "Dinamik QR kodları yönetmek için oturum açın.",
       "failed": "Bir şeyler ters gitti.",
       "nothingToUpdate": "Güncellenecek bir şey yok",
-      "frozen": "Bu kod dondurulmuş: çalışma alanı Ücretsiz planda ve Ücretsiz planın içerdiğinden fazla etkin kodu var, bu yüzden kodun hedefi, tasarımı ve seçenekleri değiştirilemez. Çalışma alanını yükseltin veya bunu tutulacak kodlardan biri olarak seçin (Kodlar → Tutulacak kodları seçin). Duraklatma, devam ettirme, arşivleme, dışa aktarma, indirme ve silme işlemleri çalışmaya devam eder."
+      "frozen": "Bu kod dondurulmuş durumda: çalışma alanı Ücretsiz planda ve Ücretsiz planın kapsadığından fazla etkin kod içeriyor, bu nedenle hedefi, tasarımı ve seçenekleri değiştirilemez. Çalışma alanını yükseltin veya bu kodu tutulacak kodlardan biri olarak seçin (Kodlar → Tutulacak kodları seçin). Duraklatma, devam ettirme, arşivleme, indirme ve silme işlemleri çalışmaya devam eder."
     },
     "customDomains": {
       "signIn": "Özel alan adlarını yönetmek için oturum açın.",

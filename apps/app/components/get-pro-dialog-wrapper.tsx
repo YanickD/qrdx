@@ -12,8 +12,15 @@ const GetProDialog = dynamic(
 );
 
 export function GetProDialogWrapper() {
-  const { isOpen, plan, payer, ai, shellCanUpgrade, closeGetProDialog } =
-    useGetProDialogStore();
+  const {
+    isOpen,
+    plan,
+    payer,
+    ai,
+    surface,
+    shellCanUpgrade,
+    closeGetProDialog,
+  } = useGetProDialogStore();
   // Once opened, keep it mounted so closing still animates.
   const [hasOpened, setHasOpened] = useState(isOpen);
   if (isOpen && !hasOpened) setHasOpened(true);
@@ -27,6 +34,7 @@ export function GetProDialogWrapper() {
       payer={payer}
       plan={plan}
       shellCanUpgrade={shellCanUpgrade}
+      surface={surface}
     />
   );
 }

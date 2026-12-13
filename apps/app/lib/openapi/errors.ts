@@ -100,8 +100,8 @@ export const API_ERRORS = [
     code: "CODE_FROZEN",
     status: 402,
     meaning:
-      "The code is frozen: its workspace moved to Free with more active codes than Free includes, so the code keeps redirecting but its destination, title, design, type and options can't be changed, and its scans aren't recorded (`frozen` is true on the code).",
-    fix: "Upgrade the workspace, or choose this code among the ones to keep (Codes → Choose which codes to keep in the dashboard). Archiving (`archived: true`), pausing, resuming and deleting the code still work.",
+      "The code is frozen: its workspace moved to Free with more active codes than Free includes, so the code keeps redirecting and recording scans, but its destination, title, design, type and options can't be changed, and its analytics (`GET /v1/codes/{id}/scans`) need an upgrade to view (`frozen` is true on the code). Its `scanCount` and `lastScannedAt` stay current, and an analytics read answers with them in `data`.",
+    fix: "Upgrade the workspace, or choose this code among the ones to keep (Codes → Choose which codes to keep in the dashboard); its analytics then show every scan, those recorded while it was frozen included. Archiving (`archived: true`), pausing, resuming and deleting the code still work. The data download in Settings (Profile & security → Download my data) of whoever made the code always includes its scans.",
   },
   {
     code: "AI_ART_CREDITS_EXHAUSTED",

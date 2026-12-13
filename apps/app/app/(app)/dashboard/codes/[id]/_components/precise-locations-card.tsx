@@ -6,6 +6,7 @@ import { PageSection } from "@/components/app-shell/page-section";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { cheapestPlanWith, getPlanForScope, getPlanLimits } from "@/lib/plans";
 import { type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
+import { scanHistoryMonths } from "@/lib/scan-history";
 import { getPreciseLocations, type PreciseLocationSummary } from "@/lib/scans";
 import { getActiveScope } from "@/lib/scope";
 import { PreciseLocationsTable } from "./precise-locations-table";
@@ -48,6 +49,8 @@ export async function PreciseLocationsCard({
   const t = await getAppTranslations(
     "app.dashboard.codes.preciseLocationsCard",
   );
+  // "Last 6 months" for a range of whole months, as its button says.
+  const months = scanHistoryMonths(days);
   const plan = await getPlanForScope(await getActiveScope());
   const included = getPlanLimits(plan).preciseLocation;
   let summary: PreciseLocationSummary | null = null;
@@ -86,7 +89,9 @@ export async function PreciseLocationsCard({
         {code.preciseLocation
           ? since
             ? t("noScansAskedForASince", { date: since })
-            : t("noScansAskedForA", { days })
+            : months !== null
+              ? t("noScansAskedForAMonths", { months })
+              : t("noScansAskedForA", { days })
           : t("thisCodeDoesntAskScanners")}{" "}
         {!code.preciseLocation && (
           <Link className="text-foreground underline" href={settingsHref}>
@@ -134,7 +139,9 @@ export async function PreciseLocationsCard({
       description={
         since
           ? t("sharedByScannersWhoAllowedSince", { date: since })
-          : t("sharedByScannersWhoAllowed", { days })
+          : months !== null
+            ? t("sharedByScannersWhoAllowedMonths", { months })
+            : t("sharedByScannersWhoAllowed", { days })
       }
       id="precise-locations"
       title={t("preciseLocations")}

@@ -6,6 +6,7 @@ const RANGE_LABELS: Record<(typeof SCAN_RANGES)[number], string> = {
   "7d": "Last 7 Days",
   "30d": "Last 30 Days",
   "90d": "Last 90 Days",
+  "6m": "Last 6 Months",
   "365d": "Last Year",
   "1095d": "Last 3 Years",
   all: "All Time",

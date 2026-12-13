@@ -18,8 +18,9 @@ import { AppSidebar } from "./app-sidebar";
 import type { ShellData } from "./shell-data";
 
 /**
- * Below md the side column, workspace switcher included, lives in a drawer
- * from the start side, with the same areas and the same slide between them.
+ * Below md the side column, workspace switcher at its foot included, lives
+ * in a drawer from the start side, with the same areas and the same slide
+ * between them.
  */
 export function MobileNav({
   shell,

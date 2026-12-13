@@ -156,8 +156,8 @@
         "short": "Guides and news"
       },
       "changelog": {
-        "description": "What's new in QRdx",
-        "short": "What's new"
+        "description": "Every QRdx release and what changed",
+        "short": "Release notes"
       },
       "tools": {
         "description": "Scanner, scan checker, print size and more",
@@ -235,7 +235,7 @@
       "start": "Try Pro free for {days, number} days",
       "note": "A card is needed. After the trial, Pro is {interval, select, year {{price} a year} other {{price} a month}} unless you cancel in Manage billing before it ends, and you get a reminder email {reminderDays, number} days before.",
       "noteNoPrice": "A card is needed. After the trial, Pro's price is charged unless you cancel in Manage billing before it ends, and you get a reminder email {reminderDays, number} days before.",
-      "whenItEnds": "AI art and AI chat stay at Free's allowance during the trial. If you cancel, you move to Free and your codes keep redirecting; from {freezeFromDate}, codes over Free's limit are frozen until you upgrade or choose which to keep.",
+      "whenItEnds": "AI art and AI chat stay at Free's allowance during the trial. If you cancel, you move to Free and your codes keep redirecting; from {freezeFromDate}, codes over Free's limit are frozen until you upgrade or choose which to keep: they keep recording scans, and seeing those scans needs an upgrade.",
       "started": "Your Pro trial runs until {date}. Then {interval, select, year {{price} a year} other {{price} a month}}, unless you cancel in Manage billing before then.",
       "errors": {
         "alreadyUsed": "This account has had a free trial, a Pro preview or a subscription before, so it can't start a trial. You can still upgrade to Pro.",
@@ -4679,6 +4679,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Archive one to make room.} landingPages {Delete one to make room.} storage {Delete files you no longer need to make room.} teamSeats {Revoke a pending invitation to make room.} customDomains {Remove one to make room.} savedThemes {Delete one to make room.} oauthApps {Delete one to make room.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Existing codes keep redirecting.} landingPages {Existing pages stay live.} formResponses {Pages stay live. Forms accept responses again after the reset.} storage {Files you've uploaded stay available.} customDomains {Connected domains keep working.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "Learn more"
     }
   },
   "community": {
@@ -5694,7 +5697,7 @@
           "couldntSaveDomain": "Couldn't save the domain."
         },
         "dataConnectionPanel": {
-          "aNewSpreadsheetWithEvery": "A new spreadsheet with every scan of the workspace's codes (oldest first, up to 50,000): time, code, country, city, device, OS, browser, referrer and language. For one code, use Export on the code's page; for form responses, on the page's Responses screen.",
+          "aNewSpreadsheetWithEvery": "A new spreadsheet with every scan of the workspace's codes (oldest first, up to 50,000): time, code, country, city, device, OS, browser, referrer and language. Codes over Free's limit are left out until the workspace upgrades. For one code, use Export on the code's page; for form responses, on the page's Responses screen.",
           "lastExport": "Last export:",
           "rows": "rows.",
           "openSheet": "Open sheet",
@@ -6140,8 +6143,9 @@
           "botsAndLinkPreviewsAre": "Bots and link previews are not counted. Locations come from the visitor's IP address, which is never stored.",
           "scansAcrossEveryDynamicCode": "Scans across every dynamic code in this workspace.",
           "dateRange": "Date range",
-          "yourPlanKeepsAShorter": "Your plan keeps a shorter scan history",
+          "yourPlanKeepsAShorter": "Your plan shows a shorter scan history",
           "comparePlans": "Compare plans",
+          "frozenLeftOut": "{count, plural, one {# code over Free's limit: <link>upgrade to view its scans</link>} other {# codes over Free's limit: <link>upgrade to view their scans</link>}}",
           "dynamicCodes": "Dynamic codes",
           "totalScans": "Total scans",
           "scansInRange": "Scans in range",
@@ -6480,7 +6484,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "When people scan",
           "lastDays": "Last {days, number} days, {timeZone}",
+          "lastMonths": "{months, plural, one {Last month} other {Last # months}}, {timeZone}",
           "lastDaysBusiest": "Last {days, number} days, {timeZone} · busiest hour {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {Last month} other {Last # months}}, {timeZone} · busiest hour {hour}:00",
           "hourOfDay": "Hour of day",
           "dayOfWeek": "Day of week",
           "aBSplit": "A/B split",
@@ -6508,10 +6514,11 @@
         },
         "analyticsTab": {
           "exportCsv": "Export CSV",
-          "yourPlanKeepsValueValue2": "Your plan keeps {value}. {value2} <link>Compare plans</link>",
+          "yourPlanKeepsValueValue2": "Your plan shows {value}. {value2} <link>Compare plans</link>",
           "useWithNfc": "Use with NFC",
           "scansOverTime": "Scans over time",
           "scansPerDayLastDays": "Scans per day, last {days, number} days (UTC)",
+          "scansPerDayLastMonths": "{months, plural, one {Scans per day, last month (UTC)} other {Scans per day, last # months (UTC)}}",
           "botsAndLinkPreviewsAre": "Bots and link previews are not counted. Countries and cities come from the visitor's IP address, which is never stored; precise locations only from scanners who chose to share them.",
           "dateRange": "Date range",
           "totalScans": "Total scans",
@@ -6519,6 +6526,7 @@
           "uniqueVisitors": "Unique visitors",
           "lastScan": "Last scan",
           "lastDaysDaysTapsCome": "Last {days, number} days. Taps come through the code's NFC link.",
+          "lastMonthsTapsCome": "{months, plural, one {Last month.} other {Last # months.}} Taps come through the code's NFC link.",
           "topCountries": "Top countries",
           "topCities": "Top cities",
           "devices": "Devices",
@@ -6529,13 +6537,22 @@
           "unknown": "Unknown",
           "everyScan": "every scan",
           "daysDaysOfScanHistory": "{days, number} days of scan history",
-          "valueKeepsValue2": "{value} keeps {value2}",
+          "monthsOfScanHistory": "{months, plural, one {# month of scan history} other {# months of scan history}}",
+          "valueKeepsValue2": "{value} shows {value2}",
           "valueAndValue2": "{value} and {value2}.",
           "yearsOfScanHistory": "{years, plural, one {# year of scan history} other {# years of scan history}}",
           "allTime": "All time",
           "sinceDateUtc": "Since {date} (UTC)",
           "sinceDateTapsCome": "Since {date}. Taps come through the code's NFC link.",
           "scansPerIntervalSince": "Scans per {interval, select, week {week} month {month} other {day}}, since {date} (UTC)"
+        },
+        "analyticsLock": {
+          "title": "This code's analytics need an upgrade",
+          "body": "It's over Free's limit of active codes. Every scan is still recorded: upgrade to see its charts and breakdowns.",
+          "stillRecorded": "Every scan is still recorded",
+          "upgrade": "Upgrade to view",
+          "askUpgrade": "Ask a workspace owner or billing member to upgrade.",
+          "dataDownload": "<link>Download my data</link> in Settings always includes every scan of the codes you made."
         },
         "changeTypeDialog": {
           "theyStaySavedAndWork": "They stay saved and work again if you switch back.",
@@ -6636,12 +6653,7 @@
           "hostedPage": "Hosted page",
           "thePageThisCodeOpened": "The page this code opened was deleted, so scans show \"not found\". Use Change type to point it at a website link or a new page.",
           "scansOpenTitle": "Scans open “{title}” ({label}).",
-          "scansOpenYourPage": "Scans open your page ({label}).",
-          "view": "View",
-          "editItAnytimeThePrinted": "Edit it anytime; the printed code stays the same.",
-          "thePrintedCodeAlwaysOpens": "The printed code always opens its latest version.",
-          "editPage": "Edit page",
-          "openPage": "Open page"
+          "scansOpenYourPage": "Scans open your page ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Access & schedule",
@@ -6765,10 +6777,12 @@
           "noOneSharedTheirLocation": "No one shared their location in this period.",
           "preciseLocations": "Precise locations",
           "sharedByScannersWhoAllowed": "Shared by scanners who allowed it, rounded to about 100 m. Separate from the IP-based countries and cities above. Last {days, number} days.",
+          "sharedByScannersWhoAllowedMonths": "Shared by scanners who allowed it, rounded to about 100 m. Separate from the IP-based countries and cities above. {months, plural, one {Last month.} other {Last # months.}}",
           "asked": "Asked",
           "shared": "Shared",
           "allowed": "Allowed",
           "noScansAskedForA": "No scans asked for a location in the last {days, number} days yet.",
+          "noScansAskedForAMonths": "{months, plural, one {No scans asked for a location in the last month yet.} other {No scans asked for a location in the last # months yet.}}",
           "thisCodeDoesntAskScanners": "This code doesn't ask scanners for their location.",
           "sharedByScannersWhoAllowedSince": "Shared by scanners who allowed it, rounded to about 100 m. Separate from the IP-based countries and cities above. Since {date}.",
           "noScansAskedForASince": "No scans asked for a location since {date} yet."
@@ -7011,7 +7025,9 @@
           "copyScansFromZero": "New short link {link}. Scans start from zero.",
           "movedToTrash": "Moved to trash",
           "codeRestored": "Code restored",
-          "frozen": "Frozen: the link, design and settings can't be changed"
+          "frozen": "Frozen: the link, design and settings can't be changed",
+          "downloadJpg": "Download JPG",
+          "changeType": "Change type"
         },
         "codeOptions": {
           "on": "(on)",
@@ -7067,17 +7083,19 @@
           "shortLinkEncodedInThe": "Short link (encoded in the QR code)",
           "opens": "Opens",
           "editDesignInPlayground": "Edit design in playground",
-          "printReadyFile": "Print-ready PDF or EPS",
           "shortLinkCopied": "Short link copied",
-          "frozenNote": "Frozen: this workspace is on Free with more active codes than Free includes, so this code keeps redirecting but can't be changed and its scans aren't recorded. Pausing, resuming, archiving, exporting and downloading still work.",
+          "frozenNote": "Frozen: this workspace is on Free with more active codes than Free includes, so this code keeps redirecting and recording scans, but it can't be changed and its analytics need an upgrade to view. Pausing, resuming, archiving and downloading still work.",
           "frozenUpgrade": "Upgrade",
           "frozenChoose": "Choose which codes to keep",
-          "howItWorks": "How it works"
+          "howItWorks": "How it works",
+          "editPage": "Edit page",
+          "openPage": "Open page"
         },
         "codeQr": {
-          "moreFormats": "More",
           "gifWouldNotScan": "A GIF holds 256 colors, and this design needs more: reduced to 256, it would no longer scan. Download a PNG instead.",
-          "downloadFailedPleaseTryAgain": "Download failed. Please try again."
+          "downloadFailedPleaseTryAgain": "Download failed. Please try again.",
+          "printReady": "Print-ready PDF or EPS…",
+          "download": "Download"
         },
         "codesCards": {
           "favorite": "Favorite",
@@ -7661,7 +7679,7 @@
           "held": "Safety check",
           "heldTitle": "Waiting for a safety check before it goes live. Questions: {email}",
           "frozen": "Frozen",
-          "frozenTitle": "Frozen over the Free limit: it keeps redirecting, but it can't be changed and its scans aren't recorded until you upgrade or choose which codes to keep",
+          "frozenTitle": "Frozen over the Free limit: it keeps redirecting and recording scans, but it can't be changed and its analytics need an upgrade to view until you upgrade or choose which codes to keep",
           "expired": "Expired",
           "expiredTitle": "Expired: its end date has passed, so scans go to the fallback URL or a neutral page until you clear the date",
           "scanLimit": "Scan limit reached",
@@ -7705,7 +7723,7 @@
         },
         "frozenNotice": {
           "title": "{frozen, plural, one {# code is frozen} other {# codes are frozen}}",
-          "body": "On Free this workspace keeps {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured. The rest keep redirecting, but can't be changed and their scans aren't recorded until you upgrade or choose which codes to keep.",
+          "body": "On Free this workspace keeps {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable, with their analytics. The rest keep redirecting and recording scans, but can't be changed and their analytics need an upgrade to view until you upgrade or choose which codes to keep.",
           "choose": "Choose which codes to keep",
           "upgrade": "Upgrade",
           "howItWorks": "How it works",
@@ -7717,9 +7735,9 @@
           "allCodes": "All codes",
           "title": "Choose which codes to keep",
           "unlimited": "This workspace's plan has no limit on active codes, so no code is frozen.",
-          "intro": "On Free this workspace keeps {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured, and {counted, number} count against that. Tick the codes to keep; a code can be kept once another is dropped, and the rest keep redirecting but are frozen. <link>How it works</link>",
-          "introReadOnly": "On Free this workspace keeps {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable and measured, and {counted, number} count against that. An owner, admin or member of this workspace can choose which to keep; the rest keep redirecting but are frozen. <link>How it works</link>",
-          "nothingFrozen": "No code is frozen, so there is nothing to choose here. If this workspace ever has more active codes than it may keep on Free ({limit, number}), the codes with the most scans stay editable and measured and you can choose others here. <link>How it works</link>",
+          "intro": "On Free this workspace keeps {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable, with their analytics, and {counted, number} count against that. Tick the codes to keep; a code can be kept once another is dropped, and the rest keep redirecting and recording scans but are frozen. <link>How it works</link>",
+          "introReadOnly": "On Free this workspace keeps {limit, plural, one {# active dynamic code} other {# active dynamic codes}} editable, with their analytics, and {counted, number} count against that. An owner, admin or member of this workspace can choose which to keep; the rest keep redirecting and recording scans but are frozen. <link>How it works</link>",
+          "nothingFrozen": "No code is frozen, so there is nothing to choose here. If this workspace ever has more active codes than it may keep on Free ({limit, number}), the codes with the most scans stay editable, with their analytics, and you can choose others here. <link>How it works</link>",
           "chosenOfLimit": "{chosen, number} of {limit, number} kept",
           "viewOnly": "You have view-only access, so this can't be changed.",
           "scans": "{formatted} {count, plural, one {scan} other {scans}}",
@@ -8984,7 +9002,7 @@
             "proPreview": {
               "title": "Pro trial",
               "endsOn": "Ends on {date}.",
-              "whenItEnds": "When it ends, your codes keep redirecting and new things count against Free's limits again. From {freezeFromDate}, if you have more active codes than Free includes when it ends, only that many stay editable and measured and the rest are frozen, as when a paid plan ends. AI art and AI chat stay at Free's allowance during the trial.",
+              "whenItEnds": "When it ends, your codes keep redirecting and new things count against Free's limits again. From {freezeFromDate}, if you have more active codes than Free includes when it ends, only that many stay editable, with their analytics, and the rest are frozen, as when a paid plan ends: they keep recording scans, and seeing those scans needs an upgrade. AI art and AI chat stay at Free's allowance during the trial.",
               "buyToKeep": "To keep Pro after that, buy it here."
             },
             "teamPlan": "This workspace's plan comes from the subscription of an owner or billing member.",
@@ -9022,9 +9040,7 @@
           "theValuePlanIncludesLimit": "The {value} plan includes {limit, number} saved themes. Upgrade to Pro for unlimited themes. Existing themes stay editable.",
           "yourSavedDesignsAndThe": "Your saved designs and the ones shared with {name}. New codes here start from its default.",
           "savedQrDesignsColorsPatterns": "Saved QR designs: colors, patterns and logo. New codes start from your default theme.",
-          "themes": "Themes",
-          "lengthLimitSaved": "{length, number} / {limit, number} saved",
-          "lengthSaved": "{length, number} saved"
+          "themes": "Themes"
         },
         "themeCard": {
           "default": "Default",
@@ -9079,16 +9095,13 @@
           "searchThemes": "Search themes",
           "searchThemes2": "Search themes...",
           "sortThemes": "Sort themes",
-          "sharedWithEveryoneInName": "Shared with everyone in {name}. As an owner or admin you can edit them and pick its default.",
-          "sharedWithEveryoneInName2": "Shared with everyone in {name}. You have view-only access here; its owners and admins edit them.",
-          "sharedWithEveryoneInName3": "Shared with everyone in {name}. Its owners and admins can edit them.",
           "sharedThemes": "Shared themes",
-          "savedInYourOwnWorkspace": "Saved in your own workspace. You can pick them in every workspace.",
           "yourThemes": "Your themes",
           "noSharedThemesYetUse": "No shared themes yet. Use \"Copy to this workspace\" on one of your themes below.",
           "noSharedThemesYetOwners": "No shared themes yet. Owners and admins can share themes here.",
           "askAWorkspaceOwnerTo": "Ask a workspace owner to upgrade.",
-          "showMoreThemes": "Show more themes"
+          "showMoreThemes": "Show more themes",
+          "onlyOwnersAndAdminsEdit": "Only owners and admins can edit these."
         }
       },
       "home": {
@@ -9121,7 +9134,7 @@
           "customSlug": "A back-half you choose instead of a random one",
           "scanEmails": "Emails on a code’s first scan and at {first, number}, {second, number} and {third, number} scans, plus a weekly summary",
           "linkControls": "Passwords, start and end dates, and scan limits",
-          "fullHistory": "Look back over every scan, not only the last {years, plural, one {year} other {# years}}",
+          "fullHistory": "Look back over every scan, not only the last {months, plural, one {month} other {# months}}",
           "price": "Pro is {month} a month or {year} a year.",
           "seePro": "See Pro",
           "hide": "Hide",
@@ -9147,15 +9160,10 @@
         "inviteCard": {
           "title": "Know someone who prints QR codes?",
           "body": "When a friend signs up through your link and makes their first dynamic code, you both get {count, number} more dynamic codes.",
-          "messageLabel": "Message to send:",
-          "message": "I make my QR codes with QRdx. They're free, and dynamic codes keep working whatever happens to your plan. Sign up through my link and make a dynamic code, and we both get {count, number} more: {link}",
-          "copyMessage": "Copy message",
           "copyLink": "Copy link",
           "copied": "Copied",
           "linkCopied": "Link copied",
-          "messageCopied": "Message copied",
           "couldntCopy": "Couldn't copy. Select the text and copy it yourself.",
-          "howItWorks": "How it works",
           "hide": "Hide"
         },
         "whereHeard": {
@@ -9459,17 +9467,23 @@
       },
       "scanLabels": {
         "rangeDays": "{days, plural, one {# day} other {# days}}",
+        "rangeMonths": "{months, plural, one {# month} other {# months}}",
         "rangeYears": "{years, plural, one {# year} other {# years}}",
         "lastDaysUtc": "Last {days, number} days (UTC)",
+        "lastMonthsUtc": "{months, plural, one {Last month (UTC)} other {Last # months (UTC)}}",
         "lastYearsUtc": "{years, plural, one {Last year (UTC)} other {Last # years (UTC)}}",
         "allCodesLastDays": "All codes, last {days, number} days",
+        "allCodesLastMonths": "{months, plural, one {All codes, last month} other {All codes, last # months}}",
         "allCodesLastYears": "{years, plural, one {All codes, last year} other {All codes, last # years}}",
         "allCodesPerDayLastDays": "All codes, per day, last {days, number} days (UTC)",
+        "allCodesPerDayLastMonths": "{months, plural, one {All codes, per day, last month (UTC)} other {All codes, per day, last # months (UTC)}}",
         "allCodesPerDayLastYears": "{years, plural, one {All codes, per day, last year (UTC)} other {All codes, per day, last # years (UTC)}}",
         "sinceTheCodeWasCreated": "Since the code was created",
         "sinceEachCodeWasCreated": "Since each code was created",
         "eachVisitorCountsOncePerDay": "Each visitor counts once per day",
         "directNoReferrer": "Direct (no referrer)",
+        "olderScansLocked": "{months, plural, one {Scans older than # month: <link>upgrade to view</link>} other {Scans older than # months: <link>upgrade to view</link>}}",
+        "olderScansLockedDays": "Scans older than {days, number} days: <link>upgrade to view</link>",
         "devices": {
           "mobile": "Mobile",
           "tablet": "Tablet",
@@ -9536,7 +9550,6 @@
         "moreToCreate": "More to create"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Help, {value} new updates",
         "help": "Help"
       },
       "limitNotice": {
@@ -9549,20 +9562,6 @@
         "navigation": "Navigation",
         "dashboardAndSettingsPages": "Dashboard and settings pages",
         "openNavigation": "Open navigation"
-      },
-      "whatsNew": {
-        "new": "New",
-        "whatsNew": "What's new",
-        "newFeaturesAndFixesIn": "New features and fixes in QRdx.",
-        "seeAllUpdates": "See all updates",
-        "newFeatures": "New features",
-        "dismissTitle": "Dismiss {title}",
-        "previousUpdate": "Previous update",
-        "nextUpdate": "Next update",
-        "positionOfTotal": "{position, number} of {total, number}",
-        "readOnTheChangelog": "Read on the changelog",
-        "tryIt": "Try it",
-        "close": "Close"
       },
       "spotlight": {
         "new": "New",
@@ -9591,7 +9590,6 @@
       "helpLinks": {
         "docs": "Docs",
         "help": "Help center",
-        "changelog": "What's new",
         "support": "Contact support"
       }
     },
@@ -10381,7 +10379,7 @@
       "greeting": "Hi {name},",
       "ends": "Your free Pro preview ends on {date}. Nothing is charged.",
       "after": "Nothing you made stops working: your dynamic codes keep redirecting and your pages stay live. Your account goes back to Free, so new codes, pages and other things count against Free's limits again.",
-      "overLimit": "If you have more active codes than Free includes when it ends, only that many stay editable and measured (the ones you choose, else the most scanned); the rest keep redirecting but are frozen until you upgrade or choose which codes to keep.",
+      "overLimit": "If you have more active codes than Free includes when it ends, only that many stay editable, with their analytics (the ones you choose, else the most scanned); the rest keep redirecting and recording scans but are frozen, and seeing their scans needs an upgrade, until you upgrade or choose which codes to keep.",
       "keep": "If you want to keep Pro, you can buy it before or after the preview ends.",
       "button": "See Pro prices",
       "reply": "If something got in the way, reply to this email. A person reads every reply.",
@@ -10427,7 +10425,7 @@
       "scanLimitMax": "The scan limit is too high",
       "planRequired": "Passwords, schedules, scan limits and fallback URLs are part of Pro.",
       "endBeforeStart": "The end date must be after the start date",
-      "frozen": "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, exporting, downloading and deleting still work."
+      "frozen": "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, downloading and deleting still work."
     },
     "marketing": {
       "signIn": "Sign in to manage this code.",
@@ -10446,7 +10444,7 @@
         "conversions": "{plan, select, pro {Conversion tracking is a Pro feature.} business {Conversion tracking is a Business feature.} other {Conversion tracking isn't on your plan.}} You can still turn off or remove what's already set up.",
         "preciseLocation": "{plan, select, pro {Precise scan location is a Pro feature.} business {Precise scan location is a Business feature.} other {Precise scan location isn't on your plan.}} You can still turn off or remove what's already set up."
       },
-      "frozen": "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, exporting, downloading and deleting still work."
+      "frozen": "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, downloading and deleting still work."
     },
     "landingPages": {
       "signIn": "Sign in to manage pages.",
@@ -10463,7 +10461,7 @@
       "signIn": "Sign in to manage dynamic QR codes.",
       "failed": "Something went wrong.",
       "nothingToUpdate": "Nothing to update",
-      "frozen": "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, exporting, downloading and deleting still work."
+      "frozen": "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, downloading and deleting still work."
     },
     "customDomains": {
       "signIn": "Sign in to manage custom domains.",

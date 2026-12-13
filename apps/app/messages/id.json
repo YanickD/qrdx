@@ -156,8 +156,8 @@
         "short": "Panduan dan berita"
       },
       "changelog": {
-        "description": "Yang baru di QRdx",
-        "short": "Yang baru"
+        "description": "Semua rilis QRdx dan perubahannya",
+        "short": "Catatan rilis"
       },
       "tools": {
         "description": "Pemindai, pengecek pemindaian, ukuran cetak, dan lainnya",
@@ -235,7 +235,7 @@
       "start": "Coba Pro gratis selama {days, number} hari",
       "note": "Diperlukan kartu. Setelah masa uji coba, Pro dikenai biaya {interval, select, year {{price} per tahun} other {{price} per bulan}} kecuali Anda membatalkannya di Manage billing sebelum masa uji coba berakhir, dan Anda akan menerima email pengingat {reminderDays, number} hari sebelumnya.",
       "noteNoPrice": "Diperlukan kartu. Setelah masa uji coba, harga Pro akan ditagihkan kecuali Anda membatalkannya di Manage billing sebelum masa uji coba berakhir, dan Anda akan menerima email pengingat {reminderDays, number} hari sebelumnya.",
-      "whenItEnds": "Seni AI dan obrolan AI tetap mengikuti jatah paket Gratis selama masa uji coba. Jika Anda membatalkan, Anda beralih ke paket Gratis dan kode Anda tetap dialihkan; mulai {freezeFromDate}, kode yang melebihi batas paket Gratis dibekukan hingga Anda upgrade atau memilih kode yang ingin dipertahankan.",
+      "whenItEnds": "Seni AI dan chat AI tetap pada jatah paket Gratis selama masa uji coba. Jika Anda membatalkan, Anda beralih ke Gratis dan kode Anda tetap mengarahkan ulang; mulai {freezeFromDate}, kode yang melebihi batas paket Gratis akan dibekukan sampai Anda upgrade atau memilih kode mana yang dipertahankan: kode tersebut tetap merekam pemindaian, dan untuk melihat pemindaian itu Anda perlu upgrade.",
       "started": "Uji coba Pro Anda berlaku hingga {date}. Setelah itu {interval, select, year {{price} per tahun} other {{price} per bulan}}, kecuali Anda membatalkannya di Manage billing sebelum itu.",
       "errors": {
         "alreadyUsed": "Akun ini pernah memakai uji coba gratis, pratinjau Pro, atau langganan, sehingga tidak dapat memulai uji coba. Anda tetap dapat upgrade ke Pro.",
@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Arsipkan satu untuk memberi ruang.} landingPages {Hapus satu untuk memberi ruang.} storage {Hapus file yang tidak Anda perlukan lagi untuk memberi ruang.} teamSeats {Batalkan undangan yang tertunda untuk memberi ruang.} customDomains {Hapus satu untuk memberi ruang.} savedThemes {Hapus satu untuk memberi ruang.} oauthApps {Hapus satu untuk memberi ruang.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Kode yang ada tetap dialihkan.} landingPages {Halaman yang ada tetap aktif.} formResponses {Halaman tetap aktif. Formulir menerima respons lagi setelah reset.} storage {File yang telah Anda unggah tetap tersedia.} customDomains {Domain yang terhubung tetap berfungsi.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "Pelajari lebih lanjut"
     }
   },
   "community": {
@@ -4674,7 +4677,9 @@
           "showMyProfilePicture": "Tampilkan foto profil saya",
           "addAProfilePictureAbove": "Tambahkan foto profil di atas untuk menampilkannya",
           "savedYourProfileIsAt": "Tersimpan. Profil Anda ada di /community/@{handle}",
-          "saved": "Tersimpan."
+          "saved": "Tersimpan.",
+          "publicPage": "Halaman publik",
+          "noPublicPage": "Tidak ada halaman publik"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Hapus akun Anda?",
@@ -4910,7 +4915,11 @@
           "linkCopied": "Tautan disalin",
           "couldntCopySelectTheLink": "Tidak dapat menyalin. Pilih tautan lalu salin sendiri.",
           "paypalEmailSaved": "Email PayPal disimpan",
-          "codeSaved": "Kode tersimpan"
+          "codeSaved": "Kode tersimpan",
+          "copyLink": "Salin tautan",
+          "download": "Unduh",
+          "downloadQrCode": "Unduh kode QR",
+          "downloadFailed": "Pengunduhan gagal. Silakan coba lagi."
         },
         "page": {
           "none": "Tidak ada",
@@ -4962,7 +4971,34 @@
           "notSet": "Belum diatur",
           "pagePageOfPagecount": "Halaman {page, number} dari {pageCount, number}",
           "previous": "Sebelumnya",
-          "next": "Berikutnya"
+          "next": "Berikutnya",
+          "viewTerms": "Lihat ketentuan",
+          "commissionTerm": "{percent, number}% dari setiap pembayaran selama {months, number} bulan",
+          "payoutTerm": "Dibayar via {method} mulai {minimum}",
+          "holdTerm": "Masa penahanan {days, number} hari",
+          "qrForYourLink": "Tautan referral Anda sebagai kode QR",
+          "payoutSettings": "Pengaturan pembayaran",
+          "tabs": {
+            "overview": "Ringkasan",
+            "commissions": "Komisi",
+            "payouts": "Pembayaran",
+            "settings": "Pengaturan"
+          },
+          "shareYourLink": "Bagikan tautan Anda",
+          "shareYourLinkBody": "Unggah di media sosial, kirim langsung, atau masukkan ke buletin. Orang yang mendaftar lewat tautan ini adalah referral Anda.",
+          "printYourCode": "Cetak kode Anda",
+          "printYourCodeBody": "Tautan Anda sebagai kode QR, untuk brosur, tent card meja, atau etalase toko.",
+          "getPaid": "Terima pembayaran",
+          "getPaidBody": "Kami membayar lewat {method} sebulan sekali, saat jumlah yang dapat dibayarkan mencapai {minimum}.",
+          "addPaypalEmail": "Tambah email PayPal",
+          "paypalEmailAdded": "Email PayPal ditambahkan",
+          "questionsReadHowItWorks": "Ada pertanyaan? <link>Baca cara kerjanya</link>.",
+          "activity": "Aktivitas",
+          "activityDescription": "Pendaftaran lewat tautan Anda setiap minggu, beserta total sejauh ini.",
+          "noVisitsYet": "Belum ada kunjungan",
+          "noVisitsYetBody": "Bagikan tautan Anda. Pendaftaran lewat tautan tersebut akan tampil di sini per minggu.",
+          "noSignUpsYet": "Belum ada pendaftaran",
+          "noSignUpsYetBody": "Tautan Anda sudah dikunjungi. Pendaftaran melalui tautan tersebut akan muncul di sini per minggu."
         }
       },
       "authorizedApps": {
@@ -5223,7 +5259,7 @@
           "couldntSaveDomain": "Tidak dapat menyimpan domain."
         },
         "dataConnectionPanel": {
-          "aNewSpreadsheetWithEvery": "Spreadsheet baru berisi setiap pemindaian kode di workspace (terlama lebih dulu, hingga 50.000): waktu, kode, negara, kota, perangkat, OS, browser, perujuk, dan bahasa. Untuk satu kode, gunakan Ekspor di halaman kode tersebut; untuk respons formulir, di layar Respons pada halaman.",
+          "aNewSpreadsheetWithEvery": "Spreadsheet baru berisi setiap pemindaian dari kode di workspace (terlama lebih dulu, hingga 50,000): waktu, kode, negara, kota, perangkat, OS, browser, referrer, dan bahasa. Kode yang melebihi batas Gratis tidak disertakan sampai workspace di-upgrade. Untuk satu kode, gunakan Ekspor di halaman kode tersebut; untuk respons formulir, di layar Respons pada halaman itu.",
           "lastExport": "Ekspor terakhir:",
           "rows": "baris.",
           "openSheet": "Buka sheet",
@@ -5669,8 +5705,9 @@
           "botsAndLinkPreviewsAre": "Bot dan pratinjau tautan tidak dihitung. Lokasi berasal dari alamat IP pengunjung, yang tidak pernah disimpan.",
           "scansAcrossEveryDynamicCode": "Pemindaian dari semua kode QR dinamis di ruang kerja ini.",
           "dateRange": "Rentang tanggal",
-          "yourPlanKeepsAShorter": "Paket Anda menyimpan riwayat pemindaian yang lebih singkat",
+          "yourPlanKeepsAShorter": "Paket Anda menampilkan riwayat pemindaian yang lebih singkat",
           "comparePlans": "Bandingkan paket",
+          "frozenLeftOut": "{count, plural, other {# kode melebihi batas Gratis: <link>upgrade untuk melihat pemindaiannya</link>}}",
           "dynamicCodes": "Kode dinamis",
           "totalScans": "Total pemindaian",
           "scansInRange": "Pemindaian di rentang",
@@ -6009,7 +6046,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Waktu pemindaian",
           "lastDays": "{days, number} hari terakhir, {timeZone}",
+          "lastMonths": "{months, plural, other {# bulan terakhir}}, {timeZone}",
           "lastDaysBusiest": "{days, number} hari terakhir, {timeZone} · jam tersibuk {hour}:00",
+          "lastMonthsBusiest": "{months, plural, other {# bulan terakhir}}, {timeZone} · jam tersibuk {hour}:00",
           "hourOfDay": "Jam dalam sehari",
           "dayOfWeek": "Hari dalam minggu",
           "aBSplit": "Pembagian A/B",
@@ -6037,10 +6076,11 @@
         },
         "analyticsTab": {
           "exportCsv": "Ekspor CSV",
-          "yourPlanKeepsValueValue2": "Paket Anda menyimpan {value}. {value2} <link>Bandingkan paket</link>",
+          "yourPlanKeepsValueValue2": "Paket Anda menampilkan {value}. {value2} <link>Bandingkan paket</link>",
           "useWithNfc": "Gunakan dengan NFC",
           "scansOverTime": "Pemindaian seiring waktu",
           "scansPerDayLastDays": "Pemindaian per hari, {days, number} hari terakhir (UTC)",
+          "scansPerDayLastMonths": "{months, plural, other {Pemindaian per hari, # bulan terakhir (UTC)}}",
           "botsAndLinkPreviewsAre": "Bot dan pratinjau tautan tidak dihitung. Negara dan kota berasal dari alamat IP pengunjung, yang tidak pernah disimpan; lokasi presisi hanya berasal dari pemindai yang memilih untuk membagikannya.",
           "dateRange": "Rentang tanggal",
           "totalScans": "Total pemindaian",
@@ -6048,6 +6088,7 @@
           "uniqueVisitors": "Pengunjung unik",
           "lastScan": "Pemindaian terakhir",
           "lastDaysDaysTapsCome": "{days, number} hari terakhir. Ketukan masuk melalui tautan NFC kode ini.",
+          "lastMonthsTapsCome": "{months, plural, other {# bulan terakhir.}} Ketukan masuk melalui tautan NFC kode ini.",
           "topCountries": "Negara teratas",
           "topCities": "Kota teratas",
           "devices": "Perangkat",
@@ -6058,13 +6099,22 @@
           "unknown": "Tidak diketahui",
           "everyScan": "setiap pemindaian",
           "daysDaysOfScanHistory": "Riwayat pemindaian {days, number} hari",
-          "valueKeepsValue2": "{value} mempertahankan {value2}",
+          "monthsOfScanHistory": "{months, plural, other {Riwayat pemindaian # bulan}}",
+          "valueKeepsValue2": "{value} menampilkan {value2}",
           "valueAndValue2": "{value} dan {value2}.",
           "yearsOfScanHistory": "{years, plural, other {Riwayat pemindaian # tahun}}",
           "allTime": "Sepanjang waktu",
           "sinceDateUtc": "Sejak {date} (UTC)",
           "sinceDateTapsCome": "Sejak {date}. Ketukan masuk melalui tautan NFC kode ini.",
           "scansPerIntervalSince": "Pemindaian per {interval, select, week {minggu} month {bulan} other {hari}}, sejak {date} (UTC)"
+        },
+        "analyticsLock": {
+          "title": "Analitik kode ini memerlukan upgrade",
+          "body": "Kode ini melebihi batas kode aktif paket Gratis. Setiap pemindaian tetap tercatat: upgrade untuk melihat grafik dan rinciannya.",
+          "stillRecorded": "Setiap pemindaian tetap tercatat",
+          "upgrade": "Upgrade untuk melihat",
+          "askUpgrade": "Minta pemilik workspace atau anggota penagihan untuk melakukan upgrade.",
+          "dataDownload": "<link>Unduh data saya</link> di Pengaturan selalu mencakup setiap pemindaian dari kode yang Anda buat."
         },
         "changeTypeDialog": {
           "theyStaySavedAndWork": "Semuanya tetap tersimpan dan berfungsi lagi jika Anda beralih kembali.",
@@ -6165,12 +6215,7 @@
           "hostedPage": "Halaman yang di-hosting",
           "thePageThisCodeOpened": "Halaman yang dibuka oleh kode ini telah dihapus, sehingga pemindaian menampilkan \"tidak ditemukan\". Gunakan Ubah jenis untuk mengarahkannya ke tautan situs web atau halaman baru.",
           "scansOpenTitle": "Pemindaian membuka “{title}” ({label}).",
-          "scansOpenYourPage": "Pemindaian membuka halaman Anda ({label}).",
-          "view": "Lihat",
-          "editItAnytimeThePrinted": "Edit kapan saja; kode yang sudah dicetak tetap sama.",
-          "thePrintedCodeAlwaysOpens": "Kode yang dicetak selalu membuka versi terbarunya.",
-          "editPage": "Edit halaman",
-          "openPage": "Buka halaman"
+          "scansOpenYourPage": "Pemindaian membuka halaman Anda ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Akses & jadwal",
@@ -6294,10 +6339,12 @@
           "noOneSharedTheirLocation": "Tidak ada yang membagikan lokasinya pada periode ini.",
           "preciseLocations": "Lokasi presisi",
           "sharedByScannersWhoAllowed": "Dibagikan oleh pemindai yang mengizinkannya, dibulatkan hingga sekitar 100 m. Terpisah dari negara dan kota berbasis IP di atas. {days, number} hari terakhir.",
+          "sharedByScannersWhoAllowedMonths": "Dibagikan oleh pemindai yang mengizinkannya, dibulatkan hingga sekitar 100 m. Terpisah dari negara dan kota berbasis IP di atas. {months, plural, other {# bulan terakhir.}}",
           "asked": "Ditanya",
           "shared": "Dibagikan",
           "allowed": "Diizinkan",
           "noScansAskedForA": "Belum ada pemindaian yang diminta lokasinya dalam {days, number} hari terakhir.",
+          "noScansAskedForAMonths": "{months, plural, other {Belum ada pemindaian yang meminta lokasi dalam # bulan terakhir.}}",
           "thisCodeDoesntAskScanners": "Kode ini tidak meminta lokasi dari pemindai.",
           "sharedByScannersWhoAllowedSince": "Dibagikan oleh pemindai yang mengizinkannya, dibulatkan hingga sekitar 100 m. Terpisah dari negara dan kota berbasis IP di atas. Sejak {date}.",
           "noScansAskedForASince": "Belum ada pemindaian yang meminta lokasi sejak {date}."
@@ -6540,7 +6587,9 @@
           "copyScansFromZero": "Tautan pendek baru {link}. Pemindaian dimulai dari nol.",
           "movedToTrash": "Dipindahkan ke sampah",
           "codeRestored": "Kode dipulihkan",
-          "frozen": "Dibekukan: tautan, desain, dan pengaturan tidak dapat diubah"
+          "frozen": "Dibekukan: tautan, desain, dan pengaturan tidak dapat diubah",
+          "downloadJpg": "Unduh JPG",
+          "changeType": "Ubah jenis"
         },
         "codeOptions": {
           "on": "(aktif)",
@@ -6596,17 +6645,19 @@
           "shortLinkEncodedInThe": "Tautan pendek (dikodekan dalam kode QR)",
           "opens": "Membuka",
           "editDesignInPlayground": "Edit desain di Playground",
-          "printReadyFile": "PDF atau EPS siap cetak",
           "shortLinkCopied": "Tautan pendek disalin",
-          "frozenNote": "Dibekukan: ruang kerja ini menggunakan paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga kode ini tetap dialihkan tetapi tidak dapat diubah dan pemindaiannya tidak dicatat. Menjeda, melanjutkan, mengarsipkan, mengekspor, dan mengunduh tetap dapat dilakukan.",
+          "frozenNote": "Dibekukan: ruang kerja ini menggunakan paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga kode ini tetap mengalihkan dan mencatat pemindaian, tetapi tidak dapat diubah dan analitiknya perlu upgrade untuk dilihat. Menjeda, melanjutkan, mengarsipkan, dan mengunduh tetap berfungsi.",
           "frozenUpgrade": "Tingkatkan",
           "frozenChoose": "Pilih kode yang dipertahankan",
-          "howItWorks": "Cara kerjanya"
+          "howItWorks": "Cara kerjanya",
+          "editPage": "Edit halaman",
+          "openPage": "Buka halaman"
         },
         "codeQr": {
-          "moreFormats": "Lainnya",
           "gifWouldNotScan": "GIF hanya mendukung 256 warna, sedangkan desain ini membutuhkan lebih banyak: jika dikurangi menjadi 256, kode tidak akan bisa dipindai lagi. Unduh PNG sebagai gantinya.",
-          "downloadFailedPleaseTryAgain": "Unduhan gagal. Silakan coba lagi."
+          "downloadFailedPleaseTryAgain": "Unduhan gagal. Silakan coba lagi.",
+          "printReady": "PDF atau EPS siap cetak…",
+          "download": "Unduh"
         },
         "codesCards": {
           "favorite": "Favorit",
@@ -7190,7 +7241,7 @@
           "held": "Cek keamanan",
           "heldTitle": "Menunggu pemeriksaan keamanan sebelum aktif. Pertanyaan: {email}",
           "frozen": "Dibekukan",
-          "frozenTitle": "Dibekukan karena melebihi batas paket Gratis: kode tetap dialihkan, tetapi tidak dapat diubah dan pemindaiannya tidak dicatat sampai Anda meningkatkan paket atau memilih kode yang dipertahankan",
+          "frozenTitle": "Dibekukan karena melebihi batas Gratis: tetap mengarahkan dan mencatat pemindaian, tetapi tidak dapat diubah dan analitiknya memerlukan upgrade untuk dilihat sampai Anda melakukan upgrade atau memilih kode yang dipertahankan",
           "expired": "Kedaluwarsa",
           "expiredTitle": "Kedaluwarsa: tanggal berakhirnya sudah lewat, sehingga pemindaian diarahkan ke URL cadangan atau halaman netral sampai Anda menghapus tanggal tersebut",
           "scanLimit": "Batas pemindaian tercapai",
@@ -7234,7 +7285,7 @@
         },
         "frozenNotice": {
           "title": "{frozen, plural, other {# kode dibekukan}}",
-          "body": "Pada paket Gratis, ruang kerja ini mempertahankan {limit, plural, other {# kode QR dinamis aktif}} yang dapat diubah dan diukur. Sisanya tetap dialihkan, tetapi tidak dapat diubah dan pemindaiannya tidak dicatat sampai Anda meningkatkan paket atau memilih kode yang dipertahankan.",
+          "body": "Pada paket Gratis, workspace ini mempertahankan {limit, plural, other {# kode dinamis aktif}} yang dapat diubah, beserta analitiknya. Kode lainnya tetap mengarahkan dan mencatat pemindaian, tetapi tidak dapat diubah dan analitiknya memerlukan upgrade untuk dilihat sampai Anda melakukan upgrade atau memilih kode yang dipertahankan.",
           "choose": "Pilih kode yang dipertahankan",
           "upgrade": "Tingkatkan",
           "howItWorks": "Cara kerjanya",
@@ -7246,9 +7297,9 @@
           "allCodes": "Semua kode",
           "title": "Pilih kode yang dipertahankan",
           "unlimited": "Paket ruang kerja ini tidak membatasi kode aktif, sehingga tidak ada kode yang dibekukan.",
-          "intro": "Pada paket Gratis, ruang kerja ini mempertahankan {limit, plural, other {# kode QR dinamis aktif}} yang dapat diubah dan diukur, dan {counted, number} kode dihitung dalam batas itu. Centang kode yang ingin dipertahankan; sebuah kode dapat dipertahankan setelah kode lain dilepas, dan sisanya tetap dialihkan tetapi dibekukan. <link>Cara kerjanya</link>",
-          "introReadOnly": "Pada paket Gratis, ruang kerja ini mempertahankan {limit, plural, other {# kode QR dinamis aktif}} yang dapat diubah dan diukur, dan {counted, number} kode dihitung dalam batas itu. Pemilik, admin, atau anggota ruang kerja ini dapat memilih kode yang dipertahankan; sisanya tetap dialihkan tetapi dibekukan. <link>Cara kerjanya</link>",
-          "nothingFrozen": "Tidak ada kode yang dibekukan, jadi tidak ada yang perlu dipilih di sini. Jika suatu saat ruang kerja ini memiliki kode aktif lebih banyak daripada yang boleh dipertahankan pada paket Gratis ({limit, number}), kode dengan pemindaian terbanyak tetap dapat diubah dan diukur, dan Anda dapat memilih kode lain di sini. <link>Cara kerjanya</link>",
+          "intro": "Pada paket Gratis, workspace ini mempertahankan {limit, plural, other {# kode dinamis aktif}} yang dapat diubah, beserta analitiknya, dan {counted, number} dihitung dalam batas itu. Centang kode yang ingin dipertahankan; sebuah kode baru dapat dipertahankan setelah kode lain dilepas, dan kode lainnya tetap mengarahkan dan mencatat pemindaian tetapi dibekukan. <link>Cara kerjanya</link>",
+          "introReadOnly": "Pada paket Gratis, workspace ini mempertahankan {limit, plural, other {# kode dinamis aktif}} yang dapat diubah, beserta analitiknya, dan {counted, number} dihitung dalam batas itu. Pemilik, admin, atau anggota workspace ini dapat memilih kode yang dipertahankan; kode lainnya tetap mengarahkan dan mencatat pemindaian tetapi dibekukan. <link>Cara kerjanya</link>",
+          "nothingFrozen": "Tidak ada kode yang dibekukan, jadi tidak ada yang perlu dipilih di sini. Jika suatu saat workspace ini memiliki kode aktif lebih banyak daripada yang boleh dipertahankan pada paket Gratis ({limit, number}), kode dengan pemindaian terbanyak tetap dapat diubah, beserta analitiknya, dan Anda dapat memilih kode lain di sini. <link>Cara kerjanya</link>",
           "chosenOfLimit": "{chosen, number} dari {limit, number} dipertahankan",
           "viewOnly": "Anda hanya memiliki akses lihat, jadi ini tidak dapat diubah.",
           "scans": "{formatted} {count, plural, one {pemindaian} other {pemindaian}}",
@@ -8513,7 +8564,7 @@
             "proPreview": {
               "title": "Uji coba Pro",
               "endsOn": "Berakhir pada {date}.",
-              "whenItEnds": "Setelah uji coba berakhir, kode Anda tetap mengarahkan pemindai dan hal-hal baru kembali dihitung sesuai batas paket Gratis. Mulai {freezeFromDate}, jika Anda memiliki lebih banyak kode aktif daripada yang disertakan paket Gratis saat uji coba berakhir, hanya sejumlah itu yang tetap dapat diedit dan diukur, sedangkan sisanya dibekukan, seperti saat paket berbayar berakhir. AI art dan AI chat tetap pada jatah paket Gratis selama uji coba.",
+              "whenItEnds": "Setelah berakhir, kode Anda tetap mengarahkan dan hal-hal baru kembali dihitung terhadap batas Gratis. Mulai {freezeFromDate}, jika Anda memiliki kode aktif lebih banyak daripada yang disertakan paket Gratis saat masa ini berakhir, hanya sejumlah itu yang tetap dapat diubah, beserta analitiknya, dan sisanya dibekukan, seperti saat paket berbayar berakhir: kode tetap mencatat pemindaian, dan untuk melihat pemindaian tersebut diperlukan upgrade. AI art dan AI chat tetap pada jatah paket Gratis selama masa uji coba.",
               "buyToKeep": "Untuk tetap menggunakan Pro setelah itu, beli di sini."
             },
             "teamPlan": "Paket workspace ini berasal dari langganan pemilik atau anggota penagihan.",
@@ -8551,9 +8602,7 @@
           "theValuePlanIncludesLimit": "Paket {value} mencakup {limit, number} tema tersimpan. Upgrade ke Pro untuk tema tanpa batas. Tema yang sudah ada tetap dapat diedit.",
           "yourSavedDesignsAndThe": "Desain tersimpan Anda dan desain yang dibagikan dengan {name}. Kode baru di sini dimulai dari tema default-nya.",
           "savedQrDesignsColorsPatterns": "Desain QR tersimpan: warna, pola, dan logo. Kode baru dimulai dari tema default Anda.",
-          "themes": "Tema",
-          "lengthLimitSaved": "{length, number} / {limit, number} tersimpan",
-          "lengthSaved": "{length, number} tersimpan"
+          "themes": "Tema"
         },
         "themeCard": {
           "default": "Default",
@@ -8608,16 +8657,13 @@
           "searchThemes": "Cari tema",
           "searchThemes2": "Cari tema...",
           "sortThemes": "Urutkan tema",
-          "sharedWithEveryoneInName": "Dibagikan kepada semua orang di {name}. Sebagai pemilik atau admin, Anda dapat mengedit tema ini dan memilih default-nya.",
-          "sharedWithEveryoneInName2": "Dibagikan kepada semua orang di {name}. Anda hanya memiliki akses lihat di sini; pemilik dan admin yang mengedit tema ini.",
-          "sharedWithEveryoneInName3": "Dibagikan kepada semua orang di {name}. Pemilik dan admin dapat mengeditnya.",
           "sharedThemes": "Tema bersama",
-          "savedInYourOwnWorkspace": "Disimpan di ruang kerja pribadi Anda. Anda dapat memilihnya di setiap ruang kerja.",
           "yourThemes": "Tema Anda",
           "noSharedThemesYetUse": "Belum ada tema bersama. Gunakan \"Salin ke ruang kerja ini\" pada salah satu tema Anda di bawah.",
           "noSharedThemesYetOwners": "Belum ada tema bersama. Pemilik dan admin dapat membagikan tema di sini.",
           "askAWorkspaceOwnerTo": "Minta pemilik ruang kerja untuk upgrade.",
-          "showMoreThemes": "Tampilkan tema lainnya"
+          "showMoreThemes": "Tampilkan tema lainnya",
+          "onlyOwnersAndAdminsEdit": "Hanya pemilik dan admin yang dapat mengedit ini."
         }
       },
       "home": {
@@ -8650,7 +8696,7 @@
           "customSlug": "Bagian akhir tautan yang Anda pilih sendiri, bukan yang acak",
           "scanEmails": "Email saat pemindaian pertama kode dan pada pemindaian ke-{first, number}, ke-{second, number} dan ke-{third, number}, plus ringkasan mingguan",
           "linkControls": "Kata sandi, tanggal mulai dan berakhir, serta batas pemindaian",
-          "fullHistory": "Lihat kembali setiap pemindaian, bukan hanya {years, plural, one {# tahun} other {# tahun}} terakhir",
+          "fullHistory": "Tinjau setiap pemindaian, bukan hanya {months, plural, other {# bulan}} terakhir",
           "price": "Pro seharga {month} per bulan atau {year} per tahun.",
           "seePro": "Lihat Pro",
           "hide": "Sembunyikan",
@@ -8676,15 +8722,10 @@
         "inviteCard": {
           "title": "Kenal orang yang mencetak kode QR?",
           "body": "Saat teman mendaftar lewat tautan Anda dan membuat kode dinamis pertamanya, Anda berdua mendapat {count, number} kode dinamis lagi.",
-          "messageLabel": "Pesan untuk dikirim:",
-          "message": "Saya membuat kode QR dengan QRdx. Gratis, dan kode dinamisnya tetap berfungsi apa pun yang terjadi pada paket Anda. Daftar lewat tautan saya dan buat kode dinamis, lalu kita berdua mendapat {count, number} lagi: {link}",
-          "copyMessage": "Salin pesan",
           "copyLink": "Salin tautan",
           "copied": "Tersalin",
           "linkCopied": "Tautan disalin",
-          "messageCopied": "Pesan disalin",
           "couldntCopy": "Tidak dapat menyalin. Pilih teksnya dan salin sendiri.",
-          "howItWorks": "Cara kerjanya",
           "hide": "Sembunyikan"
         },
         "whereHeard": {
@@ -8988,17 +9029,23 @@
       },
       "scanLabels": {
         "rangeDays": "{days, plural, other {# hari}}",
+        "rangeMonths": "{months, plural, other {# bulan}}",
         "rangeYears": "{years, plural, other {# tahun}}",
         "lastDaysUtc": "{days, number} hari terakhir (UTC)",
+        "lastMonthsUtc": "{months, plural, other {# bulan terakhir (UTC)}}",
         "lastYearsUtc": "{years, plural, one {Tahun lalu (UTC)} other {# tahun terakhir (UTC)}}",
         "allCodesLastDays": "Semua kode, {days, number} hari terakhir",
+        "allCodesLastMonths": "{months, plural, other {Semua kode, # bulan terakhir}}",
         "allCodesLastYears": "{years, plural, one {Semua kode, tahun lalu} other {Semua kode, # tahun terakhir}}",
         "allCodesPerDayLastDays": "Semua kode, per hari, {days, number} hari terakhir (UTC)",
+        "allCodesPerDayLastMonths": "{months, plural, other {Semua kode, per hari, # bulan terakhir (UTC)}}",
         "allCodesPerDayLastYears": "{years, plural, one {Semua kode, per hari, tahun lalu (UTC)} other {Semua kode, per hari, # tahun terakhir (UTC)}}",
         "sinceTheCodeWasCreated": "Sejak kode dibuat",
         "sinceEachCodeWasCreated": "Sejak setiap kode dibuat",
         "eachVisitorCountsOncePerDay": "Setiap pengunjung dihitung sekali per hari",
         "directNoReferrer": "Langsung (tanpa perujuk)",
+        "olderScansLocked": "{months, plural, other {Pemindaian lebih lama dari # bulan: <link>upgrade untuk melihat</link>}}",
+        "olderScansLockedDays": "Pemindaian lebih lama dari {days, number} hari: <link>upgrade untuk melihat</link>",
         "devices": {
           "mobile": "Seluler",
           "tablet": "Tablet",
@@ -9065,7 +9112,6 @@
         "moreToCreate": "Lainnya untuk dibuat"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Bantuan, {value} pembaruan baru",
         "help": "Bantuan"
       },
       "limitNotice": {
@@ -9078,20 +9124,6 @@
         "navigation": "Navigasi",
         "dashboardAndSettingsPages": "Halaman dasbor dan pengaturan",
         "openNavigation": "Buka navigasi"
-      },
-      "whatsNew": {
-        "new": "Baru",
-        "whatsNew": "Yang baru",
-        "newFeaturesAndFixesIn": "Fitur baru dan perbaikan di QRdx.",
-        "seeAllUpdates": "Lihat semua pembaruan",
-        "newFeatures": "Fitur baru",
-        "dismissTitle": "Tutup {title}",
-        "previousUpdate": "Pembaruan sebelumnya",
-        "nextUpdate": "Pembaruan berikutnya",
-        "positionOfTotal": "{position, number} dari {total, number}",
-        "readOnTheChangelog": "Baca di changelog",
-        "tryIt": "Coba",
-        "close": "Tutup"
       },
       "spotlight": {
         "new": "Baru",
@@ -9120,7 +9152,6 @@
       "helpLinks": {
         "docs": "Dokumen",
         "help": "Pusat bantuan",
-        "changelog": "Yang baru",
         "support": "Hubungi dukungan"
       }
     },
@@ -9172,6 +9203,18 @@
         "moreWorkspacesArePartOf": "Workspace tambahan tersedia di {pro} dan {business}.",
         "planName": "Paket {planName}",
         "workspace": "Ruang kerja"
+      },
+      "imageField": {
+        "change": "Ubah",
+        "chooseAnImage": "Pilih gambar",
+        "imageOptions": "Opsi gambar",
+        "useAnImageUrl": "Gunakan URL gambar",
+        "remove": "Hapus",
+        "use": "Gunakan",
+        "cancel": "Batal",
+        "sizeHint": "Persegi, minimal {pixels, number} px, maksimal {megabytes, number} MB.",
+        "failed": "Tidak berhasil. Silakan coba lagi.",
+        "sizeHintUrl": "Persegi, minimal {pixels, number} px."
       }
     },
     "invite": {
@@ -9898,7 +9941,7 @@
       "greeting": "Halo {name},",
       "ends": "Pratinjau Pro gratis Anda berakhir pada {date}. Tidak ada biaya yang dikenakan.",
       "after": "Semua yang Anda buat tetap berfungsi: kode dinamis Anda tetap mengalihkan dan halaman Anda tetap aktif. Akun Anda kembali ke paket Gratis, sehingga kode baru, halaman, dan hal lainnya kembali dihitung sesuai batas paket Gratis.",
-      "overLimit": "Jika Anda memiliki lebih banyak kode aktif daripada yang disertakan paket Gratis saat masa pratinjau berakhir, hanya sejumlah itu yang tetap dapat diedit dan diukur (yang Anda pilih, atau jika tidak, yang pemindaiannya paling banyak); sisanya tetap dialihkan tetapi dibekukan hingga Anda meningkatkan paket atau memilih kode mana yang dipertahankan.",
+      "overLimit": "Jika saat masa ini berakhir Anda memiliki lebih banyak kode aktif daripada yang disertakan paket Gratis, hanya sejumlah itu yang tetap dapat diedit beserta analitiknya (yang Anda pilih, atau jika tidak, yang paling banyak dipindai). Sisanya tetap mengalihkan dan merekam pemindaian, tetapi dibekukan, dan untuk melihat pemindaiannya Anda perlu meningkatkan paket, hingga Anda meningkatkan paket atau memilih kode mana yang dipertahankan.",
       "keep": "Jika Anda ingin tetap memakai Pro, Anda bisa membelinya sebelum atau sesudah pratinjau berakhir.",
       "button": "Lihat harga Pro",
       "reply": "Jika ada kendala, balas email ini. Setiap balasan dibaca oleh seorang manusia.",
@@ -9944,7 +9987,7 @@
       "scanLimitMax": "Batas pemindaian terlalu tinggi",
       "planRequired": "Kata sandi, jadwal, batas pemindaian, dan URL cadangan termasuk dalam Pro.",
       "endBeforeStart": "Tanggal berakhir harus setelah tanggal mulai",
-      "frozen": "Kode ini dibekukan: workspace berada di paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga tujuan, desain, dan opsinya tidak dapat diubah. Upgrade workspace, atau pilih kode ini sebagai salah satu kode yang dipertahankan (Kode → Pilih kode yang dipertahankan). Menjeda, melanjutkan, mengarsipkan, mengekspor, mengunduh, dan menghapus tetap bisa dilakukan."
+      "frozen": "Kode ini dibekukan: workspace berada di paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga tujuan, desain, dan opsinya tidak dapat diubah. Upgrade workspace, atau pilih kode ini sebagai salah satu kode yang dipertahankan (Kode → Pilih kode yang dipertahankan). Menjeda, melanjutkan, mengarsipkan, mengunduh, dan menghapus tetap bisa dilakukan."
     },
     "marketing": {
       "signIn": "Masuk untuk mengelola kode ini.",
@@ -9963,7 +10006,7 @@
         "conversions": "{plan, select, pro {Pelacakan konversi adalah fitur Pro.} business {Pelacakan konversi adalah fitur Business.} other {Pelacakan konversi tidak tersedia di paket Anda.}} Anda tetap dapat menonaktifkan atau menghapus yang sudah diatur.",
         "preciseLocation": "{plan, select, pro {Lokasi pemindaian yang presisi adalah fitur Pro.} business {Lokasi pemindaian yang presisi adalah fitur Business.} other {Lokasi pemindaian yang presisi tidak tersedia di paket Anda.}} Anda tetap dapat menonaktifkan atau menghapus yang sudah diatur."
       },
-      "frozen": "Kode ini dibekukan: workspace berada di paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga tujuan, desain, dan opsinya tidak dapat diubah. Upgrade workspace, atau pilih kode ini sebagai salah satu kode yang dipertahankan (Kode → Pilih kode yang dipertahankan). Menjeda, melanjutkan, mengarsipkan, mengekspor, mengunduh, dan menghapus tetap bisa dilakukan."
+      "frozen": "Kode ini dibekukan: workspace berada di paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga tujuan, desain, dan opsinya tidak dapat diubah. Upgrade workspace, atau pilih kode ini sebagai salah satu kode yang dipertahankan (Kode → Pilih kode yang dipertahankan). Menjeda, melanjutkan, mengarsipkan, mengunduh, dan menghapus tetap bisa dilakukan."
     },
     "landingPages": {
       "signIn": "Masuk untuk mengelola halaman.",
@@ -9980,7 +10023,7 @@
       "signIn": "Masuk untuk mengelola kode QR dinamis.",
       "failed": "Terjadi kesalahan.",
       "nothingToUpdate": "Tidak ada yang diperbarui",
-      "frozen": "Kode ini dibekukan: workspace berada di paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga tujuan, desain, dan opsinya tidak dapat diubah. Upgrade workspace, atau pilih kode ini sebagai salah satu kode yang dipertahankan (Kode → Pilih kode yang dipertahankan). Menjeda, melanjutkan, mengarsipkan, mengekspor, mengunduh, dan menghapus tetap bisa dilakukan."
+      "frozen": "Kode ini dibekukan: workspace berada di paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga tujuan, desain, dan opsinya tidak dapat diubah. Upgrade workspace, atau pilih kode ini sebagai salah satu kode yang dipertahankan (Kode → Pilih kode yang dipertahankan). Menjeda, melanjutkan, mengarsipkan, mengunduh, dan menghapus tetap bisa dilakukan."
     },
     "customDomains": {
       "signIn": "Masuk untuk mengelola domain khusus.",

@@ -69,7 +69,8 @@ export function SessionsSection({ sessions }: { sessions: SessionView[] }) {
 
   return (
     <SettingsSection
-      footer={
+      // At the card's head, over the sessions it ends.
+      action={
         <Button
           disabled={others === 0}
           onClick={() => setConfirmAll(true)}

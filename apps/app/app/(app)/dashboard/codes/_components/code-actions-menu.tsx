@@ -27,6 +27,7 @@ import {
 import {
   ArchiveBox as Archive,
   DirectboxSend as ArchiveRestore,
+  ArrowSwapHorizontal,
   Buildings2,
   Chart as ChartNoAxesCombined,
   Copy,
@@ -99,6 +100,8 @@ const isListItem = (code: MenuCode): code is QrCodeListItem =>
 export function CodeActionsMenu({
   code,
   showAnalyticsLink = true,
+  codePage = false,
+  onChangeType,
   afterDelete,
   folders,
   tags,
@@ -108,6 +111,13 @@ export function CodeActionsMenu({
 }: {
   code: MenuCode;
   showAnalyticsLink?: boolean;
+  /**
+   * On the code's own page, which has its Download button and design link:
+   * the menu leaves out the downloads, print-ready and the playground.
+   */
+  codePage?: boolean;
+  /** Offers "Change type" (the code page of a code with a hosted page) */
+  onChangeType?: () => void;
   /** Where to go once the code is moved to the trash (default: stay and refresh) */
   afterDelete?: string;
   folders?: FolderRow[];
@@ -136,7 +146,7 @@ export function CodeActionsMenu({
   const archived = code.archivedAt !== null;
   const trashed = Boolean(code.deletedAt);
   // A frozen code (lib/freeze) offers nothing the server refuses: no edit
-  // of its link, design or settings; pause, resume, archive, export and
+  // of its link, design or settings; pause, resume, archive, download and
   // delete stay (row-state.ts).
   const menu = codeMenuState(code, canWrite);
   const { paused } = menu;
@@ -285,6 +295,46 @@ export function CodeActionsMenu({
       <DropdownMenuShortcut>{keyLabel(ROW_KEYS[action])}</DropdownMenuShortcut>
     ) : null;
 
+  // The downloads both menus offer (the code page has its own button instead).
+  const downloadItems = (
+    <>
+      <DropdownMenuItem onSelect={() => download("png")}>
+        <Download /> {t("downloadPng")}
+      </DropdownMenuItem>
+      <DropdownMenuItem onSelect={() => download("webp")}>
+        <GalleryImport /> {t("downloadWebp")}
+      </DropdownMenuItem>
+      <DropdownMenuItem onSelect={() => download("svg")}>
+        <DocumentDownload /> {t("downloadSvg")}
+      </DropdownMenuItem>
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger>
+          <GalleryImport /> {t("moreFormats")}
+        </DropdownMenuSubTrigger>
+        <DropdownMenuSubContent>
+          <DropdownMenuItem onSelect={() => download("jpg")}>
+            <GalleryImport /> {t("downloadJpg")}
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => download("gif")}>
+            <GalleryImport /> {t("downloadGif")}
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => download("bmp")}>
+            <GalleryImport /> {t("downloadBmp")}
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => download("ico")}>
+            <GalleryImport /> {t("downloadIco")}
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => download("tiff")}>
+            <GalleryImport /> {t("downloadTiff")}
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => download("tiff-cmyk")}>
+            <GalleryImport /> {t("downloadTiffCmyk")}
+          </DropdownMenuItem>
+        </DropdownMenuSubContent>
+      </DropdownMenuSub>
+    </>
+  );
+
   const trigger = (
     <DropdownMenuTrigger asChild>
       <Button
@@ -363,38 +413,12 @@ export function CodeActionsMenu({
               </Link>
             </DropdownMenuItem>
           )}
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onSelect={() => download("png")}>
-            <Download /> {t("downloadPng")}
-          </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => download("webp")}>
-            <GalleryImport /> {t("downloadWebp")}
-          </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => download("svg")}>
-            <DocumentDownload /> {t("downloadSvg")}
-          </DropdownMenuItem>
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger>
-              <GalleryImport /> {t("moreFormats")}
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
-              <DropdownMenuItem onSelect={() => download("gif")}>
-                <GalleryImport /> {t("downloadGif")}
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => download("bmp")}>
-                <GalleryImport /> {t("downloadBmp")}
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => download("ico")}>
-                <GalleryImport /> {t("downloadIco")}
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => download("tiff")}>
-                <GalleryImport /> {t("downloadTiff")}
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => download("tiff-cmyk")}>
-                <GalleryImport /> {t("downloadTiffCmyk")}
-              </DropdownMenuItem>
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
+          {!codePage && (
+            <>
+              <DropdownMenuSeparator />
+              {downloadItems}
+            </>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
     );
@@ -419,6 +443,11 @@ export function CodeActionsMenu({
               <Pencil /> {t("editLinkValue")} {keyHint("edit")}
             </DropdownMenuItem>
           )}
+          {menu.editable && onChangeType && (
+            <DropdownMenuItem onSelect={onChangeType}>
+              <ArrowSwapHorizontal /> {t("changeType")}
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem onSelect={copyLink}>
             <Link21 /> {t("copyShortLinkValue")} {keyHint("copy")}
           </DropdownMenuItem>
@@ -436,47 +465,21 @@ export function CodeActionsMenu({
               </Link>
             </DropdownMenuItem>
           )}
-          {menu.editable && (
-            <DropdownMenuItem onSelect={() => openInPlayground(code)}>
-              <Palette /> {t("editDesignInPlayground")}
-            </DropdownMenuItem>
+          {!codePage && (
+            <>
+              {menu.editable && (
+                <DropdownMenuItem onSelect={() => openInPlayground(code)}>
+                  <Palette /> {t("editDesignInPlayground")}
+                </DropdownMenuItem>
+              )}
+              <DropdownMenuItem
+                onSelect={() => openInPlayground(code, { print: true })}
+              >
+                <Printer /> {t("printReadyFile")}
+              </DropdownMenuItem>
+              {downloadItems}
+            </>
           )}
-          <DropdownMenuItem
-            onSelect={() => openInPlayground(code, { print: true })}
-          >
-            <Printer /> {t("printReadyFile")}
-          </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => download("png")}>
-            <Download /> {t("downloadPng")}
-          </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => download("webp")}>
-            <GalleryImport /> {t("downloadWebp")}
-          </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => download("svg")}>
-            <DocumentDownload /> {t("downloadSvg")}
-          </DropdownMenuItem>
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger>
-              <GalleryImport /> {t("moreFormats")}
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
-              <DropdownMenuItem onSelect={() => download("gif")}>
-                <GalleryImport /> {t("downloadGif")}
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => download("bmp")}>
-                <GalleryImport /> {t("downloadBmp")}
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => download("ico")}>
-                <GalleryImport /> {t("downloadIco")}
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => download("tiff")}>
-                <GalleryImport /> {t("downloadTiff")}
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => download("tiff-cmyk")}>
-                <GalleryImport /> {t("downloadTiffCmyk")}
-              </DropdownMenuItem>
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
           <DropdownMenuSeparator />
           {listItem && (
             <>

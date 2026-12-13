@@ -102,7 +102,8 @@ function Row({
   return (
     <>
       {RowIcon && <RowIcon aria-hidden className="text-muted-foreground" />}
-      <span className="min-w-0 flex-1 truncate">{children}</span>
+      {/* Clips with room above and below for marks, at the same height. */}
+      <span className="-my-0.5 min-w-0 flex-1 truncate py-0.5">{children}</span>
       {detail && (
         <span className="text-muted-foreground max-w-[45%] truncate text-xs">
           {detail}

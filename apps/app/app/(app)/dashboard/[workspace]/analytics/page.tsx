@@ -21,6 +21,7 @@ import { upgradeAction } from "@/app/(app)/settings/usage/_lib/meters";
 import { conversionsAllowed } from "@/ee/conversions/access";
 import { getConversionSummary } from "@/ee/conversions/queries";
 import { getCheckoutOpen } from "@/lib/checkout-availability";
+import { readFreezeStatus } from "@/lib/freeze/server";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { can } from "@/lib/permissions";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
@@ -29,6 +30,7 @@ import {
   getLanguageBreakdown,
   getScanSparklines,
   getScanTimeBreakdown,
+  hasScansBefore,
   normalizeTimeZone,
   rangeStart,
   resolveScanRange,
@@ -79,6 +81,11 @@ export default async function AnalyticsPage({
   const plan = await getPlanForScope(scope);
   const limits = getPlanLimits(plan);
   const retentionDays = limits.analyticsRetentionDays;
+  // Codes frozen over a Free limit (lib/freeze) record scans, but reading
+  // them needs an upgrade: the page leaves them out and says how many.
+  // Nothing is read on a paid plan.
+  const freeze = await readFreezeStatus(scope, plan);
+  const withoutFrozen = freeze.frozen > 0;
   // "Compare plans" by the locked ranges: only for someone who can change
   // the plan, where checkout sells the next one (as the limit cards do).
   const upgrade = upgradeAction(
@@ -97,18 +104,30 @@ export default async function AnalyticsPage({
   const timeZone = normalizeTimeZone(first(query.tz));
   const requested = parseCompare(first(query.compare));
 
-  const [overview, time, languages, options, compareIds, conversions] =
-    await Promise.all([
-      getWorkspaceAnalytics(scope, from, days),
-      settle(getScanTimeBreakdown(scopeScansWhere(scope), from, timeZone)),
-      settle(getLanguageBreakdown(scopeScansWhere(scope), from)),
-      // The picker's list before anything is typed: the most scanned codes.
-      searchCodeOptions(scope),
-      filterScopeCodeIds(scope, requested),
-      conversionsAllowed(limits)
-        ? settle(getConversionSummary({ scope }, from))
-        : Promise.resolve(null),
-    ]);
+  const scans = scopeScansWhere(scope, withoutFrozen);
+  const [
+    overview,
+    time,
+    languages,
+    options,
+    compareIds,
+    conversions,
+    olderLocked,
+  ] = await Promise.all([
+    getWorkspaceAnalytics(scope, from, days, withoutFrozen),
+    settle(getScanTimeBreakdown(scans, from, timeZone)),
+    settle(getLanguageBreakdown(scans, from)),
+    // The picker's list before anything is typed: the most scanned codes.
+    searchCodeOptions(scope, { withoutFrozen }),
+    filterScopeCodeIds(scope, requested, withoutFrozen),
+    conversionsAllowed(limits)
+      ? settle(getConversionSummary({ scope }, from))
+      : Promise.resolve(null),
+    // Scans older than the plan's window are kept, and shown as locked.
+    Number.isFinite(retentionDays)
+      ? settle(hasScansBefore(scans, rangeStart(retentionDays)))
+      : Promise.resolve(false),
+  ]);
   const [sparklines, compareTotals, compared] = await Promise.all([
     getScanSparklines(compareIds, days),
     getCodeTotals(compareIds, from),
@@ -132,6 +151,9 @@ export default async function AnalyticsPage({
         range,
         retentionDays,
         upgrade: Boolean(upgrade),
+        onSale: getCheckoutOpen().pro,
+        frozenLeftOut: withoutFrozen ? freeze.frozen : 0,
+        olderLocked: olderLocked === true,
         from,
         days,
         overview,

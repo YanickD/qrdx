@@ -62,7 +62,7 @@ export const SITE_GROUPS = {
   plugins: ["/plugins"],
   /** The legal pages: /legal/<page>. */
   legal: ["/legal"],
-  /** What's new: /changelogs (its pictures stay here, at /changelog/…). */
+  /** The changelog: /changelogs (its pictures stay here, at /changelog/…). */
   changelog: ["/changelogs"],
   /** The free tools: /tools and its tools (bulk, print size, scan checker). */
   tools: ["/tools"],

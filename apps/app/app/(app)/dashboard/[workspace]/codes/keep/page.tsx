@@ -33,7 +33,7 @@ const LINK = "text-foreground underline underline-offset-4";
 
 /**
  * "Choose which codes to keep" (lib/freeze): on Free over the limit, the
- * active codes that stay editable and measured. Reached from a frozen
+ * active codes that stay editable, with analytics to read. Reached from a frozen
  * code's note, the codes list and Plan & usage. While nothing is frozen
  * there is nothing to choose, so only the explanation shows. Viewers and
  * billing members see the list without the form (the server refuses saves
