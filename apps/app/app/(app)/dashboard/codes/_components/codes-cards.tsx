@@ -323,7 +323,7 @@ export function CodesCards({
                       {/* What it opens at a glance: the site's icon or the
                           hosted page's mark, small, beside its address. */}
                       <DestinationIcon className="qc-dest" code={code} />
-                      <span className="truncate">
+                      <span className="-my-0.5 truncate py-0.5">
                         {code.kind === "page"
                           ? t("hostedPage")
                           : displayUrl(code.destinationUrl)}

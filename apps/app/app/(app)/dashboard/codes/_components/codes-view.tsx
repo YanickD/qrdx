@@ -133,8 +133,12 @@ export async function CodesView({
     usage.plan === "free"
       ? loaded
       : loaded.map((code) => ({ ...code, frozen: false }));
+  // A frozen code's scans need an upgrade to view (lib/freeze): its count
+  // shows, its sparkline doesn't.
   const sparklines = Object.fromEntries(
-    await getScanSparklines(codes.map((code) => code.id)),
+    await getScanSparklines(
+      codes.filter((code) => !code.frozen).map((code) => code.id),
+    ),
   );
 
   const pageCount = Math.max(1, Math.ceil(total / pageSize));

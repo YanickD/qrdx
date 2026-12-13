@@ -31,9 +31,10 @@ export const redirectCodeColumns = {
   organizationId: qrCode.organizationId,
 };
 
-// `frozenAt` isn't among the columns: the paths a visitor hits read it
-// apart (lib/freeze/read.ts), so a missing column can never stop a
-// redirect. Optional here, so a row built without it is simply not frozen.
+// `frozenAt` isn't among the columns: a code frozen over a Free limit
+// (lib/freeze) redirects and records its scans like any other, so the paths
+// a visitor hits never read it. Optional here, so a row built without it is
+// simply not frozen.
 export type RedirectCode = Pick<
   typeof qrCode.$inferSelect,
   keyof typeof redirectCodeColumns

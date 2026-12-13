@@ -62,7 +62,8 @@ export function useRefreshTeams() {
  * The open workspace and the person's others. Each entry is a link to the
  * same section in that workspace (/dashboard/<slug>/...), so it can open in
  * a new tab. Renders nothing without shell data. `collapsed` leaves just the
- * tile (the icon rail).
+ * tile (the icon rail), whose menu opens beside it. Opening upward (a
+ * switcher in a footer), the menu is as wide as the switcher.
  */
 export function OrgSwitcher({
   className,
@@ -115,8 +116,8 @@ export function OrgSwitcher({
 
   const trigger = (
     <DropdownMenuTrigger asChild>
-      {/* styles/clean-app.css .qa-ws: the side column's top row, or the
-          rail's tile under the logo. */}
+      {/* styles/clean-app.css .qa-ws: the side column's foot row, or the
+          rail's tile there. */}
       <button
         aria-label={t("switchWorkspaceNowName", { name: active.name })}
         className={cn("qa-ws", className)}
@@ -149,8 +150,14 @@ export function OrgSwitcher({
           trigger
         )}
         <DropdownMenuContent
-          align="start"
-          className="w-64"
+          // Beside the rail's tile it lines up with the tile's bottom when
+          // the tile is at the foot, so it rises from there.
+          align={collapsed && side === "top" ? "end" : "start"}
+          className={
+            side === "top" && !collapsed
+              ? "w-(--radix-dropdown-menu-trigger-width)"
+              : "w-64"
+          }
           side={collapsed ? "right" : side}
         >
           <DropdownMenuLabel className="text-muted-foreground text-xs font-normal">

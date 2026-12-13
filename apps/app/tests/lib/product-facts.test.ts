@@ -130,8 +130,8 @@ describe("PRODUCT_FACTS", () => {
       proYearlyPriceEur: "€48",
       businessMonthlyPriceEur: "€15",
       businessYearlyPriceEur: "€144",
-      // lib/scan-history.ts: 365 days, written "1 year"
-      freeScanHistoryYears: 1,
+      // lib/scan-history.ts: 184 days, written "6 months"
+      freeScanHistoryMonths: 6,
       // lib/free-plan-limits.ts, PLAN_LIMITS.free
       freeDynamicCodes: 10,
       freeHostedPages: 3,

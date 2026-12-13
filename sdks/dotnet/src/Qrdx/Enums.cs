@@ -800,6 +800,9 @@ public readonly record struct ScanRange(string Value)
     /// <summary><c>90d</c></summary>
     public static ScanRange Last90Days { get; } = new("90d");
 
+    /// <summary><c>6m</c></summary>
+    public static ScanRange Last6Months { get; } = new("6m");
+
     /// <summary><c>365d</c></summary>
     public static ScanRange LastYear { get; } = new("365d");
 

@@ -1,18 +1,13 @@
 import { type InferPageType, loader } from "fumadocs-core/source";
-import { changelog, legal } from "@/.source/server";
+import { legal } from "@/.source/server";
 
-// The app's MDX content (source.config.ts): the legal pages and the
-// changelog, which the dashboard's "What's new" reads. The docs are the docs
-// site's (apps/docs).
+// The app's MDX content (source.config.ts): the legal pages. The changelog's
+// entries (content/changelog) are shown by the marketing site, which compiles
+// them from the core. The docs are the docs site's (apps/docs).
 
 export const legalSource = loader({
   baseUrl: "/legal",
   source: legal.toFumadocsSource(),
-});
-
-export const changelogSource = loader({
-  baseUrl: "/changelogs",
-  source: changelog.toFumadocsSource(),
 });
 
 /** A legal page's Open Graph image, served by app/og/legal/[...slug]. */

@@ -17,6 +17,8 @@ export const CHECKOUT_SURFACES = [
   "site_pricing",
   /** The Get Pro dialog that locked features open */
   "get_pro_dialog",
+  /** The same dialog, opened by a frozen code's analytics lock (lib/freeze) */
+  "analytics_lock",
   /** The dialog shown when a plan limit stops something */
   "limit_dialog",
   /** A limit card inside a form (new code, domains, change type) */

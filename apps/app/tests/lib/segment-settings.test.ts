@@ -57,6 +57,11 @@ vi.mock("@repo/database", () => ({
   },
 }));
 vi.mock("@/app/api/forms/_lib/responses", () => ({ getInboxPage: vi.fn() }));
+// Exports leave codes frozen over a Free limit out (lib/freeze); none here.
+vi.mock("@/lib/freeze/server", () => ({
+  assertAnalyticsUnlocked: async () => {},
+  leavesFrozenOut: async () => false,
+}));
 // lib/error-response logs through ./shared, which reaches the auth server.
 vi.mock("@/lib/shared", () => ({ logError: () => {} }));
 vi.mock("@/lib/data-connections/data", () => ({
