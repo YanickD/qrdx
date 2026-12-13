@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { footprint } from "./parts";
+import { footprint, grainTexture, paintTexture, worldUVs } from "./parts";
 import type { SceneDefinition } from "./types";
 
 /**
@@ -11,11 +11,14 @@ import type { SceneDefinition } from "./types";
 export const gifts: SceneDefinition = {
   id: "gifts",
   limits: { maxW: 3, maxH: 3 },
-  angled: { yaw: 32, pitch: 33, fov: 28, zoom: 1.0, targetY: 0.4 },
+  angled: { yaw: 32, pitch: 33, fov: 28, zoom: 1.24, targetY: 0.4 },
   sun: { azimuth: -40, elevation: 34, color: 0xff_f4_e8, intensity: 2.2 },
   hemisphere: { sky: 0xf0_f3_fa, bounce: 0xff_ff_ff, intensity: 2.2 },
   bed: 0x24_26_2c,
+  sky: { top: 0xe9_ec_f2, horizon: 0xf7_f6_f3 },
   ground: 0xf6_f6_f7,
+  // White tissue paper under the boxes
+  groundMap: () => grainTexture("#f7f7f8", Math.random, { spread: 7 }),
   snow: 0,
   build({ blocks, rand, size }) {
     const group = new THREE.Group();
@@ -24,9 +27,39 @@ export const gifts: SceneDefinition = {
     // Only the lids show from above, so they are always ink; the boxes
     // under them are wrapped in blue, white or ink, the ribbon in the other
     const lids = [matte(0x1c_1e_24), matte(0x24_27_2e)];
+    // Wrapping papers for the sides: dots, stripes or plain, in the house
+    // blue, white and ink (the sides vanish from above, so any pattern)
+    const paperOf = (
+      base: string,
+      mark: string,
+      kind: "dots" | "stripes" | "plain"
+    ) =>
+      new THREE.MeshStandardMaterial({
+        map: paintTexture(64, 64, (context) => {
+          context.fillStyle = base;
+          context.fillRect(0, 0, 64, 64);
+          context.fillStyle = mark;
+          if (kind === "dots") {
+            for (const [x, y] of [
+              [16, 16],
+              [48, 48],
+            ]) {
+              context.beginPath();
+              context.arc(x, y, 5, 0, Math.PI * 2);
+              context.fill();
+            }
+          } else if (kind === "stripes") {
+            for (let x = 0; x < 64; x += 16) {
+              context.fillRect(x, 0, 5, 64);
+            }
+          }
+        }),
+        roughness: 0.62,
+      });
     const blue = matte(0x15_5d_fc, 0.5);
     const white = matte(0xf2_f2_f0, 0.6);
-    const ink = matte(0x2a_2d_35);
+    const tagCard = matte(0xfa_f9_f6, 0.8);
+    const tagString = matte(0x9a_9c_a3, 0.8);
     // The bows are ink satin: they catch the light at an angle and stay dark
     // from above
     const satin = new THREE.MeshStandardMaterial({
@@ -35,9 +68,11 @@ export const gifts: SceneDefinition = {
       metalness: 0.2,
     });
     const wraps = [
-      { paper: blue, ribbon: white },
-      { paper: white, ribbon: blue },
-      { paper: ink, ribbon: blue },
+      { paper: paperOf("#155dfc", "#f4f6fb", "dots"), ribbon: white },
+      { paper: paperOf("#f4f4f2", "#155dfc", "stripes"), ribbon: blue },
+      { paper: paperOf("#f4f4f2", "#1c1e24", "dots"), ribbon: blue },
+      { paper: paperOf("#24272e", "#e9e9ec", "stripes"), ribbon: blue },
+      { paper: paperOf("#155dfc", "#155dfc", "plain"), ribbon: white },
     ];
     for (const block of blocks) {
       const { cx, cz, w, d } = footprint(block, size);
@@ -49,10 +84,17 @@ export const gifts: SceneDefinition = {
       const wrap = wraps[Math.floor(rand() * wraps.length)];
       const ribbon = wrap.ribbon;
 
-      const body = new THREE.Mesh(
-        new THREE.BoxGeometry(w - 0.14, height - 0.12, d - 0.14),
-        wrap.paper
+      const bodyGeometry = new THREE.BoxGeometry(
+        w - 0.14,
+        height - 0.12,
+        d - 0.14
       );
+      worldUVs(
+        bodyGeometry,
+        { w: w - 0.14, h: height - 0.12, d: d - 0.14 },
+        { u: 2.5, v: 2.5 }
+      );
+      const body = new THREE.Mesh(bodyGeometry, wrap.paper);
       body.position.y = (height - 0.12) / 2;
       body.castShadow = true;
       body.receiveShadow = true;
@@ -104,6 +146,43 @@ export const gifts: SceneDefinition = {
           bow.castShadow = true;
           box.add(bow);
         }
+        // Two tails from the bow down the front, under the lid's edge
+        for (const side of [-1, 1]) {
+          const tail = new THREE.Mesh(
+            new THREE.BoxGeometry(band * 0.8, bodyHeight * 0.55, 0.01),
+            ribbon
+          );
+          tail.position.set(
+            crossX + side * band * 0.9,
+            bodyHeight * 0.68,
+            (d - 0.14) / 2 + 0.008
+          );
+          tail.rotation.z = side * 0.16;
+          box.add(tail);
+        }
+      }
+      // A white tag on a string on some boxes, on the side under the lid
+      if (rand() < 0.22) {
+        const tag = new THREE.Mesh(
+          new THREE.BoxGeometry(0.2, 0.12, 0.006),
+          tagCard
+        );
+        tag.position.set(
+          (rand() - 0.5) * (w - 0.5),
+          bodyHeight * 0.45,
+          (d - 0.14) / 2 + 0.012
+        );
+        tag.rotation.z = (rand() - 0.5) * 0.5;
+        const string = new THREE.Mesh(
+          new THREE.BoxGeometry(0.008, bodyHeight * 0.4, 0.004),
+          tagString
+        );
+        string.position.set(
+          tag.position.x,
+          bodyHeight * 0.68,
+          (d - 0.14) / 2 + 0.01
+        );
+        box.add(tag, string);
       }
       group.add(box);
     }

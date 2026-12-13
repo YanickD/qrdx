@@ -34,10 +34,14 @@ export interface SceneDefinition {
   build: (context: BuildContext) => Object3D;
   /** The ground's colour (the light modules) */
   ground: number;
+  /** A subtle repeating texture on the ground (light values only) */
+  groundMap?: () => import("three").Texture;
   /** Hemisphere light: sky and bounce colours, intensity */
   hemisphere: { bounce: number; intensity: number; sky: number };
   id: string;
   limits: BlockLimits;
+  /** The sky behind the scene, top of the frame to the horizon */
+  sky: { horizon: number; top: number };
   /** How many flakes fall at an angle (0 for none) */
   snow: number;
   /** The low sun at an angle; it climbs overhead as the scene faces you */

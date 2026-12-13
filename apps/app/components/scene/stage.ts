@@ -55,9 +55,13 @@ export function createStage(
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
+  // A soft sky behind the scene; fog melts the far ground into its horizon
+  scene.background = createSky(definition.sky.top, definition.sky.horizon);
+  const fog = new THREE.Fog(definition.sky.horizon, 10, 20);
+  scene.fog = fog;
   const camera = new THREE.PerspectiveCamera(definition.angled.fov, 1, 0.1, 10);
 
   const hemisphere = new THREE.HemisphereLight(
@@ -81,11 +85,13 @@ export function createStage(
     near: 1,
     far: 200,
   });
+  sun.shadow.radius = 4;
+  sun.shadow.blurSamples = 12;
   sun.shadow.bias = -0.0005;
   sun.shadow.normalBias = 0.02;
   scene.add(sun, sun.target);
 
-  scene.add(createGround(definition.ground, half));
+  scene.add(createGround(definition.ground, half, definition.groundMap?.()));
   scene.add(createBed(matrix.dark, definition.bed));
   const parts = definition.build({
     blocks,
@@ -126,8 +132,11 @@ export function createStage(
       .set(0, lerp(angled.targetY, 0, t), 0)
       .addScaledVector(view, -distance);
     camera.near = Math.max(0.1, distance - half * 4);
-    camera.far = distance + half * 4;
+    camera.far = distance + half * 8;
     camera.updateProjectionMatrix();
+    // Fog only past the code, so it never greys a module
+    fog.near = distance + half * 0.9;
+    fog.far = distance + half * 4.5;
 
     // The sun climbs overhead, so no shadow falls on a light module
     const elevation = lerp(definition.sun.elevation, 90, t) * DEG;
@@ -146,6 +155,7 @@ export function createStage(
       Math.sin(elevation) * 60,
       Math.cos(elevation) * Math.cos(azimuth) * 60
     );
+    parts.userData.onTurn?.(t);
     if (snow) {
       snow.material.opacity = 0.85 * (1 - t) ** 2;
       snow.points.visible = t < 0.98;
@@ -211,26 +221,39 @@ export function createStage(
   };
 }
 
-/** Light ground, opaque under the code, fading out to the page. */
-function createGround(color: number, half: number): THREE.Mesh {
-  const extent = half * 6;
-  const fade = document.createElement("canvas");
-  fade.width = 256;
-  fade.height = 256;
-  const context = fade.getContext("2d");
+/** A vertical gradient, top of the frame to the horizon. */
+function createSky(top: number, horizon: number): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 4;
+  canvas.height = 256;
+  const context = canvas.getContext("2d");
   if (context) {
-    const gradient = context.createRadialGradient(128, 128, 0, 128, 128, 128);
-    gradient.addColorStop(0, "#fff");
-    gradient.addColorStop(0.3, "#fff");
-    gradient.addColorStop(1, "#000");
+    const gradient = context.createLinearGradient(0, 0, 0, 256);
+    gradient.addColorStop(0, `#${new THREE.Color(top).getHexString()}`);
+    gradient.addColorStop(0.62, `#${new THREE.Color(horizon).getHexString()}`);
+    gradient.addColorStop(1, `#${new THREE.Color(horizon).getHexString()}`);
     context.fillStyle = gradient;
-    context.fillRect(0, 0, 256, 256);
+    context.fillRect(0, 0, 4, 256);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+/** The light ground: snow, paving, a table, tissue paper. */
+function createGround(
+  color: number,
+  half: number,
+  map?: THREE.Texture
+): THREE.Mesh {
+  const extent = half * 10;
+  if (map) {
+    map.repeat.set(extent / 4, extent / 4);
   }
   const material = new THREE.MeshStandardMaterial({
     color,
     roughness: 1,
-    transparent: true,
-    alphaMap: new THREE.CanvasTexture(fade),
+    ...(map && { map }),
   });
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(extent, extent),

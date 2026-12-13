@@ -60,7 +60,8 @@ export function pane(
 export function worldUVs(
   geometry: THREE.BoxGeometry,
   { w, h, d }: { w: number; h: number; d: number },
-  density: { u: number; v: number }
+  density: { u: number; v: number },
+  offset: { u: number; v: number } = { u: 0, v: 0 }
 ) {
   const uv = geometry.attributes.uv;
   // BoxGeometry faces: +x, -x, +y, -y, +z, -z, four vertices each
@@ -75,10 +76,102 @@ export function worldUVs(
       const index = face * 4 + i;
       uv.setXY(
         index,
-        uv.getX(index) * across * density.u,
-        uv.getY(index) * h * density.v
+        uv.getX(index) * across * density.u + offset.u,
+        uv.getY(index) * h * density.v + offset.v
       );
     }
   }
   uv.needsUpdate = true;
+}
+
+/** A repeating canvas texture drawn by `draw` (sRGB colours). */
+export function paintTexture(
+  width: number,
+  height: number,
+  draw: (context: CanvasRenderingContext2D) => void
+): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (context) {
+    draw(context);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  return texture;
+}
+
+/** Fine speckle on a light ground (paper grain, snow crust, tissue). */
+export function grainTexture(
+  base: string,
+  rand: () => number,
+  { spread = 8, streaks = false } = {}
+): THREE.CanvasTexture {
+  return paintTexture(256, 256, (context) => {
+    context.fillStyle = base;
+    context.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < (streaks ? 260 : 2200); i++) {
+      const shade = Math.round((rand() - 0.5) * spread * 2);
+      context.fillStyle =
+        shade > 0
+          ? `rgba(255,255,255,${(shade / spread) * 0.5})`
+          : `rgba(70,60,50,${(-shade / spread) * 0.08})`;
+      if (streaks) {
+        context.fillRect(0, rand() * 256, 256, 0.6 + rand() * 1.6);
+      } else {
+        context.fillRect(rand() * 256, rand() * 256, 1 + rand() * 2, 1 + rand());
+      }
+    }
+  });
+}
+
+/**
+ * Street lamps round the scene, past the quiet zone (never on the code):
+ * a slim post and a warm head.
+ */
+export function perimeterLamps(
+  half: number,
+  rand: () => number,
+  { count = 14, height = 1.1 } = {}
+): THREE.Group {
+  const group = new THREE.Group();
+  const post = new THREE.MeshStandardMaterial({
+    color: 0x2a_2c_31,
+    roughness: 0.6,
+  });
+  const glow = new THREE.MeshStandardMaterial({
+    color: 0xff_e7_c2,
+    emissive: 0xff_d3_94,
+    emissiveIntensity: 2.2,
+  });
+  for (let i = 0; i < count; i++) {
+    const angle = (i / count) * Math.PI * 2 + rand() * 0.2;
+    // A square ring just outside the quiet zone
+    const r = half + 1.2 + rand() * 0.6;
+    const x = Math.max(-r, Math.min(r, Math.cos(angle) * r * 1.42));
+    const z = Math.max(-r, Math.min(r, Math.sin(angle) * r * 1.42));
+    const pole = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.03, 0.04, height, 8),
+      post
+    );
+    pole.position.set(x, height / 2, z);
+    pole.castShadow = true;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), glow);
+    head.position.set(x, height + 0.06, z);
+    group.add(pole, head);
+  }
+  return group;
+}
+
+/** Is the module at column `x`, row `y` dark (outside the code: light)? */
+export function isDark(
+  dark: readonly (readonly boolean[])[],
+  x: number,
+  y: number
+): boolean {
+  return y >= 0 && y < dark.length && x >= 0 && x < dark.length && dark[y][x];
 }

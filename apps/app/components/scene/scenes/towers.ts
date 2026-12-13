@@ -1,21 +1,25 @@
 import * as THREE from "three";
-import { footprint, worldUVs } from "./parts";
+import { QUIET_ZONE } from "../matrix";
+import { footprint, grainTexture, perimeterLamps, worldUVs } from "./parts";
 import type { SceneDefinition } from "./types";
 
 /**
- * Towers: a city block in the evening. Each part is a tower of its own
- * height; at an angle the skyline has depth and the low sun throws long
+ * Towers: a city block at blue hour. Each part is a tower of its own
+ * height with its own pattern of lit windows and a lit shopfront at street
+ * level; at an angle the skyline has depth and the low sun throws long
  * shadows across the pale streets. Turned to face you, the perspective
  * flattens, the towers stack straight, and their dark roofs are the code.
  */
 export const towers: SceneDefinition = {
   id: "towers",
   limits: { maxW: 3, maxH: 3 },
-  angled: { yaw: -24, pitch: 32, fov: 34, zoom: 1.05, targetY: 1.6 },
+  angled: { yaw: -24, pitch: 32, fov: 34, zoom: 1.3, targetY: 1.6 },
   sun: { azimuth: 50, elevation: 20, color: 0xff_ea_d2, intensity: 2.6 },
   hemisphere: { sky: 0xe4_ea_f8, bounce: 0xff_ff_ff, intensity: 2.2 },
   bed: 0x2a_2c_32,
+  sky: { top: 0x7c_8b_ab, horizon: 0xec_e3_dd },
   ground: 0xf1_f2_f4,
+  groundMap: () => grainTexture("#f0f1f3", Math.random, { spread: 6 }),
   snow: 0,
   build({ blocks, rand, size }) {
     const group = new THREE.Group();
@@ -37,6 +41,12 @@ export const towers: SceneDefinition = {
       color: 0x2a_2d_34,
       roughness: 0.7,
     });
+    const storefront = new THREE.MeshStandardMaterial({
+      color: 0xf6_e2_c0,
+      emissive: 0xff_d9_a4,
+      emissiveIntensity: 1.1,
+      roughness: 0.3,
+    });
     const reach = size / 2;
     for (const block of blocks) {
       const { cx, cz, w, d } = footprint(block, size);
@@ -51,7 +61,13 @@ export const towers: SceneDefinition = {
       const bw = w - inset * 2;
       const bd = d - inset * 2;
       const geometry = new THREE.BoxGeometry(bw, height, bd);
-      worldUVs(geometry, { w: bw, h: height, d: bd }, { u: 1, v: 1 });
+      // Each tower starts the window grid somewhere else, so no two match
+      worldUVs(
+        geometry,
+        { w: bw, h: height, d: bd },
+        { u: 1, v: 1 },
+        { u: Math.floor(rand() * 16) * 0.5, v: Math.floor(rand() * 16) * 0.5 }
+      );
       // Sides get the window grid, top and bottom the dark roof
       const tower = new THREE.Mesh(geometry, [
         facade,
@@ -65,6 +81,23 @@ export const towers: SceneDefinition = {
       tower.castShadow = true;
       tower.receiveShadow = true;
       group.add(tower);
+
+      // Street level: a lit shopfront band a hair proud of the tower, still
+      // inside the footprint (its top is dark like the roof)
+      const shop = new THREE.Mesh(
+        new THREE.BoxGeometry(bw + 0.05, 0.3, bd + 0.05),
+        [storefront, storefront, roof, roof, storefront, storefront]
+      );
+      shop.position.set(cx, 0.15, cz);
+      shop.receiveShadow = true;
+      group.add(shop);
+      // A slim parapet round the roof
+      const rim = new THREE.Mesh(
+        new THREE.BoxGeometry(bw + 0.02, 0.08, bd + 0.02),
+        plant
+      );
+      rim.position.set(cx, height + 0.02, cz);
+      group.add(rim);
 
       // Rooftop plant, inside the footprint so it reads as roof from above
       if (bw * bd >= 1.5 && rand() < 0.7) {
@@ -90,6 +123,7 @@ export const towers: SceneDefinition = {
         group.add(mast);
       }
     }
+    group.add(perimeterLamps(size / 2 + QUIET_ZONE, rand, { count: 18 }));
     return group;
   },
 };
@@ -115,15 +149,23 @@ function windowTexture(rand: () => number) {
   if (color && glow) {
     color.fillStyle = "#2a2d35";
     color.fillRect(0, 0, colorCanvas.width, colorCanvas.height);
+    // floor slabs, a touch lighter than the façade
+    color.fillStyle = "#353943";
+    for (let row = 0; row < cells; row++) {
+      color.fillRect(0, row * px, colorCanvas.width, 3);
+    }
     glow.fillStyle = "#000";
     glow.fillRect(0, 0, glowCanvas.width, glowCanvas.height);
     for (let row = 0; row < cells; row++) {
       for (let col = 0; col < cells; col++) {
         const x = col * px + 5;
         const y = row * px + 6;
-        const on = rand() < 0.32;
-        color.fillStyle = on ? "#f3dcb0" : "#40454f";
+        const on = rand() < 0.3;
+        color.fillStyle = on ? "#f3dcb0" : "#3c414b";
         color.fillRect(x, y, px - 10, px - 12);
+        // a mullion down the middle of each window
+        color.fillStyle = "#2a2d35";
+        color.fillRect(x + (px - 10) / 2 - 1, y, 2, px - 12);
         if (on) {
           glow.fillStyle = `rgba(255,255,255,${0.55 + rand() * 0.45})`;
           glow.fillRect(x, y, px - 10, px - 12);

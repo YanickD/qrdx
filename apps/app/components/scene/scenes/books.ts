@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { footprint } from "./parts";
+import { footprint, grainTexture, paintTexture } from "./parts";
 import type { SceneDefinition } from "./types";
 
 /**
@@ -11,11 +11,15 @@ import type { SceneDefinition } from "./types";
 export const books: SceneDefinition = {
   id: "books",
   limits: { maxW: 3, maxH: 2 },
-  angled: { yaw: 30, pitch: 30, fov: 30, zoom: 1.0, targetY: 0.3 },
+  angled: { yaw: 30, pitch: 30, fov: 30, zoom: 1.24, targetY: 0.3 },
   sun: { azimuth: -70, elevation: 22, color: 0xff_ec_d4, intensity: 2.4 },
   hemisphere: { sky: 0xf3_f2_ef, bounce: 0xf7_f5_f0, intensity: 2.1 },
   bed: 0x1c_1d_22,
-  ground: 0xf4_f2_ee,
+  sky: { top: 0xe4_e1_db, horizon: 0xf4_f1_ea },
+  ground: 0xf4_f0_e8,
+  // A pale oak table: long faint grain
+  groundMap: () =>
+    grainTexture("#f3eee5", Math.random, { spread: 10, streaks: true }),
   snow: 0,
   build({ blocks, rand, size }) {
     const group = new THREE.Group();
@@ -25,8 +29,49 @@ export const books: SceneDefinition = {
     const covers = [0x17_19_1e, 0x16_1d_30, 0x1c_1e_23, 0x18_21_1c].map(
       (color) => matte(color, 0.7)
     );
-    const pages = matte(0xf1_ec_df, 0.95);
-    const spines = [matte(0x15_5d_fc, 0.5), matte(0xe9_e7_e2, 0.7)];
+    // Page edges: fine lines of paper
+    const pageLines = paintTexture(64, 64, (context) => {
+      context.fillStyle = "#f2ecdf";
+      context.fillRect(0, 0, 64, 64);
+      for (let y = 0; y < 64; y += 2) {
+        context.fillStyle = `rgba(120,100,80,${0.05 + rand() * 0.07})`;
+        context.fillRect(0, y, 64, 1);
+      }
+    });
+    pageLines.repeat.set(1, 3);
+    const pages = new THREE.MeshStandardMaterial({
+      map: pageLines,
+      roughness: 0.95,
+    });
+    // Cloth spines: two bands near each end and a title block; the house
+    // blue on a few, the rest ink, graphite, stone and cream
+    const spineCloths = [
+      ["#1f2228", "#d9d2c2"],
+      ["#3a3d44", "#e6dfcf"],
+      ["#b9b3a7", "#2a2d35"],
+      ["#e7e0d2", "#2a2d35"],
+      ["#1f2c4d", "#d9d2c2"],
+      ["#155dfc", "#f4f1ea"],
+    ] as const;
+    const spines = spineCloths.map(([cloth, ink], index) =>
+      new THREE.MeshStandardMaterial({
+        map: paintTexture(128, 32, (context) => {
+          context.fillStyle = cloth;
+          context.fillRect(0, 0, 128, 32);
+          context.fillStyle = ink;
+          for (const x of [10, 15, 110, 115]) {
+            context.fillRect(x, 4, 2, 24);
+          }
+          if (index % 2 === 0) {
+            context.fillRect(48, 12, 32, 8);
+          } else {
+            context.fillRect(40, 14, 48, 2);
+            context.fillRect(52, 18, 24, 2);
+          }
+        }),
+        roughness: 0.8,
+      })
+    );
     const marker = matte(0x15_5d_fc, 0.5);
     // Books turn a few degrees at most, and stay inside their footprint
     const maxTurn = 0.06;
@@ -41,8 +86,11 @@ export const books: SceneDefinition = {
         const bd = d - room - rand() * 0.12;
         const thick = 0.16 + rand() * 0.18;
         const cover = covers[Math.floor(rand() * covers.length)];
+        // The blue spine is the rare one
         const spine =
-          rand() < 0.3 ? spines[Math.floor(rand() * spines.length)] : cover;
+          rand() < 0.1
+            ? spines[5]
+            : spines[Math.floor(rand() * (spines.length - 1))];
         // Faces +x, -x, +y, -y, +z, -z: the spine on -x, pages on the rest
         const book = new THREE.Mesh(new THREE.BoxGeometry(bw, thick, bd), [
           pages,
