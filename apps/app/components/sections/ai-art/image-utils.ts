@@ -117,6 +117,7 @@ const EXTENSIONS: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
   "image/webp": "webp",
+  "application/zip": "zip",
 };
 
 /** A data: URL as a Blob, without fetch (the CSP keeps data: out of connect-src). */
