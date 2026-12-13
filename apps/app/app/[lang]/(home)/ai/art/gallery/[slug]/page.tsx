@@ -62,7 +62,11 @@ type Props = { params: Promise<{ slug: string }> };
 /** The plain-code view: the code as the art pipeline draws it first (level H, a 4-module quiet zone). */
 const CODE_SIZE = 512;
 /** What the art view's toggle and "See it on…" read on the client. */
-const ART_VIEW_NAMESPACES = ["editor.art.artPrint", "mockups"];
+const ART_VIEW_NAMESPACES = [
+  "editor.art.artPrint",
+  "mockups",
+  "editor.dialogCloseButton",
+];
 const CODE_MARGIN = 4;
 
 const presets = new Map(AI_ART_PRESETS.map((preset) => [preset.id, preset]));
