@@ -142,6 +142,10 @@ describe("PRODUCT_FACTS", () => {
       freeAiArtPerMonth: 3,
       proAiArtPerMonth: 30,
       businessAiArtPerMonth: 150,
+      // The owner's numbers (13 Dec 2026): Free 1 in total, Pro 5, Business 20 a month.
+      freeReadyArt: 1,
+      proReadyArtPerMonth: 5,
+      businessReadyArtPerMonth: 20,
       // lib/plan-allowances.ts, PLAN_LIMITS.*.storageBytes, maxFileBytes,
       // formResponsesPerMonth and pro.teamMembers
       freeStorage: "50 MB",

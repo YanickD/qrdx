@@ -116,6 +116,8 @@ describe("paths", () => {
     expect([...LOCALIZED_PATHS].sort()).toEqual([
       "/ai",
       "/ai/art",
+      "/ai/art/gallery",
+      "/ai/art/gallery/[slug]",
       "/mcp",
       "/playground",
       "/scan",

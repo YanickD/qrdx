@@ -134,7 +134,11 @@ describe("the sitemap", () => {
 
 describe("robots.txt", () => {
   it("names this app's sitemaps only, without the site", () => {
-    expect(sitemaps()).toEqual(["/sitemap.xml", "/community/sitemap.xml"]);
+    expect(sitemaps()).toEqual([
+      "/sitemap.xml",
+      "/community/sitemap.xml",
+      "/ready-art/sitemap.xml",
+    ]);
   });
 
   it("names the site's sitemap of each group it serves, in group order", () => {
@@ -142,12 +146,14 @@ describe("robots.txt", () => {
     expect(sitemaps()).toEqual([
       "/sitemap.xml",
       "/community/sitemap.xml",
+      "/ready-art/sitemap.xml",
       "/blog/sitemap.xml",
     ]);
     zone.groups = new Set(SITE_GROUP_NAMES);
     expect(sitemaps()).toEqual([
       "/sitemap.xml",
       "/community/sitemap.xml",
+      "/ready-art/sitemap.xml",
       ...SITE_GROUP_NAMES.flatMap((group) => SITE_SITEMAPS[group] ?? []),
     ]);
     expect(sitemaps()).toContain("/sitemap-site.xml");
@@ -159,6 +165,7 @@ describe("robots.txt", () => {
     expect(sitemaps()).toEqual([
       "/sitemap.xml",
       "/community/sitemap.xml",
+      "/ready-art/sitemap.xml",
       "/sitemap-site.xml",
     ]);
     zone.groups = new Set(allBut("agents"));
@@ -171,7 +178,11 @@ describe("robots.txt", () => {
       expect.arrayContaining(["home", "pricing", "tools", "customers", "bots"]),
     );
     zone.groups = new Set(without);
-    expect(sitemaps()).toEqual(["/sitemap.xml", "/community/sitemap.xml"]);
+    expect(sitemaps()).toEqual([
+      "/sitemap.xml",
+      "/community/sitemap.xml",
+      "/ready-art/sitemap.xml",
+    ]);
   });
 });
 
