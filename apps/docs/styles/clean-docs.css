@@ -249,10 +249,13 @@
   margin-bottom: 8px;
 }
 
-/* the sections as tabs: sentence case, cells that share their borders, the open one marked with the four corners */
+/* the sections as tabs: the app's box tabs for links that are tabs (apps/app/styles/clean-tabs.css .qx-tabnav),
+   in the row under the header: square cells that share their hairlines, the open one on the selection grey in ink,
+   the row grey under a fine pointer, a blue edge inside on keyboard focus, a short press. The corner marks step
+   aside; the links, their order and aria-current stay fumadocs' */
 .dx-tabs {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   height: 45px;
   padding-inline: 8px;
   border-bottom: 1px solid var(--hc-line);
@@ -266,30 +269,48 @@
   display: inline-flex;
   flex: none;
   align-items: center;
-  padding-inline: 18px;
-  border-inline-end: 1px solid var(--hc-line);
-  font: 400 14.5px / 1 var(--hc-sans);
+  height: 34px;
+  padding-inline: 12px;
+  border-block: 1px solid var(--hc-line2);
+  border-inline-end: 1px solid var(--hc-line2);
+  font: 400 13.5px / 1 var(--hc-sans);
   color: var(--hc-mute);
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition:
     color var(--t-colour) ease,
-    background-color var(--t-colour) ease;
+    background-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
 }
-.dx-tab:first-child {
-  border-inline-start: 1px solid var(--hc-line);
+.dx-tab:is(:first-child, :not(.dx-tab) + .dx-tab) {
+  border-inline-start: 1px solid var(--hc-line2);
 }
 @media (hover: hover) and (pointer: fine) {
-  .dx-tab:hover {
+  .dx-tab:not([aria-current="page"]):hover {
+    background: var(--hc-bg2);
     color: var(--hc-ink);
   }
 }
 .dx-tab[aria-current="page"] {
   color: var(--hc-ink);
-  background: var(--hc-bg2);
+  background: var(--hc-bg3);
 }
 .dx-tab.hc-fc::after {
-  inset: 5px;
+  display: none;
+}
+a.dx-tab.hc-fc:focus-visible {
+  outline: none;
+  border-color: var(--hc-line2);
+  box-shadow: inset 0 0 0 1.5px var(--hc-blue);
+}
+.dx-tab:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dx-tab:active {
+    transform: none;
+  }
 }
 
 @media (max-width: 720px) {
