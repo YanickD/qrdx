@@ -5,10 +5,9 @@ import { database as db } from "@repo/database";
 import { user as userTable } from "@repo/database/schema";
 import { eq } from "drizzle-orm";
 import { headers } from "next/headers";
-import { knownIds } from "@/lib/changelog-feed";
 import { settingsWithAppended } from "@/lib/settings-list";
 import { logError } from "@/lib/shared";
-import { SPOTLIGHT_IDS, SPOTLIGHTS_LIMIT } from "@/lib/spotlights";
+import { knownIds, SPOTLIGHT_IDS, SPOTLIGHTS_LIMIT } from "@/lib/spotlights";
 
 export type MarkSpotlightSeenResult = { ok: true; id: string } | { ok: false };
 

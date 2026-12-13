@@ -38,7 +38,7 @@ vi.mock("@/lib/docs-zone-manifest", () => ({
   docsZoneManifest: async () => null,
 }));
 vi.mock("@/lib/npm-version", () => ({ getPublishedVersion: async () => null }));
-// One legal page; no changelog entries.
+// One legal page.
 vi.mock("@/lib/content-source", () => {
   const empty = { getPages: () => [], pageTree: { children: [] } };
   const privacy = {
@@ -47,10 +47,7 @@ vi.mock("@/lib/content-source", () => {
     slugs: ["privacy-policy"],
     data: { title: "Privacy Policy", lastModified: undefined },
   };
-  return {
-    changelogSource: empty,
-    legalSource: { ...empty, getPages: () => [privacy] },
-  };
+  return { legalSource: { ...empty, getPages: () => [privacy] } };
 });
 
 const { default: sitemap } = await import("@/app/sitemap");

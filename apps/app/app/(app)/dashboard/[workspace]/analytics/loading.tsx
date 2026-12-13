@@ -50,6 +50,9 @@ function sample(workspace: string): AnalyticsData {
     range: DEFAULT_SCAN_RANGE,
     retentionDays: getPlanLimits("pro").analyticsRetentionDays,
     upgrade: false,
+    onSale: false,
+    frozenLeftOut: 0,
+    olderLocked: false,
     from,
     days,
     overview: {

@@ -35,6 +35,7 @@ describe("resolveScanRange", () => {
       "7d",
       "30d",
       "90d",
+      "6m",
       "365d",
       "1095d",
       "all",
@@ -42,6 +43,8 @@ describe("resolveScanRange", () => {
     expect(SCAN_RANGES.all).toBe(Number.POSITIVE_INFINITY);
     expect(scanRangeLabel("all")).toBe("All time");
     expect(scanRangeLabel("1095d")).toBe("3 years");
+    expect(scanRangeLabel("6m")).toBe("6 months");
+    expect(scanRangeLabel("90d")).toBe("90 days");
   });
 
   it("gives All time to plans that keep the whole history", () => {
@@ -49,15 +52,25 @@ describe("resolveScanRange", () => {
     expect(resolveScanRange("all", BUSINESS)).toBe(ALL_TIME_RANGE);
   });
 
-  it("keeps Free to its 1-year history: All time falls back to 30 days", () => {
-    expect(FREE).toBe(365);
+  it("keeps Free to its 6-month history: longer ranges fall back to 30 days", () => {
+    expect(FREE).toBe(184);
     expect(resolveScanRange("all", FREE)).toBe("30d");
     expect(resolveScanRange("1095d", FREE)).toBe("30d");
-    expect(resolveScanRange("365d", FREE)).toBe("365d");
+    expect(resolveScanRange("365d", FREE)).toBe("30d");
+    expect(resolveScanRange("6m", FREE)).toBe("6m");
+  });
+
+  it("lets Free's longest range reach its whole history, never less than 6 calendar months", () => {
+    // "6m" is the longest six calendar months in a row, so Free's window and
+    // its longest range are the same days: nothing in the window is out of
+    // every range's reach.
+    expect(SCAN_RANGES["6m"]).toBe(184);
+    const reachable = SCAN_RANGE_KEYS.filter((key) => SCAN_RANGES[key] <= FREE);
+    expect(Math.max(...reachable.map((key) => SCAN_RANGES[key]))).toBe(FREE);
   });
 
   it("keeps old links working and ignores anything else", () => {
-    for (const key of ["7d", "30d", "90d", "365d", "1095d"] as const) {
+    for (const key of ["7d", "30d", "90d", "6m", "365d", "1095d"] as const) {
       expect(resolveScanRange(key, PRO), key).toBe(key);
     }
     for (const value of [undefined, "", "10y", "ALL", ["all"], "toString"]) {

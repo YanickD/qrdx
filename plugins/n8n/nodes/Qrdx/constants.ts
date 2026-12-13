@@ -212,6 +212,7 @@ export const SCAN_RANGES = [
   "7d",
   "30d",
   "90d",
+  "6m",
   "365d",
   "1095d",
   "all",

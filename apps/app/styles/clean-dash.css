@@ -504,12 +504,13 @@
   }
 }
 
-/* Compare codes: the picker reads as a field, not a button; the compared codes as ruled rows. */
+/* Compare codes: the picker reads as a field, not a button (its label clips, so its line holds descenders); the
+   compared codes as ruled rows. */
 .qd-an .qd-combo {
   height: 36px;
   border-color: var(--hc-line2);
   border-radius: 0;
-  font: 400 14px / 1 var(--hc-sans);
+  font: 400 14px / 20px var(--hc-sans);
   letter-spacing: 0;
   text-transform: none;
 }

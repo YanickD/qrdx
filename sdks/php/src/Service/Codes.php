@@ -205,7 +205,7 @@ final readonly class Codes
      * adds that many individual scans, newest first; pass the result's
      * `nextBefore` as `$before` for older ones, or iterate scanEvents().
      *
-     * @param string|null $range "7d", "30d", "90d", "365d", "1095d" or "all"
+     * @param string|null $range "7d", "30d", "90d", "6m", "365d", "1095d" or "all"
      */
     public function scans(string $id, ?string $range = null, ?int $limit = null, ?string $before = null): ScanAnalytics
     {

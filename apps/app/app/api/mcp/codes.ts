@@ -29,6 +29,7 @@ import {
   optionalBearerCaller,
 } from "@/app/api/v1/codes/_lib/api";
 import { HttpError } from "@/lib/error-response";
+import { assertAnalyticsUnlocked } from "@/lib/freeze/server";
 import { baseUrl } from "@/lib/metadata";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
 import { readLogoDataUrl, resolveLogo } from "@/lib/qr-api/logo";
@@ -45,6 +46,7 @@ import {
 } from "@/lib/qr-api/style";
 import { QR_DEFAULTS } from "@/lib/qr-render";
 import { parseRoutingConfig } from "@/lib/redirect/routing";
+import { SCAN_HISTORY_DAYS, scanHistoryLabel } from "@/lib/scan-history";
 import { SCAN_RANGE_KEYS, type ScanRange } from "@/lib/scan-ranges";
 import { codeScanRange, getScanAnalytics } from "@/lib/scans";
 import type { ActiveScope } from "@/lib/scope";
@@ -367,7 +369,7 @@ const statsInput = z.object({
     .enum(SCAN_RANGE_KEYS as [ScanRange, ...ScanRange[]])
     .optional()
     .describe(
-      "How far back: 7d, 30d (default), 90d, 365d, 1095d or all, within what the plan keeps",
+      `How far back: ${SCAN_RANGE_KEYS.join(", ")} (default 30d), within what the plan keeps (${scanHistoryLabel(SCAN_HISTORY_DAYS.free)} on Free, everything on Pro and Business)`,
     ),
 });
 
@@ -572,7 +574,7 @@ export function registerCodeTools(server: McpServer) {
     {
       title: "Get a code's scan stats",
       description:
-        "Scan statistics for one dynamic QR code: scans and unique visitors in a range (30 days by default), all-time scans, the last scan, the top countries, devices and operating systems, and scans per day. Use it when the person asks how a code is doing or how often it was scanned. Needs the person signed in to QRdx; how far back it goes depends on their plan.",
+        "Scan statistics for one dynamic QR code: scans and unique visitors in a range (30 days by default), all-time scans, the last scan, the top countries, devices and operating systems, and scans per day. Use it when the person asks how a code is doing or how often it was scanned. Needs the person signed in to QRdx; how far back it goes depends on their plan. A code over the Free plan's limit of active codes answers CODE_FROZEN with its total scans: its scans are recorded, and seeing the rest needs an upgrade.",
       inputSchema: statsInput,
       annotations: { ...readAnnotations, title: "Get a code's scan stats" },
       _meta: signInMeta,
@@ -586,6 +588,9 @@ export function registerCodeTools(server: McpServer) {
           getCode(scope, input.id),
           getPlanForScope(scope),
         ]);
+        // Frozen over a Free limit: its scans are recorded, reading them
+        // needs an upgrade (402 CODE_FROZEN, with the total so far).
+        await assertAnalyticsUnlocked(scope, code);
         const retentionDays = getPlanLimits(plan).analyticsRetentionDays;
         const { range, days } = await codeScanRange(
           code,
@@ -619,7 +624,7 @@ export function registerCodeTools(server: McpServer) {
             : []),
           ...(input.range && input.range !== range
             ? [
-                `The plan keeps ${retentionDays} days of scan history, so this covers ${range}.`,
+                `The plan shows ${scanHistoryLabel(retentionDays)} of scan history, so this covers ${range}; older scans are kept and an upgrade shows them.`,
               ]
             : []),
         ].join(" ");

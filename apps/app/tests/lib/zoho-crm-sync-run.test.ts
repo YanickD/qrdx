@@ -80,6 +80,8 @@ vi.mock("@/lib/connected-accounts/server", () => ({
     accessToken: "zoho-token",
   }),
 }));
+// Streams leave codes frozen over a Free limit out (lib/freeze); none here.
+vi.mock("@/lib/freeze/server", () => ({ leavesFrozenOut: async () => false }));
 vi.mock("@/lib/events/worker-due", () => ({
   scheduleWorkerRun: async () => undefined,
 }));

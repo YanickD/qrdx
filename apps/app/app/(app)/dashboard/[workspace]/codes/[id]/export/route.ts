@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { getCode } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { handleError } from "@/lib/error-response";
+import { assertAnalyticsUnlocked } from "@/lib/freeze/server";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
 import {
   codeScanRange,
@@ -17,7 +18,10 @@ const MAX_EXPORT_ROWS = 50_000;
 
 /**
  * CSV of the code's scans in the selected range (newest first). "all"
- * (plans that keep the whole history) starts at the code's first scan.
+ * (plans that keep the whole history) starts at the code's first scan. A
+ * code frozen over a Free limit answers 402 CODE_FROZEN: its analytics need
+ * an upgrade (lib/freeze/server.ts); Settings → Export your data still has
+ * every scan.
  */
 export async function GET(
   request: NextRequest,
@@ -30,6 +34,7 @@ export async function GET(
       getCode(scope, id),
       getPlanForScope(scope),
     ]);
+    await assertAnalyticsUnlocked(scope, code);
     const limits = getPlanLimits(plan);
     const { range, days } = await codeScanRange(
       code,

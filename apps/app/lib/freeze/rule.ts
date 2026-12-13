@@ -4,14 +4,23 @@
 //
 // A code never stops redirecting because of billing. But from
 // FREEZE_EFFECTIVE_DATE, a workspace whose paid plan ends with more active
-// codes than its Free limit keeps only that many editable and measured:
-// the ones the owner chose, then the ones with the most scans (the ones most
-// likely in print), newest first on a tie. The rest are frozen: they keep
-// redirecting to their current destination, but their destination, design
-// and options can't be changed and their scans aren't recorded, until the
-// workspace upgrades, archives down to the limit, or keeps other codes
-// instead. A frozen code that is kept records scans from then on; nothing
-// is back-filled.
+// codes than its Free limit keeps only that many editable, with analytics
+// it can read: the ones the owner chose, then the ones with the most scans
+// (the ones most likely in print), newest first on a tie. The rest are
+// frozen: they keep redirecting to their current destination and recording
+// every scan like any code (owner decision, 13 Dec 2026), so their scan
+// count and last scan keep moving and a scan limit the owner saved still
+// ends them; but their destination, design and options can't be changed,
+// and their analytics are locked behind an upgrade (FROZEN_ANALYTICS_MESSAGE,
+// lib/freeze/server.ts isAnalyticsLocked), until the workspace upgrades,
+// archives down to the limit, or keeps other codes instead. A frozen code
+// that is kept shows every scan again, those recorded while it was frozen
+// included. The full account export always has every scan.
+//
+// A frozen code ranks by the scans it had when it was frozen: the ones it
+// records since don't count (lib/freeze/server.ts syncFreeze), so they
+// never push a kept code out when the set is worked out again (an archive,
+// a restore, the end of a cooldown), as when frozen codes recorded nothing.
 //
 // Three bounds on changing the kept set (owner decisions, 29 Nov 2026):
 // - A code that leaves the kept set by the owner's change can't rejoin it
@@ -80,7 +89,15 @@ export function canKeepAgainAt(
  * as is.
  */
 export const FROZEN_CODE_MESSAGE =
-  "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, exporting, downloading and deleting still work.";
+  "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, downloading and deleting still work.";
+
+/**
+ * The answer every analytics read of a frozen code gives (402 CODE_FROZEN):
+ * the REST API's scans, the MCP server's stats, the per-code exports. The
+ * dashboard shows a lock with the scans recorded so far instead.
+ */
+export const FROZEN_ANALYTICS_MESSAGE =
+  "This code's analytics need an upgrade to view: the workspace is on Free with more active codes than Free includes, and this code is over the limit. Its scans are still recorded, and its total scans and last scan stay on the code. Upgrade the workspace to view them, or choose this as one of the codes to keep (Codes → Choose which codes to keep). The data download in Settings (Profile & security → Download my data) always includes every scan of the codes you made.";
 
 /**
  * The answer when a hosted page can't be republished because every code
@@ -119,7 +136,7 @@ export interface FreezeInput {
 export interface FreezeOutcome {
   /** The rule applies and the workspace is over its limit */
   affected: boolean;
-  /** Ids that stay editable and measured */
+  /** Ids that stay editable, with analytics the workspace can read */
   kept: string[];
   /** Ids that redirect but are frozen */
   frozen: string[];
