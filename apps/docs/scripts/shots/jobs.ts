@@ -1592,13 +1592,20 @@ export const JOBS: Job[] = [
     id: "playground-dynamic-on",
     look: "window",
     title: "Dynamic picked",
-    alt: "The playground's Content step after picking Dynamic: under the Static or Dynamic choice, the code's short link with a copy button, Save design to code, Link options and Scans & settings, and the preview now encodes the short link.",
+    alt: "The playground's Content tab after picking Dynamic: under the Static or Dynamic choice, the code's short link with a copy button, Save design to code, Link options and Scans & settings, and the preview now encodes the short link.",
     pages: ["/docs/help/dynamic-codes/create"],
     route: "/playground",
     steps: async (page) => {
       await playgroundWithLink(page);
       await page.click("button", "Dynamic");
-      await page.pause(1500);
+      // The code is made on the server: wait for its short link and links,
+      // then for the "now dynamic" toast to leave the preview.
+      await page.waitText("Scans & settings", 30_000);
+      await page.waitFor(
+        `() => !document.querySelector("[data-sonner-toast]")`,
+        20_000,
+      );
+      await page.pause(500);
       await page.waitQuiet();
     },
   },
@@ -1659,7 +1666,7 @@ export const JOBS: Job[] = [
     kind: "clip",
     id: "first-code",
     title: "Making a first code in the playground",
-    alt: "In the playground, a website address is typed in, the live preview becomes a real code, a style is picked and the Download button is opened.",
+    alt: "In the playground, a website address is typed in and the sample becomes a real code, two styles from the Content tab's row are tried, Harbor then Modern, and Download opens the Download QR code dialog.",
     pages: [
       "/docs/help/getting-started/first-qr-code",
       "/docs/getting-started",

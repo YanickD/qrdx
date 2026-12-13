@@ -6,7 +6,7 @@
     "dark": "/docs-static/shots/account-security.dark.webp",
     "width": 1800,
     "height": 1407,
-    "alt": "The security part of the Profile & security page: two-step verification with its Turn on button, passkeys with one named Work laptop, and the devices signed in to the account.",
+    "alt": "The security part of the Profile & security page: the Two-step verification card, marked Off, with passkeys (one named Work laptop), the authenticator app and the Turn on button in its footer, then the Sessions card with Sign out everywhere else in its head.",
     "title": "Profile and security",
     "pages": [
       "/docs/help/privacy-and-security/account-security",
@@ -63,7 +63,7 @@
     },
     "width": 1440,
     "height": 900,
-    "seconds": 14.7,
+    "seconds": 15,
     "alt": "In a code's Settings tab, Add rule opens the Start from menu, the Country template is picked, and the new rule's country codes and destination are typed in, with Save rules ready.",
     "title": "Adding a routing rule",
     "pages": ["/docs/help/dynamic-codes/routing", "/docs/smart-routing"],
@@ -160,7 +160,7 @@
     },
     "width": 1440,
     "height": 900,
-    "seconds": 10.5,
+    "seconds": 11.5,
     "alt": "On a dynamic code's page, Edit link is opened, the destination address is replaced with a new one and the change is saved; the printed code stays the same.",
     "title": "Changing a printed code's destination",
     "pages": [
@@ -227,7 +227,7 @@
     "dark": "/docs-static/shots/code-overview.dark.webp",
     "width": 1800,
     "height": 1175,
-    "alt": "The page of a dynamic code named Loyalty card: its short link, the address it opens, scan totals, the QR image with download buttons, and the list of options.",
+    "alt": "The page of a dynamic code named Loyalty card: its short link, the address it opens, scan totals, the QR image with its Download menu, and the list of options.",
     "title": "A dynamic code's page",
     "pages": [
       "/docs/help/dynamic-codes/change-the-link",
@@ -299,7 +299,7 @@
     },
     "width": 1440,
     "height": 900,
-    "seconds": 12,
+    "seconds": 13.3,
     "alt": "On the Pages & forms list, New page opens the page types, Menu is chosen, the Café starting point is kept, the page is named Spring menu and Create page opens the editor with the page's blocks and its phone preview.",
     "title": "Creating a page from a template",
     "pages": [
@@ -339,7 +339,7 @@
     "dark": "/docs-static/shots/dashboard-home.dark.webp",
     "width": 1800,
     "height": 1175,
-    "alt": "The QRdx dashboard home for a workspace called Harbor Lane Coffee: counts of dynamic codes, scans and landing pages, and a list of recent codes.",
+    "alt": "The QRdx dashboard home for a workspace called Harbor Lane Coffee: counts of scans, dynamic codes and landing pages, a list of recent codes, and the invite card with its Copy link button.",
     "title": "The workspace home after signing in",
     "pages": [
       "/docs/getting-started",
@@ -431,8 +431,8 @@
     },
     "width": 1440,
     "height": 900,
-    "seconds": 13,
-    "alt": "In the playground, a website address is typed in and the live preview becomes a real code, Continue to design opens the styles, two styles are tried, and Download PNG opens the download dialog.",
+    "seconds": 14.1,
+    "alt": "In the playground, a website address is typed in and the sample becomes a real code, two styles from the Content tab's row are tried, Harbor then Modern, and Download opens the Download QR code dialog.",
     "title": "Making a first code in the playground",
     "pages": [
       "/docs/help/getting-started/first-qr-code",
@@ -824,7 +824,7 @@
     "dark": "/docs-static/shots/passkeys.dark.webp",
     "width": 1800,
     "height": 1024,
-    "alt": "The Two-step verification section of Profile & security, where passkeys live: the Passkeys row with a passkey named Work laptop, when it was added, its options menu and the Add passkey button, between the two-step verification switch and the authenticator app.",
+    "alt": "The Two-step verification card of Profile & security, where passkeys live: the Passkeys row with a passkey named Work laptop, when it was added, its options menu and the Add passkey button, above the authenticator app and the card's Turn on footer.",
     "title": "Passkeys on the account",
     "pages": ["/docs/help/privacy-and-security/passkeys"],
     "job": "passkeys"
@@ -865,7 +865,7 @@
     "dark": "/docs-static/shots/playground-art.dark.webp",
     "width": 1800,
     "height": 1175,
-    "alt": "The Art tab of the playground, where a prompt or a picture turns the code into AI artwork while it stays scannable.",
+    "alt": "The Art tab of the playground: Off, Logo QR, Image QR and AI art, the ways a picture goes into the code, with Off picked, and the plain code in the preview on the right.",
     "title": "The Art tab of the playground",
     "pages": ["/docs/help/designing/art", "/docs/features/art-qr"],
     "job": "playground-art"
@@ -877,7 +877,7 @@
     "dark": "/docs-static/shots/playground-content.dark.webp",
     "width": 1800,
     "height": 1175,
-    "alt": "The QRdx playground: the Content tab on the left with a website address filled in, the Static or Dynamic choice under it and a row of styles to start from, and the live QR code preview on the right.",
+    "alt": "The QRdx playground: the Content tab on the left with the QR code type, URL, the website address filled in, the Static or Dynamic choice under it and a grid of styles to start from, and the live QR code preview on the right.",
     "title": "The playground with a link typed in",
     "pages": [
       "/docs/help/getting-started/first-qr-code",
@@ -908,7 +908,7 @@
     "dark": "/docs-static/shots/playground-design.dark.webp",
     "width": 1800,
     "height": 1407,
-    "alt": "The Design tab of the playground: colors, body and eye pattern choices and the logo controls on the left, the styled QR code preview on the right.",
+    "alt": "The Design tab of the playground: the style in use at the top, the Colors section open with the four colors, palettes and the Contrast Checker, the Dots section with the dot shape and finish, and the Eyes, Logo and other sections closed under them; the styled QR code preview on the right.",
     "title": "The Design tab of the playground",
     "pages": [
       "/docs/help/designing/colors-and-contrast",
@@ -951,7 +951,7 @@
     "dark": "/docs-static/shots/playground-dynamic-on.dark.webp",
     "width": 1800,
     "height": 1175,
-    "alt": "The playground's Content step after picking Dynamic: under the Static or Dynamic choice, the code's short link with a copy button, Save design to code, Link options and Scans & settings, and the preview now encodes the short link.",
+    "alt": "The playground's Content tab after picking Dynamic: under the Static or Dynamic choice, the code's short link with a copy button, Save design to code, Link options and Scans & settings, and the preview now encodes the short link.",
     "title": "Dynamic picked",
     "pages": ["/docs/help/dynamic-codes/create"],
     "job": "playground-dynamic-on"
@@ -979,7 +979,7 @@
     "dark": "/docs-static/shots/playground-styles.dark.webp",
     "width": 1800,
     "height": 1657,
-    "alt": "The style browser of the playground: a grid of ready-made QR code styles with their names, grouped by category.",
+    "alt": "The Themes dialog of the playground: the built-in looks with a search field and Shuffle, category tabs such as Essentials, Brand colours and Soft & pastel, and the looks as tiles with their names.",
     "title": "Browsing every style",
     "pages": ["/docs/help/designing/save-a-design"],
     "job": "playground-styles"
@@ -1030,7 +1030,7 @@
     "dark": "/docs-static/shots/pricing-page.dark.webp",
     "width": 1800,
     "height": 1407,
-    "alt": "The pricing page in US$: the Monthly and Yearly choice, links to see the prices in rupees or euros, and the Free, Pro, Business and Enterprise plans side by side with Start free, Upgrade to Pro, Upgrade to Business and Contact us.",
+    "alt": "The pricing page in US$: the Monthly and Yearly choice, the currency choice of US$, euros for the EU and EEA, or rupees for India, and the Free, Pro, Business and Enterprise plans side by side with Start free, Upgrade to Pro, Upgrade to Business and Contact us.",
     "title": "The pricing page",
     "pages": ["/docs/help/account-and-billing/change-plan"],
     "job": "pricing-page"
@@ -1189,7 +1189,7 @@
     "dark": "/docs-static/shots/sessions-card.dark.webp",
     "width": 1800,
     "height": 612,
-    "alt": "The Sessions section in Profile & security: the devices signed in to the account and the Sign out everywhere else button.",
+    "alt": "The Sessions card in Profile & security: the one device signed in to the account, this one, and the Sign out everywhere else button in the card's head, unavailable while no other device is signed in.",
     "title": "Where you are signed in",
     "pages": ["/docs/help/privacy-and-security/account-security"],
     "job": "sessions-card"
@@ -1313,7 +1313,7 @@
     "dark": "/docs-static/shots/two-step-card.dark.webp",
     "width": 1800,
     "height": 1024,
-    "alt": "The Two-step verification section in Profile & security: two-step verification off with its Turn on button, and under it the passkeys and the authenticator app that can be the second step.",
+    "alt": "The Two-step verification card in Profile & security, marked Off: the passkeys (one named Work laptop) and the authenticator app that can be the second step, and the Turn on button in the card's footer.",
     "title": "The Two-step verification card",
     "pages": ["/docs/help/privacy-and-security/two-step-verification"],
     "job": "two-step-card"
@@ -1400,7 +1400,7 @@
     "dark": "/docs-static/shots/workspace-danger-zone.dark.webp",
     "width": 1800,
     "height": 827,
-    "alt": "The Danger zone at the bottom of a workspace's General settings for its only owner: Leave workspace, with the note to make another member an owner first, and Delete workspace, with what deleting does and its button.",
+    "alt": "The Danger zone at the bottom of a workspace's General settings for its only owner, a card edged in red: Leave workspace, with the note to make another member an owner first, and Delete workspace, with what deleting does, and its button in the card's footer.",
     "title": "Leaving or deleting a workspace",
     "pages": ["/docs/help/teams/seats"],
     "job": "workspace-danger-zone"
@@ -1412,7 +1412,7 @@
     "dark": "/docs-static/shots/workspace-general.dark.webp",
     "width": 1800,
     "height": 1175,
-    "alt": "The General settings of a workspace: its logo, name and URL, with Save and the Delete workspace option at the bottom.",
+    "alt": "The General settings of a workspace: the Workspace card with its logo, which changes when you click it, its name and URL, and Save in the card's footer; the Danger zone card under it, edged in red.",
     "title": "Workspace settings",
     "pages": ["/docs/teams", "/docs/help/teams/create-and-invite"],
     "job": "workspace-general"
@@ -1424,7 +1424,7 @@
     "dark": "/docs-static/shots/workspace-switcher.dark.webp",
     "width": 1800,
     "height": 1124,
-    "alt": "The workspace switcher at the top of the sidebar, open: the person's own workspace and Harbor Lane Coffee, Create workspace, and links to Plan & usage, Team members and Settings.",
+    "alt": "The workspace switcher at the foot of the sidebar, opened upward: the person's own workspace and Harbor Lane Coffee, Create workspace, and links to Plan & usage, Team members and Settings.",
     "title": "The workspace switcher",
     "pages": ["/docs/teams", "/docs/help/teams/create-and-invite"],
     "job": "workspace-switcher"
