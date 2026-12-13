@@ -6215,12 +6215,7 @@
           "hostedPage": "Trang được lưu trữ",
           "thePageThisCodeOpened": "Trang mà mã này từng mở đã bị xóa, nên các lượt quét sẽ hiện \"không tìm thấy\". Hãy dùng Change type để trỏ mã tới một liên kết trang web hoặc một trang mới.",
           "scansOpenTitle": "Lượt quét mở “{title}” ({label}).",
-          "scansOpenYourPage": "Lượt quét mở trang của bạn ({label}).",
-          "view": "Xem",
-          "editItAnytimeThePrinted": "Bạn có thể chỉnh sửa bất cứ lúc nào; mã đã in vẫn giữ nguyên.",
-          "thePrintedCodeAlwaysOpens": "Mã đã in luôn mở phiên bản mới nhất của trang.",
-          "editPage": "Sửa trang",
-          "openPage": "Mở trang"
+          "scansOpenYourPage": "Lượt quét mở trang của bạn ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Truy cập & lịch",
@@ -6648,7 +6643,6 @@
           "shortLinkEncodedInThe": "Liên kết ngắn (được mã hóa trong mã QR)",
           "opens": "Mở ra",
           "editDesignInPlayground": "Sửa thiết kế trong Playground",
-          "printReadyFile": "PDF hoặc EPS sẵn sàng để in",
           "shortLinkCopied": "Đã sao chép liên kết ngắn",
           "frozenNote": "Bị đóng băng: không gian làm việc này đang dùng gói Miễn phí nhưng có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép, nên mã này vẫn tiếp tục chuyển hướng và ghi lại lượt quét, nhưng không thể thay đổi và cần nâng cấp để xem phân tích. Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ và tải xuống.",
           "frozenUpgrade": "Nâng cấp",
@@ -6656,7 +6650,6 @@
           "howItWorks": "Cách hoạt động"
         },
         "codeQr": {
-          "moreFormats": "Thêm",
           "gifWouldNotScan": "GIF chỉ chứa được 256 màu, mà thiết kế này cần nhiều hơn: nếu giảm xuống 256 màu, mã sẽ không quét được nữa. Hãy tải PNG thay thế.",
           "downloadFailedPleaseTryAgain": "Tải xuống không thành công. Vui lòng thử lại."
         },
@@ -8603,9 +8596,7 @@
           "theValuePlanIncludesLimit": "Gói {value} bao gồm {limit, number} chủ đề đã lưu. Nâng cấp lên Pro để có số chủ đề không giới hạn. Các chủ đề hiện có vẫn có thể chỉnh sửa.",
           "yourSavedDesignsAndThe": "Các thiết kế bạn đã lưu và các thiết kế được chia sẻ với {name}. Mã mới tại đây sẽ bắt đầu từ chủ đề mặc định của nơi này.",
           "savedQrDesignsColorsPatterns": "Các thiết kế QR đã lưu: màu sắc, họa tiết và logo. Mã mới sẽ bắt đầu từ chủ đề mặc định của bạn.",
-          "themes": "Chủ đề",
-          "lengthLimitSaved": "Đã lưu {length, number} / {limit, number}",
-          "lengthSaved": "Đã lưu {length, number}"
+          "themes": "Chủ đề"
         },
         "themeCard": {
           "default": "Mặc định",
@@ -8660,11 +8651,7 @@
           "searchThemes": "Tìm giao diện",
           "searchThemes2": "Tìm giao diện...",
           "sortThemes": "Sắp xếp giao diện",
-          "sharedWithEveryoneInName": "Được chia sẻ với mọi người trong {name}. Là chủ sở hữu hoặc quản trị viên, bạn có thể chỉnh sửa chúng và chọn giao diện mặc định.",
-          "sharedWithEveryoneInName2": "Được chia sẻ với mọi người trong {name}. Bạn chỉ có quyền xem ở đây; chủ sở hữu và quản trị viên sẽ chỉnh sửa chúng.",
-          "sharedWithEveryoneInName3": "Được chia sẻ với tất cả mọi người trong {name}. Chủ sở hữu và quản trị viên có thể chỉnh sửa các giao diện này.",
           "sharedThemes": "Giao diện chung",
-          "savedInYourOwnWorkspace": "Được lưu trong không gian làm việc của riêng bạn. Bạn có thể chọn chúng ở mọi không gian làm việc.",
           "yourThemes": "Giao diện của bạn",
           "noSharedThemesYetUse": "Chưa có giao diện chung nào. Hãy dùng \"Copy to this workspace\" trên một giao diện của bạn bên dưới.",
           "noSharedThemesYetOwners": "Chưa có giao diện chung nào. Chủ sở hữu và quản trị viên có thể chia sẻ giao diện tại đây.",
@@ -8728,15 +8715,10 @@
         "inviteCard": {
           "title": "Bạn biết ai hay in mã QR không?",
           "body": "Khi một người bạn đăng ký qua liên kết của bạn và tạo mã QR động đầu tiên, cả hai bạn đều nhận thêm {count, number} mã QR động.",
-          "messageLabel": "Tin nhắn để gửi:",
-          "message": "Mình tạo mã QR bằng QRdx. Dùng miễn phí, và các mã QR động vẫn hoạt động dù gói của bạn có thay đổi thế nào. Đăng ký qua liên kết của mình rồi tạo một mã QR động, cả hai chúng ta sẽ nhận thêm {count, number}: {link}",
-          "copyMessage": "Sao chép tin nhắn",
           "copyLink": "Sao chép liên kết",
           "copied": "Đã sao chép",
           "linkCopied": "Đã sao chép liên kết",
-          "messageCopied": "Đã sao chép tin nhắn",
           "couldntCopy": "Không thể sao chép. Hãy chọn văn bản và tự sao chép.",
-          "howItWorks": "Cách hoạt động",
           "hide": "Ẩn"
         },
         "whereHeard": {

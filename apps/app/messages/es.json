@@ -6215,12 +6215,7 @@
           "hostedPage": "Página alojada",
           "thePageThisCodeOpened": "La página que abría este código se eliminó, así que los escaneos muestran \"no encontrada\". Usa Cambiar tipo para dirigirlo a un enlace web o a una página nueva.",
           "scansOpenTitle": "Los escaneos abren “{title}” ({label}).",
-          "scansOpenYourPage": "Los escaneos abren tu página ({label}).",
-          "view": "Ver",
-          "editItAnytimeThePrinted": "Edítala cuando quieras; el código impreso sigue igual.",
-          "thePrintedCodeAlwaysOpens": "El código impreso siempre abre su última versión.",
-          "editPage": "Editar página",
-          "openPage": "Abrir página"
+          "scansOpenYourPage": "Los escaneos abren tu página ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Acceso y programación",
@@ -6648,7 +6643,6 @@
           "shortLinkEncodedInThe": "Enlace corto (codificado en el código QR)",
           "opens": "Abre",
           "editDesignInPlayground": "Editar diseño en Playground",
-          "printReadyFile": "PDF o EPS listo para imprimir",
           "shortLinkCopied": "Enlace corto copiado",
           "frozenNote": "Congelado: este espacio de trabajo está en el plan Gratis con más códigos activos de los que incluye, así que este código sigue redirigiendo y registrando escaneos, pero no se puede modificar y sus análisis requieren mejorar el plan para verse. Pausar, reanudar, archivar y descargar siguen funcionando.",
           "frozenUpgrade": "Mejorar",
@@ -6656,7 +6650,6 @@
           "howItWorks": "Cómo funciona"
         },
         "codeQr": {
-          "moreFormats": "Más",
           "gifWouldNotScan": "Un GIF admite 256 colores y este diseño necesita más: reducido a 256, ya no se podría escanear. Descarga un PNG en su lugar.",
           "downloadFailedPleaseTryAgain": "La descarga falló. Inténtalo de nuevo."
         },
@@ -8603,9 +8596,7 @@
           "theValuePlanIncludesLimit": "El plan {value} incluye {limit, number} temas guardados. Mejora a Pro para tener temas ilimitados. Los temas existentes siguen siendo editables.",
           "yourSavedDesignsAndThe": "Tus diseños guardados y los compartidos con {name}. Los códigos nuevos de aquí parten de su tema predeterminado.",
           "savedQrDesignsColorsPatterns": "Diseños de QR guardados: colores, patrones y logotipo. Los códigos nuevos parten de tu tema predeterminado.",
-          "themes": "Temas",
-          "lengthLimitSaved": "{length, number} / {limit, number} guardados",
-          "lengthSaved": "{length, number} guardados"
+          "themes": "Temas"
         },
         "themeCard": {
           "default": "Predeterminado",
@@ -8660,11 +8651,7 @@
           "searchThemes": "Buscar temas",
           "searchThemes2": "Buscar temas...",
           "sortThemes": "Ordenar temas",
-          "sharedWithEveryoneInName": "Compartidos con todos los miembros de {name}. Como propietario o administrador, puedes editarlos y elegir su tema predeterminado.",
-          "sharedWithEveryoneInName2": "Compartidos con todos los miembros de {name}. Aquí solo tienes acceso de lectura; los propietarios y administradores los editan.",
-          "sharedWithEveryoneInName3": "Compartidos con todos los miembros de {name}. Sus propietarios y administradores pueden editarlos.",
           "sharedThemes": "Temas compartidos",
-          "savedInYourOwnWorkspace": "Guardados en tu propio espacio de trabajo. Puedes elegirlos en cualquier espacio de trabajo.",
           "yourThemes": "Tus temas",
           "noSharedThemesYetUse": "Aún no hay temas compartidos. Usa \"Copiar a este espacio de trabajo\" en uno de tus temas de abajo.",
           "noSharedThemesYetOwners": "Aún no hay temas compartidos. Los propietarios y administradores pueden compartir temas aquí.",
@@ -8728,15 +8715,10 @@
         "inviteCard": {
           "title": "¿Conoces a alguien que imprime códigos QR?",
           "body": "Cuando un amigo se registre con tu enlace y cree su primer código dinámico, los dos recibiréis {count, number} códigos dinámicos más.",
-          "messageLabel": "Mensaje para enviar:",
-          "message": "Hago mis códigos QR con QRdx. Son gratis, y los códigos dinámicos siguen funcionando pase lo que pase con tu plan. Regístrate con mi enlace y crea un código dinámico, y los dos recibiremos {count, number} más: {link}",
-          "copyMessage": "Copiar mensaje",
           "copyLink": "Copiar enlace",
           "copied": "Copiado",
           "linkCopied": "Enlace copiado",
-          "messageCopied": "Mensaje copiado",
           "couldntCopy": "No se pudo copiar. Selecciona el texto y cópialo tú mismo.",
-          "howItWorks": "Cómo funciona",
           "hide": "Ocultar"
         },
         "whereHeard": {

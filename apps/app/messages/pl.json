@@ -6215,12 +6215,7 @@
           "hostedPage": "Hostowana strona",
           "thePageThisCodeOpened": "Strona, którą otwierał ten kod, została usunięta, więc skany pokazują „nie znaleziono”. Użyj opcji Zmień typ, aby skierować kod na link do witryny lub nową stronę.",
           "scansOpenTitle": "Skany otwierają „{title}” ({label}).",
-          "scansOpenYourPage": "Skany otwierają Twoją stronę ({label}).",
-          "view": "Zobacz",
-          "editItAnytimeThePrinted": "Edytuj ją w dowolnej chwili; wydrukowany kod się nie zmieni.",
-          "thePrintedCodeAlwaysOpens": "Wydrukowany kod zawsze otwiera najnowszą wersję.",
-          "editPage": "Edytuj stronę",
-          "openPage": "Otwórz stronę"
+          "scansOpenYourPage": "Skany otwierają Twoją stronę ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Dostęp i harmonogram",
@@ -6648,7 +6643,6 @@
           "shortLinkEncodedInThe": "Krótki link (zakodowany w kodzie QR)",
           "opens": "Otwiera",
           "editDesignInPlayground": "Edytuj projekt w Playground",
-          "printReadyFile": "PDF lub EPS do druku",
           "shortLinkCopied": "Skopiowano krótki link",
           "frozenNote": "Zamrożony: ta przestrzeń robocza jest w planie Darmowy i ma więcej aktywnych kodów, niż on obejmuje, więc ten kod nadal przekierowuje i rejestruje skany, ale nie można go zmieniać, a aby zobaczyć jego analitykę, trzeba przejść na wyższy plan. Wstrzymywanie, wznawianie, archiwizowanie i pobieranie nadal działają.",
           "frozenUpgrade": "Ulepsz plan",
@@ -6656,7 +6650,6 @@
           "howItWorks": "Jak to działa"
         },
         "codeQr": {
-          "moreFormats": "Więcej",
           "gifWouldNotScan": "GIF obsługuje 256 kolorów, a ten projekt potrzebuje ich więcej: po zredukowaniu do 256 kod przestałby się skanować. Pobierz zamiast tego PNG.",
           "downloadFailedPleaseTryAgain": "Nie udało się pobrać. Spróbuj ponownie."
         },
@@ -8603,9 +8596,7 @@
           "theValuePlanIncludesLimit": "Plan {value} obejmuje {limit, number} zapisanych motywów. Przejdź na Pro, aby mieć nieograniczoną liczbę motywów. Istniejące motywy nadal możesz edytować.",
           "yourSavedDesignsAndThe": "Twoje zapisane projekty oraz te udostępnione dla {name}. Nowe kody tutaj zaczynają od jego ustawień domyślnych.",
           "savedQrDesignsColorsPatterns": "Zapisane projekty kodów QR: kolory, wzory i logo. Nowe kody zaczynają od Twojego motywu domyślnego.",
-          "themes": "Motywy",
-          "lengthLimitSaved": "Zapisano {length, number} / {limit, number}",
-          "lengthSaved": "Zapisano: {length, number}"
+          "themes": "Motywy"
         },
         "themeCard": {
           "default": "Domyślny",
@@ -8660,11 +8651,7 @@
           "searchThemes": "Szukaj motywów",
           "searchThemes2": "Szukaj motywów...",
           "sortThemes": "Sortuj motywy",
-          "sharedWithEveryoneInName": "Udostępnione wszystkim w przestrzeni {name}. Jako właściciel lub administrator możesz je edytować i wybrać motyw domyślny.",
-          "sharedWithEveryoneInName2": "Udostępnione wszystkim w przestrzeni {name}. Masz tu dostęp tylko do odczytu; edytują je właściciele i administratorzy.",
-          "sharedWithEveryoneInName3": "Udostępnione wszystkim w {name}. Właściciele i administratorzy mogą je edytować.",
           "sharedThemes": "Wspólne motywy",
-          "savedInYourOwnWorkspace": "Zapisane w Twojej przestrzeni roboczej. Możesz je wybierać w każdej przestrzeni roboczej.",
           "yourThemes": "Twoje motywy",
           "noSharedThemesYetUse": "Brak udostępnionych motywów. Użyj opcji „Skopiuj do tej przestrzeni roboczej” przy jednym ze swoich motywów poniżej.",
           "noSharedThemesYetOwners": "Brak udostępnionych motywów. Właściciele i administratorzy mogą je tutaj udostępniać.",
@@ -8728,15 +8715,10 @@
         "inviteCard": {
           "title": "Znasz kogoś, kto drukuje kody QR?",
           "body": "Gdy znajomy zarejestruje się z Twojego linku i zrobi swój pierwszy dynamiczny kod QR, oboje dostaniecie jeszcze {count, number} dynamicznych kodów QR.",
-          "messageLabel": "Wiadomość do wysłania:",
-          "message": "Swoje kody QR robię w QRdx. Są darmowe, a dynamiczne kody QR działają niezależnie od tego, co stanie się z Twoim planem. Zarejestruj się z mojego linku i zrób dynamiczny kod QR, a oboje dostaniemy jeszcze {count, number}: {link}",
-          "copyMessage": "Kopiuj wiadomość",
           "copyLink": "Kopiuj link",
           "copied": "Skopiowano",
           "linkCopied": "Link skopiowany",
-          "messageCopied": "Wiadomość skopiowana",
           "couldntCopy": "Nie udało się skopiować. Zaznacz tekst i skopiuj go samodzielnie.",
-          "howItWorks": "Jak to działa",
           "hide": "Ukryj"
         },
         "whereHeard": {

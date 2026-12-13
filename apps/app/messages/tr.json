@@ -6215,12 +6215,7 @@
           "hostedPage": "Barındırılan sayfa",
           "thePageThisCodeOpened": "Bu kodun açtığı sayfa silindi, bu yüzden taramalarda \"bulunamadı\" görünür. Kodu bir web sitesi bağlantısına veya yeni bir sayfaya yönlendirmek için Tür değiştir’i kullanın.",
           "scansOpenTitle": "Taramalar “{title}” sayfasını açar ({label}).",
-          "scansOpenYourPage": "Taramalar sayfanızı açar ({label}).",
-          "view": "Görüntüle",
-          "editItAnytimeThePrinted": "İstediğiniz zaman düzenleyin; basılı kod aynı kalır.",
-          "thePrintedCodeAlwaysOpens": "Basılı kod her zaman en son sürümünü açar.",
-          "editPage": "Sayfayı düzenle",
-          "openPage": "Sayfayı aç"
+          "scansOpenYourPage": "Taramalar sayfanızı açar ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Erişim ve zamanlama",
@@ -6648,7 +6643,6 @@
           "shortLinkEncodedInThe": "Kısa bağlantı (QR koda kodlanır)",
           "opens": "Açılış",
           "editDesignInPlayground": "Tasarımı Playground’da düzenle",
-          "printReadyFile": "Baskıya hazır PDF veya EPS",
           "shortLinkCopied": "Kısa bağlantı kopyalandı",
           "frozenNote": "Dondurulmuş: bu çalışma alanı Ücretsiz planda ve Ücretsiz planın içerdiğinden daha fazla etkin koda sahip. Bu nedenle bu kod yönlendirmeye ve taramaları kaydetmeye devam eder, ancak değiştirilemez ve analitiğini görüntülemek için yükseltme gerekir. Duraklatma, devam ettirme, arşivleme ve indirme yine de çalışır.",
           "frozenUpgrade": "Yükselt",
@@ -6656,7 +6650,6 @@
           "howItWorks": "Nasıl çalışır"
         },
         "codeQr": {
-          "moreFormats": "Diğer",
           "gifWouldNotScan": "Bir GIF 256 renk içerir ve bu tasarımın daha fazlasına ihtiyacı var: 256 renge düşürülürse artık taranamaz. Bunun yerine PNG indirin.",
           "downloadFailedPleaseTryAgain": "İndirme başarısız oldu. Lütfen tekrar deneyin."
         },
@@ -8603,9 +8596,7 @@
           "theValuePlanIncludesLimit": "{value} planı {limit, number} kayıtlı tema içerir. Sınırsız tema için Pro’ya yükseltin. Mevcut temalar düzenlenebilir kalır.",
           "yourSavedDesignsAndThe": "Kayıtlı tasarımlarınız ve {name} ile paylaşılanlar. Buradaki yeni kodlar onun varsayılanıyla başlar.",
           "savedQrDesignsColorsPatterns": "Kayıtlı QR tasarımları: renkler, desenler ve logo. Yeni kodlar varsayılan temanızla başlar.",
-          "themes": "Temalar",
-          "lengthLimitSaved": "{length, number} / {limit, number} kayıtlı",
-          "lengthSaved": "{length, number} kayıtlı"
+          "themes": "Temalar"
         },
         "themeCard": {
           "default": "Varsayılan",
@@ -8660,11 +8651,7 @@
           "searchThemes": "Tema ara",
           "searchThemes2": "Tema ara...",
           "sortThemes": "Temaları sırala",
-          "sharedWithEveryoneInName": "{name} içindeki herkesle paylaşıldı. Sahip veya yönetici olarak bunları düzenleyebilir ve varsayılanı seçebilirsiniz.",
-          "sharedWithEveryoneInName2": "{name} içindeki herkesle paylaşıldı. Burada yalnızca görüntüleme erişiminiz var; bunları sahipleri ve yöneticileri düzenler.",
-          "sharedWithEveryoneInName3": "{name} içindeki herkesle paylaşılır. Sahipleri ve yöneticileri bunları düzenleyebilir.",
           "sharedThemes": "Paylaşılan temalar",
-          "savedInYourOwnWorkspace": "Kendi çalışma alanınıza kaydedilir. Her çalışma alanında seçebilirsiniz.",
           "yourThemes": "Temalarınız",
           "noSharedThemesYetUse": "Henüz paylaşılan tema yok. Aşağıdaki temalarınızdan birinde \"Bu çalışma alanına kopyala\" seçeneğini kullanın.",
           "noSharedThemesYetOwners": "Henüz paylaşılan tema yok. Sahipler ve yöneticiler temaları buradan paylaşabilir.",
@@ -8728,15 +8715,10 @@
         "inviteCard": {
           "title": "QR kod yazdıran birini tanıyor musunuz?",
           "body": "Bir arkadaşınız bağlantınızla kaydolup ilk dinamik QR kodunu oluşturduğunda, ikinizin de hesabına {count, number} dinamik kod daha eklenir.",
-          "messageLabel": "Gönderilecek mesaj:",
-          "message": "QR kodlarımı QRdx ile yapıyorum. Ücretsiz ve dinamik kodlar planınıza ne olursa olsun çalışmaya devam ediyor. Bağlantımla kaydolup bir dinamik kod oluşturursan ikimiz de {count, number} kod daha kazanıyoruz: {link}",
-          "copyMessage": "Mesajı kopyala",
           "copyLink": "Bağlantıyı kopyala",
           "copied": "Kopyalandı",
           "linkCopied": "Bağlantı kopyalandı",
-          "messageCopied": "Mesaj kopyalandı",
           "couldntCopy": "Kopyalanamadı. Metni seçip kendiniz kopyalayın.",
-          "howItWorks": "Nasıl çalışır",
           "hide": "Gizle"
         },
         "whereHeard": {

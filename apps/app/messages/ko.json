@@ -6215,12 +6215,7 @@
           "hostedPage": "호스팅 페이지",
           "thePageThisCodeOpened": "이 코드가 열던 페이지가 삭제되어 스캔하면 \"찾을 수 없음\"이 표시돼요. 유형 변경을 사용해 웹사이트 링크나 새 페이지로 연결하세요.",
           "scansOpenTitle": "스캔하면 “{title}”({label})이 열려요.",
-          "scansOpenYourPage": "스캔하면 내 페이지({label})가 열려요.",
-          "view": "보기",
-          "editItAnytimeThePrinted": "언제든 수정할 수 있으며, 인쇄된 코드는 그대로 유지돼요.",
-          "thePrintedCodeAlwaysOpens": "인쇄된 코드는 항상 최신 버전을 열어요.",
-          "editPage": "페이지 편집",
-          "openPage": "페이지 열기"
+          "scansOpenYourPage": "스캔하면 내 페이지({label})가 열려요."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "접근 및 일정",
@@ -6648,7 +6643,6 @@
           "shortLinkEncodedInThe": "짧은 링크(QR 코드에 인코딩됨)",
           "opens": "연결 대상",
           "editDesignInPlayground": "Playground에서 디자인 편집",
-          "printReadyFile": "인쇄용 PDF 또는 EPS",
           "shortLinkCopied": "짧은 링크를 복사했어요",
           "frozenNote": "동결: 이 워크스페이스는 무료 플랜이고 활성 코드가 무료 플랜에 포함된 수보다 많아요. 그래서 이 코드는 계속 리디렉션되고 스캔도 기록되지만, 변경할 수 없고 분석을 보려면 업그레이드가 필요해요. 일시중지, 재개, 보관, 다운로드는 그대로 사용할 수 있어요.",
           "frozenUpgrade": "업그레이드",
@@ -6656,7 +6650,6 @@
           "howItWorks": "작동 방식"
         },
         "codeQr": {
-          "moreFormats": "더보기",
           "gifWouldNotScan": "GIF는 256가지 색상만 담을 수 있는데, 이 디자인은 더 많은 색상이 필요해요. 256색으로 줄이면 더 이상 스캔되지 않아요. 대신 PNG로 다운로드하세요.",
           "downloadFailedPleaseTryAgain": "다운로드하지 못했어요. 다시 시도해 주세요."
         },
@@ -8603,9 +8596,7 @@
           "theValuePlanIncludesLimit": "{value} 플랜에는 저장 테마 {limit, number}개가 포함돼요. 무제한 테마를 쓰려면 Pro로 업그레이드하세요. 기존 테마는 계속 편집할 수 있어요.",
           "yourSavedDesignsAndThe": "내가 저장한 디자인과 {name}와(과) 공유된 디자인이에요. 여기서 만드는 새 코드는 해당 기본 테마로 시작해요.",
           "savedQrDesignsColorsPatterns": "저장한 QR 디자인으로, 색상, 패턴, 로고가 포함돼요. 새 코드는 내 기본 테마로 시작해요.",
-          "themes": "테마",
-          "lengthLimitSaved": "{length, number} / {limit, number}개 저장됨",
-          "lengthSaved": "{length, number}개 저장됨"
+          "themes": "테마"
         },
         "themeCard": {
           "default": "기본",
@@ -8660,11 +8651,7 @@
           "searchThemes": "테마 검색",
           "searchThemes2": "테마 검색...",
           "sortThemes": "테마 정렬",
-          "sharedWithEveryoneInName": "{name}의 모든 구성원과 공유돼요. 소유자나 관리자는 편집하고 기본 테마를 선택할 수 있어요.",
-          "sharedWithEveryoneInName2": "{name}의 모든 구성원과 공유돼요. 여기서는 보기 권한만 있고, 편집은 소유자와 관리자가 해요.",
-          "sharedWithEveryoneInName3": "{name}의 모든 구성원과 공유돼요. 소유자와 관리자가 편집할 수 있어요.",
           "sharedThemes": "공유 테마",
-          "savedInYourOwnWorkspace": "내 워크스페이스에 저장돼요. 모든 워크스페이스에서 선택할 수 있어요.",
           "yourThemes": "내 테마",
           "noSharedThemesYetUse": "공유 테마가 아직 없어요. 아래 내 테마 중 하나에서 \"이 워크스페이스로 복사\"를 사용하세요.",
           "noSharedThemesYetOwners": "공유 테마가 아직 없어요. 소유자와 관리자가 여기서 테마를 공유할 수 있어요.",
@@ -8728,15 +8715,10 @@
         "inviteCard": {
           "title": "QR 코드를 인쇄하는 지인이 있나요?",
           "body": "친구가 내 링크로 가입해 첫 동적 QR 코드를 만들면 두 분 모두 동적 QR 코드를 {count, number}개 더 받아요.",
-          "messageLabel": "보낼 메시지:",
-          "message": "저는 QRdx로 QR 코드를 만들어요. 무료이고, 동적 QR 코드는 요금제가 어떻게 되든 계속 작동해요. 제 링크로 가입해서 동적 QR 코드를 만들면 우리 둘 다 {count, number}개를 더 받아요: {link}",
-          "copyMessage": "메시지 복사",
           "copyLink": "링크 복사",
           "copied": "복사됨",
           "linkCopied": "링크를 복사했어요",
-          "messageCopied": "메시지를 복사했어요",
           "couldntCopy": "복사하지 못했어요. 텍스트를 선택해서 직접 복사해 주세요.",
-          "howItWorks": "진행 방식",
           "hide": "숨기기"
         },
         "whereHeard": {

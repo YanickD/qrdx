@@ -9123,13 +9123,9 @@
         "inviteCard": {
           "title": "Know someone who prints QR codes?",
           "body": "When a friend signs up through your link and makes their first dynamic code, you both get {count, number} more dynamic codes.",
-          "messageLabel": "Message to send:",
-          "message": "I make my QR codes with QRdx. They're free, and dynamic codes keep working whatever happens to your plan. Sign up through my link and make a dynamic code, and we both get {count, number} more: {link}",
-          "copyMessage": "Copy message",
           "copyLink": "Copy link",
           "copied": "Copied",
           "linkCopied": "Link copied",
-          "messageCopied": "Message copied",
           "couldntCopy": "Couldn't copy. Select the text and copy it yourself.",
           "hide": "Hide"
         },

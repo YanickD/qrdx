@@ -6215,12 +6215,7 @@
           "hostedPage": "Pagina ospitata",
           "thePageThisCodeOpened": "La pagina aperta da questo codice è stata eliminata, quindi le scansioni mostrano \"non trovata\". Usa Cambia tipo per indirizzarlo a un link a un sito web o a una nuova pagina.",
           "scansOpenTitle": "Le scansioni aprono “{title}” ({label}).",
-          "scansOpenYourPage": "Le scansioni aprono la tua pagina ({label}).",
-          "view": "Vedi",
-          "editItAnytimeThePrinted": "Modificala quando vuoi: il codice stampato resta lo stesso.",
-          "thePrintedCodeAlwaysOpens": "Il codice stampato apre sempre la versione più recente.",
-          "editPage": "Modifica pagina",
-          "openPage": "Apri pagina"
+          "scansOpenYourPage": "Le scansioni aprono la tua pagina ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Accesso e programmazione",
@@ -6648,7 +6643,6 @@
           "shortLinkEncodedInThe": "Link breve (codificato nel QR code)",
           "opens": "Apre",
           "editDesignInPlayground": "Modifica il design nel Playground",
-          "printReadyFile": "PDF o EPS pronto per la stampa",
           "shortLinkCopied": "Link breve copiato",
           "frozenNote": "Congelato: questo spazio di lavoro è sul piano Gratuito con più codici attivi di quelli inclusi, quindi questo codice continua a reindirizzare e a registrare le scansioni, ma non può essere modificato e per vederne le statistiche serve un upgrade. Mettere in pausa, riprendere, archiviare e scaricare funzionano ancora.",
           "frozenUpgrade": "Upgrade",
@@ -6656,7 +6650,6 @@
           "howItWorks": "Come funziona"
         },
         "codeQr": {
-          "moreFormats": "Altro",
           "gifWouldNotScan": "Una GIF contiene 256 colori e questo design ne richiede di più: ridotto a 256, non sarebbe più possibile eseguirne la scansione. Scarica invece un PNG.",
           "downloadFailedPleaseTryAgain": "Download non riuscito. Riprova."
         },
@@ -8603,9 +8596,7 @@
           "theValuePlanIncludesLimit": "Il piano {value} include {limit, number} temi salvati. Passa a Pro per avere temi illimitati. I temi esistenti restano modificabili.",
           "yourSavedDesignsAndThe": "I tuoi design salvati e quelli condivisi con {name}. I nuovi codici qui partono dal suo tema predefinito.",
           "savedQrDesignsColorsPatterns": "Design QR salvati: colori, pattern e logo. I nuovi codici partono dal tuo tema predefinito.",
-          "themes": "Temi",
-          "lengthLimitSaved": "{length, number} / {limit, number} salvati",
-          "lengthSaved": "{length, number} salvati"
+          "themes": "Temi"
         },
         "themeCard": {
           "default": "Predefinito",
@@ -8660,11 +8651,7 @@
           "searchThemes": "Cerca temi",
           "searchThemes2": "Cerca temi...",
           "sortThemes": "Ordina i temi",
-          "sharedWithEveryoneInName": "Condivisi con tutti i membri di {name}. Come proprietario o admin puoi modificarli e scegliere quello predefinito.",
-          "sharedWithEveryoneInName2": "Condivisi con tutti i membri di {name}. Qui hai accesso in sola lettura: li modificano i proprietari e gli admin.",
-          "sharedWithEveryoneInName3": "Condivisi con tutti i membri di {name}. I proprietari e gli admin possono modificarli.",
           "sharedThemes": "Temi condivisi",
-          "savedInYourOwnWorkspace": "Salvati nel tuo workspace personale. Puoi sceglierli in ogni workspace.",
           "yourThemes": "I tuoi temi",
           "noSharedThemesYetUse": "Ancora nessun tema condiviso. Usa \"Copia in questo workspace\" su uno dei tuoi temi qui sotto.",
           "noSharedThemesYetOwners": "Ancora nessun tema condiviso. Proprietari e admin possono condividerli qui.",
@@ -8728,15 +8715,10 @@
         "inviteCard": {
           "title": "Conosci qualcuno che stampa QR code?",
           "body": "Quando un amico si iscrive tramite il tuo link e crea il suo primo QR code dinamico, ricevete entrambi {count, number} QR code dinamici in più.",
-          "messageLabel": "Messaggio da inviare:",
-          "message": "Creo i miei QR code con QRdx. Sono gratuiti e i QR code dinamici continuano a funzionare qualunque cosa succeda al tuo piano. Iscriviti tramite il mio link e crea un QR code dinamico: ne riceviamo entrambi {count, number} in più: {link}",
-          "copyMessage": "Copia messaggio",
           "copyLink": "Copia link",
           "copied": "Copiato",
           "linkCopied": "Link copiato",
-          "messageCopied": "Messaggio copiato",
           "couldntCopy": "Impossibile copiare. Seleziona il testo e copialo tu.",
-          "howItWorks": "Come funziona",
           "hide": "Nascondi"
         },
         "whereHeard": {

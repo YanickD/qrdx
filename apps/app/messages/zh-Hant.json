@@ -6215,12 +6215,7 @@
           "hostedPage": "託管頁面",
           "thePageThisCodeOpened": "此 QR 碼原本開啟的頁面已被刪除，因此掃描時會顯示「找不到」。請用「變更類型」改為指向網站連結或新頁面。",
           "scansOpenTitle": "掃描後會開啟「{title}」（{label}）。",
-          "scansOpenYourPage": "掃描後會開啟你的頁面（{label}）。",
-          "view": "檢視",
-          "editItAnytimeThePrinted": "隨時都能編輯；已印出的 QR 碼維持不變。",
-          "thePrintedCodeAlwaysOpens": "已印出的 QR 碼一律會開啟最新版本。",
-          "editPage": "編輯頁面",
-          "openPage": "開啟頁面"
+          "scansOpenYourPage": "掃描後會開啟你的頁面（{label}）。"
         },
         "lifecyclePanelForm": {
           "accessSchedule": "存取與排程",
@@ -6648,7 +6643,6 @@
           "shortLinkEncodedInThe": "短連結（編入 QR 碼）",
           "opens": "開啟",
           "editDesignInPlayground": "在 Playground 中編輯設計",
-          "printReadyFile": "可直接印刷的 PDF 或 EPS",
           "shortLinkCopied": "已複製短連結",
           "frozenNote": "凍結：此工作區使用免費版，且啟用中的 QR 碼數量超出免費版包含的額度，因此這個 QR 碼仍會繼續轉址並記錄掃描，但無法修改，也需要升級才能查看其分析。暫停、恢復、封存與下載仍可使用。",
           "frozenUpgrade": "升級",
@@ -6656,7 +6650,6 @@
           "howItWorks": "運作方式"
         },
         "codeQr": {
-          "moreFormats": "更多",
           "gifWouldNotScan": "GIF 只能容納 256 種顏色，而此設計需要更多顏色：縮減為 256 色後將無法掃描。請改為下載 PNG。",
           "downloadFailedPleaseTryAgain": "下載失敗，請再試一次。"
         },
@@ -8603,9 +8596,7 @@
           "theValuePlanIncludesLimit": "{value} 方案包含 {limit, number} 個已儲存的主題。升級至 Pro 即可使用無限主題。現有主題仍可編輯。",
           "yourSavedDesignsAndThe": "你儲存的設計，以及與 {name} 共用的設計。在此建立的新 QR 碼會以其預設主題為起點。",
           "savedQrDesignsColorsPatterns": "已儲存的 QR 設計：顏色、圖樣與標誌。新的 QR 碼會以你的預設主題為起點。",
-          "themes": "主題",
-          "lengthLimitSaved": "已儲存 {length, number} / {limit, number}",
-          "lengthSaved": "已儲存 {length, number} 個"
+          "themes": "主題"
         },
         "themeCard": {
           "default": "預設",
@@ -8660,11 +8651,7 @@
           "searchThemes": "搜尋主題",
           "searchThemes2": "搜尋主題...",
           "sortThemes": "排序主題",
-          "sharedWithEveryoneInName": "與 {name} 中的所有人共用。身為擁有者或管理員，你可以編輯這些主題並選擇其預設主題。",
-          "sharedWithEveryoneInName2": "與 {name} 中的所有人共用。你在此僅有檢視權限，需由擁有者和管理員編輯。",
-          "sharedWithEveryoneInName3": "與 {name} 的所有成員共用。擁有者和管理員可以編輯這些主題。",
           "sharedThemes": "共用主題",
-          "savedInYourOwnWorkspace": "儲存在你自己的工作區。你可以在每個工作區中選用這些主題。",
           "yourThemes": "你的主題",
           "noSharedThemesYetUse": "目前還沒有共用主題。請對下方你的主題使用「複製到此工作區」。",
           "noSharedThemesYetOwners": "目前還沒有共用主題。擁有者和管理員可以在這裡共用主題。",
@@ -8728,15 +8715,10 @@
         "inviteCard": {
           "title": "認識會印 QR 碼的人嗎？",
           "body": "朋友透過你的連結註冊並建立第一個動態 QR 碼後，你們雙方都能多獲得 {count, number} 個動態 QR 碼。",
-          "messageLabel": "要傳送的訊息：",
-          "message": "我用 QRdx 製作 QR 碼。它是免費的，而且無論你的方案有什麼變動，動態 QR 碼都能繼續使用。透過我的連結註冊並建立一個動態 QR 碼，我們雙方都能多獲得 {count, number} 個：{link}",
-          "copyMessage": "複製訊息",
           "copyLink": "複製連結",
           "copied": "已複製",
           "linkCopied": "已複製連結",
-          "messageCopied": "已複製訊息",
           "couldntCopy": "無法複製。請選取文字後自行複製。",
-          "howItWorks": "運作方式",
           "hide": "隱藏"
         },
         "whereHeard": {
