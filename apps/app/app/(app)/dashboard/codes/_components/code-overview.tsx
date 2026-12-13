@@ -153,9 +153,7 @@ export function CodeHeader({
           ) : (
             canEdit && (
               <>
-                <Button
-                  onClick={() => openCodeBuilder({ mode: "edit", code })}
-                >
+                <Button onClick={() => openCodeBuilder({ mode: "edit", code })}>
                   <Pencil />
                   {t("editLink")}
                 </Button>
@@ -260,9 +258,7 @@ export function CodeOverview({
         <CodeDownloadButtons
           code={code}
           onPrintReady={
-            canWrite
-              ? () => openInPlayground(code, { print: true })
-              : undefined
+            canWrite ? () => openInPlayground(code, { print: true }) : undefined
           }
         />
         {canWrite && !(code.status === "active" && code.frozen) && (
