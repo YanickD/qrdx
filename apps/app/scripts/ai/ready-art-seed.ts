@@ -45,10 +45,13 @@ async function main() {
   });
   const dryRun = values["dry-run"];
   if (!values.manifest) fail("--manifest is required");
-  if (!(values.backup || dryRun)) fail("--backup is required (a JSON file to write)");
+  if (!(values.backup || dryRun))
+    fail("--backup is required (a JSON file to write)");
   const manifestFile = resolve(values.manifest);
   const root = dirname(manifestFile);
-  const entries = JSON.parse(readFileSync(manifestFile, "utf8")) as ReadyArtManifestEntry[];
+  const entries = JSON.parse(
+    readFileSync(manifestFile, "utf8"),
+  ) as ReadyArtManifestEntry[];
 
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) fail("DATABASE_URL is not set");
@@ -56,7 +59,9 @@ async function main() {
   if (!(LOCAL_HOSTS.has(host) || values.host === host)) {
     fail(`DATABASE_URL points at ${host}: pass --host ${host} to seed it`);
   }
-  const localStore = values["local-store"] ? resolve(values["local-store"]) : null;
+  const localStore = values["local-store"]
+    ? resolve(values["local-store"])
+    : null;
 
   const [{ database: db, readyArtDesign, qrCode }, orm, storage, shortLinks] =
     await Promise.all([
@@ -66,17 +71,21 @@ async function main() {
       import("../../lib/short-links"),
     ]);
   if (!(localStore || storage.isStorageConfigured || dryRun)) {
-    fail("The file store isn't configured (R2_*): pass --local-store for a local folder");
+    fail(
+      "The file store isn't configured (R2_*): pass --local-store for a local folder",
+    );
   }
 
   // Every file is there and matches the manifest.
   for (const entry of entries) {
-    if (!shortLinks.isGeneratedSlug(entry.slug)) fail(`${entry.id}: ${entry.slug} isn't a generated slug`);
+    if (!shortLinks.isGeneratedSlug(entry.slug))
+      fail(`${entry.id}: ${entry.slug} isn't a generated slug`);
     for (const [name, file] of Object.entries(entry.files)) {
       const path = join(root, entry.id, file.file);
       if (!existsSync(path)) fail(`${entry.id}: ${name} (${path}) is missing`);
       const sha = createHash("sha256").update(readFileSync(path)).digest("hex");
-      if (sha !== file.sha256) fail(`${entry.id}: ${name} doesn't match its sha256`);
+      if (sha !== file.sha256)
+        fail(`${entry.id}: ${name} doesn't match its sha256`);
     }
   }
 
@@ -86,11 +95,21 @@ async function main() {
     ? await db
         .select({ slug: qrCode.slug })
         .from(qrCode)
-        .where(orm.and(orm.eq(qrCode.slugScope, ""), orm.inArray(qrCode.slug, slugs)))
+        .where(
+          orm.and(
+            orm.eq(qrCode.slugScope, ""),
+            orm.inArray(qrCode.slug, slugs),
+          ),
+        )
     : [];
   const usedIds = new Set(existing.map((row) => row.id));
-  const usedSlugs = new Set([...existing.map((row) => row.slug), ...codes.map((row) => row.slug)]);
-  const fresh = entries.filter((entry) => !(usedIds.has(entry.id) || usedSlugs.has(entry.slug)));
+  const usedSlugs = new Set([
+    ...existing.map((row) => row.slug),
+    ...codes.map((row) => row.slug),
+  ]);
+  const fresh = entries.filter(
+    (entry) => !(usedIds.has(entry.id) || usedSlugs.has(entry.slug)),
+  );
   const dropped = entries.filter((entry) => !fresh.includes(entry));
   console.log(
     `${entries.length} designs in the manifest; ${existing.length} rows in ready_art_design on ${host}; ${dropped.length} dropped (id or slug already used): ${dropped.map((entry) => entry.slug).join(", ") || "none"}; ${fresh.length} to add.`,
@@ -151,7 +170,11 @@ async function main() {
         useCases: entry.useCases,
         colors: entry.colors,
         colorNames: entry.colorNames,
-        images: { full: image("full"), display: image("display"), thumb: image("thumb") },
+        images: {
+          full: image("full"),
+          display: image("display"),
+          thumb: image("thumb"),
+        },
         scanScore: entry.scanScore,
         blend: entry.blend,
         createdAt: new Date(entry.createdAt),
@@ -161,7 +184,9 @@ async function main() {
     if (inserted.length > 0) added++;
     else console.log(`  ${entry.slug}: taken while seeding, skipped`);
   }
-  console.log(`Added ${added} designs${localStore ? ` (images in ${localStore})` : " (images in the bucket)"}.`);
+  console.log(
+    `Added ${added} designs${localStore ? ` (images in ${localStore})` : " (images in the bucket)"}.`,
+  );
 }
 
 main().catch((error) => {

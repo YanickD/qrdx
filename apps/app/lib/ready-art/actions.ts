@@ -34,7 +34,11 @@ export type ReadyArtViewer =
       signedIn: true;
       workspaces: ReadyArtWorkspace[];
       /** The viewer's workspace claimed it */
-      owned: { workspace: string; codeHref: string; downloadHref: string } | null;
+      owned: {
+        workspace: string;
+        codeHref: string;
+        downloadHref: string;
+      } | null;
     };
 
 export type ReadyArtClaimErrorCode =
@@ -57,7 +61,10 @@ async function sessionUserId(): Promise<string | null> {
 export async function readyArtViewer(slug: string): Promise<ReadyArtViewer> {
   const userId = await sessionUserId();
   if (!userId) return { signedIn: false };
-  const [design, all] = await Promise.all([getReadyArt(slug), listWorkspaces(userId)]);
+  const [design, all] = await Promise.all([
+    getReadyArt(slug),
+    listWorkspaces(userId),
+  ]);
   const open = [];
   for (const workspace of all) {
     if (!(await shutsOut(userId, workspace))) open.push(workspace);
@@ -68,12 +75,17 @@ export async function readyArtViewer(slug: string): Promise<ReadyArtViewer> {
       name: workspace.name,
       slug: workspace.slug,
       canCreate: can(workspace.role, "content.write"),
-      allowance: await getReadyArtAllowance({ userId, organizationId: workspace.id }),
+      allowance: await getReadyArtAllowance({
+        userId,
+        organizationId: workspace.id,
+      }),
     })),
   );
   const owner =
     design?.status === "claimed"
-      ? open.find((workspace) => workspace.id === design.claimedByOrganizationId)
+      ? open.find(
+          (workspace) => workspace.id === design.claimedByOrganizationId,
+        )
       : undefined;
   return {
     signedIn: true,
@@ -82,7 +94,10 @@ export async function readyArtViewer(slug: string): Promise<ReadyArtViewer> {
       owner && design?.claimedCodeId
         ? {
             workspace: owner.name,
-            codeHref: workspaceHref(owner.slug, `/codes/${design.claimedCodeId}`),
+            codeHref: workspaceHref(
+              owner.slug,
+              `/codes/${design.claimedCodeId}`,
+            ),
             downloadHref: `/ready-art/${encodeURIComponent(design.id)}/full`,
           }
         : null,
@@ -129,7 +144,10 @@ export async function claimReadyArtAction(input: {
     };
   } catch (error) {
     if (error instanceof HttpError && ERROR_CODES[error.code]) {
-      return { ok: false, error: ERROR_CODES[error.code] as ReadyArtClaimErrorCode };
+      return {
+        ok: false,
+        error: ERROR_CODES[error.code] as ReadyArtClaimErrorCode,
+      };
     }
     console.error(
       JSON.stringify({

@@ -60,6 +60,7 @@ import {
 } from "@/lib/plans";
 import { PLAN_NAMES } from "@/lib/pricing";
 import { withTemplateAsFrame } from "@/lib/qr-design/legacy-template";
+import { reservedDesignSlugs } from "@/lib/ready-art/reserved-slugs";
 import { type EndedState, endedReason } from "@/lib/redirect/lifecycle";
 import { enforceRateLimits } from "@/lib/request-guards";
 import { signInPath } from "@/lib/safe-redirect";
@@ -91,7 +92,6 @@ import {
   isUniqueViolation,
   scopeForDomain,
 } from "@/lib/slug-claims";
-import { reservedDesignSlugs } from "@/lib/ready-art/reserved-slugs";
 import { UnauthorizedError } from "@/types/errors";
 import { type ThemeStyles, themeStylePropsSchema } from "@/types/theme";
 import {
@@ -1231,7 +1231,8 @@ export async function createCodesBatch(
         userId: scope.userId,
         organizationId: scope.organizationId,
         slug:
-          readyArtSlug ?? (input.slug || (generated[nextGenerated++] as string)),
+          readyArtSlug ??
+          (input.slug || (generated[nextGenerated++] as string)),
         // Generated slugs always live in the shared namespace.
         slugScope: input.slug
           ? scopeForDomain(input.domainId ?? null)

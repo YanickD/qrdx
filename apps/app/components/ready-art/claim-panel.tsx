@@ -25,7 +25,9 @@ import { soundEvent } from "@/lib/sound/emit";
 import { useAuthStore } from "@/store/auth-store";
 
 /** The workspace the dialog starts on: one that can claim, the viewer's own first. */
-function firstPick(workspaces: ReadyArtWorkspace[]): ReadyArtWorkspace | undefined {
+function firstPick(
+  workspaces: ReadyArtWorkspace[],
+): ReadyArtWorkspace | undefined {
   return (
     workspaces.find((w) => w.canCreate && w.allowance.remaining > 0) ??
     workspaces.find((w) => w.canCreate) ??
@@ -67,7 +69,8 @@ export function ClaimPanel({
       .then((state) => {
         if (!live) return;
         setViewer(state);
-        if (state.signedIn) setWorkspaceId(firstPick(state.workspaces)?.id ?? "");
+        if (state.signedIn)
+          setWorkspaceId(firstPick(state.workspaces)?.id ?? "");
       })
       .catch(() => live && setViewer({ signedIn: false }));
     return () => {
@@ -76,7 +79,11 @@ export function ClaimPanel({
   }, [slug]);
 
   if (!viewer) {
-    return taken ? children : <div aria-hidden className="qx-ra-claim qx-ra-wait" />;
+    return taken ? (
+      children
+    ) : (
+      <div aria-hidden className="qx-ra-claim qx-ra-wait" />
+    );
   }
 
   // Someone else's: the page's note says so; its owner gets theirs instead.
@@ -101,10 +108,16 @@ export function ClaimPanel({
     return (
       <div className="qx-ra-claim">
         <p className="qx-ra-note">
-          <b>{t("yoursTitle")}</b> {t("yoursText", { workspace: viewer.owned.workspace })}
+          <b>{t("yoursTitle")}</b>{" "}
+          {t("yoursText", { workspace: viewer.owned.workspace })}
         </p>
         <div className="hc-btns">
-          <a className="hc-b sec" download href={viewer.owned.downloadHref} onClick={() => soundEvent("download")}>
+          <a
+            className="hc-b sec"
+            download
+            href={viewer.owned.downloadHref}
+            onClick={() => soundEvent("download")}
+          >
             <DocumentDownload aria-hidden className="hc-ix" />
             {t("download")}
           </a>
@@ -118,7 +131,9 @@ export function ClaimPanel({
   }
 
   const picked = viewer.workspaces.find((w) => w.id === workspaceId);
-  const anyLeft = viewer.workspaces.some((w) => w.canCreate && w.allowance.remaining > 0);
+  const anyLeft = viewer.workspaces.some(
+    (w) => w.canCreate && w.allowance.remaining > 0,
+  );
   const allowanceLine = (workspace: ReadyArtWorkspace) => {
     const { allowance } = workspace;
     if (allowance.remaining > 0) {
@@ -167,7 +182,11 @@ export function ClaimPanel({
       {summary && <p className="qx-ra-note">{allowanceLine(summary)}</p>}
       <div className="hc-btns">
         {anyLeft ? (
-          <button className="hc-b pri" onClick={() => setOpen(true)} type="button">
+          <button
+            className="hc-b pri"
+            onClick={() => setOpen(true)}
+            type="button"
+          >
             {t("claim")}
             <ArrowRight aria-hidden className="hc-ix go" />
           </button>
@@ -206,7 +225,14 @@ export function ClaimPanel({
               </label>
             )}
             {picked && (
-              <p className="qx-ra-note" data-tone={picked.canCreate && picked.allowance.remaining > 0 ? undefined : "warn"}>
+              <p
+                className="qx-ra-note"
+                data-tone={
+                  picked.canCreate && picked.allowance.remaining > 0
+                    ? undefined
+                    : "warn"
+                }
+              >
                 {!picked.canCreate
                   ? t("dialog.viewer")
                   : picked.allowance.remaining > 0
@@ -246,12 +272,21 @@ export function ClaimPanel({
             )}
           </div>
           <DialogFooter>
-            <button className="hc-b sec" disabled={busy} onClick={() => setOpen(false)} type="button">
+            <button
+              className="hc-b sec"
+              disabled={busy}
+              onClick={() => setOpen(false)}
+              type="button"
+            >
               {t("dialog.cancel")}
             </button>
             <button
               className="hc-b pri"
-              disabled={busy || !picked?.canCreate || (picked?.allowance.remaining ?? 0) < 1}
+              disabled={
+                busy ||
+                !picked?.canCreate ||
+                (picked?.allowance.remaining ?? 0) < 1
+              }
               onClick={claim}
               type="button"
             >

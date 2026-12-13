@@ -1,10 +1,22 @@
 import { JsonLd } from "@repo/design-system/components/seo/json-ld";
-import { ArrowRight, Edit2, Lock1, MirroringScreen, ScanBarcode } from "iconsax-reactjs";
+import {
+  ArrowRight,
+  Edit2,
+  Lock1,
+  MirroringScreen,
+  ScanBarcode,
+} from "iconsax-reactjs";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { QRCodeSVG } from "qrdx";
-import { Band, Cells, PageHero, Row, SectionHead } from "@/components/clean/parts";
+import {
+  Band,
+  Cells,
+  PageHero,
+  Row,
+  SectionHead,
+} from "@/components/clean/parts";
 import { ClientMessages } from "@/components/i18n/client-messages";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { ArtView } from "@/components/ready-art/art-view";
@@ -17,9 +29,22 @@ import { requireLocale } from "@/lib/i18n/server";
 import { baseUrl } from "@/lib/metadata";
 import { playgroundHref } from "@/lib/playground-links";
 import { QR_DEFAULTS } from "@/lib/qr-image-url";
-import { getReadyArt, relatedReadyArt, toReadyArtView } from "@/lib/ready-art/server";
-import { modulesAtLevelH, previewTagBox, previewTagElements } from "@/lib/ready-art/preview-tag";
-import { READY_ART_GALLERY_HREF, readyArtHref, scanGradeOf } from "@/lib/ready-art/shared";
+import {
+  modulesAtLevelH,
+  previewTagBox,
+  previewTagStyle,
+  type TagBox,
+} from "@/lib/ready-art/preview-tag";
+import {
+  getReadyArt,
+  relatedReadyArt,
+  toReadyArtView,
+} from "@/lib/ready-art/server";
+import {
+  READY_ART_GALLERY_HREF,
+  readyArtHref,
+  scanGradeOf,
+} from "@/lib/ready-art/shared";
 import { onDemandParams } from "@/lib/static-params";
 
 // /ai/art/gallery/<slug>: one ready-made design. Rendered on its first
@@ -42,6 +67,43 @@ const presets = new Map(AI_ART_PRESETS.map((preset) => [preset.id, preset]));
 const styleName = (id: string) => presets.get(id)?.name ?? id;
 const categoryName = (id: string) =>
   AI_ART_CATEGORIES.find((category) => category.id === id)?.label ?? id;
+
+/** The Preview tag over the plain code's top-right finder (lib/ready-art/preview-tag.ts). */
+function PreviewTag({ box, label }: { box: TagBox; label: string }) {
+  const { font, inset } = previewTagStyle(box);
+  return (
+    <g aria-hidden>
+      <rect
+        fill="#ffffff"
+        height={box.side}
+        width={box.side}
+        x={box.x}
+        y={box.y}
+      />
+      <rect
+        fill="none"
+        height={box.side - inset}
+        stroke="#d4d4d4"
+        strokeWidth={inset}
+        width={box.side - inset}
+        x={box.x + inset / 2}
+        y={box.y + inset / 2}
+      />
+      <text
+        dominantBaseline="central"
+        fill="#171717"
+        fontFamily="Funnel Sans, Helvetica, Arial, sans-serif"
+        fontSize={font}
+        fontWeight={500}
+        textAnchor="middle"
+        x={box.x + box.side / 2}
+        y={box.y + box.side / 2}
+      >
+        {label}
+      </text>
+    </g>
+  );
+}
 
 async function load(params: Props["params"]) {
   const { slug } = await params;
@@ -75,10 +137,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           },
         ],
       },
-      twitter: { images: [new URL(view.images.display.url, baseUrl).toString()] },
+      twitter: {
+        images: [new URL(view.images.display.url, baseUrl).toString()],
+      },
     }),
     // Taken: nothing left to find here.
-    ...(design.status !== "available" && { robots: { index: false, follow: true } }),
+    ...(design.status !== "available" && {
+      robots: { index: false, follow: true },
+    }),
   });
 }
 
@@ -115,7 +181,11 @@ export default async function ReadyArtDesignPage({ params }: Props) {
     CODE_SIZE,
   );
   const code = (
-    <svg aria-label={t("codeAlt", { link })} role="img" viewBox={`0 0 ${CODE_SIZE} ${CODE_SIZE}`}>
+    <svg
+      aria-label={t("codeAlt", { link })}
+      role="img"
+      viewBox={`0 0 ${CODE_SIZE} ${CODE_SIZE}`}
+    >
       <QRCodeSVG
         bgColor="#ffffff"
         bodyPattern={QR_DEFAULTS.body}
@@ -127,8 +197,7 @@ export default async function ReadyArtDesignPage({ params }: Props) {
         size={CODE_SIZE}
         value={view.shortLink}
       />
-      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: our own SVG elements, the label escaped */}
-      <g dangerouslySetInnerHTML={{ __html: previewTagElements(tagBox, t("previewTag")) }} />
+      <PreviewTag box={tagBox} label={t("previewTag")} />
     </svg>
   );
   const aside = available ? (
@@ -178,13 +247,19 @@ export default async function ReadyArtDesignPage({ params }: Props) {
           <div>
             <dt>{t("styleLabel")}</dt>
             <dd>
-              <LocaleLink href={`${READY_ART_GALLERY_HREF}?style=${design.presetId}`}>{style}</LocaleLink>
+              <LocaleLink
+                href={`${READY_ART_GALLERY_HREF}?style=${design.presetId}`}
+              >
+                {style}
+              </LocaleLink>
             </dd>
           </div>
           <div>
             <dt>{t("categoryLabel")}</dt>
             <dd>
-              <LocaleLink href={`${READY_ART_GALLERY_HREF}?category=${design.category}`}>
+              <LocaleLink
+                href={`${READY_ART_GALLERY_HREF}?category=${design.category}`}
+              >
                 {categoryName(design.category)}
               </LocaleLink>
             </dd>
@@ -196,7 +271,10 @@ export default async function ReadyArtDesignPage({ params }: Props) {
           <div>
             <dt>{t("scanLabel")}</dt>
             <dd>
-              {t("scanValue", { score: design.scanScore, grade: scanGradeOf(design.scanScore) })}
+              {t("scanValue", {
+                score: design.scanScore,
+                grade: scanGradeOf(design.scanScore),
+              })}
             </dd>
           </div>
         </dl>
@@ -233,15 +311,30 @@ export default async function ReadyArtDesignPage({ params }: Props) {
           <SectionHead id="what-you-get" title={t("getTitle")} />
           <Cells
             cells={[
-              { key: "code", icon: ScanBarcode, title: t("get.codeTitle"), text: t("get.code") },
-              { key: "edit", icon: Edit2, title: t("get.editTitle"), text: t("get.edit") },
+              {
+                key: "code",
+                icon: ScanBarcode,
+                title: t("get.codeTitle"),
+                text: t("get.code"),
+              },
+              {
+                key: "edit",
+                icon: Edit2,
+                title: t("get.editTitle"),
+                text: t("get.edit"),
+              },
               {
                 key: "files",
                 icon: MirroringScreen,
                 title: t("get.filesTitle"),
                 text: t("get.files", { size: design.images.full.width }),
               },
-              { key: "once", icon: Lock1, title: t("get.onceTitle"), text: t("get.once") },
+              {
+                key: "once",
+                icon: Lock1,
+                title: t("get.onceTitle"),
+                text: t("get.once"),
+              },
             ]}
           />
         </>
@@ -249,7 +342,11 @@ export default async function ReadyArtDesignPage({ params }: Props) {
       {related.length > 0 && (
         <>
           <Band />
-          <SectionHead id="related" sub={t("relatedSub")} title={t("relatedTitle")} />
+          <SectionHead
+            id="related"
+            sub={t("relatedSub")}
+            title={t("relatedTitle")}
+          />
           <Row>
             <DesignGrid designs={related} styleName={styleName} />
           </Row>

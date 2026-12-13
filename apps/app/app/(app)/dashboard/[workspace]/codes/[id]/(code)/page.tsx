@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { getCodeMarketing } from "@/actions/code-marketing";
 import { CodeOptionPlansProvider } from "@/app/(app)/dashboard/codes/_components/code-options";
 import { CodeHeader } from "@/app/(app)/dashboard/codes/_components/code-overview";
+import { ReadyArtCard } from "@/app/(app)/dashboard/codes/_components/ready-art-card";
 import { codeOptionPlansFor } from "@/app/(app)/dashboard/codes/_lib/code-option-plans";
 import { resolveCodeTab } from "@/app/(app)/dashboard/codes/_lib/code-tabs";
 import {
@@ -18,7 +19,6 @@ import {
 } from "@/app/(app)/dashboard/codes/[id]/_components/analytics-lock";
 import { AnalyticsTab } from "@/app/(app)/dashboard/codes/[id]/_components/analytics-tab";
 import { CodeTabsNav } from "@/app/(app)/dashboard/codes/[id]/_components/code-tabs-nav";
-import { ReadyArtCard } from "@/app/(app)/dashboard/codes/_components/ready-art-card";
 import { OverviewTab } from "@/app/(app)/dashboard/codes/[id]/_components/overview-tab";
 import { SettingsTab } from "@/app/(app)/dashboard/codes/[id]/_components/settings-tab";
 import { ViewOnly } from "@/components/workspaces/view-only";
@@ -104,7 +104,10 @@ export default async function CodeDetailPage({
         </div>
 
         {tab === "overview" && (
-          <ReadyArtCard codeId={code.id} organizationId={scope.organizationId} />
+          <ReadyArtCard
+            codeId={code.id}
+            organizationId={scope.organizationId}
+          />
         )}
         {tab === "overview" && (
           <OverviewTab

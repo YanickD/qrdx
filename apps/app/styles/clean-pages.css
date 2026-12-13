@@ -1734,6 +1734,9 @@
   padding: 11%;
 }
 .qx-clean .qx-ra-switch {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
   border: 1px solid var(--hc-line2);

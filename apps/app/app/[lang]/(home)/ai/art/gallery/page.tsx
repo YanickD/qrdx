@@ -25,15 +25,22 @@ import {
 // script needed). Read from the database on each request: the filters are
 // in the query string, and a claim takes a design out at once.
 
-type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+type Props = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
-const styleNames = new Map(AI_ART_PRESETS.map((preset) => [preset.id, preset.name]));
+const styleNames = new Map(
+  AI_ART_PRESETS.map((preset) => [preset.id, preset.name]),
+);
 const styleName = (id: string) => styleNames.get(id) ?? id;
 
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  searchParams,
+}: Props): Promise<Metadata> {
   const locale = await requireLocale();
   const t = await getTranslations({ locale, namespace: "readyArt" });
-  const filtered = Object.keys(parseReadyArtFilters(await searchParams)).length > 0;
+  const filtered =
+    Object.keys(parseReadyArtFilters(await searchParams)).length > 0;
   return localizedMetadata({
     locale,
     path: READY_ART_GALLERY_HREF,
@@ -52,9 +59,11 @@ export default async function ReadyArtGalleryPage({ searchParams }: Props) {
     listReadyArt(filters),
     readyArtFacets(),
   ]);
-  const categories = AI_ART_CATEGORIES.filter(({ id }) => facets.categories.has(id));
-  const styles = AI_ART_PRESETS.filter(({ id }) => facets.styles.has(id)).sort((a, b) =>
-    a.name.localeCompare(b.name),
+  const categories = AI_ART_CATEGORIES.filter(({ id }) =>
+    facets.categories.has(id),
+  );
+  const styles = AI_ART_PRESETS.filter(({ id }) => facets.styles.has(id)).sort(
+    (a, b) => a.name.localeCompare(b.name),
   );
   const filtered = Object.keys(filters).some((key) => key !== "page");
   return (
@@ -77,7 +86,9 @@ export default async function ReadyArtGalleryPage({ searchParams }: Props) {
       <Row as="section" aria-label={t("searchLabel")} inner="qx-ra-bar">
         <form
           action={localizeHref(READY_ART_GALLERY_HREF, locale)}
-          className="qx-ra-filters" method="get" role="search">
+          className="qx-ra-filters"
+          method="get"
+        >
           <input
             aria-label={t("searchLabel")}
             className="hc-field qx-ra-q"
@@ -87,7 +98,12 @@ export default async function ReadyArtGalleryPage({ searchParams }: Props) {
             placeholder={t("search")}
             type="search"
           />
-          <select aria-label={t("category")} className="hc-field" defaultValue={filters.category ?? ""} name="category">
+          <select
+            aria-label={t("category")}
+            className="hc-field"
+            defaultValue={filters.category ?? ""}
+            name="category"
+          >
             <option value="">{t("allCategories")}</option>
             {categories.map(({ id, label }) => (
               <option key={id} value={id}>
@@ -95,7 +111,12 @@ export default async function ReadyArtGalleryPage({ searchParams }: Props) {
               </option>
             ))}
           </select>
-          <select aria-label={t("style")} className="hc-field" defaultValue={filters.style ?? ""} name="style">
+          <select
+            aria-label={t("style")}
+            className="hc-field"
+            defaultValue={filters.style ?? ""}
+            name="style"
+          >
             <option value="">{t("allStyles")}</option>
             {styles.map(({ id, name }) => (
               <option key={id} value={id}>
@@ -103,7 +124,12 @@ export default async function ReadyArtGalleryPage({ searchParams }: Props) {
               </option>
             ))}
           </select>
-          <select aria-label={t("use")} className="hc-field" defaultValue={filters.use ?? ""} name="use">
+          <select
+            aria-label={t("use")}
+            className="hc-field"
+            defaultValue={filters.use ?? ""}
+            name="use"
+          >
             <option value="">{t("anyUse")}</option>
             {READY_ART_USE_CASES.map((id) => (
               <option key={id} value={id}>
@@ -111,7 +137,12 @@ export default async function ReadyArtGalleryPage({ searchParams }: Props) {
               </option>
             ))}
           </select>
-          <select aria-label={t("color")} className="hc-field" defaultValue={filters.color ?? ""} name="color">
+          <select
+            aria-label={t("color")}
+            className="hc-field"
+            defaultValue={filters.color ?? ""}
+            name="color"
+          >
             <option value="">{t("anyColor")}</option>
             {READY_ART_COLORS.map((id) => (
               <option key={id} value={id}>
@@ -128,7 +159,9 @@ export default async function ReadyArtGalleryPage({ searchParams }: Props) {
           {filtered && (
             <>
               {" · "}
-              <LocaleLink href={READY_ART_GALLERY_HREF}>{t("clear")}</LocaleLink>
+              <LocaleLink href={READY_ART_GALLERY_HREF}>
+                {t("clear")}
+              </LocaleLink>
             </>
           )}
         </p>
@@ -137,13 +170,18 @@ export default async function ReadyArtGalleryPage({ searchParams }: Props) {
         {list.designs.length > 0 ? (
           <DesignGrid designs={list.designs} styleName={styleName} />
         ) : (
-          <p className="qx-ra-empty">{facets.total > 0 ? t("empty") : t("emptyAll")}</p>
+          <p className="qx-ra-empty">
+            {facets.total > 0 ? t("empty") : t("emptyAll")}
+          </p>
         )}
       </Row>
       {list.pages > 1 && (
         <Row inner="qx-ra-pages">
           {list.page > 1 ? (
-            <LocaleLink href={readyArtGalleryHref({ ...filters, page: list.page - 1 })} rel="prev">
+            <LocaleLink
+              href={readyArtGalleryHref({ ...filters, page: list.page - 1 })}
+              rel="prev"
+            >
               {t("previous")}
             </LocaleLink>
           ) : (
@@ -151,7 +189,10 @@ export default async function ReadyArtGalleryPage({ searchParams }: Props) {
           )}
           <span>{t("pageOf", { page: list.page, pages: list.pages })}</span>
           {list.page < list.pages ? (
-            <LocaleLink href={readyArtGalleryHref({ ...filters, page: list.page + 1 })} rel="next">
+            <LocaleLink
+              href={readyArtGalleryHref({ ...filters, page: list.page + 1 })}
+              rel="next"
+            >
               {t("next")}
             </LocaleLink>
           ) : (

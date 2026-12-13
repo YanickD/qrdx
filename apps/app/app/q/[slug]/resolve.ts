@@ -12,6 +12,7 @@ import { scanPagesIntlFor } from "@/lib/i18n/scan-pages";
 // NFC taps: `?nfc` on the short link marks the scan as a tap (lib/nfc/links.ts).
 import { scanSourceOf } from "@/lib/nfc/links";
 import { aliasCode } from "@/lib/path-alias-store";
+import { readyArtHref } from "@/lib/ready-art/shared";
 import { type RedirectCode, redirectCodeColumns } from "@/lib/redirect/code";
 import {
   evaluateLifecycle,
@@ -23,7 +24,6 @@ import {
   type RoutingContext,
   resolveDestination,
 } from "@/lib/redirect/routing";
-import { readyArtHref } from "@/lib/ready-art/shared";
 import { getClientIp } from "@/lib/request-guards";
 import {
   asksPreciseLocation,
@@ -86,7 +86,10 @@ async function unclaimedDesignHref(slug: string): Promise<string | null> {
       .select({ slug: readyArtDesign.slug })
       .from(readyArtDesign)
       .where(
-        and(eq(readyArtDesign.slug, slug), eq(readyArtDesign.status, "available")),
+        and(
+          eq(readyArtDesign.slug, slug),
+          eq(readyArtDesign.status, "available"),
+        ),
       )
       .limit(1);
     return design ? readyArtHref(design.slug) : null;

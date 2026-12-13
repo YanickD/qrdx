@@ -51,7 +51,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: design.createdAt,
         changeFrequency: "monthly",
         priority: 0.5,
-        images: [new URL(readyArtImageUrl(design, "display"), baseUrl).toString()],
+        images: [
+          new URL(readyArtImageUrl(design, "display"), baseUrl).toString(),
+        ],
       }),
     ),
   ];

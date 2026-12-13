@@ -21,7 +21,14 @@ export async function ReadyArtCard({
   codeId: string;
   organizationId: string;
 }) {
-  let design: { id: string; slug: string; title: string; images: typeof readyArtDesign.$inferSelect.images } | undefined;
+  let design:
+    | {
+        id: string;
+        slug: string;
+        title: string;
+        images: typeof readyArtDesign.$inferSelect.images;
+      }
+    | undefined;
   try {
     [design] = await db
       .select({

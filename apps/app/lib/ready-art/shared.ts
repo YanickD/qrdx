@@ -259,5 +259,7 @@ export function readyArtGalleryHref(filters: ReadyArtFilters): string {
   if (filters.color) query.set("color", filters.color);
   if (filters.page && filters.page > 1) query.set("page", String(filters.page));
   const search = query.toString();
-  return search ? `${READY_ART_GALLERY_HREF}?${search}` : READY_ART_GALLERY_HREF;
+  return search
+    ? `${READY_ART_GALLERY_HREF}?${search}`
+    : READY_ART_GALLERY_HREF;
 }

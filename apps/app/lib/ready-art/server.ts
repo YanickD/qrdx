@@ -62,20 +62,21 @@ export function toReadyArtView(row: ReadyArtRow): ReadyArtView {
     shortLink: shortLinkUrl(row.slug),
     // Every public picture carries the Preview tag (it doesn't scan), so
     // it's shown whatever the design's state; the clean file is the claimer's.
-    images: row.status !== "retired"
-      ? {
-          display: {
-            url: readyArtImageUrl(row, "display"),
-            width: row.images.display.width,
-            height: row.images.display.height,
-          },
-          thumb: {
-            url: readyArtImageUrl(row, "thumb"),
-            width: row.images.thumb.width,
-            height: row.images.thumb.height,
-          },
-        }
-      : null,
+    images:
+      row.status !== "retired"
+        ? {
+            display: {
+              url: readyArtImageUrl(row, "display"),
+              width: row.images.display.width,
+              height: row.images.display.height,
+            },
+            thumb: {
+              url: readyArtImageUrl(row, "thumb"),
+              width: row.images.thumb.width,
+              height: row.images.thumb.height,
+            },
+          }
+        : null,
     createdAt: row.createdAt.toISOString(),
   };
 }
@@ -84,10 +85,13 @@ const escapeLike = (text: string) => text.replace(/[\\%_]/g, (c) => `\\${c}`);
 
 function filterWhere(filters: ReadyArtFilters): SQL {
   const parts: SQL[] = [eq(readyArtDesign.status, "available")];
-  if (filters.category) parts.push(eq(readyArtDesign.category, filters.category));
+  if (filters.category)
+    parts.push(eq(readyArtDesign.category, filters.category));
   if (filters.style) parts.push(eq(readyArtDesign.presetId, filters.style));
   if (filters.use) {
-    parts.push(sql`${readyArtDesign.useCases} @> ${JSON.stringify([filters.use])}::jsonb`);
+    parts.push(
+      sql`${readyArtDesign.useCases} @> ${JSON.stringify([filters.use])}::jsonb`,
+    );
   }
   if (filters.color) {
     parts.push(
@@ -172,7 +176,9 @@ export async function getReadyArt(slug: string): Promise<ReadyArtRow | null> {
 }
 
 /** Available designs in the same style, then the same category. */
-export async function relatedReadyArt(design: ReadyArtRow): Promise<ReadyArtView[]> {
+export async function relatedReadyArt(
+  design: ReadyArtRow,
+): Promise<ReadyArtView[]> {
   const rows = await db
     .select()
     .from(readyArtDesign)
@@ -215,7 +221,9 @@ export async function getReadyArtAllowance(
       eq(readyArtDesign.claimedPlan, "free"),
     );
   } else {
-    counted.push(eq(readyArtDesign.claimedByOrganizationId, scope.organizationId));
+    counted.push(
+      eq(readyArtDesign.claimedByOrganizationId, scope.organizationId),
+    );
     if (start) counted.push(gte(readyArtDesign.claimedAt, start));
   }
   const [row] = await db
@@ -276,7 +284,11 @@ export async function claimReadyArt(
   assertCan(scope, "content.write");
   const design = await getReadyArt(slug);
   if (!design || design.status === "retired") {
-    throw new ReadyArtClaimError(404, "NOT_FOUND", "This design doesn't exist.");
+    throw new ReadyArtClaimError(
+      404,
+      "NOT_FOUND",
+      "This design doesn't exist.",
+    );
   }
   const before = await getReadyArtAllowance(scope, now);
   if (before.remaining < 1) throw allowanceError(before);
@@ -299,7 +311,10 @@ export async function claimReadyArt(
           and(
             eq(readyArtDesign.status, "claimed"),
             isNull(readyArtDesign.claimedCodeId),
-            lt(readyArtDesign.claimedAt, new Date(now.getTime() - STALE_CLAIM_MS)),
+            lt(
+              readyArtDesign.claimedAt,
+              new Date(now.getTime() - STALE_CLAIM_MS),
+            ),
           ),
         ),
       ),
@@ -320,7 +335,8 @@ export async function claimReadyArt(
       throw allowanceError({ ...after, remaining: 0 });
     }
     const destination =
-      destinationUrl?.trim() || new URL(readyArtHref(design.slug), baseUrl).toString();
+      destinationUrl?.trim() ||
+      new URL(readyArtHref(design.slug), baseUrl).toString();
     const { codes } = await createCodesBatch(
       scope,
       [{ destinationUrl: destination, title: design.title, style: null }],
@@ -334,7 +350,8 @@ export async function claimReadyArt(
         JSON.stringify({
           event: "ready_art.undo_failed",
           design: design.id,
-          error: undoError instanceof Error ? undoError.message : String(undoError),
+          error:
+            undoError instanceof Error ? undoError.message : String(undoError),
         }),
       ),
     );

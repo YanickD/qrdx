@@ -3,10 +3,7 @@ import { database as db, member, readyArtDesign } from "@repo/database";
 import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import { eq } from "drizzle-orm";
 import type { NextRequest } from "next/server";
-import {
-  localStoreDir,
-  readLocalImage,
-} from "@/lib/ready-art/images";
+import { localStoreDir, readLocalImage } from "@/lib/ready-art/images";
 import { isClaimedBy } from "@/lib/ready-art/server";
 import { getClientIp } from "@/lib/request-guards";
 import { isStorageConfigured, presignDownload } from "@/lib/storage/r2";
@@ -36,7 +33,9 @@ export async function GET(
   const { id, file } = await params;
   if (!(FILES.has(file) && /^[A-Za-z0-9_-]{1,40}$/.test(id))) return notFound();
   if (!(isStorageConfigured || localStoreDir())) return notFound();
-  const { success } = await ipLimiter.limit(`ready-art:${getClientIp(request)}`);
+  const { success } = await ipLimiter.limit(
+    `ready-art:${getClientIp(request)}`,
+  );
   if (!success) return new Response("Too many requests", { status: 429 });
 
   const [design] = await db
@@ -55,7 +54,12 @@ export async function GET(
       .select({ organizationId: member.organizationId })
       .from(member)
       .where(eq(member.userId, session.user.id));
-    if (!isClaimedBy(design, memberships.map((m) => m.organizationId))) {
+    if (
+      !isClaimedBy(
+        design,
+        memberships.map((m) => m.organizationId),
+      )
+    ) {
       return notFound();
     }
     filename = `qrdx-ready-art-${design.slug}.png`;
@@ -68,7 +72,8 @@ export async function GET(
     return new Response(local as BodyInit, {
       headers: {
         "Content-Type": MIME[name] as string,
-        "Cache-Control": name === "full" ? "private, no-store" : "public, max-age=300",
+        "Cache-Control":
+          name === "full" ? "private, no-store" : "public, max-age=300",
         ...(filename && {
           "Content-Disposition": `attachment; filename="${filename}"`,
         }),

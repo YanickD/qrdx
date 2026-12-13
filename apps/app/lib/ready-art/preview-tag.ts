@@ -37,17 +37,29 @@ export function previewTagBox(
   const side = Math.round(PREVIEW_TAG_MODULES * scale * grid.pitch);
   const cx = grid.left + (modules - 3.5) * grid.pitch;
   const cy = grid.top + 3.5 * grid.pitch;
-  const clamp = (value: number) => Math.min(Math.max(Math.round(value), 0), size - side);
+  const clamp = (value: number) =>
+    Math.min(Math.max(Math.round(value), 0), size - side);
   return { x: clamp(cx - side / 2), y: clamp(cy - side / 2), side };
 }
 
 const escapeXml = (text: string) =>
-  text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] as string);
+  text.replace(
+    /[&<>"]/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] as string,
+  );
+
+/** The tag's type size and hairline for a box, shared by the SVG string and the page's JSX. */
+export function previewTagStyle(box: TagBox): { font: number; inset: number } {
+  return {
+    font: Math.max(9, Math.round(box.side / 6.2)),
+    inset: Math.max(1, box.side / 160),
+  };
+}
 
 /** The tag as SVG elements in an image's own pixels: a white square, a hairline, the word. */
 export function previewTagElements(box: TagBox, label: string): string {
-  const font = Math.max(9, Math.round(box.side / 6.2));
-  const inset = Math.max(1, box.side / 160);
+  const { font, inset } = previewTagStyle(box);
   return [
     `<rect x="${box.x}" y="${box.y}" width="${box.side}" height="${box.side}" fill="#ffffff"/>`,
     `<rect x="${box.x + inset / 2}" y="${box.y + inset / 2}" width="${box.side - inset}" height="${box.side - inset}" fill="none" stroke="#d4d4d4" stroke-width="${inset}"/>`,
@@ -56,7 +68,11 @@ export function previewTagElements(box: TagBox, label: string): string {
 }
 
 /** A whole SVG the size of the image, to lay over it (sharp's composite). */
-export function previewTagOverlay(box: TagBox, size: number, label = "Preview"): string {
+export function previewTagOverlay(
+  box: TagBox,
+  size: number,
+  label = "Preview",
+): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${previewTagElements(box, label)}</svg>`;
 }
 

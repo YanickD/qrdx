@@ -23,7 +23,8 @@ export function ArtView({ art, code }: { art: ReactNode; code: ReactNode }) {
           {code}
         </div>
       </div>
-      <div aria-label={t("viewLabel")} className="qx-ra-switch" role="group">
+      <fieldset className="qx-ra-switch">
+        <legend className="sr-only">{t("viewLabel")}</legend>
         <button
           aria-controls={id}
           aria-pressed={view === "art"}
@@ -40,7 +41,7 @@ export function ArtView({ art, code }: { art: ReactNode; code: ReactNode }) {
         >
           {t("showCode")}
         </button>
-      </div>
+      </fieldset>
     </div>
   );
 }

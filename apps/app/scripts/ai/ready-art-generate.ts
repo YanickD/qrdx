@@ -48,8 +48,8 @@
  * unreachable placeholder.
  */
 
-import { createHash, randomBytes } from "node:crypto";
 import { spawnSync } from "node:child_process";
+import { createHash, randomBytes } from "node:crypto";
 import {
   existsSync,
   mkdirSync,
@@ -189,11 +189,16 @@ function prng(seed: number) {
   };
 }
 
-async function pool<T>(items: T[], size: number, run: (item: T) => Promise<void>) {
+async function pool<T>(
+  items: T[],
+  size: number,
+  run: (item: T) => Promise<void>,
+) {
   const queue = [...items];
   await Promise.all(
     Array.from({ length: Math.max(1, size) }, async () => {
-      for (let item = queue.shift(); item; item = queue.shift()) await run(item);
+      for (let item = queue.shift(); item; item = queue.shift())
+        await run(item);
     }),
   );
 }
@@ -206,9 +211,16 @@ async function paletteOf(file: string): Promise<string[]> {
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
-  const buckets = new Map<number, { n: number; r: number; g: number; b: number }>();
+  const buckets = new Map<
+    number,
+    { n: number; r: number; g: number; b: number }
+  >();
   for (let i = 0; i < data.length; i += 3) {
-    const [r, g, b] = [data[i] as number, data[i + 1] as number, data[i + 2] as number];
+    const [r, g, b] = [
+      data[i] as number,
+      data[i + 1] as number,
+      data[i + 2] as number,
+    ];
     const key = ((r >> 5) << 6) | ((g >> 5) << 3) | (b >> 5);
     const bucket = buckets.get(key) ?? { n: 0, r: 0, g: 0, b: 0 };
     bucket.n++;
@@ -237,7 +249,11 @@ async function paletteOf(file: string): Promise<string[]> {
     if (
       picked.every(
         (other) =>
-          Math.hypot(color[0] - other[0], color[1] - other[1], color[2] - other[2]) > 56,
+          Math.hypot(
+            color[0] - other[0],
+            color[1] - other[1],
+            color[2] - other[2],
+          ) > 56,
       )
     ) {
       picked.push(color);
@@ -250,7 +266,12 @@ async function paletteOf(file: string): Promise<string[]> {
   );
 }
 
-async function writeWebp(from: string, to: string, size: number, quality: number) {
+async function writeWebp(
+  from: string,
+  to: string,
+  size: number,
+  quality: number,
+) {
   const sharp = (await import("sharp")).default;
   const info = await sharp(from)
     .resize(size, size, { fit: "cover" })
@@ -259,9 +280,20 @@ async function writeWebp(from: string, to: string, size: number, quality: number
   return { width: info.width, height: info.height };
 }
 
-function fileEntry(path: string, width: number, height: number, name: string): ManifestFile {
+function fileEntry(
+  path: string,
+  width: number,
+  height: number,
+  name: string,
+): ManifestFile {
   const bytes = readFileSync(path);
-  return { file: name, width, height, bytes: bytes.length, sha256: sha256(bytes) };
+  return {
+    file: name,
+    width,
+    height,
+    bytes: bytes.length,
+    sha256: sha256(bytes),
+  };
 }
 
 async function main() {
@@ -284,7 +316,8 @@ async function main() {
     },
   });
   const phase = values.phase;
-  if (!["all", "generate", "score"].includes(phase)) fail("--phase is all, generate or score");
+  if (!["all", "generate", "score"].includes(phase))
+    fail("--phase is all, generate or score");
   if (spawnSync("zbarimg", ["--version"]).status !== 0) {
     fail("needs zbarimg (brew install zbar)");
   }
@@ -298,30 +331,44 @@ async function main() {
   const maxCost = values["max-cost"] ? Number(values["max-cost"]) : null;
   if (!dryRun && !values.retag) {
     if (!process.env.AI_GATEWAY_API_KEY?.trim()) {
-      fail("AI_GATEWAY_API_KEY is not set (each attempt is a paid call); try --dry-run");
+      fail(
+        "AI_GATEWAY_API_KEY is not set (each attempt is a paid call); try --dry-run",
+      );
     }
     if (!(maxCost && maxCost > 0)) fail("--max-cost is required for paid runs");
   }
   const base = values["short-link-base"].replace(/\/+$/, "");
-  if (!/^https:\/\/[a-z0-9.-]+$/i.test(base)) fail("--short-link-base is an https origin");
+  if (!/^https:\/\/[a-z0-9.-]+$/i.test(base))
+    fail("--short-link-base is an https origin");
   process.env.DATABASE_URL = "postgres://ready-art@127.0.0.1:1/none";
   process.env.NEXT_PUBLIC_APP_URL ??= "https://qrdx.dev";
   process.env.BETTER_AUTH_SECRET ??= "ready-art-placeholder-not-a-secret";
 
-  const [pipeline, picturePipeline, config, presets, shortLinks, shared, providers, models, ai, tag, engine] =
-    await Promise.all([
-      import("../../lib/ai/art-image"),
-      import("../../lib/ai/art-picture"),
-      import("../../components/sections/ai-art/config"),
-      import("../../components/sections/ai-art/presets"),
-      import("../../lib/short-links"),
-      import("../../lib/ready-art/shared"),
-      import("../../lib/ai/providers"),
-      import("../../lib/ai/models"),
-      import("ai"),
-      import("../../lib/ready-art/preview-tag"),
-      import("qrdx/core"),
-    ]);
+  const [
+    pipeline,
+    picturePipeline,
+    config,
+    presets,
+    shortLinks,
+    shared,
+    providers,
+    models,
+    ai,
+    tag,
+    engine,
+  ] = await Promise.all([
+    import("../../lib/ai/art-image"),
+    import("../../lib/ai/art-picture"),
+    import("../../components/sections/ai-art/config"),
+    import("../../components/sections/ai-art/presets"),
+    import("../../lib/short-links"),
+    import("../../lib/ready-art/shared"),
+    import("../../lib/ai/providers"),
+    import("../../lib/ai/models"),
+    import("ai"),
+    import("../../lib/ready-art/preview-tag"),
+    import("qrdx/core"),
+  ]);
 
   const out = resolve(values.out ?? join(tmpdir(), "qrdx-ready-art"));
   mkdirSync(out, { recursive: true });
@@ -330,28 +377,45 @@ async function main() {
   const manifestFile = join(out, "manifest.json");
   const ledgerFile = resolve(values.ledger ?? join(out, "spend.json"));
   const plan = readJson<PlanItem[]>(planFile, []);
-  const results = new Map(readJson<ItemResult[]>(resultsFile, []).map((r) => [r.id, r]));
+  const results = new Map(
+    readJson<ItemResult[]>(resultsFile, []).map((r) => [r.id, r]),
+  );
   const manifest = new Map(
     readJson<ReadyArtManifestEntry[]>(manifestFile, []).map((m) => [m.id, m]),
   );
-  const ledger = readJson<Ledger>(ledgerFile, { spentUsd: 0, calls: 0, estimatedCalls: 0 });
+  const ledger = readJson<Ledger>(ledgerFile, {
+    spentUsd: 0,
+    calls: 0,
+    estimatedCalls: 0,
+  });
   const save = () => {
     writeFileSync(planFile, JSON.stringify(plan, null, 2));
     writeFileSync(resultsFile, JSON.stringify([...results.values()], null, 2));
-    writeFileSync(manifestFile, JSON.stringify([...manifest.values()], null, 2));
+    writeFileSync(
+      manifestFile,
+      JSON.stringify([...manifest.values()], null, 2),
+    );
     writeFileSync(ledgerFile, JSON.stringify(ledger, null, 2));
   };
 
   // ── The plan: categories in turn, the presets of each in a seeded order ──
-  const wanted = values.presets?.split(",").map((id) => id.trim()).filter(Boolean);
+  const wanted = values.presets
+    ?.split(",")
+    .map((id) => id.trim())
+    .filter(Boolean);
   for (const id of wanted ?? []) {
-    if (!presets.AI_ART_PRESETS.some((preset) => preset.id === id)) fail(`Unknown preset ${id}`);
+    if (!presets.AI_ART_PRESETS.some((preset) => preset.id === id))
+      fail(`Unknown preset ${id}`);
   }
   const count = values.count ? Number(values.count) : plan.length;
-  if (!(Number.isInteger(count) && count > 0)) fail("--count must be a positive integer");
+  if (!(Number.isInteger(count) && count > 0))
+    fail("--count must be a positive integer");
   if (count > plan.length) {
     const random = prng(Number(values.seed) + plan.length);
-    const byCategory = new Map<string, (typeof presets.AI_ART_PRESETS)[number][]>();
+    const byCategory = new Map<
+      string,
+      (typeof presets.AI_ART_PRESETS)[number][]
+    >();
     for (const preset of presets.AI_ART_PRESETS) {
       if (wanted && !wanted.includes(preset.id)) continue;
       const list = byCategory.get(preset.category) ?? [];
@@ -361,11 +425,15 @@ async function main() {
     for (const list of byCategory.values()) {
       for (let i = list.length - 1; i > 0; i--) {
         const j = Math.floor(random() * (i + 1));
-        [list[i], list[j]] = [list[j] as (typeof list)[number], list[i] as (typeof list)[number]];
+        [list[i], list[j]] = [
+          list[j] as (typeof list)[number],
+          list[i] as (typeof list)[number],
+        ];
       }
     }
     const used = new Map<string, number>();
-    for (const item of plan) used.set(item.presetId, (used.get(item.presetId) ?? 0) + 1);
+    for (const item of plan)
+      used.set(item.presetId, (used.get(item.presetId) ?? 0) + 1);
     const categories = presets.AI_ART_CATEGORIES.map((c) => c.id).filter((id) =>
       byCategory.has(id),
     );
@@ -382,8 +450,9 @@ async function main() {
       if (!preset) continue;
       const round = used.get(preset.id) ?? 0;
       used.set(preset.id, round + 1);
-      const variation =
-        VARIATIONS[(round + plan.length) % VARIATIONS.length] as string;
+      const variation = VARIATIONS[
+        (round + plan.length) % VARIATIONS.length
+      ] as string;
       let slug = shortLinks.generateSlug();
       while (taken.has(slug)) slug = shortLinks.generateSlug();
       taken.add(slug);
@@ -403,11 +472,15 @@ async function main() {
   }
 
   // ── Models: the gateway's, or fakes that return the plain code ──
-  const fakeOf = (control: ControlImage): ArtImageModel => async () => ({
-    data: control.png,
-    mediaType: "image/png",
-  });
-  const gatewayCost = async (image: ArtModelImage | undefined): Promise<number | null> => {
+  const fakeOf =
+    (control: ControlImage): ArtImageModel =>
+    async () => ({
+      data: control.png,
+      mediaType: "image/png",
+    });
+  const gatewayCost = async (
+    image: ArtModelImage | undefined,
+  ): Promise<number | null> => {
     const gateway = image?.providerMetadata?.gateway as
       | { cost?: unknown; generationId?: unknown }
       | undefined;
@@ -415,33 +488,49 @@ async function main() {
     if (gateway?.cost != null && Number.isFinite(cost)) return cost;
     if (typeof gateway?.generationId !== "string") return null;
     try {
-      return (await providers.aiGateway().getGenerationInfo({ id: gateway.generationId }))
-        .totalCost;
+      return (
+        await providers
+          .aiGateway()
+          .getGenerationInfo({ id: gateway.generationId })
+      ).totalCost;
     } catch {
       return null;
     }
   };
   const charge = (entry: Attempt, cost: number | null, estimate: number) => {
     if (dryRun) return;
-    entry.costUsd = Math.round((entry.costUsd + (cost ?? estimate)) * 1e6) / 1e6;
+    entry.costUsd =
+      Math.round((entry.costUsd + (cost ?? estimate)) * 1e6) / 1e6;
     if (cost === null) entry.estimatedCalls++;
-    ledger.spentUsd = Math.round((ledger.spentUsd + (cost ?? estimate)) * 1e6) / 1e6;
+    ledger.spentUsd =
+      Math.round((ledger.spentUsd + (cost ?? estimate)) * 1e6) / 1e6;
     ledger.calls++;
     if (cost === null) ledger.estimatedCalls++;
   };
   const reserveOf = (item: PlanItem) =>
-    item.mode === "scene" ? ESTIMATED_ART_USD + ESTIMATED_PICTURE_USD : ESTIMATED_ART_USD;
+    item.mode === "scene"
+      ? ESTIMATED_ART_USD + ESTIMATED_PICTURE_USD
+      : ESTIMATED_ART_USD;
 
-  const attemptDir = (item: PlanItem, attempt: number) => join(out, item.id, `attempt-${attempt}`);
+  const attemptDir = (item: PlanItem, attempt: number) =>
+    join(out, item.id, `attempt-${attempt}`);
   let reserved = 0;
   let skippedForCost = 0;
 
   const generate = async (item: PlanItem) => {
-    const record = results.get(item.id) ?? { id: item.id, attempts: [], kept: false };
+    const record = results.get(item.id) ?? {
+      id: item.id,
+      attempts: [],
+      kept: false,
+    };
     results.set(item.id, record);
     const attempt = record.attempts.length + 1;
     const cost = reserveOf(item);
-    if (!dryRun && maxCost !== null && ledger.spentUsd + reserved + cost > maxCost) {
+    if (
+      !dryRun &&
+      maxCost !== null &&
+      ledger.spentUsd + reserved + cost > maxCost
+    ) {
       skippedForCost++;
       return;
     }
@@ -450,8 +539,10 @@ async function main() {
     mkdirSync(dir, { recursive: true });
     const entry: Attempt = {
       attempt,
-      seed: (Number.parseInt(sha256(Buffer.from(`${item.id}:${attempt}`)).slice(0, 8), 16) %
-        config.ART_MAX_SEED) as number,
+      seed: (Number.parseInt(
+        sha256(Buffer.from(`${item.id}:${attempt}`)).slice(0, 8),
+        16,
+      ) % config.ART_MAX_SEED) as number,
       delivered: false,
       blend: null,
       blendStrength: null,
@@ -469,7 +560,9 @@ async function main() {
     let rawPicture: ArtModelImage | undefined;
     const paint: ArtImageModel = async (request) => {
       // Full quality in both modes: no request's minute to fit here.
-      raw = await (dryRun ? fakeOf(control) : pipeline.gatewayArtModel)(request);
+      raw = await (dryRun ? fakeOf(control) : pipeline.gatewayArtModel)(
+        request,
+      );
       return raw;
     };
     try {
@@ -502,9 +595,16 @@ async function main() {
           model: pictureModel,
         });
         writeFileSync(join(dir, "picture.jpg"), picture);
-        variant = await picturePipeline.generatePictureVariant({ ...shared, picture, model: paint });
+        variant = await picturePipeline.generatePictureVariant({
+          ...shared,
+          picture,
+          model: paint,
+        });
       } else {
-        variant = await pipeline.generateArtVariant({ ...shared, model: paint });
+        variant = await pipeline.generateArtVariant({
+          ...shared,
+          model: paint,
+        });
       }
       entry.delivered = true;
       entry.blend = variant.blend;
@@ -518,7 +618,12 @@ async function main() {
     }
     entry.latencyMs = Math.round(performance.now() - started);
     if (raw) writeFileSync(join(dir, "raw.png"), raw.data);
-    if (item.mode === "scene") charge(entry, rawPicture ? await gatewayCost(rawPicture) : null, ESTIMATED_PICTURE_USD);
+    if (item.mode === "scene")
+      charge(
+        entry,
+        rawPicture ? await gatewayCost(rawPicture) : null,
+        ESTIMATED_PICTURE_USD,
+      );
     charge(entry, raw ? await gatewayCost(raw) : null, ESTIMATED_ART_USD);
     reserved -= cost;
     record.attempts.push(entry);
@@ -536,7 +641,8 @@ async function main() {
     a.delivered &&
     a.zbar === true &&
     a.decodes === true &&
-    (a.grade === "great" || (modeOf.get(id) === "scene" && (a.score ?? 0) >= SCENE_MIN_SCORE));
+    (a.grade === "great" ||
+      (modeOf.get(id) === "scene" && (a.score ?? 0) >= SCENE_MIN_SCORE));
 
   const scorePending = async () => {
     const pending: { entry: Attempt; file: string; link: string }[] = [];
@@ -569,7 +675,10 @@ async function main() {
       };
     }
     const sharp = (await import("sharp")).default;
-    const jpeg = await sharp(display).resize(512, 512).jpeg({ quality: 80 }).toBuffer();
+    const jpeg = await sharp(display)
+      .resize(512, 512)
+      .jpeg({ quality: 80 })
+      .toBuffer();
     const result = await ai.generateText({
       model: providers.languageModel("prompt-enhancement"),
       instructions: [
@@ -577,7 +686,7 @@ async function main() {
         "Describe only what the picture shows. Plain, accurate words; no praise, no sales words (no stunning, beautiful, perfect, unique, eye-catching), no exclamation marks.",
         "Never mention the QR code, scanning, AI, quality or the style's name, and don't describe the code's squares, blocks, modules, grid or pixels: describe the scene they're painted with.",
         'Reply with JSON only, no fence: {"title": "...", "description": "...", "tags": ["..."], "useCases": ["..."]}',
-        "title: 3 to 7 words, sentence case, no full stop (e.g. \"Lighthouse on a rocky coast at dusk\").",
+        'title: 3 to 7 words, sentence case, no full stop (e.g. "Lighthouse on a rocky coast at dusk").',
         "description: one or two sentences, at most 30 words, for alt text: the subject, the setting, the colours and the light.",
         "tags: 3 to 6 lowercase single words or short phrases a person might search for (the subject, things in it, the mood).",
         `useCases: 2 to 4 of exactly these ids where a code like this would fit: ${shared.READY_ART_USE_CASES.join(", ")}.`,
@@ -586,8 +695,15 @@ async function main() {
         {
           role: "user",
           content: [
-            { type: "text", text: `The picture's style: ${item.presetId.replaceAll("-", " ")} (${item.category}).` },
-            { type: "file", data: new Uint8Array(jpeg), mediaType: "image/jpeg" },
+            {
+              type: "text",
+              text: `The picture's style: ${item.presetId.replaceAll("-", " ")} (${item.category}).`,
+            },
+            {
+              type: "file",
+              data: new Uint8Array(jpeg),
+              mediaType: "image/jpeg",
+            },
           ],
         },
       ],
@@ -596,9 +712,15 @@ async function main() {
       maxRetries: 1,
       providerOptions: models.textProviderOptions("prompt-enhancement"),
     });
-    const gateway = result.providerMetadata?.gateway as { cost?: unknown } | undefined;
+    const gateway = result.providerMetadata?.gateway as
+      | { cost?: unknown }
+      | undefined;
     const cost = Number(gateway?.cost);
-    charge(entry, gateway?.cost != null && Number.isFinite(cost) ? cost : null, ESTIMATED_TEXT_USD);
+    charge(
+      entry,
+      gateway?.cost != null && Number.isFinite(cost) ? cost : null,
+      ESTIMATED_TEXT_USD,
+    );
     const text = result.text.trim().replace(/^```(?:json)?\s*|\s*```$/g, "");
     const parsed = JSON.parse(text) as {
       title?: unknown;
@@ -609,27 +731,45 @@ async function main() {
     const words = (value: unknown, max: number) =>
       typeof value === "string" ? value.trim().slice(0, max) : "";
     const list = (value: unknown) =>
-      Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
+      Array.isArray(value)
+        ? value.filter((v): v is string => typeof v === "string")
+        : [];
     const title = words(parsed.title, 80).replace(/[.!]+$/, "");
     const description = words(parsed.description, 300);
-    if (!(title && description)) throw new Error(`No title or description in: ${text}`);
+    if (!(title && description))
+      throw new Error(`No title or description in: ${text}`);
     return {
       title,
       description,
-      tags: list(parsed.tags).map((tag) => tag.toLowerCase().trim()).filter(Boolean).slice(0, 6),
-      useCases: list(parsed.useCases).filter(shared.isReadyArtUseCase).slice(0, 4),
+      tags: list(parsed.tags)
+        .map((tag) => tag.toLowerCase().trim())
+        .filter(Boolean)
+        .slice(0, 6),
+      useCases: list(parsed.useCases)
+        .filter(shared.isReadyArtUseCase)
+        .slice(0, 4),
     };
   };
 
   // ── The Preview tag: public pictures that don't scan ──
   const sharpOf = async () => (await import("sharp")).default;
   /** Which decoder still reads `file` as `link`: zbarimg, jsQR, or none. */
-  const stillReads = async (file: string, link: string): Promise<string | null> => {
+  const stillReads = async (
+    file: string,
+    link: string,
+  ): Promise<string | null> => {
     if (zbarReads(file, link)) return "zbarimg";
     const sharp = await sharpOf();
-    const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const { data, info } = await sharp(file)
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
     const scan = await engine.scanQRPixels(
-      { data: new Uint8ClampedArray(data), width: info.width, height: info.height },
+      {
+        data: new Uint8ClampedArray(data),
+        width: info.width,
+        height: info.height,
+      },
       link,
       { sizes: [] },
     );
@@ -646,9 +786,15 @@ async function main() {
     const controlSize = (await sharp(control.png).metadata()).width ?? 1024;
     const size = (await sharp(full).metadata()).width ?? controlSize;
     const nominal =
-      item.mode === "scene" ? picturePipeline.paintGeometry(control.modules).grid : control.grid;
+      item.mode === "scene"
+        ? picturePipeline.paintGeometry(control.modules).grid
+        : control.grid;
     const k = size / controlSize;
-    const grid = { left: nominal.left * k, top: nominal.top * k, pitch: nominal.pitch * k };
+    const grid = {
+      left: nominal.left * k,
+      top: nominal.top * k,
+      pitch: nominal.pitch * k,
+    };
     const display = join(dir, "display.webp");
     const thumb = join(dir, "thumb.webp");
     const taggedPng = join(dir, "tagged.png");
@@ -669,7 +815,9 @@ async function main() {
         rmSync(taggedPng, { force: true });
         return { displaySize, thumbSize, display, thumb, scale };
       }
-      console.log(`  ${item.slug}: tag at ${scale}× still read by ${readers.join(", ")}`);
+      console.log(
+        `  ${item.slug}: tag at ${scale}× still read by ${readers.join(", ")}`,
+      );
     }
     rmSync(taggedPng, { force: true });
     return null;
@@ -684,15 +832,29 @@ async function main() {
       const full = join(dir, "full.png");
       const tagged = await writeTagged(item, full, dir);
       if (!tagged) {
-        console.log(`  ${entry.slug}: still decodes with the tag; left out of the manifest`);
+        console.log(
+          `  ${entry.slug}: still decodes with the tag; left out of the manifest`,
+        );
         manifest.delete(entry.id);
         continue;
       }
-      entry.files.display = fileEntry(tagged.display, tagged.displaySize.width, tagged.displaySize.height, "display.webp");
-      entry.files.thumb = fileEntry(tagged.thumb, tagged.thumbSize.width, tagged.thumbSize.height, "thumb.webp");
+      entry.files.display = fileEntry(
+        tagged.display,
+        tagged.displaySize.width,
+        tagged.displaySize.height,
+        "display.webp",
+      );
+      entry.files.thumb = fileEntry(
+        tagged.thumb,
+        tagged.thumbSize.width,
+        tagged.thumbSize.height,
+        "thumb.webp",
+      );
       entry.colors = await paletteOf(full);
       entry.colorNames = shared.colorNames(entry.colors);
-      console.log(`  ${entry.slug}: tagged at ${tagged.scale}×, colours ${entry.colorNames.join(", ")}`);
+      console.log(
+        `  ${entry.slug}: tagged at ${tagged.scale}×, colours ${entry.colorNames.join(", ")}`,
+      );
     }
     save();
     writeContactSheet(out, plan, results, manifest, ledger);
@@ -703,16 +865,23 @@ async function main() {
     for (const item of plan) {
       const record = results.get(item.id);
       if (!record || manifest.has(item.id)) continue;
-      const best = record.attempts.filter(passesFor(item.id)).sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0];
+      const best = record.attempts
+        .filter(passesFor(item.id))
+        .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0];
       if (!best) continue;
       const dir = join(out, item.id);
       const full = join(dir, "full.png");
-      writeFileSync(full, readFileSync(join(attemptDir(item, best.attempt), "delivered.png")));
+      writeFileSync(
+        full,
+        readFileSync(join(attemptDir(item, best.attempt), "delivered.png")),
+      );
       const sharp = (await import("sharp")).default;
       const meta = await sharp(full).metadata();
       const tagged = await writeTagged(item, full, dir);
       if (!tagged) {
-        console.log(`  ${item.slug}: still decodes with the Preview tag on; not kept`);
+        console.log(
+          `  ${item.slug}: still decodes with the Preview tag on; not kept`,
+        );
         continue;
       }
       const { displaySize, thumbSize, display, thumb } = tagged;
@@ -721,7 +890,9 @@ async function main() {
         // The clean picture: the words describe the art, not the tag.
         words = await describe(item, full, best);
       } catch (error) {
-        console.log(`  ${item.slug}: no words (${String(error)}); kept for the next run`);
+        console.log(
+          `  ${item.slug}: no words (${String(error)}); kept for the next run`,
+        );
         save();
         continue;
       }
@@ -746,8 +917,18 @@ async function main() {
         blend: best.blend ?? "none",
         files: {
           full: fileEntry(full, meta.width ?? 0, meta.height ?? 0, "full.png"),
-          display: fileEntry(display, displaySize.width, displaySize.height, "display.webp"),
-          thumb: fileEntry(thumb, thumbSize.width, thumbSize.height, "thumb.webp"),
+          display: fileEntry(
+            display,
+            displaySize.width,
+            displaySize.height,
+            "display.webp",
+          ),
+          thumb: fileEntry(
+            thumb,
+            thumbSize.width,
+            thumbSize.height,
+            "thumb.webp",
+          ),
         },
         createdAt: new Date().toISOString(),
       });
@@ -761,7 +942,9 @@ async function main() {
     `${dryRun ? "Dry run: " : ""}${targets.length} designs planned, ${manifest.size} kept so far → ${out}. Spent so far: $${ledger.spentUsd.toFixed(2)}${maxCost ? ` of $${maxCost}` : ""}.`,
   );
   const unscored = (item: PlanItem) =>
-    (results.get(item.id)?.attempts ?? []).some((a) => a.delivered && a.grade === null);
+    (results.get(item.id)?.attempts ?? []).some(
+      (a) => a.delivered && a.grade === null,
+    );
   if (phase === "generate") {
     // One round, no Chrome: every design not kept yet, with tries left and
     // nothing waiting for its score. `--phase score` scores and keeps.
@@ -775,7 +958,9 @@ async function main() {
       );
     });
     const limit = values.limit ? Number(values.limit) : todo.length;
-    console.log(`Generate: ${Math.min(limit, todo.length)} of ${todo.length} designs`);
+    console.log(
+      `Generate: ${Math.min(limit, todo.length)} of ${todo.length} designs`,
+    );
     await pool(todo.slice(0, limit), Number(values.concurrency), generate);
   } else if (phase === "score") {
     await scorePending();
@@ -783,7 +968,11 @@ async function main() {
     for (let round = 1; round <= maxAttempts; round++) {
       const todo = targets.filter((item) => {
         const tries = results.get(item.id)?.attempts ?? [];
-        return !manifest.has(item.id) && !tries.some(passesFor(item.id)) && tries.length < round;
+        return (
+          !manifest.has(item.id) &&
+          !tries.some(passesFor(item.id)) &&
+          tries.length < round
+        );
       });
       if (todo.length === 0) continue;
       console.log(`Round ${round}: ${todo.length} designs`);
@@ -794,11 +983,14 @@ async function main() {
   if (phase !== "generate") await settle();
   writeContactSheet(out, targets, results, manifest, ledger);
 
-  const attempts = targets.flatMap((item) => results.get(item.id)?.attempts ?? []);
+  const attempts = targets.flatMap(
+    (item) => results.get(item.id)?.attempts ?? [],
+  );
   console.log(
     `\nKept ${targets.filter((item) => manifest.has(item.id)).length} of ${targets.length} designs. Attempts: ${attempts.length}, delivered ${attempts.filter((a) => a.delivered).length}, zbar ${attempts.filter((a) => a.zbar).length}, Great ${attempts.filter((a) => a.grade === "great" && a.decodes).length}, kept-bar ${targets.flatMap((item) => (results.get(item.id)?.attempts ?? []).filter(passesFor(item.id))).length}.`,
   );
-  if (skippedForCost) console.log(`${skippedForCost} attempts not made: --max-cost reached.`);
+  if (skippedForCost)
+    console.log(`${skippedForCost} attempts not made: --max-cost reached.`);
   console.log(
     `Spent $${ledger.spentUsd.toFixed(4)} in ${ledger.calls} calls (${ledger.estimatedCalls} estimated) · ${ledgerFile}`,
   );
@@ -813,7 +1005,13 @@ function writeContactSheet(
   ledger: Ledger,
 ) {
   const esc = (text: string) =>
-    text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] as string);
+    text.replace(
+      /[&<>"]/g,
+      (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[
+          c
+        ] as string,
+    );
   const cells = plan.map((item) => {
     const kept = manifest.get(item.id);
     const tries = (results.get(item.id)?.attempts ?? [])
@@ -826,7 +1024,9 @@ function writeContactSheet(
       ? `${item.id}/display.webp`
       : (() => {
           const last = results.get(item.id)?.attempts.at(-1);
-          return last?.delivered ? `${item.id}/attempt-${last.attempt}/delivered.png` : "";
+          return last?.delivered
+            ? `${item.id}/attempt-${last.attempt}/delivered.png`
+            : "";
         })();
     return `<figure class="${kept ? "kept" : "dropped"}">${image ? `<img src="${image}" alt="">` : '<div class="none">No image</div>'}<figcaption><b>${esc(kept?.title ?? "Not kept")}</b><br>${esc(item.presetId)} · ${item.mode} · ${esc(item.slug)}${kept ? `<br>${kept.colors.map((c) => `<i style="background:${c}"></i>`).join("")} ${esc(kept.colorNames.join(", "))}<br>${esc(kept.useCases.join(", "))}` : ""}<ul>${tries}</ul></figcaption></figure>`;
   });

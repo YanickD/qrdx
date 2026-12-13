@@ -170,7 +170,10 @@ export async function releaseDomainSlugs(domainId: string): Promise<number> {
   for (const row of rows) {
     const where = and(eq(qrCode.id, row.id), eq(qrCode.slugScope, domainId));
     if (
-      !(reserved.has(row.slug) || slugProblem(row.slug, { onCustomDomain: false }))
+      !(
+        reserved.has(row.slug) ||
+        slugProblem(row.slug, { onCustomDomain: false })
+      )
     ) {
       try {
         await db
