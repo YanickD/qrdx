@@ -48,14 +48,20 @@ import { type PaintState, SvgPainter } from "./utils/svg-painter";
 
 /**
  * Camera angles the picture can be drawn from: `azimuth` turns the code
- * about its centre (45 puts a corner toward the viewer), `elevation` is how
- * far above the plate the viewer looks from (90 would be straight down).
- * "isometric" is the true isometric angle; "high" looks down more steeply,
- * which hides less of each gap behind the blocks.
+ * about its centre (45 puts a corner toward the viewer, 0 an edge) and
+ * `elevation` is how far above the plate the viewer looks from (90 would be
+ * straight down). "high" (the default) looks down more steeply than true
+ * isometric, which hides less of each gap behind the blocks; "isometric" is
+ * the true isometric angle; "front" faces one edge of the code, so only the
+ * tops and the front faces show. tests/isometric-decode.test.ts reads every
+ * view: zbar, the strictest decoder there, misses round finder eyes and a
+ * logo at the true isometric angle, and the gear eye at any turn (as it
+ * does a flat gear code turned 15 degrees), which "front" reads.
  */
 export const ISOMETRIC_VIEWS = {
-  isometric: { azimuth: 45, elevation: 35.264 },
   high: { azimuth: 45, elevation: 52 },
+  isometric: { azimuth: 45, elevation: 35.264 },
+  front: { azimuth: 0, elevation: 45 },
 } as const satisfies Record<string, { azimuth: number; elevation: number }>;
 
 export type IsometricView = keyof typeof ISOMETRIC_VIEWS;
@@ -73,7 +79,7 @@ export interface IsometricOptions {
    * and the quiet zone rise, and the dark modules are pockets in them.
    */
   raise?: IsometricRaise;
-  /** The camera angle (default "isometric", see `ISOMETRIC_VIEWS`). */
+  /** The camera angle (default "high", see `ISOMETRIC_VIEWS`). */
   view?: IsometricView;
   /** Draws the code's background as a plate with sides (default true). */
   plate?: boolean;
@@ -90,7 +96,7 @@ export const ISOMETRIC_DEFAULTS = {
   size: 1024,
   height: 0.35,
   raise: "dark",
-  view: "isometric",
+  view: "high",
   plate: true,
   plateDepth: 1,
   padding: 1,
@@ -105,7 +111,7 @@ export const ISOMETRIC_HEIGHT_LIMITS = { min: 0.05, max: 1 } as const;
  * right. The faces hang over the light gaps between dark modules, so they
  * stay much nearer the gaps' colour than the tops.
  */
-export const ISOMETRIC_SIDE_MIX = { left: 0.55, right: 0.75 } as const;
+export const ISOMETRIC_SIDE_MIX = { left: 0.7, right: 0.85 } as const;
 
 // ── Geometry helpers ───────────────────────────────────────────────────────
 

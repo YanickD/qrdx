@@ -292,6 +292,7 @@
   },
   "dependencies": {
     "csstype": "^3.2.3",
+    "fflate": "^0.8.3",
     "jsqr": "^1.4.0",
     "zod": "^4.6.7"
   },
