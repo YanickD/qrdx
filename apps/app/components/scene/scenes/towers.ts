@@ -122,6 +122,11 @@ export const towers: SceneDefinition = {
         group.add(mast);
       }
     }
+    // By day (facing you) the windows and shops stop glowing
+    group.userData.onTurn = (t: number) => {
+      facade.emissiveIntensity = 1 - 0.85 * t;
+      storefront.emissiveIntensity = 1.1 * (1 - 0.85 * t);
+    };
     return group;
   },
 };

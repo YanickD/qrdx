@@ -270,6 +270,7 @@ export const rooftops: SceneDefinition = {
         cap.visible = left > 0.01;
       }
       pool.opacity = 1 - smooth(0.2, 0.7, t);
+      lit.emissiveIntensity = 2.1 * (1 - 0.85 * smooth(0.3, 0.9, t));
       for (const glow of pools) {
         glow.visible = pool.opacity > 0.01;
       }

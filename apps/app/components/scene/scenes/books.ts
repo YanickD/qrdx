@@ -14,7 +14,7 @@ export const books: SceneDefinition = {
   angled: { yaw: 30, pitch: 30, fov: 30, zoom: 1.1, targetY: 0.3 },
   sun: { azimuth: -70, elevation: 22, color: 0xff_ec_d4, intensity: 2.4 },
   hemisphere: { sky: 0xf3_f2_ef, bounce: 0xf7_f5_f0, intensity: 2.1 },
-  bed: 0x1c_1d_22,
+  bed: 0x25_27_2c,
   sky: { top: 0xe4_e1_db, horizon: 0xf4_f1_ea },
   ground: 0xf5_f3_ef,
   // A pale oak table: long, very faint grain (strong grain inside a light

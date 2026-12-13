@@ -63,6 +63,10 @@ export function createStage(
   const fog = new THREE.Fog(definition.sky.horizon, 10, 20);
   scene.fog = fog;
   const camera = new THREE.PerspectiveCamera(definition.angled.fov, 1, 0.1, 10);
+  // Fully faced, the view is truly orthographic: upright faces (walls, lit
+  // windows, page edges) have no width at all, even at the frame's edge
+  const flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+  let eye: THREE.Camera = camera;
 
   const hemisphere = new THREE.HemisphereLight(
     definition.hemisphere.sky,
@@ -134,6 +138,19 @@ export function createStage(
     camera.near = Math.max(0.1, distance - half * 4);
     camera.far = distance + half * 8;
     camera.updateProjectionMatrix();
+    if (t >= 0.999) {
+      const w = aspect >= 1 ? radius * aspect : radius;
+      const h = aspect >= 1 ? radius : radius / aspect;
+      Object.assign(flat, { left: -w, right: w, top: h, bottom: -h });
+      flat.near = camera.near;
+      flat.far = camera.far;
+      flat.position.copy(camera.position);
+      flat.quaternion.copy(camera.quaternion);
+      flat.updateProjectionMatrix();
+      eye = flat;
+    } else {
+      eye = camera;
+    }
     // Fog only past the code, so it never greys a module
     fog.near = distance + half * 0.9;
     fog.far = distance + half * 4.5;
@@ -181,13 +198,13 @@ export function createStage(
       aspectOverride = width / height;
       applyTurn();
       snow?.update(time);
-      renderer.render(scene, camera);
+      renderer.render(scene, eye);
       const url = canvas.toDataURL("image/png");
       aspectOverride = null;
       renderer.setPixelRatio(ratio);
       renderer.setSize(previous.x, previous.y, false);
       applyTurn();
-      renderer.render(scene, camera);
+      renderer.render(scene, eye);
       return url;
     },
     setTurn(next) {
@@ -196,7 +213,7 @@ export function createStage(
     },
     render(time) {
       snow?.update(time);
-      renderer.render(scene, camera);
+      renderer.render(scene, eye);
     },
     resize,
     dispose() {
@@ -245,7 +262,7 @@ function createGround(
   color: number,
   half: number,
   map?: THREE.Texture
-): THREE.Mesh {
+): THREE.Object3D {
   const extent = half * 10;
   if (map) {
     map.repeat.set(extent / 4, extent / 4);
@@ -262,7 +279,21 @@ function createGround(
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   ground.renderOrder = -1;
-  return ground;
+  if (!map) {
+    return ground;
+  }
+  // The code and its quiet zone sit on a plain sheet of the same colour:
+  // grain inside a light module reads as an edge to a camera
+  const sheet = new THREE.Mesh(
+    new THREE.PlaneGeometry(half * 2, half * 2),
+    new THREE.MeshStandardMaterial({ color, roughness: 1 })
+  );
+  sheet.rotation.x = -Math.PI / 2;
+  sheet.position.y = 0.002;
+  sheet.receiveShadow = true;
+  const group = new THREE.Group();
+  group.add(ground, sheet);
+  return group;
 }
 
 /**
