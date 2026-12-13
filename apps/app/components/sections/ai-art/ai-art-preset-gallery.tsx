@@ -4,9 +4,11 @@ import { Button } from "@repo/design-system/components/ui/button";
 import { Input } from "@repo/design-system/components/ui/input";
 import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import { cn } from "@repo/design-system/lib/utils";
-import { SearchNormal1 } from "iconsax-reactjs";
+import { ExportSquare, SearchNormal1 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { type KeyboardEvent, useMemo, useRef, useState } from "react";
+import { LocaleLink } from "@/components/i18n/locale-link";
+import { stylePagePath } from "@/components/sections/ai-art-styles/paths";
 import { useAIArtPresets } from "./load-presets";
 import {
   AI_ART_CATEGORIES,
@@ -25,6 +27,12 @@ interface AIArtPresetGalleryProps {
   activePresetId: string | null;
   disabled?: boolean;
   onSelect: (preset: AIArtPreset) => void;
+  /**
+   * Under the grid, a link to the picked style's own page
+   * (/ai/art/styles/<id>), in a new tab so the studio keeps what was typed
+   * and made. On /ai/art only; the playground's picker leaves it out.
+   */
+  linkStylePages?: boolean;
 }
 
 // Featured and All are named in messages/en.json (aiArt.aiArtPresetGallery);
@@ -48,6 +56,7 @@ export function AIArtPresetGallery({
   activePresetId,
   disabled,
   onSelect,
+  linkStylePages = false,
 }: AIArtPresetGalleryProps) {
   const t = useTranslations("aiArt.aiArtPresetGallery");
   const { catalogue, failed, retry } = useAIArtPresets();
@@ -207,6 +216,20 @@ export function AIArtPresetGallery({
               total: catalogue ? presets.length : AI_ART_PRESET_COUNT,
             })}{" "}
         {t("pickingOneFillsInThe")}
+        {linkStylePages && active && (
+          <>
+            {" "}
+            <LocaleLink
+              className="text-foreground inline-flex items-center gap-1 underline underline-offset-4"
+              href={stylePagePath(active.id)}
+              rel="noopener"
+              target="_blank"
+            >
+              {t("aboutStyle", { name: active.name })}
+              <ExportSquare aria-hidden className="size-3" />
+            </LocaleLink>
+          </>
+        )}
       </p>
     </div>
   );

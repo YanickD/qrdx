@@ -88,9 +88,6 @@ const { AvailabilityProvider } = await import(
 const { ArtCanvas, applyResultAsImageQR, useShownArt } = await import(
   "@/components/editor/art/art-canvas"
 );
-const { AI_ART_DOWNLOAD_REASON } = await import(
-  "@/components/editor/art/ai-art-download"
-);
 const { ArtPanel } = await import("@/components/editor/art/art-panel");
 const { withArtImage } = await import(
   "@/components/editor/control-sections/art-controls"
@@ -192,8 +189,10 @@ describe("the AI art canvas", () => {
     expect(html).toContain("Scoring the scan…");
     for (const label of [
       "Back to code",
+      "Art",
+      "Plain code",
       "Download PNG",
-      "Print PNG, 2048 px",
+      "Print pack",
       "Use as Image QR",
       "Retry clearer",
     ]) {
@@ -242,13 +241,10 @@ describe("the AI art canvas", () => {
 });
 
 describe("the download dialog", () => {
-  it("offers PNG only while a result is shown, and says why", () => {
+  it("offers the art's own download while a result is shown", () => {
     expect(probe()).toMatchObject({ visible: true, result: true });
     view.tab = "customisations";
     expect(probe()).toMatchObject({ visible: false, result: false });
-    expect(AI_ART_DOWNLOAD_REASON).toBe(
-      "AI art is an image; for SVG, PDF or EPS use Use as Image QR",
-    );
   });
 });
 

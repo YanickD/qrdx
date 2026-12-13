@@ -1,8 +1,8 @@
 // What this app lists for search engines and agents, with and without the
 // marketing site (lib/site-zone-on.ts). Its sitemap holds only its own
-// pages (the playground, /ai, the community, /mcp, /scan, /report-abuse,
-// the docs, and the legal pages unless the site serves them), whatever the
-// site serves. robots.txt names the site's own sitemaps for the groups it
+// pages (the playground, /ai, the community, /mcp, /scan, /qr-scenes,
+// /report-abuse, the docs, and the legal pages unless the site serves them),
+// whatever the site serves. robots.txt names the site's own sitemaps for the groups it
 // serves: /sitemap-site.xml (in `agents`) lists the home page, pricing, the
 // tools and its other pages no group sitemap lists. llms.txt describes this
 // app and never asks the site for anything.
@@ -73,6 +73,7 @@ const isAppPage = (path: string) =>
     "/ai/art",
     "/mcp",
     "/scan",
+    "/qr-scenes",
     "/report-abuse",
   ].includes(path) || /^\/(?:community|legal)(?:\/|$)/.test(path);
 
@@ -99,6 +100,7 @@ describe("the sitemap", () => {
       "/community/made-with-qrdx",
       "/mcp",
       "/scan",
+      "/qr-scenes",
       "/legal/privacy-policy",
       "/report-abuse",
     ]) {

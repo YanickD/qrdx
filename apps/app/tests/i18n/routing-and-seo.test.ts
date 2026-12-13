@@ -112,12 +112,15 @@ describe("locales", () => {
 });
 
 describe("paths", () => {
-  it("translate the playground, AI, MCP and scanner pages only", () => {
+  it("translate the playground, AI, AI art style, MCP, scanner and QR scenes pages only", () => {
     expect([...LOCALIZED_PATHS].sort()).toEqual([
       "/ai",
       "/ai/art",
+      "/ai/art/styles/[style]",
+      "/ai/art/styles/category/[category]",
       "/mcp",
       "/playground",
+      "/qr-scenes",
       "/scan",
     ]);
     // The marketing pages the owner made English only (17 Nov 2026) are the

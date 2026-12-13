@@ -1,0 +1,222 @@
+// The /qr-scenes page's link rules (lib/scene-link.ts): which links a scene
+// takes, and the share link's hash, which carries the link so it never
+// reaches a server.
+import { describe, expect, it } from "vitest";
+import { SCENES } from "@/components/scene/scenes";
+import {
+  DEFAULT_SCENE,
+  decodeSceneHash,
+  encodeSceneHash,
+  isSceneId,
+  parseSceneLink,
+  SCENE_IDS,
+  SCENE_LINK_MAX,
+} from "@/lib/scene-link";
+
+/** An https link of exactly `length` characters. */
+const linkOf = (length: number) => {
+  const head = "https://example.com/";
+  return head + "a".repeat(length - head.length);
+};
+
+describe("parseSceneLink", () => {
+  it("takes http and https links exactly as typed", () => {
+    for (const link of [
+      "https://qrdx.dev",
+      "http://example.com/menu?table=4#top",
+      "https://example.com:8443/path",
+      "http://localhost:3000/a",
+      "https://user@example.com/x",
+      "https://[::1]:8080/",
+      "https://example.com/a%20b?q=1&r=two",
+      "https://example.com/UpperCase/Path",
+    ]) {
+      expect(parseSceneLink(link), link).toEqual({ ok: true, link });
+    }
+  });
+
+  it("trims the whitespace around a link and nothing else", () => {
+    expect(parseSceneLink("  https://qrdx.dev/a  ")).toEqual({
+      ok: true,
+      link: "https://qrdx.dev/a",
+    });
+    expect(parseSceneLink("\n\thttps://qrdx.dev\r\n")).toEqual({
+      ok: true,
+      link: "https://qrdx.dev",
+    });
+  });
+
+  it("keeps an uppercase scheme as typed", () => {
+    expect(parseSceneLink("HTTPS://EXAMPLE.COM/Menu")).toEqual({
+      ok: true,
+      link: "HTTPS://EXAMPLE.COM/Menu",
+    });
+    expect(parseSceneLink("Http://example.com")).toEqual({
+      ok: true,
+      link: "Http://example.com",
+    });
+  });
+
+  it("keeps unicode as typed, never punycoded or escaped", () => {
+    for (const link of [
+      "https://bücher.example/straße",
+      "https://example.com/日本語",
+      "https://example.com/🎁",
+    ]) {
+      expect(parseSceneLink(link), link).toEqual({ ok: true, link });
+    }
+  });
+
+  it("refuses nothing at all as empty", () => {
+    for (const input of ["", " ", "\n\t "]) {
+      expect(parseSceneLink(input), JSON.stringify(input)).toEqual({
+        ok: false,
+        reason: "empty",
+      });
+    }
+  });
+
+  it("refuses words, paths and addresses that aren't written out as links", () => {
+    for (const input of [
+      "hello",
+      "qrdx.dev",
+      "www.example.com/menu",
+      "/relative/path",
+      "../up",
+      "?q=1",
+      "#hash",
+      "https://",
+      "https://exa mple.com",
+      "https://example.com/a b",
+      "https:example.com",
+      "https:/example.com",
+      "https:///example.com",
+    ]) {
+      expect(parseSceneLink(input), input).toEqual({
+        ok: false,
+        reason: "not-a-link",
+      });
+    }
+  });
+
+  it("refuses every scheme but http and https", () => {
+    for (const input of [
+      "javascript:alert(1)",
+      "JAVASCRIPT:alert(1)",
+      "data:text/html,<p>hi</p>",
+      "mailto:someone@example.com",
+      "ftp://example.com/file",
+      "file:///etc/passwd",
+      "tel:+15550100",
+      "ws://example.com",
+      "localhost:3000",
+    ]) {
+      expect(parseSceneLink(input), input).toEqual({
+        ok: false,
+        reason: "not-http",
+      });
+    }
+  });
+
+  it(`takes ${SCENE_LINK_MAX} characters and refuses one more`, () => {
+    expect(SCENE_LINK_MAX).toBe(300);
+    const longest = linkOf(SCENE_LINK_MAX);
+    expect(longest).toHaveLength(300);
+    expect(parseSceneLink(longest)).toEqual({ ok: true, link: longest });
+    expect(parseSceneLink(linkOf(SCENE_LINK_MAX + 1))).toEqual({
+      ok: false,
+      reason: "too-long",
+    });
+    // The whitespace trimmed off doesn't count.
+    expect(parseSceneLink(`  ${longest}  `)).toEqual({
+      ok: true,
+      link: longest,
+    });
+  });
+
+  it("counts characters, so an emoji is one", () => {
+    const head = "https://example.com/";
+    const emoji = head + "🎁".repeat(SCENE_LINK_MAX - head.length);
+    expect(Array.from(emoji)).toHaveLength(300);
+    expect(parseSceneLink(emoji).ok).toBe(true);
+    expect(parseSceneLink(`${emoji}🎁`)).toEqual({
+      ok: false,
+      reason: "too-long",
+    });
+  });
+});
+
+describe("the scenes' ids", () => {
+  it("are the scenes, in the picker's order", () => {
+    expect([...SCENE_IDS]).toEqual(Object.keys(SCENES));
+    expect([...SCENE_IDS]).toEqual(["rooftops", "towers", "books", "gifts"]);
+    expect(isSceneId(DEFAULT_SCENE)).toBe(true);
+    for (const id of SCENE_IDS) expect(SCENES[id].id).toBe(id);
+  });
+
+  it("refuse anything else", () => {
+    for (const value of ["", "garden", "Rooftops", "toString", null, 1]) {
+      expect(isSceneId(value), String(value)).toBe(false);
+    }
+  });
+});
+
+describe("the share link's hash", () => {
+  it("carries the scene and the link, escaped", () => {
+    expect(
+      encodeSceneHash({ link: "https://qrdx.dev/a?b=1&c=2", scene: "towers" }),
+    ).toBe("#scene=towers&link=https%3A%2F%2Fqrdx.dev%2Fa%3Fb%3D1%26c%3D2");
+    expect(encodeSceneHash({ scene: "gifts" })).toBe("#scene=gifts");
+  });
+
+  it("comes back as it went in", () => {
+    for (const scene of SCENE_IDS) {
+      for (const link of [
+        "https://qrdx.dev",
+        "http://example.com/menu?table=4&lang=en#top",
+        "HTTPS://EXAMPLE.COM/a+b%20c",
+        "https://bücher.example/straße?q=🎁",
+        linkOf(SCENE_LINK_MAX),
+      ]) {
+        const hash = encodeSceneHash({ link, scene });
+        expect(hash.startsWith("#")).toBe(true);
+        expect(decodeSceneHash(hash), hash).toEqual({ link, scene });
+        // With or without its #.
+        expect(decodeSceneHash(hash.slice(1))).toEqual({ link, scene });
+      }
+    }
+  });
+
+  it("reads nothing from an empty or foreign hash", () => {
+    for (const hash of ["", "#", "#top", "#a=1&b=2", "#link=&scene="]) {
+      expect(decodeSceneHash(hash), hash).toEqual({});
+    }
+  });
+
+  it("drops a scene that isn't one", () => {
+    expect(
+      decodeSceneHash("#scene=garden&link=https%3A%2F%2Fqrdx.dev"),
+    ).toEqual({ link: "https://qrdx.dev" });
+    expect(decodeSceneHash("#scene=__proto__")).toEqual({});
+  });
+
+  it("drops a link that a scene wouldn't take", () => {
+    for (const link of [
+      "javascript:alert(1)",
+      "data:text/html,hi",
+      "mailto:a@example.com",
+      "qrdx.dev",
+      "/relative",
+      linkOf(SCENE_LINK_MAX + 1),
+    ]) {
+      const hash = `#${new URLSearchParams({ scene: "books", link })}`;
+      expect(decodeSceneHash(hash), link).toEqual({ scene: "books" });
+    }
+  });
+
+  it("trims a link written into the hash by hand", () => {
+    expect(decodeSceneHash("#link=%20https%3A%2F%2Fqrdx.dev%20")).toEqual({
+      link: "https://qrdx.dev",
+    });
+  });
+});

@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "اعرف المزيد"
+      "learnMore": "اعرف المزيد",
+      "upgradeTo": "الترقية إلى {plan}"
     }
   },
   "community": {
@@ -6224,7 +6225,6 @@
           "whilePausedScansGoTo": "أثناء الإيقاف المؤقت، تنتقل عمليات المسح إلى رابط URL الاحتياطي، أو إلى صفحة محايدة تفيد بأن «هذه الحملة متوقفة مؤقتًا». متاح في كل الخطط.",
           "lifecycleOnPlan": "كلمات المرور وتواريخ البدء والانتهاء وحدود المسح وروابط URL الاحتياطية جزء من خطة {plan}.",
           "lifecycleOnPaidPlan": "كلمات المرور وتواريخ البدء والانتهاء وحدود المسح وروابط URL الاحتياطية جزء من الخطة المدفوعة.",
-          "upgrade": "ترقية",
           "removePassword": "إزالة كلمة المرور",
           "visitorsTypeItOnceThat": "يكتبها الزائر مرة واحدة، ويبقى ذلك المتصفح مفتوحًا لمدة 6 ساعات. 4 أحرف على الأقل.",
           "clear": "إفراغ",
@@ -6333,7 +6333,6 @@
           "preciseLocationTurnedOff": "تم إيقاف الموقع الدقيق"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "مواقع المسح الدقيقة، من الماسحين الذين يختارون مشاركتها، جزء من {value}.",
           "preciseLocationsCouldntBeLoaded": "تعذّر تحميل المواقع الدقيقة حاليًا.",
           "turnItOnInSettings": "فعّله من الإعدادات",
           "noOneSharedTheirLocation": "لم يشارك أحد موقعه في هذه الفترة.",
@@ -6347,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, one {لم يطلب أي مسح تحديد الموقع خلال الشهر الأخير حتى الآن.} other {لم يطلب أي مسح تحديد الموقع خلال الأشهر الـ # الأخيرة حتى الآن.}}",
           "thisCodeDoesntAskScanners": "لا يطلب هذا الرمز من الماسحين مشاركة موقعهم.",
           "sharedByScannersWhoAllowedSince": "مشاركة من الماسحين الذين سمحوا بذلك، مقرّبة إلى نحو 100 م. منفصلة عن الدول والمدن المستندة إلى عنوان IP أعلاه. منذ {date}.",
-          "noScansAskedForASince": "لا توجد عمليات مسح طلبت الموقع منذ {date} حتى الآن."
+          "noScansAskedForASince": "لا توجد عمليات مسح طلبت الموقع منذ {date} حتى الآن.",
+          "gateTitle": "مواقع المسح الدقيقة",
+          "gateBody": "عندما يطلب الرمز ذلك، يمكن لمن يمسحونه اختيار مشاركة مكان وجودهم، وتظهر نقاطهم هنا مقرّبة إلى نحو 100 م. الموقع الدقيق جزء من {plan}."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "مواقع المسح الدقيقة، مقرّبة إلى نحو 100 م",
@@ -8416,10 +8417,8 @@
           "page": {
             "theClientPortalIsntAvailable": "بوابة العملاء غير متاحة على هذا الخادم بعد.",
             "theClientPortalIsOff": "بوابة العملاء غير متاحة على هذا الخادم، لذا لا يستطيع العملاء فتحها. يمكنك مع ذلك إزالتهم.",
-            "theClientPortalIsPart": "بوابة العملاء جزء من خطة {business}",
             "inviteAClientByEmail": "ادعُ عميلًا عبر البريد الإلكتروني وحدد المجلدات التي يراها: رموزه وتحليلات المسح وصفحاته المستضافة، للعرض فقط، تحت اسمك وشعارك ولونك.",
             "askAWorkspaceOwnerOr": "اطلب من مالك مساحة العمل أو عضو الفوترة الترقية.",
-            "howTheClientPortalWorks": "طريقة عمل بوابة العملاء",
             "thisWorkspacesPlanNoLonger": "لم تعد خطة مساحة العمل هذه تتضمن بوابة العملاء. لا يستطيع العملاء فتحها إلى أن تعود مساحة العمل إلى خطة {business}. يمكنك مع ذلك إزالتهم.",
             "portalAddress": "عنوان البوابة",
             "clientsSignInHereWith": "يسجّل العملاء الدخول من هنا برمز لمرة واحدة يُرسل إلى العنوان الذي دعوتهم عليه. يرون مجلداتهم فقط ولا يمكنهم تغيير أي شيء.",
@@ -8430,7 +8429,9 @@
             "giveClientsAReadOnly": "امنح عملاءك عرضًا للقراءة فقط للمجلدات التي تختارها، تحت اسمك وشعارك.",
             "clientPortal": "بوابة العملاء",
             "openThePortal": "فتح البوابة",
-            "portalLinkCopied": "تم نسخ رابط البوابة"
+            "portalLinkCopied": "تم نسخ رابط البوابة",
+            "gateTitle": "بوابة خاصة بعملائك",
+            "gatePlan": "بوابة العملاء جزء من {plan}."
           },
           "statsBrandingSection": {
             "clientBranding": "هوية العميل",
@@ -8546,7 +8547,8 @@
             "whoCanWorkInName": "من يمكنه العمل في {name}، وما الذي يمكنه فعله.",
             "team": "الفريق",
             "membersArePartOfPro": "الأعضاء جزء من {pro} و{business}.",
-            "askAWorkspaceOwnerOr": "اطلب من مالك مساحة العمل أو عضو الفوترة الترقية لإضافة أعضاء."
+            "askAWorkspaceOwnerOr": "اطلب من مالك مساحة العمل أو عضو الفوترة الترقية لإضافة أعضاء.",
+            "inviteGateBody": "ادعُ أشخاصًا عبر البريد الإلكتروني لإنشاء الرموز وإدارتها في مساحة العمل هذه، ولكل منهم دور يحدد ما يمكنه تغييره."
           }
         },
         "usage": {
@@ -8583,16 +8585,15 @@
             "all": "الكل",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} نقطة نهاية",
             "docs": "المستندات",
-            "webhooksArePartOfBusiness": "خطافات الويب جزء من Business",
-            "getASignedHttpsRequest": "احصل على طلب HTTPS موقَّع لحظة حدوث أي أمر: عمليات المسح (تُجمَّع كل دقيقة)، ومعالم المسح، والرموز الجديدة أو المعدّلة، وإرسالات النماذج. اربط Zapier أو Make أو n8n عبر REST hooks، وأرسل التنبيهات إلى Slack أو Discord.",
             "teamFeaturesFollowThePlan": "تتبع ميزات الفريق خطة مالكي الفريق. عندما يكون أحد مالكي الفريق على خطة Business تُتاح خطافات الويب للفريق.",
-            "howWebhooksWork": "كيف تعمل خطافات الويب",
             "yourEndpointsAreKeptBut": "تبقى نقاط النهاية لديك محفوظة، لكن لن يُرسل شيء حتى تعود مساحة العمل إلى Business. ما زال بإمكانك حذفها.",
             "onlyTeamOwnersAndAdmins": "يمكن لمالكي الفريق والمشرفين فقط إضافة نقاط النهاية أو تعديلها أو اختبارها.",
             "sendScansNewAndChanged": "أرسل عمليات المسح والرموز الجديدة والمعدّلة وردود النماذج إلى خادمك الخاص أو Zapier أو Make.",
             "thisTeamsPlanNoLonger": "لم تعد خطة هذا الفريق تتضمن خطافات الويب.",
             "yourPlanNoLongerIncludes": "لم تعد باقتك تتضمن Webhooks.",
-            "keptFor30Days": "الأحدث أولاً، ويُحتفظ بها لمدة 30 يوماً. تُعاد محاولة عمليات التسليم الفاشلة حتى {MAX_DELIVERY_ATTEMPTS, number} مرات مع فترات انتظار متزايدة."
+            "keptFor30Days": "الأحدث أولاً، ويُحتفظ بها لمدة 30 يوماً. تُعاد محاولة عمليات التسليم الفاشلة حتى {MAX_DELIVERY_ATTEMPTS, number} مرات مع فترات انتظار متزايدة.",
+            "gateTitle": "Webhooks لعمليات المسح والتغييرات",
+            "gateBody": "احصل على طلب HTTPS موقَّع عند مسح رموزك أو إنشائها أو تغييرها، أو عند إرسال نموذج، واربط Zapier أو Make أو n8n. Webhooks جزء من {plan}."
           }
         }
       },

@@ -1,5 +1,6 @@
 import { isLocalizedPath } from "@repo/i18n/paths";
 import type { MetadataRoute } from "next";
+import { stylePageEntries } from "@/components/sections/ai-art-styles/catalogue";
 import { isArtAvailable } from "@/lib/ai/art-availability";
 import { TYPE_SEGMENTS } from "@/lib/community/types";
 import { legalSource } from "@/lib/content-source";
@@ -102,6 +103,17 @@ function entries(docs: Entry[]): Entry[] {
             changeFrequency: "monthly",
             priority: 0.8,
           } satisfies Entry,
+          // A page per style and per style category, each style's with its
+          // preview (an image sitemap entry). Translated like /ai/art.
+          ...stylePageEntries().map(
+            ({ path, images }) =>
+              ({
+                url: url(path),
+                changeFrequency: "monthly",
+                priority: 0.6,
+                ...(images.length > 0 && { images: images.map(url) }),
+              }) satisfies Entry,
+          ),
         ]
       : []),
     {
@@ -138,6 +150,12 @@ function entries(docs: Entry[]): Entry[] {
       lastModified: pageDate("/scan"),
       changeFrequency: "monthly",
       priority: 0.8,
+    },
+    {
+      url: url("/qr-scenes"),
+      lastModified: pageDate("/qr-scenes"),
+      changeFrequency: "monthly",
+      priority: 0.6,
     },
     // The affiliate terms only where the program runs.
     ...legal

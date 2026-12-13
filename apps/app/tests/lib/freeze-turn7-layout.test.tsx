@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
 // What the second real render showed (freeze-render-2-result.md), pinned
 // in the markup since jsdom lays nothing out: on Plan & usage the Free plan
-// block keeps its heading and sentence on the left and its two buttons at
-// their own width on the right, with the preview's note a short block
-// under the buttons (not inside the row, where it stretched everything):
-// the card and the price first, then, quieter, how it ends;
+// card keeps its heading and sentence in its head and its two buttons at
+// their own width at the right of the footer strip, with the preview's
+// note the strip's note at the left (never inside the buttons' row, where
+// it stretched everything): the card and the price first, then, quieter,
+// how it ends;
 // in the codes rows a frozen or paused code's badges stay beside the title
 // on wide screens and go under it, with the short link, on phones; and an
 // exempt workspace's codes meter says what the keep page says. Rendered
@@ -58,8 +59,10 @@ vi.mock("@/app/(app)/dashboard/codes/_components/code-qr", () => ({
   ),
 }));
 
-const { PageSection } = await import("@/components/app-shell/page-section");
-const { PlanActions } = await import(
+const { SettingsSection } = await import(
+  "@/app/(app)/settings/account/_components/settings-section"
+);
+const { PlanActions, PlanTrialNote } = await import(
   "@/app/(app)/settings/usage/_components/plan-actions"
 );
 const { UsageMeters } = await import(
@@ -112,20 +115,19 @@ const WHEN_IT_ENDS = t("nav.proPreview.whenItEnds", {
   freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
 });
 
-describe("the Free plan block on Plan & usage (1)", () => {
+describe("the Free plan card on Plan & usage (1)", () => {
   // As the page composes it for a Free workspace that may start a preview:
-  // the plan line on the left, Upgrade and the preview on the right.
+  // the plan line in the head; Upgrade and the preview at the right of the
+  // footer strip, the trial's terms its note at the left.
   const block = () =>
     render(
-      <PageSection
-        action={
+      <SettingsSection
+        className="qs-plan"
+        description="Your static codes are free and never expire."
+        footer={
           <PlanActions
             manageBilling={null}
-            preview={{
-              source: "plan_usage",
-              note: NOTE,
-              whenItEnds: WHEN_IT_ENDS,
-            }}
+            preview={{ source: "plan_usage" }}
             upgrade={{
               label: "Upgrade to Pro",
               href: "/pricing",
@@ -133,41 +135,42 @@ describe("the Free plan block on Plan & usage (1)", () => {
             }}
           />
         }
-        description="Your static codes are free and never expire."
         id="plan"
+        note={<PlanTrialNote note={NOTE} whenItEnds={WHEN_IT_ENDS} />}
         title="Free plan"
       >
         <p>Codes you already have keep redirecting on every plan.</p>
-      </PageSection>,
+      </SettingsSection>,
     );
 
-  it("keeps the two buttons in one row and the note under them, once", async () => {
+  it("keeps the two buttons in one row and the note beside them, once", async () => {
     await block();
-    const action = container.querySelector("section > div > .shrink-0");
-    expect(action).not.toBeNull();
-    const [row, note, ...rest] = [
-      ...(action?.firstElementChild?.children ?? []),
-    ];
+    const foot = container.querySelector("section .qs-card-foot");
+    expect(foot).not.toBeNull();
+    // The strip holds the note first (the left), then the buttons' row.
+    const [note, row, ...rest] = [...(foot?.children ?? [])];
     expect(rest).toEqual([]);
+    expect(hasClass(note, "qs-card-note")).toBe(true);
+    expect(hasClass(row, "qs-card-acts")).toBe(true);
     // The row holds exactly the two buttons, each a flex item of its own.
     expect([...(row?.children ?? [])].map(text)).toEqual([
       "Upgrade to Pro",
       "Try Pro free for 14 days",
     ]);
-    expect(row?.querySelector("p")).toBeNull();
-    // The note is a sibling after the row, capped in width, and the
-    // button itself no longer carries one: the card and the price first,
-    // then how it ends in a quieter line.
-    expect(hasClass(note, "max-w-md")).toBe(true);
-    expect(hasClass(note, "text-pretty")).toBe(true);
+    expect(row?.querySelector("p, span.block")).toBeNull();
+    // The note is outside the row, and the button itself no longer
+    // carries one: the card and the price first, then how it ends in a
+    // quieter line.
     const [first, second, ...more] = [...(note?.children ?? [])];
     expect(more).toEqual([]);
-    expect(first?.tagName).toBe("P");
     expect(text(first)).toBe(NOTE);
-    expect(second?.tagName).toBe("P");
+    expect(hasClass(first, "block")).toBe(true);
     expect(text(second)).toBe(WHEN_IT_ENDS);
+    expect(hasClass(second, "block")).toBe(true);
     expect(hasClass(second, "text-muted-foreground/80")).toBe(true);
     expect(container.innerHTML.split("A card is needed").length - 1).toBe(1);
+    // The plan's sentence stays in the card's body, not in the strip.
+    expect(foot?.textContent).not.toContain("Codes you already have");
   });
 
   it("says the trial's terms: card, price, cancelling, reminder, AI, the date", async () => {

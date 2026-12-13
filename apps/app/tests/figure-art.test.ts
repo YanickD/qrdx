@@ -115,12 +115,24 @@ describe("QRdx figures", () => {
     for (const file of [
       ...sourceFiles(join(ROOT, "app")),
       ...sourceFiles(join(ROOT, "components")),
+      ...sourceFiles(join(ROOT, "ee")),
     ]) {
       if (file.startsWith(FIGURES_DIR)) continue;
       const source = readFileSync(file, "utf8");
-      if (!source.includes("HairlineFigure")) continue;
+      if (
+        !(source.includes("HairlineFigure") || source.includes("UpgradeGate"))
+      ) {
+        continue;
+      }
       for (const [, figure = ""] of source.matchAll(
         /<HairlineFigure\b[^>]*?\bfigure="([^"]+)"/g,
+      )) {
+        used.push(figure);
+      }
+      // An upgrade gate (components/limits/upgrade-gate.tsx) draws the figure
+      // it's given: its first figure="…" (its props hold JSX, so no [^>]).
+      for (const [, figure = ""] of source.matchAll(
+        /<UpgradeGate\b[\s\S]*?\bfigure="([^"]+)"/g,
       )) {
         used.push(figure);
       }
@@ -133,7 +145,8 @@ describe("QRdx figures", () => {
     // until round 4 took the 7 figures out of the home features section
     // (one visual per feature: the live demo), leaving 18; the clean public
     // pages (10 Dec 2026) took out /ai's and the scanner's isometric
-    // figures.
+    // figures. The upgrade gates (14 Dec 2026) moved the webhooks and
+    // domains figures into their gates, which the scan counts too.
     expect(used.length).toBeGreaterThanOrEqual(14);
     expect(used.filter((figure) => !names.has(figure))).toEqual([]);
   });

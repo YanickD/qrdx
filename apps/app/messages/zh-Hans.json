@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "了解更多"
+      "learnMore": "了解更多",
+      "upgradeTo": "升级到 {plan}"
     }
   },
   "community": {
@@ -6224,7 +6225,6 @@
           "whilePausedScansGoTo": "暂停期间，扫描会跳转到你的备用网址，或显示中性的“此活动已暂停”页面。所有套餐均可使用。",
           "lifecycleOnPlan": "密码、开始和结束日期、扫描次数限制以及备用 URL 包含在 {plan} 中。",
           "lifecycleOnPaidPlan": "密码、开始和结束日期、扫描次数限制以及备用 URL 包含在付费套餐中。",
-          "upgrade": "升级",
           "removePassword": "移除密码",
           "visitorsTypeItOnceThat": "访客只需输入一次，该浏览器将在 6 小时内保持解锁状态。至少 4 个字符。",
           "clear": "清除",
@@ -6333,7 +6333,6 @@
           "preciseLocationTurnedOff": "已关闭精确位置"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "来自自愿共享位置的扫描者的精确扫描位置，包含在 {value} 中。",
           "preciseLocationsCouldntBeLoaded": "暂时无法加载精确位置。",
           "turnItOnInSettings": "在设置中开启",
           "noOneSharedTheirLocation": "此期间没有人共享位置。",
@@ -6347,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, other {最近 # 个月内暂无扫描请求位置信息。}}",
           "thisCodeDoesntAskScanners": "此二维码不会向扫描者请求位置。",
           "sharedByScannersWhoAllowedSince": "由允许共享位置的扫描者提供，取整至约 100 米。与上方基于 IP 的国家和城市数据相互独立。自 {date} 起。",
-          "noScansAskedForASince": "自 {date} 起，暂无扫描请求位置信息。"
+          "noScansAskedForASince": "自 {date} 起，暂无扫描请求位置信息。",
+          "gateTitle": "精确扫描位置",
+          "gateBody": "当二维码发出请求时，扫描者可以选择分享自己所在的位置，这些位置点会显示在此处，精度约为 100 米。精确位置属于 {plan} 的功能。"
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "精确扫描位置，取整到约 100 米",
@@ -8416,10 +8417,8 @@
           "page": {
             "theClientPortalIsntAvailable": "此服务器暂不支持客户门户。",
             "theClientPortalIsOff": "此服务器未开放客户门户，客户无法打开。您仍然可以移除这些客户。",
-            "theClientPortalIsPart": "客户门户属于 {business} 的功能",
             "inviteAClientByEmail": "通过电子邮件邀请客户，并选择他们可查看的文件夹：包括其二维码、扫描分析和托管页面，仅可只读查看，并以你的名称、标志和颜色呈现。",
             "askAWorkspaceOwnerOr": "请联系工作区所有者或账单成员升级。",
-            "howTheClientPortalWorks": "客户门户的使用方式",
             "thisWorkspacesPlanNoLonger": "此工作区的套餐已不再包含客户门户。在工作区重新升级到 {business} 之前，客户无法打开门户，但你仍可以移除他们。",
             "portalAddress": "门户地址",
             "clientsSignInHereWith": "客户在此使用发送到受邀邮箱的一次性验证码登录。他们只能看到自己的文件夹，无法更改任何内容。",
@@ -8430,7 +8429,9 @@
             "giveClientsAReadOnly": "让客户以你的名称和徽标，只读查看你所选的文件夹。",
             "clientPortal": "客户门户",
             "openThePortal": "打开门户",
-            "portalLinkCopied": "已复制门户链接"
+            "portalLinkCopied": "已复制门户链接",
+            "gateTitle": "为您的客户提供专属门户",
+            "gatePlan": "客户门户属于 {plan} 的功能。"
           },
           "statsBrandingSection": {
             "clientBranding": "客户品牌",
@@ -8546,7 +8547,8 @@
             "whoCanWorkInName": "谁可以在 {name} 中工作，以及他们可以执行哪些操作。",
             "team": "团队",
             "membersArePartOfPro": "成员功能包含在 {pro} 和 {business} 中。",
-            "askAWorkspaceOwnerOr": "请联系工作区所有者或账单成员升级套餐，以添加成员。"
+            "askAWorkspaceOwnerOr": "请联系工作区所有者或账单成员升级套餐，以添加成员。",
+            "inviteGateBody": "通过电子邮件邀请他人在此工作区创建和管理二维码，每个人都有一个角色，用来决定其可以修改的内容。"
           }
         },
         "usage": {
@@ -8583,16 +8585,15 @@
             "all": "全部",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} 个端点",
             "docs": "文档",
-            "webhooksArePartOfBusiness": "Webhook 属于 Business 套餐功能",
-            "getASignedHttpsRequest": "事件一发生，就能收到带签名的 HTTPS 请求：扫描（每分钟批量发送）、扫描里程碑、新建或更改的二维码以及表单提交。通过 REST hooks 连接 Zapier、Make 或 n8n，并向 Slack 或 Discord 推送提醒。",
             "teamFeaturesFollowThePlan": "团队功能取决于团队所有者的套餐。只要有一位团队所有者使用 Business，该团队即可使用 Webhook。",
-            "howWebhooksWork": "Webhook 的工作方式",
             "yourEndpointsAreKeptBut": "您的端点会被保留，但在工作区重新升级到 Business 之前不会发送任何内容。您仍然可以删除它们。",
             "onlyTeamOwnersAndAdmins": "只有团队所有者和管理员可以添加、更改或测试端点。",
             "sendScansNewAndChanged": "将扫描、新建和更改的二维码以及表单回复发送到您自己的服务器、Zapier 或 Make。",
             "thisTeamsPlanNoLonger": "此团队的套餐不再包含 Webhook。",
             "yourPlanNoLongerIncludes": "您的套餐不再包含 Webhook。",
-            "keptFor30Days": "按时间倒序排列，保留 30 天。投递失败时最多重试 {MAX_DELIVERY_ATTEMPTS, number} 次，重试间隔逐渐延长。"
+            "keptFor30Days": "按时间倒序排列，保留 30 天。投递失败时最多重试 {MAX_DELIVERY_ATTEMPTS, number} 次，重试间隔逐渐延长。",
+            "gateTitle": "扫描与变更的 Webhook 通知",
+            "gateBody": "当您的二维码被扫描、创建或更改，或有表单提交时，您会收到一条带签名的 HTTPS 请求，还可以连接 Zapier、Make 或 n8n。Webhook 属于 {plan} 的功能。"
           }
         }
       },

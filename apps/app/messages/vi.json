@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "Tìm hiểu thêm"
+      "learnMore": "Tìm hiểu thêm",
+      "upgradeTo": "Nâng cấp lên {plan}"
     }
   },
   "community": {
@@ -6224,7 +6225,6 @@
           "whilePausedScansGoTo": "Khi tạm dừng, các lượt quét sẽ chuyển đến URL dự phòng của bạn hoặc một trang trung lập \"chiến dịch này đang tạm dừng\". Có sẵn ở mọi gói.",
           "lifecycleOnPlan": "Mật khẩu, ngày bắt đầu và kết thúc, giới hạn lượt quét và URL dự phòng thuộc gói {plan}.",
           "lifecycleOnPaidPlan": "Mật khẩu, ngày bắt đầu và kết thúc, giới hạn lượt quét và URL dự phòng thuộc các gói trả phí.",
-          "upgrade": "Nâng cấp",
           "removePassword": "Xóa mật khẩu",
           "visitorsTypeItOnceThat": "Khách truy cập chỉ cần nhập một lần; trình duyệt đó sẽ được mở khóa trong 6 giờ. Tối thiểu 4 ký tự.",
           "clear": "Xóa",
@@ -6333,7 +6333,6 @@
           "preciseLocationTurnedOff": "Đã tắt vị trí chính xác"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "Vị trí quét chính xác, từ những người quét chọn chia sẻ, nằm trong {value}.",
           "preciseLocationsCouldntBeLoaded": "Hiện chưa thể tải vị trí chính xác.",
           "turnItOnInSettings": "Bật trong Cài đặt",
           "noOneSharedTheirLocation": "Không ai chia sẻ vị trí trong khoảng thời gian này.",
@@ -6347,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, other {Chưa có lượt quét nào yêu cầu vị trí trong # tháng qua.}}",
           "thisCodeDoesntAskScanners": "Mã này không hỏi người quét về vị trí của họ.",
           "sharedByScannersWhoAllowedSince": "Do những người quét đã cho phép chia sẻ, được làm tròn đến khoảng 100 m. Tách biệt với các quốc gia và thành phố dựa trên IP ở trên. Từ {date}.",
-          "noScansAskedForASince": "Chưa có lượt quét nào được hỏi vị trí kể từ {date}."
+          "noScansAskedForASince": "Chưa có lượt quét nào được hỏi vị trí kể từ {date}.",
+          "gateTitle": "Vị trí lượt quét chính xác",
+          "gateBody": "Khi một mã yêu cầu, người quét có thể chọn chia sẻ vị trí của họ, và các điểm đó sẽ hiển thị ở đây, được làm tròn đến khoảng 100 m. Vị trí chính xác nằm trong {plan}."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "Vị trí quét chính xác, được làm tròn đến khoảng 100 m",
@@ -8416,10 +8417,8 @@
           "page": {
             "theClientPortalIsntAvailable": "Cổng khách hàng hiện chưa có trên máy chủ này.",
             "theClientPortalIsOff": "Cổng khách hàng không có trên máy chủ này nên khách hàng không thể mở. Bạn vẫn có thể xóa họ.",
-            "theClientPortalIsPart": "Cổng khách hàng là một phần của gói {business}",
             "inviteAClientByEmail": "Mời khách hàng qua email và chọn các thư mục họ được xem: mã của họ, phân tích lượt quét và trang được lưu trữ, chỉ để xem, dưới tên, logo và màu của bạn.",
             "askAWorkspaceOwnerOr": "Hãy nhờ chủ sở hữu không gian làm việc hoặc thành viên phụ trách thanh toán nâng cấp.",
-            "howTheClientPortalWorks": "Cổng khách hàng hoạt động thế nào",
             "thisWorkspacesPlanNoLonger": "Gói hiện tại của không gian làm việc này không còn bao gồm cổng khách hàng. Khách hàng không thể mở cổng cho đến khi không gian làm việc dùng lại gói {business}. Bạn vẫn có thể xóa họ.",
             "portalAddress": "Địa chỉ cổng",
             "clientsSignInHereWith": "Khách hàng đăng nhập tại đây bằng mã dùng một lần gửi đến địa chỉ email bạn đã mời. Họ chỉ thấy các thư mục của mình và không thể thay đổi gì.",
@@ -8430,7 +8429,9 @@
             "giveClientsAReadOnly": "Cho khách hàng xem các thư mục bạn chọn ở chế độ chỉ đọc, dưới tên và logo của chính bạn.",
             "clientPortal": "Cổng khách hàng",
             "openThePortal": "Mở cổng",
-            "portalLinkCopied": "Đã sao chép liên kết cổng"
+            "portalLinkCopied": "Đã sao chép liên kết cổng",
+            "gateTitle": "Cổng thông tin cho khách hàng",
+            "gatePlan": "Cổng khách hàng nằm trong {plan}."
           },
           "statsBrandingSection": {
             "clientBranding": "Thương hiệu khách hàng",
@@ -8546,7 +8547,8 @@
             "whoCanWorkInName": "Ai có thể làm việc trong {name} và họ có thể làm gì.",
             "team": "Nhóm",
             "membersArePartOfPro": "Thành viên là một phần của {pro} và {business}.",
-            "askAWorkspaceOwnerOr": "Hãy nhờ chủ sở hữu hoặc thành viên thanh toán của không gian làm việc nâng cấp gói để thêm thành viên."
+            "askAWorkspaceOwnerOr": "Hãy nhờ chủ sở hữu hoặc thành viên thanh toán của không gian làm việc nâng cấp gói để thêm thành viên.",
+            "inviteGateBody": "Mời mọi người qua email để tạo và quản lý mã trong không gian làm việc này, mỗi người có một vai trò quy định những gì họ có thể thay đổi."
           }
         },
         "usage": {
@@ -8583,16 +8585,15 @@
             "all": "Tất cả",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} endpoint",
             "docs": "Tài liệu",
-            "webhooksArePartOfBusiness": "Webhook nằm trong gói Business",
-            "getASignedHttpsRequest": "Nhận yêu cầu HTTPS có chữ ký ngay khi có sự kiện xảy ra: lượt quét (gộp theo từng phút), các mốc lượt quét, mã mới hoặc được thay đổi và các lượt gửi biểu mẫu. Kết nối Zapier, Make hoặc n8n bằng REST hook, và đăng cảnh báo lên Slack hoặc Discord.",
             "teamFeaturesFollowThePlan": "Các tính năng nhóm đi theo gói của chủ sở hữu nhóm. Khi một chủ sở hữu nhóm dùng gói Business, webhook sẽ được mở khóa cho cả nhóm.",
-            "howWebhooksWork": "Cách webhook hoạt động",
             "yourEndpointsAreKeptBut": "Các endpoint của bạn vẫn được giữ lại nhưng sẽ không có gì được gửi cho đến khi không gian làm việc dùng lại gói Business. Bạn vẫn có thể xóa chúng.",
             "onlyTeamOwnersAndAdmins": "Chỉ chủ sở hữu và quản trị viên của nhóm mới có thể thêm, thay đổi hoặc kiểm tra endpoint.",
             "sendScansNewAndChanged": "Gửi lượt quét, mã mới và mã được thay đổi, cũng như phản hồi biểu mẫu đến máy chủ riêng của bạn, Zapier hoặc Make.",
             "thisTeamsPlanNoLonger": "Gói của nhóm này không còn bao gồm webhook.",
             "yourPlanNoLongerIncludes": "Gói của bạn không còn bao gồm webhook.",
-            "keptFor30Days": "Mới nhất hiển thị trước, được lưu giữ trong 30 ngày. Các lần gửi thất bại sẽ được thử lại tối đa {MAX_DELIVERY_ATTEMPTS, number} lần với thời gian chờ tăng dần."
+            "keptFor30Days": "Mới nhất hiển thị trước, được lưu giữ trong 30 ngày. Các lần gửi thất bại sẽ được thử lại tối đa {MAX_DELIVERY_ATTEMPTS, number} lần với thời gian chờ tăng dần.",
+            "gateTitle": "Webhook cho lượt quét và thay đổi",
+            "gateBody": "Nhận yêu cầu HTTPS đã ký khi mã của bạn được quét, tạo hoặc thay đổi, hoặc khi một biểu mẫu được gửi, và kết nối Zapier, Make hoặc n8n. Webhook nằm trong {plan}."
           }
         }
       },

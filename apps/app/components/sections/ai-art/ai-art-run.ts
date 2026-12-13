@@ -24,7 +24,11 @@ export interface AIArtRun {
   failed: number;
   /** Exactly what the QR code encodes */
   text: string;
-  /** How the code sits in the artwork (for the printed size in mockups) */
+  /**
+   * How the code sits in the artwork, as the response said: for the printed
+   * size in mockups, and where the print copy and the plain-code view look
+   * for the code (lib/art-print)
+   */
   mode?: ArtMode;
   visibility: number;
   creativity: number;
