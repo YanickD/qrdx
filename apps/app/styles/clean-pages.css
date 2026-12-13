@@ -1733,30 +1733,12 @@
 .qx-clean .qx-ra-code {
   padding: 11%;
 }
-.qx-clean .qx-ra-switch {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--hc-line2);
-}
-.qx-clean .qx-ra-switch button {
-  height: 40px;
-  font-size: 14px;
-  color: var(--hc-mute);
-  background: var(--hc-bg);
-}
-.qx-clean .qx-ra-switch button + button {
-  border-inline-start: 1px solid var(--hc-line2);
-}
-.qx-clean .qx-ra-switch button[aria-pressed="true"] {
-  color: var(--hc-ink);
-  background: var(--hc-bg2);
-}
-.qx-clean .qx-ra-switch button:focus-visible {
-  outline: 2px solid var(--hc-blue);
-  outline-offset: -2px;
+.qx-clean .qx-ra-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 .qx-clean .qx-ra-taken {
   position: relative;
