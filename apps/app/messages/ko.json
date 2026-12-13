@@ -156,8 +156,8 @@
         "short": "가이드와 소식"
       },
       "changelog": {
-        "description": "QRdx의 새로운 소식",
-        "short": "새로운 소식"
+        "description": "QRdx의 모든 릴리스와 변경 사항",
+        "short": "릴리스 노트"
       },
       "tools": {
         "description": "스캐너, 스캔 검사기, 인쇄 크기 등",
@@ -6587,7 +6587,9 @@
           "copyScansFromZero": "새 단축 링크 {link}. 스캔 횟수는 처음부터 다시 집계돼요.",
           "movedToTrash": "휴지통으로 이동했어요",
           "codeRestored": "코드를 복원했어요",
-          "frozen": "동결: 링크, 디자인, 설정을 변경할 수 없어요"
+          "frozen": "동결: 링크, 디자인, 설정을 변경할 수 없어요",
+          "downloadJpg": "JPG 다운로드",
+          "changeType": "유형 변경"
         },
         "codeOptions": {
           "on": "(켜짐)",
@@ -6647,11 +6649,15 @@
           "frozenNote": "동결: 이 워크스페이스는 무료 플랜이고 활성 코드가 무료 플랜에 포함된 수보다 많아요. 그래서 이 코드는 계속 리디렉션되고 스캔도 기록되지만, 변경할 수 없고 분석을 보려면 업그레이드가 필요해요. 일시중지, 재개, 보관, 다운로드는 그대로 사용할 수 있어요.",
           "frozenUpgrade": "업그레이드",
           "frozenChoose": "유지할 코드 선택",
-          "howItWorks": "작동 방식"
+          "howItWorks": "작동 방식",
+          "editPage": "페이지 편집",
+          "openPage": "페이지 열기"
         },
         "codeQr": {
           "gifWouldNotScan": "GIF는 256가지 색상만 담을 수 있는데, 이 디자인은 더 많은 색상이 필요해요. 256색으로 줄이면 더 이상 스캔되지 않아요. 대신 PNG로 다운로드하세요.",
-          "downloadFailedPleaseTryAgain": "다운로드하지 못했어요. 다시 시도해 주세요."
+          "downloadFailedPleaseTryAgain": "다운로드하지 못했어요. 다시 시도해 주세요.",
+          "printReady": "인쇄용 PDF 또는 EPS…",
+          "download": "다운로드"
         },
         "codesCards": {
           "favorite": "즐겨찾기",
@@ -8656,7 +8662,8 @@
           "noSharedThemesYetUse": "공유 테마가 아직 없어요. 아래 내 테마 중 하나에서 \"이 워크스페이스로 복사\"를 사용하세요.",
           "noSharedThemesYetOwners": "공유 테마가 아직 없어요. 소유자와 관리자가 여기서 테마를 공유할 수 있어요.",
           "askAWorkspaceOwnerTo": "워크스페이스 소유자에게 업그레이드를 요청하세요.",
-          "showMoreThemes": "테마 더 보기"
+          "showMoreThemes": "테마 더 보기",
+          "onlyOwnersAndAdminsEdit": "소유자와 관리자만 편집할 수 있어요."
         }
       },
       "home": {

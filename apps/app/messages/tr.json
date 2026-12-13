@@ -156,8 +156,8 @@
         "short": "Rehberler ve haberler"
       },
       "changelog": {
-        "description": "QRdx'te neler yeni",
-        "short": "Yenilikler"
+        "description": "Tüm QRdx sürümleri ve neler değişti",
+        "short": "Sürüm notları"
       },
       "tools": {
         "description": "Tarayıcı, tarama denetleyici, baskı boyutu ve daha fazlası",
@@ -6587,7 +6587,9 @@
           "copyScansFromZero": "Yeni kısa bağlantı: {link}. Taramalar sıfırdan başlar.",
           "movedToTrash": "Çöp kutusuna taşındı",
           "codeRestored": "Kod geri yüklendi",
-          "frozen": "Dondurulmuş: bağlantı, tasarım ve ayarlar değiştirilemez"
+          "frozen": "Dondurulmuş: bağlantı, tasarım ve ayarlar değiştirilemez",
+          "downloadJpg": "JPG indir",
+          "changeType": "Türü değiştir"
         },
         "codeOptions": {
           "on": "(açık)",
@@ -6647,11 +6649,15 @@
           "frozenNote": "Dondurulmuş: bu çalışma alanı Ücretsiz planda ve Ücretsiz planın içerdiğinden daha fazla etkin koda sahip. Bu nedenle bu kod yönlendirmeye ve taramaları kaydetmeye devam eder, ancak değiştirilemez ve analitiğini görüntülemek için yükseltme gerekir. Duraklatma, devam ettirme, arşivleme ve indirme yine de çalışır.",
           "frozenUpgrade": "Yükselt",
           "frozenChoose": "Hangi kodların kalacağını seçin",
-          "howItWorks": "Nasıl çalışır"
+          "howItWorks": "Nasıl çalışır",
+          "editPage": "Sayfayı düzenle",
+          "openPage": "Sayfayı aç"
         },
         "codeQr": {
           "gifWouldNotScan": "Bir GIF 256 renk içerir ve bu tasarımın daha fazlasına ihtiyacı var: 256 renge düşürülürse artık taranamaz. Bunun yerine PNG indirin.",
-          "downloadFailedPleaseTryAgain": "İndirme başarısız oldu. Lütfen tekrar deneyin."
+          "downloadFailedPleaseTryAgain": "İndirme başarısız oldu. Lütfen tekrar deneyin.",
+          "printReady": "Baskıya hazır PDF veya EPS…",
+          "download": "İndir"
         },
         "codesCards": {
           "favorite": "Favori",
@@ -8656,7 +8662,8 @@
           "noSharedThemesYetUse": "Henüz paylaşılan tema yok. Aşağıdaki temalarınızdan birinde \"Bu çalışma alanına kopyala\" seçeneğini kullanın.",
           "noSharedThemesYetOwners": "Henüz paylaşılan tema yok. Sahipler ve yöneticiler temaları buradan paylaşabilir.",
           "askAWorkspaceOwnerTo": "Bir çalışma alanı sahisinden yükseltme yapmasını isteyin.",
-          "showMoreThemes": "Daha fazla tema göster"
+          "showMoreThemes": "Daha fazla tema göster",
+          "onlyOwnersAndAdminsEdit": "Bunları yalnızca sahipler ve yöneticiler düzenleyebilir."
         }
       },
       "home": {

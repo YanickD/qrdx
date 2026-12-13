@@ -156,8 +156,8 @@
         "short": "指南和新闻"
       },
       "changelog": {
-        "description": "QRdx 的最新动态",
-        "short": "最新动态"
+        "description": "QRdx 的每次发布及更新内容",
+        "short": "发布说明"
       },
       "tools": {
         "description": "扫描器、扫描检查器、打印尺寸等",
@@ -6587,7 +6587,9 @@
           "copyScansFromZero": "新的短链接：{link}。扫描次数从零开始计算。",
           "movedToTrash": "已移至回收站",
           "codeRestored": "二维码已恢复",
-          "frozen": "冻结：无法更改链接、设计和设置"
+          "frozen": "冻结：无法更改链接、设计和设置",
+          "downloadJpg": "下载 JPG",
+          "changeType": "更改类型"
         },
         "codeOptions": {
           "on": "（已开启）",
@@ -6647,11 +6649,15 @@
           "frozenNote": "冻结：此工作区使用免费版，活跃二维码数量超出免费版包含的数量，因此该二维码仍会继续跳转并记录扫描，但无法修改，其分析数据需升级后才能查看。暂停、恢复、归档和下载仍可使用。",
           "frozenUpgrade": "升级",
           "frozenChoose": "选择要保留的二维码",
-          "howItWorks": "工作原理"
+          "howItWorks": "工作原理",
+          "editPage": "编辑页面",
+          "openPage": "打开页面"
         },
         "codeQr": {
           "gifWouldNotScan": "GIF 仅支持 256 种颜色，而此设计需要更多颜色：缩减到 256 色后将无法扫描。请改为下载 PNG。",
-          "downloadFailedPleaseTryAgain": "下载失败，请重试。"
+          "downloadFailedPleaseTryAgain": "下载失败，请重试。",
+          "printReady": "可印刷的 PDF 或 EPS…",
+          "download": "下载"
         },
         "codesCards": {
           "favorite": "收藏",
@@ -8656,7 +8662,8 @@
           "noSharedThemesYetUse": "还没有共享主题。请对下方你的某个主题使用“复制到此工作区”。",
           "noSharedThemesYetOwners": "还没有共享主题。所有者和管理员可以在此共享主题。",
           "askAWorkspaceOwnerTo": "请联系工作区所有者升级。",
-          "showMoreThemes": "显示更多主题"
+          "showMoreThemes": "显示更多主题",
+          "onlyOwnersAndAdminsEdit": "只有所有者和管理员可以编辑这些内容。"
         }
       },
       "home": {

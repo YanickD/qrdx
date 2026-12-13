@@ -156,8 +156,8 @@
         "short": "ガイドとニュース"
       },
       "changelog": {
-        "description": "QRdxの最新情報",
-        "short": "新着情報"
+        "description": "QRdxの全リリースと変更内容",
+        "short": "リリースノート"
       },
       "tools": {
         "description": "スキャナー、スキャンチェッカー、印刷サイズなど",
@@ -6587,7 +6587,9 @@
           "copyScansFromZero": "新しい短縮リンク {link}。スキャン数は0から始まります。",
           "movedToTrash": "ゴミ箱に移動しました",
           "codeRestored": "コードを復元しました",
-          "frozen": "凍結中：リンク、デザイン、設定は変更できません"
+          "frozen": "凍結中：リンク、デザイン、設定は変更できません",
+          "downloadJpg": "JPGをダウンロード",
+          "changeType": "タイプを変更"
         },
         "codeOptions": {
           "on": "(オン)",
@@ -6647,11 +6649,15 @@
           "frozenNote": "凍結：このワークスペースはフリープランで、フリーに含まれる数を超えるアクティブなコードがあるため、このコードはリダイレクトとスキャンの記録を続けますが、変更はできず、アナリティクスを表示するにはアップグレードが必要です。一時停止、再開、アーカイブ、ダウンロードは引き続きご利用いただけます。",
           "frozenUpgrade": "アップグレード",
           "frozenChoose": "残すコードを選択",
-          "howItWorks": "仕組み"
+          "howItWorks": "仕組み",
+          "editPage": "ページを編集",
+          "openPage": "ページを開く"
         },
         "codeQr": {
           "gifWouldNotScan": "GIFで使える色は256色までですが、このデザインにはそれ以上の色が必要です。256色に減らすとスキャンできなくなります。代わりにPNGをダウンロードしてください。",
-          "downloadFailedPleaseTryAgain": "ダウンロードに失敗しました。もう一度お試しください。"
+          "downloadFailedPleaseTryAgain": "ダウンロードに失敗しました。もう一度お試しください。",
+          "printReady": "印刷用のPDFまたはEPS…",
+          "download": "ダウンロード"
         },
         "codesCards": {
           "favorite": "お気に入り",
@@ -8656,7 +8662,8 @@
           "noSharedThemesYetUse": "共有テーマはまだありません。下のテーマで「このワークスペースにコピー」を使用してください。",
           "noSharedThemesYetOwners": "共有テーマはまだありません。オーナーと管理者はここでテーマを共有できます。",
           "askAWorkspaceOwnerTo": "ワークスペースのオーナーにアップグレードを依頼してください。",
-          "showMoreThemes": "テーマをさらに表示"
+          "showMoreThemes": "テーマをさらに表示",
+          "onlyOwnersAndAdminsEdit": "これらを編集できるのは、オーナーと管理者のみです。"
         }
       },
       "home": {

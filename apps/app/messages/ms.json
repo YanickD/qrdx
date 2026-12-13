@@ -156,8 +156,8 @@
         "short": "Panduan dan berita"
       },
       "changelog": {
-        "description": "Perkara baharu di QRdx",
-        "short": "Terbaharu"
+        "description": "Setiap keluaran QRdx dan perubahannya",
+        "short": "Nota keluaran"
       },
       "tools": {
         "description": "Pengimbas, penyemak imbasan, saiz cetakan dan banyak lagi",
@@ -6587,7 +6587,9 @@
           "copyScansFromZero": "Pautan pendek baharu {link}. Imbasan bermula dari sifar.",
           "movedToTrash": "Dialih ke tong sampah",
           "codeRestored": "Kod dipulihkan",
-          "frozen": "Dibekukan: pautan, reka bentuk dan tetapan tidak boleh diubah"
+          "frozen": "Dibekukan: pautan, reka bentuk dan tetapan tidak boleh diubah",
+          "downloadJpg": "Muat turun JPG",
+          "changeType": "Tukar jenis"
         },
         "codeOptions": {
           "on": "(hidup)",
@@ -6647,11 +6649,15 @@
           "frozenNote": "Dibekukan: ruang kerja ini menggunakan pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam pelan Percuma, jadi kod ini terus mengubah hala dan merekodkan imbasan, tetapi tidak boleh diubah dan analitiknya memerlukan naik taraf untuk dilihat. Jeda, sambung semula, arkib dan muat turun masih berfungsi.",
           "frozenUpgrade": "Naik taraf",
           "frozenChoose": "Pilih kod yang ingin disimpan",
-          "howItWorks": "Cara ia berfungsi"
+          "howItWorks": "Cara ia berfungsi",
+          "editPage": "Edit halaman",
+          "openPage": "Buka halaman"
         },
         "codeQr": {
           "gifWouldNotScan": "GIF hanya menyokong 256 warna, dan reka bentuk ini memerlukan lebih banyak: jika dikurangkan kepada 256, kod ini tidak lagi boleh diimbas. Muat turun PNG sebaliknya.",
-          "downloadFailedPleaseTryAgain": "Muat turun gagal. Sila cuba lagi."
+          "downloadFailedPleaseTryAgain": "Muat turun gagal. Sila cuba lagi.",
+          "printReady": "PDF atau EPS sedia cetak…",
+          "download": "Muat turun"
         },
         "codesCards": {
           "favorite": "Kegemaran",
@@ -8656,7 +8662,8 @@
           "noSharedThemesYetUse": "Belum ada tema dikongsi. Gunakan \"Salin ke ruang kerja ini\" pada salah satu tema anda di bawah.",
           "noSharedThemesYetOwners": "Belum ada tema dikongsi. Pemilik dan pentadbir boleh berkongsi tema di sini.",
           "askAWorkspaceOwnerTo": "Minta pemilik ruang kerja menaik taraf.",
-          "showMoreThemes": "Tunjuk lagi tema"
+          "showMoreThemes": "Tunjuk lagi tema",
+          "onlyOwnersAndAdminsEdit": "Hanya pemilik dan pentadbir boleh mengedit ini."
         }
       },
       "home": {

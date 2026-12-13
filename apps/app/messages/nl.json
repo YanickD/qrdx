@@ -156,8 +156,8 @@
         "short": "Gidsen en nieuws"
       },
       "changelog": {
-        "description": "Nieuw in QRdx",
-        "short": "Nieuw"
+        "description": "Elke QRdx-release en wat er veranderde",
+        "short": "Release-notes"
       },
       "tools": {
         "description": "Scanner, scancontrole, printformaat en meer",
@@ -6587,7 +6587,9 @@
           "copyScansFromZero": "Nieuwe korte link {link}. Scans beginnen bij nul.",
           "movedToTrash": "Naar prullenbak verplaatst",
           "codeRestored": "Code hersteld",
-          "frozen": "Bevroren: de link, het ontwerp en de instellingen kunnen niet worden gewijzigd"
+          "frozen": "Bevroren: de link, het ontwerp en de instellingen kunnen niet worden gewijzigd",
+          "downloadJpg": "Download JPG",
+          "changeType": "Type wijzigen"
         },
         "codeOptions": {
           "on": "(aan)",
@@ -6647,11 +6649,15 @@
           "frozenNote": "Bevroren: deze werkruimte staat op Gratis met meer actieve codes dan Gratis bevat. Deze code blijft daarom doorsturen en scans vastleggen, maar kan niet worden gewijzigd en voor de analyses is een upgrade nodig. Pauzeren, hervatten, archiveren en downloaden werken nog steeds.",
           "frozenUpgrade": "Upgraden",
           "frozenChoose": "Kies welke codes je houdt",
-          "howItWorks": "Hoe het werkt"
+          "howItWorks": "Hoe het werkt",
+          "editPage": "Pagina bewerken",
+          "openPage": "Pagina openen"
         },
         "codeQr": {
           "gifWouldNotScan": "Een GIF bevat 256 kleuren en dit ontwerp heeft er meer nodig: teruggebracht tot 256 is de code niet meer te scannen. Download in plaats daarvan een PNG.",
-          "downloadFailedPleaseTryAgain": "Downloaden mislukt. Probeer het opnieuw."
+          "downloadFailedPleaseTryAgain": "Downloaden mislukt. Probeer het opnieuw.",
+          "printReady": "Drukklare PDF of EPS…",
+          "download": "Downloaden"
         },
         "codesCards": {
           "favorite": "Favoriet",
@@ -8656,7 +8662,8 @@
           "noSharedThemesYetUse": "Nog geen gedeelde thema’s. Gebruik “Kopiëren naar deze workspace” bij een van je thema’s hieronder.",
           "noSharedThemesYetOwners": "Nog geen gedeelde thema’s. Eigenaren en beheerders kunnen hier thema’s delen.",
           "askAWorkspaceOwnerTo": "Vraag een workspace-eigenaar om te upgraden.",
-          "showMoreThemes": "Meer thema’s tonen"
+          "showMoreThemes": "Meer thema’s tonen",
+          "onlyOwnersAndAdminsEdit": "Alleen eigenaren en beheerders kunnen deze bewerken."
         }
       },
       "home": {

@@ -156,8 +156,8 @@
         "short": "Panduan dan berita"
       },
       "changelog": {
-        "description": "Yang baru di QRdx",
-        "short": "Yang baru"
+        "description": "Semua rilis QRdx dan perubahannya",
+        "short": "Catatan rilis"
       },
       "tools": {
         "description": "Pemindai, pengecek pemindaian, ukuran cetak, dan lainnya",
@@ -6587,7 +6587,9 @@
           "copyScansFromZero": "Tautan pendek baru {link}. Pemindaian dimulai dari nol.",
           "movedToTrash": "Dipindahkan ke sampah",
           "codeRestored": "Kode dipulihkan",
-          "frozen": "Dibekukan: tautan, desain, dan pengaturan tidak dapat diubah"
+          "frozen": "Dibekukan: tautan, desain, dan pengaturan tidak dapat diubah",
+          "downloadJpg": "Unduh JPG",
+          "changeType": "Ubah jenis"
         },
         "codeOptions": {
           "on": "(aktif)",
@@ -6647,11 +6649,15 @@
           "frozenNote": "Dibekukan: ruang kerja ini menggunakan paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga kode ini tetap mengalihkan dan mencatat pemindaian, tetapi tidak dapat diubah dan analitiknya perlu upgrade untuk dilihat. Menjeda, melanjutkan, mengarsipkan, dan mengunduh tetap berfungsi.",
           "frozenUpgrade": "Tingkatkan",
           "frozenChoose": "Pilih kode yang dipertahankan",
-          "howItWorks": "Cara kerjanya"
+          "howItWorks": "Cara kerjanya",
+          "editPage": "Edit halaman",
+          "openPage": "Buka halaman"
         },
         "codeQr": {
           "gifWouldNotScan": "GIF hanya mendukung 256 warna, sedangkan desain ini membutuhkan lebih banyak: jika dikurangi menjadi 256, kode tidak akan bisa dipindai lagi. Unduh PNG sebagai gantinya.",
-          "downloadFailedPleaseTryAgain": "Unduhan gagal. Silakan coba lagi."
+          "downloadFailedPleaseTryAgain": "Unduhan gagal. Silakan coba lagi.",
+          "printReady": "PDF atau EPS siap cetak…",
+          "download": "Unduh"
         },
         "codesCards": {
           "favorite": "Favorit",
@@ -8656,7 +8662,8 @@
           "noSharedThemesYetUse": "Belum ada tema bersama. Gunakan \"Salin ke ruang kerja ini\" pada salah satu tema Anda di bawah.",
           "noSharedThemesYetOwners": "Belum ada tema bersama. Pemilik dan admin dapat membagikan tema di sini.",
           "askAWorkspaceOwnerTo": "Minta pemilik ruang kerja untuk upgrade.",
-          "showMoreThemes": "Tampilkan tema lainnya"
+          "showMoreThemes": "Tampilkan tema lainnya",
+          "onlyOwnersAndAdminsEdit": "Hanya pemilik dan admin yang dapat mengedit ini."
         }
       },
       "home": {

@@ -336,11 +336,11 @@
     "status": "machine"
   },
   "nav.items.changelog.description": {
-    "source": "3a7d3aa5b71f",
+    "source": "c7d83949f906",
     "status": "machine"
   },
   "nav.items.changelog.short": {
-    "source": "135e912e8905",
+    "source": "1254829bd999",
     "status": "machine"
   },
   "nav.items.tools.description": {
@@ -21235,6 +21235,14 @@
     "source": "f2b2b8bbc86a",
     "status": "machine"
   },
+  "app.dashboard.codes.codeActionsMenu.downloadJpg": {
+    "source": "d26f08034681",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeActionsMenu.changeType": {
+    "source": "2ce93e285f3f",
+    "status": "machine"
+  },
   "app.dashboard.codes.codeOptions.on": {
     "source": "ad6fe5958276",
     "status": "machine"
@@ -21395,12 +21403,28 @@
     "source": "9c870aa6e5e9",
     "status": "machine"
   },
+  "app.dashboard.codes.codeOverview.editPage": {
+    "source": "5d2c6743b87c",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeOverview.openPage": {
+    "source": "af0303342a01",
+    "status": "machine"
+  },
   "app.dashboard.codes.codeQr.gifWouldNotScan": {
     "source": "33cdc0a0a3d2",
     "status": "machine"
   },
   "app.dashboard.codes.codeQr.downloadFailedPleaseTryAgain": {
     "source": "d2bde7afd757",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeQr.printReady": {
+    "source": "56e2316d56ee",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeQr.download": {
+    "source": "d6eafe823591",
     "status": "machine"
   },
   "app.dashboard.codes.codesCards.favorite": {
@@ -28109,6 +28133,10 @@
   },
   "app.dashboard.themes.themesManager.showMoreThemes": {
     "source": "c34f9f979d32",
+    "status": "machine"
+  },
+  "app.dashboard.themes.themesManager.onlyOwnersAndAdminsEdit": {
+    "source": "898d3e6b6cfe",
     "status": "machine"
   },
   "app.dashboard.home.homeView.recentCodes": {

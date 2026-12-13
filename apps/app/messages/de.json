@@ -156,8 +156,8 @@
         "short": "Anleitungen und News"
       },
       "changelog": {
-        "description": "Neuigkeiten zu QRdx",
-        "short": "Neuigkeiten"
+        "description": "Jedes QRdx-Release und was sich geändert hat",
+        "short": "Release Notes"
       },
       "tools": {
         "description": "Scanner, Scan-Prüfung, Druckgröße und mehr",
@@ -6587,7 +6587,9 @@
           "copyScansFromZero": "Neuer Kurzlink {link}. Die Scans beginnen bei null.",
           "movedToTrash": "Im Papierkorb",
           "codeRestored": "Wiederhergestellt",
-          "frozen": "Eingefroren: Link, Design und Einstellungen können nicht geändert werden"
+          "frozen": "Eingefroren: Link, Design und Einstellungen können nicht geändert werden",
+          "downloadJpg": "JPG herunterladen",
+          "changeType": "Typ ändern"
         },
         "codeOptions": {
           "on": "(an)",
@@ -6647,11 +6649,15 @@
           "frozenNote": "Eingefroren: Dieser Workspace nutzt den Tarif Kostenlos mit mehr aktiven Codes, als Kostenlos enthält. Dieser Code leitet deshalb weiter und erfasst weiterhin Scans, kann aber nicht geändert werden, und für seine Statistiken ist ein Upgrade nötig. Pausieren, Fortsetzen, Archivieren und Herunterladen funktionieren weiterhin.",
           "frozenUpgrade": "Upgrade",
           "frozenChoose": "Codes zum Behalten auswählen",
-          "howItWorks": "So funktioniert’s"
+          "howItWorks": "So funktioniert’s",
+          "editPage": "Seite bearbeiten",
+          "openPage": "Seite öffnen"
         },
         "codeQr": {
           "gifWouldNotScan": "Ein GIF kann 256 Farben enthalten, dieses Design braucht mehr: Auf 256 reduziert, ließe es sich nicht mehr scannen. Lade stattdessen ein PNG herunter.",
-          "downloadFailedPleaseTryAgain": "Download fehlgeschlagen. Bitte versuche es erneut."
+          "downloadFailedPleaseTryAgain": "Download fehlgeschlagen. Bitte versuche es erneut.",
+          "printReady": "Druckfertiges PDF oder EPS…",
+          "download": "Herunterladen"
         },
         "codesCards": {
           "favorite": "Favorit",
@@ -8656,7 +8662,8 @@
           "noSharedThemesYetUse": "Noch keine geteilten Themes. Nutze unten bei einem deiner Themes „In diesen Workspace kopieren“.",
           "noSharedThemesYetOwners": "Noch keine geteilten Themes. Inhaber und Admins können hier Themes teilen.",
           "askAWorkspaceOwnerTo": "Bitte einen Workspace-Owner um ein Upgrade.",
-          "showMoreThemes": "Mehr Themes anzeigen"
+          "showMoreThemes": "Mehr Themes anzeigen",
+          "onlyOwnersAndAdminsEdit": "Nur Inhaber und Admins können diese bearbeiten."
         }
       },
       "home": {

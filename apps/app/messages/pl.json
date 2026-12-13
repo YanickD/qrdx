@@ -156,8 +156,8 @@
         "short": "Poradniki i nowości"
       },
       "changelog": {
-        "description": "Co nowego w QRdx",
-        "short": "Co nowego"
+        "description": "Każde wydanie QRdx i lista zmian",
+        "short": "Lista zmian"
       },
       "tools": {
         "description": "Skaner, sprawdzanie skanów, rozmiar do druku i więcej",
@@ -6587,7 +6587,9 @@
           "copyScansFromZero": "Nowy krótki link {link}. Skany zaczynają się od zera.",
           "movedToTrash": "Przeniesiono do kosza",
           "codeRestored": "Kod przywrócony",
-          "frozen": "Zamrożony: nie można zmienić linku, projektu ani ustawień"
+          "frozen": "Zamrożony: nie można zmienić linku, projektu ani ustawień",
+          "downloadJpg": "Pobierz JPG",
+          "changeType": "Zmień typ"
         },
         "codeOptions": {
           "on": "(włączone)",
@@ -6647,11 +6649,15 @@
           "frozenNote": "Zamrożony: ta przestrzeń robocza jest w planie Darmowy i ma więcej aktywnych kodów, niż on obejmuje, więc ten kod nadal przekierowuje i rejestruje skany, ale nie można go zmieniać, a aby zobaczyć jego analitykę, trzeba przejść na wyższy plan. Wstrzymywanie, wznawianie, archiwizowanie i pobieranie nadal działają.",
           "frozenUpgrade": "Ulepsz plan",
           "frozenChoose": "Wybierz kody do zachowania",
-          "howItWorks": "Jak to działa"
+          "howItWorks": "Jak to działa",
+          "editPage": "Edytuj stronę",
+          "openPage": "Otwórz stronę"
         },
         "codeQr": {
           "gifWouldNotScan": "GIF obsługuje 256 kolorów, a ten projekt potrzebuje ich więcej: po zredukowaniu do 256 kod przestałby się skanować. Pobierz zamiast tego PNG.",
-          "downloadFailedPleaseTryAgain": "Nie udało się pobrać. Spróbuj ponownie."
+          "downloadFailedPleaseTryAgain": "Nie udało się pobrać. Spróbuj ponownie.",
+          "printReady": "PDF lub EPS do druku…",
+          "download": "Pobierz"
         },
         "codesCards": {
           "favorite": "Ulubione",
@@ -8656,7 +8662,8 @@
           "noSharedThemesYetUse": "Brak udostępnionych motywów. Użyj opcji „Skopiuj do tej przestrzeni roboczej” przy jednym ze swoich motywów poniżej.",
           "noSharedThemesYetOwners": "Brak udostępnionych motywów. Właściciele i administratorzy mogą je tutaj udostępniać.",
           "askAWorkspaceOwnerTo": "Poproś właściciela o przejście na wyższy plan.",
-          "showMoreThemes": "Pokaż więcej motywów"
+          "showMoreThemes": "Pokaż więcej motywów",
+          "onlyOwnersAndAdminsEdit": "Tylko właściciele i administratorzy mogą je edytować."
         }
       },
       "home": {

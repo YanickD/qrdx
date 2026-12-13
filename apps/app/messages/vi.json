@@ -156,8 +156,8 @@
         "short": "Hướng dẫn và tin tức"
       },
       "changelog": {
-        "description": "Có gì mới ở QRdx",
-        "short": "Có gì mới"
+        "description": "Mọi bản phát hành QRdx và những thay đổi",
+        "short": "Ghi chú phát hành"
       },
       "tools": {
         "description": "Trình quét, kiểm tra lượt quét, kích thước in và nhiều hơn nữa",
@@ -6587,7 +6587,9 @@
           "copyScansFromZero": "Liên kết ngắn mới {link}. Lượt quét bắt đầu lại từ 0.",
           "movedToTrash": "Đã chuyển vào thùng rác",
           "codeRestored": "Đã khôi phục mã",
-          "frozen": "Bị đóng băng: không thể thay đổi liên kết, thiết kế và cài đặt"
+          "frozen": "Bị đóng băng: không thể thay đổi liên kết, thiết kế và cài đặt",
+          "downloadJpg": "Tải xuống JPG",
+          "changeType": "Đổi loại"
         },
         "codeOptions": {
           "on": "(bật)",
@@ -6647,11 +6649,15 @@
           "frozenNote": "Bị đóng băng: không gian làm việc này đang dùng gói Miễn phí nhưng có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép, nên mã này vẫn tiếp tục chuyển hướng và ghi lại lượt quét, nhưng không thể thay đổi và cần nâng cấp để xem phân tích. Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ và tải xuống.",
           "frozenUpgrade": "Nâng cấp",
           "frozenChoose": "Chọn mã cần giữ lại",
-          "howItWorks": "Cách hoạt động"
+          "howItWorks": "Cách hoạt động",
+          "editPage": "Sửa trang",
+          "openPage": "Mở trang"
         },
         "codeQr": {
           "gifWouldNotScan": "GIF chỉ chứa được 256 màu, mà thiết kế này cần nhiều hơn: nếu giảm xuống 256 màu, mã sẽ không quét được nữa. Hãy tải PNG thay thế.",
-          "downloadFailedPleaseTryAgain": "Tải xuống không thành công. Vui lòng thử lại."
+          "downloadFailedPleaseTryAgain": "Tải xuống không thành công. Vui lòng thử lại.",
+          "printReady": "PDF hoặc EPS để in…",
+          "download": "Tải xuống"
         },
         "codesCards": {
           "favorite": "Yêu thích",
@@ -8656,7 +8662,8 @@
           "noSharedThemesYetUse": "Chưa có giao diện chung nào. Hãy dùng \"Copy to this workspace\" trên một giao diện của bạn bên dưới.",
           "noSharedThemesYetOwners": "Chưa có giao diện chung nào. Chủ sở hữu và quản trị viên có thể chia sẻ giao diện tại đây.",
           "askAWorkspaceOwnerTo": "Hãy nhờ chủ sở hữu không gian làm việc nâng cấp.",
-          "showMoreThemes": "Xem thêm giao diện"
+          "showMoreThemes": "Xem thêm giao diện",
+          "onlyOwnersAndAdminsEdit": "Chỉ chủ sở hữu và quản trị viên mới có thể chỉnh sửa các mục này."
         }
       },
       "home": {

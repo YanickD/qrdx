@@ -156,8 +156,8 @@
         "short": "指南與最新消息"
       },
       "changelog": {
-        "description": "QRdx 的最新動態",
-        "short": "最新動態"
+        "description": "QRdx 的每次版本發布與更新內容",
+        "short": "版本說明"
       },
       "tools": {
         "description": "掃描器、掃描檢查工具、列印尺寸等",
@@ -6587,7 +6587,9 @@
           "copyScansFromZero": "新的短連結 {link}，掃描次數從 0 開始計算。",
           "movedToTrash": "已移至垃圾桶",
           "codeRestored": "已還原 QR 碼",
-          "frozen": "已凍結：無法變更連結、設計和設定"
+          "frozen": "已凍結：無法變更連結、設計和設定",
+          "downloadJpg": "下載 JPG",
+          "changeType": "變更類型"
         },
         "codeOptions": {
           "on": "（開啟）",
@@ -6647,11 +6649,15 @@
           "frozenNote": "凍結：此工作區使用免費版，且啟用中的 QR 碼數量超出免費版包含的額度，因此這個 QR 碼仍會繼續轉址並記錄掃描，但無法修改，也需要升級才能查看其分析。暫停、恢復、封存與下載仍可使用。",
           "frozenUpgrade": "升級",
           "frozenChoose": "選擇要保留的 QR 碼",
-          "howItWorks": "運作方式"
+          "howItWorks": "運作方式",
+          "editPage": "編輯頁面",
+          "openPage": "開啟頁面"
         },
         "codeQr": {
           "gifWouldNotScan": "GIF 只能容納 256 種顏色，而此設計需要更多顏色：縮減為 256 色後將無法掃描。請改為下載 PNG。",
-          "downloadFailedPleaseTryAgain": "下載失敗，請再試一次。"
+          "downloadFailedPleaseTryAgain": "下載失敗，請再試一次。",
+          "printReady": "可直接印刷的 PDF 或 EPS…",
+          "download": "下載"
         },
         "codesCards": {
           "favorite": "我的最愛",
@@ -8656,7 +8662,8 @@
           "noSharedThemesYetUse": "目前還沒有共用主題。請對下方你的主題使用「複製到此工作區」。",
           "noSharedThemesYetOwners": "目前還沒有共用主題。擁有者和管理員可以在這裡共用主題。",
           "askAWorkspaceOwnerTo": "請工作區擁有者升級方案。",
-          "showMoreThemes": "顯示更多主題"
+          "showMoreThemes": "顯示更多主題",
+          "onlyOwnersAndAdminsEdit": "只有擁有者和管理員可以編輯這些內容。"
         }
       },
       "home": {

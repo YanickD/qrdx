@@ -156,8 +156,8 @@
         "short": "Guias e novidades"
       },
       "changelog": {
-        "description": "Novidades do QRdx",
-        "short": "Novidades"
+        "description": "Todas as versões do QRdx e o que mudou",
+        "short": "Notas de versão"
       },
       "tools": {
         "description": "Leitor, verificador de leitura, tamanho de impressão e mais",
@@ -6587,7 +6587,9 @@
           "copyScansFromZero": "Novo link curto {link}. As leituras começam do zero.",
           "movedToTrash": "Movido para a lixeira",
           "codeRestored": "Código restaurado",
-          "frozen": "Congelado: o link, o design e as configurações não podem ser alterados"
+          "frozen": "Congelado: o link, o design e as configurações não podem ser alterados",
+          "downloadJpg": "Baixar JPG",
+          "changeType": "Mudar o tipo"
         },
         "codeOptions": {
           "on": "(ativado)",
@@ -6647,11 +6649,15 @@
           "frozenNote": "Congelado: este espaço de trabalho está no plano Grátis com mais códigos ativos do que o Grátis inclui. Por isso, este código continua redirecionando e registrando leituras, mas não pode ser alterado e suas análises exigem um upgrade para serem vistas. Pausar, retomar, arquivar e baixar continuam funcionando.",
           "frozenUpgrade": "Upgrade",
           "frozenChoose": "Escolher quais códigos manter",
-          "howItWorks": "Como funciona"
+          "howItWorks": "Como funciona",
+          "editPage": "Editar página",
+          "openPage": "Abrir página"
         },
         "codeQr": {
           "gifWouldNotScan": "Um GIF comporta 256 cores, e este design precisa de mais: reduzido a 256, ele não seria mais lido. Baixe um PNG.",
-          "downloadFailedPleaseTryAgain": "Falha no download. Tente novamente."
+          "downloadFailedPleaseTryAgain": "Falha no download. Tente novamente.",
+          "printReady": "PDF ou EPS para impressão…",
+          "download": "Baixar"
         },
         "codesCards": {
           "favorite": "Favorito",
@@ -8656,7 +8662,8 @@
           "noSharedThemesYetUse": "Ainda não há temas compartilhados. Use \"Copiar para este espaço de trabalho\" em um dos seus temas abaixo.",
           "noSharedThemesYetOwners": "Ainda não há temas compartilhados. Proprietários e admins podem compartilhar temas aqui.",
           "askAWorkspaceOwnerTo": "Peça a um proprietário do workspace para fazer upgrade.",
-          "showMoreThemes": "Mostrar mais temas"
+          "showMoreThemes": "Mostrar mais temas",
+          "onlyOwnersAndAdminsEdit": "Só proprietários e admins podem editar isto."
         }
       },
       "home": {
