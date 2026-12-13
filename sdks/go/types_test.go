@@ -431,7 +431,7 @@ func TestConstantsMatchTheEnums(t *testing.T) {
 		{"BarcodeFormat", property("#/components/schemas/Barcode", "format"), strs(BarcodeEAN13, BarcodeEAN8, BarcodeUPCA, BarcodeUPCE, BarcodeISBN, BarcodeISSN, BarcodeISMN, BarcodeCode128, BarcodeCode39, BarcodeCode93, BarcodeCodabar, BarcodeITF14, BarcodeGS1128, BarcodeGS1DataBar, BarcodeGS1DataBarExpanded, BarcodeIntelligentMail, BarcodeDataMatrix, BarcodePDF417, BarcodeAztec, BarcodeMicroQR, BarcodeRMQR, BarcodeMaxiCode, BarcodeDotCode)},
 		{"BarcodeImageType", param("getBarcodeImage", "type"), strs(BarcodePNG, BarcodeJPG, BarcodeWebP, BarcodeAVIF, BarcodeBMP, BarcodeSVG, BarcodePDF, BarcodeEPS)},
 		{"HookEvent", property("#/components/schemas/Hook", "events"), strs(EventScanCreated, EventScanMilestone, EventCodeCreated, EventCodeUpdated, EventFormSubmitted)},
-		{"ScanRange", param("getCodeScans", "range"), strs(Range7Days, Range30Days, Range90Days, Range365Days, Range3Years, RangeAll)},
+		{"ScanRange", param("getCodeScans", "range"), strs(Range7Days, Range30Days, Range90Days, Range6Months, Range365Days, Range3Years, RangeAll)},
 		{"CommunityItemType", param("listCommunityItems", "type"), strs(CommunityFrame, CommunityTheme, CommunityCollection, CommunityPageTemplate, CommunityKit)},
 	}
 	for _, tc := range cases {

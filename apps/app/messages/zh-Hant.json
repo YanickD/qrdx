@@ -156,8 +156,8 @@
         "short": "指南與最新消息"
       },
       "changelog": {
-        "description": "QRdx 的最新動態",
-        "short": "最新動態"
+        "description": "QRdx 的每次版本發布與更新內容",
+        "short": "版本說明"
       },
       "tools": {
         "description": "掃描器、掃描檢查工具、列印尺寸等",
@@ -235,7 +235,7 @@
       "start": "免費試用 Pro {days, number} 天",
       "note": "需要提供信用卡。試用結束後，Pro 將以{interval, select, year {每年 {price}} other {每月 {price}}}計費，除非你在試用結束前於「管理帳單」取消；結束前 {reminderDays, number} 天，你會收到提醒電子郵件。",
       "noteNoPrice": "需要提供信用卡。試用結束後，除非你在試用結束前於「管理帳單」取消，否則將收取 Pro 的費用；結束前 {reminderDays, number} 天，你會收到提醒電子郵件。",
-      "whenItEnds": "試用期間，AI 藝術與 AI 聊天仍維持免費版的額度。若你取消，將轉為免費版，你的 QR 碼仍會繼續轉址；從 {freezeFromDate} 起，超出免費版上限的 QR 碼會被凍結，直到你升級或選擇要保留哪些為止。",
+      "whenItEnds": "試用期間，AI 藝術與 AI 聊天維持在免費版的額度。若你取消，會轉為免費版，你的 QR 碼仍會持續重新導向；自 {freezeFromDate} 起，超出免費版上限的 QR 碼會被凍結，直到你升級或選擇要保留哪些 QR 碼。這些 QR 碼仍會記錄掃描，但查看掃描資料需要升級。",
       "started": "你的 Pro 試用將持續到 {date}。之後為{interval, select, year {每年 {price}} other {每月 {price}}}，除非你在此之前於「管理帳單」取消。",
       "errors": {
         "alreadyUsed": "此帳號先前已使用過免費試用、Pro 預覽或訂閱，因此無法開始試用。你仍可升級至 Pro。",
@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {封存一個以騰出空間。} landingPages {刪除一個以騰出空間。} storage {刪除不再需要的檔案以騰出空間。} teamSeats {撤銷一則待處理的邀請以騰出空間。} customDomains {移除一個以騰出空間。} savedThemes {刪除一個以騰出空間。} oauthApps {刪除一個以騰出空間。} other {}}",
         "keeps": "{meter, select, dynamicCodes {現有的 QR 碼會持續重新導向。} landingPages {現有的頁面會維持上線。} formResponses {頁面會維持上線。重設後，表單會再次接受回覆。} storage {你已上傳的檔案仍可使用。} customDomains {已連結的網域會持續運作。} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "了解更多"
     }
   },
   "community": {
@@ -4674,7 +4677,9 @@
           "showMyProfilePicture": "顯示我的大頭貼",
           "addAProfilePictureAbove": "請先在上方新增大頭貼才能顯示",
           "savedYourProfileIsAt": "已儲存。你的檔案位於 /community/@{handle}",
-          "saved": "已儲存。"
+          "saved": "已儲存。",
+          "publicPage": "公開頁面",
+          "noPublicPage": "沒有公開頁面"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "要刪除你的帳號嗎？",
@@ -4910,7 +4915,11 @@
           "linkCopied": "已複製連結",
           "couldntCopySelectTheLink": "無法複製。請選取連結後自行複製。",
           "paypalEmailSaved": "已儲存 PayPal 電子郵件",
-          "codeSaved": "已儲存代碼"
+          "codeSaved": "已儲存代碼",
+          "copyLink": "複製連結",
+          "download": "下載",
+          "downloadQrCode": "下載 QR 碼",
+          "downloadFailed": "下載失敗，請再試一次。"
         },
         "page": {
           "none": "無",
@@ -4962,7 +4971,34 @@
           "notSet": "未設定",
           "pagePageOfPagecount": "第 {page, number} 頁，共 {pageCount, number} 頁",
           "previous": "上一頁",
-          "next": "下一頁"
+          "next": "下一頁",
+          "viewTerms": "查看條款",
+          "commissionTerm": "每筆付款的 {percent, number}%，為期 {months, number} 個月",
+          "payoutTerm": "滿 {minimum} 即以 {method} 支付",
+          "holdTerm": "{days, number} 天保留期",
+          "qrForYourLink": "以 QR 碼呈現的推薦連結",
+          "payoutSettings": "撥款設定",
+          "tabs": {
+            "overview": "總覽",
+            "commissions": "佣金",
+            "payouts": "撥款",
+            "settings": "設定"
+          },
+          "shareYourLink": "分享你的連結",
+          "shareYourLinkBody": "可以張貼、傳送，或放進電子報。透過這個連結註冊的人就是你的推薦對象。",
+          "printYourCode": "列印你的 QR 碼",
+          "printYourCodeBody": "將你的連結做成 QR 碼，可用於傳單、桌卡或店面櫥窗。",
+          "getPaid": "領取款項",
+          "getPaidBody": "我們每月以 {method} 支付一次，應付金額達 {minimum} 時撥款。",
+          "addPaypalEmail": "新增 PayPal 電子郵件",
+          "paypalEmailAdded": "已新增 PayPal 電子郵件",
+          "questionsReadHowItWorks": "有疑問嗎？<link>了解運作方式</link>。",
+          "activity": "活動",
+          "activityDescription": "每週透過你的連結完成的註冊數，以及目前的總計。",
+          "noVisitsYet": "尚無造訪紀錄",
+          "noVisitsYetBody": "分享你的連結後，透過連結完成的註冊會依週顯示在這裡。",
+          "noSignUpsYet": "尚無註冊",
+          "noSignUpsYetBody": "你的連結已有訪客。透過它完成的註冊會按週顯示在這裡。"
         }
       },
       "authorizedApps": {
@@ -5223,7 +5259,7 @@
           "couldntSaveDomain": "無法儲存網域。"
         },
         "dataConnectionPanel": {
-          "aNewSpreadsheetWithEvery": "一份新的試算表，內含工作區所有 QR 碼的每一次掃描（由舊到新，最多 50,000 筆）：時間、QR 碼、國家或地區、城市、裝置、作業系統、瀏覽器、參照來源和語言。若只要匯出單一 QR 碼，請在該 QR 碼頁面使用「匯出」；若要匯出表單回應，請在該頁面的「回應」畫面操作。",
+          "aNewSpreadsheetWithEvery": "一份新的試算表，包含工作區內所有 QR 碼的每一次掃描（由舊到新，最多 50,000 筆）：時間、QR 碼、國家、城市、裝置、作業系統、瀏覽器、來源網站與語言。超出免費版上限的 QR 碼在工作區升級前不會列入。若要匯出單一 QR 碼，請使用該 QR 碼頁面上的「匯出」；若要匯出表單回覆，請使用該頁面的「回覆」畫面。",
           "lastExport": "上次匯出：",
           "rows": "列。",
           "openSheet": "開啟試算表",
@@ -5669,8 +5705,9 @@
           "botsAndLinkPreviewsAre": "機器人與連結預覽不會計入。位置資訊來自訪客的 IP 位址，且不會儲存。",
           "scansAcrossEveryDynamicCode": "此工作區內所有動態 QR 碼的掃描次數。",
           "dateRange": "日期範圍",
-          "yourPlanKeepsAShorter": "你的方案保留的掃描紀錄較短",
+          "yourPlanKeepsAShorter": "你的方案只顯示較短的掃描紀錄",
           "comparePlans": "比較方案",
+          "frozenLeftOut": "{count, plural, one {有 # 個 QR 碼超出免費版上限：<link>升級即可查看其掃描資料</link>} other {有 # 個 QR 碼超出免費版上限：<link>升級即可查看其掃描資料</link>}}",
           "dynamicCodes": "動態 QR 碼",
           "totalScans": "總掃描次數",
           "scansInRange": "範圍內掃描次數",
@@ -6009,7 +6046,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "掃描時段分布",
           "lastDays": "最近 {days, number} 天，{timeZone}",
+          "lastMonths": "{months, plural, one {最近一個月} other {最近 # 個月}}，{timeZone}",
           "lastDaysBusiest": "最近 {days, number} 天，{timeZone} · 最熱門時段 {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {最近一個月} other {最近 # 個月}}，{timeZone} · 最忙碌時段 {hour}:00",
           "hourOfDay": "一天中的時段",
           "dayOfWeek": "星期",
           "aBSplit": "A/B 分流",
@@ -6037,10 +6076,11 @@
         },
         "analyticsTab": {
           "exportCsv": "匯出 CSV",
-          "yourPlanKeepsValueValue2": "您的方案保留 {value}。{value2}<link>比較方案</link>",
+          "yourPlanKeepsValueValue2": "你的方案顯示{value}。{value2}<link>比較方案</link>",
           "useWithNfc": "搭配 NFC 使用",
           "scansOverTime": "掃描次數趨勢",
           "scansPerDayLastDays": "每日掃描次數，最近 {days, number} 天（UTC）",
+          "scansPerDayLastMonths": "{months, plural, one {每日掃描次數，過去 1 個月（UTC）} other {每日掃描次數，過去 # 個月（UTC）}}",
           "botsAndLinkPreviewsAre": "機器人與連結預覽不會計入。國家與城市來自訪客的 IP 位址，該位址絕不會被儲存；精確位置僅來自選擇分享的掃描者。",
           "dateRange": "日期範圍",
           "totalScans": "總掃描次數",
@@ -6048,6 +6088,7 @@
           "uniqueVisitors": "不重複訪客",
           "lastScan": "最近一次掃描",
           "lastDaysDaysTapsCome": "最近 {days, number} 天。輕觸記錄來自此 QR 碼的 NFC 連結。",
+          "lastMonthsTapsCome": "{months, plural, one {過去 1 個月。} other {過去 # 個月。}}輕觸次數來自該 QR 碼的 NFC 連結。",
           "topCountries": "熱門國家",
           "topCities": "熱門城市",
           "devices": "裝置",
@@ -6058,13 +6099,22 @@
           "unknown": "未知",
           "everyScan": "每次掃描",
           "daysDaysOfScanHistory": "{days, number} 天掃描記錄",
-          "valueKeepsValue2": "{value} 保留 {value2}",
+          "monthsOfScanHistory": "{months, plural, one {# 個月的掃描紀錄} other {# 個月的掃描紀錄}}",
+          "valueKeepsValue2": "{value}顯示{value2}",
           "valueAndValue2": "{value}和 {value2}。",
           "yearsOfScanHistory": "{years, plural, one {# 年掃描記錄} other {# 年掃描記錄}}",
           "allTime": "全部期間",
           "sinceDateUtc": "自 {date} 起（UTC）",
           "sinceDateTapsCome": "自 {date} 起。輕觸記錄來自此 QR 碼的 NFC 連結。",
           "scansPerIntervalSince": "自 {date} 起（UTC），每{interval, select, week {週} month {月} other {日}}掃描次數"
+        },
+        "analyticsLock": {
+          "title": "此 QR 碼的分析需要升級方案",
+          "body": "此 QR 碼已超出免費版的啟用中 QR 碼上限。每次掃描仍會記錄：升級後即可查看圖表與細項分析。",
+          "stillRecorded": "每一次掃描仍會記錄",
+          "upgrade": "升級以查看",
+          "askUpgrade": "請洽工作區擁有者或帳務成員進行升級。",
+          "dataDownload": "在設定中<link>下載我的資料</link>，一律包含你所建立 QR 碼的每一次掃描。"
         },
         "changeTypeDialog": {
           "theyStaySavedAndWork": "它們會保留下來，切換回去後即可再次使用。",
@@ -6165,12 +6215,7 @@
           "hostedPage": "託管頁面",
           "thePageThisCodeOpened": "此 QR 碼原本開啟的頁面已被刪除，因此掃描時會顯示「找不到」。請用「變更類型」改為指向網站連結或新頁面。",
           "scansOpenTitle": "掃描後會開啟「{title}」（{label}）。",
-          "scansOpenYourPage": "掃描後會開啟你的頁面（{label}）。",
-          "view": "檢視",
-          "editItAnytimeThePrinted": "隨時都能編輯；已印出的 QR 碼維持不變。",
-          "thePrintedCodeAlwaysOpens": "已印出的 QR 碼一律會開啟最新版本。",
-          "editPage": "編輯頁面",
-          "openPage": "開啟頁面"
+          "scansOpenYourPage": "掃描後會開啟你的頁面（{label}）。"
         },
         "lifecyclePanelForm": {
           "accessSchedule": "存取與排程",
@@ -6294,10 +6339,12 @@
           "noOneSharedTheirLocation": "此期間沒有人分享位置。",
           "preciseLocations": "精確位置",
           "sharedByScannersWhoAllowed": "由允許分享的掃描者提供，四捨五入至約 100 公尺，與上方依 IP 判斷的國家和城市分開。最近 {days, number} 天。",
+          "sharedByScannersWhoAllowedMonths": "由允許分享位置的掃描者提供，已四捨五入至約 100 公尺。與上方依 IP 判定的國家和城市分開統計。{months, plural, one {最近一個月。} other {最近 # 個月。}}",
           "asked": "已詢問",
           "shared": "已分享",
           "allowed": "已允許",
           "noScansAskedForA": "最近 {days, number} 天內尚無詢問位置的掃描。",
+          "noScansAskedForAMonths": "{months, plural, one {最近一個月內還沒有任何掃描要求提供位置。} other {最近 # 個月內還沒有任何掃描要求提供位置。}}",
           "thisCodeDoesntAskScanners": "此 QR 碼不會詢問掃描者的位置。",
           "sharedByScannersWhoAllowedSince": "由允許分享的掃描者提供，四捨五入至約 100 公尺，與上方依 IP 判斷的國家和城市分開。自 {date} 起。",
           "noScansAskedForASince": "自 {date} 起尚無詢問位置的掃描。"
@@ -6540,7 +6587,9 @@
           "copyScansFromZero": "新的短連結 {link}，掃描次數從 0 開始計算。",
           "movedToTrash": "已移至垃圾桶",
           "codeRestored": "已還原 QR 碼",
-          "frozen": "已凍結：無法變更連結、設計和設定"
+          "frozen": "已凍結：無法變更連結、設計和設定",
+          "downloadJpg": "下載 JPG",
+          "changeType": "變更類型"
         },
         "codeOptions": {
           "on": "（開啟）",
@@ -6596,17 +6645,19 @@
           "shortLinkEncodedInThe": "短連結（編入 QR 碼）",
           "opens": "開啟",
           "editDesignInPlayground": "在 Playground 中編輯設計",
-          "printReadyFile": "可直接印刷的 PDF 或 EPS",
           "shortLinkCopied": "已複製短連結",
-          "frozenNote": "凍結：此工作區使用免費版，且啟用中的 QR 碼數量超出免費版的額度，因此這個 QR 碼仍會繼續轉址，但無法變更，其掃描也不會被記錄。暫停、恢復、封存、匯出與下載仍可使用。",
+          "frozenNote": "凍結：此工作區使用免費版，且啟用中的 QR 碼數量超出免費版包含的額度，因此這個 QR 碼仍會繼續轉址並記錄掃描，但無法修改，也需要升級才能查看其分析。暫停、恢復、封存與下載仍可使用。",
           "frozenUpgrade": "升級",
           "frozenChoose": "選擇要保留的 QR 碼",
-          "howItWorks": "運作方式"
+          "howItWorks": "運作方式",
+          "editPage": "編輯頁面",
+          "openPage": "開啟頁面"
         },
         "codeQr": {
-          "moreFormats": "更多",
           "gifWouldNotScan": "GIF 只能容納 256 種顏色，而此設計需要更多顏色：縮減為 256 色後將無法掃描。請改為下載 PNG。",
-          "downloadFailedPleaseTryAgain": "下載失敗，請再試一次。"
+          "downloadFailedPleaseTryAgain": "下載失敗，請再試一次。",
+          "printReady": "可直接印刷的 PDF 或 EPS…",
+          "download": "下載"
         },
         "codesCards": {
           "favorite": "我的最愛",
@@ -7190,7 +7241,7 @@
           "held": "安全檢查",
           "heldTitle": "正在等待安全檢查，通過後才會上線。如有疑問：{email}",
           "frozen": "凍結",
-          "frozenTitle": "因超出免費版上限而凍結：仍會繼續重新導向，但無法變更，且在你升級或選擇要保留的 QR 碼之前，不會記錄其掃描次數",
+          "frozenTitle": "因超出免費版上限而凍結：仍會繼續重新導向並記錄掃描，但無法變更，在你升級或選擇要保留的 QR 碼之前，其分析需要升級才能查看",
           "expired": "已過期",
           "expiredTitle": "已過期：結束日期已過，因此在你清除日期之前，掃描會前往備用網址或中性頁面",
           "scanLimit": "已達掃描上限",
@@ -7234,7 +7285,7 @@
         },
         "frozenNotice": {
           "title": "{frozen, plural, one {# 個 QR 碼已凍結} other {# 個 QR 碼已凍結}}",
-          "body": "在免費版中，此工作區可保留 {limit, plural, one {# 個啟用中的動態 QR 碼} other {# 個啟用中的動態 QR 碼}}可編輯並記錄掃描。其餘 QR 碼仍會持續重新導向，但在你升級或選擇要保留的 QR 碼之前，無法變更，其掃描也不會被記錄。",
+          "body": "在免費版中，此工作區可保留 {limit, plural, one {# 個啟用中的動態 QR 碼} other {# 個啟用中的動態 QR 碼}}供編輯，並附帶其分析。其餘的 QR 碼仍會繼續重新導向並記錄掃描，但無法變更，在你升級或選擇要保留的 QR 碼之前，其分析需要升級才能查看。",
           "choose": "選擇要保留的 QR 碼",
           "upgrade": "升級",
           "howItWorks": "運作方式",
@@ -7246,9 +7297,9 @@
           "allCodes": "所有 QR 碼",
           "title": "選擇要保留的 QR 碼",
           "unlimited": "此工作區的方案沒有啟用中 QR 碼的數量限制，因此不會凍結任何 QR 碼。",
-          "intro": "在免費版中，此工作區可保留 {limit, plural, one {# 個啟用中的動態 QR 碼} other {# 個啟用中的動態 QR 碼}}可編輯並記錄掃描，其中 {counted, number} 個計入此限額。請勾選要保留的 QR 碼；需先放棄另一個 QR 碼，才能保留新的 QR 碼，其餘 QR 碼仍會持續重新導向，但會被凍結。<link>運作方式</link>",
-          "introReadOnly": "在免費版中，此工作區可保留 {limit, plural, one {# 個啟用中的動態 QR 碼} other {# 個啟用中的動態 QR 碼}}可編輯並記錄掃描，其中 {counted, number} 個計入此限額。此工作區的擁有者、管理員或成員可以選擇要保留哪些 QR 碼；其餘 QR 碼仍會持續重新導向，但會被凍結。<link>運作方式</link>",
-          "nothingFrozen": "目前沒有被凍結的 QR 碼，因此無需在此選擇。若此工作區的啟用中 QR 碼數量超過免費版可保留的上限（{limit, number}），掃描次數最多的 QR 碼會維持可編輯並記錄掃描，你也可以在此選擇其他 QR 碼。<link>運作方式</link>",
+          "intro": "在免費版中，此工作區可保留 {limit, plural, one {# 個啟用中的動態 QR 碼} other {# 個啟用中的動態 QR 碼}}供編輯，並附帶其分析，目前已計入 {counted, number} 個。請勾選要保留的 QR 碼；放棄一個後才能保留另一個，其餘的 QR 碼仍會繼續重新導向並記錄掃描，但會被凍結。<link>運作方式</link>",
+          "introReadOnly": "在免費版中，此工作區可保留 {limit, plural, one {# 個啟用中的動態 QR 碼} other {# 個啟用中的動態 QR 碼}}供編輯，並附帶其分析，目前已計入 {counted, number} 個。此工作區的擁有者、管理員或成員可以選擇要保留哪些；其餘的 QR 碼仍會繼續重新導向並記錄掃描，但會被凍結。<link>運作方式</link>",
+          "nothingFrozen": "目前沒有被凍結的 QR 碼，因此這裡沒有需要選擇的項目。如果此工作區啟用中的 QR 碼數量超過免費版可保留的數量（{limit, number}），掃描次數最多的 QR 碼會維持可編輯並保留其分析，你也可以在這裡改選其他 QR 碼。<link>運作方式</link>",
           "chosenOfLimit": "已保留 {chosen, number} / {limit, number}",
           "viewOnly": "你只有檢視權限，因此無法變更。",
           "scans": "{formatted} {count, plural, one {次掃描} other {次掃描}}",
@@ -8513,7 +8564,7 @@
             "proPreview": {
               "title": "Pro 試用",
               "endsOn": "結束於 {date}。",
-              "whenItEnds": "試用結束後，你的 QR 碼仍會持續轉址，新建立的內容也會重新計入免費版的限制。若試用結束時，你的啟用中 QR 碼數量超過免費版的額度，則從 {freezeFromDate} 起，只有額度內的數量仍可編輯並計算掃描數據，其餘會被凍結，與付費方案結束時相同。試用期間，AI 繪圖與 AI 對話維持免費版的額度。",
+              "whenItEnds": "結束後，你的 QR 碼仍會繼續重新導向，新的項目也會再次計入免費版的上限。從 {freezeFromDate} 起，若結束時啟用中的 QR 碼數量超過免費版的額度，只有該數量的 QR 碼會維持可編輯並保留其分析，其餘的會被凍結，如同付費方案結束時一樣：它們仍會記錄掃描，但查看這些掃描需要升級。試用期間，AI 繪圖與 AI 聊天維持免費版的額度。",
               "buyToKeep": "想在之後繼續使用 Pro，請在這裡購買。"
             },
             "teamPlan": "此工作區的方案來自擁有者或帳務成員的訂閱。",
@@ -8551,9 +8602,7 @@
           "theValuePlanIncludesLimit": "{value} 方案包含 {limit, number} 個已儲存的主題。升級至 Pro 即可使用無限主題。現有主題仍可編輯。",
           "yourSavedDesignsAndThe": "你儲存的設計，以及與 {name} 共用的設計。在此建立的新 QR 碼會以其預設主題為起點。",
           "savedQrDesignsColorsPatterns": "已儲存的 QR 設計：顏色、圖樣與標誌。新的 QR 碼會以你的預設主題為起點。",
-          "themes": "主題",
-          "lengthLimitSaved": "已儲存 {length, number} / {limit, number}",
-          "lengthSaved": "已儲存 {length, number} 個"
+          "themes": "主題"
         },
         "themeCard": {
           "default": "預設",
@@ -8608,16 +8657,13 @@
           "searchThemes": "搜尋主題",
           "searchThemes2": "搜尋主題...",
           "sortThemes": "排序主題",
-          "sharedWithEveryoneInName": "與 {name} 中的所有人共用。身為擁有者或管理員，你可以編輯這些主題並選擇其預設主題。",
-          "sharedWithEveryoneInName2": "與 {name} 中的所有人共用。你在此僅有檢視權限，需由擁有者和管理員編輯。",
-          "sharedWithEveryoneInName3": "與 {name} 的所有成員共用。擁有者和管理員可以編輯這些主題。",
           "sharedThemes": "共用主題",
-          "savedInYourOwnWorkspace": "儲存在你自己的工作區。你可以在每個工作區中選用這些主題。",
           "yourThemes": "你的主題",
           "noSharedThemesYetUse": "目前還沒有共用主題。請對下方你的主題使用「複製到此工作區」。",
           "noSharedThemesYetOwners": "目前還沒有共用主題。擁有者和管理員可以在這裡共用主題。",
           "askAWorkspaceOwnerTo": "請工作區擁有者升級方案。",
-          "showMoreThemes": "顯示更多主題"
+          "showMoreThemes": "顯示更多主題",
+          "onlyOwnersAndAdminsEdit": "只有擁有者和管理員可以編輯這些內容。"
         }
       },
       "home": {
@@ -8650,7 +8696,7 @@
           "customSlug": "可自行決定短連結後半段，而不是隨機產生",
           "scanEmails": "QR 碼首次被掃描，以及累計掃描達 {first, number}、{second, number} 和 {third, number} 次時發送電子郵件，另有每週摘要",
           "linkControls": "密碼、開始和結束日期，以及掃描次數上限",
-          "fullHistory": "可回顧所有掃描紀錄，而不只是最近 {years, plural, one {# 年} other {# 年}}",
+          "fullHistory": "回顧每一次掃描，而不只是過去{months, plural, one {1 個月} other { # 個月}}",
           "price": "Pro 每月 {month} 或每年 {year}。",
           "seePro": "了解 Pro",
           "hide": "隱藏",
@@ -8676,15 +8722,10 @@
         "inviteCard": {
           "title": "認識會印 QR 碼的人嗎？",
           "body": "朋友透過你的連結註冊並建立第一個動態 QR 碼後，你們雙方都能多獲得 {count, number} 個動態 QR 碼。",
-          "messageLabel": "要傳送的訊息：",
-          "message": "我用 QRdx 製作 QR 碼。它是免費的，而且無論你的方案有什麼變動，動態 QR 碼都能繼續使用。透過我的連結註冊並建立一個動態 QR 碼，我們雙方都能多獲得 {count, number} 個：{link}",
-          "copyMessage": "複製訊息",
           "copyLink": "複製連結",
           "copied": "已複製",
           "linkCopied": "已複製連結",
-          "messageCopied": "已複製訊息",
           "couldntCopy": "無法複製。請選取文字後自行複製。",
-          "howItWorks": "運作方式",
           "hide": "隱藏"
         },
         "whereHeard": {
@@ -8988,17 +9029,23 @@
       },
       "scanLabels": {
         "rangeDays": "{days, plural, one {# 天} other {# 天}}",
+        "rangeMonths": "{months, plural, one {# 個月} other {# 個月}}",
         "rangeYears": "{years, plural, one {# 年} other {# 年}}",
         "lastDaysUtc": "過去 {days, number} 天（UTC）",
+        "lastMonthsUtc": "{months, plural, one {過去 1 個月（UTC）} other {過去 # 個月（UTC）}}",
         "lastYearsUtc": "{years, plural, one {過去 1 年（UTC）} other {過去 # 年（UTC）}}",
         "allCodesLastDays": "所有 QR 碼，過去 {days, number} 天",
+        "allCodesLastMonths": "{months, plural, one {所有 QR 碼，過去 1 個月} other {所有 QR 碼，過去 # 個月}}",
         "allCodesLastYears": "{years, plural, one {所有 QR 碼，過去 1 年} other {所有 QR 碼，過去 # 年}}",
         "allCodesPerDayLastDays": "所有 QR 碼，每日，過去 {days, number} 天（UTC）",
+        "allCodesPerDayLastMonths": "{months, plural, one {所有 QR 碼，每日，過去 1 個月（UTC）} other {所有 QR 碼，每日，過去 # 個月（UTC）}}",
         "allCodesPerDayLastYears": "{years, plural, one {所有 QR 碼，每日，過去 1 年（UTC）} other {所有 QR 碼，每日，過去 # 年（UTC）}}",
         "sinceTheCodeWasCreated": "自 QR 碼建立以來",
         "sinceEachCodeWasCreated": "自每個 QR 碼建立以來",
         "eachVisitorCountsOncePerDay": "每位訪客每天只計算一次",
         "directNoReferrer": "直接造訪（無來源網頁）",
+        "olderScansLocked": "{months, plural, one {超過 # 個月的掃描：<link>升級即可查看</link>} other {超過 # 個月的掃描：<link>升級即可查看</link>}}",
+        "olderScansLockedDays": "超過 {days, number} 天的掃描：<link>升級即可查看</link>",
         "devices": {
           "mobile": "手機",
           "tablet": "平板",
@@ -9065,7 +9112,6 @@
         "moreToCreate": "更多建立選項"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "說明，{value} 則新更新",
         "help": "說明"
       },
       "limitNotice": {
@@ -9078,20 +9124,6 @@
         "navigation": "導覽",
         "dashboardAndSettingsPages": "儀表板與設定頁面",
         "openNavigation": "開啟導覽"
-      },
-      "whatsNew": {
-        "new": "新",
-        "whatsNew": "新功能",
-        "newFeaturesAndFixesIn": "QRdx 的新功能與修正。",
-        "seeAllUpdates": "查看所有更新",
-        "newFeatures": "新功能",
-        "dismissTitle": "關閉{title}",
-        "previousUpdate": "上一則更新",
-        "nextUpdate": "下一則更新",
-        "positionOfTotal": "第 {position, number} 則，共 {total, number} 則",
-        "readOnTheChangelog": "前往更新日誌閱讀",
-        "tryIt": "試試看",
-        "close": "關閉"
       },
       "spotlight": {
         "new": "新",
@@ -9120,7 +9152,6 @@
       "helpLinks": {
         "docs": "文件",
         "help": "說明中心",
-        "changelog": "最新消息",
         "support": "聯絡支援團隊"
       }
     },
@@ -9172,6 +9203,18 @@
         "moreWorkspacesArePartOf": "更多工作區包含在 {pro} 與 {business} 方案中。",
         "planName": "{planName} 方案",
         "workspace": "工作區"
+      },
+      "imageField": {
+        "change": "更換",
+        "chooseAnImage": "選擇圖片",
+        "imageOptions": "圖片選項",
+        "useAnImageUrl": "使用圖片網址",
+        "remove": "移除",
+        "use": "使用",
+        "cancel": "取消",
+        "sizeHint": "正方形，至少 {pixels, number} px，最大 {megabytes, number} MB。",
+        "failed": "操作失敗，請再試一次。",
+        "sizeHintUrl": "正方形，至少 {pixels, number} px。"
       }
     },
     "invite": {
@@ -9898,7 +9941,7 @@
       "greeting": "{name} 您好，",
       "ends": "你的免費 Pro 試用將於 {date} 結束。不會收取任何費用。",
       "after": "你建立的內容都不會失效：動態 QR 碼會繼續重新導向，頁面也會維持上線。你的帳號會回到免費版，因此新的 QR 碼、頁面和其他項目會再次計入免費版的額度。",
-      "overLimit": "如果試用結束時，你啟用中的 QR 碼超過免費版包含的數量，只有該數量內的 QR 碼可繼續編輯並統計（由你選擇，否則依掃描次數最多者）；其餘的會繼續重新導向，但會被凍結，直到你升級或選擇要保留的 QR 碼。",
+      "overLimit": "若預覽結束時，你的啟用中 QR 碼數量超過免費版包含的數量，只有同樣數量的 QR 碼可繼續編輯，並保留其分析數據（優先保留你所選的，否則保留掃描次數最多的）；其餘的仍會繼續重新導向並記錄掃描，但會被凍結，須升級才能查看其掃描資料，直到你升級或選擇要保留哪些 QR 碼為止。",
       "keep": "如果想繼續使用 Pro，可以在試用結束前或結束後購買。",
       "button": "查看 Pro 價格",
       "reply": "如果遇到任何阻礙，請直接回覆這封郵件。每一則回覆都有真人閱讀。",
@@ -9944,7 +9987,7 @@
       "scanLimitMax": "掃描次數上限過高",
       "planRequired": "密碼、排程、掃描次數上限和備用網址屬於 Pro 方案的功能。",
       "endBeforeStart": "結束日期必須晚於開始日期",
-      "frozen": "此 QR 碼已凍結：工作區目前為免費版，且啟用中的 QR 碼數量超過免費版的額度，因此無法變更其目的地、設計和選項。請升級工作區，或將此 QR 碼選為要保留的 QR 碼之一（QR 碼 → 選擇要保留的 QR 碼）。暫停、恢復、封存、匯出、下載和刪除仍可使用。"
+      "frozen": "此代碼已凍結：工作區目前使用免費版，且啟用中的代碼數量超過免費版所含的數量，因此無法變更其目的地、設計與選項。請升級工作區，或將此代碼選為要保留的代碼（代碼 → 選擇要保留的代碼）。暫停、恢復、封存、下載與刪除仍可使用。"
     },
     "marketing": {
       "signIn": "請登入以管理此 QR 碼。",
@@ -9963,7 +10006,7 @@
         "conversions": "{plan, select, pro {轉換追蹤是 Pro 方案的功能。} business {轉換追蹤是 Business 方案的功能。} other {你的方案不包含轉換追蹤。}}你仍可關閉或移除已設定的項目。",
         "preciseLocation": "{plan, select, pro {精確掃描位置是 Pro 方案的功能。} business {精確掃描位置是 Business 方案的功能。} other {你的方案不包含精確掃描位置。}}你仍可關閉或移除已設定的項目。"
       },
-      "frozen": "此 QR 碼已凍結：工作區目前為免費版，且啟用中的 QR 碼數量超過免費版的額度，因此無法變更其目的地、設計和選項。請升級工作區，或將此 QR 碼選為要保留的 QR 碼之一（QR 碼 → 選擇要保留的 QR 碼）。暫停、恢復、封存、匯出、下載和刪除仍可使用。"
+      "frozen": "此代碼已凍結：工作區目前使用免費版，且啟用中的代碼數量超過免費版所含的數量，因此無法變更其目的地、設計與選項。請升級工作區，或將此代碼選為要保留的代碼（代碼 → 選擇要保留的代碼）。暫停、恢復、封存、下載與刪除仍可使用。"
     },
     "landingPages": {
       "signIn": "請登入以管理頁面。",
@@ -9980,7 +10023,7 @@
       "signIn": "請登入以管理動態 QR 碼。",
       "failed": "發生錯誤。",
       "nothingToUpdate": "沒有需要更新的內容",
-      "frozen": "此 QR 碼已凍結：工作區目前為免費版，且啟用中的 QR 碼數量超過免費版的額度，因此無法變更它的目的地、設計和選項。請升級工作區，或將此 QR 碼選為要保留的 QR 碼（QR 碼 → 選擇要保留的 QR 碼）。暫停、恢復、封存、匯出、下載和刪除仍可使用。"
+      "frozen": "此代碼已凍結：工作區目前使用免費版，且啟用中的代碼數量超過免費版所含的數量，因此無法變更其目的地、設計與選項。請升級工作區，或將此代碼選為要保留的代碼（代碼 → 選擇要保留的代碼）。暫停、恢復、封存、下載與刪除仍可使用。"
     },
     "customDomains": {
       "signIn": "請登入以管理自訂網域。",

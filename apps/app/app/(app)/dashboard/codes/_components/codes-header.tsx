@@ -100,7 +100,9 @@ export function CodesHeader({
                 ) : (
                   <Category aria-hidden className="size-5 shrink-0" />
                 )}
-                <span className="truncate">{title}</span>
+                {/* Room above and below for Thai and Vietnamese marks, at the
+                    same height. */}
+                <span className="-my-1.5 truncate py-1.5">{title}</span>
                 <ArrowDown2
                   aria-hidden
                   className="text-muted-foreground size-4 shrink-0"

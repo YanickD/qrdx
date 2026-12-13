@@ -197,9 +197,11 @@ export interface paths {
          * Get scan analytics
          * @description Scan analytics of a code for a range of days.
          *
-         *     Totals, a series of scans over time and the top countries, cities, devices, systems, browsers and referrers. `sources` splits the scans into QR scans and NFC taps (visits through the code's `nfcLink`), and each listed scan has its `source`. The range is clamped to how far back the plan's analytics reach: 1 year on Free, the whole history on Pro and Business (`retentionDays` is then null). On Pro and Business, `range=all` covers the whole history, from the day of the code's first scan; its series is per day up to 3 years, then per week or month (`interval`). With `limit` above 0 the response also lists individual scans, newest first: pass the response's `nextBefore` as `before` for the next page.
+         *     Totals, a series of scans over time and the top countries, cities, devices, systems, browsers and referrers. `sources` splits the scans into QR scans and NFC taps (visits through the code's `nfcLink`), and each listed scan has its `source`. The range is clamped to how far back the plan's analytics reach: 6 months on Free, the whole history on Pro and Business (`retentionDays` is then null). On Pro and Business, `range=all` covers the whole history, from the day of the code's first scan; its series is per day up to 3 years, then per week or month (`interval`). With `limit` above 0 the response also lists individual scans, newest first: pass the response's `nextBefore` as `before` for the next page.
          *
          *     On Pro and Business, `preciseLocations` lists the locations scanners chose to share (rounded to about 100 m) for codes that ask for them, and each scan has `latitude`, `longitude`, `locationAccuracyM` and `locationSource`. On Free, `preciseLocations` is null and those fields are null. More in [Precise location and geofencing](https://qrdx.dev/docs/precise-location).
+         *
+         *     A code frozen over Free's limit of active codes (`frozen` is true on the code) keeps recording scans, but its analytics need an upgrade to view: this answers `402 CODE_FROZEN`, with the code's `scanCount` and `lastScannedAt` in `data`. Upgrading, or keeping the code instead of another, shows every scan again. More in [the Never-Hostage Guarantee](https://qrdx.dev/docs/help/account-and-billing/never-hostage).
          *
          *     **Scope:** `codes:read` or `codes:write`, for API keys and OAuth tokens alike.
          */
@@ -848,7 +850,7 @@ export interface components {
             organizationId: string | null;
             /** @description Whether the code asks scanners for their precise location (Pro and Business; off by default) */
             preciseLocation: boolean;
-            /** @description Frozen over a Free limit: the code keeps redirecting, but PATCH answers `402 CODE_FROZEN` for every change except `archived` (pausing and resuming in the dashboard still work), and its scans aren't recorded, until the workspace upgrades, archives down to the limit or keeps this code instead of another */
+            /** @description Frozen over a Free limit: the code keeps redirecting and recording scans (`scanCount` and `lastScannedAt` stay current), but PATCH answers `402 CODE_FROZEN` for every change except `archived` (pausing and resuming in the dashboard still work), and so does `GET /v1/codes/{id}/scans`, until the workspace upgrades, archives down to the limit or keeps this code instead of another */
             frozen: boolean;
         };
         /** @description A new dynamic QR code */
@@ -1511,7 +1513,7 @@ export interface components {
              * @description The range used: the requested one when the plan's history reaches that far, else `30d`. `all` (Pro and Business) starts on the day of the code's first scan, or its creation day when it has none
              * @enum {string}
              */
-            range: "7d" | "30d" | "90d" | "365d" | "1095d" | "all";
+            range: "7d" | "30d" | "90d" | "6m" | "365d" | "1095d" | "all";
             /** @description How far back the plan's analytics reach, in days; null when the plan keeps the whole history */
             retentionDays: number | null;
             /**
@@ -1932,6 +1934,15 @@ export interface components {
                 "application/json": components["schemas"]["Error"];
             };
         };
+        /** @description `CODE_FROZEN`: The code is frozen: its workspace moved to Free with more active codes than Free includes, so the code keeps redirecting and recording scans, but its destination, title, design, type and options can't be changed, and its analytics (`GET /v1/codes/{id}/scans`) need an upgrade to view (`frozen` is true on the code). Its `scanCount` and `lastScannedAt` stay current, and an analytics read answers with them in `data`. */
+        Error402_CodeFrozen: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
         /** @description `LIMIT_REACHED`: The workspace has as many active dynamic codes as its plan includes (10 on Free). */
         Error402_LimitReached: {
             headers: {
@@ -1968,7 +1979,7 @@ export interface components {
          *
          *     `LIMIT_REACHED`: The workspace has as many active dynamic codes as its plan includes (10 on Free).
          *
-         *     `CODE_FROZEN`: The code is frozen: its workspace moved to Free with more active codes than Free includes, so the code keeps redirecting but its destination, title, design, type and options can't be changed, and its scans aren't recorded (`frozen` is true on the code).
+         *     `CODE_FROZEN`: The code is frozen: its workspace moved to Free with more active codes than Free includes, so the code keeps redirecting and recording scans, but its destination, title, design, type and options can't be changed, and its analytics (`GET /v1/codes/{id}/scans`) need an upgrade to view (`frozen` is true on the code). Its `scanCount` and `lastScannedAt` stay current, and an analytics read answers with them in `data`.
          */
         Error402_PlanRequired_LimitReached_CodeFrozen: {
             headers: {
@@ -2815,8 +2826,8 @@ export interface operations {
     getCodeScans: {
         parameters: {
             query?: {
-                /** @description Days to cover, ending today (UTC): 7, 30 or 90 days, 1 or 3 years, or `all` for the whole history (Pro and Business). Defaults to `30d`; a range longer than the plan's history gives `30d` */
-                range?: "7d" | "30d" | "90d" | "365d" | "1095d" | "all";
+                /** @description Days to cover, ending today (UTC): 7, 30 or 90 days, 6 months (`6m`, the longest six calendar months, 184 days), 1 or 3 years, or `all` for the whole history (Pro and Business). Defaults to `30d`; a range longer than the plan's history gives `30d` */
+                range?: "7d" | "30d" | "90d" | "6m" | "365d" | "1095d" | "all";
                 /** @description Individual scans to include (0–500; 0 = totals only) */
                 limit?: number;
                 /** @description Only scans before this time: the previous `nextBefore` */
@@ -2850,6 +2861,7 @@ export interface operations {
             };
             400: components["responses"]["Error400_ValidationError"];
             401: components["responses"]["Error401_Unauthorized_InvalidToken"];
+            402: components["responses"]["Error402_CodeFrozen"];
             403: components["responses"]["Error403_InsufficientScope_CodesRead"];
             404: components["responses"]["Error404_NotFound"];
             429: components["responses"]["Error429_RateLimited"];

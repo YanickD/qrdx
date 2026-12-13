@@ -3,14 +3,13 @@ import "server-only";
 import { database as db, userAcquisition } from "@repo/database";
 import { user as userTable } from "@repo/database/schema";
 import { eq } from "drizzle-orm";
-import { storedList } from "@/lib/changelog-feed";
 import { isMissingSchemaError } from "@/lib/community/tables";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import { ensureInviteCode } from "@/lib/invites/codes";
 import { inviteLink } from "@/lib/invites/links";
 import { isMissingTableError } from "@/lib/invites/missing-table";
 import { logError } from "@/lib/shared";
-import type { SpotlightId } from "@/lib/spotlights";
+import { type SpotlightId, storedList } from "@/lib/spotlights";
 import { asksWhereHeard } from "@/lib/where-heard";
 import { firstRunCards, type HomeFirstRun } from "./first-run-rules";
 

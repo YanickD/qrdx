@@ -10,8 +10,9 @@ import { PageSection } from "@/components/app-shell/page-section";
  * grey with the section's one main action at the right and a short muted
  * note at the left (the button goes full width under the note on phones).
  * A section with no rows has no body. A destructive section
- * (`tone="danger"`) shows its title in the destructive colour and keeps its
- * destructive button in the footer, with no red box.
+ * (`tone="danger"`) shows its title in the destructive colour, a red
+ * hairline round the card and a faintly red footer strip with its
+ * destructive button at the right.
  */
 export function SettingsSection({
   id,

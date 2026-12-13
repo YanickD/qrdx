@@ -60,7 +60,7 @@ import {
 import { getPlanLimits } from "@/lib/plans";
 import { qrOptionsSchema } from "@/lib/qr-render";
 import { SCAN_HISTORY_DAYS, scanHistoryLabel } from "@/lib/scan-history";
-import { DAILY_SERIES_MAX_DAYS } from "@/lib/scan-ranges";
+import { DAILY_SERIES_MAX_DAYS, SCAN_RANGES } from "@/lib/scan-ranges";
 import {
   CUSTOM_SLUG_MAX,
   CUSTOM_SLUG_MIN,
@@ -1134,10 +1134,11 @@ Its short link stops working at once, and this can't be undone. To pause a code 
 
 Totals, a series of scans over time and the top countries, cities, devices, systems, browsers and referrers. \`sources\` splits the scans into QR scans and NFC taps (visits through the code's \`nfcLink\`), and each listed scan has its \`source\`. The range is clamped to how far back the plan's analytics reach: ${scanHistoryLabel(SCAN_HISTORY_DAYS.free)} on Free, the whole history on Pro and Business (\`retentionDays\` is then null). On Pro and Business, \`range=all\` covers the whole history, from the day of the code's first scan; its series is per day up to ${scanHistoryLabel(DAILY_SERIES_MAX_DAYS)}, then per week or month (\`interval\`). With \`limit\` above 0 the response also lists individual scans, newest first: pass the response's \`nextBefore\` as \`before\` for the next page.
 
-On Pro and Business, \`preciseLocations\` lists the locations scanners chose to share (rounded to about 100 m) for codes that ask for them, and each scan has \`latitude\`, \`longitude\`, \`locationAccuracyM\` and \`locationSource\`. On Free, \`preciseLocations\` is null and those fields are null. More in [Precise location and geofencing](${docs("precise-location")}).`,
+On Pro and Business, \`preciseLocations\` lists the locations scanners chose to share (rounded to about 100 m) for codes that ask for them, and each scan has \`latitude\`, \`longitude\`, \`locationAccuracyM\` and \`locationSource\`. On Free, \`preciseLocations\` is null and those fields are null. More in [Precise location and geofencing](${docs("precise-location")}).
+
+A code frozen over Free's limit of active codes (\`frozen\` is true on the code) keeps recording scans, but its analytics need an upgrade to view: this answers \`402 CODE_FROZEN\`, with the code's \`scanCount\` and \`lastScannedAt\` in \`data\`. Upgrading, or keeping the code instead of another, shows every scan again. More in [the Never-Hostage Guarantee](${docs("help/account-and-billing/never-hostage")}).`,
         parameters: c.parameters(scansQuerySchema, "query", {
-          range:
-            "Days to cover, ending today (UTC): 7, 30 or 90 days, 1 or 3 years, or `all` for the whole history (Pro and Business). Defaults to `30d`; a range longer than the plan's history gives `30d`",
+          range: `Days to cover, ending today (UTC): 7, 30 or 90 days, 6 months (\`6m\`, the longest six calendar months, ${SCAN_RANGES["6m"]} days), 1 or 3 years, or \`all\` for the whole history (Pro and Business). Defaults to \`30d\`; a range longer than the plan's history gives \`30d\``,
           limit: "Individual scans to include (0–500; 0 = totals only)",
           before: "Only scans before this time: the previous `nextBefore`",
         }),
@@ -1187,6 +1188,7 @@ On Pro and Business, \`preciseLocations\` lists the locations scanners chose to 
           ...errorResponses(c, [
             ...AUTH_ERRORS,
             "VALIDATION_ERROR",
+            "CODE_FROZEN",
             "NOT_FOUND",
           ]),
         },

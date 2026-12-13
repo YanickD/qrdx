@@ -1,5 +1,6 @@
 "use client";
 
+import { BRAND_NAME } from "@repo/config";
 import { QrdxLogo } from "@repo/design-system/components/brand/qrdx-logo";
 import {
   Tooltip,
@@ -360,8 +361,8 @@ function CodesUsage({
  * (nav-areas.ts) are the dashboard, Codes, Pages & forms and Settings; the
  * URL picks the open one, and changing it slides the panels sideways
  * (deeper from the right, back from the left; instant with reduced
- * motion). The logo and the workspace switcher (top), the notices and
- * Collapse (bottom) stay put in every area.
+ * motion). The logo (top), and the workspace switcher, the notices and
+ * Collapse (the foot) stay put in every area.
  * `collapsed` turns it into an icon rail (desktop only).
  * Without shell data (signed out, or the lookup failed) only the account
  * settings are listed.
@@ -448,19 +449,11 @@ export function AppSidebar({
   }, []);
 
   const home = slug ? workspaceHref(slug) : "/dashboard";
-  const switcher = (
-    <OrgSwitcher
-      collapsed={collapsed}
-      onNavigate={onNavigate}
-      planName={planName}
-      shell={shell}
-    />
-  );
 
   return (
     <div className="qa-col" ref={rootRef}>
-      {/* The logo's square and the workspace you're in, at the top bar's
-          height; the rail keeps the logo, with the workspace's tile under it. */}
+      {/* The logo and the product's name, at the top bar's height; the rail
+          keeps the logo. */}
       <div className="qa-brand">
         <Link
           aria-label={tb("qrdxDashboard")}
@@ -469,10 +462,9 @@ export function AppSidebar({
           onClick={onNavigate}
         >
           <QrdxLogo />
+          {!collapsed && <span aria-hidden>{BRAND_NAME}</span>}
         </Link>
-        {!collapsed && switcher}
       </div>
-      {collapsed && switcher}
 
       <div className="qa-nav" data-end={atEnd} ref={scrollRef}>
         {/* Clips the panels waiting off to either side. */}
@@ -491,6 +483,19 @@ export function AppSidebar({
         </div>
       </div>
 
+      {/* The foot: the workspace you're in (its menu opens upward; the rail
+          keeps its tile), then the notices and Collapse. */}
+      {shell && (
+        <div className="qa-ws-row">
+          <OrgSwitcher
+            collapsed={collapsed}
+            onNavigate={onNavigate}
+            planName={planName}
+            shell={shell}
+            side="top"
+          />
+        </div>
+      )}
       <div className="qa-foot">
         {shell?.codes && !collapsed && (
           <CodesUsage

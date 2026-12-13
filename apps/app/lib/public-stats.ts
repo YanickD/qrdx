@@ -289,6 +289,7 @@ export async function loadPublicStats(
         createdAt: Date;
         userId: string;
         organizationId: string | null;
+        frozenAt: Date | null;
         hostname: string | null;
         verified: boolean | null;
       }
@@ -306,6 +307,7 @@ export async function loadPublicStats(
           createdAt: qrCode.createdAt,
           userId: qrCode.userId,
           organizationId: qrCode.organizationId,
+          frozenAt: qrCode.frozenAt,
           hostname: customDomain.hostname,
           verified: customDomain.verified,
         })
@@ -322,12 +324,16 @@ export async function loadPublicStats(
   // A code an admin switched off (abuse review) isn't shown either.
   if (!row?.isActive) return null;
 
-  const limits = getPlanLimits(
-    await getPlanForScope({
-      userId: row.userId,
-      organizationId: row.organizationId,
-    }),
-  );
+  const plan = await getPlanForScope({
+    userId: row.userId,
+    organizationId: row.organizationId,
+  });
+  // A code frozen over a Free limit (lib/freeze): its scans are recorded,
+  // but reading them needs an upgrade, so its shared page is off like a
+  // share switched off until the workspace upgrades or keeps the code. A
+  // row left frozen on a paid plan is stale and ignored.
+  if (plan === "free" && row.frozenAt) return null;
+  const limits = getPlanLimits(plan);
   // Client branding (ee/client-portal): the brand, whether QRdx's marks
   // go, and whether this custom domain may serve the page at all.
   const branding = await statsPageBranding({

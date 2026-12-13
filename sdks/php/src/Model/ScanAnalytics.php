@@ -26,7 +26,7 @@ final readonly class ScanAnalytics
      */
     public function __construct(
         public string $codeId,
-        /** "7d", "30d", "90d", "365d", "1095d" or "all" */
+        /** "7d", "30d", "90d", "6m", "365d", "1095d" or "all" */
         public string $range,
         /** How many days of scans the plan keeps (null: all) */
         public ?int $retentionDays,
