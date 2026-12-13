@@ -1880,7 +1880,9 @@
       "sceneTitle": "Pick a scene",
       "sceneText": "Each part of the scene sits on a run of the code's dark squares, and the ground is the light ones. Walls, windows, page edges and ribbons are on the sides.",
       "turnTitle": "Turn it to face you",
-      "turnText": "Click or tap the scene, press Space, or drag across it. Seen straight on, the sides vanish and the tops of the parts are the code, so a phone camera can read it."
+      "turnText": "Click or tap the scene, press Space, or drag across it. Seen straight on, the sides vanish and the tops of the parts are the code, so a phone camera can read it.",
+      "shareTitle": "Share or download it",
+      "shareText": "The share link keeps your link after the # in the address, a part browsers never send to a server, so it stays in the browser. Nothing is stored, and there's no account."
     },
     "facts": {
       "static": "A plain static code for your link, exactly as typed",

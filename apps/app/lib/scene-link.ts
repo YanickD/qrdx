@@ -22,6 +22,9 @@ export const DEFAULT_SCENE: SceneId = "rooftops";
 /** Longest link a scene takes, in characters, so the code stays readable as a scene. */
 export const SCENE_LINK_MAX = 300;
 
+/** The downloaded picture of a scene, px square (Stage.snapshot). */
+export const SCENE_PICTURE_SIZE = 2048;
+
 export type SceneLinkError = "empty" | "not-a-link" | "not-http" | "too-long";
 
 export type SceneLinkResult =
