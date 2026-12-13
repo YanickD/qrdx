@@ -20,7 +20,12 @@ export function HelpMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button aria-label={t("help")} className="qa-ib" size="icon" variant="ghost">
+        <Button
+          aria-label={t("help")}
+          className="qa-ib"
+          size="icon"
+          variant="ghost"
+        >
           <MessageQuestion aria-hidden />
         </Button>
       </DropdownMenuTrigger>
