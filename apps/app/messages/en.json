@@ -6664,7 +6664,6 @@
           "whilePausedScansGoTo": "While paused, scans go to your fallback URL, or to a neutral \"this campaign is paused\" page. Available on every plan.",
           "lifecycleOnPlan": "Passwords, start and end dates, scan limits and fallback URLs are part of {plan}.",
           "lifecycleOnPaidPlan": "Passwords, start and end dates, scan limits and fallback URLs are part of a paid plan.",
-          "upgrade": "Upgrade",
           "removePassword": "Remove password",
           "visitorsTypeItOnceThat": "Visitors type it once; that browser stays unlocked for 6 hours. At least 4 characters.",
           "clear": "Clear",

@@ -20,6 +20,7 @@ import {
   setCodePaused,
   updateCodeLifecycle,
 } from "@/actions/code-lifecycle";
+import { PlanLock } from "@/app/(app)/dashboard/codes/[id]/_components/routing-panel";
 import { PageSection } from "@/components/app-shell/page-section";
 import { useLocaleRouter as useRouter } from "@/components/i18n/locale-link";
 import { formatCount } from "@/lib/format-count";
@@ -125,7 +126,8 @@ export function LifecyclePanelForm({
   const locale = useLocale();
   const router = useRouter();
   const openUpgradeDialog = useGetProDialogStore((s) => s.openUpgradeDialog);
-  const upgrade = () => openUpgradeDialog(plan ?? "pro");
+  const upgrade = () =>
+    openUpgradeDialog(plan ?? "pro", { surface: "code_options" });
   const [view, setView] = useState(initial);
   const [password, setPassword] = useState("");
   const [removePassword, setRemovePassword] = useState(false);
@@ -281,18 +283,14 @@ export function LifecyclePanelForm({
           />
         </div>
 
+        {/* The same lock row as the code's other options (routing-panel.tsx). */}
         {locked && (
-          <div className="flex flex-col gap-3 rounded-lg border p-3 text-sm sm:flex-row sm:items-center sm:justify-between">
-            <p>
-              {plan
-                ? t("lifecycleOnPlan", { plan: PLAN_NAMES[plan] })
-                : t("lifecycleOnPaidPlan")}
-              {hasProSettings && ` ${t("yourCurrentSettingsKeepWorking")}`}
-            </p>
-            <Button onClick={upgrade} size="sm" type="button">
-              {t("upgrade")}
-            </Button>
-          </div>
+          <PlanLock plan={plan ?? "pro"}>
+            {plan
+              ? t("lifecycleOnPlan", { plan: PLAN_NAMES[plan] })
+              : t("lifecycleOnPaidPlan")}
+            {hasProSettings && ` ${t("yourCurrentSettingsKeepWorking")}`}
+          </PlanLock>
         )}
 
         <form className="space-y-6" onSubmit={onSubmit}>
