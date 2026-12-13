@@ -156,8 +156,8 @@
         "short": "أدلة وأخبار"
       },
       "changelog": {
-        "description": "الجديد في QRdx",
-        "short": "الجديد"
+        "description": "كل إصدار من QRdx وما الذي تغيّر فيه",
+        "short": "ملاحظات الإصدار"
       },
       "tools": {
         "description": "الماسح، وفاحص المسح، وحجم الطباعة وغيرها",
@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "إظهار صورة ملفي الشخصي",
           "addAProfilePictureAbove": "أضف صورة للملف الشخصي أعلاه لإظهارها",
           "savedYourProfileIsAt": "تم الحفظ. ملفك الشخصي على /community/@{handle}",
-          "saved": "تم الحفظ."
+          "saved": "تم الحفظ.",
+          "publicPage": "الصفحة العامة",
+          "noPublicPage": "لا توجد صفحة عامة"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "حذف حسابك؟",
@@ -4913,7 +4915,11 @@
           "linkCopied": "تم نسخ الرابط",
           "couldntCopySelectTheLink": "تعذّر النسخ. حدّد الرابط وانسخه يدويًا.",
           "paypalEmailSaved": "تم حفظ بريد PayPal",
-          "codeSaved": "تم حفظ الرمز"
+          "codeSaved": "تم حفظ الرمز",
+          "copyLink": "نسخ الرابط",
+          "download": "تنزيل",
+          "downloadQrCode": "تنزيل رمز QR",
+          "downloadFailed": "تعذّر التنزيل. يُرجى المحاولة مرة أخرى."
         },
         "page": {
           "none": "لا شيء",
@@ -4965,7 +4971,34 @@
           "notSet": "غير محدد",
           "pagePageOfPagecount": "الصفحة {page, number} من {pageCount, number}",
           "previous": "السابق",
-          "next": "التالي"
+          "next": "التالي",
+          "viewTerms": "عرض الشروط",
+          "commissionTerm": "{percent, number}% من كل دفعة لمدة {months, number} أشهر",
+          "payoutTerm": "الدفع عبر {method} بدءًا من {minimum}",
+          "holdTerm": "فترة انتظار مدتها {days, number} يومًا",
+          "qrForYourLink": "رابط الإحالة الخاص بك على شكل رمز QR",
+          "payoutSettings": "إعدادات الدفعات",
+          "tabs": {
+            "overview": "نظرة عامة",
+            "commissions": "العمولات",
+            "payouts": "الدفعات",
+            "settings": "الإعدادات"
+          },
+          "shareYourLink": "شارك رابطك",
+          "shareYourLinkBody": "انشره أو أرسله أو ضعه في نشرة بريدية. كل من يسجّل من خلاله يُحتسب من إحالاتك.",
+          "printYourCode": "اطبع رمزك",
+          "printYourCodeBody": "رابطك على شكل رمز QR، لتضعه على نشرة ورقية أو حامل طاولة أو واجهة متجر.",
+          "getPaid": "استلم أرباحك",
+          "getPaidBody": "ندفع عبر {method} مرة في الشهر، عندما يبلغ المبلغ المستحق {minimum}.",
+          "addPaypalEmail": "إضافة بريد PayPal",
+          "paypalEmailAdded": "تمت إضافة بريد PayPal",
+          "questionsReadHowItWorks": "لديك أسئلة؟ <link>اقرأ كيف يعمل</link>.",
+          "activity": "النشاط",
+          "activityDescription": "عمليات التسجيل عبر رابطك كل أسبوع، والإجماليات حتى الآن.",
+          "noVisitsYet": "لا زيارات بعد",
+          "noVisitsYetBody": "شارك رابطك. ستظهر هنا عمليات التسجيل من خلاله أسبوعًا بأسبوع.",
+          "noSignUpsYet": "لا عمليات تسجيل بعد",
+          "noSignUpsYetBody": "يحتوي رابطك على زيارات. ستظهر هنا عمليات التسجيل عبره أسبوعًا بعد أسبوع."
         }
       },
       "authorizedApps": {
@@ -6182,12 +6215,7 @@
           "hostedPage": "صفحة مستضافة",
           "thePageThisCodeOpened": "حُذفت الصفحة التي كان هذا الرمز يفتحها، لذا تعرض عمليات المسح «غير موجودة». استخدم «تغيير النوع» لتوجيهه إلى رابط موقع أو صفحة جديدة.",
           "scansOpenTitle": "تفتح عمليات المسح «{title}» ({label}).",
-          "scansOpenYourPage": "تفتح عمليات المسح صفحتك ({label}).",
-          "view": "عرض",
-          "editItAnytimeThePrinted": "عدّلها في أي وقت؛ يبقى الرمز المطبوع كما هو.",
-          "thePrintedCodeAlwaysOpens": "يفتح الرمز المطبوع دائمًا أحدث نسخة منها.",
-          "editPage": "تعديل الصفحة",
-          "openPage": "فتح الصفحة"
+          "scansOpenYourPage": "تفتح عمليات المسح صفحتك ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "الوصول والجدولة",
@@ -6559,7 +6587,9 @@
           "copyScansFromZero": "رابط مختصر جديد {link}. يبدأ عدد عمليات المسح من الصفر.",
           "movedToTrash": "تم النقل إلى سلة المحذوفات",
           "codeRestored": "تمت استعادة الرمز",
-          "frozen": "مجمّد: لا يمكن تغيير الرابط ولا التصميم ولا الإعدادات"
+          "frozen": "مجمّد: لا يمكن تغيير الرابط ولا التصميم ولا الإعدادات",
+          "downloadJpg": "تنزيل JPG",
+          "changeType": "تغيير النوع"
         },
         "codeOptions": {
           "on": "(مفعّل)",
@@ -6615,17 +6645,19 @@
           "shortLinkEncodedInThe": "الرابط القصير (المشفّر في رمز QR)",
           "opens": "يفتح",
           "editDesignInPlayground": "تعديل التصميم في Playground",
-          "printReadyFile": "ملف PDF أو EPS جاهز للطباعة",
           "shortLinkCopied": "تم نسخ الرابط القصير",
           "frozenNote": "مجمّد: مساحة العمل هذه على خطة مجاني وفيها رموز نشطة أكثر مما تتيحه هذه الخطة، لذا يستمر هذا الرمز في إعادة التوجيه وتسجيل عمليات المسح، لكن لا يمكن تعديله ويتطلب عرض تحليلاته ترقية. ما زال بإمكانك الإيقاف المؤقت والاستئناف والأرشفة والتنزيل.",
           "frozenUpgrade": "الترقية",
           "frozenChoose": "اختر الرموز التي تريد الاحتفاظ بها",
-          "howItWorks": "كيف يعمل"
+          "howItWorks": "كيف يعمل",
+          "editPage": "تعديل الصفحة",
+          "openPage": "فتح الصفحة"
         },
         "codeQr": {
-          "moreFormats": "المزيد",
           "gifWouldNotScan": "يدعم GIF حتى 256 لونًا، وهذا التصميم يحتاج إلى أكثر من ذلك: عند تقليصها إلى 256 لن يعود الرمز قابلًا للمسح. نزّل PNG بدلًا من ذلك.",
-          "downloadFailedPleaseTryAgain": "فشل التنزيل. يرجى المحاولة مرة أخرى."
+          "downloadFailedPleaseTryAgain": "فشل التنزيل. يرجى المحاولة مرة أخرى.",
+          "printReady": "PDF أو EPS جاهز للطباعة…",
+          "download": "تنزيل"
         },
         "codesCards": {
           "favorite": "المفضلة",
@@ -8570,9 +8602,7 @@
           "theValuePlanIncludesLimit": "تتضمن الباقة {value} ما يصل إلى {limit, number} من السمات المحفوظة. رقّ إلى Pro للحصول على سمات غير محدودة. تبقى السمات الحالية قابلة للتعديل.",
           "yourSavedDesignsAndThe": "تصاميمك المحفوظة والتصاميم المشتركة مع {name}. تبدأ الرموز الجديدة هنا من تصميمها الافتراضي.",
           "savedQrDesignsColorsPatterns": "تصاميم QR المحفوظة: الألوان والأنماط والشعار. تبدأ الرموز الجديدة من سمتك الافتراضية.",
-          "themes": "السمات",
-          "lengthLimitSaved": "{length, number} / {limit, number} محفوظة",
-          "lengthSaved": "{length, number} محفوظة"
+          "themes": "السمات"
         },
         "themeCard": {
           "default": "افتراضية",
@@ -8627,16 +8657,13 @@
           "searchThemes": "البحث في السمات",
           "searchThemes2": "البحث في السمات...",
           "sortThemes": "ترتيب السمات",
-          "sharedWithEveryoneInName": "مشتركة مع جميع أعضاء {name}. بصفتك مالكًا أو مشرفًا، يمكنك تعديلها واختيار السمة الافتراضية.",
-          "sharedWithEveryoneInName2": "مشتركة مع جميع أعضاء {name}. صلاحيتك هنا للعرض فقط؛ يتولى مالكوها ومشرفوها تعديلها.",
-          "sharedWithEveryoneInName3": "مشتركة مع الجميع في {name}. يمكن لمالكيه ومشرفيه تعديلها.",
           "sharedThemes": "السمات المشتركة",
-          "savedInYourOwnWorkspace": "محفوظة في مساحة عملك الخاصة. يمكنك اختيارها في كل مساحة عمل.",
           "yourThemes": "سماتك",
           "noSharedThemesYetUse": "لا توجد سمات مشتركة بعد. استخدم «نسخ إلى مساحة العمل هذه» على إحدى سماتك أدناه.",
           "noSharedThemesYetOwners": "لا توجد سمات مشتركة بعد. يمكن للمالكين والمشرفين مشاركة السمات هنا.",
           "askAWorkspaceOwnerTo": "اطلب من مالك مساحة العمل الترقية.",
-          "showMoreThemes": "عرض المزيد من السمات"
+          "showMoreThemes": "عرض المزيد من السمات",
+          "onlyOwnersAndAdminsEdit": "يمكن للمالكين والمشرفين فقط تعديل هذه العناصر."
         }
       },
       "home": {
@@ -8695,15 +8722,10 @@
         "inviteCard": {
           "title": "هل تعرف من يطبع رموز QR؟",
           "body": "عندما يسجّل صديق عبر رابطك وينشئ أول رمز ديناميكي له، تحصلان معًا على {count, number} رمز ديناميكي إضافي.",
-          "messageLabel": "الرسالة المقترحة:",
-          "message": "أنشئ رموز QR الخاصة بي باستخدام QRdx. هي مجانية، وتظل الرموز الديناميكية تعمل مهما حدث لخطتك. سجّل عبر رابطي وأنشئ رمزًا ديناميكيًا، فنحصل معًا على {count, number} إضافية: {link}",
-          "copyMessage": "نسخ الرسالة",
           "copyLink": "نسخ الرابط",
           "copied": "تم النسخ",
           "linkCopied": "تم نسخ الرابط",
-          "messageCopied": "تم نسخ الرسالة",
           "couldntCopy": "تعذّر النسخ. حدّد النص وانسخه يدويًا.",
-          "howItWorks": "طريقة العمل",
           "hide": "إخفاء"
         },
         "whereHeard": {
@@ -9090,7 +9112,6 @@
         "moreToCreate": "المزيد للإنشاء"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "المساعدة، {value} تحديثات جديدة",
         "help": "المساعدة"
       },
       "limitNotice": {
@@ -9103,20 +9124,6 @@
         "navigation": "التنقل",
         "dashboardAndSettingsPages": "صفحات لوحة التحكم والإعدادات",
         "openNavigation": "فتح قائمة التنقل"
-      },
-      "whatsNew": {
-        "new": "جديد",
-        "whatsNew": "الجديد",
-        "newFeaturesAndFixesIn": "ميزات جديدة وإصلاحات في QRdx.",
-        "seeAllUpdates": "عرض كل التحديثات",
-        "newFeatures": "ميزات جديدة",
-        "dismissTitle": "تجاهل {title}",
-        "previousUpdate": "التحديث السابق",
-        "nextUpdate": "التحديث التالي",
-        "positionOfTotal": "{position, number} من {total, number}",
-        "readOnTheChangelog": "اقرأ في سجل التغييرات",
-        "tryIt": "جرّبه",
-        "close": "إغلاق"
       },
       "spotlight": {
         "new": "جديد",
@@ -9145,7 +9152,6 @@
       "helpLinks": {
         "docs": "الوثائق",
         "help": "مركز المساعدة",
-        "changelog": "ما الجديد",
         "support": "التواصل مع الدعم"
       }
     },
@@ -9197,6 +9203,18 @@
         "moreWorkspacesArePartOf": "المزيد من مساحات العمل متوفر ضمن {pro} و{business}.",
         "planName": "خطة {planName}",
         "workspace": "مساحة العمل"
+      },
+      "imageField": {
+        "change": "تغيير",
+        "chooseAnImage": "اختيار صورة",
+        "imageOptions": "خيارات الصورة",
+        "useAnImageUrl": "استخدام رابط صورة",
+        "remove": "إزالة",
+        "use": "استخدام",
+        "cancel": "إلغاء",
+        "sizeHint": "مربعة، بعرض {pixels, number} px على الأقل، وحتى {megabytes, number} MB.",
+        "failed": "لم تنجح العملية. يُرجى المحاولة مرة أخرى.",
+        "sizeHintUrl": "مربعة، بعرض {pixels, number} px على الأقل."
       }
     },
     "invite": {

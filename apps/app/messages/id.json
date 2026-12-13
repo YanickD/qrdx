@@ -156,8 +156,8 @@
         "short": "Panduan dan berita"
       },
       "changelog": {
-        "description": "Yang baru di QRdx",
-        "short": "Yang baru"
+        "description": "Semua rilis QRdx dan perubahannya",
+        "short": "Catatan rilis"
       },
       "tools": {
         "description": "Pemindai, pengecek pemindaian, ukuran cetak, dan lainnya",
@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "Tampilkan foto profil saya",
           "addAProfilePictureAbove": "Tambahkan foto profil di atas untuk menampilkannya",
           "savedYourProfileIsAt": "Tersimpan. Profil Anda ada di /community/@{handle}",
-          "saved": "Tersimpan."
+          "saved": "Tersimpan.",
+          "publicPage": "Halaman publik",
+          "noPublicPage": "Tidak ada halaman publik"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Hapus akun Anda?",
@@ -4913,7 +4915,11 @@
           "linkCopied": "Tautan disalin",
           "couldntCopySelectTheLink": "Tidak dapat menyalin. Pilih tautan lalu salin sendiri.",
           "paypalEmailSaved": "Email PayPal disimpan",
-          "codeSaved": "Kode tersimpan"
+          "codeSaved": "Kode tersimpan",
+          "copyLink": "Salin tautan",
+          "download": "Unduh",
+          "downloadQrCode": "Unduh kode QR",
+          "downloadFailed": "Pengunduhan gagal. Silakan coba lagi."
         },
         "page": {
           "none": "Tidak ada",
@@ -4965,7 +4971,34 @@
           "notSet": "Belum diatur",
           "pagePageOfPagecount": "Halaman {page, number} dari {pageCount, number}",
           "previous": "Sebelumnya",
-          "next": "Berikutnya"
+          "next": "Berikutnya",
+          "viewTerms": "Lihat ketentuan",
+          "commissionTerm": "{percent, number}% dari setiap pembayaran selama {months, number} bulan",
+          "payoutTerm": "Dibayar via {method} mulai {minimum}",
+          "holdTerm": "Masa penahanan {days, number} hari",
+          "qrForYourLink": "Tautan referral Anda sebagai kode QR",
+          "payoutSettings": "Pengaturan pembayaran",
+          "tabs": {
+            "overview": "Ringkasan",
+            "commissions": "Komisi",
+            "payouts": "Pembayaran",
+            "settings": "Pengaturan"
+          },
+          "shareYourLink": "Bagikan tautan Anda",
+          "shareYourLinkBody": "Unggah di media sosial, kirim langsung, atau masukkan ke buletin. Orang yang mendaftar lewat tautan ini adalah referral Anda.",
+          "printYourCode": "Cetak kode Anda",
+          "printYourCodeBody": "Tautan Anda sebagai kode QR, untuk brosur, tent card meja, atau etalase toko.",
+          "getPaid": "Terima pembayaran",
+          "getPaidBody": "Kami membayar lewat {method} sebulan sekali, saat jumlah yang dapat dibayarkan mencapai {minimum}.",
+          "addPaypalEmail": "Tambah email PayPal",
+          "paypalEmailAdded": "Email PayPal ditambahkan",
+          "questionsReadHowItWorks": "Ada pertanyaan? <link>Baca cara kerjanya</link>.",
+          "activity": "Aktivitas",
+          "activityDescription": "Pendaftaran lewat tautan Anda setiap minggu, beserta total sejauh ini.",
+          "noVisitsYet": "Belum ada kunjungan",
+          "noVisitsYetBody": "Bagikan tautan Anda. Pendaftaran lewat tautan tersebut akan tampil di sini per minggu.",
+          "noSignUpsYet": "Belum ada pendaftaran",
+          "noSignUpsYetBody": "Tautan Anda sudah dikunjungi. Pendaftaran melalui tautan tersebut akan muncul di sini per minggu."
         }
       },
       "authorizedApps": {
@@ -6182,12 +6215,7 @@
           "hostedPage": "Halaman yang di-hosting",
           "thePageThisCodeOpened": "Halaman yang dibuka oleh kode ini telah dihapus, sehingga pemindaian menampilkan \"tidak ditemukan\". Gunakan Ubah jenis untuk mengarahkannya ke tautan situs web atau halaman baru.",
           "scansOpenTitle": "Pemindaian membuka “{title}” ({label}).",
-          "scansOpenYourPage": "Pemindaian membuka halaman Anda ({label}).",
-          "view": "Lihat",
-          "editItAnytimeThePrinted": "Edit kapan saja; kode yang sudah dicetak tetap sama.",
-          "thePrintedCodeAlwaysOpens": "Kode yang dicetak selalu membuka versi terbarunya.",
-          "editPage": "Edit halaman",
-          "openPage": "Buka halaman"
+          "scansOpenYourPage": "Pemindaian membuka halaman Anda ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Akses & jadwal",
@@ -6559,7 +6587,9 @@
           "copyScansFromZero": "Tautan pendek baru {link}. Pemindaian dimulai dari nol.",
           "movedToTrash": "Dipindahkan ke sampah",
           "codeRestored": "Kode dipulihkan",
-          "frozen": "Dibekukan: tautan, desain, dan pengaturan tidak dapat diubah"
+          "frozen": "Dibekukan: tautan, desain, dan pengaturan tidak dapat diubah",
+          "downloadJpg": "Unduh JPG",
+          "changeType": "Ubah jenis"
         },
         "codeOptions": {
           "on": "(aktif)",
@@ -6615,17 +6645,19 @@
           "shortLinkEncodedInThe": "Tautan pendek (dikodekan dalam kode QR)",
           "opens": "Membuka",
           "editDesignInPlayground": "Edit desain di Playground",
-          "printReadyFile": "PDF atau EPS siap cetak",
           "shortLinkCopied": "Tautan pendek disalin",
           "frozenNote": "Dibekukan: ruang kerja ini menggunakan paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga kode ini tetap mengalihkan dan mencatat pemindaian, tetapi tidak dapat diubah dan analitiknya perlu upgrade untuk dilihat. Menjeda, melanjutkan, mengarsipkan, dan mengunduh tetap berfungsi.",
           "frozenUpgrade": "Tingkatkan",
           "frozenChoose": "Pilih kode yang dipertahankan",
-          "howItWorks": "Cara kerjanya"
+          "howItWorks": "Cara kerjanya",
+          "editPage": "Edit halaman",
+          "openPage": "Buka halaman"
         },
         "codeQr": {
-          "moreFormats": "Lainnya",
           "gifWouldNotScan": "GIF hanya mendukung 256 warna, sedangkan desain ini membutuhkan lebih banyak: jika dikurangi menjadi 256, kode tidak akan bisa dipindai lagi. Unduh PNG sebagai gantinya.",
-          "downloadFailedPleaseTryAgain": "Unduhan gagal. Silakan coba lagi."
+          "downloadFailedPleaseTryAgain": "Unduhan gagal. Silakan coba lagi.",
+          "printReady": "PDF atau EPS siap cetak…",
+          "download": "Unduh"
         },
         "codesCards": {
           "favorite": "Favorit",
@@ -8570,9 +8602,7 @@
           "theValuePlanIncludesLimit": "Paket {value} mencakup {limit, number} tema tersimpan. Upgrade ke Pro untuk tema tanpa batas. Tema yang sudah ada tetap dapat diedit.",
           "yourSavedDesignsAndThe": "Desain tersimpan Anda dan desain yang dibagikan dengan {name}. Kode baru di sini dimulai dari tema default-nya.",
           "savedQrDesignsColorsPatterns": "Desain QR tersimpan: warna, pola, dan logo. Kode baru dimulai dari tema default Anda.",
-          "themes": "Tema",
-          "lengthLimitSaved": "{length, number} / {limit, number} tersimpan",
-          "lengthSaved": "{length, number} tersimpan"
+          "themes": "Tema"
         },
         "themeCard": {
           "default": "Default",
@@ -8627,16 +8657,13 @@
           "searchThemes": "Cari tema",
           "searchThemes2": "Cari tema...",
           "sortThemes": "Urutkan tema",
-          "sharedWithEveryoneInName": "Dibagikan kepada semua orang di {name}. Sebagai pemilik atau admin, Anda dapat mengedit tema ini dan memilih default-nya.",
-          "sharedWithEveryoneInName2": "Dibagikan kepada semua orang di {name}. Anda hanya memiliki akses lihat di sini; pemilik dan admin yang mengedit tema ini.",
-          "sharedWithEveryoneInName3": "Dibagikan kepada semua orang di {name}. Pemilik dan admin dapat mengeditnya.",
           "sharedThemes": "Tema bersama",
-          "savedInYourOwnWorkspace": "Disimpan di ruang kerja pribadi Anda. Anda dapat memilihnya di setiap ruang kerja.",
           "yourThemes": "Tema Anda",
           "noSharedThemesYetUse": "Belum ada tema bersama. Gunakan \"Salin ke ruang kerja ini\" pada salah satu tema Anda di bawah.",
           "noSharedThemesYetOwners": "Belum ada tema bersama. Pemilik dan admin dapat membagikan tema di sini.",
           "askAWorkspaceOwnerTo": "Minta pemilik ruang kerja untuk upgrade.",
-          "showMoreThemes": "Tampilkan tema lainnya"
+          "showMoreThemes": "Tampilkan tema lainnya",
+          "onlyOwnersAndAdminsEdit": "Hanya pemilik dan admin yang dapat mengedit ini."
         }
       },
       "home": {
@@ -8695,15 +8722,10 @@
         "inviteCard": {
           "title": "Kenal orang yang mencetak kode QR?",
           "body": "Saat teman mendaftar lewat tautan Anda dan membuat kode dinamis pertamanya, Anda berdua mendapat {count, number} kode dinamis lagi.",
-          "messageLabel": "Pesan untuk dikirim:",
-          "message": "Saya membuat kode QR dengan QRdx. Gratis, dan kode dinamisnya tetap berfungsi apa pun yang terjadi pada paket Anda. Daftar lewat tautan saya dan buat kode dinamis, lalu kita berdua mendapat {count, number} lagi: {link}",
-          "copyMessage": "Salin pesan",
           "copyLink": "Salin tautan",
           "copied": "Tersalin",
           "linkCopied": "Tautan disalin",
-          "messageCopied": "Pesan disalin",
           "couldntCopy": "Tidak dapat menyalin. Pilih teksnya dan salin sendiri.",
-          "howItWorks": "Cara kerjanya",
           "hide": "Sembunyikan"
         },
         "whereHeard": {
@@ -9090,7 +9112,6 @@
         "moreToCreate": "Lainnya untuk dibuat"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Bantuan, {value} pembaruan baru",
         "help": "Bantuan"
       },
       "limitNotice": {
@@ -9103,20 +9124,6 @@
         "navigation": "Navigasi",
         "dashboardAndSettingsPages": "Halaman dasbor dan pengaturan",
         "openNavigation": "Buka navigasi"
-      },
-      "whatsNew": {
-        "new": "Baru",
-        "whatsNew": "Yang baru",
-        "newFeaturesAndFixesIn": "Fitur baru dan perbaikan di QRdx.",
-        "seeAllUpdates": "Lihat semua pembaruan",
-        "newFeatures": "Fitur baru",
-        "dismissTitle": "Tutup {title}",
-        "previousUpdate": "Pembaruan sebelumnya",
-        "nextUpdate": "Pembaruan berikutnya",
-        "positionOfTotal": "{position, number} dari {total, number}",
-        "readOnTheChangelog": "Baca di changelog",
-        "tryIt": "Coba",
-        "close": "Tutup"
       },
       "spotlight": {
         "new": "Baru",
@@ -9145,7 +9152,6 @@
       "helpLinks": {
         "docs": "Dokumen",
         "help": "Pusat bantuan",
-        "changelog": "Yang baru",
         "support": "Hubungi dukungan"
       }
     },
@@ -9197,6 +9203,18 @@
         "moreWorkspacesArePartOf": "Workspace tambahan tersedia di {pro} dan {business}.",
         "planName": "Paket {planName}",
         "workspace": "Ruang kerja"
+      },
+      "imageField": {
+        "change": "Ubah",
+        "chooseAnImage": "Pilih gambar",
+        "imageOptions": "Opsi gambar",
+        "useAnImageUrl": "Gunakan URL gambar",
+        "remove": "Hapus",
+        "use": "Gunakan",
+        "cancel": "Batal",
+        "sizeHint": "Persegi, minimal {pixels, number} px, maksimal {megabytes, number} MB.",
+        "failed": "Tidak berhasil. Silakan coba lagi.",
+        "sizeHintUrl": "Persegi, minimal {pixels, number} px."
       }
     },
     "invite": {

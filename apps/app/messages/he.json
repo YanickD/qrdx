@@ -156,8 +156,8 @@
         "short": "מדריכים וחדשות"
       },
       "changelog": {
-        "description": "מה חדש ב-QRdx",
-        "short": "מה חדש"
+        "description": "כל גרסה של QRdx ומה השתנה בה",
+        "short": "הערות גרסה"
       },
       "tools": {
         "description": "סורק, בודק סריקה, גודל הדפסה ועוד",
@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "להציג את תמונת הפרופיל שלי",
           "addAProfilePictureAbove": "כדי להציג תמונה, יש להוסיף תמונת פרופיל למעלה",
           "savedYourProfileIsAt": "נשמר. הפרופיל שלך נמצא בכתובת /community/@{handle}",
-          "saved": "נשמר."
+          "saved": "נשמר.",
+          "publicPage": "דף ציבורי",
+          "noPublicPage": "אין דף ציבורי"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "למחוק את החשבון?",
@@ -4913,7 +4915,11 @@
           "linkCopied": "הקישור הועתק",
           "couldntCopySelectTheLink": "ההעתקה נכשלה. סמן את הקישור והעתק אותו בעצמך.",
           "paypalEmailSaved": "אימייל PayPal נשמר",
-          "codeSaved": "הקוד נשמר"
+          "codeSaved": "הקוד נשמר",
+          "copyLink": "העתקת קישור",
+          "download": "הורדה",
+          "downloadQrCode": "הורדת קוד QR",
+          "downloadFailed": "ההורדה לא הצליחה. נסה שוב."
         },
         "page": {
           "none": "אין",
@@ -4965,7 +4971,34 @@
           "notSet": "לא הוגדר",
           "pagePageOfPagecount": "עמוד {page, number} מתוך {pageCount, number}",
           "previous": "הקודם",
-          "next": "הבא"
+          "next": "הבא",
+          "viewTerms": "צפייה בתנאים",
+          "commissionTerm": "{percent, number}% מכל תשלום למשך {months, number} חודשים",
+          "payoutTerm": "תשלום ב-{method} החל מ-{minimum}",
+          "holdTerm": "תקופת המתנה של {days, number} ימים",
+          "qrForYourLink": "קישור ההפניה שלך כקוד QR",
+          "payoutSettings": "הגדרות תשלום",
+          "tabs": {
+            "overview": "סקירה",
+            "commissions": "עמלות",
+            "payouts": "תשלומים",
+            "settings": "הגדרות"
+          },
+          "shareYourLink": "שיתוף הקישור",
+          "shareYourLinkBody": "פרסם אותו, שלח אותו או הוסף אותו לניוזלטר. מי שנרשם דרכו הוא ההפניות שלך.",
+          "printYourCode": "הדפסת הקוד",
+          "printYourCodeBody": "הקישור שלך כקוד QR, לפלייר, לתמונת שולחן או לחלון ראווה.",
+          "getPaid": "קבלת תשלום",
+          "getPaidBody": "אנחנו משלמים ב-{method} פעם בחודש, כשהסכום לתשלום מגיע ל-{minimum}.",
+          "addPaypalEmail": "הוספת אימייל PayPal",
+          "paypalEmailAdded": "אימייל PayPal נוסף",
+          "questionsReadHowItWorks": "שאלות? <link>כך זה עובד</link>.",
+          "activity": "פעילות",
+          "activityDescription": "הרשמות דרך הקישור שלך בכל שבוע, והסכומים עד כה.",
+          "noVisitsYet": "אין ביקורים עדיין",
+          "noVisitsYetBody": "שתף את הקישור שלך. הרשמות דרכו יופיעו כאן לפי שבועות.",
+          "noSignUpsYet": "אין הרשמות עדיין",
+          "noSignUpsYetBody": "בקישור שלך יש ביקורים. הרשמות דרכו יוצגו כאן, שבוע אחר שבוע."
         }
       },
       "authorizedApps": {
@@ -6182,12 +6215,7 @@
           "hostedPage": "דף מתארח",
           "thePageThisCodeOpened": "הדף שהקוד הזה פתח נמחק, ולכן סריקות מציגות “לא נמצא”. אפשר להשתמש ב“שינוי סוג” כדי להפנות אותו לקישור לאתר או לדף חדש.",
           "scansOpenTitle": "סריקות פותחות את “{title}” ({label}).",
-          "scansOpenYourPage": "סריקות פותחות את הדף שלך ({label}).",
-          "view": "צפייה",
-          "editItAnytimeThePrinted": "אפשר לערוך אותו בכל עת; הקוד המודפס נשאר זהה.",
-          "thePrintedCodeAlwaysOpens": "הקוד המודפס תמיד פותח את הגרסה העדכנית ביותר שלו.",
-          "editPage": "עריכת דף",
-          "openPage": "פתיחת דף"
+          "scansOpenYourPage": "סריקות פותחות את הדף שלך ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "גישה ותזמון",
@@ -6559,7 +6587,9 @@
           "copyScansFromZero": "קישור קצר חדש {link}. הסריקות מתחילות מאפס.",
           "movedToTrash": "הועבר לפח",
           "codeRestored": "הקוד שוחזר",
-          "frozen": "מוקפא: אי אפשר לשנות את הקישור, העיצוב וההגדרות"
+          "frozen": "מוקפא: אי אפשר לשנות את הקישור, העיצוב וההגדרות",
+          "downloadJpg": "הורדת JPG",
+          "changeType": "שינוי סוג"
         },
         "codeOptions": {
           "on": "(פעיל)",
@@ -6615,17 +6645,19 @@
           "shortLinkEncodedInThe": "קישור קצר (מקודד בקוד ה-QR)",
           "opens": "פותח",
           "editDesignInPlayground": "עריכת העיצוב ב-Playground",
-          "printReadyFile": "PDF או EPS מוכן להדפסה",
           "shortLinkCopied": "הקישור הקצר הועתק",
           "frozenNote": "מוקפא: סביבת העבודה הזו בתוכנית חינמי ויש בה יותר קודים פעילים ממה שכלול בתוכנית, ולכן הקוד ממשיך להפנות ולרשום סריקות, אך אי אפשר לשנות אותו, וצפייה באנליטיקה שלו דורשת שדרוג. השהיה, חידוש, העברה לארכיון והורדה עדיין זמינים.",
           "frozenUpgrade": "שדרוג",
           "frozenChoose": "בחירת הקודים לשמירה",
-          "howItWorks": "איך זה עובד"
+          "howItWorks": "איך זה עובד",
+          "editPage": "עריכת דף",
+          "openPage": "פתיחת דף"
         },
         "codeQr": {
-          "moreFormats": "עוד",
           "gifWouldNotScan": "GIF מכיל 256 צבעים, והעיצוב הזה צריך יותר: לאחר הקטנה ל-256 הוא לא ייסרק. אפשר להוריד PNG במקום.",
-          "downloadFailedPleaseTryAgain": "ההורדה נכשלה. נסה שוב."
+          "downloadFailedPleaseTryAgain": "ההורדה נכשלה. נסה שוב.",
+          "printReady": "PDF או EPS מוכן להדפסה…",
+          "download": "הורדה"
         },
         "codesCards": {
           "favorite": "מועדף",
@@ -8570,9 +8602,7 @@
           "theValuePlanIncludesLimit": "התוכנית {value} כוללת {limit, number} ערכות עיצוב שמורות. כדי לקבל ערכות עיצוב ללא הגבלה, שדרג ל-Pro. ערכות עיצוב קיימות נשארות ניתנות לעריכה.",
           "yourSavedDesignsAndThe": "העיצובים השמורים שלך והעיצובים ששותפו עם {name}. קודים חדשים כאן מתחילים מברירת המחדל שלו.",
           "savedQrDesignsColorsPatterns": "עיצובי QR שמורים: צבעים, דוגמאות ולוגו. קודים חדשים מתחילים מערכת העיצוב ברירת המחדל שלך.",
-          "themes": "ערכות עיצוב",
-          "lengthLimitSaved": "{length, number} / {limit, number} שמורות",
-          "lengthSaved": "{length, number} שמורות"
+          "themes": "ערכות עיצוב"
         },
         "themeCard": {
           "default": "ברירת מחדל",
@@ -8627,16 +8657,13 @@
           "searchThemes": "חיפוש ערכות עיצוב",
           "searchThemes2": "חיפוש ערכות עיצוב...",
           "sortThemes": "מיון ערכות עיצוב",
-          "sharedWithEveryoneInName": "משותפות עם כולם ב-{name}. כבעלים או מנהל תוכל לערוך אותן ולבחור את ברירת המחדל שלהן.",
-          "sharedWithEveryoneInName2": "משותפות עם כולם ב-{name}. יש לך כאן גישת צפייה בלבד; הבעלים והמנהלים עורכים אותן.",
-          "sharedWithEveryoneInName3": "משותפות עם כל מי שנמצא ב-{name}. הבעלים והמנהלים יכולים לערוך אותן.",
           "sharedThemes": "ערכות נושא משותפות",
-          "savedInYourOwnWorkspace": "נשמרו בסביבת העבודה האישית שלך. אפשר לבחור בהן בכל סביבת עבודה.",
           "yourThemes": "ערכות הנושא שלך",
           "noSharedThemesYetUse": "עדיין אין ערכות נושא משותפות. השתמש ב“העתקה לסביבת עבודה זו” באחת מערכות הנושא שלך למטה.",
           "noSharedThemesYetOwners": "עדיין אין ערכות נושא משותפות. בעלים ומנהלים יכולים לשתף כאן ערכות נושא.",
           "askAWorkspaceOwnerTo": "בקש מבעלים של סביבת העבודה לשדרג.",
-          "showMoreThemes": "הצגת ערכות נושא נוספות"
+          "showMoreThemes": "הצגת ערכות נושא נוספות",
+          "onlyOwnersAndAdminsEdit": "רק בעלים ומנהלים יכולים לערוך אותם."
         }
       },
       "home": {
@@ -8695,15 +8722,10 @@
         "inviteCard": {
           "title": "מכיר מישהו שמדפיס קודי QR?",
           "body": "כשחבר נרשם דרך הקישור שלך ויוצר את הקוד הדינמי הראשון שלו, שניכם מקבלים עוד {count, number} קודים דינמיים.",
-          "messageLabel": "הודעה לשליחה:",
-          "message": "אני יוצר את קודי ה-QR שלי ב-QRdx. זה חינמי, והקודים הדינמיים ממשיכים לעבוד לא משנה מה יקרה למסלול שלך. הירשם דרך הקישור שלי וצור קוד דינמי, ושנינו נקבל עוד {count, number}: {link}",
-          "copyMessage": "העתקת ההודעה",
           "copyLink": "העתקת הקישור",
           "copied": "הועתק",
           "linkCopied": "הקישור הועתק",
-          "messageCopied": "ההודעה הועתקה",
           "couldntCopy": "ההעתקה נכשלה. סמן את הטקסט והעתק אותו בעצמך.",
-          "howItWorks": "איך זה עובד",
           "hide": "הסתרה"
         },
         "whereHeard": {
@@ -9090,7 +9112,6 @@
         "moreToCreate": "עוד אפשרויות ליצירה"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "עזרה, {value} עדכונים חדשים",
         "help": "עזרה"
       },
       "limitNotice": {
@@ -9103,20 +9124,6 @@
         "navigation": "ניווט",
         "dashboardAndSettingsPages": "לוח בקרה ודפי הגדרות",
         "openNavigation": "פתיחת הניווט"
-      },
-      "whatsNew": {
-        "new": "חדש",
-        "whatsNew": "מה חדש",
-        "newFeaturesAndFixesIn": "תכונות חדשות ותיקונים ב-QRdx.",
-        "seeAllUpdates": "לכל העדכונים",
-        "newFeatures": "תכונות חדשות",
-        "dismissTitle": "סגירת {title}",
-        "previousUpdate": "העדכון הקודם",
-        "nextUpdate": "העדכון הבא",
-        "positionOfTotal": "{position, number} מתוך {total, number}",
-        "readOnTheChangelog": "לקריאה ביומן השינויים",
-        "tryIt": "נסו",
-        "close": "סגירה"
       },
       "spotlight": {
         "new": "חדש",
@@ -9145,7 +9152,6 @@
       "helpLinks": {
         "docs": "תיעוד",
         "help": "מרכז העזרה",
-        "changelog": "מה חדש",
         "support": "יצירת קשר עם התמיכה"
       }
     },
@@ -9197,6 +9203,18 @@
         "moreWorkspacesArePartOf": "סביבות עבודה נוספות כלולות ב-{pro} וב-{business}.",
         "planName": "תוכנית {planName}",
         "workspace": "סביבת עבודה"
+      },
+      "imageField": {
+        "change": "שינוי",
+        "chooseAnImage": "בחירת תמונה",
+        "imageOptions": "אפשרויות תמונה",
+        "useAnImageUrl": "שימוש בכתובת URL של תמונה",
+        "remove": "הסרה",
+        "use": "שימוש",
+        "cancel": "ביטול",
+        "sizeHint": "ריבועית, לפחות {pixels, number} פיקסלים, עד {megabytes, number} MB.",
+        "failed": "זה לא עבד. נא לנסות שוב.",
+        "sizeHintUrl": "ריבועית, לפחות {pixels, number} פיקסלים."
       }
     },
     "invite": {

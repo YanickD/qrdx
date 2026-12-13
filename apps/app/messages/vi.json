@@ -156,8 +156,8 @@
         "short": "Hướng dẫn và tin tức"
       },
       "changelog": {
-        "description": "Có gì mới ở QRdx",
-        "short": "Có gì mới"
+        "description": "Mọi bản phát hành QRdx và những thay đổi",
+        "short": "Ghi chú phát hành"
       },
       "tools": {
         "description": "Trình quét, kiểm tra lượt quét, kích thước in và nhiều hơn nữa",
@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "Hiển thị ảnh hồ sơ của tôi",
           "addAProfilePictureAbove": "Hãy thêm ảnh hồ sơ ở trên để hiển thị",
           "savedYourProfileIsAt": "Đã lưu. Hồ sơ của bạn tại /community/@{handle}",
-          "saved": "Đã lưu."
+          "saved": "Đã lưu.",
+          "publicPage": "Trang công khai",
+          "noPublicPage": "Không có trang công khai"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Xóa tài khoản của bạn?",
@@ -4913,7 +4915,11 @@
           "linkCopied": "Đã sao chép liên kết",
           "couldntCopySelectTheLink": "Không thể sao chép. Hãy chọn liên kết và tự sao chép.",
           "paypalEmailSaved": "Đã lưu email PayPal",
-          "codeSaved": "Đã lưu mã"
+          "codeSaved": "Đã lưu mã",
+          "copyLink": "Sao chép liên kết",
+          "download": "Tải xuống",
+          "downloadQrCode": "Tải mã QR xuống",
+          "downloadFailed": "Tải xuống không thành công. Vui lòng thử lại."
         },
         "page": {
           "none": "Không có",
@@ -4965,7 +4971,34 @@
           "notSet": "Chưa đặt",
           "pagePageOfPagecount": "Trang {page, number} / {pageCount, number}",
           "previous": "Trước",
-          "next": "Tiếp"
+          "next": "Tiếp",
+          "viewTerms": "Xem điều khoản",
+          "commissionTerm": "{percent, number}% mỗi khoản thanh toán trong {months, number} tháng",
+          "payoutTerm": "Trả qua {method} từ {minimum}",
+          "holdTerm": "Thời gian giữ {days, number} ngày",
+          "qrForYourLink": "Liên kết giới thiệu của bạn dưới dạng mã QR",
+          "payoutSettings": "Cài đặt thanh toán",
+          "tabs": {
+            "overview": "Tổng quan",
+            "commissions": "Hoa hồng",
+            "payouts": "Thanh toán",
+            "settings": "Cài đặt"
+          },
+          "shareYourLink": "Chia sẻ liên kết",
+          "shareYourLinkBody": "Hãy đăng, gửi hoặc đưa liên kết vào bản tin. Những người đăng ký qua liên kết này là người bạn giới thiệu.",
+          "printYourCode": "In mã của bạn",
+          "printYourCodeBody": "Liên kết của bạn dưới dạng mã QR, dùng cho tờ rơi, biển để bàn hoặc cửa kính cửa hàng.",
+          "getPaid": "Nhận thanh toán",
+          "getPaidBody": "Chúng tôi trả qua {method} mỗi tháng một lần, khi số tiền có thể thanh toán đạt {minimum}.",
+          "addPaypalEmail": "Thêm email PayPal",
+          "paypalEmailAdded": "Đã thêm email PayPal",
+          "questionsReadHowItWorks": "Có thắc mắc? <link>Xem cách hoạt động</link>.",
+          "activity": "Hoạt động",
+          "activityDescription": "Lượt đăng ký qua liên kết của bạn mỗi tuần và tổng số tính đến nay.",
+          "noVisitsYet": "Chưa có lượt truy cập",
+          "noVisitsYetBody": "Hãy chia sẻ liên kết của bạn. Các lượt đăng ký qua liên kết sẽ hiển thị ở đây theo từng tuần.",
+          "noSignUpsYet": "Chưa có lượt đăng ký",
+          "noSignUpsYetBody": "Liên kết của bạn đã có lượt truy cập. Các lượt đăng ký qua liên kết sẽ hiển thị ở đây theo từng tuần."
         }
       },
       "authorizedApps": {
@@ -6182,12 +6215,7 @@
           "hostedPage": "Trang được lưu trữ",
           "thePageThisCodeOpened": "Trang mà mã này từng mở đã bị xóa, nên các lượt quét sẽ hiện \"không tìm thấy\". Hãy dùng Change type để trỏ mã tới một liên kết trang web hoặc một trang mới.",
           "scansOpenTitle": "Lượt quét mở “{title}” ({label}).",
-          "scansOpenYourPage": "Lượt quét mở trang của bạn ({label}).",
-          "view": "Xem",
-          "editItAnytimeThePrinted": "Bạn có thể chỉnh sửa bất cứ lúc nào; mã đã in vẫn giữ nguyên.",
-          "thePrintedCodeAlwaysOpens": "Mã đã in luôn mở phiên bản mới nhất của trang.",
-          "editPage": "Sửa trang",
-          "openPage": "Mở trang"
+          "scansOpenYourPage": "Lượt quét mở trang của bạn ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Truy cập & lịch",
@@ -6559,7 +6587,9 @@
           "copyScansFromZero": "Liên kết ngắn mới {link}. Lượt quét bắt đầu lại từ 0.",
           "movedToTrash": "Đã chuyển vào thùng rác",
           "codeRestored": "Đã khôi phục mã",
-          "frozen": "Bị đóng băng: không thể thay đổi liên kết, thiết kế và cài đặt"
+          "frozen": "Bị đóng băng: không thể thay đổi liên kết, thiết kế và cài đặt",
+          "downloadJpg": "Tải xuống JPG",
+          "changeType": "Đổi loại"
         },
         "codeOptions": {
           "on": "(bật)",
@@ -6615,17 +6645,19 @@
           "shortLinkEncodedInThe": "Liên kết ngắn (được mã hóa trong mã QR)",
           "opens": "Mở ra",
           "editDesignInPlayground": "Sửa thiết kế trong Playground",
-          "printReadyFile": "PDF hoặc EPS sẵn sàng để in",
           "shortLinkCopied": "Đã sao chép liên kết ngắn",
           "frozenNote": "Bị đóng băng: không gian làm việc này đang dùng gói Miễn phí nhưng có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép, nên mã này vẫn tiếp tục chuyển hướng và ghi lại lượt quét, nhưng không thể thay đổi và cần nâng cấp để xem phân tích. Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ và tải xuống.",
           "frozenUpgrade": "Nâng cấp",
           "frozenChoose": "Chọn mã cần giữ lại",
-          "howItWorks": "Cách hoạt động"
+          "howItWorks": "Cách hoạt động",
+          "editPage": "Sửa trang",
+          "openPage": "Mở trang"
         },
         "codeQr": {
-          "moreFormats": "Thêm",
           "gifWouldNotScan": "GIF chỉ chứa được 256 màu, mà thiết kế này cần nhiều hơn: nếu giảm xuống 256 màu, mã sẽ không quét được nữa. Hãy tải PNG thay thế.",
-          "downloadFailedPleaseTryAgain": "Tải xuống không thành công. Vui lòng thử lại."
+          "downloadFailedPleaseTryAgain": "Tải xuống không thành công. Vui lòng thử lại.",
+          "printReady": "PDF hoặc EPS để in…",
+          "download": "Tải xuống"
         },
         "codesCards": {
           "favorite": "Yêu thích",
@@ -8570,9 +8602,7 @@
           "theValuePlanIncludesLimit": "Gói {value} bao gồm {limit, number} chủ đề đã lưu. Nâng cấp lên Pro để có số chủ đề không giới hạn. Các chủ đề hiện có vẫn có thể chỉnh sửa.",
           "yourSavedDesignsAndThe": "Các thiết kế bạn đã lưu và các thiết kế được chia sẻ với {name}. Mã mới tại đây sẽ bắt đầu từ chủ đề mặc định của nơi này.",
           "savedQrDesignsColorsPatterns": "Các thiết kế QR đã lưu: màu sắc, họa tiết và logo. Mã mới sẽ bắt đầu từ chủ đề mặc định của bạn.",
-          "themes": "Chủ đề",
-          "lengthLimitSaved": "Đã lưu {length, number} / {limit, number}",
-          "lengthSaved": "Đã lưu {length, number}"
+          "themes": "Chủ đề"
         },
         "themeCard": {
           "default": "Mặc định",
@@ -8627,16 +8657,13 @@
           "searchThemes": "Tìm giao diện",
           "searchThemes2": "Tìm giao diện...",
           "sortThemes": "Sắp xếp giao diện",
-          "sharedWithEveryoneInName": "Được chia sẻ với mọi người trong {name}. Là chủ sở hữu hoặc quản trị viên, bạn có thể chỉnh sửa chúng và chọn giao diện mặc định.",
-          "sharedWithEveryoneInName2": "Được chia sẻ với mọi người trong {name}. Bạn chỉ có quyền xem ở đây; chủ sở hữu và quản trị viên sẽ chỉnh sửa chúng.",
-          "sharedWithEveryoneInName3": "Được chia sẻ với tất cả mọi người trong {name}. Chủ sở hữu và quản trị viên có thể chỉnh sửa các giao diện này.",
           "sharedThemes": "Giao diện chung",
-          "savedInYourOwnWorkspace": "Được lưu trong không gian làm việc của riêng bạn. Bạn có thể chọn chúng ở mọi không gian làm việc.",
           "yourThemes": "Giao diện của bạn",
           "noSharedThemesYetUse": "Chưa có giao diện chung nào. Hãy dùng \"Copy to this workspace\" trên một giao diện của bạn bên dưới.",
           "noSharedThemesYetOwners": "Chưa có giao diện chung nào. Chủ sở hữu và quản trị viên có thể chia sẻ giao diện tại đây.",
           "askAWorkspaceOwnerTo": "Hãy nhờ chủ sở hữu không gian làm việc nâng cấp.",
-          "showMoreThemes": "Xem thêm giao diện"
+          "showMoreThemes": "Xem thêm giao diện",
+          "onlyOwnersAndAdminsEdit": "Chỉ chủ sở hữu và quản trị viên mới có thể chỉnh sửa các mục này."
         }
       },
       "home": {
@@ -8695,15 +8722,10 @@
         "inviteCard": {
           "title": "Bạn biết ai hay in mã QR không?",
           "body": "Khi một người bạn đăng ký qua liên kết của bạn và tạo mã QR động đầu tiên, cả hai bạn đều nhận thêm {count, number} mã QR động.",
-          "messageLabel": "Tin nhắn để gửi:",
-          "message": "Mình tạo mã QR bằng QRdx. Dùng miễn phí, và các mã QR động vẫn hoạt động dù gói của bạn có thay đổi thế nào. Đăng ký qua liên kết của mình rồi tạo một mã QR động, cả hai chúng ta sẽ nhận thêm {count, number}: {link}",
-          "copyMessage": "Sao chép tin nhắn",
           "copyLink": "Sao chép liên kết",
           "copied": "Đã sao chép",
           "linkCopied": "Đã sao chép liên kết",
-          "messageCopied": "Đã sao chép tin nhắn",
           "couldntCopy": "Không thể sao chép. Hãy chọn văn bản và tự sao chép.",
-          "howItWorks": "Cách hoạt động",
           "hide": "Ẩn"
         },
         "whereHeard": {
@@ -9090,7 +9112,6 @@
         "moreToCreate": "Tạo thêm"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Trợ giúp, {value} cập nhật mới",
         "help": "Trợ giúp"
       },
       "limitNotice": {
@@ -9103,20 +9124,6 @@
         "navigation": "Điều hướng",
         "dashboardAndSettingsPages": "Các trang bảng điều khiển và cài đặt",
         "openNavigation": "Mở điều hướng"
-      },
-      "whatsNew": {
-        "new": "Mới",
-        "whatsNew": "Có gì mới",
-        "newFeaturesAndFixesIn": "Tính năng mới và bản sửa lỗi trong QRdx.",
-        "seeAllUpdates": "Xem tất cả cập nhật",
-        "newFeatures": "Tính năng mới",
-        "dismissTitle": "Ẩn {title}",
-        "previousUpdate": "Cập nhật trước",
-        "nextUpdate": "Cập nhật tiếp",
-        "positionOfTotal": "{position, number} trên {total, number}",
-        "readOnTheChangelog": "Đọc trong nhật ký thay đổi",
-        "tryIt": "Dùng thử",
-        "close": "Đóng"
       },
       "spotlight": {
         "new": "Mới",
@@ -9145,7 +9152,6 @@
       "helpLinks": {
         "docs": "Tài liệu",
         "help": "Trung tâm trợ giúp",
-        "changelog": "Có gì mới",
         "support": "Liên hệ hỗ trợ"
       }
     },
@@ -9197,6 +9203,18 @@
         "moreWorkspacesArePartOf": "Nhiều không gian làm việc hơn nằm trong {pro} và {business}.",
         "planName": "Gói {planName}",
         "workspace": "Không gian làm việc"
+      },
+      "imageField": {
+        "change": "Thay đổi",
+        "chooseAnImage": "Chọn một ảnh",
+        "imageOptions": "Tùy chọn ảnh",
+        "useAnImageUrl": "Dùng URL ảnh",
+        "remove": "Xóa",
+        "use": "Dùng",
+        "cancel": "Hủy",
+        "sizeHint": "Ảnh vuông, tối thiểu {pixels, number} px, tối đa {megabytes, number} MB.",
+        "failed": "Không thành công. Vui lòng thử lại.",
+        "sizeHintUrl": "Ảnh vuông, tối thiểu {pixels, number} px."
       }
     },
     "invite": {

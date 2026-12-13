@@ -469,6 +469,16 @@ export const AI_ART_PRESETS: AIArtPreset[] = [
     prompt:
       "a brutalist concrete building with repeating geometric balconies and deep shadows, raw board-marked texture, clear sky, architectural photography",
   },
+  {
+    id: "gothic-cathedral",
+    name: "Gothic cathedral",
+    category: "architecture",
+    tags: ["gothic", "church", "arches", "medieval", "stone"],
+    prompt:
+      "the towering front of a gothic cathedral filling the whole frame, twin spires, a huge rose window and deep pointed portals in dark weathered stone against a bright pale sky, strong contrast, crisp daylight",
+    negativePrompt: "people",
+    swatch: "linear-gradient(135deg, #e7e5e4 0%, #78716c 50%, #4338ca 100%)",
+  },
   // Painting
   {
     id: "oil-painting",
@@ -580,6 +590,26 @@ export const AI_ART_PRESETS: AIArtPreset[] = [
       "misty mountains and pine trees, chinese ink wash painting, black ink on rice paper, minimal, elegant, soft gradients",
     swatch: "linear-gradient(135deg, #f5f5f4 0%, #a8a29e 50%, #1c1917 100%)",
   },
+  {
+    id: "graffiti-wall",
+    name: "Graffiti wall",
+    category: "painting",
+    tags: ["street art", "mural", "spray paint", "urban", "colorful"],
+    prompt:
+      "a brick wall covered in a vivid spray-painted street mural of bold abstract shapes, bubbles, arrows, stars and paint drips in magenta, lime, orange and electric blue, urban daylight",
+    negativePrompt: "letters, words, tags, signatures, people",
+    swatch: "linear-gradient(135deg, #d946ef 0%, #84cc16 50%, #2563eb 100%)",
+  },
+  {
+    id: "brush-flourishes",
+    name: "Brush flourishes",
+    category: "painting",
+    tags: ["calligraphy", "ink", "brush", "strokes", "black and white"],
+    prompt:
+      "bold sweeping black ink brush strokes, loops and flourishes with dry-brush edges and a few ink splashes on warm cream rice paper, energetic abstract calligraphy gestures, minimal",
+    negativePrompt: "letters, characters, words, writing, seals, signatures",
+    swatch: "linear-gradient(135deg, #fefce8 0%, #d6d3d1 50%, #0c0a09 100%)",
+  },
   // Illustration
   {
     id: "storybook",
@@ -686,7 +716,7 @@ export const AI_ART_PRESETS: AIArtPreset[] = [
     id: "treasure-map",
     name: "Treasure map",
     category: "illustration",
-    tags: ["map", "adventure", "vintage", "parchment"],
+    tags: ["map", "adventure", "vintage", "parchment", "atlas", "antique"],
     prompt:
       "an illustrated antique treasure map with islands, a compass rose, sea serpents and dotted trails, inked lines on aged parchment",
   },
@@ -697,6 +727,44 @@ export const AI_ART_PRESETS: AIArtPreset[] = [
     tags: ["clay", "3d", "miniature", "stop motion", "cute"],
     prompt:
       "a tiny handmade clay diorama of a seaside village with boats and a lighthouse, plasticine texture, soft studio lighting, tilt-shift",
+  },
+  {
+    id: "comic-book",
+    name: "Comic book",
+    category: "illustration",
+    tags: ["comics", "inked", "halftone", "action", "city"],
+    prompt:
+      "a comic book scene of a city street at dusk seen from a dramatic low angle, bold black inks, flat bright colors, halftone dot shading and speed lines, dynamic composition",
+    negativePrompt: "speech bubbles, captions, sound effects, letters",
+    swatch: "linear-gradient(135deg, #fde047 0%, #ef4444 50%, #1e3a8a 100%)",
+  },
+  {
+    id: "toy-bricks",
+    name: "Toy bricks",
+    category: "illustration",
+    tags: ["bricks", "toy", "3d", "plastic", "kids"],
+    prompt:
+      "a tiny harbor town built entirely from glossy plastic toy bricks with round studs, little trees, boats and red roofs, bright primary colors, soft daylight, macro photography",
+    negativePrompt: "logos, people, figures",
+    swatch: "linear-gradient(135deg, #facc15 0%, #dc2626 50%, #2563eb 100%)",
+  },
+  {
+    id: "isometric-garden",
+    name: "Isometric garden",
+    category: "illustration",
+    tags: ["isometric", "garden", "miniature", "diorama", "3d"],
+    prompt:
+      "an isometric diorama of a tiny walled garden on a floating block of soil, a glass greenhouse, a lily pond, flower beds and fruit trees, clean 3d render, soft shadows, fresh greens",
+    swatch: "linear-gradient(135deg, #d9f99d 0%, #4ade80 50%, #92400e 100%)",
+  },
+  {
+    id: "line-art",
+    name: "Line art",
+    category: "illustration",
+    tags: ["minimal", "single line", "drawing", "black and white", "elegant"],
+    prompt:
+      "a minimal continuous line drawing of leaves and flowers in a vase, one confident black line on warm white paper, clean, airy and elegant",
+    swatch: "linear-gradient(135deg, #fafaf9 0%, #e7e5e4 50%, #292524 100%)",
   },
   // Photography
   {
@@ -771,6 +839,26 @@ export const AI_ART_PRESETS: AIArtPreset[] = [
     tags: ["blue", "botanical", "print", "vintage"],
     prompt:
       "a cyanotype sun print of ferns and wildflower silhouettes, prussian blue and white, textured watercolor paper",
+  },
+  {
+    id: "neon-signs",
+    name: "Neon signs",
+    category: "photo",
+    tags: ["neon", "glow", "night", "sign", "pink"],
+    prompt:
+      "glowing neon tube signs shaped like a palm tree, a flamingo, a heart and a crescent moon mounted on a dark brick wall, hot pink, cyan and warm orange glow, night photography",
+    negativePrompt: "letters, words",
+    swatch: "linear-gradient(135deg, #1c1917 0%, #ec4899 50%, #22d3ee 100%)",
+  },
+  {
+    id: "minimal-black-white",
+    name: "Minimal black & white",
+    category: "photo",
+    tags: ["monochrome", "black and white", "minimal", "lily", "fine art"],
+    prompt:
+      "a minimal black and white fine art photograph of a single white calla lily with a long curved stem against a deep black background, sculptural petals, crisp studio light, high contrast",
+    negativePrompt: "people, color",
+    swatch: "linear-gradient(135deg, #ffffff 0%, #a3a3a3 50%, #0a0a0a 100%)",
   },
   // Craft & texture
   {
@@ -883,6 +971,25 @@ export const AI_ART_PRESETS: AIArtPreset[] = [
     negativePrompt: "people, animals",
     swatch: "linear-gradient(135deg, #fafaf9 0%, #d6d3d1 50%, #ca8a04 100%)",
   },
+  {
+    id: "paper-quilling",
+    name: "Paper quilling",
+    category: "craft",
+    tags: ["paper", "coils", "flowers", "handmade", "filigree"],
+    prompt:
+      "paper quilling art of flowers, leaves and swirling vines made from tightly rolled coils of colored paper strips in coral, teal and mustard, standing on edge on white card, soft side light and shadows",
+    swatch: "linear-gradient(135deg, #fda4af 0%, #2dd4bf 50%, #eab308 100%)",
+  },
+  {
+    id: "marble-sculpture",
+    name: "Marble sculpture",
+    category: "craft",
+    tags: ["marble", "carving", "relief", "classical", "white"],
+    prompt:
+      "a carved white marble relief of acanthus leaves, roses and flowing drapery, deep chiselled shadows and polished highlights, soft museum light",
+    negativePrompt: "faces, people",
+    swatch: "linear-gradient(135deg, #ffffff 0%, #e7e5e4 50%, #78716c 100%)",
+  },
   // Abstract & pattern
   {
     id: "color-blocks",
@@ -964,6 +1071,24 @@ export const AI_ART_PRESETS: AIArtPreset[] = [
     prompt:
       "a french toile de jouy pattern of pastoral scenes with trees, cottages and birds, fine engraved lines in blue on cream",
   },
+  {
+    id: "mandala",
+    name: "Mandala",
+    category: "pattern",
+    tags: ["radial", "symmetry", "dot art", "boho", "ornate"],
+    prompt:
+      "a symmetrical mandala of layered petals, scallops and dot work painted in turquoise, coral, saffron and deep indigo, hand-painted dot art on a warm cream background, crisp and radiant",
+    swatch: "linear-gradient(135deg, #2dd4bf 0%, #fb7185 50%, #312e81 100%)",
+  },
+  {
+    id: "ink-doodles",
+    name: "Ink doodles",
+    category: "pattern",
+    tags: ["doodle", "pen", "black and white", "tangle", "pattern"],
+    prompt:
+      "a dense hand-drawn pattern of bold black ink doodles filling rounded sections: spirals, fish scales, petals, checks and woven bands, crisp pen work on white paper, black and white",
+    swatch: "linear-gradient(135deg, #ffffff 0%, #d4d4d4 50%, #171717 100%)",
+  },
   // Retro & graphic
   {
     id: "synthwave",
@@ -993,7 +1118,7 @@ export const AI_ART_PRESETS: AIArtPreset[] = [
     id: "groovy-70s",
     name: "Groovy 70s",
     category: "retro",
-    tags: ["70s", "flowers", "waves", "hippie"],
+    tags: ["70s", "flowers", "waves", "hippie", "psychedelic", "trippy"],
     prompt:
       "a groovy 1970s pattern of wavy flowers and swirling rainbows in orange, mustard, brown and pink, retro psychedelic",
   },
@@ -1055,6 +1180,44 @@ export const AI_ART_PRESETS: AIArtPreset[] = [
     tags: ["vintage", "etching", "plants", "antique"],
     prompt:
       "a vintage copperplate engraving of botanical specimens, fine cross-hatched lines, hand tinted in soft watercolor on aged paper",
+  },
+  {
+    id: "art-deco",
+    name: "Art Deco",
+    category: "retro",
+    tags: ["1920s", "gold", "geometric", "sunburst", "glamour"],
+    prompt:
+      "a 1920s art deco design of gold sunbursts, stepped arches, fan shapes and chevrons inlaid on black and emerald lacquer, polished brass, symmetrical and glamorous",
+    swatch: "linear-gradient(135deg, #fde68a 0%, #ca8a04 50%, #064e3b 100%)",
+  },
+  {
+    id: "art-nouveau",
+    name: "Art Nouveau",
+    category: "retro",
+    tags: ["1900s", "flowers", "curves", "ornate", "lilies"],
+    prompt:
+      "an art nouveau decorative panel of irises, lilies and flowing whiplash vines inside an ornate arched frame, soft sage, ochre and cream, elegant flowing outlines, antique print texture",
+    negativePrompt: "people, lettering",
+    swatch: "linear-gradient(135deg, #fef3c7 0%, #a3b18a 50%, #b45309 100%)",
+  },
+  {
+    id: "tattoo-flash",
+    name: "Tattoo flash",
+    category: "retro",
+    tags: ["tattoo", "old school", "roses", "swallows", "bold"],
+    prompt:
+      "a sheet of old school tattoo flash: red roses, swallows, an anchor, a panther and a sacred heart with bold black outlines and flat red, green and yellow fills on aged cream paper",
+    negativePrompt: "lettering, names, banners with words, skin",
+    swatch: "linear-gradient(135deg, #fef3c7 0%, #dc2626 50%, #166534 100%)",
+  },
+  {
+    id: "retro-futurism",
+    name: "Retro-futurism",
+    category: "retro",
+    tags: ["atomic age", "1960s", "space age", "flying cars", "future"],
+    prompt:
+      "a retro-futuristic 1960s city of the future with dome houses, a sweeping monorail, flying saucer cars and tall rocket towers, atomic age optimism, teal, cream and orange, sunny sky",
+    swatch: "linear-gradient(135deg, #99f6e4 0%, #fef3c7 50%, #f97316 100%)",
   },
   // Food & drink
   {
@@ -1489,5 +1652,14 @@ export const AI_ART_PRESETS: AIArtPreset[] = [
     tags: ["fairy", "tiny", "cute", "garden"],
     prompt:
       "a tiny fairy village of mushroom houses with round doors, lanterns and flowers in a mossy garden, whimsical, soft light",
+  },
+  {
+    id: "surreal-dreamscape",
+    name: "Surreal dreamscape",
+    category: "fantasy",
+    tags: ["surreal", "dream", "clouds", "moon", "pastel"],
+    prompt:
+      "a surreal dreamscape with a staircase climbing into pink clouds, a doorway standing alone on a mirror-still sea, floating stones and a huge pale moon, soft pastel dusk light, dreamlike and quiet",
+    swatch: "linear-gradient(135deg, #fbcfe8 0%, #c4b5fd 50%, #1e3a8a 100%)",
   },
 ];

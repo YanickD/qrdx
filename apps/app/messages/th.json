@@ -156,8 +156,8 @@
         "short": "คู่มือและข่าวสาร"
       },
       "changelog": {
-        "description": "มีอะไรใหม่ใน QRdx",
-        "short": "มีอะไรใหม่"
+        "description": "ทุกเวอร์ชันของ QRdx และสิ่งที่เปลี่ยนแปลง",
+        "short": "บันทึกการอัปเดต"
       },
       "tools": {
         "description": "สแกนเนอร์ ตัวตรวจสอบการสแกน ขนาดการพิมพ์ และอื่นๆ",
@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "แสดงรูปโปรไฟล์ของฉัน",
           "addAProfilePictureAbove": "เพิ่มรูปโปรไฟล์ด้านบนเพื่อแสดงรูป",
           "savedYourProfileIsAt": "บันทึกแล้ว โปรไฟล์ของคุณอยู่ที่ /community/@{handle}",
-          "saved": "บันทึกแล้ว"
+          "saved": "บันทึกแล้ว",
+          "publicPage": "หน้าสาธารณะ",
+          "noPublicPage": "ไม่มีหน้าสาธารณะ"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "ลบบัญชีของคุณหรือไม่",
@@ -4913,7 +4915,11 @@
           "linkCopied": "คัดลอกลิงก์แล้ว",
           "couldntCopySelectTheLink": "คัดลอกไม่สำเร็จ โปรดเลือกลิงก์แล้วคัดลอกด้วยตัวเอง",
           "paypalEmailSaved": "บันทึกอีเมล PayPal แล้ว",
-          "codeSaved": "บันทึกโค้ดแล้ว"
+          "codeSaved": "บันทึกโค้ดแล้ว",
+          "copyLink": "คัดลอกลิงก์",
+          "download": "ดาวน์โหลด",
+          "downloadQrCode": "ดาวน์โหลด QR Code",
+          "downloadFailed": "ดาวน์โหลดไม่สำเร็จ โปรดลองอีกครั้ง"
         },
         "page": {
           "none": "ไม่มี",
@@ -4965,7 +4971,34 @@
           "notSet": "ยังไม่ได้ตั้งค่า",
           "pagePageOfPagecount": "หน้า {page, number} จาก {pageCount, number}",
           "previous": "ก่อนหน้า",
-          "next": "ถัดไป"
+          "next": "ถัดไป",
+          "viewTerms": "ดูข้อกำหนด",
+          "commissionTerm": "{percent, number}% ของการชำระเงินแต่ละครั้ง เป็นเวลา {months, number} เดือน",
+          "payoutTerm": "จ่ายผ่าน {method} เมื่อถึง {minimum}",
+          "holdTerm": "ระยะเวลาพักเงิน {days, number} วัน",
+          "qrForYourLink": "ลิงก์แนะนำของคุณในรูปแบบ QR Code",
+          "payoutSettings": "การตั้งค่าการจ่ายเงิน",
+          "tabs": {
+            "overview": "ภาพรวม",
+            "commissions": "คอมมิชชัน",
+            "payouts": "การจ่ายเงิน",
+            "settings": "การตั้งค่า"
+          },
+          "shareYourLink": "แชร์ลิงก์ของคุณ",
+          "shareYourLinkBody": "โพสต์ ส่งต่อ หรือใส่ในอีเมลจดหมายข่าว ผู้ที่สมัครผ่านลิงก์นี้คือผู้ที่คุณแนะนำ",
+          "printYourCode": "พิมพ์โค้ดของคุณ",
+          "printYourCodeBody": "ลิงก์ของคุณในรูปแบบ QR Code สำหรับใบปลิว ป้ายตั้งโต๊ะ หรือหน้าต่างร้าน",
+          "getPaid": "รับเงิน",
+          "getPaidBody": "เราจ่ายผ่าน {method} เดือนละครั้ง เมื่อยอดที่จ่ายได้ถึง {minimum}",
+          "addPaypalEmail": "เพิ่มอีเมล PayPal",
+          "paypalEmailAdded": "เพิ่มอีเมล PayPal แล้ว",
+          "questionsReadHowItWorks": "มีคำถามไหม <link>อ่านวิธีการทำงาน</link>",
+          "activity": "กิจกรรม",
+          "activityDescription": "การสมัครผ่านลิงก์ของคุณในแต่ละสัปดาห์ และยอดรวมจนถึงตอนนี้",
+          "noVisitsYet": "ยังไม่มีผู้เข้าชม",
+          "noVisitsYetBody": "แชร์ลิงก์ของคุณ การสมัครผ่านลิงก์นี้จะแสดงที่นี่แยกตามสัปดาห์",
+          "noSignUpsYet": "ยังไม่มีการสมัคร",
+          "noSignUpsYetBody": "link ของคุณมีผู้เข้าชมแล้ว การสมัครผ่าน link นี้จะแสดงที่นี่เป็นรายสัปดาห์"
         }
       },
       "authorizedApps": {
@@ -6182,12 +6215,7 @@
           "hostedPage": "หน้าเว็บที่โฮสต์",
           "thePageThisCodeOpened": "หน้าที่ QR Code นี้เปิดถูกลบไปแล้ว การสแกนจึงแสดง “ไม่พบหน้า” ใช้เปลี่ยนประเภทเพื่อชี้ไปยังลิงก์เว็บไซต์หรือหน้าใหม่",
           "scansOpenTitle": "การสแกนจะเปิด “{title}” ({label})",
-          "scansOpenYourPage": "การสแกนจะเปิดหน้าของคุณ ({label})",
-          "view": "ดู",
-          "editItAnytimeThePrinted": "แก้ไขได้ทุกเมื่อ QR Code ที่พิมพ์ไว้ยังคงเหมือนเดิม",
-          "thePrintedCodeAlwaysOpens": "QR Code ที่พิมพ์ไว้จะเปิดเวอร์ชันล่าสุดเสมอ",
-          "editPage": "แก้ไขหน้า",
-          "openPage": "เปิดหน้า"
+          "scansOpenYourPage": "การสแกนจะเปิดหน้าของคุณ ({label})"
         },
         "lifecyclePanelForm": {
           "accessSchedule": "การเข้าถึงและกำหนดเวลา",
@@ -6559,7 +6587,9 @@
           "copyScansFromZero": "ลิงก์สั้นใหม่ {link} การสแกนจะเริ่มนับจากศูนย์",
           "movedToTrash": "ย้ายไปถังขยะแล้ว",
           "codeRestored": "กู้คืนโค้ดแล้ว",
-          "frozen": "ถูกแช่แข็ง: ไม่สามารถเปลี่ยนลิงก์ ดีไซน์ และการตั้งค่าได้"
+          "frozen": "ถูกแช่แข็ง: ไม่สามารถเปลี่ยนลิงก์ ดีไซน์ และการตั้งค่าได้",
+          "downloadJpg": "ดาวน์โหลด JPG",
+          "changeType": "เปลี่ยนประเภท"
         },
         "codeOptions": {
           "on": "(เปิด)",
@@ -6615,17 +6645,19 @@
           "shortLinkEncodedInThe": "ลิงก์สั้น (เข้ารหัสใน QR Code)",
           "opens": "เปิดไปที่",
           "editDesignInPlayground": "แก้ไขดีไซน์ใน Playground",
-          "printReadyFile": "PDF หรือ EPS พร้อมพิมพ์",
           "shortLinkCopied": "คัดลอกลิงก์สั้นแล้ว",
           "frozenNote": "ถูกแช่แข็ง: เวิร์กสเปซนี้ใช้แพ็กเกจฟรีและมีโค้ดที่ใช้งานอยู่มากกว่าที่แพ็กเกจฟรีรวมไว้ โค้ดนี้จึงยังคงเปลี่ยนเส้นทางและบันทึกการสแกนอยู่ แต่แก้ไขไม่ได้ และต้องอัปเกรดจึงจะดูการวิเคราะห์ได้ ส่วนการหยุดชั่วคราว การทำต่อ การเก็บถาวร และการดาวน์โหลดยังใช้งานได้ตามปกติ",
           "frozenUpgrade": "อัปเกรด",
           "frozenChoose": "เลือกโค้ดที่จะเก็บไว้",
-          "howItWorks": "วิธีการทำงาน"
+          "howItWorks": "วิธีการทำงาน",
+          "editPage": "แก้ไขหน้า",
+          "openPage": "เปิดหน้า"
         },
         "codeQr": {
-          "moreFormats": "เพิ่มเติม",
           "gifWouldNotScan": "GIF รองรับได้ 256 สี แต่ดีไซน์นี้ต้องใช้มากกว่านั้น หากลดเหลือ 256 สีจะสแกนไม่ได้ โปรดดาวน์โหลดเป็น PNG แทน",
-          "downloadFailedPleaseTryAgain": "ดาวน์โหลดไม่สำเร็จ โปรดลองอีกครั้ง"
+          "downloadFailedPleaseTryAgain": "ดาวน์โหลดไม่สำเร็จ โปรดลองอีกครั้ง",
+          "printReady": "PDF หรือ EPS พร้อมพิมพ์…",
+          "download": "ดาวน์โหลด"
         },
         "codesCards": {
           "favorite": "รายการโปรด",
@@ -8570,9 +8602,7 @@
           "theValuePlanIncludesLimit": "แพลน {value} รวมธีมที่บันทึกได้ {limit, number} ธีม อัปเกรดเป็น Pro เพื่อใช้ธีมได้ไม่จำกัด ธีมที่มีอยู่ยังแก้ไขได้ตามเดิม",
           "yourSavedDesignsAndThe": "ดีไซน์ที่คุณบันทึกไว้และดีไซน์ที่แชร์กับ {name} QR Code ใหม่ในที่นี้จะเริ่มจากค่าเริ่มต้นของ {name}",
           "savedQrDesignsColorsPatterns": "ดีไซน์ QR ที่บันทึกไว้ ทั้งสี ลวดลาย และโลโก้ QR Code ใหม่จะเริ่มจากธีมเริ่มต้นของคุณ",
-          "themes": "ธีม",
-          "lengthLimitSaved": "บันทึกแล้ว {length, number} / {limit, number}",
-          "lengthSaved": "บันทึกแล้ว {length, number}"
+          "themes": "ธีม"
         },
         "themeCard": {
           "default": "ค่าเริ่มต้น",
@@ -8627,16 +8657,13 @@
           "searchThemes": "ค้นหาธีม",
           "searchThemes2": "ค้นหาธีม...",
           "sortThemes": "เรียงลำดับธีม",
-          "sharedWithEveryoneInName": "แชร์กับทุกคนใน {name} ในฐานะเจ้าของหรือผู้ดูแล คุณแก้ไขธีมเหล่านี้และเลือกค่าเริ่มต้นได้",
-          "sharedWithEveryoneInName2": "แชร์กับทุกคนใน {name} คุณมีสิทธิ์ดูอย่างเดียวที่นี่ เจ้าของและผู้ดูแลเป็นผู้แก้ไขธีมเหล่านี้",
-          "sharedWithEveryoneInName3": "แชร์กับทุกคนใน {name} เจ้าของและผู้ดูแลระบบแก้ไขธีมเหล่านี้ได้",
           "sharedThemes": "ธีมที่แชร์",
-          "savedInYourOwnWorkspace": "บันทึกไว้ในเวิร์กสเปซของคุณเอง เลือกใช้ได้ในทุกเวิร์กสเปซ",
           "yourThemes": "ธีมของคุณ",
           "noSharedThemesYetUse": "ยังไม่มีธีมที่แชร์ ใช้ \"คัดลอกไปยังเวิร์กสเปซนี้\" กับธีมของคุณด้านล่าง",
           "noSharedThemesYetOwners": "ยังไม่มีธีมที่แชร์ เจ้าของและผู้ดูแลระบบแชร์ธีมได้ที่นี่",
           "askAWorkspaceOwnerTo": "ขอให้เจ้าของเวิร์กสเปซอัปเกรด",
-          "showMoreThemes": "แสดงธีมเพิ่มเติม"
+          "showMoreThemes": "แสดงธีมเพิ่มเติม",
+          "onlyOwnersAndAdminsEdit": "เฉพาะเจ้าของและผู้ดูแลระบบเท่านั้นที่แก้ไขได้"
         }
       },
       "home": {
@@ -8695,15 +8722,10 @@
         "inviteCard": {
           "title": "รู้จักใครที่พิมพ์ QR Code ไหม",
           "body": "เมื่อเพื่อนสมัครผ่านลิงก์ของคุณและสร้างโค้ดแบบไดนามิกครั้งแรก ทั้งคุณและเพื่อนจะได้โค้ดแบบไดนามิกเพิ่มอีกคนละ {count, number} โค้ด",
-          "messageLabel": "ข้อความที่จะส่ง:",
-          "message": "ฉันสร้าง QR Code ด้วย QRdx ใช้ฟรี และโค้ดแบบไดนามิกยังใช้งานได้ต่อไปไม่ว่าแพ็กเกจของคุณจะเปลี่ยนไปอย่างไร สมัครผ่านลิงก์ของฉันแล้วสร้างโค้ดแบบไดนามิก เราจะได้เพิ่มอีกคนละ {count, number}: {link}",
-          "copyMessage": "คัดลอกข้อความ",
           "copyLink": "คัดลอกลิงก์",
           "copied": "คัดลอกแล้ว",
           "linkCopied": "คัดลอกลิงก์แล้ว",
-          "messageCopied": "คัดลอกข้อความแล้ว",
           "couldntCopy": "คัดลอกไม่ได้ โปรดเลือกข้อความแล้วคัดลอกด้วยตัวเอง",
-          "howItWorks": "วิธีการทำงาน",
           "hide": "ซ่อน"
         },
         "whereHeard": {
@@ -9090,7 +9112,6 @@
         "moreToCreate": "สร้างอย่างอื่นเพิ่มเติม"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "ความช่วยเหลือ มีอัปเดตใหม่ {value} รายการ",
         "help": "ความช่วยเหลือ"
       },
       "limitNotice": {
@@ -9103,20 +9124,6 @@
         "navigation": "การนำทาง",
         "dashboardAndSettingsPages": "หน้าแดชบอร์ดและการตั้งค่า",
         "openNavigation": "เปิดการนำทาง"
-      },
-      "whatsNew": {
-        "new": "ใหม่",
-        "whatsNew": "มีอะไรใหม่",
-        "newFeaturesAndFixesIn": "ฟีเจอร์ใหม่และการแก้ไขใน QRdx",
-        "seeAllUpdates": "ดูอัปเดตทั้งหมด",
-        "newFeatures": "ฟีเจอร์ใหม่",
-        "dismissTitle": "ปิด {title}",
-        "previousUpdate": "อัปเดตก่อนหน้า",
-        "nextUpdate": "อัปเดตถัดไป",
-        "positionOfTotal": "{position, number} จาก {total, number}",
-        "readOnTheChangelog": "อ่านในบันทึกการเปลี่ยนแปลง",
-        "tryIt": "ลองใช้",
-        "close": "ปิด"
       },
       "spotlight": {
         "new": "ใหม่",
@@ -9145,7 +9152,6 @@
       "helpLinks": {
         "docs": "เอกสาร",
         "help": "ศูนย์ช่วยเหลือ",
-        "changelog": "มีอะไรใหม่",
         "support": "ติดต่อฝ่ายสนับสนุน"
       }
     },
@@ -9197,6 +9203,18 @@
         "moreWorkspacesArePartOf": "เวิร์กสเปซเพิ่มเติมรวมอยู่ในแพลน {pro} และ {business}",
         "planName": "แพ็กเกจ {planName}",
         "workspace": "เวิร์กสเปซ"
+      },
+      "imageField": {
+        "change": "เปลี่ยน",
+        "chooseAnImage": "เลือกรูปภาพ",
+        "imageOptions": "ตัวเลือกรูปภาพ",
+        "useAnImageUrl": "ใช้ URL ของรูปภาพ",
+        "remove": "นำออก",
+        "use": "ใช้",
+        "cancel": "ยกเลิก",
+        "sizeHint": "รูปสี่เหลี่ยมจัตุรัส ขนาดอย่างน้อย {pixels, number} px และไม่เกิน {megabytes, number} MB",
+        "failed": "ไม่สำเร็จ โปรดลองอีกครั้ง",
+        "sizeHintUrl": "รูปสี่เหลี่ยมจัตุรัส ขนาดอย่างน้อย {pixels, number} px"
       }
     },
     "invite": {

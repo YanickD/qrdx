@@ -156,8 +156,8 @@
         "short": "Panduan dan berita"
       },
       "changelog": {
-        "description": "Perkara baharu di QRdx",
-        "short": "Terbaharu"
+        "description": "Setiap keluaran QRdx dan perubahannya",
+        "short": "Nota keluaran"
       },
       "tools": {
         "description": "Pengimbas, penyemak imbasan, saiz cetakan dan banyak lagi",
@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "Tunjukkan gambar profil saya",
           "addAProfilePictureAbove": "Tambah gambar profil di atas untuk memaparkannya",
           "savedYourProfileIsAt": "Disimpan. Profil anda berada di /community/@{handle}",
-          "saved": "Disimpan."
+          "saved": "Disimpan.",
+          "publicPage": "Halaman awam",
+          "noPublicPage": "Tiada halaman awam"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Padam akaun anda?",
@@ -4913,7 +4915,11 @@
           "linkCopied": "Pautan disalin",
           "couldntCopySelectTheLink": "Tidak dapat menyalin. Pilih pautan itu dan salin sendiri.",
           "paypalEmailSaved": "E-mel PayPal disimpan",
-          "codeSaved": "Kod disimpan"
+          "codeSaved": "Kod disimpan",
+          "copyLink": "Salin pautan",
+          "download": "Muat turun",
+          "downloadQrCode": "Muat turun kod QR",
+          "downloadFailed": "Muat turun tidak berjaya. Sila cuba lagi."
         },
         "page": {
           "none": "Tiada",
@@ -4965,7 +4971,34 @@
           "notSet": "Belum ditetapkan",
           "pagePageOfPagecount": "Halaman {page, number} daripada {pageCount, number}",
           "previous": "Sebelumnya",
-          "next": "Seterusnya"
+          "next": "Seterusnya",
+          "viewTerms": "Lihat terma",
+          "commissionTerm": "{percent, number}% daripada setiap bayaran selama {months, number} bulan",
+          "payoutTerm": "Dibayar melalui {method} bermula {minimum}",
+          "holdTerm": "Tempoh tahanan {days, number} hari",
+          "qrForYourLink": "Pautan rujukan anda sebagai kod QR",
+          "payoutSettings": "Tetapan pembayaran",
+          "tabs": {
+            "overview": "Gambaran keseluruhan",
+            "commissions": "Komisen",
+            "payouts": "Pembayaran",
+            "settings": "Tetapan"
+          },
+          "shareYourLink": "Kongsi pautan anda",
+          "shareYourLinkBody": "Siarkan, hantar atau letakkan dalam surat berita. Orang yang mendaftar melaluinya ialah rujukan anda.",
+          "printYourCode": "Cetak kod anda",
+          "printYourCodeBody": "Pautan anda sebagai kod QR, untuk risalah, kad meja atau cermin kedai.",
+          "getPaid": "Terima bayaran",
+          "getPaidBody": "Kami membayar melalui {method} sekali sebulan, apabila jumlah yang perlu dibayar mencapai {minimum}.",
+          "addPaypalEmail": "Tambah e-mel PayPal",
+          "paypalEmailAdded": "E-mel PayPal ditambah",
+          "questionsReadHowItWorks": "Ada soalan? <link>Baca cara ia berfungsi</link>.",
+          "activity": "Aktiviti",
+          "activityDescription": "Pendaftaran melalui pautan anda setiap minggu, beserta jumlah setakat ini.",
+          "noVisitsYet": "Belum ada lawatan",
+          "noVisitsYetBody": "Kongsi pautan anda. Pendaftaran melaluinya akan dipaparkan di sini minggu demi minggu.",
+          "noSignUpsYet": "Belum ada pendaftaran",
+          "noSignUpsYetBody": "Pautan anda mempunyai lawatan. Pendaftaran melaluinya akan dipaparkan di sini minggu demi minggu."
         }
       },
       "authorizedApps": {
@@ -6182,12 +6215,7 @@
           "hostedPage": "Halaman dihoskan",
           "thePageThisCodeOpened": "Halaman yang dibuka oleh kod ini telah dipadamkan, jadi imbasan memaparkan \"tidak ditemui\". Gunakan Tukar jenis untuk mengarahkannya ke pautan laman web atau halaman baharu.",
           "scansOpenTitle": "Imbasan membuka “{title}” ({label}).",
-          "scansOpenYourPage": "Imbasan membuka halaman anda ({label}).",
-          "view": "Lihat",
-          "editItAnytimeThePrinted": "Sunting pada bila-bila masa; kod yang dicetak kekal sama.",
-          "thePrintedCodeAlwaysOpens": "Kod yang dicetak sentiasa membuka versi terkininya.",
-          "editPage": "Sunting halaman",
-          "openPage": "Buka halaman"
+          "scansOpenYourPage": "Imbasan membuka halaman anda ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Akses & jadual",
@@ -6559,7 +6587,9 @@
           "copyScansFromZero": "Pautan pendek baharu {link}. Imbasan bermula dari sifar.",
           "movedToTrash": "Dialih ke tong sampah",
           "codeRestored": "Kod dipulihkan",
-          "frozen": "Dibekukan: pautan, reka bentuk dan tetapan tidak boleh diubah"
+          "frozen": "Dibekukan: pautan, reka bentuk dan tetapan tidak boleh diubah",
+          "downloadJpg": "Muat turun JPG",
+          "changeType": "Tukar jenis"
         },
         "codeOptions": {
           "on": "(hidup)",
@@ -6615,17 +6645,19 @@
           "shortLinkEncodedInThe": "Pautan pendek (dikodkan dalam kod QR)",
           "opens": "Membuka",
           "editDesignInPlayground": "Edit reka bentuk dalam Playground",
-          "printReadyFile": "PDF atau EPS sedia cetak",
           "shortLinkCopied": "Pautan pendek disalin",
           "frozenNote": "Dibekukan: ruang kerja ini menggunakan pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam pelan Percuma, jadi kod ini terus mengubah hala dan merekodkan imbasan, tetapi tidak boleh diubah dan analitiknya memerlukan naik taraf untuk dilihat. Jeda, sambung semula, arkib dan muat turun masih berfungsi.",
           "frozenUpgrade": "Naik taraf",
           "frozenChoose": "Pilih kod yang ingin disimpan",
-          "howItWorks": "Cara ia berfungsi"
+          "howItWorks": "Cara ia berfungsi",
+          "editPage": "Edit halaman",
+          "openPage": "Buka halaman"
         },
         "codeQr": {
-          "moreFormats": "Lagi",
           "gifWouldNotScan": "GIF hanya menyokong 256 warna, dan reka bentuk ini memerlukan lebih banyak: jika dikurangkan kepada 256, kod ini tidak lagi boleh diimbas. Muat turun PNG sebaliknya.",
-          "downloadFailedPleaseTryAgain": "Muat turun gagal. Sila cuba lagi."
+          "downloadFailedPleaseTryAgain": "Muat turun gagal. Sila cuba lagi.",
+          "printReady": "PDF atau EPS sedia cetak…",
+          "download": "Muat turun"
         },
         "codesCards": {
           "favorite": "Kegemaran",
@@ -8570,9 +8602,7 @@
           "theValuePlanIncludesLimit": "Pelan {value} merangkumi {limit, number} tema tersimpan. Naik taraf ke Pro untuk tema tanpa had. Tema sedia ada masih boleh disunting.",
           "yourSavedDesignsAndThe": "Reka bentuk tersimpan anda dan yang dikongsi dengan {name}. Kod baharu di sini bermula daripada tema lalai tersebut.",
           "savedQrDesignsColorsPatterns": "Reka bentuk QR tersimpan: warna, corak dan logo. Kod baharu bermula daripada tema lalai anda.",
-          "themes": "Tema",
-          "lengthLimitSaved": "{length, number} / {limit, number} disimpan",
-          "lengthSaved": "{length, number} disimpan"
+          "themes": "Tema"
         },
         "themeCard": {
           "default": "Lalai",
@@ -8627,16 +8657,13 @@
           "searchThemes": "Cari tema",
           "searchThemes2": "Cari tema...",
           "sortThemes": "Isih tema",
-          "sharedWithEveryoneInName": "Dikongsi dengan semua orang dalam {name}. Sebagai pemilik atau pentadbir, anda boleh mengedit tema ini dan memilih tema lalainya.",
-          "sharedWithEveryoneInName2": "Dikongsi dengan semua orang dalam {name}. Anda hanya mempunyai akses lihat sahaja di sini; pemilik dan pentadbirnya yang mengedit tema ini.",
-          "sharedWithEveryoneInName3": "Dikongsi dengan semua orang dalam {name}. Pemilik dan pentadbirnya boleh mengedit tema ini.",
           "sharedThemes": "Tema dikongsi",
-          "savedInYourOwnWorkspace": "Disimpan dalam ruang kerja anda sendiri. Anda boleh memilihnya dalam setiap ruang kerja.",
           "yourThemes": "Tema anda",
           "noSharedThemesYetUse": "Belum ada tema dikongsi. Gunakan \"Salin ke ruang kerja ini\" pada salah satu tema anda di bawah.",
           "noSharedThemesYetOwners": "Belum ada tema dikongsi. Pemilik dan pentadbir boleh berkongsi tema di sini.",
           "askAWorkspaceOwnerTo": "Minta pemilik ruang kerja menaik taraf.",
-          "showMoreThemes": "Tunjuk lagi tema"
+          "showMoreThemes": "Tunjuk lagi tema",
+          "onlyOwnersAndAdminsEdit": "Hanya pemilik dan pentadbir boleh mengedit ini."
         }
       },
       "home": {
@@ -8695,15 +8722,10 @@
         "inviteCard": {
           "title": "Kenal sesiapa yang mencetak kod QR?",
           "body": "Apabila rakan mendaftar melalui pautan anda dan membuat kod dinamik pertama mereka, anda berdua mendapat {count, number} kod dinamik lagi.",
-          "messageLabel": "Mesej untuk dihantar:",
-          "message": "Saya membuat kod QR saya dengan QRdx. Percuma, dan kod dinamik terus berfungsi walau apa pun yang berlaku pada pelan anda. Daftar melalui pautan saya dan buat kod dinamik, kemudian kita berdua mendapat {count, number} lagi: {link}",
-          "copyMessage": "Salin mesej",
           "copyLink": "Salin pautan",
           "copied": "Disalin",
           "linkCopied": "Pautan disalin",
-          "messageCopied": "Mesej disalin",
           "couldntCopy": "Tidak dapat menyalin. Pilih teks itu dan salin sendiri.",
-          "howItWorks": "Cara ia berfungsi",
           "hide": "Sembunyi"
         },
         "whereHeard": {
@@ -9090,7 +9112,6 @@
         "moreToCreate": "Lagi untuk dicipta"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Bantuan, {value} kemas kini baharu",
         "help": "Bantuan"
       },
       "limitNotice": {
@@ -9103,20 +9124,6 @@
         "navigation": "Navigasi",
         "dashboardAndSettingsPages": "Halaman papan pemuka dan tetapan",
         "openNavigation": "Buka navigasi"
-      },
-      "whatsNew": {
-        "new": "Baharu",
-        "whatsNew": "Apa yang baharu",
-        "newFeaturesAndFixesIn": "Ciri baharu dan pembetulan dalam QRdx.",
-        "seeAllUpdates": "Lihat semua kemas kini",
-        "newFeatures": "Ciri baharu",
-        "dismissTitle": "Tutup {title}",
-        "previousUpdate": "Kemas kini sebelumnya",
-        "nextUpdate": "Kemas kini seterusnya",
-        "positionOfTotal": "{position, number} daripada {total, number}",
-        "readOnTheChangelog": "Baca di log perubahan",
-        "tryIt": "Cuba",
-        "close": "Tutup"
       },
       "spotlight": {
         "new": "Baharu",
@@ -9145,7 +9152,6 @@
       "helpLinks": {
         "docs": "Dokumen",
         "help": "Pusat bantuan",
-        "changelog": "Perkara baharu",
         "support": "Hubungi sokongan"
       }
     },
@@ -9197,6 +9203,18 @@
         "moreWorkspacesArePartOf": "Lebih banyak ruang kerja disertakan dalam {pro} dan {business}.",
         "planName": "Pelan {planName}",
         "workspace": "Ruang kerja"
+      },
+      "imageField": {
+        "change": "Tukar",
+        "chooseAnImage": "Pilih imej",
+        "imageOptions": "Pilihan imej",
+        "useAnImageUrl": "Guna URL imej",
+        "remove": "Buang",
+        "use": "Guna",
+        "cancel": "Batal",
+        "sizeHint": "Segi empat sama, sekurang-kurangnya {pixels, number} px, sehingga {megabytes, number} MB.",
+        "failed": "Tidak berjaya. Sila cuba lagi.",
+        "sizeHintUrl": "Segi empat sama, sekurang-kurangnya {pixels, number} px."
       }
     },
     "invite": {

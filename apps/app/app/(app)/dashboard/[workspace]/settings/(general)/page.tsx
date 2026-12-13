@@ -97,8 +97,8 @@ export default async function WorkspaceSettingsPage() {
         </WorkspaceGeneralForm>
 
         {/* Last, and only where there's something to do: what leaving and
-        deleting do, their buttons in the footer, no red box. Your own
-        workspace can't be left or deleted, so it has none. */}
+        deleting do, their buttons in the card's faintly red footer. Your
+        own workspace can't be left or deleted, so it has none. */}
         {!ownWorkspace && (
           <SettingsSection
             footer={

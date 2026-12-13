@@ -156,8 +156,8 @@
         "short": "Rehberler ve haberler"
       },
       "changelog": {
-        "description": "QRdx'te neler yeni",
-        "short": "Yenilikler"
+        "description": "Tüm QRdx sürümleri ve neler değişti",
+        "short": "Sürüm notları"
       },
       "tools": {
         "description": "Tarayıcı, tarama denetleyici, baskı boyutu ve daha fazlası",
@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "Profil fotoğrafımı göster",
           "addAProfilePictureAbove": "Göstermek için yukarıya bir profil fotoğrafı ekleyin",
           "savedYourProfileIsAt": "Kaydedildi. Profiliniz /community/@{handle} adresinde",
-          "saved": "Kaydedildi."
+          "saved": "Kaydedildi.",
+          "publicPage": "Herkese açık sayfa",
+          "noPublicPage": "Herkese açık sayfa yok"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Hesabınız silinsin mi?",
@@ -4913,7 +4915,11 @@
           "linkCopied": "Bağlantı kopyalandı",
           "couldntCopySelectTheLink": "Kopyalanamadı. Bağlantıyı seçip kendiniz kopyalayın.",
           "paypalEmailSaved": "PayPal e-postası kaydedildi",
-          "codeSaved": "Kod kaydedildi"
+          "codeSaved": "Kod kaydedildi",
+          "copyLink": "Bağlantıyı kopyala",
+          "download": "İndir",
+          "downloadQrCode": "QR kodu indir",
+          "downloadFailed": "İndirme çalışmadı. Lütfen tekrar deneyin."
         },
         "page": {
           "none": "Yok",
@@ -4965,7 +4971,34 @@
           "notSet": "Ayarlanmadı",
           "pagePageOfPagecount": "Sayfa {page, number} / {pageCount, number}",
           "previous": "Önceki",
-          "next": "Sonraki"
+          "next": "Sonraki",
+          "viewTerms": "Koşulları gör",
+          "commissionTerm": "Her ödemenin %{percent, number} oranı, {months, number} ay boyunca",
+          "payoutTerm": "{minimum} tutarından itibaren {method} ile ödenir",
+          "holdTerm": "{days, number} günlük bekleme süresi",
+          "qrForYourLink": "Tavsiye bağlantınız QR kod olarak",
+          "payoutSettings": "Ödeme ayarları",
+          "tabs": {
+            "overview": "Genel bakış",
+            "commissions": "Komisyonlar",
+            "payouts": "Ödemeler",
+            "settings": "Ayarlar"
+          },
+          "shareYourLink": "Bağlantınızı paylaşın",
+          "shareYourLinkBody": "Paylaşın, gönderin ya da bir bültene ekleyin. Bağlantı üzerinden kaydolanlar sizin tavsiye ettiğiniz kişilerdir.",
+          "printYourCode": "Kodunuzu yazdırın",
+          "printYourCodeBody": "Bağlantınız QR kod olarak; bir broşür, masa standı ya da mağaza vitrini için.",
+          "getPaid": "Ödemenizi alın",
+          "getPaidBody": "Ödenecek tutar {minimum} değerine ulaştığında ayda bir kez {method} ile ödeme yaparız.",
+          "addPaypalEmail": "PayPal e-postası ekle",
+          "paypalEmailAdded": "PayPal e-postası eklendi",
+          "questionsReadHowItWorks": "Sorularınız mı var? <link>Nasıl çalıştığını okuyun</link>.",
+          "activity": "Etkinlik",
+          "activityDescription": "Bağlantınız üzerinden her hafta yapılan kayıtlar ve şimdiye kadarki toplamlar.",
+          "noVisitsYet": "Henüz ziyaret yok",
+          "noVisitsYetBody": "Bağlantınızı paylaşın. Bağlantı üzerinden yapılan kayıtlar burada hafta hafta görünür.",
+          "noSignUpsYet": "Henüz kayıt yok",
+          "noSignUpsYetBody": "Bağlantınız ziyaret alıyor. Bağlantı üzerinden yapılan kayıtlar burada hafta hafta görünür."
         }
       },
       "authorizedApps": {
@@ -6182,12 +6215,7 @@
           "hostedPage": "Barındırılan sayfa",
           "thePageThisCodeOpened": "Bu kodun açtığı sayfa silindi, bu yüzden taramalarda \"bulunamadı\" görünür. Kodu bir web sitesi bağlantısına veya yeni bir sayfaya yönlendirmek için Tür değiştir’i kullanın.",
           "scansOpenTitle": "Taramalar “{title}” sayfasını açar ({label}).",
-          "scansOpenYourPage": "Taramalar sayfanızı açar ({label}).",
-          "view": "Görüntüle",
-          "editItAnytimeThePrinted": "İstediğiniz zaman düzenleyin; basılı kod aynı kalır.",
-          "thePrintedCodeAlwaysOpens": "Basılı kod her zaman en son sürümünü açar.",
-          "editPage": "Sayfayı düzenle",
-          "openPage": "Sayfayı aç"
+          "scansOpenYourPage": "Taramalar sayfanızı açar ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Erişim ve zamanlama",
@@ -6559,7 +6587,9 @@
           "copyScansFromZero": "Yeni kısa bağlantı: {link}. Taramalar sıfırdan başlar.",
           "movedToTrash": "Çöp kutusuna taşındı",
           "codeRestored": "Kod geri yüklendi",
-          "frozen": "Dondurulmuş: bağlantı, tasarım ve ayarlar değiştirilemez"
+          "frozen": "Dondurulmuş: bağlantı, tasarım ve ayarlar değiştirilemez",
+          "downloadJpg": "JPG indir",
+          "changeType": "Türü değiştir"
         },
         "codeOptions": {
           "on": "(açık)",
@@ -6615,17 +6645,19 @@
           "shortLinkEncodedInThe": "Kısa bağlantı (QR koda kodlanır)",
           "opens": "Açılış",
           "editDesignInPlayground": "Tasarımı Playground’da düzenle",
-          "printReadyFile": "Baskıya hazır PDF veya EPS",
           "shortLinkCopied": "Kısa bağlantı kopyalandı",
           "frozenNote": "Dondurulmuş: bu çalışma alanı Ücretsiz planda ve Ücretsiz planın içerdiğinden daha fazla etkin koda sahip. Bu nedenle bu kod yönlendirmeye ve taramaları kaydetmeye devam eder, ancak değiştirilemez ve analitiğini görüntülemek için yükseltme gerekir. Duraklatma, devam ettirme, arşivleme ve indirme yine de çalışır.",
           "frozenUpgrade": "Yükselt",
           "frozenChoose": "Hangi kodların kalacağını seçin",
-          "howItWorks": "Nasıl çalışır"
+          "howItWorks": "Nasıl çalışır",
+          "editPage": "Sayfayı düzenle",
+          "openPage": "Sayfayı aç"
         },
         "codeQr": {
-          "moreFormats": "Diğer",
           "gifWouldNotScan": "Bir GIF 256 renk içerir ve bu tasarımın daha fazlasına ihtiyacı var: 256 renge düşürülürse artık taranamaz. Bunun yerine PNG indirin.",
-          "downloadFailedPleaseTryAgain": "İndirme başarısız oldu. Lütfen tekrar deneyin."
+          "downloadFailedPleaseTryAgain": "İndirme başarısız oldu. Lütfen tekrar deneyin.",
+          "printReady": "Baskıya hazır PDF veya EPS…",
+          "download": "İndir"
         },
         "codesCards": {
           "favorite": "Favori",
@@ -8570,9 +8602,7 @@
           "theValuePlanIncludesLimit": "{value} planı {limit, number} kayıtlı tema içerir. Sınırsız tema için Pro’ya yükseltin. Mevcut temalar düzenlenebilir kalır.",
           "yourSavedDesignsAndThe": "Kayıtlı tasarımlarınız ve {name} ile paylaşılanlar. Buradaki yeni kodlar onun varsayılanıyla başlar.",
           "savedQrDesignsColorsPatterns": "Kayıtlı QR tasarımları: renkler, desenler ve logo. Yeni kodlar varsayılan temanızla başlar.",
-          "themes": "Temalar",
-          "lengthLimitSaved": "{length, number} / {limit, number} kayıtlı",
-          "lengthSaved": "{length, number} kayıtlı"
+          "themes": "Temalar"
         },
         "themeCard": {
           "default": "Varsayılan",
@@ -8627,16 +8657,13 @@
           "searchThemes": "Tema ara",
           "searchThemes2": "Tema ara...",
           "sortThemes": "Temaları sırala",
-          "sharedWithEveryoneInName": "{name} içindeki herkesle paylaşıldı. Sahip veya yönetici olarak bunları düzenleyebilir ve varsayılanı seçebilirsiniz.",
-          "sharedWithEveryoneInName2": "{name} içindeki herkesle paylaşıldı. Burada yalnızca görüntüleme erişiminiz var; bunları sahipleri ve yöneticileri düzenler.",
-          "sharedWithEveryoneInName3": "{name} içindeki herkesle paylaşılır. Sahipleri ve yöneticileri bunları düzenleyebilir.",
           "sharedThemes": "Paylaşılan temalar",
-          "savedInYourOwnWorkspace": "Kendi çalışma alanınıza kaydedilir. Her çalışma alanında seçebilirsiniz.",
           "yourThemes": "Temalarınız",
           "noSharedThemesYetUse": "Henüz paylaşılan tema yok. Aşağıdaki temalarınızdan birinde \"Bu çalışma alanına kopyala\" seçeneğini kullanın.",
           "noSharedThemesYetOwners": "Henüz paylaşılan tema yok. Sahipler ve yöneticiler temaları buradan paylaşabilir.",
           "askAWorkspaceOwnerTo": "Bir çalışma alanı sahisinden yükseltme yapmasını isteyin.",
-          "showMoreThemes": "Daha fazla tema göster"
+          "showMoreThemes": "Daha fazla tema göster",
+          "onlyOwnersAndAdminsEdit": "Bunları yalnızca sahipler ve yöneticiler düzenleyebilir."
         }
       },
       "home": {
@@ -8695,15 +8722,10 @@
         "inviteCard": {
           "title": "QR kod yazdıran birini tanıyor musunuz?",
           "body": "Bir arkadaşınız bağlantınızla kaydolup ilk dinamik QR kodunu oluşturduğunda, ikinizin de hesabına {count, number} dinamik kod daha eklenir.",
-          "messageLabel": "Gönderilecek mesaj:",
-          "message": "QR kodlarımı QRdx ile yapıyorum. Ücretsiz ve dinamik kodlar planınıza ne olursa olsun çalışmaya devam ediyor. Bağlantımla kaydolup bir dinamik kod oluşturursan ikimiz de {count, number} kod daha kazanıyoruz: {link}",
-          "copyMessage": "Mesajı kopyala",
           "copyLink": "Bağlantıyı kopyala",
           "copied": "Kopyalandı",
           "linkCopied": "Bağlantı kopyalandı",
-          "messageCopied": "Mesaj kopyalandı",
           "couldntCopy": "Kopyalanamadı. Metni seçip kendiniz kopyalayın.",
-          "howItWorks": "Nasıl çalışır",
           "hide": "Gizle"
         },
         "whereHeard": {
@@ -9090,7 +9112,6 @@
         "moreToCreate": "Daha fazlasını oluştur"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Yardım, {value} yeni güncelleme",
         "help": "Yardım"
       },
       "limitNotice": {
@@ -9103,20 +9124,6 @@
         "navigation": "Gezinme",
         "dashboardAndSettingsPages": "Panel ve ayar sayfaları",
         "openNavigation": "Gezinmeyi aç"
-      },
-      "whatsNew": {
-        "new": "Yeni",
-        "whatsNew": "Yenilikler",
-        "newFeaturesAndFixesIn": "QRdx’teki yeni özellikler ve düzeltmeler.",
-        "seeAllUpdates": "Tüm güncellemeleri gör",
-        "newFeatures": "Yeni özellikler",
-        "dismissTitle": "{title} öğesini kapat",
-        "previousUpdate": "Önceki güncelleme",
-        "nextUpdate": "Sonraki güncelleme",
-        "positionOfTotal": "{position, number} / {total, number}",
-        "readOnTheChangelog": "Değişiklik günlüğünde oku",
-        "tryIt": "Dene",
-        "close": "Kapat"
       },
       "spotlight": {
         "new": "Yeni",
@@ -9145,7 +9152,6 @@
       "helpLinks": {
         "docs": "Belgeler",
         "help": "Yardım merkezi",
-        "changelog": "Yenilikler",
         "support": "Destekle iletişime geçin"
       }
     },
@@ -9197,6 +9203,18 @@
         "moreWorkspacesArePartOf": "Daha fazla çalışma alanı {pro} ve {business} planlarına dahildir.",
         "planName": "{planName} planı",
         "workspace": "Çalışma alanı"
+      },
+      "imageField": {
+        "change": "Değiştir",
+        "chooseAnImage": "Görsel seçin",
+        "imageOptions": "Görsel seçenekleri",
+        "useAnImageUrl": "Görsel URL’si kullan",
+        "remove": "Kaldır",
+        "use": "Kullan",
+        "cancel": "İptal",
+        "sizeHint": "Kare olmalı, en az {pixels, number} px, en fazla {megabytes, number} MB.",
+        "failed": "Bu işlem çalışmadı. Lütfen tekrar deneyin.",
+        "sizeHintUrl": "Kare olmalı, en az {pixels, number} px."
       }
     },
     "invite": {

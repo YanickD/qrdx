@@ -156,8 +156,8 @@
         "short": "Guías y noticias"
       },
       "changelog": {
-        "description": "Qué hay de nuevo en QRdx",
-        "short": "Novedades"
+        "description": "Todas las versiones de QRdx y qué cambió",
+        "short": "Notas de versión"
       },
       "tools": {
         "description": "Escáner, verificador de escaneo, tamaño de impresión y más",
@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "Mostrar mi foto de perfil",
           "addAProfilePictureAbove": "Añade una foto de perfil arriba para mostrarla",
           "savedYourProfileIsAt": "Guardado. Tu perfil está en /community/@{handle}",
-          "saved": "Guardado."
+          "saved": "Guardado.",
+          "publicPage": "Página pública",
+          "noPublicPage": "Sin página pública"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "¿Eliminar tu cuenta?",
@@ -4913,7 +4915,11 @@
           "linkCopied": "Enlace copiado",
           "couldntCopySelectTheLink": "No se pudo copiar. Selecciona el enlace y cópialo tú mismo.",
           "paypalEmailSaved": "Email de PayPal guardado",
-          "codeSaved": "Código guardado"
+          "codeSaved": "Código guardado",
+          "copyLink": "Copiar enlace",
+          "download": "Descargar",
+          "downloadQrCode": "Descargar código QR",
+          "downloadFailed": "La descarga no funcionó. Inténtalo de nuevo."
         },
         "page": {
           "none": "Ninguno",
@@ -4965,7 +4971,34 @@
           "notSet": "Sin definir",
           "pagePageOfPagecount": "Página {page, number} de {pageCount, number}",
           "previous": "Anterior",
-          "next": "Siguiente"
+          "next": "Siguiente",
+          "viewTerms": "Ver condiciones",
+          "commissionTerm": "{percent, number} % de cada pago durante {months, number} meses",
+          "payoutTerm": "Pago por {method} a partir de {minimum}",
+          "holdTerm": "Periodo de retención de {days, number} días",
+          "qrForYourLink": "Tu enlace de referido como código QR",
+          "payoutSettings": "Ajustes de pago",
+          "tabs": {
+            "overview": "Resumen",
+            "commissions": "Comisiones",
+            "payouts": "Pagos",
+            "settings": "Ajustes"
+          },
+          "shareYourLink": "Comparte tu enlace",
+          "shareYourLinkBody": "Publícalo, envíalo o ponlo en un boletín. Las personas que se registren con él son tus referidos.",
+          "printYourCode": "Imprime tu código",
+          "printYourCodeBody": "Tu enlace como código QR, para un folleto, un expositor de mesa o un escaparate.",
+          "getPaid": "Cobra",
+          "getPaidBody": "Pagamos por {method} una vez al mes, cuando lo pendiente de pago llega a {minimum}.",
+          "addPaypalEmail": "Añadir correo de PayPal",
+          "paypalEmailAdded": "Correo de PayPal añadido",
+          "questionsReadHowItWorks": "¿Preguntas? <link>Lee cómo funciona</link>.",
+          "activity": "Actividad",
+          "activityDescription": "Registros a través de tu enlace cada semana y los totales hasta ahora.",
+          "noVisitsYet": "Aún no hay visitas",
+          "noVisitsYetBody": "Comparte tu enlace. Los registros que lleguen por él aparecerán aquí semana a semana.",
+          "noSignUpsYet": "Aún no hay registros",
+          "noSignUpsYetBody": "Tu enlace tiene visitas. Los registros que lleguen a través de él aparecerán aquí semana a semana."
         }
       },
       "authorizedApps": {
@@ -6182,12 +6215,7 @@
           "hostedPage": "Página alojada",
           "thePageThisCodeOpened": "La página que abría este código se eliminó, así que los escaneos muestran \"no encontrada\". Usa Cambiar tipo para dirigirlo a un enlace web o a una página nueva.",
           "scansOpenTitle": "Los escaneos abren “{title}” ({label}).",
-          "scansOpenYourPage": "Los escaneos abren tu página ({label}).",
-          "view": "Ver",
-          "editItAnytimeThePrinted": "Edítala cuando quieras; el código impreso sigue igual.",
-          "thePrintedCodeAlwaysOpens": "El código impreso siempre abre su última versión.",
-          "editPage": "Editar página",
-          "openPage": "Abrir página"
+          "scansOpenYourPage": "Los escaneos abren tu página ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Acceso y programación",
@@ -6559,7 +6587,9 @@
           "copyScansFromZero": "Nuevo enlace corto {link}. Los escaneos empiezan desde cero.",
           "movedToTrash": "Movido a la papelera",
           "codeRestored": "Código restaurado",
-          "frozen": "Congelado: no se pueden cambiar el enlace, el diseño ni los ajustes"
+          "frozen": "Congelado: no se pueden cambiar el enlace, el diseño ni los ajustes",
+          "downloadJpg": "Descargar JPG",
+          "changeType": "Cambiar tipo"
         },
         "codeOptions": {
           "on": "(activado)",
@@ -6615,17 +6645,19 @@
           "shortLinkEncodedInThe": "Enlace corto (codificado en el código QR)",
           "opens": "Abre",
           "editDesignInPlayground": "Editar diseño en Playground",
-          "printReadyFile": "PDF o EPS listo para imprimir",
           "shortLinkCopied": "Enlace corto copiado",
           "frozenNote": "Congelado: este espacio de trabajo está en el plan Gratis con más códigos activos de los que incluye, así que este código sigue redirigiendo y registrando escaneos, pero no se puede modificar y sus análisis requieren mejorar el plan para verse. Pausar, reanudar, archivar y descargar siguen funcionando.",
           "frozenUpgrade": "Mejorar",
           "frozenChoose": "Elige qué códigos conservar",
-          "howItWorks": "Cómo funciona"
+          "howItWorks": "Cómo funciona",
+          "editPage": "Editar página",
+          "openPage": "Abrir página"
         },
         "codeQr": {
-          "moreFormats": "Más",
           "gifWouldNotScan": "Un GIF admite 256 colores y este diseño necesita más: reducido a 256, ya no se podría escanear. Descarga un PNG en su lugar.",
-          "downloadFailedPleaseTryAgain": "La descarga falló. Inténtalo de nuevo."
+          "downloadFailedPleaseTryAgain": "La descarga falló. Inténtalo de nuevo.",
+          "printReady": "PDF o EPS listo para imprimir…",
+          "download": "Descargar"
         },
         "codesCards": {
           "favorite": "Favorito",
@@ -8570,9 +8602,7 @@
           "theValuePlanIncludesLimit": "El plan {value} incluye {limit, number} temas guardados. Mejora a Pro para tener temas ilimitados. Los temas existentes siguen siendo editables.",
           "yourSavedDesignsAndThe": "Tus diseños guardados y los compartidos con {name}. Los códigos nuevos de aquí parten de su tema predeterminado.",
           "savedQrDesignsColorsPatterns": "Diseños de QR guardados: colores, patrones y logotipo. Los códigos nuevos parten de tu tema predeterminado.",
-          "themes": "Temas",
-          "lengthLimitSaved": "{length, number} / {limit, number} guardados",
-          "lengthSaved": "{length, number} guardados"
+          "themes": "Temas"
         },
         "themeCard": {
           "default": "Predeterminado",
@@ -8627,16 +8657,13 @@
           "searchThemes": "Buscar temas",
           "searchThemes2": "Buscar temas...",
           "sortThemes": "Ordenar temas",
-          "sharedWithEveryoneInName": "Compartidos con todos los miembros de {name}. Como propietario o administrador, puedes editarlos y elegir su tema predeterminado.",
-          "sharedWithEveryoneInName2": "Compartidos con todos los miembros de {name}. Aquí solo tienes acceso de lectura; los propietarios y administradores los editan.",
-          "sharedWithEveryoneInName3": "Compartidos con todos los miembros de {name}. Sus propietarios y administradores pueden editarlos.",
           "sharedThemes": "Temas compartidos",
-          "savedInYourOwnWorkspace": "Guardados en tu propio espacio de trabajo. Puedes elegirlos en cualquier espacio de trabajo.",
           "yourThemes": "Tus temas",
           "noSharedThemesYetUse": "Aún no hay temas compartidos. Usa \"Copiar a este espacio de trabajo\" en uno de tus temas de abajo.",
           "noSharedThemesYetOwners": "Aún no hay temas compartidos. Los propietarios y administradores pueden compartir temas aquí.",
           "askAWorkspaceOwnerTo": "Pide a un propietario que mejore el plan.",
-          "showMoreThemes": "Mostrar más temas"
+          "showMoreThemes": "Mostrar más temas",
+          "onlyOwnersAndAdminsEdit": "Solo los propietarios y administradores pueden editarlos."
         }
       },
       "home": {
@@ -8695,15 +8722,10 @@
         "inviteCard": {
           "title": "¿Conoces a alguien que imprime códigos QR?",
           "body": "Cuando un amigo se registre con tu enlace y cree su primer código dinámico, los dos recibiréis {count, number} códigos dinámicos más.",
-          "messageLabel": "Mensaje para enviar:",
-          "message": "Hago mis códigos QR con QRdx. Son gratis, y los códigos dinámicos siguen funcionando pase lo que pase con tu plan. Regístrate con mi enlace y crea un código dinámico, y los dos recibiremos {count, number} más: {link}",
-          "copyMessage": "Copiar mensaje",
           "copyLink": "Copiar enlace",
           "copied": "Copiado",
           "linkCopied": "Enlace copiado",
-          "messageCopied": "Mensaje copiado",
           "couldntCopy": "No se pudo copiar. Selecciona el texto y cópialo tú mismo.",
-          "howItWorks": "Cómo funciona",
           "hide": "Ocultar"
         },
         "whereHeard": {
@@ -9090,7 +9112,6 @@
         "moreToCreate": "Más para crear"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Ayuda, {value} novedades",
         "help": "Ayuda"
       },
       "limitNotice": {
@@ -9103,20 +9124,6 @@
         "navigation": "Navegación",
         "dashboardAndSettingsPages": "Páginas del panel y ajustes",
         "openNavigation": "Abrir navegación"
-      },
-      "whatsNew": {
-        "new": "Nuevo",
-        "whatsNew": "Novedades",
-        "newFeaturesAndFixesIn": "Nuevas funciones y correcciones en QRdx.",
-        "seeAllUpdates": "Ver todas las novedades",
-        "newFeatures": "Novedades",
-        "dismissTitle": "Descartar {title}",
-        "previousUpdate": "Novedad anterior",
-        "nextUpdate": "Siguiente novedad",
-        "positionOfTotal": "{position, number} de {total, number}",
-        "readOnTheChangelog": "Leer en el changelog",
-        "tryIt": "Pruébalo",
-        "close": "Cerrar"
       },
       "spotlight": {
         "new": "Nuevo",
@@ -9145,7 +9152,6 @@
       "helpLinks": {
         "docs": "Documentación",
         "help": "Centro de ayuda",
-        "changelog": "Novedades",
         "support": "Contactar con soporte"
       }
     },
@@ -9197,6 +9203,18 @@
         "moreWorkspacesArePartOf": "Más espacios de trabajo forman parte de {pro} y {business}.",
         "planName": "Plan {planName}",
         "workspace": "Espacio de trabajo"
+      },
+      "imageField": {
+        "change": "Cambiar",
+        "chooseAnImage": "Elegir una imagen",
+        "imageOptions": "Opciones de imagen",
+        "useAnImageUrl": "Usar una URL de imagen",
+        "remove": "Quitar",
+        "use": "Usar",
+        "cancel": "Cancelar",
+        "sizeHint": "Cuadrada, de al menos {pixels, number} px y hasta {megabytes, number} MB.",
+        "failed": "No ha funcionado. Inténtalo de nuevo.",
+        "sizeHintUrl": "Cuadrada, de al menos {pixels, number} px."
       }
     },
     "invite": {

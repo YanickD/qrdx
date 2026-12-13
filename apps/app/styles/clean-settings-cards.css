@@ -180,6 +180,19 @@
   }
 }
 
+/* =================== the danger card =================== */
+
+/* A destructive section (SettingsSection tone="danger": Delete account, Leave and Delete workspace): a red hairline
+   round the card and over its footer strip, the strip faintly red, the red button at its right. Our red (--hc-bad)
+   mixed down; no colour of its own. */
+.qx-app :is(.qs, .qs-set) .qa-sec[data-tone="danger"]:not(.qa-sec .qa-sec) {
+  border-color: color-mix(in srgb, var(--hc-bad) 50%, transparent);
+}
+.qx-app .qa-sec.qs-card[data-tone="danger"] > .qs-card-foot {
+  border-top-color: color-mix(in srgb, var(--hc-bad) 30%, transparent);
+  background: color-mix(in srgb, var(--hc-bad) 6%, var(--hc-bg2));
+}
+
 /* =================== the status pill =================== */
 
 .qs-pill {

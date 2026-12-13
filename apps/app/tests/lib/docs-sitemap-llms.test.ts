@@ -15,7 +15,7 @@ vi.mock("@/lib/docs-zone-manifest", () => ({
 // No MDX here: the collections are empty.
 vi.mock("@/lib/content-source", () => {
   const empty = { getPages: () => [], pageTree: { children: [] } };
-  return { changelogSource: empty, legalSource: empty };
+  return { legalSource: empty };
 });
 vi.mock("@/lib/npm-version", () => ({ getPublishedVersion: async () => null }));
 

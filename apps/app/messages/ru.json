@@ -156,8 +156,8 @@
         "short": "Руководства и новости"
       },
       "changelog": {
-        "description": "Что нового в QRdx",
-        "short": "Что нового"
+        "description": "Все релизы QRdx и что в них изменилось",
+        "short": "Список изменений"
       },
       "tools": {
         "description": "Сканер, проверка сканирования, размер печати и другое",
@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "Показывать фото профиля",
           "addAProfilePictureAbove": "Чтобы показывать фото, добавьте его выше",
           "savedYourProfileIsAt": "Сохранено. Ваш профиль: /community/@{handle}",
-          "saved": "Сохранено."
+          "saved": "Сохранено.",
+          "publicPage": "Публичная страница",
+          "noPublicPage": "Нет публичной страницы"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Удалить аккаунт?",
@@ -4913,7 +4915,11 @@
           "linkCopied": "Ссылка скопирована",
           "couldntCopySelectTheLink": "Не удалось скопировать. Выделите ссылку и скопируйте её вручную.",
           "paypalEmailSaved": "Email PayPal сохранён",
-          "codeSaved": "Код сохранён"
+          "codeSaved": "Код сохранён",
+          "copyLink": "Копировать ссылку",
+          "download": "Скачать",
+          "downloadQrCode": "Скачать QR-код",
+          "downloadFailed": "Не удалось скачать. Попробуйте ещё раз."
         },
         "page": {
           "none": "Нет",
@@ -4965,7 +4971,34 @@
           "notSet": "Не задано",
           "pagePageOfPagecount": "Страница {page, number} из {pageCount, number}",
           "previous": "Назад",
-          "next": "Далее"
+          "next": "Далее",
+          "viewTerms": "Смотреть условия",
+          "commissionTerm": "{percent, number}% с каждого платежа в течение {months, number} мес.",
+          "payoutTerm": "Выплата через {method} от {minimum}",
+          "holdTerm": "Период удержания: {days, number} дн.",
+          "qrForYourLink": "Ваша реферальная ссылка в виде QR-кода",
+          "payoutSettings": "Настройки выплат",
+          "tabs": {
+            "overview": "Обзор",
+            "commissions": "Комиссии",
+            "payouts": "Выплаты",
+            "settings": "Настройки"
+          },
+          "shareYourLink": "Поделитесь ссылкой",
+          "shareYourLinkBody": "Опубликуйте её, отправьте или добавьте в рассылку. Люди, которые зарегистрируются по ней, станут вашими рефералами.",
+          "printYourCode": "Распечатайте код",
+          "printYourCodeBody": "Ваша ссылка в виде QR-кода для листовки, тейбл-тента или витрины магазина.",
+          "getPaid": "Получайте выплаты",
+          "getPaidBody": "Мы платим через {method} раз в месяц, когда сумма к выплате достигает {minimum}.",
+          "addPaypalEmail": "Добавить email PayPal",
+          "paypalEmailAdded": "Email PayPal добавлен",
+          "questionsReadHowItWorks": "Вопросы? <link>Читайте, как это работает</link>.",
+          "activity": "Активность",
+          "activityDescription": "Регистрации по вашей ссылке по неделям и общие итоги на сегодня.",
+          "noVisitsYet": "Пока нет визитов",
+          "noVisitsYetBody": "Поделитесь своей ссылкой. Регистрации по ней появятся здесь по неделям.",
+          "noSignUpsYet": "Пока нет регистраций",
+          "noSignUpsYetBody": "По вашей ссылке уже есть переходы. Регистрации по ней появятся здесь по неделям."
         }
       },
       "authorizedApps": {
@@ -6182,12 +6215,7 @@
           "hostedPage": "Размещённая страница",
           "thePageThisCodeOpened": "Страница, которую открывал этот код, удалена, поэтому при сканировании показывается «не найдено». Через «Изменить тип» укажите ссылку на сайт или новую страницу.",
           "scansOpenTitle": "Сканирование открывает «{title}» ({label}).",
-          "scansOpenYourPage": "Сканирование открывает вашу страницу ({label}).",
-          "view": "Просмотр",
-          "editItAnytimeThePrinted": "Редактируйте её в любое время, напечатанный код останется прежним.",
-          "thePrintedCodeAlwaysOpens": "Напечатанный код всегда открывает последнюю версию.",
-          "editPage": "Изменить страницу",
-          "openPage": "Открыть страницу"
+          "scansOpenYourPage": "Сканирование открывает вашу страницу ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Доступ и расписание",
@@ -6559,7 +6587,9 @@
           "copyScansFromZero": "Новая короткая ссылка {link}. Сканирования начинаются с нуля.",
           "movedToTrash": "Перемещено в корзину",
           "codeRestored": "Код восстановлен",
-          "frozen": "Заморожен: ссылку, дизайн и настройки изменить нельзя"
+          "frozen": "Заморожен: ссылку, дизайн и настройки изменить нельзя",
+          "downloadJpg": "Скачать JPG",
+          "changeType": "Сменить тип"
         },
         "codeOptions": {
           "on": "(вкл.)",
@@ -6615,17 +6645,19 @@
           "shortLinkEncodedInThe": "Короткая ссылка (закодирована в QR-коде)",
           "opens": "Открывает",
           "editDesignInPlayground": "Изменить дизайн в Playground",
-          "printReadyFile": "PDF или EPS для печати",
           "shortLinkCopied": "Короткая ссылка скопирована",
           "frozenNote": "Заморожен: в этом рабочем пространстве тариф «Бесплатный», а активных кодов больше, чем он включает. Поэтому этот код по-прежнему перенаправляет и записывает сканирования, но его нельзя изменить, а для просмотра его аналитики нужно обновить тариф. Приостановка, возобновление, архивация и скачивание по-прежнему работают.",
           "frozenUpgrade": "Повысить",
           "frozenChoose": "Выберите, какие коды оставить",
-          "howItWorks": "Как это работает"
+          "howItWorks": "Как это работает",
+          "editPage": "Изменить страницу",
+          "openPage": "Открыть страницу"
         },
         "codeQr": {
-          "moreFormats": "Ещё",
           "gifWouldNotScan": "В GIF помещается 256 цветов, а этому дизайну нужно больше: при сокращении до 256 он перестанет сканироваться. Скачайте вместо этого PNG.",
-          "downloadFailedPleaseTryAgain": "Не удалось скачать. Повторите попытку."
+          "downloadFailedPleaseTryAgain": "Не удалось скачать. Повторите попытку.",
+          "printReady": "PDF или EPS для печати…",
+          "download": "Скачать"
         },
         "codesCards": {
           "favorite": "Избранное",
@@ -8570,9 +8602,7 @@
           "theValuePlanIncludesLimit": "Тариф {value} включает {limit, number} сохранённых тем. Перейдите на Pro, чтобы получить неограниченное число тем. Существующие темы можно по-прежнему редактировать.",
           "yourSavedDesignsAndThe": "Ваши сохранённые дизайны и те, которыми поделились с {name}. Новые коды здесь начинаются с её темы по умолчанию.",
           "savedQrDesignsColorsPatterns": "Сохранённые дизайны QR-кодов: цвета, узоры и логотип. Новые коды создаются на основе вашей темы по умолчанию.",
-          "themes": "Темы",
-          "lengthLimitSaved": "Сохранено {length, number} из {limit, number}",
-          "lengthSaved": "Сохранено: {length, number}"
+          "themes": "Темы"
         },
         "themeCard": {
           "default": "По умолчанию",
@@ -8627,16 +8657,13 @@
           "searchThemes": "Поиск тем",
           "searchThemes2": "Поиск тем...",
           "sortThemes": "Сортировка тем",
-          "sharedWithEveryoneInName": "Доступны всем в {name}. Как владелец или администратор, вы можете редактировать их и выбирать тему по умолчанию.",
-          "sharedWithEveryoneInName2": "Доступны всем в {name}. Здесь у вас доступ только для просмотра: редактируют их владельцы и администраторы.",
-          "sharedWithEveryoneInName3": "Доступны всем в {name}. Их могут редактировать владельцы и администраторы.",
           "sharedThemes": "Общие темы",
-          "savedInYourOwnWorkspace": "Сохранены в вашем личном рабочем пространстве. Их можно выбрать в любом рабочем пространстве.",
           "yourThemes": "Ваши темы",
           "noSharedThemesYetUse": "Общих тем пока нет. Нажмите «Копировать в это рабочее пространство» у одной из ваших тем ниже.",
           "noSharedThemesYetOwners": "Общих тем пока нет. Владельцы и администраторы могут делиться темами здесь.",
           "askAWorkspaceOwnerTo": "Попросите владельца обновить тариф.",
-          "showMoreThemes": "Показать ещё темы"
+          "showMoreThemes": "Показать ещё темы",
+          "onlyOwnersAndAdminsEdit": "Редактировать их могут только владельцы и администраторы."
         }
       },
       "home": {
@@ -8695,15 +8722,10 @@
         "inviteCard": {
           "title": "Знаете кого-то, кто печатает QR-коды?",
           "body": "Когда друг зарегистрируется по вашей ссылке и создаст свой первый динамический QR-код, вы оба получите ещё {count, number} динамических QR-кодов.",
-          "messageLabel": "Сообщение для отправки:",
-          "message": "Я делаю QR-коды в QRdx. Это бесплатно, а динамические QR-коды продолжают работать, что бы ни случилось с вашим тарифом. Зарегистрируйтесь по моей ссылке и создайте динамический QR-код, и мы оба получим ещё {count, number}: {link}",
-          "copyMessage": "Копировать текст",
           "copyLink": "Копировать ссылку",
           "copied": "Скопировано",
           "linkCopied": "Ссылка скопирована",
-          "messageCopied": "Сообщение скопировано",
           "couldntCopy": "Не удалось скопировать. Выделите текст и скопируйте его вручную.",
-          "howItWorks": "Как это работает",
           "hide": "Скрыть"
         },
         "whereHeard": {
@@ -9090,7 +9112,6 @@
         "moreToCreate": "Ещё для создания"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Справка, новых обновлений: {value}",
         "help": "Справка"
       },
       "limitNotice": {
@@ -9103,20 +9124,6 @@
         "navigation": "Навигация",
         "dashboardAndSettingsPages": "Панель управления и настройки",
         "openNavigation": "Открыть навигацию"
-      },
-      "whatsNew": {
-        "new": "Новое",
-        "whatsNew": "Что нового",
-        "newFeaturesAndFixesIn": "Новые функции и исправления в QRdx.",
-        "seeAllUpdates": "Все обновления",
-        "newFeatures": "Новые функции",
-        "dismissTitle": "Скрыть: {title}",
-        "previousUpdate": "Предыдущее обновление",
-        "nextUpdate": "Следующее обновление",
-        "positionOfTotal": "{position, number} из {total, number}",
-        "readOnTheChangelog": "Читать в журнале изменений",
-        "tryIt": "Попробовать",
-        "close": "Закрыть"
       },
       "spotlight": {
         "new": "Новое",
@@ -9145,7 +9152,6 @@
       "helpLinks": {
         "docs": "Документация",
         "help": "Справочный центр",
-        "changelog": "Что нового",
         "support": "Связаться с поддержкой"
       }
     },
@@ -9197,6 +9203,18 @@
         "moreWorkspacesArePartOf": "Дополнительные рабочие пространства входят в {pro} и {business}.",
         "planName": "Тариф {planName}",
         "workspace": "Рабочее пространство"
+      },
+      "imageField": {
+        "change": "Изменить",
+        "chooseAnImage": "Выбрать изображение",
+        "imageOptions": "Параметры",
+        "useAnImageUrl": "Указать URL",
+        "remove": "Удалить",
+        "use": "Использовать",
+        "cancel": "Отмена",
+        "sizeHint": "Квадратное, не менее {pixels, number} px, до {megabytes, number} МБ.",
+        "failed": "Не получилось. Попробуйте ещё раз.",
+        "sizeHintUrl": "Квадратное, не менее {pixels, number} px."
       }
     },
     "invite": {

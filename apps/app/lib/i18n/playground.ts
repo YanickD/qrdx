@@ -42,12 +42,13 @@ export const CODE_BUILDER_NAMESPACES = [
 export const EDITOR_NAMESPACES = [
   "editor",
   ...CODE_BUILDER_NAMESPACES,
-  "app.shell.whatsNew",
   "playground",
   "scanChecker",
   "limits",
   "community",
   "aiArt",
+  // "See it on…" (components/mockups), in the download dialogs
+  "mockups",
   // The "New" tag on recently added options
   "common",
 ] as const;
@@ -90,6 +91,9 @@ export const AI_ART_STUDIO_NAMESPACES = [
   "aiArt.aiArtPresetGallery",
   "editor.art.artLooks",
   "aiArt.artModes",
+  // "See it on…" under a result (components/mockups).
+  "mockups",
+  "editor.dialogCloseButton",
   // The upgrade buttons when images run short (components/billing).
   "nav.checkoutButtons",
 ] as const;

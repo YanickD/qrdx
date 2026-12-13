@@ -24,6 +24,8 @@ export interface AIArtRun {
   failed: number;
   /** Exactly what the QR code encodes */
   text: string;
+  /** How the code sits in the artwork (for the printed size in mockups) */
+  mode?: ArtMode;
   visibility: number;
   creativity: number;
 }
@@ -234,11 +236,12 @@ export async function runAIArt(
       return { status: "failed", error, credits };
     }
 
-    const [{ text, visibility, creativity }] = done as [AIArtResult];
+    const [{ text, mode, visibility, creativity }] = done as [AIArtResult];
     const run: AIArtRun = {
       variants: done.map((item) => item.variant),
       failed: failures.length,
       text,
+      mode,
       visibility,
       creativity,
     };
