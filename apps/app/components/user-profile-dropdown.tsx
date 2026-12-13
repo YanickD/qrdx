@@ -81,9 +81,10 @@ export function UserProfileDropdown({
   const { showsPricing } = useAvailability();
   // /admin, or the console at its own address (another host: a plain link).
   const adminHref = useAdminHref();
+  // A trial counts (isSubscribed is AI chat's allowance, Free's during one).
   const isPro = plan
     ? plan !== "free"
-    : subscriptionStatus?.isSubscribed === true;
+    : (subscriptionStatus?.plan ?? "free") !== "free";
   const badge = plan
     ? PLAN_NAMES[plan]
     : subscriptionStatus && !isPro

@@ -27,15 +27,17 @@ export interface FirstScanEmailProps {
   /**
    * The Free plan's one first-scan email per code (apps/app/lib/email/
    * first-scan.tsx): says why it came and adds one line on what Pro sends,
-   * and, for a maker who may start the Pro preview, a line to start it.
+   * and, for a maker who may start Pro's free trial, a line to start it.
    */
   free?: {
     pricingUrl: string;
     /** The next scan milestones Pro emails at: "10", "100", "500" */
     milestones: [string, string, string];
     /**
-     * Plan & usage, where they can start the free, no-card Pro preview of
-     * `days` days; left out when they can't (or it couldn't be read)
+     * Plan & usage, where they can start Pro's free trial of `days` days
+     * (Polar's checkout takes a card and charges Pro's price when it ends
+     * unless it's cancelled before); left out when they can't (or it
+     * couldn't be read)
      */
     preview?: { url: string; days: number };
   };

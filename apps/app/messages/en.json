@@ -233,16 +233,17 @@
     },
     "proPreview": {
       "start": "Try Pro free for {days, number} days",
-      "note": "No card needed, and nothing is charged when it ends.",
-      "whenItEnds": "From {freezeFromDate}, codes over Free's limit when it ends keep redirecting but are frozen until you upgrade or choose which to keep. AI art and AI chat stay at Free's allowance.",
-      "started": "Your Pro preview is on until {date}.",
+      "note": "A card is needed. After the trial, Pro is {interval, select, year {{price} a year} other {{price} a month}} unless you cancel in Manage billing before it ends, and you get a reminder email {reminderDays, number} days before.",
+      "noteNoPrice": "A card is needed. After the trial, Pro's price is charged unless you cancel in Manage billing before it ends, and you get a reminder email {reminderDays, number} days before.",
+      "whenItEnds": "AI art and AI chat stay at Free's allowance during the trial. If you cancel, you move to Free and your codes keep redirecting; from {freezeFromDate}, codes over Free's limit are frozen until you upgrade or choose which to keep.",
+      "started": "Your Pro trial runs until {date}. Then {interval, select, year {{price} a year} other {{price} a month}}, unless you cancel in Manage billing before then.",
       "errors": {
-        "alreadyUsed": "You've already used your Pro preview.",
-        "notEligible": "The Pro preview is for accounts that haven't had a subscription.",
-        "unavailable": "The Pro preview isn't available here right now.",
-        "signIn": "Sign in to start a Pro preview.",
+        "alreadyUsed": "This account has had a free trial, a Pro preview or a subscription before, so it can't start a trial. You can still upgrade to Pro.",
+        "notEligible": "You already have a subscription. Change your plan in Manage billing.",
+        "unavailable": "The free trial isn't available here right now.",
+        "signIn": "Sign in to start your Pro trial.",
         "rateLimited": "Too many attempts. Try again in a few minutes.",
-        "failed": "The Pro preview didn't start. Try again in a moment."
+        "failed": "Checkout didn't open. Try again in a moment."
       }
     },
     "themeToggle": {
@@ -4620,6 +4621,7 @@
         "paymentFailedUntil": "Your last payment didn't go through. {plan} stays on until {date}. Update your card under Manage billing.",
         "active": "Active",
         "trialEnds": "Trial ends on {date}",
+        "trialEndsThen": "Trial ends on {date}. Then {interval, select, year {{price} a year} other {{price} a month}}, unless you cancel in Manage billing before then.",
         "renews": "{interval, select, year {Renews on {date} · billed yearly} month {Renews on {date} · billed monthly} other {Renews on {date}}}"
       },
       "copy": {
@@ -8924,9 +8926,9 @@
             "countedForName": "Counted for {name}.",
             "exemptCodes": "{always, plural, one {The # code made before {date} is always kept} other {The # codes made before {date} are always kept}}; only the {counted, number} made since can be frozen.",
             "proPreview": {
-              "title": "Pro preview",
+              "title": "Pro trial",
               "endsOn": "Ends on {date}.",
-              "whenItEnds": "When it ends, your codes keep redirecting and new things count against Free's limits again. From {freezeFromDate}, if you have more active codes than Free includes when it ends, only that many stay editable and measured and the rest are frozen, as when a paid plan ends. AI art and AI chat stay at Free's allowance during the preview.",
+              "whenItEnds": "When it ends, your codes keep redirecting and new things count against Free's limits again. From {freezeFromDate}, if you have more active codes than Free includes when it ends, only that many stay editable and measured and the rest are frozen, as when a paid plan ends. AI art and AI chat stay at Free's allowance during the trial.",
               "buyToKeep": "To keep Pro after that, buy it here."
             },
             "teamPlan": "This workspace's plan comes from the subscription of an owner or billing member.",
@@ -9729,6 +9731,7 @@
       "metaTitle": "Your upgrade",
       "activeTitle": "Thanks for upgrading",
       "activeBody": "Your {plan} plan is active.",
+      "trialTitle": "Your {plan} trial has started",
       "processingTitle": "Payment processing",
       "processingBody": "Your plan switches on as soon as Polar confirms the payment, usually within a minute. This page checks again on its own for about a minute.",
       "checksStopped": "It’s taking longer than usual, and this page has stopped checking on its own. Reload it in a few minutes. If your plan still hasn’t changed after that, write to <mail>{email}</mail>.",
@@ -10148,7 +10151,7 @@
       "heading": "Your code got its first scan",
       "body": "Someone just scanned {code}. Your QR code is live and working.",
       "pro": "<link>Pro</link> also emails you at {first}, {second} and {third} scans and beyond, and can send you a weekly summary.",
-      "tryPro": "<link>Try Pro free for {days, number} days</link>, no card needed.",
+      "tryPro": "<link>Try Pro free for {days, number} days</link>. It needs a card, and nothing is charged if you cancel before it ends.",
       "freeReason": "You're getting this because a code you made got its first scan. QRdx sends this once per code."
     },
     "scanMilestone": {

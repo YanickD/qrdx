@@ -306,11 +306,11 @@ export function DynamicLimitCard({
    */
   invite?: boolean;
   /**
-   * "Try Pro free" under the buttons, without the extra dialog
-   * (PlaygroundLimitCard says when)
+   * "Try Pro free" (Pro's free trial) under the buttons, without the extra
+   * dialog (PlaygroundLimitCard says when)
    */
   preview?: boolean;
-  /** After the preview started: the limit no longer applies */
+  /** Leaving for the trial's checkout: the message can go */
   onPreviewStarted?: () => void;
 }) {
   const t = useTranslations("editor.dynamicLinkToggle");
@@ -360,12 +360,12 @@ export function DynamicLimitCard({
 }
 
 /**
- * The playground's limit card, offering the Pro preview itself by the Get
+ * The playground's limit card, offering Pro's free trial itself by the Get
  * Pro dialog's rule (components/get-pro-dialog.tsx): the dialog would show
- * checkout, the person may start a preview, and their plan is the one
- * behind the gate, read again from GET /api/subscription when the card
- * appears, as the dialog does. Dynamic codes aren't an AI allowance, so a
- * preview lifts them.
+ * checkout, the person may start a trial, and their plan is the one behind
+ * the gate, read again from GET /api/subscription when the card appears,
+ * as the dialog does. Dynamic codes aren't an AI allowance, so a trial
+ * lifts them.
  */
 export function PlaygroundLimitCard(
   props: Omit<ComponentProps<typeof DynamicLimitCard>, "preview">,

@@ -65,14 +65,17 @@ export type CheckoutResult =
       /**
        * sign_in: no session; subscribed: change plans in the billing portal;
        * unavailable: no product or billing here; invalid: not a plan and
-       * period; rate_limited: too many attempts; failed: Polar or this app
-       * failed.
+       * period (or a trial of a plan without one); trial_used: a trial was
+       * asked for by someone who had one, a Pro preview or a subscription
+       * (or Polar says their email, card or account had a trial);
+       * rate_limited: too many attempts; failed: Polar or this app failed.
        */
       reason?:
         | "sign_in"
         | "subscribed"
         | "unavailable"
         | "invalid"
+        | "trial_used"
         | "rate_limited"
         | "failed";
     };

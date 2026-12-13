@@ -336,18 +336,19 @@ export interface AnalyticsEvents {
   };
   /**
    * "Try Pro free" was shown (apps/app/components/billing/pro-preview-button.tsx):
-   * once per page view for each place it appears, named as the preview
-   * records it (apps/app/lib/checkout-surface.ts). Against
-   * pro_preview_clicked and pro_preview_started it tells an offer nobody saw
-   * from one nobody took.
+   * once per page view for each place it appears, named as its checkout
+   * records it (apps/app/lib/checkout-surface.ts). Since 13 Dec 2026 it
+   * starts Pro's free trial, a Polar checkout that takes a card. Against
+   * pro_preview_clicked it tells an offer nobody saw from one nobody took.
    */
   pro_preview_offer_shown: { source: string };
-  /** "Try Pro free" was pressed, before the request: where (as above). */
+  /** "Try Pro free" was pressed, before checkout opens: where (as above). */
   pro_preview_clicked: { source: string };
   /**
-   * Server side: someone started their free 14-day Pro preview (no card,
+   * Server side: someone started a free 14-day Pro preview (no card,
    * apps/app/lib/pro-preview.ts), and the button or page they pressed it on
    * (a name from apps/app/lib/checkout-surface.ts, "unknown" otherwise).
+   * No longer sent: no new preview starts since 13 Dec 2026.
    */
   pro_preview_started: { source: string };
   /**

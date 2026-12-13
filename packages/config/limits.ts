@@ -30,14 +30,24 @@ export const MAX_GRADIENT_STOPS = 16;
 
 export const MAX_TAGS_PER_THEME = 5;
 
-// ─── Pro preview ─────────────────────────────────────────────────────────────
+// ─── Pro trial ───────────────────────────────────────────────────────────────
 
 /**
- * Days a Pro preview lasts: a free, no-card taste of Pro that someone who
- * never had a subscription starts once, by pressing a button
- * (apps/app/lib/pro-preview.ts). Nothing is charged when it ends.
+ * Days Pro's free trial lasts (owner decision, 13 Dec 2026): "Try Pro free"
+ * opens a Polar checkout that takes a card, charges nothing that day and
+ * charges Pro's price when the trial ends unless it's cancelled first
+ * (apps/app/actions/checkout.ts). Someone who never had a subscription or
+ * a trial gets one. The no-card Pro previews started before 13 Dec ran for
+ * the same number of days (apps/app/lib/pro-preview.ts).
  */
 export const PRO_PREVIEW_DAYS = 14;
+
+/**
+ * Days before a Pro trial ends that Polar emails the reminder: Polar's own
+ * schedule, sent while the Trials reminder (Settings → Customer
+ * Notifications in Polar) is on, which it is by default.
+ */
+export const PRO_TRIAL_REMINDER_DAYS = 3;
 
 // ─── Batches ─────────────────────────────────────────────────────────────────
 // How many codes one batch can make, in one place for the code and the copy

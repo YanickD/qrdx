@@ -182,7 +182,10 @@ describe("the statements", () => {
     );
     expect(text).toContain("se.impersonated_by IS NULL");
     expect(text).toContain("c.created_at < u.created_at + interval '7 days'");
-    expect(text).toContain("p.status IN ('active', 'trialing')");
+    // Paying and on trial apart: a trial has charged nothing yet.
+    expect(text).toContain("p.status = 'active'");
+    expect(text).toContain("p.status = 'trialing'");
+    expect(text).not.toContain("IN ('active', 'trialing')");
   });
 
   it("never reads user data from usage_daily", () => {
@@ -219,6 +222,7 @@ describe("running them", () => {
           real_scan: 1,
           returned: 1,
           paid: 1,
+          on_trial: 2,
         },
       ]),
     );
@@ -230,6 +234,7 @@ describe("running them", () => {
       madeCode: 2,
       realScan: 1,
       returned: 1,
+      onTrial: 2,
       paid: 1,
     });
     expect(cohorts[0]).toMatchObject({ week: START, signedUp: 0 });

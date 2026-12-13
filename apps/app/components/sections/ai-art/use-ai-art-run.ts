@@ -127,7 +127,7 @@ export function useAIArtRun({ store, onSignedOut }: UseAIArtRunOptions) {
     if (error?.code === "AI_NOT_CONFIGURED") return;
     if (error?.code === "SUBSCRIPTION_REQUIRED") {
       // The workspace's paid plan: the dialog checks who may lift it. AI
-      // art isn't lifted by a Pro preview, so it offers none.
+      // art isn't lifted by a Pro preview or trial, so it offers none.
       openUpgradeDialog(
         creditsRef.current?.plan === "pro" ? "business" : "pro",
         { ai: true },

@@ -28,7 +28,7 @@ import { isPortalClient } from "./welcome";
 
 // Free's one first-scan email per code (owner decision, 19 Nov): "your code got
 // its first scan", to the person who made the code, with one line on what Pro
-// adds, one on the free Pro preview for a maker who may start it
+// adds, one on Pro's free trial (a card needed) for a maker who may start it
 // (proPreviewLink), and the invite line under it (./invite-line.ts). Pro and Business have
 // their own first-scan alert (scan milestone 1, on by default;
 // lib/events/types.ts DEFAULT_EMAIL_EVENTS), so this never goes to a workspace
@@ -207,10 +207,11 @@ export async function trackFirstRealScan(
 }
 
 /**
- * Plan & usage of the code's workspace, with ?from=first_scan_email (the
- * page records the preview as started from this email), when the maker may
- * start the Pro preview there: they're eligible (lib/pro-preview.ts: no
- * preview yet, no subscription ever, Pro on sale) and may change that
+ * Plan & usage of the code's workspace, with ?from=first_scan_email (its
+ * "Try Pro free" records the trial's checkout as from this email), when the
+ * maker may start Pro's free trial there: they're eligible
+ * (lib/pro-preview.ts: no preview, no subscription ever, Pro on sale; the
+ * checkout checks again) and may change that
  * workspace's plan, which the page needs to offer it (it's on Free: the
  * email only goes there). Null otherwise, and when either can't be read:
  * the email then goes without the line.

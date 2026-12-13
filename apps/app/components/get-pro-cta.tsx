@@ -17,7 +17,8 @@ export function GetProCTA({ className, ...props }: GetProCTAProps) {
   const { subscriptionStatus, isPending } = useSubscription();
   // Only where the plans are sold and /pricing is here.
   const { showsPricing } = useAvailability();
-  const isPro = subscriptionStatus?.isSubscribed ?? false;
+  // On a paid plan, a trial included (isSubscribed is AI chat's allowance).
+  const isPro = (subscriptionStatus?.plan ?? "free") !== "free";
 
   if (isPending || isPro || !showsPricing) {
     return null;

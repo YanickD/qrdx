@@ -233,16 +233,17 @@
     },
     "proPreview": {
       "start": "Essayez Pro gratuitement pendant {days, number} jours",
-      "note": "Aucune carte requise, et rien n’est débité à la fin.",
-      "whenItEnds": "À partir du {freezeFromDate}, les codes qui dépassent la limite de Gratuit à la fin continuent de rediriger mais sont gelés, jusqu’à ce que vous passiez à un forfait supérieur ou choisissiez lesquels conserver. L’art IA et le chat IA reviennent au quota de Gratuit.",
-      "started": "Votre aperçu Pro est actif jusqu’au {date}.",
+      "note": "Une carte est nécessaire. Après l’essai, Pro est facturé {interval, select, year {{price} par an} other {{price} par mois}}, sauf si vous résiliez dans Gérer la facturation avant la fin de l’essai. Vous recevez un e-mail de rappel {reminderDays, number} jours avant.",
+      "noteNoPrice": "Une carte est nécessaire. Après l’essai, le prix de Pro est facturé, sauf si vous résiliez dans Gérer la facturation avant la fin de l’essai. Vous recevez un e-mail de rappel {reminderDays, number} jours avant.",
+      "whenItEnds": "Pendant l’essai, l’art IA et le chat IA restent au quota du plan Gratuit. Si vous résiliez, vous passez au plan Gratuit et vos codes continuent de rediriger. À partir du {freezeFromDate}, les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver.",
+      "started": "Votre essai de Pro court jusqu’au {date}. Ensuite, {interval, select, year {{price} par an} other {{price} par mois}}, sauf si vous résiliez dans Gérer la facturation avant cette date.",
       "errors": {
-        "alreadyUsed": "Vous avez déjà utilisé votre aperçu Pro.​",
-        "notEligible": "L’aperçu Pro est réservé aux comptes n’ayant jamais eu d’abonnement.",
-        "unavailable": "L’aperçu Pro n’est pas disponible ici pour le moment.",
-        "signIn": "Connectez-vous pour démarrer un aperçu Pro.",
+        "alreadyUsed": "Ce compte a déjà bénéficié d’un essai gratuit, d’un aperçu de Pro ou d’un abonnement, il ne peut donc pas démarrer d’essai. Vous pouvez toujours passer à Pro.",
+        "notEligible": "Vous avez déjà un abonnement. Modifiez votre offre dans Gérer la facturation.",
+        "unavailable": "L’essai gratuit n’est pas disponible ici pour le moment.",
+        "signIn": "Connectez-vous pour démarrer votre essai de Pro.",
         "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
-        "failed": "L’aperçu Pro n’a pas démarré. Réessayez dans un instant."
+        "failed": "Le paiement ne s’est pas ouvert. Réessayez dans un instant."
       }
     },
     "themeToggle": {
@@ -4220,6 +4221,7 @@
         "paymentFailedUntil": "Votre dernier paiement n’a pas abouti. {plan} reste actif jusqu’au {date}. Mettez à jour votre carte dans Gérer la facturation.",
         "active": "Actif",
         "trialEnds": "Fin de l’essai le {date}",
+        "trialEndsThen": "L’essai se termine le {date}. Ensuite, {interval, select, year {{price} par an} other {{price} par mois}}, sauf si vous résiliez dans Gérer la facturation avant cette date.",
         "renews": "{interval, select, year {Renouvellement le {date} · facturation annuelle} month {Renouvellement le {date} · facturation mensuelle} other {Renouvellement le {date}}}"
       },
       "copy": {
@@ -8524,9 +8526,9 @@
             "countedForName": "Comptabilisé pour {name}.",
             "exemptCodes": "{always, plural, one {Le # code créé avant le {date} est toujours conservé} other {Les # codes créés avant le {date} sont toujours conservés}} ; seuls les {counted, number} créés depuis peuvent être gelés.",
             "proPreview": {
-              "title": "Aperçu Pro",
+              "title": "Essai Pro",
               "endsOn": "Se termine le {date}.",
-              "whenItEnds": "À la fin, vos codes continuent de rediriger et les nouveaux éléments comptent de nouveau dans les limites du forfait Gratuit. À partir du {freezeFromDate}, si vous avez plus de codes actifs que n’en inclut le forfait Gratuit à la fin, seuls ce nombre de codes restent modifiables et mesurés et les autres sont gelés, comme à la fin d’un forfait payant. L’art IA et le chat IA restent au quota du forfait Gratuit pendant l’aperçu.",
+              "whenItEnds": "À la fin de l’essai, vos codes continuent de rediriger et les nouveaux éléments comptent de nouveau dans les limites du plan Gratuit. À partir du {freezeFromDate}, si vous avez plus de codes actifs que le plan Gratuit n’en inclut à la fin de l’essai, seuls ce nombre de codes restent modifiables et mesurés, et les autres sont gelés, comme à la fin d’un plan payant. L’art IA et le chat IA restent limités au quota du plan Gratuit pendant l’essai.",
               "buyToKeep": "Pour conserver Pro ensuite, achetez-le ici."
             },
             "teamPlan": "Le forfait de cet espace de travail provient de l’abonnement d’un propriétaire ou d’un membre chargé de la facturation.",
@@ -9329,6 +9331,7 @@
       "metaTitle": "Votre mise à niveau",
       "activeTitle": "Merci pour votre mise à niveau",
       "activeBody": "Votre offre {plan} est active.",
+      "trialTitle": "Votre essai {plan} a commencé",
       "processingTitle": "Paiement en cours",
       "processingBody": "Votre offre s’active dès que Polar confirme le paiement, généralement en moins d’une minute. Cette page s’actualise d’elle-même pendant environ une minute.",
       "checksStopped": "Cela prend plus de temps que d’habitude et cette page a cessé de vérifier d’elle-même. Rechargez-la dans quelques minutes. Si votre offre n’a toujours pas changé, écrivez à <mail>{email}</mail>.",
@@ -9748,7 +9751,7 @@
       "heading": "Votre code a reçu son premier scan",
       "body": "Quelqu’un vient de scanner {code}. Votre QR code est actif et fonctionne.",
       "pro": "<link>Pro</link> vous envoie aussi un e-mail aux {first}, {second} et {third} scans et au-delà, et peut vous adresser un résumé hebdomadaire.",
-      "tryPro": "<link>Essayez Pro gratuitement pendant {days, number} jours</link>, sans carte bancaire.",
+      "tryPro": "<link>Essayez Pro gratuitement pendant {days, number} jours</link>. Une carte bancaire est requise, et rien n’est débité si vous annulez avant la fin de l’essai.",
       "freeReason": "Vous recevez cet e-mail parce qu’un code que vous avez créé a reçu son premier scan. QRdx n’envoie ce message qu’une seule fois par code."
     },
     "scanMilestone": {

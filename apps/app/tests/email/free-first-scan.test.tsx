@@ -2,9 +2,9 @@
 // code's maker, on its first scan after the test window, never on a plan
 // with email alerts, never twice, only where notes from the team exist and
 // from the personal sender, never for old or imported codes, in the maker's
-// language, with one line on Pro, and one on the free Pro preview for a
-// maker who may start it. Tables in memory, sendEmail captured: nothing is
-// sent or stored.
+// language, with one line on Pro, and one on Pro's free trial (a card
+// needed) for a maker who may start it, linking to Plan & usage where it
+// starts. Tables in memory, sendEmail captured: nothing is sent or stored.
 import { render } from "@react-email/render";
 import { PRO_PREVIEW_DAYS } from "@repo/config";
 import type { ReactElement } from "react";
@@ -323,7 +323,7 @@ describe("sendFreeFirstScanEmail", () => {
   });
 });
 
-describe("the Pro preview line", () => {
+describe("the Pro trial line", () => {
   const PLAN_USAGE =
     "http://localhost:3000/dashboard/acme/settings/usage?from=first_scan_email";
   const TRY = `Try Pro free for ${PRO_PREVIEW_DAYS} days`;
@@ -336,11 +336,15 @@ describe("the Pro preview line", () => {
     };
   };
 
-  it("offers a maker who may start it the preview, linking to their workspace's Plan & usage", async () => {
+  it("offers a maker who may start it the trial, linking to their workspace's Plan & usage", async () => {
     state.preview = "eligible";
     const { html, text } = await sentEmail();
     expect(text).toContain(`${TRY}`);
-    expect(text).toContain("no card needed.");
+    // A card is needed: never the old no-card promise.
+    expect(text).toContain(
+      "It needs a card, and nothing is charged if you cancel before it ends.",
+    );
+    expect(text).not.toMatch(/no card needed/i);
     expect(html).toContain(`href="${PLAN_USAGE}"`);
     // The Pro line stays, before it.
     expect(text).toContain("also emails you at 10, 100 and 500 scans");

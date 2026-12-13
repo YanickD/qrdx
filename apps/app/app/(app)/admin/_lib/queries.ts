@@ -49,7 +49,9 @@ import { dailySeries, daysAgo, startOfUtcDay } from "./series";
 // Paging lives in lib/paging (Settings → Affiliate program pages the same way).
 export { PAGE_SIZE, parsePage } from "@/lib/paging";
 
-// Same as lib/subscription.ts: these statuses grant a paid plan.
+// Same as lib/subscription.ts: these statuses grant a paid plan. A trial
+// ("trialing", Pro's free trial) grants it without paying: the figures
+// count it apart ("on trial"), and MRR leaves it out.
 const ENTITLED = ["active", "trialing"];
 
 const countSince = (column: PgColumn, since: Date) =>
@@ -305,7 +307,8 @@ export function getSubscriptionStatusCounts() {
 }
 
 /**
- * MRR estimate from active rows in the DB. Polar is deliberately not queried so
+ * MRR estimate from active rows in the DB: paying only, never a trial
+ * ("trialing" has charged nothing yet). Polar is deliberately not queried so
  * the panel works for self-hosters; Polar's metrics API could replace this later.
  */
 export async function getEstimatedMrr() {
@@ -590,6 +593,7 @@ export async function getDashboardStats() {
   const [
     [users],
     [paid],
+    [trial],
     [codes],
     [scans],
     [pages],
@@ -601,10 +605,15 @@ export async function getDashboardStats() {
     db
       .select({ total: count(), last7d: countSince(user.createdAt, last7d) })
       .from(user),
+    // Paying: an active subscription. Trials apart: nothing paid yet.
     db
       .select({ total: countDistinct(subscription.userId) })
       .from(subscription)
-      .where(inArray(subscription.status, ENTITLED)),
+      .where(eq(subscription.status, "active")),
+    db
+      .select({ total: countDistinct(subscription.userId) })
+      .from(subscription)
+      .where(eq(subscription.status, "trialing")),
     db
       .select({
         total: count(),
@@ -650,6 +659,7 @@ export async function getDashboardStats() {
   return {
     users: users ?? { total: 0, last7d: 0 },
     paidUsers: paid?.total ?? 0,
+    trialUsers: trial?.total ?? 0,
     codes: codes ?? { total: 0, live: 0 },
     scans: scans ?? { last7d: 0, today: 0 },
     pages: pages?.total ?? 0,

@@ -223,8 +223,10 @@ export function polarCustomerUrl({
 
 /**
  * The Pro preview line on a user's billing. A running preview is why the
- * plan reads Pro with no subscription; otherwise it says whether they can
- * still start one. Dates are UTC days, like the rest of the panel.
+ * plan reads Pro with no subscription. No new preview starts since 13 Dec
+ * 2026; someone without one or a subscription may start Pro's free trial
+ * (a card taken through Polar's checkout). Dates are UTC days, like the
+ * rest of the panel.
  */
 export function proPreviewLabel(state: ProPreviewState): string {
   const day = (date: Date) => date.toISOString().slice(0, 10);
@@ -234,7 +236,7 @@ export function proPreviewLabel(state: ProPreviewState): string {
     case "ended":
       return `Ended ${day(state.endsAt)}`;
     case "eligible":
-      return "Not started";
+      return "None (may start a Pro trial)";
     case "subscribed":
       return "Not offered (has had a subscription)";
     case "unavailable":

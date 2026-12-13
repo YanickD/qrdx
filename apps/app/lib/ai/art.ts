@@ -104,8 +104,8 @@ async function poolUserIds(scope: ArtScope, pooled: boolean) {
 /**
  * This month's AI art allowance for a scope: the plan's `aiArtPerMonth`, per
  * user, or shared by the whole team when the plan pools it (Business). The
- * paid plan's: a Pro preview keeps Free's allowance, since every image
- * costs money (lib/pro-preview.ts).
+ * paid plan's (getPaidPlanForScope): a Pro preview or Pro's free trial
+ * keeps Free's allowance until it's paid, since every image costs money.
  */
 export async function getArtCredits(
   scope: ArtScope,

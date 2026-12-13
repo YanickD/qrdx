@@ -249,8 +249,10 @@ describe("proPreviewLabel", () => {
     );
   });
 
-  it("tells apart someone who can still start one from who can't", () => {
-    expect(proPreviewLabel({ status: "eligible" })).toBe("Not started");
+  it("tells apart someone who may start a Pro trial from who can't", () => {
+    expect(proPreviewLabel({ status: "eligible" })).toBe(
+      "None (may start a Pro trial)",
+    );
     expect(proPreviewLabel({ status: "subscribed" })).toBe(
       "Not offered (has had a subscription)",
     );

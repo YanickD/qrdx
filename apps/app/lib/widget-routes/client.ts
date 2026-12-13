@@ -26,7 +26,7 @@ export const WIDGET_ROUTES = {
     `/api/playground/codes/${encodeURIComponent(id)}`,
   /** POST: /barcode-generator's "Save to dashboard" (saveBarcode) */
   barcodes: "/api/barcodes",
-  /** POST: /pricing's paid plan buttons (createCheckout) */
+  /** POST: the paid plan buttons and "Try Pro free" (createCheckout) */
   checkout: "/api/subscription/checkout",
   /** POST: /pricing's "Pay by invoice" (requestInvoiceAction) */
   invoiceRequests: "/api/invoice-requests",
@@ -167,6 +167,8 @@ export function startCheckout(input: {
   plan: PaidPlan;
   interval: BillingInterval;
   surface: KnownCheckoutSurface;
+  /** Pro's free trial ("Try Pro free"): checkout takes a card, charges later */
+  trial?: true;
 }): Promise<CheckoutResult> {
   return call(WIDGET_ROUTES.checkout, "POST", input, isCheckoutResult);
 }

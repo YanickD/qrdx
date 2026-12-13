@@ -490,8 +490,9 @@ export const checkoutSession = pgTable(
 );
 
 // Pro previews (apps/app/lib/pro-preview.ts): a free, no-card taste of Pro
-// that someone who never had a subscription starts once, by pressing a
-// button. While `ends_at` is ahead their own plan counts as Pro for limits
+// that someone who never had a subscription started once, by pressing a
+// button, until 13 Dec 2026 (no new rows since: Pro's free trial through
+// Polar replaced it, and a row here still rules one out). While `ends_at` is ahead their own plan counts as Pro for limits
 // and features (apps/app/lib/plans.ts getPlan, packages/auth/pro-preview.ts),
 // AI allowances excepted; after it nothing changes here and nothing stops
 // working, it simply no longer counts. One row per person, never reused:

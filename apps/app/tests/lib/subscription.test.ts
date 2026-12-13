@@ -255,18 +255,15 @@ describe("validateSubscriptionAndUsage", () => {
     );
   });
 
-  it.each(["active", "trialing"])(
-    "lets a %s subscriber through without a limit",
-    async (status) => {
-      subscribe(status);
-      for (let i = 0; i < 50; i++) addUsage("gemini-2.5-flash");
-      expect(await validateSubscriptionAndUsage(USER)).toMatchObject({
-        canProceed: true,
-        isSubscribed: true,
-        requestsRemaining: Number.POSITIVE_INFINITY,
-      });
-    },
-  );
+  it("lets an active subscriber through without a limit", async () => {
+    subscribe("active");
+    for (let i = 0; i < 50; i++) addUsage("gemini-2.5-flash");
+    expect(await validateSubscriptionAndUsage(USER)).toMatchObject({
+      canProceed: true,
+      isSubscribed: true,
+      requestsRemaining: Number.POSITIVE_INFINITY,
+    });
+  });
 
   it.each([
     "canceled",
@@ -282,6 +279,47 @@ describe("validateSubscriptionAndUsage", () => {
       canProceed: false,
       isSubscribed: false,
     });
+  });
+});
+
+describe("a Pro trial (trialing): AI chat at Free's allowance", () => {
+  it("counts its requests against Free's monthly limit", async () => {
+    subscribe("trialing");
+    addUsage("gemini-2.5-flash");
+    expect(await validateSubscriptionAndUsage(USER)).toEqual({
+      canProceed: true,
+      isSubscribed: false,
+      requestsUsed: 1,
+      requestsRemaining: AI_REQUEST_FREE_TIER_LIMIT - 1,
+    });
+  });
+
+  it("stops at the limit, though the plan is the trial's", async () => {
+    subscribe("trialing");
+    for (let i = 0; i < AI_REQUEST_FREE_TIER_LIMIT; i++)
+      addUsage("gemini-2.5-flash");
+    const both = await subscriptionAndUsage(USER);
+    // GET /api/subscription still reads the subscription for the plan.
+    expect(both.subscription).toMatchObject({ status: "trialing" });
+    expect(both.check).toMatchObject({
+      canProceed: false,
+      isSubscribed: false,
+      requestsRemaining: 0,
+    });
+    await expect(
+      reserveAIRequest(USER, "gemini-2.5-flash"),
+    ).rejects.toBeInstanceOf(SubscriptionRequiredError);
+    // The refused request was rolled back.
+    expect(usage()).toHaveLength(AI_REQUEST_FREE_TIER_LIMIT);
+  });
+
+  it("a paid subscription still reserves without counting", async () => {
+    subscribe("active");
+    for (let i = 0; i < AI_REQUEST_FREE_TIER_LIMIT; i++)
+      addUsage("gemini-2.5-flash");
+    await expect(reserveAIRequest(USER, "gemini-2.5-flash")).resolves.toEqual(
+      expect.any(String),
+    );
   });
 });
 

@@ -134,7 +134,9 @@ LIMIT 10`;
  * - returned: signed in, refreshed a session, or made or edited a code 7 to
  *   14 days after signing up (approximate: a session row keeps only its last
  *   refresh). Admin impersonation doesn't count;
- * - paid: a subscription that's active or trialing now.
+ * - paid: a subscription that's active now (paying);
+ * - on_trial: one in Pro's free trial now ("trialing": a card taken,
+ *   nothing charged yet), counted apart from paying.
  */
 export function activationSql(start: string, counted: SQL): SQL {
   const inWeek2 = (column: string) =>
@@ -163,8 +165,12 @@ export function activationSql(start: string, counted: SQL): SQL {
   ))::int AS returned,
   count(*) FILTER (WHERE EXISTS (
     SELECT 1 FROM subscription p
-    WHERE p.user_id = u.id AND p.status IN ('active', 'trialing')
-  ))::int AS paid
+    WHERE p.user_id = u.id AND p.status = 'active'
+  ))::int AS paid,
+  count(*) FILTER (WHERE EXISTS (
+    SELECT 1 FROM subscription p
+    WHERE p.user_id = u.id AND p.status = 'trialing'
+  ))::int AS on_trial
 FROM "user" u
 WHERE u.created_at >= ${start}::timestamp AND ${counted}
 GROUP BY 1`;
@@ -388,6 +394,8 @@ export interface Cohort {
   madeCode: number;
   realScan: number;
   returned: number;
+  /** In Pro's free trial now: not paying yet */
+  onTrial: number;
   paid: number;
 }
 
@@ -406,6 +414,7 @@ export async function getActivation(
       madeCode: toNumber(row.made_code),
       realScan: toNumber(row.real_scan),
       returned: toNumber(row.returned),
+      onTrial: toNumber(row.on_trial),
       paid: toNumber(row.paid),
     };
   });

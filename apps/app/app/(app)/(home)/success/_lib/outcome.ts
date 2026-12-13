@@ -8,8 +8,21 @@
 
 import type { PaidPlan } from "@/lib/pricing";
 
+/**
+ * A trial that is running (status "trialing"): when it ends, and what its
+ * subscription charges then (`amount` in minor units, `currency` as Polar
+ * names it: 500, "usd").
+ */
+export interface TrialTerms {
+  endsAt: Date;
+  amount: number;
+  currency: string;
+  interval: string;
+}
+
 export type CheckoutOutcome =
-  | { kind: "active"; plan: PaidPlan }
+  /** `trial`: the plan is on as a free trial, charged when it ends */
+  | { kind: "active"; plan: PaidPlan; trial?: TrialTerms }
   /** Not active yet: the webhook's row will switch the plan on */
   | { kind: "processing" }
   /** This checkout's subscription exists but no longer grants the plan */
@@ -42,6 +55,32 @@ export interface SubscriptionView {
   customerId: string;
   productId: string;
   status: string;
+  /** What a trial's terms are read from (the webhook stores the trial's end) */
+  amount?: number;
+  currency?: string;
+  recurringInterval?: string;
+  currentPeriodEnd?: Date;
+}
+
+/** The row's trial, while it is one and its terms were read. */
+function trialOf(row: SubscriptionView): TrialTerms | undefined {
+  if (row.status !== "trialing") return undefined;
+  const { amount, currency, recurringInterval, currentPeriodEnd } = row;
+  if (
+    amount === undefined ||
+    !currency ||
+    !recurringInterval ||
+    !currentPeriodEnd ||
+    Number.isNaN(currentPeriodEnd.getTime())
+  ) {
+    return undefined;
+  }
+  return {
+    endsAt: currentPeriodEnd,
+    amount,
+    currency,
+    interval: recurringInterval,
+  };
 }
 
 /** Statuses that grant the plan, as lib/subscription.ts counts them. */
@@ -116,10 +155,14 @@ export async function resolveCheckoutOutcome({
 }: ResolveOutcomeOptions): Promise<CheckoutOutcome> {
   if (!userId) return { kind: "signed-out" };
   // A product this deployment doesn't list counts as Pro (lib/plans.ts).
-  const active = (row: SubscriptionView): CheckoutOutcome => ({
-    kind: "active",
-    plan: planOf(row.productId) ?? "pro",
-  });
+  const active = (row: SubscriptionView): CheckoutOutcome => {
+    const trial = trialOf(row);
+    return {
+      kind: "active",
+      plan: planOf(row.productId) ?? "pro",
+      ...(trial && { trial }),
+    };
+  };
   const current = subscriptions.find(entitled) ?? null;
   // Whatever the link says, a plan that's on is on.
   const otherwise = (outcome: CheckoutOutcome) =>

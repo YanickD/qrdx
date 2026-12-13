@@ -1,4 +1,6 @@
+import { PRO_TRIAL_REMINDER_DAYS } from "@repo/config";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import {
   SettingsNotice,
   SettingsStack,
@@ -27,8 +29,9 @@ import {
 } from "@/lib/freeze/rule";
 import { readFreezeStatus } from "@/lib/freeze/server";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
-import { PLAN_NAMES } from "@/lib/pricing";
+import { formatPrice, PLAN_NAMES, PRICING } from "@/lib/pricing";
 import { PRODUCT_FACTS } from "@/lib/product-facts";
+import { chargedCurrency } from "@/lib/region";
 import { workspaceHref } from "@/lib/workspace-paths";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -65,8 +68,9 @@ export default async function UsagePage({
   // Set by /settings/portal when the Polar customer portal can't be opened.
   const { billing, from } = await searchParams;
   const portalUnavailable = billing === "unavailable";
-  // A link that brought them here to start the Pro preview (the first-scan
-  // email's ?from=first_scan_email) is recorded with it; else Plan & usage.
+  // A link that brought them here to start Pro's free trial (the first-scan
+  // email's ?from=first_scan_email) is recorded on its checkout; else Plan &
+  // usage.
   const previewSource = knownCheckoutSurface(from) ?? "plan_usage";
 
   const planName = PLAN_NAMES[usage.plan];
@@ -90,6 +94,14 @@ export default async function UsagePage({
     canLift: usage.canChangePlan,
     plan: upgrade?.plan,
   });
+  // Pro's monthly price after a trial, in the currency checkout charges
+  // (as the upgrade buttons show it: never the display switch).
+  const currency = chargedCurrency(await headers());
+  const trialPrice = formatPrice(
+    PRICING.pro.month.amounts[currency],
+    currency,
+    intl.locale,
+  );
   const previewEnds =
     previewEndsAt &&
     new Intl.DateTimeFormat(intl.locale, {
@@ -103,6 +115,8 @@ export default async function UsagePage({
     subscription !== null &&
     (!usage.workspace.isTeam ||
       (usage.canChangePlan && subscription.plan === usage.plan));
+  // Their own Pro trial (Polar's "trialing") is what this page shows.
+  const onTrial = ownPlanApplies && subscription?.status === "trialing";
 
   // An exempt workspace (lib/freeze): the codes meter says what the keep
   // page says, so "45 of 10" reads right there too: its codes from before
@@ -171,7 +185,11 @@ export default async function UsagePage({
                     ? {
                         source: previewSource,
                         // Under its button, not in the plan line across the section.
-                        note: tPreview("note"),
+                        note: tPreview("note", {
+                          price: trialPrice,
+                          interval: "month",
+                          reminderDays: PRO_TRIAL_REMINDER_DAYS,
+                        }),
                         whenItEnds: tPreview("whenItEnds", {
                           freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
                         }),
@@ -196,7 +214,7 @@ export default async function UsagePage({
           description={planLine}
           id="plan"
           title={
-            previewEnds
+            previewEnds || onTrial
               ? t("proPreview.title")
               : t("plannamePlan", { planName })
           }

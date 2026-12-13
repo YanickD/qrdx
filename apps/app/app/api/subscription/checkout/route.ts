@@ -9,6 +9,7 @@ const STATUS: Record<
 > = {
   sign_in: 401,
   subscribed: 409,
+  trial_used: 409,
   unavailable: 503,
   invalid: 400,
   rate_limited: 429,
@@ -17,13 +18,16 @@ const STATUS: Record<
 
 /**
  * The pricing page's paid plan buttons (the marketing site's page, which
- * can't call this app's server actions). Runs createCheckout:
+ * can't call this app's server actions), the in-app upgrade buttons and
+ * "Try Pro free". Runs createCheckout:
  * the session, its rate limit, the one-subscription rule, the visitor's IP
  * and the currency of their country (this request's own geo headers) are
- * the action's. The body is { plan, interval, surface }: `surface` (the
- * button or page, lib/checkout-surface.ts) is checked against the list and
- * stored as "unknown" when it isn't on it. Answers { url } (Polar's
- * checkout) or { error, reason }.
+ * the action's. The body is { plan, interval, surface, trial? }: `surface`
+ * (the button or page, lib/checkout-surface.ts) is checked against the list
+ * and stored as "unknown" when it isn't on it; `trial: true` asks for Pro's
+ * free trial ("Try Pro free", components/billing/pro-preview-button.tsx),
+ * which the action checks the person may have (409 trial_used when not).
+ * Answers { url } (Polar's checkout) or { error, reason }.
  */
 export function POST(req: Request) {
   return resultRoute<CheckoutResult>(

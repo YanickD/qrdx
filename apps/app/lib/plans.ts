@@ -27,6 +27,7 @@ import { SCAN_HISTORY_DAYS } from "./scan-history";
 import {
   getMyActiveSubscription,
   holdsSubscriptionCreatedBefore,
+  liftsAiAllowance,
 } from "./subscription";
 
 /**
@@ -44,14 +45,17 @@ import {
  * date with more active codes than Free includes keeps only that many
  * editable and measured; the rest redirect but are frozen.
  *
- * Pro preview (lib/pro-preview.ts): someone who never had a subscription
- * can start 14 days of Pro once, without a card. While it runs, getPlan
+ * Pro preview (lib/pro-preview.ts): until 13 Dec 2026 someone who never
+ * had a subscription could start 14 days of Pro once, without a card (Pro's
+ * free trial through Polar replaced it). While one runs, getPlan
  * counts their own plan as Pro, and so do the workspaces they pay for
  * (getOwnerPlanForOrganization, getPlanForScope, packages/auth/plan.ts).
  * When it ends it is the same as a Pro subscription ending: nothing stops
  * working, new things are counted against Free's limits again. Billing
- * state and AI allowances (AI art, AI chat requests) follow the paid plan
- * only: getPaidPlan, getPaidPlanForScope.
+ * state follows the paid plan only (getPaidPlan), and AI allowances (AI
+ * art, AI chat requests) a paid plan past its trial (getAiPlan,
+ * getPaidPlanForScope): Pro's free trial (Polar's "trialing") grants Pro
+ * like a payment, except those.
  */
 export type { Plan };
 
@@ -409,15 +413,30 @@ export function planForSubscription(
     : "free";
 }
 
+/** A user's entitled subscription, read once per request. */
+const activeSubscriptionOf = cache(getMyActiveSubscription);
+
 /**
- * A user's own paid plan, from their entitled Polar subscription only: what
- * they're billed for (the pricing page, checkout, the account menu) and what
- * sets AI allowances. Limits and features use getPlan.
+ * A user's own paid plan, from their entitled Polar subscription only, a
+ * trial included: what they're billed for (the pricing page, checkout, the
+ * account menu). Limits and features use getPlan, AI allowances getAiPlan.
  */
 export const getPaidPlan = cache(
   async (userId: string): Promise<Plan> =>
-    planForSubscription(await getMyActiveSubscription(userId)),
+    planForSubscription(await activeSubscriptionOf(userId)),
 );
+
+/**
+ * The plan that sets a user's own AI allowances (AI art images, AI chat
+ * requests): their paid plan once it's past its trial (liftsAiAllowance,
+ * lib/subscription.ts); Free during one, and with no subscription.
+ */
+export const getAiPlan = cache(async (userId: string): Promise<Plan> => {
+  const subscription = await activeSubscriptionOf(userId);
+  return liftsAiAllowance(subscription)
+    ? planForSubscription(subscription)
+    : "free";
+});
 
 /**
  * A user's own plan for limits and features: their paid plan, or Pro while
@@ -460,14 +479,14 @@ export const getOwnerPlanForOrganization = cache(
 );
 
 /**
- * getOwnerPlanForOrganization from paid plans only (no Pro preview): what
- * sets the workspace's AI allowances.
+ * getOwnerPlanForOrganization from plans paid past their trial (no Pro
+ * preview, no trial: getAiPlan): what sets the workspace's AI allowances.
  */
 export const getPaidOwnerPlanForOrganization = cache(
   async (organizationId: string): Promise<Plan> =>
     highestPlan(
       await Promise.all(
-        (await payersOf(organizationId)).map((id) => getPaidPlan(id)),
+        (await payersOf(organizationId)).map((id) => getAiPlan(id)),
       ),
     ),
 );
@@ -483,8 +502,9 @@ export function getPlanForScope(scope: {
 }
 
 /**
- * getPlanForScope from paid plans only (no Pro preview): AI art credits
- * (lib/ai/art.ts) and anything else that costs QRdx money per use.
+ * getPlanForScope from plans paid past their trial (no Pro preview, no
+ * trial): AI art credits (lib/ai/art.ts) and anything else that costs QRdx
+ * money per use.
  */
 export function getPaidPlanForScope(scope: {
   userId: string;
@@ -492,7 +512,7 @@ export function getPaidPlanForScope(scope: {
 }): Promise<Plan> {
   return scope.organizationId
     ? getPaidOwnerPlanForOrganization(scope.organizationId)
-    : getPaidPlan(scope.userId);
+    : getAiPlan(scope.userId);
 }
 
 export interface HostedPageFooter {

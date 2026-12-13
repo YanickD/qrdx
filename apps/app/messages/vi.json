@@ -233,16 +233,17 @@
     },
     "proPreview": {
       "start": "Dùng thử Pro miễn phí {days, number} ngày",
-      "note": "Không cần thẻ, và sẽ không bị tính phí khi kết thúc.",
-      "whenItEnds": "Từ {freezeFromDate}, các mã vượt giới hạn của gói Miễn phí khi kết thúc vẫn tiếp tục chuyển hướng nhưng bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã cần giữ. AI art và AI chat giữ ở mức cho phép của gói Miễn phí.",
-      "started": "Bạn đang dùng thử Pro đến {date}.",
+      "note": "Bạn cần thêm thẻ. Sau thời gian dùng thử, Pro sẽ là {interval, select, year {{price} một năm} other {{price} một tháng}} trừ khi bạn hủy trong Manage billing trước khi hết hạn dùng thử, và bạn sẽ nhận email nhắc nhở {reminderDays, number} ngày trước đó.",
+      "noteNoPrice": "Bạn cần thêm thẻ. Sau thời gian dùng thử, giá của Pro sẽ được tính phí trừ khi bạn hủy trong Manage billing trước khi hết hạn dùng thử, và bạn sẽ nhận email nhắc nhở {reminderDays, number} ngày trước đó.",
+      "whenItEnds": "Trong thời gian dùng thử, AI art và AI chat chỉ có hạn mức của gói Miễn phí. Nếu bạn hủy, bạn sẽ chuyển về gói Miễn phí và các mã của bạn vẫn tiếp tục chuyển hướng; từ {freezeFromDate}, các mã vượt quá giới hạn của gói Miễn phí sẽ bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã cần giữ lại.",
+      "started": "Bản dùng thử Pro của bạn kéo dài đến {date}. Sau đó là {interval, select, year {{price} một năm} other {{price} một tháng}}, trừ khi bạn hủy trong Manage billing trước thời điểm đó.",
       "errors": {
-        "alreadyUsed": "Bạn đã dùng thử Pro rồi.",
-        "notEligible": "Dùng thử Pro dành cho các tài khoản chưa từng có gói đăng ký.",
-        "unavailable": "Hiện chưa thể dùng thử Pro tại đây.",
+        "alreadyUsed": "Tài khoản này đã từng dùng thử miễn phí, xem trước Pro hoặc có gói đăng ký, nên không thể bắt đầu dùng thử. Bạn vẫn có thể nâng cấp lên Pro.",
+        "notEligible": "Bạn đã có gói đăng ký. Hãy đổi gói của bạn trong Manage billing.",
+        "unavailable": "Hiện tại chưa thể dùng thử miễn phí ở khu vực này.",
         "signIn": "Hãy đăng nhập để bắt đầu dùng thử Pro.",
         "rateLimited": "Bạn đã thử quá nhiều lần. Vui lòng thử lại sau vài phút.",
-        "failed": "Chưa bắt đầu được bản dùng thử Pro. Vui lòng thử lại sau giây lát."
+        "failed": "Trang thanh toán chưa mở được. Bạn hãy thử lại sau giây lát."
       }
     },
     "themeToggle": {
@@ -4220,6 +4221,7 @@
         "paymentFailedUntil": "Khoản thanh toán gần nhất của bạn không thành công. {plan} vẫn được giữ đến {date}. Hãy cập nhật thẻ trong mục Quản lý thanh toán.",
         "active": "Đang dùng",
         "trialEnds": "Dùng thử đến {date}",
+        "trialEndsThen": "Bản dùng thử kết thúc vào {date}. Sau đó, bạn sẽ trả {interval, select, year {{price} mỗi năm} other {{price} mỗi tháng}}, trừ khi bạn hủy trong Manage billing trước thời điểm đó.",
         "renews": "{interval, select, year {Gia hạn vào {date} · thanh toán hằng năm} month {Gia hạn vào {date} · thanh toán hằng tháng} other {Gia hạn vào {date}}}"
       },
       "copy": {
@@ -8526,7 +8528,7 @@
             "proPreview": {
               "title": "Dùng thử Pro",
               "endsOn": "Kết thúc vào {date}.",
-              "whenItEnds": "Khi kết thúc, các mã của bạn vẫn tiếp tục chuyển hướng và những thứ mới sẽ lại được tính theo giới hạn của gói Miễn phí. Từ {freezeFromDate}, nếu bạn có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép khi kết thúc, chỉ số mã đó được giữ lại để chỉnh sửa và đo lường, các mã còn lại sẽ bị đóng băng, giống như khi một gói trả phí kết thúc. Trong thời gian dùng thử, AI art và AI chat vẫn ở mức cho phép của gói Miễn phí.",
+              "whenItEnds": "Khi kết thúc, các mã của bạn vẫn tiếp tục chuyển hướng và những mục mới sẽ lại được tính vào giới hạn của gói Miễn phí. Từ {freezeFromDate}, nếu bạn có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép khi kết thúc, chỉ số mã đó được giữ lại để chỉnh sửa và đo lường, các mã còn lại sẽ bị đóng băng, giống như khi một gói trả phí kết thúc. Trong thời gian dùng thử, AI art và AI chat vẫn ở mức cho phép của gói Miễn phí.",
               "buyToKeep": "Để tiếp tục dùng Pro sau đó, hãy mua tại đây."
             },
             "teamPlan": "Gói của không gian làm việc này lấy từ gói đăng ký của chủ sở hữu hoặc thành viên phụ trách thanh toán.",
@@ -9329,6 +9331,7 @@
       "metaTitle": "Nâng cấp của bạn",
       "activeTitle": "Cảm ơn bạn đã nâng cấp",
       "activeBody": "Gói {plan} của bạn đã được kích hoạt.",
+      "trialTitle": "Bản dùng thử {plan} của bạn đã bắt đầu",
       "processingTitle": "Đang xử lý thanh toán",
       "processingBody": "Gói của bạn sẽ được bật ngay khi Polar xác nhận thanh toán, thường trong vòng một phút. Trang này sẽ tự kiểm tra lại trong khoảng một phút.",
       "checksStopped": "Việc này đang mất nhiều thời gian hơn bình thường và trang này đã ngừng tự kiểm tra. Hãy tải lại trang sau vài phút. Nếu sau đó gói của bạn vẫn chưa thay đổi, hãy viết thư cho <mail>{email}</mail>.",
@@ -9748,7 +9751,7 @@
       "heading": "Mã của bạn có lượt quét đầu tiên",
       "body": "Vừa có người quét {code}. Mã QR của bạn đang hoạt động bình thường.",
       "pro": "<link>Pro</link> còn gửi email cho bạn khi đạt lượt quét thứ {first}, {second}, {third} trở đi, và có thể gửi bản tóm tắt hằng tuần.",
-      "tryPro": "<link>Dùng thử Pro miễn phí trong {days, number} ngày</link>, không cần thẻ.",
+      "tryPro": "<link>Dùng thử Pro miễn phí trong {days, number} ngày</link>. Bạn cần nhập thẻ, và sẽ không bị tính phí nếu hủy trước khi hết thời gian dùng thử.",
       "freeReason": "Bạn nhận được email này vì một mã bạn tạo vừa có lượt quét đầu tiên. QRdx chỉ gửi email này một lần cho mỗi mã."
     },
     "scanMilestone": {
