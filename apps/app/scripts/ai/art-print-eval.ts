@@ -5,7 +5,8 @@
  * resampled (Lanczos-3, no re-crisp); it times each step, runs the print
  * gate (printGate) on both and, when it's installed, zbarimg at full size and
  * at two phone-camera views (the image shrunk to 480 px, plain and with a
- * 1 px blur). It also measures how far this Lanczos-3 is from sharp's.
+ * 1 px blur). It also measures how far this enlargement is from sharp's
+ * (which uses an interpolator of its own when enlarging, not the kernel).
  *
  * The manifest lists the images (delivered PNGs from scripts/ai/art-eval.ts
  * or art-eval-picture.ts) with what the art response said about each:
@@ -161,7 +162,7 @@ for (const entry of manifest.images) {
 const table = [
   `Print copy at ${size} px of ${manifest.images.length} images (${manifest.text}, visibility ${manifest.visibility}).`,
   "",
-  "| image | delivered as | print copy | gate | zbar full / phone / phone+blur | resampled only: gate | resampled only: zbar | make (ms per step) | PNG encode, size | Lanczos vs sharp: mean / max abs diff |",
+  "| image | delivered as | print copy | gate | zbar full / phone / phone+blur | resampled only: gate | resampled only: zbar | make (ms per step) | PNG encode, size | vs sharp enlarging: mean / max abs diff |",
   "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
   ...rows,
 ].join("\n");

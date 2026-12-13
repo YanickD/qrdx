@@ -1,8 +1,10 @@
 // Lanczos-3 resampling of RGBA pixels, in plain TypeScript so the print copy
 // is made the same way in the browser, in Node and in tests (a canvas's
-// "high" smoothing differs from browser to browser). The same filter sharp
-// uses by default (libvips lanczos3): scripts/ai/art-print-eval.ts
-// measures the two against each other on real art.
+// "high" smoothing differs from browser to browser). Shrinking, it matches
+// sharp's lanczos3 within about 2 levels in 255 (tests/lib/art-print.test.ts).
+// Enlarging, sharp uses an interpolator of its own instead of the kernel; on
+// real art the two differ by 1.6 to 2.4 levels on average
+// (scripts/ai/art-print-eval.ts).
 
 import type { DecodedImage } from "qrdx/core";
 

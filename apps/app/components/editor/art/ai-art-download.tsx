@@ -39,10 +39,6 @@ import { soundEvent } from "@/lib/sound/emit";
 import { useArtPrint } from "./ai-art-download-print";
 import { applyResultAsImageQR } from "./art-canvas";
 
-/** Why the dialog offers only PNG while AI art is shown. */
-export const AI_ART_DOWNLOAD_REASON =
-  "AI art is an image; for SVG, PDF or EPS use Use as Image QR";
-
 type ArtFormat = "png" | "print" | "pack";
 
 /** The print copy's width, cm (the same for every result). */
