@@ -23,6 +23,7 @@ import {
 import {
   categoryName,
   styleText,
+  titleName,
 } from "@/components/sections/ai-art-styles/copy";
 import {
   categoryPagePath,
@@ -67,7 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return localizedMetadata({
     locale,
     path: stylePagePath(preset.id),
-    title: t("metaTitle", { name: preset.name }),
+    title: t("metaTitle", { name: titleName(preset.name, locale) }),
     description: t("metaDescription", {
       name: preset.name,
       free: PLAN_LIMITS.free.aiArtPerMonth,

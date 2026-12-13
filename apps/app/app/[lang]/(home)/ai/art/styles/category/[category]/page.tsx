@@ -19,6 +19,7 @@ import {
   firstSentence,
   type StylesTranslator,
   styleText,
+  titleName,
 } from "@/components/sections/ai-art-styles/copy";
 import {
   categoryPagePath,
@@ -58,7 +59,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return localizedMetadata({
     locale,
     path: categoryPagePath(category.id),
-    title: t("categoryMetaTitle", { name, count: styles.length }),
+    title: t("categoryMetaTitle", {
+      name: titleName(name, locale),
+      count: styles.length,
+    }),
     description: t("categoryMetaDescription", {
       name,
       count: styles.length,
