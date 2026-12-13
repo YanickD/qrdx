@@ -10,10 +10,9 @@ import {
   DialogTitle,
 } from "@repo/design-system/components/ui/dialog";
 import { ArrowRight, DocumentDownload } from "iconsax-reactjs";
-import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useId, useState } from "react";
-import { LocaleLink } from "@/components/i18n/locale-link";
+import { LocaleLink, useLocaleRouter } from "@/components/i18n/locale-link";
 import {
   claimReadyArtAction,
   type ReadyArtClaimErrorCode,
@@ -53,7 +52,7 @@ export function ClaimPanel({
 }) {
   const t = useTranslations("readyArt.item");
   const format = useFormatter();
-  const router = useRouter();
+  const router = useLocaleRouter();
   const openSignInTo = useAuthStore((state) => state.openSignInTo);
   const [viewer, setViewer] = useState<ReadyArtViewer | null>(null);
   const [open, setOpen] = useState(false);
