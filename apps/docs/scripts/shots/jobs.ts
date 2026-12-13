@@ -770,12 +770,13 @@ export const JOBS: Job[] = [
     id: "add-domain-dialog",
     look: "window",
     title: "Adding a domain",
-    alt: "The Custom domains page with the Add domain form open: a field for the hostname and the button that adds it.",
+    alt: "The Custom domains page with a hostname, menu.harborlane.example, typed into the Add a domain card and its Add domain button ready, above the verified domain.",
     pages: ["/docs/help/domains/custom-domains", "/docs/custom-domains"],
     route: "{ws}/settings/domains",
     steps: async (page) => {
-      await page.click("button", "Add domain", { exact: true });
-      await page.pause(900);
+      // The Add a domain card is always open: a hostname typed in.
+      await page.fill("Add a domain", "menu.harborlane.example");
+      await page.pause(600);
       await page.waitQuiet();
     },
   },
@@ -1438,13 +1439,17 @@ export const JOBS: Job[] = [
     id: "add-passkey-dialog",
     look: "focus",
     title: "Adding a passkey",
-    alt: "The Add a passkey step: a Name field for the passkey and the Continue button that asks the browser for it.",
+    alt: "The Add a passkey step: the passkey's Name, Front desk tablet, typed in, and the Continue button that asks the browser for it.",
     pages: ["/docs/help/privacy-and-security/passkeys"],
     route: "/settings/account",
     steps: async (page) => {
       await page.click("button", "Add passkey");
       await waitDialog(page);
-      await page.fill("Name", "Front desk tablet").catch(() => undefined);
+      // The dialog's own Name field: the profile behind it has one too.
+      await page.evaluate(
+        `(value) => { const field = window.__e2e.byLabel("Name", document.querySelector('[role="dialog"]')); if (!field) throw new Error("No Name field in the dialog"); field.focus(); window.__e2e.setValue(field, value); return true; }`,
+        "Front desk tablet",
+      );
       await page.pause(300);
     },
     focus: DIALOG,

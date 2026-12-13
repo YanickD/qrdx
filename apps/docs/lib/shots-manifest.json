@@ -22,7 +22,7 @@
     "dark": "/docs-static/shots/add-domain-dialog.dark.webp",
     "width": 1800,
     "height": 1175,
-    "alt": "The Custom domains page with the Add domain form open: a field for the hostname and the button that adds it.",
+    "alt": "The Custom domains page with a hostname, menu.harborlane.example, typed into the Add a domain card and its Add domain button ready, above the verified domain.",
     "title": "Adding a domain",
     "pages": ["/docs/help/domains/custom-domains", "/docs/custom-domains"],
     "job": "add-domain-dialog"
@@ -46,7 +46,7 @@
     "dark": "/docs-static/shots/add-passkey-dialog.dark.webp",
     "width": 1800,
     "height": 1227,
-    "alt": "The Add a passkey step: a Name field for the passkey and the Continue button that asks the browser for it.",
+    "alt": "The Add a passkey step: the passkey's Name, Front desk tablet, typed in, and the Continue button that asks the browser for it.",
     "title": "Adding a passkey",
     "pages": ["/docs/help/privacy-and-security/passkeys"],
     "job": "add-passkey-dialog"
