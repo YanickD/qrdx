@@ -55,7 +55,8 @@ export function BreakdownCard({
                         <BreakdownMark mark={item.mark} />
                       </span>
                     )}
-                    <span className="truncate">{item.label}</span>
+                    {/* Room for marks above and below, at the same height. */}
+                    <span className="-my-0.5 truncate py-0.5">{item.label}</span>
                   </span>
                   <span className="text-muted-foreground relative shrink-0 tabular-nums">
                     {formatNumber(item.count, locale)}

@@ -186,19 +186,22 @@
   outline: none;
   transition: background-color var(--t-colour) ease;
 }
+/* The workspace's name and plan end in "…" when long; their glyphs may paint 3 px past their lines (a name in Thai). */
 .qa-ws b {
   display: block;
-  overflow: hidden;
-  font: 500 14px / 18px var(--hc-sans);
+  overflow: clip;
+  overflow-clip-margin: 3px;
+  font: 500 14px / 20px var(--hc-sans);
   color: var(--hc-ink);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .qa-ws small {
   display: block;
-  margin-top: 1px;
-  overflow: hidden;
-  font: 400 12.5px / 16px var(--hc-sans);
+  margin-top: -1px;
+  overflow: clip;
+  overflow-clip-margin: 3px;
+  font: 400 12.5px / 18px var(--hc-sans);
   color: var(--hc-dim);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -289,7 +292,7 @@
 }
 
 /* A row: 40 px, the icon and the label; the open page on the selection grey with a blue edge and a blue icon. The
-   label's line is 20 px: it clips (it ends in "…" when long), and a shorter line would cut its descenders. */
+   label clips (it ends in "…" when long), so its line is 24 px: a shorter one cuts descenders, and Thai's marks. */
 .qa-it {
   position: relative;
   display: flex;
@@ -298,7 +301,7 @@
   align-items: center;
   gap: 12px;
   padding-inline: 16px;
-  font: 400 14px / 20px var(--hc-sans);
+  font: 400 14px / 24px var(--hc-sans);
   color: var(--hc-mute);
   text-align: start;
   outline: none;
@@ -483,13 +486,13 @@
 .qa-crumb {
   min-width: 0;
 }
-/* Each part clips (the page's name ends in "…"), so its line is tall enough for descenders. */
+/* Each part clips (the page's name ends in "…"), so its line is tall enough for descenders and marks. */
 .qa-crumb ol {
   display: flex;
   min-width: 0;
   align-items: center;
   gap: 8px;
-  font: 400 14px / 20px var(--hc-sans);
+  font: 400 14px / 24px var(--hc-sans);
   white-space: nowrap;
 }
 .qa-crumb li {
@@ -526,7 +529,7 @@
   padding-inline: 12px 6px;
   border: 1px solid var(--hc-line2);
   background: var(--hc-bg);
-  font: 400 13.5px / 20px var(--hc-sans);
+  font: 400 13.5px / 24px var(--hc-sans);
   color: var(--hc-dim);
   text-align: start;
   outline: none;
@@ -691,8 +694,11 @@
     gap: 24px;
   }
 }
+/* The title ends in "…" when long; its glyphs may paint 6 px past its line (Vietnamese and Thai marks reach past a
+   32 px line), where the browser supports a clip margin. */
 .qa-head h1 {
-  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 6px;
   font: 500 26px / 32px var(--hc-disp);
   letter-spacing: -0.5px;
   color: var(--hc-ink);
