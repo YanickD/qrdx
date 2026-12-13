@@ -16,13 +16,23 @@ export type StylesTranslator = Awaited<
 
 type Key = Parameters<StylesTranslator>[0];
 
+/**
+ * A message that takes no arguments, by a key built from a catalogue id, or
+ * undefined when the catalog has none. The keys are typed as the whole
+ * namespace's, some of which need arguments, hence the narrower call.
+ */
+function plain(t: StylesTranslator, key: string): string | undefined {
+  const typed = key as Key;
+  if (!t.has(typed)) return;
+  return (t as unknown as (key: Key) => string)(typed);
+}
+
 /** A category's name in this language, else the catalogue's English. */
 export function categoryName(
   t: StylesTranslator,
   category: StyleCategory,
 ): string {
-  const key = `categories.${category.id}.name` as Key;
-  return t.has(key) ? t(key) : category.label;
+  return plain(t, `categories.${category.id}.name`) ?? category.label;
 }
 
 /** What a category's styles have in common, in a sentence or two. */
@@ -30,8 +40,7 @@ export function categoryText(
   t: StylesTranslator,
   category: StyleCategory,
 ): string {
-  const key = `categories.${category.id}.description` as Key;
-  return t.has(key) ? t(key) : "";
+  return plain(t, `categories.${category.id}.description`) ?? "";
 }
 
 /** What a style looks like and where it works, else its category's words. */
@@ -40,8 +49,7 @@ export function styleText(
   preset: AIArtPreset,
   category: StyleCategory,
 ): string {
-  const key = `styles.${preset.id}` as Key;
-  return t.has(key) ? t(key) : categoryText(t, category);
+  return plain(t, `styles.${preset.id}`) ?? categoryText(t, category);
 }
 
 /**
