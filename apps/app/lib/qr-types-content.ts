@@ -495,7 +495,7 @@ export const QR_TYPES: QrTypeContent[] = [
       {
         question: "Does a vCard QR code work on iPhone and Android?",
         answer:
-          "Yes. The iPhone Camera app and Android cameras or Google Lens recognize vCard codes and offer to add the contact.",
+          "Apple doesn't document which contact formats the Camera app reads. Scan the preview with an iPhone and an Android phone before you print, and check that each offers to save the contact.",
       },
       {
         question: "Can I add a profile photo?",
@@ -1129,7 +1129,7 @@ export const QR_TYPES: QrTypeContent[] = [
     payload: {
       format: "upi://pay?pa=<upi-id>&pn=<name>&am=<amount>&tn=<note>",
       example:
-        "upi://pay?pa=shop%40okaxis&pn=Corner%20Store&am=150.00&tn=Order%2042",
+        "upi://pay?pa=corner.store%40example&pn=Corner%20Store&am=150.00&tn=Order%2042",
       notes: [
         "This follows NPCI's UPI linking specification: pa (payee address) and pn (payee name) are mandatory; am (amount) and tn (transaction note) are optional.",
         "Without am, the payer can type any amount, which is the usual setup for a shop counter.",
