@@ -2,22 +2,44 @@
 // preview beside the title. The previews are read from public/ on the
 // server (next.config.ts traces them into these routes) and handed to
 // next/og as PNG, since it doesn't draw WebP; a preview that can't be read
-// leaves the card without its picture rather than failing.
+// leaves the card without its picture rather than failing. Each preview is
+// resized by sharp to the exact size the card draws it at (next/og's own
+// scaling blurs the modules), and a category card's four codes keep a white
+// gap between them, so every code scans from the card.
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
-  OG_PICTURE_SIZE,
+  OG_PICTURE_INNER,
   renderPageOgImage,
 } from "@repo/design-system/og/brand";
+import type { ReactNode } from "react";
 import sharp from "sharp";
 import { aiArtPresetPreview } from "@/components/sections/ai-art/preset-meta";
+import { STYLE_PREVIEW_SIZE } from "./catalogue";
 
-/** A preview as a data: URL for the card, or null when it can't be read. */
-export async function previewDataUrl(styleId: string): Promise<string | null> {
+/** The white gap between two codes on a card, and round the four. */
+const GAP = 16;
+const QUAD_PAD = 8;
+
+/** A style card's code: the whole picture box. */
+export const OG_CODE_SIDE = OG_PICTURE_INNER;
+/** A category card's four codes, two by two. */
+export const OG_QUAD_SIDE = (OG_PICTURE_INNER - 2 * QUAD_PAD - GAP) / 2;
+
+/**
+ * A preview as a PNG data: URL `side` pixels square for a card, or null
+ * when it can't be read.
+ */
+export async function previewDataUrl(
+  styleId: string,
+  side: number = OG_CODE_SIDE,
+): Promise<string | null> {
   const file = join(process.cwd(), "public", aiArtPresetPreview(styleId));
   try {
-    const png = await sharp(await readFile(file)).png().toBuffer();
+    let image = sharp(await readFile(file));
+    if (side !== STYLE_PREVIEW_SIZE) image = image.resize(side, side);
+    const png = await image.png().toBuffer();
     return `data:image/png;base64,${png.toString("base64")}`;
   } catch (error) {
     console.error(
@@ -31,6 +53,49 @@ export async function previewDataUrl(styleId: string): Promise<string | null> {
   }
 }
 
+/**
+ * Codes centred on white: one, or rows of them (the category card's two by
+ * two). Each is drawn `side` pixels square, the size previewDataUrl made it.
+ */
+export function OgCodes({
+  rows,
+  side,
+}: {
+  rows: string[][];
+  side: number;
+}): ReactNode {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "100%",
+        height: "100%",
+        gap: GAP,
+        background: "#ffffff",
+      }}
+    >
+      {rows.map((row) => (
+        <div key={row.join()} style={{ display: "flex", gap: GAP }}>
+          {row.map((src) => (
+            // biome-ignore lint/performance/noImgElement: drawn by next/og, not the browser
+            <img
+              alt=""
+              height={side}
+              key={src}
+              src={src}
+              style={{ width: side, height: side }}
+              width={side}
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export async function renderStyleOgImage({
   label,
   title,
@@ -42,7 +107,7 @@ export async function renderStyleOgImage({
   title: string;
   description: string;
   footer: string;
-  /** The preview's data: URL (previewDataUrl). */
+  /** The preview's data: URL (previewDataUrl at OG_CODE_SIDE). */
   preview: string | null;
 }) {
   return renderPageOgImage({
@@ -51,14 +116,7 @@ export async function renderStyleOgImage({
     description,
     footer,
     picture: preview ? (
-      // biome-ignore lint/performance/noImgElement: drawn by next/og, not the browser
-      <img
-        alt=""
-        height={OG_PICTURE_SIZE}
-        src={preview}
-        style={{ width: "100%", height: "100%", objectFit: "cover" }}
-        width={OG_PICTURE_SIZE}
-      />
+      <OgCodes rows={[[preview]]} side={OG_CODE_SIDE} />
     ) : undefined,
   });
 }

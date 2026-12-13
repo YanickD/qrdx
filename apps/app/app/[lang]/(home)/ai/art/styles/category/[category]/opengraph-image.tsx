@@ -1,8 +1,4 @@
-import {
-  OG_PICTURE_SIZE,
-  ogSize,
-  renderPageOgImage,
-} from "@repo/design-system/og/brand";
+import { ogSize, renderPageOgImage } from "@repo/design-system/og/brand";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import {
@@ -10,7 +6,11 @@ import {
   stylesIn,
 } from "@/components/sections/ai-art-styles/catalogue";
 import { categoryName } from "@/components/sections/ai-art-styles/copy";
-import { previewDataUrl } from "@/components/sections/ai-art-styles/og";
+import {
+  OG_QUAD_SIDE,
+  OgCodes,
+  previewDataUrl,
+} from "@/components/sections/ai-art-styles/og";
 import { isArtConfigured } from "@/lib/ai/art";
 import { ogTextLocale } from "@/lib/i18n/og-locale";
 import { requireLocaleParam } from "@/lib/i18n/static-params";
@@ -23,19 +23,6 @@ export const contentType = "image/png";
 // Rendered on its first request, like the page (lib/static-params.ts).
 export function generateStaticParams() {
   return onDemandParams();
-}
-
-/** The card's picture: the category's first four previews, two by two. */
-function Quad({ previews }: { previews: string[] }) {
-  const side = OG_PICTURE_SIZE / 2;
-  return (
-    <div style={{ display: "flex", flexWrap: "wrap", width: OG_PICTURE_SIZE }}>
-      {previews.map((src) => (
-        // biome-ignore lint/performance/noImgElement: drawn by next/og, not the browser
-        <img alt="" height={side} key={src} src={src} width={side} />
-      ))}
-    </div>
-  );
 }
 
 export default async function Image({
@@ -53,7 +40,7 @@ export default async function Image({
     namespace: "aiArtStyles",
   });
   const previews = (
-    await Promise.all(styles.slice(0, 4).map(({ id }) => previewDataUrl(id)))
+    await Promise.all(styles.slice(0, 4).map(({ id }) => previewDataUrl(id, OG_QUAD_SIDE)))
   ).filter((src): src is string => src !== null);
   const name = categoryName(t, category);
   return renderPageOgImage({
@@ -61,6 +48,13 @@ export default async function Image({
     title: t("categoryTitle", { name }),
     description: t("categoryTitleRest", { count: styles.length }),
     footer: t("og.footer"),
-    picture: previews.length === 4 ? <Quad previews={previews} /> : undefined,
+    // The category's first four previews, two by two.
+    picture:
+      previews.length === 4 ? (
+        <OgCodes
+          rows={[previews.slice(0, 2), previews.slice(2)]}
+          side={OG_QUAD_SIDE}
+        />
+      ) : undefined,
   });
 }

@@ -108,6 +108,8 @@ interface FrameProps {
 
 /** The side of the title block's picture, in pixels. */
 export const OG_PICTURE_SIZE = 320;
+/** The side of what a picture draws: the box less its hairline. */
+export const OG_PICTURE_INNER = OG_PICTURE_SIZE - 2 * RULE;
 
 /** The card: the frame, the wordmark row, the title block and the captions row. */
 function Frame({
