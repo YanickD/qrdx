@@ -19,9 +19,11 @@
 // each block, so their shades are mixed most of the way toward the plate's
 // colour (`ISOMETRIC_SIDE_MIX`), and the views and heights on offer are the
 // ones zbar, jsQR and ZXing read (see `ISOMETRIC_VIEWS`).
-import type { QRProps } from "../types";
+import type { CornerEyePattern, QRProps } from "../types";
+import { EYE_POSITIONS } from "../types/constants";
 import { DEFAULT_BGCOLOR } from "./constants";
 import { withQRSize } from "./download";
+import { eyeShapeOf } from "./eye-shapes";
 import { QR_PART_ATTRIBUTE } from "./part-markers";
 import { getQRModuleCount } from "./print";
 import { toSVGString } from "./svg";
@@ -47,21 +49,47 @@ import { type PaintState, SvgPainter } from "./utils/svg-painter";
 
 /**
  * Camera angles the picture can be drawn from: `azimuth` turns the code
- * about its centre (45 puts a corner toward the viewer, 0 an edge) and
+ * about its centre (0 faces an edge toward the viewer, 45 a corner) and
  * `elevation` is how far above the plate the viewer looks from (90 would be
- * straight down). "corner" (the default) looks at a corner from 52 degrees
- * up; "front" faces one edge from 45 degrees up. Both look down more
- * steeply than true isometric (35.3 degrees), which isn't offered: zbar
- * misses many codes drawn at that angle, even with low blocks. At "corner"
- * zbar can't read the gear finder eye, as it can't on a flat gear code
- * turned 15 degrees; "front" reads it.
+ * straight down). "front" (the default) faces the code's bottom edge from
+ * 45 degrees up; "corner" looks at a corner from 52 degrees up, which reads
+ * only for some eye frames (`getIsometricViews`). True isometric (a corner
+ * from 35.3 degrees up) isn't offered: zbar misses many codes drawn at that
+ * angle, even with low blocks.
  */
 export const ISOMETRIC_VIEWS = {
-  corner: { azimuth: 45, elevation: 52 },
   front: { azimuth: 0, elevation: 45 },
+  corner: { azimuth: 45, elevation: 52 },
 } as const satisfies Record<string, { azimuth: number; elevation: number }>;
 
 export type IsometricView = keyof typeof ISOMETRIC_VIEWS;
+
+/**
+ * Eye frames the "corner" view reads with: zbar read codes with these at a
+ * corner (circle and square bodies, 600 and 1200 px wide), and missed the
+ * others there, the round and pointed frames among them (jsQR and ZXing
+ * read most of those). Every frame read at "front".
+ */
+export const ISOMETRIC_CORNER_EYES: readonly CornerEyePattern[] = [
+  "square",
+  "rounded",
+  "diya",
+  "extra-rounded",
+  "cushion",
+];
+
+/**
+ * The views a code's picture reads in: "front" always, and "corner" when
+ * each of its three eye frames is one of `ISOMETRIC_CORNER_EYES`.
+ */
+export function getIsometricViews(props: QRProps): IsometricView[] {
+  const frames = EYE_POSITIONS.map(
+    (position) => eyeShapeOf(props, position).outer
+  );
+  return frames.every((frame) => ISOMETRIC_CORNER_EYES.includes(frame))
+    ? ["front", "corner"]
+    : ["front"];
+}
 
 /** Which modules become raised blocks. */
 export type IsometricRaise = "dark" | "light";
@@ -76,7 +104,7 @@ export interface IsometricOptions {
    * and the quiet zone rise, and the dark modules are pockets in them.
    */
   raise?: IsometricRaise;
-  /** The camera angle (default "corner", see `ISOMETRIC_VIEWS`). */
+  /** The camera angle (default "front", see `ISOMETRIC_VIEWS`). */
   view?: IsometricView;
   /** Draws the code's background as a plate with sides (default true). */
   plate?: boolean;
@@ -93,7 +121,7 @@ export const ISOMETRIC_DEFAULTS = {
   size: 1024,
   height: 0.35,
   raise: "dark",
-  view: "corner",
+  view: "front",
   plate: true,
   plateDepth: 1,
   padding: 1,

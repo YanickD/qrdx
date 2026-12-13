@@ -185,6 +185,8 @@ export {
 } from "./helpers";
 export * from "./ico";
 export {
+  getIsometricViews,
+  ISOMETRIC_CORNER_EYES,
   ISOMETRIC_DEFAULTS,
   ISOMETRIC_HEIGHT_LIMITS,
   ISOMETRIC_VIEWS,
