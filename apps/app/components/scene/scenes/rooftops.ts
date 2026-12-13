@@ -15,8 +15,8 @@ export const rooftops: SceneDefinition = {
   sun: { azimuth: -62, elevation: 18, color: 0xff_e2_c4, intensity: 2.3 },
   hemisphere: { sky: 0xea_ef_fa, bounce: 0xff_ff_ff, intensity: 2.3 },
   bed: 0x36_38_3e,
-  angledLight: 0.62,
-  ground: 0xf4_f5_f7,
+  angledLight: 0.9,
+  ground: 0xf6_f8_fb,
   snow: 260,
   build({ blocks, rand, size }) {
     const group = new THREE.Group();

@@ -110,9 +110,14 @@ export function createStage(
     // The sun climbs overhead, so no shadow falls on a light module
     const elevation = lerp(definition.sun.elevation, 90, t) * DEG;
     sun.color.copy(sunColor).lerp(white, t);
-    const dim = definition.angledLight ?? 1;
-    hemisphere.intensity = definition.hemisphere.intensity * lerp(dim, 1, t);
-    sun.intensity = definition.sun.intensity * lerp(dim, 1, t);
+    // The sky makes up for a low sun, so the ground stays as light as the
+    // page at every angle
+    const dim = lerp(definition.angledLight ?? 1, 1, t);
+    hemisphere.intensity =
+      (definition.hemisphere.intensity +
+        definition.sun.intensity * (1 - Math.sin(elevation)) * 0.8) *
+      dim;
+    sun.intensity = definition.sun.intensity * dim;
     const azimuth = definition.sun.azimuth * DEG;
     sun.position.set(
       Math.cos(elevation) * Math.sin(azimuth) * 60,

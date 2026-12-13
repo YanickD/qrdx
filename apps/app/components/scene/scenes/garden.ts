@@ -21,7 +21,7 @@ export const garden: SceneDefinition = {
   build({ blocks, rand, size }) {
     const group = new THREE.Group();
     const leaves = leafTexture(rand);
-    const hedge = [0x2f_55_39, 0x29_4c_33, 0x34_5c_3f].map(
+    const hedge = [0x46_66_4e, 0x3f_5e_47, 0x4d_6d_55].map(
       (color) =>
         new THREE.MeshStandardMaterial({
           color,
@@ -34,6 +34,18 @@ export const garden: SceneDefinition = {
     for (const block of blocks) {
       const { cx, cz, w, d } = footprint(block, size);
       const material = hedge[Math.floor(rand() * hedge.length)];
+      if (w === 1 && d === 1 && rand() < 0.3) {
+        // A clipped cone of yew
+        const cone = new THREE.Mesh(
+          new THREE.ConeGeometry(0.46, 1.4 + rand() * 0.8, 24),
+          material
+        );
+        cone.position.set(cx, cone.geometry.parameters.height / 2, cz);
+        cone.castShadow = true;
+        cone.receiveShadow = true;
+        group.add(cone);
+        continue;
+      }
       if (w === 1 && d === 1 && rand() < 0.55) {
         // A clipped ball, or a ball on a short clipped base
         const radius = 0.44;
@@ -48,7 +60,7 @@ export const garden: SceneDefinition = {
         continue;
       }
       // Low clipped edges, a few tall walls of yew
-      const tall = rand() < 0.16;
+      const tall = rand() < 0.22;
       const height = tall
         ? 1.3 + rand() * 0.9
         : 0.4 + rand() * 0.35 + Math.min(w, d) * 0.08;
