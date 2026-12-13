@@ -81,6 +81,8 @@ vi.mock("@repo/database", () => {
 vi.mock("@/lib/connected-accounts/server", () => ({
   getConnection: async () => ({ status: "active", accessToken: KEY }),
 }));
+// Streams leave codes frozen over a Free limit out (lib/freeze); none here.
+vi.mock("@/lib/freeze/server", () => ({ leavesFrozenOut: async () => false }));
 vi.mock("@/lib/events/worker-due", () => ({
   scheduleWorkerRun: async () => undefined,
 }));
@@ -238,6 +240,8 @@ describe("the data-out worker and Segment", () => {
         codeId: null,
         cursor: { at: "2026-11-25T08:00:00.000Z", id: "" },
         limit: 500,
+        // Nothing frozen over a Free limit here (lib/freeze).
+        withoutFrozen: false,
       },
     ]);
     expect(state.responseReads).toEqual([

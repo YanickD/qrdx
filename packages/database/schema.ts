@@ -32,15 +32,12 @@ export interface UserSettings {
    */
   lastWorkspaceId?: string;
   /**
-   * "What's new": the newest changelog day (YYYY-MM-DD) the person has seen
-   * (apps/app/actions/changelog.ts). Written by the app only.
+   * The app's old "What's new" panel (removed 13 Dec 2026): the newest
+   * changelog day the person had seen (YYYY-MM-DD) and the entries they were
+   * done with. Rows written before then still hold them; the app no longer
+   * reads or writes either.
    */
   changelogSeenAt?: string;
-  /**
-   * "What's new": changelog entries the person is done with (a dismissed
-   * card, a closed announcement), newest last, at most 50. Written by the
-   * app only (apps/app/actions/changelog.ts).
-   */
   whatsNewDismissed?: string[];
   /**
    * Feature spotlights the person dismissed or used (ids from

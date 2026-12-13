@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `ScanRange` has `"6m"`, six calendar months: all of the Free plan's scan history.
+
 ## 0.0.1
 
 The first version, not yet on PyPI.

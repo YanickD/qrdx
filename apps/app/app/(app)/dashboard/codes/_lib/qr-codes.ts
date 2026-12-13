@@ -292,10 +292,11 @@ export interface QrCodeView {
    */
   heldForReview?: boolean;
   /**
-   * Frozen over a Free limit (lib/freeze): it keeps redirecting, but its
-   * destination, design and options can't be changed and its scans aren't
-   * recorded, until the workspace upgrades, archives down to the limit or
-   * keeps this code instead of another. Every edit path answers
+   * Frozen over a Free limit (lib/freeze): it keeps redirecting and
+   * recording scans, but its destination, design and options can't be
+   * changed and its analytics need an upgrade to view, until the workspace
+   * upgrades, archives down to the limit or keeps this code instead of
+   * another. Every edit path and every read of its analytics answers
    * CODE_FROZEN for it.
    */
   frozen?: boolean;

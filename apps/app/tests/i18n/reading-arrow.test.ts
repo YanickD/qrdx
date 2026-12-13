@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 // Arrow keys in reading order (lib/i18n/reading-arrow.ts): right to left,
 // ArrowLeft moves to the next tile, tab or slide, so the handlers that walk
-// a row (the editor's tile grids, eye tabs, swatches, the inline toolbar,
-// What's new) swap the two before they read them.
+// a row (the editor's tile grids, eye tabs, swatches, the inline toolbar)
+// swap the two before they read them.
 import { afterEach, describe, expect, it } from "vitest";
 import { readingArrow } from "@/lib/i18n/reading-arrow";
 

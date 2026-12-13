@@ -32,21 +32,37 @@ import {
 } from "@/lib/scans";
 import type { ActiveScope } from "@/lib/scope";
 
-/** Codes of the workspace (personal or team), trashed ones excluded. */
-export function scopeCodesWhere(scope: ActiveScope): SQL {
+/**
+ * Codes of the workspace (personal or team), trashed ones excluded. With
+ * `withoutFrozen`, codes frozen over a Free limit (lib/freeze) are left out
+ * too: their scans are recorded, but reading them needs an upgrade, and the
+ * page says how many were left out (the caller reads readFreezeStatus, so
+ * a row left stale on a paid plan never hides a code).
+ */
+export function scopeCodesWhere(
+  scope: ActiveScope,
+  withoutFrozen = false,
+): SQL {
   return and(
     scope.organizationId
       ? eq(qrCode.organizationId, scope.organizationId)
       : and(eq(qrCode.userId, scope.userId), isNull(qrCode.organizationId)),
     isNull(qrCode.deletedAt),
+    withoutFrozen ? isNull(qrCode.frozenAt) : undefined,
   ) as SQL;
 }
 
-/** qr_scan rows of the workspace's codes. */
-export function scopeScansWhere(scope: ActiveScope): SQL {
+/** qr_scan rows of the workspace's codes (`withoutFrozen` as above). */
+export function scopeScansWhere(
+  scope: ActiveScope,
+  withoutFrozen = false,
+): SQL {
   return inArray(
     qrScan.qrCodeId,
-    db.select({ id: qrCode.id }).from(qrCode).where(scopeCodesWhere(scope)),
+    db
+      .select({ id: qrCode.id })
+      .from(qrCode)
+      .where(scopeCodesWhere(scope, withoutFrozen)),
   );
 }
 
@@ -101,13 +117,18 @@ export interface WorkspaceAnalytics {
   sources: ScanSourceCounts;
 }
 
+/** `withoutFrozen`: leave out codes frozen over a Free limit (scopeCodesWhere). */
 export async function getWorkspaceAnalytics(
   scope: ActiveScope,
   from: Date,
   days: number,
+  withoutFrozen = false,
 ): Promise<WorkspaceAnalytics> {
-  const codesWhere = scopeCodesWhere(scope);
-  const scansWhere = and(scopeScansWhere(scope), gte(qrScan.scannedAt, from));
+  const codesWhere = scopeCodesWhere(scope, withoutFrozen);
+  const scansWhere = and(
+    scopeScansWhere(scope, withoutFrozen),
+    gte(qrScan.scannedAt, from),
+  );
   const interval = seriesInterval(days);
 
   const [[codeTotals], [scanTotals], series, topCodes, countries, devices] =
@@ -211,7 +232,11 @@ function codeSearchWhere(term: string): SQL {
  */
 export async function searchCodeOptions(
   scope: ActiveScope,
-  { q, limit = CODE_OPTIONS_LIMIT }: { q?: string; limit?: number } = {},
+  {
+    q,
+    limit = CODE_OPTIONS_LIMIT,
+    withoutFrozen = false,
+  }: { q?: string; limit?: number; withoutFrozen?: boolean } = {},
 ): Promise<{ options: CodeOption[]; more: boolean }> {
   const term = q?.trim().slice(0, MAX_SEARCH);
   const size = Math.min(Math.max(1, Math.floor(limit)), CODE_OPTIONS_LIMIT);
@@ -219,7 +244,10 @@ export async function searchCodeOptions(
     .select({ id: qrCode.id, title: qrCode.title, slug: qrCode.slug })
     .from(qrCode)
     .where(
-      and(scopeCodesWhere(scope), term ? codeSearchWhere(term) : undefined),
+      and(
+        scopeCodesWhere(scope, withoutFrozen),
+        term ? codeSearchWhere(term) : undefined,
+      ),
     )
     .orderBy(desc(qrCode.scanCount), desc(qrCode.createdAt), desc(qrCode.id))
     .limit(size + 1);
@@ -238,16 +266,17 @@ export function codeOptionsByIds(
     .where(and(scopeCodesWhere(scope), inArray(qrCode.id, ids)));
 }
 
-/** The ids that belong to the workspace, in the given order. */
+/** The ids that belong to the workspace, in the given order (`withoutFrozen` as above). */
 export async function filterScopeCodeIds(
   scope: ActiveScope,
   ids: string[],
+  withoutFrozen = false,
 ): Promise<string[]> {
   if (ids.length === 0) return [];
   const rows = await db
     .select({ id: qrCode.id })
     .from(qrCode)
-    .where(and(scopeCodesWhere(scope), inArray(qrCode.id, ids)));
+    .where(and(scopeCodesWhere(scope, withoutFrozen), inArray(qrCode.id, ids)));
   const allowed = new Set(rows.map((row) => row.id));
   return ids.filter((id) => allowed.has(id));
 }

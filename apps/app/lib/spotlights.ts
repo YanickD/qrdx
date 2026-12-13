@@ -44,3 +44,47 @@ export function activeSpotlight(
 ): string | null {
   return waiting.find((id) => !seen.has(id)) ?? null;
 }
+
+// The lists in user.settings (lib/settings-list.ts) and their copies in
+// localStorage: what a caller may store and how a stored one reads back.
+
+/**
+ * `added` moved to the end of `list` (newest last), keeping the last
+ * `limit`. The same merge settingsWithAppended runs in SQL.
+ */
+export function appendRecent(
+  list: readonly string[],
+  added: readonly string[],
+  limit = SPOTLIGHTS_LIMIT,
+): string[] {
+  const fresh = new Set(added);
+  return [...list.filter((value) => !fresh.has(value)), ...fresh].slice(-limit);
+}
+
+/**
+ * The ids a caller sent that are in `known`: strings only, each once, at
+ * most `max`. Anything else is dropped, so a request can't store values
+ * the app doesn't have.
+ */
+export function knownIds(
+  input: unknown,
+  known: ReadonlySet<string>,
+  max = 10,
+): string[] {
+  const values: unknown[] = Array.isArray(input) ? input : [input];
+  const ids: string[] = [];
+  for (const value of values) {
+    if (ids.length >= max) break;
+    if (typeof value === "string" && known.has(value) && !ids.includes(value)) {
+      ids.push(value);
+    }
+  }
+  return ids;
+}
+
+/** A stored list read back: its strings, or empty for anything else. */
+export function storedList(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === "string")
+    : [];
+}

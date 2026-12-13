@@ -304,7 +304,7 @@ describe('Home\'s "Your code is live" card', () => {
         <CodeLiveCard
           card={{
             features: ["customDomain", "customSlug"],
-            freeHistoryYears: 1,
+            freeHistoryMonths: 6,
             month: "$5",
             year: "$48",
           }}

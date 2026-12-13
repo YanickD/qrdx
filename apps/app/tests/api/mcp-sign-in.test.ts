@@ -29,6 +29,8 @@ const state = vi.hoisted(() => ({
   refunds: [] as string[],
   analyticsCalls: [] as { codeId: string; days: number }[],
   logoReads: [] as { scope: unknown; id: string }[],
+  /** Codes whose analytics are locked (lib/freeze; tests/lib/analytics-lock.test.ts runs the rule) */
+  locked: new Set<string>(),
 }));
 
 vi.mock(
@@ -183,6 +185,20 @@ vi.mock("@/lib/events/emit", () => ({
   emitCodeUpdated: () => {},
 }));
 vi.mock("@/lib/shared", () => ({ logError: () => {} }));
+vi.mock("@/lib/freeze/server", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/freeze/server")>();
+  return {
+    ...actual,
+    assertAnalyticsUnlocked: async (
+      _scope: unknown,
+      code: Parameters<typeof actual.frozenAnalyticsError>[0],
+    ) => {
+      if (code && state.locked.has(code.id)) {
+        throw actual.frozenAnalyticsError(code);
+      }
+    },
+  };
+});
 vi.mock("@/lib/scans", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/scans")>()),
   getScanAnalytics: async (codeId: string, days: number) => {
@@ -322,6 +338,7 @@ beforeEach(() => {
   forgetVerifiedSecrets();
   state.analyticsCalls = [];
   state.logoReads = [];
+  state.locked = new Set();
   seed();
 });
 
@@ -1266,6 +1283,22 @@ describe("dynamic codes over MCP", () => {
     });
     expect(body).not.toHaveProperty("preciseLocations");
     expect(state.analyticsCalls).toEqual([{ codeId: row?.id, days: 30 }]);
+
+    // Frozen over a Free limit: CODE_FROZEN with the total, nothing read.
+    state.locked.add(row?.id as string);
+    const frozen = await callTool(
+      "get_code_stats",
+      { id: row?.id as string },
+      { authorization: bearer(tokens) },
+    );
+    expect(frozen.message.result?.isError).toBe(true);
+    expect(frozen.message.result?.structuredContent).toMatchObject({
+      code: "CODE_FROZEN",
+      status: 402,
+      scanCount: expect.any(Number),
+    });
+    expect(state.analyticsCalls).toHaveLength(1);
+    state.locked.clear();
 
     const other = await callTool(
       "get_code_stats",

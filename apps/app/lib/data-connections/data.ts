@@ -117,17 +117,35 @@ function after(
 /** One code of the scope (for "export this code"), or null. */
 export async function findScopedCode(scope: SyncScope, codeId: string) {
   const [row] = await db
-    .select({ id: qrCode.id, slug: qrCode.slug, title: qrCode.title })
+    .select({
+      id: qrCode.id,
+      slug: qrCode.slug,
+      title: qrCode.title,
+      scanCount: qrCode.scanCount,
+      lastScannedAt: qrCode.lastScannedAt,
+      frozenAt: qrCode.frozenAt,
+    })
     .from(qrCode)
     .where(and(eq(qrCode.id, codeId), codeScopeWhere(scope)))
     .limit(1);
-  return row ?? null;
+  return row ? { ...row, frozen: Boolean(row.frozenAt) } : null;
 }
 
-/** Scans oldest first after `cursor`, for one code or the whole scope. */
+/**
+ * Scans oldest first after `cursor`, for one code or the whole scope. With
+ * `withoutFrozen` (lib/freeze/server.ts leavesFrozenOut), codes frozen over
+ * a Free limit are left out: their scans are recorded, but reading them
+ * needs an upgrade, and a stream doesn't send them later (the dashboard,
+ * the CSV export and the account's data download show them after one).
+ */
 export async function loadScans(
   scope: SyncScope,
-  options: { codeId: string | null; cursor: SyncCursor | null; limit: number },
+  options: {
+    codeId: string | null;
+    cursor: SyncCursor | null;
+    limit: number;
+    withoutFrozen?: boolean;
+  },
 ): Promise<SinkScan[]> {
   const rows = await db
     .select({
@@ -153,6 +171,7 @@ export async function loadScans(
       and(
         codeScopeWhere(scope),
         options.codeId ? eq(qrCode.id, options.codeId) : undefined,
+        options.withoutFrozen ? isNull(qrCode.frozenAt) : undefined,
         after(qrScan.scannedAt, qrScan.id, options.cursor),
       ),
     )

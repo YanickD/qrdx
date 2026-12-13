@@ -37,6 +37,9 @@ public object ScanRange {
     public const val DAYS_7: String = "7d"
     public const val DAYS_30: String = "30d"
     public const val DAYS_90: String = "90d"
+
+    /** Six calendar months: all of the Free plan's history. */
+    public const val MONTHS_6: String = "6m"
     public const val DAYS_365: String = "365d"
     public const val DAYS_1095: String = "1095d"
 

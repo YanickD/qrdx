@@ -45,7 +45,8 @@ export function StatusBadge({
   held?: boolean;
   /**
    * Frozen over a Free limit (QrCodeView.frozen, lib/freeze): still
-   * redirects, but can't be changed and its scans aren't recorded.
+   * redirects and records scans, but can't be changed and its analytics
+   * need an upgrade to view.
    */
   frozen?: boolean;
 }) {

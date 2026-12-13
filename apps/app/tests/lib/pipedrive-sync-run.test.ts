@@ -97,6 +97,8 @@ vi.mock("@repo/database", () => {
 vi.mock("@/lib/connected-accounts/server", () => ({
   getConnection: async () => ({ status: "active", accessToken: "pd-token" }),
 }));
+// Streams leave codes frozen over a Free limit out (lib/freeze); none here.
+vi.mock("@/lib/freeze/server", () => ({ leavesFrozenOut: async () => false }));
 vi.mock("@/lib/events/worker-due", () => ({
   scheduleWorkerRun: async () => undefined,
 }));
