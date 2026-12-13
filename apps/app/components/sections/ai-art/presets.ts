@@ -475,7 +475,7 @@ export const AI_ART_PRESETS: AIArtPreset[] = [
     category: "architecture",
     tags: ["gothic", "church", "arches", "medieval", "stone"],
     prompt:
-      "the soaring nave of a gothic cathedral with pointed arches, ribbed stone vaults and beams of colored light falling from tall stained glass windows, warm stone, dramatic",
+      "the sunlit facade of a gothic cathedral in pale cream stone with pointed arches, a great rose window, carved spires and flying buttresses against a clear blue sky, crisp daylight",
     negativePrompt: "people",
     swatch: "linear-gradient(135deg, #e7e5e4 0%, #78716c 50%, #4338ca 100%)",
   },
