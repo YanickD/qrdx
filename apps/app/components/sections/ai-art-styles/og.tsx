@@ -19,17 +19,19 @@ import { aiArtPresetPreview } from "@/components/sections/ai-art/preset-meta";
 import { STYLE_PREVIEW_SIZE } from "./catalogue";
 
 /**
- * The white gap between two codes on a card, and round the four. Kept small
- * so the four are as big as they can be (150 px): at 142 px one of them
- * (cozy cats) no longer scanned from the card.
+ * The white gap between two codes on a card, and the margin round them. Kept
+ * small so the codes are as big as they can be. The sizes were picked by
+ * decoding every preview at each candidate size: at 308 px all of them
+ * scanned, at 316 two didn't (comic book, retro-futurism); for the four, at
+ * 142 px one of them (cozy cats) no longer scanned and at 150 px all did.
  */
 const GAP = 8;
-const QUAD_PAD = 4;
+const PAD = 4;
 
-/** A style card's code: the whole picture box. */
-export const OG_CODE_SIDE = OG_PICTURE_INNER;
+/** A style card's code: the picture box less a 4 px white margin. */
+export const OG_CODE_SIDE = OG_PICTURE_INNER - 2 * PAD;
 /** A category card's four codes, two by two. */
-export const OG_QUAD_SIDE = (OG_PICTURE_INNER - 2 * QUAD_PAD - GAP) / 2;
+export const OG_QUAD_SIDE = (OG_PICTURE_INNER - 2 * PAD - GAP) / 2;
 
 /**
  * A preview as a PNG data: URL `side` pixels square for a card, or null
