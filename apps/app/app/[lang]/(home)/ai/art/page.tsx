@@ -165,7 +165,9 @@ export default async function AIArtPage() {
         }
         more={ready.rich("fromStudio", {
           link: (chunks) => (
-            <LocaleLink href={READY_ART_GALLERY_HREF}>{chunks}</LocaleLink>
+            <LocaleLink className="qx-ra-link" href={READY_ART_GALLERY_HREF}>
+              {chunks}
+            </LocaleLink>
           ),
         })}
         title={t("title")}

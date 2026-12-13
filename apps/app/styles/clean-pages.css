@@ -1600,7 +1600,8 @@
   color: var(--hc-mute);
 }
 .qx-clean .qx-ra-count a,
-.qx-clean .qx-ra-meta a {
+.qx-clean .qx-ra-meta a,
+.qx-clean .qx-ra-link {
   color: var(--hc-ink);
   text-decoration: underline;
   text-decoration-color: var(--hc-line2);

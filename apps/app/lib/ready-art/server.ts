@@ -208,20 +208,20 @@ export async function getReadyArtAllowance(
 ): Promise<ReadyArtAllowance> {
   const plan = await getPaidPlanForScope(scope);
   const { start } = readyArtWindow(plan, now);
-  const counted =
-    plan === "free"
-      ? and(
-          eq(readyArtDesign.claimedByUserId, scope.userId),
-          eq(readyArtDesign.claimedPlan, "free"),
-        )
-      : and(
-          eq(readyArtDesign.claimedByOrganizationId, scope.organizationId),
-          start ? gte(readyArtDesign.claimedAt, start) : undefined,
-        );
+  const counted: SQL[] = [eq(readyArtDesign.status, "claimed")];
+  if (plan === "free") {
+    counted.push(
+      eq(readyArtDesign.claimedByUserId, scope.userId),
+      eq(readyArtDesign.claimedPlan, "free"),
+    );
+  } else {
+    counted.push(eq(readyArtDesign.claimedByOrganizationId, scope.organizationId));
+    if (start) counted.push(gte(readyArtDesign.claimedAt, start));
+  }
   const [row] = await db
     .select({ used: count() })
     .from(readyArtDesign)
-    .where(and(eq(readyArtDesign.status, "claimed"), counted));
+    .where(and(...counted));
   return readyArtAllowance(plan, row?.used ?? 0, now);
 }
 
