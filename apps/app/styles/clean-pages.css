@@ -1075,10 +1075,10 @@
 
 /* ---------- the AI art style pages (app/[lang]/(home)/ai/art/styles) ---------- */
 
-/* the hero's preview: the art at 1.5× its 256 px, square, a hairline, a line under it */
+/* the hero's preview: the art at its own 256 px (no blurry upscaling) inside a 1 px hairline, a line under it */
 .qx-clean .qx-style-hero {
   display: flex;
-  width: min(100%, 384px);
+  width: min(100%, 258px);
   flex-direction: column;
   gap: 12px;
 }
