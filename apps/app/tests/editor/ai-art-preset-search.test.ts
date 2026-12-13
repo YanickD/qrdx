@@ -103,6 +103,41 @@ describe("searchPresets", () => {
       expect.arrayContaining(["zellige", "azulejo"]),
     );
   });
+
+  it("finds the styles people ask for by the words they use", () => {
+    const ids = (query: string) =>
+      searchPresets(AI_ART_PRESETS, query, LABELS).map((p) => p.id);
+    // A style named for the words comes first.
+    for (const [query, id] of [
+      ["tattoo", "tattoo-flash"],
+      ["graffiti", "graffiti-wall"],
+      ["comic", "comic-book"],
+      ["mandala", "mandala"],
+      ["art deco", "art-deco"],
+      ["nouveau", "art-nouveau"],
+      ["neon sign", "neon-signs"],
+      ["quilling", "paper-quilling"],
+      ["gothic", "gothic-cathedral"],
+      ["surreal", "surreal-dreamscape"],
+      ["toy bricks", "toy-bricks"],
+    ] as const) {
+      expect(ids(query)[0], query).toBe(id);
+    }
+    // Tags reach the rest, the merged candidates included.
+    for (const [query, id] of [
+      ["street art", "graffiti-wall"],
+      ["calligraphy", "brush-flourishes"],
+      ["doodle", "ink-doodles"],
+      ["single line", "line-art"],
+      ["monochrome", "minimal-black-white"],
+      ["atomic age", "retro-futurism"],
+      ["diorama", "isometric-garden"],
+      ["psychedelic", "groovy-70s"],
+      ["atlas", "treasure-map"],
+    ] as const) {
+      expect(ids(query), query).toContain(id);
+    }
+  });
 });
 
 describe("the catalogue", () => {

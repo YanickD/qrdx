@@ -2549,6 +2549,45 @@
         "nowAnImageQrCode": "Now an Image QR code",
         "couldntTurnThisImageInto": "Couldn't turn this image into an Image QR code"
       },
+      "artPrint": {
+        "printPng": "Print PNG",
+        "printPngDetail": "{size, number, ::group-off} px, {cm, number, ::precision-integer} cm",
+        "printPack": "Print pack",
+        "printPackDetail": "ZIP, 5 files",
+        "downloadPrintPng": "Download print PNG",
+        "downloadPrintPack": "Download print pack",
+        "description": "AI art is an image: the PNG, a print-size copy, or the print pack with a PDF and the plain code as SVG. For the art itself as SVG, PDF or EPS, use Use as Image QR.",
+        "printNote": "{cm, number, ::precision-integer} cm wide at 300 dpi. The code is made sharp again at that size and checked to scan before you get it. Made in your browser, in a few seconds.",
+        "packNote": "With it: the same image as a PDF page, a {web, number, ::group-off} px JPG for the web, the plain code as SVG and a README.",
+        "didntPass": "The print-size copy didn't pass the scan check",
+        "downloadDelivered": "Download the {width, number, ::group-off} px image instead.",
+        "couldntPrepare": "Couldn't prepare the print files",
+        "step": {
+          "locate": "Finding the code…",
+          "resample": "Enlarging the art…",
+          "correct": "Sharpening the code…",
+          "check": "Checking it scans…",
+          "encode": "Writing the PNG…",
+          "pack": "Packing the files…"
+        },
+        "view": "View",
+        "art": "Art",
+        "plainCode": "Plain code",
+        "plainCodeAlt": "The plain QR code this artwork carries, encoding {text}",
+        "readme": {
+          "title": "{brand} AI art print pack",
+          "inside": "What's inside:",
+          "png": "{file}: the artwork, {size, number, ::group-off} × {size, number, ::group-off} px at 300 dpi, {cm, number, ::precision-integer} cm ({inches, number, ::.#} in) wide in print. Its code was made sharp again at this size and checked to scan.",
+          "pdf": "{file}: the same image on a {cm, number, ::precision-integer} × {cm, number, ::precision-integer} cm page, for a print shop.",
+          "jpg": "{file}: a {size, number, ::group-off} px copy for websites and social posts.",
+          "svg": "{file}: the plain QR code the artwork carries, as vector art, for when you need the code on its own.",
+          "self": "{file}: this note.",
+          "distance": "Printed {cm, number, ::precision-integer} cm wide, phones read the code from about {metres, number, ::.#} m ({feet, number, ::precision-integer} ft) away. Printed smaller, they need to be closer.",
+          "larger": "To print it larger, scale the PNG or the PDF up in your print or layout app. The code stays sharp and scans from further away, but the picture gets softer, since it's enlarged from a {source, number, ::group-off} px image: at {largerCm, number, ::precision-integer} cm wide it prints at {largerDpi, number} dpi, fine for a poster seen from a few steps away.",
+          "opens": "The code opens: {text}",
+          "madeWith": "Made with {brand}."
+        }
+      },
       "aiArtPanel": {
         "style": "Style",
         "variations": "Variations",
@@ -6616,12 +6655,7 @@
           "hostedPage": "Hosted page",
           "thePageThisCodeOpened": "The page this code opened was deleted, so scans show \"not found\". Use Change type to point it at a website link or a new page.",
           "scansOpenTitle": "Scans open “{title}” ({label}).",
-          "scansOpenYourPage": "Scans open your page ({label}).",
-          "view": "View",
-          "editItAnytimeThePrinted": "Edit it anytime; the printed code stays the same.",
-          "thePrintedCodeAlwaysOpens": "The printed code always opens its latest version.",
-          "editPage": "Edit page",
-          "openPage": "Open page"
+          "scansOpenYourPage": "Scans open your page ({label})."
         },
         "lifecyclePanelForm": {
           "accessSchedule": "Access & schedule",
@@ -6993,7 +7027,9 @@
           "copyScansFromZero": "New short link {link}. Scans start from zero.",
           "movedToTrash": "Moved to trash",
           "codeRestored": "Code restored",
-          "frozen": "Frozen: the link, design and settings can't be changed"
+          "frozen": "Frozen: the link, design and settings can't be changed",
+          "downloadJpg": "Download JPG",
+          "changeType": "Change type"
         },
         "codeOptions": {
           "on": "(on)",
@@ -7049,17 +7085,19 @@
           "shortLinkEncodedInThe": "Short link (encoded in the QR code)",
           "opens": "Opens",
           "editDesignInPlayground": "Edit design in playground",
-          "printReadyFile": "Print-ready PDF or EPS",
           "shortLinkCopied": "Short link copied",
           "frozenNote": "Frozen: this workspace is on Free with more active codes than Free includes, so this code keeps redirecting and recording scans, but it can't be changed and its analytics need an upgrade to view. Pausing, resuming, archiving and downloading still work.",
           "frozenUpgrade": "Upgrade",
           "frozenChoose": "Choose which codes to keep",
-          "howItWorks": "How it works"
+          "howItWorks": "How it works",
+          "editPage": "Edit page",
+          "openPage": "Open page"
         },
         "codeQr": {
-          "moreFormats": "More",
           "gifWouldNotScan": "A GIF holds 256 colors, and this design needs more: reduced to 256, it would no longer scan. Download a PNG instead.",
-          "downloadFailedPleaseTryAgain": "Download failed. Please try again."
+          "downloadFailedPleaseTryAgain": "Download failed. Please try again.",
+          "printReady": "Print-ready PDF or EPS…",
+          "download": "Download"
         },
         "codesCards": {
           "favorite": "Favorite",
@@ -9010,9 +9048,7 @@
           "theValuePlanIncludesLimit": "The {value} plan includes {limit, number} saved themes. Upgrade to Pro for unlimited themes. Existing themes stay editable.",
           "yourSavedDesignsAndThe": "Your saved designs and the ones shared with {name}. New codes here start from its default.",
           "savedQrDesignsColorsPatterns": "Saved QR designs: colors, patterns and logo. New codes start from your default theme.",
-          "themes": "Themes",
-          "lengthLimitSaved": "{length, number} / {limit, number} saved",
-          "lengthSaved": "{length, number} saved"
+          "themes": "Themes"
         },
         "themeCard": {
           "default": "Default",
@@ -9067,16 +9103,13 @@
           "searchThemes": "Search themes",
           "searchThemes2": "Search themes...",
           "sortThemes": "Sort themes",
-          "sharedWithEveryoneInName": "Shared with everyone in {name}. As an owner or admin you can edit them and pick its default.",
-          "sharedWithEveryoneInName2": "Shared with everyone in {name}. You have view-only access here; its owners and admins edit them.",
-          "sharedWithEveryoneInName3": "Shared with everyone in {name}. Its owners and admins can edit them.",
           "sharedThemes": "Shared themes",
-          "savedInYourOwnWorkspace": "Saved in your own workspace. You can pick them in every workspace.",
           "yourThemes": "Your themes",
           "noSharedThemesYetUse": "No shared themes yet. Use \"Copy to this workspace\" on one of your themes below.",
           "noSharedThemesYetOwners": "No shared themes yet. Owners and admins can share themes here.",
           "askAWorkspaceOwnerTo": "Ask a workspace owner to upgrade.",
-          "showMoreThemes": "Show more themes"
+          "showMoreThemes": "Show more themes",
+          "onlyOwnersAndAdminsEdit": "Only owners and admins can edit these."
         }
       },
       "home": {
@@ -9135,15 +9168,10 @@
         "inviteCard": {
           "title": "Know someone who prints QR codes?",
           "body": "When a friend signs up through your link and makes their first dynamic code, you both get {count, number} more dynamic codes.",
-          "messageLabel": "Message to send:",
-          "message": "I make my QR codes with QRdx. They're free, and dynamic codes keep working whatever happens to your plan. Sign up through my link and make a dynamic code, and we both get {count, number} more: {link}",
-          "copyMessage": "Copy message",
           "copyLink": "Copy link",
           "copied": "Copied",
           "linkCopied": "Link copied",
-          "messageCopied": "Message copied",
           "couldntCopy": "Couldn't copy. Select the text and copy it yourself.",
-          "howItWorks": "How it works",
           "hide": "Hide"
         },
         "whereHeard": {
@@ -11383,6 +11411,102 @@
         "destination": "Check the link: it needs to be a full web address.",
         "forbidden": "Your role in this workspace can't make codes.",
         "generic": "Couldn't claim this design. Please try again."
+      }
+    }
+  },
+  "mockups": {
+    "seeItOn": "See it on…",
+    "title": "See it in place",
+    "description": "Your code on real things, at the size each one prints it. Download any of them as a PNG.",
+    "sceneOf": "{index, number} of {count, number}",
+    "previous": "Previous scene",
+    "next": "Next scene",
+    "preparing": "Placing your code…",
+    "couldntMake": "Couldn't place your code in the scene. Try again.",
+    "printedAtCm": "Printed {width, number} cm wide",
+    "printedAtIn": "Printed {width, number} in wide",
+    "scansFrom": {
+      "cm": "scans from about {distance, number} cm",
+      "m": "scans from about {distance, number} m",
+      "in": "scans from about {distance, number} in",
+      "ft": "scans from about {distance, number} ft"
+    },
+    "tooDense": "At this size each dot is {module, number} mm, under the {min, number} mm phones need. Shorten the content or print it bigger.",
+    "downloadSize": "PNG, {width, number, ::group-off} × {height, number, ::group-off} px",
+    "download": "Download PNG",
+    "downloaded": "Mockup downloaded",
+    "subjects": {
+      "tableTent": {
+        "name": "Table tent",
+        "alt": "A folded table tent on a café table with your QR code printed on its front"
+      },
+      "menu": {
+        "name": "Menu",
+        "alt": "A menu card on a slate restaurant table with your QR code printed near the bottom"
+      },
+      "poster": {
+        "name": "Poster",
+        "alt": "A framed A2 poster on a wall with your QR code printed on it"
+      },
+      "flyer": {
+        "name": "Flyer",
+        "alt": "An A5 flyer pinned to a cork board with your QR code printed on it"
+      },
+      "businessCard": {
+        "name": "Business card",
+        "alt": "A business card with your QR code printed on it"
+      },
+      "productLabel": {
+        "name": "Product label",
+        "alt": "A kraft product box with your QR code on a square label on its front"
+      },
+      "shippingBox": {
+        "name": "Shipping box",
+        "alt": "A cardboard shipping box with your QR code on the label on its top"
+      },
+      "tee": {
+        "name": "T-shirt",
+        "alt": "A grey t-shirt laid flat with your QR code printed on the chest"
+      },
+      "toteBag": {
+        "name": "Tote bag",
+        "alt": "A canvas tote bag hanging on a wall with your QR code printed on its front"
+      },
+      "laptopSticker": {
+        "name": "Laptop sticker",
+        "alt": "A closed laptop with your QR code on a square sticker on its lid"
+      },
+      "shopWindow": {
+        "name": "Shop window",
+        "alt": "A shop window with your QR code on a decal on the glass"
+      },
+      "sidewalkSign": {
+        "name": "Sidewalk sign",
+        "alt": "A wooden sidewalk sign outside a café with your QR code on its poster"
+      },
+      "eventTicket": {
+        "name": "Event ticket",
+        "alt": "A paper event ticket with your QR code printed on its stub"
+      },
+      "weddingInvitation": {
+        "name": "Wedding invitation",
+        "alt": "A cream wedding invitation on a linen tablecloth with your QR code printed on it"
+      },
+      "nameBadge": {
+        "name": "Name badge",
+        "alt": "A name badge on a lanyard with your QR code printed on its card"
+      },
+      "coaster": {
+        "name": "Coaster",
+        "alt": "A drink coaster on a bar counter with your QR code printed on it"
+      },
+      "wifiCard": {
+        "name": "Wi-Fi card",
+        "alt": "A small card in a wooden holder on a café counter with your QR code printed on it"
+      },
+      "postcard": {
+        "name": "Postcard",
+        "alt": "A postcard on a desk with your QR code printed on it"
       }
     }
   }

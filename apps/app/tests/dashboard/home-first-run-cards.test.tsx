@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Home's first-run cards in the browser: first steps tick and link to the
 // next thing to do and hide for good; the invite card copies the person's
-// link and a message; "Where did you first hear about QRdx?" saves with one
+// link; "Where did you first hear about QRdx?" saves with one
 // tap, asks for words only for Other, and closes quietly when it can't save.
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
@@ -212,23 +212,32 @@ describe("first steps", () => {
 describe("the invite card", () => {
   const link = "https://qrdx.dev/i/k7q2mx9pab";
 
-  it("copies the message with the link in it, and the link alone", async () => {
+  it("copies the link, its one button; the title says how it works", async () => {
     await render(<InviteCard link={link} />);
-    expect(container.textContent).toContain(home.inviteCard.title);
-    await act(async () => button(home.inviteCard.copyMessage)?.click());
+    const title = container.querySelector("h2 a");
+    expect(title?.textContent).toBe(home.inviteCard.title);
+    expect(title?.getAttribute("href")).toBe("/settings/invite");
+    expect(
+      [...container.querySelectorAll("button")].map((element) =>
+        element.textContent?.trim(),
+      ),
+    ).toEqual(["", home.inviteCard.copyLink]);
     await act(async () => button(home.inviteCard.copyLink)?.click());
-    expect(calls.copied[0]).toContain(link);
-    expect(calls.copied[0]).toContain("5 more");
-    expect(calls.copied[1]).toBe(link);
+    expect(calls.copied).toEqual([link]);
     expect(calls.tracked).toEqual([
-      ["invite_link_copied", { surface: "home_card_message" }],
       ["invite_link_copied", { surface: "home_card" }],
     ]);
   });
 
-  it("hides for good", async () => {
+  it("hides for good from the × at its corner", async () => {
     await render(<InviteCard link={link} />);
-    await act(async () => button(home.inviteCard.hide)?.click());
+    await act(async () =>
+      container
+        .querySelector<HTMLButtonElement>(
+          `button[aria-label="${home.inviteCard.hide}"]`,
+        )
+        ?.click(),
+    );
     expect(container.textContent).toBe("");
     expect(calls.seen).toEqual(["home-invite"]);
     await render(<InviteCard link={link} />, { seen: ["home-invite"] });

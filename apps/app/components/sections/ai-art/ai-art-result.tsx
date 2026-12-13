@@ -1,7 +1,6 @@
 "use client";
 
 import { track } from "@repo/analytics";
-import { toast } from "@repo/design-system";
 import {
   AssemblingCode,
   FinderTrace,
@@ -10,7 +9,7 @@ import {
 import { Button } from "@repo/design-system/components/ui/button";
 import { cn } from "@repo/design-system/lib/utils";
 import {
-  DocumentDownload,
+  ArchiveBox,
   Gallery,
   Import,
   InfoCircle,
@@ -22,16 +21,22 @@ import {
 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useArtPrint } from "@/components/editor/art/ai-art-download-print";
+import {
+  ArtViewToggle,
+  PlainCodeImage,
+  useArtView,
+} from "@/components/editor/art/art-view-toggle";
+import { SeeItOnButton } from "@/components/mockups/see-it-on";
+import { artMockupCode } from "@/lib/mockups/codes";
 import type { AIArtRun } from "./ai-art-run";
-import { type AIArtVariant, ART_PRINT_SIZE, ART_QR_VISIBILITY } from "./config";
+import { type AIArtVariant, ART_QR_VISIBILITY } from "./config";
 import {
   checkScannable,
-  createPrintImage,
   downloadImage,
   pickBestScannable,
   type ScanCheckResult,
   type ScanStatus,
-  saveBlob,
 } from "./image-utils";
 
 export type { AIArtRun } from "./ai-art-run";
@@ -93,9 +98,11 @@ export function AIArtResultPanel({
       studio.removeEventListener("keydown", take);
     };
   }, [idle, touched]);
+  const tp = useTranslations("editor.art.artPrint");
   const [checks, setChecks] = useState<(ScanCheckResult | undefined)[]>([]);
   const [selected, setSelected] = useState(0);
-  const [preparingPrint, setPreparingPrint] = useState(false);
+  const print = useArtPrint("ai_art");
+  const artView = useArtView();
   const best = pickBestScannable(checks);
 
   useEffect(() => {
@@ -135,29 +142,10 @@ export function AIArtResultPanel({
     track("qr_downloaded", { format: "ai-art", source: "ai_art" });
   };
 
-  const handlePrintDownload = async () => {
-    if (!(variant && result)) return;
-    setPreparingPrint(true);
-    try {
-      const blob = await createPrintImage(
-        variant.imageUrl,
-        result.text,
-        ART_PRINT_SIZE,
-      );
-      if (!blob) {
-        toast.error(t("thePrintSizeCopyDidnt"), {
-          description: t("downloadTheWidthPxImage", { width: variant.width }),
-        });
-        return;
-      }
-      saveBlob(blob, `qrdx-ai-art-${variant.seed}-${ART_PRINT_SIZE}px`);
-      track("qr_downloaded", { format: "ai-art-print", source: "ai_art" });
-    } catch {
-      toast.error(t("couldntPrepareThePrintSize"));
-    } finally {
-      setPreparingPrint(false);
-    }
+  const handlePrintPack = () => {
+    if (variant && result) void print.download("pack", result, variant);
   };
+  const viewing = Boolean(result && variant && !isGenerating);
 
   return (
     <div className="flex flex-col gap-4">
@@ -165,7 +153,14 @@ export function AIArtResultPanel({
         className="bg-muted relative aspect-square w-full overflow-hidden rounded-xl border"
         ref={square}
       >
-        {variant && result ? (
+        {variant && result && viewing && artView.view === "code" ? (
+          <PlainCodeImage
+            imageUrl={variant.imageUrl}
+            mode={result.mode}
+            side={variant.width}
+            text={result.text}
+          />
+        ) : variant && result ? (
           <img
             alt={t("aiGeneratedQrCodeArtwork", { text: result.text })}
             className="size-full object-cover"
@@ -202,6 +197,8 @@ export function AIArtResultPanel({
           </div>
         )}
       </div>
+
+      {viewing && <ArtViewToggle className="self-start" state={artView} />}
 
       {result && result.variants.length > 1 && (
         <div
@@ -263,14 +260,18 @@ export function AIArtResultPanel({
               {t("download")}
             </Button>
             <Button
-              disabled={preparingPrint}
-              onClick={handlePrintDownload}
+              disabled={print.busy !== null}
+              onClick={handlePrintPack}
+              title={tp("printPackDetail")}
               variant="outline"
             >
-              {preparingPrint ? <ModuleOrbit /> : <DocumentDownload />}
-              {t("printSize")}
-              {ART_PRINT_SIZE} {t("px")}
+              {print.busy ? <ModuleOrbit aria-hidden /> : <ArchiveBox />}
+              {print.busy ? print.stepLabel : tp("printPack")}
             </Button>
+            <SeeItOnButton
+              getCode={() => artMockupCode(variant.imageUrl, result)}
+              source="ai_art"
+            />
             {result.visibility < ART_QR_VISIBILITY.max && (
               <Button onClick={() => onRetryClearer(variant)} variant="outline">
                 <ScanBarcode />

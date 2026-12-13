@@ -29,6 +29,7 @@ import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { logError } from "@/lib/log-error";
 import { can } from "@/lib/permissions";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
+import { SHORT_LINK_BASE } from "@/lib/short-links";
 import { workspaceHref } from "@/lib/workspace-paths";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -88,6 +89,18 @@ export default async function CodeDetailPage({
   // Viewers and billing members see the settings, disabled (the server
   // refuses every save too).
   const readOnly = !can(scope.role, "content.write");
+  // A code that opens a hosted page leads with it (a deleted page leaves
+  // pageId null, and the head as for a link).
+  const hostedPage =
+    code.kind === "page" && code.pageId
+      ? {
+          editHref: workspaceHref(
+            slug,
+            `/pages/${encodeURIComponent(code.pageId)}`,
+          ),
+          viewHref: `${SHORT_LINK_BASE}/p/${encodeURIComponent(code.slug)}`,
+        }
+      : null;
 
   return (
     <CodeOptionPlansProvider plans={plans}>
@@ -99,7 +112,7 @@ export default async function CodeDetailPage({
               {t("allCodes")}
             </Link>
           </Button>
-          <CodeHeader code={code} />
+          <CodeHeader code={code} hostedPage={hostedPage} />
           <CodeTabsNav codeId={code.id} current={tab} slug={slug} />
         </div>
 
