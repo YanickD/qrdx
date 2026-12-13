@@ -89,7 +89,7 @@ export function canKeepAgainAt(
  * as is.
  */
 export const FROZEN_CODE_MESSAGE =
-  "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, exporting, downloading and deleting still work.";
+  "This code is frozen: the workspace is on Free with more active codes than Free includes, so its destination, design and options can't be changed. Upgrade the workspace, or choose this as one of the codes to keep (Codes → Choose which codes to keep). Pausing, resuming, archiving, downloading and deleting still work.";
 
 /**
  * The answer every analytics read of a frozen code gives (402 CODE_FROZEN):

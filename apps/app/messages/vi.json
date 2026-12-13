@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Lưu trữ một mã để có thêm chỗ.} landingPages {Xóa một trang để có thêm chỗ.} storage {Xóa các tệp bạn không cần nữa để có thêm chỗ.} teamSeats {Thu hồi một lời mời đang chờ để có thêm chỗ.} customDomains {Gỡ một tên miền để có thêm chỗ.} savedThemes {Xóa một chủ đề để có thêm chỗ.} oauthApps {Xóa một ứng dụng để có thêm chỗ.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Các mã hiện có vẫn tiếp tục chuyển hướng.} landingPages {Các trang hiện có vẫn hoạt động.} formResponses {Các trang vẫn hoạt động. Biểu mẫu sẽ nhận phản hồi trở lại sau khi đặt lại.} storage {Các tệp bạn đã tải lên vẫn khả dụng.} customDomains {Các tên miền đã kết nối vẫn hoạt động.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "Tìm hiểu thêm"
     }
   },
   "community": {
@@ -6018,7 +6021,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Thời điểm mọi người quét",
           "lastDays": "{days, number} ngày qua, {timeZone}",
+          "lastMonths": "{months, plural, other {# tháng qua}}, {timeZone}",
           "lastDaysBusiest": "{days, number} ngày qua, {timeZone} · giờ cao điểm nhất {hour}:00",
+          "lastMonthsBusiest": "{months, plural, other {# tháng qua}}, {timeZone} · giờ cao điểm nhất {hour}:00",
           "hourOfDay": "Giờ trong ngày",
           "dayOfWeek": "Ngày trong tuần",
           "aBSplit": "Chia A/B",
@@ -6079,13 +6084,11 @@
           "scansPerIntervalSince": "Lượt quét mỗi {interval, select, week {tuần} month {tháng} other {ngày}}, từ {date} (UTC)"
         },
         "analyticsLock": {
-          "title": "Nâng cấp để xem số liệu phân tích của mã này",
-          "body": "Mã này vượt giới hạn của gói Miễn phí nên cần nâng cấp để xem biểu đồ và phân tích chi tiết. Mọi lượt quét vẫn được ghi lại: hãy nâng cấp để xem tất cả, hoặc giữ mã này thay cho một mã khác.",
+          "title": "Phân tích của mã này cần nâng cấp",
+          "body": "Mã này vượt quá giới hạn mã đang hoạt động của gói Miễn phí. Mọi lượt quét vẫn được ghi lại: hãy nâng cấp để xem biểu đồ và số liệu chi tiết.",
           "stillRecorded": "Mọi lượt quét vẫn được ghi lại",
           "upgrade": "Nâng cấp để xem",
-          "choose": "Chọn các mã cần giữ",
           "askUpgrade": "Hãy nhờ chủ sở hữu workspace hoặc thành viên phụ trách thanh toán nâng cấp.",
-          "askChoose": "Chủ sở hữu, quản trị viên hoặc thành viên của workspace này có thể chọn các mã cần giữ.",
           "dataDownload": "<link>Tải dữ liệu của tôi</link> trong Cài đặt luôn bao gồm mọi lượt quét của các mã bạn đã tạo."
         },
         "changeTypeDialog": {
@@ -6316,10 +6319,12 @@
           "noOneSharedTheirLocation": "Không ai chia sẻ vị trí trong khoảng thời gian này.",
           "preciseLocations": "Vị trí chính xác",
           "sharedByScannersWhoAllowed": "Do những người quét đã cho phép chia sẻ, được làm tròn đến khoảng 100 m. Tách biệt với các quốc gia và thành phố dựa trên IP ở trên. {days, number} ngày gần nhất.",
+          "sharedByScannersWhoAllowedMonths": "Được chia sẻ bởi những người quét đã cho phép, làm tròn đến khoảng 100 m. Tách biệt với các quốc gia và thành phố dựa trên IP ở trên. {months, plural, other {# tháng qua.}}",
           "asked": "Đã hỏi",
           "shared": "Đã chia sẻ",
           "allowed": "Đã cho phép",
           "noScansAskedForA": "Chưa có lượt quét nào được hỏi vị trí trong {days, number} ngày gần nhất.",
+          "noScansAskedForAMonths": "{months, plural, other {Chưa có lượt quét nào yêu cầu vị trí trong # tháng qua.}}",
           "thisCodeDoesntAskScanners": "Mã này không hỏi người quét về vị trí của họ.",
           "sharedByScannersWhoAllowedSince": "Do những người quét đã cho phép chia sẻ, được làm tròn đến khoảng 100 m. Tách biệt với các quốc gia và thành phố dựa trên IP ở trên. Từ {date}.",
           "noScansAskedForASince": "Chưa có lượt quét nào được hỏi vị trí kể từ {date}."
@@ -6620,7 +6625,7 @@
           "editDesignInPlayground": "Sửa thiết kế trong Playground",
           "printReadyFile": "PDF hoặc EPS sẵn sàng để in",
           "shortLinkCopied": "Đã sao chép liên kết ngắn",
-          "frozenNote": "Bị đóng băng: workspace này đang dùng gói Miễn phí với nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép, nên mã này vẫn tiếp tục chuyển hướng và ghi lại lượt quét, nhưng không thể chỉnh sửa và cần nâng cấp để xem phân tích. Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ, xuất và tải xuống.",
+          "frozenNote": "Bị đóng băng: không gian làm việc này đang dùng gói Miễn phí nhưng có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép, nên mã này vẫn tiếp tục chuyển hướng và ghi lại lượt quét, nhưng không thể thay đổi và cần nâng cấp để xem phân tích. Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ và tải xuống.",
           "frozenUpgrade": "Nâng cấp",
           "frozenChoose": "Chọn mã cần giữ lại",
           "howItWorks": "Cách hoạt động"
@@ -9988,7 +9993,7 @@
       "scanLimitMax": "Giới hạn lượt quét quá cao",
       "planRequired": "Mật khẩu, lịch trình, giới hạn lượt quét và URL dự phòng thuộc gói Pro.",
       "endBeforeStart": "Ngày kết thúc phải sau ngày bắt đầu",
-      "frozen": "Mã này bị đóng băng: không gian làm việc đang dùng gói Miễn phí với số mã đang hoạt động nhiều hơn mức gói Miễn phí cho phép, nên bạn không thể thay đổi đích đến, thiết kế và các tùy chọn của mã. Hãy nâng cấp không gian làm việc, hoặc chọn mã này là một trong các mã được giữ lại (Mã → Chọn mã cần giữ lại). Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ, xuất, tải xuống và xóa mã."
+      "frozen": "Mã này bị đóng băng: không gian làm việc đang dùng gói Miễn phí nhưng có nhiều mã đang hoạt động hơn mức gói Miễn phí bao gồm, nên không thể thay đổi đích đến, thiết kế và các tùy chọn của mã. Hãy nâng cấp không gian làm việc, hoặc chọn mã này là một trong các mã được giữ lại (Mã → Chọn mã cần giữ lại). Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ, tải xuống và xóa mã."
     },
     "marketing": {
       "signIn": "Đăng nhập để quản lý mã này.",
@@ -10007,7 +10012,7 @@
         "conversions": "{plan, select, pro {Theo dõi chuyển đổi là tính năng của gói Pro.} business {Theo dõi chuyển đổi là tính năng của gói Business.} other {Theo dõi chuyển đổi không có trong gói của bạn.}} Bạn vẫn có thể tắt hoặc xóa những gì đã thiết lập.",
         "preciseLocation": "{plan, select, pro {Vị trí lượt quét chính xác là tính năng của gói Pro.} business {Vị trí lượt quét chính xác là tính năng của gói Business.} other {Vị trí lượt quét chính xác không có trong gói của bạn.}} Bạn vẫn có thể tắt hoặc xóa những gì đã thiết lập."
       },
-      "frozen": "Mã này bị đóng băng: không gian làm việc đang dùng gói Miễn phí với số mã đang hoạt động nhiều hơn mức gói Miễn phí cho phép, nên bạn không thể thay đổi đích đến, thiết kế và các tùy chọn của mã. Hãy nâng cấp không gian làm việc, hoặc chọn mã này là một trong các mã được giữ lại (Mã → Chọn mã cần giữ lại). Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ, xuất, tải xuống và xóa mã."
+      "frozen": "Mã này bị đóng băng: không gian làm việc đang dùng gói Miễn phí nhưng có nhiều mã đang hoạt động hơn mức gói Miễn phí bao gồm, nên không thể thay đổi đích đến, thiết kế và các tùy chọn của mã. Hãy nâng cấp không gian làm việc, hoặc chọn mã này là một trong các mã được giữ lại (Mã → Chọn mã cần giữ lại). Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ, tải xuống và xóa mã."
     },
     "landingPages": {
       "signIn": "Đăng nhập để quản lý các trang.",
@@ -10024,7 +10029,7 @@
       "signIn": "Đăng nhập để quản lý mã QR động.",
       "failed": "Đã xảy ra lỗi.",
       "nothingToUpdate": "Không có gì để cập nhật",
-      "frozen": "Mã này bị đóng băng: không gian làm việc đang dùng gói Miễn phí với số mã đang hoạt động nhiều hơn mức gói Miễn phí bao gồm, nên không thể thay đổi đích đến, thiết kế và các tùy chọn của mã. Hãy nâng cấp không gian làm việc, hoặc chọn mã này là một trong các mã để giữ lại (Mã → Chọn mã để giữ lại). Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ, xuất, tải xuống và xóa mã."
+      "frozen": "Mã này bị đóng băng: không gian làm việc đang dùng gói Miễn phí nhưng có nhiều mã đang hoạt động hơn mức gói Miễn phí bao gồm, nên không thể thay đổi đích đến, thiết kế và các tùy chọn của mã. Hãy nâng cấp không gian làm việc, hoặc chọn mã này là một trong các mã được giữ lại (Mã → Chọn mã cần giữ lại). Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ, tải xuống và xóa mã."
     },
     "customDomains": {
       "signIn": "Đăng nhập để quản lý tên miền tùy chỉnh.",

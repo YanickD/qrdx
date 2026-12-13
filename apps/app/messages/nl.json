@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Archiveer er een om ruimte te maken.} landingPages {Verwijder er een om ruimte te maken.} storage {Verwijder bestanden die je niet meer nodig hebt om ruimte te maken.} teamSeats {Trek een openstaande uitnodiging in om ruimte te maken.} customDomains {Verwijder er een om ruimte te maken.} savedThemes {Verwijder er een om ruimte te maken.} oauthApps {Verwijder er een om ruimte te maken.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Bestaande codes blijven doorsturen.} landingPages {Bestaande pagina’s blijven live.} formResponses {Pagina’s blijven live. Formulieren accepteren na de reset weer reacties.} storage {Bestanden die je hebt geüpload blijven beschikbaar.} customDomains {Gekoppelde domeinen blijven werken.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "Meer info"
     }
   },
   "community": {
@@ -6018,7 +6021,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Wanneer mensen scannen",
           "lastDays": "Laatste {days, number} dagen, {timeZone}",
+          "lastMonths": "{months, plural, one {Afgelopen maand} other {Afgelopen # maanden}}, {timeZone}",
           "lastDaysBusiest": "Laatste {days, number} dagen, {timeZone} · drukste uur {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {Afgelopen maand} other {Afgelopen # maanden}}, {timeZone} · drukste uur {hour}:00",
           "hourOfDay": "Uur van de dag",
           "dayOfWeek": "Dag van de week",
           "aBSplit": "A/B-verdeling",
@@ -6079,13 +6084,11 @@
           "scansPerIntervalSince": "Scans per {interval, select, week {week} month {maand} other {dag}}, sinds {date} (UTC)"
         },
         "analyticsLock": {
-          "title": "Upgrade om de analytics van deze code te bekijken",
-          "body": "Deze code zit boven de limiet van Gratis, dus voor de grafieken en uitsplitsingen is een upgrade nodig. Elke scan wordt nog steeds vastgelegd: upgrade om ze allemaal te zien, of houd deze code in plaats van een andere.",
+          "title": "De analyses van deze code vereisen een upgrade",
+          "body": "Deze code valt buiten de limiet van Gratis voor actieve codes. Elke scan wordt nog steeds vastgelegd: upgrade om de grafieken en uitsplitsingen te zien.",
           "stillRecorded": "Elke scan wordt nog steeds vastgelegd",
           "upgrade": "Upgrade om te bekijken",
-          "choose": "Kies welke codes je houdt",
           "askUpgrade": "Vraag een eigenaar van de workspace of een lid met factureringsrechten om te upgraden.",
-          "askChoose": "Een eigenaar, beheerder of lid van deze workspace kan kiezen welke codes behouden blijven.",
           "dataDownload": "<link>Mijn gegevens downloaden</link> in Instellingen bevat altijd elke scan van de codes die je hebt gemaakt."
         },
         "changeTypeDialog": {
@@ -6316,10 +6319,12 @@
           "noOneSharedTheirLocation": "Niemand heeft in deze periode een locatie gedeeld.",
           "preciseLocations": "Exacte locaties",
           "sharedByScannersWhoAllowed": "Gedeeld door scanners die toestemming gaven, afgerond op ongeveer 100 m. Los van de landen en steden op basis van IP-adres hierboven. Laatste {days, number} dagen.",
+          "sharedByScannersWhoAllowedMonths": "Gedeeld door scanners die dit hebben toegestaan, afgerond op ongeveer 100 m. Los van de landen en steden op basis van IP hierboven. {months, plural, one {Afgelopen maand.} other {Afgelopen # maanden.}}",
           "asked": "Gevraagd",
           "shared": "Gedeeld",
           "allowed": "Toegestaan",
           "noScansAskedForA": "In de afgelopen {days, number} dagen heeft nog geen enkele scan om een locatie gevraagd.",
+          "noScansAskedForAMonths": "{months, plural, one {Er is de afgelopen maand nog bij geen enkele scan om een locatie gevraagd.} other {Er is de afgelopen # maanden nog bij geen enkele scan om een locatie gevraagd.}}",
           "thisCodeDoesntAskScanners": "Deze code vraagt scanners niet om hun locatie.",
           "sharedByScannersWhoAllowedSince": "Gedeeld door scanners die toestemming gaven, afgerond op ongeveer 100 m. Los van de landen en steden op basis van IP-adres hierboven. Sinds {date}.",
           "noScansAskedForASince": "Sinds {date} heeft nog geen enkele scan om een locatie gevraagd."
@@ -6620,7 +6625,7 @@
           "editDesignInPlayground": "Ontwerp bewerken in Playground",
           "printReadyFile": "Printklare PDF of EPS",
           "shortLinkCopied": "Korte link gekopieerd",
-          "frozenNote": "Bevroren: deze workspace heeft Gratis met meer actieve codes dan Gratis bevat. Deze code blijft doorsturen en scans vastleggen, maar kan niet worden gewijzigd en voor de analytics is een upgrade nodig. Pauzeren, hervatten, archiveren, exporteren en downloaden werken nog wel.",
+          "frozenNote": "Bevroren: deze werkruimte staat op Gratis met meer actieve codes dan Gratis bevat. Deze code blijft daarom doorsturen en scans vastleggen, maar kan niet worden gewijzigd en voor de analyses is een upgrade nodig. Pauzeren, hervatten, archiveren en downloaden werken nog steeds.",
           "frozenUpgrade": "Upgraden",
           "frozenChoose": "Kies welke codes je houdt",
           "howItWorks": "Hoe het werkt"
@@ -9988,7 +9993,7 @@
       "scanLimitMax": "De scanlimiet is te hoog",
       "planRequired": "Wachtwoorden, planningen, scanlimieten en terugval-URL’s maken deel uit van Pro.",
       "endBeforeStart": "De einddatum moet na de startdatum liggen",
-      "frozen": "Deze code is bevroren: de workspace heeft het Gratis-abonnement met meer actieve codes dan Gratis bevat, dus de bestemming, het ontwerp en de opties kunnen niet worden gewijzigd. Upgrade de workspace of kies deze als een van de codes die je wilt houden (Codes → Kies welke codes je wilt houden). Pauzeren, hervatten, archiveren, exporteren, downloaden en verwijderen werken nog steeds."
+      "frozen": "Deze code is bevroren: de workspace staat op Gratis met meer actieve codes dan Gratis bevat, dus de bestemming, het ontwerp en de opties kunnen niet worden gewijzigd. Upgrade de workspace of kies deze als een van de codes die je wilt behouden (Codes → Kies welke codes je wilt behouden). Pauzeren, hervatten, archiveren, downloaden en verwijderen werken nog wel."
     },
     "marketing": {
       "signIn": "Log in om deze code te beheren.",
@@ -10007,7 +10012,7 @@
         "conversions": "{plan, select, pro {Conversietracking is een Pro-functie.} business {Conversietracking is een Business-functie.} other {Conversietracking zit niet in je abonnement.}} Je kunt wat al is ingesteld nog wel uitzetten of verwijderen.",
         "preciseLocation": "{plan, select, pro {Nauwkeurige scanlocatie is een Pro-functie.} business {Nauwkeurige scanlocatie is een Business-functie.} other {Nauwkeurige scanlocatie zit niet in je abonnement.}} Je kunt wat al is ingesteld nog wel uitzetten of verwijderen."
       },
-      "frozen": "Deze code is bevroren: de workspace heeft het Gratis-abonnement met meer actieve codes dan Gratis bevat, dus de bestemming, het ontwerp en de opties kunnen niet worden gewijzigd. Upgrade de workspace of kies deze als een van de codes die je wilt houden (Codes → Kies welke codes je wilt houden). Pauzeren, hervatten, archiveren, exporteren, downloaden en verwijderen werken nog steeds."
+      "frozen": "Deze code is bevroren: de workspace staat op Gratis met meer actieve codes dan Gratis bevat, dus de bestemming, het ontwerp en de opties kunnen niet worden gewijzigd. Upgrade de workspace of kies deze als een van de codes die je wilt behouden (Codes → Kies welke codes je wilt behouden). Pauzeren, hervatten, archiveren, downloaden en verwijderen werken nog wel."
     },
     "landingPages": {
       "signIn": "Log in om pagina’s te beheren.",
@@ -10024,7 +10029,7 @@
       "signIn": "Log in om dynamische QR-codes te beheren.",
       "failed": "Er ging iets mis.",
       "nothingToUpdate": "Niets om bij te werken",
-      "frozen": "Deze code is bevroren: de workspace heeft het Gratis-plan met meer actieve codes dan Gratis bevat, dus de bestemming, het ontwerp en de opties kunnen niet worden gewijzigd. Upgrade de workspace of kies deze als een van de codes die je houdt (Codes → Kies welke codes je houdt). Pauzeren, hervatten, archiveren, exporteren, downloaden en verwijderen werken nog wel."
+      "frozen": "Deze code is bevroren: de workspace staat op Gratis met meer actieve codes dan Gratis bevat, dus de bestemming, het ontwerp en de opties kunnen niet worden gewijzigd. Upgrade de workspace of kies deze als een van de codes die je wilt behouden (Codes → Kies welke codes je wilt behouden). Pauzeren, hervatten, archiveren, downloaden en verwijderen werken nog wel."
     },
     "customDomains": {
       "signIn": "Log in om eigen domeinen te beheren.",

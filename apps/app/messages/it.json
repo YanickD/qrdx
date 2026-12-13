@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Archivia un codice per fare spazio.} landingPages {Elimina una pagina per fare spazio.} storage {Elimina i file che non ti servono più per fare spazio.} teamSeats {Revoca un invito in sospeso per fare spazio.} customDomains {Rimuovi un dominio per fare spazio.} savedThemes {Elimina un tema per fare spazio.} oauthApps {Elimina un’app per fare spazio.} other {}}",
         "keeps": "{meter, select, dynamicCodes {I codici esistenti continuano a reindirizzare.} landingPages {Le pagine esistenti restano online.} formResponses {Le pagine restano online. I moduli accettano di nuovo risposte dopo l’azzeramento.} storage {I file che hai caricato restano disponibili.} customDomains {I domini collegati continuano a funzionare.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "Scopri di più"
     }
   },
   "community": {
@@ -6018,7 +6021,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Quando scansionano",
           "lastDays": "Ultimi {days, number} giorni, {timeZone}",
+          "lastMonths": "{months, plural, one {Ultimo mese} other {Ultimi # mesi}}, {timeZone}",
           "lastDaysBusiest": "Ultimi {days, number} giorni, {timeZone} · ora di punta {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {Ultimo mese} other {Ultimi # mesi}}, {timeZone} · ora di punta {hour}:00",
           "hourOfDay": "Ora del giorno",
           "dayOfWeek": "Giorno della settimana",
           "aBSplit": "Ripartizione A/B",
@@ -6079,13 +6084,11 @@
           "scansPerIntervalSince": "Scansioni per {interval, select, week {settimana} month {mese} other {giorno}}, dal {date} (UTC)"
         },
         "analyticsLock": {
-          "title": "Fai l’upgrade per vedere le analisi di questo codice",
-          "body": "Questo codice supera il limite del piano Gratuito, quindi grafici e dettagli richiedono un upgrade. Ogni scansione viene comunque registrata: fai l’upgrade per vederle tutte, oppure tieni questo codice al posto di un altro.",
+          "title": "Le statistiche di questo codice richiedono un upgrade",
+          "body": "Supera il limite di codici attivi del piano Gratuito. Ogni scansione viene comunque registrata: passa a un piano superiore per vedere grafici e dettagli.",
           "stillRecorded": "Ogni scansione è comunque registrata",
           "upgrade": "Upgrade per vedere",
-          "choose": "Scegli quali codici tenere",
           "askUpgrade": "Chiedi a un proprietario dello spazio di lavoro o a un membro della fatturazione di fare l’upgrade.",
-          "askChoose": "Un proprietario, un admin o un membro di questo spazio di lavoro può scegliere quali codici tenere.",
           "dataDownload": "<link>Scarica i miei dati</link> in Impostazioni include sempre tutte le scansioni dei codici che hai creato."
         },
         "changeTypeDialog": {
@@ -6316,10 +6319,12 @@
           "noOneSharedTheirLocation": "Nessuno ha condiviso la propria posizione in questo periodo.",
           "preciseLocations": "Posizioni precise",
           "sharedByScannersWhoAllowed": "Condivise da chi ha dato il consenso, arrotondate a circa 100 m. Separate dai paesi e dalle città basati sull’IP qui sopra. Ultimi {days, number} giorni.",
+          "sharedByScannersWhoAllowedMonths": "Condivisa da chi ha effettuato la scansione e ha dato il permesso, arrotondata a circa 100 m. Separata dai paesi e dalle città basati sull’IP qui sopra. {months, plural, one {Ultimo mese.} other {Ultimi # mesi.}}",
           "asked": "Richieste",
           "shared": "Condivise",
           "allowed": "Consentite",
           "noScansAskedForA": "Nessuna scansione con richiesta di posizione negli ultimi {days, number} giorni.",
+          "noScansAskedForAMonths": "{months, plural, one {Nessuna scansione ha ancora richiesto una posizione nell’ultimo mese.} other {Nessuna scansione ha ancora richiesto una posizione negli ultimi # mesi.}}",
           "thisCodeDoesntAskScanners": "Questo codice non chiede la posizione a chi scansiona.",
           "sharedByScannersWhoAllowedSince": "Condivisa da chi ha effettuato la scansione e ha dato il consenso, arrotondata a circa 100 m. Separata dai paesi e dalle città basati sull’IP qui sopra. Dal {date}.",
           "noScansAskedForASince": "Nessuna scansione ha richiesto la posizione dal {date}."
@@ -6620,7 +6625,7 @@
           "editDesignInPlayground": "Modifica il design nel Playground",
           "printReadyFile": "PDF o EPS pronto per la stampa",
           "shortLinkCopied": "Link breve copiato",
-          "frozenNote": "Congelato: questo spazio di lavoro è sul piano Gratuito con più codici attivi di quelli inclusi, quindi questo codice continua a reindirizzare e a registrare le scansioni, ma non può essere modificato e per vedere le sue analisi serve un upgrade. Mettere in pausa, riprendere, archiviare, esportare e scaricare funzionano ancora.",
+          "frozenNote": "Congelato: questo spazio di lavoro è sul piano Gratuito con più codici attivi di quelli inclusi, quindi questo codice continua a reindirizzare e a registrare le scansioni, ma non può essere modificato e per vederne le statistiche serve un upgrade. Mettere in pausa, riprendere, archiviare e scaricare funzionano ancora.",
           "frozenUpgrade": "Upgrade",
           "frozenChoose": "Scegli quali codici tenere",
           "howItWorks": "Come funziona"
@@ -9988,7 +9993,7 @@
       "scanLimitMax": "Il limite di scansioni è troppo alto",
       "planRequired": "Password, programmazioni, limiti di scansioni e URL di riserva fanno parte di Pro.",
       "endBeforeStart": "La data di fine deve essere successiva a quella di inizio",
-      "frozen": "Questo codice è congelato: il workspace è sul piano Gratuito con più codici attivi di quanti ne includa Gratuito, quindi la sua destinazione, il design e le opzioni non possono essere modificati. Passa a un piano superiore, oppure scegli questo come uno dei codici da mantenere (Codici → Scegli quali codici tenere). Mettere in pausa, riattivare, archiviare, esportare, scaricare ed eliminare funzionano ancora."
+      "frozen": "Questo codice è congelato: il workspace è sul piano Gratuito con più codici attivi di quelli inclusi nel piano Gratuito, quindi destinazione, design e opzioni non possono essere modificati. Passa a un piano superiore per il workspace, oppure scegli questo come uno dei codici da mantenere (Codici → Scegli quali codici mantenere). Mettere in pausa, riattivare, archiviare, scaricare ed eliminare funzionano ancora."
     },
     "marketing": {
       "signIn": "Accedi per gestire questo codice.",
@@ -10007,7 +10012,7 @@
         "conversions": "{plan, select, pro {Il tracciamento delle conversioni è una funzione Pro.} business {Il tracciamento delle conversioni è una funzione Business.} other {Il tracciamento delle conversioni non è incluso nel tuo piano.}} Puoi comunque disattivare o rimuovere ciò che hai già configurato.",
         "preciseLocation": "{plan, select, pro {La posizione precisa della scansione è una funzione Pro.} business {La posizione precisa della scansione è una funzione Business.} other {La posizione precisa della scansione non è inclusa nel tuo piano.}} Puoi comunque disattivare o rimuovere ciò che hai già configurato."
       },
-      "frozen": "Questo codice è congelato: il workspace è sul piano Gratuito con più codici attivi di quanti ne includa Gratuito, quindi la sua destinazione, il design e le opzioni non possono essere modificati. Passa a un piano superiore, oppure scegli questo come uno dei codici da mantenere (Codici → Scegli quali codici tenere). Mettere in pausa, riattivare, archiviare, esportare, scaricare ed eliminare funzionano ancora."
+      "frozen": "Questo codice è congelato: il workspace è sul piano Gratuito con più codici attivi di quelli inclusi nel piano Gratuito, quindi destinazione, design e opzioni non possono essere modificati. Passa a un piano superiore per il workspace, oppure scegli questo come uno dei codici da mantenere (Codici → Scegli quali codici mantenere). Mettere in pausa, riattivare, archiviare, scaricare ed eliminare funzionano ancora."
     },
     "landingPages": {
       "signIn": "Accedi per gestire le pagine.",
@@ -10024,7 +10029,7 @@
       "signIn": "Accedi per gestire i QR code dinamici.",
       "failed": "Qualcosa è andato storto.",
       "nothingToUpdate": "Niente da aggiornare",
-      "frozen": "Questo codice è congelato: il workspace è sul piano Gratuito con più codici attivi di quanti ne includa Gratuito, quindi la sua destinazione, il design e le opzioni non possono essere modificati. Passa a un piano superiore, oppure scegli questo come uno dei codici da mantenere (Codici → Scegli quali codici tenere). Mettere in pausa, riattivare, archiviare, esportare, scaricare ed eliminare funzionano ancora."
+      "frozen": "Questo codice è congelato: il workspace è sul piano Gratuito con più codici attivi di quelli inclusi nel piano Gratuito, quindi destinazione, design e opzioni non possono essere modificati. Passa a un piano superiore per il workspace, oppure scegli questo come uno dei codici da mantenere (Codici → Scegli quali codici mantenere). Mettere in pausa, riattivare, archiviare, scaricare ed eliminare funzionano ancora."
     },
     "customDomains": {
       "signIn": "Accedi per gestire i domini personalizzati.",

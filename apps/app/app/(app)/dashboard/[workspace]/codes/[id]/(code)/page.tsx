@@ -81,8 +81,6 @@ export default async function CodeDetailPage({
   const lock: AnalyticsLockAccess | null = locked
     ? {
         canUpgrade: can(scope.role, "billing.manage"),
-        canChoose: can(scope.role, "content.write"),
-        chooseHref: workspaceHref(slug, "/codes/keep"),
         onSale: getCheckoutOpen().pro,
       }
     : null;

@@ -105,6 +105,51 @@ const exportRoute = await import(
   "@/app/(app)/dashboard/[workspace]/codes/[id]/export/route"
 );
 
+// The per-code Google Sheets export: a signed-in owner with a connected
+// account, and Google's client faked so nothing leaves (spreadsheets made
+// are recorded).
+const sheets = vi.hoisted(() => ({ created: [] as string[] }));
+vi.mock("@/lib/data-connections/http", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/data-connections/http")>()),
+  requireUser: async () => ({ userId: "u_alice" }),
+}));
+vi.mock("@/lib/data-connections/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/data-connections/server")>()),
+  dataCallsAllowed: () => true,
+  getFreshConnection: async () => ({
+    id: "conn_1",
+    status: "active",
+    accessToken: "fake-token",
+    metadata: null,
+  }),
+}));
+vi.mock(
+  "@repo/integrations/src/integrations/google-sheets",
+  async (importOriginal) => ({
+    ...(await importOriginal<
+      typeof import("@repo/integrations/src/integrations/google-sheets")
+    >()),
+    createGoogleSheetsClient: () => ({
+      createSpreadsheet: async (input: {
+        title: string;
+        sheetTitle: string;
+      }) => {
+        sheets.created.push(input.title);
+        return {
+          spreadsheetId: "sheet_1",
+          spreadsheetUrl: "https://sheets.example/sheet_1",
+          sheetId: 0,
+          sheetTitle: input.sheetTitle,
+        };
+      },
+      appendRows: async () => undefined,
+    }),
+  }),
+);
+const sheetsRoute = await import(
+  "@/app/api/integrations/google-sheets/export/route"
+);
+
 function seedWorkspace(movedToFreeAt: Date | null) {
   fakeDb.seed("organization", [
     {
@@ -209,6 +254,7 @@ beforeEach(async () => {
   fakeDb.resetAll();
   state.plan = "free";
   state.listed = [];
+  sheets.created = [];
   seedWorkspace(AFTER);
   seedCodes(LIMIT + 2);
   await syncFreeze(scope);
@@ -280,6 +326,33 @@ describe("the per-code CSV export", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toContain("text/csv");
     expect(state.listed).toEqual(["code_5"]);
+  });
+});
+
+describe("the per-code Google Sheets export", () => {
+  const exportSheet = (codeId: string) =>
+    sheetsRoute.POST(
+      new Request("http://x/api/integrations/google-sheets/export", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ kind: "scans", codeId }),
+      }),
+    );
+
+  it("answers 402 CODE_FROZEN for a frozen code and makes no spreadsheet", async () => {
+    const response = await exportSheet("code_0");
+    expect(response.status).toBe(402);
+    expect(await response.json()).toMatchObject({ code: "CODE_FROZEN" });
+    expect(sheets.created).toEqual([]);
+  });
+
+  it("exports a kept code's scans as before", async () => {
+    const response = await exportSheet("code_5");
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      url: "https://sheets.example/sheet_1",
+    });
+    expect(sheets.created).toHaveLength(1);
   });
 });
 

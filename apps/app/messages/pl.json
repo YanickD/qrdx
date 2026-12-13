@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Zarchiwizuj jeden, aby zrobić miejsce.} landingPages {Usuń jedną, aby zrobić miejsce.} storage {Usuń niepotrzebne pliki, aby zrobić miejsce.} teamSeats {Cofnij oczekujące zaproszenie, aby zrobić miejsce.} customDomains {Usuń jedną, aby zrobić miejsce.} savedThemes {Usuń jeden, aby zrobić miejsce.} oauthApps {Usuń jedną, aby zrobić miejsce.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Istniejące kody nadal przekierowują.} landingPages {Istniejące strony pozostają aktywne.} formResponses {Strony pozostają aktywne. Formularze znowu przyjmują odpowiedzi po resecie.} storage {Przesłane pliki nadal są dostępne.} customDomains {Połączone domeny nadal działają.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "Dowiedz się więcej"
     }
   },
   "community": {
@@ -6018,7 +6021,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Kiedy ludzie skanują",
           "lastDays": "Ostatnie {days, number} dni, {timeZone}",
+          "lastMonths": "{months, plural, one {Ostatni miesiąc} few {Ostatnie # miesiące} many {Ostatnie # miesięcy} other {Ostatnie # miesiąca}}, {timeZone}",
           "lastDaysBusiest": "Ostatnie {days, number} dni, {timeZone} · najbardziej ruchliwa godzina {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {Ostatni miesiąc} few {Ostatnie # miesiące} many {Ostatnie # miesięcy} other {Ostatnie # miesiąca}}, {timeZone} · najbardziej ruchliwa godzina {hour}:00",
           "hourOfDay": "Godzina doby",
           "dayOfWeek": "Dzień tygodnia",
           "aBSplit": "Podział A/B",
@@ -6079,13 +6084,11 @@
           "scansPerIntervalSince": "Skany na {interval, select, week {tydzień} month {miesiąc} other {dzień}}, od {date} (UTC)"
         },
         "analyticsLock": {
-          "title": "Ulepsz plan, aby zobaczyć analitykę tego kodu",
-          "body": "Ten kod przekracza limit planu Darmowy, więc jego wykresy i zestawienia wymagają ulepszenia planu. Każdy skan nadal jest rejestrowany: ulepsz plan, aby zobaczyć wszystkie, albo zachowaj ten kod zamiast innego.",
+          "title": "Analityka tego kodu wymaga wyższego planu",
+          "body": "Kod przekracza limit aktywnych kodów planu Darmowy. Każdy skan nadal jest rejestrowany: przejdź na wyższy plan, aby zobaczyć jego wykresy i zestawienia.",
           "stillRecorded": "Każdy skan nadal jest rejestrowany",
           "upgrade": "Ulepsz, aby zobaczyć",
-          "choose": "Wybierz kody do zachowania",
           "askUpgrade": "Poproś właściciela przestrzeni roboczej lub członka odpowiedzialnego za rozliczenia o ulepszenie planu.",
-          "askChoose": "Właściciel, administrator lub członek tej przestrzeni roboczej może wybrać kody do zachowania.",
           "dataDownload": "<link>Pobierz moje dane</link> w Ustawieniach zawsze obejmuje każdy skan utworzonych przez Ciebie kodów."
         },
         "changeTypeDialog": {
@@ -6316,10 +6319,12 @@
           "noOneSharedTheirLocation": "W tym okresie nikt nie udostępnił swojej lokalizacji.",
           "preciseLocations": "Dokładne lokalizacje",
           "sharedByScannersWhoAllowed": "Udostępnione przez osoby skanujące, które się zgodziły, zaokrąglone do około 100 m. Osobno od krajów i miast na podstawie IP powyżej. Ostatnie {days, number} dni.",
+          "sharedByScannersWhoAllowedMonths": "Udostępniane przez osoby skanujące, które się na to zgodziły, zaokrąglone do około 100 m. Osobno od krajów i miast ustalanych na podstawie adresu IP powyżej. {months, plural, one {Ostatni miesiąc.} few {Ostatnie # miesiące.} many {Ostatnie # miesięcy.} other {Ostatnie # miesiąca.}}",
           "asked": "Zapytano",
           "shared": "Udostępnili",
           "allowed": "Zgoda",
           "noScansAskedForA": "W ciągu ostatnich {days, number} dni żaden skan jeszcze nie pytał o lokalizację.",
+          "noScansAskedForAMonths": "{months, plural, one {W ostatnim miesiącu żaden skan nie poprosił jeszcze o lokalizację.} few {W ostatnich # miesiącach żaden skan nie poprosił jeszcze o lokalizację.} many {W ostatnich # miesiącach żaden skan nie poprosił jeszcze o lokalizację.} other {W ostatnich # miesiąca żaden skan nie poprosił jeszcze o lokalizację.}}",
           "thisCodeDoesntAskScanners": "Ten kod nie prosi osób skanujących o lokalizację.",
           "sharedByScannersWhoAllowedSince": "Udostępnione przez osoby skanujące, które się zgodziły, zaokrąglone do około 100 m. Osobno od krajów i miast na podstawie IP powyżej. Od {date}.",
           "noScansAskedForASince": "Od {date} żaden skan jeszcze nie pytał o lokalizację."
@@ -6620,7 +6625,7 @@
           "editDesignInPlayground": "Edytuj projekt w Playground",
           "printReadyFile": "PDF lub EPS do druku",
           "shortLinkCopied": "Skopiowano krótki link",
-          "frozenNote": "Zamrożony: ta przestrzeń robocza korzysta z planu Darmowy i ma więcej aktywnych kodów, niż obejmuje ten plan, więc ten kod nadal przekierowuje i rejestruje skany, ale nie można go zmieniać, a wyświetlenie jego analityki wymaga ulepszenia planu. Wstrzymywanie, wznawianie, archiwizowanie, eksportowanie i pobieranie nadal działają.",
+          "frozenNote": "Zamrożony: ta przestrzeń robocza jest w planie Darmowy i ma więcej aktywnych kodów, niż on obejmuje, więc ten kod nadal przekierowuje i rejestruje skany, ale nie można go zmieniać, a aby zobaczyć jego analitykę, trzeba przejść na wyższy plan. Wstrzymywanie, wznawianie, archiwizowanie i pobieranie nadal działają.",
           "frozenUpgrade": "Ulepsz plan",
           "frozenChoose": "Wybierz kody do zachowania",
           "howItWorks": "Jak to działa"
@@ -9988,7 +9993,7 @@
       "scanLimitMax": "Limit skanów jest za wysoki",
       "planRequired": "Hasła, harmonogramy, limity skanów i zapasowe adresy URL są dostępne w planie Pro.",
       "endBeforeStart": "Data zakończenia musi być późniejsza niż data rozpoczęcia",
-      "frozen": "Ten kod jest zamrożony: przestrzeń robocza korzysta z planu Darmowy i ma więcej aktywnych kodów, niż obejmuje ten plan, więc nie można zmienić jego miejsca docelowego, wyglądu ani opcji. Przejdź na wyższy plan w tej przestrzeni roboczej albo wybierz ten kod jako jeden z kodów do zachowania (Kody → Wybierz kody do zachowania). Wstrzymywanie, wznawianie, archiwizowanie, eksportowanie, pobieranie i usuwanie nadal działają."
+      "frozen": "Ten kod jest zamrożony: przestrzeń robocza korzysta z planu Darmowy i ma więcej aktywnych kodów, niż obejmuje ten plan, więc nie można zmienić jego miejsca docelowego, projektu ani opcji. Przejdź na wyższy plan albo wybierz ten kod jako jeden z kodów do zachowania (Kody → Wybierz kody do zachowania). Wstrzymywanie, wznawianie, archiwizowanie, pobieranie i usuwanie nadal działają."
     },
     "marketing": {
       "signIn": "Zaloguj się, aby zarządzać tym kodem.",
@@ -10007,7 +10012,7 @@
         "conversions": "{plan, select, pro {Śledzenie konwersji to funkcja planu Pro.} business {Śledzenie konwersji to funkcja planu Business.} other {Śledzenie konwersji nie jest w Twoim planie.}} Nadal możesz wyłączyć lub usunąć to, co już skonfigurowano.",
         "preciseLocation": "{plan, select, pro {Dokładna lokalizacja skanu to funkcja planu Pro.} business {Dokładna lokalizacja skanu to funkcja planu Business.} other {Dokładna lokalizacja skanu nie jest w Twoim planie.}} Nadal możesz wyłączyć lub usunąć to, co już skonfigurowano."
       },
-      "frozen": "Ten kod jest zamrożony: przestrzeń robocza korzysta z planu Darmowy i ma więcej aktywnych kodów, niż obejmuje ten plan, więc nie można zmienić jego miejsca docelowego, wyglądu ani opcji. Przejdź na wyższy plan w tej przestrzeni roboczej albo wybierz ten kod jako jeden z kodów do zachowania (Kody → Wybierz kody do zachowania). Wstrzymywanie, wznawianie, archiwizowanie, eksportowanie, pobieranie i usuwanie nadal działają."
+      "frozen": "Ten kod jest zamrożony: przestrzeń robocza korzysta z planu Darmowy i ma więcej aktywnych kodów, niż obejmuje ten plan, więc nie można zmienić jego miejsca docelowego, projektu ani opcji. Przejdź na wyższy plan albo wybierz ten kod jako jeden z kodów do zachowania (Kody → Wybierz kody do zachowania). Wstrzymywanie, wznawianie, archiwizowanie, pobieranie i usuwanie nadal działają."
     },
     "landingPages": {
       "signIn": "Zaloguj się, aby zarządzać stronami.",
@@ -10024,7 +10029,7 @@
       "signIn": "Zaloguj się, aby zarządzać dynamicznymi kodami QR.",
       "failed": "Coś poszło nie tak.",
       "nothingToUpdate": "Brak zmian do zapisania",
-      "frozen": "Ten kod jest zamrożony: przestrzeń robocza ma plan Darmowy i więcej aktywnych kodów, niż obejmuje ten plan, więc nie można zmienić jego miejsca docelowego, wyglądu ani opcji. Przejdź na wyższy plan w przestrzeni roboczej albo wybierz ten kod jako jeden z kodów do zachowania (Kody → Wybierz kody do zachowania). Wstrzymywanie, wznawianie, archiwizowanie, eksportowanie, pobieranie i usuwanie nadal działają."
+      "frozen": "Ten kod jest zamrożony: przestrzeń robocza korzysta z planu Darmowy i ma więcej aktywnych kodów, niż obejmuje ten plan, więc nie można zmienić jego miejsca docelowego, projektu ani opcji. Przejdź na wyższy plan albo wybierz ten kod jako jeden z kodów do zachowania (Kody → Wybierz kody do zachowania). Wstrzymywanie, wznawianie, archiwizowanie, pobieranie i usuwanie nadal działają."
     },
     "customDomains": {
       "signIn": "Zaloguj się, aby zarządzać domenami własnymi.",

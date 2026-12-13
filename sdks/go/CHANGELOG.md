@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `Range6Months` (`6m`), six calendar months: all of the Free plan's scan history.
+
 ## 0.0.2
 
 - `Codes.CreateManyMinimal` creates codes with `Prefer: return=minimal` and returns a `[]CodeSummary`: the 9 fields the API sends then (`ID`, `Slug`, `ShortLink`, `DefaultShortLink`, `NFCLink`, `DestinationURL`, `Title`, `Status`, `CreatedAt`).

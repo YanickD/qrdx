@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Arsipkan satu untuk memberi ruang.} landingPages {Hapus satu untuk memberi ruang.} storage {Hapus file yang tidak Anda perlukan lagi untuk memberi ruang.} teamSeats {Batalkan undangan yang tertunda untuk memberi ruang.} customDomains {Hapus satu untuk memberi ruang.} savedThemes {Hapus satu untuk memberi ruang.} oauthApps {Hapus satu untuk memberi ruang.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Kode yang ada tetap dialihkan.} landingPages {Halaman yang ada tetap aktif.} formResponses {Halaman tetap aktif. Formulir menerima respons lagi setelah reset.} storage {File yang telah Anda unggah tetap tersedia.} customDomains {Domain yang terhubung tetap berfungsi.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "Pelajari lebih lanjut"
     }
   },
   "community": {
@@ -6018,7 +6021,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Waktu pemindaian",
           "lastDays": "{days, number} hari terakhir, {timeZone}",
+          "lastMonths": "{months, plural, other {# bulan terakhir}}, {timeZone}",
           "lastDaysBusiest": "{days, number} hari terakhir, {timeZone} · jam tersibuk {hour}:00",
+          "lastMonthsBusiest": "{months, plural, other {# bulan terakhir}}, {timeZone} · jam tersibuk {hour}:00",
           "hourOfDay": "Jam dalam sehari",
           "dayOfWeek": "Hari dalam minggu",
           "aBSplit": "Pembagian A/B",
@@ -6079,13 +6084,11 @@
           "scansPerIntervalSince": "Pemindaian per {interval, select, week {minggu} month {bulan} other {hari}}, sejak {date} (UTC)"
         },
         "analyticsLock": {
-          "title": "Upgrade untuk melihat analitik kode ini",
-          "body": "Kode ini melebihi batas Gratis, jadi grafik dan rinciannya memerlukan upgrade. Setiap pemindaian tetap tercatat: upgrade untuk melihat semuanya, atau pertahankan kode ini sebagai ganti kode lain.",
+          "title": "Analitik kode ini memerlukan upgrade",
+          "body": "Kode ini melebihi batas kode aktif paket Gratis. Setiap pemindaian tetap tercatat: upgrade untuk melihat grafik dan rinciannya.",
           "stillRecorded": "Setiap pemindaian tetap tercatat",
           "upgrade": "Upgrade untuk melihat",
-          "choose": "Pilih kode yang dipertahankan",
           "askUpgrade": "Minta pemilik workspace atau anggota penagihan untuk melakukan upgrade.",
-          "askChoose": "Pemilik, admin, atau anggota workspace ini dapat memilih kode yang dipertahankan.",
           "dataDownload": "<link>Unduh data saya</link> di Pengaturan selalu mencakup setiap pemindaian dari kode yang Anda buat."
         },
         "changeTypeDialog": {
@@ -6316,10 +6319,12 @@
           "noOneSharedTheirLocation": "Tidak ada yang membagikan lokasinya pada periode ini.",
           "preciseLocations": "Lokasi presisi",
           "sharedByScannersWhoAllowed": "Dibagikan oleh pemindai yang mengizinkannya, dibulatkan hingga sekitar 100 m. Terpisah dari negara dan kota berbasis IP di atas. {days, number} hari terakhir.",
+          "sharedByScannersWhoAllowedMonths": "Dibagikan oleh pemindai yang mengizinkannya, dibulatkan hingga sekitar 100 m. Terpisah dari negara dan kota berbasis IP di atas. {months, plural, other {# bulan terakhir.}}",
           "asked": "Ditanya",
           "shared": "Dibagikan",
           "allowed": "Diizinkan",
           "noScansAskedForA": "Belum ada pemindaian yang diminta lokasinya dalam {days, number} hari terakhir.",
+          "noScansAskedForAMonths": "{months, plural, other {Belum ada pemindaian yang meminta lokasi dalam # bulan terakhir.}}",
           "thisCodeDoesntAskScanners": "Kode ini tidak meminta lokasi dari pemindai.",
           "sharedByScannersWhoAllowedSince": "Dibagikan oleh pemindai yang mengizinkannya, dibulatkan hingga sekitar 100 m. Terpisah dari negara dan kota berbasis IP di atas. Sejak {date}.",
           "noScansAskedForASince": "Belum ada pemindaian yang meminta lokasi sejak {date}."
@@ -6620,7 +6625,7 @@
           "editDesignInPlayground": "Edit desain di Playground",
           "printReadyFile": "PDF atau EPS siap cetak",
           "shortLinkCopied": "Tautan pendek disalin",
-          "frozenNote": "Dibekukan: workspace ini menggunakan paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga kode ini tetap mengarahkan dan mencatat pemindaian, tetapi tidak dapat diubah dan analitiknya memerlukan upgrade untuk dilihat. Menjeda, melanjutkan, mengarsipkan, mengekspor, dan mengunduh tetap dapat dilakukan.",
+          "frozenNote": "Dibekukan: ruang kerja ini menggunakan paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga kode ini tetap mengalihkan dan mencatat pemindaian, tetapi tidak dapat diubah dan analitiknya perlu upgrade untuk dilihat. Menjeda, melanjutkan, mengarsipkan, dan mengunduh tetap berfungsi.",
           "frozenUpgrade": "Tingkatkan",
           "frozenChoose": "Pilih kode yang dipertahankan",
           "howItWorks": "Cara kerjanya"
@@ -9988,7 +9993,7 @@
       "scanLimitMax": "Batas pemindaian terlalu tinggi",
       "planRequired": "Kata sandi, jadwal, batas pemindaian, dan URL cadangan termasuk dalam Pro.",
       "endBeforeStart": "Tanggal berakhir harus setelah tanggal mulai",
-      "frozen": "Kode ini dibekukan: workspace berada di paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga tujuan, desain, dan opsinya tidak dapat diubah. Upgrade workspace, atau pilih kode ini sebagai salah satu kode yang dipertahankan (Kode → Pilih kode yang dipertahankan). Menjeda, melanjutkan, mengarsipkan, mengekspor, mengunduh, dan menghapus tetap bisa dilakukan."
+      "frozen": "Kode ini dibekukan: workspace berada di paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga tujuan, desain, dan opsinya tidak dapat diubah. Upgrade workspace, atau pilih kode ini sebagai salah satu kode yang dipertahankan (Kode → Pilih kode yang dipertahankan). Menjeda, melanjutkan, mengarsipkan, mengunduh, dan menghapus tetap bisa dilakukan."
     },
     "marketing": {
       "signIn": "Masuk untuk mengelola kode ini.",
@@ -10007,7 +10012,7 @@
         "conversions": "{plan, select, pro {Pelacakan konversi adalah fitur Pro.} business {Pelacakan konversi adalah fitur Business.} other {Pelacakan konversi tidak tersedia di paket Anda.}} Anda tetap dapat menonaktifkan atau menghapus yang sudah diatur.",
         "preciseLocation": "{plan, select, pro {Lokasi pemindaian yang presisi adalah fitur Pro.} business {Lokasi pemindaian yang presisi adalah fitur Business.} other {Lokasi pemindaian yang presisi tidak tersedia di paket Anda.}} Anda tetap dapat menonaktifkan atau menghapus yang sudah diatur."
       },
-      "frozen": "Kode ini dibekukan: workspace berada di paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga tujuan, desain, dan opsinya tidak dapat diubah. Upgrade workspace, atau pilih kode ini sebagai salah satu kode yang dipertahankan (Kode → Pilih kode yang dipertahankan). Menjeda, melanjutkan, mengarsipkan, mengekspor, mengunduh, dan menghapus tetap bisa dilakukan."
+      "frozen": "Kode ini dibekukan: workspace berada di paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga tujuan, desain, dan opsinya tidak dapat diubah. Upgrade workspace, atau pilih kode ini sebagai salah satu kode yang dipertahankan (Kode → Pilih kode yang dipertahankan). Menjeda, melanjutkan, mengarsipkan, mengunduh, dan menghapus tetap bisa dilakukan."
     },
     "landingPages": {
       "signIn": "Masuk untuk mengelola halaman.",
@@ -10024,7 +10029,7 @@
       "signIn": "Masuk untuk mengelola kode QR dinamis.",
       "failed": "Terjadi kesalahan.",
       "nothingToUpdate": "Tidak ada yang diperbarui",
-      "frozen": "Kode ini dibekukan: workspace berada di paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga tujuan, desain, dan opsinya tidak dapat diubah. Upgrade workspace, atau pilih kode ini sebagai salah satu kode yang dipertahankan (Kode → Pilih kode yang dipertahankan). Menjeda, melanjutkan, mengarsipkan, mengekspor, mengunduh, dan menghapus tetap bisa dilakukan."
+      "frozen": "Kode ini dibekukan: workspace berada di paket Gratis dengan kode aktif lebih banyak daripada yang disertakan paket Gratis, sehingga tujuan, desain, dan opsinya tidak dapat diubah. Upgrade workspace, atau pilih kode ini sebagai salah satu kode yang dipertahankan (Kode → Pilih kode yang dipertahankan). Menjeda, melanjutkan, mengarsipkan, mengunduh, dan menghapus tetap bisa dilakukan."
     },
     "customDomains": {
       "signIn": "Masuk untuk mengelola domain khusus.",

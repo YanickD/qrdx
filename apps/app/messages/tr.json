@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Yer açmak için birini arşivleyin.} landingPages {Yer açmak için birini silin.} storage {Yer açmak için ihtiyacınız olmayan dosyaları silin.} teamSeats {Yer açmak için bekleyen bir daveti iptal edin.} customDomains {Yer açmak için birini kaldırın.} savedThemes {Yer açmak için birini silin.} oauthApps {Yer açmak için birini silin.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Mevcut kodlar yönlendirmeye devam eder.} landingPages {Mevcut sayfalar yayında kalır.} formResponses {Sayfalar yayında kalır. Formlar sıfırlamanın ardından yeniden yanıt kabul eder.} storage {Yüklediğiniz dosyalar erişilebilir kalır.} customDomains {Bağlı alan adları çalışmaya devam eder.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "Daha fazla bilgi"
     }
   },
   "community": {
@@ -6018,7 +6021,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Taramaların zamanı",
           "lastDays": "Son {days, number} gün, {timeZone}",
+          "lastMonths": "{months, plural, one {Son ay} other {Son # ay}}, {timeZone}",
           "lastDaysBusiest": "Son {days, number} gün, {timeZone} · en yoğun saat {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {Son ay} other {Son # ay}}, {timeZone} · en yoğun saat {hour}:00",
           "hourOfDay": "Günün saati",
           "dayOfWeek": "Haftanın günü",
           "aBSplit": "A/B dağılımı",
@@ -6079,13 +6084,11 @@
           "scansPerIntervalSince": "{interval, select, week {Haftalık} month {Aylık} other {Günlük}} tarama sayısı, {date} tarihinden beri (UTC)"
         },
         "analyticsLock": {
-          "title": "Bu kodun analizlerini görmek için yükseltin",
-          "body": "Bu kod Ücretsiz plan sınırını aştığı için grafikleri ve dökümleri görmek üzere yükseltme gerekir. Her tarama yine de kaydedilir: hepsini görmek için yükseltin ya da bu kodu başka bir kod yerine tutun.",
+          "title": "Bu kodun analitiği için yükseltme gerekiyor",
+          "body": "Ücretsiz planın etkin kod sınırını aşıyor. Her tarama yine de kaydedilir: grafiklerini ve dökümlerini görmek için yükseltin.",
           "stillRecorded": "Her tarama yine de kaydedilir",
           "upgrade": "Görmek için yükseltin",
-          "choose": "Tutulacak kodları seçin",
           "askUpgrade": "Çalışma alanı sahibinden veya faturalandırma üyesinden yükseltme yapmasını isteyin.",
-          "askChoose": "Bu çalışma alanının bir sahibi, yöneticisi veya üyesi hangi kodların tutulacağını seçebilir.",
           "dataDownload": "Ayarlar bölümündeki <link>Verilerimi indir</link> seçeneği, oluşturduğunuz kodların her taramasını her zaman içerir."
         },
         "changeTypeDialog": {
@@ -6316,10 +6319,12 @@
           "noOneSharedTheirLocation": "Bu dönemde kimse konumunu paylaşmadı.",
           "preciseLocations": "Hassas konumlar",
           "sharedByScannersWhoAllowed": "İzin veren tarayıcılar tarafından paylaşılır, yaklaşık 100 m’ye yuvarlanır. Yukarıdaki IP tabanlı ülke ve şehirlerden ayrıdır. Son {days, number} gün.",
+          "sharedByScannersWhoAllowedMonths": "İzin veren kullanıcılar tarafından paylaşılır, yaklaşık 100 m’ye yuvarlanır. Yukarıdaki IP tabanlı ülke ve şehirlerden ayrıdır. {months, plural, one {Son ay.} other {Son # ay.}}",
           "asked": "Sorulan",
           "shared": "Paylaşılan",
           "allowed": "İzin verilen",
           "noScansAskedForA": "Son {days, number} günde henüz konum sorulan bir tarama yok.",
+          "noScansAskedForAMonths": "{months, plural, one {Son ayda henüz hiçbir tarama konum istemedi.} other {Son # ayda henüz hiçbir tarama konum istemedi.}}",
           "thisCodeDoesntAskScanners": "Bu kod, tarayanlardan konumlarını istemez.",
           "sharedByScannersWhoAllowedSince": "İzin veren tarayıcılar tarafından paylaşılır, yaklaşık 100 m’ye yuvarlanır. Yukarıdaki IP tabanlı ülke ve şehirlerden ayrıdır. {date} tarihinden beri.",
           "noScansAskedForASince": "{date} tarihinden beri henüz konum sorulan bir tarama yok."
@@ -6620,7 +6625,7 @@
           "editDesignInPlayground": "Tasarımı Playground’da düzenle",
           "printReadyFile": "Baskıya hazır PDF veya EPS",
           "shortLinkCopied": "Kısa bağlantı kopyalandı",
-          "frozenNote": "Dondurulmuş: bu çalışma alanı Ücretsiz planda ve Ücretsiz planın içerdiğinden fazla etkin koda sahip. Bu nedenle bu kod yönlendirmeye ve taramaları kaydetmeye devam eder, ancak değiştirilemez ve analizlerini görmek için yükseltme gerekir. Duraklatma, sürdürme, arşivleme, dışa aktarma ve indirme yine de çalışır.",
+          "frozenNote": "Dondurulmuş: bu çalışma alanı Ücretsiz planda ve Ücretsiz planın içerdiğinden daha fazla etkin koda sahip. Bu nedenle bu kod yönlendirmeye ve taramaları kaydetmeye devam eder, ancak değiştirilemez ve analitiğini görüntülemek için yükseltme gerekir. Duraklatma, devam ettirme, arşivleme ve indirme yine de çalışır.",
           "frozenUpgrade": "Yükselt",
           "frozenChoose": "Hangi kodların kalacağını seçin",
           "howItWorks": "Nasıl çalışır"
@@ -9988,7 +9993,7 @@
       "scanLimitMax": "Tarama sınırı çok yüksek",
       "planRequired": "Parolalar, zamanlamalar, tarama sınırları ve yedek URL’ler Pro planına dahildir.",
       "endBeforeStart": "Bitiş tarihi başlangıç tarihinden sonra olmalıdır",
-      "frozen": "Bu kod dondurulmuş: çalışma alanı Ücretsiz planda ve Ücretsiz planın içerdiğinden fazla etkin koda sahip, bu yüzden hedefi, tasarımı ve seçenekleri değiştirilemez. Çalışma alanının planını yükseltin ya da bunu saklanacak kodlardan biri olarak seçin (Kodlar → Saklanacak kodları seçin). Duraklatma, devam ettirme, arşivleme, dışa aktarma, indirme ve silme işlemleri yine de çalışır."
+      "frozen": "Bu kod dondurulmuş durumda: çalışma alanı Ücretsiz planda ve Ücretsiz planın kapsadığından fazla etkin kod içeriyor, bu nedenle hedefi, tasarımı ve seçenekleri değiştirilemez. Çalışma alanını yükseltin veya bu kodu tutulacak kodlardan biri olarak seçin (Kodlar → Tutulacak kodları seçin). Duraklatma, devam ettirme, arşivleme, indirme ve silme işlemleri çalışmaya devam eder."
     },
     "marketing": {
       "signIn": "Bu kodu yönetmek için oturum açın.",
@@ -10007,7 +10012,7 @@
         "conversions": "{plan, select, pro {Dönüşüm takibi bir Pro özelliğidir.} business {Dönüşüm takibi bir Business özelliğidir.} other {Dönüşüm takibi planınızda yok.}} Önceden ayarlananları yine de kapatabilir veya kaldırabilirsiniz.",
         "preciseLocation": "{plan, select, pro {Hassas tarama konumu bir Pro özelliğidir.} business {Hassas tarama konumu bir Business özelliğidir.} other {Hassas tarama konumu planınızda yok.}} Önceden ayarlananları yine de kapatabilir veya kaldırabilirsiniz."
       },
-      "frozen": "Bu kod dondurulmuş: çalışma alanı Ücretsiz planda ve Ücretsiz planın içerdiğinden fazla etkin koda sahip, bu yüzden hedefi, tasarımı ve seçenekleri değiştirilemez. Çalışma alanının planını yükseltin ya da bunu saklanacak kodlardan biri olarak seçin (Kodlar → Saklanacak kodları seçin). Duraklatma, devam ettirme, arşivleme, dışa aktarma, indirme ve silme işlemleri yine de çalışır."
+      "frozen": "Bu kod dondurulmuş durumda: çalışma alanı Ücretsiz planda ve Ücretsiz planın kapsadığından fazla etkin kod içeriyor, bu nedenle hedefi, tasarımı ve seçenekleri değiştirilemez. Çalışma alanını yükseltin veya bu kodu tutulacak kodlardan biri olarak seçin (Kodlar → Tutulacak kodları seçin). Duraklatma, devam ettirme, arşivleme, indirme ve silme işlemleri çalışmaya devam eder."
     },
     "landingPages": {
       "signIn": "Sayfaları yönetmek için oturum açın.",
@@ -10024,7 +10029,7 @@
       "signIn": "Dinamik QR kodları yönetmek için oturum açın.",
       "failed": "Bir şeyler ters gitti.",
       "nothingToUpdate": "Güncellenecek bir şey yok",
-      "frozen": "Bu kod dondurulmuş: çalışma alanı Ücretsiz planda ve Ücretsiz planın içerdiğinden fazla etkin kodu var, bu yüzden kodun hedefi, tasarımı ve seçenekleri değiştirilemez. Çalışma alanını yükseltin veya bunu tutulacak kodlardan biri olarak seçin (Kodlar → Tutulacak kodları seçin). Duraklatma, devam ettirme, arşivleme, dışa aktarma, indirme ve silme işlemleri çalışmaya devam eder."
+      "frozen": "Bu kod dondurulmuş durumda: çalışma alanı Ücretsiz planda ve Ücretsiz planın kapsadığından fazla etkin kod içeriyor, bu nedenle hedefi, tasarımı ve seçenekleri değiştirilemez. Çalışma alanını yükseltin veya bu kodu tutulacak kodlardan biri olarak seçin (Kodlar → Tutulacak kodları seçin). Duraklatma, devam ettirme, arşivleme, indirme ve silme işlemleri çalışmaya devam eder."
     },
     "customDomains": {
       "signIn": "Özel alan adlarını yönetmek için oturum açın.",

@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {코드 하나를 보관해 여유 공간을 만드세요.} landingPages {페이지 하나를 삭제해 여유 공간을 만드세요.} storage {필요 없는 파일을 삭제해 여유 공간을 만드세요.} teamSeats {대기 중인 초대를 취소해 여유 공간을 만드세요.} customDomains {도메인 하나를 제거해 여유 공간을 만드세요.} savedThemes {테마 하나를 삭제해 여유 공간을 만드세요.} oauthApps {앱 하나를 삭제해 여유 공간을 만드세요.} other {}}",
         "keeps": "{meter, select, dynamicCodes {기존 코드는 계속 리디렉션돼요.} landingPages {기존 페이지는 계속 공개돼요.} formResponses {페이지는 계속 공개돼요. 초기화된 후에는 양식에서 다시 응답을 받아요.} storage {업로드한 파일은 계속 사용할 수 있어요.} customDomains {연결된 도메인은 계속 작동해요.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "자세히 알아보기"
     }
   },
   "community": {
@@ -6018,7 +6021,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "스캔이 많은 시간대",
           "lastDays": "최근 {days, number}일, {timeZone}",
+          "lastMonths": "{months, plural, one {지난달} other {지난 #개월}}, {timeZone}",
           "lastDaysBusiest": "최근 {days, number}일, {timeZone} · 가장 붐비는 시간 {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {지난달} other {지난 #개월}}, {timeZone} · 가장 붐비는 시간 {hour}:00",
           "hourOfDay": "시간대",
           "dayOfWeek": "요일",
           "aBSplit": "A/B 분할",
@@ -6079,13 +6084,11 @@
           "scansPerIntervalSince": "{interval, select, week {주별} month {월별} other {일별}} 스캔 수, {date}부터 (UTC)"
         },
         "analyticsLock": {
-          "title": "업그레이드하고 이 코드의 분석 보기",
-          "body": "이 코드는 무료 한도를 넘어서 차트와 세부 분석을 보려면 업그레이드가 필요해요. 모든 스캔은 계속 기록돼요. 업그레이드해서 전체를 보거나, 다른 코드 대신 이 코드를 유지하세요.",
+          "title": "이 코드의 분석을 보려면 업그레이드가 필요해요",
+          "body": "무료 플랜의 활성 코드 한도를 넘었어요. 모든 스캔은 계속 기록되니, 업그레이드하면 차트와 세부 분석을 볼 수 있어요.",
           "stillRecorded": "모든 스캔은 계속 기록돼요",
           "upgrade": "업그레이드하고 보기",
-          "choose": "유지할 코드 선택",
           "askUpgrade": "워크스페이스 소유자나 결제 멤버에게 업그레이드를 요청하세요.",
-          "askChoose": "이 워크스페이스의 소유자, 관리자 또는 멤버가 유지할 코드를 선택할 수 있어요.",
           "dataDownload": "설정의 <link>내 데이터 다운로드</link>에는 내가 만든 코드의 모든 스캔이 항상 포함돼요."
         },
         "changeTypeDialog": {
@@ -6316,10 +6319,12 @@
           "noOneSharedTheirLocation": "이 기간에는 위치를 공유한 사람이 없어요.",
           "preciseLocations": "정확한 위치",
           "sharedByScannersWhoAllowed": "허용한 스캔한 사람이 공유한 위치이며, 약 100m 단위로 처리돼요. 위의 IP 기반 국가 및 도시와는 별개예요. 최근 {days, number}일.",
+          "sharedByScannersWhoAllowedMonths": "위치 공유를 허용한 사용자가 공유한 정보이며 약 100 m 단위로 반올림돼요. 위의 IP 기반 국가 및 도시와는 별개예요. {months, plural, one {지난달.} other {지난 #개월.}}",
           "asked": "요청",
           "shared": "공유",
           "allowed": "허용",
           "noScansAskedForA": "최근 {days, number}일 동안 위치를 요청한 스캔이 아직 없어요.",
+          "noScansAskedForAMonths": "{months, plural, one {지난달에는 위치를 요청한 스캔이 아직 없어요.} other {지난 #개월 동안 위치를 요청한 스캔이 아직 없어요.}}",
           "thisCodeDoesntAskScanners": "이 코드는 스캔하는 사람에게 위치를 요청하지 않아요.",
           "sharedByScannersWhoAllowedSince": "위치 공유를 허용한 스캔 사용자가 공유한 정보이며 약 100m 단위로 반올림돼요. 위 IP 기반 국가 및 도시와는 별개예요. {date}부터예요.",
           "noScansAskedForASince": "{date}부터 위치를 요청한 스캔이 아직 없어요."
@@ -6620,7 +6625,7 @@
           "editDesignInPlayground": "Playground에서 디자인 편집",
           "printReadyFile": "인쇄용 PDF 또는 EPS",
           "shortLinkCopied": "짧은 링크를 복사했어요",
-          "frozenNote": "동결: 이 워크스페이스는 무료 플랜이며 무료 플랜에 포함된 수보다 활성 코드가 많아요. 그래서 이 코드는 계속 리디렉션되고 스캔도 기록되지만, 변경할 수 없고 분석을 보려면 업그레이드가 필요해요. 일시 중지, 재개, 보관, 내보내기, 다운로드는 계속 사용할 수 있어요.",
+          "frozenNote": "동결: 이 워크스페이스는 무료 플랜이고 활성 코드가 무료 플랜에 포함된 수보다 많아요. 그래서 이 코드는 계속 리디렉션되고 스캔도 기록되지만, 변경할 수 없고 분석을 보려면 업그레이드가 필요해요. 일시중지, 재개, 보관, 다운로드는 그대로 사용할 수 있어요.",
           "frozenUpgrade": "업그레이드",
           "frozenChoose": "유지할 코드 선택",
           "howItWorks": "작동 방식"
@@ -9988,7 +9993,7 @@
       "scanLimitMax": "스캔 제한이 너무 높아요",
       "planRequired": "비밀번호, 일정, 스캔 제한, 대체 URL은 Pro에 포함된 기능이에요.",
       "endBeforeStart": "종료일은 시작일 이후여야 해요",
-      "frozen": "이 코드는 동결되었어요. 워크스페이스가 무료 플랜인데 활성 코드 수가 무료 플랜 허용 한도를 넘어서, 대상, 디자인, 옵션을 변경할 수 없어요. 워크스페이스를 업그레이드하거나 이 코드를 유지할 코드 중 하나로 선택해 주세요(코드 → 유지할 코드 선택). 일시중지, 재개, 보관, 내보내기, 다운로드, 삭제는 계속 사용할 수 있어요."
+      "frozen": "이 코드는 동결 상태입니다. 워크스페이스가 무료 플랜인데 활성 코드가 무료 플랜 포함 수량보다 많아서 대상, 디자인, 옵션을 변경할 수 없어요. 워크스페이스를 업그레이드하거나, 이 코드를 유지할 코드 중 하나로 선택해 주세요(코드 → 유지할 코드 선택). 일시중지, 재개, 보관, 다운로드, 삭제는 그대로 사용할 수 있어요."
     },
     "marketing": {
       "signIn": "이 코드를 관리하려면 로그인하세요.",
@@ -10007,7 +10012,7 @@
         "conversions": "{plan, select, pro {전환 추적은 Pro 기능이에요.} business {전환 추적은 Business 기능이에요.} other {현재 플랜에서는 전환 추적을 사용할 수 없어요.}} 이미 설정된 항목은 계속 끄거나 삭제할 수 있어요.",
         "preciseLocation": "{plan, select, pro {정밀 스캔 위치는 Pro 기능이에요.} business {정밀 스캔 위치는 Business 기능이에요.} other {현재 플랜에서는 정밀 스캔 위치를 사용할 수 없어요.}} 이미 설정된 항목은 계속 끄거나 삭제할 수 있어요."
       },
-      "frozen": "이 코드는 동결되었어요. 워크스페이스가 무료 플랜인데 활성 코드 수가 무료 플랜 허용 한도를 넘어서, 대상, 디자인, 옵션을 변경할 수 없어요. 워크스페이스를 업그레이드하거나 이 코드를 유지할 코드 중 하나로 선택해 주세요(코드 → 유지할 코드 선택). 일시중지, 재개, 보관, 내보내기, 다운로드, 삭제는 계속 사용할 수 있어요."
+      "frozen": "이 코드는 동결 상태입니다. 워크스페이스가 무료 플랜인데 활성 코드가 무료 플랜 포함 수량보다 많아서 대상, 디자인, 옵션을 변경할 수 없어요. 워크스페이스를 업그레이드하거나, 이 코드를 유지할 코드 중 하나로 선택해 주세요(코드 → 유지할 코드 선택). 일시중지, 재개, 보관, 다운로드, 삭제는 그대로 사용할 수 있어요."
     },
     "landingPages": {
       "signIn": "페이지를 관리하려면 로그인하세요.",
@@ -10024,7 +10029,7 @@
       "signIn": "동적 QR 코드를 관리하려면 로그인하세요.",
       "failed": "문제가 발생했어요.",
       "nothingToUpdate": "업데이트할 내용이 없어요",
-      "frozen": "이 코드는 동결되었어요. 워크스페이스가 무료 플랜인데 활성 코드 수가 무료 플랜 허용 한도를 넘어서, 대상, 디자인, 옵션을 변경할 수 없어요. 워크스페이스를 업그레이드하거나 이 코드를 유지할 코드 중 하나로 선택해 주세요(코드 → 유지할 코드 선택). 일시중지, 재개, 보관, 내보내기, 다운로드, 삭제는 계속 사용할 수 있어요."
+      "frozen": "이 코드는 동결 상태입니다. 워크스페이스가 무료 플랜인데 활성 코드가 무료 플랜 포함 수량보다 많아서 대상, 디자인, 옵션을 변경할 수 없어요. 워크스페이스를 업그레이드하거나, 이 코드를 유지할 코드 중 하나로 선택해 주세요(코드 → 유지할 코드 선택). 일시중지, 재개, 보관, 다운로드, 삭제는 그대로 사용할 수 있어요."
     },
     "customDomains": {
       "signIn": "사용자 지정 도메인을 관리하려면 로그인하세요.",

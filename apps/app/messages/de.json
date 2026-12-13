@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Archiviere einen, um Platz zu schaffen.} landingPages {Lösche eine, um Platz zu schaffen.} storage {Lösche nicht mehr benötigte Dateien, um Platz zu schaffen.} teamSeats {Widerrufe eine ausstehende Einladung, um Platz zu schaffen.} customDomains {Entferne eine, um Platz zu schaffen.} savedThemes {Lösche eines, um Platz zu schaffen.} oauthApps {Lösche eine, um Platz zu schaffen.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Bestehende Codes leiten weiterhin weiter.} landingPages {Bestehende Seiten bleiben online.} formResponses {Seiten bleiben online. Formulare nehmen nach dem Reset wieder Antworten an.} storage {Hochgeladene Dateien bleiben verfügbar.} customDomains {Verbundene Domains funktionieren weiterhin.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "Mehr erfahren"
     }
   },
   "community": {
@@ -6018,7 +6021,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Wann Leute scannen",
           "lastDays": "Letzte {days, number} Tage, {timeZone}",
+          "lastMonths": "{months, plural, one {Letzter Monat} other {Letzte # Monate}}, {timeZone}",
           "lastDaysBusiest": "Letzte {days, number} Tage, {timeZone} · aktivste Stunde {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {Letzter Monat} other {Letzte # Monate}}, {timeZone} · aktivste Stunde {hour}:00",
           "hourOfDay": "Uhrzeit",
           "dayOfWeek": "Wochentag",
           "aBSplit": "A/B-Aufteilung",
@@ -6079,13 +6084,11 @@
           "scansPerIntervalSince": "Scans pro {interval, select, week {Woche} month {Monat} other {Tag}}, seit {date} (UTC)"
         },
         "analyticsLock": {
-          "title": "Upgrade, um die Analysen dieses Codes zu sehen",
-          "body": "Dieser Code liegt über dem Limit von Kostenlos, daher brauchen seine Diagramme und Aufschlüsselungen ein Upgrade. Jeder Scan wird weiterhin erfasst: Mach ein Upgrade, um alle zu sehen, oder behalte diesen Code statt eines anderen.",
+          "title": "Für die Statistiken dieses Codes ist ein Upgrade nötig",
+          "body": "Er liegt über dem Limit aktiver Codes im Tarif Kostenlos. Jeder Scan wird weiterhin erfasst: Mach ein Upgrade, um die Diagramme und Aufschlüsselungen zu sehen.",
           "stillRecorded": "Jeder Scan wird weiterhin erfasst",
           "upgrade": "Upgrade, um zu sehen",
-          "choose": "Codes zum Behalten wählen",
           "askUpgrade": "Bitte einen Inhaber des Workspace oder ein Abrechnungsmitglied um ein Upgrade.",
-          "askChoose": "Ein Inhaber, Admin oder Mitglied dieses Workspace kann wählen, welche Codes behalten werden.",
           "dataDownload": "<link>Meine Daten herunterladen</link> in den Einstellungen enthält immer jeden Scan der Codes, die du erstellt hast."
         },
         "changeTypeDialog": {
@@ -6316,10 +6319,12 @@
           "noOneSharedTheirLocation": "In diesem Zeitraum hat niemand seinen Standort geteilt.",
           "preciseLocations": "Genaue Standorte",
           "sharedByScannersWhoAllowed": "Geteilt von Scannern, die zugestimmt haben, auf etwa 100 m gerundet. Getrennt von den IP-basierten Ländern und Städten oben. Letzte {days, number} Tage.",
+          "sharedByScannersWhoAllowedMonths": "Geteilt von Scannenden, die es erlaubt haben, auf etwa 100 m gerundet. Getrennt von den IP-basierten Ländern und Städten oben. {months, plural, one {Letzter Monat.} other {Letzte # Monate.}}",
           "asked": "Gefragt",
           "shared": "Geteilt",
           "allowed": "Erlaubt",
           "noScansAskedForA": "In den letzten {days, number} Tagen wurde bei keinem Scan nach dem Standort gefragt.",
+          "noScansAskedForAMonths": "{months, plural, one {Im letzten Monat hat noch kein Scan nach einem Standort gefragt.} other {In den letzten # Monaten hat noch kein Scan nach einem Standort gefragt.}}",
           "thisCodeDoesntAskScanners": "Dieser Code fragt Scanner nicht nach ihrem Standort.",
           "sharedByScannersWhoAllowedSince": "Von Scannenden geteilt, die es erlaubt haben, auf etwa 100 m gerundet. Getrennt von den IP-basierten Ländern und Städten oben. Seit {date}.",
           "noScansAskedForASince": "Seit {date} hat noch kein Scan nach einem Standort gefragt."
@@ -6620,7 +6625,7 @@
           "editDesignInPlayground": "Design im Playground bearbeiten",
           "printReadyFile": "Druckfertige PDF oder EPS",
           "shortLinkCopied": "Kurzlink kopiert",
-          "frozenNote": "Eingefroren: Dieser Workspace nutzt Kostenlos mit mehr aktiven Codes, als Kostenlos enthält. Dieser Code leitet daher weiter und erfasst Scans, kann aber nicht geändert werden, und für seine Analysen ist zum Ansehen ein Upgrade nötig. Pausieren, Fortsetzen, Archivieren, Exportieren und Herunterladen funktionieren weiterhin.",
+          "frozenNote": "Eingefroren: Dieser Workspace nutzt den Tarif Kostenlos mit mehr aktiven Codes, als Kostenlos enthält. Dieser Code leitet deshalb weiter und erfasst weiterhin Scans, kann aber nicht geändert werden, und für seine Statistiken ist ein Upgrade nötig. Pausieren, Fortsetzen, Archivieren und Herunterladen funktionieren weiterhin.",
           "frozenUpgrade": "Upgrade",
           "frozenChoose": "Codes zum Behalten auswählen",
           "howItWorks": "So funktioniert’s"
@@ -9988,7 +9993,7 @@
       "scanLimitMax": "Das Scan-Limit ist zu hoch",
       "planRequired": "Passwörter, Zeitpläne, Scan-Limits und Fallback-URLs gehören zu Pro.",
       "endBeforeStart": "Das Enddatum muss nach dem Startdatum liegen",
-      "frozen": "Dieser Code ist eingefroren: Der Workspace nutzt den Plan Kostenlos und hat mehr aktive Codes, als Kostenlos enthält. Deshalb lassen sich Ziel, Design und Optionen nicht ändern. Upgrade den Workspace oder wähle diesen als einen der Codes aus, die du behalten möchtest (Codes → Codes zum Behalten auswählen). Pausieren, Fortsetzen, Archivieren, Exportieren, Herunterladen und Löschen funktionieren weiterhin."
+      "frozen": "Dieser Code ist eingefroren: Der Workspace nutzt den Plan Kostenlos mit mehr aktiven Codes, als Kostenlos enthält. Deshalb lassen sich Ziel, Design und Optionen nicht ändern. Upgrade den Workspace oder wähle diesen Code als einen der Codes aus, die du behalten möchtest (Codes → Codes zum Behalten auswählen). Pausieren, Fortsetzen, Archivieren, Herunterladen und Löschen funktionieren weiterhin."
     },
     "marketing": {
       "signIn": "Melde dich an, um diesen Code zu verwalten.",
@@ -10007,7 +10012,7 @@
         "conversions": "{plan, select, pro {Conversion-Tracking ist eine Pro-Funktion.} business {Conversion-Tracking ist eine Business-Funktion.} other {Conversion-Tracking ist in deinem Tarif nicht enthalten.}} Bereits eingerichtete Einstellungen kannst du weiterhin ausschalten oder entfernen.",
         "preciseLocation": "{plan, select, pro {Der genaue Scan-Standort ist eine Pro-Funktion.} business {Der genaue Scan-Standort ist eine Business-Funktion.} other {Der genaue Scan-Standort ist in deinem Tarif nicht enthalten.}} Bereits eingerichtete Einstellungen kannst du weiterhin ausschalten oder entfernen."
       },
-      "frozen": "Dieser Code ist eingefroren: Der Workspace nutzt den Plan Kostenlos und hat mehr aktive Codes, als Kostenlos enthält. Deshalb lassen sich Ziel, Design und Optionen nicht ändern. Upgrade den Workspace oder wähle diesen als einen der Codes aus, die du behalten möchtest (Codes → Codes zum Behalten auswählen). Pausieren, Fortsetzen, Archivieren, Exportieren, Herunterladen und Löschen funktionieren weiterhin."
+      "frozen": "Dieser Code ist eingefroren: Der Workspace nutzt den Plan Kostenlos mit mehr aktiven Codes, als Kostenlos enthält. Deshalb lassen sich Ziel, Design und Optionen nicht ändern. Upgrade den Workspace oder wähle diesen Code als einen der Codes aus, die du behalten möchtest (Codes → Codes zum Behalten auswählen). Pausieren, Fortsetzen, Archivieren, Herunterladen und Löschen funktionieren weiterhin."
     },
     "landingPages": {
       "signIn": "Melde dich an, um Seiten zu verwalten.",
@@ -10024,7 +10029,7 @@
       "signIn": "Melde dich an, um dynamische QR-Codes zu verwalten.",
       "failed": "Etwas ist schiefgelaufen.",
       "nothingToUpdate": "Nichts zu aktualisieren",
-      "frozen": "Dieser Code ist eingefroren: Der Workspace nutzt den Plan Kostenlos und hat mehr aktive Codes, als Kostenlos enthält. Deshalb lassen sich Ziel, Design und Optionen nicht ändern. Upgrade den Workspace oder wähle diesen als einen der Codes aus, die du behalten möchtest (Codes → Codes zum Behalten auswählen). Pausieren, Fortsetzen, Archivieren, Exportieren, Herunterladen und Löschen funktionieren weiterhin."
+      "frozen": "Dieser Code ist eingefroren: Der Workspace nutzt den Plan Kostenlos mit mehr aktiven Codes, als Kostenlos enthält. Deshalb lassen sich Ziel, Design und Optionen nicht ändern. Upgrade den Workspace oder wähle diesen Code als einen der Codes aus, die du behalten möchtest (Codes → Codes zum Behalten auswählen). Pausieren, Fortsetzen, Archivieren, Herunterladen und Löschen funktionieren weiterhin."
     },
     "customDomains": {
       "signIn": "Melde dich an, um eigene Domains zu verwalten.",

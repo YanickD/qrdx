@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Archivez-en un pour libérer de la place.} landingPages {Supprimez-en une pour libérer de la place.} storage {Supprimez les fichiers dont vous n’avez plus besoin pour libérer de la place.} teamSeats {Révoquez une invitation en attente pour libérer de la place.} customDomains {Retirez-en un pour libérer de la place.} savedThemes {Supprimez-en un pour libérer de la place.} oauthApps {Supprimez-en une pour libérer de la place.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Les codes existants continuent de rediriger.} landingPages {Les pages existantes restent en ligne.} formResponses {Les pages restent en ligne. Les formulaires acceptent de nouveau des réponses après la réinitialisation.} storage {Les fichiers que vous avez importés restent disponibles.} customDomains {Les domaines connectés continuent de fonctionner.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "En savoir plus"
     }
   },
   "community": {
@@ -6018,7 +6021,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Quand les gens scannent",
           "lastDays": "{days, number} derniers jours, {timeZone}",
+          "lastMonths": "{months, plural, one {Dernier mois} other {# derniers mois}}, {timeZone}",
           "lastDaysBusiest": "{days, number} derniers jours, {timeZone} · heure de pointe {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {Dernier mois} other {# derniers mois}}, {timeZone} · heure de pointe {hour}:00",
           "hourOfDay": "Heure du jour",
           "dayOfWeek": "Jour de la semaine",
           "aBSplit": "Répartition A/B",
@@ -6079,13 +6084,11 @@
           "scansPerIntervalSince": "Scans par {interval, select, week {semaine} month {mois} other {jour}}, depuis le {date} (UTC)"
         },
         "analyticsLock": {
-          "title": "Passez à une offre supérieure pour voir les statistiques de ce code",
-          "body": "Ce code dépasse la limite de l’offre Gratuit : ses graphiques et ses détails nécessitent une offre supérieure. Chaque scan est toujours enregistré : passez à une offre supérieure pour tous les voir, ou conservez ce code à la place d’un autre.",
+          "title": "Les statistiques de ce code exigent une mise à niveau",
+          "body": "Il dépasse la limite de codes actifs du plan Gratuit. Chaque scan est toujours enregistré : passez à une offre supérieure pour voir ses graphiques et ses répartitions.",
           "stillRecorded": "Chaque scan est toujours enregistré",
           "upgrade": "Passer à une offre supérieure",
-          "choose": "Choisir les codes à conserver",
           "askUpgrade": "Demandez à un propriétaire de l’espace de travail ou à un membre chargé de la facturation de changer d’offre.",
-          "askChoose": "Un propriétaire, un administrateur ou un membre de cet espace de travail peut choisir les codes à conserver.",
           "dataDownload": "<link>Télécharger mes données</link> dans les Paramètres inclut toujours chaque scan des codes que vous avez créés."
         },
         "changeTypeDialog": {
@@ -6316,10 +6319,12 @@
           "noOneSharedTheirLocation": "Personne n’a partagé sa position sur cette période.",
           "preciseLocations": "Positions précises",
           "sharedByScannersWhoAllowed": "Partagées par les personnes qui ont accepté, arrondies à environ 100 m. Distinctes des pays et villes basés sur l’adresse IP ci-dessus. {days, number} derniers jours.",
+          "sharedByScannersWhoAllowedMonths": "Partagée par les personnes qui ont autorisé le partage, arrondie à environ 100 m. Distincte des pays et des villes déterminés par adresse IP ci-dessus. {months, plural, one {Dernier mois.} other {# derniers mois.}}",
           "asked": "Demandées",
           "shared": "Partagées",
           "allowed": "Autorisées",
           "noScansAskedForA": "Aucun scan n’a encore demandé de position au cours des {days, number} derniers jours.",
+          "noScansAskedForAMonths": "{months, plural, one {Aucun scan n’a encore demandé de position au cours du dernier mois.} other {Aucun scan n’a encore demandé de position au cours des # derniers mois.}}",
           "thisCodeDoesntAskScanners": "Ce code ne demande pas leur position aux personnes qui scannent.",
           "sharedByScannersWhoAllowedSince": "Partagé par les utilisateurs qui ont autorisé le scan avec localisation, arrondi à environ 100 m. Distinct des pays et villes déterminés par IP ci-dessus. Depuis le {date}.",
           "noScansAskedForASince": "Aucun scan n’a demandé de localisation depuis le {date}."
@@ -6620,7 +6625,7 @@
           "editDesignInPlayground": "Modifier le design dans Playground",
           "printReadyFile": "PDF ou EPS prêt à imprimer",
           "shortLinkCopied": "Lien court copié",
-          "frozenNote": "Gelé : cet espace de travail est sur l’offre Gratuit avec plus de codes actifs que cette offre n’en inclut. Ce code continue donc de rediriger et d’enregistrer les scans, mais il ne peut pas être modifié et ses statistiques nécessitent une offre supérieure pour être consultées. Mettre en pause, reprendre, archiver, exporter et télécharger restent possibles.",
+          "frozenNote": "Gelé : cet espace de travail est sur le plan Gratuit avec plus de codes actifs que ce plan n’en inclut. Ce code continue donc de rediriger et d’enregistrer les scans, mais il ne peut pas être modifié et ses statistiques nécessitent une mise à niveau pour être consultées. La mise en pause, la reprise, l’archivage et le téléchargement fonctionnent toujours.",
           "frozenUpgrade": "Améliorer",
           "frozenChoose": "Choisir les codes à garder",
           "howItWorks": "Comment ça marche"
@@ -9988,7 +9993,7 @@
       "scanLimitMax": "La limite de scans est trop élevée",
       "planRequired": "Les mots de passe, les planifications, les limites de scans et les URL de secours font partie de Pro.",
       "endBeforeStart": "La date de fin doit être postérieure à la date de début",
-      "frozen": "Ce code est gelé : l’espace de travail est sur le plan Gratuit avec plus de codes actifs que ce plan n’en inclut, donc sa destination, son design et ses options ne peuvent pas être modifiés. Passez l’espace de travail à un plan supérieur, ou choisissez ce code parmi ceux à conserver (Codes → Choisir les codes à garder). La mise en pause, la reprise, l’archivage, l’export, le téléchargement et la suppression restent possibles."
+      "frozen": "Ce code est gelé : l’espace de travail est sur Gratuit avec plus de codes actifs que Gratuit n’en inclut, donc sa destination, son design et ses options ne peuvent pas être modifiés. Passez l’espace de travail à un plan supérieur, ou choisissez celui-ci parmi les codes à conserver (Codes → Choisir les codes à conserver). La mise en pause, la reprise, l’archivage, le téléchargement et la suppression restent disponibles."
     },
     "marketing": {
       "signIn": "Connectez-vous pour gérer ce code.",
@@ -10007,7 +10012,7 @@
         "conversions": "{plan, select, pro {Le suivi des conversions est une fonctionnalité Pro.} business {Le suivi des conversions est une fonctionnalité Business.} other {Le suivi des conversions n’est pas inclus dans votre offre.}} Vous pouvez toujours désactiver ou supprimer ce qui est déjà configuré.",
         "preciseLocation": "{plan, select, pro {La localisation précise des scans est une fonctionnalité Pro.} business {La localisation précise des scans est une fonctionnalité Business.} other {La localisation précise des scans n’est pas incluse dans votre offre.}} Vous pouvez toujours désactiver ou supprimer ce qui est déjà configuré."
       },
-      "frozen": "Ce code est gelé : l’espace de travail est sur le plan Gratuit avec plus de codes actifs que ce plan n’en inclut, donc sa destination, son design et ses options ne peuvent pas être modifiés. Passez l’espace de travail à un plan supérieur, ou choisissez ce code parmi ceux à conserver (Codes → Choisir les codes à garder). La mise en pause, la reprise, l’archivage, l’export, le téléchargement et la suppression restent possibles."
+      "frozen": "Ce code est gelé : l’espace de travail est sur Gratuit avec plus de codes actifs que Gratuit n’en inclut, donc sa destination, son design et ses options ne peuvent pas être modifiés. Passez l’espace de travail à un plan supérieur, ou choisissez celui-ci parmi les codes à conserver (Codes → Choisir les codes à conserver). La mise en pause, la reprise, l’archivage, le téléchargement et la suppression restent disponibles."
     },
     "landingPages": {
       "signIn": "Connectez-vous pour gérer les pages.",
@@ -10024,7 +10029,7 @@
       "signIn": "Connectez-vous pour gérer les QR codes dynamiques.",
       "failed": "Une erreur s’est produite.",
       "nothingToUpdate": "Rien à mettre à jour",
-      "frozen": "Ce code est gelé : l’espace de travail est sur le plan Gratuit avec plus de codes actifs que ce plan n’en inclut, donc sa destination, son design et ses options ne peuvent pas être modifiés. Passez l’espace de travail à un plan supérieur, ou choisissez ce code parmi ceux à conserver (Codes → Choisir les codes à garder). La mise en pause, la reprise, l’archivage, l’export, le téléchargement et la suppression restent possibles."
+      "frozen": "Ce code est gelé : l’espace de travail est sur Gratuit avec plus de codes actifs que Gratuit n’en inclut, donc sa destination, son design et ses options ne peuvent pas être modifiés. Passez l’espace de travail à un plan supérieur, ou choisissez celui-ci parmi les codes à conserver (Codes → Choisir les codes à conserver). La mise en pause, la reprise, l’archivage, le téléchargement et la suppression restent disponibles."
     },
     "customDomains": {
       "signIn": "Connectez-vous pour gérer les domaines personnalisés.",

@@ -13375,6 +13375,10 @@
     "source": "a44a85998197",
     "status": "machine"
   },
+  "limits.upgradeGate.learnMore": {
+    "source": "1445799c033a",
+    "status": "machine"
+  },
   "community.browseLayout.filters": {
     "source": "546ebb8eb993",
     "status": "machine"
@@ -19219,8 +19223,16 @@
     "source": "d9a8cd7b8943",
     "status": "machine"
   },
+  "app.dashboard.codes.analyticsExtra.lastMonths": {
+    "source": "bc6c2dd9149c",
+    "status": "machine"
+  },
   "app.dashboard.codes.analyticsExtra.lastDaysBusiest": {
     "source": "d4ba5627e88f",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsExtra.lastMonthsBusiest": {
+    "source": "b5b269b3da1a",
     "status": "machine"
   },
   "app.dashboard.codes.analyticsExtra.hourOfDay": {
@@ -19448,11 +19460,11 @@
     "status": "machine"
   },
   "app.dashboard.codes.analyticsLock.title": {
-    "source": "e53e8d7f3cf3",
+    "source": "6d26bed9d187",
     "status": "machine"
   },
   "app.dashboard.codes.analyticsLock.body": {
-    "source": "91cb1285419e",
+    "source": "7738a1384418",
     "status": "machine"
   },
   "app.dashboard.codes.analyticsLock.stillRecorded": {
@@ -19463,16 +19475,8 @@
     "source": "d43012df4f9e",
     "status": "machine"
   },
-  "app.dashboard.codes.analyticsLock.choose": {
-    "source": "786d2606cb7d",
-    "status": "machine"
-  },
   "app.dashboard.codes.analyticsLock.askUpgrade": {
     "source": "367621bce527",
-    "status": "machine"
-  },
-  "app.dashboard.codes.analyticsLock.askChoose": {
-    "source": "ae826be8fe33",
     "status": "machine"
   },
   "app.dashboard.codes.analyticsLock.dataDownload": {
@@ -20251,6 +20255,10 @@
     "source": "6466d274c932",
     "status": "machine"
   },
+  "app.dashboard.codes.preciseLocationsCard.sharedByScannersWhoAllowedMonths": {
+    "source": "337d423129a5",
+    "status": "machine"
+  },
   "app.dashboard.codes.preciseLocationsCard.asked": {
     "source": "821c038b7a77",
     "status": "machine"
@@ -20265,6 +20273,10 @@
   },
   "app.dashboard.codes.preciseLocationsCard.noScansAskedForA": {
     "source": "5f7ac8b9fc78",
+    "status": "machine"
+  },
+  "app.dashboard.codes.preciseLocationsCard.noScansAskedForAMonths": {
+    "source": "05407021f1b5",
     "status": "machine"
   },
   "app.dashboard.codes.preciseLocationsCard.thisCodeDoesntAskScanners": {
@@ -21300,7 +21312,7 @@
     "status": "machine"
   },
   "app.dashboard.codes.codeOverview.frozenNote": {
-    "source": "03db2bfe58f9",
+    "source": "1e648fcf789b",
     "status": "machine"
   },
   "app.dashboard.codes.codeOverview.frozenUpgrade": {
@@ -32284,7 +32296,7 @@
     "status": "machine"
   },
   "codeActions.lifecycle.frozen": {
-    "source": "942f97b4b42c",
+    "source": "5c783aaede0b",
     "status": "machine"
   },
   "codeActions.marketing.signIn": {
@@ -32344,7 +32356,7 @@
     "status": "machine"
   },
   "codeActions.marketing.frozen": {
-    "source": "942f97b4b42c",
+    "source": "5c783aaede0b",
     "status": "machine"
   },
   "codeActions.landingPages.signIn": {
@@ -32388,7 +32400,7 @@
     "status": "machine"
   },
   "codeActions.qrCodes.frozen": {
-    "source": "942f97b4b42c",
+    "source": "5c783aaede0b",
     "status": "machine"
   },
   "codeActions.customDomains.signIn": {

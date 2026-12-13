@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {封存一個以騰出空間。} landingPages {刪除一個以騰出空間。} storage {刪除不再需要的檔案以騰出空間。} teamSeats {撤銷一則待處理的邀請以騰出空間。} customDomains {移除一個以騰出空間。} savedThemes {刪除一個以騰出空間。} oauthApps {刪除一個以騰出空間。} other {}}",
         "keeps": "{meter, select, dynamicCodes {現有的 QR 碼會持續重新導向。} landingPages {現有的頁面會維持上線。} formResponses {頁面會維持上線。重設後，表單會再次接受回覆。} storage {你已上傳的檔案仍可使用。} customDomains {已連結的網域會持續運作。} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "了解更多"
     }
   },
   "community": {
@@ -6018,7 +6021,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "掃描時段分布",
           "lastDays": "最近 {days, number} 天，{timeZone}",
+          "lastMonths": "{months, plural, one {最近一個月} other {最近 # 個月}}，{timeZone}",
           "lastDaysBusiest": "最近 {days, number} 天，{timeZone} · 最熱門時段 {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {最近一個月} other {最近 # 個月}}，{timeZone} · 最忙碌時段 {hour}:00",
           "hourOfDay": "一天中的時段",
           "dayOfWeek": "星期",
           "aBSplit": "A/B 分流",
@@ -6079,13 +6084,11 @@
           "scansPerIntervalSince": "自 {date} 起（UTC），每{interval, select, week {週} month {月} other {日}}掃描次數"
         },
         "analyticsLock": {
-          "title": "升級即可查看此 QR 碼的分析",
-          "body": "此 QR 碼已超出免費版上限，其圖表與明細需要升級才能查看。每一次掃描仍會記錄：升級後即可查看全部，或改為保留此 QR 碼並放棄另一個。",
+          "title": "此 QR 碼的分析需要升級方案",
+          "body": "此 QR 碼已超出免費版的啟用中 QR 碼上限。每次掃描仍會記錄：升級後即可查看圖表與細項分析。",
           "stillRecorded": "每一次掃描仍會記錄",
           "upgrade": "升級以查看",
-          "choose": "選擇要保留的 QR 碼",
           "askUpgrade": "請洽工作區擁有者或帳務成員進行升級。",
-          "askChoose": "此工作區的擁有者、管理員或成員可以選擇要保留的 QR 碼。",
           "dataDownload": "在設定中<link>下載我的資料</link>，一律包含你所建立 QR 碼的每一次掃描。"
         },
         "changeTypeDialog": {
@@ -6316,10 +6319,12 @@
           "noOneSharedTheirLocation": "此期間沒有人分享位置。",
           "preciseLocations": "精確位置",
           "sharedByScannersWhoAllowed": "由允許分享的掃描者提供，四捨五入至約 100 公尺，與上方依 IP 判斷的國家和城市分開。最近 {days, number} 天。",
+          "sharedByScannersWhoAllowedMonths": "由允許分享位置的掃描者提供，已四捨五入至約 100 公尺。與上方依 IP 判定的國家和城市分開統計。{months, plural, one {最近一個月。} other {最近 # 個月。}}",
           "asked": "已詢問",
           "shared": "已分享",
           "allowed": "已允許",
           "noScansAskedForA": "最近 {days, number} 天內尚無詢問位置的掃描。",
+          "noScansAskedForAMonths": "{months, plural, one {最近一個月內還沒有任何掃描要求提供位置。} other {最近 # 個月內還沒有任何掃描要求提供位置。}}",
           "thisCodeDoesntAskScanners": "此 QR 碼不會詢問掃描者的位置。",
           "sharedByScannersWhoAllowedSince": "由允許分享的掃描者提供，四捨五入至約 100 公尺，與上方依 IP 判斷的國家和城市分開。自 {date} 起。",
           "noScansAskedForASince": "自 {date} 起尚無詢問位置的掃描。"
@@ -6620,7 +6625,7 @@
           "editDesignInPlayground": "在 Playground 中編輯設計",
           "printReadyFile": "可直接印刷的 PDF 或 EPS",
           "shortLinkCopied": "已複製短連結",
-          "frozenNote": "凍結：此工作區使用免費版，且啟用中的 QR 碼數量超過免費版的額度，因此這個 QR 碼仍會繼續重新導向並記錄掃描，但無法變更，其分析需要升級才能查看。暫停、恢復、封存、匯出與下載仍可使用。",
+          "frozenNote": "凍結：此工作區使用免費版，且啟用中的 QR 碼數量超出免費版包含的額度，因此這個 QR 碼仍會繼續轉址並記錄掃描，但無法修改，也需要升級才能查看其分析。暫停、恢復、封存與下載仍可使用。",
           "frozenUpgrade": "升級",
           "frozenChoose": "選擇要保留的 QR 碼",
           "howItWorks": "運作方式"
@@ -9988,7 +9993,7 @@
       "scanLimitMax": "掃描次數上限過高",
       "planRequired": "密碼、排程、掃描次數上限和備用網址屬於 Pro 方案的功能。",
       "endBeforeStart": "結束日期必須晚於開始日期",
-      "frozen": "此 QR 碼已凍結：工作區目前為免費版，且啟用中的 QR 碼數量超過免費版的額度，因此無法變更其目的地、設計和選項。請升級工作區，或將此 QR 碼選為要保留的 QR 碼之一（QR 碼 → 選擇要保留的 QR 碼）。暫停、恢復、封存、匯出、下載和刪除仍可使用。"
+      "frozen": "此代碼已凍結：工作區目前使用免費版，且啟用中的代碼數量超過免費版所含的數量，因此無法變更其目的地、設計與選項。請升級工作區，或將此代碼選為要保留的代碼（代碼 → 選擇要保留的代碼）。暫停、恢復、封存、下載與刪除仍可使用。"
     },
     "marketing": {
       "signIn": "請登入以管理此 QR 碼。",
@@ -10007,7 +10012,7 @@
         "conversions": "{plan, select, pro {轉換追蹤是 Pro 方案的功能。} business {轉換追蹤是 Business 方案的功能。} other {你的方案不包含轉換追蹤。}}你仍可關閉或移除已設定的項目。",
         "preciseLocation": "{plan, select, pro {精確掃描位置是 Pro 方案的功能。} business {精確掃描位置是 Business 方案的功能。} other {你的方案不包含精確掃描位置。}}你仍可關閉或移除已設定的項目。"
       },
-      "frozen": "此 QR 碼已凍結：工作區目前為免費版，且啟用中的 QR 碼數量超過免費版的額度，因此無法變更其目的地、設計和選項。請升級工作區，或將此 QR 碼選為要保留的 QR 碼之一（QR 碼 → 選擇要保留的 QR 碼）。暫停、恢復、封存、匯出、下載和刪除仍可使用。"
+      "frozen": "此代碼已凍結：工作區目前使用免費版，且啟用中的代碼數量超過免費版所含的數量，因此無法變更其目的地、設計與選項。請升級工作區，或將此代碼選為要保留的代碼（代碼 → 選擇要保留的代碼）。暫停、恢復、封存、下載與刪除仍可使用。"
     },
     "landingPages": {
       "signIn": "請登入以管理頁面。",
@@ -10024,7 +10029,7 @@
       "signIn": "請登入以管理動態 QR 碼。",
       "failed": "發生錯誤。",
       "nothingToUpdate": "沒有需要更新的內容",
-      "frozen": "此 QR 碼已凍結：工作區目前為免費版，且啟用中的 QR 碼數量超過免費版的額度，因此無法變更它的目的地、設計和選項。請升級工作區，或將此 QR 碼選為要保留的 QR 碼（QR 碼 → 選擇要保留的 QR 碼）。暫停、恢復、封存、匯出、下載和刪除仍可使用。"
+      "frozen": "此代碼已凍結：工作區目前使用免費版，且啟用中的代碼數量超過免費版所含的數量，因此無法變更其目的地、設計與選項。請升級工作區，或將此代碼選為要保留的代碼（代碼 → 選擇要保留的代碼）。暫停、恢復、封存、下載與刪除仍可使用。"
     },
     "customDomains": {
       "signIn": "請登入以管理自訂網域。",

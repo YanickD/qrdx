@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {归档一个以腾出空间。} landingPages {删除一个以腾出空间。} storage {删除不再需要的文件以腾出空间。} teamSeats {撤销一个待处理的邀请以腾出空间。} customDomains {移除一个以腾出空间。} savedThemes {删除一个以腾出空间。} oauthApps {删除一个以腾出空间。} other {}}",
         "keeps": "{meter, select, dynamicCodes {现有二维码将继续跳转。} landingPages {现有页面保持在线。} formResponses {页面保持在线。重置后，表单将重新接收回复。} storage {你已上传的文件仍可使用。} customDomains {已连接的域名继续可用。} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "了解更多"
     }
   },
   "community": {
@@ -6018,7 +6021,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "扫描时间分布",
           "lastDays": "最近 {days, number} 天，{timeZone}",
+          "lastMonths": "{months, plural, other {最近 # 个月}}，{timeZone}",
           "lastDaysBusiest": "最近 {days, number} 天，{timeZone} · 高峰时段 {hour}:00",
+          "lastMonthsBusiest": "{months, plural, other {最近 # 个月}}，{timeZone} · 最忙时段 {hour}:00",
           "hourOfDay": "一天中的时段",
           "dayOfWeek": "星期",
           "aBSplit": "A/B 分流",
@@ -6079,13 +6084,11 @@
           "scansPerIntervalSince": "每{interval, select, week {周} month {月} other {天}}扫描量，自 {date} 起（UTC）"
         },
         "analyticsLock": {
-          "title": "升级以查看此二维码的数据分析",
-          "body": "此二维码已超出免费版限额，其图表和明细需要升级后才能查看。每一次扫描仍会被记录：升级即可查看全部，也可以改为保留此二维码而不保留其他二维码。",
+          "title": "此二维码的分析数据需升级后查看",
+          "body": "它已超出免费版的活跃二维码数量上限。每次扫描仍会被记录：升级后即可查看其图表和细分数据。",
           "stillRecorded": "每一次扫描仍会被记录",
           "upgrade": "升级后查看",
-          "choose": "选择要保留的二维码",
           "askUpgrade": "请联系工作区所有者或账单成员进行升级。",
-          "askChoose": "此工作区的所有者、管理员或成员可以选择要保留哪些二维码。",
           "dataDownload": "设置中的<link>下载我的数据</link>始终包含您所创建二维码的每一次扫描。"
         },
         "changeTypeDialog": {
@@ -6316,10 +6319,12 @@
           "noOneSharedTheirLocation": "此期间没有人共享位置。",
           "preciseLocations": "精确位置",
           "sharedByScannersWhoAllowed": "由允许共享的扫描者提供，取整到约 100 米，与上方基于 IP 的国家和城市分开统计。最近 {days, number} 天。",
+          "sharedByScannersWhoAllowedMonths": "由允许共享位置的扫描者提供，已四舍五入至约 100 米。与上方基于 IP 的国家和城市数据相互独立。{months, plural, other {最近 # 个月。}}",
           "asked": "已询问",
           "shared": "已共享",
           "allowed": "已允许",
           "noScansAskedForA": "最近 {days, number} 天内还没有请求位置的扫描。",
+          "noScansAskedForAMonths": "{months, plural, other {最近 # 个月内暂无扫描请求位置信息。}}",
           "thisCodeDoesntAskScanners": "此二维码不会向扫描者请求位置。",
           "sharedByScannersWhoAllowedSince": "由允许共享位置的扫描者提供，取整至约 100 米。与上方基于 IP 的国家和城市数据相互独立。自 {date} 起。",
           "noScansAskedForASince": "自 {date} 起，暂无扫描请求位置信息。"
@@ -6620,7 +6625,7 @@
           "editDesignInPlayground": "在 Playground 中编辑设计",
           "printReadyFile": "可直接印刷的 PDF 或 EPS",
           "shortLinkCopied": "短链接已复制",
-          "frozenNote": "已冻结：此工作区使用免费版，且活跃二维码数量超过免费版所含数量，因此该二维码仍会继续跳转并记录扫描，但无法修改，需升级后才能查看其数据分析。暂停、恢复、归档、导出和下载仍可使用。",
+          "frozenNote": "冻结：此工作区使用免费版，活跃二维码数量超出免费版包含的数量，因此该二维码仍会继续跳转并记录扫描，但无法修改，其分析数据需升级后才能查看。暂停、恢复、归档和下载仍可使用。",
           "frozenUpgrade": "升级",
           "frozenChoose": "选择要保留的二维码",
           "howItWorks": "工作原理"
@@ -9988,7 +9993,7 @@
       "scanLimitMax": "扫描次数上限过高",
       "planRequired": "密码、定时、扫描次数上限和备用网址属于 Pro 功能。",
       "endBeforeStart": "结束日期必须晚于开始日期",
-      "frozen": "此二维码已冻结：工作区使用免费版，但活跃二维码数量超出了免费版包含的数量，因此无法更改其目标地址、设计和选项。请升级工作区，或将其选为要保留的二维码之一（二维码 → 选择要保留的二维码）。暂停、恢复、归档、导出、下载和删除仍可使用。"
+      "frozen": "此二维码已冻结：工作区使用免费版，且活跃二维码数量超出免费版包含的数量，因此无法更改其目标地址、设计和选项。请升级工作区，或将其选为要保留的二维码之一（二维码 → 选择要保留的二维码）。暂停、恢复、归档、下载和删除仍可使用。"
     },
     "marketing": {
       "signIn": "请登录后管理此二维码。",
@@ -10007,7 +10012,7 @@
         "conversions": "{plan, select, pro {转化跟踪是 Pro 功能。} business {转化跟踪是 Business 功能。} other {您的套餐不包含转化跟踪。}}您仍可以关闭或移除已设置的内容。",
         "preciseLocation": "{plan, select, pro {精确扫描位置是 Pro 功能。} business {精确扫描位置是 Business 功能。} other {您的套餐不包含精确扫描位置。}}您仍可以关闭或移除已设置的内容。"
       },
-      "frozen": "此二维码已冻结：工作区使用免费版，但活跃二维码数量超出了免费版包含的数量，因此无法更改其目标地址、设计和选项。请升级工作区，或将其选为要保留的二维码之一（二维码 → 选择要保留的二维码）。暂停、恢复、归档、导出、下载和删除仍可使用。"
+      "frozen": "此二维码已冻结：工作区使用免费版，且活跃二维码数量超出免费版包含的数量，因此无法更改其目标地址、设计和选项。请升级工作区，或将其选为要保留的二维码之一（二维码 → 选择要保留的二维码）。暂停、恢复、归档、下载和删除仍可使用。"
     },
     "landingPages": {
       "signIn": "请登录后管理页面。",
@@ -10024,7 +10029,7 @@
       "signIn": "请登录后管理动态二维码。",
       "failed": "出了点问题。",
       "nothingToUpdate": "没有需要更新的内容",
-      "frozen": "此二维码已冻结：工作区使用免费版，但活跃二维码数量超出了免费版包含的数量，因此无法更改其目标地址、设计和选项。请升级工作区，或将其选为要保留的二维码之一（二维码 → 选择要保留的二维码）。暂停、恢复、归档、导出、下载和删除仍可使用。"
+      "frozen": "此二维码已冻结：工作区使用免费版，且活跃二维码数量超出免费版包含的数量，因此无法更改其目标地址、设计和选项。请升级工作区，或将其选为要保留的二维码之一（二维码 → 选择要保留的二维码）。暂停、恢复、归档、下载和删除仍可使用。"
     },
     "customDomains": {
       "signIn": "请登录后管理自定义域名。",

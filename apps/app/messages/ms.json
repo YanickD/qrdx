@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Arkibkan satu untuk mewujudkan ruang.} landingPages {Padam satu untuk mewujudkan ruang.} storage {Padam fail yang anda tidak perlukan lagi untuk mewujudkan ruang.} teamSeats {Batalkan jemputan yang belum diterima untuk mewujudkan ruang.} customDomains {Alih keluar satu untuk mewujudkan ruang.} savedThemes {Padam satu untuk mewujudkan ruang.} oauthApps {Padam satu untuk mewujudkan ruang.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Kod sedia ada terus mengubah hala.} landingPages {Halaman sedia ada kekal aktif.} formResponses {Halaman kekal aktif. Borang menerima respons semula selepas penetapan semula.} storage {Fail yang anda muat naik kekal tersedia.} customDomains {Domain yang disambungkan terus berfungsi.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "Ketahui lebih lanjut"
     }
   },
   "community": {
@@ -6018,7 +6021,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Bila orang mengimbas",
           "lastDays": "{days, number} hari lalu, {timeZone}",
+          "lastMonths": "{months, plural, one {Bulan lepas} other {# bulan lepas}}, {timeZone}",
           "lastDaysBusiest": "{days, number} hari lalu, {timeZone} · jam tersibuk {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {Bulan lepas} other {# bulan lepas}}, {timeZone} · jam tersibuk {hour}:00",
           "hourOfDay": "Jam dalam sehari",
           "dayOfWeek": "Hari dalam minggu",
           "aBSplit": "Pecahan A/B",
@@ -6079,13 +6084,11 @@
           "scansPerIntervalSince": "Imbasan setiap {interval, select, week {minggu} month {bulan} other {hari}}, sejak {date} (UTC)"
         },
         "analyticsLock": {
-          "title": "Naik taraf untuk melihat analitik kod ini",
-          "body": "Kod ini melebihi had Percuma, jadi carta dan pecahannya memerlukan naik taraf. Setiap imbasan masih direkodkan: naik taraf untuk melihat semuanya, atau kekalkan kod ini dan bukannya kod lain.",
+          "title": "Analitik kod ini memerlukan naik taraf",
+          "body": "Kod ini melebihi had kod aktif pelan Percuma. Setiap imbasan masih direkodkan: naik taraf untuk melihat carta dan pecahannya.",
           "stillRecorded": "Setiap imbasan masih direkodkan",
           "upgrade": "Naik taraf untuk melihat",
-          "choose": "Pilih kod yang mahu dikekalkan",
           "askUpgrade": "Minta pemilik ruang kerja atau ahli bil untuk naik taraf.",
-          "askChoose": "Pemilik, pentadbir atau ahli ruang kerja ini boleh memilih kod yang mahu dikekalkan.",
           "dataDownload": "<link>Muat turun data saya</link> dalam Tetapan sentiasa merangkumi setiap imbasan kod yang anda buat."
         },
         "changeTypeDialog": {
@@ -6316,10 +6319,12 @@
           "noOneSharedTheirLocation": "Tiada sesiapa berkongsi lokasi mereka dalam tempoh ini.",
           "preciseLocations": "Lokasi tepat",
           "sharedByScannersWhoAllowed": "Dikongsi oleh pengimbas yang membenarkannya, dibundarkan kepada kira-kira 100 m. Berasingan daripada negara dan bandar berasaskan IP di atas. {days, number} hari lepas.",
+          "sharedByScannersWhoAllowedMonths": "Dikongsi oleh pengimbas yang membenarkannya, dibundarkan kepada kira-kira 100 m. Berasingan daripada negara dan bandar berdasarkan IP di atas. {months, plural, one {Bulan lepas.} other {# bulan lepas.}}",
           "asked": "Ditanya",
           "shared": "Dikongsi",
           "allowed": "Dibenarkan",
           "noScansAskedForA": "Belum ada imbasan yang diminta lokasi dalam {days, number} hari lepas.",
+          "noScansAskedForAMonths": "{months, plural, one {Belum ada imbasan yang meminta lokasi dalam bulan lepas.} other {Belum ada imbasan yang meminta lokasi dalam # bulan lepas.}}",
           "thisCodeDoesntAskScanners": "Kod ini tidak meminta lokasi daripada pengimbas.",
           "sharedByScannersWhoAllowedSince": "Dikongsi oleh pengimbas yang membenarkannya, dibundarkan kepada kira-kira 100 m. Berasingan daripada negara dan bandar berasaskan IP di atas. Sejak {date}.",
           "noScansAskedForASince": "Belum ada imbasan yang diminta lokasi sejak {date}."
@@ -6620,7 +6625,7 @@
           "editDesignInPlayground": "Edit reka bentuk dalam Playground",
           "printReadyFile": "PDF atau EPS sedia cetak",
           "shortLinkCopied": "Pautan pendek disalin",
-          "frozenNote": "Dibekukan: ruang kerja ini menggunakan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam Percuma, jadi kod ini terus mengubah hala dan merekod imbasan, tetapi tidak boleh diubah dan analitiknya memerlukan naik taraf untuk dilihat. Jeda, sambung semula, arkib, eksport dan muat turun masih berfungsi.",
+          "frozenNote": "Dibekukan: ruang kerja ini menggunakan pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam pelan Percuma, jadi kod ini terus mengubah hala dan merekodkan imbasan, tetapi tidak boleh diubah dan analitiknya memerlukan naik taraf untuk dilihat. Jeda, sambung semula, arkib dan muat turun masih berfungsi.",
           "frozenUpgrade": "Naik taraf",
           "frozenChoose": "Pilih kod yang ingin disimpan",
           "howItWorks": "Cara ia berfungsi"
@@ -9988,7 +9993,7 @@
       "scanLimitMax": "Had imbasan terlalu tinggi",
       "planRequired": "Kata laluan, jadual, had imbasan dan URL sandaran ialah sebahagian daripada Pro.",
       "endBeforeStart": "Tarikh tamat mestilah selepas tarikh mula",
-      "frozen": "Kod ini dibekukan: ruang kerja berada pada pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam pelan Percuma, jadi destinasi, reka bentuk dan pilihannya tidak boleh diubah. Naik taraf ruang kerja, atau pilih kod ini sebagai salah satu kod yang ingin dikekalkan (Kod → Pilih kod yang ingin dikekalkan). Menjeda, menyambung semula, mengarkib, mengeksport, memuat turun dan memadam masih berfungsi."
+      "frozen": "Kod ini dibekukan: ruang kerja berada pada pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam Percuma, jadi destinasi, reka bentuk dan pilihannya tidak boleh diubah. Naik taraf ruang kerja, atau pilih kod ini sebagai salah satu kod yang ingin dikekalkan (Kod → Pilih kod yang ingin dikekalkan). Menjeda, menyambung semula, mengarkib, memuat turun dan memadam masih berfungsi."
     },
     "marketing": {
       "signIn": "Log masuk untuk urus kod ini.",
@@ -10007,7 +10012,7 @@
         "conversions": "{plan, select, pro {Penjejakan penukaran ialah ciri Pro.} business {Penjejakan penukaran ialah ciri Business.} other {Penjejakan penukaran tiada dalam pelan anda.}} Anda masih boleh mematikan atau mengalih keluar apa yang telah disediakan.",
         "preciseLocation": "{plan, select, pro {Lokasi imbasan tepat ialah ciri Pro.} business {Lokasi imbasan tepat ialah ciri Business.} other {Lokasi imbasan tepat tiada dalam pelan anda.}} Anda masih boleh mematikan atau mengalih keluar apa yang telah disediakan."
       },
-      "frozen": "Kod ini dibekukan: ruang kerja berada pada pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam pelan Percuma, jadi destinasi, reka bentuk dan pilihannya tidak boleh diubah. Naik taraf ruang kerja, atau pilih kod ini sebagai salah satu kod yang ingin dikekalkan (Kod → Pilih kod yang ingin dikekalkan). Menjeda, menyambung semula, mengarkib, mengeksport, memuat turun dan memadam masih berfungsi."
+      "frozen": "Kod ini dibekukan: ruang kerja berada pada pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam Percuma, jadi destinasi, reka bentuk dan pilihannya tidak boleh diubah. Naik taraf ruang kerja, atau pilih kod ini sebagai salah satu kod yang ingin dikekalkan (Kod → Pilih kod yang ingin dikekalkan). Menjeda, menyambung semula, mengarkib, memuat turun dan memadam masih berfungsi."
     },
     "landingPages": {
       "signIn": "Log masuk untuk urus halaman.",
@@ -10024,7 +10029,7 @@
       "signIn": "Log masuk untuk mengurus kod QR dinamik.",
       "failed": "Sesuatu telah berlaku.",
       "nothingToUpdate": "Tiada apa untuk dikemas kini",
-      "frozen": "Kod ini dibekukan: ruang kerja berada pada pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam Percuma, jadi destinasi, reka bentuk dan pilihannya tidak boleh diubah. Naik taraf ruang kerja, atau pilih kod ini sebagai salah satu kod yang dikekalkan (Kod → Pilih kod yang ingin dikekalkan). Menjeda, menyambung semula, mengarkib, mengeksport, memuat turun dan memadam masih berfungsi."
+      "frozen": "Kod ini dibekukan: ruang kerja berada pada pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam Percuma, jadi destinasi, reka bentuk dan pilihannya tidak boleh diubah. Naik taraf ruang kerja, atau pilih kod ini sebagai salah satu kod yang ingin dikekalkan (Kod → Pilih kod yang ingin dikekalkan). Menjeda, menyambung semula, mengarkib, memuat turun dan memadam masih berfungsi."
     },
     "customDomains": {
       "signIn": "Log masuk untuk mengurus domain tersuai.",
