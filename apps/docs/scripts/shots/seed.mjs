@@ -12,7 +12,7 @@
 // shared database. Deterministic: the same rows every run, with dates
 // relative to today so the analytics charts always show the last six weeks.
 import { createHash, randomBytes } from "node:crypto";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import bcrypt from "bcryptjs";
@@ -106,16 +106,6 @@ const digest = (userId) =>
     .slice(0, 32);
 const ownWorkspaceId = (userId) => `ws_${digest(userId)}`;
 const ownWorkspaceMemberId = (userId) => `wsm_${digest(userId)}`;
-
-/** apps/app/content/changelog, so every entry counts as dismissed. */
-const CHANGELOG_SLUGS = (() => {
-  const dir = join(repoRoot, "apps", "app", "content", "changelog");
-  return existsSync(dir)
-    ? readdirSync(dir)
-        .filter((name) => name.endsWith(".mdx"))
-        .map((name) => name.replace(/\.mdx$/, ""))
-    : [];
-})();
 
 const people = [
   {
@@ -874,9 +864,7 @@ async function main() {
             ? {
                 keyboardShortcuts: true,
                 lastWorkspaceId: TEAM_ID,
-                // Nothing to announce: the "What's new" cards and spotlights stay out of the screenshots.
-                changelogSeenAt: now.toISOString().slice(0, 10),
-                whatsNewDismissed: CHANGELOG_SLUGS,
+                // Nothing to announce: the spotlights stay out of the screenshots.
                 spotlightsSeen: ["passkey-second-step", "setup-guide"],
               }
             : { keyboardShortcuts: true },
