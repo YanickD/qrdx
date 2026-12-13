@@ -8857,10 +8857,8 @@
           "page": {
             "theClientPortalIsntAvailable": "The client portal isn't available on this server yet.",
             "theClientPortalIsOff": "The client portal isn't available on this server, so clients can't open it. You can still remove them.",
-            "theClientPortalIsPart": "The client portal is part of {business}",
             "inviteAClientByEmail": "Invite a client by email and choose the folders they see: their codes, scan analytics and hosted pages, read-only, under your name, logo and color.",
             "askAWorkspaceOwnerOr": "Ask a workspace owner or billing member to upgrade.",
-            "howTheClientPortalWorks": "How the client portal works",
             "thisWorkspacesPlanNoLonger": "This workspace's plan no longer includes the client portal. Clients can't open it until the workspace is on {business} again. You can still remove them.",
             "portalAddress": "Portal address",
             "clientsSignInHereWith": "Clients sign in here with a one-time code sent to the address you invited. They see only their folders, and can't change anything.",
@@ -8871,7 +8869,9 @@
             "giveClientsAReadOnly": "Give clients a read-only view of the folders you choose, under your own name and logo.",
             "clientPortal": "Client portal",
             "openThePortal": "Open the portal",
-            "portalLinkCopied": "Portal link copied"
+            "portalLinkCopied": "Portal link copied",
+            "gateTitle": "A portal for your clients",
+            "gatePlan": "The client portal is part of {plan}."
           },
           "statsBrandingSection": {
             "clientBranding": "Client branding",

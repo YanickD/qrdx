@@ -1,11 +1,4 @@
 import { Button } from "@repo/design-system/components/ui/button";
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyTitle,
-} from "@repo/design-system/components/ui/empty";
 import { ExportSquare } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -30,6 +23,7 @@ import { UpgradePlanButton } from "@/app/(app)/dashboard/webhooks/_components/up
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
 import { PageSection } from "@/components/app-shell/page-section";
 import { CopyButton } from "@/components/copy-button";
+import { UpgradeGate } from "@/components/limits/upgrade-gate";
 import {
   clientTools,
   isClientPortalAvailable,
@@ -44,14 +38,20 @@ import {
   PortalUnavailableError,
   portalUrlFor,
 } from "@/ee/client-portal/manage";
+import { ClientPortalSample } from "@/ee/client-portal/client-portal-sample";
 import { portalPath } from "@/ee/client-portal/paths";
 import { PortalBrandingForm } from "@/ee/client-portal/portal-branding-form";
 import { PortalClientsManager } from "@/ee/client-portal/portal-clients-manager";
+import { getCheckoutOpen } from "@/lib/checkout-availability";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import { baseUrl } from "@/lib/metadata";
 import { can, forbiddenMessage } from "@/lib/permissions";
-import { getOwnerPlanForOrganization, getPlanLimits } from "@/lib/plans";
-import { PLAN_NAMES } from "@/lib/pricing";
+import {
+  cheapestPlanWith,
+  getOwnerPlanForOrganization,
+  getPlanLimits,
+} from "@/lib/plans";
+import { type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getAppTranslations("app.pageTitles");
@@ -68,7 +68,10 @@ const DOCS_HREF = "/docs/client-portal";
  * can be removed, and nothing else.
  */
 export default async function ClientPortalSettingsPage() {
-  const t = await getAppTranslations("app.dashboard.settings.clients.page");
+  const [t, tGate] = await Promise.all([
+    getAppTranslations("app.dashboard.settings.clients.page"),
+    getAppTranslations("limits.upgradeGate"),
+  ]);
   const scope = await requireDashboardScope();
   const [team, plan] = await Promise.all([
     getTeam(scope.organizationId),
@@ -143,34 +146,36 @@ export default async function ClientPortalSettingsPage() {
   }
 
   if (!allowed && clients.length === 0) {
+    const gatePlan = (cheapestPlanWith(
+      (limits) => clientTools(limits).clientPortal,
+    ) ?? "business") as PaidPlan;
+    const canUpgrade = can(scope.role, "billing.manage");
     return (
       <>
         {header}
-        <Empty>
-          <EmptyHeader>
-            <EmptyTitle>
-              {t("theClientPortalIsPart", { business: PLAN_NAMES.business })}
-            </EmptyTitle>
-            <EmptyDescription className="text-pretty">
-              {t("inviteAClientByEmail")}
-            </EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
-            {can(scope.role, "billing.manage") ? (
-              <UpgradePlanButton plan="business" />
-            ) : (
-              <p className="text-muted-foreground text-sm">
-                {t("askAWorkspaceOwnerOr")}
-              </p>
-            )}
-            <Link
-              className="text-muted-foreground text-xs underline"
-              href={DOCS_HREF}
-            >
-              {t("howTheClientPortalWorks")}
-            </Link>
-          </EmptyContent>
-        </Empty>
+        {/* A faded sample of the page under the gate. */}
+        <UpgradeGate
+          action={tGate("upgradeTo", { plan: PLAN_NAMES[gatePlan] })}
+          body={
+            <>
+              {t("inviteAClientByEmail")}{" "}
+              {t("gatePlan", { plan: PLAN_NAMES[gatePlan] })}
+              {!canUpgrade && <> {t("askAWorkspaceOwnerOr")}</>}
+            </>
+          }
+          canUpgrade={canUpgrade && getCheckoutOpen()[gatePlan]}
+          figure="Layers"
+          learnMoreHref={DOCS_HREF}
+          plan={gatePlan}
+          preview={
+            <ClientPortalSample
+              clients={t("clients")}
+              portalAddress={t("portalAddress")}
+            />
+          }
+          surface="client_portal_gate"
+          title={t("gateTitle")}
+        />
       </>
     );
   }
