@@ -63,7 +63,9 @@ export async function OverviewTab({
   marketing: MarketingSettingsPromise;
 }) {
   const [sparklines, settings, lifecycle, slug] = await Promise.all([
-    getScanSparklines([code.id], 7),
+    // A frozen code's scans need an upgrade to view (lib/freeze): its total
+    // shows, its week doesn't.
+    code.frozen ? new Map<string, number[]>() : getScanSparklines([code.id], 7),
     marketing,
     getCodeLifecycle(code.id),
     requestWorkspaceSlug(),

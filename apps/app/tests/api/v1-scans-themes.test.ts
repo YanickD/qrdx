@@ -1,7 +1,8 @@
 // GET /v1/codes/{id}/scans and GET /v1/themes as rest-api.mdx and
 // plans-and-limits.mdx describe them: scan analytics for a code in the
-// caller's workspace, clamped to the plan's analytics history (Free 1 year,
-// Pro and Business unlimited), individual scans paged with `before`;
+// caller's workspace, clamped to the plan's analytics history (Free 6
+// months, Pro and Business unlimited), 402 CODE_FROZEN for a code frozen over
+// a Free limit, individual scans paged with `before`;
 // saved themes for tokens with themes:read. Codes and tokens live in memory;
 // the SQL aggregation itself (lib/scans getScanAnalytics/listScans) is
 // replaced by a recorder, since it is Postgres-specific.
@@ -20,6 +21,8 @@ const state = vi.hoisted(() => ({
     limit: number;
   }[],
   scans: [] as { id: string; scannedAt: Date }[],
+  /** Codes whose analytics are locked (lib/freeze; tests/lib/analytics-lock.test.ts runs the rule) */
+  locked: new Set<string>(),
 }));
 
 vi.mock(
@@ -89,6 +92,20 @@ vi.mock("@/lib/scans", async (importOriginal) => {
   };
 });
 vi.mock("@/lib/shared", () => ({ logError: () => {} }));
+vi.mock("@/lib/freeze/server", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/freeze/server")>();
+  return {
+    ...actual,
+    assertAnalyticsUnlocked: async (
+      _scope: unknown,
+      code: Parameters<typeof actual.frozenAnalyticsError>[0],
+    ) => {
+      if (code && state.locked.has(code.id)) {
+        throw actual.frozenAnalyticsError(code);
+      }
+    },
+  };
+});
 
 const scansRoute = await import("@/app/api/v1/codes/[id]/scans/route");
 const themesRoute = await import("@/app/api/v1/themes/route");
@@ -180,6 +197,7 @@ beforeEach(() => {
   state.analyticsCalls = [];
   state.listCalls = [];
   state.scans = [];
+  state.locked = new Set();
 });
 
 afterEach(() => {
@@ -217,7 +235,7 @@ describe("GET /v1/codes/{id}/scans", () => {
     expect(data).toMatchObject({
       codeId: "code_alice",
       range: "30d",
-      retentionDays: 365,
+      retentionDays: 184,
       total: 3,
     });
     expect(data.events).toBeUndefined();
@@ -226,10 +244,25 @@ describe("GET /v1/codes/{id}/scans", () => {
     expect(state.analyticsCalls).toEqual([{ codeId: "code_alice", days: 30 }]);
   });
 
+  it("answers 402 CODE_FROZEN for a frozen code, with its total, and reads nothing", async () => {
+    state.locked.add("code_alice");
+    const response = await getScans("code_alice", "?limit=10");
+    expect(response.status).toBe(402);
+    expect(await response.json()).toMatchObject({
+      code: "CODE_FROZEN",
+      status: 402,
+      data: { scanCount: 3, lastScannedAt: null },
+    });
+    expect(state.analyticsCalls).toEqual([]);
+    expect(state.listCalls).toEqual([]);
+  });
+
   it.each([
-    ["free", "1095d", "30d", 365],
-    ["free", "365d", "365d", 365],
-    ["free", "all", "30d", 365],
+    ["free", "1095d", "30d", 184],
+    ["free", "365d", "30d", 184],
+    ["free", "6m", "6m", 184],
+    ["free", "all", "30d", 184],
+    ["pro", "6m", "6m", Number.POSITIVE_INFINITY],
     ["pro", "1095d", "1095d", Number.POSITIVE_INFINITY],
     ["business", "1095d", "1095d", Number.POSITIVE_INFINITY],
     ["pro", "all", "all", Number.POSITIVE_INFINITY],

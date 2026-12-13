@@ -6,13 +6,21 @@
 // first scan of the code or workspace (its creation when nothing was scanned
 // yet) and only plans that keep the whole history get it (lib/scan-history.ts).
 
+import { longestMonthsInDays, scanHistoryMonths } from "./scan-history";
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** Days each range covers; "all" reaches as far back as the history goes. */
+/**
+ * Days each range covers; "all" reaches as far back as the history goes.
+ * "6m" is six calendar months: the longest six in a row (184 days), so it
+ * reaches at least six months back from any day, all of Free's history
+ * (lib/scan-history.ts).
+ */
 export const SCAN_RANGES = {
   "7d": 7,
   "30d": 30,
   "90d": 90,
+  "6m": longestMonthsInDays(6),
   "365d": 365,
   "1095d": 1095,
   all: Number.POSITIVE_INFINITY,
@@ -31,24 +39,31 @@ export const isScanRange = (value: unknown): value is ScanRange =>
   typeof value === "string" && Object.hasOwn(SCAN_RANGES, value);
 
 /**
- * A range's length the way its labels count it: days under a year, else
- * whole years; null for "all". The dashboard's translated labels read it
+ * A range's length the way its labels count it: days under a year (whole
+ * calendar months for "6m"), else whole years; null for "all". The
+ * dashboard's translated labels read it
  * (app/(app)/dashboard/_lib/scan-labels.ts).
  */
 export function scanRangeLength(
   range: ScanRange,
-): { days: number } | { years: number } | null {
+): { days: number } | { months: number } | { years: number } | null {
   const days = SCAN_RANGES[range];
   if (!Number.isFinite(days)) return null;
-  if (days < 365) return { days };
+  if (days < 365) {
+    const months = scanHistoryMonths(days);
+    return months === null ? { days } : { months };
+  }
   return { years: Math.round(days / 365) };
 }
 
-/** "30 days", "1 year", "3 years", "All time" (English, for logs and API docs) */
+/** "30 days", "6 months", "1 year", "3 years", "All time" (English, for logs and API docs) */
 export function scanRangeLabel(range: ScanRange): string {
   const length = scanRangeLength(range);
   if (!length) return "All time";
   if ("days" in length) return `${length.days} days`;
+  if ("months" in length) {
+    return `${length.months} month${length.months === 1 ? "" : "s"}`;
+  }
   return `${length.years} year${length.years === 1 ? "" : "s"}`;
 }
 

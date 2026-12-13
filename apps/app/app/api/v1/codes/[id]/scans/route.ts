@@ -6,6 +6,7 @@ import {
 import { withApiUsage } from "@/lib/analytics/usage";
 import { withApiQuotaHeaders } from "@/lib/api-quota";
 import { handleError } from "@/lib/error-response";
+import { assertAnalyticsUnlocked } from "@/lib/freeze/server";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
 import { parseWithSchema } from "@/lib/request-guards";
 import {
@@ -22,7 +23,10 @@ import { scansQuerySchema } from "../../_lib/schemas";
  * Aggregated analytics for a range (clamped to the plan's retention), plus
  * optional individual scans paginated with `before` = the last `scannedAt`.
  * `range=all` (whole-history plans) starts at the code's first scan, and its
- * series is per week or month once it spans more than 3 years.
+ * series is per week or month once it spans more than 3 years. A code
+ * frozen over a Free limit answers 402 CODE_FROZEN with its scan total
+ * (lib/freeze/server.ts): its scans are recorded, reading them needs an
+ * upgrade.
  */
 const handleGET = withApiQuotaHeaders(
   async (req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
@@ -38,6 +42,7 @@ const handleGET = withApiQuotaHeaders(
         getCode(scope, id),
         getPlanForScope(scope),
       ]);
+      await assertAnalyticsUnlocked(scope, code);
       const limits = getPlanLimits(plan);
       const retentionDays = limits.analyticsRetentionDays;
       const { range, days } = await codeScanRange(

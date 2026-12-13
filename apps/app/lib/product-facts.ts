@@ -87,7 +87,7 @@ import {
   PRICING,
   SWITCHER_MONEY_BACK_DAYS,
 } from "./pricing";
-import { FREE_SCAN_HISTORY_YEARS } from "./scan-history";
+import { FREE_SCAN_HISTORY_MONTHS } from "./scan-history";
 
 const MB = 1024 * 1024;
 
@@ -190,7 +190,7 @@ export const PRODUCT_FACTS = {
   nonprofitDiscountPercent: NONPROFIT_DISCOUNT_PERCENT,
   /**
    * The day from which a workspace that moves to Free over its code limit
-   * keeps only that many codes editable and measured (lib/freeze/rule.ts):
+   * keeps only that many codes editable with analytics (lib/freeze/rule.ts):
    * "15 December 2026", for the guarantee, help and legal pages.
    */
   freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
@@ -237,10 +237,10 @@ export const PRODUCT_FACTS = {
   /** Business, a year, in euros: "€144". */
   businessYearlyPriceEur: formatPrice(PRICING.business.year.amounts.EUR, "EUR"),
   /**
-   * Years of scan history Free shows (lib/scan-history.ts): "1", followed by
-   * "year". Pro and Business keep all of it, which copy writes as words.
+   * Months of scan history Free shows (lib/scan-history.ts): "6", followed
+   * by "months". Pro and Business keep all of it, which copy writes as words.
    */
-  freeScanHistoryYears: FREE_SCAN_HISTORY_YEARS,
+  freeScanHistoryMonths: FREE_SCAN_HISTORY_MONTHS,
   /** Dynamic codes on Free (lib/free-plan-limits.ts): "10". */
   freeDynamicCodes: FREE_DYNAMIC_CODES,
   /** Hosted pages on Free (lib/free-plan-limits.ts): "3". */

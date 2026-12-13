@@ -32,7 +32,7 @@ describe("Your code is live", () => {
         "linkControls",
         "fullHistory",
       ],
-      freeHistoryYears: Math.round(free.analyticsRetentionDays / 365),
+      freeHistoryMonths: 6,
     });
   });
 
