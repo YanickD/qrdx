@@ -68,7 +68,10 @@
 }
 
 /* A section that isn't a SettingsSection: its parts on the card's padding (a .qs-flush part runs edge to edge). */
-.qx-app :is(.qs, .qs-set) .qa-sec:not(.qs-card, .qa-sec .qa-sec) > :not(.qa-sec-h) {
+.qx-app
+  :is(.qs, .qs-set)
+  .qa-sec:not(.qs-card, .qa-sec .qa-sec)
+  > :not(.qa-sec-h) {
   margin: 0;
   padding-inline: 24px;
 }
@@ -237,16 +240,17 @@
 .qx-img[data-shape="circle"] .qx-img-btn {
   border-radius: 9999px;
 }
-/* The picture fills the square: the callers' tiles drop their own size, corners and ring here. */
+/* The picture fills the square: the callers' tiles drop their own size, corners and ring here (this file is outside the
+   cascade layers, so it outranks their utility classes). */
 .qx-img-btn > :first-child {
-  width: 100% !important;
-  height: 100% !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 .qx-img[data-shape="circle"] .qx-img-btn > :first-child {
-  border-radius: 9999px !important;
+  border-radius: 9999px;
 }
 .qx-img-btn:not([data-static]) {
   cursor: pointer;

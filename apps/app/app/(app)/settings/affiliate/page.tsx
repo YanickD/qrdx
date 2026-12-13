@@ -9,10 +9,6 @@ import {
   TableHeader,
   TableRow,
 } from "@repo/design-system/components/ui/table";
-import type { Metadata } from "next";
-import { headers } from "next/headers";
-import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
 import {
   ExportSquare,
   MouseCircle,
@@ -21,14 +17,18 @@ import {
   Timer1,
   Wallet,
 } from "iconsax-reactjs";
+import type { Metadata } from "next";
+import { headers } from "next/headers";
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
 import { type ReactNode, use } from "react";
+import { CodeQr } from "@/app/(app)/dashboard/codes/_components/code-qr";
+import { ScansChart } from "@/app/(app)/dashboard/codes/_components/scans-chart";
 import {
   SettingsPill,
   SettingsRow,
   SettingsSection,
 } from "@/app/(app)/settings/account/_components/settings-section";
-import { CodeQr } from "@/app/(app)/dashboard/codes/_components/code-qr";
-import { ScansChart } from "@/app/(app)/dashboard/codes/_components/scans-chart";
 import { ConfirmIdentityProvider } from "@/components/confirm-identity/provider";
 import { loadSignUpWeeks } from "@/lib/affiliates/activity-server";
 import { referralLink } from "@/lib/affiliates/links";
@@ -339,11 +339,7 @@ function Dashboard({
           </ul>
         </div>
         <div className="qa-ref-side">
-          <div
-            aria-label={t("qrForYourLink")}
-            className="qa-ref-qr"
-            role="img"
-          >
+          <div aria-label={t("qrForYourLink")} className="qa-ref-qr" role="img">
             <CodeQr style={null} value={link} />
           </div>
           <ReferralQrDownload code={row.code} link={link} />

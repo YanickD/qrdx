@@ -226,7 +226,11 @@ export function PaypalEmailForm({
     <SettingsSection
       description={description}
       footer={
-        <Button disabled={isPending || unchanged} form={`${id}-form`} type="submit">
+        <Button
+          disabled={isPending || unchanged}
+          form={`${id}-form`}
+          type="submit"
+        >
           {isPending && <ModuleOrbit aria-hidden />}
           {t("save")}
         </Button>

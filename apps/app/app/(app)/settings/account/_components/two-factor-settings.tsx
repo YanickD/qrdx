@@ -27,12 +27,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@repo/design-system/components/ui/dropdown-menu";
-import {
-  DocumentText,
-  FingerScan,
-  Mobile,
-  More,
-} from "iconsax-reactjs";
+import { DocumentText, FingerScan, Mobile, More } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useCallback, useEffect, useState } from "react";

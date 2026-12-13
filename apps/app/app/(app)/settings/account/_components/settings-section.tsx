@@ -51,7 +51,9 @@ export function SettingsSection({
       title={title}
       tone={tone}
     >
-      {children && <div className="qs-rows qs-card-body divide-y">{children}</div>}
+      {children && (
+        <div className="qs-rows qs-card-body divide-y">{children}</div>
+      )}
       {(footer || note) && (
         <div className="qs-card-foot">
           {note && <p className="qs-card-note">{note}</p>}

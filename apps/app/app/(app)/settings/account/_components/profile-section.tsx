@@ -8,6 +8,7 @@ import { Input } from "@repo/design-system/components/ui/input";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
+import { IdentityImageField } from "@/components/image-field/identity-image-field";
 import {
   AVATAR_INPUT_ACCEPT,
   AVATAR_INPUT_MAX_BYTES,
@@ -15,7 +16,6 @@ import {
   AVATAR_PIXELS,
   initialsOf,
 } from "@/lib/account/avatar";
-import { IdentityImageField } from "@/components/image-field/identity-image-field";
 import { squareImage } from "@/lib/square-image";
 import { removeAvatar, updateProfileName, uploadAvatar } from "../_lib/actions";
 import { ChangeEmailDialog } from "./change-email-dialog";
@@ -156,7 +156,9 @@ function AvatarField({ profile }: { profile: ProfileView }) {
       }
       onFile={onFile}
       onRemove={onRemove}
-      picture={<Avatar email={profile.email} image={image} name={profile.name} />}
+      picture={
+        <Avatar email={profile.email} image={image} name={profile.name} />
+      }
       shape="circle"
     />
   );

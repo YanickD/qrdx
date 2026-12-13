@@ -818,7 +818,7 @@ async function program() {
 
   console.log("the affiliate adds a PayPal email");
   await restoreCookies(anaCookies);
-  await goto(`${BASE}/settings/affiliate`);
+  await goto(`${BASE}/settings/affiliate?tab=settings`);
   check("their link is shown", await waitText(`/r/${code}`));
   await fill("PayPal email", "ana-payouts@paypal.example");
   await clickButton("Save");
@@ -922,7 +922,7 @@ async function program() {
 
   console.log("the affiliate chooses their own code, once");
   await restoreCookies(anaCookies);
-  await goto(`${BASE}/settings/affiliate`);
+  await goto(`${BASE}/settings/affiliate?tab=settings`);
   await fill("New code", `ana-${RUN}`);
   await clickButton("Change once");
   check(
@@ -1094,7 +1094,7 @@ async function program() {
 
   console.log("the affiliate sees the payout");
   await restoreCookies(anaCookies);
-  await goto(`${BASE}/settings/affiliate`);
+  await goto(`${BASE}/settings/affiliate?tab=payouts`);
   check("the payout is listed", await waitText("8AB12345CD678901E"));
   check(
     "and counted as paid",

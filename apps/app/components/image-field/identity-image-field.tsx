@@ -11,13 +11,7 @@ import {
 import { Input } from "@repo/design-system/components/ui/input";
 import { Edit2, Link21, More, Trash } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
-import {
-  type DragEvent,
-  type ReactNode,
-  useId,
-  useRef,
-  useState,
-} from "react";
+import { type DragEvent, type ReactNode, useId, useRef, useState } from "react";
 
 /**
  * An identity image (a workspace's logo, a person's picture, a client
@@ -218,7 +212,6 @@ export function IdentityImageField({
           <Input
             aria-label={urlLabel}
             autoComplete="off"
-            // biome-ignore lint/a11y/noAutofocus: opened on purpose from the image or its menu
             autoFocus
             disabled={off || urlBusy}
             inputMode="url"
@@ -266,7 +259,10 @@ export function IdentityImageField({
         </p>
       ) : (
         hint && (
-          <p className="qs-help text-muted-foreground text-xs" id={`${id}-hint`}>
+          <p
+            className="qs-help text-muted-foreground text-xs"
+            id={`${id}-hint`}
+          >
             {hint}
           </p>
         )

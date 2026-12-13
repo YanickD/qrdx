@@ -1,4 +1,3 @@
-import { SettingsSection } from "@/app/(app)/settings/account/_components/settings-section";
 import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Add } from "iconsax-reactjs";
@@ -10,6 +9,7 @@ import {
   SettingsTag,
 } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { UpgradePlanButton } from "@/app/(app)/dashboard/webhooks/_components/upgrade-plan-button";
+import { SettingsSection } from "@/app/(app)/settings/account/_components/settings-section";
 import { ConfirmIdentityProvider } from "@/components/confirm-identity/provider";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import type { OAuthAppsOverview } from "@/lib/oauth-apps/service";

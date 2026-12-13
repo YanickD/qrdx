@@ -1,6 +1,5 @@
 "use client";
 
-import { SettingsSection } from "@/app/(app)/settings/account/_components/settings-section";
 import { toast } from "@repo/design-system";
 import {
   AlertDialog,
@@ -26,6 +25,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { type ReactNode, useState, useTransition } from "react";
 import { StatusMark } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
+import { SettingsSection } from "@/app/(app)/settings/account/_components/settings-section";
 import { useConfirmation } from "@/components/confirm-identity/provider";
 import { useScopeCopy } from "@/components/oauth/scope-copy";
 import type { ApiKeyView } from "@/lib/api-keys/service";
