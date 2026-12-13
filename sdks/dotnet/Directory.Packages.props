@@ -13,6 +13,6 @@
   <ItemGroup Label="Tests">
     <!-- xUnit v3 on Microsoft.Testing.Platform (global.json opts dotnet test in) -->
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
-    <PackageVersion Include="JsonSchema.Net" Version="9.7.1" />
+    <PackageVersion Include="JsonSchema.Net" Version="9.7.2" />
   </ItemGroup>
 </Project>
