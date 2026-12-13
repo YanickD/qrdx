@@ -4682,7 +4682,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "Learn more"
+      "learnMore": "Learn more",
+      "upgradeTo": "Upgrade to {plan}"
     }
   },
   "community": {
@@ -6772,7 +6773,6 @@
           "preciseLocationTurnedOff": "Precise location turned off"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "Precise scan locations, from scanners who choose to share them, are part of {value}.",
           "preciseLocationsCouldntBeLoaded": "Precise locations couldn't be loaded right now.",
           "turnItOnInSettings": "Turn it on in Settings",
           "noOneSharedTheirLocation": "No one shared their location in this period.",
@@ -6786,7 +6786,9 @@
           "noScansAskedForAMonths": "{months, plural, one {No scans asked for a location in the last month yet.} other {No scans asked for a location in the last # months yet.}}",
           "thisCodeDoesntAskScanners": "This code doesn't ask scanners for their location.",
           "sharedByScannersWhoAllowedSince": "Shared by scanners who allowed it, rounded to about 100 m. Separate from the IP-based countries and cities above. Since {date}.",
-          "noScansAskedForASince": "No scans asked for a location since {date} yet."
+          "noScansAskedForASince": "No scans asked for a location since {date} yet.",
+          "gateTitle": "Precise scan locations",
+          "gateBody": "When a code asks, scanners can choose to share where they are, and their points show here, rounded to about 100 m. Precise location is part of {plan}."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "Precise scan locations, rounded to about 100 m",

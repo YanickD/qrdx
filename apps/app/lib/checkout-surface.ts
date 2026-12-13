@@ -19,6 +19,20 @@ export const CHECKOUT_SURFACES = [
   "get_pro_dialog",
   /** The same dialog, opened by a frozen code's analytics lock (lib/freeze) */
   "analytics_lock",
+  /** The same dialog, from an upgrade gate (components/limits/upgrade-gate.tsx): a code's precise locations */
+  "precise_locations_gate",
+  /** … Settings → Webhooks */
+  "webhooks_gate",
+  /** … Settings → Domains */
+  "domains_gate",
+  /** … Settings → Team: inviting members */
+  "team_gate",
+  /** … Settings → Audit log (ee/audit-log) */
+  "audit_log_gate",
+  /** … Settings → Single sign-on (ee/sso) */
+  "sso_gate",
+  /** … Settings → Client portal (ee/client-portal) */
+  "client_portal_gate",
   /** The dialog shown when a plan limit stops something */
   "limit_dialog",
   /** A limit card inside a form (new code, domains, change type) */
