@@ -13,9 +13,9 @@ import { isStorageConfigured, presignDownload } from "@/lib/storage/r2";
 
 // A ready-made design's images (lib/ready-art/images.ts), at
 // /ready-art/<id>/<file> rather than under /api/ so crawlers may fetch the
-// pictures (robots.txt disallows /api/): the page's
-// pictures while the design is available, and the full PNG for members of
-// the workspace that claimed it. A redirect to a short-lived signed URL, or
+// pictures (robots.txt disallows /api/): the page's tagged pictures, which
+// don't scan, in any state, and the clean full PNG only for members of the
+// workspace that claimed it. A redirect to a short-lived signed URL, or
 // in development the bytes from READY_ART_LOCAL_DIR.
 
 const ipLimiter = createRateLimiter({ limiter: slidingWindow(300, "60 s") });
@@ -59,10 +59,8 @@ export async function GET(
       return notFound();
     }
     filename = `qrdx-ready-art-${design.slug}.png`;
-  } else if (design.status !== "available") {
-    // A taken design's picture would scan into someone's code.
-    return notFound();
   }
+  // display and thumb carry the Preview tag (they don't scan): public in any state.
 
   const key = design.images[name].key;
   const local = await readLocalImage(key);

@@ -45,7 +45,6 @@ export type ReadyArtRow = typeof readyArtDesign.$inferSelect;
 const STALE_CLAIM_MS = 10 * 60 * 1000;
 
 export function toReadyArtView(row: ReadyArtRow): ReadyArtView {
-  const available = row.status === "available";
   return {
     id: row.id,
     slug: row.slug,
@@ -61,8 +60,9 @@ export function toReadyArtView(row: ReadyArtRow): ReadyArtView {
     colorNames: row.colorNames,
     scanScore: row.scanScore,
     shortLink: shortLinkUrl(row.slug),
-    // Taken designs show no picture: it would scan into someone's code.
-    images: available
+    // Every public picture carries the Preview tag (it doesn't scan), so
+    // it's shown whatever the design's state; the clean file is the claimer's.
+    images: row.status !== "retired"
       ? {
           display: {
             url: readyArtImageUrl(row, "display"),

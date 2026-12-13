@@ -1765,8 +1765,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  filter: grayscale(1);
-  opacity: 0.35;
+  opacity: 0.5;
 }
 .qx-clean .qx-ra-taken .qx-tag {
   position: absolute;

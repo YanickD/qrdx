@@ -202,12 +202,17 @@ export interface ReadyArtView {
   scanScore: number;
   /** The short link the art encodes */
   shortLink: string;
-  /** Present only while it's available */
+  /** The tagged pictures (they don't scan); null once retired */
   images: {
     display: { url: string; width: number; height: number };
     thumb: { url: string; width: number; height: number };
   } | null;
   createdAt: string;
+}
+
+/** The in-browser scan score's grade (qrdx scan-score.ts gradeFor): 85+ great, 65+ ok. */
+export function scanGradeOf(score: number): "great" | "ok" | "risky" {
+  return score >= 85 ? "great" : score >= 65 ? "ok" : "risky";
 }
 
 export interface ReadyArtFilters {

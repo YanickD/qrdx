@@ -10,7 +10,7 @@ import { LocaleLink } from "@/components/i18n/locale-link";
 import { ArtView } from "@/components/ready-art/art-view";
 import { ClaimPanel } from "@/components/ready-art/claim-panel";
 import { DesignGrid } from "@/components/ready-art/design-grid";
-import { aiArtPresetPreview, AI_ART_CATEGORIES } from "@/components/sections/ai-art/preset-meta";
+import { AI_ART_CATEGORIES } from "@/components/sections/ai-art/preset-meta";
 import { AI_ART_PRESETS } from "@/components/sections/ai-art/presets";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
@@ -18,7 +18,8 @@ import { baseUrl } from "@/lib/metadata";
 import { playgroundHref } from "@/lib/playground-links";
 import { QR_DEFAULTS } from "@/lib/qr-image-url";
 import { getReadyArt, relatedReadyArt, toReadyArtView } from "@/lib/ready-art/server";
-import { READY_ART_GALLERY_HREF, readyArtHref } from "@/lib/ready-art/shared";
+import { modulesAtLevelH, previewTagBox, previewTagElements } from "@/lib/ready-art/preview-tag";
+import { READY_ART_GALLERY_HREF, readyArtHref, scanGradeOf } from "@/lib/ready-art/shared";
 import { onDemandParams } from "@/lib/static-params";
 
 // /ai/art/gallery/<slug>: one ready-made design. Rendered on its first
@@ -32,6 +33,10 @@ export const generateStaticParams = onDemandParams;
 export const revalidate = 300;
 
 type Props = { params: Promise<{ slug: string }> };
+
+/** The plain-code view: the code as the art pipeline draws it first (level H, a 4-module quiet zone). */
+const CODE_SIZE = 512;
+const CODE_MARGIN = 4;
 
 const presets = new Map(AI_ART_PRESETS.map((preset) => [preset.id, preset]));
 const styleName = (id: string) => presets.get(id)?.name ?? id;
@@ -100,19 +105,31 @@ export default async function ReadyArtDesignPage({ params }: Props) {
       width={view.images.display.width}
     />
   ) : null;
+  // The plain code with the same Preview tag as the art: it doesn't scan
+  // either (lib/ready-art/preview-tag.ts).
+  const modules = modulesAtLevelH(view.shortLink) ?? 33;
+  const pitch = CODE_SIZE / (modules + 2 * CODE_MARGIN);
+  const tagBox = previewTagBox(
+    { left: CODE_MARGIN * pitch, top: CODE_MARGIN * pitch, pitch },
+    modules,
+    CODE_SIZE,
+  );
   const code = (
-    <QRCodeSVG
-      bgColor="#ffffff"
-      bodyPattern={QR_DEFAULTS.body}
-      cornerEyeDotPattern={QR_DEFAULTS.dot}
-      cornerEyePattern={QR_DEFAULTS.eye}
-      fgColor="#000000"
-      level="H"
-      margin={4}
-      size={512}
-      title={t("codeAlt", { link })}
-      value={view.shortLink}
-    />
+    <svg aria-label={t("codeAlt", { link })} role="img" viewBox={`0 0 ${CODE_SIZE} ${CODE_SIZE}`}>
+      <QRCodeSVG
+        bgColor="#ffffff"
+        bodyPattern={QR_DEFAULTS.body}
+        cornerEyeDotPattern={QR_DEFAULTS.dot}
+        cornerEyePattern={QR_DEFAULTS.eye}
+        fgColor="#000000"
+        level="H"
+        margin={CODE_MARGIN}
+        size={CODE_SIZE}
+        value={view.shortLink}
+      />
+      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: our own SVG elements, the label escaped */}
+      <g dangerouslySetInnerHTML={{ __html: previewTagElements(tagBox, t("previewTag")) }} />
+    </svg>
   );
   const aside = available ? (
     <ClientMessages namespaces={["readyArt.item"]}>
@@ -120,7 +137,7 @@ export default async function ReadyArtDesignPage({ params }: Props) {
     </ClientMessages>
   ) : (
     <div className="qx-ra-taken">
-      <img alt="" height={256} src={aiArtPresetPreview(design.presetId)} width={256} />
+      {art}
       <span className="qx-tag">{t("taken")}</span>
     </div>
   );
@@ -178,12 +195,16 @@ export default async function ReadyArtDesignPage({ params }: Props) {
           </div>
           <div>
             <dt>{t("scanLabel")}</dt>
-            <dd>{t("scanValue", { score: design.scanScore })}</dd>
+            <dd>
+              {t("scanValue", { score: design.scanScore, grade: scanGradeOf(design.scanScore) })}
+            </dd>
           </div>
         </dl>
         {available ? (
           <>
-            <p className="qx-ra-how">{t("scanHow")}</p>
+            <p className="qx-ra-how">
+              {t("scanHow")} {t("previewNote")}
+            </p>
             <ClientMessages namespaces={["readyArt.item"]}>
               <ClaimPanel slug={design.slug} />
             </ClientMessages>
