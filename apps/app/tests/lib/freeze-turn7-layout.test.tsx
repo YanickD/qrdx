@@ -158,7 +158,7 @@ describe("the Free plan block on Plan & usage (1)", () => {
     // The note is a sibling after the row, capped in width, and the
     // button itself no longer carries one: the card and the price first,
     // then how it ends in a quieter line.
-    expect(hasClass(note, "max-w-sm")).toBe(true);
+    expect(hasClass(note, "max-w-md")).toBe(true);
     expect(hasClass(note, "text-pretty")).toBe(true);
     const [first, second, ...more] = [...(note?.children ?? [])];
     expect(more).toEqual([]);
