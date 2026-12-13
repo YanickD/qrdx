@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "मेरी प्रोफ़ाइल फ़ोटो दिखाएँ",
           "addAProfilePictureAbove": "फ़ोटो दिखाने के लिए ऊपर प्रोफ़ाइल फ़ोटो जोड़ें",
           "savedYourProfileIsAt": "सेव हो गया। आपकी प्रोफ़ाइल /community/@{handle} पर है",
-          "saved": "सेव हो गया।"
+          "saved": "सेव हो गया।",
+          "publicPage": "पब्लिक पेज",
+          "noPublicPage": "कोई पब्लिक पेज नहीं"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "अपना अकाउंट डिलीट करें?",
@@ -4913,7 +4915,11 @@
           "linkCopied": "लिंक कॉपी हुआ",
           "couldntCopySelectTheLink": "कॉपी नहीं हो सका। लिंक चुनकर खुद कॉपी करें।",
           "paypalEmailSaved": "PayPal ईमेल सेव हो गया",
-          "codeSaved": "कोड सेव हो गया"
+          "codeSaved": "कोड सेव हो गया",
+          "copyLink": "लिंक कॉपी करें",
+          "download": "डाउनलोड करें",
+          "downloadQrCode": "QR कोड डाउनलोड करें",
+          "downloadFailed": "डाउनलोड नहीं हो पाया। कृपया दोबारा कोशिश करें।"
         },
         "page": {
           "none": "कोई नहीं",
@@ -4965,7 +4971,34 @@
           "notSet": "सेट नहीं है",
           "pagePageOfPagecount": "पेज {page, number} / {pageCount, number}",
           "previous": "पिछला",
-          "next": "अगला"
+          "next": "अगला",
+          "viewTerms": "शर्तें देखें",
+          "commissionTerm": "हर पेमेंट का {percent, number}% {months, number} महीने तक",
+          "payoutTerm": "{minimum} से {method} से पेमेंट",
+          "holdTerm": "{days, number} दिन की होल्डिंग अवधि",
+          "qrForYourLink": "आपका रेफ़रल लिंक QR कोड के रूप में",
+          "payoutSettings": "पेआउट सेटिंग",
+          "tabs": {
+            "overview": "ओवरव्यू",
+            "commissions": "कमीशन",
+            "payouts": "पेआउट",
+            "settings": "सेटिंग"
+          },
+          "shareYourLink": "अपना लिंक शेयर करें",
+          "shareYourLinkBody": "इसे पोस्ट करें, भेजें या न्यूज़लेटर में डालें। जो लोग इसके ज़रिए साइन अप करते हैं, वे आपके रेफ़रल हैं।",
+          "printYourCode": "अपना कोड प्रिंट करें",
+          "printYourCodeBody": "आपका लिंक QR कोड के रूप में, फ़्लायर, टेबल टेंट या दुकान की खिड़की के लिए।",
+          "getPaid": "पेमेंट पाएँ",
+          "getPaidBody": "हम महीने में एक बार {method} से पेमेंट करते हैं, जब देय राशि {minimum} तक पहुँच जाती है।",
+          "addPaypalEmail": "PayPal ईमेल जोड़ें",
+          "paypalEmailAdded": "PayPal ईमेल जुड़ गया",
+          "questionsReadHowItWorks": "सवाल हैं? <link>जानें यह कैसे काम करता है</link>।",
+          "activity": "गतिविधि",
+          "activityDescription": "हर हफ़्ते आपके लिंक से हुए साइन-अप और अब तक का कुल योग।",
+          "noVisitsYet": "अभी तक कोई विज़िट नहीं",
+          "noVisitsYetBody": "अपना लिंक शेयर करें। इससे हुए साइन-अप यहाँ हफ़्ते-दर-हफ़्ते दिखेंगे।",
+          "noSignUpsYet": "अभी तक कोई साइन-अप नहीं",
+          "noSignUpsYetBody": "आपके लिंक पर विज़िट आई हैं। इससे हुए साइन-अप यहाँ हफ़्ते-दर-हफ़्ते दिखेंगे।"
         }
       },
       "authorizedApps": {
@@ -9197,6 +9230,18 @@
         "moreWorkspacesArePartOf": "और वर्कस्पेस {pro} और {business} में शामिल हैं।",
         "planName": "{planName} प्लान",
         "workspace": "वर्कस्पेस"
+      },
+      "imageField": {
+        "change": "बदलें",
+        "chooseAnImage": "इमेज चुनें",
+        "imageOptions": "इमेज विकल्प",
+        "useAnImageUrl": "इमेज URL इस्तेमाल करें",
+        "remove": "हटाएँ",
+        "use": "इस्तेमाल करें",
+        "cancel": "रद्द करें",
+        "sizeHint": "चौकोर, कम से कम {pixels, number} px, अधिकतम {megabytes, number} MB।",
+        "failed": "यह नहीं हो पाया। कृपया दोबारा कोशिश करें।",
+        "sizeHintUrl": "चौकोर, कम से कम {pixels, number} px।"
       }
     },
     "invite": {

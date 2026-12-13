@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "Показувати моє фото профілю",
           "addAProfilePictureAbove": "Додайте фото профілю вище, щоб показувати його",
           "savedYourProfileIsAt": "Збережено. Ваш профіль: /community/@{handle}",
-          "saved": "Збережено."
+          "saved": "Збережено.",
+          "publicPage": "Публічна сторінка",
+          "noPublicPage": "Немає публічної сторінки"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Видалити акаунт?",
@@ -4913,7 +4915,11 @@
           "linkCopied": "Посилання скопійовано",
           "couldntCopySelectTheLink": "Не вдалося скопіювати. Виділіть посилання й скопіюйте його самостійно.",
           "paypalEmailSaved": "Email PayPal збережено",
-          "codeSaved": "Код збережено"
+          "codeSaved": "Код збережено",
+          "copyLink": "Копіювати посилання",
+          "download": "Завантажити",
+          "downloadQrCode": "Завантажити QR-код",
+          "downloadFailed": "Не вдалося завантажити. Спробуйте ще раз."
         },
         "page": {
           "none": "Немає",
@@ -4965,7 +4971,34 @@
           "notSet": "Не вказано",
           "pagePageOfPagecount": "Сторінка {page, number} з {pageCount, number}",
           "previous": "Назад",
-          "next": "Далі"
+          "next": "Далі",
+          "viewTerms": "Переглянути умови",
+          "commissionTerm": "{percent, number}% від кожного платежу протягом {months, number} міс.",
+          "payoutTerm": "Виплата через {method} від {minimum}",
+          "holdTerm": "Період утримання: {days, number} дн.",
+          "qrForYourLink": "Ваше реферальне посилання у вигляді QR-коду",
+          "payoutSettings": "Налаштування виплат",
+          "tabs": {
+            "overview": "Огляд",
+            "commissions": "Комісії",
+            "payouts": "Виплати",
+            "settings": "Налаштування"
+          },
+          "shareYourLink": "Поділіться посиланням",
+          "shareYourLinkBody": "Опублікуйте його, надішліть або додайте в розсилку. Люди, які зареєструються за ним, стануть вашими рефералами.",
+          "printYourCode": "Роздрукуйте код",
+          "printYourCodeBody": "Ваше посилання у вигляді QR-коду для флаєра, тент-картки на стіл або вітрини магазину.",
+          "getPaid": "Отримуйте виплати",
+          "getPaidBody": "Ми платимо через {method} раз на місяць, коли сума до виплати досягає {minimum}.",
+          "addPaypalEmail": "Додати e-mail PayPal",
+          "paypalEmailAdded": "E-mail PayPal додано",
+          "questionsReadHowItWorks": "Питання? <link>Дізнайтеся, як це працює</link>.",
+          "activity": "Активність",
+          "activityDescription": "Реєстрації за вашим посиланням за кожен тиждень і загальні підсумки.",
+          "noVisitsYet": "Переходів ще немає",
+          "noVisitsYetBody": "Поділіться посиланням. Реєстрації за ним з’являтимуться тут по тижнях.",
+          "noSignUpsYet": "Реєстрацій ще немає",
+          "noSignUpsYetBody": "Ваше посилання має переходи. Реєстрації за ним показано тут по тижнях."
         }
       },
       "authorizedApps": {
@@ -9197,6 +9230,18 @@
         "moreWorkspacesArePartOf": "Додаткові робочі простори входять до {pro} і {business}.",
         "planName": "План {planName}",
         "workspace": "Робочий простір"
+      },
+      "imageField": {
+        "change": "Змінити",
+        "chooseAnImage": "Обрати зображення",
+        "imageOptions": "Параметри зображення",
+        "useAnImageUrl": "Вказати URL зображення",
+        "remove": "Вилучити",
+        "use": "Використати",
+        "cancel": "Скасувати",
+        "sizeHint": "Квадратне, щонайменше {pixels, number} px, до {megabytes, number} МБ.",
+        "failed": "Не вдалося. Спробуйте ще раз.",
+        "sizeHintUrl": "Квадратне, щонайменше {pixels, number} px."
       }
     },
     "invite": {

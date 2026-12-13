@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "显示我的头像",
           "addAProfilePictureAbove": "请先在上方添加头像，才能显示",
           "savedYourProfileIsAt": "已保存。你的个人主页地址为 /community/@{handle}",
-          "saved": "已保存。"
+          "saved": "已保存。",
+          "publicPage": "公开页面",
+          "noPublicPage": "无公开页面"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "删除你的账号？",
@@ -4913,7 +4915,11 @@
           "linkCopied": "链接已复制",
           "couldntCopySelectTheLink": "无法复制。请选中链接后自行复制。",
           "paypalEmailSaved": "PayPal 邮箱已保存",
-          "codeSaved": "代码已保存"
+          "codeSaved": "代码已保存",
+          "copyLink": "复制链接",
+          "download": "下载",
+          "downloadQrCode": "下载二维码",
+          "downloadFailed": "下载失败，请重试。"
         },
         "page": {
           "none": "无",
@@ -4965,7 +4971,34 @@
           "notSet": "未设置",
           "pagePageOfPagecount": "第 {page, number} 页，共 {pageCount, number} 页",
           "previous": "上一页",
-          "next": "下一页"
+          "next": "下一页",
+          "viewTerms": "查看条款",
+          "commissionTerm": "每笔付款的 {percent, number}%，持续 {months, number} 个月",
+          "payoutTerm": "满 {minimum} 通过 {method} 支付",
+          "holdTerm": "{days, number} 天冻结期",
+          "qrForYourLink": "您的推荐链接二维码",
+          "payoutSettings": "收款设置",
+          "tabs": {
+            "overview": "概览",
+            "commissions": "佣金",
+            "payouts": "付款记录",
+            "settings": "设置"
+          },
+          "shareYourLink": "分享您的链接",
+          "shareYourLinkBody": "发布、发送，或放进新闻邮件中。通过该链接注册的用户即为您的推荐用户。",
+          "printYourCode": "打印您的二维码",
+          "printYourCodeBody": "您的链接二维码，可用于传单、桌牌或店铺橱窗。",
+          "getPaid": "获得报酬",
+          "getPaidBody": "当应付金额达到 {minimum} 时，我们每月通过 {method} 支付一次。",
+          "addPaypalEmail": "添加 PayPal 邮箱",
+          "paypalEmailAdded": "已添加 PayPal 邮箱",
+          "questionsReadHowItWorks": "有疑问？<link>了解运作方式</link>。",
+          "activity": "动态",
+          "activityDescription": "每周通过您的链接完成的注册数，以及目前的累计数据。",
+          "noVisitsYet": "暂无访问",
+          "noVisitsYetBody": "分享您的链接。通过它完成的注册会按周显示在这里。",
+          "noSignUpsYet": "暂无注册",
+          "noSignUpsYetBody": "你的链接已有访问。通过它完成的注册会按周显示在这里。"
         }
       },
       "authorizedApps": {
@@ -9197,6 +9230,18 @@
         "moreWorkspacesArePartOf": "更多工作区包含在 {pro} 和 {business} 中。",
         "planName": "{planName} 方案",
         "workspace": "工作区"
+      },
+      "imageField": {
+        "change": "更换",
+        "chooseAnImage": "选择图片",
+        "imageOptions": "图片选项",
+        "useAnImageUrl": "使用图片网址",
+        "remove": "移除",
+        "use": "使用",
+        "cancel": "取消",
+        "sizeHint": "需为正方形，至少 {pixels, number} 像素，最大 {megabytes, number} MB。",
+        "failed": "操作未成功，请重试。",
+        "sizeHintUrl": "需为正方形，至少 {pixels, number} 像素。"
       }
     },
     "invite": {

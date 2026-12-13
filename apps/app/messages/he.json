@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "להציג את תמונת הפרופיל שלי",
           "addAProfilePictureAbove": "כדי להציג תמונה, יש להוסיף תמונת פרופיל למעלה",
           "savedYourProfileIsAt": "נשמר. הפרופיל שלך נמצא בכתובת /community/@{handle}",
-          "saved": "נשמר."
+          "saved": "נשמר.",
+          "publicPage": "דף ציבורי",
+          "noPublicPage": "אין דף ציבורי"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "למחוק את החשבון?",
@@ -4913,7 +4915,11 @@
           "linkCopied": "הקישור הועתק",
           "couldntCopySelectTheLink": "ההעתקה נכשלה. סמן את הקישור והעתק אותו בעצמך.",
           "paypalEmailSaved": "אימייל PayPal נשמר",
-          "codeSaved": "הקוד נשמר"
+          "codeSaved": "הקוד נשמר",
+          "copyLink": "העתקת קישור",
+          "download": "הורדה",
+          "downloadQrCode": "הורדת קוד QR",
+          "downloadFailed": "ההורדה לא הצליחה. נסה שוב."
         },
         "page": {
           "none": "אין",
@@ -4965,7 +4971,34 @@
           "notSet": "לא הוגדר",
           "pagePageOfPagecount": "עמוד {page, number} מתוך {pageCount, number}",
           "previous": "הקודם",
-          "next": "הבא"
+          "next": "הבא",
+          "viewTerms": "צפייה בתנאים",
+          "commissionTerm": "{percent, number}% מכל תשלום למשך {months, number} חודשים",
+          "payoutTerm": "תשלום ב-{method} החל מ-{minimum}",
+          "holdTerm": "תקופת המתנה של {days, number} ימים",
+          "qrForYourLink": "קישור ההפניה שלך כקוד QR",
+          "payoutSettings": "הגדרות תשלום",
+          "tabs": {
+            "overview": "סקירה",
+            "commissions": "עמלות",
+            "payouts": "תשלומים",
+            "settings": "הגדרות"
+          },
+          "shareYourLink": "שיתוף הקישור",
+          "shareYourLinkBody": "פרסם אותו, שלח אותו או הוסף אותו לניוזלטר. מי שנרשם דרכו הוא ההפניות שלך.",
+          "printYourCode": "הדפסת הקוד",
+          "printYourCodeBody": "הקישור שלך כקוד QR, לפלייר, לתמונת שולחן או לחלון ראווה.",
+          "getPaid": "קבלת תשלום",
+          "getPaidBody": "אנחנו משלמים ב-{method} פעם בחודש, כשהסכום לתשלום מגיע ל-{minimum}.",
+          "addPaypalEmail": "הוספת אימייל PayPal",
+          "paypalEmailAdded": "אימייל PayPal נוסף",
+          "questionsReadHowItWorks": "שאלות? <link>כך זה עובד</link>.",
+          "activity": "פעילות",
+          "activityDescription": "הרשמות דרך הקישור שלך בכל שבוע, והסכומים עד כה.",
+          "noVisitsYet": "אין ביקורים עדיין",
+          "noVisitsYetBody": "שתף את הקישור שלך. הרשמות דרכו יופיעו כאן לפי שבועות.",
+          "noSignUpsYet": "אין הרשמות עדיין",
+          "noSignUpsYetBody": "בקישור שלך יש ביקורים. הרשמות דרכו יוצגו כאן, שבוע אחר שבוע."
         }
       },
       "authorizedApps": {
@@ -9197,6 +9230,18 @@
         "moreWorkspacesArePartOf": "סביבות עבודה נוספות כלולות ב-{pro} וב-{business}.",
         "planName": "תוכנית {planName}",
         "workspace": "סביבת עבודה"
+      },
+      "imageField": {
+        "change": "שינוי",
+        "chooseAnImage": "בחירת תמונה",
+        "imageOptions": "אפשרויות תמונה",
+        "useAnImageUrl": "שימוש בכתובת URL של תמונה",
+        "remove": "הסרה",
+        "use": "שימוש",
+        "cancel": "ביטול",
+        "sizeHint": "ריבועית, לפחות {pixels, number} פיקסלים, עד {megabytes, number} MB.",
+        "failed": "זה לא עבד. נא לנסות שוב.",
+        "sizeHintUrl": "ריבועית, לפחות {pixels, number} פיקסלים."
       }
     },
     "invite": {

@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "내 프로필 사진 표시",
           "addAProfilePictureAbove": "사진을 표시하려면 위에서 프로필 사진을 추가하세요",
           "savedYourProfileIsAt": "저장했어요. 내 프로필은 /community/@{handle} 에 있어요",
-          "saved": "저장했어요."
+          "saved": "저장했어요.",
+          "publicPage": "공개 페이지",
+          "noPublicPage": "공개 페이지 없음"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "계정을 삭제할까요?",
@@ -4913,7 +4915,11 @@
           "linkCopied": "링크 복사됨",
           "couldntCopySelectTheLink": "복사하지 못했어요. 링크를 선택해서 직접 복사해 주세요.",
           "paypalEmailSaved": "PayPal 이메일을 저장했어요",
-          "codeSaved": "코드를 저장했어요"
+          "codeSaved": "코드를 저장했어요",
+          "copyLink": "링크 복사",
+          "download": "다운로드",
+          "downloadQrCode": "QR 코드 다운로드",
+          "downloadFailed": "다운로드하지 못했어요. 다시 시도해 주세요."
         },
         "page": {
           "none": "없음",
@@ -4965,7 +4971,34 @@
           "notSet": "설정 안 됨",
           "pagePageOfPagecount": "{page, number} / {pageCount, number} 페이지",
           "previous": "이전",
-          "next": "다음"
+          "next": "다음",
+          "viewTerms": "약관 보기",
+          "commissionTerm": "결제 금액의 {percent, number}%, {months, number}개월 동안",
+          "payoutTerm": "{minimum}부터 {method}(으)로 지급",
+          "holdTerm": "{days, number}일 보류 기간",
+          "qrForYourLink": "내 추천 링크를 QR 코드로",
+          "payoutSettings": "지급 설정",
+          "tabs": {
+            "overview": "개요",
+            "commissions": "수수료",
+            "payouts": "지급 내역",
+            "settings": "설정"
+          },
+          "shareYourLink": "링크 공유하기",
+          "shareYourLinkBody": "게시하거나, 보내거나, 뉴스레터에 넣어 보세요. 이 링크로 가입한 사람이 내 추천 회원이 됩니다.",
+          "printYourCode": "코드 인쇄하기",
+          "printYourCodeBody": "내 링크를 QR 코드로 만들어 전단지, 테이블 텐트, 매장 쇼윈도에 활용해 보세요.",
+          "getPaid": "수익 받기",
+          "getPaidBody": "지급 가능 금액이 {minimum}에 도달하면 한 달에 한 번 {method}(으)로 지급해 드립니다.",
+          "addPaypalEmail": "PayPal 이메일 추가",
+          "paypalEmailAdded": "PayPal 이메일을 추가했어요",
+          "questionsReadHowItWorks": "궁금한 점이 있나요? <link>이용 방법 읽어보기</link>",
+          "activity": "활동",
+          "activityDescription": "주별 내 링크를 통한 가입 수와 지금까지의 합계예요.",
+          "noVisitsYet": "아직 방문 없음",
+          "noVisitsYetBody": "링크를 공유해 보세요. 링크를 통한 가입이 주별로 여기에 표시돼요.",
+          "noSignUpsYet": "아직 가입 없음",
+          "noSignUpsYetBody": "내 링크에 방문이 있어요. 링크를 통한 가입 현황이 주별로 여기에 표시돼요."
         }
       },
       "authorizedApps": {
@@ -9197,6 +9230,18 @@
         "moreWorkspacesArePartOf": "워크스페이스 추가는 {pro}와 {business}에서 사용할 수 있어요.",
         "planName": "{planName} 플랜",
         "workspace": "워크스페이스"
+      },
+      "imageField": {
+        "change": "변경",
+        "chooseAnImage": "이미지 선택",
+        "imageOptions": "이미지 옵션",
+        "useAnImageUrl": "이미지 URL 사용",
+        "remove": "삭제",
+        "use": "사용",
+        "cancel": "취소",
+        "sizeHint": "정사각형, 최소 {pixels, number}px, 최대 {megabytes, number}MB까지 가능해요.",
+        "failed": "작업이 완료되지 않았어요. 다시 시도해 주세요.",
+        "sizeHintUrl": "정사각형, 최소 {pixels, number}px."
       }
     },
     "invite": {

@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "Hiển thị ảnh hồ sơ của tôi",
           "addAProfilePictureAbove": "Hãy thêm ảnh hồ sơ ở trên để hiển thị",
           "savedYourProfileIsAt": "Đã lưu. Hồ sơ của bạn tại /community/@{handle}",
-          "saved": "Đã lưu."
+          "saved": "Đã lưu.",
+          "publicPage": "Trang công khai",
+          "noPublicPage": "Không có trang công khai"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Xóa tài khoản của bạn?",
@@ -4913,7 +4915,11 @@
           "linkCopied": "Đã sao chép liên kết",
           "couldntCopySelectTheLink": "Không thể sao chép. Hãy chọn liên kết và tự sao chép.",
           "paypalEmailSaved": "Đã lưu email PayPal",
-          "codeSaved": "Đã lưu mã"
+          "codeSaved": "Đã lưu mã",
+          "copyLink": "Sao chép liên kết",
+          "download": "Tải xuống",
+          "downloadQrCode": "Tải mã QR xuống",
+          "downloadFailed": "Tải xuống không thành công. Vui lòng thử lại."
         },
         "page": {
           "none": "Không có",
@@ -4965,7 +4971,34 @@
           "notSet": "Chưa đặt",
           "pagePageOfPagecount": "Trang {page, number} / {pageCount, number}",
           "previous": "Trước",
-          "next": "Tiếp"
+          "next": "Tiếp",
+          "viewTerms": "Xem điều khoản",
+          "commissionTerm": "{percent, number}% mỗi khoản thanh toán trong {months, number} tháng",
+          "payoutTerm": "Trả qua {method} từ {minimum}",
+          "holdTerm": "Thời gian giữ {days, number} ngày",
+          "qrForYourLink": "Liên kết giới thiệu của bạn dưới dạng mã QR",
+          "payoutSettings": "Cài đặt thanh toán",
+          "tabs": {
+            "overview": "Tổng quan",
+            "commissions": "Hoa hồng",
+            "payouts": "Thanh toán",
+            "settings": "Cài đặt"
+          },
+          "shareYourLink": "Chia sẻ liên kết",
+          "shareYourLinkBody": "Hãy đăng, gửi hoặc đưa liên kết vào bản tin. Những người đăng ký qua liên kết này là người bạn giới thiệu.",
+          "printYourCode": "In mã của bạn",
+          "printYourCodeBody": "Liên kết của bạn dưới dạng mã QR, dùng cho tờ rơi, biển để bàn hoặc cửa kính cửa hàng.",
+          "getPaid": "Nhận thanh toán",
+          "getPaidBody": "Chúng tôi trả qua {method} mỗi tháng một lần, khi số tiền có thể thanh toán đạt {minimum}.",
+          "addPaypalEmail": "Thêm email PayPal",
+          "paypalEmailAdded": "Đã thêm email PayPal",
+          "questionsReadHowItWorks": "Có thắc mắc? <link>Xem cách hoạt động</link>.",
+          "activity": "Hoạt động",
+          "activityDescription": "Lượt đăng ký qua liên kết của bạn mỗi tuần và tổng số tính đến nay.",
+          "noVisitsYet": "Chưa có lượt truy cập",
+          "noVisitsYetBody": "Hãy chia sẻ liên kết của bạn. Các lượt đăng ký qua liên kết sẽ hiển thị ở đây theo từng tuần.",
+          "noSignUpsYet": "Chưa có lượt đăng ký",
+          "noSignUpsYetBody": "Liên kết của bạn đã có lượt truy cập. Các lượt đăng ký qua liên kết sẽ hiển thị ở đây theo từng tuần."
         }
       },
       "authorizedApps": {
@@ -9197,6 +9230,18 @@
         "moreWorkspacesArePartOf": "Nhiều không gian làm việc hơn nằm trong {pro} và {business}.",
         "planName": "Gói {planName}",
         "workspace": "Không gian làm việc"
+      },
+      "imageField": {
+        "change": "Thay đổi",
+        "chooseAnImage": "Chọn một ảnh",
+        "imageOptions": "Tùy chọn ảnh",
+        "useAnImageUrl": "Dùng URL ảnh",
+        "remove": "Xóa",
+        "use": "Dùng",
+        "cancel": "Hủy",
+        "sizeHint": "Ảnh vuông, tối thiểu {pixels, number} px, tối đa {megabytes, number} MB.",
+        "failed": "Không thành công. Vui lòng thử lại.",
+        "sizeHintUrl": "Ảnh vuông, tối thiểu {pixels, number} px."
       }
     },
     "invite": {

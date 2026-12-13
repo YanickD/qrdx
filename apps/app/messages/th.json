@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "แสดงรูปโปรไฟล์ของฉัน",
           "addAProfilePictureAbove": "เพิ่มรูปโปรไฟล์ด้านบนเพื่อแสดงรูป",
           "savedYourProfileIsAt": "บันทึกแล้ว โปรไฟล์ของคุณอยู่ที่ /community/@{handle}",
-          "saved": "บันทึกแล้ว"
+          "saved": "บันทึกแล้ว",
+          "publicPage": "หน้าสาธารณะ",
+          "noPublicPage": "ไม่มีหน้าสาธารณะ"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "ลบบัญชีของคุณหรือไม่",
@@ -4913,7 +4915,11 @@
           "linkCopied": "คัดลอกลิงก์แล้ว",
           "couldntCopySelectTheLink": "คัดลอกไม่สำเร็จ โปรดเลือกลิงก์แล้วคัดลอกด้วยตัวเอง",
           "paypalEmailSaved": "บันทึกอีเมล PayPal แล้ว",
-          "codeSaved": "บันทึกโค้ดแล้ว"
+          "codeSaved": "บันทึกโค้ดแล้ว",
+          "copyLink": "คัดลอกลิงก์",
+          "download": "ดาวน์โหลด",
+          "downloadQrCode": "ดาวน์โหลด QR Code",
+          "downloadFailed": "ดาวน์โหลดไม่สำเร็จ โปรดลองอีกครั้ง"
         },
         "page": {
           "none": "ไม่มี",
@@ -4965,7 +4971,34 @@
           "notSet": "ยังไม่ได้ตั้งค่า",
           "pagePageOfPagecount": "หน้า {page, number} จาก {pageCount, number}",
           "previous": "ก่อนหน้า",
-          "next": "ถัดไป"
+          "next": "ถัดไป",
+          "viewTerms": "ดูข้อกำหนด",
+          "commissionTerm": "{percent, number}% ของการชำระเงินแต่ละครั้ง เป็นเวลา {months, number} เดือน",
+          "payoutTerm": "จ่ายผ่าน {method} เมื่อถึง {minimum}",
+          "holdTerm": "ระยะเวลาพักเงิน {days, number} วัน",
+          "qrForYourLink": "ลิงก์แนะนำของคุณในรูปแบบ QR Code",
+          "payoutSettings": "การตั้งค่าการจ่ายเงิน",
+          "tabs": {
+            "overview": "ภาพรวม",
+            "commissions": "คอมมิชชัน",
+            "payouts": "การจ่ายเงิน",
+            "settings": "การตั้งค่า"
+          },
+          "shareYourLink": "แชร์ลิงก์ของคุณ",
+          "shareYourLinkBody": "โพสต์ ส่งต่อ หรือใส่ในอีเมลจดหมายข่าว ผู้ที่สมัครผ่านลิงก์นี้คือผู้ที่คุณแนะนำ",
+          "printYourCode": "พิมพ์โค้ดของคุณ",
+          "printYourCodeBody": "ลิงก์ของคุณในรูปแบบ QR Code สำหรับใบปลิว ป้ายตั้งโต๊ะ หรือหน้าต่างร้าน",
+          "getPaid": "รับเงิน",
+          "getPaidBody": "เราจ่ายผ่าน {method} เดือนละครั้ง เมื่อยอดที่จ่ายได้ถึง {minimum}",
+          "addPaypalEmail": "เพิ่มอีเมล PayPal",
+          "paypalEmailAdded": "เพิ่มอีเมล PayPal แล้ว",
+          "questionsReadHowItWorks": "มีคำถามไหม <link>อ่านวิธีการทำงาน</link>",
+          "activity": "กิจกรรม",
+          "activityDescription": "การสมัครผ่านลิงก์ของคุณในแต่ละสัปดาห์ และยอดรวมจนถึงตอนนี้",
+          "noVisitsYet": "ยังไม่มีผู้เข้าชม",
+          "noVisitsYetBody": "แชร์ลิงก์ของคุณ การสมัครผ่านลิงก์นี้จะแสดงที่นี่แยกตามสัปดาห์",
+          "noSignUpsYet": "ยังไม่มีการสมัคร",
+          "noSignUpsYetBody": "link ของคุณมีผู้เข้าชมแล้ว การสมัครผ่าน link นี้จะแสดงที่นี่เป็นรายสัปดาห์"
         }
       },
       "authorizedApps": {
@@ -9197,6 +9230,18 @@
         "moreWorkspacesArePartOf": "เวิร์กสเปซเพิ่มเติมรวมอยู่ในแพลน {pro} และ {business}",
         "planName": "แพ็กเกจ {planName}",
         "workspace": "เวิร์กสเปซ"
+      },
+      "imageField": {
+        "change": "เปลี่ยน",
+        "chooseAnImage": "เลือกรูปภาพ",
+        "imageOptions": "ตัวเลือกรูปภาพ",
+        "useAnImageUrl": "ใช้ URL ของรูปภาพ",
+        "remove": "นำออก",
+        "use": "ใช้",
+        "cancel": "ยกเลิก",
+        "sizeHint": "รูปสี่เหลี่ยมจัตุรัส ขนาดอย่างน้อย {pixels, number} px และไม่เกิน {megabytes, number} MB",
+        "failed": "ไม่สำเร็จ โปรดลองอีกครั้ง",
+        "sizeHintUrl": "รูปสี่เหลี่ยมจัตุรัส ขนาดอย่างน้อย {pixels, number} px"
       }
     },
     "invite": {

@@ -4677,7 +4677,9 @@
           "showMyProfilePicture": "Profil fotoğrafımı göster",
           "addAProfilePictureAbove": "Göstermek için yukarıya bir profil fotoğrafı ekleyin",
           "savedYourProfileIsAt": "Kaydedildi. Profiliniz /community/@{handle} adresinde",
-          "saved": "Kaydedildi."
+          "saved": "Kaydedildi.",
+          "publicPage": "Herkese açık sayfa",
+          "noPublicPage": "Herkese açık sayfa yok"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Hesabınız silinsin mi?",
@@ -4913,7 +4915,11 @@
           "linkCopied": "Bağlantı kopyalandı",
           "couldntCopySelectTheLink": "Kopyalanamadı. Bağlantıyı seçip kendiniz kopyalayın.",
           "paypalEmailSaved": "PayPal e-postası kaydedildi",
-          "codeSaved": "Kod kaydedildi"
+          "codeSaved": "Kod kaydedildi",
+          "copyLink": "Bağlantıyı kopyala",
+          "download": "İndir",
+          "downloadQrCode": "QR kodu indir",
+          "downloadFailed": "İndirme çalışmadı. Lütfen tekrar deneyin."
         },
         "page": {
           "none": "Yok",
@@ -4965,7 +4971,34 @@
           "notSet": "Ayarlanmadı",
           "pagePageOfPagecount": "Sayfa {page, number} / {pageCount, number}",
           "previous": "Önceki",
-          "next": "Sonraki"
+          "next": "Sonraki",
+          "viewTerms": "Koşulları gör",
+          "commissionTerm": "Her ödemenin %{percent, number} oranı, {months, number} ay boyunca",
+          "payoutTerm": "{minimum} tutarından itibaren {method} ile ödenir",
+          "holdTerm": "{days, number} günlük bekleme süresi",
+          "qrForYourLink": "Tavsiye bağlantınız QR kod olarak",
+          "payoutSettings": "Ödeme ayarları",
+          "tabs": {
+            "overview": "Genel bakış",
+            "commissions": "Komisyonlar",
+            "payouts": "Ödemeler",
+            "settings": "Ayarlar"
+          },
+          "shareYourLink": "Bağlantınızı paylaşın",
+          "shareYourLinkBody": "Paylaşın, gönderin ya da bir bültene ekleyin. Bağlantı üzerinden kaydolanlar sizin tavsiye ettiğiniz kişilerdir.",
+          "printYourCode": "Kodunuzu yazdırın",
+          "printYourCodeBody": "Bağlantınız QR kod olarak; bir broşür, masa standı ya da mağaza vitrini için.",
+          "getPaid": "Ödemenizi alın",
+          "getPaidBody": "Ödenecek tutar {minimum} değerine ulaştığında ayda bir kez {method} ile ödeme yaparız.",
+          "addPaypalEmail": "PayPal e-postası ekle",
+          "paypalEmailAdded": "PayPal e-postası eklendi",
+          "questionsReadHowItWorks": "Sorularınız mı var? <link>Nasıl çalıştığını okuyun</link>.",
+          "activity": "Etkinlik",
+          "activityDescription": "Bağlantınız üzerinden her hafta yapılan kayıtlar ve şimdiye kadarki toplamlar.",
+          "noVisitsYet": "Henüz ziyaret yok",
+          "noVisitsYetBody": "Bağlantınızı paylaşın. Bağlantı üzerinden yapılan kayıtlar burada hafta hafta görünür.",
+          "noSignUpsYet": "Henüz kayıt yok",
+          "noSignUpsYetBody": "Bağlantınız ziyaret alıyor. Bağlantı üzerinden yapılan kayıtlar burada hafta hafta görünür."
         }
       },
       "authorizedApps": {
@@ -9197,6 +9230,18 @@
         "moreWorkspacesArePartOf": "Daha fazla çalışma alanı {pro} ve {business} planlarına dahildir.",
         "planName": "{planName} planı",
         "workspace": "Çalışma alanı"
+      },
+      "imageField": {
+        "change": "Değiştir",
+        "chooseAnImage": "Görsel seçin",
+        "imageOptions": "Görsel seçenekleri",
+        "useAnImageUrl": "Görsel URL’si kullan",
+        "remove": "Kaldır",
+        "use": "Kullan",
+        "cancel": "İptal",
+        "sizeHint": "Kare olmalı, en az {pixels, number} px, en fazla {megabytes, number} MB.",
+        "failed": "Bu işlem çalışmadı. Lütfen tekrar deneyin.",
+        "sizeHintUrl": "Kare olmalı, en az {pixels, number} px."
       }
     },
     "invite": {
