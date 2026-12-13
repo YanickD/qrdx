@@ -892,6 +892,17 @@ async function main() {
         continue;
       }
       const { displaySize, thumbSize, display, thumb } = tagged;
+      // The words are a paid call too: none that could pass --max-cost.
+      if (
+        !dryRun &&
+        maxCost !== null &&
+        ledger.spentUsd + ESTIMATED_TEXT_USD > maxCost
+      ) {
+        console.log(
+          `  ${item.slug}: no words, --max-cost reached; kept for a later run`,
+        );
+        continue;
+      }
       let words: Awaited<ReturnType<typeof describe>>;
       try {
         // The clean picture: the words describe the art, not the tag.
