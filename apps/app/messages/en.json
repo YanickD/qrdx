@@ -11270,7 +11270,7 @@
     "previewName": "{name} QR code art",
     "previewAlt": "A QR code painted in the {name} style",
     "previewCaption": "This preview scans: it opens {link}.",
-    "howTitle": "Make a {name} QR code",
+    "howTitle": "Make your {name} QR code",
     "steps": {
       "open": {
         "title": "Open the studio",
