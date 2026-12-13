@@ -28,7 +28,7 @@ export type AIArtCategory = (typeof AI_ART_CATEGORIES)[number]["id"];
  * How many style presets there are. components/sections/ai-art/config.test.ts
  * fails when it differs from AI_ART_PRESETS.length.
  */
-export const AI_ART_PRESET_COUNT = 171;
+export const AI_ART_PRESET_COUNT = 189;
 
 /** Where a preset's preview lives (made by scripts/ai/art-previews.ts). */
 export const aiArtPresetPreview = (id: string): string =>
