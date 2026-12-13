@@ -127,6 +127,8 @@ export const SETTINGS_NAMESPACES = [
   "app.settings",
   // Notifications reuse the webhook event picker.
   "app.dashboard.webhooks",
+  // The affiliate program's Activity chart is the dashboard's scans chart.
+  "app.dashboard.analytics.charts",
 ] as const;
 
 /** Sign-in, two-step verification, the session check and signing out. */
