@@ -105,20 +105,23 @@ export function threeDFilename(props: QRProps, settings: ThreeDSettings) {
   return `qr-code-3d${width ? `-${Math.round(width)}mm` : ""}.${settings.printFile}`;
 }
 
-/** Why the print can't be made with these settings ("" when it can). */
-export function threeDPrintError(
+export type ThreeDProblem =
+  | { key: "cantEncode" }
+  | { key: "widthRange"; values: { min: number; max: number } };
+
+/** Why the print can't be made with these settings (null when it can). */
+export function threeDPrintProblem(
   props: QRProps,
   settings: ThreeDSettings,
-  t: ReturnType<typeof useTranslations>,
-): string {
-  if (settings.kind !== "print") return "";
+): ThreeDProblem | null {
+  if (settings.kind !== "print") return null;
   const width = threeDPrintWidth(props, settings);
   const { min, max } = PRINT_3D_LIMITS.widthMm;
-  if (width === null) return t("threeD.cantEncode");
+  if (width === null) return { key: "cantEncode" };
   if (!(Number.isFinite(width) && width >= min && width <= max)) {
-    return t("threeD.widthRange", { min, max });
+    return { key: "widthRange", values: { min, max } };
   }
-  return "";
+  return null;
 }
 
 /** Downloads the 3D file the settings describe. */
@@ -572,9 +575,11 @@ export function ThreeDOptions({
             <p className="text-muted-foreground self-end pb-2 text-xs text-pretty">
               {moduleMm
                 ? t("threeD.moduleSize", {
-                    module: Math.round(moduleMm * 100) / 100,
-                    distance: Math.round(
-                      fromMillimeters(scanDistanceForModule(moduleMm), "cm"),
+                    module: String(Math.round(moduleMm * 100) / 100),
+                    distance: String(
+                      Math.round(
+                        fromMillimeters(scanDistanceForModule(moduleMm), "cm"),
+                      ),
                     ),
                   })
                 : ""}
@@ -662,7 +667,7 @@ export function ThreeDOptions({
             </p>
             {settings.printFile === "stl" && (
               <p className="text-muted-foreground mt-1 text-xs text-pretty">
-                {t("threeD.oneColor", { base: settings.baseMm })}
+                {t("threeD.oneColor", { base: String(settings.baseMm) })}
               </p>
             )}
           </section>

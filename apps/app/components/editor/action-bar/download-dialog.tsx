@@ -116,7 +116,7 @@ import {
   type ThreeDSettings,
   ThreeDSummary,
   threeDFilename,
-  threeDPrintError,
+  threeDPrintProblem,
 } from "./download-3d";
 import { useDownloadDialogStore } from "./download-dialog-store";
 import { BULK_FROM_EDITOR_HREF } from "./more-menu";
@@ -579,9 +579,18 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
 
   // The 3D picture and print files draw the code on its own background
   const threeDName = threeDFilename(printProps, threeDSettings);
-  const threeDError = threeD
-    ? threeDPrintError(printProps, threeDSettings, t)
-    : "";
+  const threeDProblem = threeD
+    ? threeDPrintProblem(printProps, threeDSettings)
+    : null;
+  const threeDError =
+    threeDProblem?.key === "widthRange"
+      ? t("threeD.widthRange", {
+          min: String(threeDProblem.values.min),
+          max: String(threeDProblem.values.max),
+        })
+      : threeDProblem
+        ? t("threeD.cantEncode")
+        : "";
   const handleThreeDDownload = async () => {
     if (threeDError) return;
     setIsDownloading(true);
