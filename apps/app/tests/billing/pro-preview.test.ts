@@ -1,15 +1,19 @@
 // The Pro preview (owner decision, 29 Nov 2026): a free, no-card, 14-day
 // taste of Pro, once per person, for people who never had a subscription
-// (lib/pro-preview.ts). While it runs their own plan counts as Pro for
-// limits and features, in the app (lib/plans.ts getPlan and the workspace
-// plans built on it) and in packages/auth (seats, more workspaces: plan.ts
-// bestPlanOf); AI art stays at Free's allowance (lib/ai/art.ts reads the
-// paid plan only); a paid plan always wins; and when it ends it simply
-// stops counting. POST /api/pro-preview starts it.
+// (lib/pro-preview.ts). Since 13 Dec 2026 no new one starts: POST
+// /api/pro-preview refuses, and "Try Pro free" starts Pro's free trial
+// through Polar's checkout (tests/billing/trial-checkout.test.ts), for
+// the same people, by this file's eligibility reads. The previews already
+// running keep working: their own plan counts as Pro for limits and
+// features, in the app (lib/plans.ts getPlan and the workspace plans built
+// on it) and in packages/auth (seats, more workspaces: plan.ts bestPlanOf);
+// AI art stays at Free's allowance (lib/ai/art.ts reads the paid plan
+// only); a paid plan always wins; and when it ends it simply stops
+// counting. A Pro trial's subscription ("trialing") grants Pro the same
+// way, with AI art at Free's allowance too.
 //
 // The database is the in-memory fake (tests/support/fake-db.ts); whether
 // this deployment sells Pro is faked; nothing connects anywhere.
-import { PRO_PREVIEW_DAYS } from "@repo/config";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => {
@@ -58,9 +62,6 @@ vi.mock("@/lib/shared", async (importOriginal) => {
 });
 
 const { fakeDb } = await import("../support/fake-db");
-const { database } = (await import("@repo/database")) as unknown as {
-  database: { insert: (table: unknown) => unknown };
-};
 const preview = await import("@/lib/pro-preview");
 const plans = await import("@/lib/plans");
 const authPlan = await import("../../../../packages/auth/plan");
@@ -170,136 +171,35 @@ describe("who may start one", () => {
   });
 });
 
-describe("starting it", () => {
-  it("starts once, for 14 days, and remembers where", async () => {
-    const result = await preview.startProPreview("u_new", {
-      source: "limit_dialog",
-      now: NOW,
-    });
-    const endsAt = new Date(NOW.getTime() + PRO_PREVIEW_DAYS * DAY);
-    expect(PRO_PREVIEW_DAYS).toBe(14);
-    expect(result).toEqual({ ok: true, endsAt: endsAt.toISOString() });
+describe("POST /api/pro-preview: no new previews", () => {
+  // The route reads nothing of the request: every caller gets the same
+  // answer, signed in or out, from any page.
+  const post = async () => {
+    const response = POST();
+    return { status: response.status, body: await response.json() };
+  };
+
+  it("refuses an eligible, signed-in person with 503 unavailable and writes nothing", async () => {
+    state.userId = "u_new";
+    expect((await preview.getProPreviewState("u_new", NOW)).status).toBe(
+      "eligible",
+    );
+    const { status, body } = await post();
+    expect(status).toBe(503);
+    expect(body).toMatchObject({ ok: false, code: "UNAVAILABLE" });
+    expect(fakeDb.rows("proPreview")).toEqual([]);
+    expect(state.tracked).toEqual([]);
+  });
+
+  it("leaves a running preview alone", async () => {
+    const endsAt = new Date(Date.now() + 5 * DAY);
+    seedPreview("u_on", endsAt);
+    state.userId = "u_on";
+    expect((await post()).status).toBe(503);
     expect(fakeDb.rows("proPreview")).toEqual([
-      { userId: "u_new", startedAt: NOW, endsAt, source: "limit_dialog" },
+      expect.objectContaining({ userId: "u_on", endsAt }),
     ]);
-  });
-
-  it("refuses a second start, running or over", async () => {
-    await preview.startProPreview("u_new", { source: "plan_usage", now: NOW });
-    const again = await preview.startProPreview("u_new", {
-      source: "plan_usage",
-      now: new Date(NOW.getTime() + DAY),
-    });
-    expect(again).toMatchObject({ ok: false, code: "ALREADY_USED" });
-    const later = await preview.startProPreview("u_new", {
-      source: "plan_usage",
-      now: new Date(NOW.getTime() + 30 * DAY),
-    });
-    expect(later).toMatchObject({ ok: false, code: "ALREADY_USED" });
-    expect(fakeDb.rows("proPreview")).toHaveLength(1);
-  });
-
-  it("two starts at once make one row", async () => {
-    const results = await Promise.all([
-      preview.startProPreview("u_new", { source: "get_pro_dialog", now: NOW }),
-      preview.startProPreview("u_new", { source: "limit_dialog", now: NOW }),
-    ]);
-    expect(results.filter((r) => r.ok)).toHaveLength(1);
-    expect(results.filter((r) => !r.ok)).toEqual([
-      expect.objectContaining({ ok: false, code: "ALREADY_USED" }),
-    ]);
-    expect(fakeDb.rows("proPreview")).toHaveLength(1);
-  });
-
-  it("a start that loses to the primary key is refused, not doubled", async () => {
-    // Another request inserts between this one's check and its insert.
-    const insert = database.insert;
-    database.insert = (table: unknown) => {
-      database.insert = insert;
-      seedPreview("u_new", new Date(NOW.getTime() + 14 * DAY), NOW);
-      return insert(table);
-    };
-    const result = await preview.startProPreview("u_new", {
-      source: "plan_usage",
-      now: NOW,
-    });
-    expect(result).toMatchObject({ ok: false, code: "ALREADY_USED" });
-    expect(fakeDb.rows("proPreview")).toHaveLength(1);
-  });
-
-  it("refuses someone who had a subscription", async () => {
-    seedSubscription("u_paid", "canceled");
-    expect(
-      await preview.startProPreview("u_paid", { source: "x", now: NOW }),
-    ).toMatchObject({ ok: false, code: "NOT_ELIGIBLE" });
-    expect(fakeDb.rows("proPreview")).toEqual([]);
-  });
-
-  it("refuses where Pro isn't sold", async () => {
-    state.sellsPro = false;
-    expect(
-      await preview.startProPreview("u_new", { source: "x", now: NOW }),
-    ).toMatchObject({ ok: false, code: "UNAVAILABLE" });
-    expect(fakeDb.rows("proPreview")).toEqual([]);
-  });
-});
-
-describe("POST /api/pro-preview", () => {
-  const post = (body: unknown, headers: Record<string, string> = {}) =>
-    POST(
-      new Request("http://localhost:3000/api/pro-preview", {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          origin: "http://localhost:3000",
-          "sec-fetch-site": "same-origin",
-          ...headers,
-        },
-        body: JSON.stringify(body),
-      }) as never,
-    );
-
-  it("signed out: 401 and nothing starts", async () => {
-    const response = await post({ source: "plan_usage" });
-    expect(response.status).toBe(401);
-    expect(await response.json()).toMatchObject({ ok: false, code: "SIGN_IN" });
-    expect(fakeDb.rows("proPreview")).toEqual([]);
-  });
-
-  it("another site's page: 403", async () => {
-    state.userId = "u_new";
-    const response = await post(
-      { source: "plan_usage" },
-      { origin: "https://evil.example", "sec-fetch-site": "cross-site" },
-    );
-    expect(response.status).toBe(403);
-    expect(fakeDb.rows("proPreview")).toEqual([]);
-  });
-
-  it("starts it (201), keeps a known source and sends pro_preview_started", async () => {
-    state.userId = "u_new";
-    const response = await post({ source: "plan_usage" });
-    expect(response.status).toBe(201);
-    const body = await response.json();
-    expect(body.ok).toBe(true);
-    expect(new Date(body.endsAt).getTime()).toBeGreaterThan(Date.now());
-    expect(fakeDb.rows("proPreview")[0]).toMatchObject({
-      userId: "u_new",
-      source: "plan_usage",
-    });
-    expect(state.tracked).toEqual([
-      { event: "pro_preview_started", props: { source: "plan_usage" } },
-    ]);
-  });
-
-  it("an unknown source is kept as unknown; a second start is 409", async () => {
-    state.userId = "u_new";
-    expect((await post({ source: "<script>" })).status).toBe(201);
-    expect(fakeDb.rows("proPreview")[0]?.source).toBe("unknown");
-    const again = await post({ source: "plan_usage" });
-    expect(again.status).toBe(409);
-    expect(await again.json()).toMatchObject({ code: "ALREADY_USED" });
-    expect(state.tracked).toHaveLength(1);
+    expect(await plans.getPlan("u_on")).toBe("pro");
   });
 });
 
@@ -389,5 +289,40 @@ describe("the plan while it runs", () => {
     fakeDb.missing("proPreview");
     expect(await plans.getPlan("u_new")).toBe("free");
     expect((await authPlan.userPlanLimits("u_new")).teams).toBe(false);
+  });
+});
+
+describe("a Pro trial (Polar's trialing)", () => {
+  it("grants Pro and bills as Pro; AI follows Free's allowance", async () => {
+    seedSubscription("u_trial", "trialing");
+    seedMember("u_trial", "org_trial", "owner");
+    expect(await plans.getPlan("u_trial")).toBe("pro");
+    expect(await plans.getPaidPlan("u_trial")).toBe("pro");
+    expect(await plans.getOwnerPlanForOrganization("org_trial")).toBe("pro");
+    expect(await plans.getAiPlan("u_trial")).toBe("free");
+    for (const organizationId of [null, "org_trial"]) {
+      expect(
+        await plans.getPaidPlanForScope({ userId: "u_trial", organizationId }),
+      ).toBe("free");
+    }
+    expect(await authPlan.workspacePlanTier("org_trial")).toBe("pro");
+  });
+
+  it("AI art stays at Free's allowance until the trial is paid", async () => {
+    seedSubscription("u_trial", "trialing");
+    seedMember("u_trial", "org_trial", "owner");
+    for (const organizationId of [null, "org_trial"]) {
+      expect(
+        await getArtCredits({ userId: "u_trial", organizationId }),
+      ).toMatchObject({ plan: "free", limit: AI_ART_PER_MONTH.free });
+    }
+  });
+
+  it("once Polar charges it (active), AI art is Pro's", async () => {
+    seedSubscription("u_paid", "active");
+    expect(await plans.getAiPlan("u_paid")).toBe("pro");
+    expect(
+      await getArtCredits({ userId: "u_paid", organizationId: null }),
+    ).toMatchObject({ plan: "pro", limit: AI_ART_PER_MONTH.pro });
   });
 });

@@ -21,9 +21,11 @@ import type { SubscriptionSummary } from "@/types/subscription";
 // upgrade buttons, components/billing). Only
 // this app's own pages call it (a same-origin fetch), so another site's page
 // is refused, and no cache keeps an answer. The subscription is read once for
-// both. `plan` is the paid plan only: during a Pro preview (lib/pro-preview.ts)
-// it stays Free, so the buttons to buy Pro stay; `proPreview` says whether
-// one can start and when a running one ends, for the upgrade dialog.
+// both. `plan` is the paid plan only (a trial's included): during a Pro
+// preview (lib/pro-preview.ts) it stays Free, so the buttons to buy Pro stay;
+// `proPreview` says whether Pro's free trial can start ("Try Pro free") and
+// when a running preview ends, for the upgrade dialog. During a trial the
+// AI request allowance is Free's (lib/subscription.ts liftsAiAllowance).
 export async function GET(request: NextRequest) {
   if (!isSameOriginRead(request)) return crossOriginRead();
   try {

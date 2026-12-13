@@ -56,6 +56,14 @@ const onPayload: WebhooksConfig["onPayload"] = async ({ data, type }) => {
             ? before.pastDueSince
             : (modifiedAt ?? new Date());
 
+      // A trial (status "trialing", checkout's metadata trial: "1") has no
+      // payment yet: its period is the trial, and the first charge falls on
+      // trial_end. The trial's own end is stored while it runs, whatever
+      // current_period_end says, so the plan line ("Trial ends on") and the
+      // success page name the day the card is charged.
+      const trialEnd =
+        data.status === "trialing" ? safeParseDate(data.trial_end) : null;
+
       const subscriptionData = {
         id: data.id,
         createdAt: new Date(data.created_at),
@@ -66,7 +74,8 @@ const onPayload: WebhooksConfig["onPayload"] = async ({ data, type }) => {
         status: data.status,
         currentPeriodStart:
           safeParseDate(data.current_period_start) || new Date(),
-        currentPeriodEnd: safeParseDate(data.current_period_end) || new Date(),
+        currentPeriodEnd:
+          trialEnd ?? (safeParseDate(data.current_period_end) || new Date()),
         cancelAtPeriodEnd: data.cancel_at_period_end || false,
         canceledAt: safeParseDate(data.canceled_at),
         startedAt: safeParseDate(data.started_at) || new Date(),
@@ -79,7 +88,8 @@ const onPayload: WebhooksConfig["onPayload"] = async ({ data, type }) => {
         customerCancellationReason: data.customer_cancellation_reason || null,
         customerCancellationComment: data.customer_cancellation_comment || null,
         // What checkout put there (plan, interval, surface: the button or
-        // page that led to it), which Polar copies onto the subscription.
+        // page that led to it, and trial: "1" for Pro's free trial), which
+        // Polar copies onto the subscription.
         metadata: data.metadata ? JSON.stringify(data.metadata) : null,
         customFieldData: data.custom_field_data
           ? JSON.stringify(data.custom_field_data)

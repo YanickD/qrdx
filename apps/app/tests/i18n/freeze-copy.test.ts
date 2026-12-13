@@ -1,6 +1,7 @@
 // Copy that the second review found out of step with the freeze rule
-// (lib/freeze): the Pro preview's end counts as a move to Free and says so
-// where the preview is offered, shown and announced; a frozen code can be
+// (lib/freeze): the Pro preview's end (and a cancelled Pro trial) counts as
+// a move to Free and says so where the trial is offered and the preview is
+// shown and announced; a frozen code can be
 // paused and resumed, and every refusal says so; the keep page names the
 // weekly bound on changes; the docs say the same.
 import { readFileSync } from "node:fs";
@@ -36,11 +37,15 @@ describe("the Pro preview's copy", () => {
     expect(at("emails.proPreviewEnding.overLimit")).toMatch(/frozen/);
   });
 
-  it("is said in the help pages too", () => {
-    expect(docs("help/account-and-billing/never-hostage.mdx")).toMatch(
-      /Pro preview/,
-    );
-    expect(docs("plans-and-limits.mdx")).toMatch(/Pro preview/);
+  it("is said in the help pages too, for a cancelled Pro trial as well", () => {
+    for (const page of [
+      "help/account-and-billing/never-hostage.mdx",
+      "plans-and-limits.mdx",
+    ]) {
+      expect(docs(page), page).toMatch(
+        /A Pro trial you cancel, or a Pro preview that ends, counts the same as a paid plan ending/,
+      );
+    }
   });
 });
 

@@ -52,7 +52,7 @@ interface GetProDialogProps {
   payer?: UpgradePayer;
   /** The app shell's answer for the open workspace; null outside the shell */
   shellCanUpgrade?: boolean | null;
-  /** An AI allowance's gate: no Pro preview offered (it doesn't lift it) */
+  /** An AI allowance's gate: no Pro trial offered (it doesn't lift it) */
   ai?: boolean;
 }
 
@@ -116,8 +116,8 @@ export function GetProDialog({
     askOwner,
     canLift,
   } = useGateCheckout({ open: isOpen, plan, payer, shellCanUpgrade });
-  // Someone who may start a Pro preview, at a gate it lifts, next to the
-  // buttons to buy (lib/pro-preview.ts).
+  // Someone who may start Pro's free trial, at a gate it lifts, next to the
+  // buttons to buy (components/billing/pro-preview-offer.ts).
   const { subscriptionStatus } = useSubscription();
   const preview =
     checkout &&

@@ -7,7 +7,12 @@
 import { formatBytes } from "@/lib/files/types";
 import type { Translator } from "@/lib/i18n/translator";
 import type { PlanLimits } from "@/lib/plans";
-import { type PaidPlan, PLAN_NAMES, type Plan } from "@/lib/pricing";
+import {
+  formatChargedAmount,
+  type PaidPlan,
+  PLAN_NAMES,
+  type Plan,
+} from "@/lib/pricing";
 
 /** The meters' translator (limits.meters) and the language it writes in. */
 export interface MeterIntl {
@@ -188,8 +193,14 @@ export interface SubscriptionSummary {
   plan: Plan;
   status: string;
   interval: string;
-  /** End of the current period (ISO string) */
+  /** End of the current period (ISO string): a trial's end while trialing */
   currentPeriodEnd: string;
+  /**
+   * What each period charges, as Polar stores it (minor units, "usd"): what
+   * a trial charges when it ends
+   */
+  amount?: number;
+  currency?: string;
   cancelAtPeriodEnd: boolean;
   /** Set when Polar has scheduled the end (ISO string) */
   endsAt: string | null;
@@ -225,7 +236,19 @@ export function renewalLine(
   if (Number.isNaN(periodEnd.getTime())) return t("renewal.active");
   const date = longDay(periodEnd, locale);
   if (subscription.status === "trialing") {
-    return t("renewal.trialEnds", { date });
+    // What the card is charged then, and how not to be (cancelled trials
+    // took the "Ends on" line above).
+    return subscription.amount !== undefined && subscription.currency
+      ? t("renewal.trialEndsThen", {
+          date,
+          price: formatChargedAmount(
+            subscription.amount,
+            subscription.currency,
+            locale,
+          ),
+          interval: subscription.interval,
+        })
+      : t("renewal.trialEnds", { date });
   }
   return t("renewal.renews", { interval: subscription.interval, date });
 }

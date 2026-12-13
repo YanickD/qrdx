@@ -552,31 +552,35 @@
     "status": "machine"
   },
   "nav.proPreview.note": {
-    "source": "53e0a15308f4",
+    "source": "49c7d6cb9e09",
+    "status": "machine"
+  },
+  "nav.proPreview.noteNoPrice": {
+    "source": "5860e8fb4b91",
     "status": "machine"
   },
   "nav.proPreview.whenItEnds": {
-    "source": "69cf3524f1ee",
+    "source": "a5900e6c2c73",
     "status": "machine"
   },
   "nav.proPreview.started": {
-    "source": "4befaaf844e0",
+    "source": "e44e49e7099d",
     "status": "machine"
   },
   "nav.proPreview.errors.alreadyUsed": {
-    "source": "61c523cc1f04",
+    "source": "4c7e4b65dcca",
     "status": "machine"
   },
   "nav.proPreview.errors.notEligible": {
-    "source": "3d19b07d4762",
+    "source": "b554c27f21f3",
     "status": "machine"
   },
   "nav.proPreview.errors.unavailable": {
-    "source": "8462ab5048ca",
+    "source": "cb10de849faa",
     "status": "machine"
   },
   "nav.proPreview.errors.signIn": {
-    "source": "c187ecff4d9e",
+    "source": "cb30d02d0cc0",
     "status": "machine"
   },
   "nav.proPreview.errors.rateLimited": {
@@ -584,7 +588,7 @@
     "status": "machine"
   },
   "nav.proPreview.errors.failed": {
-    "source": "605d1d702db8",
+    "source": "dec99252b4d2",
     "status": "machine"
   },
   "nav.themeToggle.toggleTheme": {
@@ -13301,6 +13305,10 @@
   },
   "limits.meters.renewal.trialEnds": {
     "source": "75a58d319d7b",
+    "status": "machine"
+  },
+  "limits.meters.renewal.trialEndsThen": {
+    "source": "ffe208059433",
     "status": "machine"
   },
   "limits.meters.renewal.renews": {
@@ -27660,7 +27668,7 @@
     "status": "machine"
   },
   "app.dashboard.settings.usage.page.proPreview.title": {
-    "source": "f9778a19adfe",
+    "source": "4324e45c8fce",
     "status": "machine"
   },
   "app.dashboard.settings.usage.page.proPreview.endsOn": {
@@ -27668,7 +27676,7 @@
     "status": "machine"
   },
   "app.dashboard.settings.usage.page.proPreview.whenItEnds": {
-    "source": "a475af9c12af",
+    "source": "8ca3379be77a",
     "status": "machine"
   },
   "app.dashboard.settings.usage.page.proPreview.buyToKeep": {
@@ -30231,6 +30239,10 @@
     "source": "703c0671a2a1",
     "status": "machine"
   },
+  "app.success.trialTitle": {
+    "source": "aaec3e360a1f",
+    "status": "machine"
+  },
   "app.success.processingTitle": {
     "source": "f6bce9cb2282",
     "status": "machine"
@@ -31508,7 +31520,7 @@
     "status": "machine"
   },
   "emails.firstScan.tryPro": {
-    "source": "1529476ede8b",
+    "source": "7629d71fed50",
     "status": "machine"
   },
   "emails.firstScan.freeReason": {

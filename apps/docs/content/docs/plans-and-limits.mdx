@@ -34,11 +34,15 @@ Registered non-profits and charities get {facts.nonprofitDiscountPercent}% off P
 
 </IfAvailable>
 
-<IfAvailable feature="billing" title="Pro preview">
+<IfAvailable feature="billing" title="Pro trial" id="pro-preview">
 
-An account that has never had a subscription can try Pro free for {facts.proPreviewDays} days, once. Start it from **Settings** → **Plan & usage**, from the upgrade dialog, or from the notice you see when you reach a Free limit. No card is needed, and nothing is charged when it ends.
+An account that has never had a subscription or a Pro preview can try Pro free for {facts.proPreviewDays} days, once. Press **Try Pro free** in **Settings** → **Plan & usage**, in the upgrade dialog, or on the notice you see when you reach a Free limit. It opens Polar's checkout, which asks for a card and charges nothing that day.
 
-While it runs, your account and the workspaces you own or pay for get Pro's limits and features. AI art and AI chat stay at Free's allowance. You get an email a day or two before it ends. After that your codes keep redirecting and your pages stay live, and new codes, pages and other things count against Free's limits again. A preview that ends counts the same as a paid plan ending: see [Going over a limit, downgrading and canceling](#going-over-a-limit-downgrading-and-canceling). To keep Pro, buy it before or after the preview ends.
+When the trial ends, the card is charged Pro's price for the billing period you picked, and Pro renews from then like any subscription. To not be charged, cancel under **Settings** → **Plan & usage** → **Manage billing** before the trial ends. Polar emails you a reminder {facts.proTrialReminderDays} days before it ends. The first payment after a trial comes with the [money-back guarantee](/legal/refunds#money-back-guarantee).
+
+During the trial, your account and the workspaces you own or pay for get Pro's limits and features. AI art and AI chat stay at Free's allowance until the first payment. If you cancel, your account moves to Free: your codes keep redirecting and your pages stay live, and new codes, pages and other things count against Free's limits again. A trial you cancel counts the same as a paid plan ending: see [Going over a limit, downgrading and canceling](#going-over-a-limit-downgrading-and-canceling).
+
+Before 13 December 2026 the same accounts could start a Pro preview without a card. A preview that's already running stays on until its end date, and nothing is charged for it.
 
 </IfAvailable>
 
@@ -107,7 +111,7 @@ Creating more workspaces needs Pro or Business. A workspace whose owners and bil
   Existing codes keep redirecting on every plan, including after a downgrade, a failed payment or a cancellation. That's the [Never-Hostage Guarantee](/guarantee).
 </Callout>
 
-- **Over a limit:** you can't create more until you're under it. You can archive and export what you have. From {facts.freezeFromDate}, a workspace that moves to Free with more active codes than Free includes keeps that many editable and measured (the ones you choose, else the most scanned); the rest keep redirecting but are frozen until you upgrade, archive down to the limit or choose which codes to keep. A Pro preview that ends counts the same as a paid plan ending. A workspace already on Free and over the limit before that date keeps every code it had then editable, for good, even after a later paid plan ends; codes made after that date follow the limit. A code can be kept once another is dropped, you can drop at most as many codes as Free includes every {facts.keptCooldownDays} days, and a dropped code can't be kept again for {facts.keptCooldownDays} days.
+- **Over a limit:** you can't create more until you're under it. You can archive and export what you have. From {facts.freezeFromDate}, a workspace that moves to Free with more active codes than Free includes keeps that many editable and measured (the ones you choose, else the most scanned); the rest keep redirecting but are frozen until you upgrade, archive down to the limit or choose which codes to keep. A Pro trial you cancel, or a Pro preview that ends, counts the same as a paid plan ending. A workspace already on Free and over the limit before that date keeps every code it had then editable, for good, even after a later paid plan ends; codes made after that date follow the limit. A code can be kept once another is dropped, you can drop at most as many codes as Free includes every {facts.keptCooldownDays} days, and a dropped code can't be kept again for {facts.keptCooldownDays} days.
 - **Over the daily API allowance:** API calls get `429` until 00:00 UTC. Your codes keep redirecting and the website keeps working.
 - **Downgrading:** codes, landing pages and verified custom domains keep working. Analytics show the history your new plan includes.
 - **Canceling:** your plan stays active until the end of the period you paid for, then your account moves to Free.

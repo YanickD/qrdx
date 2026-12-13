@@ -27,7 +27,7 @@ import { getStorageOverview } from "@/lib/files/service";
 import { listOAuthApps } from "@/lib/oauth-apps/service";
 import { can } from "@/lib/permissions";
 import {
-  getPaidPlan,
+  getAiPlan,
   getPaidPlanForScope,
   getPlan,
   getPlanForScope,
@@ -86,10 +86,10 @@ export interface PlanUsage {
 
 /**
  * The caps of a workspace on `plan`, and which plan lifts each. AI follows
- * paid plans only (a Pro preview doesn't lift it, lib/pro-preview.ts): AI
- * art the workspace's paid plan (`paidPlan`), AI theme requests the
- * person's own subscription (`paidPersonalPlan`), a monthly allowance on
- * Free (refilled on the 1st, UTC), none once they pay.
+ * plans paid past their trial only (a Pro preview or a trial doesn't lift
+ * it, lib/plans.ts getAiPlan): AI art the workspace's (`paidPlan`), AI
+ * theme requests the person's own subscription (`paidPersonalPlan`), a
+ * monthly allowance on Free (refilled on the 1st, UTC), none once they pay.
  */
 export function meterCapsFor(
   plan: Plan,
@@ -166,6 +166,8 @@ export async function getPlanUsage(
           status: own.status,
           interval: own.recurringInterval,
           currentPeriodEnd: own.currentPeriodEnd.toISOString(),
+          amount: own.amount,
+          currency: own.currency,
           cancelAtPeriodEnd: own.cancelAtPeriodEnd,
           endsAt: own.endsAt ? own.endsAt.toISOString() : null,
           graceEndsAt:
@@ -199,11 +201,12 @@ export async function getUsageMeters(
 ): Promise<{ plan: Plan; meters: MeterResult[]; caps: MeterCaps }> {
   const { t, locale } = intl;
   const isTeam = !isOwnWorkspaceOf(scope.organizationId, scope.userId);
+  // AI follows plans paid past their trial (lib/plans.ts getAiPlan).
   const [plan, personalPlan, paidPlan, paidPersonalPlan] = await Promise.all([
     getPlanForScope(scope),
     getPlan(scope.userId),
     getPaidPlanForScope(scope),
-    getPaidPlan(scope.userId),
+    getAiPlan(scope.userId),
   ]);
   const limits = getPlanLimits(plan);
   // Dynamic codes invites added to a capped plan (lib/code-limit.ts).

@@ -307,3 +307,86 @@ describe("the webhook stores it", () => {
     expect(surfaces).toEqual({ sub_junk: "unknown", sub_old: null });
   });
 });
+
+describe("a Pro trial's subscription (trialing)", () => {
+  const TRIAL_END = "2026-12-27T10:00:00Z";
+  /** Pro monthly in its 14-day trial, as Polar sends it after a trial checkout. */
+  const trialEvent = (type: string, change: Record<string, unknown> = {}) => {
+    const event = subscriptionEvent(type, "sub_trial", {
+      plan: "pro",
+      interval: "month",
+      surface: "home_card",
+      trial: "1",
+    });
+    Object.assign(event.data, {
+      created_at: "2026-12-13T10:00:00Z",
+      modified_at: "2026-12-13T10:00:01Z",
+      status: "trialing",
+      amount: 500,
+      recurring_interval: "month",
+      product_id: "prod_pro_month",
+      started_at: "2026-12-13T10:00:00Z",
+      current_period_start: "2026-12-13T10:00:00Z",
+      current_period_end: TRIAL_END,
+      trial_start: "2026-12-13T10:00:00Z",
+      trial_end: TRIAL_END,
+      ...change,
+    });
+    return event;
+  };
+
+  it("subscription.created stores it as trialing, with checkout's metadata and the trial's end", async () => {
+    const response = await post(signed(trialEvent("subscription.created")));
+    expect(response.status).toBe(200);
+    const row = fakeDb.find("subscription", { id: "sub_trial" });
+    expect(row).toMatchObject({
+      status: "trialing",
+      userId: BUYER.id,
+      amount: 500,
+      currency: "usd",
+      recurringInterval: "month",
+      currentPeriodEnd: new Date(TRIAL_END),
+    });
+    expect(JSON.parse(String(row?.metadata))).toEqual({
+      plan: "pro",
+      interval: "month",
+      surface: "home_card",
+      trial: "1",
+    });
+  });
+
+  it("while trialing, the period ends when the trial does, whatever current_period_end says", async () => {
+    await post(signed(trialEvent("subscription.created")));
+    await post(
+      signed(
+        trialEvent("subscription.updated", {
+          modified_at: "2026-12-14T09:00:00Z",
+          // A period end that isn't the trial's must not move the date the
+          // card is charged.
+          current_period_end: "2027-01-13T10:00:00Z",
+        }),
+      ),
+    );
+    expect(
+      fakeDb.find("subscription", { id: "sub_trial" })?.currentPeriodEnd,
+    ).toEqual(new Date(TRIAL_END));
+  });
+
+  it("once Polar charges it (active), the paid period is stored", async () => {
+    await post(signed(trialEvent("subscription.created")));
+    await post(
+      signed(
+        trialEvent("subscription.updated", {
+          modified_at: "2026-12-27T10:00:05Z",
+          status: "active",
+          current_period_start: TRIAL_END,
+          current_period_end: "2027-01-27T10:00:00Z",
+        }),
+      ),
+    );
+    expect(fakeDb.find("subscription", { id: "sub_trial" })).toMatchObject({
+      status: "active",
+      currentPeriodEnd: new Date("2027-01-27T10:00:00Z"),
+    });
+  });
+});

@@ -233,16 +233,17 @@
     },
     "proPreview": {
       "start": "Coba Pro gratis selama {days, number} hari",
-      "note": "Tanpa kartu, dan tidak ada biaya saat masa percobaan berakhir.",
-      "whenItEnds": "Mulai {freezeFromDate}, kode yang melebihi batas Gratis saat masa ini berakhir tetap dialihkan, tetapi dibekukan hingga Anda upgrade atau memilih mana yang dipertahankan. AI art dan AI chat kembali ke jatah Gratis.",
-      "started": "Pratinjau Pro Anda aktif hingga {date}.",
+      "note": "Diperlukan kartu. Setelah masa uji coba, Pro dikenai biaya {interval, select, year {{price} per tahun} other {{price} per bulan}} kecuali Anda membatalkannya di Manage billing sebelum masa uji coba berakhir, dan Anda akan menerima email pengingat {reminderDays, number} hari sebelumnya.",
+      "noteNoPrice": "Diperlukan kartu. Setelah masa uji coba, harga Pro akan ditagihkan kecuali Anda membatalkannya di Manage billing sebelum masa uji coba berakhir, dan Anda akan menerima email pengingat {reminderDays, number} hari sebelumnya.",
+      "whenItEnds": "Seni AI dan obrolan AI tetap mengikuti jatah paket Gratis selama masa uji coba. Jika Anda membatalkan, Anda beralih ke paket Gratis dan kode Anda tetap dialihkan; mulai {freezeFromDate}, kode yang melebihi batas paket Gratis dibekukan hingga Anda upgrade atau memilih kode yang ingin dipertahankan.",
+      "started": "Uji coba Pro Anda berlaku hingga {date}. Setelah itu {interval, select, year {{price} per tahun} other {{price} per bulan}}, kecuali Anda membatalkannya di Manage billing sebelum itu.",
       "errors": {
-        "alreadyUsed": "Anda sudah memakai pratinjau Pro.",
-        "notEligible": "Pratinjau Pro hanya untuk akun yang belum pernah berlangganan.",
-        "unavailable": "Pratinjau Pro belum tersedia di sini saat ini.",
-        "signIn": "Masuk untuk memulai pratinjau Pro.",
+        "alreadyUsed": "Akun ini pernah memakai uji coba gratis, pratinjau Pro, atau langganan, sehingga tidak dapat memulai uji coba. Anda tetap dapat upgrade ke Pro.",
+        "notEligible": "Anda sudah memiliki langganan. Ubah paket Anda di Manage billing.",
+        "unavailable": "Uji coba gratis saat ini tidak tersedia di sini.",
+        "signIn": "Masuk untuk memulai uji coba Pro Anda.",
         "rateLimited": "Terlalu banyak percobaan. Coba lagi dalam beberapa menit.",
-        "failed": "Pratinjau Pro gagal dimulai. Coba lagi sebentar lagi."
+        "failed": "Checkout tidak terbuka. Coba lagi sebentar lagi."
       }
     },
     "themeToggle": {
@@ -4220,6 +4221,7 @@
         "paymentFailedUntil": "Pembayaran terakhir Anda tidak berhasil. {plan} tetap aktif sampai {date}. Perbarui kartu Anda di Kelola penagihan.",
         "active": "Aktif",
         "trialEnds": "Uji coba berakhir pada {date}",
+        "trialEndsThen": "Uji coba berakhir pada {date}. Setelah itu, {interval, select, year {{price} per tahun} other {{price} per bulan}}, kecuali Anda membatalkannya di Manage billing sebelum tanggal tersebut.",
         "renews": "{interval, select, year {Diperpanjang pada {date} · ditagih setiap tahun} month {Diperpanjang pada {date} · ditagih setiap bulan} other {Diperpanjang pada {date}}}"
       },
       "copy": {
@@ -8524,9 +8526,9 @@
             "countedForName": "Dihitung untuk {name}.",
             "exemptCodes": "{always, plural, other {# kode yang dibuat sebelum {date} selalu dipertahankan}}; hanya {counted, number} kode yang dibuat sejak itu yang dapat dibekukan.",
             "proPreview": {
-              "title": "Pratinjau Pro",
+              "title": "Uji coba Pro",
               "endsOn": "Berakhir pada {date}.",
-              "whenItEnds": "Saat berakhir, kode Anda tetap dialihkan dan hal-hal baru kembali dihitung terhadap batas Gratis. Mulai {freezeFromDate}, jika Anda memiliki lebih banyak kode aktif daripada yang disertakan paket Gratis saat berakhir, hanya sejumlah itu yang tetap dapat diedit dan diukur, dan sisanya dibekukan, seperti saat paket berbayar berakhir. AI art dan AI chat tetap pada jatah paket Gratis selama pratinjau.",
+              "whenItEnds": "Setelah uji coba berakhir, kode Anda tetap mengarahkan pemindai dan hal-hal baru kembali dihitung sesuai batas paket Gratis. Mulai {freezeFromDate}, jika Anda memiliki lebih banyak kode aktif daripada yang disertakan paket Gratis saat uji coba berakhir, hanya sejumlah itu yang tetap dapat diedit dan diukur, sedangkan sisanya dibekukan, seperti saat paket berbayar berakhir. AI art dan AI chat tetap pada jatah paket Gratis selama uji coba.",
               "buyToKeep": "Untuk tetap menggunakan Pro setelah itu, beli di sini."
             },
             "teamPlan": "Paket workspace ini berasal dari langganan pemilik atau anggota penagihan.",
@@ -9329,6 +9331,7 @@
       "metaTitle": "Upgrade Anda",
       "activeTitle": "Terima kasih telah upgrade",
       "activeBody": "Paket {plan} Anda sudah aktif.",
+      "trialTitle": "Uji coba {plan} Anda telah dimulai",
       "processingTitle": "Pembayaran diproses",
       "processingBody": "Paket Anda aktif begitu Polar mengonfirmasi pembayaran, biasanya dalam waktu satu menit. Halaman ini memeriksa ulang secara otomatis selama sekitar satu menit.",
       "checksStopped": "Proses ini memakan waktu lebih lama dari biasanya, dan halaman ini sudah berhenti memeriksa secara otomatis. Muat ulang halaman ini dalam beberapa menit. Jika paket Anda masih belum berubah setelah itu, hubungi <mail>{email}</mail>.",
@@ -9748,7 +9751,7 @@
       "heading": "Kode Anda mendapat pemindaian pertama",
       "body": "Seseorang baru saja memindai {code}. Kode QR Anda aktif dan berfungsi.",
       "pro": "<link>Pro</link> juga mengirim email kepada Anda pada {first}, {second}, dan {third} pemindaian dan seterusnya, serta dapat mengirimkan ringkasan mingguan.",
-      "tryPro": "<link>Coba Pro gratis selama {days, number} hari</link>, tanpa kartu kredit.",
+      "tryPro": "<link>Coba Pro gratis selama {days, number} hari</link>. Diperlukan kartu, dan tidak ada biaya yang ditagihkan jika Anda membatalkan sebelum masa percobaan berakhir.",
       "freeReason": "Anda menerima email ini karena kode yang Anda buat mendapat pemindaian pertamanya. QRdx hanya mengirim email ini sekali untuk setiap kode."
     },
     "scanMilestone": {

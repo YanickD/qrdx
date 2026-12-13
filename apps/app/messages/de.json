@@ -233,16 +233,17 @@
     },
     "proPreview": {
       "start": "Pro {days, number} Tage kostenlos testen",
-      "note": "Keine Karte nötig, und am Ende wird nichts abgebucht.",
-      "whenItEnds": "Ab dem {freezeFromDate} bleiben Codes über dem Limit von Kostenlos nach dem Ende weiterhin weitergeleitet, sind aber eingefroren, bis du upgradest oder auswählst, welche du behalten möchtest. KI-Bilder und KI-Chat bleiben auf dem Kontingent von Kostenlos.",
-      "started": "Deine Pro-Vorschau läuft bis {date}.",
+      "note": "Eine Karte ist erforderlich. Nach der Testphase kostet Pro {interval, select, year {{price} pro Jahr} other {{price} pro Monat}}, es sei denn, du kündigst vor dem Ende unter „Abrechnung verwalten“. {reminderDays, number} Tage vorher bekommst du eine Erinnerungs-E-Mail.",
+      "noteNoPrice": "Eine Karte ist erforderlich. Nach der Testphase wird der Preis für Pro abgebucht, es sei denn, du kündigst vor dem Ende unter „Abrechnung verwalten“. {reminderDays, number} Tage vorher bekommst du eine Erinnerungs-E-Mail.",
+      "whenItEnds": "KI-Kunst und KI-Chat bleiben während der Testphase im Umfang von Kostenlos. Wenn du kündigst, wechselst du zu Kostenlos und deine Codes leiten weiter. Ab dem {freezeFromDate} werden Codes über dem Limit von Kostenlos eingefroren, bis du upgradest oder auswählst, welche du behalten möchtest.",
+      "started": "Deine Pro-Testphase läuft bis zum {date}. Danach kostet es {interval, select, year {{price} pro Jahr} other {{price} pro Monat}}, es sei denn, du kündigst vorher unter „Abrechnung verwalten“.",
       "errors": {
-        "alreadyUsed": "Du hast deine Pro-Vorschau schon genutzt.",
-        "notEligible": "Die Pro-Vorschau gibt es für Konten, die noch kein Abo hatten.",
-        "unavailable": "Die Pro-Vorschau ist hier gerade nicht verfügbar.",
-        "signIn": "Melde dich an, um eine Pro-Vorschau zu starten.",
+        "alreadyUsed": "Dieses Konto hatte bereits eine kostenlose Testphase, eine Pro-Vorschau oder ein Abo und kann daher keine Testphase starten. Du kannst aber weiterhin auf Pro upgraden.",
+        "notEligible": "Du hast bereits ein Abo. Ändere deinen Tarif unter „Abrechnung verwalten“.",
+        "unavailable": "Die kostenlose Testphase ist hier gerade nicht verfügbar.",
+        "signIn": "Melde dich an, um deine Pro-Testphase zu starten.",
         "rateLimited": "Zu viele Versuche. Versuch es in ein paar Minuten noch einmal.",
-        "failed": "Die Pro-Vorschau wurde nicht gestartet. Versuch es gleich noch einmal."
+        "failed": "Der Checkout wurde nicht geöffnet. Versuche es gleich noch einmal."
       }
     },
     "themeToggle": {
@@ -4220,6 +4221,7 @@
         "paymentFailedUntil": "Deine letzte Zahlung ist nicht durchgegangen. {plan} bleibt bis zum {date} aktiv. Aktualisiere deine Karte unter „Abrechnung verwalten“.",
         "active": "Aktiv",
         "trialEnds": "Testphase endet am {date}",
+        "trialEndsThen": "Die Testphase endet am {date}. Danach kostet es {interval, select, year {{price} pro Jahr} other {{price} pro Monat}}, es sei denn, du kündigst vorher unter „Abrechnung verwalten“.",
         "renews": "{interval, select, year {Verlängert sich am {date} · jährliche Abrechnung} month {Verlängert sich am {date} · monatliche Abrechnung} other {Verlängert sich am {date}}}"
       },
       "copy": {
@@ -8524,9 +8526,9 @@
             "countedForName": "Gezählt für {name}.",
             "exemptCodes": "{always, plural, one {Der # Code, der vor dem {date} erstellt wurde, bleibt immer erhalten} other {Die # Codes, die vor dem {date} erstellt wurden, bleiben immer erhalten}}; nur die {counted, number} seitdem erstellten können eingefroren werden.",
             "proPreview": {
-              "title": "Pro-Vorschau",
+              "title": "Pro-Test",
               "endsOn": "Endet am {date}.",
-              "whenItEnds": "Wenn sie endet, leiten deine Codes weiter und neue Inhalte zählen wieder gegen die Limits von Kostenlos. Wenn du ab dem {freezeFromDate} nach Ende mehr aktive Codes hast, als Kostenlos enthält, bleiben nur so viele bearbeitbar und gemessen, und der Rest wird eingefroren, wie wenn ein bezahlter Tarif endet. KI-Art und KI-Chat bleiben während der Vorschau bei den Kontingenten von Kostenlos.",
+              "whenItEnds": "Wenn er endet, leiten deine Codes weiter und neue Inhalte zählen wieder auf die Limits von Kostenlos. Wenn du ab dem {freezeFromDate} bei Ende mehr aktive Codes hast, als Kostenlos enthält, bleiben nur so viele bearbeitbar und gemessen, die übrigen sind eingefroren, wie bei einem endenden bezahlten Plan. KI-Art und KI-Chat bleiben während der Testphase beim Kontingent von Kostenlos.",
               "buyToKeep": "Um Pro danach zu behalten, kaufe es hier."
             },
             "teamPlan": "Der Tarif dieses Workspaces stammt vom Abo eines Inhabers oder Abrechnungsmitglieds.",
@@ -9329,6 +9331,7 @@
       "metaTitle": "Dein Upgrade",
       "activeTitle": "Danke für dein Upgrade",
       "activeBody": "Dein {plan}-Plan ist aktiv.",
+      "trialTitle": "Dein {plan}-Test hat begonnen",
       "processingTitle": "Zahlung wird verarbeitet",
       "processingBody": "Dein Tarif wird aktiviert, sobald Polar die Zahlung bestätigt, meist innerhalb einer Minute. Diese Seite prüft etwa eine Minute lang selbstständig erneut.",
       "checksStopped": "Es dauert länger als sonst, und diese Seite prüft nicht mehr selbstständig. Lade sie in ein paar Minuten neu. Wenn sich dein Tarif danach immer noch nicht geändert hat, schreib an <mail>{email}</mail>.",
@@ -9748,7 +9751,7 @@
       "heading": "Dein Code wurde zum ersten Mal gescannt",
       "body": "Jemand hat gerade {code} gescannt. Dein QR-Code ist live und funktioniert.",
       "pro": "<link>Pro</link> schickt dir außerdem E-Mails beim {first}., {second}. und {third}. Scan und darüber hinaus und kann dir eine wöchentliche Zusammenfassung senden.",
-      "tryPro": "<link>Teste Pro {days, number} Tage kostenlos</link>, ganz ohne Karte.",
+      "tryPro": "<link>Teste Pro {days, number} Tage kostenlos</link>. Dafür brauchst du eine Karte, und es wird nichts abgebucht, wenn du vor Ablauf kündigst.",
       "freeReason": "Du erhältst diese E-Mail, weil ein Code, den du erstellt hast, seinen ersten Scan bekommen hat. QRdx sendet das einmal pro Code."
     },
     "scanMilestone": {

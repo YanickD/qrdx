@@ -116,6 +116,7 @@ describe("PRODUCT_FACTS", () => {
       freezeFromDate: "15 December 2026",
       keptCooldownDays: 7,
       proPreviewDays: 14,
+      proTrialReminderDays: 3,
       // lib/pricing.ts PRICING, with the currency sign
       proMonthlyPrice: "$5",
       proYearlyPrice: "$48",

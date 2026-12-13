@@ -33,6 +33,7 @@ import {
   MCP_REQUESTS_PER_MINUTE,
   NEW_PAID_ACCOUNT_CODES_PER_HOUR,
   PRO_PREVIEW_DAYS,
+  PRO_TRIAL_REMINDER_DAYS,
   QR_IMAGE_REQUESTS_PER_MINUTE,
 } from "@repo/config";
 import { TRANSLATED_LOCALES } from "@repo/i18n/config";
@@ -195,8 +196,13 @@ export const PRODUCT_FACTS = {
   freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
   /** Days a code that left the kept set can't be kept again: "7". */
   keptCooldownDays: KEPT_COOLDOWN_DAYS,
-  /** Days the free, no-card Pro preview lasts (@repo/config): "14". */
+  /**
+   * Days Pro's free trial lasts (@repo/config), and the no-card previews
+   * started before 13 December 2026: "14".
+   */
   proPreviewDays: PRO_PREVIEW_DAYS,
+  /** Days before a Pro trial ends that Polar emails the reminder: "3". */
+  proTrialReminderDays: PRO_TRIAL_REMINDER_DAYS,
   // List prices (lib/pricing.ts) with their currency sign, for compare pages,
   // posts and the plans docs: "Pro ({facts.proMonthlyPrice}/mo or
   // {facts.proYearlyPrice}/yr)". The pricing page and checkout read PRICING.

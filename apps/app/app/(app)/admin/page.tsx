@@ -195,6 +195,8 @@ interface FiguresData {
   dashboard: {
     users: { total: number; last7d: number };
     paidUsers: number;
+    /** In Pro's free trial: not counted as paying */
+    trialUsers: number;
     codes: { total: number; live: number };
     scans: { last7d: number; today: number };
     pages: number;
@@ -215,7 +217,11 @@ function FiguresView({ dashboard, ai, sessions }: FiguresData) {
       />
       <Figure
         {...consoleLink("/admin/subscriptions?status=active")}
-        hint="Active or trialing subscription"
+        hint={
+          dashboard.trialUsers > 0
+            ? `Active subscription; ${formatNumber(dashboard.trialUsers)} more on trial`
+            : "Active subscription"
+        }
         label="Paying users"
         value={formatNumber(dashboard.paidUsers)}
       />
@@ -370,6 +376,7 @@ function FiguresSkeleton() {
       dashboard={{
         users: { total: 1204, last7d: 35 },
         paidUsers: 19,
+        trialUsers: 2,
         codes: { total: 4210, live: 3906 },
         scans: { last7d: 12_510, today: 1800 },
         pages: 320,

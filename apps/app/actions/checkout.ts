@@ -1,6 +1,7 @@
 "use server";
 
 import { isIP } from "node:net";
+import { PRO_PREVIEW_DAYS } from "@repo/config";
 import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import { headers } from "next/headers";
 import { z } from "zod";
@@ -16,7 +17,9 @@ import {
   isBillingConfigured,
   polar,
 } from "@/lib/polar";
+import { isTrialAlreadyRedeemed } from "@/lib/polar-trial";
 import { type BillingInterval, type PaidPlan, PRICING } from "@/lib/pricing";
+import { getProPreviewState } from "@/lib/pro-preview";
 import { checkoutCurrency } from "@/lib/region";
 import { getCurrentUser, logError } from "@/lib/shared";
 import { getMyActiveSubscription } from "@/lib/subscription";
@@ -32,7 +35,13 @@ export type { CheckoutResult } from "@/types/action-results";
 const checkoutSchema = z.object({
   plan: z.enum(["pro", "business"]),
   interval: z.enum(["month", "year"]),
+  // Strict: anything but a boolean is refused, so a trial button can never
+  // fall through to a checkout charged today.
+  trial: z.boolean().optional(),
 });
+
+const TRIAL_USED =
+  "Your account has had a free trial, a Pro preview or a subscription before, so there's no free trial for it. You can still upgrade to Pro.";
 
 // Each attempt creates a Polar checkout session.
 const checkoutLimiter = createRateLimiter({
@@ -47,17 +56,34 @@ function visitorIp(requestHeaders: Pick<Headers, "get">): string | undefined {
   return ip && isIP(ip) ? ip : undefined;
 }
 
+/**
+ * A Polar checkout for `plan`, paid from today, or with `trial` Pro's free
+ * trial (owner decision, 13 Dec 2026): Polar takes a card, charges nothing
+ * for PRO_PREVIEW_DAYS days, then charges the plan's price unless it's
+ * cancelled before. Only Pro has one, and only for someone who never had a
+ * subscription (any status) or a Pro preview, which this checks with the
+ * preview's own reads (lib/pro-preview.ts getProPreviewState). Anyone else
+ * is refused (trial_used), never sent to a paid checkout from a free-trial
+ * button, and so is a customer Polar's "Prevent trial abuse" setting
+ * recognises (TrialAlreadyRedeemed).
+ */
 export async function createCheckout(input: {
   plan: PaidPlan;
   interval: BillingInterval;
   /** The button or page that started it (lib/checkout-surface.ts) */
   surface?: CheckoutSurface;
+  /** Pro's free trial ("Try Pro free"); absent for a checkout paid today */
+  trial?: true;
 }): Promise<CheckoutResult> {
   const parsed = checkoutSchema.safeParse(input);
   if (!parsed.success) {
     return { error: "Choose a plan and billing period.", reason: "invalid" };
   }
   const { plan, interval } = parsed.data;
+  const trial = parsed.data.trial === true;
+  if (trial && plan !== "pro") {
+    return { error: "Only Pro has a free trial.", reason: "invalid" };
+  }
   // Never the client's free text: a name off the list is "unknown", and
   // checkout goes ahead either way.
   const surface = parseCheckoutSurface(input.surface);
@@ -90,6 +116,20 @@ export async function createCheckout(input: {
       };
     }
 
+    // The preview's rule: no subscription row of any status, no preview.
+    if (trial) {
+      const state = await getProPreviewState(user.id);
+      if (state.status === "unavailable") {
+        return {
+          error: "The free trial isn't offered here.",
+          reason: "unavailable",
+        };
+      }
+      if (state.status !== "eligible") {
+        return { error: TRIAL_USED, reason: "trial_used" };
+      }
+    }
+
     const customer = await getOrCreateCustomer(user);
     const requestHeaders = await headers();
     const session = {
@@ -105,12 +145,20 @@ export async function createCheckout(input: {
         // Which button or page led here; Polar copies the metadata onto the
         // subscription and the webhook stores it (subscription.metadata).
         surface,
+        // A trial's subscription says so, with no schema change.
+        ...(trial ? { trial: "1" } : {}),
         // Lets the webhook attribute subscription_activated to this user in
         // PostHog; without analytics consent it is an anonymous count.
         ...((await hasAnalyticsConsent()) ? { analytics_consent: "1" } : {}),
       },
       success_url: `${baseUrl.origin}/success?checkout_id={CHECKOUT_ID}`,
       return_url: `${baseUrl.origin}/pricing`,
+      // Set on the checkout, it overrides any trial on the product. Polar
+      // takes a card for it either way: never trial_payment_setup_required.
+      ...(trial && {
+        trial_interval: "day" as const,
+        trial_interval_count: PRO_PREVIEW_DAYS,
+      }),
     };
     // And the currency the pricing page showed for their country
     // (lib/region.ts), which Polar then charges.
@@ -120,7 +168,7 @@ export async function createCheckout(input: {
     try {
       checkout = await polar.checkouts.create({ ...session, currency });
     } catch (error) {
-      if (currency === "usd") throw error;
+      if (currency === "usd" || isTrialAlreadyRedeemed(error)) throw error;
       // A product without a price in that currency (a self-hosted setup, or
       // the EUR flag set before the EUR prices exist): don't lose the sale.
       // Polar falls back to the default currency and its checkout shows the
@@ -150,7 +198,15 @@ export async function createCheckout(input: {
     if (error instanceof UnauthorizedError) {
       return { error: "Sign in to upgrade.", reason: "sign_in" };
     }
-    logError(error as Error, { action: "createCheckout", plan, interval });
+    if (trial && isTrialAlreadyRedeemed(error)) {
+      return { error: TRIAL_USED, reason: "trial_used" };
+    }
+    logError(error as Error, {
+      action: "createCheckout",
+      plan,
+      interval,
+      ...(trial && { trial }),
+    });
     return { error: "Failed to create checkout", reason: "failed" };
   }
 }
