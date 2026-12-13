@@ -1,0 +1,239 @@
+import * as THREE from "three";
+import { getSceneMatrix, QUIET_ZONE } from "./matrix";
+import { partitionDark } from "./partition";
+import { createRandom, seedFrom } from "./random";
+import type { SceneDefinition } from "./scenes/types";
+
+const DEG = Math.PI / 180;
+/** The faced view's field of view: narrow enough to read as flat. */
+const FACED_FOV = 1.2;
+
+export interface Stage {
+  /** Parts drawn, one per block (for checks) */
+  readonly blockCount: number;
+  dispose: () => void;
+  /** Draws a frame; `time` in seconds moves the snow */
+  render: (time: number) => void;
+  resize: () => void;
+  /** 0 = at an angle, 1 = facing the viewer (the readable code) */
+  setTurn: (turn: number) => void;
+}
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
+
+export function createStage(
+  canvas: HTMLCanvasElement,
+  { link, scene: definition }: { link: string; scene: SceneDefinition }
+): Stage {
+  const matrix = getSceneMatrix(link);
+  const rand = createRandom(seedFrom(`${definition.id}:${link}`));
+  const blocks = partitionDark(matrix.dark, definition.limits, rand);
+  const half = matrix.size / 2 + QUIET_ZONE;
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: true,
+    preserveDrawingBuffer: true,
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(definition.angled.fov, 1, 0.1, 10);
+
+  const hemisphere = new THREE.HemisphereLight(
+    definition.hemisphere.sky,
+    definition.hemisphere.bounce,
+    definition.hemisphere.intensity
+  );
+  scene.add(hemisphere);
+  const sun = new THREE.DirectionalLight(
+    definition.sun.color,
+    definition.sun.intensity
+  );
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  const reach = half * 1.6;
+  Object.assign(sun.shadow.camera, {
+    left: -reach,
+    right: reach,
+    top: reach,
+    bottom: -reach,
+    near: 1,
+    far: 200,
+  });
+  sun.shadow.bias = -0.0005;
+  sun.shadow.normalBias = 0.02;
+  scene.add(sun, sun.target);
+
+  scene.add(createGround(definition.ground, half));
+  const parts = definition.build({ blocks, rand, size: matrix.size });
+  scene.add(parts);
+  const snow = definition.snow > 0 ? createSnow(definition.snow, half) : null;
+  if (snow) {
+    scene.add(snow.points);
+  }
+
+  let turn = 0;
+  const applyTurn = () => {
+    const t = turn;
+    const { angled } = definition;
+    // The perspective flattens late, so the scene keeps its depth while it turns
+    const fov = Math.exp(
+      lerp(Math.log(angled.fov), Math.log(FACED_FOV), t ** 1.6)
+    );
+    const radius = lerp(half * angled.zoom, half * 1.0, t);
+    const pitch = lerp(angled.pitch, 90, t);
+    const yaw = lerp(angled.yaw, 0, t);
+    const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+    const tanV = Math.tan((fov / 2) * DEG);
+    const distance = radius / Math.min(tanV, tanV * aspect);
+    camera.fov = fov;
+    camera.aspect = aspect;
+    camera.rotation.set(-pitch * DEG, yaw * DEG, 0, "YXZ");
+    const view = new THREE.Vector3(0, 0, -1).applyEuler(camera.rotation);
+    camera.position
+      .set(0, lerp(angled.targetY, 0, t), 0)
+      .addScaledVector(view, -distance);
+    camera.near = Math.max(0.1, distance - half * 4);
+    camera.far = distance + half * 4;
+    camera.updateProjectionMatrix();
+
+    // The sun climbs overhead, so no shadow falls on a light module
+    const elevation = lerp(definition.sun.elevation, 90, t) * DEG;
+    const azimuth = definition.sun.azimuth * DEG;
+    sun.position.set(
+      Math.cos(elevation) * Math.sin(azimuth) * 60,
+      Math.sin(elevation) * 60,
+      Math.cos(elevation) * Math.cos(azimuth) * 60
+    );
+    if (snow) {
+      snow.material.opacity = 0.85 * (1 - t) ** 2;
+      snow.points.visible = t < 0.98;
+    }
+  };
+
+  const resize = () => {
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+    applyTurn();
+  };
+  resize();
+
+  return {
+    blockCount: blocks.length,
+    setTurn(next) {
+      turn = clamp01(next);
+      applyTurn();
+    },
+    render(time) {
+      snow?.update(time);
+      renderer.render(scene, camera);
+    },
+    resize,
+    dispose() {
+      scene.traverse((object) => {
+        if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
+          object.geometry.dispose();
+          const materials = Array.isArray(object.material)
+            ? object.material
+            : [object.material];
+          for (const material of materials) {
+            for (const value of Object.values(material)) {
+              if (value instanceof THREE.Texture) {
+                value.dispose();
+              }
+            }
+            material.dispose();
+          }
+        }
+      });
+      renderer.dispose();
+    },
+  };
+}
+
+/** Light ground, opaque under the code, fading out to the page. */
+function createGround(color: number, half: number): THREE.Mesh {
+  const extent = half * 6;
+  const fade = document.createElement("canvas");
+  fade.width = 256;
+  fade.height = 256;
+  const context = fade.getContext("2d");
+  if (context) {
+    const gradient = context.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gradient.addColorStop(0, "#fff");
+    gradient.addColorStop(0.3, "#fff");
+    gradient.addColorStop(1, "#000");
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, 256, 256);
+  }
+  const material = new THREE.MeshStandardMaterial({
+    color,
+    roughness: 1,
+    transparent: true,
+    alphaMap: new THREE.CanvasTexture(fade),
+  });
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(extent, extent),
+    material
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  ground.renderOrder = -1;
+  return ground;
+}
+
+/** A few slow flakes; positions come from the time, so frames repeat. */
+function createSnow(count: number, half: number) {
+  const rand = createRandom(7);
+  const top = 14;
+  const base = new Float32Array(count * 4);
+  for (let i = 0; i < count; i++) {
+    base[i * 4] = (rand() * 2 - 1) * half * 1.3;
+    base[i * 4 + 1] = rand() * top;
+    base[i * 4 + 2] = (rand() * 2 - 1) * half * 1.3;
+    base[i * 4 + 3] = 0.35 + rand() * 0.5;
+  }
+  const positions = new Float32Array(count * 3);
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  const dot = document.createElement("canvas");
+  dot.width = 32;
+  dot.height = 32;
+  const context = dot.getContext("2d");
+  if (context) {
+    const gradient = context.createRadialGradient(16, 16, 0, 16, 16, 16);
+    gradient.addColorStop(0, "rgba(255,255,255,1)");
+    gradient.addColorStop(0.5, "rgba(255,255,255,0.8)");
+    gradient.addColorStop(1, "rgba(255,255,255,0)");
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, 32, 32);
+  }
+  const material = new THREE.PointsMaterial({
+    color: 0xff_ff_ff,
+    size: 0.16,
+    map: new THREE.CanvasTexture(dot),
+    transparent: true,
+    depthWrite: false,
+  });
+  const points = new THREE.Points(geometry, material);
+  return {
+    points,
+    material,
+    update(time: number) {
+      for (let i = 0; i < count; i++) {
+        const speed = base[i * 4 + 3];
+        const fall = (base[i * 4 + 1] - time * speed) % top;
+        positions[i * 3] = base[i * 4] + Math.sin(time * 0.6 + i) * 0.25;
+        positions[i * 3 + 1] = fall < 0 ? fall + top : fall;
+        positions[i * 3 + 2] = base[i * 4 + 2];
+      }
+      geometry.attributes.position.needsUpdate = true;
+    },
+  };
+}
