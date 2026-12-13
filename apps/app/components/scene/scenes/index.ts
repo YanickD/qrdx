@@ -1,9 +1,10 @@
+import { garden } from "./garden";
 import { gifts } from "./gifts";
 import { rooftops } from "./rooftops";
 import { towers } from "./towers";
 import type { SceneDefinition } from "./types";
 
-export const SCENES = { rooftops, towers, gifts } satisfies Record<
+export const SCENES = { rooftops, towers, gifts, garden } satisfies Record<
   string,
   SceneDefinition
 >;

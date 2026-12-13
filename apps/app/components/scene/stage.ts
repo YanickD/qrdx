@@ -72,6 +72,7 @@ export function createStage(
   scene.add(sun, sun.target);
 
   scene.add(createGround(definition.ground, half));
+  scene.add(createBed(matrix.dark, definition.bed));
   const parts = definition.build({ blocks, rand, size: matrix.size });
   scene.add(parts);
   const snow = definition.snow > 0 ? createSnow(definition.snow, half) : null;
@@ -79,6 +80,8 @@ export function createStage(
     scene.add(snow.points);
   }
 
+  const sunColor = new THREE.Color(definition.sun.color);
+  const white = new THREE.Color(0xff_ff_ff);
   let turn = 0;
   const applyTurn = () => {
     const t = turn;
@@ -106,6 +109,10 @@ export function createStage(
 
     // The sun climbs overhead, so no shadow falls on a light module
     const elevation = lerp(definition.sun.elevation, 90, t) * DEG;
+    sun.color.copy(sunColor).lerp(white, t);
+    const dim = definition.angledLight ?? 1;
+    hemisphere.intensity = definition.hemisphere.intensity * lerp(dim, 1, t);
+    sun.intensity = definition.sun.intensity * lerp(dim, 1, t);
     const azimuth = definition.sun.azimuth * DEG;
     sun.position.set(
       Math.cos(elevation) * Math.sin(azimuth) * 60,
@@ -186,6 +193,47 @@ function createGround(color: number, half: number): THREE.Mesh {
   ground.receiveShadow = true;
   ground.renderOrder = -1;
   return ground;
+}
+
+/**
+ * The bed: a flat dark mask exactly on the dark modules, just above the
+ * ground, under the parts. Seen from above, the seams between two parts show
+ * this dark bed, not the light ground, so every dark run reads unbroken (a
+ * camera loses a code to hairlines a module's 2 % wide). One quad per
+ * module, corners shared, so no crack shows between them.
+ */
+function createBed(
+  dark: readonly (readonly boolean[])[],
+  color: number
+): THREE.Mesh {
+  const size = dark.length;
+  const positions: number[] = [];
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      if (!dark[y][x]) {
+        continue;
+      }
+      const x0 = x - size / 2;
+      const z0 = y - size / 2;
+      const x1 = x0 + 1;
+      const z1 = z0 + 1;
+      positions.push(x0, 0, z0, x0, 0, z1, x1, 0, z1);
+      positions.push(x0, 0, z0, x1, 0, z1, x1, 0, z0);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3)
+  );
+  geometry.computeVertexNormals();
+  const bed = new THREE.Mesh(
+    geometry,
+    new THREE.MeshStandardMaterial({ color, roughness: 1 })
+  );
+  bed.position.y = 0.004;
+  bed.receiveShadow = true;
+  return bed;
 }
 
 /** A few slow flakes; positions come from the time, so frames repeat. */

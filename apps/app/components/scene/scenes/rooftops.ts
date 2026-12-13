@@ -11,15 +11,17 @@ import type { SceneDefinition } from "./types";
 export const rooftops: SceneDefinition = {
   id: "rooftops",
   limits: { maxW: 4, maxH: 2 },
-  angled: { yaw: 28, pitch: 38, fov: 30, zoom: 0.82, targetY: 0.6 },
-  sun: { azimuth: -62, elevation: 16, color: 0xff_e6_c8, intensity: 2.4 },
-  hemisphere: { sky: 0xe4_ea_f6, bounce: 0xff_ff_ff, intensity: 1.55 },
+  angled: { yaw: 28, pitch: 40, fov: 30, zoom: 1.02, targetY: 0.4 },
+  sun: { azimuth: -62, elevation: 18, color: 0xff_e2_c4, intensity: 2.3 },
+  hemisphere: { sky: 0xea_ef_fa, bounce: 0xff_ff_ff, intensity: 2.3 },
+  bed: 0x36_38_3e,
+  angledLight: 0.62,
   ground: 0xf4_f5_f7,
   snow: 260,
   build({ blocks, rand, size }) {
     const group = new THREE.Group();
     const slate = new THREE.MeshStandardMaterial({
-      color: 0x24_27_2e,
+      color: 0x44_4a_56,
       roughness: 0.82,
       flatShading: true,
     });
@@ -30,7 +32,7 @@ export const rooftops: SceneDefinition = {
     const lit = new THREE.MeshStandardMaterial({
       color: 0xff_e2_b0,
       emissive: 0xff_cf_8a,
-      emissiveIntensity: 0.9,
+      emissiveIntensity: 1.6,
     });
     const dark = new THREE.MeshStandardMaterial({
       color: 0x3b_40_4a,

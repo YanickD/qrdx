@@ -25,6 +25,10 @@ export interface SceneDefinition {
     /** How much room around the code at an angle (1 = the code's half width) */
     zoom: number;
   };
+  /** Light at an angle, as a share of the faced light (dusk to day) */
+  angledLight?: number;
+  /** The bed under the parts, exactly on the dark modules (see stage.ts) */
+  bed: number;
   build: (context: BuildContext) => Object3D;
   /** The ground's colour (the light modules) */
   ground: number;

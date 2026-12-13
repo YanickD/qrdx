@@ -3,19 +3,20 @@ import { footprint, worldUVs } from "./parts";
 import type { SceneDefinition } from "./types";
 
 /**
- * Towers: a city block on a snowy evening. Each part is a tower of its own
+ * Towers: a city block in the evening. Each part is a tower of its own
  * height; at an angle the skyline has depth and the low sun throws long
- * shadows across the white streets. Turned to face you, the perspective
+ * shadows across the pale streets. Turned to face you, the perspective
  * flattens, the towers stack straight, and their dark roofs are the code.
  */
 export const towers: SceneDefinition = {
   id: "towers",
   limits: { maxW: 3, maxH: 3 },
-  angled: { yaw: -24, pitch: 30, fov: 34, zoom: 0.9, targetY: 2.2 },
+  angled: { yaw: -24, pitch: 32, fov: 34, zoom: 1.05, targetY: 1.6 },
   sun: { azimuth: 50, elevation: 20, color: 0xff_ea_d2, intensity: 2.6 },
-  hemisphere: { sky: 0xdd_e5_f7, bounce: 0xff_ff_ff, intensity: 1.6 },
-  ground: 0xf3_f4_f6,
-  snow: 220,
+  hemisphere: { sky: 0xe4_ea_f8, bounce: 0xff_ff_ff, intensity: 2.2 },
+  bed: 0x2a_2c_32,
+  ground: 0xf1_f2_f4,
+  snow: 0,
   build({ blocks, rand, size }) {
     const group = new THREE.Group();
     const windows = windowTexture(rand);

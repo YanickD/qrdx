@@ -4,17 +4,17 @@ import type { SceneDefinition } from "./types";
 
 /**
  * Gifts: wrapped boxes of every size on white paper. Each part is one box
- * whose lid covers its dark modules; the blue ribbon crossing the lid stays
- * dark enough for a camera, so from above the code reads through the
- * wrapping. The ribbon down the sides and the bows' loops are what the
- * angle shows.
+ * whose lid covers its dark modules. The blue ribbon is tied round the box
+ * under the lid: at an angle it shows on every side, from above the plain
+ * lids are the code.
  */
 export const gifts: SceneDefinition = {
   id: "gifts",
   limits: { maxW: 3, maxH: 3 },
-  angled: { yaw: 32, pitch: 42, fov: 28, zoom: 0.78, targetY: 0.4 },
+  angled: { yaw: 32, pitch: 42, fov: 28, zoom: 1.0, targetY: 0.3 },
   sun: { azimuth: -40, elevation: 34, color: 0xff_f4_e8, intensity: 2.2 },
-  hemisphere: { sky: 0xee_f1_f8, bounce: 0xff_ff_ff, intensity: 1.7 },
+  hemisphere: { sky: 0xf0_f3_fa, bounce: 0xff_ff_ff, intensity: 2.2 },
+  bed: 0x24_26_2c,
   ground: 0xf6_f6_f7,
   snow: 0,
   build({ blocks, rand, size }) {
@@ -25,7 +25,7 @@ export const gifts: SceneDefinition = {
     );
     const ribbon = new THREE.MeshStandardMaterial({
       color: 0x15_5d_fc,
-      roughness: 0.38,
+      roughness: 0.55,
       metalness: 0.05,
     });
     for (const block of blocks) {
@@ -53,46 +53,45 @@ export const gifts: SceneDefinition = {
       lid.receiveShadow = true;
       box.add(lid);
 
-      // Ribbon: one band each way over the lid and down the sides
-      const band = 0.1 + small * 0.04;
-      const lift = 0.006;
+      // Ribbon round the box under the lid, a band each way: it shows on
+      // the sides at an angle and the lid hides it from above
+      const band = 0.08 + small * 0.025;
+      const bodyHeight = height - 0.12;
+      const off = w > d ? (rand() - 0.5) * (w - small) * 0.5 : 0;
       const across = new THREE.Mesh(
-        new THREE.BoxGeometry(w - 0.05, height + lift, band),
+        new THREE.BoxGeometry(w - 0.13, bodyHeight, band),
         ribbon
       );
-      across.position.y = (height + lift) / 2;
+      across.position.y = bodyHeight / 2;
       const down = new THREE.Mesh(
-        new THREE.BoxGeometry(band, height + lift, d - 0.05),
+        new THREE.BoxGeometry(band, bodyHeight, d - 0.13),
         ribbon
       );
-      down.position.y = (height + lift) / 2;
-      // On long boxes the ribbon sits off-centre, as wrapped by hand
-      const off = w > d ? (rand() - 0.5) * (w - small) * 0.6 : 0;
-      down.position.x = off;
-      across.castShadow = true;
-      down.castShadow = true;
+      down.position.set(off, bodyHeight / 2, 0);
       box.add(across, down);
 
-      // A bow where the bands cross: two loops and a knot, inside the lid
-      const loop = small * 0.16 + 0.05;
-      const tube = loop * 0.28;
-      for (const side of [-1, 1]) {
-        const bow = new THREE.Mesh(
-          new THREE.TorusGeometry(loop, tube, 10, 24),
-          ribbon
-        );
-        bow.position.set(off + side * loop * 0.85, height + loop * 0.55, 0);
-        bow.rotation.set(0, side * 0.5, side * 0.55);
-        bow.scale.set(1, 0.8, 0.6);
-        bow.castShadow = true;
-        box.add(bow);
+      // A bow on the larger lids, where two modules meet
+      if (w > 1 && d > 1) {
+        const crossX = Math.floor(w / 2) - w / 2;
+        const crossZ = Math.floor(d / 2) - d / 2;
+        const loop = 0.13 + small * 0.03;
+        const tube = loop * 0.26;
+        for (const side of [-1, 1]) {
+          const bow = new THREE.Mesh(
+            new THREE.TorusGeometry(loop, tube, 10, 24),
+            ribbon
+          );
+          bow.position.set(
+            crossX + side * loop * 0.85,
+            height + loop * 0.55,
+            crossZ
+          );
+          bow.rotation.set(0, side * 0.5, side * 0.55);
+          bow.scale.set(1, 0.8, 0.6);
+          bow.castShadow = true;
+          box.add(bow);
+        }
       }
-      const knot = new THREE.Mesh(
-        new THREE.SphereGeometry(tube * 1.5, 12, 10),
-        ribbon
-      );
-      knot.position.set(off, height + tube, 0);
-      box.add(knot);
       group.add(box);
     }
     return group;
