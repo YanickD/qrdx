@@ -90,6 +90,8 @@ export const AI_ART_STUDIO_NAMESPACES = [
   "aiArt.aiArtResult",
   "aiArt.aiArtPresetGallery",
   "editor.art.artLooks",
+  // The result's print pack and Art | Plain code (components/editor/art).
+  "editor.art.artPrint",
   "aiArt.artModes",
   // "See it on…" under a result (components/mockups).
   "mockups",

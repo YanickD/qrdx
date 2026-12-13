@@ -2548,6 +2548,45 @@
         "nowAnImageQrCode": "Now an Image QR code",
         "couldntTurnThisImageInto": "Couldn't turn this image into an Image QR code"
       },
+      "artPrint": {
+        "printPng": "Print PNG",
+        "printPngDetail": "{size, number, ::group-off} px, {cm, number, ::precision-integer} cm",
+        "printPack": "Print pack",
+        "printPackDetail": "ZIP, 5 files",
+        "downloadPrintPng": "Download print PNG",
+        "downloadPrintPack": "Download print pack",
+        "description": "AI art is an image: the PNG, a print-size copy, or the print pack with a PDF and the plain code as SVG. For the art itself as SVG, PDF or EPS, use Use as Image QR.",
+        "printNote": "{cm, number, ::precision-integer} cm wide at 300 dpi. The code is made sharp again at that size and checked to scan before you get it. Made in your browser, in a few seconds.",
+        "packNote": "With it: the same image as a PDF page, a {web, number, ::group-off} px JPG for the web, the plain code as SVG and a README.",
+        "didntPass": "The print-size copy didn't pass the scan check",
+        "downloadDelivered": "Download the {width, number, ::group-off} px image instead.",
+        "couldntPrepare": "Couldn't prepare the print files",
+        "step": {
+          "locate": "Finding the code…",
+          "resample": "Enlarging the art…",
+          "correct": "Sharpening the code…",
+          "check": "Checking it scans…",
+          "encode": "Writing the PNG…",
+          "pack": "Packing the files…"
+        },
+        "view": "View",
+        "art": "Art",
+        "plainCode": "Plain code",
+        "plainCodeAlt": "The plain QR code this artwork carries, encoding {text}",
+        "readme": {
+          "title": "{brand} AI art print pack",
+          "inside": "What's inside:",
+          "png": "{file}: the artwork, {size, number, ::group-off} × {size, number, ::group-off} px at 300 dpi, {cm, number, ::precision-integer} cm ({inches, number, ::.#} in) wide in print. Its code was made sharp again at this size and checked to scan.",
+          "pdf": "{file}: the same image on a {cm, number, ::precision-integer} × {cm, number, ::precision-integer} cm page, for a print shop.",
+          "jpg": "{file}: a {size, number, ::group-off} px copy for websites and social posts.",
+          "svg": "{file}: the plain QR code the artwork carries, as vector art, for when you need the code on its own.",
+          "self": "{file}: this note.",
+          "distance": "Printed {cm, number, ::precision-integer} cm wide, phones read the code from about {metres, number, ::.#} m ({feet, number, ::precision-integer} ft) away. Printed smaller, they need to be closer.",
+          "larger": "To print it larger, scale the PNG or the PDF up in your print or layout app. The code stays sharp and scans from further away, but the picture gets softer, since it's enlarged from a {source, number, ::group-off} px image: at {largerCm, number, ::precision-integer} cm wide it prints at {largerDpi, number} dpi, fine for a poster seen from a few steps away.",
+          "opens": "The code opens: {text}",
+          "madeWith": "Made with {brand}."
+        }
+      },
       "aiArtPanel": {
         "style": "Style",
         "variations": "Variations",

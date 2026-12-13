@@ -51,8 +51,12 @@ export const ART_CREATIVITY = {
 
 /** Delivered artwork, square, in pixels. */
 export const ART_IMAGE_SIZE = 1024;
-/** The print-size download, resampled in the browser and scan-checked again. */
-export const ART_PRINT_SIZE = 2048;
+/**
+ * The print-size copy's side, px: 26 cm at 300 dpi. Made in the browser from
+ * the delivered image (lib/art-print: enlarged, its code made sharp again,
+ * checked to scan), for the print PNG and the print pack.
+ */
+export const ART_PRINT_SIZE = 3072;
 
 /** Seeds for a run: consecutive from a locked seed, else random. */
 export function seedsForRun(
