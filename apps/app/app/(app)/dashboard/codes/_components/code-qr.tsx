@@ -48,10 +48,11 @@ export type CodeImageFormat =
   | "tiff"
   | "tiff-cmyk"
   | "svg";
-/** The Download button's menu: every format but PNG, its main half's. */
+/** The Download button's menu, PNG first. */
 const MENU_FORMATS: CodeImageFormat[] = [
-  "webp",
+  "png",
   "svg",
+  "webp",
   "jpg",
   "gif",
   "bmp",
@@ -175,9 +176,9 @@ export async function downloadCodeQr(
 }
 
 /**
- * One Download button for a saved code: its main half saves a PNG at
- * DOWNLOAD_SIZE, its menu every other format and, with `onPrintReady`,
- * the playground's print-ready PDF or EPS.
+ * One Download button for a saved code: its menu lists every format (PNG
+ * first, at DOWNLOAD_SIZE) and, with `onPrintReady`, the playground's
+ * print-ready PDF or EPS.
  */
 export function CodeDownloadButtons({
   code,
@@ -209,48 +210,36 @@ export function CodeDownloadButtons({
   };
 
   return (
-    // Two halves on one edge: the menu's half drops its start border.
-    <div className={cn("qc-dl flex w-full", className)}>
-      <Button
-        className="min-w-0 flex-1"
-        disabled={pending !== null}
-        onClick={() => download("png")}
-        size="sm"
-        variant="outline"
-      >
-        <Download />
-        {t("downloadPng")}
-      </Button>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            aria-label={t("otherFormats")}
-            className="w-8 shrink-0 px-0"
-            disabled={pending !== null}
-            size="sm"
-            variant="outline"
-          >
-            <ArrowDown2 />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-56">
-          {MENU_FORMATS.map((format) => (
-            <DropdownMenuItem key={format} onSelect={() => download(format)}>
-              <Download />
-              {FORMAT_LABELS[format]}
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          className={cn("w-full", className)}
+          disabled={pending !== null}
+          size="sm"
+          variant="outline"
+        >
+          <Download />
+          {t("download")}
+          <ArrowDown2 />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-56">
+        {MENU_FORMATS.map((format) => (
+          <DropdownMenuItem key={format} onSelect={() => download(format)}>
+            <Download />
+            {FORMAT_LABELS[format]}
+          </DropdownMenuItem>
+        ))}
+        {onPrintReady && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={onPrintReady}>
+              <Printer />
+              {t("printReady")}
             </DropdownMenuItem>
-          ))}
-          {onPrintReady && (
-            <>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onSelect={onPrintReady}>
-                <Printer />
-                {t("printReady")}
-              </DropdownMenuItem>
-            </>
-          )}
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </div>
+          </>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

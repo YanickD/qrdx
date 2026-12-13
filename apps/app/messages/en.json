@@ -7056,9 +7056,8 @@
         "codeQr": {
           "gifWouldNotScan": "A GIF holds 256 colors, and this design needs more: reduced to 256, it would no longer scan. Download a PNG instead.",
           "downloadFailedPleaseTryAgain": "Download failed. Please try again.",
-          "downloadPng": "Download PNG",
-          "otherFormats": "Other formats",
-          "printReady": "Print-ready PDF or EPS…"
+          "printReady": "Print-ready PDF or EPS…",
+          "download": "Download"
         },
         "codesCards": {
           "favorite": "Favorite",

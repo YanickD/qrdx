@@ -152,12 +152,6 @@
   background: var(--qc-panel);
 }
 
-/* A saved code's one Download button (code-qr.tsx): the menu's half shares the main half's edge. As strong as the
-   kit's outline trigger rule, and later. */
-:is(.qa-calm, :root:has(.qa-calm)) .qc-dl.qc-dl > [data-variant] + [data-variant] {
-  border-inline-start-width: 0;
-}
-
 /* =================== the frame =================== */
 
 /* The side column: group labels sit closer to their rows; the rule above the foot goes (space separates it). */
