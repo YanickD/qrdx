@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `ScanRange.Last6Months` (`6m`): all of the Free plan's scan history.
+- System.Text.Json, Microsoft.Bcl.AsyncInterfaces and Microsoft.Bcl.TimeProvider 10.0.16 (netstandard2.0): 10.0.15 has two high-severity advisories, GHSA-jhxf-6qff-p2jg and GHSA-mr7c-36pq-2g89.
+
 ## 0.0.1
 
 The first release: a client for the QRdx REST API.
