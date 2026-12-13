@@ -1,5 +1,6 @@
 // What /success says after checkout (app/(app)/(home)/success/_lib/outcome.ts).
 // The Polar client is a fake: nothing here reaches Polar or a database.
+import { createTranslator } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
 import {
   type CheckoutClient,
@@ -8,7 +9,8 @@ import {
   resolveVisitOutcome,
   type SubscriptionView,
 } from "@/app/(app)/(home)/success/_lib/outcome";
-import type { PaidPlan } from "@/lib/pricing";
+import { formatChargedAmount, type PaidPlan } from "@/lib/pricing";
+import en from "@/messages/en.json";
 
 const USER = "user_1";
 const CHECKOUT = "0b6c2f6e-6a3f-4d6e-9f3a-2c1b5e8d7a90";
@@ -347,5 +349,62 @@ describe("resolveVisitOutcome", () => {
       }),
     ).toEqual({ kind: "processing" });
     expect(polar.checkouts.get).not.toHaveBeenCalled();
+  });
+});
+
+describe("a Pro trial (Polar's trialing)", () => {
+  const ENDS = new Date("2026-12-27T12:00:00Z");
+  const trialRow = (change: Partial<SubscriptionView> = {}) =>
+    row({
+      status: "trialing",
+      amount: 500,
+      currency: "usd",
+      recurringInterval: "month",
+      currentPeriodEnd: ENDS,
+      ...change,
+    });
+
+  it("is active, with the trial's end and what it charges then", async () => {
+    expect(await resolve({ subscriptions: [trialRow()] })).toEqual({
+      kind: "active",
+      plan: "pro",
+      trial: { endsAt: ENDS, amount: 500, currency: "usd", interval: "month" },
+    });
+  });
+
+  it("a paid subscription has no trial terms", async () => {
+    expect(
+      await resolve({
+        subscriptions: [row({ amount: 500, currency: "usd" })],
+      }),
+    ).toEqual({ kind: "active", plan: "pro" });
+  });
+
+  it("without its terms, it is still active, said the plain way", async () => {
+    expect(
+      await resolve({ subscriptions: [trialRow({ amount: undefined })] }),
+    ).toEqual({ kind: "active", plan: "pro" });
+  });
+
+  it("the page's line: until when, then the real amount, currency and period", () => {
+    const t = createTranslator({ locale: "en", messages: en });
+    const line = (amount: number, currency: string, interval: string) =>
+      t("nav.proPreview.started", {
+        date: new Intl.DateTimeFormat("en", {
+          dateStyle: "long",
+          timeZone: "UTC",
+        }).format(ENDS),
+        price: formatChargedAmount(amount, currency, "en"),
+        interval,
+      });
+    expect(line(500, "usd", "month")).toBe(
+      "Your Pro trial runs until December 27, 2026. Then $5 a month, unless you cancel in Manage billing before then.",
+    );
+    expect(line(149_900, "inr", "year")).toBe(
+      "Your Pro trial runs until December 27, 2026. Then ₹1,499 a year, unless you cancel in Manage billing before then.",
+    );
+    expect(t("app.success.trialTitle", { plan: "Pro" })).toBe(
+      "Your Pro trial has started",
+    );
   });
 });

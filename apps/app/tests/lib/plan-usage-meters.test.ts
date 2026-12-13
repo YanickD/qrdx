@@ -178,7 +178,30 @@ describe("renewalLine", () => {
     );
   });
 
-  it("names a trial's end", () => {
+  it("names a trial's end, then what it charges unless it's cancelled", () => {
+    const trial = {
+      ...base,
+      status: "trialing",
+      amount: 500,
+      currency: "usd",
+    };
+    expect(renewalLine(trial, EN_METERS)).toBe(
+      "Trial ends on December 2, 2026. Then $5 a month, unless you cancel in Manage billing before then.",
+    );
+    // The subscription's own amount and currency, never a list price.
+    expect(
+      renewalLine(
+        { ...trial, interval: "year", amount: 149_900, currency: "inr" },
+        EN_METERS,
+      ),
+    ).toBe(
+      "Trial ends on December 2, 2026. Then ₹1,499 a year, unless you cancel in Manage billing before then.",
+    );
+    // Cancelled during the trial: it ends then, and nothing is charged.
+    expect(renewalLine({ ...trial, cancelAtPeriodEnd: true }, EN_METERS)).toBe(
+      "Ends on December 2, 2026. Your codes keep working after that.",
+    );
+    // Without the amount (an older row), the date alone.
     expect(renewalLine({ ...base, status: "trialing" }, EN_METERS)).toBe(
       "Trial ends on December 2, 2026",
     );

@@ -225,6 +225,34 @@ export function formatPrice(
 }
 
 /**
+ * What a subscription charges, as Polar stores it (`amount` in the
+ * currency's minor units, `currency` in lower case: 4800, "usd"), in
+ * formatPrice's words: "$48". A currency outside PricingCurrency is shown
+ * by its code ("48 GBP" in English).
+ */
+export function formatChargedAmount(
+  amount: number,
+  currency: string,
+  locale?: string,
+): string {
+  const code = currency.toUpperCase();
+  const major = amount / 100;
+  if (code === "USD" || code === "INR" || code === "EUR") {
+    return formatPrice(major, code, locale);
+  }
+  try {
+    return new Intl.NumberFormat(locale ?? "en-US", {
+      style: "currency",
+      currency: code,
+      minimumFractionDigits: Number.isInteger(major) ? 0 : 2,
+      maximumFractionDigits: 2,
+    }).format(major);
+  } catch {
+    return `${major} ${code}`;
+  }
+}
+
+/**
  * "in India ₹199 or ₹1,499; in the EU and EEA €5 or €48": a plan's other
  * currencies, in English, for the Markdown copies agents read.
  */

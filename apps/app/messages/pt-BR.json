@@ -233,16 +233,17 @@
     },
     "proPreview": {
       "start": "Teste o Pro grátis por {days, number} dias",
-      "note": "Não precisa de cartão, e nada é cobrado quando termina.",
-      "whenItEnds": "A partir de {freezeFromDate}, os códigos acima do limite do Grátis, quando termina, continuam redirecionando, mas ficam congelados até você fazer upgrade ou escolher quais manter. A arte com IA e o chat com IA voltam ao limite do Grátis.",
-      "started": "Seu teste do Pro está ativo até {date}.",
+      "note": "É necessário um cartão. Depois do período de teste, o Pro custa {interval, select, year {{price} por ano} other {{price} por mês}}, a menos que você cancele em Manage billing antes do fim, e você recebe um e-mail de lembrete {reminderDays, number} dias antes.",
+      "noteNoPrice": "É necessário um cartão. Depois do período de teste, o preço do Pro será cobrado, a menos que você cancele em Manage billing antes do fim, e você recebe um e-mail de lembrete {reminderDays, number} dias antes.",
+      "whenItEnds": "Durante o teste, a arte com IA e o chat com IA ficam no limite do plano Grátis. Se você cancelar, passa para o plano Grátis e seus códigos continuam redirecionando; a partir de {freezeFromDate}, os códigos acima do limite do plano Grátis ficam congelados até você fazer o upgrade ou escolher quais manter.",
+      "started": "Seu teste do Pro vai até {date}. Depois, {interval, select, year {{price} por ano} other {{price} por mês}}, a menos que você cancele em Manage billing antes disso.",
       "errors": {
-        "alreadyUsed": "Você já usou seu teste do Pro.",
-        "notEligible": "O teste do Pro é para contas que nunca tiveram uma assinatura.",
-        "unavailable": "O teste do Pro não está disponível aqui no momento.",
-        "signIn": "Entre na sua conta para iniciar um teste do Pro.",
+        "alreadyUsed": "Esta conta já teve um teste grátis, uma prévia do Pro ou uma assinatura, então não pode iniciar um teste. Você ainda pode fazer upgrade para o Pro.",
+        "notEligible": "Você já tem uma assinatura. Mude de plano em Manage billing.",
+        "unavailable": "O teste grátis não está disponível aqui no momento.",
+        "signIn": "Entre na sua conta para iniciar seu teste do Pro.",
         "rateLimited": "Muitas tentativas. Tente de novo em alguns minutos.",
-        "failed": "O teste do Pro não foi iniciado. Tente de novo daqui a pouco."
+        "failed": "O checkout não abriu. Tente novamente em instantes."
       }
     },
     "themeToggle": {
@@ -4220,6 +4221,7 @@
         "paymentFailedUntil": "Seu último pagamento não foi processado. O plano {plan} continua ativo até {date}. Atualize seu cartão em Gerenciar cobrança.",
         "active": "Ativo",
         "trialEnds": "O teste termina em {date}",
+        "trialEndsThen": "O teste termina em {date}. Depois, {interval, select, year {{price} por ano} other {{price} por mês}}, a menos que você cancele em Manage billing antes disso.",
         "renews": "{interval, select, year {Renova em {date} · cobrança anual} month {Renova em {date} · cobrança mensal} other {Renova em {date}}}"
       },
       "copy": {
@@ -8524,9 +8526,9 @@
             "countedForName": "Contabilizado para {name}.",
             "exemptCodes": "{always, plural, one {O # code criado antes de {date} é sempre mantido} other {Os # codes criados antes de {date} são sempre mantidos}}; só os {counted, number} criados desde então podem ser congelados.",
             "proPreview": {
-              "title": "Prévia do Pro",
+              "title": "Teste do Pro",
               "endsOn": "Termina em {date}.",
-              "whenItEnds": "Quando acabar, seus codes continuam redirecionando e as novidades voltam a contar nos limites do plano Grátis. A partir de {freezeFromDate}, se você tiver mais codes ativos do que o plano Grátis inclui quando o período acabar, só essa quantidade continua editável e medida, e o resto fica congelado, como quando um plano pago termina. A arte com IA e o chat com IA ficam no limite do plano Grátis durante a prévia.",
+              "whenItEnds": "Quando o teste terminar, seus códigos continuam redirecionando e as novas criações voltam a contar nos limites do plano Grátis. A partir de {freezeFromDate}, se você tiver mais QR codes ativos do que o plano Grátis inclui no fim do teste, só essa quantidade continua editável e medida e os demais ficam congelados, como quando um plano pago termina. A arte com IA e o chat com IA ficam na cota do plano Grátis durante o teste.",
               "buyToKeep": "Para continuar com o Pro depois disso, compre aqui."
             },
             "teamPlan": "O plano deste workspace vem da assinatura de um proprietário ou de um membro de cobrança.",
@@ -9329,6 +9331,7 @@
       "metaTitle": "Seu upgrade",
       "activeTitle": "Obrigado pelo upgrade",
       "activeBody": "Seu plano {plan} está ativo.",
+      "trialTitle": "Seu teste do {plan} começou",
       "processingTitle": "Pagamento em processamento",
       "processingBody": "Seu plano é ativado assim que a Polar confirmar o pagamento, normalmente em até um minuto. Esta página verifica de novo sozinha por cerca de um minuto.",
       "checksStopped": "Está demorando mais do que o normal e esta página parou de verificar sozinha. Recarregue em alguns minutos. Se o seu plano ainda não mudou depois disso, escreva para <mail>{email}</mail>.",
@@ -9748,7 +9751,7 @@
       "heading": "Seu código teve a primeira leitura",
       "body": "Alguém acabou de ler {code}. Seu QR code está ativo e funcionando.",
       "pro": "O <link>Pro</link> também avisa você por e-mail nas leituras {first}, {second} e {third} e nas seguintes, e pode enviar um resumo semanal.",
-      "tryPro": "<link>Teste o Pro grátis por {days, number} dias</link>, sem precisar de cartão.",
+      "tryPro": "<link>Teste o Pro grátis por {days, number} dias</link>. É preciso informar um cartão, e nada é cobrado se você cancelar antes do fim.",
       "freeReason": "Você está recebendo este e-mail porque um código que você criou teve a primeira leitura. O QRdx envia este aviso uma vez por código."
     },
     "scanMilestone": {

@@ -2,8 +2,9 @@ import "server-only";
 import { database } from "@repo/database";
 
 // Who has a Pro preview running (the pro_preview table): a free, no-card,
-// 14-day taste of Pro that someone who never had a subscription starts once
-// (apps/app/lib/pro-preview.ts starts it). While it runs, their own plan
+// 14-day taste of Pro that someone who never had a subscription started
+// once, until 13 Dec 2026 (Pro's free trial through Polar replaced it; the
+// previews already running keep working until they end). While it runs, their own plan
 // counts as Pro when no subscription gives them more, and so does every
 // workspace they own or pay for: the app reads this in lib/plans.ts
 // (getPlan), packages/auth in ./plan.ts (seats, more workspaces, workspace

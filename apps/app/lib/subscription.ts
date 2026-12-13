@@ -40,6 +40,20 @@ const entitledSubscription = (now: Date = new Date()) =>
   );
 
 /**
+ * Whether a subscription lifts AI allowances (AI chat requests here, AI art
+ * images through lib/plans.ts getPaidPlanForScope): an entitled one past
+ * its trial. A Polar trial ("trialing", Pro's free trial since 13 Dec 2026)
+ * grants Pro for everything else, but AI art and AI chat cost QRdx money
+ * per use, so they stay at Free's allowance until the first payment (owner
+ * decision of 7 Dec for the Pro preview, kept for the trial).
+ */
+export function liftsAiAllowance(
+  subscription: { status: string } | null | undefined,
+): boolean {
+  return Boolean(subscription) && subscription?.status !== "trialing";
+}
+
+/**
  * Free's AI requests are a monthly allowance that refills on the 1st: the
  * calendar month (UTC) `now` falls in, the same window as AI art's credits
  * (lib/ai/art.ts artCreditWindow). Requests from earlier months don't count.
@@ -120,7 +134,10 @@ export async function holdsSubscriptionCreatedBefore(
   return Boolean(row);
 }
 
-/** The free-tier check for `requestsUsed`, with or without a subscription. */
+/**
+ * The free-tier check for `requestsUsed`. `isSubscribed`: AI requests are
+ * unlimited for them (liftsAiAllowance: paying, not trialing).
+ */
 function usageCheck(
   isSubscribed: boolean,
   requestsUsed: number,
@@ -161,7 +178,9 @@ function usageCheck(
 /**
  * validateSubscriptionAndUsage's check, and the entitled subscription it
  * read (one read each), for callers that also need the plan
- * (GET /api/subscription: lib/plans.ts planForSubscription).
+ * (GET /api/subscription: lib/plans.ts planForSubscription). During a
+ * trial the plan is the subscription's and the check is Free's
+ * (`isSubscribed` false: liftsAiAllowance).
  */
 export async function subscriptionAndUsage(userId: string): Promise<{
   check: SubscriptionCheck;
@@ -173,7 +192,7 @@ export async function subscriptionAndUsage(userId: string): Promise<{
       getMonthRequestCount(userId),
     ]);
     return {
-      check: usageCheck(Boolean(activeSubscription), requestsUsed),
+      check: usageCheck(liftsAiAllowance(activeSubscription), requestsUsed),
       subscription: activeSubscription,
     };
   } catch (error) {
@@ -190,8 +209,9 @@ export async function validateSubscriptionAndUsage(
 
 /**
  * Records one AI request up front and returns its usage row id.
- * Free users are counted *after* the insert, so parallel requests can never
- * exceed the free quota (the losers are rolled back and rejected).
+ * Free users, and a subscription still in its trial, are counted *after*
+ * the insert, so parallel requests can never exceed the free quota (the
+ * losers are rolled back and rejected).
  */
 export async function reserveAIRequest(
   userId: string,
@@ -208,7 +228,7 @@ export async function reserveAIRequest(
     createdAt: new Date(),
   });
 
-  if (activeSubscription) {
+  if (liftsAiAllowance(activeSubscription)) {
     return usageId;
   }
 

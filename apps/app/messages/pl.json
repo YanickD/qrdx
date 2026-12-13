@@ -233,16 +233,17 @@
     },
     "proPreview": {
       "start": "Wypróbuj Pro za darmo przez {days, number} dni",
-      "note": "Karta nie jest potrzebna, a po zakończeniu nic nie jest pobierane.",
-      "whenItEnds": "Od {freezeFromDate} kody ponad limitem planu Darmowy po jego zakończeniu nadal przekierowują, ale są zamrożone, dopóki nie przejdziesz na wyższy plan lub nie wybierzesz, które zachować. AI art i czat AI zostają na limicie planu Darmowy.",
-      "started": "Twój podgląd Pro jest aktywny do {date}.",
+      "note": "Wymagana jest karta. Po okresie próbnym Pro kosztuje {interval, select, year {{price} rocznie} other {{price} miesięcznie}}, chyba że anulujesz w Manage billing przed jego końcem. {reminderDays, number} dni przed końcem dostaniesz e-mail z przypomnieniem.",
+      "noteNoPrice": "Wymagana jest karta. Po okresie próbnym zostanie pobrana opłata za Pro, chyba że anulujesz w Manage billing przed jego końcem. {reminderDays, number} dni przed końcem dostaniesz e-mail z przypomnieniem.",
+      "whenItEnds": "Podczas okresu próbnego AI art i AI chat działają w limicie planu Darmowy. Jeśli anulujesz, przejdziesz na plan Darmowy, a Twoje kody nadal będą przekierowywać. Od {freezeFromDate} kody ponad limit planu Darmowy są zamrożone, dopóki nie przejdziesz na wyższy plan albo nie wybierzesz, które zachować.",
+      "started": "Twój okres próbny Pro trwa do {date}. Potem {interval, select, year {{price} rocznie} other {{price} miesięcznie}}, chyba że wcześniej anulujesz w Manage billing.",
       "errors": {
-        "alreadyUsed": "Podgląd Pro został już przez Ciebie wykorzystany.",
-        "notEligible": "Podgląd Pro jest dla kont, które nie miały subskrypcji.",
-        "unavailable": "Podgląd Pro nie jest teraz tutaj dostępny.",
-        "signIn": "Zaloguj się, aby rozpocząć podgląd Pro.",
+        "alreadyUsed": "To konto korzystało już z darmowego okresu próbnego, podglądu Pro lub subskrypcji, więc nie może rozpocząć okresu próbnego. Nadal możesz przejść na Pro.",
+        "notEligible": "Masz już subskrypcję. Zmień plan w Manage billing.",
+        "unavailable": "Darmowy okres próbny jest teraz tutaj niedostępny.",
+        "signIn": "Zaloguj się, aby rozpocząć okres próbny Pro.",
         "rateLimited": "Zbyt wiele prób. Spróbuj ponownie za kilka minut.",
-        "failed": "Nie udało się rozpocząć podglądu Pro. Spróbuj ponownie za chwilę."
+        "failed": "Nie udało się otworzyć płatności. Spróbuj ponownie za chwilę."
       }
     },
     "themeToggle": {
@@ -4220,6 +4221,7 @@
         "paymentFailedUntil": "Ostatnia płatność nie przeszła. {plan} pozostaje włączony do {date}. Zaktualizuj kartę w sekcji Zarządzaj rozliczeniami.",
         "active": "Aktywny",
         "trialEnds": "Okres próbny do {date}",
+        "trialEndsThen": "Okres próbny kończy się {date}. Potem {interval, select, year {{price} rocznie} other {{price} miesięcznie}}, chyba że wcześniej anulujesz subskrypcję w sekcji Manage billing.",
         "renews": "{interval, select, year {Odnawia się {date} · rozliczenie roczne} month {Odnawia się {date} · rozliczenie miesięczne} other {Odnawia się {date}}}"
       },
       "copy": {
@@ -8524,9 +8526,9 @@
             "countedForName": "Liczone dla: {name}.",
             "exemptCodes": "{always, plural, one {Utworzony przed {date} # kod jest zawsze zachowany} few {Utworzone przed {date} # kody są zawsze zachowane} many {Utworzonych przed {date} # kodów jest zawsze zachowanych} other {Utworzonych przed {date} # kodu jest zawsze zachowanych}}; zamrożonych może zostać tylko {counted, number} utworzonych później.",
             "proPreview": {
-              "title": "Podgląd Pro",
+              "title": "Wersja próbna Pro",
               "endsOn": "Kończy się {date}.",
-              "whenItEnds": "Gdy się skończy, Twoje kody nadal będą przekierowywać, a nowe elementy znów będą wliczane do limitów planu Darmowy. Od {freezeFromDate}, jeśli po zakończeniu masz więcej aktywnych kodów, niż obejmuje plan Darmowy, tylko tyle kodów pozostanie edytowalnych i mierzonych, a reszta zostanie zamrożona, tak jak po zakończeniu płatnego planu. Grafika AI i czat AI mają w czasie podglądu limit planu Darmowy.",
+              "whenItEnds": "Gdy się skończy, Twoje kody nadal będą przekierowywać, a nowe rzeczy znów będą wliczane do limitów planu Darmowy. Od {freezeFromDate}, jeśli po zakończeniu okresu próbnego masz więcej aktywnych kodów, niż obejmuje plan Darmowy, tylko tyle z nich pozostanie edytowalnych i mierzonych, a pozostałe zostaną zamrożone, tak jak po zakończeniu płatnego planu. Grafiki AI i czat AI działają w trakcie okresu próbnego w ramach limitu planu Darmowy.",
               "buyToKeep": "Aby zachować Pro po tym terminie, kup go tutaj."
             },
             "teamPlan": "Plan tego obszaru roboczego pochodzi z subskrypcji właściciela lub członka odpowiedzialnego za płatności.",
@@ -9329,6 +9331,7 @@
       "metaTitle": "Twój upgrade",
       "activeTitle": "Dziękujemy za zmianę planu",
       "activeBody": "Twój plan {plan} jest aktywny.",
+      "trialTitle": "Twój okres próbny {plan} się rozpoczął",
       "processingTitle": "Płatność w toku",
       "processingBody": "Twój plan włączy się, gdy tylko Polar potwierdzi płatność, zwykle w ciągu minuty. Ta strona sama sprawdza ponownie przez około minutę.",
       "checksStopped": "Trwa to dłużej niż zwykle, a ta strona przestała sama sprawdzać. Odśwież ją za kilka minut. Jeśli plan nadal się nie zmienił, napisz na <mail>{email}</mail>.",
@@ -9748,7 +9751,7 @@
       "heading": "Twój kod doczekał się pierwszego skanu",
       "body": "Ktoś właśnie zeskanował kod {code}. Twój kod QR jest aktywny i działa.",
       "pro": "<link>Pro</link> wysyła też e-maile po osiągnięciu {first}, {second} i {third} skanów i więcej oraz może wysyłać cotygodniowe podsumowanie.",
-      "tryPro": "<link>Wypróbuj Pro za darmo przez {days, number} dni</link>, bez karty.",
+      "tryPro": "<link>Wypróbuj Pro za darmo przez {days, number} dni</link>. Potrzebna jest karta, a jeśli anulujesz przed końcem okresu próbnego, nic nie zostanie pobrane.",
       "freeReason": "Dostajesz tę wiadomość, bo jeden z Twoich kodów doczekał się pierwszego skanu. QRdx wysyła ją raz dla każdego kodu."
     },
     "scanMilestone": {

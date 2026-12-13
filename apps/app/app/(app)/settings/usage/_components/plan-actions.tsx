@@ -6,11 +6,12 @@ import type { KnownCheckoutSurface } from "@/lib/checkout-surface";
 
 /**
  * The plan section's buttons on Plan & usage, at the right of the plan line
- * (under it on phones): Manage billing, the upgrade and "Try Pro free", in
- * one row at their natural width, and the preview's note under the row: no
- * card, then, quieter, how it ends. The note is a short paragraph of its
- * own, no wider than a few words a line, so it never widens a button or
- * squeezes the plan line beside it.
+ * (under it on phones): Manage billing, the upgrade and "Try Pro free" (Pro's
+ * free trial), in one row at their natural width, and the trial's note under
+ * the row: the card, the price after it and how to cancel, then, quieter,
+ * AI during it and what cancelling means. The note is a paragraph of its
+ * own, capped in width, so it never widens a button or squeezes the plan
+ * line beside it.
  */
 export function PlanActions({
   manageBilling,
@@ -21,8 +22,8 @@ export function PlanActions({
   manageBilling: { label: string; primary: boolean } | null;
   upgrade: { label: string; href: string; primary: boolean } | null;
   /**
-   * The Pro preview is offered: what it records as its source, and the two
-   * lines under the row (no card; how it ends)
+   * Pro's free trial is offered: what its checkout records as its source,
+   * and the two lines under the row (the terms; AI and cancelling)
    */
   preview: {
     source: KnownCheckoutSurface;
@@ -59,7 +60,9 @@ export function PlanActions({
         )}
       </div>
       {preview && (
-        <div className="max-w-sm space-y-0.5 text-pretty sm:text-end">
+        // Left-aligned, its right edge under the buttons': the trial's
+        // terms run three lines or so, which read badly ragged on the left.
+        <div className="max-w-md space-y-0.5 text-pretty">
           <p className="text-muted-foreground text-xs">{preview.note}</p>
           <p className="text-muted-foreground/80 text-xs sm:text-[11px] sm:leading-4">
             {preview.whenItEnds}

@@ -1,13 +1,16 @@
-// The browser side of the Pro preview (lib/pro-preview.ts): what
-// POST /api/pro-preview answers, and the call. Plain fetch, no server
-// actions, so any page on this origin can offer it. Client-safe.
+// The browser side of "Try Pro free". Since 13 Dec 2026 it starts Pro's
+// free trial through Polar's checkout (actions/checkout.ts, `trial: true`)
+// by the call the upgrade buttons make (lib/widget-routes/client.ts
+// startCheckout). The no-card Pro preview it used to start
+// (lib/pro-preview.ts) takes no new starts: POST /api/pro-preview refuses
+// them, and only its answers' types stay here. Client-safe.
 
-import type { KnownCheckoutSurface } from "@/lib/checkout-surface";
+import type { CheckoutResult } from "@/types/action-results";
 
-/** Why a preview can't start for this person (lib/pro-preview.ts). */
+/** Why a preview couldn't start for this person (lib/pro-preview.ts). */
 export type ProPreviewRefusal = "ALREADY_USED" | "NOT_ELIGIBLE" | "UNAVAILABLE";
 
-/** What startProPreview in lib/pro-preview.ts returns. */
+/** What a preview start answered (lib/pro-preview.ts). */
 export type StartProPreviewResult =
   | { ok: true; endsAt: string }
   | { ok: false; code: ProPreviewRefusal; error: string };
@@ -26,45 +29,18 @@ export type ProPreviewErrorCode = Extract<
   { ok: false }
 >["code"];
 
-export const PRO_PREVIEW_ROUTE = "/api/pro-preview";
-
-const isResponse = (value: unknown): value is ProPreviewResponse => {
-  if (typeof value !== "object" || value === null) return false;
-  const answer = value as Record<string, unknown>;
-  return answer.ok === true
-    ? typeof answer.endsAt === "string"
-    : answer.ok === false && typeof answer.code === "string";
-};
+type TrialRefusal = NonNullable<
+  Extract<CheckoutResult, { error: string }>["reason"]
+>;
 
 /**
- * Starts the signed-in person's Pro preview from `source` (the button or
- * page). A network failure or an answer that isn't one (a proxy's error
- * page) comes back as FAILED.
+ * The words for a trial checkout the server refused (nav.proPreview.errors):
+ * trial_used is "already used" (a trial, a Pro preview or a subscription
+ * before, or Polar recognised the customer), subscribed is someone already
+ * paying.
  */
-export async function requestProPreview(
-  source: KnownCheckoutSurface,
-): Promise<ProPreviewResponse> {
-  try {
-    const response = await fetch(PRO_PREVIEW_ROUTE, {
-      method: "POST",
-      body: JSON.stringify({ source }),
-      credentials: "same-origin",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-    });
-    const body: unknown = await response.json().catch(() => null);
-    if (isResponse(body)) return body;
-  } catch {
-    // Offline or the request was cut off: FAILED below.
-  }
-  return { ok: false, code: "FAILED", error: "The Pro preview didn't start." };
-}
-
-/** The words for a refusal (nav.proPreview.errors). */
-export function proPreviewErrorKey(
-  code: ProPreviewErrorCode,
+export function trialErrorKey(
+  reason: TrialRefusal | undefined,
 ):
   | "alreadyUsed"
   | "notEligible"
@@ -72,16 +48,16 @@ export function proPreviewErrorKey(
   | "signIn"
   | "rateLimited"
   | "failed" {
-  switch (code) {
-    case "ALREADY_USED":
+  switch (reason) {
+    case "trial_used":
       return "alreadyUsed";
-    case "NOT_ELIGIBLE":
+    case "subscribed":
       return "notEligible";
-    case "UNAVAILABLE":
+    case "unavailable":
       return "unavailable";
-    case "SIGN_IN":
+    case "sign_in":
       return "signIn";
-    case "RATE_LIMITED":
+    case "rate_limited":
       return "rateLimited";
     default:
       return "failed";

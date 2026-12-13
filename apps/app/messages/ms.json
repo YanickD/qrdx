@@ -233,16 +233,17 @@
     },
     "proPreview": {
       "start": "Cuba Pro percuma selama {days, number} hari",
-      "note": "Tidak perlu kad, dan tiada caj dikenakan apabila tamat.",
-      "whenItEnds": "Mulai {freezeFromDate}, kod yang melebihi had Percuma apabila ia tamat akan terus mengubah hala tetapi dibekukan sehingga anda naik taraf atau memilih kod yang ingin disimpan. Seni AI dan sembang AI kekal pada had Percuma.",
-      "started": "Pratonton Pro anda aktif sehingga {date}.",
+      "note": "Kad diperlukan. Selepas percubaan, Pro berharga {interval, select, year {{price} setahun} other {{price} sebulan}} melainkan anda membatalkannya dalam Manage billing sebelum percubaan tamat, dan anda akan menerima e-mel peringatan {reminderDays, number} hari sebelumnya.",
+      "noteNoPrice": "Kad diperlukan. Selepas percubaan, harga Pro akan dicaj melainkan anda membatalkannya dalam Manage billing sebelum percubaan tamat, dan anda akan menerima e-mel peringatan {reminderDays, number} hari sebelumnya.",
+      "whenItEnds": "Seni AI dan sembang AI kekal pada kuota Percuma sepanjang percubaan. Jika anda membatalkan, anda beralih ke Percuma dan kod anda terus mengubah hala; mulai {freezeFromDate}, kod yang melebihi had Percuma dibekukan sehingga anda naik taraf atau memilih kod yang ingin dikekalkan.",
+      "started": "Percubaan Pro anda berjalan sehingga {date}. Selepas itu {interval, select, year {{price} setahun} other {{price} sebulan}}, melainkan anda membatalkannya dalam Manage billing sebelum itu.",
       "errors": {
-        "alreadyUsed": "Anda sudah menggunakan pratonton Pro anda.",
-        "notEligible": "Pratonton Pro adalah untuk akaun yang belum pernah melanggan.",
-        "unavailable": "Pratonton Pro tidak tersedia di sini buat masa ini.",
-        "signIn": "Log masuk untuk memulakan pratonton Pro.",
+        "alreadyUsed": "Akaun ini pernah mendapat percubaan percuma, pratonton Pro atau langganan sebelum ini, jadi tidak boleh memulakan percubaan. Anda masih boleh naik taraf ke Pro.",
+        "notEligible": "Anda sudah mempunyai langganan. Tukar pelan anda dalam Manage billing.",
+        "unavailable": "Percubaan percuma tidak tersedia di sini buat masa ini.",
+        "signIn": "Log masuk untuk memulakan percubaan Pro anda.",
         "rateLimited": "Terlalu banyak percubaan. Cuba lagi dalam beberapa minit.",
-        "failed": "Pratonton Pro tidak dapat dimulakan. Cuba lagi sebentar nanti."
+        "failed": "Pembayaran tidak dibuka. Cuba lagi sebentar nanti."
       }
     },
     "themeToggle": {
@@ -4220,6 +4221,7 @@
         "paymentFailedUntil": "Pembayaran terakhir anda tidak berjaya. {plan} kekal aktif sehingga {date}. Kemas kini kad anda di bawah Urus pengebilan.",
         "active": "Aktif",
         "trialEnds": "Percubaan tamat pada {date}",
+        "trialEndsThen": "Percubaan tamat pada {date}. Selepas itu {interval, select, year {{price} setahun} other {{price} sebulan}}, melainkan anda membatalkannya dalam Manage billing sebelum itu.",
         "renews": "{interval, select, year {Diperbaharui pada {date} · dibilkan setiap tahun} month {Diperbaharui pada {date} · dibilkan setiap bulan} other {Diperbaharui pada {date}}}"
       },
       "copy": {
@@ -8524,9 +8526,9 @@
             "countedForName": "Dikira untuk {name}.",
             "exemptCodes": "{always, plural, one {# kod yang dibuat sebelum {date} sentiasa dikekalkan} other {# kod yang dibuat sebelum {date} sentiasa dikekalkan}}; hanya {counted, number} yang dibuat sejak itu boleh dibekukan.",
             "proPreview": {
-              "title": "Pratonton Pro",
+              "title": "Percubaan Pro",
               "endsOn": "Tamat pada {date}.",
-              "whenItEnds": "Apabila tamat, kod anda terus mengubah hala dan perkara baharu dikira semula dalam had Percuma. Mulai {freezeFromDate}, jika anda mempunyai lebih banyak kod aktif daripada yang disertakan dalam pelan Percuma apabila ia tamat, hanya sebanyak itu kekal boleh disunting dan diukur manakala selebihnya dibekukan, seperti apabila pelan berbayar tamat. Seni AI dan sembang AI kekal pada kuota Percuma semasa pratonton.",
+              "whenItEnds": "Apabila tamat, kod anda terus mengubah hala dan item baharu dikira semula dalam had Percuma. Mulai {freezeFromDate}, jika anda mempunyai lebih banyak kod aktif daripada yang disertakan dalam Percuma apabila percubaan tamat, hanya bilangan itu yang kekal boleh diedit dan diukur, manakala selebihnya dibekukan, seperti apabila pelan berbayar tamat. Seni AI dan sembang AI kekal pada kuota Percuma sepanjang percubaan.",
               "buyToKeep": "Untuk terus menggunakan Pro selepas itu, beli di sini."
             },
             "teamPlan": "Pelan ruang kerja ini datang daripada langganan pemilik atau ahli pengebilan.",
@@ -9329,6 +9331,7 @@
       "metaTitle": "Naik taraf anda",
       "activeTitle": "Terima kasih kerana naik taraf",
       "activeBody": "Pelan {plan} anda sudah aktif.",
+      "trialTitle": "Percubaan {plan} anda telah bermula",
       "processingTitle": "Pembayaran sedang diproses",
       "processingBody": "Pelan anda akan aktif sebaik sahaja Polar mengesahkan pembayaran, biasanya dalam masa seminit. Halaman ini akan menyemak semula secara automatik selama kira-kira seminit.",
       "checksStopped": "Ia mengambil masa lebih lama daripada biasa dan halaman ini telah berhenti menyemak secara automatik. Muat semula halaman ini dalam beberapa minit. Jika pelan anda masih belum berubah selepas itu, hubungi <mail>{email}</mail>.",
@@ -9748,7 +9751,7 @@
       "heading": "Kod anda menerima imbasan pertama",
       "body": "Seseorang baru sahaja mengimbas {code}. Kod QR anda sudah aktif dan berfungsi.",
       "pro": "<link>Pro</link> turut menghantar e-mel kepada anda pada imbasan ke-{first}, ke-{second} dan ke-{third} serta seterusnya, dan boleh menghantar ringkasan mingguan kepada anda.",
-      "tryPro": "<link>Cuba Pro percuma selama {days, number} hari</link>, tanpa kad diperlukan.",
+      "tryPro": "<link>Cuba Pro percuma selama {days, number} hari</link>. Kad diperlukan, dan tiada caj dikenakan jika anda membatalkan sebelum tempoh tamat.",
       "freeReason": "Anda menerima e-mel ini kerana kod yang anda buat menerima imbasan pertamanya. QRdx menghantar e-mel ini sekali bagi setiap kod."
     },
     "scanMilestone": {

@@ -233,16 +233,17 @@
     },
     "proPreview": {
       "start": "免費試用 Pro {days, number} 天",
-      "note": "無須信用卡，結束時也不會扣款。",
-      "whenItEnds": "自 {freezeFromDate} 起，結束時超出免費版上限的 QR 碼仍會持續轉址，但會被凍結，直到您升級或選擇要保留哪些為止。AI 藝術圖片與 AI 對話則維持免費版的額度。",
-      "started": "你的 Pro 試用期至 {date}。",
+      "note": "需要提供信用卡。試用結束後，Pro 將以{interval, select, year {每年 {price}} other {每月 {price}}}計費，除非你在試用結束前於「管理帳單」取消；結束前 {reminderDays, number} 天，你會收到提醒電子郵件。",
+      "noteNoPrice": "需要提供信用卡。試用結束後，除非你在試用結束前於「管理帳單」取消，否則將收取 Pro 的費用；結束前 {reminderDays, number} 天，你會收到提醒電子郵件。",
+      "whenItEnds": "試用期間，AI 藝術與 AI 聊天仍維持免費版的額度。若你取消，將轉為免費版，你的 QR 碼仍會繼續轉址；從 {freezeFromDate} 起，超出免費版上限的 QR 碼會被凍結，直到你升級或選擇要保留哪些為止。",
+      "started": "你的 Pro 試用將持續到 {date}。之後為{interval, select, year {每年 {price}} other {每月 {price}}}，除非你在此之前於「管理帳單」取消。",
       "errors": {
-        "alreadyUsed": "你已經使用過 Pro 試用。",
-        "notEligible": "Pro 試用僅限從未訂閱過的帳號。",
-        "unavailable": "目前無法在此使用 Pro 試用。",
+        "alreadyUsed": "此帳號先前已使用過免費試用、Pro 預覽或訂閱，因此無法開始試用。你仍可升級至 Pro。",
+        "notEligible": "你已有訂閱。請在「管理帳單」變更方案。",
+        "unavailable": "目前此處無法使用免費試用。",
         "signIn": "請登入以開始 Pro 試用。",
         "rateLimited": "嘗試次數過多，請幾分鐘後再試。",
-        "failed": "Pro 試用未能開始，請稍後再試。"
+        "failed": "結帳頁面未能開啟。請稍後再試一次。"
       }
     },
     "themeToggle": {
@@ -4220,6 +4221,7 @@
         "paymentFailedUntil": "您上一次付款未成功。{plan} 會持續啟用至 {date}。請在「管理帳單」下更新您的付款卡。",
         "active": "啟用中",
         "trialEnds": "試用期於 {date} 結束",
+        "trialEndsThen": "試用期將於 {date} 結束。之後費用為{interval, select, year {每年 {price}} other {每月 {price}}}，除非您在此之前於「管理帳單」中取消。",
         "renews": "{interval, select, year {於 {date} 續訂 · 按年計費} month {於 {date} 續訂 · 按月計費} other {於 {date} 續訂}}"
       },
       "copy": {
@@ -8524,9 +8526,9 @@
             "countedForName": "為 {name} 計算。",
             "exemptCodes": "{always, plural, one {{date} 之前建立的 # 個 QR 碼會一律保留} other {{date} 之前建立的 # 個 QR 碼會一律保留}}；只有之後建立的 {counted, number} 個可能被凍結。",
             "proPreview": {
-              "title": "Pro 預覽",
+              "title": "Pro 試用",
               "endsOn": "結束於 {date}。",
-              "whenItEnds": "預覽結束後，你的 QR 碼仍會持續轉址，新增內容會再次計入免費版的上限。從 {freezeFromDate} 起，若預覽結束時你的啟用中 QR 碼多於免費版所含數量，只有該數量內的 QR 碼可繼續編輯與統計，其餘會被凍結，就和付費方案結束時一樣。預覽期間，AI 繪圖與 AI 對話的額度維持免費版額度。",
+              "whenItEnds": "試用結束後，你的 QR 碼仍會持續轉址，新建立的內容也會重新計入免費版的限制。若試用結束時，你的啟用中 QR 碼數量超過免費版的額度，則從 {freezeFromDate} 起，只有額度內的數量仍可編輯並計算掃描數據，其餘會被凍結，與付費方案結束時相同。試用期間，AI 繪圖與 AI 對話維持免費版的額度。",
               "buyToKeep": "想在之後繼續使用 Pro，請在這裡購買。"
             },
             "teamPlan": "此工作區的方案來自擁有者或帳務成員的訂閱。",
@@ -9329,6 +9331,7 @@
       "metaTitle": "你的升級",
       "activeTitle": "感謝你升級",
       "activeBody": "你的 {plan} 方案已啟用。",
+      "trialTitle": "你的 {plan} 試用已開始",
       "processingTitle": "付款處理中",
       "processingBody": "Polar 確認付款後，你的方案就會啟用，通常不到一分鐘。本頁面會自動重新檢查約一分鐘。",
       "checksStopped": "這次花的時間比平常久，本頁面也已停止自動檢查。請過幾分鐘後重新載入。若之後方案仍未變更，請寫信至 <mail>{email}</mail>。",
@@ -9748,7 +9751,7 @@
       "heading": "你的 QR 碼迎來第一次掃描",
       "body": "剛剛有人掃描了 {code}。你的 QR 碼已上線，運作正常。",
       "pro": "<link>Pro</link> 還會在第 {first}、{second}、{third} 次掃描及之後寄信通知你，也能寄送每週摘要給你。",
-      "tryPro": "<link>免費試用 Pro {days, number} 天</link>，無需信用卡。",
+      "tryPro": "<link>免費試用 Pro {days, number} 天</link>。需要綁定信用卡，若在試用結束前取消，就不會收取任何費用。",
       "freeReason": "你收到這封信，是因為你建立的 QR 碼迎來了第一次掃描。QRdx 每個 QR 碼只會寄送一次。"
     },
     "scanMilestone": {

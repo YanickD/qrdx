@@ -176,6 +176,7 @@ const STEPS: { step: Step; label: string; windowDays?: number }[] = [
   { step: "madeCode", label: "Code within 7 days", windowDays: 7 },
   { step: "realScan", label: "Real scan*" },
   { step: "returned", label: "Back in week 2*", windowDays: 14 },
+  { step: "onTrial", label: "On trial now" },
   { step: "paid", label: "Paid now" },
 ];
 

@@ -47,7 +47,8 @@ export function useSessionGuard() {
 export function useSubscriptionGuard() {
   const { subscriptionStatus, isPending } = useSubscription();
   const { openUpgradeDialog } = useGetProDialogStore();
-  // AI chat requests follow the person's own subscription (not a Pro preview).
+  // AI chat requests follow the person's own subscription once paid (not a
+  // Pro preview or a trial).
   const openGetProDialog = () =>
     openUpgradeDialog("pro", { payer: "self", ai: true });
 

@@ -26,9 +26,13 @@ import { SoundCue } from "@/components/sound/sound-cue";
 import { isPricingLinked } from "@/lib/checkout-availability";
 import { pricingHref } from "@/lib/checkout-surface";
 import { isPathAvailable } from "@/lib/feature-availability";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { isBillingConfigured, polar } from "@/lib/polar";
-import { PLAN_NAMES, planForProductId } from "@/lib/pricing";
+import {
+  formatChargedAmount,
+  PLAN_NAMES,
+  planForProductId,
+} from "@/lib/pricing";
 import { signInPath } from "@/lib/safe-redirect";
 import { logError } from "@/lib/shared";
 import { dashboardEntry } from "@/lib/workspace-paths";
@@ -95,6 +99,11 @@ async function subscriptionsOf(userId: string) {
       customerId: subscription.customerId,
       productId: subscription.productId,
       status: subscription.status,
+      // A trial's terms: when it ends and what it charges then.
+      amount: subscription.amount,
+      currency: subscription.currency,
+      recurringInterval: subscription.recurringInterval,
+      currentPeriodEnd: subscription.currentPeriodEnd,
     })
     .from(subscription)
     .where(eq(subscription.userId, userId))
@@ -135,6 +144,8 @@ export default async function SuccessPage({
   });
 
   const t = await getAppTranslations("app.success");
+  const tTrial = await getAppTranslations("nav.proPreview");
+  const locale = await getAppLocale();
   const here = checkoutId
     ? `/success?checkout_id=${encodeURIComponent(checkoutId)}`
     : "/success";
@@ -160,6 +171,24 @@ export default async function SuccessPage({
   let body: ReactNode;
   switch (outcome.kind) {
     case "active":
+      // A trial: until when, then what the card is charged unless they
+      // cancel first (the subscription's own amount, currency and date).
+      if (outcome.trial) {
+        title = t("trialTitle", { plan: PLAN_NAMES[outcome.plan] });
+        body = tTrial("started", {
+          date: new Intl.DateTimeFormat(locale, {
+            dateStyle: "long",
+            timeZone: "UTC",
+          }).format(outcome.trial.endsAt),
+          price: formatChargedAmount(
+            outcome.trial.amount,
+            outcome.trial.currency,
+            locale,
+          ),
+          interval: outcome.trial.interval,
+        });
+        break;
+      }
       title = t("activeTitle");
       body = t("activeBody", { plan: PLAN_NAMES[outcome.plan] });
       break;

@@ -43,9 +43,10 @@ function writeHidden(organizationId: string) {
  * and what Pro adds for a printed one (pro-moments-rules.ts picks the lines
  * this deployment can offer). `invite`: one line under the upgrade about
  * inviting a friend, where invites run and Home's invite card isn't showing
- * (first-run-rules.ts). Someone who may start a Pro preview gets "Try Pro
- * free" beside "See Pro", by the rule the limit cards use (the app shell's
- * proPreview and canUpgrade). "Hide" is remembered in this browser.
+ * (first-run-rules.ts). Someone who may start Pro's free trial gets "Try
+ * Pro free" beside "See Pro", with its terms under the row, by the rule the
+ * limit cards use (the app shell's proPreview and canUpgrade). "Hide" is
+ * remembered in this browser.
  */
 export function CodeLiveCard({
   organizationId,
@@ -57,8 +58,8 @@ export function CodeLiveCard({
   invite?: boolean;
 }) {
   const t = useTranslations("app.dashboard.home.codeLiveCard");
-  // The card is about Pro: the preview's offer follows the shell's answer
-  // for this person and workspace (lib/pro-preview.ts).
+  // The card is about Pro: the trial's offer follows the shell's answer
+  // for this person and workspace (components/billing/pro-preview-offer.ts).
   const limits = usePlanLimits();
   const preview = offersProPreview({
     preview: limits?.proPreview,

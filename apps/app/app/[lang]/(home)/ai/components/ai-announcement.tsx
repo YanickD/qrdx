@@ -12,7 +12,8 @@ export function AIAnnouncement() {
   const { subscriptionStatus, isPending } = useSubscription();
   // Only where the plans are sold and /pricing is here.
   const { showsPricing } = useAvailability();
-  const isPro = subscriptionStatus?.isSubscribed ?? false;
+  // On a paid plan, a trial included: nothing to upgrade to here.
+  const isPro = (subscriptionStatus?.plan ?? "free") !== "free";
 
   if (isPending || isPro || !showsPricing) {
     return null;

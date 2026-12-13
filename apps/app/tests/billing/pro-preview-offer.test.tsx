@@ -1,9 +1,11 @@
-// Where "Try Pro free for 14 days" shows (lib/pro-preview.ts): only to
-// someone who may start a Pro preview, at a gate their plan lifts, where Pro
-// is what lifts it, and never for AI allowances (a preview leaves those at
-// Free's). Covers the rule (components/billing/pro-preview-offer.ts), the
-// limit card, the AI art card's words during a preview, and the preview's
-// email. Rendered on the server with the real English catalog; nothing is
+// Where "Try Pro free for 14 days" (Pro's free trial, a card taken through
+// Polar's checkout) shows: only to someone who may start one (no
+// subscription or Pro preview before, lib/pro-preview.ts), at a gate their
+// plan lifts, where Pro is what lifts it, and never for AI allowances (a
+// trial or a preview leaves those at Free's). Covers the rule
+// (components/billing/pro-preview-offer.ts), the limit card, the AI art
+// card's words during a preview, and the email before a running preview
+// ends. Rendered on the server with the real English catalog; nothing is
 // fetched.
 import { render } from "@react-email/render";
 import { PRO_PREVIEW_DAYS } from "@repo/config";
@@ -114,13 +116,16 @@ describe("the limit card", () => {
       </QueryClientProvider>,
     );
 
-  it("offers the preview under the upgrade, with what it does and doesn't do", () => {
+  it("offers the trial under the upgrade, with its terms", () => {
     const html = card({ proPreview: eligible });
     expect(html).toContain("Upgrade to Pro");
     expect(html).toContain(OFFER);
     expect(html.indexOf("Upgrade to Pro")).toBeLessThan(html.indexOf(OFFER));
-    expect(html).toContain("No card needed");
+    // On the server the currency isn't read yet: the terms without a number.
+    expect(html).toContain("A card is needed");
+    expect(html).toContain("unless you cancel in Manage billing");
     expect(html).toContain("AI art and AI chat stay at Free&#x27;s allowance");
+    expect(html).not.toMatch(/no card needed/i);
   });
 
   it("leaves it out for anyone not eligible, or when nobody said", () => {
@@ -219,11 +224,23 @@ describe("the copy", () => {
     ].flatMap(strings);
     expect(copy.length).toBeGreaterThan(10);
     for (const text of copy) expect(text).not.toContain("!");
-    // Split in two (the short line under the button, then how it ends),
-    // every fact kept: no card, nothing charged, the freeze and its date,
-    // choosing which codes to keep, AI at Free's allowance.
-    expect(en.nav.proPreview.note).toContain("No card needed");
-    expect(en.nav.proPreview.note).toContain("nothing is charged");
+    // Split in two (the terms under the button, then, quieter, AI and
+    // cancelling), every fact kept: a card, the price after the trial,
+    // cancelling in Manage billing before it ends, the reminder email, AI at
+    // Free's allowance, cancelling moves to Free with codes redirecting, the
+    // freeze and its date, choosing which codes to keep.
+    for (const note of [
+      en.nav.proPreview.note,
+      en.nav.proPreview.noteNoPrice,
+    ]) {
+      expect(note).toContain("A card is needed");
+      expect(note).toContain("cancel in Manage billing before it ends");
+      expect(note).toContain("reminder email {reminderDays, number} days");
+      expect(note).not.toMatch(/no card|nothing is charged/i);
+    }
+    expect(en.nav.proPreview.note).toContain("{price}");
+    expect(en.nav.proPreview.whenItEnds).toContain("you move to Free");
+    expect(en.nav.proPreview.whenItEnds).toContain("codes keep redirecting");
     expect(en.nav.proPreview.whenItEnds).toContain("{freezeFromDate}");
     expect(en.nav.proPreview.whenItEnds).toContain("frozen");
     expect(en.nav.proPreview.whenItEnds).toContain("choose which to keep");

@@ -20,6 +20,7 @@ import { canStillEarnFromInvites } from "@/lib/invites/bonus";
 import { can } from "@/lib/permissions";
 import {
   cheapestPlanWith,
+  getAiPlan,
   getPaidPlan,
   getPaidPlanForScope,
   getPlan,
@@ -96,6 +97,7 @@ export async function getShellData(): Promise<ShellData | null> {
       personalPlan,
       paidPlan,
       paidPersonalPlan,
+      aiPersonalPlan,
       workspaces,
       seen,
       proPreview,
@@ -104,6 +106,8 @@ export async function getShellData(): Promise<ShellData | null> {
       getPlan(scope.userId),
       getPaidPlanForScope(scope),
       getPaidPlan(scope.userId),
+      // AI chat's allowance: Free's during a trial (lib/plans.ts getAiPlan).
+      getAiPlan(scope.userId),
       loadWorkspaces(user),
       // Without it nothing is marked new; the rest of the chrome still works.
       getChangelogSeen(scope.userId).catch((error: unknown) => {
@@ -151,7 +155,11 @@ export async function getShellData(): Promise<ShellData | null> {
         canUpgrade,
         checkoutOpen: getCheckoutOpen(),
         caps: withCodeBonus(
-          meterCapsFor(plan, { isTeam, paidPlan, paidPersonalPlan }),
+          meterCapsFor(plan, {
+            isTeam,
+            paidPlan,
+            paidPersonalPlan: aiPersonalPlan,
+          }),
           bonus,
         ),
         isTeam,

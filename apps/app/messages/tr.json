@@ -233,16 +233,17 @@
     },
     "proPreview": {
       "start": "Pro’yu {days, number} gün ücretsiz deneyin",
-      "note": "Kart gerekmez ve süre bittiğinde hiçbir ücret alınmaz.",
-      "whenItEnds": "{freezeFromDate} tarihinden itibaren, süre bittiğinde Ücretsiz planın limitini aşan kodlar yönlendirmeye devam eder ancak siz planınızı yükseltene ya da hangilerini tutacağınızı seçene kadar dondurulmuş olur. Yapay zeka sanatı ve yapay zeka sohbeti Ücretsiz planın kullanım hakkında kalır.",
-      "started": "Pro denemeniz {date} tarihine kadar açık.",
+      "note": "Kart gereklidir. Deneme süresinden sonra, bitmeden önce Manage billing bölümünden iptal etmezseniz Pro {interval, select, year {yılda {price}} other {ayda {price}}} olarak ücretlendirilir ve bitmesinden {reminderDays, number} gün önce bir hatırlatma e-postası alırsınız.",
+      "noteNoPrice": "Kart gereklidir. Deneme süresinden sonra, bitmeden önce Manage billing bölümünden iptal etmezseniz Pro’nun ücreti tahsil edilir ve bitmesinden {reminderDays, number} gün önce bir hatırlatma e-postası alırsınız.",
+      "whenItEnds": "Deneme süresince yapay zekâ ile sanat ve yapay zekâ sohbeti Ücretsiz plandaki kullanım hakkında kalır. İptal ederseniz Ücretsiz plana geçersiniz ve kodlarınız yönlendirmeye devam eder; {freezeFromDate} tarihinden itibaren Ücretsiz planın sınırını aşan kodlar, yükseltme yapana ya da hangilerini tutacağınızı seçene kadar dondurulmuş olur.",
+      "started": "Pro denemeniz {date} tarihine kadar sürer. Sonrasında, o tarihten önce Manage billing bölümünden iptal etmezseniz {interval, select, year {yılda {price}} other {ayda {price}}} ücretlendirilirsiniz.",
       "errors": {
-        "alreadyUsed": "Pro denemenizi zaten kullandınız.",
-        "notEligible": "Pro denemesi, daha önce aboneliği olmamış hesaplar içindir.",
-        "unavailable": "Pro denemesi şu anda burada kullanılamıyor.",
-        "signIn": "Pro denemesini başlatmak için giriş yapın.",
+        "alreadyUsed": "Bu hesap daha önce ücretsiz deneme, Pro önizlemesi ya da abonelik kullandığı için deneme başlatamaz. Yine de Pro’ya yükseltebilirsiniz.",
+        "notEligible": "Zaten bir aboneliğiniz var. Planınızı Manage billing bölümünden değiştirebilirsiniz.",
+        "unavailable": "Ücretsiz deneme şu anda burada kullanılamıyor.",
+        "signIn": "Pro denemenizi başlatmak için oturum açın.",
         "rateLimited": "Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.",
-        "failed": "Pro denemesi başlamadı. Lütfen biraz sonra tekrar deneyin."
+        "failed": "Ödeme sayfası açılmadı. Birazdan tekrar deneyin."
       }
     },
     "themeToggle": {
@@ -4220,6 +4221,7 @@
         "paymentFailedUntil": "Son ödemeniz alınamadı. {plan} planı {date} tarihine kadar açık kalır. Kartınızı Faturalandırmayı yönet bölümünden güncelleyin.",
         "active": "Etkin",
         "trialEnds": "Deneme {date} tarihinde biter",
+        "trialEndsThen": "Deneme süresi {date} tarihinde sona erer. Sonrasında, bundan önce Faturalandırmayı yönet bölümünden iptal etmezseniz {interval, select, year {yılda {price}} other {ayda {price}}} ücretlendirilirsiniz.",
         "renews": "{interval, select, year {{date} tarihinde yenilenir · yıllık faturalandırılır} month {{date} tarihinde yenilenir · aylık faturalandırılır} other {{date} tarihinde yenilenir}}"
       },
       "copy": {
@@ -8524,9 +8526,9 @@
             "countedForName": "{name} için sayılır.",
             "exemptCodes": "{always, plural, one {{date} tarihinden önce oluşturulan # kod her zaman korunur} other {{date} tarihinden önce oluşturulan # kod her zaman korunur}}; yalnızca sonrasında oluşturulan {counted, number} kod dondurulabilir.",
             "proPreview": {
-              "title": "Pro önizleme",
+              "title": "Pro deneme",
               "endsOn": "Bitiş: {date}.",
-              "whenItEnds": "Sona erdiğinde kodlarınız yönlendirmeye devam eder ve yeni öğeler yeniden Ücretsiz planın sınırlarına sayılır. {freezeFromDate} tarihinden itibaren, sona erdiğinde Ücretsiz planın içerdiğinden fazla etkin kodunuz varsa, yalnızca o kadarı düzenlenebilir ve ölçülür durumda kalır; geri kalanı dondurulur, tıpkı ücretli bir plan sona erdiğinde olduğu gibi. Önizleme sırasında yapay zekâ sanatı ve yapay zekâ sohbeti Ücretsiz planın kotasında kalır.",
+              "whenItEnds": "Deneme sona erdiğinde kodlarınız yönlendirmeye devam eder ve yeni öğeler yeniden Ücretsiz planın sınırlarına sayılır. {freezeFromDate} tarihinden itibaren, deneme sona erdiğinde Ücretsiz planın içerdiğinden daha fazla etkin kodunuz varsa yalnızca o kadarı düzenlenebilir ve ölçülür durumda kalır, geri kalanı ücretli bir plan sona erdiğinde olduğu gibi dondurulmuş olur. Deneme süresince yapay zeka görselleri ve yapay zeka sohbeti Ücretsiz planın hakkında kalır.",
               "buyToKeep": "Bundan sonra Pro’yu korumak için buradan satın alın."
             },
             "teamPlan": "Bu çalışma alanının planı, bir sahibin veya faturalandırma üyesinin aboneliğinden gelir.",
@@ -9329,6 +9331,7 @@
       "metaTitle": "Yükseltmeniz",
       "activeTitle": "Yükselttiğiniz için teşekkürler",
       "activeBody": "{plan} planınız etkin.",
+      "trialTitle": "{plan} denemeniz başladı",
       "processingTitle": "Ödeme işleniyor",
       "processingBody": "Planınız, Polar ödemeyi onayladığı anda devreye girer; bu genellikle bir dakika içinde olur. Bu sayfa yaklaşık bir dakika boyunca kendiliğinden yeniden kontrol eder.",
       "checksStopped": "Normalden uzun sürüyor ve bu sayfa kendiliğinden kontrol etmeyi bıraktı. Birkaç dakika sonra sayfayı yeniden yükleyin. Bundan sonra da planınız değişmediyse <mail>{email}</mail> adresine yazın.",
@@ -9748,7 +9751,7 @@
       "heading": "Kodunuz ilk taramasını aldı",
       "body": "Biri az önce {code} kodunu taradı. QR kodunuz yayında ve çalışıyor.",
       "pro": "<link>Pro</link> ayrıca {first}., {second}. ve {third}. taramada ve sonrasında size e-posta gönderir, haftalık özet de gönderebilir.",
-      "tryPro": "<link>Pro’yu {days, number} gün ücretsiz deneyin</link>, kart gerekmez.",
+      "tryPro": "<link>Pro’yu {days, number} gün ücretsiz deneyin</link>. Kart gerekir ve deneme bitmeden iptal ederseniz hiçbir ücret alınmaz.",
       "freeReason": "Oluşturduğunuz bir kod ilk taramasını aldığı için bu e-postayı alıyorsunuz. QRdx bunu her kod için bir kez gönderir."
     },
     "scanMilestone": {

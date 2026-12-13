@@ -233,16 +233,17 @@
     },
     "proPreview": {
       "start": "Prueba Pro gratis durante {days, number} días",
-      "note": "No necesitas tarjeta y no se cobra nada cuando termina.",
-      "whenItEnds": "A partir del {freezeFromDate}, los códigos que superen el límite de Gratis cuando termine seguirán redirigiendo, pero quedarán congelados hasta que mejores tu plan o elijas cuáles conservar. El arte con IA y el chat con IA se quedan en lo que incluye Gratis.",
-      "started": "Tu prueba de Pro está activa hasta el {date}.",
+      "note": "Se necesita una tarjeta. Después de la prueba, Pro cuesta {interval, select, year {{price} al año} other {{price} al mes}} salvo que canceles en Manage billing antes de que termine, y recibirás un correo de recordatorio {reminderDays, number} días antes.",
+      "noteNoPrice": "Se necesita una tarjeta. Después de la prueba, se cobra el precio de Pro salvo que canceles en Manage billing antes de que termine, y recibirás un correo de recordatorio {reminderDays, number} días antes.",
+      "whenItEnds": "Durante la prueba, el arte con IA y el chat con IA se mantienen en el límite de Gratis. Si cancelas, pasas a Gratis y tus códigos siguen redirigiendo; a partir del {freezeFromDate}, los códigos que superen el límite de Gratis quedan congelados hasta que mejores tu plan o elijas cuáles conservar.",
+      "started": "Tu prueba de Pro dura hasta el {date}. Después, {interval, select, year {{price} al año} other {{price} al mes}}, salvo que canceles en Manage billing antes.",
       "errors": {
-        "alreadyUsed": "Ya usaste tu prueba de Pro.",
-        "notEligible": "La prueba de Pro es para cuentas que nunca han tenido una suscripción.",
-        "unavailable": "La prueba de Pro no está disponible aquí en este momento.",
-        "signIn": "Inicia sesión para empezar una prueba de Pro.",
+        "alreadyUsed": "Esta cuenta ya ha tenido una prueba gratuita, una vista previa de Pro o una suscripción, así que no puede iniciar una prueba. Aún puedes mejorar a Pro.",
+        "notEligible": "Ya tienes una suscripción. Cambia tu plan en Manage billing.",
+        "unavailable": "La prueba gratuita no está disponible aquí en este momento.",
+        "signIn": "Inicia sesión para empezar tu prueba de Pro.",
         "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
-        "failed": "La prueba de Pro no se inició. Inténtalo de nuevo en un momento."
+        "failed": "No se abrió el pago. Inténtalo de nuevo en un momento."
       }
     },
     "themeToggle": {
@@ -4220,6 +4221,7 @@
         "paymentFailedUntil": "Tu último pago no se completó. {plan} sigue activo hasta el {date}. Actualiza tu tarjeta en Gestionar facturación.",
         "active": "Activo",
         "trialEnds": "La prueba termina el {date}",
+        "trialEndsThen": "La prueba termina el {date}. Después, {interval, select, year {{price} al año} other {{price} al mes}}, a menos que canceles antes en Manage billing.",
         "renews": "{interval, select, year {Se renueva el {date} · facturación anual} month {Se renueva el {date} · facturación mensual} other {Se renueva el {date}}}"
       },
       "copy": {
@@ -8524,9 +8526,9 @@
             "countedForName": "Contabilizado para {name}.",
             "exemptCodes": "{always, plural, one {El # código creado antes del {date} se conserva siempre} other {Los # códigos creados antes del {date} se conservan siempre}}; solo los {counted, number} creados desde entonces se pueden congelar.",
             "proPreview": {
-              "title": "Prueba de Pro",
+              "title": "Prueba Pro",
               "endsOn": "Termina el {date}.",
-              "whenItEnds": "Cuando termine, tus códigos seguirán redirigiendo y lo nuevo volverá a contar para los límites del plan Gratis. A partir del {freezeFromDate}, si tienes más códigos activos de los que incluye el plan Gratis cuando termine, solo esa cantidad seguirá siendo editable y medida y el resto quedará congelado, igual que cuando termina un plan de pago. El arte con IA y el chat con IA se mantienen en el límite del plan Gratis durante la vista previa.",
+              "whenItEnds": "Cuando termine, tus códigos seguirán redirigiendo y lo nuevo volverá a contar para los límites de Gratis. A partir del {freezeFromDate}, si al terminar tienes más códigos activos de los que incluye Gratis, solo esa cantidad seguirá siendo editable y medida, y el resto quedará congelado, como cuando termina un plan de pago. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba.",
               "buyToKeep": "Para conservar Pro después, cómpralo aquí."
             },
             "teamPlan": "El plan de este espacio de trabajo procede de la suscripción de un propietario o de un miembro de facturación.",
@@ -9329,6 +9331,7 @@
       "metaTitle": "Tu mejora de plan",
       "activeTitle": "Gracias por mejorar tu plan",
       "activeBody": "Tu plan {plan} está activo.",
+      "trialTitle": "Ha comenzado tu prueba de {plan}",
       "processingTitle": "Procesando el pago",
       "processingBody": "Tu plan se activará en cuanto Polar confirme el pago, normalmente en menos de un minuto. Esta página vuelve a comprobarlo sola durante aproximadamente un minuto.",
       "checksStopped": "Está tardando más de lo habitual y esta página ha dejado de comprobarlo sola. Recárgala en unos minutos. Si después tu plan sigue sin cambiar, escribe a <mail>{email}</mail>.",
@@ -9748,7 +9751,7 @@
       "heading": "Tu código recibió su primer escaneo",
       "body": "Alguien acaba de escanear {code}. Tu código QR está activo y funciona.",
       "pro": "<link>Pro</link> también te envía un correo en los escaneos {first}, {second} y {third} y en los siguientes, y puede enviarte un resumen semanal.",
-      "tryPro": "<link>Prueba Pro gratis durante {days, number} días</link>, sin tarjeta.",
+      "tryPro": "<link>Prueba Pro gratis durante {days, number} días</link>. Se necesita una tarjeta, y no se cobra nada si cancelas antes de que termine.",
       "freeReason": "Recibes este correo porque un código que creaste tuvo su primer escaneo. QRdx lo envía una sola vez por código."
     },
     "scanMilestone": {

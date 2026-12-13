@@ -233,16 +233,17 @@
     },
     "proPreview": {
       "start": "Probeer Pro {days, number} dagen gratis",
-      "note": "Geen kaart nodig en er wordt niets afgeschreven als het afloopt.",
-      "whenItEnds": "Vanaf {freezeFromDate} blijven codes boven de limiet van Gratis na afloop doorverwijzen, maar zijn ze bevroren tot je upgradet of kiest welke je houdt. AI-afbeeldingen en AI-chat blijven op het tegoed van Gratis.",
-      "started": "Je Pro-preview loopt tot {date}.",
+      "note": "Een kaart is nodig. Na de proefperiode kost Pro {interval, select, year {{price} per jaar} other {{price} per maand}}, tenzij je opzegt via Manage billing voordat de proefperiode eindigt. Je krijgt {reminderDays, number} dagen van tevoren een herinneringsmail.",
+      "noteNoPrice": "Een kaart is nodig. Na de proefperiode wordt de prijs van Pro in rekening gebracht, tenzij je opzegt via Manage billing voordat de proefperiode eindigt. Je krijgt {reminderDays, number} dagen van tevoren een herinneringsmail.",
+      "whenItEnds": "AI-kunst en AI-chat blijven tijdens de proefperiode binnen de limiet van Gratis. Als je opzegt, ga je terug naar Gratis en blijven je codes doorsturen. Vanaf {freezeFromDate} worden codes boven de limiet van Gratis bevroren totdat je upgrade of kiest welke je houdt.",
+      "started": "Je Pro-proefperiode loopt tot {date}. Daarna betaal je {interval, select, year {{price} per jaar} other {{price} per maand}}, tenzij je eerder opzegt via Manage billing.",
       "errors": {
-        "alreadyUsed": "Je hebt je Pro-preview al gebruikt.",
-        "notEligible": "De Pro-preview is voor accounts die nog geen abonnement hebben gehad.",
-        "unavailable": "De Pro-preview is hier nu niet beschikbaar.",
-        "signIn": "Log in om een Pro-preview te starten.",
+        "alreadyUsed": "Dit account heeft al eens een gratis proefperiode, een Pro-preview of een abonnement gehad, dus je kunt geen proefperiode starten. Je kunt nog wel upgraden naar Pro.",
+        "notEligible": "Je hebt al een abonnement. Wijzig je abonnement via Manage billing.",
+        "unavailable": "De gratis proefperiode is hier op dit moment niet beschikbaar.",
+        "signIn": "Log in om je Pro-proefperiode te starten.",
         "rateLimited": "Te veel pogingen. Probeer het over een paar minuten opnieuw.",
-        "failed": "De Pro-preview is niet gestart. Probeer het zo opnieuw."
+        "failed": "De checkout kon niet worden geopend. Probeer het zo opnieuw."
       }
     },
     "themeToggle": {
@@ -4220,6 +4221,7 @@
         "paymentFailedUntil": "Je laatste betaling is niet gelukt. {plan} blijft actief tot {date}. Werk je kaart bij onder Facturering beheren.",
         "active": "Actief",
         "trialEnds": "Proefperiode eindigt op {date}",
+        "trialEndsThen": "Je proefperiode eindigt op {date}. Daarna betaal je {interval, select, year {{price} per jaar} other {{price} per maand}}, tenzij je vóór die tijd opzegt via Manage billing.",
         "renews": "{interval, select, year {Verlengt op {date} · jaarlijks gefactureerd} month {Verlengt op {date} · maandelijks gefactureerd} other {Verlengt op {date}}}"
       },
       "copy": {
@@ -8524,9 +8526,9 @@
             "countedForName": "Geteld voor {name}.",
             "exemptCodes": "{always, plural, one {De # code die vóór {date} is gemaakt, blijft altijd behouden} other {De # codes die vóór {date} zijn gemaakt, blijven altijd behouden}}; alleen de {counted, number} die sindsdien zijn gemaakt, kunnen bevroren worden.",
             "proPreview": {
-              "title": "Pro-preview",
+              "title": "Pro-proefperiode",
               "endsOn": "Eindigt op {date}.",
-              "whenItEnds": "Als de preview eindigt, blijven je codes doorsturen en tellen nieuwe dingen weer mee voor de limieten van Gratis. Als je vanaf {freezeFromDate} bij het einde meer actieve codes hebt dan Gratis bevat, blijven alleen zoveel codes bewerkbaar en gemeten en worden de rest bevroren, zoals wanneer een betaald abonnement eindigt. AI-kunst en AI-chat blijven tijdens de preview op het tegoed van Gratis.",
+              "whenItEnds": "Als de proefperiode afloopt, blijven je codes doorsturen en tellen nieuwe dingen weer mee voor de limieten van Gratis. Heb je vanaf {freezeFromDate} meer actieve codes dan Gratis bevat wanneer de proefperiode afloopt, dan blijft alleen dat aantal bewerkbaar en gemeten en worden de rest bevroren, net als wanneer een betaald abonnement eindigt. AI-kunst en AI-chat blijven tijdens de proefperiode op de tegoed van Gratis.",
               "buyToKeep": "Wil je Pro daarna houden? Koop het hier."
             },
             "teamPlan": "Het abonnement van deze workspace komt van het abonnement van een eigenaar of factureringslid.",
@@ -9329,6 +9331,7 @@
       "metaTitle": "Je upgrade",
       "activeTitle": "Bedankt voor je upgrade",
       "activeBody": "Je {plan}-abonnement is actief.",
+      "trialTitle": "Je {plan}-proefperiode is gestart",
       "processingTitle": "Betaling wordt verwerkt",
       "processingBody": "Je abonnement gaat in zodra Polar de betaling bevestigt, meestal binnen een minuut. Deze pagina controleert zelf nog ongeveer een minuut opnieuw.",
       "checksStopped": "Het duurt langer dan normaal en deze pagina controleert niet meer zelf. Laad de pagina over een paar minuten opnieuw. Is je abonnement daarna nog niet veranderd, schrijf dan naar <mail>{email}</mail>.",
@@ -9748,7 +9751,7 @@
       "heading": "Je code is voor het eerst gescand",
       "body": "Iemand heeft zojuist {code} gescand. Je QR-code is live en werkt.",
       "pro": "<link>Pro</link> mailt je ook bij de {first}e, {second}e en {third}e scan en daarna, en kan je een wekelijks overzicht sturen.",
-      "tryPro": "<link>Probeer Pro {days, number} dagen gratis</link>, geen creditcard nodig.",
+      "tryPro": "<link>Probeer Pro {days, number} dagen gratis</link>. Hiervoor heb je een creditcard nodig en er wordt niets afgeschreven als je opzegt voordat de proefperiode afloopt.",
       "freeReason": "Je ontvangt dit omdat een code die je hebt gemaakt voor het eerst is gescand. QRdx stuurt dit één keer per code."
     },
     "scanMilestone": {
