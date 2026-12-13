@@ -84,7 +84,6 @@ export function OgCodes({
       {rows.map((row) => (
         <div key={row.join()} style={{ display: "flex", gap: GAP }}>
           {row.map((src) => (
-            // biome-ignore lint/performance/noImgElement: drawn by next/og, not the browser
             <img
               alt=""
               height={side}

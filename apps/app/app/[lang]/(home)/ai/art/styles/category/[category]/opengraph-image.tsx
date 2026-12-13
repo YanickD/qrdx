@@ -40,7 +40,9 @@ export default async function Image({
     namespace: "aiArtStyles",
   });
   const previews = (
-    await Promise.all(styles.slice(0, 4).map(({ id }) => previewDataUrl(id, OG_QUAD_SIDE)))
+    await Promise.all(
+      styles.slice(0, 4).map(({ id }) => previewDataUrl(id, OG_QUAD_SIDE)),
+    )
   ).filter((src): src is string => src !== null);
   const name = categoryName(t, category);
   return renderPageOgImage({

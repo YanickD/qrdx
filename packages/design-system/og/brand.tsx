@@ -203,46 +203,46 @@ function Frame({
             justifyContent: "center",
           }}
         >
-        {eyebrow ? (
+          {eyebrow ? (
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 14,
+                marginBottom: 24,
+              }}
+            >
+              <div style={{ width: 12, height: 12, backgroundColor: BLUE }} />
+              <span style={{ ...caption, fontSize: 20, color: INK2 }}>
+                {eyebrow}
+              </span>
+            </div>
+          ) : null}
           <div
             style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 14,
-              marginBottom: 24,
+              fontFamily: DISPLAY,
+              fontSize: title.length > 48 ? 54 : 64,
+              fontWeight: 500,
+              lineHeight: 1.08,
+              letterSpacing: title.length > 48 ? -1.4 : -1.8,
+              maxWidth: wordsWidth,
             }}
           >
-            <div style={{ width: 12, height: 12, backgroundColor: BLUE }} />
-            <span style={{ ...caption, fontSize: 20, color: INK2 }}>
-              {eyebrow}
-            </span>
+            {truncate(title, 90)}
           </div>
-        ) : null}
-        <div
-          style={{
-            fontFamily: DISPLAY,
-            fontSize: title.length > 48 ? 54 : 64,
-            fontWeight: 500,
-            lineHeight: 1.08,
-            letterSpacing: title.length > 48 ? -1.4 : -1.8,
-            maxWidth: wordsWidth,
-          }}
-        >
-          {truncate(title, 90)}
-        </div>
-        {description ? (
-          <div
-            style={{
-              marginTop: 20,
-              fontSize: 26,
-              lineHeight: 1.42,
-              color: MUTE,
-              maxWidth: Math.min(940, wordsWidth),
-            }}
-          >
-            {truncate(description, 140)}
-          </div>
-        ) : null}
+          {description ? (
+            <div
+              style={{
+                marginTop: 20,
+                fontSize: 26,
+                lineHeight: 1.42,
+                color: MUTE,
+                maxWidth: Math.min(940, wordsWidth),
+              }}
+            >
+              {truncate(description, 140)}
+            </div>
+          ) : null}
         </div>
         {picture ? (
           <div

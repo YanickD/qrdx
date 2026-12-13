@@ -27,10 +27,10 @@ vi.mock("@/lib/ai/art", () => ({
   },
 }));
 
-import * as stylePage from "@/app/[lang]/(home)/ai/art/styles/[style]/page";
 import * as styleImage from "@/app/[lang]/(home)/ai/art/styles/[style]/opengraph-image";
-import * as categoryPage from "@/app/[lang]/(home)/ai/art/styles/category/[category]/page";
+import * as stylePage from "@/app/[lang]/(home)/ai/art/styles/[style]/page";
 import * as categoryImage from "@/app/[lang]/(home)/ai/art/styles/category/[category]/opengraph-image";
+import * as categoryPage from "@/app/[lang]/(home)/ai/art/styles/category/[category]/page";
 import { aiArtPresetPreview } from "@/components/sections/ai-art/preset-meta";
 import {
   AI_ART_CATEGORIES,
@@ -191,7 +191,12 @@ describe("rendering", () => {
   });
 
   it("answers 404 for an unknown style or category", async () => {
-    for (const value of ["not-a-style", "category", "constructor", "__proto__"]) {
+    for (const value of [
+      "not-a-style",
+      "category",
+      "constructor",
+      "__proto__",
+    ]) {
       expect(
         await notFoundDigest(() => stylePage.default(styleProps(value))),
         value,
@@ -211,9 +216,7 @@ describe("rendering", () => {
       await notFoundDigest(() => stylePage.default(styleProps("coral-reef"))),
     ).toMatch(/;404$/);
     expect(
-      await notFoundDigest(() =>
-        categoryPage.default(categoryProps("nature")),
-      ),
+      await notFoundDigest(() => categoryPage.default(categoryProps("nature"))),
     ).toMatch(/;404$/);
   });
 });

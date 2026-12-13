@@ -18,7 +18,9 @@ export interface StyleTile {
 }
 
 /** Empty cells that finish the last row: four columns wide, two on phones. */
-export function fillerCells(count: number): { wide: boolean; narrow: boolean }[] {
+export function fillerCells(
+  count: number,
+): { wide: boolean; narrow: boolean }[] {
   const wide = (4 - (count % 4)) % 4;
   const narrow = count % 2;
   return Array.from({ length: Math.max(wide, narrow) }, (_, index) => ({
@@ -57,8 +59,7 @@ export function StyleGrid({ tiles }: { tiles: StyleTile[] }) {
           className="qx-style-fill"
           data-narrow={narrow || undefined}
           data-wide={wide || undefined}
-          // biome-ignore lint/suspicious/noArrayIndexKey: empty cells, all alike
-          key={index}
+          key={`fill-${index}`}
         />
       ))}
     </ul>

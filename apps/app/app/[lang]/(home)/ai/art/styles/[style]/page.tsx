@@ -4,15 +4,13 @@ import { ArrowRight, TickCircle } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import {
-  Band,
-  PageHero,
-  Row,
-  SectionHead,
-} from "@/components/clean/parts";
+import { Band, PageHero, Row, SectionHead } from "@/components/clean/parts";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { artPlaygroundHref } from "@/components/sections/ai-art/config";
-import { AI_ART_PRESET_COUNT, aiArtPresetPreview } from "@/components/sections/ai-art/preset-meta";
+import {
+  AI_ART_PRESET_COUNT,
+  aiArtPresetPreview,
+} from "@/components/sections/ai-art/preset-meta";
 import {
   findCategory,
   findStyle,
