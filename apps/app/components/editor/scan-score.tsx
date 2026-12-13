@@ -423,7 +423,7 @@ export function ScanScoreBadge({
             </p>
           )}
           <p className="text-muted-foreground border-t pt-3 text-xs leading-relaxed">
-            {t("simulatedInYourBrowserWith")}
+            {t("simulatedInYourBrowserWith")}{" "}
             <Link
               className="text-foreground font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
               href="/tools/scan-checker"
