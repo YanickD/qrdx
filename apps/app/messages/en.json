@@ -9024,16 +9024,15 @@
             "all": "All",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} endpoints",
             "docs": "Docs",
-            "webhooksArePartOfBusiness": "Webhooks are part of Business",
-            "getASignedHttpsRequest": "Get a signed HTTPS request the moment something happens: scans (batched every minute), scan milestones, new or changed codes and form submissions. Connect Zapier, Make or n8n with REST hooks, and post alerts to Slack or Discord.",
             "teamFeaturesFollowThePlan": "Team features follow the plan of the team's owners. A team owner on Business unlocks webhooks for the team.",
-            "howWebhooksWork": "How webhooks work",
             "yourEndpointsAreKeptBut": "Your endpoints are kept but nothing is sent until the workspace is on Business again. You can still delete them.",
             "onlyTeamOwnersAndAdmins": "Only team owners and admins can add, change or test endpoints.",
             "sendScansNewAndChanged": "Send scans, new and changed codes, and form responses to your own server, Zapier or Make.",
             "thisTeamsPlanNoLonger": "This team's plan no longer includes webhooks.",
             "yourPlanNoLongerIncludes": "Your plan no longer includes webhooks.",
-            "keptFor30Days": "Newest first, kept for 30 days. Failed deliveries are retried up to {MAX_DELIVERY_ATTEMPTS, number} times with growing waits."
+            "keptFor30Days": "Newest first, kept for 30 days. Failed deliveries are retried up to {MAX_DELIVERY_ATTEMPTS, number} times with growing waits.",
+            "gateTitle": "Webhooks for scans and changes",
+            "gateBody": "Get a signed HTTPS request when your codes are scanned, created or changed, or a form is sent, and connect Zapier, Make or n8n. Webhooks are part of {plan}."
           }
         }
       },

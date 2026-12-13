@@ -1,3 +1,4 @@
+import { buttonVariants } from "@repo/design-system/components/ui/button";
 import { cn } from "@repo/design-system/lib/utils";
 import type { ReactNode } from "react";
 
@@ -62,6 +63,21 @@ export function SampleList({
         </li>
       ))}
     </ul>
+  );
+}
+
+/** A button drawn with the real button's look, with nothing to press. */
+export function SampleButton({
+  variant = "default",
+  children,
+}: {
+  variant?: "default" | "outline";
+  children: ReactNode;
+}) {
+  return (
+    <span className={cn(buttonVariants({ variant }), "shrink-0")}>
+      {children}
+    </span>
   );
 }
 
