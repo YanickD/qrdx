@@ -24,13 +24,14 @@ export interface AIArtRun {
   failed: number;
   /** Exactly what the QR code encodes */
   text: string;
-  visibility: number;
-  creativity: number;
   /**
-   * How the code sits in the art, as the response said: the print copy
-   * and the plain-code view look for it there (lib/art-print)
+   * How the code sits in the artwork, as the response said: for the printed
+   * size in mockups, and where the print copy and the plain-code view look
+   * for the code (lib/art-print)
    */
   mode?: ArtMode;
+  visibility: number;
+  creativity: number;
 }
 
 /** A failed /api/ai/art response, with its JSON error body. */
@@ -239,14 +240,14 @@ export async function runAIArt(
       return { status: "failed", error, credits };
     }
 
-    const [{ text, visibility, creativity, mode }] = done as [AIArtResult];
+    const [{ text, mode, visibility, creativity }] = done as [AIArtResult];
     const run: AIArtRun = {
       variants: done.map((item) => item.variant),
       failed: failures.length,
       text,
+      mode,
       visibility,
       creativity,
-      mode,
     };
     store.setState({ run });
     return {

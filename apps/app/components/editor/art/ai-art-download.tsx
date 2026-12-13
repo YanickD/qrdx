@@ -24,6 +24,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toggleTileClass } from "@/components/editor/control-sections/toggle-tile";
 import { DialogCloseButton } from "@/components/editor/dialog-close-button";
+import { SeeItOnButton } from "@/components/mockups/see-it-on";
 import type { AIArtRun } from "@/components/sections/ai-art/ai-art-run";
 import {
   type AIArtVariant,
@@ -31,6 +32,7 @@ import {
 } from "@/components/sections/ai-art/config";
 import { downloadImage } from "@/components/sections/ai-art/image-utils";
 import { ART_PRINT_DPI, ART_WEB_SIZE, printFacts } from "@/lib/art-print/pack";
+import { artMockupCode } from "@/lib/mockups/codes";
 import { soundEvent } from "@/lib/sound/emit";
 import { useArtPrint } from "./ai-art-download-print";
 import { applyResultAsImageQR } from "./art-canvas";
@@ -188,6 +190,12 @@ export function AIArtDownloadDialog({
                 {busy === "image-qr" ? <ShapeMorph aria-hidden /> : <Gallery />}
                 {t("useAsImageQr")}
               </Button>
+              <SeeItOnButton
+                disabled={working}
+                getCode={() => artMockupCode(variant.imageUrl, result)}
+                source="playground"
+                variant="ghost"
+              />
             </div>
           </div>
         </div>

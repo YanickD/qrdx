@@ -27,6 +27,8 @@ import {
   PlainCodeImage,
   useArtView,
 } from "@/components/editor/art/art-view-toggle";
+import { SeeItOnButton } from "@/components/mockups/see-it-on";
+import { artMockupCode } from "@/lib/mockups/codes";
 import type { AIArtRun } from "./ai-art-run";
 import { type AIArtVariant, ART_QR_VISIBILITY } from "./config";
 import {
@@ -266,6 +268,10 @@ export function AIArtResultPanel({
               {print.busy ? <ModuleOrbit aria-hidden /> : <ArchiveBox />}
               {print.busy ? print.stepLabel : tp("printPack")}
             </Button>
+            <SeeItOnButton
+              getCode={() => artMockupCode(variant.imageUrl, result)}
+              source="ai_art"
+            />
             {result.visibility < ART_QR_VISIBILITY.max && (
               <Button onClick={() => onRetryClearer(variant)} variant="outline">
                 <ScanBarcode />

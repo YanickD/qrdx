@@ -47,6 +47,8 @@ export const EDITOR_NAMESPACES = [
   "limits",
   "community",
   "aiArt",
+  // "See it on…" (components/mockups), in the download dialogs
+  "mockups",
   // The "New" tag on recently added options
   "common",
 ] as const;
@@ -91,6 +93,9 @@ export const AI_ART_STUDIO_NAMESPACES = [
   // The result's print pack and Art | Plain code (components/editor/art).
   "editor.art.artPrint",
   "aiArt.artModes",
+  // "See it on…" under a result (components/mockups).
+  "mockups",
+  "editor.dialogCloseButton",
   // The upgrade buttons when images run short (components/billing).
   "nav.checkoutButtons",
 ] as const;
