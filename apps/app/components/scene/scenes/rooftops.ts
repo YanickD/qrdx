@@ -191,7 +191,7 @@ export const rooftops: SceneDefinition = {
                 ? block.y - 1
                 : block.y + Math.floor(pz + d / 2);
           const lane = !isDark(dark, ox, oy);
-          const isDoor = !doorPlaced && nz > 0 && lane && rand() < 0.4;
+          const isDoor: boolean = !doorPlaced && nz > 0 && lane && rand() < 0.4;
           const on = !isDoor && rand() < 0.6;
           const height = Math.min(0.46, wall - 0.08);
           const item = isDoor

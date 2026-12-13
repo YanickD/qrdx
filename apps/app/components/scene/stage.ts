@@ -266,8 +266,10 @@ function createGround(
   if (map) {
     map.repeat.set(extent / 4, extent / 4);
   }
+  // With a texture, the texture carries the colour (it is painted in the
+  // ground's colour), so the plain sheet below matches it
   const material = new THREE.MeshStandardMaterial({
-    color,
+    color: map ? 0xff_ff_ff : color,
     roughness: 1,
     ...(map && { map }),
   });

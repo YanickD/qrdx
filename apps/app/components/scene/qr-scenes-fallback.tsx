@@ -7,7 +7,7 @@ import type { SceneId } from "./scenes";
 
 /** A still picture of each scene (public/images/qr-scenes, 1200 × 1200), drawn for qrdx.dev. */
 export const sceneExampleSrc = (scene: SceneId) =>
-  `/images/qr-scenes/${scene}-example.png`;
+  `/images/qr-scenes/${scene}-example.webp`;
 
 /**
  * The /qr-scenes page without WebGL: the visitor's own plain code (an SVG
