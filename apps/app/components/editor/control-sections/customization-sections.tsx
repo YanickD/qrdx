@@ -33,8 +33,6 @@ interface CustomizationSectionsProps {
   onChange: (styles: QRStyle) => void;
   /** The section a link asked for (opens it) */
   focus?: DesignSection;
-  /** Only these sections (a playground pane); Logo options goes with "logo". */
-  only?: readonly DesignSection[];
 }
 
 /**
@@ -48,9 +46,7 @@ export function CustomizationSections({
   styles,
   onChange,
   focus,
-  only,
 }: CustomizationSectionsProps) {
-  const show = (id: DesignSection) => !only || only.includes(id);
   const current = React.useMemo(
     () => ({ ...storedStyleDefaults, ...styles }),
     [styles],
@@ -60,53 +56,41 @@ export function CustomizationSections({
 
   return (
     <>
-      {show("logo") && current.showLogo && (
+      {current.showLogo && (
         <LogoOptionsSection onChange={update} style={current} />
       )}
-      {show("eye-colors") && (
-        <EyeColorsSection
-          expanded={focus === "eye-colors"}
-          onChange={(eyeColors) => update({ eyeColors })}
-          onEyeGradientChange={(eyeGradient) => update({ eyeGradient })}
-          style={current}
-        />
-      )}
-      {show("eye-shapes") && (
-        <EyeShapesSection
-          expanded={focus === "eye-shapes"}
-          onChange={(eyeShapes) => update({ eyeShapes })}
-          style={current}
-        />
-      )}
-      {show("dot-size") && (
-        <DotSizeSection
-          expanded={focus === "dot-size"}
-          onChange={(moduleScale) => update({ moduleScale })}
-          style={current}
-        />
-      )}
+      <EyeColorsSection
+        expanded={focus === "eye-colors"}
+        onChange={(eyeColors) => update({ eyeColors })}
+        onEyeGradientChange={(eyeGradient) => update({ eyeGradient })}
+        style={current}
+      />
+      <EyeShapesSection
+        expanded={focus === "eye-shapes"}
+        onChange={(eyeShapes) => update({ eyeShapes })}
+        style={current}
+      />
+      <DotSizeSection
+        expanded={focus === "dot-size"}
+        onChange={(moduleScale) => update({ moduleScale })}
+        style={current}
+      />
       {/* ── The looks around the shapes (feat/more-customization) ── */}
-      {show("corners") && (
-        <CornersSection
-          expanded={focus === "corners"}
-          onChange={update}
-          style={current}
-        />
-      )}
-      {show("halo") && (
-        <HaloSection
-          expanded={focus === "halo"}
-          onChange={(halo) => update({ halo })}
-          style={current}
-        />
-      )}
-      {show("shadow") && (
-        <ShadowSection
-          expanded={focus === "shadow"}
-          onChange={(shadow) => update({ shadow })}
-          style={current}
-        />
-      )}
+      <CornersSection
+        expanded={focus === "corners"}
+        onChange={update}
+        style={current}
+      />
+      <HaloSection
+        expanded={focus === "halo"}
+        onChange={(halo) => update({ halo })}
+        style={current}
+      />
+      <ShadowSection
+        expanded={focus === "shadow"}
+        onChange={(shadow) => update({ shadow })}
+        style={current}
+      />
     </>
   );
 }

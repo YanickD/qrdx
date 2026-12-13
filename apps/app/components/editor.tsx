@@ -31,11 +31,6 @@ import { CommunitySheet } from "./editor/community-sheet";
 import { useCommunitySheetStore } from "./editor/community-sheet-store";
 import { EditorSnapshot } from "./editor/editor-snapshot";
 import { PhotoScanDialog } from "./editor/photo-scan-dialog";
-import {
-  PlaygroundSkeleton,
-  SAMPLE_QR_SRC,
-} from "./playground/playground-skeleton";
-import { useOpenContent } from "./playground/use-pane";
 import ThemeControlPanel from "./qr-control-panel";
 import QRPreviewPanel from "./qr-preview-panel";
 import { ServerSnapshot } from "./server-snapshot";
@@ -43,6 +38,53 @@ import { ServerSnapshot } from "./server-snapshot";
 // Exported so components/lazy-editor.tsx's inferred type can name it (TS4023).
 export interface EditorProps {
   themePromise: Promise<Theme | null>;
+}
+
+/**
+ * The sample code the preview shows until there's content: the default
+ * style encoding https://qrdx.dev, drawn with qrdx's QRCodeSVG. An <img> in
+ * the server snapshot and the loading shell, so the first HTML paints a real
+ * image early (the page's largest paint) instead of waiting for the editor.
+ */
+const SAMPLE_QR_SRC = "/images/editor/sample-qr.svg";
+
+/**
+ * Static placeholder in the editor's layout (top bar, preview, controls),
+ * shown when the browser has to draw the editor before it's ready: a
+ * client-side navigation to the playground, which has no server snapshot.
+ */
+function EditorShell() {
+  const t = useTranslations("editor.editor");
+  return (
+    <div
+      aria-busy="true"
+      className="relative isolate flex flex-1 flex-col overflow-hidden"
+    >
+      <div className="h-14 shrink-0 border-b" />
+      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+        <div className="order-2 flex min-h-0 flex-1 flex-col gap-3 border-t p-4 md:order-1 md:w-[30%] md:min-w-[22rem] md:flex-none md:border-t-0 md:border-e">
+          <div className="bg-muted/60 h-10 animate-pulse rounded-md" />
+          <div className="bg-muted/40 h-12 animate-pulse rounded-xl" />
+          <div className="bg-muted/40 h-9 animate-pulse rounded-md" />
+          <div className="bg-muted/30 hidden h-40 animate-pulse rounded-xl md:block" />
+        </div>
+        {/* The preview's padding (p-4 plus px-8 py-10 md:py-12), so the
+            sample sits where the live preview draws it. */}
+        <div className="order-1 flex h-[34svh] min-h-52 shrink-0 items-center justify-center px-12 py-14 md:order-2 md:h-auto md:min-w-0 md:flex-1 md:py-16">
+          <img
+            alt=""
+            className="aspect-square h-full max-w-full object-contain"
+            decoding="async"
+            fetchPriority="high"
+            height={512}
+            src={SAMPLE_QR_SRC}
+            width={512}
+          />
+        </div>
+      </div>
+      <span className="sr-only">{t("loadingTheEditor")}</span>
+    </div>
+  );
 }
 
 /**
@@ -74,7 +116,6 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
   const isMobile = useIsMobile();
   const communityOpen = useCommunitySheetStore((state) => state.open);
   const isMounted = useMounted();
-  const openContent = useOpenContent();
 
   const themeState = useQREditorStore((state) => state.themeState);
   const setThemeState = useQREditorStore((state) => state.setThemeState);
@@ -89,13 +130,7 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
   // Memoized: the browser must not give the kept markup new props.
   const snapshot = useMemo(
     () => (
-      <ServerSnapshot
-        fallback={
-          <PlaygroundSkeleton
-            sampleSrc={sharedStyle ? undefined : SAMPLE_QR_SRC}
-          />
-        }
-      >
+      <ServerSnapshot fallback={<EditorShell />}>
         <EditorSnapshot
           sampleSrc={sharedStyle ? undefined : SAMPLE_QR_SRC}
           styles={sharedStyle ?? defaultThemeState.styles}
@@ -153,25 +188,27 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
   if (!(isMounted && settled)) {
     editor = snapshot;
   } else if (isMobile) {
-    // The top bar, then the code, which stays in view; the three steps sit
+    // The top bar, then the preview, which stays in view; the controls sit
     // in a sheet below it, and Share and Download in the bottom bar.
     editor = (
       <DialogActionsProvider>
-        <div className="qx-pg-app" data-layout="mobile">
+        <div className="relative isolate flex flex-1 flex-col overflow-hidden">
           <ActionBar layout="mobile" />
-          {/* Where a season's chips and corner character go
-              (components/seasonal/playground-layer.tsx); the character
-              stands on its bottom rule, over the tabs. */}
+          {/* data-season-canvas: where a season's chips and corner
+              character go (components/seasonal/playground-layer.tsx). */}
           <div
-            className="qx-pg-canvas-col"
+            className="relative flex h-[34svh] min-h-52 shrink-0 flex-col overflow-hidden"
             data-season-canvas=""
-            data-season-floor="bottom"
           >
-            <QRPreviewPanel onOpenContent={openContent} style={styles} />
+            <QRPreviewPanel style={styles} />
             <AIWorkingGlow />
             <TrackQrGenerated />
           </div>
-          <div className="qx-pg-sheet">
+          <div className="bg-background relative z-10 -mt-3 flex min-h-0 flex-1 flex-col overflow-hidden rounded-t-[calc(var(--radius)+0.25rem)] border-t shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.25)]">
+            <div
+              aria-hidden
+              className="bg-muted-foreground/25 mx-auto mt-2 mb-1 h-1 w-10 shrink-0 rounded-full"
+            />
             <ThemeControlPanel styles={styles} onChange={handleStyleChange} />
           </div>
           <MobileActionBar />
@@ -180,48 +217,45 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
       </DialogActionsProvider>
     );
   } else {
-    // Desktop: the top bar across the width, then the panel with the three
-    // steps (resizable) and the stage, which gets the rest.
+    // Desktop: the top bar across the width, then the controls beside the
+    // preview, which gets the rest of the height.
     editor = (
       <DialogActionsProvider>
-        <div className="qx-pg-app" data-layout="desktop">
+        <div className="relative isolate flex flex-1 flex-col overflow-hidden">
           <ActionBar />
-          <div className="qx-pg-body">
-            <ResizablePanelGroup className="isolate" direction="horizontal">
+          <div className="relative isolate flex min-h-0 flex-1 overflow-hidden">
+            <ResizablePanelGroup direction="horizontal" className="isolate">
               <ResizablePanel
-                className="z-1 min-w-[max(24%,22rem)]"
                 defaultSize={30}
-                maxSize={40}
                 minSize={20}
+                maxSize={40}
+                className="z-1 min-w-[max(20%,22rem)]"
               >
-                <div className="qx-pg-insp-col">
+                <div className="relative isolate flex h-full flex-1 flex-col">
                   <ThemeControlPanel
-                    onChange={handleStyleChange}
                     styles={styles}
+                    onChange={handleStyleChange}
                   />
                 </div>
               </ResizablePanel>
-              <ResizableHandle className="qx-pg-handle" />
+              <ResizableHandle />
               <ResizablePanel defaultSize={70}>
                 {/* Room for the docked community sheet (25rem), so the
-                  canvas stays in view beside it. */}
-                {/* Where a season's chips and corner character go
-                    (components/seasonal/playground-layer.tsx). */}
+                  preview stays in view beside it. */}
                 <div
                   className={cn(
-                    "qx-pg-canvas-col",
+                    "flex h-full flex-col",
                     communityOpen && "pe-[25rem]",
                   )}
-                  data-season-canvas=""
-                  data-season-floor="bottom"
                 >
-                  <QRPreviewPanel
-                    onOpenContent={openContent}
-                    scenes
-                    style={styles}
-                  />
-                  <AIWorkingGlow />
-                  <TrackQrGenerated />
+                  <div
+                    className="relative flex min-h-0 flex-1 flex-col overflow-hidden"
+                    data-season-canvas=""
+                  >
+                    <QRPreviewPanel style={styles} />
+                    <AIWorkingGlow />
+                    <TrackQrGenerated />
+                  </div>
                 </div>
               </ResizablePanel>
             </ResizablePanelGroup>

@@ -1198,58 +1198,19 @@ async function pressEscape(page: Page) {
   await sleep(400);
 }
 
-/** The Design step's group each design pane opens (components/playground/steps.ts). */
-const PANE_GROUPS: Record<string, string> = {
-  dots: "dots-eyes",
-  eyes: "dots-eyes",
-  colors: "colors",
-  logo: "logo",
-  frame: "frame",
-  effects: "effects",
-  art: "art",
-};
-
-/**
- * Opens a pane: its step on the panel's step tabs (Content, Design,
- * Download), then for a design pane the group that holds it (opened in
- * place). The old Design tab is the Design step; "design" opens Dots and
- * eyes, where its first groups are; "export" is the Download step; "ai"
- * opens Generate from the Design step; "style" is the Design step's styles.
- */
 async function openTab(page: Page, name: string) {
-  const pane = name === "design" ? "dots" : name;
-  const step =
-    pane === "content" ? "content" : pane === "export" ? "download" : "design";
-  await page.evaluate(
-    `(step) => { const tab = document.querySelector('[role="tab"][data-step="' + step + '"]'); if (tab && tab.getAttribute("aria-selected") !== "true") __e2e.click(tab); return true; }`,
-    step,
-  );
-  await sleep(400);
-  if (pane === "ai") {
-    await clickByRole(page, "button", "describe a look");
-  } else if (pane === "style") {
-    // Close any open group: the styles are what's left
-    await page.evaluate(
-      `() => { const open = document.querySelector('.qx-pg-g[data-open] .qx-pg-g-hd'); if (open) __e2e.click(open); return true; }`,
-    );
-  } else if (PANE_GROUPS[pane]) {
-    await page.evaluate(
-      `(group) => { const head = document.querySelector('.qx-pg-g[data-group="' + group + '"] .qx-pg-g-hd'); if (head && head.getAttribute("aria-expanded") !== "true") __e2e.click(head); return true; }`,
-      PANE_GROUPS[pane],
-    );
-  }
+  await clickByRole(page, "tab", name, true);
   await sleep(500);
 }
 
 /** Opens the QR type picker and chooses the type whose label starts with `label`. */
 async function chooseType(page: Page, label: string) {
   await openTab(page, "content");
-  // "More types" after the type tiles opens the full picker
   await page.waitFor(
-    `() => !!__e2e.all("button").find((b) => __e2e.name(b) === "more types")`,
+    `() => !!__e2e.all("button").find((b) => __e2e.name(b).startsWith("qr code type"))`,
   );
   await page.evaluate(
-    `() => { const more = __e2e.all("button").find((b) => __e2e.name(b) === "more types"); __e2e.click(more); return true; }`,
+    `() => { const card = __e2e.all("button").find((b) => __e2e.name(b).startsWith("qr code type")); __e2e.click(card); return true; }`,
   );
   await page.waitFor(
     `() => !!__e2e.all("dialog").find((d) => /choose a qr code type/i.test(d.textContent))`,
@@ -1434,12 +1395,12 @@ async function setUrlContent(page: Page, { resetStyle = true } = {}) {
   await chooseType(page, "URL");
   await fill(page, "Website address", URL_VALUE);
   if (resetStyle) {
-    // The Design step's first style tile is the default look
-    await openTab(page, "style");
+    await openPresetPicker(page).catch(() => undefined);
     await page.evaluate(
-      `() => { const o = __e2e.all("button").find((b) => __e2e.name(b) === "apply the default style"); if (o && o.getAttribute("aria-pressed") !== "true") __e2e.click(o); return true; }`,
+      `() => { const o = [...document.querySelectorAll('[role=option]')].filter(__e2e.visible).find((x) => __e2e.name(x) === "default"); if (o) __e2e.click(o); return true; }`,
     );
     await sleep(500);
+    await pressEscape(page);
   }
   await waitForDecode(page, URL_VALUE);
 }
@@ -1501,12 +1462,13 @@ const DESIGN_GROUPS = [
   "Error correction",
 ];
 
-// Each design pane shows a few common shapes per group; the full list (the
-// group's aria-label) appears after opening its pane, then "More …" (and,
-// for the separate eye shapes, "Customize outer and center"). "More" opens
-// the catalog beside the panel; see testSidePanels. The Frame pane shows its
-// whole library at once; its Classic chip narrows it to the built-in frames
-// and templates, so every one of their tiles mounts.
+// The Design tab shows a few common shapes per group; the full list (the
+// group's aria-label) appears after opening its section, then "More …"
+// (and, for the separate eye shapes, "Customize outer and center"). Eyes and
+// Frame open beside the panel, and "More" opens the catalog beside it too
+// (in place when it's already inside a side panel); see testSidePanels. The
+// Frame panel shows its whole library at once; its Classic chip narrows it
+// to the built-in frames and templates, so every one of their tiles mounts.
 const GROUP_OPENERS: Record<
   string,
   { section: string; buttons: string[]; chip?: string }
@@ -1522,14 +1484,17 @@ const GROUP_OPENERS: Record<
     buttons: ["customize outer and center", "more center shapes"],
   },
   "Classic frames": { section: "frame", buttons: [], chip: "classic" },
-  "Error correction": { section: "export", buttons: [] },
+  "Error correction": { section: "error correction", buttons: [] },
 };
 
 async function revealGroup(page: Page, group: string) {
   const opener = GROUP_OPENERS[group];
   if (!opener) return;
-  // The section's step and group (Dots and eyes, Frame and label, Download)
-  await openTab(page, opener.section);
+  await page.evaluate(
+    `(section) => { const b = [...document.querySelectorAll('h3 > button[aria-expanded="false"]')].find((el) => __e2e.name(el).startsWith(section)); if (b) __e2e.click(b); return true; }`,
+    opener.section,
+  );
+  await sleep(300);
   for (const label of opener.buttons) {
     await page.evaluate(
       `(label) => { const b = [...document.querySelectorAll('button[aria-expanded="false"]')].find((el) => __e2e.name(el).startsWith(label)); if (b) __e2e.click(b); return true; }`,
@@ -1783,24 +1748,36 @@ async function testSidePanels(page: Page) {
   state = await sidePanel(page, "Dot shape", "more dot shapes");
   record(area, "an outside click closes it", !state.open, `open ${state.open}`);
 
-  // The Eyes and Frame pickers sit inline in their own panes.
-  await openTab(page, "eyes");
-  const eyesInline = (await page.evaluate(
-    `() => { const g = [...document.querySelectorAll("fieldset[aria-label]")].find((el) => __e2e.visible(el) && __e2e.norm(el.getAttribute("aria-label")) === __e2e.norm("Common eye styles")); return Boolean(g && g.closest("#qx-pg-inspector") && !g.closest('[role="dialog"]')); }`,
-  )) as boolean;
+  // The Eyes row opens its pickers at the side as well.
+  await page.evaluate(
+    `() => { const b = [...document.querySelectorAll("h3 > button")].find((el) => __e2e.name(el).startsWith("eyes")); __e2e.click(b); return true; }`,
+  );
+  await sleep(500);
+  state = await sidePanel(page, "Common eye styles", "eyes");
   record(
     area,
-    "the Eyes pane shows its pickers inline",
-    eyesInline,
-    `inline ${eyesInline}`,
+    "the Eyes row opens beside the panel",
+    Boolean(state.open && state.beside),
+    JSON.stringify(state),
+  );
+  await pressEscape(page);
+  state = await sidePanel(page, "Common eye styles", "eyes");
+  record(
+    area,
+    "Esc closes the Eyes panel and focus returns to its row",
+    !state.open && (state.focus ?? "").startsWith("eyes"),
+    `open ${state.open}, focus ${state.focus}`,
   );
 
-  // The Frame pane opens on its whole library: search, Upload SVG beside
-  // it, and no row of common frames to expand.
-  await openTab(page, "frame");
-  await sleep(300);
+  // The Frame panel opens on its whole library: search (focused), Upload
+  // SVG beside it, and no row of common frames to expand.
+  await page.evaluate(
+    `() => { const b = [...document.querySelectorAll("h3 > button")].find((el) => __e2e.name(el).startsWith("frame")); __e2e.click(b); return true; }`,
+  );
+  await sleep(700);
+  state = await sidePanel(page, "Classic frames", "frame");
   const frameParts = (await page.evaluate(`() => {
-    const panel = document.getElementById("qx-pg-inspector");
+    const panel = [...document.querySelectorAll('[role="dialog"]')].find(__e2e.visible);
     const search = panel && panel.querySelector('input[type="search"]');
     const row = search && search.parentElement && search.parentElement.parentElement;
     const buttons = panel ? [...panel.querySelectorAll("button")] : [];
@@ -1818,9 +1795,10 @@ async function testSidePanels(page: Page) {
   };
   record(
     area,
-    "the Frame pane shows the whole library, with its search",
-    frameParts.search,
-    JSON.stringify(frameParts),
+    "the Frame panel opens on the whole library, search focused",
+    Boolean(state.open && state.beside && frameParts.search) &&
+      state.focus === "search frames",
+    JSON.stringify(state),
   );
   record(
     area,
@@ -1830,7 +1808,7 @@ async function testSidePanels(page: Page) {
       !frameParts.more,
     JSON.stringify(frameParts),
   );
-  await openTab(page, "dots");
+  await pressEscape(page);
 
   if (original)
     await pick(page, "Common dot shapes", original).catch(() => undefined);
@@ -1868,27 +1846,30 @@ async function testSidePanels(page: Page) {
   }
 }
 
-/** The style gallery's tiles: buttons labelled "<style>, <category>" in its dialog. */
-const GALLERY_TILES = `[...document.querySelectorAll('[role=dialog] button[aria-pressed][aria-label*=", "]')].filter(__e2e.visible)`;
-
-/** Opens the style gallery: "Browse all" beside the Design step's "Pick a look". */
+/** Opens the preset picker (the Design tab's Style row): the dialog trigger next to "Previous theme". */
 async function openPresetPicker(page: Page) {
-  await openTab(page, "style");
+  await openTab(page, "design");
   const ok = await page.evaluate(`() => {
-    const browse = __e2e.all("button").find((b) => /^browse all/i.test(__e2e.name(b)) && __e2e.visible(b));
-    if (!browse) return false;
-    __e2e.click(browse);
-    return true;
+    let box = __e2e.byRole("button", "previous theme", { exact: true });
+    for (let i = 0; i < 4 && box; i++) {
+      box = box.parentElement;
+      const trigger = box && [...box.querySelectorAll('button[aria-haspopup="dialog"]')].find(__e2e.visible);
+      if (trigger) { __e2e.click(trigger); return true; }
+    }
+    return false;
   }`);
-  if (!ok) throw new Error("style gallery trigger not found");
-  await page.waitFor(`() => ${GALLERY_TILES}.length > 0`, { timeout: 5000 });
+  if (!ok) throw new Error("preset picker trigger not found");
+  await page.waitFor(
+    `() => [...document.querySelectorAll('[role=option]')].some(__e2e.visible)`,
+    { timeout: 5000 },
+  );
 }
 
 async function testPresets(page: Page) {
   await setUrlContent(page);
   await openPresetPicker(page);
   const presets = (await page.evaluate(
-    `() => ${GALLERY_TILES}.map((o) => o.getAttribute("aria-label").split(", ")[0])`,
+    `() => [...document.querySelectorAll('[role=option]')].filter(__e2e.visible).map((o) => __e2e.name(o))`,
   )) as string[];
   await pressEscape(page);
   if (presets.length === 0) {
@@ -1903,7 +1884,7 @@ async function testPresets(page: Page) {
       }
       await openPresetPicker(page);
       const ok = await page.evaluate(
-        `(name) => { const o = ${GALLERY_TILES}.find((x) => x.getAttribute("aria-label").split(", ")[0] === name); if (!o) return false; __e2e.click(o); return true; }`,
+        `(name) => { const o = [...document.querySelectorAll('[role=option]')].filter(__e2e.visible).find((x) => __e2e.name(x) === name); if (!o) return false; __e2e.click(o); return true; }`,
         preset,
       );
       if (!ok) throw new Error("option not clickable");
@@ -1933,7 +1914,7 @@ async function testPresets(page: Page) {
 async function testTypeSearch(page: Page) {
   await openTab(page, "content");
   await page.evaluate(
-    `() => { const card = __e2e.all("button").find((b) => __e2e.name(b) === "more types"); __e2e.click(card); return true; }`,
+    `() => { const card = __e2e.all("button").find((b) => __e2e.name(b).startsWith("qr code type")); __e2e.click(card); return true; }`,
   );
   await page.waitFor(
     `() => !!__e2e.all("dialog").find((d) => /choose a qr code type/i.test(d.textContent))`,
@@ -2055,10 +2036,7 @@ async function testDownloads(page: Page, downloadDir: string) {
     try {
       for (const file of readdirSync(downloadDir))
         rmSync(join(downloadDir, file), { force: true });
-      // The bar's Download names the chosen format ("Download PNG")
-      await page.evaluate(
-        `() => { const b = __e2e.all("button").find((x) => /^download( [a-z]+)?$/.test(__e2e.name(x)) && x.closest(".qx-pg-top, .qx-pg-bottom") && __e2e.visible(x)); if (!b) throw new Error('No button named "download …"'); __e2e.click(b); return true; }`,
-      );
+      await clickByRole(page, "button", "download", true);
       await page.waitFor(
         `() => !!__e2e.all("dialog").find((d) => /download qr code/i.test(d.textContent))`,
       );
@@ -2073,11 +2051,8 @@ async function testDownloads(page: Page, downloadDir: string) {
       let file: string | undefined;
       for (let i = 0; i < 60 && !file; i++) {
         await sleep(250);
-        // The format's own file: headless Chrome can leave other files in
-        // the folder (a downloads.html no download event names)
         file = readdirSync(downloadDir).find(
-          (name) =>
-            !name.endsWith(".crdownload") && name.endsWith(`.${format}`),
+          (name) => !name.endsWith(".crdownload"),
         );
       }
       await pressEscape(page);
@@ -2248,11 +2223,10 @@ async function testArtTabLinks(page: Page) {
     `toast ${toastUndo}, art ${restored}`,
   );
 
-  // The Design tab's old Art section link opens Art: the Design step with
-  // its "Picture in the code" group open.
+  // The Design tab's old Art section link opens the Art tab.
   await openPlaygroundAt(page, "/playground?tab=customisations&section=art");
   const legacy = (await page.evaluate(
-    `() => ({ search: location.search, tab: document.querySelector('.qx-pg-g[data-group="art"][data-open]') ? "Art" : [...document.querySelectorAll('[role=tab][aria-selected="true"]')].map((t) => t.textContent.trim()).join() })`,
+    `() => ({ search: location.search, tab: [...document.querySelectorAll('[role=tab][aria-selected="true"]')].map((t) => t.textContent.trim()).join() })`,
   )) as { search: string; tab: string };
   record(
     "art tab",
@@ -2349,13 +2323,10 @@ async function testCookieBannerOverlays(page: Page) {
   await page.evaluate(
     `() => { localStorage.removeItem("c15t"); return true; }`,
   );
-  // The Colors group: its four color pickers open popovers near the banner.
-  await page.goto(`${BASE_URL}/playground?tab=design&section=colors`, {
-    wait: 4000,
-  });
+  await page.goto(`${BASE_URL}/playground?tab=design`, { wait: 4000 });
   await install(page);
   await page.waitFor(
-    `() => { const b = document.querySelector('section[aria-labelledby="cookie-banner-title"]'); return !!b && b.getBoundingClientRect().height > 0 && !!document.querySelector('.qx-pg-g[data-group="colors"][data-open]'); }`,
+    `() => { const b = document.querySelector('section[aria-labelledby="cookie-banner-title"]'); return !!b && b.getBoundingClientRect().height > 0 && !!__e2e.byRole("tab", "design"); }`,
     { timeout: 30_000 },
   );
   const result = (await page.evaluate(`async () => {
@@ -2743,16 +2714,10 @@ async function consoleDuring(page: Page, run: () => Promise<void>) {
 
 async function testLanguages(page: Page) {
   for (const locale of LANGUAGE_CHECKS) {
-    const read = (name: string) =>
-      JSON.parse(
-        readFileSync(join(__dirname, `../messages/${name}.json`), "utf8"),
-      ) as { editor?: { playground?: { steps?: Record<string, string> } } };
-    const catalog = read(locale);
-    // The panel's three steps; a catalog that hasn't translated them yet shows the English
-    const tabs = {
-      ...read("en").editor?.playground?.steps,
-      ...catalog.editor?.playground?.steps,
-    };
+    const catalog = JSON.parse(
+      readFileSync(join(__dirname, `../messages/${locale}.json`), "utf8"),
+    ) as { editor?: { qrControlPanel?: Record<string, string> } };
+    const tabs = catalog.editor?.qrControlPanel ?? {};
     const path = localizePath("/playground", locale);
     const errors = await consoleDuring(page, async () => {
       await page.goto(`${BASE_URL}${path}`, { wait: 3000 });
@@ -2766,7 +2731,7 @@ async function testLanguages(page: Page) {
     record("languages", `${path} lang`, lang === locale, `lang=${lang}`);
     const found = (await page.evaluate(
       `(names) => names.filter((name) => !!__e2e.byRole("tab", name, { exact: true }))`,
-      [tabs.content, tabs.design, tabs.download].filter(Boolean),
+      [tabs.content, tabs.design, tabs.art].filter(Boolean),
     )) as string[];
     record(
       "languages",
