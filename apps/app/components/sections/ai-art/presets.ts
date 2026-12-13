@@ -475,7 +475,7 @@ export const AI_ART_PRESETS: AIArtPreset[] = [
     category: "architecture",
     tags: ["gothic", "church", "arches", "medieval", "stone"],
     prompt:
-      "the sunlit facade of a gothic cathedral in pale cream stone with pointed arches, a great rose window, carved spires and flying buttresses against a clear blue sky, crisp daylight",
+      "the towering front of a gothic cathedral filling the whole frame, twin spires, a huge rose window and deep pointed portals in dark weathered stone against a bright pale sky, strong contrast, crisp daylight",
     negativePrompt: "people",
     swatch: "linear-gradient(135deg, #e7e5e4 0%, #78716c 50%, #4338ca 100%)",
   },
@@ -854,9 +854,9 @@ export const AI_ART_PRESETS: AIArtPreset[] = [
     id: "minimal-black-white",
     name: "Minimal black & white",
     category: "photo",
-    tags: ["monochrome", "black and white", "minimal", "shadows", "geometric"],
+    tags: ["monochrome", "black and white", "minimal", "lily", "fine art"],
     prompt:
-      "a minimal black and white photograph of curved white staircases and deep geometric shadows, strong contrast, clean negative space, fine art architectural photography",
+      "a minimal black and white fine art photograph of a single white calla lily with a long curved stem against a deep black background, sculptural petals, crisp studio light, high contrast",
     negativePrompt: "people, color",
     swatch: "linear-gradient(135deg, #ffffff 0%, #a3a3a3 50%, #0a0a0a 100%)",
   },
