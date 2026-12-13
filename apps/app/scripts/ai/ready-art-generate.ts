@@ -7,15 +7,19 @@
  * spread of light and colour words), gives each one a fresh random short link
  * (<short link base>/q/<7 base62>, the shape generated slugs have) and paints
  * the art over it. A design is kept only when the delivered image passes the
- * pipeline's delivery gate, zbarimg reads exactly its link, and the
- * in-browser image scan score is "Great" (scripts/ai/ready-art-scan.ts). A
- * failed design gets another try with a new seed (--attempts). Kept designs
+ * pipeline's delivery gate (jsQR and the phone-camera model), zbarimg reads
+ * exactly its link, and the in-browser image scan score is "Great" (85+) in
+ * code mode or 80+ in scene mode (scripts/ai/ready-art-scan.ts). A failed
+ * design gets another try with a new seed (--attempts). Kept designs
  * get their title, description, tags and use cases from a small vision model
  * (plain words about what the picture shows), and their colours from the
  * image itself.
  *
- * Everything goes to --out: <id>/full.png (the delivered image),
- * <id>/display.webp (1024 px), <id>/thumb.webp (384 px), every attempt's
+ * Everything goes to --out: <id>/full.png (the delivered image, clean: only
+ * the claiming workspace gets it), <id>/display.webp (1024 px) and
+ * <id>/thumb.webp (384 px) with a "Preview" tag over a finder square
+ * (lib/ready-art/preview-tag.ts), checked not to decode with zbarimg or
+ * jsQR, so no public picture scans before a claim, every attempt's
  * images, plan.json (what to make), results.json (every attempt with its
  * scan results and cost), manifest.json (the kept designs, every field
  * ready_art_design needs; scripts/ai/ready-art-seed.ts loads it) and
@@ -27,7 +31,12 @@
  *   AI_GATEWAY_API_KEY=... bun x tsx --conditions=react-server scripts/ai/ready-art-generate.ts \
  *     --count 12 --max-cost 3 --out ./ready-art-out [--ledger ./spend.json] \
  *     [--attempts 2] [--scene 0.2] [--concurrency 3] [--presets coral-reef,lighthouse] \
- *     [--short-link-base https://qrdx.dev] [--dry-run]
+ *     [--short-link-base https://qrdx.dev] [--dry-run] [--phase all|generate|score]
+ *   ... --out ./ready-art-out --retag   (tags and colours the kept designs again; no AI calls)
+ *
+ * --phase generate makes one round of attempts without Chrome; --phase score
+ * scores them in headless Chrome and keeps the ones that pass. Alternate
+ * the two for long runs so Chrome only runs briefly.
  *
  * Every attempt is one or two paid image calls (scene mode makes its picture
  * first) plus one small text call for a kept design. --max-cost caps the
@@ -65,6 +74,8 @@ const ESTIMATED_ART_USD = 0.07;
 const ESTIMATED_PICTURE_USD = 0.03;
 const ESTIMATED_TEXT_USD = 0.004;
 const DISPLAY_SIZE = 1024;
+/** Scene mode's bar: the in-browser scan score (code mode needs "Great", 85). */
+const SCENE_MIN_SCORE = 80;
 const THUMB_SIZE = 384;
 
 /**
@@ -206,9 +217,21 @@ async function paletteOf(file: string): Promise<string[]> {
     bucket.b += b;
     buckets.set(key, bucket);
   }
-  const ranked = [...buckets.values()]
+  // The code's light and dark squares are near-white and near-black (or
+  // greyed) in every design: only pixels with colour count, unless the
+  // picture has almost none (under 3%), when its greys are its colours.
+  const total = data.length / 3;
+  const chroma = ([r, g, b]: readonly [number, number, number]) =>
+    (Math.max(r, g, b) - Math.min(r, g, b)) / 255;
+  const colours = [...buckets.values()].map(({ n, r, g, b }) => ({
+    n,
+    rgb: [r / n, g / n, b / n] as const,
+  }));
+  const colourful = colours.filter(({ rgb }) => chroma(rgb) >= 0.12);
+  const coloured = colourful.reduce((sum, { n }) => sum + n, 0);
+  const ranked = (coloured / total >= 0.03 ? colourful : colours)
     .sort((a, b) => b.n - a.n)
-    .map(({ n, r, g, b }) => [r / n, g / n, b / n] as const);
+    .map(({ rgb }) => rgb);
   const picked: (readonly [number, number, number])[] = [];
   for (const color of ranked) {
     if (
@@ -255,8 +278,13 @@ async function main() {
       concurrency: { type: "string", default: "3" },
       "short-link-base": { type: "string", default: "https://qrdx.dev" },
       "dry-run": { type: "boolean", default: false },
+      phase: { type: "string", default: "all" },
+      retag: { type: "boolean", default: false },
+      limit: { type: "string" },
     },
   });
+  const phase = values.phase;
+  if (!["all", "generate", "score"].includes(phase)) fail("--phase is all, generate or score");
   if (spawnSync("zbarimg", ["--version"]).status !== 0) {
     fail("needs zbarimg (brew install zbar)");
   }
@@ -268,7 +296,7 @@ async function main() {
   const sceneShare = Number(values.scene);
   if (!(sceneShare >= 0 && sceneShare <= 1)) fail("--scene is a share, 0 to 1");
   const maxCost = values["max-cost"] ? Number(values["max-cost"]) : null;
-  if (!dryRun) {
+  if (!dryRun && !values.retag) {
     if (!process.env.AI_GATEWAY_API_KEY?.trim()) {
       fail("AI_GATEWAY_API_KEY is not set (each attempt is a paid call); try --dry-run");
     }
@@ -280,7 +308,7 @@ async function main() {
   process.env.NEXT_PUBLIC_APP_URL ??= "https://qrdx.dev";
   process.env.BETTER_AUTH_SECRET ??= "ready-art-placeholder-not-a-secret";
 
-  const [pipeline, picturePipeline, config, presets, shortLinks, shared, providers, models, ai] =
+  const [pipeline, picturePipeline, config, presets, shortLinks, shared, providers, models, ai, tag, engine] =
     await Promise.all([
       import("../../lib/ai/art-image"),
       import("../../lib/ai/art-picture"),
@@ -291,6 +319,8 @@ async function main() {
       import("../../lib/ai/providers"),
       import("../../lib/ai/models"),
       import("ai"),
+      import("../../lib/ready-art/preview-tag"),
+      import("qrdx/core"),
     ]);
 
   const out = resolve(values.out ?? join(tmpdir(), "qrdx-ready-art"));
@@ -498,8 +528,15 @@ async function main() {
     );
   };
 
-  const passes = (a: Attempt) =>
-    a.delivered && a.zbar === true && a.decodes === true && a.grade === "great";
+  // Code mode keeps "Great" (85+); scene mode, the picture-like designs,
+  // keeps 80+ (owner, 13 Dec 2026). Both also need the pipeline's gate
+  // (jsQR and the phone-camera model: `delivered`) and zbarimg.
+  const modeOf = new Map(plan.map((item) => [item.id, item.mode]));
+  const passesFor = (id: string) => (a: Attempt) =>
+    a.delivered &&
+    a.zbar === true &&
+    a.decodes === true &&
+    (a.grade === "great" || (modeOf.get(id) === "scene" && (a.score ?? 0) >= SCENE_MIN_SCORE));
 
   const scorePending = async () => {
     const pending: { entry: Attempt; file: string; link: string }[] = [];
@@ -584,29 +621,105 @@ async function main() {
     };
   };
 
+  // ── The Preview tag: public pictures that don't scan ──
+  const sharpOf = async () => (await import("sharp")).default;
+  /** Which decoder still reads `file` as `link`: zbarimg, jsQR, or none. */
+  const stillReads = async (file: string, link: string): Promise<string | null> => {
+    if (zbarReads(file, link)) return "zbarimg";
+    const sharp = await sharpOf();
+    const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const scan = await engine.scanQRPixels(
+      { data: new Uint8ClampedArray(data), width: info.width, height: info.height },
+      link,
+      { sizes: [] },
+    );
+    return scan.data === null ? null : "jsQR";
+  };
+  /**
+   * display.webp and thumb.webp with the tag over the top-right finder,
+   * checked not to decode with zbarimg or jsQR at either size (a larger tag
+   * when they still do); null when even the largest leaves it readable.
+   */
+  const writeTagged = async (item: PlanItem, full: string, dir: string) => {
+    const sharp = await sharpOf();
+    const control = await pipeline.renderControlImage(item.link);
+    const controlSize = (await sharp(control.png).metadata()).width ?? 1024;
+    const size = (await sharp(full).metadata()).width ?? controlSize;
+    const nominal =
+      item.mode === "scene" ? picturePipeline.paintGeometry(control.modules).grid : control.grid;
+    const k = size / controlSize;
+    const grid = { left: nominal.left * k, top: nominal.top * k, pitch: nominal.pitch * k };
+    const display = join(dir, "display.webp");
+    const thumb = join(dir, "thumb.webp");
+    const taggedPng = join(dir, "tagged.png");
+    for (const scale of [1, 1.4, 1.8]) {
+      const box = tag.previewTagBox(grid, control.modules, size, scale);
+      await sharp(full)
+        .composite([{ input: Buffer.from(tag.previewTagOverlay(box, size)) }])
+        .png()
+        .toFile(taggedPng);
+      const displaySize = await writeWebp(taggedPng, display, DISPLAY_SIZE, 82);
+      const thumbSize = await writeWebp(taggedPng, thumb, THUMB_SIZE, 76);
+      const readers = [];
+      for (const file of [taggedPng, display, thumb]) {
+        const reader = await stillReads(file, item.link);
+        if (reader) readers.push(`${reader} (${file.split("/").at(-1)})`);
+      }
+      if (readers.length === 0) {
+        rmSync(taggedPng, { force: true });
+        return { displaySize, thumbSize, display, thumb, scale };
+      }
+      console.log(`  ${item.slug}: tag at ${scale}× still read by ${readers.join(", ")}`);
+    }
+    rmSync(taggedPng, { force: true });
+    return null;
+  };
+
+  if (values.retag) {
+    // The designs already made: tagged pictures and colours again, no AI calls.
+    for (const entry of manifest.values()) {
+      const item = plan.find((planned) => planned.id === entry.id);
+      if (!item) fail(`${entry.id} isn't in plan.json`);
+      const dir = join(out, entry.id);
+      const full = join(dir, "full.png");
+      const tagged = await writeTagged(item, full, dir);
+      if (!tagged) {
+        console.log(`  ${entry.slug}: still decodes with the tag; left out of the manifest`);
+        manifest.delete(entry.id);
+        continue;
+      }
+      entry.files.display = fileEntry(tagged.display, tagged.displaySize.width, tagged.displaySize.height, "display.webp");
+      entry.files.thumb = fileEntry(tagged.thumb, tagged.thumbSize.width, tagged.thumbSize.height, "thumb.webp");
+      entry.colors = await paletteOf(full);
+      entry.colorNames = shared.colorNames(entry.colors);
+      console.log(`  ${entry.slug}: tagged at ${tagged.scale}×, colours ${entry.colorNames.join(", ")}`);
+    }
+    save();
+    writeContactSheet(out, plan, results, manifest, ledger);
+    return;
+  }
+
   const settle = async () => {
     for (const item of plan) {
       const record = results.get(item.id);
       if (!record || manifest.has(item.id)) continue;
-      const best = record.attempts.filter(passes).sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0];
+      const best = record.attempts.filter(passesFor(item.id)).sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0];
       if (!best) continue;
       const dir = join(out, item.id);
       const full = join(dir, "full.png");
       writeFileSync(full, readFileSync(join(attemptDir(item, best.attempt), "delivered.png")));
       const sharp = (await import("sharp")).default;
       const meta = await sharp(full).metadata();
-      const display = join(dir, "display.webp");
-      const thumb = join(dir, "thumb.webp");
-      const displaySize = await writeWebp(full, display, DISPLAY_SIZE, 82);
-      const thumbSize = await writeWebp(full, thumb, THUMB_SIZE, 76);
-      // The page's images must scan too.
-      if (!(zbarReads(display, item.link))) {
-        console.log(`  ${item.slug}: display.webp doesn't read with zbarimg; not kept`);
+      const tagged = await writeTagged(item, full, dir);
+      if (!tagged) {
+        console.log(`  ${item.slug}: still decodes with the Preview tag on; not kept`);
         continue;
       }
+      const { displaySize, thumbSize, display, thumb } = tagged;
       let words: Awaited<ReturnType<typeof describe>>;
       try {
-        words = await describe(item, display, best);
+        // The clean picture: the words describe the art, not the tag.
+        words = await describe(item, full, best);
       } catch (error) {
         console.log(`  ${item.slug}: no words (${String(error)}); kept for the next run`);
         save();
@@ -647,22 +760,43 @@ async function main() {
   console.log(
     `${dryRun ? "Dry run: " : ""}${targets.length} designs planned, ${manifest.size} kept so far → ${out}. Spent so far: $${ledger.spentUsd.toFixed(2)}${maxCost ? ` of $${maxCost}` : ""}.`,
   );
-  for (let round = 1; round <= maxAttempts; round++) {
+  const unscored = (item: PlanItem) =>
+    (results.get(item.id)?.attempts ?? []).some((a) => a.delivered && a.grade === null);
+  if (phase === "generate") {
+    // One round, no Chrome: every design not kept yet, with tries left and
+    // nothing waiting for its score. `--phase score` scores and keeps.
     const todo = targets.filter((item) => {
       const tries = results.get(item.id)?.attempts ?? [];
-      return !manifest.has(item.id) && !tries.some(passes) && tries.length < round;
+      return (
+        !manifest.has(item.id) &&
+        !tries.some(passesFor(item.id)) &&
+        !unscored(item) &&
+        tries.length < maxAttempts
+      );
     });
-    if (todo.length === 0) continue;
-    console.log(`Round ${round}: ${todo.length} designs`);
-    await pool(todo, Number(values.concurrency), generate);
+    const limit = values.limit ? Number(values.limit) : todo.length;
+    console.log(`Generate: ${Math.min(limit, todo.length)} of ${todo.length} designs`);
+    await pool(todo.slice(0, limit), Number(values.concurrency), generate);
+  } else if (phase === "score") {
     await scorePending();
+  } else {
+    for (let round = 1; round <= maxAttempts; round++) {
+      const todo = targets.filter((item) => {
+        const tries = results.get(item.id)?.attempts ?? [];
+        return !manifest.has(item.id) && !tries.some(passesFor(item.id)) && tries.length < round;
+      });
+      if (todo.length === 0) continue;
+      console.log(`Round ${round}: ${todo.length} designs`);
+      await pool(todo, Number(values.concurrency), generate);
+      await scorePending();
+    }
   }
-  await settle();
+  if (phase !== "generate") await settle();
   writeContactSheet(out, targets, results, manifest, ledger);
 
   const attempts = targets.flatMap((item) => results.get(item.id)?.attempts ?? []);
   console.log(
-    `\nKept ${targets.filter((item) => manifest.has(item.id)).length} of ${targets.length} designs. Attempts: ${attempts.length}, delivered ${attempts.filter((a) => a.delivered).length}, zbar ${attempts.filter((a) => a.zbar).length}, Great ${attempts.filter((a) => a.grade === "great" && a.decodes).length}, all three ${attempts.filter(passes).length}.`,
+    `\nKept ${targets.filter((item) => manifest.has(item.id)).length} of ${targets.length} designs. Attempts: ${attempts.length}, delivered ${attempts.filter((a) => a.delivered).length}, zbar ${attempts.filter((a) => a.zbar).length}, Great ${attempts.filter((a) => a.grade === "great" && a.decodes).length}, kept-bar ${targets.flatMap((item) => (results.get(item.id)?.attempts ?? []).filter(passesFor(item.id))).length}.`,
   );
   if (skippedForCost) console.log(`${skippedForCost} attempts not made: --max-cost reached.`);
   console.log(
