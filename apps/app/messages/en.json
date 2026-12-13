@@ -9003,9 +9003,7 @@
           "theValuePlanIncludesLimit": "The {value} plan includes {limit, number} saved themes. Upgrade to Pro for unlimited themes. Existing themes stay editable.",
           "yourSavedDesignsAndThe": "Your saved designs and the ones shared with {name}. New codes here start from its default.",
           "savedQrDesignsColorsPatterns": "Saved QR designs: colors, patterns and logo. New codes start from your default theme.",
-          "themes": "Themes",
-          "lengthLimitSaved": "{length, number} / {limit, number} saved",
-          "lengthSaved": "{length, number} saved"
+          "themes": "Themes"
         },
         "themeCard": {
           "default": "Default",
@@ -9060,16 +9058,13 @@
           "searchThemes": "Search themes",
           "searchThemes2": "Search themes...",
           "sortThemes": "Sort themes",
-          "sharedWithEveryoneInName": "Shared with everyone in {name}. As an owner or admin you can edit them and pick its default.",
-          "sharedWithEveryoneInName2": "Shared with everyone in {name}. You have view-only access here; its owners and admins edit them.",
-          "sharedWithEveryoneInName3": "Shared with everyone in {name}. Its owners and admins can edit them.",
           "sharedThemes": "Shared themes",
-          "savedInYourOwnWorkspace": "Saved in your own workspace. You can pick them in every workspace.",
           "yourThemes": "Your themes",
           "noSharedThemesYetUse": "No shared themes yet. Use \"Copy to this workspace\" on one of your themes below.",
           "noSharedThemesYetOwners": "No shared themes yet. Owners and admins can share themes here.",
           "askAWorkspaceOwnerTo": "Ask a workspace owner to upgrade.",
-          "showMoreThemes": "Show more themes"
+          "showMoreThemes": "Show more themes",
+          "onlyOwnersAndAdminsEdit": "Only owners and admins can edit these."
         }
       },
       "home": {

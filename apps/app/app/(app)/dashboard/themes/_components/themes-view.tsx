@@ -1,4 +1,3 @@
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Add as Plus } from "iconsax-reactjs";
 import Link from "next/link";
@@ -26,7 +25,10 @@ export interface ThemesData {
   team: ComponentProps<typeof ThemesManager>["team"];
 }
 
-/** The Themes page: its head, the at-limit note, the search and the grids. */
+/**
+ * The Themes page: its head (New theme, nothing else), the at-limit note
+ * once the plan's limit is reached, the search and the grids.
+ */
 export function ThemesView({ data }: { data: ThemesData }) {
   const t = use(getAppTranslations("app.dashboard.themes.page"));
   const { personalPlan, personalThemes, teamThemes, team } = data;
@@ -44,12 +46,6 @@ export function ThemesView({ data }: { data: ThemesData }) {
         }
         title={t("themes")}
       >
-        <Badge variant="outline">
-          {limited
-            ? t("lengthLimitSaved", { length: personalThemes.length, limit })
-            : t("lengthSaved", { length: personalThemes.length })}
-        </Badge>
-        <Badge variant="outline">{PLAN_NAMES[personalPlan]}</Badge>
         <Button asChild size="sm">
           <Link href={playgroundHref({ tab: "design" })}>
             <Plus className="size-4" />
