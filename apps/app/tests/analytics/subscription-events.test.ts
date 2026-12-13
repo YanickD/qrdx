@@ -110,6 +110,25 @@ describe("subscription_activated", () => {
     expect(sanitizeProps(props)).toEqual(props);
   });
 
+  it("waits for a trial's first charge: nothing while trialing, then one event", async () => {
+    const trial = { metadata: { surface: "home_card", trial: "1" } };
+    expect(
+      await send(
+        "subscription.active",
+        subscription({ ...trial, status: "trialing" }),
+      ),
+    ).toEqual([]);
+    const [event] = await send(
+      "subscription.active",
+      subscription({ ...trial, status: "active" }),
+    );
+    expect(event).toMatchObject({
+      event: "subscription_activated",
+      props: { surface: "home_card", amount: 4800 },
+      options: { dedupeKey: "sub_1" },
+    });
+  });
+
   it("is anonymous without the buyer's consent, and 'unknown' for an account from before", async () => {
     const [event] = await send(
       "subscription.active",

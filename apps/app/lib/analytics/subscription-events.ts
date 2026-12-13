@@ -17,6 +17,8 @@ import { trackServerAfter } from "./server";
 export interface WebhookSubscription {
   id: string;
   product_id: string;
+  /** Polar's status: "trialing" while Pro's free trial runs */
+  status?: string | null;
   amount?: number | null;
   currency?: string | null;
   recurring_interval?: string | null;
@@ -47,6 +49,10 @@ export function trackSubscriptionEvent(
   const channel = async () => (userId ? await acquisitionProps(userId) : {});
 
   if (type === "subscription.active") {
+    // Pro's free trial (actions/checkout.ts) has paid nothing yet. Counting
+    // its start would also spend the dedupe key (the subscription id), so
+    // the real activation when the card is charged would never be counted.
+    if (data.status === "trialing") return;
     trackServerAfter("subscription_activated", async () => ({
       props: {
         ...(await channel()),
