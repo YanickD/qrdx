@@ -1,6 +1,12 @@
 import { appOrigin } from "@repo/config/origins";
 import { Button } from "@repo/design-system/components/ui/button";
-import { Brush2 } from "iconsax-reactjs";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@repo/design-system/components/ui/dropdown-menu";
+import { ArrowDown2, Brush2, FolderAdd } from "iconsax-reactjs";
 import Link from "next/link";
 import { SkeletonProvider } from "@/components/clean/skeleton";
 import { CommunityShell } from "@/components/community/community-shell";
@@ -74,19 +80,29 @@ export default async function CommunityLayout({
     <SkeletonProvider>
       <CommunityShell
         actions={
-          // Side by side from 390px; on a narrower phone "Make your own"
-          // doesn't fit half the row, so the buttons stack.
-          <div className="grid shrink-0 gap-2 min-[24.375rem]:grid-cols-2 sm:flex">
-            <Button asChild className="px-3 sm:px-4">
-              <Link href={playgroundHref({ tab: "design" })}>
-                <Brush2 aria-hidden />
-                Make your own
-              </Link>
-            </Button>
-            <Button asChild className="px-3 sm:px-4" variant="outline">
-              <Link href="/community/new">Make a collection</Link>
-            </Button>
-          </div>
+          // One Make: your own design in the editor, or a collection of
+          // what's published here (its modal, @modal/(.)new).
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button className="shrink-0 px-3 sm:px-4">
+                Make
+                <ArrowDown2 aria-hidden />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuItem asChild>
+                <Link href={playgroundHref({ tab: "design" })}>
+                  <Brush2 aria-hidden />
+                  Your own QR code
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/community/new">
+                  <FolderAdd aria-hidden />A collection
+                </Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         }
         field={rows.length > 0 && <HeaderFieldArt rows={rows} />}
         footer={

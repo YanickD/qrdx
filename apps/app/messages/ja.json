@@ -156,8 +156,8 @@
         "short": "ガイドとニュース"
       },
       "changelog": {
-        "description": "QRdxの最新情報",
-        "short": "新着情報"
+        "description": "QRdxの全リリースと変更内容",
+        "short": "リリースノート"
       },
       "tools": {
         "description": "スキャナー、スキャンチェッカー、印刷サイズなど",
@@ -6215,12 +6215,7 @@
           "hostedPage": "ホスト型ページ",
           "thePageThisCodeOpened": "このコードで開いていたページは削除されたため、スキャンすると「見つかりません」と表示されます。タイプ変更で、ウェブサイトのリンクまたは新しいページに切り替えてください。",
           "scansOpenTitle": "スキャンすると「{title}」（{label}）が開きます。",
-          "scansOpenYourPage": "スキャンするとページ（{label}）が開きます。",
-          "view": "表示",
-          "editItAnytimeThePrinted": "いつでも編集できます。印刷済みのコードはそのまま使えます。",
-          "thePrintedCodeAlwaysOpens": "印刷済みのコードは、常に最新版のページを開きます。",
-          "editPage": "ページを編集",
-          "openPage": "ページを開く"
+          "scansOpenYourPage": "スキャンするとページ（{label}）が開きます。"
         },
         "lifecyclePanelForm": {
           "accessSchedule": "アクセスとスケジュール",
@@ -6592,7 +6587,9 @@
           "copyScansFromZero": "新しい短縮リンク {link}。スキャン数は0から始まります。",
           "movedToTrash": "ゴミ箱に移動しました",
           "codeRestored": "コードを復元しました",
-          "frozen": "凍結中：リンク、デザイン、設定は変更できません"
+          "frozen": "凍結中：リンク、デザイン、設定は変更できません",
+          "downloadJpg": "JPGをダウンロード",
+          "changeType": "タイプを変更"
         },
         "codeOptions": {
           "on": "(オン)",
@@ -6648,17 +6645,19 @@
           "shortLinkEncodedInThe": "短縮リンク(QRコードにエンコード)",
           "opens": "開く先",
           "editDesignInPlayground": "Playgroundでデザインを編集",
-          "printReadyFile": "印刷用PDFまたはEPS",
           "shortLinkCopied": "短縮リンクをコピーしました",
           "frozenNote": "凍結：このワークスペースはフリープランで、フリーに含まれる数を超えるアクティブなコードがあるため、このコードはリダイレクトとスキャンの記録を続けますが、変更はできず、アナリティクスを表示するにはアップグレードが必要です。一時停止、再開、アーカイブ、ダウンロードは引き続きご利用いただけます。",
           "frozenUpgrade": "アップグレード",
           "frozenChoose": "残すコードを選択",
-          "howItWorks": "仕組み"
+          "howItWorks": "仕組み",
+          "editPage": "ページを編集",
+          "openPage": "ページを開く"
         },
         "codeQr": {
-          "moreFormats": "その他",
           "gifWouldNotScan": "GIFで使える色は256色までですが、このデザインにはそれ以上の色が必要です。256色に減らすとスキャンできなくなります。代わりにPNGをダウンロードしてください。",
-          "downloadFailedPleaseTryAgain": "ダウンロードに失敗しました。もう一度お試しください。"
+          "downloadFailedPleaseTryAgain": "ダウンロードに失敗しました。もう一度お試しください。",
+          "printReady": "印刷用のPDFまたはEPS…",
+          "download": "ダウンロード"
         },
         "codesCards": {
           "favorite": "お気に入り",
@@ -8603,9 +8602,7 @@
           "theValuePlanIncludesLimit": "{value}プランでは保存できるテーマは{limit, number}件です。Proにアップグレードすると、テーマを無制限に保存できます。既存のテーマは引き続き編集できます。",
           "yourSavedDesignsAndThe": "保存したデザインと、{name}と共有されているデザインです。ここで作成する新しいコードは、そのデフォルトから始まります。",
           "savedQrDesignsColorsPatterns": "保存したQRデザイン（色、パターン、ロゴ）です。新しいコードは、デフォルトのテーマから始まります。",
-          "themes": "テーマ",
-          "lengthLimitSaved": "{length, number} / {limit, number} 件保存済み",
-          "lengthSaved": "{length, number} 件保存済み"
+          "themes": "テーマ"
         },
         "themeCard": {
           "default": "デフォルト",
@@ -8660,16 +8657,13 @@
           "searchThemes": "テーマを検索",
           "searchThemes2": "テーマを検索...",
           "sortThemes": "テーマを並べ替え",
-          "sharedWithEveryoneInName": "{name}の全員と共有されています。オーナーまたは管理者は、テーマを編集してデフォルトを選択できます。",
-          "sharedWithEveryoneInName2": "{name}の全員と共有されています。ここでは閲覧のみ可能で、編集できるのはオーナーと管理者です。",
-          "sharedWithEveryoneInName3": "{name}の全員と共有されています。オーナーと管理者はテーマを編集できます。",
           "sharedThemes": "共有テーマ",
-          "savedInYourOwnWorkspace": "自分のワークスペースに保存されています。すべてのワークスペースで選択できます。",
           "yourThemes": "あなたのテーマ",
           "noSharedThemesYetUse": "共有テーマはまだありません。下のテーマで「このワークスペースにコピー」を使用してください。",
           "noSharedThemesYetOwners": "共有テーマはまだありません。オーナーと管理者はここでテーマを共有できます。",
           "askAWorkspaceOwnerTo": "ワークスペースのオーナーにアップグレードを依頼してください。",
-          "showMoreThemes": "テーマをさらに表示"
+          "showMoreThemes": "テーマをさらに表示",
+          "onlyOwnersAndAdminsEdit": "これらを編集できるのは、オーナーと管理者のみです。"
         }
       },
       "home": {
@@ -8728,15 +8722,10 @@
         "inviteCard": {
           "title": "QRコードを印刷する知り合いはいませんか？",
           "body": "友達があなたのリンクから登録して最初の動的QRコードを作成すると、お二人とも動的コードがさらに {count, number} 個もらえます。",
-          "messageLabel": "送信するメッセージ：",
-          "message": "私はQRdxでQRコードを作っています。無料で使えて、プランがどうなっても動的コードは使い続けられます。私のリンクから登録して動的コードを作成すると、お互いにさらに {count, number} 個もらえます：{link}",
-          "copyMessage": "メッセージをコピー",
           "copyLink": "リンクをコピー",
           "copied": "コピーしました",
           "linkCopied": "リンクをコピーしました",
-          "messageCopied": "メッセージをコピーしました",
           "couldntCopy": "コピーできませんでした。テキストを選択して、手動でコピーしてください。",
-          "howItWorks": "仕組み",
           "hide": "非表示"
         },
         "whereHeard": {
