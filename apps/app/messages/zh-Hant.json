@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "了解更多"
+      "learnMore": "了解更多",
+      "upgradeTo": "升級至 {plan}"
     }
   },
   "community": {
@@ -6345,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, one {最近一個月內還沒有任何掃描要求提供位置。} other {最近 # 個月內還沒有任何掃描要求提供位置。}}",
           "thisCodeDoesntAskScanners": "此 QR 碼不會詢問掃描者的位置。",
           "sharedByScannersWhoAllowedSince": "由允許分享的掃描者提供，四捨五入至約 100 公尺，與上方依 IP 判斷的國家和城市分開。自 {date} 起。",
-          "noScansAskedForASince": "自 {date} 起尚無詢問位置的掃描。"
+          "noScansAskedForASince": "自 {date} 起尚無詢問位置的掃描。",
+          "gateTitle": "精確掃描位置",
+          "gateBody": "當 QR 碼提出請求時，掃描者可以選擇分享所在位置，這些位置點會顯示在這裡，並四捨五入至約 100 公尺。精確位置屬於 {plan} 的功能。"
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "精確掃描位置，四捨五入至約 100 公尺",
@@ -8426,7 +8429,9 @@
             "giveClientsAReadOnly": "讓客戶以唯讀方式檢視您選擇的資料夾，並顯示您自己的名稱和標誌。",
             "clientPortal": "客戶入口",
             "openThePortal": "開啟入口",
-            "portalLinkCopied": "已複製入口連結"
+            "portalLinkCopied": "已複製入口連結",
+            "gateTitle": "為您的客戶打造的入口網站",
+            "gatePlan": "客戶入口網站屬於 {plan} 的功能。"
           },
           "statsBrandingSection": {
             "clientBranding": "客戶品牌",
@@ -8542,7 +8547,8 @@
             "whoCanWorkInName": "誰可以在 {name} 中工作，以及他們能做什麼。",
             "team": "團隊",
             "membersArePartOfPro": "成員功能屬於 {pro} 與 {business} 方案。",
-            "askAWorkspaceOwnerOr": "請洽工作區擁有者或帳務成員升級方案，以新增成員。"
+            "askAWorkspaceOwnerOr": "請洽工作區擁有者或帳務成員升級方案，以新增成員。",
+            "inviteGateBody": "透過電子郵件邀請成員在此工作區建立並管理 QR 碼，每位成員都有一個角色，決定他們可以變更哪些內容。"
           }
         },
         "usage": {
@@ -8585,7 +8591,9 @@
             "sendScansNewAndChanged": "將掃描、新增與變更的 QR 碼，以及表單回應傳送到你自己的伺服器、Zapier 或 Make。",
             "thisTeamsPlanNoLonger": "此團隊的方案已不再包含 Webhook。",
             "yourPlanNoLongerIncludes": "你的方案已不再包含 Webhook。",
-            "keptFor30Days": "最新的排在最前面，保留 30 天。傳送失敗時最多會重試 {MAX_DELIVERY_ATTEMPTS, number} 次，且等待時間會逐次拉長。"
+            "keptFor30Days": "最新的排在最前面，保留 30 天。傳送失敗時最多會重試 {MAX_DELIVERY_ATTEMPTS, number} 次，且等待時間會逐次拉長。",
+            "gateTitle": "掃描與變更的 Webhook 通知",
+            "gateBody": "當您的 QR 碼被掃描、建立或變更，或有表單送出時，收到一則已簽署的 HTTPS 請求，並可串接 Zapier、Make 或 n8n。Webhook 屬於 {plan} 的功能。"
           }
         }
       },

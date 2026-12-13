@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "Pelajari lebih lanjut"
+      "learnMore": "Pelajari lebih lanjut",
+      "upgradeTo": "Upgrade ke {plan}"
     }
   },
   "community": {
@@ -6345,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, other {Belum ada pemindaian yang meminta lokasi dalam # bulan terakhir.}}",
           "thisCodeDoesntAskScanners": "Kode ini tidak meminta lokasi dari pemindai.",
           "sharedByScannersWhoAllowedSince": "Dibagikan oleh pemindai yang mengizinkannya, dibulatkan hingga sekitar 100 m. Terpisah dari negara dan kota berbasis IP di atas. Sejak {date}.",
-          "noScansAskedForASince": "Belum ada pemindaian yang meminta lokasi sejak {date}."
+          "noScansAskedForASince": "Belum ada pemindaian yang meminta lokasi sejak {date}.",
+          "gateTitle": "Lokasi pemindaian yang presisi",
+          "gateBody": "Saat sebuah kode memintanya, pemindai dapat memilih untuk membagikan lokasi mereka, dan titiknya muncul di sini, dibulatkan hingga sekitar 100 m. Lokasi presisi termasuk dalam {plan}."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "Lokasi pemindaian presisi, dibulatkan hingga sekitar 100 m",
@@ -8426,7 +8429,9 @@
             "giveClientsAReadOnly": "Berikan klien tampilan hanya-baca untuk folder yang Anda pilih, dengan nama dan logo Anda sendiri.",
             "clientPortal": "Portal klien",
             "openThePortal": "Buka portal",
-            "portalLinkCopied": "Tautan portal disalin"
+            "portalLinkCopied": "Tautan portal disalin",
+            "gateTitle": "Portal untuk klien Anda",
+            "gatePlan": "Portal klien termasuk dalam {plan}."
           },
           "statsBrandingSection": {
             "clientBranding": "Branding klien",
@@ -8542,7 +8547,8 @@
             "whoCanWorkInName": "Siapa saja yang dapat bekerja di {name}, dan apa yang dapat mereka lakukan.",
             "team": "Tim",
             "membersArePartOfPro": "Anggota tersedia di paket {pro} dan {business}.",
-            "askAWorkspaceOwnerOr": "Minta pemilik workspace atau anggota penagihan untuk melakukan upgrade agar dapat menambah anggota."
+            "askAWorkspaceOwnerOr": "Minta pemilik workspace atau anggota penagihan untuk melakukan upgrade agar dapat menambah anggota.",
+            "inviteGateBody": "Undang orang melalui email untuk membuat dan mengelola kode di workspace ini, masing-masing dengan peran yang menentukan apa yang dapat mereka ubah."
           }
         },
         "usage": {
@@ -8585,7 +8591,9 @@
             "sendScansNewAndChanged": "Kirim pemindaian, kode baru dan yang diubah, serta respons formulir ke server Anda sendiri, Zapier, atau Make.",
             "thisTeamsPlanNoLonger": "Paket tim ini tidak lagi mencakup webhook.",
             "yourPlanNoLongerIncludes": "Paket Anda tidak lagi mencakup webhook.",
-            "keptFor30Days": "Yang terbaru di atas, disimpan selama 30 hari. Pengiriman yang gagal dicoba ulang hingga {MAX_DELIVERY_ATTEMPTS, number} kali dengan jeda yang makin lama."
+            "keptFor30Days": "Yang terbaru di atas, disimpan selama 30 hari. Pengiriman yang gagal dicoba ulang hingga {MAX_DELIVERY_ATTEMPTS, number} kali dengan jeda yang makin lama.",
+            "gateTitle": "Webhook untuk pemindaian dan perubahan",
+            "gateBody": "Dapatkan permintaan HTTPS bertanda tangan saat kode Anda dipindai, dibuat, atau diubah, atau saat formulir dikirim, lalu hubungkan Zapier, Make, atau n8n. Webhook termasuk dalam {plan}."
           }
         }
       },

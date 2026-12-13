@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "詳しく見る"
+      "learnMore": "詳しく見る",
+      "upgradeTo": "{plan}にアップグレード"
     }
   },
   "community": {
@@ -6345,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, one {過去1か月に位置情報を求めたスキャンはまだありません。} other {過去#か月に位置情報を求めたスキャンはまだありません。}}",
           "thisCodeDoesntAskScanners": "このコードはスキャン者に位置情報を確認しません。",
           "sharedByScannersWhoAllowedSince": "位置情報の共有を許可したスキャン元からのもので、約100 mに丸めています。上記のIPベースの国や都市とは別です。{date}以降。",
-          "noScansAskedForASince": "{date}以降、位置情報を求めたスキャンはまだありません。"
+          "noScansAskedForASince": "{date}以降、位置情報を求めたスキャンはまだありません。",
+          "gateTitle": "正確なスキャン位置",
+          "gateBody": "コードから求められた場合、スキャンした人は自分の位置情報を共有するかどうかを選べます。共有された地点は約100 m単位に丸めてここに表示されます。正確な位置情報は{plan}に含まれています。"
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "約100 m単位に丸めた正確なスキャン位置",
@@ -8426,7 +8429,9 @@
             "giveClientsAReadOnly": "選択したフォルダーの閲覧専用ビューを、お客様自身の名前とロゴでクライアントに提供できます。",
             "clientPortal": "クライアントポータル",
             "openThePortal": "ポータルを開く",
-            "portalLinkCopied": "ポータルのリンクをコピーしました"
+            "portalLinkCopied": "ポータルのリンクをコピーしました",
+            "gateTitle": "クライアント向けのポータル",
+            "gatePlan": "クライアントポータルは{plan}に含まれています。"
           },
           "statsBrandingSection": {
             "clientBranding": "クライアントブランド",
@@ -8542,7 +8547,8 @@
             "whoCanWorkInName": "{name} で作業できる人と、その人にできることです。",
             "team": "チーム",
             "membersArePartOfPro": "メンバー機能は {pro} と {business} に含まれます。",
-            "askAWorkspaceOwnerOr": "メンバーを追加するには、ワークスペースのオーナーまたは請求担当メンバーにアップグレードを依頼してください。"
+            "askAWorkspaceOwnerOr": "メンバーを追加するには、ワークスペースのオーナーまたは請求担当メンバーにアップグレードを依頼してください。",
+            "inviteGateBody": "メールで招待すると、このワークスペースでコードを作成・管理できます。変更できる内容は、メンバーごとのロールで決まります。"
           }
         },
         "usage": {
@@ -8585,7 +8591,9 @@
             "sendScansNewAndChanged": "スキャン、新規コードや変更されたコード、フォームの回答を、ご自身のサーバー、ZapierまたはMakeに送信します。",
             "thisTeamsPlanNoLonger": "このチームのプランには、Webhookは含まれなくなりました。",
             "yourPlanNoLongerIncludes": "現在のプランには、Webhookは含まれなくなりました。",
-            "keptFor30Days": "新しい順に表示し、30日間保持されます。配信に失敗した場合は、待ち時間を徐々に延ばしながら最大{MAX_DELIVERY_ATTEMPTS, number}回まで再試行されます。"
+            "keptFor30Days": "新しい順に表示し、30日間保持されます。配信に失敗した場合は、待ち時間を徐々に延ばしながら最大{MAX_DELIVERY_ATTEMPTS, number}回まで再試行されます。",
+            "gateTitle": "スキャンや変更を通知するWebhook",
+            "gateBody": "コードのスキャン、作成、変更、またはフォームの送信があると、署名付きのHTTPSリクエストを受け取れます。Zapier、Make、n8nとも連携できます。Webhookは{plan}に含まれています。"
           }
         }
       },

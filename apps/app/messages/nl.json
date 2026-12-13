@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "Meer info"
+      "learnMore": "Meer info",
+      "upgradeTo": "Upgrade naar {plan}"
     }
   },
   "community": {
@@ -6345,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, one {Er is de afgelopen maand nog bij geen enkele scan om een locatie gevraagd.} other {Er is de afgelopen # maanden nog bij geen enkele scan om een locatie gevraagd.}}",
           "thisCodeDoesntAskScanners": "Deze code vraagt scanners niet om hun locatie.",
           "sharedByScannersWhoAllowedSince": "Gedeeld door scanners die toestemming gaven, afgerond op ongeveer 100 m. Los van de landen en steden op basis van IP-adres hierboven. Sinds {date}.",
-          "noScansAskedForASince": "Sinds {date} heeft nog geen enkele scan om een locatie gevraagd."
+          "noScansAskedForASince": "Sinds {date} heeft nog geen enkele scan om een locatie gevraagd.",
+          "gateTitle": "Exacte scanlocaties",
+          "gateBody": "Als een code erom vraagt, kunnen scanners kiezen om hun locatie te delen. Hun punten verschijnen hier, afgerond op ongeveer 100 m. Exacte locatie maakt deel uit van {plan}."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "Exacte scanlocaties, afgerond op ongeveer 100 m",
@@ -8426,7 +8429,9 @@
             "giveClientsAReadOnly": "Geef klanten een alleen-lezen weergave van de mappen die je kiest, onder je eigen naam en logo.",
             "clientPortal": "Klantenportaal",
             "openThePortal": "Portaal openen",
-            "portalLinkCopied": "Portaallink gekopieerd"
+            "portalLinkCopied": "Portaallink gekopieerd",
+            "gateTitle": "Een portaal voor je klanten",
+            "gatePlan": "Het klantenportaal maakt deel uit van {plan}."
           },
           "statsBrandingSection": {
             "clientBranding": "Klantbranding",
@@ -8542,7 +8547,8 @@
             "whoCanWorkInName": "Wie er in {name} kan werken en wat diegene mag doen.",
             "team": "Team",
             "membersArePartOfPro": "Leden zijn onderdeel van {pro} en {business}.",
-            "askAWorkspaceOwnerOr": "Vraag een eigenaar of facturatielid van de workspace om te upgraden om leden toe te voegen."
+            "askAWorkspaceOwnerOr": "Vraag een eigenaar of facturatielid van de workspace om te upgraden om leden toe te voegen.",
+            "inviteGateBody": "Nodig mensen per e-mail uit om codes te maken en te beheren in deze workspace, elk met een rol die bepaalt wat ze kunnen wijzigen."
           }
         },
         "usage": {
@@ -8585,7 +8591,9 @@
             "sendScansNewAndChanged": "Stuur scans, nieuwe en gewijzigde codes en formulierreacties naar je eigen server, Zapier of Make.",
             "thisTeamsPlanNoLonger": "Het abonnement van dit team bevat geen webhooks meer.",
             "yourPlanNoLongerIncludes": "Je abonnement bevat geen webhooks meer.",
-            "keptFor30Days": "Nieuwste eerst, 30 dagen bewaard. Mislukte leveringen worden tot {MAX_DELIVERY_ATTEMPTS, number} keer opnieuw geprobeerd, met steeds langere wachttijden."
+            "keptFor30Days": "Nieuwste eerst, 30 dagen bewaard. Mislukte leveringen worden tot {MAX_DELIVERY_ATTEMPTS, number} keer opnieuw geprobeerd, met steeds langere wachttijden.",
+            "gateTitle": "Webhooks voor scans en wijzigingen",
+            "gateBody": "Ontvang een ondertekend HTTPS-verzoek wanneer je codes worden gescand, gemaakt of gewijzigd, of wanneer een formulier wordt verstuurd, en koppel Zapier, Make of n8n. Webhooks maken deel uit van {plan}."
           }
         }
       },

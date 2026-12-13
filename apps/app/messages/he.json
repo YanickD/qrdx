@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "למידע נוסף"
+      "learnMore": "למידע נוסף",
+      "upgradeTo": "שדרוג ל-{plan}"
     }
   },
   "community": {
@@ -6345,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, one {עדיין אין סריקות שביקשו מיקום בחודש האחרון.} other {עדיין אין סריקות שביקשו מיקום ב-# החודשים האחרונים.}}",
           "thisCodeDoesntAskScanners": "הקוד הזה לא מבקש מהסורקים את המיקום שלהם.",
           "sharedByScannersWhoAllowedSince": "משותפים על ידי סורקים שאישרו זאת, מעוגלים לכ-100 מטר. נפרדים מהמדינות והערים מבוססות ה-IP שלמעלה. מאז {date}.",
-          "noScansAskedForASince": "עדיין אין סריקות שנשאלו על מיקום מאז {date}."
+          "noScansAskedForASince": "עדיין אין סריקות שנשאלו על מיקום מאז {date}.",
+          "gateTitle": "מיקומי סריקה מדויקים",
+          "gateBody": "כשקוד מבקש זאת, הסורקים יכולים לבחור לשתף את מיקומם, והנקודות שלהם מוצגות כאן, מעוגלות לכ-100 מטר. מיקום מדויק הוא חלק מ-{plan}."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "מיקומי סריקה מדויקים, מעוגלים לכ-100 מטר",
@@ -8426,7 +8429,9 @@
             "giveClientsAReadOnly": "לאפשר ללקוחות תצוגה לקריאה בלבד של התיקיות שתבחר, תחת השם והלוגו שלך.",
             "clientPortal": "פורטל לקוחות",
             "openThePortal": "פתיחת הפורטל",
-            "portalLinkCopied": "קישור הפורטל הועתק"
+            "portalLinkCopied": "קישור הפורטל הועתק",
+            "gateTitle": "פורטל ללקוחות שלך",
+            "gatePlan": "פורטל הלקוחות הוא חלק מ-{plan}."
           },
           "statsBrandingSection": {
             "clientBranding": "מיתוג לקוח",
@@ -8542,7 +8547,8 @@
             "whoCanWorkInName": "מי יכול לעבוד ב-{name}, ומה מותר לו לעשות.",
             "team": "צוות",
             "membersArePartOfPro": "חברי צוות כלולים בתוכניות {pro} ו-{business}.",
-            "askAWorkspaceOwnerOr": "יש לבקש מבעלים או מחבר חיוב בסביבת העבודה לשדרג כדי להוסיף חברים."
+            "askAWorkspaceOwnerOr": "יש לבקש מבעלים או מחבר חיוב בסביבת העבודה לשדרג כדי להוסיף חברים.",
+            "inviteGateBody": "הזמנת אנשים באימייל כדי ליצור ולנהל קודים בסביבת העבודה הזו, כל אחד עם תפקיד שקובע מה הוא יכול לשנות."
           }
         },
         "usage": {
@@ -8585,7 +8591,9 @@
             "sendScansNewAndChanged": "שליחת סריקות, קודים חדשים ושונו ותגובות לטפסים לשרת שלך, ל-Zapier או ל-Make.",
             "thisTeamsPlanNoLonger": "התוכנית של הצוות הזה כבר לא כוללת Webhooks.",
             "yourPlanNoLongerIncludes": "התוכנית שלך אינה כוללת עוד webhooks.",
-            "keptFor30Days": "החדשים ראשונים, נשמרים למשך 30 ימים. משלוחים שנכשלו נשלחים מחדש עד {MAX_DELIVERY_ATTEMPTS, number} פעמים, עם המתנה הולכת וגדלה."
+            "keptFor30Days": "החדשים ראשונים, נשמרים למשך 30 ימים. משלוחים שנכשלו נשלחים מחדש עד {MAX_DELIVERY_ATTEMPTS, number} פעמים, עם המתנה הולכת וגדלה.",
+            "gateTitle": "Webhooks לסריקות ולשינויים",
+            "gateBody": "קבלת בקשת HTTPS חתומה כשהקודים שלך נסרקים, נוצרים או משתנים, או כשנשלח טופס, וחיבור ל-Zapier, ל-Make או ל-n8n. Webhooks הם חלק מ-{plan}."
           }
         }
       },

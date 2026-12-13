@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "Daha fazla bilgi"
+      "learnMore": "Daha fazla bilgi",
+      "upgradeTo": "{plan} planına geçin"
     }
   },
   "community": {
@@ -6345,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, one {Son ayda henüz hiçbir tarama konum istemedi.} other {Son # ayda henüz hiçbir tarama konum istemedi.}}",
           "thisCodeDoesntAskScanners": "Bu kod, tarayanlardan konumlarını istemez.",
           "sharedByScannersWhoAllowedSince": "İzin veren tarayıcılar tarafından paylaşılır, yaklaşık 100 m’ye yuvarlanır. Yukarıdaki IP tabanlı ülke ve şehirlerden ayrıdır. {date} tarihinden beri.",
-          "noScansAskedForASince": "{date} tarihinden beri henüz konum sorulan bir tarama yok."
+          "noScansAskedForASince": "{date} tarihinden beri henüz konum sorulan bir tarama yok.",
+          "gateTitle": "Kesin tarama konumları",
+          "gateBody": "Bir kod istediğinde, tarayanlar bulundukları yeri paylaşmayı seçebilir; bu noktalar burada yaklaşık 100 m’ye yuvarlanarak gösterilir. Kesin konum, {plan} planının bir parçasıdır."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "Yaklaşık 100 m’ye yuvarlanmış hassas tarama konumları",
@@ -8426,7 +8429,9 @@
             "giveClientsAReadOnly": "Müşterilere, seçtiğiniz klasörlerin yalnızca okunabilir bir görünümünü kendi adınız ve logonuzla sunun.",
             "clientPortal": "Müşteri portalı",
             "openThePortal": "Portalı aç",
-            "portalLinkCopied": "Portal bağlantısı kopyalandı"
+            "portalLinkCopied": "Portal bağlantısı kopyalandı",
+            "gateTitle": "Müşterileriniz için bir portal",
+            "gatePlan": "Müşteri portalı {plan} planının bir parçasıdır."
           },
           "statsBrandingSection": {
             "clientBranding": "Müşteri markası",
@@ -8542,7 +8547,8 @@
             "whoCanWorkInName": "{name} içinde kimlerin çalışabileceği ve neler yapabilecekleri.",
             "team": "Ekip",
             "membersArePartOfPro": "Üyeler {pro} ve {business} planlarına dahildir.",
-            "askAWorkspaceOwnerOr": "Üye eklemek için bir çalışma alanı sahibinden veya faturalandırma üyesinden planı yükseltmesini isteyin."
+            "askAWorkspaceOwnerOr": "Üye eklemek için bir çalışma alanı sahibinden veya faturalandırma üyesinden planı yükseltmesini isteyin.",
+            "inviteGateBody": "İnsanları e-posta ile davet edin; bu çalışma alanında kod oluştursunlar ve yönetsinler. Her birinin neyi değiştirebileceğini belirleyen bir rolü olur."
           }
         },
         "usage": {
@@ -8585,7 +8591,9 @@
             "sendScansNewAndChanged": "Taramaları, yeni ve değişen kodları ve form yanıtlarını kendi sunucunuza, Zapier’e veya Make’e gönderin.",
             "thisTeamsPlanNoLonger": "Bu ekibin planı artık webhook’ları içermiyor.",
             "yourPlanNoLongerIncludes": "Planınız artık webhook içermiyor.",
-            "keptFor30Days": "En yeni en üstte, 30 gün saklanır. Başarısız teslimatlar, giderek uzayan bekleme süreleriyle en fazla {MAX_DELIVERY_ATTEMPTS, number} kez yeniden denenir."
+            "keptFor30Days": "En yeni en üstte, 30 gün saklanır. Başarısız teslimatlar, giderek uzayan bekleme süreleriyle en fazla {MAX_DELIVERY_ATTEMPTS, number} kez yeniden denenir.",
+            "gateTitle": "Taramalar ve değişiklikler için webhook’lar",
+            "gateBody": "Kodlarınız tarandığında, oluşturulduğunda veya değiştirildiğinde ya da bir form gönderildiğinde imzalı bir HTTPS isteği alın ve Zapier, Make veya n8n ile bağlantı kurun. Webhook’lar {plan} planının bir parçasıdır."
           }
         }
       },

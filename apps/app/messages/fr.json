@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "En savoir plus"
+      "learnMore": "En savoir plus",
+      "upgradeTo": "Passer à {plan}"
     }
   },
   "community": {
@@ -6345,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, one {Aucun scan n’a encore demandé de position au cours du dernier mois.} other {Aucun scan n’a encore demandé de position au cours des # derniers mois.}}",
           "thisCodeDoesntAskScanners": "Ce code ne demande pas leur position aux personnes qui scannent.",
           "sharedByScannersWhoAllowedSince": "Partagé par les utilisateurs qui ont autorisé le scan avec localisation, arrondi à environ 100 m. Distinct des pays et villes déterminés par IP ci-dessus. Depuis le {date}.",
-          "noScansAskedForASince": "Aucun scan n’a demandé de localisation depuis le {date}."
+          "noScansAskedForASince": "Aucun scan n’a demandé de localisation depuis le {date}.",
+          "gateTitle": "Lieux de scan précis",
+          "gateBody": "Lorsqu’un code le demande, les personnes qui scannent peuvent choisir de partager leur position, et leurs points s’affichent ici, arrondis à environ 100 m. La localisation précise fait partie de {plan}."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "Positions de scan précises, arrondies à environ 100 m",
@@ -8426,7 +8429,9 @@
             "giveClientsAReadOnly": "Donnez à vos clients une vue en lecture seule des dossiers que vous choisissez, sous votre propre nom et votre propre logo.",
             "clientPortal": "Portail client",
             "openThePortal": "Ouvrir le portail",
-            "portalLinkCopied": "Lien du portail copié"
+            "portalLinkCopied": "Lien du portail copié",
+            "gateTitle": "Un portail pour vos clients",
+            "gatePlan": "Le portail client fait partie de {plan}."
           },
           "statsBrandingSection": {
             "clientBranding": "Marque client",
@@ -8542,7 +8547,8 @@
             "whoCanWorkInName": "Qui peut travailler dans {name} et ce que chacun peut faire.",
             "team": "Équipe",
             "membersArePartOfPro": "Les membres font partie de {pro} et {business}.",
-            "askAWorkspaceOwnerOr": "Demandez à un propriétaire de l’espace de travail ou à un membre facturation de passer à un plan supérieur pour ajouter des membres."
+            "askAWorkspaceOwnerOr": "Demandez à un propriétaire de l’espace de travail ou à un membre facturation de passer à un plan supérieur pour ajouter des membres.",
+            "inviteGateBody": "Invitez des personnes par e-mail pour créer et gérer des codes dans cet espace de travail, chacune avec un rôle qui définit ce qu’elle peut modifier."
           }
         },
         "usage": {
@@ -8585,7 +8591,9 @@
             "sendScansNewAndChanged": "Envoyez les scans, les codes créés ou modifiés et les réponses aux formulaires vers votre propre serveur, Zapier ou Make.",
             "thisTeamsPlanNoLonger": "Le forfait de cette équipe n’inclut plus les webhooks.",
             "yourPlanNoLongerIncludes": "Votre forfait n’inclut plus les webhooks.",
-            "keptFor30Days": "Les plus récentes en premier, conservées 30 jours. Les envois échoués sont retentés jusqu’à {MAX_DELIVERY_ATTEMPTS, number} fois, avec des délais d’attente croissants."
+            "keptFor30Days": "Les plus récentes en premier, conservées 30 jours. Les envois échoués sont retentés jusqu’à {MAX_DELIVERY_ATTEMPTS, number} fois, avec des délais d’attente croissants.",
+            "gateTitle": "Webhooks pour les scans et les modifications",
+            "gateBody": "Recevez une requête HTTPS signée lorsque vos codes sont scannés, créés ou modifiés, ou lorsqu’un formulaire est envoyé, et connectez Zapier, Make ou n8n. Les webhooks font partie de {plan}."
           }
         }
       },

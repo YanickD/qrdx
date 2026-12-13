@@ -13379,6 +13379,10 @@
     "source": "1445799c033a",
     "status": "machine"
   },
+  "limits.upgradeGate.upgradeTo": {
+    "source": "fcc19175c100",
+    "status": "machine"
+  },
   "community.browseLayout.filters": {
     "source": "546ebb8eb993",
     "status": "machine"
@@ -20353,6 +20357,14 @@
   },
   "app.dashboard.codes.preciseLocationsCard.noScansAskedForASince": {
     "source": "f89057bfcd2b",
+    "status": "machine"
+  },
+  "app.dashboard.codes.preciseLocationsCard.gateTitle": {
+    "source": "962e86941d47",
+    "status": "machine"
+  },
+  "app.dashboard.codes.preciseLocationsCard.gateBody": {
+    "source": "89542dea4796",
     "status": "machine"
   },
   "app.dashboard.codes.preciseLocationsTable.preciseScanLocationsRoundedTo": {
@@ -27363,6 +27375,14 @@
     "source": "8075ac93888b",
     "status": "machine"
   },
+  "app.dashboard.settings.clients.page.gateTitle": {
+    "source": "682b3e9a4084",
+    "status": "machine"
+  },
+  "app.dashboard.settings.clients.page.gatePlan": {
+    "source": "7c7426c049ad",
+    "status": "machine"
+  },
   "app.dashboard.settings.clients.statsBrandingSection.clientBranding": {
     "source": "76ee4a0e79a6",
     "status": "machine"
@@ -27731,6 +27751,10 @@
     "source": "500e4255e7bc",
     "status": "machine"
   },
+  "app.dashboard.settings.team.page.inviteGateBody": {
+    "source": "17a7b304adb0",
+    "status": "machine"
+  },
   "app.dashboard.settings.usage.page.billingPortalIsUnavailableRight": {
     "source": "f2fbf9499120",
     "status": "machine"
@@ -27861,6 +27885,14 @@
   },
   "app.dashboard.settings.webhooks.page.keptFor30Days": {
     "source": "2a9dcb2310cc",
+    "status": "machine"
+  },
+  "app.dashboard.settings.webhooks.page.gateTitle": {
+    "source": "cf86e2ad2de8",
+    "status": "machine"
+  },
+  "app.dashboard.settings.webhooks.page.gateBody": {
+    "source": "06c71b63da3e",
     "status": "machine"
   },
   "app.dashboard.themes.page.newTheme": {

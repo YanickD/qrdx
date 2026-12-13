@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "Tìm hiểu thêm"
+      "learnMore": "Tìm hiểu thêm",
+      "upgradeTo": "Nâng cấp lên {plan}"
     }
   },
   "community": {
@@ -6345,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, other {Chưa có lượt quét nào yêu cầu vị trí trong # tháng qua.}}",
           "thisCodeDoesntAskScanners": "Mã này không hỏi người quét về vị trí của họ.",
           "sharedByScannersWhoAllowedSince": "Do những người quét đã cho phép chia sẻ, được làm tròn đến khoảng 100 m. Tách biệt với các quốc gia và thành phố dựa trên IP ở trên. Từ {date}.",
-          "noScansAskedForASince": "Chưa có lượt quét nào được hỏi vị trí kể từ {date}."
+          "noScansAskedForASince": "Chưa có lượt quét nào được hỏi vị trí kể từ {date}.",
+          "gateTitle": "Vị trí lượt quét chính xác",
+          "gateBody": "Khi một mã yêu cầu, người quét có thể chọn chia sẻ vị trí của họ, và các điểm đó sẽ hiển thị ở đây, được làm tròn đến khoảng 100 m. Vị trí chính xác nằm trong {plan}."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "Vị trí quét chính xác, được làm tròn đến khoảng 100 m",
@@ -8426,7 +8429,9 @@
             "giveClientsAReadOnly": "Cho khách hàng xem các thư mục bạn chọn ở chế độ chỉ đọc, dưới tên và logo của chính bạn.",
             "clientPortal": "Cổng khách hàng",
             "openThePortal": "Mở cổng",
-            "portalLinkCopied": "Đã sao chép liên kết cổng"
+            "portalLinkCopied": "Đã sao chép liên kết cổng",
+            "gateTitle": "Cổng thông tin cho khách hàng",
+            "gatePlan": "Cổng khách hàng nằm trong {plan}."
           },
           "statsBrandingSection": {
             "clientBranding": "Thương hiệu khách hàng",
@@ -8542,7 +8547,8 @@
             "whoCanWorkInName": "Ai có thể làm việc trong {name} và họ có thể làm gì.",
             "team": "Nhóm",
             "membersArePartOfPro": "Thành viên là một phần của {pro} và {business}.",
-            "askAWorkspaceOwnerOr": "Hãy nhờ chủ sở hữu hoặc thành viên thanh toán của không gian làm việc nâng cấp gói để thêm thành viên."
+            "askAWorkspaceOwnerOr": "Hãy nhờ chủ sở hữu hoặc thành viên thanh toán của không gian làm việc nâng cấp gói để thêm thành viên.",
+            "inviteGateBody": "Mời mọi người qua email để tạo và quản lý mã trong không gian làm việc này, mỗi người có một vai trò quy định những gì họ có thể thay đổi."
           }
         },
         "usage": {
@@ -8585,7 +8591,9 @@
             "sendScansNewAndChanged": "Gửi lượt quét, mã mới và mã được thay đổi, cũng như phản hồi biểu mẫu đến máy chủ riêng của bạn, Zapier hoặc Make.",
             "thisTeamsPlanNoLonger": "Gói của nhóm này không còn bao gồm webhook.",
             "yourPlanNoLongerIncludes": "Gói của bạn không còn bao gồm webhook.",
-            "keptFor30Days": "Mới nhất hiển thị trước, được lưu giữ trong 30 ngày. Các lần gửi thất bại sẽ được thử lại tối đa {MAX_DELIVERY_ATTEMPTS, number} lần với thời gian chờ tăng dần."
+            "keptFor30Days": "Mới nhất hiển thị trước, được lưu giữ trong 30 ngày. Các lần gửi thất bại sẽ được thử lại tối đa {MAX_DELIVERY_ATTEMPTS, number} lần với thời gian chờ tăng dần.",
+            "gateTitle": "Webhook cho lượt quét và thay đổi",
+            "gateBody": "Nhận yêu cầu HTTPS đã ký khi mã của bạn được quét, tạo hoặc thay đổi, hoặc khi một biểu mẫu được gửi, và kết nối Zapier, Make hoặc n8n. Webhook nằm trong {plan}."
           }
         }
       },

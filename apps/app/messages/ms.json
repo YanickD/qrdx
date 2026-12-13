@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "Ketahui lebih lanjut"
+      "learnMore": "Ketahui lebih lanjut",
+      "upgradeTo": "Naik taraf ke {plan}"
     }
   },
   "community": {
@@ -6345,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, one {Belum ada imbasan yang meminta lokasi dalam bulan lepas.} other {Belum ada imbasan yang meminta lokasi dalam # bulan lepas.}}",
           "thisCodeDoesntAskScanners": "Kod ini tidak meminta lokasi daripada pengimbas.",
           "sharedByScannersWhoAllowedSince": "Dikongsi oleh pengimbas yang membenarkannya, dibundarkan kepada kira-kira 100 m. Berasingan daripada negara dan bandar berasaskan IP di atas. Sejak {date}.",
-          "noScansAskedForASince": "Belum ada imbasan yang diminta lokasi sejak {date}."
+          "noScansAskedForASince": "Belum ada imbasan yang diminta lokasi sejak {date}.",
+          "gateTitle": "Lokasi imbasan yang tepat",
+          "gateBody": "Apabila kod meminta, pengimbas boleh memilih untuk berkongsi lokasi mereka, dan titik lokasi itu dipaparkan di sini, dibundarkan kepada kira-kira 100 m. Lokasi tepat ialah sebahagian daripada {plan}."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "Lokasi imbasan yang tepat, dibundarkan kepada kira-kira 100 m",
@@ -8426,7 +8429,9 @@
             "giveClientsAReadOnly": "Beri klien paparan baca sahaja bagi folder yang anda pilih, di bawah nama dan logo anda sendiri.",
             "clientPortal": "Portal klien",
             "openThePortal": "Buka portal",
-            "portalLinkCopied": "Pautan portal disalin"
+            "portalLinkCopied": "Pautan portal disalin",
+            "gateTitle": "Portal untuk pelanggan anda",
+            "gatePlan": "Portal pelanggan ialah sebahagian daripada {plan}."
           },
           "statsBrandingSection": {
             "clientBranding": "Penjenamaan pelanggan",
@@ -8542,7 +8547,8 @@
             "whoCanWorkInName": "Siapa yang boleh bekerja dalam {name}, dan apa yang boleh mereka lakukan.",
             "team": "Pasukan",
             "membersArePartOfPro": "Ahli ialah sebahagian daripada {pro} dan {business}.",
-            "askAWorkspaceOwnerOr": "Minta pemilik ruang kerja atau ahli pengebilan untuk naik taraf bagi menambah ahli."
+            "askAWorkspaceOwnerOr": "Minta pemilik ruang kerja atau ahli pengebilan untuk naik taraf bagi menambah ahli.",
+            "inviteGateBody": "Jemput orang melalui e-mel untuk membuat dan mengurus kod dalam ruang kerja ini, masing-masing dengan peranan yang menentukan perkara yang boleh mereka ubah."
           }
         },
         "usage": {
@@ -8585,7 +8591,9 @@
             "sendScansNewAndChanged": "Hantar imbasan, kod baharu dan diubah, serta respons borang ke pelayan anda sendiri, Zapier atau Make.",
             "thisTeamsPlanNoLonger": "Pelan pasukan ini tidak lagi termasuk webhook.",
             "yourPlanNoLongerIncludes": "Pelan anda tidak lagi merangkumi webhook.",
-            "keptFor30Days": "Terkini dahulu, disimpan selama 30 hari. Penghantaran yang gagal dicuba semula sehingga {MAX_DELIVERY_ATTEMPTS, number} kali dengan tempoh menunggu yang semakin panjang."
+            "keptFor30Days": "Terkini dahulu, disimpan selama 30 hari. Penghantaran yang gagal dicuba semula sehingga {MAX_DELIVERY_ATTEMPTS, number} kali dengan tempoh menunggu yang semakin panjang.",
+            "gateTitle": "Webhook untuk imbasan dan perubahan",
+            "gateBody": "Dapatkan permintaan HTTPS bertandatangan apabila kod anda diimbas, dibuat atau diubah, atau apabila borang dihantar, dan sambungkan Zapier, Make atau n8n. Webhook ialah sebahagian daripada {plan}."
           }
         }
       },

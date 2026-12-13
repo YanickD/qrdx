@@ -4243,7 +4243,8 @@
       }
     },
     "upgradeGate": {
-      "learnMore": "자세히 알아보기"
+      "learnMore": "자세히 알아보기",
+      "upgradeTo": "{plan}(으)로 업그레이드"
     }
   },
   "community": {
@@ -6345,7 +6346,9 @@
           "noScansAskedForAMonths": "{months, plural, one {지난달에는 위치를 요청한 스캔이 아직 없어요.} other {지난 #개월 동안 위치를 요청한 스캔이 아직 없어요.}}",
           "thisCodeDoesntAskScanners": "이 코드는 스캔하는 사람에게 위치를 요청하지 않아요.",
           "sharedByScannersWhoAllowedSince": "위치 공유를 허용한 스캔 사용자가 공유한 정보이며 약 100m 단위로 반올림돼요. 위 IP 기반 국가 및 도시와는 별개예요. {date}부터예요.",
-          "noScansAskedForASince": "{date}부터 위치를 요청한 스캔이 아직 없어요."
+          "noScansAskedForASince": "{date}부터 위치를 요청한 스캔이 아직 없어요.",
+          "gateTitle": "정확한 스캔 위치",
+          "gateBody": "코드에서 요청하면 스캔한 사람이 자신의 위치를 공유하도록 선택할 수 있으며, 해당 지점이 약 100m 단위로 반올림되어 여기에 표시돼요. 정확한 위치는 {plan}에 포함되어 있어요."
         },
         "preciseLocationsTable": {
           "preciseScanLocationsRoundedTo": "약 100m 단위로 처리된 정확한 스캔 위치",
@@ -8426,7 +8429,9 @@
             "giveClientsAReadOnly": "선택한 폴더를 읽기 전용으로 볼 수 있는 화면을 클라이언트에게 제공하세요. 내 이름과 로고로 표시됩니다.",
             "clientPortal": "클라이언트 포털",
             "openThePortal": "포털 열기",
-            "portalLinkCopied": "포털 링크를 복사했어요"
+            "portalLinkCopied": "포털 링크를 복사했어요",
+            "gateTitle": "고객을 위한 포털",
+            "gatePlan": "고객 포털은 {plan}에 포함되어 있어요."
           },
           "statsBrandingSection": {
             "clientBranding": "클라이언트 브랜딩",
@@ -8542,7 +8547,8 @@
             "whoCanWorkInName": "{name}에서 작업할 수 있는 사람과 그들이 할 수 있는 일입니다.",
             "team": "팀",
             "membersArePartOfPro": "멤버 기능은 {pro} 및 {business}에 포함되어 있습니다.",
-            "askAWorkspaceOwnerOr": "멤버를 추가하려면 워크스페이스 소유자나 결제 담당 멤버에게 업그레이드를 요청하세요."
+            "askAWorkspaceOwnerOr": "멤버를 추가하려면 워크스페이스 소유자나 결제 담당 멤버에게 업그레이드를 요청하세요.",
+            "inviteGateBody": "이메일로 사람들을 초대해 이 워크스페이스에서 코드를 만들고 관리할 수 있어요. 각 사용자에게는 변경할 수 있는 범위를 정하는 역할이 지정돼요."
           }
         },
         "usage": {
@@ -8585,7 +8591,9 @@
             "sendScansNewAndChanged": "스캔, 새 코드와 변경된 코드, 폼 응답을 내 서버, Zapier 또는 Make로 보내세요.",
             "thisTeamsPlanNoLonger": "이 팀의 플랜에는 더 이상 웹훅이 포함되어 있지 않아요.",
             "yourPlanNoLongerIncludes": "현재 플랜에는 더 이상 웹훅이 포함되어 있지 않아요.",
-            "keptFor30Days": "최신순으로 표시되며 30일 동안 보관돼요. 전송에 실패하면 대기 시간을 점점 늘려 가며 최대 {MAX_DELIVERY_ATTEMPTS, number}번까지 다시 시도해요."
+            "keptFor30Days": "최신순으로 표시되며 30일 동안 보관돼요. 전송에 실패하면 대기 시간을 점점 늘려 가며 최대 {MAX_DELIVERY_ATTEMPTS, number}번까지 다시 시도해요.",
+            "gateTitle": "스캔 및 변경 사항용 웹훅",
+            "gateBody": "코드가 스캔, 생성 또는 변경되거나 양식이 전송되면 서명된 HTTPS 요청을 받고 Zapier, Make 또는 n8n과 연결할 수 있어요. 웹훅은 {plan}에 포함되어 있어요."
           }
         }
       },
