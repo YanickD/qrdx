@@ -23,6 +23,8 @@
 @import "./clean-calm.css";
 /* The self-hosted admin (/admin, under .qad), on the app's frame. */
 @import "./clean-admin.css";
+/* The playground's editor (under .qx-play) in the app's look: its 9 Dec layout on that design system. */
+@import "./clean-playground.css";
 @import "streamdown/styles.css";
 
 @source "../node_modules/streamdown/dist";

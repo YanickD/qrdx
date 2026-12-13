@@ -1,0 +1,143 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: ordered by part, as clean-app.css is; no two of these rules style the same element */
+/*
+ * The playground's editor (/playground, components/editor.tsx) in the signed-in app's look: its 9 Dec layout
+ * (owner, 13 Dec 2026) on the dashboard's design system. The shell's root carries the dashboard's scope
+ * (.qx-clean .qx-app .qa-calm: clean.css, clean-app.css, clean-calm.css give the tokens, the faces, square
+ * corners and the design system's parts) and .qx-play, this file's scope: only what those rules don't reach in
+ * the editor's own markup. Both themes; dark is the default (app/providers.tsx).
+ */
+
+/* =================== the panel's tabs: the app's segmented cells, edge to edge =================== */
+
+/* Content, Design, Art and Generate as cells sharing their hairlines (the dashboard's segmented tabs, .qd-seg),
+   across the panel under the top bar's line: the open one on the selection grey. */
+.qx-play .qp-tabs {
+  padding-inline: 0;
+}
+.qx-play .qp-tablist[data-slot="tabs-list"] {
+  border: 0;
+  background: transparent;
+}
+.qx-play .qp-tab[data-slot="tabs-trigger"] {
+  gap: 7px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: 500 13.5px / 1 var(--hc-sans);
+  color: var(--hc-mute);
+  transition:
+    background-color var(--t-colour) ease,
+    color var(--t-colour) ease;
+}
+.qx-play .qp-tab[data-slot="tabs-trigger"] + .qp-tab[data-slot="tabs-trigger"] {
+  border-inline-start: 1px solid var(--hc-line);
+}
+.qx-play .qp-tab[data-slot="tabs-trigger"][data-state="active"] {
+  background: var(--qa-sel);
+  color: var(--hc-ink);
+}
+.qx-play .qp-tab[data-slot="tabs-trigger"] > svg {
+  width: 15px;
+  height: 15px;
+}
+.qx-play .qp-tab[data-slot="tabs-trigger"]:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-play .qp-tab[data-slot="tabs-trigger"]:not([data-state="active"]):hover {
+    background: var(--qa-hov);
+    color: var(--hc-ink);
+  }
+}
+
+/* =================== labels: sentence case, as the app writes them =================== */
+
+/* "QR code type" over the type row: the app's small label (12 px, medium, muted), no capitals. */
+.qx-play .qp-label {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* =================== choices: the app's selected tile =================== */
+
+/* Static or Dynamic, Art's modes, the download dialog's formats, sizes and scale (the toggle items that drew a ring
+   when on, components/editor/control-sections/toggle-tile.ts): square; chosen, the selection grey with a blue edge
+   inside (the dashboard's .qd-tile). The dialog portals outside the root, hence :root:has(). */
+:is(.qx-play, :root:has(.qx-play)) [data-slot="toggle-group-item"][class*="ring-2"] {
+  border-radius: 0;
+}
+:is(.qx-play, :root:has(.qx-play)) [data-slot="toggle-group-item"][class*="ring-2"][data-state="on"] {
+  background: var(--qa-sel);
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+  color: var(--hc-ink);
+}
+:is(.qx-play, :root:has(.qx-play)) [data-slot="toggle-group-item"][class*="ring-2"]:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.qx-play, :root:has(.qx-play)) [data-slot="toggle-group-item"][class*="ring-2"]:not([data-state="on"]):hover {
+    background: var(--qa-hov);
+  }
+}
+
+/* =================== Start from a style: the New code dialog's theme tiles =================== */
+
+/* A hairline tile on the card colour holding the code and its name; chosen, a firmer edge on the accent
+   (components/code-builder/builder-style.tsx). The code sits on its own white, no second box round it. */
+.qx-play .qp-look {
+  gap: 4px;
+  padding: 4px 4px 6px;
+  border: 1px solid var(--hc-line);
+  background: var(--card);
+  transition:
+    border-color var(--t-colour) ease,
+    background-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+.qx-play .qp-look[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--hc-ink) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 60%, var(--card));
+}
+.qx-play .qp-look:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-play .qp-look:not([aria-pressed="true"]):hover {
+    border-color: color-mix(in srgb, var(--hc-ink) 20%, transparent);
+    background: color-mix(in srgb, var(--accent) 40%, var(--card));
+  }
+}
+.qx-play .qp-look-art {
+  padding: 0;
+  box-shadow: none;
+}
+.qx-play .qp-look-name {
+  font-size: 10.5px;
+  font-weight: 400;
+}
+/* Reduced motion: no press (the tile's own active:scale), colours only. */
+@media (prefers-reduced-motion: reduce) {
+  .qx-play .qp-look:active {
+    scale: none;
+    transform: none;
+  }
+}
+
+/* =================== the next step: a quiet number =================== */
+
+/* "2 Fine-tune colors, dots and logo", "3 Download your code": the step's number in a hairline square. */
+.qx-play .qp-next-n {
+  border: 1px solid var(--hc-line2);
+  background: transparent;
+  color: var(--hc-ink);
+  font-weight: 500;
+}
+
+/* =================== phones: the controls' sheet on a hairline, no shadow =================== */
+
+.qx-play .qp-sheet {
+  box-shadow: none;
+}

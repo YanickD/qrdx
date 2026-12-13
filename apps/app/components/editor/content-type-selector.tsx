@@ -39,7 +39,7 @@ export function ContentTypeSelector({ className }: { className?: string }) {
       >
         <TypeIconTile icon={currentType?.icon} type={currentType?.type} />
         <span className="min-w-0 flex-1">
-          <span className="text-muted-foreground block text-[11px] leading-4 font-medium tracking-wider uppercase">
+          <span className="qp-label text-muted-foreground block text-[11px] leading-4 font-medium tracking-wider uppercase">
             {t("qrCodeType")}
           </span>
           <span className="block truncate text-sm leading-5 font-medium">

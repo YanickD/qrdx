@@ -207,7 +207,7 @@ function QuickStyles() {
         </Button>
         <ThemeGallery onOpenChange={setGalleryOpen} open={galleryOpen} />
       </div>
-      <div className="grid grid-cols-4 gap-2">
+      <div className="qp-looks grid grid-cols-4 gap-2">
         {ids.map((id) => {
           const style = getPresetThemeStyles(id);
           const label =
@@ -220,7 +220,7 @@ function QuickStyles() {
               // On the panel's surface: the code's own preview takes the
               // ring when chosen, the tile only a soft fill.
               className={cn(
-                "group flex min-w-0 flex-col items-center gap-1.5 rounded-xl p-1.5 pb-2 transition-[background-color,transform] outline-none active:scale-[0.97]",
+                "qp-look group flex min-w-0 flex-col items-center gap-1.5 rounded-xl p-1.5 pb-2 transition-[background-color,transform] outline-none active:scale-[0.97]",
                 "hover:bg-foreground/5 focus-visible:bg-foreground/5 focus-visible:ring-ring/40 focus-visible:ring-[3px]",
                 selected && "bg-foreground/5",
               )}
@@ -234,7 +234,7 @@ function QuickStyles() {
             >
               <span
                 className={cn(
-                  "grid aspect-square w-full place-items-center overflow-hidden rounded-[10px] p-1.5 ring-1 ring-black/5 transition-shadow dark:ring-white/10",
+                  "qp-look-art grid aspect-square w-full place-items-center overflow-hidden rounded-[10px] p-1.5 ring-1 ring-black/5 transition-shadow dark:ring-white/10",
                   selected && "ring-2 ring-foreground dark:ring-foreground",
                 )}
               >
@@ -254,7 +254,7 @@ function QuickStyles() {
               </span>
               <span
                 className={cn(
-                  "text-muted-foreground w-full truncate text-center text-[11px] leading-tight font-medium",
+                  "qp-look-name text-muted-foreground w-full truncate text-center text-[11px] leading-tight font-medium",
                   selected && "text-foreground",
                 )}
               >

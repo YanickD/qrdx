@@ -41,9 +41,11 @@ const scrollAreaClass =
 // A flat strip on the panel's hairline, not a filled box: each tab is its
 // label with a 2px line under the open one. Below about 340px across, the
 // icons drop so the labels still fit.
-const listClass = "flex h-11 w-full gap-0 rounded-none bg-transparent p-0";
+// qp-tabs, qp-tab: the tabs as the app's segmented cells in the clean look
+// (styles/clean-playground.css).
+const listClass = "qp-tablist flex h-11 w-full gap-0 rounded-none bg-transparent p-0";
 const triggerClass =
-  "text-muted-foreground hover:text-foreground data-[state=active]:border-foreground data-[state=active]:text-foreground dark:data-[state=active]:border-foreground h-full flex-auto gap-1.5 rounded-none border-0 border-b-2 border-transparent bg-transparent px-1 text-[13px] shadow-none transition-colors data-[state=active]:bg-transparent data-[state=active]:shadow-none dark:data-[state=active]:bg-transparent [&>svg]:@max-[19.5rem]:hidden";
+  "qp-tab text-muted-foreground hover:text-foreground data-[state=active]:border-foreground data-[state=active]:text-foreground dark:data-[state=active]:border-foreground h-full flex-auto gap-1.5 rounded-none border-0 border-b-2 border-transparent bg-transparent px-1 text-[13px] shadow-none transition-colors data-[state=active]:bg-transparent data-[state=active]:shadow-none dark:data-[state=active]:bg-transparent [&>svg]:@max-[19.5rem]:hidden";
 
 function GenerateTrigger({ thinking }: { thinking: boolean }) {
   const t = useTranslations("editor.qrControlPanel");
@@ -119,7 +121,7 @@ const ThemeControlPanel = ({ styles, onChange }: ThemeControlPanelProps) => {
       onValueChange={(next) => changeTab(next as ControlTab)}
       value={view}
     >
-      <div className="@container border-b px-3">
+      <div className="qp-tabs @container border-b px-3">
         <TabsList className={listClass}>
           <TabsTrigger className={triggerClass} value="content">
             <Edit2 className="size-4" />
@@ -137,7 +139,7 @@ const ThemeControlPanel = ({ styles, onChange }: ThemeControlPanelProps) => {
         </TabsList>
       </div>
       {/* Where this tab sits in the work, in plain words. */}
-      <p className="text-muted-foreground shrink-0 px-4 pt-2.5 text-xs">
+      <p className="qp-step text-muted-foreground shrink-0 px-4 pt-2.5 text-xs">
         {t(`steps.${view}`)}
       </p>
 

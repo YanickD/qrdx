@@ -87,15 +87,16 @@ describe("isCleanPath", () => {
 
 // Dark is the signed-in app's default: the provider starts dark there, and on
 // the pages on the way in (light whatever the theme), so signing in lands
-// dark. Everywhere else, the hosted pages, the scanner and the playground
-// (back in its 9 Dec design, owner 13 Dec) included, the visitor's system
-// decides.
+// dark. Everywhere else, the hosted pages and the scanner included, the
+// visitor's system decides.
 describe("startsDark", () => {
   it("starts the app and the way into it dark, in every language", () => {
     for (const path of [
       "/dashboard",
       "/dashboard/harbor-lane-coffee/codes",
       "/settings/general",
+      "/playground",
+      "/es/playground",
       "/sign-in",
       "/invite/abc",
       "/admin",
@@ -105,12 +106,9 @@ describe("startsDark", () => {
     }
   });
 
-  it("leaves customer pages, public pages, the playground and look-alikes to the system", () => {
+  it("leaves customer pages, public pages and look-alikes to the system", () => {
     for (const path of [
       "/",
-      "/playground",
-      "/es/playground",
-      "/playground/abc123",
       "/p/abc",
       "/q/abc",
       "/portal/abc",

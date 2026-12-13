@@ -38,13 +38,17 @@ export const ACCOUNT_PATHS = [
 ] as const;
 
 /**
- * The signed-in app: the dashboard, settings and the admin (/admin).
+ * The signed-in app: the dashboard, settings, the playground's editor and
+ * the admin (/admin).
  * Both themes, dark the default (owner, 4 Dec 2026): the theme provider
  * starts dark here unless the person picked a theme (app/providers.tsx).
- * The playground isn't one of them: it's back in its 9 Dec design (owner,
- * 13 Dec 2026), where a first visit follows the visitor's system theme.
  */
-export const APP_PATHS = ["/dashboard", "/settings", "/admin"] as const;
+export const APP_PATHS = [
+  "/dashboard",
+  "/settings",
+  "/playground",
+  "/admin",
+] as const;
 
 /** "/es/scan" → "/scan": any language prefix. */
 function withoutLanguage(pathname: string): string {
