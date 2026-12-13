@@ -247,10 +247,14 @@ export function BrandFields({
           disabled={off}
           error={logoError}
           hasImage={Boolean(shownLogo)}
-          hint={tField("sizeHint", {
-            pixels: LOGO_PIXELS,
-            megabytes: LOGO_INPUT_MAX_BYTES / (1024 * 1024),
-          })}
+          hint={
+            canUpload
+              ? tField("sizeHint", {
+                  pixels: LOGO_PIXELS,
+                  megabytes: LOGO_INPUT_MAX_BYTES / (1024 * 1024),
+                })
+              : tField("sizeHintUrl", { pixels: LOGO_PIXELS })
+          }
           onFile={(file) => void onFile(file)}
           onRemove={() => {
             setLogoError(null);

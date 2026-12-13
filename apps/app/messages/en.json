@@ -9639,7 +9639,8 @@
         "use": "Use",
         "cancel": "Cancel",
         "sizeHint": "Square, at least {pixels, number} px, up to {megabytes, number} MB.",
-        "failed": "That didn't work. Please try again."
+        "failed": "That didn't work. Please try again.",
+        "sizeHintUrl": "Square, at least {pixels, number} px."
       }
     },
     "invite": {

@@ -142,10 +142,12 @@ export function WorkspaceLogoField({
         hasImage={Boolean(logo)}
         hint={
           canEdit &&
-          tField("sizeHint", {
-            pixels: LOGO_PIXELS,
-            megabytes: LOGO_INPUT_MAX_BYTES / (1024 * 1024),
-          })
+          (canUpload
+            ? tField("sizeHint", {
+                pixels: LOGO_PIXELS,
+                megabytes: LOGO_INPUT_MAX_BYTES / (1024 * 1024),
+              })
+            : tField("sizeHintUrl", { pixels: LOGO_PIXELS }))
         }
         onFile={onFile}
         onRemove={remove}
