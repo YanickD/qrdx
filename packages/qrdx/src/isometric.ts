@@ -17,9 +17,8 @@
 // Scanning: the tops carry the code, and a decoder reads the picture as the
 // code seen at an angle. The side faces hang into the light gaps in front of
 // each block, so their shades are mixed most of the way toward the plate's
-// colour (`ISOMETRIC_SIDE_MIX`) and the default block height keeps them
-// short of the next module's centre. tests/isometric-decode.test.ts decodes
-// the defaults and the limits with jsQR and ZXing.
+// colour (`ISOMETRIC_SIDE_MIX`), and the views and heights on offer are the
+// ones zbar, jsQR and ZXing read (see `ISOMETRIC_VIEWS`).
 import type { QRProps } from "../types";
 import { DEFAULT_BGCOLOR } from "./constants";
 import { withQRSize } from "./download";
@@ -50,17 +49,15 @@ import { type PaintState, SvgPainter } from "./utils/svg-painter";
  * Camera angles the picture can be drawn from: `azimuth` turns the code
  * about its centre (45 puts a corner toward the viewer, 0 an edge) and
  * `elevation` is how far above the plate the viewer looks from (90 would be
- * straight down). "high" (the default) looks down more steeply than true
- * isometric, which hides less of each gap behind the blocks; "isometric" is
- * the true isometric angle; "front" faces one edge of the code, so only the
- * tops and the front faces show. tests/isometric-decode.test.ts reads every
- * view: zbar, the strictest decoder there, misses round finder eyes and a
- * logo at the true isometric angle, and the gear eye at any turn (as it
- * does a flat gear code turned 15 degrees), which "front" reads.
+ * straight down). "corner" (the default) looks at a corner from 52 degrees
+ * up; "front" faces one edge from 45 degrees up. Both look down more
+ * steeply than true isometric (35.3 degrees), which isn't offered: zbar
+ * misses many codes drawn at that angle, even with low blocks. At "corner"
+ * zbar can't read the gear finder eye, as it can't on a flat gear code
+ * turned 15 degrees; "front" reads it.
  */
 export const ISOMETRIC_VIEWS = {
-  high: { azimuth: 45, elevation: 52 },
-  isometric: { azimuth: 45, elevation: 35.264 },
+  corner: { azimuth: 45, elevation: 52 },
   front: { azimuth: 0, elevation: 45 },
 } as const satisfies Record<string, { azimuth: number; elevation: number }>;
 
@@ -79,7 +76,7 @@ export interface IsometricOptions {
    * and the quiet zone rise, and the dark modules are pockets in them.
    */
   raise?: IsometricRaise;
-  /** The camera angle (default "high", see `ISOMETRIC_VIEWS`). */
+  /** The camera angle (default "corner", see `ISOMETRIC_VIEWS`). */
   view?: IsometricView;
   /** Draws the code's background as a plate with sides (default true). */
   plate?: boolean;
@@ -96,14 +93,17 @@ export const ISOMETRIC_DEFAULTS = {
   size: 1024,
   height: 0.35,
   raise: "dark",
-  view: "high",
+  view: "corner",
   plate: true,
   plateDepth: 1,
   padding: 1,
 } as const satisfies Required<Omit<IsometricOptions, "background">>;
 
-/** Highest and lowest block heights the picture accepts, in modules. */
-export const ISOMETRIC_HEIGHT_LIMITS = { min: 0.05, max: 1 } as const;
+/**
+ * Highest and lowest block heights the picture accepts, in modules. Above
+ * half a module, the front view of a dot code with a logo stops reading.
+ */
+export const ISOMETRIC_HEIGHT_LIMITS = { min: 0.05, max: 0.5 } as const;
 
 /**
  * How far each side face's colour is mixed from its block's colour toward
@@ -112,6 +112,12 @@ export const ISOMETRIC_HEIGHT_LIMITS = { min: 0.05, max: 1 } as const;
  * stay much nearer the gaps' colour than the tops.
  */
 export const ISOMETRIC_SIDE_MIX = { left: 0.7, right: 0.85 } as const;
+
+/**
+ * The same for the walls inside the pockets when the light modules rise:
+ * they sit inside the dark modules, so they lean further to the dark colour.
+ */
+export const ISOMETRIC_POCKET_MIX = { left: 0.7, right: 0.85 } as const;
 
 // ── Geometry helpers ───────────────────────────────────────────────────────
 
@@ -451,6 +457,8 @@ interface WallGroup {
   top: number;
   /** The colour of what the face stands over, which its shade leans to */
   stand: RGBAColor;
+  /** How far the shade leans, by side */
+  mix: { left: number; right: number };
 }
 
 /**
@@ -762,7 +770,7 @@ export function toIsometricSVGString(
       const mid = (group.top + group.bottom) / 2;
       return placePaint(shape.fill, shape.matrix, planeMatrix(cam, mid), {
         toward: group.stand,
-        share: ISOMETRIC_SIDE_MIX[group.side],
+        share: group.mix[group.side],
       });
     };
     const byGroup = new Map<string, Piece[]>();
@@ -873,7 +881,7 @@ export function toIsometricSVGString(
         const s = ink[shape] as Shape;
         const key = `${side}|${isUrl(s.fill) ? `${s.fill}|${matrixKey(s.matrix)}` : s.fill}|${s.alpha}`;
         if (!groups.has(key)) {
-          groups.set(key, { shape, side, bottom: 0, top: h, stand: groundColor });
+          groups.set(key, { shape, side, bottom: 0, top: h, stand: groundColor, mix: ISOMETRIC_SIDE_MIX });
         }
         return key;
       },
@@ -889,7 +897,14 @@ export function toIsometricSVGString(
       groupOf: (_shape, side) => {
         const key = `pocket|${side}`;
         if (!groups.has(key)) {
-          groups.set(key, { shape: 0, side, bottom: 0, top: h, stand: inkColor });
+          groups.set(key, {
+            shape: 0,
+            side,
+            bottom: 0,
+            top: h,
+            stand: inkColor,
+            mix: ISOMETRIC_POCKET_MIX,
+          });
         }
         return key;
       },
@@ -900,12 +915,21 @@ export function toIsometricSVGString(
     }
     if (plate.length > 0) {
       const maskId = `qrdx-iso-mask-${nextId++}`;
-      const holes = ink
-        .map(
-          (shape) =>
-            `<path d="${pathOf(shape.segments, raised)}" fill="#000000"${shape.evenOdd ? ` fill-rule="evenodd"` : ""}/>`
-        )
+      // One path for the holes: separate paths leave a faint seam of the
+      // surface where two holes meet, which reads as a light line
+      const joined = ink
+        .filter((shape) => !shape.evenOdd)
+        .map((shape) => pathOf(shape.segments, raised))
         .join("");
+      const holes = [
+        joined ? `<path d="${joined}" fill="#000000"/>` : "",
+        ...ink
+          .filter((shape) => shape.evenOdd)
+          .map(
+            (shape) =>
+              `<path d="${pathOf(shape.segments, raised)}" fill="#000000" fill-rule="evenodd"/>`
+          ),
+      ].join("");
       const solid = plate
         .map(
           (shape) =>
