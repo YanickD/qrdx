@@ -56,7 +56,7 @@ describe("each scene seen from straight above, as it faces you", () => {
               for (const sx of SAMPLES) {
                 raycaster.set(
                   new THREE.Vector3(x - size / 2 + sx, 100, y - size / 2 + sy),
-                  down
+                  down,
                 );
                 const hit = raycaster
                   .intersectObject(group, true)
@@ -75,10 +75,14 @@ describe("each scene seen from straight above, as it faces you", () => {
                     problems.push(`no part on dark (${x},${y})`);
                   }
                   if (value !== null && value > 0.32) {
-                    problems.push(`light top ${value.toFixed(2)} on dark (${x},${y})`);
+                    problems.push(
+                      `light top ${value.toFixed(2)} on dark (${x},${y})`,
+                    );
                   }
                 } else if (value !== null && value < 0.75) {
-                  problems.push(`part ${value.toFixed(2)} on light (${x},${y})`);
+                  problems.push(
+                    `part ${value.toFixed(2)} on light (${x},${y})`,
+                  );
                 }
               }
             }

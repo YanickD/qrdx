@@ -25,7 +25,7 @@ export interface BlockLimits {
 export function partitionDark(
   dark: readonly (readonly boolean[])[],
   limits: BlockLimits,
-  rand: () => number
+  rand: () => number,
 ): Block[] {
   const size = dark.length;
   const taken = dark.map((row) => row.map(() => false));
@@ -46,7 +46,7 @@ export function partitionDark(
       while (
         runH < limits.maxH &&
         Array.from({ length: w }, (_, i) => free(x + i, y + runH)).every(
-          Boolean
+          Boolean,
         )
       ) {
         runH++;

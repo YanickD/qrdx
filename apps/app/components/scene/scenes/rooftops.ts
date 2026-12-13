@@ -97,7 +97,7 @@ export const rooftops: SceneDefinition = {
       house.position.set(cx, 0, cz);
       const body = new THREE.Mesh(
         new THREE.BoxGeometry(w - inset * 2, wall, d - inset * 2),
-        plaster
+        plaster,
       );
       body.position.y = wall / 2;
       body.castShadow = true;
@@ -110,7 +110,7 @@ export const rooftops: SceneDefinition = {
       const rise = span * (0.42 + rand() * 0.22);
       const roof = new THREE.Mesh(
         gableRoof(length - gap * 2, span - gap * 2, rise),
-        [slate, plaster]
+        [slate, plaster],
       );
       roof.position.y = wall;
       roof.castShadow = true;
@@ -118,8 +118,12 @@ export const rooftops: SceneDefinition = {
       // Snow over the upper part of both slopes, the same pitch, a hair above
       const share = 0.46;
       const cap = new THREE.Mesh(
-        gableRoof(length - gap * 2 - 0.02, (span - gap * 2) * share, rise * share),
-        roofSnow
+        gableRoof(
+          length - gap * 2 - 0.02,
+          (span - gap * 2) * share,
+          rise * share,
+        ),
+        roofSnow,
       );
       cap.position.y = wall + rise * (1 - share) + 0.014;
       cap.castShadow = true;
@@ -135,7 +139,7 @@ export const rooftops: SceneDefinition = {
         const tall = rise * 0.9 + 0.25;
         const chimney = new THREE.Mesh(
           new THREE.BoxGeometry(0.2, tall, 0.2),
-          slate
+          slate,
         );
         const offset = (rand() - 0.5) * (length - 0.6);
         const cxLocal = along ? offset : span * 0.18;
@@ -144,9 +148,13 @@ export const rooftops: SceneDefinition = {
         chimney.castShadow = true;
         const top = new THREE.Mesh(
           new THREE.BoxGeometry(0.22, 0.05, 0.22),
-          roofSnow
+          roofSnow,
         );
-        top.position.set(cxLocal, wall + rise * 0.55 + tall / 2 + 0.02, czLocal);
+        top.position.set(
+          cxLocal,
+          wall + rise * 0.55 + tall / 2 + 0.02,
+          czLocal,
+        );
         roofCaps.push(top);
         house.add(chimney, top);
       }
@@ -194,13 +202,16 @@ export const rooftops: SceneDefinition = {
           item.position.set(px, isDoor ? height / 2 : wall * 0.58, pz);
           house.add(item);
           if (on && lane) {
-            const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.6), pool);
+            const glow = new THREE.Mesh(
+              new THREE.PlaneGeometry(0.8, 0.6),
+              pool,
+            );
             glow.rotation.x = -Math.PI / 2;
             glow.rotation.z = -turn;
             glow.position.set(
               px + nx * (inset + 0.3),
               0.01,
-              pz + nz * (inset + 0.3)
+              pz + nz * (inset + 0.3),
             );
             pools.push(glow);
             house.add(glow);
@@ -211,12 +222,28 @@ export const rooftops: SceneDefinition = {
       // Snow hanging from each eave, only over a lane (a light module)
       const eaves = along
         ? [
-            { dir: 1, count: w, cell: (i: number) => [block.x + i, block.y + block.h] },
-            { dir: -1, count: w, cell: (i: number) => [block.x + i, block.y - 1] },
+            {
+              dir: 1,
+              count: w,
+              cell: (i: number) => [block.x + i, block.y + block.h],
+            },
+            {
+              dir: -1,
+              count: w,
+              cell: (i: number) => [block.x + i, block.y - 1],
+            },
           ]
         : [
-            { dir: 1, count: d, cell: (i: number) => [block.x + block.w, block.y + i] },
-            { dir: -1, count: d, cell: (i: number) => [block.x - 1, block.y + i] },
+            {
+              dir: 1,
+              count: d,
+              cell: (i: number) => [block.x + block.w, block.y + i],
+            },
+            {
+              dir: -1,
+              count: d,
+              cell: (i: number) => [block.x - 1, block.y + i],
+            },
           ];
       for (const eave of eaves) {
         for (let i = 0; i < eave.count; i++) {
@@ -226,7 +253,7 @@ export const rooftops: SceneDefinition = {
           }
           const lip = new THREE.Mesh(
             new THREE.CapsuleGeometry(0.045, 0.86, 4, 8),
-            snow
+            snow,
           );
           lip.rotation.z = Math.PI / 2;
           const edge = (along ? d : w) / 2 + 0.055;
@@ -250,11 +277,15 @@ export const rooftops: SceneDefinition = {
       const angle = rand() * Math.PI * 2;
       const r = half + 0.7 + rand() * 3.5;
       const drift = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), snow);
-      drift.scale.set(0.5 + rand() * 0.8, 0.08 + rand() * 0.1, 0.4 + rand() * 0.5);
+      drift.scale.set(
+        0.5 + rand() * 0.8,
+        0.08 + rand() * 0.1,
+        0.4 + rand() * 0.5,
+      );
       drift.position.set(
         Math.max(-r, Math.min(r, Math.cos(angle) * r * 1.3)),
         0,
-        Math.max(-r, Math.min(r, Math.sin(angle) * r * 1.3))
+        Math.max(-r, Math.min(r, Math.sin(angle) * r * 1.3)),
       );
       drift.rotation.y = rand() * Math.PI;
       drift.receiveShadow = true;

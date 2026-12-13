@@ -18,7 +18,7 @@ describe("scene parts from the code's matrix", () => {
         const blocks = partitionDark(
           dark,
           scene.limits,
-          createRandom(seedFrom(`${id}:${link}`))
+          createRandom(seedFrom(`${id}:${link}`)),
         );
         const covered = dark.map((row) => row.map(() => 0));
         for (const block of blocks) {
@@ -55,7 +55,7 @@ describe("scene parts from the code's matrix", () => {
   it("draws the code for the link exactly as typed", () => {
     // Two links that differ only in case get different codes
     expect(getSceneMatrix("https://qrdx.dev/A").dark).not.toEqual(
-      getSceneMatrix("https://qrdx.dev/a").dark
+      getSceneMatrix("https://qrdx.dev/a").dark,
     );
   });
 });

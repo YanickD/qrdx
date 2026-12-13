@@ -65,7 +65,7 @@ export const towers: SceneDefinition = {
         geometry,
         { w: bw, h: height, d: bd },
         { u: 1, v: 1 },
-        { u: Math.floor(rand() * 16) * 0.5, v: Math.floor(rand() * 16) * 0.5 }
+        { u: Math.floor(rand() * 16) * 0.5, v: Math.floor(rand() * 16) * 0.5 },
       );
       // Sides get the window grid, top and bottom the dark roof
       const tower = new THREE.Mesh(geometry, [
@@ -85,7 +85,7 @@ export const towers: SceneDefinition = {
       // inside the footprint (its top is dark like the roof)
       const shop = new THREE.Mesh(
         new THREE.BoxGeometry(bw + 0.05, 0.3, bd + 0.05),
-        [storefront, storefront, roof, roof, storefront, storefront]
+        [storefront, storefront, roof, roof, storefront, storefront],
       );
       shop.position.set(cx, 0.15, cz);
       shop.receiveShadow = true;
@@ -93,7 +93,7 @@ export const towers: SceneDefinition = {
       // A slim parapet round the roof
       const rim = new THREE.Mesh(
         new THREE.BoxGeometry(bw + 0.02, 0.08, bd + 0.02),
-        plant
+        plant,
       );
       rim.position.set(cx, height + 0.02, cz);
       group.add(rim);
@@ -102,12 +102,12 @@ export const towers: SceneDefinition = {
       if (bw * bd >= 1.5 && rand() < 0.7) {
         const box = new THREE.Mesh(
           new THREE.BoxGeometry(bw * 0.4, 0.22, bd * 0.35),
-          plant
+          plant,
         );
         box.position.set(
           cx + (rand() - 0.5) * bw * 0.4,
           height + 0.11,
-          cz + (rand() - 0.5) * bd * 0.4
+          cz + (rand() - 0.5) * bd * 0.4,
         );
         box.castShadow = true;
         group.add(box);
@@ -115,7 +115,7 @@ export const towers: SceneDefinition = {
       if (landmark > 1) {
         const mast = new THREE.Mesh(
           new THREE.CylinderGeometry(0.025, 0.04, 1.6, 6),
-          plant
+          plant,
         );
         mast.position.set(cx, height + 0.8, cz);
         mast.castShadow = true;
@@ -187,5 +187,8 @@ function windowTexture(rand: () => number) {
     }
     return texture;
   };
-  return { color: toTexture(colorCanvas, true), glow: toTexture(glowCanvas, true) };
+  return {
+    color: toTexture(colorCanvas, true),
+    glow: toTexture(glowCanvas, true),
+  };
 }

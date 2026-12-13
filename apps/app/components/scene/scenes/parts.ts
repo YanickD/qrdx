@@ -20,7 +20,7 @@ export function footprint(block: Block, size: number) {
 export function gableRoof(
   width: number,
   depth: number,
-  height: number
+  height: number,
 ): THREE.BufferGeometry {
   const w = width / 2;
   const d = depth / 2;
@@ -35,7 +35,7 @@ export function gableRoof(
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute(
     "position",
-    new THREE.Float32BufferAttribute([...slopes, ...gables].flat(), 3)
+    new THREE.Float32BufferAttribute([...slopes, ...gables].flat(), 3),
   );
   geometry.addGroup(0, slopes.length, 0);
   geometry.addGroup(slopes.length, gables.length, 1);
@@ -47,7 +47,7 @@ export function gableRoof(
 export function pane(
   width: number,
   height: number,
-  material: THREE.Material
+  material: THREE.Material,
 ): THREE.Mesh {
   return new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.02), material);
 }
@@ -61,7 +61,7 @@ export function worldUVs(
   geometry: THREE.BoxGeometry,
   { w, h, d }: { w: number; h: number; d: number },
   density: { u: number; v: number },
-  offset: { u: number; v: number } = { u: 0, v: 0 }
+  offset: { u: number; v: number } = { u: 0, v: 0 },
 ) {
   const uv = geometry.attributes.uv;
   // BoxGeometry faces: +x, -x, +y, -y, +z, -z, four vertices each
@@ -77,7 +77,7 @@ export function worldUVs(
       uv.setXY(
         index,
         uv.getX(index) * across * density.u + offset.u,
-        uv.getY(index) * h * density.v + offset.v
+        uv.getY(index) * h * density.v + offset.v,
       );
     }
   }
@@ -88,7 +88,7 @@ export function worldUVs(
 export function paintTexture(
   width: number,
   height: number,
-  draw: (context: CanvasRenderingContext2D) => void
+  draw: (context: CanvasRenderingContext2D) => void,
 ): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = width;
@@ -109,7 +109,7 @@ export function paintTexture(
 export function grainTexture(
   base: string,
   rand: () => number,
-  { spread = 8, streaks = false } = {}
+  { spread = 8, streaks = false } = {},
 ): THREE.CanvasTexture {
   return paintTexture(256, 256, (context) => {
     context.fillStyle = base;
@@ -123,7 +123,12 @@ export function grainTexture(
       if (streaks) {
         context.fillRect(0, rand() * 256, 256, 0.6 + rand() * 1.6);
       } else {
-        context.fillRect(rand() * 256, rand() * 256, 1 + rand() * 2, 1 + rand());
+        context.fillRect(
+          rand() * 256,
+          rand() * 256,
+          1 + rand() * 2,
+          1 + rand(),
+        );
       }
     }
   });
@@ -136,7 +141,7 @@ export function grainTexture(
 export function perimeterLamps(
   half: number,
   rand: () => number,
-  { count = 14, height = 1.1 } = {}
+  { count = 14, height = 1.1 } = {},
 ): THREE.Group {
   const group = new THREE.Group();
   const post = new THREE.MeshStandardMaterial({
@@ -156,7 +161,7 @@ export function perimeterLamps(
     const z = Math.max(-r, Math.min(r, Math.sin(angle) * r * 1.42));
     const pole = new THREE.Mesh(
       new THREE.CylinderGeometry(0.03, 0.04, height, 8),
-      post
+      post,
     );
     pole.position.set(x, height / 2, z);
     pole.castShadow = true;
@@ -171,7 +176,7 @@ export function perimeterLamps(
 export function isDark(
   dark: readonly (readonly boolean[])[],
   x: number,
-  y: number
+  y: number,
 ): boolean {
   return y >= 0 && y < dark.length && x >= 0 && x < dark.length && dark[y][x];
 }

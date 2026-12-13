@@ -28,7 +28,7 @@ export const books: SceneDefinition = {
       new THREE.MeshStandardMaterial({ color, roughness, metalness: 0 });
     // Covers close to the bed's tone, so a camera sees one dark run
     const covers = [0x17_19_1e, 0x16_1d_30, 0x1c_1e_23, 0x18_21_1c].map(
-      (color) => matte(color, 0.7)
+      (color) => matte(color, 0.7),
     );
     // Page edges: fine lines of paper
     const pageLines = paintTexture(64, 64, (context) => {
@@ -54,24 +54,25 @@ export const books: SceneDefinition = {
       ["#1f2c4d", "#d9d2c2"],
       ["#155dfc", "#f4f1ea"],
     ] as const;
-    const spines = spineCloths.map(([cloth, ink], index) =>
-      new THREE.MeshStandardMaterial({
-        map: paintTexture(128, 32, (context) => {
-          context.fillStyle = cloth;
-          context.fillRect(0, 0, 128, 32);
-          context.fillStyle = ink;
-          for (const x of [10, 15, 110, 115]) {
-            context.fillRect(x, 4, 2, 24);
-          }
-          if (index % 2 === 0) {
-            context.fillRect(48, 12, 32, 8);
-          } else {
-            context.fillRect(40, 14, 48, 2);
-            context.fillRect(52, 18, 24, 2);
-          }
+    const spines = spineCloths.map(
+      ([cloth, ink], index) =>
+        new THREE.MeshStandardMaterial({
+          map: paintTexture(128, 32, (context) => {
+            context.fillStyle = cloth;
+            context.fillRect(0, 0, 128, 32);
+            context.fillStyle = ink;
+            for (const x of [10, 15, 110, 115]) {
+              context.fillRect(x, 4, 2, 24);
+            }
+            if (index % 2 === 0) {
+              context.fillRect(48, 12, 32, 8);
+            } else {
+              context.fillRect(40, 14, 48, 2);
+              context.fillRect(52, 18, 24, 2);
+            }
+          }),
+          roughness: 0.8,
         }),
-        roughness: 0.8,
-      })
     );
     const marker = matte(0x15_5d_fc, 0.5);
     // Books turn a few degrees at most, and stay inside their footprint
@@ -105,7 +106,7 @@ export const books: SceneDefinition = {
         book.position.set(
           cx + (rand() - 0.5) * slide,
           y + thick / 2,
-          cz + (rand() - 0.5) * slide
+          cz + (rand() - 0.5) * slide,
         );
         book.rotation.y = turn + (rand() < 0.5 ? 0 : Math.PI);
         book.castShadow = true;
@@ -115,13 +116,9 @@ export const books: SceneDefinition = {
           // A ribbon marker down the page edge
           const ribbon = new THREE.Mesh(
             new THREE.BoxGeometry(0.05, thick * 0.5 + 0.18, 0.012),
-            marker
+            marker,
           );
-          ribbon.position.set(
-            (rand() - 0.5) * bw * 0.5,
-            -0.09,
-            bd / 2 + 0.007
-          );
+          ribbon.position.set((rand() - 0.5) * bw * 0.5, -0.09, bd / 2 + 0.007);
           book.add(ribbon);
         }
         y += thick;

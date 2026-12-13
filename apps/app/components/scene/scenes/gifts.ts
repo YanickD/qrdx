@@ -32,7 +32,7 @@ export const gifts: SceneDefinition = {
     const paperOf = (
       base: string,
       mark: string,
-      kind: "dots" | "stripes" | "plain"
+      kind: "dots" | "stripes" | "plain",
     ) =>
       new THREE.MeshStandardMaterial({
         map: paintTexture(64, 64, (context) => {
@@ -87,12 +87,12 @@ export const gifts: SceneDefinition = {
       const bodyGeometry = new THREE.BoxGeometry(
         w - 0.14,
         height - 0.12,
-        d - 0.14
+        d - 0.14,
       );
       worldUVs(
         bodyGeometry,
         { w: w - 0.14, h: height - 0.12, d: d - 0.14 },
-        { u: 2.5, v: 2.5 }
+        { u: 2.5, v: 2.5 },
       );
       const body = new THREE.Mesh(bodyGeometry, wrap.paper);
       body.position.y = (height - 0.12) / 2;
@@ -101,7 +101,7 @@ export const gifts: SceneDefinition = {
       box.add(body);
       const lid = new THREE.Mesh(
         new THREE.BoxGeometry(w - 0.06, 0.16, d - 0.06),
-        lidMaterial
+        lidMaterial,
       );
       lid.position.y = height - 0.08;
       lid.castShadow = true;
@@ -115,12 +115,12 @@ export const gifts: SceneDefinition = {
       const off = w > d ? (rand() - 0.5) * (w - small) * 0.5 : 0;
       const across = new THREE.Mesh(
         new THREE.BoxGeometry(w - 0.13, bodyHeight, band),
-        ribbon
+        ribbon,
       );
       across.position.y = bodyHeight / 2;
       const down = new THREE.Mesh(
         new THREE.BoxGeometry(band, bodyHeight, d - 0.13),
-        ribbon
+        ribbon,
       );
       down.position.set(off, bodyHeight / 2, 0);
       box.add(across, down);
@@ -134,12 +134,12 @@ export const gifts: SceneDefinition = {
         for (const side of [-1, 1]) {
           const bow = new THREE.Mesh(
             new THREE.TorusGeometry(loop, tube, 10, 24),
-            satin
+            satin,
           );
           bow.position.set(
             crossX + side * loop * 0.85,
             height + loop * 0.55,
-            crossZ
+            crossZ,
           );
           bow.rotation.set(0, side * 0.5, side * 0.55);
           bow.scale.set(1, 0.8, 0.6);
@@ -150,12 +150,12 @@ export const gifts: SceneDefinition = {
         for (const side of [-1, 1]) {
           const tail = new THREE.Mesh(
             new THREE.BoxGeometry(band * 0.8, bodyHeight * 0.55, 0.01),
-            ribbon
+            ribbon,
           );
           tail.position.set(
             crossX + side * band * 0.9,
             bodyHeight * 0.68,
-            (d - 0.14) / 2 + 0.008
+            (d - 0.14) / 2 + 0.008,
           );
           tail.rotation.z = side * 0.16;
           box.add(tail);
@@ -165,22 +165,22 @@ export const gifts: SceneDefinition = {
       if (rand() < 0.22) {
         const tag = new THREE.Mesh(
           new THREE.BoxGeometry(0.2, 0.12, 0.006),
-          tagCard
+          tagCard,
         );
         tag.position.set(
           (rand() - 0.5) * (w - 0.5),
           bodyHeight * 0.45,
-          (d - 0.14) / 2 + 0.012
+          (d - 0.14) / 2 + 0.012,
         );
         tag.rotation.z = (rand() - 0.5) * 0.5;
         const string = new THREE.Mesh(
           new THREE.BoxGeometry(0.008, bodyHeight * 0.4, 0.004),
-          tagString
+          tagString,
         );
         string.position.set(
           tag.position.x,
           bodyHeight * 0.68,
-          (d - 0.14) / 2 + 0.01
+          (d - 0.14) / 2 + 0.01,
         );
         box.add(tag, string);
       }

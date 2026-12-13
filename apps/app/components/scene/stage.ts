@@ -38,7 +38,7 @@ const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 
 export function createStage(
   canvas: HTMLCanvasElement,
-  { link, motion = true, scene: definition }: StageOptions
+  { link, motion = true, scene: definition }: StageOptions,
 ): Stage {
   const matrix = getSceneMatrix(link);
   const rand = createRandom(seedFrom(`${definition.id}:${link}`));
@@ -71,12 +71,12 @@ export function createStage(
   const hemisphere = new THREE.HemisphereLight(
     definition.hemisphere.sky,
     definition.hemisphere.bounce,
-    definition.hemisphere.intensity
+    definition.hemisphere.intensity,
   );
   scene.add(hemisphere);
   const sun = new THREE.DirectionalLight(
     definition.sun.color,
-    definition.sun.intensity
+    definition.sun.intensity,
   );
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -118,14 +118,13 @@ export function createStage(
     const { angled } = definition;
     // The perspective flattens late, so the scene keeps its depth while it turns
     const fov = Math.exp(
-      lerp(Math.log(angled.fov), Math.log(FACED_FOV), t ** 1.6)
+      lerp(Math.log(angled.fov), Math.log(FACED_FOV), t ** 1.6),
     );
     const radius = lerp(half * angled.zoom, half * 1.0, t);
     const pitch = lerp(angled.pitch, 90, t);
     const yaw = lerp(angled.yaw, 0, t);
     const aspect =
-      aspectOverride ??
-      canvas.clientWidth / Math.max(1, canvas.clientHeight);
+      aspectOverride ?? canvas.clientWidth / Math.max(1, canvas.clientHeight);
     const tanV = Math.tan((fov / 2) * DEG);
     const distance = radius / Math.min(tanV, tanV * aspect);
     camera.fov = fov;
@@ -170,7 +169,7 @@ export function createStage(
     sun.position.set(
       Math.cos(elevation) * Math.sin(azimuth) * 60,
       Math.sin(elevation) * 60,
-      Math.cos(elevation) * Math.cos(azimuth) * 60
+      Math.cos(elevation) * Math.cos(azimuth) * 60,
     );
     parts.userData.onTurn?.(t);
     if (snow) {
@@ -261,7 +260,7 @@ function createSky(top: number, horizon: number): THREE.CanvasTexture {
 function createGround(
   color: number,
   half: number,
-  map?: THREE.Texture
+  map?: THREE.Texture,
 ): THREE.Object3D {
   const extent = half * 10;
   if (map) {
@@ -274,7 +273,7 @@ function createGround(
   });
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(extent, extent),
-    material
+    material,
   );
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
@@ -286,7 +285,7 @@ function createGround(
   // grain inside a light module reads as an edge to a camera
   const sheet = new THREE.Mesh(
     new THREE.PlaneGeometry(half * 2, half * 2),
-    new THREE.MeshStandardMaterial({ color, roughness: 1 })
+    new THREE.MeshStandardMaterial({ color, roughness: 1 }),
   );
   sheet.rotation.x = -Math.PI / 2;
   sheet.position.y = 0.002;
@@ -305,7 +304,7 @@ function createGround(
  */
 function createBed(
   dark: readonly (readonly boolean[])[],
-  color: number
+  color: number,
 ): THREE.Mesh {
   const size = dark.length;
   const positions: number[] = [];
@@ -325,12 +324,12 @@ function createBed(
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute(
     "position",
-    new THREE.Float32BufferAttribute(positions, 3)
+    new THREE.Float32BufferAttribute(positions, 3),
   );
   geometry.computeVertexNormals();
   const bed = new THREE.Mesh(
     geometry,
-    new THREE.MeshStandardMaterial({ color, roughness: 1 })
+    new THREE.MeshStandardMaterial({ color, roughness: 1 }),
   );
   bed.position.y = 0.004;
   bed.receiveShadow = true;
