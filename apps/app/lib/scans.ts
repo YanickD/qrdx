@@ -464,6 +464,24 @@ export type ScanFilter = string | SQL;
 const scanFilterSql = (filter: ScanFilter): SQL =>
   typeof filter === "string" ? eq(qrScan.qrCodeId, filter) : filter;
 
+/**
+ * Whether there are scans from before `before` (of one code, or of the codes
+ * a condition selects): a plan's window starts there, so the analytics
+ * pages show the older ones as locked rather than leaving them out without
+ * a word. One read of the (qr_code_id, scanned_at) index for a code.
+ */
+export async function hasScansBefore(
+  filter: ScanFilter,
+  before: Date,
+): Promise<boolean> {
+  const [row] = await db
+    .select({ id: qrScan.id })
+    .from(qrScan)
+    .where(and(scanFilterSql(filter), lt(qrScan.scannedAt, before)))
+    .limit(1);
+  return Boolean(row);
+}
+
 /** A valid IANA time zone, or "UTC". */
 export function normalizeTimeZone(value: unknown): string {
   if (

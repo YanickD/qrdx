@@ -2,16 +2,13 @@
 
 import { authClient } from "@repo/auth/client";
 import { toast } from "@repo/design-system";
-import {
-  FinderTrace,
-  ModuleOrbit,
-} from "@repo/design-system/components/loaders";
+import { ModuleOrbit } from "@repo/design-system/components/loaders";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Input } from "@repo/design-system/components/ui/input";
-import { GalleryEdit } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { type FormEvent, useRef, useState } from "react";
+import { type FormEvent, useState } from "react";
+import { IdentityImageField } from "@/components/image-field/identity-image-field";
 import {
   AVATAR_INPUT_ACCEPT,
   AVATAR_INPUT_MAX_BYTES,
@@ -72,120 +69,98 @@ function Avatar({
 
 function AvatarField({ profile }: { profile: ProfileView }) {
   const t = useTranslations("app.settings.account.profileSection");
+  const tField = useTranslations("app.workspaces.imageField");
   const router = useRouter();
   const { refetch } = authClient.useSession();
-  const inputRef = useRef<HTMLInputElement>(null);
   const [image, setImage] = useState(profile.image);
-  const [busy, setBusy] = useState<"upload" | "remove" | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   // The header avatar (session) and server-rendered parts catch up in the background.
   const done = (message: string) => {
+    setError(null);
     toast.success(message);
     void refetch();
     router.refresh();
   };
 
-  const onFile = async (file: File | undefined) => {
-    if (!file) return;
+  const onFile = async (file: File) => {
     if (file.size > AVATAR_INPUT_MAX_BYTES) {
-      toast.error(t("chooseAPictureUnder10"));
+      setError(t("chooseAPictureUnder10"));
       return;
     }
-    setBusy("upload");
+    setBusy(true);
+    setError(null);
     try {
       let blob: Blob;
       try {
         blob = await squareImage(file, AVATAR_PIXELS);
       } catch {
-        toast.error(t("weCouldntReadThatPicture"));
+        setError(t("weCouldntReadThatPicture"));
         return;
       }
       if (blob.size > AVATAR_MAX_BYTES) {
-        toast.error(t("thatPictureIsTooLarge"));
+        setError(t("thatPictureIsTooLarge"));
         return;
       }
       const form = new FormData();
       form.append("avatar", new File([blob], "avatar", { type: blob.type }));
       const result = await uploadAvatar(form);
       if (!result.ok) {
-        toast.error(result.error);
+        setError(result.error);
         return;
       }
       setImage(result.image ?? null);
       done("Picture updated");
+    } catch {
+      // The request itself failed (offline, the server down): say so under the image.
+      setError(tField("failed"));
     } finally {
-      setBusy(null);
-      if (inputRef.current) inputRef.current.value = "";
+      setBusy(false);
     }
   };
 
   const onRemove = async () => {
-    setBusy("remove");
+    setBusy(true);
+    setError(null);
     try {
       const result = await removeAvatar();
       if (!result.ok) {
-        toast.error(result.error);
+        setError(result.error);
         return;
       }
       setImage(null);
       done("Picture removed");
+    } catch {
+      // The request itself failed (offline, the server down): say so under the image.
+      setError(tField("failed"));
     } finally {
-      setBusy(null);
+      setBusy(false);
     }
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-4">
-      <Avatar email={profile.email} image={image} name={profile.name} />
-      <div className="space-y-2">
-        <div className="flex flex-wrap gap-2">
-          {profile.canUpload && (
-            <>
-              <input
-                accept={AVATAR_INPUT_ACCEPT}
-                className="sr-only"
-                id="avatar-file"
-                onChange={(event) => onFile(event.target.files?.[0])}
-                ref={inputRef}
-                tabIndex={-1}
-                type="file"
-              />
-              <Button
-                disabled={busy !== null}
-                onClick={() => inputRef.current?.click()}
-                size="sm"
-                variant="outline"
-              >
-                {busy === "upload" ? (
-                  <FinderTrace aria-hidden />
-                ) : (
-                  <GalleryEdit aria-hidden />
-                )}
-                {image ? t("changePicture") : t("uploadPicture")}
-              </Button>
-            </>
-          )}
-          {image && (
-            <Button
-              disabled={busy !== null}
-              onClick={onRemove}
-              size="sm"
-              variant="ghost"
-            >
-              {busy === "remove" && <ModuleOrbit aria-hidden />}
-              {t("remove")}
-            </Button>
-          )}
-        </div>
-        <p className="qs-help text-muted-foreground text-xs">
-          {profile.canUpload
-            ? t("pngJpegOrWebpWe")
-            : image
-              ? t("pictureUploadsArentSetUp")
-              : t("yourInitialsAreShownPicture")}
-        </p>
-      </div>
-    </div>
+    <IdentityImageField
+      accept={AVATAR_INPUT_ACCEPT}
+      busy={busy}
+      canUpload={profile.canUpload}
+      error={error}
+      hasImage={Boolean(image)}
+      hint={
+        profile.canUpload
+          ? tField("sizeHint", {
+              pixels: AVATAR_PIXELS,
+              megabytes: AVATAR_INPUT_MAX_BYTES / (1024 * 1024),
+            })
+          : t("pictureUploadsArentSetUp")
+      }
+      onFile={onFile}
+      onRemove={onRemove}
+      picture={
+        <Avatar email={profile.email} image={image} name={profile.name} />
+      }
+      shape="circle"
+    />
   );
 }
 
@@ -251,7 +226,7 @@ export function ProfileSection({ profile }: { profile: ProfileView }) {
       id="profile"
       title={t("profile")}
     >
-      <SettingsRow description={t("shownInTheHeaderAnd")} label={t("picture")}>
+      <SettingsRow label={t("picture")}>
         <AvatarField profile={profile} />
       </SettingsRow>
       <SettingsRow

@@ -130,6 +130,7 @@ const (
 	Range7Days   ScanRange = "7d"
 	Range30Days  ScanRange = "30d"
 	Range90Days  ScanRange = "90d"
+	Range6Months ScanRange = "6m"
 	Range365Days ScanRange = "365d"
 	Range3Years  ScanRange = "1095d"
 	RangeAll     ScanRange = "all"

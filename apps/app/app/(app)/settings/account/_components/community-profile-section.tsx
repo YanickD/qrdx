@@ -17,7 +17,9 @@ import {
   profilePath,
 } from "@/lib/community/handles";
 import type { MyCommunityProfile } from "@/lib/community/profiles";
-import { SettingsRow, SettingsSection } from "./settings-section";
+import { SettingsPill, SettingsRow, SettingsSection } from "./settings-section";
+
+const FORM_ID = "community-profile-form";
 
 /**
  * The public creator profile: an opt-in handle (/community/@handle), the
@@ -92,10 +94,40 @@ export function CommunityProfileSection({
   return (
     <SettingsSection
       description={t("howYouAppearOnWhat")}
+      footer={
+        <>
+          {profile.handle && (
+            <Button
+              disabled={saving}
+              onClick={() => void save({ handle: "" })}
+              type="button"
+              variant="outline"
+            >
+              {t("releaseHandle")}
+            </Button>
+          )}
+          <Button disabled={saving} form={FORM_ID} type="submit">
+            {saving && <ModuleOrbit aria-hidden className="size-4" />}
+            {t("save")}
+          </Button>
+        </>
+      }
       id="community"
+      note={
+        error && (
+          <span className="text-destructive" role="alert">
+            {error}
+          </span>
+        )
+      }
+      status={
+        <SettingsPill on={Boolean(profile.handle)}>
+          {profile.handle ? t("publicPage") : t("noPublicPage")}
+        </SettingsPill>
+      }
       title={t("communityProfile")}
     >
-      <form className="divide-y" onSubmit={submit}>
+      <form className="divide-y" id={FORM_ID} onSubmit={submit}>
         <SettingsRow
           description={t("givesYouAPublicPage")}
           htmlFor="community-handle"
@@ -166,27 +198,6 @@ export function CommunityProfileSection({
             </label>
           </div>
         </SettingsRow>
-        <div className="flex flex-wrap items-center justify-end gap-3 py-4">
-          {error && (
-            <p className="text-destructive me-auto text-sm" role="alert">
-              {error}
-            </p>
-          )}
-          {profile.handle && (
-            <Button
-              disabled={saving}
-              onClick={() => void save({ handle: "" })}
-              type="button"
-              variant="outline"
-            >
-              {t("releaseHandle")}
-            </Button>
-          )}
-          <Button disabled={saving} type="submit">
-            {saving && <ModuleOrbit aria-hidden className="size-4" />}
-            {t("save")}
-          </Button>
-        </div>
       </form>
     </SettingsSection>
   );

@@ -185,8 +185,23 @@ describe("the main buttons and links name their own surface", () => {
   const read = (file: string) => readFileSync(join(APP, file), "utf8");
 
   it.each([
-    ["components/get-pro-dialog.tsx", 'surface="get_pro_dialog"'],
-    ["components/get-pro-dialog.tsx", 'pricingHref("get_pro_dialog")'],
+    // The dialog's own surface unless the gate that opens it names one.
+    ["components/get-pro-dialog.tsx", 'surface = "get_pro_dialog"'],
+    ["components/get-pro-dialog.tsx", "surface={surface}"],
+    ["components/get-pro-dialog.tsx", "pricingHref(surface)"],
+    ["store/get-pro-dialog-store.ts", '"get_pro_dialog"'],
+    [
+      "app/(app)/dashboard/codes/[id]/_components/analytics-lock.tsx",
+      'surface="analytics_lock"',
+    ],
+    [
+      "app/(app)/dashboard/codes/[id]/_components/analytics-tab.tsx",
+      'surface="analytics_locked"',
+    ],
+    [
+      "app/(app)/dashboard/analytics/_components/analytics-view.tsx",
+      'surface="analytics_lock"',
+    ],
     ["components/limits/limit-dialog.tsx", 'surface="limit_dialog"'],
     ["components/limits/inline-limit.tsx", 'surface="inline_limit"'],
     [
@@ -233,8 +248,8 @@ describe("pricing_opened and upgrade_clicked", () => {
     ["components/get-pro-cta.tsx", '"header_get_pro"'],
     ["components/app-shell/upgrade-row.tsx", '"sidebar_upgrade"'],
     ["app/(app)/dashboard/_components/home/code-live-card.tsx", '"home_card"'],
-    ["components/get-pro-dialog.tsx", '"get_pro_dialog"'],
-    // A limit's link, with the surface it's given
+    // The dialog and a limit's link, with the surface they're given
+    ["components/get-pro-dialog.tsx", ""],
     ["components/limits/upgrade-button.tsx", ""],
   ])("a link to /pricing sends pricing_opened: %s", (file, surface) => {
     const source = read(file);

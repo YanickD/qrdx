@@ -136,7 +136,7 @@ export function CodeActionsMenu({
   const archived = code.archivedAt !== null;
   const trashed = Boolean(code.deletedAt);
   // A frozen code (lib/freeze) offers nothing the server refuses: no edit
-  // of its link, design or settings; pause, resume, archive, export and
+  // of its link, design or settings; pause, resume, archive, download and
   // delete stay (row-state.ts).
   const menu = codeMenuState(code, canWrite);
   const { paused } = menu;

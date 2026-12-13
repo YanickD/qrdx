@@ -106,15 +106,21 @@ export function CodeQr({
   );
 }
 
-export async function downloadCodeQr(
-  code: { slug: string; shortLink: string; style: ThemeStyles | null },
+/**
+ * Any value in a saved design (the default look for `null`) as a file, the
+ * way saved codes download: the engine's own download at 1,024 px.
+ */
+export async function downloadStyledQr(
+  value: string,
+  style: ThemeStyles | null,
   format: CodeImageFormat,
+  filename: string,
 ): Promise<void> {
-  const s = resolveStyle(code.style);
+  const s = resolveStyle(style);
   await downloadQRCode(
     {
       ...getQRData({
-        value: code.shortLink,
+        value,
         fgColor: s.fgColor,
         bgColor: s.bgColor,
         eyeColor: s.eyeColor,
@@ -124,7 +130,7 @@ export async function downloadCodeQr(
         logo: s.customLogo ?? DEFAULT_QR_LOGO,
         margin: s.margin,
         level: s.level,
-        ...styleEngineOptions(s, code.shortLink),
+        ...styleEngineOptions(s, value),
       }),
       level: s.level,
       cornerEyePattern: s.cornerEyePattern,
@@ -134,8 +140,21 @@ export async function downloadCodeQr(
     {
       format,
       size: { width: DOWNLOAD_SIZE, height: DOWNLOAD_SIZE },
-      filename: `qrdx-${code.slug}${DOWNLOAD_FORMATS[format].nameSuffix ?? ""}.${DOWNLOAD_FORMATS[format].extension}`,
+      filename: `${filename}${DOWNLOAD_FORMATS[format].nameSuffix ?? ""}.${DOWNLOAD_FORMATS[format].extension}`,
     },
+  );
+}
+
+export async function downloadCodeQr(
+  code: { slug: string; shortLink: string; style: ThemeStyles | null },
+  format: CodeImageFormat,
+): Promise<void> {
+  const s = resolveStyle(code.style);
+  await downloadStyledQr(
+    code.shortLink,
+    code.style,
+    format,
+    `qrdx-${code.slug}`,
   );
   soundEvent("download");
   // Home's first steps: "Download it for print" is done (first-steps-card.tsx).

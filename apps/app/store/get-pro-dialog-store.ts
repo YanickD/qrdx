@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import type { KnownCheckoutSurface } from "@/lib/checkout-surface";
 import type { PaidPlan } from "@/lib/pricing";
 
 /**
@@ -17,7 +18,14 @@ export interface UpgradeDialogOptions {
    * doesn't offer one.
    */
   ai?: boolean;
+  /**
+   * The gate that opened it, recorded with a checkout started from it
+   * (lib/checkout-surface.ts); "get_pro_dialog" when not said.
+   */
+  surface?: KnownCheckoutSurface;
 }
+
+const DIALOG_SURFACE: KnownCheckoutSurface = "get_pro_dialog";
 
 interface GetProDialogState {
   isOpen: boolean;
@@ -26,6 +34,8 @@ interface GetProDialogState {
   payer: UpgradePayer;
   /** An AI allowance's gate (UpgradeDialogOptions.ai) */
   ai: boolean;
+  /** The gate that opened it (UpgradeDialogOptions.surface) */
+  surface: KnownCheckoutSurface;
   /**
    * The app shell's answer for the open workspace (an owner or billing
    * member: PlanLimitsProvider sets it); null outside the shell.
@@ -44,15 +54,23 @@ export const useGetProDialogStore = create<GetProDialogState>()((set) => ({
   plan: "pro",
   payer: "workspace",
   ai: false,
+  surface: DIALOG_SURFACE,
   shellCanUpgrade: null,
   openGetProDialog: () =>
-    set({ isOpen: true, plan: "pro", payer: "workspace", ai: false }),
+    set({
+      isOpen: true,
+      plan: "pro",
+      payer: "workspace",
+      ai: false,
+      surface: DIALOG_SURFACE,
+    }),
   openUpgradeDialog: (plan, options = {}) =>
     set({
       isOpen: true,
       plan: plan === "business" ? "business" : "pro",
       payer: options.payer ?? "workspace",
       ai: options.ai ?? false,
+      surface: options.surface ?? DIALOG_SURFACE,
     }),
   closeGetProDialog: () => set({ isOpen: false }),
   setShellCanUpgrade: (value) => set({ shellCanUpgrade: value }),

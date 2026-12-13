@@ -31,7 +31,7 @@ import {
   buildUpgradeHighlights,
   type ProHighlight,
 } from "@/components/sections/pricing/upgrade-highlights";
-import { pricingHref } from "@/lib/checkout-surface";
+import { type KnownCheckoutSurface, pricingHref } from "@/lib/checkout-surface";
 import { easterEggUrl } from "@/lib/easter-eggs";
 import { useSubscription } from "@/lib/hooks/use-subscription";
 import { PAID_PLANS, type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
@@ -54,6 +54,8 @@ interface GetProDialogProps {
   shellCanUpgrade?: boolean | null;
   /** An AI allowance's gate: no Pro trial offered (it doesn't lift it) */
   ai?: boolean;
+  /** The gate that opened it, recorded with a checkout (lib/checkout-surface.ts) */
+  surface?: KnownCheckoutSurface;
 }
 
 export function GetProDialog({
@@ -63,6 +65,7 @@ export function GetProDialog({
   payer = "workspace",
   shellCanUpgrade = null,
   ai = false,
+  surface = "get_pro_dialog",
 }: GetProDialogProps) {
   const t = useTranslations("nav.getProDialog");
   // Headline features; nothing this deployment can't offer (custom domains,
@@ -234,7 +237,7 @@ export function GetProDialog({
                 <CheckoutButtons
                   onNavigate={onClose}
                   plan={plan}
-                  surface="get_pro_dialog"
+                  surface={surface}
                   waiting={waiting}
                 />
               )}
@@ -242,7 +245,7 @@ export function GetProDialog({
                 <ProPreviewButton
                   onStarted={onClose}
                   size="default"
-                  source="get_pro_dialog"
+                  source={surface}
                 />
               )}
               {askOwner && (
@@ -257,10 +260,8 @@ export function GetProDialog({
                   variant={checkout ? "ghost" : "default"}
                 >
                   <Link
-                    href={pricingHref("get_pro_dialog")}
-                    onClick={() =>
-                      track("pricing_opened", { surface: "get_pro_dialog" })
-                    }
+                    href={pricingHref(surface)}
+                    onClick={() => track("pricing_opened", { surface })}
                     onNavigate={onClose}
                   >
                     {t("comparePlansAndPrices")}

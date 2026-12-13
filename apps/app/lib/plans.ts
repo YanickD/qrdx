@@ -43,7 +43,8 @@ import {
  * a failed payment or a cancellation; scans are unlimited and never paused.
  * One bound (lib/freeze): a workspace that moves to Free from the effective
  * date with more active codes than Free includes keeps only that many
- * editable and measured; the rest redirect but are frozen.
+ * editable, with analytics to read; the rest redirect and record scans but
+ * are frozen.
  *
  * Pro preview (lib/pro-preview.ts): until 13 Dec 2026 someone who never
  * had a subscription could start 14 days of Pro once, without a card (Pro's

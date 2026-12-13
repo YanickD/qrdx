@@ -235,7 +235,7 @@
       "start": "Dùng thử Pro miễn phí {days, number} ngày",
       "note": "Bạn cần thêm thẻ. Sau thời gian dùng thử, Pro sẽ là {interval, select, year {{price} một năm} other {{price} một tháng}} trừ khi bạn hủy trong Manage billing trước khi hết hạn dùng thử, và bạn sẽ nhận email nhắc nhở {reminderDays, number} ngày trước đó.",
       "noteNoPrice": "Bạn cần thêm thẻ. Sau thời gian dùng thử, giá của Pro sẽ được tính phí trừ khi bạn hủy trong Manage billing trước khi hết hạn dùng thử, và bạn sẽ nhận email nhắc nhở {reminderDays, number} ngày trước đó.",
-      "whenItEnds": "Trong thời gian dùng thử, AI art và AI chat chỉ có hạn mức của gói Miễn phí. Nếu bạn hủy, bạn sẽ chuyển về gói Miễn phí và các mã của bạn vẫn tiếp tục chuyển hướng; từ {freezeFromDate}, các mã vượt quá giới hạn của gói Miễn phí sẽ bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã cần giữ lại.",
+      "whenItEnds": "Trong thời gian dùng thử, tính năng nghệ thuật AI và trò chuyện AI vẫn giữ ở hạn mức của gói Miễn phí. Nếu bạn hủy, bạn sẽ chuyển sang gói Miễn phí và các mã của bạn vẫn tiếp tục chuyển hướng; từ {freezeFromDate}, các mã vượt quá giới hạn của gói Miễn phí sẽ bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã cần giữ: các mã này vẫn tiếp tục ghi lại lượt quét, nhưng bạn cần nâng cấp để xem các lượt quét đó.",
       "started": "Bản dùng thử Pro của bạn kéo dài đến {date}. Sau đó là {interval, select, year {{price} một năm} other {{price} một tháng}}, trừ khi bạn hủy trong Manage billing trước thời điểm đó.",
       "errors": {
         "alreadyUsed": "Tài khoản này đã từng dùng thử miễn phí, xem trước Pro hoặc có gói đăng ký, nên không thể bắt đầu dùng thử. Bạn vẫn có thể nâng cấp lên Pro.",
@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Lưu trữ một mã để có thêm chỗ.} landingPages {Xóa một trang để có thêm chỗ.} storage {Xóa các tệp bạn không cần nữa để có thêm chỗ.} teamSeats {Thu hồi một lời mời đang chờ để có thêm chỗ.} customDomains {Gỡ một tên miền để có thêm chỗ.} savedThemes {Xóa một chủ đề để có thêm chỗ.} oauthApps {Xóa một ứng dụng để có thêm chỗ.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Các mã hiện có vẫn tiếp tục chuyển hướng.} landingPages {Các trang hiện có vẫn hoạt động.} formResponses {Các trang vẫn hoạt động. Biểu mẫu sẽ nhận phản hồi trở lại sau khi đặt lại.} storage {Các tệp bạn đã tải lên vẫn khả dụng.} customDomains {Các tên miền đã kết nối vẫn hoạt động.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "Tìm hiểu thêm"
     }
   },
   "community": {
@@ -4699,7 +4702,6 @@
           "theDownloadWasInterruptedPlease": "Quá trình tải xuống đã bị gián đoạn. Vui lòng thử lại."
         },
         "profileSection": {
-          "remove": "Xóa",
           "save": "Lưu",
           "yourNameOrTheName": "Tên của bạn hoặc tên mà nhóm vẫn gọi bạn.",
           "verified": "Đã xác minh",
@@ -4710,16 +4712,11 @@
           "yourName": "Tên của bạn",
           "howYouAppearInQrdx": "Cách bạn hiển thị trong QRdx và với mọi người trong nhóm của bạn.",
           "profile": "Hồ sơ",
-          "shownInTheHeaderAnd": "Hiển thị ở phần đầu trang và trong danh sách thành viên nhóm.",
           "picture": "Ảnh",
           "name": "Tên",
           "signInCodesAndTeam": "Mã đăng nhập và lời mời vào nhóm sẽ được gửi đến đây.",
           "email": "Email",
-          "changePicture": "Đổi ảnh",
-          "uploadPicture": "Tải ảnh lên",
-          "pngJpegOrWebpWe": "PNG, JPEG hoặc WebP. Chúng tôi sẽ cắt ảnh thành hình vuông.",
           "pictureUploadsArentSetUp": "Máy chủ này chưa thiết lập tính năng tải ảnh lên.",
-          "yourInitialsAreShownPicture": "Chữ cái đầu tên của bạn được hiển thị. Máy chủ này chưa thiết lập tính năng tải ảnh lên.",
           "chooseAPictureUnder10": "Hãy chọn ảnh dưới 10 MB.",
           "weCouldntReadThatPicture": "Chúng tôi không đọc được ảnh đó. Hãy thử ảnh PNG hoặc JPEG.",
           "thatPictureIsTooLarge": "Ảnh đó quá lớn. Hãy thử ảnh nhỏ hơn.",
@@ -4938,7 +4935,6 @@
           "affiliateProgram": "Chương trình tiếp thị liên kết",
           "shareQrdxAndEarnA": "Chia sẻ QRdx và nhận hoa hồng trên số tiền những người bạn giới thiệu thanh toán.",
           "youreNotAnAffiliateYet": "Bạn chưa là đối tác tiếp thị liên kết",
-          "apply": "Đăng ký",
           "thanksForApplyingWeReview": "Cảm ơn bạn đã đăng ký. Chúng tôi xem xét từng đơn bằng tay và bạn sẽ thấy kết quả tại đây.",
           "yourApplicationWasntAcceptedSo": "Đơn đăng ký của bạn không được chấp nhận, nên tài khoản này không có liên kết giới thiệu.",
           "yourApplicationIsBeingReviewed": "Đơn đăng ký của bạn đang được xem xét",
@@ -4948,7 +4944,6 @@
           "shareThisLinkPeopleWho": "Hãy chia sẻ liên kết này. Những người tạo tài khoản QRdx qua liên kết này là người bạn giới thiệu.",
           "yourReferralLink": "Liên kết giới thiệu của bạn",
           "aSignUpCountsWhen": "Một lượt đăng ký được tính khi diễn ra trong cùng lượt truy cập với lần nhấp. Lượt truy cập được đếm mà không dùng cookie; các lượt truy cập lặp lại sẽ được tính thêm.",
-          "link": "Liên kết",
           "youChoseThisCodeLinks": "Bạn đã chọn mã này. Các liên kết dùng mã đầu tiên của bạn ({previousCode}) vẫn hoạt động.",
           "yourCodeIsRandomYou": "Mã của bạn được tạo ngẫu nhiên. Bạn có thể đổi một lần sang mã do bạn chọn; các liên kết dùng mã này vẫn hoạt động.",
           "code": "Mã",
@@ -5231,7 +5226,7 @@
           "couldntSaveDomain": "Không thể lưu tên miền."
         },
         "dataConnectionPanel": {
-          "aNewSpreadsheetWithEvery": "Một bảng tính mới chứa mọi lượt quét các mã của không gian làm việc (cũ nhất trước, tối đa 50,000): thời gian, mã, quốc gia, thành phố, thiết bị, hệ điều hành, trình duyệt, nguồn giới thiệu và ngôn ngữ. Với một mã, hãy dùng Xuất trên trang của mã đó; với phản hồi biểu mẫu, hãy dùng trên màn hình Phản hồi của trang.",
+          "aNewSpreadsheetWithEvery": "Một bảng tính mới chứa mọi lượt quét của các mã trong workspace (cũ nhất trước, tối đa 50,000): thời gian, mã, quốc gia, thành phố, thiết bị, hệ điều hành, trình duyệt, nguồn giới thiệu và ngôn ngữ. Các mã vượt giới hạn của gói Miễn phí sẽ bị loại ra cho đến khi workspace nâng cấp. Với một mã, hãy dùng Xuất trên trang của mã đó; với phản hồi biểu mẫu, hãy dùng trên màn hình Phản hồi của trang.",
           "lastExport": "Lần xuất gần nhất:",
           "rows": "hàng.",
           "openSheet": "Mở bảng tính",
@@ -5677,8 +5672,9 @@
           "botsAndLinkPreviewsAre": "Bot và bản xem trước liên kết không được tính. Vị trí được lấy từ địa chỉ IP của khách truy cập và địa chỉ này không bao giờ được lưu trữ.",
           "scansAcrossEveryDynamicCode": "Lượt quét của mọi mã QR động trong không gian làm việc này.",
           "dateRange": "Khoảng thời gian",
-          "yourPlanKeepsAShorter": "Gói của bạn lưu lịch sử lượt quét ngắn hơn",
+          "yourPlanKeepsAShorter": "Gói của bạn chỉ hiển thị lịch sử lượt quét ngắn hơn",
           "comparePlans": "So sánh các gói",
+          "frozenLeftOut": "{count, plural, other {# mã vượt giới hạn của gói Miễn phí: <link>nâng cấp để xem lượt quét của các mã này</link>}}",
           "dynamicCodes": "Mã QR động",
           "totalScans": "Tổng lượt quét",
           "scansInRange": "Lượt quét trong khoảng",
@@ -6017,7 +6013,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Thời điểm mọi người quét",
           "lastDays": "{days, number} ngày qua, {timeZone}",
+          "lastMonths": "{months, plural, other {# tháng qua}}, {timeZone}",
           "lastDaysBusiest": "{days, number} ngày qua, {timeZone} · giờ cao điểm nhất {hour}:00",
+          "lastMonthsBusiest": "{months, plural, other {# tháng qua}}, {timeZone} · giờ cao điểm nhất {hour}:00",
           "hourOfDay": "Giờ trong ngày",
           "dayOfWeek": "Ngày trong tuần",
           "aBSplit": "Chia A/B",
@@ -6045,10 +6043,11 @@
         },
         "analyticsTab": {
           "exportCsv": "Xuất CSV",
-          "yourPlanKeepsValueValue2": "Gói của bạn lưu giữ {value}. {value2} <link>So sánh các gói</link>",
+          "yourPlanKeepsValueValue2": "Gói của bạn hiển thị {value}. {value2} <link>So sánh các gói</link>",
           "useWithNfc": "Dùng với NFC",
           "scansOverTime": "Lượt quét theo thời gian",
           "scansPerDayLastDays": "Lượt quét mỗi ngày, {days, number} ngày qua (UTC)",
+          "scansPerDayLastMonths": "{months, plural, other {Lượt quét mỗi ngày, # tháng gần nhất (UTC)}}",
           "botsAndLinkPreviewsAre": "Bot và bản xem trước liên kết không được tính. Quốc gia và thành phố được xác định từ địa chỉ IP của khách truy cập, địa chỉ này không bao giờ được lưu trữ; vị trí chính xác chỉ có từ những người quét đã chọn chia sẻ.",
           "dateRange": "Khoảng thời gian",
           "totalScans": "Tổng lượt quét",
@@ -6056,6 +6055,7 @@
           "uniqueVisitors": "Khách truy cập duy nhất",
           "lastScan": "Lượt quét gần nhất",
           "lastDaysDaysTapsCome": "{days, number} ngày qua. Các lượt chạm đến từ liên kết NFC của mã.",
+          "lastMonthsTapsCome": "{months, plural, other {# tháng gần nhất.}} Các lượt chạm đến từ liên kết NFC của mã.",
           "topCountries": "Quốc gia hàng đầu",
           "topCities": "Thành phố hàng đầu",
           "devices": "Thiết bị",
@@ -6066,13 +6066,22 @@
           "unknown": "Không rõ",
           "everyScan": "mọi lượt quét",
           "daysDaysOfScanHistory": "Lịch sử lượt quét {days, number} ngày",
-          "valueKeepsValue2": "{value} giữ {value2}",
+          "monthsOfScanHistory": "{months, plural, other {Lịch sử lượt quét # tháng}}",
+          "valueKeepsValue2": "{value} hiển thị {value2}",
           "valueAndValue2": "{value} và {value2}.",
           "yearsOfScanHistory": "{years, plural, other {Lịch sử lượt quét # năm}}",
           "allTime": "Toàn thời gian",
           "sinceDateUtc": "Từ {date} (UTC)",
           "sinceDateTapsCome": "Từ {date}. Các lượt chạm đến từ liên kết NFC của mã.",
           "scansPerIntervalSince": "Lượt quét mỗi {interval, select, week {tuần} month {tháng} other {ngày}}, từ {date} (UTC)"
+        },
+        "analyticsLock": {
+          "title": "Phân tích của mã này cần nâng cấp",
+          "body": "Mã này vượt quá giới hạn mã đang hoạt động của gói Miễn phí. Mọi lượt quét vẫn được ghi lại: hãy nâng cấp để xem biểu đồ và số liệu chi tiết.",
+          "stillRecorded": "Mọi lượt quét vẫn được ghi lại",
+          "upgrade": "Nâng cấp để xem",
+          "askUpgrade": "Hãy nhờ chủ sở hữu workspace hoặc thành viên phụ trách thanh toán nâng cấp.",
+          "dataDownload": "<link>Tải dữ liệu của tôi</link> trong Cài đặt luôn bao gồm mọi lượt quét của các mã bạn đã tạo."
         },
         "changeTypeDialog": {
           "theyStaySavedAndWork": "Chúng vẫn được lưu và hoạt động trở lại nếu bạn chuyển về.",
@@ -6302,10 +6311,12 @@
           "noOneSharedTheirLocation": "Không ai chia sẻ vị trí trong khoảng thời gian này.",
           "preciseLocations": "Vị trí chính xác",
           "sharedByScannersWhoAllowed": "Do những người quét đã cho phép chia sẻ, được làm tròn đến khoảng 100 m. Tách biệt với các quốc gia và thành phố dựa trên IP ở trên. {days, number} ngày gần nhất.",
+          "sharedByScannersWhoAllowedMonths": "Được chia sẻ bởi những người quét đã cho phép, làm tròn đến khoảng 100 m. Tách biệt với các quốc gia và thành phố dựa trên IP ở trên. {months, plural, other {# tháng qua.}}",
           "asked": "Đã hỏi",
           "shared": "Đã chia sẻ",
           "allowed": "Đã cho phép",
           "noScansAskedForA": "Chưa có lượt quét nào được hỏi vị trí trong {days, number} ngày gần nhất.",
+          "noScansAskedForAMonths": "{months, plural, other {Chưa có lượt quét nào yêu cầu vị trí trong # tháng qua.}}",
           "thisCodeDoesntAskScanners": "Mã này không hỏi người quét về vị trí của họ.",
           "sharedByScannersWhoAllowedSince": "Do những người quét đã cho phép chia sẻ, được làm tròn đến khoảng 100 m. Tách biệt với các quốc gia và thành phố dựa trên IP ở trên. Từ {date}.",
           "noScansAskedForASince": "Chưa có lượt quét nào được hỏi vị trí kể từ {date}."
@@ -6606,7 +6617,7 @@
           "editDesignInPlayground": "Sửa thiết kế trong Playground",
           "printReadyFile": "PDF hoặc EPS sẵn sàng để in",
           "shortLinkCopied": "Đã sao chép liên kết ngắn",
-          "frozenNote": "Bị đóng băng: không gian làm việc này đang dùng gói Miễn phí với số mã đang hoạt động nhiều hơn mức gói Miễn phí cho phép, nên mã này vẫn tiếp tục chuyển hướng nhưng không thể thay đổi và các lượt quét sẽ không được ghi lại. Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ, xuất và tải xuống.",
+          "frozenNote": "Bị đóng băng: không gian làm việc này đang dùng gói Miễn phí nhưng có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép, nên mã này vẫn tiếp tục chuyển hướng và ghi lại lượt quét, nhưng không thể thay đổi và cần nâng cấp để xem phân tích. Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ và tải xuống.",
           "frozenUpgrade": "Nâng cấp",
           "frozenChoose": "Chọn mã cần giữ lại",
           "howItWorks": "Cách hoạt động"
@@ -7198,7 +7209,7 @@
           "held": "Kiểm tra an toàn",
           "heldTitle": "Đang chờ kiểm tra an toàn trước khi hoạt động. Thắc mắc: {email}",
           "frozen": "Bị đóng băng",
-          "frozenTitle": "Bị đóng băng do vượt giới hạn gói Miễn phí: mã vẫn tiếp tục chuyển hướng, nhưng không thể thay đổi và các lượt quét không được ghi lại cho đến khi bạn nâng cấp hoặc chọn các mã cần giữ lại",
+          "frozenTitle": "Bị đóng băng do vượt giới hạn gói Miễn phí: mã vẫn tiếp tục chuyển hướng và ghi lại lượt quét, nhưng không thể chỉnh sửa và cần nâng cấp để xem phân tích, cho đến khi bạn nâng cấp hoặc chọn các mã cần giữ",
           "expired": "Đã hết hạn",
           "expiredTitle": "Đã hết hạn: ngày kết thúc đã qua, nên các lượt quét sẽ chuyển đến URL dự phòng hoặc một trang trung tính cho đến khi bạn xóa ngày này",
           "scanLimit": "Đã đạt giới hạn lượt quét",
@@ -7242,7 +7253,7 @@
         },
         "frozenNotice": {
           "title": "{frozen, plural, other {# mã bị đóng băng}}",
-          "body": "Với gói Miễn phí, không gian làm việc này giữ {limit, plural, other {# mã QR động đang hoạt động}} có thể chỉnh sửa và được đo lường. Các mã còn lại vẫn tiếp tục chuyển hướng, nhưng không thể thay đổi và lượt quét của chúng không được ghi lại cho đến khi bạn nâng cấp hoặc chọn mã cần giữ.",
+          "body": "Với gói Miễn phí, workspace này giữ {limit, plural, other {# mã QR động đang hoạt động}} ở trạng thái có thể chỉnh sửa, kèm phân tích. Các mã còn lại vẫn tiếp tục chuyển hướng và ghi lại lượt quét, nhưng không thể chỉnh sửa và cần nâng cấp để xem phân tích, cho đến khi bạn nâng cấp hoặc chọn các mã cần giữ.",
           "choose": "Chọn mã cần giữ",
           "upgrade": "Nâng cấp",
           "howItWorks": "Cách hoạt động",
@@ -7254,9 +7265,9 @@
           "allCodes": "Tất cả mã",
           "title": "Chọn mã cần giữ",
           "unlimited": "Gói của không gian làm việc này không giới hạn số mã đang hoạt động, nên không có mã nào bị đóng băng.",
-          "intro": "Với gói Miễn phí, không gian làm việc này giữ {limit, plural, other {# mã QR động đang hoạt động}} có thể chỉnh sửa và được đo lường, và {counted, number} mã được tính vào giới hạn đó. Hãy chọn các mã cần giữ; một mã chỉ có thể được giữ khi một mã khác bị bỏ, còn các mã còn lại vẫn tiếp tục chuyển hướng nhưng bị đóng băng. <link>Cách hoạt động</link>",
-          "introReadOnly": "Với gói Miễn phí, không gian làm việc này giữ {limit, plural, other {# mã QR động đang hoạt động}} có thể chỉnh sửa và được đo lường, và {counted, number} mã được tính vào giới hạn đó. Chủ sở hữu, quản trị viên hoặc thành viên của không gian làm việc này có thể chọn mã cần giữ; các mã còn lại vẫn tiếp tục chuyển hướng nhưng bị đóng băng. <link>Cách hoạt động</link>",
-          "nothingFrozen": "Không có mã nào bị đóng băng nên không có gì để chọn ở đây. Nếu không gian làm việc này có nhiều mã đang hoạt động hơn mức được giữ trên gói Miễn phí ({limit, number}), các mã có nhiều lượt quét nhất sẽ vẫn có thể chỉnh sửa và được đo lường, và bạn có thể chọn các mã khác tại đây. <link>Cách hoạt động</link>",
+          "intro": "Với gói Miễn phí, workspace này giữ {limit, plural, other {# mã QR động đang hoạt động}} ở trạng thái có thể chỉnh sửa, kèm phân tích, và hiện có {counted, number} mã được tính vào mức đó. Hãy đánh dấu các mã cần giữ; chỉ giữ thêm được một mã khi đã bỏ một mã khác, còn các mã còn lại vẫn tiếp tục chuyển hướng và ghi lại lượt quét nhưng bị đóng băng. <link>Cách hoạt động</link>",
+          "introReadOnly": "Với gói Miễn phí, workspace này giữ {limit, plural, other {# mã QR động đang hoạt động}} ở trạng thái có thể chỉnh sửa, kèm phân tích, và hiện có {counted, number} mã được tính vào mức đó. Chủ sở hữu, quản trị viên hoặc thành viên của workspace này có thể chọn mã cần giữ; các mã còn lại vẫn tiếp tục chuyển hướng và ghi lại lượt quét nhưng bị đóng băng. <link>Cách hoạt động</link>",
+          "nothingFrozen": "Không có mã nào bị đóng băng nên bạn không cần chọn gì ở đây. Nếu workspace này có nhiều mã đang hoạt động hơn mức được giữ với gói Miễn phí ({limit, number}), các mã có nhiều lượt quét nhất sẽ vẫn có thể chỉnh sửa, kèm phân tích, và bạn có thể chọn các mã khác tại đây. <link>Cách hoạt động</link>",
           "chosenOfLimit": "Đã giữ {chosen, number}/{limit, number}",
           "viewOnly": "Bạn chỉ có quyền xem nên không thể thay đổi nội dung này.",
           "scans": "{formatted} {count, plural, other {lượt quét}}",
@@ -8407,20 +8418,13 @@
           },
           "brandFields": {
             "logo": "Logo",
-            "imageUrl": "URL hình ảnh",
-            "remove": "Xóa",
-            "use": "Dùng",
-            "squareWorksBest": "Ảnh vuông là phù hợp nhất.",
             "accentColor": "Màu nhấn",
             "usedSparinglyTheChartAnd": "Chỉ dùng tiết chế: biểu đồ và ô logo. Để trống nếu bạn muốn giữ tông đơn sắc.",
             "cancel": "Hủy",
             "logoImageUrl": "URL ảnh logo",
             "pickTheAccentColor": "Chọn màu nhấn",
             "none": "Không",
-            "noAccentColor": "Không có màu nhấn",
-            "change": "Thay đổi",
-            "upload": "Tải lên",
-            "uploadsAreCroppedToA": "Ảnh tải lên sẽ được cắt thành hình vuông."
+            "noAccentColor": "Không có màu nhấn"
           },
           "portalClientsManager": {
             "noFoldersYetMakeOne": "Chưa có thư mục nào. Hãy tạo một thư mục trong Codes, đưa các mã của khách hàng vào đó, rồi chia sẻ tại đây.",
@@ -8528,7 +8532,7 @@
             "proPreview": {
               "title": "Dùng thử Pro",
               "endsOn": "Kết thúc vào {date}.",
-              "whenItEnds": "Khi kết thúc, các mã của bạn vẫn tiếp tục chuyển hướng và những mục mới sẽ lại được tính vào giới hạn của gói Miễn phí. Từ {freezeFromDate}, nếu bạn có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép khi kết thúc, chỉ số mã đó được giữ lại để chỉnh sửa và đo lường, các mã còn lại sẽ bị đóng băng, giống như khi một gói trả phí kết thúc. Trong thời gian dùng thử, AI art và AI chat vẫn ở mức cho phép của gói Miễn phí.",
+              "whenItEnds": "Khi kết thúc, các mã của bạn vẫn tiếp tục chuyển hướng và những nội dung mới lại được tính theo giới hạn của gói Miễn phí. Từ {freezeFromDate}, nếu bạn có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép khi gói dùng thử kết thúc, chỉ số mã đó vẫn có thể chỉnh sửa, kèm phân tích, còn các mã còn lại sẽ bị đóng băng, giống như khi một gói trả phí kết thúc: chúng vẫn ghi lại lượt quét, và cần nâng cấp để xem các lượt quét đó. Trong thời gian dùng thử, AI art và AI chat vẫn ở mức cho phép của gói Miễn phí.",
               "buyToKeep": "Để tiếp tục dùng Pro sau đó, hãy mua tại đây."
             },
             "teamPlan": "Gói của không gian làm việc này lấy từ gói đăng ký của chủ sở hữu hoặc thành viên phụ trách thanh toán.",
@@ -8665,7 +8669,7 @@
           "customSlug": "Phần cuối liên kết do bạn chọn thay vì ngẫu nhiên",
           "scanEmails": "Email khi mã có lượt quét đầu tiên và ở lượt quét thứ {first, number}, {second, number} và {third, number}, cùng bản tóm tắt hằng tuần",
           "linkControls": "Mật khẩu, ngày bắt đầu và kết thúc, cùng giới hạn lượt quét",
-          "fullHistory": "Xem lại mọi lượt quét, không chỉ {years, plural, other {# năm}} gần nhất",
+          "fullHistory": "Xem lại mọi lượt quét, không chỉ {months, plural, other {# tháng gần nhất}}",
           "price": "Pro có giá {month} một tháng hoặc {year} một năm.",
           "seePro": "Xem Pro",
           "hide": "Ẩn",
@@ -9003,17 +9007,23 @@
       },
       "scanLabels": {
         "rangeDays": "{days, plural, one {# ngày} other {# ngày}}",
+        "rangeMonths": "{months, plural, other {# tháng}}",
         "rangeYears": "{years, plural, one {# năm} other {# năm}}",
         "lastDaysUtc": "{days, number} ngày qua (UTC)",
+        "lastMonthsUtc": "{months, plural, other {# tháng gần nhất (UTC)}}",
         "lastYearsUtc": "{years, plural, one {Năm qua (UTC)} other {# năm qua (UTC)}}",
         "allCodesLastDays": "Tất cả mã, {days, number} ngày qua",
+        "allCodesLastMonths": "{months, plural, other {Tất cả mã, # tháng gần nhất}}",
         "allCodesLastYears": "{years, plural, one {Tất cả mã, năm qua} other {Tất cả mã, # năm qua}}",
         "allCodesPerDayLastDays": "Tất cả mã, theo ngày, {days, number} ngày qua (UTC)",
+        "allCodesPerDayLastMonths": "{months, plural, other {Tất cả mã, theo ngày, # tháng gần nhất (UTC)}}",
         "allCodesPerDayLastYears": "{years, plural, one {Tất cả mã, theo ngày, năm qua (UTC)} other {Tất cả mã, theo ngày, # năm qua (UTC)}}",
         "sinceTheCodeWasCreated": "Từ khi mã được tạo",
         "sinceEachCodeWasCreated": "Kể từ khi tạo từng mã",
         "eachVisitorCountsOncePerDay": "Mỗi khách truy cập tính một lần mỗi ngày",
         "directNoReferrer": "Trực tiếp (không có nguồn giới thiệu)",
+        "olderScansLocked": "{months, plural, other {Lượt quét cũ hơn # tháng: <link>nâng cấp để xem</link>}}",
+        "olderScansLockedDays": "Lượt quét cũ hơn {days, number} ngày: <link>nâng cấp để xem</link>",
         "devices": {
           "mobile": "Di động",
           "tablet": "Máy tính bảng",
@@ -9167,16 +9177,7 @@
       },
       "workspaceLogoField": {
         "logo": "Logo",
-        "useAnImageUrl": "Dùng URL hình ảnh",
-        "remove": "Xóa",
-        "save": "Lưu",
-        "squareWorksBestShownIn": "Ảnh vuông cho kết quả đẹp nhất. Hiển thị trong trình chuyển đổi không gian làm việc và phần cài đặt.",
         "logoImageUrl": "URL ảnh logo",
-        "changeLogo": "Đổi logo",
-        "uploadLogo": "Tải logo lên",
-        "theWorkspacesLogo": "Logo của không gian làm việc.",
-        "noLogoYetTheSwitcher": "Chưa có logo: trình chuyển đổi sẽ hiển thị chữ cái đầu tiên.",
-        "uploadsAreCroppedToA": " Ảnh tải lên sẽ được cắt thành hình vuông.",
         "chooseAPictureUnder10": "Chọn ảnh dưới 10 MB.",
         "weCouldntReadThatPicture": "Chúng tôi không đọc được ảnh đó. Hãy thử ảnh PNG hoặc JPEG.",
         "thatPictureIsTooLarge": "Ảnh đó quá lớn. Hãy thử ảnh nhỏ hơn."
@@ -9922,7 +9923,7 @@
       "greeting": "Chào {name},",
       "ends": "Bản dùng thử Pro miễn phí của bạn kết thúc vào {date}. Bạn sẽ không bị tính phí.",
       "after": "Những gì bạn đã tạo vẫn hoạt động bình thường: các mã động vẫn tiếp tục chuyển hướng và các trang vẫn hoạt động. Tài khoản của bạn sẽ quay về gói Miễn phí, nên mã mới, trang mới và các mục khác sẽ lại tính vào giới hạn của gói Miễn phí.",
-      "overLimit": "Nếu khi đó bạn có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép, chỉ chừng đó mã được giữ lại để chỉnh sửa và đo lường (những mã bạn chọn, nếu không thì là các mã có nhiều lượt quét nhất); các mã còn lại vẫn tiếp tục chuyển hướng nhưng bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã cần giữ.",
+      "overLimit": "Nếu khi kết thúc bạn có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép, chỉ số mã tương ứng đó vẫn có thể chỉnh sửa, kèm số liệu phân tích (những mã bạn chọn, nếu không thì những mã có nhiều lượt quét nhất); các mã còn lại vẫn tiếp tục chuyển hướng và ghi lại lượt quét nhưng bị đóng băng, và để xem lượt quét của chúng cần nâng cấp, cho đến khi bạn nâng cấp hoặc chọn mã cần giữ lại.",
       "keep": "Nếu muốn tiếp tục dùng Pro, bạn có thể mua trước hoặc sau khi bản dùng thử kết thúc.",
       "button": "Xem giá Pro",
       "reply": "Nếu có điều gì cản trở bạn, hãy trả lời email này. Mỗi phản hồi đều được một người thật đọc.",
@@ -9968,7 +9969,7 @@
       "scanLimitMax": "Giới hạn lượt quét quá cao",
       "planRequired": "Mật khẩu, lịch trình, giới hạn lượt quét và URL dự phòng thuộc gói Pro.",
       "endBeforeStart": "Ngày kết thúc phải sau ngày bắt đầu",
-      "frozen": "Mã này bị đóng băng: không gian làm việc đang dùng gói Miễn phí với số mã đang hoạt động nhiều hơn mức gói Miễn phí cho phép, nên bạn không thể thay đổi đích đến, thiết kế và các tùy chọn của mã. Hãy nâng cấp không gian làm việc, hoặc chọn mã này là một trong các mã được giữ lại (Mã → Chọn mã cần giữ lại). Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ, xuất, tải xuống và xóa mã."
+      "frozen": "Mã này bị đóng băng: không gian làm việc đang dùng gói Miễn phí nhưng có nhiều mã đang hoạt động hơn mức gói Miễn phí bao gồm, nên không thể thay đổi đích đến, thiết kế và các tùy chọn của mã. Hãy nâng cấp không gian làm việc, hoặc chọn mã này là một trong các mã được giữ lại (Mã → Chọn mã cần giữ lại). Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ, tải xuống và xóa mã."
     },
     "marketing": {
       "signIn": "Đăng nhập để quản lý mã này.",
@@ -9987,7 +9988,7 @@
         "conversions": "{plan, select, pro {Theo dõi chuyển đổi là tính năng của gói Pro.} business {Theo dõi chuyển đổi là tính năng của gói Business.} other {Theo dõi chuyển đổi không có trong gói của bạn.}} Bạn vẫn có thể tắt hoặc xóa những gì đã thiết lập.",
         "preciseLocation": "{plan, select, pro {Vị trí lượt quét chính xác là tính năng của gói Pro.} business {Vị trí lượt quét chính xác là tính năng của gói Business.} other {Vị trí lượt quét chính xác không có trong gói của bạn.}} Bạn vẫn có thể tắt hoặc xóa những gì đã thiết lập."
       },
-      "frozen": "Mã này bị đóng băng: không gian làm việc đang dùng gói Miễn phí với số mã đang hoạt động nhiều hơn mức gói Miễn phí cho phép, nên bạn không thể thay đổi đích đến, thiết kế và các tùy chọn của mã. Hãy nâng cấp không gian làm việc, hoặc chọn mã này là một trong các mã được giữ lại (Mã → Chọn mã cần giữ lại). Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ, xuất, tải xuống và xóa mã."
+      "frozen": "Mã này bị đóng băng: không gian làm việc đang dùng gói Miễn phí nhưng có nhiều mã đang hoạt động hơn mức gói Miễn phí bao gồm, nên không thể thay đổi đích đến, thiết kế và các tùy chọn của mã. Hãy nâng cấp không gian làm việc, hoặc chọn mã này là một trong các mã được giữ lại (Mã → Chọn mã cần giữ lại). Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ, tải xuống và xóa mã."
     },
     "landingPages": {
       "signIn": "Đăng nhập để quản lý các trang.",
@@ -10004,7 +10005,7 @@
       "signIn": "Đăng nhập để quản lý mã QR động.",
       "failed": "Đã xảy ra lỗi.",
       "nothingToUpdate": "Không có gì để cập nhật",
-      "frozen": "Mã này bị đóng băng: không gian làm việc đang dùng gói Miễn phí với số mã đang hoạt động nhiều hơn mức gói Miễn phí bao gồm, nên không thể thay đổi đích đến, thiết kế và các tùy chọn của mã. Hãy nâng cấp không gian làm việc, hoặc chọn mã này là một trong các mã để giữ lại (Mã → Chọn mã để giữ lại). Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ, xuất, tải xuống và xóa mã."
+      "frozen": "Mã này bị đóng băng: không gian làm việc đang dùng gói Miễn phí nhưng có nhiều mã đang hoạt động hơn mức gói Miễn phí bao gồm, nên không thể thay đổi đích đến, thiết kế và các tùy chọn của mã. Hãy nâng cấp không gian làm việc, hoặc chọn mã này là một trong các mã được giữ lại (Mã → Chọn mã cần giữ lại). Bạn vẫn có thể tạm dừng, tiếp tục, lưu trữ, tải xuống và xóa mã."
     },
     "customDomains": {
       "signIn": "Đăng nhập để quản lý tên miền tùy chỉnh.",
