@@ -2,6 +2,7 @@ import { use } from "react";
 import { LoadingRegion } from "@/app/(app)/dashboard/_components/loading-skeletons";
 import { SettingsStack } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
+import { SettingsSection } from "@/app/(app)/settings/account/_components/settings-section";
 import { PlanActions } from "@/app/(app)/settings/usage/_components/plan-actions";
 import { UsageMeters } from "@/app/(app)/settings/usage/_components/usage-meters";
 import { getMeterIntl } from "@/app/(app)/settings/usage/_lib/meter-intl";
@@ -89,8 +90,8 @@ export default function UsageLoading() {
         title={t("planUsage")}
       />
       <SettingsStack>
-        <PageSection
-          action={
+        <SettingsSection
+          footer={
             <PlanActions
               manageBilling={{ label: t("manageBilling"), primary: false }}
               preview={null}
@@ -115,12 +116,12 @@ export default function UsageLoading() {
           )}
           title={t("plannamePlan", { planName: PLAN_NAMES[PLAN] })}
         >
-          <p className="text-muted-foreground text-sm">
+          <p className="text-muted-foreground py-5 text-sm">
             {t.rich("limitsOnlyStopNewThings", {
               link: (chunks) => <span>{chunks}</span>,
             })}
           </p>
-        </PageSection>
+        </SettingsSection>
 
         <PageSection
           description={t("countedForName", { name: SAMPLE_WORKSPACE.name })}
