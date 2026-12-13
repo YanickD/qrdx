@@ -52,10 +52,12 @@ import { type PaintState, SvgPainter } from "./utils/svg-painter";
  * about its centre (0 faces an edge toward the viewer, 45 a corner) and
  * `elevation` is how far above the plate the viewer looks from (90 would be
  * straight down). "front" (the default) faces the code's bottom edge from
- * 45 degrees up; "corner" looks at a corner from 52 degrees up, which reads
- * only for some eye frames (`getIsometricViews`). True isometric (a corner
- * from 35.3 degrees up) isn't offered: zbar misses many codes drawn at that
- * angle, even with low blocks.
+ * 45 degrees up; "corner" looks at a corner from 52 degrees up. With the eye
+ * frames redrawn where needed (`isometricRedrawsEyes`), every body pattern
+ * and eye frame read in zbar and ZXing in both views (376 renders, 600 and
+ * 1200 px); jsQR reads the front view and misses most corner views. True
+ * isometric (a corner from 35.3 degrees up) isn't offered: zbar misses many
+ * codes drawn at that angle, even with low blocks.
  */
 export const ISOMETRIC_VIEWS = {
   front: { azimuth: 0, elevation: 45 },
@@ -65,10 +67,12 @@ export const ISOMETRIC_VIEWS = {
 export type IsometricView = keyof typeof ISOMETRIC_VIEWS;
 
 /**
- * Eye frames the "corner" view reads with: zbar read codes with these at a
- * corner (circle and square bodies, 600 and 1200 px wide), and missed the
- * others there, the round and pointed frames among them (jsQR and ZXing
- * read most of those). Every frame read at "front".
+ * Eye frames the 3D picture draws as they are: zbar read codes with these
+ * at the corner view (circle and square bodies, 600 and 1200 px wide) and
+ * missed most of the others there, the round, gear and pointed frames among
+ * them (jsQR and ZXing read most of those), and missed gear eyes at some
+ * sizes at the front view too. The picture draws every other frame as
+ * `ISOMETRIC_EYE_FALLBACK`; the flat code is unchanged.
  */
 export const ISOMETRIC_CORNER_EYES: readonly CornerEyePattern[] = [
   "square",
@@ -78,17 +82,33 @@ export const ISOMETRIC_CORNER_EYES: readonly CornerEyePattern[] = [
   "cushion",
 ];
 
-/**
- * The views a code's picture reads in: "front" always, and "corner" when
- * each of its three eye frames is one of `ISOMETRIC_CORNER_EYES`.
- */
-export function getIsometricViews(props: QRProps): IsometricView[] {
-  const frames = EYE_POSITIONS.map(
-    (position) => eyeShapeOf(props, position).outer
+/** What the 3D picture draws an eye frame outside `ISOMETRIC_CORNER_EYES` as: a rounded square. */
+export const ISOMETRIC_EYE_FALLBACK: CornerEyePattern = "rounded";
+
+/** Whether the 3D picture draws any of the code's eye frames as `ISOMETRIC_EYE_FALLBACK`. */
+export function isometricRedrawsEyes(props: QRProps): boolean {
+  return EYE_POSITIONS.some(
+    (position) =>
+      !ISOMETRIC_CORNER_EYES.includes(eyeShapeOf(props, position).outer)
   );
-  return frames.every((frame) => ISOMETRIC_CORNER_EYES.includes(frame))
-    ? ["front", "corner"]
-    : ["front"];
+}
+
+/** The props with the eye frames the picture redraws set to the fallback. */
+function withReadableEyes(props: QRProps): QRProps {
+  if (!isometricRedrawsEyes(props)) {
+    return props;
+  }
+  const eyeShapes: NonNullable<QRProps["eyeShapes"]> = {};
+  for (const position of EYE_POSITIONS) {
+    const { outer, inner } = eyeShapeOf(props, position);
+    eyeShapes[position] = {
+      outer: ISOMETRIC_CORNER_EYES.includes(outer)
+        ? outer
+        : ISOMETRIC_EYE_FALLBACK,
+      inner,
+    };
+  }
+  return { ...props, eyeShapes };
 }
 
 /** Which modules become raised blocks. */
@@ -631,7 +651,7 @@ export function toIsometricSVGString(
   const padding = Math.max(options.padding ?? ISOMETRIC_DEFAULTS.padding, 0);
 
   // Lay the code out at UNIT per module, with its markers
-  const base = sourceProps(props);
+  const base = sourceProps(withReadableEyes(props));
   const modules = getQRModuleCount(base);
   const layout = withQRSize(base, modules * UNIT);
   const markup = toSVGString({ ...layout, partMarkers: true });

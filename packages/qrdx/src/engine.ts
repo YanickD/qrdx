@@ -185,14 +185,15 @@ export {
 } from "./helpers";
 export * from "./ico";
 export {
-  getIsometricViews,
   ISOMETRIC_CORNER_EYES,
   ISOMETRIC_DEFAULTS,
+  ISOMETRIC_EYE_FALLBACK,
   ISOMETRIC_HEIGHT_LIMITS,
   ISOMETRIC_VIEWS,
   type IsometricOptions,
   type IsometricRaise,
   type IsometricView,
+  isometricRedrawsEyes,
   toIsometricSVGString,
 } from "./isometric";
 export {

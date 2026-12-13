@@ -23,7 +23,6 @@ import { useTranslations } from "next-intl";
 import {
   downloadQRAs3DPrint,
   downloadQRAsIsometric,
-  getIsometricViews,
   getPrint3DDefaultWidth,
   getPrint3DGrid,
   getQR3DModel,
@@ -31,6 +30,7 @@ import {
   ISOMETRIC_DEFAULTS,
   ISOMETRIC_HEIGHT_LIMITS,
   type IsometricView,
+  isometricRedrawsEyes,
   PRINT_3D_DEFAULTS,
   PRINT_3D_LIMITS,
 } from "qrdx";
@@ -95,11 +95,6 @@ export function threeDPrintWidth(props: QRProps, settings: ThreeDSettings) {
   } catch {
     return null;
   }
-}
-
-/** The views this design reads in: "front" always, "corner" for some eye frames. */
-export function useThreeDViews(props: QRProps): IsometricView[] {
-  return React.useMemo(() => getIsometricViews(props), [props]);
 }
 
 export function threeDFilename(props: QRProps, settings: ThreeDSettings) {
@@ -331,19 +326,13 @@ export function ThreeDOptions({
   onChange,
 }: ThreeDOptionsProps) {
   const t = useTranslations("editor.actionBar.downloadDialog");
-  const views = useThreeDViews(props);
+  const eyesRedrawn = React.useMemo(() => isometricRedrawsEyes(props), [props]);
   const set = <K extends keyof ThreeDSettings>(
     key: K,
     value: ThreeDSettings[K],
   ) => onChange({ ...settings, [key]: value });
   const label = "text-muted-foreground mb-2.5 block text-xs font-medium";
   const tile = cn(toggleTileClass, "h-10 px-1 text-xs");
-
-  // A design whose eyes don't read at a corner keeps the front view
-  React.useEffect(() => {
-    if (!views.includes(settings.view))
-      onChange({ ...settings, view: "front" });
-  }, [views, settings, onChange]);
 
   const width = threeDPrintWidth(props, settings);
   const moduleCount = React.useMemo(() => {
@@ -400,6 +389,11 @@ export function ThreeDOptions({
             ? t("threeD.pictureHint")
             : t("threeD.printHint")}
         </p>
+        {settings.kind === "picture" && eyesRedrawn && (
+          <p className="text-muted-foreground mt-1 text-xs text-pretty">
+            {t("threeD.eyesRedrawn")}
+          </p>
+        )}
       </section>
 
       <section>
@@ -470,26 +464,12 @@ export function ThreeDOptions({
                 <ToggleGroupItem className={tile} value="front">
                   {t("threeD.viewFront")}
                 </ToggleGroupItem>
-                <ToggleGroupItem
-                  className={tile}
-                  disabled={!views.includes("corner")}
-                  title={
-                    views.includes("corner")
-                      ? undefined
-                      : t("threeD.cornerUnavailable")
-                  }
-                  value="corner"
-                >
+                <ToggleGroupItem className={tile} value="corner">
                   {t("threeD.viewCorner")}
                 </ToggleGroupItem>
               </ToggleGroup>
             </div>
           </section>
-          {!views.includes("corner") && (
-            <p className="text-muted-foreground -mt-4 text-xs text-pretty">
-              {t("threeD.cornerUnavailable")}
-            </p>
-          )}
 
           <section className="grid grid-cols-2 gap-2">
             <div>
@@ -677,9 +657,14 @@ export function ThreeDOptions({
             </ToggleGroup>
             <p className="text-muted-foreground mt-2 text-xs text-pretty">
               {settings.printFile === "stl"
-                ? t("threeD.stlHint", { base: settings.baseMm })
+                ? t("threeD.stlHint")
                 : t("threeD.threeMfHint")}
             </p>
+            {settings.printFile === "stl" && (
+              <p className="text-muted-foreground mt-1 text-xs text-pretty">
+                {t("threeD.oneColor", { base: settings.baseMm })}
+              </p>
+            )}
           </section>
         </>
       )}
