@@ -51,13 +51,17 @@ async function main() {
     fail(`--scene is one of ${MOCKUP_SCENES.map((s) => s.id).join(", ")}`);
   }
   if (!values.out) fail("--out is required");
-  if (!(values.code || values.text)) fail("pass --code <png> or --text <value>");
+  if (!(values.code || values.text))
+    fail("pass --code <png> or --text <value>");
   const width = Number(values.width);
 
   const codeBytes = values.code
     ? values.code
     : Buffer.from(
-        await getQRAsPNG({ value: values.text ?? "", level: "M", margin: 2 }, { size: 1024 }),
+        await getQRAsPNG(
+          { value: values.text ?? "", level: "M", margin: 2 },
+          { size: 1024 },
+        ),
       );
   const code = await raw(codeBytes);
   // A drawing is rasterized at about the output size (72 dpi is its own size).
@@ -71,9 +75,16 @@ async function main() {
   const started = performance.now();
   compositeCode(picture, code, quad);
   const ms = performance.now() - started;
-  await sharp(Buffer.from(picture.data.buffer, picture.data.byteOffset, picture.data.byteLength), {
-    raw: { width: picture.width, height: picture.height, channels: 4 },
-  })
+  await sharp(
+    Buffer.from(
+      picture.data.buffer,
+      picture.data.byteOffset,
+      picture.data.byteLength,
+    ),
+    {
+      raw: { width: picture.width, height: picture.height, channels: 4 },
+    },
+  )
     .png()
     .toFile(values.out);
   console.log(

@@ -91,7 +91,8 @@ async function main() {
     },
   });
   const apiKey = process.env.AI_GATEWAY_API_KEY?.trim();
-  if (!apiKey) fail("AI_GATEWAY_API_KEY is not set (each attempt is a paid call)");
+  if (!apiKey)
+    fail("AI_GATEWAY_API_KEY is not set (each attempt is a paid call)");
   const maxCost = Number(values["max-cost"]);
   if (!(maxCost > 0)) fail("--max-cost is required");
   if (!(values.ledger && values.out)) fail("--ledger and --out are required");
@@ -107,14 +108,18 @@ async function main() {
   const ledgerFile = resolve(values.ledger);
   const ledger = readLedger(ledgerFile);
   ledger.capUsd = maxCost;
-  const save = () => writeFileSync(ledgerFile, `${JSON.stringify(ledger, null, 2)}\n`);
+  const save = () =>
+    writeFileSync(ledgerFile, `${JSON.stringify(ledger, null, 2)}\n`);
 
   const choice = AI_MODELS.art;
   if (choice.output !== "images") fail(`${choice.model} isn't an image model`);
   const gateway = createGateway({ apiKey });
 
   const jobs = ids.flatMap((id) =>
-    Array.from({ length: attempts }, (_, index) => ({ id, attempt: index + 1 })),
+    Array.from({ length: attempts }, (_, index) => ({
+      id,
+      attempt: index + 1,
+    })),
   );
   let inFlight = 0;
   let skipped = 0;
@@ -149,7 +154,11 @@ async function main() {
         maxRetries: 0,
       });
       const image = result.images.at(-1) ?? result.image;
-      const ext = image.mediaType.includes("jpeg") ? "jpg" : image.mediaType.includes("webp") ? "webp" : "png";
+      const ext = image.mediaType.includes("jpeg")
+        ? "jpg"
+        : image.mediaType.includes("webp")
+          ? "webp"
+          : "png";
       const file = join(out, `${id}-${attempt}-${started}.${ext}`);
       writeFileSync(file, image.uint8Array);
       entry.file = file;
@@ -157,9 +166,13 @@ async function main() {
         | { cost?: unknown; generationId?: unknown }
         | undefined;
       let cost = Number(meta?.cost);
-      if (!(meta?.cost != null && Number.isFinite(cost)) && typeof meta?.generationId === "string") {
+      if (
+        !(meta?.cost != null && Number.isFinite(cost)) &&
+        typeof meta?.generationId === "string"
+      ) {
         try {
-          cost = (await gateway.getGenerationInfo({ id: meta.generationId })).totalCost;
+          cost = (await gateway.getGenerationInfo({ id: meta.generationId }))
+            .totalCost;
         } catch {
           cost = Number.NaN;
         }
@@ -168,7 +181,9 @@ async function main() {
         entry.costUsd = cost;
         entry.costEstimated = false;
       }
-      console.log(`${id} #${attempt}: ${file} ($${entry.costUsd}${entry.costEstimated ? " estimated" : ""})`);
+      console.log(
+        `${id} #${attempt}: ${file} ($${entry.costUsd}${entry.costEstimated ? " estimated" : ""})`,
+      );
     } catch (error) {
       entry.error = error instanceof Error ? error.message : String(error);
       // A refused request (bad size, policy) isn't billed; anything else may be.
@@ -181,7 +196,8 @@ async function main() {
       ledger.entries.push(entry);
       ledger.calls++;
       if (entry.costEstimated && entry.costUsd > 0) ledger.estimatedCalls++;
-      ledger.spentUsd = Math.round((ledger.spentUsd + entry.costUsd) * 1e6) / 1e6;
+      ledger.spentUsd =
+        Math.round((ledger.spentUsd + entry.costUsd) * 1e6) / 1e6;
       save();
     }
   };

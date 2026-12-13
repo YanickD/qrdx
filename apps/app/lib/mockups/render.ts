@@ -94,7 +94,10 @@ export async function renderMockup(
   const h = box.y1 - box.y0;
   if (w > 0 && h > 0) {
     const region = ctx.getImageData(box.x0, box.y0, w, h);
-    const local = quad.map(([x, y]) => [x - box.x0, y - box.y0]) as unknown as Quad;
+    const local = quad.map(([x, y]) => [
+      x - box.x0,
+      y - box.y0,
+    ]) as unknown as Quad;
     compositeCode({ width: w, height: h, data: region.data }, code, local);
     ctx.putImageData(region, box.x0, box.y0);
   }

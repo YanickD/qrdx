@@ -85,9 +85,11 @@ import { DialogCloseButton } from "@/components/editor/dialog-close-button";
 import { emitSound } from "@/components/editor/sound";
 import { InfoHint } from "@/components/help/info-hint";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import { SeeItOnButton } from "@/components/mockups/see-it-on";
 import { SignUpNudge, useSignUpNudge } from "@/components/sign-up-nudge";
 import { downloadLookProps } from "@/lib/analytics/download-look";
 import { DEFAULT_QR_LOGO } from "@/lib/constants";
+import { editorMockupCode } from "@/lib/mockups/codes";
 import {
   fromMillimeters,
   MIN_MODULE_MM,
@@ -1054,7 +1056,13 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                 text={canBeDynamic ? t("nudgeDynamic") : t("nudgeSave")}
               />
             )}
-            <div className="border-t px-6 py-3">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t px-6 py-3">
+              <SeeItOnButton
+                disabled={!value}
+                getCode={() => editorMockupCode(printProps)}
+                source="playground"
+                variant="text"
+              />
               <Link
                 className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-xs underline-offset-4 transition-colors hover:underline"
                 href={BULK_FROM_EDITOR_HREF}

@@ -88,7 +88,10 @@ export interface PrintedSize {
  * What printing a code `widthMm` wide means, for a code `modulesAcross`
  * modules wide (quiet zone included, as the picture is drawn).
  */
-export function printedSize(widthMm: number, modulesAcross: number): PrintedSize {
+export function printedSize(
+  widthMm: number,
+  modulesAcross: number,
+): PrintedSize {
   if (!(widthMm > 0) || !(modulesAcross > 0)) {
     throw new RangeError("sizes must be positive");
   }

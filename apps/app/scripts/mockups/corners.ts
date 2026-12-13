@@ -149,7 +149,8 @@ function edgePoints(
     const c = g(i);
     const r = g(i + 1);
     const den = l - 2 * c + r;
-    const offset = den === 0 ? 0 : Math.max(-0.5, Math.min(0.5, (l - r) / (2 * den)));
+    const offset =
+      den === 0 ? 0 : Math.max(-0.5, Math.min(0.5, (l - r) / (2 * den)));
     found.push([
       cx + normal[0] * (bestAt + offset),
       cy + normal[1] * (bestAt + offset),
@@ -169,7 +170,8 @@ async function main() {
     },
   });
   const file = positionals[0];
-  if (!(file && values.rough)) fail("usage: corners.ts <image> --rough \"x,y x,y x,y x,y\"");
+  if (!(file && values.rough))
+    fail('usage: corners.ts <image> --rough "x,y x,y x,y x,y"');
   const rough = parseQuad(values.rough);
   const reach = Number(values.reach);
   const polarity = values.polarity === "any" ? "any" : "bright";
@@ -184,7 +186,8 @@ async function main() {
   };
   for (let i = 0; i < gray.data.length; i++) {
     const o = i * info.channels;
-    gray.data[i] = 0.2126 * data[o] + 0.7152 * data[o + 1] + 0.0722 * data[o + 2];
+    gray.data[i] =
+      0.2126 * data[o] + 0.7152 * data[o + 1] + 0.0722 * data[o + 2];
   }
 
   const lines: Line[] = [];
@@ -197,7 +200,8 @@ async function main() {
       reach,
       polarity,
     );
-    if (points.length < 6) fail(`edge ${e + 1} has too few edge points (${points.length})`);
+    if (points.length < 6)
+      fail(`edge ${e + 1} has too few edge points (${points.length})`);
     let line = fitLine(points);
     const kept = points.filter((p) => distance(line, p) <= 1.5);
     if (kept.length >= 6) line = fitLine(kept);
@@ -235,7 +239,11 @@ async function main() {
         corners[3][1] + (corners[2][1] - corners[3][1]) * u,
       ];
       sampleLum.push(
-        at(gray, top[0] + (bottom[0] - top[0]) * v, top[1] + (bottom[1] - top[1]) * v),
+        at(
+          gray,
+          top[0] + (bottom[0] - top[0]) * v,
+          top[1] + (bottom[1] - top[1]) * v,
+        ),
       );
     }
   }
@@ -249,7 +257,7 @@ async function main() {
   console.log(`corners: ${JSON.stringify(rounded)}`);
 
   if (values.overlay) {
-    const path = rounded.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join("") + "Z";
+    const path = `${rounded.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join("")}Z`;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${info.width}" height="${info.height}"><path d="${path}" fill="none" stroke="#ff2d55" stroke-width="1"/>${rounded.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="none" stroke="#ff2d55"/>`).join("")}</svg>`;
     await sharp(file)
       .composite([{ input: Buffer.from(svg), top: 0, left: 0 }])

@@ -16,7 +16,13 @@ import {
   ToggleGroupItem,
 } from "@repo/design-system/components/ui/toggle-group";
 import { cn } from "@repo/design-system/lib/utils";
-import { ArrowLeft2, ArrowRight2, Eye, Import, Warning2 } from "iconsax-reactjs";
+import {
+  ArrowLeft2,
+  ArrowRight2,
+  Eye,
+  Import,
+  Warning2,
+} from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import React from "react";
 import { DialogCloseButton } from "@/components/editor/dialog-close-button";
@@ -106,7 +112,9 @@ export function MockupView({
     if (known) {
       paint(stage.current, known);
       setPlacementMm(
-        Number(known.dataset.widthMm) > 0 ? Number(known.dataset.widthMm) : null,
+        Number(known.dataset.widthMm) > 0
+          ? Number(known.dataset.widthMm)
+          : null,
       );
       return;
     }
@@ -132,7 +140,11 @@ export function MockupView({
     if (!(pixels && scene)) return;
     setBusy(true);
     try {
-      const { canvas } = await renderMockup(scene, pixels, MOCKUP_DOWNLOAD_WIDTH);
+      const { canvas } = await renderMockup(
+        scene,
+        pixels,
+        MOCKUP_DOWNLOAD_WIDTH,
+      );
       saveBlob(await canvasToPng(canvas), `qrdx-mockup-${scene.id}`);
       track("qr_downloaded", { format: "mockup", source });
       toast.success(t("downloaded"));
@@ -147,6 +159,7 @@ export function MockupView({
     placementMm && code.modulesAcross
       ? printedSize(placementMm, code.modulesAcross)
       : null;
+  const widthCm = Math.round(placementMm ?? 0) / 10;
   const subject = scene ? t(`subjects.${scene.subject}.name`) : "";
   const downloadHeight = scene
     ? Math.round((MOCKUP_DOWNLOAD_WIDTH * scene.height) / scene.width)
@@ -247,19 +260,25 @@ export function MockupView({
               <Warning2 className="mt-px size-4 shrink-0" />
               <span>
                 {t("tooDense", {
-                  width: (placementMm ?? 0) / 10,
-                  module: size.moduleMm,
+                  width: widthCm,
+                  module: Math.round(size.moduleMm * 100) / 100,
                   min: MIN_MODULE_MM,
                 })}
               </span>
             </p>
           ) : (
             <p className="text-muted-foreground">
-              {t("printedAt", { width: (placementMm ?? 0) / 10 })}
-              {" · "}
-              {(size.scanCm ?? 0) < 100
-                ? t("scansFromCm", { distance: size.scanCm ?? 0 })
-                : t("scansFromM", { distance: (size.scanCm ?? 0) / 100 })}
+              {t("printedAt", { width: widthCm })}
+              {size.scanCm !== null && (
+                <>
+                  {" · "}
+                  {size.scanCm < 100
+                    ? t("scansFromCm", { distance: Math.round(size.scanCm) })
+                    : t("scansFromM", {
+                        distance: Math.round(size.scanCm / 10) / 10,
+                      })}
+                </>
+              )}
             </p>
           ))}
       </div>

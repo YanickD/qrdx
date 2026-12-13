@@ -2,8 +2,13 @@
 // across: the scene's printed width divided by that is the module size the
 // printed-size check reads (./placement.ts, printedSize).
 
+import {
+  getQRAsCanvas,
+  getQRModuleCount,
+  type QRProps,
+  withQRSize,
+} from "qrdx";
 import type { ArtMode } from "@/components/sections/ai-art/config";
-import { getQRAsCanvas, getQRModuleCount, type QRProps, withQRSize } from "qrdx";
 import type { CodeSource } from "./render";
 
 /** A code to put in the scenes. */
@@ -74,8 +79,7 @@ export async function editorMockupCode(props: QRProps): Promise<MockupCode> {
   let modulesAcross: number | undefined;
   try {
     // A frame widens the picture around the code's own square.
-    modulesAcross =
-      (getQRModuleCount(props) * canvas.width) / MOCKUP_CODE_SIZE;
+    modulesAcross = (getQRModuleCount(props) * canvas.width) / MOCKUP_CODE_SIZE;
   } catch {
     modulesAcross = undefined;
   }
