@@ -11251,7 +11251,7 @@
     "crumbArt": "AI art",
     "crumbGallery": "Ready-made",
     "title": "Ready-made AI art codes",
-    "titleRest": "Finished, checked to scan, one of a kind.",
+    "titleRest": "Finished and checked to scan.",
     "lede": "Each design is painted over its own short link. Claim one and that link becomes a dynamic code in your workspace that you point wherever you like. Nobody else has this code.",
     "allowance": "Free includes {free, plural, one {# design} other {# designs}}. Pro includes {pro, number} a month and Business {business, number} a month.",
     "fromStudio": "Or take a finished design from the <link>ready-made gallery</link>.",

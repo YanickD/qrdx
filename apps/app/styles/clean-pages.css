@@ -1584,7 +1584,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding-block: 20px;
+  padding: 20px var(--hc-px);
 }
 .qx-clean .qx-ra-filters {
   display: grid;
@@ -1636,14 +1636,14 @@
   text-wrap: pretty;
 }
 .qx-clean .qx-ra-empty {
-  padding: 48px 0;
+  padding: 48px var(--hc-px);
   color: var(--hc-mute);
 }
 .qx-clean .qx-ra-pages {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   gap: 16px;
-  padding-block: 20px;
+  padding: 20px var(--hc-px);
   font-size: 14px;
   color: var(--hc-mute);
 }
@@ -1686,6 +1686,7 @@
 .qx-clean .qx-ra-claim {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
   margin-top: 24px;
 }
@@ -1714,6 +1715,7 @@
 /* the art, or the plain code it carries, in one square */
 .qx-clean .qx-ra-view {
   display: flex;
+  width: 100%;
   flex-direction: column;
   gap: 12px;
 }
