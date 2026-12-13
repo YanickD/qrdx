@@ -249,10 +249,13 @@
   margin-bottom: 8px;
 }
 
-/* the sections as tabs: sentence case, cells that share their borders, the open one marked with the four corners */
+/* the sections as tabs: the app's box tabs for links that are tabs (apps/app/styles/clean-tabs.css .qx-tabnav),
+   in the row under the header: square cells that share their hairlines, the open one on the selection grey in ink,
+   the row grey under a fine pointer, a blue edge inside on keyboard focus, a short press. The corner marks step
+   aside; the links, their order and aria-current stay fumadocs' */
 .dx-tabs {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   height: 45px;
   padding-inline: 8px;
   border-bottom: 1px solid var(--hc-line);
@@ -266,30 +269,48 @@
   display: inline-flex;
   flex: none;
   align-items: center;
-  padding-inline: 18px;
-  border-inline-end: 1px solid var(--hc-line);
-  font: 400 14.5px / 1 var(--hc-sans);
+  height: 34px;
+  padding-inline: 12px;
+  border-block: 1px solid var(--hc-line2);
+  border-inline-end: 1px solid var(--hc-line2);
+  font: 400 13.5px / 1 var(--hc-sans);
   color: var(--hc-mute);
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition:
     color var(--t-colour) ease,
-    background-color var(--t-colour) ease;
+    background-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
 }
-.dx-tab:first-child {
-  border-inline-start: 1px solid var(--hc-line);
+.dx-tab:is(:first-child, :not(.dx-tab) + .dx-tab) {
+  border-inline-start: 1px solid var(--hc-line2);
 }
 @media (hover: hover) and (pointer: fine) {
-  .dx-tab:hover {
+  .dx-tab:not([aria-current="page"]):hover {
+    background: var(--hc-bg2);
     color: var(--hc-ink);
   }
 }
 .dx-tab[aria-current="page"] {
   color: var(--hc-ink);
-  background: var(--hc-bg2);
+  background: var(--hc-bg3);
 }
 .dx-tab.hc-fc::after {
-  inset: 5px;
+  display: none;
+}
+a.dx-tab.hc-fc:focus-visible {
+  outline: none;
+  border-color: var(--hc-line2);
+  box-shadow: inset 0 0 0 1.5px var(--hc-blue);
+}
+.dx-tab:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dx-tab:active {
+    transform: none;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1101,8 +1122,10 @@ div[data-state]:has(+ #nd-sidebar-mobile) {
   backdrop-filter: none;
   background: var(--hc-bg2);
 }
-/* code tabs (package managers, frameworks): sentence-case tabs in the bar, the open one in ink on the page's
-   white with the blue under it; the copy button at the row's end copies it */
+/* code tabs (package managers, frameworks): the app's box tabs (apps/app/styles/clean-tabs.css, on the public
+   pages' tokens) as the block's bar: cells that share their hairlines, square, the open one on the selection grey
+   in ink, the row grey under a fine pointer, a blue edge inside on keyboard focus, a short press. The bar sits on
+   the code, so the open tab is joined to its panel; the copy button at the row's end copies it */
 .qx-clean [data-docs-codetabs] {
   margin-block: 24px;
   border: 1px solid var(--hc-line2);
@@ -1111,8 +1134,9 @@ div[data-state]:has(+ #nd-sidebar-mobile) {
 }
 .qx-clean [data-docs-codetabs] > .dx-codetabs-bar {
   height: 40px;
-  border-bottom: 1px solid var(--hc-line);
+  border-bottom: 1px solid var(--hc-line2);
   padding-inline-end: 4px;
+  background: var(--hc-bg);
 }
 .qx-clean [data-docs-codetabs] [role="tablist"] {
   align-items: stretch;
@@ -1121,30 +1145,37 @@ div[data-state]:has(+ #nd-sidebar-mobile) {
   gap: 0;
 }
 .qx-clean [data-docs-codetabs] [role="tab"] {
-  padding: 0 16px;
-  border-inline-end: 1px solid var(--hc-line);
+  padding: 0 14px;
+  border-inline-end: 1px solid var(--hc-line2);
   font: 400 13.5px / 1 var(--hc-sans);
   color: var(--hc-mute);
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition:
     color var(--t-colour) ease,
-    background-color var(--t-colour) ease;
+    background-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .qx-clean [data-docs-codetabs] [role="tab"]:hover {
+  .qx-clean [data-docs-codetabs] [role="tab"]:not([data-state="active"]):hover {
+    background: var(--hc-bg2);
     color: var(--hc-ink);
   }
 }
 .qx-clean [data-docs-codetabs] [role="tab"][data-state="active"] {
   color: var(--hc-ink);
-  background: var(--hc-bg);
+  background: var(--hc-bg3);
 }
+.qx-clean [data-docs-codetabs] [role="tab"]:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--hc-blue);
+}
+.qx-clean [data-docs-codetabs] [role="tab"]:active {
+  transform: scale(0.97);
+}
+/* fumadocs' sliding underline steps aside: the cell's own grey marks the open tab */
 .qx-clean [data-docs-codetabs] [role="tab"] > div {
-  inset-inline: 0;
-  height: 2px;
-}
-.qx-clean [data-docs-codetabs] [role="tab"][data-state="active"] > div {
-  background: var(--hc-blue);
+  display: none;
 }
 .qx-clean [data-docs-codetabs] [role="tabpanel"] > figure.shiki {
   margin: 0;
@@ -1154,49 +1185,59 @@ div[data-state]:has(+ #nd-sidebar-mobile) {
 
 .qx-clean [data-docs-codetabs] > [role="tablist"] {
   height: 40px;
-  border-bottom: 1px solid var(--hc-line);
+  border-bottom: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
 }
 
-/* ---------- the registry's Preview | Code and CLI | Manual tabs (the design system's Tabs): sentence-case cells
-   that share a hairline, the open one in ink with the blue under it; the stage on the quiet grey, nothing behind
-   the example ---------- */
+/* ---------- the registry's Preview | Code and CLI | Manual tabs (the design system's Tabs): the app's box tabs,
+   cells that share their hairlines in one square hairline box, the open one on the selection grey in ink, the row
+   grey under a fine pointer, a blue edge inside on keyboard focus; the box stands on its panel (no line of its own
+   under it), so the open tab is joined to the stage or the code; the stage on the quiet grey, nothing behind the
+   example ---------- */
 .dx-seg > [data-slot="tabs-list"] {
   display: inline-flex;
-  height: 40px;
+  height: 34px;
   padding: 0;
   gap: 0;
   border: 1px solid var(--hc-line2);
   border-bottom: 0;
   border-radius: 0;
-  background: var(--hc-bg2);
+  background: var(--hc-bg);
+  box-shadow: none;
 }
 .dx-seg [data-slot="tabs-trigger"] {
   height: 100%;
-  padding: 0 18px;
+  padding: 0 12px;
   border: 0;
-  border-inline-end: 1px solid var(--hc-line);
   border-radius: 0;
+  background: transparent;
   font: 400 13.5px / 1 var(--hc-sans);
   color: var(--hc-mute);
   box-shadow: none;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition:
     color var(--t-colour) ease,
     background-color var(--t-colour) ease,
     transform var(--t-press) var(--ease-out);
 }
-.dx-seg [data-slot="tabs-trigger"]:last-child {
-  border-inline-end: 0;
+.dx-seg [data-slot="tabs-trigger"] + [data-slot="tabs-trigger"] {
+  border-inline-start: 1px solid var(--hc-line2);
 }
 .dx-seg [data-slot="tabs-trigger"][data-state="active"] {
-  background: var(--hc-bg);
+  background: var(--hc-bg3);
   color: var(--hc-ink);
-  box-shadow: inset 0 -2px 0 var(--hc-blue);
+  box-shadow: none;
 }
 @media (hover: hover) and (pointer: fine) {
-  .dx-seg [data-slot="tabs-trigger"]:hover {
+  .dx-seg [data-slot="tabs-trigger"]:not([data-state="active"]):hover {
+    background: var(--hc-bg2);
     color: var(--hc-ink);
   }
+}
+.dx-seg [data-slot="tabs-trigger"]:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--hc-blue);
 }
 .dx-seg [data-slot="tabs-trigger"]:active {
   transform: scale(0.97);
@@ -1501,7 +1542,9 @@ a.dx-card:focus-visible {
   margin-block: 16px;
 }
 
-/* ---------- tabs (fumadocs' Tabs): sentence-case tabs in a ruled row, the open one with the blue under it ---------- */
+/* ---------- tabs (fumadocs' Tabs): the app's box tabs in the frame's top row, cells that share their hairlines,
+   the open one on the selection grey in ink, the row grey under a fine pointer, a blue edge inside on keyboard
+   focus; the row stands on the panel, so the open tab is joined to it ---------- */
 .dx-prose [data-docs-tabs] {
   margin-block: 24px;
   border: 1px solid var(--hc-line2);
@@ -1511,30 +1554,50 @@ a.dx-card:focus-visible {
 .dx-prose [data-docs-tabs] > [role="tablist"] {
   gap: 0;
   padding: 0;
-  border-bottom: 1px solid var(--hc-line);
-  background: var(--hc-bg2);
+  border-bottom: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
 }
 .dx-prose [data-docs-tabs] [role="tab"] {
   position: relative;
   height: 40px;
-  padding: 0 16px;
+  padding: 0 14px;
   border: 0;
-  border-inline-end: 1px solid var(--hc-line);
+  border-inline-end: 1px solid var(--hc-line2);
+  border-radius: 0;
   font: 400 13.5px / 1 var(--hc-sans);
   color: var(--hc-mute);
+  box-shadow: none;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition:
     color var(--t-colour) ease,
-    background-color var(--t-colour) ease;
+    background-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
 }
 .dx-prose [data-docs-tabs] [role="tab"][data-state="active"] {
   color: var(--hc-ink);
-  background: var(--hc-bg);
-  box-shadow: inset 0 -2px 0 var(--hc-blue);
+  background: var(--hc-bg3);
+  box-shadow: none;
 }
 @media (hover: hover) and (pointer: fine) {
-  .dx-prose [data-docs-tabs] [role="tab"]:hover {
+  .dx-prose [data-docs-tabs] [role="tab"]:not([data-state="active"]):hover {
+    background: var(--hc-bg2);
     color: var(--hc-ink);
+  }
+}
+.dx-prose [data-docs-tabs] [role="tab"]:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--hc-blue);
+}
+.dx-prose [data-docs-tabs] [role="tab"]:active {
+  transform: scale(0.97);
+}
+/* reduced motion: the docs' tabs keep still when pressed */
+@media (prefers-reduced-motion: reduce) {
+  .qx-clean [data-docs-codetabs] [role="tab"]:active,
+  .dx-seg [data-slot="tabs-trigger"]:active,
+  .dx-prose [data-docs-tabs] [role="tab"]:active {
+    transform: none;
   }
 }
 .dx-prose [data-docs-tabs] [role="tabpanel"] {
@@ -1899,6 +1962,77 @@ a.dx-card:focus-visible {
 }
 [role="dialog"] [role="tablist"].overflow-x-auto > [role="tab"] {
   flex-shrink: 0;
+}
+/* the reference's own tabs (fumadocs-openapi's, Base UI: a response's status codes, the playground's): the app's
+   box tabs as the docs' other tabs have them; the sliding pill steps aside */
+:is(#nd-page[data-full="true"], [role="dialog"])
+  [role="tablist"][data-orientation="horizontal"]:not(
+    [data-docs-codetabs] *,
+    [data-docs-tabs] *,
+    .dx-seg *
+  ) {
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--hc-line2);
+  border-radius: 0;
+  background: var(--hc-bg);
+}
+:is(#nd-page[data-full="true"], [role="dialog"])
+  [role="tablist"][data-orientation="horizontal"]
+  > [role="presentation"] {
+  display: none;
+}
+:is(#nd-page[data-full="true"], [role="dialog"])
+  [role="tablist"][data-orientation="horizontal"]
+  > [role="tab"] {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 0;
+  color: var(--hc-mute);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    color var(--t-colour) ease,
+    background-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+:is(#nd-page[data-full="true"], [role="dialog"])
+  [role="tablist"][data-orientation="horizontal"]
+  > [role="tab"]
+  + [role="tab"] {
+  border-inline-start: 1px solid var(--hc-line2);
+}
+:is(#nd-page[data-full="true"], [role="dialog"])
+  [role="tablist"][data-orientation="horizontal"]
+  > [role="tab"][aria-selected="true"] {
+  background: var(--hc-bg3);
+  color: var(--hc-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(#nd-page[data-full="true"], [role="dialog"])
+    [role="tablist"][data-orientation="horizontal"]
+    > [role="tab"]:not([aria-selected="true"]):hover {
+    background: var(--hc-bg2);
+    color: var(--hc-ink);
+  }
+}
+:is(#nd-page[data-full="true"], [role="dialog"])
+  [role="tablist"][data-orientation="horizontal"]
+  > [role="tab"]:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--hc-blue);
+}
+:is(#nd-page[data-full="true"], [role="dialog"])
+  [role="tablist"][data-orientation="horizontal"]
+  > [role="tab"]:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#nd-page[data-full="true"], [role="dialog"])
+    [role="tablist"][data-orientation="horizontal"]
+    > [role="tab"]:active {
+    transform: none;
+  }
 }
 /* panels, selects and inputs: hairlines, square, Funnel Sans */
 #nd-page[data-full="true"] :is(input, select, textarea),
