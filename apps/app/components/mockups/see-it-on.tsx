@@ -252,38 +252,52 @@ export function MockupView({
         )}
       </div>
 
-      <div className="flex min-h-10 flex-col gap-1 text-xs">
-        <p className="text-foreground font-medium">{subject}</p>
-        {size &&
-          (size.tooDense ? (
-            <p className="text-foreground flex items-start gap-1.5">
-              <Warning2 className="mt-px size-4 shrink-0" />
-              <span>
-                {t("tooDense", {
-                  width: widthCm,
-                  module: Math.round(size.moduleMm * 100) / 100,
-                  min: MIN_MODULE_MM,
-                })}
-              </span>
-            </p>
-          ) : (
-            <p className="text-muted-foreground">
-              {t("printedAt", { width: widthCm })}
-              {size.scanCm !== null && (
-                <>
-                  {" · "}
-                  {size.scanCm < 100
-                    ? t("scansFromCm", { distance: Math.round(size.scanCm) })
-                    : t("scansFromM", {
-                        distance: Math.round(size.scanCm / 10) / 10,
-                      })}
-                </>
-              )}
-            </p>
-          ))}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+        <div className="flex min-h-9 min-w-0 flex-1 flex-col gap-1 text-xs">
+          <p className="text-foreground font-medium">{subject}</p>
+          {size &&
+            (size.tooDense ? (
+              <p className="text-foreground flex items-start gap-1.5">
+                <Warning2 className="mt-px size-4 shrink-0" />
+                <span>
+                  {t("tooDense", {
+                    width: widthCm,
+                    module: Math.round(size.moduleMm * 100) / 100,
+                    min: MIN_MODULE_MM,
+                  })}
+                </span>
+              </p>
+            ) : (
+              <p className="text-muted-foreground">
+                {t("printedAt", { width: widthCm })}
+                {size.scanCm !== null && (
+                  <>
+                    {" · "}
+                    {size.scanCm < 100
+                      ? t("scansFromCm", { distance: Math.round(size.scanCm) })
+                      : t("scansFromM", {
+                          distance: Math.round(size.scanCm / 10) / 10,
+                        })}
+                  </>
+                )}
+              </p>
+            ))}
+        </div>
+        <div className="flex shrink-0 flex-col gap-1 sm:items-end">
+          <Button disabled={!pixels || busy} onClick={download}>
+            {busy ? <ModuleOrbit aria-hidden /> : <Import />}
+            {t("download")}
+          </Button>
+          <p className="text-muted-foreground text-[11px] tabular-nums">
+            {t("downloadSize", {
+              width: MOCKUP_DOWNLOAD_WIDTH,
+              height: downloadHeight,
+            })}
+          </p>
+        </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-2">
+      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pt-1 pb-1">
         {scenes.map((item, itemIndex) => (
           <SceneThumb
             active={itemIndex === index}
@@ -294,19 +308,6 @@ export function MockupView({
             scene={item}
           />
         ))}
-      </div>
-
-      <div className="flex flex-col gap-2 border-t pt-4 sm:flex-row sm:items-center">
-        <p className="text-muted-foreground text-xs tabular-nums sm:flex-1">
-          {t("downloadSize", {
-            width: MOCKUP_DOWNLOAD_WIDTH,
-            height: downloadHeight,
-          })}
-        </p>
-        <Button disabled={!pixels || busy} onClick={download}>
-          {busy ? <ModuleOrbit aria-hidden /> : <Import />}
-          {t("download")}
-        </Button>
       </div>
     </div>
   );
@@ -342,7 +343,7 @@ function SceneThumb({
       aria-label={label}
       aria-pressed={active}
       className={cn(
-        "bg-muted/40 relative aspect-[3/2] overflow-hidden border outline-offset-2 transition-colors",
+        "bg-muted/40 relative aspect-[3/2] w-24 shrink-0 overflow-hidden border outline-offset-2 transition-colors sm:w-28",
         active ? "border-foreground" : "hover:border-foreground/40",
       )}
       onClick={onSelect}
