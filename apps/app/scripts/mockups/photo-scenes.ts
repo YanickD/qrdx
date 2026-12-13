@@ -6,7 +6,7 @@
  *
  * The images are raw material: after a run, pick the take to keep, find the
  * blank area's corners (scripts/mockups/corners.ts refines four rough corners
- * to the area's edges) and export it with scripts/mockups/export-photo.ts.
+ * to the area's edges) and export it to WebP as lib/mockups/scenes.ts says.
  *
  * Usage (from apps/app):
  *   AI_GATEWAY_API_KEY=... bun x tsx scripts/mockups/photo-scenes.ts \
@@ -32,11 +32,29 @@ const RULES =
   "Photorealistic product photograph, natural soft daylight, calm neutral colours, shallow depth of field, shot with a 50 mm lens. " +
   "Nothing is written anywhere in the picture: no text, letters, numbers, logos, brands or labels. No people, no hands, no faces.";
 
+/** The rule every blank area shares, so its four edges can be found. */
+const BLANK = `The blank area stands out clearly from what's around it, nothing covers or crosses it, and all four of its edges are in the picture. ${RULES}`;
+
 /** One scene's picture, described for the model. */
 export const PHOTO_PROMPTS: Record<string, string> = {
   "table-tent": `A folded white card table tent standing on a light oak café table, its front panel turned slightly toward the camera, seen from a little above. Behind it, softly out of focus, a ceramic coffee cup on a saucer and a bright window. The table tent's front panel is completely blank: plain matte white card, flat, evenly lit, with crisp straight edges and a clean fold at the top. ${RULES}`,
   poster: `A blank white poster in a thin black metal frame hanging on a light grey plaster wall in a quiet sunlit hallway, seen from slightly to the left at eye level, a low oak bench below it. The poster paper inside the frame is completely blank: plain matte white, flat, evenly lit, with crisp straight edges. ${RULES}`,
   "business-card": `A single blank white business card lying flat on a dark walnut desk, photographed from above at a gentle angle, the card large in the frame. A brass pen and the corner of a linen notebook rest nearby, softly out of focus. The business card is completely blank: plain matte white card stock, flat, evenly lit, with crisp straight edges and slightly rounded corners. ${RULES}`,
+  menu: `A single A4 menu card lying flat on a dark slate restaurant table, seen from above at a gentle angle, the card large in the frame and fully inside it. A folded linen napkin and a fork rest beside it, softly out of focus. The menu card is completely blank: plain matte off-white card, flat, evenly lit, with crisp straight edges and square corners. ${BLANK}`,
+  flyer: `An A5 paper flyer on a cork notice board, held by one wooden pushpin near its top edge, seen straight on and slightly from the left, the flyer large in the frame. The flyer is completely blank: plain matte white paper, flat against the board, evenly lit, with crisp straight edges. ${BLANK}`,
+  "product-label": `A plain kraft cardboard product box standing on a pale linen surface, one front face turned toward the camera, with a square white paper label stuck flat in the middle of that face. The label is completely blank: plain matte white paper, flat, evenly lit, with crisp straight edges and square corners. ${BLANK}`,
+  "shipping-box": `A closed brown corrugated shipping box on a light wooden floor, seen from above at an angle, with a white 4 by 6 inch shipping label stuck flat on its top. The label is completely blank: plain matte white paper, flat, evenly lit, with crisp straight edges and square corners. No tape with writing. ${BLANK}`,
+  tee: `A heather grey cotton t-shirt laid flat and smooth on a pale wooden floor, photographed from directly above, with one square white print on the middle of the chest. The square print is completely blank: plain flat matte white, evenly lit, with crisp straight edges, the fabric around it smooth. ${BLANK}`,
+  "tote-bag": `A natural cotton canvas tote bag hanging flat against a white-painted brick wall from a wooden peg, seen straight on, with one square white print on the middle of its front. The square print is completely blank: plain flat matte white, evenly lit, with crisp straight edges, the canvas around it smooth. ${BLANK}`,
+  "laptop-sticker": `A closed silver aluminium laptop lying on a light oak desk, its lid seen from above at a gentle angle, with one square white sticker stuck flat near the middle of the lid. The sticker is completely blank: plain matte white vinyl, flat, evenly lit, with crisp straight edges and slightly rounded corners. No logo on the laptop. ${BLANK}`,
+  "shop-window": `The glass front window of a small empty boutique, seen from the quiet street outside at eye level and slightly from the left, with one large square white decal stuck flat on the glass. The decal is completely blank: opaque matte white vinyl, flat, evenly lit, with crisp straight edges, no reflections on it. The street is empty. ${BLANK}`,
+  "event-ticket": `A single paper event ticket lying flat on a dark charcoal felt table, seen from above at a gentle angle, the ticket large in the frame, with a dotted perforation line across it near its right end. The ticket is completely blank on both sides of the perforation: plain matte white card, flat, evenly lit, with crisp straight edges and square corners. ${BLANK}`,
+  "wedding-invitation": `A single cream wedding invitation card lying flat on a soft sage linen tablecloth, seen from above at a gentle angle, with an open cream envelope and a sprig of eucalyptus beside it. The card is completely blank: plain matte cream card stock, flat, evenly lit, with crisp straight edges and square corners. ${BLANK}`,
+  "name-badge": `A conference name badge on a lanyard lying flat on a dark navy tablecloth, seen from above at a gentle angle, the badge large in the frame: a white card in a thin clear sleeve without glare. The card is completely blank: plain matte white, flat, evenly lit, with crisp straight edges and square corners. ${BLANK}`,
+  coaster: `A square white cardboard drink coaster lying flat on a dark wooden bar counter, seen from above at a gentle angle, with a short glass of water standing beside it, not on it. The coaster is completely blank: plain matte white board, flat, evenly lit, with crisp straight edges and slightly rounded corners. ${BLANK}`,
+  "wifi-card": `A small white card standing upright in a slim wooden holder that grips only its bottom edge, on a light marble café counter, seen from the front and slightly from the right, a blurred espresso machine far behind. The card is completely blank: plain matte white, flat, evenly lit, with crisp straight edges and square corners. ${BLANK}`,
+  postcard: `A single postcard lying flat on a light oak desk, seen from above at a gentle angle, the card large in the frame, with a small potted plant and a pencil nearby, softly out of focus. The postcard is completely blank: plain matte white card, flat, evenly lit, with crisp straight edges and square corners. ${BLANK}`,
+  "sidewalk-sign": `A wooden A-frame sidewalk sign standing outside a café on an empty cobblestone street, seen from the front and slightly from the left at eye level, with a white poster panel set into its front frame. The poster panel is completely blank: plain matte white, flat, evenly lit, with crisp straight edges. The street is empty. ${BLANK}`,
 };
 
 interface Ledger {
