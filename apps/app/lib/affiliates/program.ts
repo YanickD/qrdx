@@ -15,6 +15,7 @@ import {
   countDistinct,
   desc,
   eq,
+  gte,
   inArray,
   isNull,
   lte,
@@ -32,6 +33,7 @@ import {
   PAGE_SIZE,
   type Paged,
 } from "@/lib/paging";
+import { activityStart, fillWeeks } from "./activity";
 import { isMissingTableError, noteMissingTables } from "./missing-table";
 import {
   type AffiliateStatus,
@@ -512,10 +514,31 @@ export interface AffiliateDashboard {
   clicks: number;
   signUps: number;
   payingCustomers: number;
+  /** Sign-ups per week (lib/affiliates/activity.ts), oldest first */
+  signUpWeeks: { date: string; count: number }[];
   /** Over every commission, not only the page shown. */
   totals: MoneyTotals;
   commissions: Paged<CommissionView>;
   payouts: PayoutRow[];
+}
+
+/** Sign-ups through one affiliate's link per week, for the Activity chart. */
+async function signUpsByWeek(affiliateId: string, now: Date) {
+  const week = sql<string>`to_char(date_trunc('week', ${affiliateReferral.createdAt}), 'YYYY-MM-DD')`;
+  const rows = await db
+    .select({ week, count: count() })
+    .from(affiliateReferral)
+    .where(
+      and(
+        eq(affiliateReferral.affiliateId, affiliateId),
+        gte(affiliateReferral.createdAt, activityStart(now)),
+      ),
+    )
+    .groupBy(week);
+  return fillWeeks(
+    rows.map((row) => ({ week: row.week, count: Number(row.count) })),
+    now,
+  );
 }
 
 /** Settings → Affiliate program. `affiliate` is null for someone who hasn't applied. */
@@ -531,6 +554,7 @@ export async function loadAffiliateDashboard(
       clicks: row?.clickCount ?? 0,
       signUps: 0,
       payingCustomers: 0,
+      signUpWeeks: fillWeeks([], now),
       totals: emptyTotals(),
       commissions: { rows: [], total: 0, page: 1 },
       payouts: [],
@@ -538,12 +562,13 @@ export async function loadAffiliateDashboard(
     if (!row || row.status === "pending" || row.status === "rejected") {
       return empty;
     }
-    const [figures, commissions, payouts] = await Promise.all([
+    const [figures, commissions, payouts, signUpWeeks] = await Promise.all([
       affiliateFigures([row.id], now),
       commissionPage(row.id, page, now),
       payoutsOf(row.id),
+      signUpsByWeek(row.id, now),
     ]);
-    return { ...empty, ...figures(row.id), commissions, payouts };
+    return { ...empty, ...figures(row.id), commissions, payouts, signUpWeeks };
   });
 }
 

@@ -375,3 +375,375 @@
     transform: none;
   }
 }
+
+/* =================== the referral page (/settings/affiliate, .qa-ref) =================== */
+
+/* The top card: the link and its terms at the left, the link as a QR code on a blue-washed grid at the right. */
+.qa-ref-top {
+  display: grid;
+  border: 1px solid var(--hc-line);
+  background: var(--card);
+}
+@media (min-width: 900px) {
+  .qa-ref-top {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+}
+.qa-ref-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+}
+.qa-ref-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.qa-ref-head h2 {
+  font: 600 15px / 22px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qa-ref-head .qa-more {
+  margin-inline-start: auto;
+}
+.qa-ref-lede {
+  font: 400 14px / 21px var(--hc-sans);
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+.qa-ref-link {
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+}
+.qa-ref-link code {
+  min-width: 0;
+  flex: 1;
+  padding: 9px 12px;
+  font: 400 13px / 20px var(--hc-mono);
+  color: var(--hc-ink);
+  overflow-wrap: anywhere;
+}
+/* The ink button: Copy at the field's end. */
+.qx-app .qa-ref-link .qa-ink[data-slot="button"] {
+  height: auto;
+  min-height: 38px;
+  border-radius: 0;
+  background: var(--hc-ink);
+  color: var(--hc-bg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-app .qa-ref-link .qa-ink[data-slot="button"]:hover {
+    background: var(--hc-ink2);
+  }
+}
+/* The terms: one line each with its icon, the holding period as the box's own foot. */
+.qa-ref-terms {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+}
+.qa-ref-terms > li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font: 400 13.5px / 20px var(--hc-sans);
+  color: var(--hc-ink2);
+}
+.qa-ref-terms > li > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--hc-mute);
+}
+.qa-ref-terms > .qa-ref-terms-foot {
+  border-top: 1px solid var(--hc-line);
+  color: var(--hc-mute);
+}
+.qa-ref-hint {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--hc-dim);
+  text-underline-offset: 4px;
+  cursor: help;
+}
+.qa-ref-hint:focus-visible {
+  outline: 2px solid var(--qa-blue2, var(--hc-blue));
+  outline-offset: 2px;
+}
+.qa-ref-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px 24px;
+  border-top: 1px solid var(--hc-line);
+  background:
+    linear-gradient(var(--hc-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--hc-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(circle at 50% 45%, var(--hc-blue-t), transparent 70%),
+    var(--hc-bg2);
+}
+@media (min-width: 900px) {
+  .qa-ref-side {
+    border-top: 0;
+    border-inline-start: 1px solid var(--hc-line);
+  }
+}
+/* The code on a white tile, whatever the theme, so it scans. */
+.qa-ref-qr {
+  width: 168px;
+  padding: 10px;
+  border: 1px solid var(--hc-line2);
+  background: #fff;
+}
+@media (max-width: 639px) {
+  .qa-ref-main {
+    padding: 16px;
+  }
+  .qa-ref-side {
+    padding: 20px 16px;
+  }
+  .qa-ref-qr {
+    width: 136px;
+  }
+}
+
+/* Activity (wide) beside Earnings (narrow), stacked below 1024 px. */
+.qa-ref-row {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 1024px) {
+  .qa-ref-row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .qx-app .qs .qa-ref-row > .qa-sec.qs-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .qa-ref-row > .qa-sec > .qs-card-body {
+    flex: 1;
+  }
+}
+.qa-ref-chart {
+  height: 220px;
+  padding-block: 16px 8px;
+}
+.qa-ref-empty {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.qa-ref-empty > svg {
+  position: absolute;
+  inset: 12px 0;
+  width: 100%;
+  height: calc(100% - 24px);
+  fill: none;
+  stroke: var(--hc-line2);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+  vector-effect: non-scaling-stroke;
+}
+.qa-ref-empty > :not(svg) {
+  position: relative;
+}
+.qa-ref-empty .qs-tile {
+  background: var(--card);
+}
+.qa-ref-empty b {
+  font: 600 14px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qa-ref-empty p {
+  max-width: 34ch;
+  font: 400 13px / 19px var(--hc-sans);
+  color: var(--hc-mute);
+}
+.qa-ref-money {
+  display: flex;
+  flex-direction: column;
+}
+.qa-ref-money > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-block: 14px;
+}
+.qa-ref-money > div + div {
+  border-top: 1px solid var(--qc-div, var(--hc-line));
+}
+.qa-ref-money dt {
+  font: 400 13px / 18px var(--hc-sans);
+  color: var(--hc-mute);
+}
+.qa-ref-money dd {
+  font: 600 20px / 26px var(--hc-sans);
+  letter-spacing: -0.2px;
+  color: var(--hc-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The Overview: three equal cards, each a figure, a title, two lines and one button. */
+.qa-ref-steps {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 900px) {
+  .qa-ref-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.qa-ref-step {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--hc-line);
+  background: var(--card);
+}
+.qa-ref-fig {
+  display: flex;
+  height: 148px;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+}
+.qa-ref-step h3 {
+  padding: 18px 20px 4px;
+  font: 600 14.5px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qa-ref-step p {
+  flex: 1;
+  padding: 0 20px;
+  font: 400 13px / 19.5px var(--hc-sans);
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+.qa-ref-step-act {
+  padding: 16px 20px 20px;
+}
+
+/* The figures: hairlines, one blue thing each. */
+.qa-fig-share {
+  display: grid;
+  grid-template-columns: repeat(3, 30px);
+  gap: 8px;
+}
+.qa-fig-share > span {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hc-line2);
+  background: var(--card);
+  color: var(--hc-dim);
+}
+.qa-fig-share > span[data-on] {
+  border-color: var(--hc-blue);
+  color: var(--qa-blue2, var(--hc-blue));
+}
+.qa-fig-share svg {
+  width: 15px;
+  height: 15px;
+}
+.qa-fig-print {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.qa-fig-tent {
+  position: relative;
+  display: flex;
+  width: 78px;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 9px 10px;
+  border: 1px solid var(--hc-line2);
+  background: var(--card);
+}
+/* The tent's side, going back from its right edge. */
+.qa-fig-tent::after {
+  position: absolute;
+  top: -1px;
+  inset-inline-start: 100%;
+  width: 18px;
+  height: calc(100% + 2px);
+  border: 1px solid var(--hc-line2);
+  border-inline-start: 0;
+  background: var(--hc-bg3);
+  content: "";
+  transform: skewY(-24deg);
+  transform-origin: left top;
+}
+.qa-fig-qr {
+  width: 52px;
+  padding: 3px;
+  border: 1px solid var(--hc-blue);
+  background: #fff;
+}
+.qa-fig-tent > i {
+  width: 48px;
+  height: 3px;
+  background: var(--hc-line2);
+}
+.qa-fig-tent > i + i {
+  width: 30px;
+}
+.qa-fig-table {
+  width: 150px;
+  height: 1px;
+  background: var(--hc-line2);
+}
+.qa-fig-paid {
+  width: 180px;
+  height: 108px;
+}
+.qa-fig-paid .f {
+  fill: var(--card);
+  stroke: var(--hc-line2);
+}
+.qa-fig-paid .b {
+  fill: none;
+  stroke: var(--hc-line2);
+}
+.qa-fig-paid .t,
+.qa-fig-paid .m {
+  stroke: var(--hc-line2);
+  stroke-width: 3;
+}
+.qa-fig-paid .t2 {
+  stroke: var(--hc-ink2);
+  stroke-width: 3;
+}
+.qa-fig-paid .ok {
+  fill: var(--hc-blue);
+}
+.qa-fig-paid .tick {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: square;
+}

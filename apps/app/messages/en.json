@@ -5318,7 +5318,11 @@
           "linkCopied": "Link copied",
           "couldntCopySelectTheLink": "Couldn't copy. Select the link and copy it yourself.",
           "paypalEmailSaved": "PayPal email saved",
-          "codeSaved": "Code saved"
+          "codeSaved": "Code saved",
+          "copyLink": "Copy link",
+          "download": "Download",
+          "downloadQrCode": "Download QR code",
+          "downloadFailed": "The download didn't work. Please try again."
         },
         "page": {
           "none": "None",
@@ -5372,7 +5376,34 @@
           "notSet": "Not set",
           "pagePageOfPagecount": "Page {page, number} of {pageCount, number}",
           "previous": "Previous",
-          "next": "Next"
+          "next": "Next",
+          "viewTerms": "View terms",
+          "commissionTerm": "{percent, number}% of each payment for {months, number} months",
+          "payoutTerm": "Paid by {method} from {minimum}",
+          "holdTerm": "{days, number}-day holding period",
+          "qrForYourLink": "Your referral link as a QR code",
+          "payoutSettings": "Payout settings",
+          "tabs": {
+            "overview": "Overview",
+            "commissions": "Commissions",
+            "payouts": "Payouts",
+            "settings": "Settings"
+          },
+          "shareYourLink": "Share your link",
+          "shareYourLinkBody": "Post it, send it or put it in a newsletter. People who sign up through it are your referrals.",
+          "printYourCode": "Print your code",
+          "printYourCodeBody": "Your link as a QR code, for a flyer, a table tent or a shop window.",
+          "getPaid": "Get paid",
+          "getPaidBody": "We pay by {method} once a month, when what's payable reaches {minimum}.",
+          "addPaypalEmail": "Add PayPal email",
+          "paypalEmailAdded": "PayPal email added",
+          "questionsReadHowItWorks": "Questions? <link>Read how it works</link>.",
+          "activity": "Activity",
+          "activityDescription": "Sign-ups through your link each week, and the totals so far.",
+          "noVisitsYet": "No visits yet",
+          "noVisitsYetBody": "Share your link. Sign-ups through it show here week by week.",
+          "noSignUpsYet": "No sign-ups yet",
+          "noSignUpsYetBody": "Your link has visits. Sign-ups through it show here week by week."
         }
       },
       "authorizedApps": {
