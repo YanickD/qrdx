@@ -4,19 +4,36 @@ import { toast } from "@repo/design-system";
 import { Tick } from "@repo/design-system/components/icons";
 import { ModuleOrbit } from "@repo/design-system/components/loaders";
 import { Button } from "@repo/design-system/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@repo/design-system/components/ui/dropdown-menu";
 import { Input } from "@repo/design-system/components/ui/input";
-import { Copy } from "iconsax-reactjs";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@repo/design-system/components/ui/tooltip";
+import { Copy, Import as Download } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useId, useState, useTransition } from "react";
+import { type ReactNode, useId, useState, useTransition } from "react";
+import {
+  type CodeImageFormat,
+  downloadStyledQr,
+} from "@/app/(app)/dashboard/codes/_components/code-qr";
+import { SettingsSection } from "@/app/(app)/settings/account/_components/settings-section";
 import { useConfirmation } from "@/components/confirm-identity/provider";
+import { soundEvent } from "@/lib/sound/emit";
 import {
   chooseReferralCodeAction,
   savePaypalEmailAction,
 } from "../_lib/actions";
 
-/** The referral link, read-only, with a copy button. */
-export function ReferralLinkField({ link }: { link: string }) {
+/** Copies the link, with a toast and "Copied" for 2 seconds. */
+function useCopyLink(link: string) {
   const t = useTranslations("app.settings.affiliate.affiliateClient");
   const [copied, setCopied] = useState(false);
   const copy = async () => {
@@ -29,20 +46,22 @@ export function ReferralLinkField({ link }: { link: string }) {
       toast.error(t("couldntCopySelectTheLink"));
     }
   };
+  return { copied, copy };
+}
+
+/** The referral link, read-only, with an ink Copy button at its end. */
+export function ReferralLinkField({ link }: { link: string }) {
+  const t = useTranslations("app.settings.affiliate.affiliateClient");
+  const { copied, copy } = useCopyLink(link);
   // Text that wraps rather than an input, so the code at the end is never
   // cut off on a phone.
   return (
-    <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-start">
-      <code className="bg-muted/40 min-w-0 flex-1 rounded-md border px-3 py-2 font-mono text-sm break-all select-all">
+    <div className="qa-ref-link">
+      <code className="select-all">
         <span className="sr-only">Your referral link: </span>
         {link}
       </code>
-      <Button
-        className="self-start"
-        onClick={copy}
-        type="button"
-        variant="outline"
-      >
+      <Button className="qa-ink" onClick={copy} type="button">
         {copied ? <Tick aria-hidden /> : <Copy aria-hidden />}
         {copied ? t("copied") : t("copy")}
       </Button>
@@ -50,8 +69,132 @@ export function ReferralLinkField({ link }: { link: string }) {
   );
 }
 
-/** Where payouts go: asks "Confirm it's you" before it changes. */
-export function PaypalEmailForm({ current }: { current: string | null }) {
+/** The Overview's "Copy link". */
+export function CopyLinkButton({ link }: { link: string }) {
+  const t = useTranslations("app.settings.affiliate.affiliateClient");
+  const { copied, copy } = useCopyLink(link);
+  return (
+    <Button onClick={copy} size="sm" type="button" variant="outline">
+      {copied ? <Tick aria-hidden /> : <Copy aria-hidden />}
+      {copied ? t("copied") : t("copyLink")}
+    </Button>
+  );
+}
+
+const QR_FORMATS: { format: CodeImageFormat; label: string }[] = [
+  { format: "png", label: "PNG" },
+  { format: "svg", label: "SVG" },
+];
+
+/** The referral link's code as a file, in the default look, the way saved codes download. */
+async function downloadReferralQr(
+  link: string,
+  code: string,
+  format: CodeImageFormat,
+  failed: string,
+) {
+  try {
+    await downloadStyledQr(link, null, format, `qrdx-referral-${code}`);
+    soundEvent("download");
+  } catch {
+    toast.error(failed);
+  }
+}
+
+/** "Download" beside the referral code: PNG or SVG. */
+export function ReferralQrDownload({
+  link,
+  code,
+}: {
+  link: string;
+  code: string;
+}) {
+  const t = useTranslations("app.settings.affiliate.affiliateClient");
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button size="sm" type="button" variant="outline">
+          <Download aria-hidden />
+          {t("download")}
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="center">
+        {QR_FORMATS.map(({ format, label }) => (
+          <DropdownMenuItem
+            key={format}
+            onSelect={() =>
+              void downloadReferralQr(link, code, format, t("downloadFailed"))
+            }
+          >
+            {label}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+/** The Overview's "Download QR code": a PNG for print. */
+export function DownloadQrButton({
+  link,
+  code,
+}: {
+  link: string;
+  code: string;
+}) {
+  const t = useTranslations("app.settings.affiliate.affiliateClient");
+  const [busy, setBusy] = useState(false);
+  return (
+    <Button
+      disabled={busy}
+      onClick={async () => {
+        setBusy(true);
+        await downloadReferralQr(link, code, "png", t("downloadFailed"));
+        setBusy(false);
+      }}
+      size="sm"
+      type="button"
+      variant="outline"
+    >
+      {busy ? <ModuleOrbit aria-hidden /> : <Download aria-hidden />}
+      {t("downloadQrCode")}
+    </Button>
+  );
+}
+
+/** A term with its explanation on hover and keyboard focus (a dotted underline). */
+export function TermHint({
+  hint,
+  children,
+}: {
+  hint: string;
+  children: ReactNode;
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button className="qa-ref-hint" type="button">
+          {children}
+        </button>
+      </TooltipTrigger>
+      <TooltipContent className="max-w-72 text-pretty" side="top">
+        {hint}
+      </TooltipContent>
+    </Tooltip>
+  );
+}
+
+/**
+ * Where payouts go, as a settings card with Save in its footer: asks
+ * "Confirm it's you" before it changes.
+ */
+export function PaypalEmailForm({
+  current,
+  description,
+}: {
+  current: string | null;
+  description: ReactNode;
+}) {
   const t = useTranslations("app.settings.affiliate.affiliateClient");
   const id = useId();
   const router = useRouter();
@@ -80,20 +223,42 @@ export function PaypalEmailForm({ current }: { current: string | null }) {
   };
 
   return (
-    <form
-      className="space-y-2"
-      onSubmit={(event) => {
-        event.preventDefault();
-        if (!(isPending || unchanged)) save();
-      }}
+    <SettingsSection
+      description={description}
+      footer={
+        <Button
+          disabled={isPending || unchanged}
+          form={`${id}-form`}
+          type="submit"
+        >
+          {isPending && <ModuleOrbit aria-hidden />}
+          {t("save")}
+        </Button>
+      }
+      id="paypal"
+      note={
+        error && (
+          <span className="text-destructive" role="alert">
+            {error}
+          </span>
+        )
+      }
+      title={t("paypalEmail")}
     >
-      <label className="sr-only" htmlFor={id}>
-        {t("paypalEmail")}
-      </label>
-      <div className="flex min-w-0 gap-2">
+      <form
+        className="py-5"
+        id={`${id}-form`}
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!(isPending || unchanged)) save();
+        }}
+      >
+        <label className="sr-only" htmlFor={id}>
+          {t("paypalEmail")}
+        </label>
         <Input
           autoComplete="email"
-          className="min-w-0"
+          className="max-w-md"
           id={id}
           maxLength={254}
           onChange={(event) => setEmail(event.target.value)}
@@ -102,26 +267,25 @@ export function PaypalEmailForm({ current }: { current: string | null }) {
           type="email"
           value={email}
         />
-        <Button disabled={isPending || unchanged} type="submit">
-          {isPending && <ModuleOrbit aria-hidden />}
-          {t("save")}
-        </Button>
-      </div>
-      {error && (
-        <p className="text-destructive text-sm" role="alert">
-          {error}
-        </p>
-      )}
-    </form>
+      </form>
+    </SettingsSection>
   );
 }
 
 /**
- * Swaps the random referral code for one the affiliate chooses, once. The
- * random one keeps working. No "Confirm it's you": it doesn't change where
- * money goes.
+ * Swaps the random referral code for one the affiliate chooses, once, as a
+ * settings card with "Change once" in its footer. The random one keeps
+ * working. No "Confirm it's you": it doesn't change where money goes.
  */
-export function ChooseCodeForm({ current }: { current: string }) {
+export function ChooseCodeForm({
+  current,
+  title,
+  description,
+}: {
+  current: string;
+  title: ReactNode;
+  description: ReactNode;
+}) {
   const t = useTranslations("app.settings.affiliate.affiliateClient");
   const id = useId();
   const router = useRouter();
@@ -144,21 +308,44 @@ export function ChooseCodeForm({ current }: { current: string }) {
   };
 
   return (
-    <form
-      className="space-y-2"
-      onSubmit={(event) => {
-        event.preventDefault();
-        if (!isPending && wanted && wanted !== current) save();
-      }}
+    <SettingsSection
+      description={description}
+      footer={
+        <Button
+          disabled={isPending || !wanted || wanted === current}
+          form={`${id}-form`}
+          type="submit"
+          variant="outline"
+        >
+          {isPending && <ModuleOrbit aria-hidden />}
+          {t("changeOnce")}
+        </Button>
+      }
+      id="code"
+      note={
+        error && (
+          <span className="text-destructive" role="alert">
+            {error}
+          </span>
+        )
+      }
+      title={title}
     >
-      <label className="sr-only" htmlFor={id}>
-        {t("newCode")}
-      </label>
-      <div className="flex min-w-0 gap-2">
+      <form
+        className="space-y-2 py-5"
+        id={`${id}-form`}
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!isPending && wanted && wanted !== current) save();
+        }}
+      >
+        <label className="sr-only" htmlFor={id}>
+          {t("newCode")}
+        </label>
         <Input
           autoCapitalize="none"
           autoComplete="off"
-          className="min-w-0 font-mono"
+          className="max-w-md font-mono"
           id={id}
           maxLength={32}
           onChange={(event) => setCode(event.target.value)}
@@ -166,21 +353,8 @@ export function ChooseCodeForm({ current }: { current: string }) {
           spellCheck={false}
           value={code}
         />
-        <Button
-          disabled={isPending || !wanted || wanted === current}
-          type="submit"
-          variant="outline"
-        >
-          {isPending && <ModuleOrbit aria-hidden />}
-          {t("changeOnce")}
-        </Button>
-      </div>
-      <p className="text-muted-foreground text-xs">{t("n3To32LowerCase")}</p>
-      {error && (
-        <p className="text-destructive text-sm" role="alert">
-          {error}
-        </p>
-      )}
-    </form>
+        <p className="text-muted-foreground text-xs">{t("n3To32LowerCase")}</p>
+      </form>
+    </SettingsSection>
   );
 }

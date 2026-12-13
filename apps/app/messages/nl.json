@@ -235,7 +235,7 @@
       "start": "Probeer Pro {days, number} dagen gratis",
       "note": "Een kaart is nodig. Na de proefperiode kost Pro {interval, select, year {{price} per jaar} other {{price} per maand}}, tenzij je opzegt via Manage billing voordat de proefperiode eindigt. Je krijgt {reminderDays, number} dagen van tevoren een herinneringsmail.",
       "noteNoPrice": "Een kaart is nodig. Na de proefperiode wordt de prijs van Pro in rekening gebracht, tenzij je opzegt via Manage billing voordat de proefperiode eindigt. Je krijgt {reminderDays, number} dagen van tevoren een herinneringsmail.",
-      "whenItEnds": "AI-kunst en AI-chat blijven tijdens de proefperiode binnen de limiet van Gratis. Als je opzegt, ga je terug naar Gratis en blijven je codes doorsturen. Vanaf {freezeFromDate} worden codes boven de limiet van Gratis bevroren totdat je upgrade of kiest welke je houdt.",
+      "whenItEnds": "AI-kunst en AI-chat blijven tijdens de proefperiode op het niveau van Gratis. Als je opzegt, ga je terug naar Gratis en blijven je codes doorverwijzen. Vanaf {freezeFromDate} worden codes boven de limiet van Gratis bevroren totdat je upgradet of kiest welke je houdt: ze blijven scans registreren, maar om die scans te zien heb je een upgrade nodig.",
       "started": "Je Pro-proefperiode loopt tot {date}. Daarna betaal je {interval, select, year {{price} per jaar} other {{price} per maand}}, tenzij je eerder opzegt via Manage billing.",
       "errors": {
         "alreadyUsed": "Dit account heeft al eens een gratis proefperiode, een Pro-preview of een abonnement gehad, dus je kunt geen proefperiode starten. Je kunt nog wel upgraden naar Pro.",
@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Archiveer er een om ruimte te maken.} landingPages {Verwijder er een om ruimte te maken.} storage {Verwijder bestanden die je niet meer nodig hebt om ruimte te maken.} teamSeats {Trek een openstaande uitnodiging in om ruimte te maken.} customDomains {Verwijder er een om ruimte te maken.} savedThemes {Verwijder er een om ruimte te maken.} oauthApps {Verwijder er een om ruimte te maken.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Bestaande codes blijven doorsturen.} landingPages {Bestaande pagina’s blijven live.} formResponses {Pagina’s blijven live. Formulieren accepteren na de reset weer reacties.} storage {Bestanden die je hebt geüpload blijven beschikbaar.} customDomains {Gekoppelde domeinen blijven werken.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "Meer info"
     }
   },
   "community": {
@@ -4674,7 +4677,9 @@
           "showMyProfilePicture": "Mijn profielfoto tonen",
           "addAProfilePictureAbove": "Voeg hierboven een profielfoto toe om er een te tonen",
           "savedYourProfileIsAt": "Opgeslagen. Je profiel staat op /community/@{handle}",
-          "saved": "Opgeslagen."
+          "saved": "Opgeslagen.",
+          "publicPage": "Openbare pagina",
+          "noPublicPage": "Geen openbare pagina"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Je account verwijderen?",
@@ -4699,7 +4704,6 @@
           "theDownloadWasInterruptedPlease": "De download is onderbroken. Probeer het opnieuw."
         },
         "profileSection": {
-          "remove": "Verwijderen",
           "save": "Opslaan",
           "yourNameOrTheName": "Je naam of de naam waaronder je team je kent.",
           "verified": "Geverifieerd",
@@ -4710,16 +4714,11 @@
           "yourName": "Je naam",
           "howYouAppearInQrdx": "Hoe je verschijnt in QRdx en voor mensen in je teams.",
           "profile": "Profiel",
-          "shownInTheHeaderAnd": "Getoond in de koptekst en in ledenlijsten van teams.",
           "picture": "Foto",
           "name": "Naam",
           "signInCodesAndTeam": "Inlogcodes en teamuitnodigingen komen hier binnen.",
           "email": "E-mail",
-          "changePicture": "Foto wijzigen",
-          "uploadPicture": "Foto uploaden",
-          "pngJpegOrWebpWe": "PNG, JPEG of WebP. We snijden de foto bij tot een vierkant.",
           "pictureUploadsArentSetUp": "Foto's uploaden is niet ingesteld op deze server.",
-          "yourInitialsAreShownPicture": "Je initialen worden getoond. Foto's uploaden is niet ingesteld op deze server.",
           "chooseAPictureUnder10": "Kies een foto van minder dan 10 MB.",
           "weCouldntReadThatPicture": "We konden die foto niet lezen. Probeer een PNG of JPEG.",
           "thatPictureIsTooLarge": "Die foto is te groot. Probeer een kleinere.",
@@ -4916,7 +4915,11 @@
           "linkCopied": "Link gekopieerd",
           "couldntCopySelectTheLink": "Kopiëren is niet gelukt. Selecteer de link en kopieer hem zelf.",
           "paypalEmailSaved": "PayPal-e-mailadres opgeslagen",
-          "codeSaved": "Code opgeslagen"
+          "codeSaved": "Code opgeslagen",
+          "copyLink": "Link kopiëren",
+          "download": "Downloaden",
+          "downloadQrCode": "QR-code downloaden",
+          "downloadFailed": "De download is mislukt. Probeer het opnieuw."
         },
         "page": {
           "none": "Geen",
@@ -4938,7 +4941,6 @@
           "affiliateProgram": "Partnerprogramma",
           "shareQrdxAndEarnA": "Deel QRdx en verdien een commissie op wat de mensen die je doorverwijst betalen.",
           "youreNotAnAffiliateYet": "Je bent nog geen partner",
-          "apply": "Aanmelden",
           "thanksForApplyingWeReview": "Bedankt voor je aanmelding. We beoordelen elke aanvraag handmatig en je ziet het antwoord hier.",
           "yourApplicationWasntAcceptedSo": "Je aanvraag is niet geaccepteerd, dus er is geen verwijzingslink voor dit account.",
           "yourApplicationIsBeingReviewed": "Je aanvraag wordt beoordeeld",
@@ -4948,7 +4950,6 @@
           "shareThisLinkPeopleWho": "Deel deze link. Mensen die via deze link een QRdx-account aanmaken, zijn je verwijzingen.",
           "yourReferralLink": "Je verwijzingslink",
           "aSignUpCountsWhen": "Een aanmelding telt als die in hetzelfde bezoek gebeurt als de klik. Bezoeken worden zonder cookies geteld; terugkerende bezoeken tellen opnieuw mee.",
-          "link": "Link",
           "youChoseThisCodeLinks": "Je hebt deze code zelf gekozen. Links met je eerste code ({previousCode}) werken nog steeds.",
           "yourCodeIsRandomYou": "Je code is willekeurig. Je kunt hem één keer wijzigen in een code naar keuze; links met deze code blijven werken.",
           "code": "Code",
@@ -4970,7 +4971,34 @@
           "notSet": "Niet ingesteld",
           "pagePageOfPagecount": "Pagina {page, number} van {pageCount, number}",
           "previous": "Vorige",
-          "next": "Volgende"
+          "next": "Volgende",
+          "viewTerms": "Voorwaarden bekijken",
+          "commissionTerm": "{percent, number}% van elke betaling gedurende {months, number} maanden",
+          "payoutTerm": "Uitbetaald via {method} vanaf {minimum}",
+          "holdTerm": "Wachttijd van {days, number} dagen",
+          "qrForYourLink": "Je verwijslink als QR-code",
+          "payoutSettings": "Uitbetalingsinstellingen",
+          "tabs": {
+            "overview": "Overzicht",
+            "commissions": "Commissies",
+            "payouts": "Uitbetalingen",
+            "settings": "Instellingen"
+          },
+          "shareYourLink": "Deel je link",
+          "shareYourLinkBody": "Plaats hem online, stuur hem door of zet hem in een nieuwsbrief. Mensen die zich daarmee aanmelden, zijn je verwijzingen.",
+          "printYourCode": "Print je code",
+          "printYourCodeBody": "Je link als QR-code, voor een flyer, een tafelaansteker of een etalageruit.",
+          "getPaid": "Laat je uitbetalen",
+          "getPaidBody": "We betalen één keer per maand via {method}, zodra het uitbetaalbare bedrag {minimum} bereikt.",
+          "addPaypalEmail": "PayPal-e-mail toevoegen",
+          "paypalEmailAdded": "PayPal-e-mail toegevoegd",
+          "questionsReadHowItWorks": "Vragen? <link>Lees hoe het werkt</link>.",
+          "activity": "Activiteit",
+          "activityDescription": "Aanmeldingen via je link per week, en de totalen tot nu toe.",
+          "noVisitsYet": "Nog geen bezoeken",
+          "noVisitsYetBody": "Deel je link. Aanmeldingen via je link zie je hier per week.",
+          "noSignUpsYet": "Nog geen aanmeldingen",
+          "noSignUpsYetBody": "Je link heeft bezoeken. Aanmeldingen via je link zie je hier per week."
         }
       },
       "authorizedApps": {
@@ -5231,7 +5259,7 @@
           "couldntSaveDomain": "Het domein opslaan is mislukt."
         },
         "dataConnectionPanel": {
-          "aNewSpreadsheetWithEvery": "Een nieuwe spreadsheet met elke scan van de codes in de workspace (oudste eerst, tot 50.000): tijd, code, land, stad, apparaat, besturingssysteem, browser, verwijzer en taal. Voor één code gebruik je Exporteren op de pagina van de code; voor formulierreacties op het scherm Reacties van de pagina.",
+          "aNewSpreadsheetWithEvery": "Een nieuwe spreadsheet met elke scan van de codes van de workspace (oudste eerst, tot 50.000): tijd, code, land, stad, apparaat, besturingssysteem, browser, referrer en taal. Codes boven de limiet van Gratis worden weggelaten tot de workspace upgradet. Voor één code gebruik je Exporteren op de pagina van de code; voor formulierreacties op het scherm Reacties van de pagina.",
           "lastExport": "Laatste export:",
           "rows": "rijen.",
           "openSheet": "Sheet openen",
@@ -5677,8 +5705,9 @@
           "botsAndLinkPreviewsAre": "Bots en linkvoorbeelden worden niet meegeteld. Locaties komen van het IP-adres van de bezoeker, dat nooit wordt opgeslagen.",
           "scansAcrossEveryDynamicCode": "Scans van alle dynamische codes in deze workspace.",
           "dateRange": "Periode",
-          "yourPlanKeepsAShorter": "Je abonnement bewaart een kortere scangeschiedenis",
+          "yourPlanKeepsAShorter": "Jouw abonnement toont een kortere scangeschiedenis",
           "comparePlans": "Abonnementen vergelijken",
+          "frozenLeftOut": "{count, plural, one {# code boven de limiet van Gratis: <link>upgrade om de scans te bekijken</link>} other {# codes boven de limiet van Gratis: <link>upgrade om hun scans te bekijken</link>}}",
           "dynamicCodes": "Dynamische codes",
           "totalScans": "Totaal aantal scans",
           "scansInRange": "Scans in periode",
@@ -6017,7 +6046,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Wanneer mensen scannen",
           "lastDays": "Laatste {days, number} dagen, {timeZone}",
+          "lastMonths": "{months, plural, one {Afgelopen maand} other {Afgelopen # maanden}}, {timeZone}",
           "lastDaysBusiest": "Laatste {days, number} dagen, {timeZone} · drukste uur {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {Afgelopen maand} other {Afgelopen # maanden}}, {timeZone} · drukste uur {hour}:00",
           "hourOfDay": "Uur van de dag",
           "dayOfWeek": "Dag van de week",
           "aBSplit": "A/B-verdeling",
@@ -6045,10 +6076,11 @@
         },
         "analyticsTab": {
           "exportCsv": "CSV exporteren",
-          "yourPlanKeepsValueValue2": "Je abonnement bewaart {value}. {value2} <link>Vergelijk abonnementen</link>",
+          "yourPlanKeepsValueValue2": "Jouw abonnement toont {value}. {value2} <link>Vergelijk abonnementen</link>",
           "useWithNfc": "Gebruiken met NFC",
           "scansOverTime": "Scans in de tijd",
           "scansPerDayLastDays": "Scans per dag, laatste {days, number} dagen (UTC)",
+          "scansPerDayLastMonths": "{months, plural, one {Scans per dag, afgelopen maand (UTC)} other {Scans per dag, afgelopen # maanden (UTC)}}",
           "botsAndLinkPreviewsAre": "Bots en linkvoorbeelden worden niet meegeteld. Landen en steden komen van het IP-adres van de bezoeker, dat nooit wordt opgeslagen; nauwkeurige locaties alleen van scanners die ervoor kozen die te delen.",
           "dateRange": "Periode",
           "totalScans": "Totaal aantal scans",
@@ -6056,6 +6088,7 @@
           "uniqueVisitors": "Unieke bezoekers",
           "lastScan": "Laatste scan",
           "lastDaysDaysTapsCome": "Laatste {days, number} dagen. Taps komen binnen via de NFC-link van de code.",
+          "lastMonthsTapsCome": "{months, plural, one {Afgelopen maand.} other {Afgelopen # maanden.}} Taps komen binnen via de NFC-link van de code.",
           "topCountries": "Toplanden",
           "topCities": "Topsteden",
           "devices": "Apparaten",
@@ -6066,13 +6099,22 @@
           "unknown": "Onbekend",
           "everyScan": "elke scan",
           "daysDaysOfScanHistory": "{days, number} dagen scangeschiedenis",
-          "valueKeepsValue2": "{value} bewaart {value2}",
+          "monthsOfScanHistory": "{months, plural, one {# maand scangeschiedenis} other {# maanden scangeschiedenis}}",
+          "valueKeepsValue2": "{value} toont {value2}",
           "valueAndValue2": "{value} en {value2}.",
           "yearsOfScanHistory": "{years, plural, one {# jaar scangeschiedenis} other {# jaar scangeschiedenis}}",
           "allTime": "Altijd",
           "sinceDateUtc": "Sinds {date} (UTC)",
           "sinceDateTapsCome": "Sinds {date}. Taps komen binnen via de NFC-link van de code.",
           "scansPerIntervalSince": "Scans per {interval, select, week {week} month {maand} other {dag}}, sinds {date} (UTC)"
+        },
+        "analyticsLock": {
+          "title": "De analyses van deze code vereisen een upgrade",
+          "body": "Deze code valt buiten de limiet van Gratis voor actieve codes. Elke scan wordt nog steeds vastgelegd: upgrade om de grafieken en uitsplitsingen te zien.",
+          "stillRecorded": "Elke scan wordt nog steeds vastgelegd",
+          "upgrade": "Upgrade om te bekijken",
+          "askUpgrade": "Vraag een eigenaar van de workspace of een lid met factureringsrechten om te upgraden.",
+          "dataDownload": "<link>Mijn gegevens downloaden</link> in Instellingen bevat altijd elke scan van de codes die je hebt gemaakt."
         },
         "changeTypeDialog": {
           "theyStaySavedAndWork": "Ze blijven bewaard en werken weer als je teruggaat.",
@@ -6302,10 +6344,12 @@
           "noOneSharedTheirLocation": "Niemand heeft in deze periode een locatie gedeeld.",
           "preciseLocations": "Exacte locaties",
           "sharedByScannersWhoAllowed": "Gedeeld door scanners die toestemming gaven, afgerond op ongeveer 100 m. Los van de landen en steden op basis van IP-adres hierboven. Laatste {days, number} dagen.",
+          "sharedByScannersWhoAllowedMonths": "Gedeeld door scanners die dit hebben toegestaan, afgerond op ongeveer 100 m. Los van de landen en steden op basis van IP hierboven. {months, plural, one {Afgelopen maand.} other {Afgelopen # maanden.}}",
           "asked": "Gevraagd",
           "shared": "Gedeeld",
           "allowed": "Toegestaan",
           "noScansAskedForA": "In de afgelopen {days, number} dagen heeft nog geen enkele scan om een locatie gevraagd.",
+          "noScansAskedForAMonths": "{months, plural, one {Er is de afgelopen maand nog bij geen enkele scan om een locatie gevraagd.} other {Er is de afgelopen # maanden nog bij geen enkele scan om een locatie gevraagd.}}",
           "thisCodeDoesntAskScanners": "Deze code vraagt scanners niet om hun locatie.",
           "sharedByScannersWhoAllowedSince": "Gedeeld door scanners die toestemming gaven, afgerond op ongeveer 100 m. Los van de landen en steden op basis van IP-adres hierboven. Sinds {date}.",
           "noScansAskedForASince": "Sinds {date} heeft nog geen enkele scan om een locatie gevraagd."
@@ -6606,7 +6650,7 @@
           "editDesignInPlayground": "Ontwerp bewerken in Playground",
           "printReadyFile": "Printklare PDF of EPS",
           "shortLinkCopied": "Korte link gekopieerd",
-          "frozenNote": "Bevroren: deze workspace heeft het Gratis-abonnement met meer actieve codes dan Gratis bevat. Deze code blijft doorsturen, maar kan niet worden gewijzigd en de scans worden niet geregistreerd. Pauzeren, hervatten, archiveren, exporteren en downloaden werken nog wel.",
+          "frozenNote": "Bevroren: deze werkruimte staat op Gratis met meer actieve codes dan Gratis bevat. Deze code blijft daarom doorsturen en scans vastleggen, maar kan niet worden gewijzigd en voor de analyses is een upgrade nodig. Pauzeren, hervatten, archiveren en downloaden werken nog steeds.",
           "frozenUpgrade": "Upgraden",
           "frozenChoose": "Kies welke codes je houdt",
           "howItWorks": "Hoe het werkt"
@@ -7198,7 +7242,7 @@
           "held": "Veiligheidscheck",
           "heldTitle": "Wacht op een veiligheidscheck voordat de code live gaat. Vragen: {email}",
           "frozen": "Bevroren",
-          "frozenTitle": "Bevroren door de limiet van Gratis: de code blijft doorverwijzen, maar kan niet worden gewijzigd en de scans worden niet geregistreerd tot je upgradet of kiest welke codes je houdt",
+          "frozenTitle": "Bevroren boven de limiet van Gratis: de code blijft doorsturen en scans vastleggen, maar kan niet worden gewijzigd en voor de analytics is een upgrade nodig, totdat je upgradet of kiest welke codes je houdt",
           "expired": "Verlopen",
           "expiredTitle": "Verlopen: de einddatum is verstreken, dus scans gaan naar de terugval-URL of een neutrale pagina tot je de datum wist",
           "scanLimit": "Scanlimiet bereikt",
@@ -7242,7 +7286,7 @@
         },
         "frozenNotice": {
           "title": "{frozen, plural, one {# code is bevroren} other {# codes zijn bevroren}}",
-          "body": "Met Gratis houdt deze workspace {limit, plural, one {# actieve dynamische code} other {# actieve dynamische codes}} bewerkbaar en gemeten. De rest blijft doorverwijzen, maar kan niet worden gewijzigd en de scans worden niet geregistreerd totdat je upgradet of kiest welke codes je wilt houden.",
+          "body": "Op Gratis kan deze workspace {limit, plural, one {# actieve dynamische code} other {# actieve dynamische codes}} blijven bewerken, met de bijbehorende analytics. De rest blijft doorsturen en scans vastleggen, maar kan niet worden gewijzigd en voor de analytics is een upgrade nodig, totdat je upgradet of kiest welke codes je houdt.",
           "choose": "Kies welke codes je houdt",
           "upgrade": "Upgraden",
           "howItWorks": "Hoe het werkt",
@@ -7254,9 +7298,9 @@
           "allCodes": "Alle codes",
           "title": "Kies welke codes je houdt",
           "unlimited": "Het abonnement van deze workspace heeft geen limiet op actieve codes, dus er is geen enkele code bevroren.",
-          "intro": "Met Gratis houdt deze workspace {limit, plural, one {# actieve dynamische code} other {# actieve dynamische codes}} bewerkbaar en gemeten, en {counted, number} tellen daarvoor mee. Vink de codes aan die je wilt houden; een code kan pas worden gehouden als je een andere loslaat, en de rest blijft doorverwijzen maar is bevroren. <link>Hoe het werkt</link>",
-          "introReadOnly": "Met Gratis houdt deze workspace {limit, plural, one {# actieve dynamische code} other {# actieve dynamische codes}} bewerkbaar en gemeten, en {counted, number} tellen daarvoor mee. Een eigenaar, beheerder of lid van deze workspace kan kiezen welke worden gehouden; de rest blijft doorverwijzen maar is bevroren. <link>Hoe het werkt</link>",
-          "nothingFrozen": "Er is geen code bevroren, dus er valt hier niets te kiezen. Als deze workspace ooit meer actieve codes heeft dan met Gratis zijn toegestaan ({limit, number}), blijven de codes met de meeste scans bewerkbaar en gemeten en kun je hier andere kiezen. <link>Hoe het werkt</link>",
+          "intro": "Op Gratis kan deze workspace {limit, plural, one {# actieve dynamische code} other {# actieve dynamische codes}} blijven bewerken, met de bijbehorende analytics, en {counted, number} tellen hiervoor mee. Vink de codes aan die je wilt houden; een code kan pas worden behouden als een andere is losgelaten. De rest blijft doorsturen en scans vastleggen, maar is bevroren. <link>Zo werkt het</link>",
+          "introReadOnly": "Op Gratis kan deze workspace {limit, plural, one {# actieve dynamische code} other {# actieve dynamische codes}} blijven bewerken, met de bijbehorende analytics, en {counted, number} tellen hiervoor mee. Een eigenaar, beheerder of lid van deze workspace kan kiezen welke codes behouden blijven; de rest blijft doorsturen en scans vastleggen, maar is bevroren. <link>Zo werkt het</link>",
+          "nothingFrozen": "Er is geen enkele code bevroren, dus er valt hier niets te kiezen. Als deze workspace ooit meer actieve codes heeft dan op Gratis is toegestaan ({limit, number}), blijven de codes met de meeste scans bewerkbaar, met hun analytics, en kun je hier andere kiezen. <link>Zo werkt het</link>",
           "chosenOfLimit": "{chosen, number} van {limit, number} gehouden",
           "viewOnly": "Je hebt alleen leestoegang, dus dit kan niet worden gewijzigd.",
           "scans": "{formatted} {count, plural, one {scan} other {scans}}",
@@ -8407,20 +8451,13 @@
           },
           "brandFields": {
             "logo": "Logo",
-            "imageUrl": "Afbeeldings-URL",
-            "remove": "Verwijderen",
-            "use": "Gebruiken",
-            "squareWorksBest": "Vierkant werkt het best.",
             "accentColor": "Accentkleur",
             "usedSparinglyTheChartAnd": "Spaarzaam gebruikt: de grafiek en de logotegel. Laat leeg om monochroom te blijven.",
             "cancel": "Annuleren",
             "logoImageUrl": "URL van logoafbeelding",
             "pickTheAccentColor": "Kies de accentkleur",
             "none": "Geen",
-            "noAccentColor": "Geen accentkleur",
-            "change": "Wijzigen",
-            "upload": "Uploaden",
-            "uploadsAreCroppedToA": "Uploads worden bijgesneden tot een vierkant."
+            "noAccentColor": "Geen accentkleur"
           },
           "portalClientsManager": {
             "noFoldersYetMakeOne": "Nog geen mappen. Maak er een in Codes, zet de codes van de klant erin en deel de map hier.",
@@ -8528,7 +8565,7 @@
             "proPreview": {
               "title": "Pro-proefperiode",
               "endsOn": "Eindigt op {date}.",
-              "whenItEnds": "Als de proefperiode afloopt, blijven je codes doorsturen en tellen nieuwe dingen weer mee voor de limieten van Gratis. Heb je vanaf {freezeFromDate} meer actieve codes dan Gratis bevat wanneer de proefperiode afloopt, dan blijft alleen dat aantal bewerkbaar en gemeten en worden de rest bevroren, net als wanneer een betaald abonnement eindigt. AI-kunst en AI-chat blijven tijdens de proefperiode op de tegoed van Gratis.",
+              "whenItEnds": "Als de proefperiode afloopt, blijven je codes doorsturen en tellen nieuwe dingen weer mee voor de limieten van Gratis. Vanaf {freezeFromDate} blijven er, als je dan meer actieve codes hebt dan Gratis bevat, alleen zoveel bewerkbaar, met hun analytics, en de rest wordt bevroren, net als wanneer een betaald abonnement eindigt: ze blijven scans vastleggen, maar voor het bekijken van die scans is een upgrade nodig. AI-kunst en AI-chat blijven tijdens de proefperiode op het niveau van Gratis.",
               "buyToKeep": "Wil je Pro daarna houden? Koop het hier."
             },
             "teamPlan": "Het abonnement van deze workspace komt van het abonnement van een eigenaar of factureringslid.",
@@ -8665,7 +8702,7 @@
           "customSlug": "Een zelfgekozen achterste deel van de link in plaats van een willekeurig deel",
           "scanEmails": "E-mails bij de eerste scan van een code en bij {first, number}, {second, number} en {third, number} scans, plus een wekelijks overzicht",
           "linkControls": "Wachtwoorden, begin- en einddatums en scanlimieten",
-          "fullHistory": "Kijk terug over elke scan, niet alleen over {years, plural, one {het laatste jaar} other {de laatste # jaar}}",
+          "fullHistory": "Kijk terug op elke scan, niet alleen op de afgelopen {months, plural, one {maand} other {# maanden}}",
           "price": "Pro kost {month} per maand of {year} per jaar.",
           "seePro": "Bekijk Pro",
           "hide": "Verbergen",
@@ -9003,17 +9040,23 @@
       },
       "scanLabels": {
         "rangeDays": "{days, plural, one {# dag} other {# dagen}}",
+        "rangeMonths": "{months, plural, one {# maand} other {# maanden}}",
         "rangeYears": "{years, plural, one {# jaar} other {# jaar}}",
         "lastDaysUtc": "Laatste {days, number} dagen (UTC)",
+        "lastMonthsUtc": "{months, plural, one {Afgelopen maand (UTC)} other {Afgelopen # maanden (UTC)}}",
         "lastYearsUtc": "{years, plural, one {Afgelopen jaar (UTC)} other {Laatste # jaar (UTC)}}",
         "allCodesLastDays": "Alle codes, laatste {days, number} dagen",
+        "allCodesLastMonths": "{months, plural, one {Alle codes, afgelopen maand} other {Alle codes, afgelopen # maanden}}",
         "allCodesLastYears": "{years, plural, one {Alle codes, afgelopen jaar} other {Alle codes, laatste # jaar}}",
         "allCodesPerDayLastDays": "Alle codes, per dag, laatste {days, number} dagen (UTC)",
+        "allCodesPerDayLastMonths": "{months, plural, one {Alle codes, per dag, afgelopen maand (UTC)} other {Alle codes, per dag, afgelopen # maanden (UTC)}}",
         "allCodesPerDayLastYears": "{years, plural, one {Alle codes, per dag, afgelopen jaar (UTC)} other {Alle codes, per dag, laatste # jaar (UTC)}}",
         "sinceTheCodeWasCreated": "Sinds het aanmaken van de code",
         "sinceEachCodeWasCreated": "Sinds het aanmaken van elke code",
         "eachVisitorCountsOncePerDay": "Elke bezoeker telt één keer per dag",
         "directNoReferrer": "Direct (geen verwijzer)",
+        "olderScansLocked": "{months, plural, one {Scans ouder dan # maand: <link>upgrade om te bekijken</link>} other {Scans ouder dan # maanden: <link>upgrade om te bekijken</link>}}",
+        "olderScansLockedDays": "Scans ouder dan {days, number} dagen: <link>upgrade om te bekijken</link>",
         "devices": {
           "mobile": "Mobiel",
           "tablet": "Tablet",
@@ -9080,7 +9123,6 @@
         "moreToCreate": "Meer om te maken"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Help, {value} nieuwe updates",
         "help": "Help"
       },
       "limitNotice": {
@@ -9093,20 +9135,6 @@
         "navigation": "Navigatie",
         "dashboardAndSettingsPages": "Dashboard- en instellingenpagina’s",
         "openNavigation": "Navigatie openen"
-      },
-      "whatsNew": {
-        "new": "Nieuw",
-        "whatsNew": "Wat is er nieuw",
-        "newFeaturesAndFixesIn": "Nieuwe functies en oplossingen in QRdx.",
-        "seeAllUpdates": "Alle updates bekijken",
-        "newFeatures": "Nieuwe functies",
-        "dismissTitle": "{title} sluiten",
-        "previousUpdate": "Vorige update",
-        "nextUpdate": "Volgende update",
-        "positionOfTotal": "{position, number} van {total, number}",
-        "readOnTheChangelog": "Lees de changelog",
-        "tryIt": "Probeer het",
-        "close": "Sluiten"
       },
       "spotlight": {
         "new": "Nieuw",
@@ -9135,7 +9163,6 @@
       "helpLinks": {
         "docs": "Docs",
         "help": "Helpcentrum",
-        "changelog": "Wat is er nieuw",
         "support": "Contact met support"
       }
     },
@@ -9167,16 +9194,7 @@
       },
       "workspaceLogoField": {
         "logo": "Logo",
-        "useAnImageUrl": "Gebruik een afbeeldings-URL",
-        "remove": "Verwijderen",
-        "save": "Opslaan",
-        "squareWorksBestShownIn": "Vierkant werkt het best. Te zien in de workspace-wisselaar en de instellingen.",
         "logoImageUrl": "URL van logo-afbeelding",
-        "changeLogo": "Logo wijzigen",
-        "uploadLogo": "Logo uploaden",
-        "theWorkspacesLogo": "Het logo van de workspace.",
-        "noLogoYetTheSwitcher": "Nog geen logo: de wisselaar toont de eerste letter.",
-        "uploadsAreCroppedToA": " Uploads worden bijgesneden tot een vierkant.",
         "chooseAPictureUnder10": "Kies een afbeelding kleiner dan 10 MB.",
         "weCouldntReadThatPicture": "We kunnen die afbeelding niet lezen. Probeer een PNG of JPEG.",
         "thatPictureIsTooLarge": "Die afbeelding is te groot. Probeer een kleinere."
@@ -9196,6 +9214,18 @@
         "moreWorkspacesArePartOf": "Meer workspaces horen bij {pro} en {business}.",
         "planName": "{planName}-abonnement",
         "workspace": "Werkruimte"
+      },
+      "imageField": {
+        "change": "Wijzigen",
+        "chooseAnImage": "Kies een afbeelding",
+        "imageOptions": "Afbeeldingsopties",
+        "useAnImageUrl": "Gebruik een afbeeldings-URL",
+        "remove": "Verwijderen",
+        "use": "Gebruiken",
+        "cancel": "Annuleren",
+        "sizeHint": "Vierkant, minstens {pixels, number} px, tot {megabytes, number} MB.",
+        "failed": "Dat is niet gelukt. Probeer het opnieuw.",
+        "sizeHintUrl": "Vierkant, minstens {pixels, number} px."
       }
     },
     "invite": {
@@ -9922,7 +9952,7 @@
       "greeting": "Hoi {name},",
       "ends": "Je gratis Pro-preview eindigt op {date}. Er wordt niets in rekening gebracht.",
       "after": "Niets van wat je hebt gemaakt stopt met werken: je dynamische QR-codes blijven doorverwijzen en je pagina’s blijven online. Je account gaat terug naar Gratis, dus nieuwe codes, pagina’s en andere dingen tellen weer mee voor de limieten van Gratis.",
-      "overLimit": "Als je aan het einde meer actieve codes hebt dan Gratis bevat, blijven alleen zoveel codes bewerkbaar en gemeten (die je zelf kiest, anders de meest gescande); de rest blijft doorverwijzen maar is bevroren tot je upgradet of kiest welke codes je houdt.",
+      "overLimit": "Als je meer actieve codes hebt dan Gratis bevat wanneer het afloopt, blijven alleen zoveel codes bewerkbaar, met hun statistieken (de codes die je kiest, anders de meest gescande). De rest blijft doorverwijzen en scans registreren, maar is bevroren, en om de scans ervan te zien is een upgrade nodig, totdat je upgradet of kiest welke codes je houdt.",
       "keep": "Wil je Pro houden? Dan kun je het kopen vóór of na het einde van de preview.",
       "button": "Bekijk Pro-prijzen",
       "reply": "Als er iets in de weg zat, beantwoord dan deze e-mail. Een mens leest elk antwoord.",
@@ -9968,7 +9998,7 @@
       "scanLimitMax": "De scanlimiet is te hoog",
       "planRequired": "Wachtwoorden, planningen, scanlimieten en terugval-URL’s maken deel uit van Pro.",
       "endBeforeStart": "De einddatum moet na de startdatum liggen",
-      "frozen": "Deze code is bevroren: de workspace heeft het Gratis-abonnement met meer actieve codes dan Gratis bevat, dus de bestemming, het ontwerp en de opties kunnen niet worden gewijzigd. Upgrade de workspace of kies deze als een van de codes die je wilt houden (Codes → Kies welke codes je wilt houden). Pauzeren, hervatten, archiveren, exporteren, downloaden en verwijderen werken nog steeds."
+      "frozen": "Deze code is bevroren: de workspace staat op Gratis met meer actieve codes dan Gratis bevat, dus de bestemming, het ontwerp en de opties kunnen niet worden gewijzigd. Upgrade de workspace of kies deze als een van de codes die je wilt behouden (Codes → Kies welke codes je wilt behouden). Pauzeren, hervatten, archiveren, downloaden en verwijderen werken nog wel."
     },
     "marketing": {
       "signIn": "Log in om deze code te beheren.",
@@ -9987,7 +10017,7 @@
         "conversions": "{plan, select, pro {Conversietracking is een Pro-functie.} business {Conversietracking is een Business-functie.} other {Conversietracking zit niet in je abonnement.}} Je kunt wat al is ingesteld nog wel uitzetten of verwijderen.",
         "preciseLocation": "{plan, select, pro {Nauwkeurige scanlocatie is een Pro-functie.} business {Nauwkeurige scanlocatie is een Business-functie.} other {Nauwkeurige scanlocatie zit niet in je abonnement.}} Je kunt wat al is ingesteld nog wel uitzetten of verwijderen."
       },
-      "frozen": "Deze code is bevroren: de workspace heeft het Gratis-abonnement met meer actieve codes dan Gratis bevat, dus de bestemming, het ontwerp en de opties kunnen niet worden gewijzigd. Upgrade de workspace of kies deze als een van de codes die je wilt houden (Codes → Kies welke codes je wilt houden). Pauzeren, hervatten, archiveren, exporteren, downloaden en verwijderen werken nog steeds."
+      "frozen": "Deze code is bevroren: de workspace staat op Gratis met meer actieve codes dan Gratis bevat, dus de bestemming, het ontwerp en de opties kunnen niet worden gewijzigd. Upgrade de workspace of kies deze als een van de codes die je wilt behouden (Codes → Kies welke codes je wilt behouden). Pauzeren, hervatten, archiveren, downloaden en verwijderen werken nog wel."
     },
     "landingPages": {
       "signIn": "Log in om pagina’s te beheren.",
@@ -10004,7 +10034,7 @@
       "signIn": "Log in om dynamische QR-codes te beheren.",
       "failed": "Er ging iets mis.",
       "nothingToUpdate": "Niets om bij te werken",
-      "frozen": "Deze code is bevroren: de workspace heeft het Gratis-plan met meer actieve codes dan Gratis bevat, dus de bestemming, het ontwerp en de opties kunnen niet worden gewijzigd. Upgrade de workspace of kies deze als een van de codes die je houdt (Codes → Kies welke codes je houdt). Pauzeren, hervatten, archiveren, exporteren, downloaden en verwijderen werken nog wel."
+      "frozen": "Deze code is bevroren: de workspace staat op Gratis met meer actieve codes dan Gratis bevat, dus de bestemming, het ontwerp en de opties kunnen niet worden gewijzigd. Upgrade de workspace of kies deze als een van de codes die je wilt behouden (Codes → Kies welke codes je wilt behouden). Pauzeren, hervatten, archiveren, downloaden en verwijderen werken nog wel."
     },
     "customDomains": {
       "signIn": "Log in om eigen domeinen te beheren.",

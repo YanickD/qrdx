@@ -27,13 +27,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@repo/design-system/components/ui/dropdown-menu";
-import {
-  DocumentText,
-  FingerScan,
-  Mobile,
-  More,
-  ShieldTick,
-} from "iconsax-reactjs";
+import { DocumentText, FingerScan, Mobile, More } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
@@ -58,7 +52,7 @@ import {
 } from "../_lib/two-factor-actions";
 import { BackupCodesList } from "./backup-codes";
 import { RenamePasskeyDialog } from "./rename-passkey-dialog";
-import { SettingsSection, StatusMark } from "./settings-section";
+import { SettingsPill, SettingsSection } from "./settings-section";
 import { TwoFactorResetNotice } from "./two-factor-reset-notice";
 import {
   type SetupStart,
@@ -69,17 +63,15 @@ import {
 // their compact sizes.
 const TAP_SM = "h-10 sm:h-8";
 
-/** One method or status line: icon, title and details, then its buttons. */
+/** One method: icon, title and details, then its buttons. */
 function MethodRow({
   icon,
   title,
-  badge,
   details,
   actions,
 }: {
   icon: ReactNode;
   title: string;
-  badge?: ReactNode;
   details: ReactNode;
   actions?: ReactNode;
 }) {
@@ -89,10 +81,7 @@ function MethodRow({
       <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
         <span className="qs-tile">{icon}</span>
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-medium">{title}</p>
-            {badge}
-          </div>
+          <p className="text-sm font-medium">{title}</p>
           <p className="text-muted-foreground mt-0.5 text-xs text-pretty">
             {details}
           </p>
@@ -309,44 +298,39 @@ export function TwoFactorSettings({
   return (
     <SettingsSection
       description={t("afterYouSignInQrdx")}
+      footer={
+        methods.on ? (
+          <Button
+            className={TAP_SM}
+            onClick={() => setConfirming({ kind: "turn-off" })}
+            size="sm"
+            variant="outline"
+          >
+            {t("turnOff")}
+          </Button>
+        ) : (
+          <Button
+            className={TAP_SM}
+            disabled={opening !== null || (ready && supported === null)}
+            onClick={turnOn}
+            size="sm"
+            variant={ready ? "default" : "outline"}
+          >
+            {opening === "turn-on" && <ModuleOrbit aria-hidden />}
+            {t("turnOn")}
+          </Button>
+        )
+      }
       id="two-factor"
+      note={statusDetails(methods, ready, t)}
+      status={
+        <SettingsPill on={methods.on}>
+          {methods.on ? t("on") : t("off")}
+        </SettingsPill>
+      }
       title={t("twoStepVerification")}
     >
       {resetDueDate && <TwoFactorResetNotice dueDate={resetDueDate} />}
-
-      <MethodRow
-        actions={
-          methods.on ? (
-            <Button
-              className={TAP_SM}
-              onClick={() => setConfirming({ kind: "turn-off" })}
-              size="sm"
-              variant="outline"
-            >
-              {t("turnOff")}
-            </Button>
-          ) : (
-            <Button
-              className={TAP_SM}
-              disabled={opening !== null || (ready && supported === null)}
-              onClick={turnOn}
-              size="sm"
-              variant={ready ? "default" : "outline"}
-            >
-              {opening === "turn-on" && <ModuleOrbit aria-hidden />}
-              {t("turnOn")}
-            </Button>
-          )
-        }
-        badge={
-          <StatusMark tone={methods.on ? "ok" : undefined}>
-            {methods.on ? t("on") : t("off")}
-          </StatusMark>
-        }
-        details={statusDetails(methods, ready, t)}
-        icon={<ShieldTick aria-hidden className="size-4" />}
-        title={t("twoStepVerification")}
-      />
 
       {passkeysHere && (
         <div className="scroll-mt-24" id="passkeys">

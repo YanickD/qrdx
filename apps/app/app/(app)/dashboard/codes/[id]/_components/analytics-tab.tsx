@@ -1,5 +1,6 @@
 import { Button } from "@repo/design-system/components/ui/button";
 import { Import as Download, Lock } from "iconsax-reactjs";
+import type { ReactNode } from "react";
 import { scanLabels } from "@/app/(app)/dashboard/_lib/scan-labels";
 import {
   BreakdownCard,
@@ -12,6 +13,10 @@ import {
 // NFC (feat/nfc): QR scans and NFC taps.
 import { ScanSourceCard } from "@/app/(app)/dashboard/codes/_components/scan-source-card";
 import { ScansChart } from "@/app/(app)/dashboard/codes/_components/scans-chart";
+import {
+  UpgradeDialogButton,
+  UpgradeDialogLink,
+} from "@/app/(app)/dashboard/codes/_components/upgrade-dialog-button";
 import {
   type BreakdownMark,
   browserMark,
@@ -28,17 +33,21 @@ import { PreciseLocationsCard } from "@/app/(app)/dashboard/codes/[id]/_componen
 import { PageSection } from "@/components/app-shell/page-section";
 import { SheetsExport } from "@/components/data-connections/sheets-export";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
-import { isPricingLinked } from "@/lib/checkout-availability";
+import { getCheckoutOpen, isPricingLinked } from "@/lib/checkout-availability";
 import { pricingHref } from "@/lib/checkout-surface";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import type { Translator } from "@/lib/i18n/translator";
 import { PLAN_LIMITS, PLANS } from "@/lib/plans";
 import { PLAN_NAMES } from "@/lib/pricing";
+import { scanHistoryMonths } from "@/lib/scan-history";
+import { scanRangeLength } from "@/lib/scan-ranges";
 import {
   ALL_TIME_RANGE,
   type BreakdownRow,
   codeScanRange,
   getScanAnalytics,
+  hasScansBefore,
+  rangeStart,
   SCAN_RANGE_KEYS,
   SCAN_RANGES,
   type ScanRange,
@@ -60,12 +69,14 @@ const toItems = (
     mark: mark(row.value),
   }));
 
-/** "1 year of scan history", "every scan" (lib/scan-history.ts). */
+/** "6 months of scan history", "every scan" (lib/scan-history.ts). */
 function retentionText(
   days: number,
   t: Translator<"app.dashboard.codes.analyticsTab">,
 ): string {
   if (!Number.isFinite(days)) return t("everyScan");
+  const months = scanHistoryMonths(days);
+  if (months !== null) return t("monthsOfScanHistory", { months });
   if (days >= 365) {
     const years = Math.round(days / 365);
     return t("yearsOfScanHistory", { years });
@@ -130,6 +141,41 @@ export function Metric({
 export const METRIC_STRIP =
   "grid grid-cols-2 gap-px border-y bg-border lg:grid-cols-4";
 
+/**
+ * "Scans older than 6 months: upgrade to view", under the chart when the
+ * code or workspace has scans older than its plan's window: they're kept,
+ * and shown as locked rather than left out without a word. The upgrade only
+ * where Pro is sold here.
+ */
+export function OlderScansLock({
+  retentionDays,
+  onSale,
+  labels,
+}: {
+  retentionDays: number;
+  onSale: boolean;
+  labels: Awaited<ReturnType<typeof scanLabels>>;
+}) {
+  const { t } = labels;
+  const months = scanHistoryMonths(retentionDays);
+  const link = (chunks: ReactNode) =>
+    onSale ? (
+      <UpgradeDialogLink surface="analytics_locked">{chunks}</UpgradeDialogLink>
+    ) : (
+      chunks
+    );
+  return (
+    <p className="text-muted-foreground mt-3 flex items-start gap-2 text-xs text-pretty">
+      <Lock aria-hidden className="mt-px size-3.5 shrink-0" />
+      <span>
+        {months === null
+          ? t.rich("olderScansLockedDays", { days: retentionDays, link })
+          : t.rich("olderScansLocked", { months, link })}
+      </span>
+    </p>
+  );
+}
+
 /** The Analytics tab: date range, totals, the chart and every breakdown. */
 export async function AnalyticsTab({
   code,
@@ -148,13 +194,21 @@ export async function AnalyticsTab({
     code ? labels.country(code) : null;
   // "All time" starts at the code's first scan, else its creation.
   const { range, days } = await codeScanRange(code, query.range, retentionDays);
-  const [analytics, slug] = await Promise.all([
+  // Scans older than the plan's window are kept, and shown as locked.
+  const [analytics, slug, olderLocked] = await Promise.all([
     getScanAnalytics(code.id, days),
     requestWorkspaceSlug(),
+    Number.isFinite(retentionDays)
+      ? hasScansBefore(code.id, rangeStart(retentionDays))
+      : false,
   ]);
+  const onSale = getCheckoutOpen().pro;
   const since =
     range === ALL_TIME_RANGE ? formatDate(analytics.from, locale) : null;
   const rangeLabel = (key: ScanRange) => labels.range(key, t("allTime"));
+  // "Last 6 months" for the months range, as its button says.
+  const length = scanRangeLength(range);
+  const months = length && "months" in length ? length.months : null;
   const lockedRanges = SCAN_RANGE_KEYS.some(
     (key) => SCAN_RANGES[key] > retentionDays,
   );
@@ -169,44 +223,58 @@ export async function AnalyticsTab({
         <nav aria-label={t("dateRange")} className="flex flex-wrap gap-1">
           {SCAN_RANGE_KEYS.map((key) => {
             const keeping = planKeeping(SCAN_RANGES[key]);
-            return SCAN_RANGES[key] > retentionDays ? (
-              <Button
-                disabled
+            // "Pro shows every scan": the plan's whole reach, not just this range.
+            const title = keeping
+              ? t("valueKeepsValue2", {
+                  value: PLAN_NAMES[keeping],
+                  value2: retentionText(
+                    PLAN_LIMITS[keeping].analyticsRetentionDays,
+                    t,
+                  ),
+                })
+              : undefined;
+            if (SCAN_RANGES[key] <= retentionDays) {
+              return (
+                <Button
+                  asChild
+                  key={key}
+                  size="sm"
+                  variant={key === range ? "secondary" : "ghost"}
+                >
+                  <Link
+                    aria-current={key === range ? "true" : undefined}
+                    href={codeTabHref(slug, code.id, "analytics", {
+                      params: { range: key },
+                    })}
+                    scroll={false}
+                  >
+                    {rangeLabel(key)}
+                  </Link>
+                </Button>
+              );
+            }
+            // Longer than the plan shows: locked, with the upgrade where Pro is sold.
+            return onSale ? (
+              <UpgradeDialogButton
                 key={key}
                 size="sm"
-                title={
-                  keeping
-                    ? // "Pro keeps every scan": the plan's whole reach, not just this range.
-                      t("valueKeepsValue2", {
-                        value: PLAN_NAMES[keeping],
-                        value2: retentionText(
-                          PLAN_LIMITS[keeping].analyticsRetentionDays,
-                          t,
-                        ),
-                      })
-                    : undefined
-                }
+                surface="analytics_locked"
+                title={title}
                 variant="ghost"
               >
                 {rangeLabel(key)}
                 <Lock />
-              </Button>
+              </UpgradeDialogButton>
             ) : (
               <Button
-                asChild
+                disabled
                 key={key}
                 size="sm"
-                variant={key === range ? "secondary" : "ghost"}
+                title={title}
+                variant="ghost"
               >
-                <Link
-                  aria-current={key === range ? "true" : undefined}
-                  href={codeTabHref(slug, code.id, "analytics", {
-                    params: { range: key },
-                  })}
-                  scroll={false}
-                >
-                  {rangeLabel(key)}
-                </Link>
+                {rangeLabel(key)}
+                <Lock />
               </Button>
             );
           })}
@@ -249,7 +317,9 @@ export async function AnalyticsTab({
           hint={
             since
               ? t("sinceDateUtc", { date: since })
-              : labels.t("lastDaysUtc", { days })
+              : months
+                ? labels.t("lastMonthsUtc", { months })
+                : labels.t("lastDaysUtc", { days })
           }
           label={t("scansInRange")}
           value={formatNumber(analytics.total, locale)}
@@ -282,7 +352,9 @@ export async function AnalyticsTab({
         description={
           since
             ? t("sinceDateTapsCome", { date: since })
-            : t("lastDaysDaysTapsCome", { days })
+            : months
+              ? t("lastMonthsTapsCome", { months })
+              : t("lastDaysDaysTapsCome", { days })
         }
         sources={analytics.sources}
       />
@@ -294,11 +366,20 @@ export async function AnalyticsTab({
                 interval: analytics.interval,
                 date: since,
               })
-            : t("scansPerDayLastDays", { days })
+            : months
+              ? t("scansPerDayLastMonths", { months })
+              : t("scansPerDayLastDays", { days })
         }
         title={t("scansOverTime")}
       >
         <ScansChart data={analytics.series} interval={analytics.interval} />
+        {olderLocked && (
+          <OlderScansLock
+            labels={labels}
+            onSale={onSale}
+            retentionDays={retentionDays}
+          />
+        )}
       </PageSection>
 
       <div className="grid gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-3">

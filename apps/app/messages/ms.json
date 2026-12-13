@@ -235,7 +235,7 @@
       "start": "Cuba Pro percuma selama {days, number} hari",
       "note": "Kad diperlukan. Selepas percubaan, Pro berharga {interval, select, year {{price} setahun} other {{price} sebulan}} melainkan anda membatalkannya dalam Manage billing sebelum percubaan tamat, dan anda akan menerima e-mel peringatan {reminderDays, number} hari sebelumnya.",
       "noteNoPrice": "Kad diperlukan. Selepas percubaan, harga Pro akan dicaj melainkan anda membatalkannya dalam Manage billing sebelum percubaan tamat, dan anda akan menerima e-mel peringatan {reminderDays, number} hari sebelumnya.",
-      "whenItEnds": "Seni AI dan sembang AI kekal pada kuota Percuma sepanjang percubaan. Jika anda membatalkan, anda beralih ke Percuma dan kod anda terus mengubah hala; mulai {freezeFromDate}, kod yang melebihi had Percuma dibekukan sehingga anda naik taraf atau memilih kod yang ingin dikekalkan.",
+      "whenItEnds": "Seni AI dan sembang AI kekal pada peruntukan Percuma semasa percubaan. Jika anda membatalkan, anda beralih ke Percuma dan kod anda terus mengubah hala; mulai {freezeFromDate}, kod yang melebihi had Percuma akan dibekukan sehingga anda naik taraf atau memilih kod yang ingin dikekalkan: kod itu terus merekodkan imbasan, tetapi untuk melihat imbasan tersebut, anda perlu naik taraf.",
       "started": "Percubaan Pro anda berjalan sehingga {date}. Selepas itu {interval, select, year {{price} setahun} other {{price} sebulan}}, melainkan anda membatalkannya dalam Manage billing sebelum itu.",
       "errors": {
         "alreadyUsed": "Akaun ini pernah mendapat percubaan percuma, pratonton Pro atau langganan sebelum ini, jadi tidak boleh memulakan percubaan. Anda masih boleh naik taraf ke Pro.",
@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Arkibkan satu untuk mewujudkan ruang.} landingPages {Padam satu untuk mewujudkan ruang.} storage {Padam fail yang anda tidak perlukan lagi untuk mewujudkan ruang.} teamSeats {Batalkan jemputan yang belum diterima untuk mewujudkan ruang.} customDomains {Alih keluar satu untuk mewujudkan ruang.} savedThemes {Padam satu untuk mewujudkan ruang.} oauthApps {Padam satu untuk mewujudkan ruang.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Kod sedia ada terus mengubah hala.} landingPages {Halaman sedia ada kekal aktif.} formResponses {Halaman kekal aktif. Borang menerima respons semula selepas penetapan semula.} storage {Fail yang anda muat naik kekal tersedia.} customDomains {Domain yang disambungkan terus berfungsi.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "Ketahui lebih lanjut"
     }
   },
   "community": {
@@ -4674,7 +4677,9 @@
           "showMyProfilePicture": "Tunjukkan gambar profil saya",
           "addAProfilePictureAbove": "Tambah gambar profil di atas untuk memaparkannya",
           "savedYourProfileIsAt": "Disimpan. Profil anda berada di /community/@{handle}",
-          "saved": "Disimpan."
+          "saved": "Disimpan.",
+          "publicPage": "Halaman awam",
+          "noPublicPage": "Tiada halaman awam"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Padam akaun anda?",
@@ -4699,7 +4704,6 @@
           "theDownloadWasInterruptedPlease": "Muat turun terganggu. Sila cuba lagi."
         },
         "profileSection": {
-          "remove": "Buang",
           "save": "Simpan",
           "yourNameOrTheName": "Nama anda atau nama yang dikenali oleh pasukan anda.",
           "verified": "Disahkan",
@@ -4710,16 +4714,11 @@
           "yourName": "Nama anda",
           "howYouAppearInQrdx": "Cara anda dipaparkan dalam QRdx dan kepada orang dalam pasukan anda.",
           "profile": "Profil",
-          "shownInTheHeaderAnd": "Dipaparkan pada pengepala dan dalam senarai ahli pasukan.",
           "picture": "Gambar",
           "name": "Nama",
           "signInCodesAndTeam": "Kod log masuk dan jemputan pasukan dihantar ke sini.",
           "email": "E-mel",
-          "changePicture": "Tukar gambar",
-          "uploadPicture": "Muat naik gambar",
-          "pngJpegOrWebpWe": "PNG, JPEG atau WebP. Kami memotongnya menjadi segi empat sama.",
           "pictureUploadsArentSetUp": "Muat naik gambar tidak disediakan pada pelayan ini.",
-          "yourInitialsAreShownPicture": "Inisial anda dipaparkan. Muat naik gambar tidak disediakan pada pelayan ini.",
           "chooseAPictureUnder10": "Pilih gambar bawah 10 MB.",
           "weCouldntReadThatPicture": "Kami tidak dapat membaca gambar itu. Cuba PNG atau JPEG.",
           "thatPictureIsTooLarge": "Gambar itu terlalu besar. Cuba yang lebih kecil.",
@@ -4916,7 +4915,11 @@
           "linkCopied": "Pautan disalin",
           "couldntCopySelectTheLink": "Tidak dapat menyalin. Pilih pautan itu dan salin sendiri.",
           "paypalEmailSaved": "E-mel PayPal disimpan",
-          "codeSaved": "Kod disimpan"
+          "codeSaved": "Kod disimpan",
+          "copyLink": "Salin pautan",
+          "download": "Muat turun",
+          "downloadQrCode": "Muat turun kod QR",
+          "downloadFailed": "Muat turun tidak berjaya. Sila cuba lagi."
         },
         "page": {
           "none": "Tiada",
@@ -4938,7 +4941,6 @@
           "affiliateProgram": "Program affiliate",
           "shareQrdxAndEarnA": "Kongsi QRdx dan dapatkan komisen daripada bayaran orang yang anda rujuk.",
           "youreNotAnAffiliateYet": "Anda belum menjadi affiliate",
-          "apply": "Mohon",
           "thanksForApplyingWeReview": "Terima kasih kerana memohon. Kami menyemak setiap permohonan secara manual dan anda akan melihat jawapannya di sini.",
           "yourApplicationWasntAcceptedSo": "Permohonan anda tidak diterima, jadi tiada pautan rujukan untuk akaun ini.",
           "yourApplicationIsBeingReviewed": "Permohonan anda sedang disemak",
@@ -4948,7 +4950,6 @@
           "shareThisLinkPeopleWho": "Kongsi pautan ini. Orang yang mencipta akaun QRdx melaluinya ialah rujukan anda.",
           "yourReferralLink": "Pautan rujukan anda",
           "aSignUpCountsWhen": "Pendaftaran dikira apabila berlaku dalam lawatan yang sama dengan klik tersebut. Lawatan dikira tanpa kuki; lawatan berulang dikira semula.",
-          "link": "Pautan",
           "youChoseThisCodeLinks": "Anda memilih kod ini. Pautan dengan kod pertama anda ({previousCode}) masih berfungsi.",
           "yourCodeIsRandomYou": "Kod anda dijana secara rawak. Anda boleh menukarnya sekali kepada kod pilihan anda; pautan dengan kod ini kekal berfungsi.",
           "code": "Kod",
@@ -4970,7 +4971,34 @@
           "notSet": "Belum ditetapkan",
           "pagePageOfPagecount": "Halaman {page, number} daripada {pageCount, number}",
           "previous": "Sebelumnya",
-          "next": "Seterusnya"
+          "next": "Seterusnya",
+          "viewTerms": "Lihat terma",
+          "commissionTerm": "{percent, number}% daripada setiap bayaran selama {months, number} bulan",
+          "payoutTerm": "Dibayar melalui {method} bermula {minimum}",
+          "holdTerm": "Tempoh tahanan {days, number} hari",
+          "qrForYourLink": "Pautan rujukan anda sebagai kod QR",
+          "payoutSettings": "Tetapan pembayaran",
+          "tabs": {
+            "overview": "Gambaran keseluruhan",
+            "commissions": "Komisen",
+            "payouts": "Pembayaran",
+            "settings": "Tetapan"
+          },
+          "shareYourLink": "Kongsi pautan anda",
+          "shareYourLinkBody": "Siarkan, hantar atau letakkan dalam surat berita. Orang yang mendaftar melaluinya ialah rujukan anda.",
+          "printYourCode": "Cetak kod anda",
+          "printYourCodeBody": "Pautan anda sebagai kod QR, untuk risalah, kad meja atau cermin kedai.",
+          "getPaid": "Terima bayaran",
+          "getPaidBody": "Kami membayar melalui {method} sekali sebulan, apabila jumlah yang perlu dibayar mencapai {minimum}.",
+          "addPaypalEmail": "Tambah e-mel PayPal",
+          "paypalEmailAdded": "E-mel PayPal ditambah",
+          "questionsReadHowItWorks": "Ada soalan? <link>Baca cara ia berfungsi</link>.",
+          "activity": "Aktiviti",
+          "activityDescription": "Pendaftaran melalui pautan anda setiap minggu, beserta jumlah setakat ini.",
+          "noVisitsYet": "Belum ada lawatan",
+          "noVisitsYetBody": "Kongsi pautan anda. Pendaftaran melaluinya akan dipaparkan di sini minggu demi minggu.",
+          "noSignUpsYet": "Belum ada pendaftaran",
+          "noSignUpsYetBody": "Pautan anda mempunyai lawatan. Pendaftaran melaluinya akan dipaparkan di sini minggu demi minggu."
         }
       },
       "authorizedApps": {
@@ -5231,7 +5259,7 @@
           "couldntSaveDomain": "Tidak dapat menyimpan domain."
         },
         "dataConnectionPanel": {
-          "aNewSpreadsheetWithEvery": "Hamparan baharu dengan setiap imbasan kod ruang kerja (paling lama dahulu, sehingga 50,000): masa, kod, negara, bandar, peranti, OS, pelayar, perujuk dan bahasa. Untuk satu kod, gunakan Eksport pada halaman kod tersebut; untuk respons borang, pada skrin Respons halaman itu.",
+          "aNewSpreadsheetWithEvery": "Hamparan data baharu dengan setiap imbasan kod ruang kerja (paling lama dahulu, sehingga 50,000): masa, kod, negara, bandar, peranti, OS, pelayar, perujuk dan bahasa. Kod yang melebihi had Percuma tidak disertakan sehingga ruang kerja dinaik taraf. Untuk satu kod, gunakan Eksport pada halaman kod itu; untuk respons borang, pada skrin Respons halaman tersebut.",
           "lastExport": "Eksport terakhir:",
           "rows": "baris.",
           "openSheet": "Buka helaian",
@@ -5677,8 +5705,9 @@
           "botsAndLinkPreviewsAre": "Bot dan pratonton pautan tidak dikira. Lokasi diperoleh daripada alamat IP pelawat, yang tidak pernah disimpan.",
           "scansAcrossEveryDynamicCode": "Imbasan merentas setiap kod dinamik dalam ruang kerja ini.",
           "dateRange": "Julat tarikh",
-          "yourPlanKeepsAShorter": "Pelan anda menyimpan sejarah imbasan yang lebih pendek",
+          "yourPlanKeepsAShorter": "Pelan anda memaparkan sejarah imbasan yang lebih pendek",
           "comparePlans": "Bandingkan pelan",
+          "frozenLeftOut": "{count, plural, other {# kod melebihi had Percuma: <link>naik taraf untuk melihat imbasannya</link>}}",
           "dynamicCodes": "Kod dinamik",
           "totalScans": "Jumlah imbasan",
           "scansInRange": "Imbasan dalam julat",
@@ -6017,7 +6046,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Bila orang mengimbas",
           "lastDays": "{days, number} hari lalu, {timeZone}",
+          "lastMonths": "{months, plural, one {Bulan lepas} other {# bulan lepas}}, {timeZone}",
           "lastDaysBusiest": "{days, number} hari lalu, {timeZone} · jam tersibuk {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {Bulan lepas} other {# bulan lepas}}, {timeZone} · jam tersibuk {hour}:00",
           "hourOfDay": "Jam dalam sehari",
           "dayOfWeek": "Hari dalam minggu",
           "aBSplit": "Pecahan A/B",
@@ -6045,10 +6076,11 @@
         },
         "analyticsTab": {
           "exportCsv": "Eksport CSV",
-          "yourPlanKeepsValueValue2": "Pelan anda menyimpan {value}. {value2} <link>Bandingkan pelan</link>",
+          "yourPlanKeepsValueValue2": "Pelan anda memaparkan {value}. {value2} <link>Bandingkan pelan</link>",
           "useWithNfc": "Gunakan dengan NFC",
           "scansOverTime": "Imbasan dari semasa ke semasa",
           "scansPerDayLastDays": "Imbasan sehari, {days, number} hari lepas (UTC)",
+          "scansPerDayLastMonths": "{months, plural, other {Imbasan sehari, # bulan lepas (UTC)}}",
           "botsAndLinkPreviewsAre": "Bot dan pratonton pautan tidak dikira. Negara dan bandar diperoleh daripada alamat IP pelawat, yang tidak pernah disimpan; lokasi tepat hanya daripada pengimbas yang memilih untuk berkongsinya.",
           "dateRange": "Julat tarikh",
           "totalScans": "Jumlah imbasan",
@@ -6056,6 +6088,7 @@
           "uniqueVisitors": "Pelawat unik",
           "lastScan": "Imbasan terakhir",
           "lastDaysDaysTapsCome": "{days, number} hari lepas. Ketukan datang melalui pautan NFC kod.",
+          "lastMonthsTapsCome": "{months, plural, other {# bulan lepas.}} Ketikan datang melalui pautan NFC kod itu.",
           "topCountries": "Negara teratas",
           "topCities": "Bandar teratas",
           "devices": "Peranti",
@@ -6066,13 +6099,22 @@
           "unknown": "Tidak diketahui",
           "everyScan": "setiap imbasan",
           "daysDaysOfScanHistory": "Sejarah imbasan {days, number} hari",
-          "valueKeepsValue2": "{value} menyimpan {value2}",
+          "monthsOfScanHistory": "{months, plural, other {Sejarah imbasan # bulan}}",
+          "valueKeepsValue2": "{value} memaparkan {value2}",
           "valueAndValue2": "{value} dan {value2}.",
           "yearsOfScanHistory": "{years, plural, other {Sejarah imbasan # tahun}}",
           "allTime": "Sepanjang masa",
           "sinceDateUtc": "Sejak {date} (UTC)",
           "sinceDateTapsCome": "Sejak {date}. Ketukan datang melalui pautan NFC kod.",
           "scansPerIntervalSince": "Imbasan setiap {interval, select, week {minggu} month {bulan} other {hari}}, sejak {date} (UTC)"
+        },
+        "analyticsLock": {
+          "title": "Analitik kod ini memerlukan naik taraf",
+          "body": "Kod ini melebihi had kod aktif pelan Percuma. Setiap imbasan masih direkodkan: naik taraf untuk melihat carta dan pecahannya.",
+          "stillRecorded": "Setiap imbasan masih direkodkan",
+          "upgrade": "Naik taraf untuk melihat",
+          "askUpgrade": "Minta pemilik ruang kerja atau ahli bil untuk naik taraf.",
+          "dataDownload": "<link>Muat turun data saya</link> dalam Tetapan sentiasa merangkumi setiap imbasan kod yang anda buat."
         },
         "changeTypeDialog": {
           "theyStaySavedAndWork": "Semuanya kekal disimpan dan berfungsi semula jika anda bertukar kembali.",
@@ -6302,10 +6344,12 @@
           "noOneSharedTheirLocation": "Tiada sesiapa berkongsi lokasi mereka dalam tempoh ini.",
           "preciseLocations": "Lokasi tepat",
           "sharedByScannersWhoAllowed": "Dikongsi oleh pengimbas yang membenarkannya, dibundarkan kepada kira-kira 100 m. Berasingan daripada negara dan bandar berasaskan IP di atas. {days, number} hari lepas.",
+          "sharedByScannersWhoAllowedMonths": "Dikongsi oleh pengimbas yang membenarkannya, dibundarkan kepada kira-kira 100 m. Berasingan daripada negara dan bandar berdasarkan IP di atas. {months, plural, one {Bulan lepas.} other {# bulan lepas.}}",
           "asked": "Ditanya",
           "shared": "Dikongsi",
           "allowed": "Dibenarkan",
           "noScansAskedForA": "Belum ada imbasan yang diminta lokasi dalam {days, number} hari lepas.",
+          "noScansAskedForAMonths": "{months, plural, one {Belum ada imbasan yang meminta lokasi dalam bulan lepas.} other {Belum ada imbasan yang meminta lokasi dalam # bulan lepas.}}",
           "thisCodeDoesntAskScanners": "Kod ini tidak meminta lokasi daripada pengimbas.",
           "sharedByScannersWhoAllowedSince": "Dikongsi oleh pengimbas yang membenarkannya, dibundarkan kepada kira-kira 100 m. Berasingan daripada negara dan bandar berasaskan IP di atas. Sejak {date}.",
           "noScansAskedForASince": "Belum ada imbasan yang diminta lokasi sejak {date}."
@@ -6606,7 +6650,7 @@
           "editDesignInPlayground": "Edit reka bentuk dalam Playground",
           "printReadyFile": "PDF atau EPS sedia cetak",
           "shortLinkCopied": "Pautan pendek disalin",
-          "frozenNote": "Dibekukan: ruang kerja ini menggunakan pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam pelan Percuma, jadi kod ini terus mengubah hala tetapi tidak boleh diubah dan imbasannya tidak direkodkan. Menjeda, menyambung semula, mengarkib, mengeksport dan memuat turun masih berfungsi.",
+          "frozenNote": "Dibekukan: ruang kerja ini menggunakan pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam pelan Percuma, jadi kod ini terus mengubah hala dan merekodkan imbasan, tetapi tidak boleh diubah dan analitiknya memerlukan naik taraf untuk dilihat. Jeda, sambung semula, arkib dan muat turun masih berfungsi.",
           "frozenUpgrade": "Naik taraf",
           "frozenChoose": "Pilih kod yang ingin disimpan",
           "howItWorks": "Cara ia berfungsi"
@@ -7198,7 +7242,7 @@
           "held": "Semakan keselamatan",
           "heldTitle": "Menunggu semakan keselamatan sebelum disiarkan. Pertanyaan: {email}",
           "frozen": "Dibekukan",
-          "frozenTitle": "Dibekukan kerana melebihi had Percuma: kod ini terus mengubah hala, tetapi tidak boleh diubah dan imbasannya tidak direkodkan sehingga anda naik taraf atau memilih kod yang ingin disimpan",
+          "frozenTitle": "Dibekukan kerana melebihi had Percuma: kod ini terus mengubah hala dan merekod imbasan, tetapi tidak boleh diubah dan analitiknya memerlukan naik taraf untuk dilihat sehingga anda naik taraf atau memilih kod yang mahu dikekalkan",
           "expired": "Tamat tempoh",
           "expiredTitle": "Tamat tempoh: tarikh tamatnya telah berlalu, jadi imbasan dihala ke URL sandaran atau halaman neutral sehingga anda mengosongkan tarikh itu",
           "scanLimit": "Had imbasan dicapai",
@@ -7242,7 +7286,7 @@
         },
         "frozenNotice": {
           "title": "{frozen, plural, one {# kod dibekukan} other {# kod dibekukan}}",
-          "body": "Pada pelan Percuma, ruang kerja ini mengekalkan {limit, plural, one {# kod dinamik aktif} other {# kod dinamik aktif}} yang boleh diedit dan diukur. Yang selebihnya terus mengubah hala, tetapi tidak boleh diubah dan imbasannya tidak direkodkan sehingga anda menaik taraf atau memilih kod yang hendak dikekalkan.",
+          "body": "Pada Percuma, ruang kerja ini mengekalkan {limit, plural, other {# kod dinamik aktif}} yang boleh diedit, bersama analitiknya. Selebihnya terus mengubah hala dan merekod imbasan, tetapi tidak boleh diubah dan analitiknya memerlukan naik taraf untuk dilihat sehingga anda naik taraf atau memilih kod yang mahu dikekalkan.",
           "choose": "Pilih kod untuk dikekalkan",
           "upgrade": "Naik taraf",
           "howItWorks": "Cara ia berfungsi",
@@ -7254,9 +7298,9 @@
           "allCodes": "Semua kod",
           "title": "Pilih kod untuk dikekalkan",
           "unlimited": "Pelan ruang kerja ini tiada had kod aktif, jadi tiada kod yang dibekukan.",
-          "intro": "Pada pelan Percuma, ruang kerja ini mengekalkan {limit, plural, one {# kod dinamik aktif} other {# kod dinamik aktif}} yang boleh diedit dan diukur, dan {counted, number} dikira terhadap had itu. Tandakan kod yang hendak dikekalkan; sesuatu kod boleh dikekalkan setelah kod lain dilepaskan, dan yang selebihnya terus mengubah hala tetapi dibekukan. <link>Cara ia berfungsi</link>",
-          "introReadOnly": "Pada pelan Percuma, ruang kerja ini mengekalkan {limit, plural, one {# kod dinamik aktif} other {# kod dinamik aktif}} yang boleh diedit dan diukur, dan {counted, number} dikira terhadap had itu. Pemilik, pentadbir atau ahli ruang kerja ini boleh memilih kod yang hendak dikekalkan; yang selebihnya terus mengubah hala tetapi dibekukan. <link>Cara ia berfungsi</link>",
-          "nothingFrozen": "Tiada kod yang dibekukan, jadi tiada apa untuk dipilih di sini. Jika ruang kerja ini pernah mempunyai lebih banyak kod aktif daripada yang dibenarkan pada pelan Percuma ({limit, number}), kod dengan imbasan terbanyak kekal boleh diedit dan diukur dan anda boleh memilih yang lain di sini. <link>Cara ia berfungsi</link>",
+          "intro": "Pada Percuma, ruang kerja ini mengekalkan {limit, plural, other {# kod dinamik aktif}} yang boleh diedit, bersama analitiknya, dan {counted, number} dikira dalam had itu. Tandakan kod yang mahu dikekalkan; sesuatu kod boleh dikekalkan selepas kod lain dilepaskan, dan selebihnya terus mengubah hala dan merekod imbasan tetapi dibekukan. <link>Cara ia berfungsi</link>",
+          "introReadOnly": "Pada Percuma, ruang kerja ini mengekalkan {limit, plural, other {# kod dinamik aktif}} yang boleh diedit, bersama analitiknya, dan {counted, number} dikira dalam had itu. Pemilik, pentadbir atau ahli ruang kerja ini boleh memilih kod yang mahu dikekalkan; selebihnya terus mengubah hala dan merekod imbasan tetapi dibekukan. <link>Cara ia berfungsi</link>",
+          "nothingFrozen": "Tiada kod yang dibekukan, jadi tiada apa yang perlu dipilih di sini. Jika ruang kerja ini pernah mempunyai lebih banyak kod aktif daripada yang boleh dikekalkan pada Percuma ({limit, number}), kod dengan imbasan terbanyak kekal boleh diedit, bersama analitiknya, dan anda boleh memilih kod lain di sini. <link>Cara ia berfungsi</link>",
           "chosenOfLimit": "{chosen, number} daripada {limit, number} dikekalkan",
           "viewOnly": "Anda hanya mempunyai akses lihat sahaja, jadi ini tidak boleh diubah.",
           "scans": "{formatted} {count, plural, one {imbasan} other {imbasan}}",
@@ -8407,20 +8451,13 @@
           },
           "brandFields": {
             "logo": "Logo",
-            "imageUrl": "URL imej",
-            "remove": "Alih keluar",
-            "use": "Guna",
-            "squareWorksBest": "Segi empat sama paling sesuai.",
             "accentColor": "Warna aksen",
             "usedSparinglyTheChartAnd": "Digunakan secara sederhana: carta dan jubin logo. Biarkan kosong untuk kekal monokrom.",
             "cancel": "Batal",
             "logoImageUrl": "URL imej logo",
             "pickTheAccentColor": "Pilih warna aksen",
             "none": "Tiada",
-            "noAccentColor": "Tiada warna aksen",
-            "change": "Tukar",
-            "upload": "Muat naik",
-            "uploadsAreCroppedToA": "Muat naik dipangkas kepada segi empat sama."
+            "noAccentColor": "Tiada warna aksen"
           },
           "portalClientsManager": {
             "noFoldersYetMakeOne": "Belum ada folder. Buat satu dalam Kod, letakkan kod pelanggan di dalamnya, kemudian kongsikan di sini.",
@@ -8528,7 +8565,7 @@
             "proPreview": {
               "title": "Percubaan Pro",
               "endsOn": "Tamat pada {date}.",
-              "whenItEnds": "Apabila tamat, kod anda terus mengubah hala dan item baharu dikira semula dalam had Percuma. Mulai {freezeFromDate}, jika anda mempunyai lebih banyak kod aktif daripada yang disertakan dalam Percuma apabila percubaan tamat, hanya bilangan itu yang kekal boleh diedit dan diukur, manakala selebihnya dibekukan, seperti apabila pelan berbayar tamat. Seni AI dan sembang AI kekal pada kuota Percuma sepanjang percubaan.",
+              "whenItEnds": "Apabila tamat, kod anda terus mengubah hala dan perkara baharu dikira semula mengikut had Percuma. Mulai {freezeFromDate}, jika anda mempunyai lebih banyak kod aktif daripada yang disertakan dalam Percuma apabila ia tamat, hanya sebanyak itu kekal boleh diedit, bersama analitiknya, dan selebihnya dibekukan, seperti apabila pelan berbayar tamat: kod itu terus merekod imbasan, dan untuk melihat imbasan tersebut anda perlu naik taraf. Seni AI dan sembang AI kekal pada peruntukan Percuma sepanjang percubaan.",
               "buyToKeep": "Untuk terus menggunakan Pro selepas itu, beli di sini."
             },
             "teamPlan": "Pelan ruang kerja ini datang daripada langganan pemilik atau ahli pengebilan.",
@@ -8665,7 +8702,7 @@
           "customSlug": "Bahagian belakang pautan yang anda pilih, bukannya yang rawak",
           "scanEmails": "E-mel pada imbasan pertama sesuatu kod dan pada imbasan ke-{first, number}, {second, number} dan {third, number}, serta ringkasan mingguan",
           "linkControls": "Kata laluan, tarikh mula dan tamat, serta had imbasan",
-          "fullHistory": "Lihat kembali setiap imbasan, bukan hanya {years, plural, other {# tahun}} lepas",
+          "fullHistory": "Lihat semula setiap imbasan, bukan sahaja {months, plural, other {# bulan}} lepas",
           "price": "Pro berharga {month} sebulan atau {year} setahun.",
           "seePro": "Lihat Pro",
           "hide": "Sembunyi",
@@ -9003,17 +9040,23 @@
       },
       "scanLabels": {
         "rangeDays": "{days, plural, other {# hari}}",
+        "rangeMonths": "{months, plural, other {# bulan}}",
         "rangeYears": "{years, plural, other {# tahun}}",
         "lastDaysUtc": "{days, number} hari lepas (UTC)",
+        "lastMonthsUtc": "{months, plural, other {# bulan lepas (UTC)}}",
         "lastYearsUtc": "{years, plural, one {Tahun lepas (UTC)} other {# tahun lepas (UTC)}}",
         "allCodesLastDays": "Semua kod, {days, number} hari lepas",
+        "allCodesLastMonths": "{months, plural, other {Semua kod, # bulan lepas}}",
         "allCodesLastYears": "{years, plural, one {Semua kod, tahun lepas} other {Semua kod, # tahun lepas}}",
         "allCodesPerDayLastDays": "Semua kod, setiap hari, {days, number} hari lepas (UTC)",
+        "allCodesPerDayLastMonths": "{months, plural, other {Semua kod, sehari, # bulan lepas (UTC)}}",
         "allCodesPerDayLastYears": "{years, plural, one {Semua kod, setiap hari, tahun lepas (UTC)} other {Semua kod, setiap hari, # tahun lepas (UTC)}}",
         "sinceTheCodeWasCreated": "Sejak kod dicipta",
         "sinceEachCodeWasCreated": "Sejak setiap kod dicipta",
         "eachVisitorCountsOncePerDay": "Setiap pelawat dikira sekali sehari",
         "directNoReferrer": "Terus (tiada perujuk)",
+        "olderScansLocked": "{months, plural, other {Imbasan lebih lama daripada # bulan: <link>naik taraf untuk melihat</link>}}",
+        "olderScansLockedDays": "Imbasan lebih lama daripada {days, number} hari: <link>naik taraf untuk melihat</link>",
         "devices": {
           "mobile": "Mudah alih",
           "tablet": "Tablet",
@@ -9080,7 +9123,6 @@
         "moreToCreate": "Lagi untuk dicipta"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Bantuan, {value} kemas kini baharu",
         "help": "Bantuan"
       },
       "limitNotice": {
@@ -9093,20 +9135,6 @@
         "navigation": "Navigasi",
         "dashboardAndSettingsPages": "Halaman papan pemuka dan tetapan",
         "openNavigation": "Buka navigasi"
-      },
-      "whatsNew": {
-        "new": "Baharu",
-        "whatsNew": "Apa yang baharu",
-        "newFeaturesAndFixesIn": "Ciri baharu dan pembetulan dalam QRdx.",
-        "seeAllUpdates": "Lihat semua kemas kini",
-        "newFeatures": "Ciri baharu",
-        "dismissTitle": "Tutup {title}",
-        "previousUpdate": "Kemas kini sebelumnya",
-        "nextUpdate": "Kemas kini seterusnya",
-        "positionOfTotal": "{position, number} daripada {total, number}",
-        "readOnTheChangelog": "Baca di log perubahan",
-        "tryIt": "Cuba",
-        "close": "Tutup"
       },
       "spotlight": {
         "new": "Baharu",
@@ -9135,7 +9163,6 @@
       "helpLinks": {
         "docs": "Dokumen",
         "help": "Pusat bantuan",
-        "changelog": "Perkara baharu",
         "support": "Hubungi sokongan"
       }
     },
@@ -9167,16 +9194,7 @@
       },
       "workspaceLogoField": {
         "logo": "Logo",
-        "useAnImageUrl": "Guna URL imej",
-        "remove": "Alih keluar",
-        "save": "Simpan",
-        "squareWorksBestShownIn": "Bentuk segi empat sama paling sesuai. Dipaparkan dalam penukar ruang kerja dan tetapan.",
         "logoImageUrl": "URL imej logo",
-        "changeLogo": "Tukar logo",
-        "uploadLogo": "Muat naik logo",
-        "theWorkspacesLogo": "Logo ruang kerja.",
-        "noLogoYetTheSwitcher": "Belum ada logo: penukar memaparkan huruf pertama.",
-        "uploadsAreCroppedToA": " Muat naik dipotong menjadi segi empat sama.",
         "chooseAPictureUnder10": "Pilih gambar bawah 10 MB.",
         "weCouldntReadThatPicture": "Kami tidak dapat membaca gambar itu. Cuba PNG atau JPEG.",
         "thatPictureIsTooLarge": "Gambar itu terlalu besar. Cuba yang lebih kecil."
@@ -9196,6 +9214,18 @@
         "moreWorkspacesArePartOf": "Lebih banyak ruang kerja disertakan dalam {pro} dan {business}.",
         "planName": "Pelan {planName}",
         "workspace": "Ruang kerja"
+      },
+      "imageField": {
+        "change": "Tukar",
+        "chooseAnImage": "Pilih imej",
+        "imageOptions": "Pilihan imej",
+        "useAnImageUrl": "Guna URL imej",
+        "remove": "Buang",
+        "use": "Guna",
+        "cancel": "Batal",
+        "sizeHint": "Segi empat sama, sekurang-kurangnya {pixels, number} px, sehingga {megabytes, number} MB.",
+        "failed": "Tidak berjaya. Sila cuba lagi.",
+        "sizeHintUrl": "Segi empat sama, sekurang-kurangnya {pixels, number} px."
       }
     },
     "invite": {
@@ -9922,7 +9952,7 @@
       "greeting": "Hai {name},",
       "ends": "Pratonton Pro percuma anda tamat pada {date}. Tiada bayaran dikenakan.",
       "after": "Tiada apa yang anda buat akan berhenti berfungsi: kod dinamik anda terus mengubah hala dan halaman anda kekal aktif. Akaun anda kembali ke pelan Percuma, jadi kod baharu, halaman dan perkara lain dikira semula mengikut had Percuma.",
-      "overLimit": "Jika anda mempunyai lebih banyak kod aktif daripada yang disertakan dalam Percuma apabila pratonton tamat, hanya sebanyak itu kekal boleh disunting dan diukur (yang anda pilih, jika tidak yang paling banyak diimbas); selebihnya terus mengubah hala tetapi dibekukan sehingga anda naik taraf atau memilih kod yang mahu disimpan.",
+      "overLimit": "Jika anda mempunyai lebih banyak kod aktif daripada yang disertakan dalam pelan Percuma apabila ia tamat, hanya sebanyak itu kekal boleh disunting, bersama analitiknya (yang anda pilih, jika tidak, yang paling banyak diimbas). Selebihnya terus mengubah hala dan merekodkan imbasan tetapi dibekukan, dan untuk melihat imbasannya anda perlu naik taraf, sehingga anda naik taraf atau memilih kod yang ingin dikekalkan.",
       "keep": "Jika anda mahu terus menggunakan Pro, anda boleh membelinya sebelum atau selepas pratonton tamat.",
       "button": "Lihat harga Pro",
       "reply": "Jika ada sesuatu yang menghalang, balas e-mel ini. Setiap balasan dibaca oleh seseorang.",
@@ -9968,7 +9998,7 @@
       "scanLimitMax": "Had imbasan terlalu tinggi",
       "planRequired": "Kata laluan, jadual, had imbasan dan URL sandaran ialah sebahagian daripada Pro.",
       "endBeforeStart": "Tarikh tamat mestilah selepas tarikh mula",
-      "frozen": "Kod ini dibekukan: ruang kerja berada pada pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam pelan Percuma, jadi destinasi, reka bentuk dan pilihannya tidak boleh diubah. Naik taraf ruang kerja, atau pilih kod ini sebagai salah satu kod yang ingin dikekalkan (Kod → Pilih kod yang ingin dikekalkan). Menjeda, menyambung semula, mengarkib, mengeksport, memuat turun dan memadam masih berfungsi."
+      "frozen": "Kod ini dibekukan: ruang kerja berada pada pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam Percuma, jadi destinasi, reka bentuk dan pilihannya tidak boleh diubah. Naik taraf ruang kerja, atau pilih kod ini sebagai salah satu kod yang ingin dikekalkan (Kod → Pilih kod yang ingin dikekalkan). Menjeda, menyambung semula, mengarkib, memuat turun dan memadam masih berfungsi."
     },
     "marketing": {
       "signIn": "Log masuk untuk urus kod ini.",
@@ -9987,7 +10017,7 @@
         "conversions": "{plan, select, pro {Penjejakan penukaran ialah ciri Pro.} business {Penjejakan penukaran ialah ciri Business.} other {Penjejakan penukaran tiada dalam pelan anda.}} Anda masih boleh mematikan atau mengalih keluar apa yang telah disediakan.",
         "preciseLocation": "{plan, select, pro {Lokasi imbasan tepat ialah ciri Pro.} business {Lokasi imbasan tepat ialah ciri Business.} other {Lokasi imbasan tepat tiada dalam pelan anda.}} Anda masih boleh mematikan atau mengalih keluar apa yang telah disediakan."
       },
-      "frozen": "Kod ini dibekukan: ruang kerja berada pada pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam pelan Percuma, jadi destinasi, reka bentuk dan pilihannya tidak boleh diubah. Naik taraf ruang kerja, atau pilih kod ini sebagai salah satu kod yang ingin dikekalkan (Kod → Pilih kod yang ingin dikekalkan). Menjeda, menyambung semula, mengarkib, mengeksport, memuat turun dan memadam masih berfungsi."
+      "frozen": "Kod ini dibekukan: ruang kerja berada pada pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam Percuma, jadi destinasi, reka bentuk dan pilihannya tidak boleh diubah. Naik taraf ruang kerja, atau pilih kod ini sebagai salah satu kod yang ingin dikekalkan (Kod → Pilih kod yang ingin dikekalkan). Menjeda, menyambung semula, mengarkib, memuat turun dan memadam masih berfungsi."
     },
     "landingPages": {
       "signIn": "Log masuk untuk urus halaman.",
@@ -10004,7 +10034,7 @@
       "signIn": "Log masuk untuk mengurus kod QR dinamik.",
       "failed": "Sesuatu telah berlaku.",
       "nothingToUpdate": "Tiada apa untuk dikemas kini",
-      "frozen": "Kod ini dibekukan: ruang kerja berada pada pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam Percuma, jadi destinasi, reka bentuk dan pilihannya tidak boleh diubah. Naik taraf ruang kerja, atau pilih kod ini sebagai salah satu kod yang dikekalkan (Kod → Pilih kod yang ingin dikekalkan). Menjeda, menyambung semula, mengarkib, mengeksport, memuat turun dan memadam masih berfungsi."
+      "frozen": "Kod ini dibekukan: ruang kerja berada pada pelan Percuma dengan lebih banyak kod aktif daripada yang disertakan dalam Percuma, jadi destinasi, reka bentuk dan pilihannya tidak boleh diubah. Naik taraf ruang kerja, atau pilih kod ini sebagai salah satu kod yang ingin dikekalkan (Kod → Pilih kod yang ingin dikekalkan). Menjeda, menyambung semula, mengarkib, memuat turun dan memadam masih berfungsi."
     },
     "customDomains": {
       "signIn": "Log masuk untuk mengurus domain tersuai.",

@@ -337,11 +337,11 @@
   },
   "nav.items.changelog.description": {
     "source": "3a7d3aa5b71f",
-    "status": "reviewed"
+    "status": "machine"
   },
   "nav.items.changelog.short": {
     "source": "135e912e8905",
-    "status": "reviewed"
+    "status": "machine"
   },
   "nav.items.tools.description": {
     "source": "77f2d796fda0",
@@ -560,8 +560,8 @@
     "status": "reviewed"
   },
   "nav.proPreview.whenItEnds": {
-    "source": "a5900e6c2c73",
-    "status": "reviewed"
+    "source": "c63730f2b35c",
+    "status": "machine"
   },
   "nav.proPreview.started": {
     "source": "e44e49e7099d",
@@ -13375,6 +13375,10 @@
     "source": "a44a85998197",
     "status": "machine"
   },
+  "limits.upgradeGate.learnMore": {
+    "source": "1445799c033a",
+    "status": "machine"
+  },
   "community.browseLayout.filters": {
     "source": "546ebb8eb993",
     "status": "machine"
@@ -14687,6 +14691,14 @@
     "source": "fca046ccd586",
     "status": "machine"
   },
+  "app.settings.account.communityProfileSection.publicPage": {
+    "source": "b191fca34a80",
+    "status": "machine"
+  },
+  "app.settings.account.communityProfileSection.noPublicPage": {
+    "source": "f4050b85b9bc",
+    "status": "machine"
+  },
   "app.settings.account.dangerZoneSection.deleteYourAccount": {
     "source": "e3b4e711266e",
     "status": "machine"
@@ -14759,10 +14771,6 @@
     "source": "6d4bbc3d7741",
     "status": "machine"
   },
-  "app.settings.account.profileSection.remove": {
-    "source": "c3812fc4acb8",
-    "status": "machine"
-  },
   "app.settings.account.profileSection.save": {
     "source": "1509f561f241",
     "status": "machine"
@@ -14803,10 +14811,6 @@
     "source": "d696a35bdd18",
     "status": "machine"
   },
-  "app.settings.account.profileSection.shownInTheHeaderAnd": {
-    "source": "cab6a34ace42",
-    "status": "machine"
-  },
   "app.settings.account.profileSection.picture": {
     "source": "9a1c54f55e7c",
     "status": "machine"
@@ -14823,24 +14827,8 @@
     "source": "969ccbd3cf63",
     "status": "machine"
   },
-  "app.settings.account.profileSection.changePicture": {
-    "source": "d226d18891d6",
-    "status": "machine"
-  },
-  "app.settings.account.profileSection.uploadPicture": {
-    "source": "0aa62f7898f3",
-    "status": "machine"
-  },
-  "app.settings.account.profileSection.pngJpegOrWebpWe": {
-    "source": "cf46bee6c3d4",
-    "status": "machine"
-  },
   "app.settings.account.profileSection.pictureUploadsArentSetUp": {
     "source": "5407c76b33a1",
-    "status": "machine"
-  },
-  "app.settings.account.profileSection.yourInitialsAreShownPicture": {
-    "source": "f55fdead4d61",
     "status": "machine"
   },
   "app.settings.account.profileSection.chooseAPictureUnder10": {
@@ -15527,6 +15515,22 @@
     "source": "a2e1170c011b",
     "status": "machine"
   },
+  "app.settings.affiliate.affiliateClient.copyLink": {
+    "source": "dbf362d4f210",
+    "status": "machine"
+  },
+  "app.settings.affiliate.affiliateClient.download": {
+    "source": "d6eafe823591",
+    "status": "machine"
+  },
+  "app.settings.affiliate.affiliateClient.downloadQrCode": {
+    "source": "41ac000a0c49",
+    "status": "machine"
+  },
+  "app.settings.affiliate.affiliateClient.downloadFailed": {
+    "source": "6f0760d257e1",
+    "status": "machine"
+  },
   "app.settings.affiliate.page.none": {
     "source": "dc937b598926",
     "status": "machine"
@@ -15603,10 +15607,6 @@
     "source": "f23176e90d16",
     "status": "machine"
   },
-  "app.settings.affiliate.page.apply": {
-    "source": "31e392d1c037",
-    "status": "machine"
-  },
   "app.settings.affiliate.page.thanksForApplyingWeReview": {
     "source": "9c6e3335955f",
     "status": "machine"
@@ -15641,10 +15641,6 @@
   },
   "app.settings.affiliate.page.aSignUpCountsWhen": {
     "source": "5c34a0a7469a",
-    "status": "machine"
-  },
-  "app.settings.affiliate.page.link": {
-    "source": "a6a32dbc5618",
     "status": "machine"
   },
   "app.settings.affiliate.page.youChoseThisCodeLinks": {
@@ -15733,6 +15729,106 @@
   },
   "app.settings.affiliate.page.next": {
     "source": "1ff57a29d7c9",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.viewTerms": {
+    "source": "0128c0a35f0a",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.commissionTerm": {
+    "source": "14fea536f2df",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.payoutTerm": {
+    "source": "81b17d43ea53",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.holdTerm": {
+    "source": "ac6ef8b4bb7d",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.qrForYourLink": {
+    "source": "3f4b78a867cb",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.payoutSettings": {
+    "source": "851887ece4ef",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.tabs.overview": {
+    "source": "d4b1ea5708dd",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.tabs.commissions": {
+    "source": "faa075c3a741",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.tabs.payouts": {
+    "source": "15a49a3afca5",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.tabs.settings": {
+    "source": "74a883a037bc",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.shareYourLink": {
+    "source": "486b75f1e0e1",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.shareYourLinkBody": {
+    "source": "893b4f1fa08b",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.printYourCode": {
+    "source": "da49034de4b6",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.printYourCodeBody": {
+    "source": "099d1c47f3ac",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.getPaid": {
+    "source": "9e212887a48d",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.getPaidBody": {
+    "source": "c1c357be5fa6",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.addPaypalEmail": {
+    "source": "e60ca3c6eb5d",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.paypalEmailAdded": {
+    "source": "fa33844d830b",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.questionsReadHowItWorks": {
+    "source": "f49f6c403cba",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.activity": {
+    "source": "38da1505ca83",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.activityDescription": {
+    "source": "0d476b3d11a7",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.noVisitsYet": {
+    "source": "aa32d0536bab",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.noVisitsYetBody": {
+    "source": "8bae02ffec94",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.noSignUpsYet": {
+    "source": "cfd24e5dba09",
+    "status": "machine"
+  },
+  "app.settings.affiliate.page.noSignUpsYetBody": {
+    "source": "23a244f0db7e",
     "status": "machine"
   },
   "app.settings.authorizedApps.authorizedAppsView.noAppsHaveAccess": {
@@ -16576,7 +16672,7 @@
     "status": "machine"
   },
   "app.settings.integrations.dataConnectionPanel.aNewSpreadsheetWithEvery": {
-    "source": "cf43ead27b47",
+    "source": "d556bea2146a",
     "status": "machine"
   },
   "app.settings.integrations.dataConnectionPanel.lastExport": {
@@ -18056,11 +18152,15 @@
     "status": "machine"
   },
   "app.dashboard.analytics.page.yourPlanKeepsAShorter": {
-    "source": "e12b39eee816",
+    "source": "3284a9c98cc8",
     "status": "machine"
   },
   "app.dashboard.analytics.page.comparePlans": {
     "source": "30d9abfd7c7a",
+    "status": "machine"
+  },
+  "app.dashboard.analytics.page.frozenLeftOut": {
+    "source": "396115149bd8",
     "status": "machine"
   },
   "app.dashboard.analytics.page.dynamicCodes": {
@@ -19215,8 +19315,16 @@
     "source": "d9a8cd7b8943",
     "status": "machine"
   },
+  "app.dashboard.codes.analyticsExtra.lastMonths": {
+    "source": "bc6c2dd9149c",
+    "status": "machine"
+  },
   "app.dashboard.codes.analyticsExtra.lastDaysBusiest": {
     "source": "d4ba5627e88f",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsExtra.lastMonthsBusiest": {
+    "source": "b5b269b3da1a",
     "status": "machine"
   },
   "app.dashboard.codes.analyticsExtra.hourOfDay": {
@@ -19320,7 +19428,7 @@
     "status": "machine"
   },
   "app.dashboard.codes.analyticsTab.yourPlanKeepsValueValue2": {
-    "source": "de6afed6b48e",
+    "source": "83e61d62d30e",
     "status": "machine"
   },
   "app.dashboard.codes.analyticsTab.useWithNfc": {
@@ -19333,6 +19441,10 @@
   },
   "app.dashboard.codes.analyticsTab.scansPerDayLastDays": {
     "source": "a7ac0571414e",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsTab.scansPerDayLastMonths": {
+    "source": "6fbc023fe0a6",
     "status": "machine"
   },
   "app.dashboard.codes.analyticsTab.botsAndLinkPreviewsAre": {
@@ -19361,6 +19473,10 @@
   },
   "app.dashboard.codes.analyticsTab.lastDaysDaysTapsCome": {
     "source": "6f6fa36c7f03",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsTab.lastMonthsTapsCome": {
+    "source": "783fcb1c5003",
     "status": "machine"
   },
   "app.dashboard.codes.analyticsTab.topCountries": {
@@ -19403,8 +19519,12 @@
     "source": "547070b83713",
     "status": "machine"
   },
+  "app.dashboard.codes.analyticsTab.monthsOfScanHistory": {
+    "source": "5a19f89e5109",
+    "status": "machine"
+  },
   "app.dashboard.codes.analyticsTab.valueKeepsValue2": {
-    "source": "d577ce2ecbe7",
+    "source": "5e810271dbc5",
     "status": "machine"
   },
   "app.dashboard.codes.analyticsTab.valueAndValue2": {
@@ -19429,6 +19549,30 @@
   },
   "app.dashboard.codes.analyticsTab.scansPerIntervalSince": {
     "source": "f9cd42739d13",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsLock.title": {
+    "source": "6d26bed9d187",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsLock.body": {
+    "source": "7738a1384418",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsLock.stillRecorded": {
+    "source": "8e8168739730",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsLock.upgrade": {
+    "source": "d43012df4f9e",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsLock.askUpgrade": {
+    "source": "367621bce527",
+    "status": "machine"
+  },
+  "app.dashboard.codes.analyticsLock.dataDownload": {
+    "source": "cd96e8f57518",
     "status": "machine"
   },
   "app.dashboard.codes.changeTypeDialog.theyStaySavedAndWork": {
@@ -20203,6 +20347,10 @@
     "source": "6466d274c932",
     "status": "machine"
   },
+  "app.dashboard.codes.preciseLocationsCard.sharedByScannersWhoAllowedMonths": {
+    "source": "337d423129a5",
+    "status": "machine"
+  },
   "app.dashboard.codes.preciseLocationsCard.asked": {
     "source": "821c038b7a77",
     "status": "machine"
@@ -20217,6 +20365,10 @@
   },
   "app.dashboard.codes.preciseLocationsCard.noScansAskedForA": {
     "source": "5f7ac8b9fc78",
+    "status": "machine"
+  },
+  "app.dashboard.codes.preciseLocationsCard.noScansAskedForAMonths": {
+    "source": "05407021f1b5",
     "status": "machine"
   },
   "app.dashboard.codes.preciseLocationsCard.thisCodeDoesntAskScanners": {
@@ -21252,7 +21404,7 @@
     "status": "machine"
   },
   "app.dashboard.codes.codeOverview.frozenNote": {
-    "source": "2031db70f79a",
+    "source": "1e648fcf789b",
     "status": "machine"
   },
   "app.dashboard.codes.codeOverview.frozenUpgrade": {
@@ -23340,7 +23492,7 @@
     "status": "machine"
   },
   "app.dashboard.codes.statusBadge.frozenTitle": {
-    "source": "01a1566ce673",
+    "source": "7be2b51d6c34",
     "status": "machine"
   },
   "app.dashboard.codes.statusBadge.expired": {
@@ -23492,7 +23644,7 @@
     "status": "machine"
   },
   "app.dashboard.codes.frozenNotice.body": {
-    "source": "cc195d57c82c",
+    "source": "228d4a45daf5",
     "status": "machine"
   },
   "app.dashboard.codes.frozenNotice.choose": {
@@ -23532,15 +23684,15 @@
     "status": "machine"
   },
   "app.dashboard.codes.keep.intro": {
-    "source": "b2fa47e7d169",
+    "source": "e85ce87d1a74",
     "status": "machine"
   },
   "app.dashboard.codes.keep.introReadOnly": {
-    "source": "759c3e794db0",
+    "source": "3cacd9348d2a",
     "status": "machine"
   },
   "app.dashboard.codes.keep.nothingFrozen": {
-    "source": "9dc1487f0c4d",
+    "source": "eecd613dec34",
     "status": "machine"
   },
   "app.dashboard.codes.keep.chosenOfLimit": {
@@ -27291,22 +27443,6 @@
     "source": "d707dc2f1936",
     "status": "machine"
   },
-  "app.dashboard.settings.clients.brandFields.imageUrl": {
-    "source": "e55026675e45",
-    "status": "machine"
-  },
-  "app.dashboard.settings.clients.brandFields.remove": {
-    "source": "c3812fc4acb8",
-    "status": "machine"
-  },
-  "app.dashboard.settings.clients.brandFields.use": {
-    "source": "c36d819e7bc6",
-    "status": "machine"
-  },
-  "app.dashboard.settings.clients.brandFields.squareWorksBest": {
-    "source": "21fe22b7ca27",
-    "status": "machine"
-  },
   "app.dashboard.settings.clients.brandFields.accentColor": {
     "source": "baeefbad50a3",
     "status": "machine"
@@ -27333,18 +27469,6 @@
   },
   "app.dashboard.settings.clients.brandFields.noAccentColor": {
     "source": "639640364204",
-    "status": "machine"
-  },
-  "app.dashboard.settings.clients.brandFields.change": {
-    "source": "c0bf75bd78bf",
-    "status": "machine"
-  },
-  "app.dashboard.settings.clients.brandFields.upload": {
-    "source": "865e89de78d9",
-    "status": "machine"
-  },
-  "app.dashboard.settings.clients.brandFields.uploadsAreCroppedToA": {
-    "source": "eaadb0cf0a52",
     "status": "machine"
   },
   "app.dashboard.settings.clients.portalClientsManager.noFoldersYetMakeOne": {
@@ -27676,7 +27800,7 @@
     "status": "machine"
   },
   "app.dashboard.settings.usage.page.proPreview.whenItEnds": {
-    "source": "8ca3379be77a",
+    "source": "5782b5d3bced",
     "status": "machine"
   },
   "app.dashboard.settings.usage.page.proPreview.buyToKeep": {
@@ -28128,7 +28252,7 @@
     "status": "machine"
   },
   "app.dashboard.home.codeLiveCard.fullHistory": {
-    "source": "89d856daf615",
+    "source": "5c9a975b76f9",
     "status": "machine"
   },
   "app.dashboard.home.codeLiveCard.price": {
@@ -29259,12 +29383,20 @@
     "source": "0096f49edf5f",
     "status": "machine"
   },
+  "app.dashboard.scanLabels.rangeMonths": {
+    "source": "d7a43bb380d0",
+    "status": "machine"
+  },
   "app.dashboard.scanLabels.rangeYears": {
     "source": "c4229bbc0986",
     "status": "machine"
   },
   "app.dashboard.scanLabels.lastDaysUtc": {
     "source": "5a0fb4ec995d",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.lastMonthsUtc": {
+    "source": "f5729017f330",
     "status": "machine"
   },
   "app.dashboard.scanLabels.lastYearsUtc": {
@@ -29275,12 +29407,20 @@
     "source": "182de9fb37cc",
     "status": "machine"
   },
+  "app.dashboard.scanLabels.allCodesLastMonths": {
+    "source": "915770c2da36",
+    "status": "machine"
+  },
   "app.dashboard.scanLabels.allCodesLastYears": {
     "source": "6f7dfd77a9a8",
     "status": "machine"
   },
   "app.dashboard.scanLabels.allCodesPerDayLastDays": {
     "source": "ac743509a496",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.allCodesPerDayLastMonths": {
+    "source": "bd48ba80f52f",
     "status": "machine"
   },
   "app.dashboard.scanLabels.allCodesPerDayLastYears": {
@@ -29301,6 +29441,14 @@
   },
   "app.dashboard.scanLabels.directNoReferrer": {
     "source": "05cdfccce736",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.olderScansLocked": {
+    "source": "68e99d02a650",
+    "status": "machine"
+  },
+  "app.dashboard.scanLabels.olderScansLockedDays": {
+    "source": "f0895bcb57a4",
     "status": "machine"
   },
   "app.dashboard.scanLabels.devices.mobile": {
@@ -29503,10 +29651,6 @@
     "source": "b1b5b0d7da32",
     "status": "machine"
   },
-  "app.shell.helpMenu.helpValueNewUpdates": {
-    "source": "860b18f21b41",
-    "status": "machine"
-  },
   "app.shell.helpMenu.help": {
     "source": "b79cac926e0b",
     "status": "machine"
@@ -29537,54 +29681,6 @@
   },
   "app.shell.mobileNav.openNavigation": {
     "source": "0ed77fd2619b",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.new": {
-    "source": "18fdd549b2ed",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.whatsNew": {
-    "source": "135e912e8905",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.newFeaturesAndFixesIn": {
-    "source": "16f8b54f3da8",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.seeAllUpdates": {
-    "source": "c7c3273cc231",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.newFeatures": {
-    "source": "77c26dac9096",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.dismissTitle": {
-    "source": "d4d093af8c7f",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.previousUpdate": {
-    "source": "fa59c435bde3",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.nextUpdate": {
-    "source": "2ae2d4056e8d",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.positionOfTotal": {
-    "source": "dc277926a025",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.readOnTheChangelog": {
-    "source": "2f8f4b221a0b",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.tryIt": {
-    "source": "fe6951113784",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.close": {
-    "source": "7d9eb7acb13e",
     "status": "machine"
   },
   "app.shell.spotlight.new": {
@@ -29675,10 +29771,6 @@
     "source": "e2f55c84f3b4",
     "status": "machine"
   },
-  "app.shell.helpLinks.changelog": {
-    "source": "135e912e8905",
-    "status": "machine"
-  },
   "app.shell.helpLinks.support": {
     "source": "814f4ed2d5bd",
     "status": "machine"
@@ -29755,44 +29847,8 @@
     "source": "d707dc2f1936",
     "status": "machine"
   },
-  "app.workspaces.workspaceLogoField.useAnImageUrl": {
-    "source": "118ffad25544",
-    "status": "machine"
-  },
-  "app.workspaces.workspaceLogoField.remove": {
-    "source": "c3812fc4acb8",
-    "status": "machine"
-  },
-  "app.workspaces.workspaceLogoField.save": {
-    "source": "1509f561f241",
-    "status": "machine"
-  },
-  "app.workspaces.workspaceLogoField.squareWorksBestShownIn": {
-    "source": "966795daf225",
-    "status": "machine"
-  },
   "app.workspaces.workspaceLogoField.logoImageUrl": {
     "source": "463aba4f5583",
-    "status": "machine"
-  },
-  "app.workspaces.workspaceLogoField.changeLogo": {
-    "source": "a1ab83f61e7a",
-    "status": "machine"
-  },
-  "app.workspaces.workspaceLogoField.uploadLogo": {
-    "source": "c33300828178",
-    "status": "machine"
-  },
-  "app.workspaces.workspaceLogoField.theWorkspacesLogo": {
-    "source": "4876dde2b0c1",
-    "status": "machine"
-  },
-  "app.workspaces.workspaceLogoField.noLogoYetTheSwitcher": {
-    "source": "1568eead25bd",
-    "status": "machine"
-  },
-  "app.workspaces.workspaceLogoField.uploadsAreCroppedToA": {
-    "source": "200f1b10b030",
     "status": "machine"
   },
   "app.workspaces.workspaceLogoField.chooseAPictureUnder10": {
@@ -29853,6 +29909,46 @@
   },
   "app.workspaces.orgSwitcher.workspace": {
     "source": "87bb59ba2f92",
+    "status": "machine"
+  },
+  "app.workspaces.imageField.change": {
+    "source": "c0bf75bd78bf",
+    "status": "machine"
+  },
+  "app.workspaces.imageField.chooseAnImage": {
+    "source": "ceed9fd5f54d",
+    "status": "machine"
+  },
+  "app.workspaces.imageField.imageOptions": {
+    "source": "96aa7e714b3e",
+    "status": "machine"
+  },
+  "app.workspaces.imageField.useAnImageUrl": {
+    "source": "118ffad25544",
+    "status": "machine"
+  },
+  "app.workspaces.imageField.remove": {
+    "source": "c3812fc4acb8",
+    "status": "machine"
+  },
+  "app.workspaces.imageField.use": {
+    "source": "c36d819e7bc6",
+    "status": "machine"
+  },
+  "app.workspaces.imageField.cancel": {
+    "source": "19766ed6ccb2",
+    "status": "machine"
+  },
+  "app.workspaces.imageField.sizeHint": {
+    "source": "f5e0e6aefba4",
+    "status": "machine"
+  },
+  "app.workspaces.imageField.failed": {
+    "source": "d27848ab0b2e",
+    "status": "machine"
+  },
+  "app.workspaces.imageField.sizeHintUrl": {
+    "source": "efd757cd2ce9",
     "status": "machine"
   },
   "app.invite.page.signInToContinue": {
@@ -32060,8 +32156,8 @@
     "status": "reviewed"
   },
   "emails.proPreviewEnding.overLimit": {
-    "source": "94ccbdbafd29",
-    "status": "reviewed"
+    "source": "38285e1d44e5",
+    "status": "machine"
   },
   "emails.proPreviewEnding.keep": {
     "source": "6fb3c68ee32f",
@@ -32212,7 +32308,7 @@
     "status": "machine"
   },
   "codeActions.lifecycle.frozen": {
-    "source": "942f97b4b42c",
+    "source": "5c783aaede0b",
     "status": "machine"
   },
   "codeActions.marketing.signIn": {
@@ -32272,7 +32368,7 @@
     "status": "machine"
   },
   "codeActions.marketing.frozen": {
-    "source": "942f97b4b42c",
+    "source": "5c783aaede0b",
     "status": "machine"
   },
   "codeActions.landingPages.signIn": {
@@ -32316,7 +32412,7 @@
     "status": "machine"
   },
   "codeActions.qrCodes.frozen": {
-    "source": "942f97b4b42c",
+    "source": "5c783aaede0b",
     "status": "machine"
   },
   "codeActions.customDomains.signIn": {

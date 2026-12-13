@@ -235,7 +235,7 @@
       "start": "Prueba Pro gratis durante {days, number} días",
       "note": "Se necesita una tarjeta. Después de la prueba, Pro cuesta {interval, select, year {{price} al año} other {{price} al mes}} salvo que canceles en Manage billing antes de que termine, y recibirás un correo de recordatorio {reminderDays, number} días antes.",
       "noteNoPrice": "Se necesita una tarjeta. Después de la prueba, se cobra el precio de Pro salvo que canceles en Manage billing antes de que termine, y recibirás un correo de recordatorio {reminderDays, number} días antes.",
-      "whenItEnds": "Durante la prueba, el arte con IA y el chat con IA se mantienen en el límite de Gratis. Si cancelas, pasas a Gratis y tus códigos siguen redirigiendo; a partir del {freezeFromDate}, los códigos que superen el límite de Gratis quedan congelados hasta que mejores tu plan o elijas cuáles conservar.",
+      "whenItEnds": "El arte con IA y el chat con IA se mantienen en la cuota de Gratis durante la prueba. Si cancelas, pasas a Gratis y tus códigos siguen redirigiendo; desde el {freezeFromDate}, los códigos que superen el límite de Gratis quedan congelados hasta que mejores tu plan o elijas cuáles conservar: siguen registrando escaneos, y para ver esos escaneos necesitas mejorar tu plan.",
       "started": "Tu prueba de Pro dura hasta el {date}. Después, {interval, select, year {{price} al año} other {{price} al mes}}, salvo que canceles en Manage billing antes.",
       "errors": {
         "alreadyUsed": "Esta cuenta ya ha tenido una prueba gratuita, una vista previa de Pro o una suscripción, así que no puede iniciar una prueba. Aún puedes mejorar a Pro.",
@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {Archiva uno para liberar espacio.} landingPages {Elimina una para liberar espacio.} storage {Elimina los archivos que ya no necesites para liberar espacio.} teamSeats {Revoca una invitación pendiente para liberar espacio.} customDomains {Quita uno para liberar espacio.} savedThemes {Elimina uno para liberar espacio.} oauthApps {Elimina una para liberar espacio.} other {}}",
         "keeps": "{meter, select, dynamicCodes {Los códigos existentes siguen redirigiendo.} landingPages {Las páginas existentes siguen activas.} formResponses {Las páginas siguen activas. Los formularios volverán a aceptar respuestas después del restablecimiento.} storage {Los archivos que has subido siguen disponibles.} customDomains {Los dominios conectados siguen funcionando.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "Más información"
     }
   },
   "community": {
@@ -4674,7 +4677,9 @@
           "showMyProfilePicture": "Mostrar mi foto de perfil",
           "addAProfilePictureAbove": "Añade una foto de perfil arriba para mostrarla",
           "savedYourProfileIsAt": "Guardado. Tu perfil está en /community/@{handle}",
-          "saved": "Guardado."
+          "saved": "Guardado.",
+          "publicPage": "Página pública",
+          "noPublicPage": "Sin página pública"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "¿Eliminar tu cuenta?",
@@ -4699,7 +4704,6 @@
           "theDownloadWasInterruptedPlease": "La descarga se interrumpió. Inténtalo de nuevo."
         },
         "profileSection": {
-          "remove": "Quitar",
           "save": "Guardar",
           "yourNameOrTheName": "Tu nombre o el nombre por el que te conoce tu equipo.",
           "verified": "Verificado",
@@ -4710,16 +4714,11 @@
           "yourName": "Tu nombre",
           "howYouAppearInQrdx": "Cómo apareces en QRdx y ante las personas de tus equipos.",
           "profile": "Perfil",
-          "shownInTheHeaderAnd": "Se muestra en el encabezado y en las listas de miembros del equipo.",
           "picture": "Foto",
           "name": "Nombre",
           "signInCodesAndTeam": "Aquí llegan los códigos de inicio de sesión y las invitaciones de equipo.",
           "email": "Correo",
-          "changePicture": "Cambiar foto",
-          "uploadPicture": "Subir foto",
-          "pngJpegOrWebpWe": "PNG, JPEG o WebP. La recortamos en formato cuadrado.",
           "pictureUploadsArentSetUp": "La subida de fotos no está configurada en este servidor.",
-          "yourInitialsAreShownPicture": "Se muestran tus iniciales. La subida de fotos no está configurada en este servidor.",
           "chooseAPictureUnder10": "Elige una foto de menos de 10 MB.",
           "weCouldntReadThatPicture": "No pudimos leer esa foto. Prueba con un PNG o JPEG.",
           "thatPictureIsTooLarge": "Esa foto es demasiado grande. Prueba con una más pequeña.",
@@ -4916,7 +4915,11 @@
           "linkCopied": "Enlace copiado",
           "couldntCopySelectTheLink": "No se pudo copiar. Selecciona el enlace y cópialo tú mismo.",
           "paypalEmailSaved": "Email de PayPal guardado",
-          "codeSaved": "Código guardado"
+          "codeSaved": "Código guardado",
+          "copyLink": "Copiar enlace",
+          "download": "Descargar",
+          "downloadQrCode": "Descargar código QR",
+          "downloadFailed": "La descarga no funcionó. Inténtalo de nuevo."
         },
         "page": {
           "none": "Ninguno",
@@ -4938,7 +4941,6 @@
           "affiliateProgram": "Programa de afiliados",
           "shareQrdxAndEarnA": "Comparte QRdx y gana una comisión por lo que paguen las personas que refieras.",
           "youreNotAnAffiliateYet": "Aún no eres afiliado",
-          "apply": "Solicitar",
           "thanksForApplyingWeReview": "Gracias por solicitarlo. Revisamos cada solicitud a mano y verás la respuesta aquí.",
           "yourApplicationWasntAcceptedSo": "Tu solicitud no fue aceptada, por lo que no hay enlace de referido para esta cuenta.",
           "yourApplicationIsBeingReviewed": "Tu solicitud está en revisión",
@@ -4948,7 +4950,6 @@
           "shareThisLinkPeopleWho": "Comparte este enlace. Las personas que creen una cuenta de QRdx a través de él son tus referidos.",
           "yourReferralLink": "Tu enlace de referido",
           "aSignUpCountsWhen": "Un registro cuenta cuando se produce en la misma visita que el clic. Las visitas se cuentan sin cookies; las visitas repetidas se cuentan de nuevo.",
-          "link": "Enlace",
           "youChoseThisCodeLinks": "Elegiste este código. Los enlaces con tu primer código ({previousCode}) siguen funcionando.",
           "yourCodeIsRandomYou": "Tu código es aleatorio. Puedes cambiarlo una sola vez por uno que elijas; los enlaces con este seguirán funcionando.",
           "code": "Código",
@@ -4970,7 +4971,34 @@
           "notSet": "Sin definir",
           "pagePageOfPagecount": "Página {page, number} de {pageCount, number}",
           "previous": "Anterior",
-          "next": "Siguiente"
+          "next": "Siguiente",
+          "viewTerms": "Ver condiciones",
+          "commissionTerm": "{percent, number} % de cada pago durante {months, number} meses",
+          "payoutTerm": "Pago por {method} a partir de {minimum}",
+          "holdTerm": "Periodo de retención de {days, number} días",
+          "qrForYourLink": "Tu enlace de referido como código QR",
+          "payoutSettings": "Ajustes de pago",
+          "tabs": {
+            "overview": "Resumen",
+            "commissions": "Comisiones",
+            "payouts": "Pagos",
+            "settings": "Ajustes"
+          },
+          "shareYourLink": "Comparte tu enlace",
+          "shareYourLinkBody": "Publícalo, envíalo o ponlo en un boletín. Las personas que se registren con él son tus referidos.",
+          "printYourCode": "Imprime tu código",
+          "printYourCodeBody": "Tu enlace como código QR, para un folleto, un expositor de mesa o un escaparate.",
+          "getPaid": "Cobra",
+          "getPaidBody": "Pagamos por {method} una vez al mes, cuando lo pendiente de pago llega a {minimum}.",
+          "addPaypalEmail": "Añadir correo de PayPal",
+          "paypalEmailAdded": "Correo de PayPal añadido",
+          "questionsReadHowItWorks": "¿Preguntas? <link>Lee cómo funciona</link>.",
+          "activity": "Actividad",
+          "activityDescription": "Registros a través de tu enlace cada semana y los totales hasta ahora.",
+          "noVisitsYet": "Aún no hay visitas",
+          "noVisitsYetBody": "Comparte tu enlace. Los registros que lleguen por él aparecerán aquí semana a semana.",
+          "noSignUpsYet": "Aún no hay registros",
+          "noSignUpsYetBody": "Tu enlace tiene visitas. Los registros que lleguen a través de él aparecerán aquí semana a semana."
         }
       },
       "authorizedApps": {
@@ -5231,7 +5259,7 @@
           "couldntSaveDomain": "No se pudo guardar el dominio."
         },
         "dataConnectionPanel": {
-          "aNewSpreadsheetWithEvery": "Una hoja de cálculo nueva con cada escaneo de los códigos del espacio de trabajo (del más antiguo al más reciente, hasta 50.000): hora, código, país, ciudad, dispositivo, sistema operativo, navegador, referente e idioma. Para un solo código, usa Exportar en la página del código; para las respuestas de formularios, en la pantalla Respuestas de la página.",
+          "aNewSpreadsheetWithEvery": "Una hoja de cálculo nueva con cada escaneo de los códigos del espacio de trabajo (del más antiguo al más reciente, hasta 50.000): hora, código, país, ciudad, dispositivo, sistema operativo, navegador, referente e idioma. Los códigos que superan el límite de Gratis se dejan fuera hasta que el espacio de trabajo mejore de plan. Para un solo código, usa Exportar en la página del código; para las respuestas de un formulario, en la pantalla Respuestas de la página.",
           "lastExport": "Última exportación:",
           "rows": "filas.",
           "openSheet": "Abrir hoja",
@@ -5677,8 +5705,9 @@
           "botsAndLinkPreviewsAre": "No se cuentan los bots ni las vistas previas de enlaces. Las ubicaciones se obtienen de la dirección IP del visitante, que nunca se almacena.",
           "scansAcrossEveryDynamicCode": "Escaneos de todos los códigos dinámicos de este espacio de trabajo.",
           "dateRange": "Rango de fechas",
-          "yourPlanKeepsAShorter": "Tu plan conserva un historial de escaneos más corto",
+          "yourPlanKeepsAShorter": "Tu plan muestra un historial de escaneos más corto",
           "comparePlans": "Comparar planes",
+          "frozenLeftOut": "{count, plural, one {# código supera el límite de Gratis: <link>mejora tu plan para ver sus escaneos</link>} other {# códigos superan el límite de Gratis: <link>mejora tu plan para ver sus escaneos</link>}}",
           "dynamicCodes": "Códigos dinámicos",
           "totalScans": "Escaneos totales",
           "scansInRange": "Escaneos en el rango",
@@ -6017,7 +6046,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "Cuándo escanea la gente",
           "lastDays": "Últimos {days, number} días, {timeZone}",
+          "lastMonths": "{months, plural, one {Último mes} other {Últimos # meses}}, {timeZone}",
           "lastDaysBusiest": "Últimos {days, number} días, {timeZone} · hora más activa {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {Último mes} other {Últimos # meses}}, {timeZone} · hora de mayor actividad {hour}:00",
           "hourOfDay": "Hora del día",
           "dayOfWeek": "Día de la semana",
           "aBSplit": "División A/B",
@@ -6045,10 +6076,11 @@
         },
         "analyticsTab": {
           "exportCsv": "Exportar CSV",
-          "yourPlanKeepsValueValue2": "Tu plan conserva {value}. {value2} <link>Comparar planes</link>",
+          "yourPlanKeepsValueValue2": "Tu plan muestra {value}. {value2} <link>Comparar planes</link>",
           "useWithNfc": "Usar con NFC",
           "scansOverTime": "Escaneos a lo largo del tiempo",
           "scansPerDayLastDays": "Escaneos por día, últimos {days, number} días (UTC)",
+          "scansPerDayLastMonths": "{months, plural, one {Escaneos por día, último mes (UTC)} other {Escaneos por día, últimos # meses (UTC)}}",
           "botsAndLinkPreviewsAre": "Los bots y las vistas previas de enlaces no se cuentan. Los países y las ciudades se obtienen de la dirección IP del visitante, que nunca se almacena; las ubicaciones precisas solo provienen de quienes escanean y decidieron compartirlas.",
           "dateRange": "Rango de fechas",
           "totalScans": "Escaneos totales",
@@ -6056,6 +6088,7 @@
           "uniqueVisitors": "Visitantes únicos",
           "lastScan": "Último escaneo",
           "lastDaysDaysTapsCome": "Últimos {days, number} días. Los toques llegan a través del enlace NFC del código.",
+          "lastMonthsTapsCome": "{months, plural, one {Último mes.} other {Últimos # meses.}} Los toques llegan a través del enlace NFC del código.",
           "topCountries": "Países principales",
           "topCities": "Ciudades principales",
           "devices": "Dispositivos",
@@ -6066,13 +6099,22 @@
           "unknown": "Desconocido",
           "everyScan": "cada escaneo",
           "daysDaysOfScanHistory": "{days, number} días de historial de escaneos",
-          "valueKeepsValue2": "{value} conserva {value2}",
+          "monthsOfScanHistory": "{months, plural, one {# mes de historial de escaneos} other {# meses de historial de escaneos}}",
+          "valueKeepsValue2": "{value} muestra {value2}",
           "valueAndValue2": "{value} y {value2}.",
           "yearsOfScanHistory": "{years, plural, one {# año de historial de escaneos} other {# años de historial de escaneos}}",
           "allTime": "Todo el tiempo",
           "sinceDateUtc": "Desde el {date} (UTC)",
           "sinceDateTapsCome": "Desde el {date}. Los toques llegan a través del enlace NFC del código.",
           "scansPerIntervalSince": "Escaneos por {interval, select, week {semana} month {mes} other {día}}, desde el {date} (UTC)"
+        },
+        "analyticsLock": {
+          "title": "Los análisis de este código requieren mejorar tu plan",
+          "body": "Supera el límite de códigos activos del plan Gratis. Cada escaneo se sigue registrando: mejora tu plan para ver sus gráficos y desgloses.",
+          "stillRecorded": "Todos los escaneos se siguen registrando",
+          "upgrade": "Mejorar para ver",
+          "askUpgrade": "Pide a un propietario del espacio de trabajo o a un miembro de facturación que mejore el plan.",
+          "dataDownload": "<link>Descargar mis datos</link> en Ajustes siempre incluye todos los escaneos de los códigos que has creado."
         },
         "changeTypeDialog": {
           "theyStaySavedAndWork": "Se mantienen guardados y vuelven a funcionar si regresas.",
@@ -6302,10 +6344,12 @@
           "noOneSharedTheirLocation": "Nadie compartió su ubicación en este periodo.",
           "preciseLocations": "Ubicaciones precisas",
           "sharedByScannersWhoAllowed": "Compartidas por quienes lo permitieron, redondeadas a unos 100 m. Aparte de los países y ciudades basados en la IP de arriba. Últimos {days, number} días.",
+          "sharedByScannersWhoAllowedMonths": "Ubicaciones compartidas por quienes escanean y lo permitieron, redondeadas a unos 100 m. Independientes de los países y ciudades basados en la IP que se muestran arriba. {months, plural, one {Último mes.} other {Últimos # meses.}}",
           "asked": "Pedidas",
           "shared": "Compartidas",
           "allowed": "Permitidas",
           "noScansAskedForA": "Aún no hay escaneos que hayan pedido una ubicación en los últimos {days, number} días.",
+          "noScansAskedForAMonths": "{months, plural, one {Aún no hay escaneos que hayan pedido una ubicación en el último mes.} other {Aún no hay escaneos que hayan pedido una ubicación en los últimos # meses.}}",
           "thisCodeDoesntAskScanners": "Este código no pide la ubicación a quienes lo escanean.",
           "sharedByScannersWhoAllowedSince": "Compartida por quienes escanearon y lo permitieron, redondeada a unos 100 m. Es independiente de los países y ciudades basados en la IP que aparecen arriba. Desde el {date}.",
           "noScansAskedForASince": "Ningún escaneo ha pedido la ubicación desde el {date}."
@@ -6606,7 +6650,7 @@
           "editDesignInPlayground": "Editar diseño en Playground",
           "printReadyFile": "PDF o EPS listo para imprimir",
           "shortLinkCopied": "Enlace corto copiado",
-          "frozenNote": "Congelado: este espacio de trabajo está en Gratis con más códigos activos de los que incluye Gratis, así que este código sigue redirigiendo, pero no se puede cambiar y sus escaneos no se registran. Pausar, reanudar, archivar, exportar y descargar siguen funcionando.",
+          "frozenNote": "Congelado: este espacio de trabajo está en el plan Gratis con más códigos activos de los que incluye, así que este código sigue redirigiendo y registrando escaneos, pero no se puede modificar y sus análisis requieren mejorar el plan para verse. Pausar, reanudar, archivar y descargar siguen funcionando.",
           "frozenUpgrade": "Mejorar",
           "frozenChoose": "Elige qué códigos conservar",
           "howItWorks": "Cómo funciona"
@@ -7198,7 +7242,7 @@
           "held": "Revisión",
           "heldTitle": "Pendiente de revisión de seguridad antes de publicarse. Preguntas: {email}",
           "frozen": "Congelado",
-          "frozenTitle": "Congelado por superar el límite de Gratis: sigue redirigiendo, pero no se puede cambiar y sus escaneos no se registran hasta que mejores tu plan o elijas qué códigos conservar",
+          "frozenTitle": "Congelado por superar el límite de Gratis: sigue redirigiendo y registrando escaneos, pero no se puede modificar y sus analíticas requieren mejorar el plan para verlas, hasta que mejores tu plan o elijas qué códigos conservar",
           "expired": "Caducado",
           "expiredTitle": "Caducado: su fecha de finalización ya pasó, así que los escaneos van a la URL alternativa o a una página neutra hasta que borres la fecha",
           "scanLimit": "Límite alcanzado",
@@ -7242,7 +7286,7 @@
         },
         "frozenNotice": {
           "title": "{frozen, plural, one {# código está congelado} other {# códigos están congelados}}",
-          "body": "En Gratis, este espacio de trabajo mantiene {limit, plural, one {# código dinámico activo editable y medido} other {# códigos dinámicos activos editables y medidos}}. El resto sigue redirigiendo, pero no se puede cambiar y sus escaneos no se registran hasta que mejores tu plan o elijas qué códigos conservar.",
+          "body": "En Gratis, este espacio de trabajo conserva {limit, plural, one {# código dinámico activo} other {# códigos dinámicos activos}} editables, con sus analíticas. El resto sigue redirigiendo y registrando escaneos, pero no se puede modificar y sus analíticas requieren mejorar el plan para verlas, hasta que mejores tu plan o elijas qué códigos conservar.",
           "choose": "Elige qué códigos conservar",
           "upgrade": "Mejorar",
           "howItWorks": "Cómo funciona",
@@ -7254,9 +7298,9 @@
           "allCodes": "Todos",
           "title": "Elige qué códigos conservar",
           "unlimited": "El plan de este espacio de trabajo no tiene límite de códigos activos, así que ningún código está congelado.",
-          "intro": "En Gratis, este espacio de trabajo mantiene {limit, plural, one {# código dinámico activo editable y medido} other {# códigos dinámicos activos editables y medidos}}, y {counted, number} cuentan para ese límite. Marca los códigos que quieres conservar; un código se puede conservar cuando se descarta otro, y el resto sigue redirigiendo, pero queda congelado. <link>Cómo funciona</link>",
-          "introReadOnly": "En Gratis, este espacio de trabajo mantiene {limit, plural, one {# código dinámico activo editable y medido} other {# códigos dinámicos activos editables y medidos}}, y {counted, number} cuentan para ese límite. Un propietario, administrador o miembro de este espacio de trabajo puede elegir cuáles conservar; el resto sigue redirigiendo, pero queda congelado. <link>Cómo funciona</link>",
-          "nothingFrozen": "Ningún código está congelado, así que aquí no hay nada que elegir. Si este espacio de trabajo llega a tener más códigos activos de los que puede conservar en Gratis ({limit, number}), los códigos con más escaneos seguirán siendo editables y medidos, y aquí podrás elegir otros. <link>Cómo funciona</link>",
+          "intro": "En Gratis, este espacio de trabajo conserva {limit, plural, one {# código dinámico activo} other {# códigos dinámicos activos}} editables, con sus analíticas, y {counted, number} cuentan para ese límite. Marca los códigos que quieres conservar; un código se puede conservar cuando se descarta otro, y el resto sigue redirigiendo y registrando escaneos, pero queda congelado. <link>Cómo funciona</link>",
+          "introReadOnly": "En Gratis, este espacio de trabajo conserva {limit, plural, one {# código dinámico activo} other {# códigos dinámicos activos}} editables, con sus analíticas, y {counted, number} cuentan para ese límite. Un propietario, administrador o miembro de este espacio de trabajo puede elegir cuáles conservar; el resto sigue redirigiendo y registrando escaneos, pero queda congelado. <link>Cómo funciona</link>",
+          "nothingFrozen": "No hay ningún código congelado, así que aquí no hay nada que elegir. Si alguna vez este espacio de trabajo tiene más códigos activos de los que puede conservar en Gratis ({limit, number}), los códigos con más escaneos siguen siendo editables, con sus analíticas, y aquí puedes elegir otros. <link>Cómo funciona</link>",
           "chosenOfLimit": "{chosen, number} de {limit, number} conservados",
           "viewOnly": "Solo tienes acceso de lectura, así que esto no se puede cambiar.",
           "scans": "{formatted} {count, plural, one {escaneo} other {escaneos}}",
@@ -8407,20 +8451,13 @@
           },
           "brandFields": {
             "logo": "Logo",
-            "imageUrl": "URL de la imagen",
-            "remove": "Quitar",
-            "use": "Usar",
-            "squareWorksBest": "Mejor si es cuadrada.",
             "accentColor": "Color de acento",
             "usedSparinglyTheChartAnd": "Se usa con moderación: el gráfico y el icono del logo. Déjalo vacío para mantener el aspecto monocromo.",
             "cancel": "Cancelar",
             "logoImageUrl": "URL de la imagen del logo",
             "pickTheAccentColor": "Elige el color de acento",
             "none": "Ninguno",
-            "noAccentColor": "Sin color de acento",
-            "change": "Cambiar",
-            "upload": "Subir",
-            "uploadsAreCroppedToA": "Las imágenes se recortan a un cuadrado."
+            "noAccentColor": "Sin color de acento"
           },
           "portalClientsManager": {
             "noFoldersYetMakeOne": "Aún no hay carpetas. Crea una en Códigos, añade los códigos del cliente y compártela aquí.",
@@ -8528,7 +8565,7 @@
             "proPreview": {
               "title": "Prueba Pro",
               "endsOn": "Termina el {date}.",
-              "whenItEnds": "Cuando termine, tus códigos seguirán redirigiendo y lo nuevo volverá a contar para los límites de Gratis. A partir del {freezeFromDate}, si al terminar tienes más códigos activos de los que incluye Gratis, solo esa cantidad seguirá siendo editable y medida, y el resto quedará congelado, como cuando termina un plan de pago. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba.",
+              "whenItEnds": "Cuando termine, tus códigos seguirán redirigiendo y lo nuevo volverá a contar para los límites de Gratis. A partir del {freezeFromDate}, si tienes más códigos activos de los que incluye Gratis cuando termine, solo esa cantidad seguirá siendo editable, con sus analíticas, y el resto quedará congelado, igual que cuando termina un plan de pago: seguirán registrando escaneos, y para ver esos escaneos hay que mejorar el plan. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba.",
               "buyToKeep": "Para conservar Pro después, cómpralo aquí."
             },
             "teamPlan": "El plan de este espacio de trabajo procede de la suscripción de un propietario o de un miembro de facturación.",
@@ -8665,7 +8702,7 @@
           "customSlug": "Un final de enlace que eliges tú en vez de uno aleatorio",
           "scanEmails": "Correos en el primer escaneo de un código y en los escaneos {first, number}, {second, number} y {third, number}, además de un resumen semanal",
           "linkControls": "Contraseñas, fechas de inicio y fin, y límites de escaneo",
-          "fullHistory": "Consulta todo el historial de escaneos, no solo {years, plural, one {el último año} other {los últimos # años}}",
+          "fullHistory": "Consulta todos los escaneos, no solo los del {months, plural, one {último mes} other {últimos # meses}}",
           "price": "Pro cuesta {month} al mes o {year} al año.",
           "seePro": "Ver Pro",
           "hide": "Ocultar",
@@ -9003,17 +9040,23 @@
       },
       "scanLabels": {
         "rangeDays": "{days, plural, one {# día} other {# días}}",
+        "rangeMonths": "{months, plural, one {# mes} other {# meses}}",
         "rangeYears": "{years, plural, one {# año} other {# años}}",
         "lastDaysUtc": "Últimos {days, number} días (UTC)",
+        "lastMonthsUtc": "{months, plural, one {Último mes (UTC)} other {Últimos # meses (UTC)}}",
         "lastYearsUtc": "{years, plural, one {Último año (UTC)} other {Últimos # años (UTC)}}",
         "allCodesLastDays": "Todos los códigos, últimos {days, number} días",
+        "allCodesLastMonths": "{months, plural, one {Todos los códigos, último mes} other {Todos los códigos, últimos # meses}}",
         "allCodesLastYears": "{years, plural, one {Todos los códigos, último año} other {Todos los códigos, últimos # años}}",
         "allCodesPerDayLastDays": "Todos los códigos, por día, últimos {days, number} días (UTC)",
+        "allCodesPerDayLastMonths": "{months, plural, one {Todos los códigos, por día, último mes (UTC)} other {Todos los códigos, por día, últimos # meses (UTC)}}",
         "allCodesPerDayLastYears": "{years, plural, one {Todos los códigos, por día, último año (UTC)} other {Todos los códigos, por día, últimos # años (UTC)}}",
         "sinceTheCodeWasCreated": "Desde que se creó el código",
         "sinceEachCodeWasCreated": "Desde la creación de cada código",
         "eachVisitorCountsOncePerDay": "Cada visitante cuenta una vez al día",
         "directNoReferrer": "Directo (sin referente)",
+        "olderScansLocked": "{months, plural, one {Escaneos de hace más de # mes: <link>mejora tu plan para verlos</link>} other {Escaneos de hace más de # meses: <link>mejora tu plan para verlos</link>}}",
+        "olderScansLockedDays": "Escaneos de hace más de {days, number} días: <link>mejora tu plan para verlos</link>",
         "devices": {
           "mobile": "Móvil",
           "tablet": "Tableta",
@@ -9080,7 +9123,6 @@
         "moreToCreate": "Más para crear"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Ayuda, {value} novedades",
         "help": "Ayuda"
       },
       "limitNotice": {
@@ -9093,20 +9135,6 @@
         "navigation": "Navegación",
         "dashboardAndSettingsPages": "Páginas del panel y ajustes",
         "openNavigation": "Abrir navegación"
-      },
-      "whatsNew": {
-        "new": "Nuevo",
-        "whatsNew": "Novedades",
-        "newFeaturesAndFixesIn": "Nuevas funciones y correcciones en QRdx.",
-        "seeAllUpdates": "Ver todas las novedades",
-        "newFeatures": "Novedades",
-        "dismissTitle": "Descartar {title}",
-        "previousUpdate": "Novedad anterior",
-        "nextUpdate": "Siguiente novedad",
-        "positionOfTotal": "{position, number} de {total, number}",
-        "readOnTheChangelog": "Leer en el changelog",
-        "tryIt": "Pruébalo",
-        "close": "Cerrar"
       },
       "spotlight": {
         "new": "Nuevo",
@@ -9135,7 +9163,6 @@
       "helpLinks": {
         "docs": "Documentación",
         "help": "Centro de ayuda",
-        "changelog": "Novedades",
         "support": "Contactar con soporte"
       }
     },
@@ -9167,16 +9194,7 @@
       },
       "workspaceLogoField": {
         "logo": "Logo",
-        "useAnImageUrl": "Usar la URL de una imagen",
-        "remove": "Quitar",
-        "save": "Guardar",
-        "squareWorksBestShownIn": "Lo mejor es una imagen cuadrada. Se muestra en el selector de espacios de trabajo y en los ajustes.",
         "logoImageUrl": "URL de la imagen del logo",
-        "changeLogo": "Cambiar logo",
-        "uploadLogo": "Subir logo",
-        "theWorkspacesLogo": "El logo del espacio de trabajo.",
-        "noLogoYetTheSwitcher": "Aún no hay logo: el selector muestra la primera letra.",
-        "uploadsAreCroppedToA": " Las imágenes subidas se recortan en cuadrado.",
         "chooseAPictureUnder10": "Elige una imagen de menos de 10 MB.",
         "weCouldntReadThatPicture": "No pudimos leer esa imagen. Prueba con un PNG o JPEG.",
         "thatPictureIsTooLarge": "Esa imagen es demasiado grande. Prueba con una más pequeña."
@@ -9196,6 +9214,18 @@
         "moreWorkspacesArePartOf": "Más espacios de trabajo forman parte de {pro} y {business}.",
         "planName": "Plan {planName}",
         "workspace": "Espacio de trabajo"
+      },
+      "imageField": {
+        "change": "Cambiar",
+        "chooseAnImage": "Elegir una imagen",
+        "imageOptions": "Opciones de imagen",
+        "useAnImageUrl": "Usar una URL de imagen",
+        "remove": "Quitar",
+        "use": "Usar",
+        "cancel": "Cancelar",
+        "sizeHint": "Cuadrada, de al menos {pixels, number} px y hasta {megabytes, number} MB.",
+        "failed": "No ha funcionado. Inténtalo de nuevo.",
+        "sizeHintUrl": "Cuadrada, de al menos {pixels, number} px."
       }
     },
     "invite": {
@@ -9922,7 +9952,7 @@
       "greeting": "Hola, {name}:",
       "ends": "Tu prueba gratuita de Pro termina el {date}. No se cobra nada.",
       "after": "Nada de lo que has creado deja de funcionar: tus códigos dinámicos siguen redirigiendo y tus páginas siguen activas. Tu cuenta vuelve al plan Gratis, así que los códigos, las páginas y otros elementos nuevos vuelven a contar para los límites de Gratis.",
-      "overLimit": "Si cuando termine tienes más códigos activos de los que incluye el plan Gratis, solo ese número de códigos seguirá siendo editable y medido (los que elijas o, si no, los más escaneados); el resto seguirá redirigiendo, pero quedará congelado hasta que actualices tu plan o elijas qué códigos conservar.",
+      "overLimit": "Si cuando termine tienes más códigos activos de los que incluye Gratis, solo ese número de códigos seguirá siendo editable, con sus estadísticas (los que elijas; si no, los más escaneados). Los demás seguirán redirigiendo y registrando escaneos, pero quedarán congelados, y para ver sus escaneos hará falta mejorar tu plan, hasta que lo mejores o elijas qué códigos conservar.",
       "keep": "Si quieres conservar Pro, puedes comprarlo antes o después de que termine la prueba.",
       "button": "Ver precios de Pro",
       "reply": "Si algo te lo impidió, responde a este correo. Una persona lee cada respuesta.",
@@ -9968,7 +9998,7 @@
       "scanLimitMax": "El límite de escaneos es demasiado alto",
       "planRequired": "Las contraseñas, los horarios, los límites de escaneos y las URL alternativas forman parte de Pro.",
       "endBeforeStart": "La fecha de fin debe ser posterior a la fecha de inicio",
-      "frozen": "Este código está congelado: el espacio de trabajo está en Gratis y tiene más códigos activos de los que incluye Gratis, por lo que no se pueden cambiar su destino, su diseño ni sus opciones. Mejora el plan del espacio de trabajo o elige este como uno de los códigos que quieres conservar (Códigos → Elige qué códigos conservar). Pausar, reanudar, archivar, exportar, descargar y eliminar siguen funcionando."
+      "frozen": "Este código está congelado: el espacio de trabajo está en el plan Gratis con más códigos activos de los que incluye Gratis, por lo que no se pueden cambiar su destino, su diseño ni sus opciones. Mejora el plan del espacio de trabajo o elige este como uno de los códigos que quieres conservar (Códigos → Elegir qué códigos conservar). Pausar, reanudar, archivar, descargar y eliminar siguen funcionando."
     },
     "marketing": {
       "signIn": "Inicia sesión para gestionar este código.",
@@ -9987,7 +10017,7 @@
         "conversions": "{plan, select, pro {El seguimiento de conversiones es una función de Pro.} business {El seguimiento de conversiones es una función de Business.} other {El seguimiento de conversiones no está incluido en tu plan.}} Aún puedes desactivar o eliminar lo que ya está configurado.",
         "preciseLocation": "{plan, select, pro {La ubicación precisa de escaneo es una función de Pro.} business {La ubicación precisa de escaneo es una función de Business.} other {La ubicación precisa de escaneo no está incluida en tu plan.}} Aún puedes desactivar o eliminar lo que ya está configurado."
       },
-      "frozen": "Este código está congelado: el espacio de trabajo está en Gratis y tiene más códigos activos de los que incluye Gratis, por lo que no se pueden cambiar su destino, su diseño ni sus opciones. Mejora el plan del espacio de trabajo o elige este como uno de los códigos que quieres conservar (Códigos → Elige qué códigos conservar). Pausar, reanudar, archivar, exportar, descargar y eliminar siguen funcionando."
+      "frozen": "Este código está congelado: el espacio de trabajo está en el plan Gratis con más códigos activos de los que incluye Gratis, por lo que no se pueden cambiar su destino, su diseño ni sus opciones. Mejora el plan del espacio de trabajo o elige este como uno de los códigos que quieres conservar (Códigos → Elegir qué códigos conservar). Pausar, reanudar, archivar, descargar y eliminar siguen funcionando."
     },
     "landingPages": {
       "signIn": "Inicia sesión para gestionar las páginas.",
@@ -10004,7 +10034,7 @@
       "signIn": "Inicia sesión para gestionar códigos QR dinámicos.",
       "failed": "Algo salió mal.",
       "nothingToUpdate": "Nada que actualizar",
-      "frozen": "Este código está congelado: el espacio de trabajo está en Gratis y tiene más códigos activos de los que incluye Gratis, por lo que no se pueden cambiar su destino, su diseño ni sus opciones. Mejora el plan del espacio de trabajo o elige este como uno de los códigos que quieres conservar (Códigos → Elige qué códigos conservar). Pausar, reanudar, archivar, exportar, descargar y eliminar siguen funcionando."
+      "frozen": "Este código está congelado: el espacio de trabajo está en el plan Gratis con más códigos activos de los que incluye Gratis, por lo que no se pueden cambiar su destino, su diseño ni sus opciones. Mejora el plan del espacio de trabajo o elige este como uno de los códigos que quieres conservar (Códigos → Elegir qué códigos conservar). Pausar, reanudar, archivar, descargar y eliminar siguen funcionando."
     },
     "customDomains": {
       "signIn": "Inicia sesión para gestionar dominios personalizados.",

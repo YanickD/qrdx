@@ -235,7 +235,7 @@
       "start": "{days, number}일 동안 Pro 무료로 체험하기",
       "note": "카드가 필요해요. 체험 기간이 끝나면 Pro는 {interval, select, year {연 {price}} other {월 {price}}}이 청구돼요. 종료 전에 Manage billing에서 취소하면 청구되지 않으며, {reminderDays, number}일 전에 알림 이메일을 보내드려요.",
       "noteNoPrice": "카드가 필요해요. 체험 기간이 끝나면 Pro 요금이 청구돼요. 종료 전에 Manage billing에서 취소하면 청구되지 않으며, {reminderDays, number}일 전에 알림 이메일을 보내드려요.",
-      "whenItEnds": "체험 기간에는 AI 아트와 AI 채팅을 무료 플랜의 이용 한도까지만 쓸 수 있어요. 취소하면 무료 플랜으로 전환되고 코드는 계속 리디렉션돼요. {freezeFromDate}부터는 무료 플랜 한도를 넘은 코드가 동결되며, 업그레이드하거나 유지할 코드를 선택하면 해제돼요.",
+      "whenItEnds": "체험 기간 동안 AI 아트와 AI 채팅은 무료 플랜의 사용량으로 유지돼요. 취소하면 무료 플랜으로 전환되고 코드는 계속 리디렉션돼요. {freezeFromDate}부터는 무료 플랜 한도를 넘는 코드가 동결되며, 업그레이드하거나 유지할 코드를 선택할 때까지 그대로예요. 동결된 코드도 스캔은 계속 기록되지만, 그 스캔을 보려면 업그레이드가 필요해요.",
       "started": "Pro 체험은 {date}까지예요. 이후에는 {interval, select, year {연 {price}} other {월 {price}}}이 청구돼요. 그 전에 Manage billing에서 취소하면 청구되지 않아요.",
       "errors": {
         "alreadyUsed": "이 계정은 이전에 무료 체험, Pro 미리보기 또는 구독을 이용한 적이 있어 체험을 시작할 수 없어요. Pro로 업그레이드는 계속 할 수 있어요.",
@@ -4241,6 +4241,9 @@
         "makeRoom": "{meter, select, dynamicCodes {코드 하나를 보관해 여유 공간을 만드세요.} landingPages {페이지 하나를 삭제해 여유 공간을 만드세요.} storage {필요 없는 파일을 삭제해 여유 공간을 만드세요.} teamSeats {대기 중인 초대를 취소해 여유 공간을 만드세요.} customDomains {도메인 하나를 제거해 여유 공간을 만드세요.} savedThemes {테마 하나를 삭제해 여유 공간을 만드세요.} oauthApps {앱 하나를 삭제해 여유 공간을 만드세요.} other {}}",
         "keeps": "{meter, select, dynamicCodes {기존 코드는 계속 리디렉션돼요.} landingPages {기존 페이지는 계속 공개돼요.} formResponses {페이지는 계속 공개돼요. 초기화된 후에는 양식에서 다시 응답을 받아요.} storage {업로드한 파일은 계속 사용할 수 있어요.} customDomains {연결된 도메인은 계속 작동해요.} other {}}"
       }
+    },
+    "upgradeGate": {
+      "learnMore": "자세히 알아보기"
     }
   },
   "community": {
@@ -4674,7 +4677,9 @@
           "showMyProfilePicture": "내 프로필 사진 표시",
           "addAProfilePictureAbove": "사진을 표시하려면 위에서 프로필 사진을 추가하세요",
           "savedYourProfileIsAt": "저장했어요. 내 프로필은 /community/@{handle} 에 있어요",
-          "saved": "저장했어요."
+          "saved": "저장했어요.",
+          "publicPage": "공개 페이지",
+          "noPublicPage": "공개 페이지 없음"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "계정을 삭제할까요?",
@@ -4699,7 +4704,6 @@
           "theDownloadWasInterruptedPlease": "다운로드가 중단됐어요. 다시 시도해 주세요."
         },
         "profileSection": {
-          "remove": "삭제",
           "save": "저장",
           "yourNameOrTheName": "이름 또는 팀에서 부르는 이름을 입력하세요.",
           "verified": "인증됨",
@@ -4710,16 +4714,11 @@
           "yourName": "이름 입력",
           "howYouAppearInQrdx": "QRdx와 팀원에게 표시되는 내 모습이에요.",
           "profile": "프로필",
-          "shownInTheHeaderAnd": "헤더와 팀원 목록에 표시돼요.",
           "picture": "사진",
           "name": "이름",
           "signInCodesAndTeam": "로그인 코드와 팀 초대가 이곳으로 전송돼요.",
           "email": "이메일",
-          "changePicture": "사진 변경",
-          "uploadPicture": "사진 업로드",
-          "pngJpegOrWebpWe": "PNG, JPEG 또는 WebP 형식이며, 정사각형으로 잘라 드려요.",
           "pictureUploadsArentSetUp": "이 서버에서는 사진 업로드가 설정되어 있지 않아요.",
-          "yourInitialsAreShownPicture": "이니셜이 표시돼요. 이 서버에서는 사진 업로드가 설정되어 있지 않아요.",
           "chooseAPictureUnder10": "10MB 미만의 사진을 선택하세요.",
           "weCouldntReadThatPicture": "사진을 읽을 수 없어요. PNG 또는 JPEG로 시도해 보세요.",
           "thatPictureIsTooLarge": "사진이 너무 커요. 더 작은 사진으로 시도해 보세요.",
@@ -4916,7 +4915,11 @@
           "linkCopied": "링크 복사됨",
           "couldntCopySelectTheLink": "복사하지 못했어요. 링크를 선택해서 직접 복사해 주세요.",
           "paypalEmailSaved": "PayPal 이메일을 저장했어요",
-          "codeSaved": "코드를 저장했어요"
+          "codeSaved": "코드를 저장했어요",
+          "copyLink": "링크 복사",
+          "download": "다운로드",
+          "downloadQrCode": "QR 코드 다운로드",
+          "downloadFailed": "다운로드하지 못했어요. 다시 시도해 주세요."
         },
         "page": {
           "none": "없음",
@@ -4938,7 +4941,6 @@
           "affiliateProgram": "제휴 프로그램",
           "shareQrdxAndEarnA": "QRdx를 공유하고 추천한 사람이 결제한 금액에 대한 수수료를 받으세요.",
           "youreNotAnAffiliateYet": "아직 제휴 회원이 아니에요",
-          "apply": "신청",
           "thanksForApplyingWeReview": "신청해 주셔서 감사합니다. 모든 신청서는 직접 검토하며, 결과는 여기에서 확인할 수 있어요.",
           "yourApplicationWasntAcceptedSo": "신청이 승인되지 않아 이 계정에는 추천 링크가 없어요.",
           "yourApplicationIsBeingReviewed": "신청서를 검토하고 있어요",
@@ -4948,7 +4950,6 @@
           "shareThisLinkPeopleWho": "이 링크를 공유하세요. 이 링크로 QRdx 계정을 만든 사람이 추천 회원이 돼요.",
           "yourReferralLink": "내 추천 링크",
           "aSignUpCountsWhen": "가입은 클릭과 같은 방문 중에 이루어질 때 집계돼요. 방문은 쿠키 없이 집계되며, 재방문은 다시 집계돼요.",
-          "link": "링크",
           "youChoseThisCodeLinks": "직접 선택한 코드예요. 첫 번째 코드({previousCode})가 포함된 링크도 계속 작동해요.",
           "yourCodeIsRandomYou": "코드가 무작위로 만들어졌어요. 원하는 코드로 한 번 바꿀 수 있으며, 현재 코드가 포함된 링크도 계속 작동해요.",
           "code": "코드",
@@ -4970,7 +4971,34 @@
           "notSet": "설정 안 됨",
           "pagePageOfPagecount": "{page, number} / {pageCount, number} 페이지",
           "previous": "이전",
-          "next": "다음"
+          "next": "다음",
+          "viewTerms": "약관 보기",
+          "commissionTerm": "결제 금액의 {percent, number}%, {months, number}개월 동안",
+          "payoutTerm": "{minimum}부터 {method}(으)로 지급",
+          "holdTerm": "{days, number}일 보류 기간",
+          "qrForYourLink": "내 추천 링크를 QR 코드로",
+          "payoutSettings": "지급 설정",
+          "tabs": {
+            "overview": "개요",
+            "commissions": "수수료",
+            "payouts": "지급 내역",
+            "settings": "설정"
+          },
+          "shareYourLink": "링크 공유하기",
+          "shareYourLinkBody": "게시하거나, 보내거나, 뉴스레터에 넣어 보세요. 이 링크로 가입한 사람이 내 추천 회원이 됩니다.",
+          "printYourCode": "코드 인쇄하기",
+          "printYourCodeBody": "내 링크를 QR 코드로 만들어 전단지, 테이블 텐트, 매장 쇼윈도에 활용해 보세요.",
+          "getPaid": "수익 받기",
+          "getPaidBody": "지급 가능 금액이 {minimum}에 도달하면 한 달에 한 번 {method}(으)로 지급해 드립니다.",
+          "addPaypalEmail": "PayPal 이메일 추가",
+          "paypalEmailAdded": "PayPal 이메일을 추가했어요",
+          "questionsReadHowItWorks": "궁금한 점이 있나요? <link>이용 방법 읽어보기</link>",
+          "activity": "활동",
+          "activityDescription": "주별 내 링크를 통한 가입 수와 지금까지의 합계예요.",
+          "noVisitsYet": "아직 방문 없음",
+          "noVisitsYetBody": "링크를 공유해 보세요. 링크를 통한 가입이 주별로 여기에 표시돼요.",
+          "noSignUpsYet": "아직 가입 없음",
+          "noSignUpsYetBody": "내 링크에 방문이 있어요. 링크를 통한 가입 현황이 주별로 여기에 표시돼요."
         }
       },
       "authorizedApps": {
@@ -5231,7 +5259,7 @@
           "couldntSaveDomain": "도메인을 저장하지 못했어요."
         },
         "dataConnectionPanel": {
-          "aNewSpreadsheetWithEvery": "워크스페이스 코드의 모든 스캔(오래된 순, 최대 50,000건)이 담긴 새 스프레드시트예요: 시간, 코드, 국가, 도시, 기기, OS, 브라우저, 리퍼러, 언어. 코드 하나만 내보내려면 해당 코드 페이지에서 내보내기를 사용하고, 양식 응답은 페이지의 응답 화면에서 사용하세요.",
+          "aNewSpreadsheetWithEvery": "워크스페이스에 있는 코드의 모든 스캔을 담은 새 스프레드시트입니다(오래된 순, 최대 50,000건). 항목은 시간, 코드, 국가, 도시, 기기, OS, 브라우저, 유입 경로, 언어입니다. 무료 플랜 한도를 넘은 코드는 워크스페이스를 업그레이드할 때까지 제외돼요. 코드 하나만 내보내려면 해당 코드 페이지의 내보내기를, 양식 응답은 해당 페이지의 응답 화면을 이용하세요.",
           "lastExport": "마지막 내보내기:",
           "rows": "행.",
           "openSheet": "시트 열기",
@@ -5677,8 +5705,9 @@
           "botsAndLinkPreviewsAre": "봇과 링크 미리보기는 집계되지 않아요. 위치는 방문자의 IP 주소를 기준으로 하며, IP 주소는 저장되지 않아요.",
           "scansAcrossEveryDynamicCode": "이 워크스페이스의 모든 동적 QR 코드에 대한 스캔 수예요.",
           "dateRange": "기간",
-          "yourPlanKeepsAShorter": "현재 플랜은 스캔 기록 보관 기간이 더 짧아요",
+          "yourPlanKeepsAShorter": "현재 플랜에서는 더 짧은 기간의 스캔 기록을 볼 수 있어요",
           "comparePlans": "요금제 비교",
+          "frozenLeftOut": "{count, plural, one {무료 한도를 넘은 코드 #개: <link>업그레이드하고 스캔 보기</link>} other {무료 한도를 넘은 코드 #개: <link>업그레이드하고 스캔 보기</link>}}",
           "dynamicCodes": "동적 QR 코드",
           "totalScans": "총 스캔 수",
           "scansInRange": "기간 내 스캔 수",
@@ -6017,7 +6046,9 @@
         "analyticsExtra": {
           "whenPeopleScan": "스캔이 많은 시간대",
           "lastDays": "최근 {days, number}일, {timeZone}",
+          "lastMonths": "{months, plural, one {지난달} other {지난 #개월}}, {timeZone}",
           "lastDaysBusiest": "최근 {days, number}일, {timeZone} · 가장 붐비는 시간 {hour}:00",
+          "lastMonthsBusiest": "{months, plural, one {지난달} other {지난 #개월}}, {timeZone} · 가장 붐비는 시간 {hour}:00",
           "hourOfDay": "시간대",
           "dayOfWeek": "요일",
           "aBSplit": "A/B 분할",
@@ -6045,10 +6076,11 @@
         },
         "analyticsTab": {
           "exportCsv": "CSV 내보내기",
-          "yourPlanKeepsValueValue2": "현재 플랜은 {value}까지 보관해요. {value2} <link>플랜 비교</link>",
+          "yourPlanKeepsValueValue2": "현재 플랜에서는 {value}을(를) 볼 수 있어요. {value2} <link>플랜 비교</link>",
           "useWithNfc": "NFC와 함께 사용",
           "scansOverTime": "시간별 스캔 추이",
           "scansPerDayLastDays": "일별 스캔 수, 최근 {days, number}일 (UTC)",
+          "scansPerDayLastMonths": "{months, plural, one {일별 스캔, 최근 1개월(UTC)} other {일별 스캔, 최근 #개월(UTC)}}",
           "botsAndLinkPreviewsAre": "봇과 링크 미리보기는 집계하지 않아요. 국가와 도시는 방문자의 IP 주소를 기반으로 하며, IP 주소는 저장되지 않아요. 정확한 위치는 공유를 선택한 스캔 사용자의 경우에만 표시돼요.",
           "dateRange": "기간",
           "totalScans": "총 스캔 수",
@@ -6056,6 +6088,7 @@
           "uniqueVisitors": "고유 방문자",
           "lastScan": "마지막 스캔",
           "lastDaysDaysTapsCome": "최근 {days, number}일입니다. 탭은 코드의 NFC 링크를 통해 들어옵니다.",
+          "lastMonthsTapsCome": "{months, plural, one {최근 1개월.} other {최근 #개월.}} 탭은 코드의 NFC 링크를 통해 들어와요.",
           "topCountries": "상위 국가",
           "topCities": "상위 도시",
           "devices": "기기",
@@ -6066,13 +6099,22 @@
           "unknown": "알 수 없음",
           "everyScan": "모든 스캔",
           "daysDaysOfScanHistory": "{days, number}일간의 스캔 기록",
-          "valueKeepsValue2": "{value}은(는) {value2}을(를) 유지해요",
+          "monthsOfScanHistory": "{months, plural, one {스캔 기록 #개월} other {스캔 기록 #개월}}",
+          "valueKeepsValue2": "{value}: {value2}까지 표시",
           "valueAndValue2": "{value} 및 {value2}.",
           "yearsOfScanHistory": "{years, plural, one {스캔 기록 #년} other {스캔 기록 #년}}",
           "allTime": "전체 기간",
           "sinceDateUtc": "{date}부터 (UTC)",
           "sinceDateTapsCome": "{date}부터예요. 탭은 코드의 NFC 링크를 통해 집계돼요.",
           "scansPerIntervalSince": "{interval, select, week {주별} month {월별} other {일별}} 스캔 수, {date}부터 (UTC)"
+        },
+        "analyticsLock": {
+          "title": "이 코드의 분석을 보려면 업그레이드가 필요해요",
+          "body": "무료 플랜의 활성 코드 한도를 넘었어요. 모든 스캔은 계속 기록되니, 업그레이드하면 차트와 세부 분석을 볼 수 있어요.",
+          "stillRecorded": "모든 스캔은 계속 기록돼요",
+          "upgrade": "업그레이드하고 보기",
+          "askUpgrade": "워크스페이스 소유자나 결제 멤버에게 업그레이드를 요청하세요.",
+          "dataDownload": "설정의 <link>내 데이터 다운로드</link>에는 내가 만든 코드의 모든 스캔이 항상 포함돼요."
         },
         "changeTypeDialog": {
           "theyStaySavedAndWork": "저장된 상태로 유지되며, 다시 전환하면 다시 작동해요.",
@@ -6302,10 +6344,12 @@
           "noOneSharedTheirLocation": "이 기간에는 위치를 공유한 사람이 없어요.",
           "preciseLocations": "정확한 위치",
           "sharedByScannersWhoAllowed": "허용한 스캔한 사람이 공유한 위치이며, 약 100m 단위로 처리돼요. 위의 IP 기반 국가 및 도시와는 별개예요. 최근 {days, number}일.",
+          "sharedByScannersWhoAllowedMonths": "위치 공유를 허용한 사용자가 공유한 정보이며 약 100 m 단위로 반올림돼요. 위의 IP 기반 국가 및 도시와는 별개예요. {months, plural, one {지난달.} other {지난 #개월.}}",
           "asked": "요청",
           "shared": "공유",
           "allowed": "허용",
           "noScansAskedForA": "최근 {days, number}일 동안 위치를 요청한 스캔이 아직 없어요.",
+          "noScansAskedForAMonths": "{months, plural, one {지난달에는 위치를 요청한 스캔이 아직 없어요.} other {지난 #개월 동안 위치를 요청한 스캔이 아직 없어요.}}",
           "thisCodeDoesntAskScanners": "이 코드는 스캔하는 사람에게 위치를 요청하지 않아요.",
           "sharedByScannersWhoAllowedSince": "위치 공유를 허용한 스캔 사용자가 공유한 정보이며 약 100m 단위로 반올림돼요. 위 IP 기반 국가 및 도시와는 별개예요. {date}부터예요.",
           "noScansAskedForASince": "{date}부터 위치를 요청한 스캔이 아직 없어요."
@@ -6606,7 +6650,7 @@
           "editDesignInPlayground": "Playground에서 디자인 편집",
           "printReadyFile": "인쇄용 PDF 또는 EPS",
           "shortLinkCopied": "짧은 링크를 복사했어요",
-          "frozenNote": "동결: 이 워크스페이스는 무료 플랜이며 무료에 포함된 수보다 활성 코드가 많아서, 이 코드는 계속 리디렉션되지만 변경할 수 없고 스캔도 기록되지 않아요. 일시 중지, 재개, 보관, 내보내기, 다운로드는 계속 사용할 수 있어요.",
+          "frozenNote": "동결: 이 워크스페이스는 무료 플랜이고 활성 코드가 무료 플랜에 포함된 수보다 많아요. 그래서 이 코드는 계속 리디렉션되고 스캔도 기록되지만, 변경할 수 없고 분석을 보려면 업그레이드가 필요해요. 일시중지, 재개, 보관, 다운로드는 그대로 사용할 수 있어요.",
           "frozenUpgrade": "업그레이드",
           "frozenChoose": "유지할 코드 선택",
           "howItWorks": "작동 방식"
@@ -7198,7 +7242,7 @@
           "held": "안전 확인",
           "heldTitle": "공개되기 전에 안전 점검을 기다리고 있습니다. 문의: {email}",
           "frozen": "동결",
-          "frozenTitle": "무료 한도 초과로 동결: 계속 리디렉션되지만, 업그레이드하거나 유지할 코드를 선택하기 전까지는 변경할 수 없고 스캔도 기록되지 않아요",
+          "frozenTitle": "무료 한도 초과로 동결: 계속 리디렉션되고 스캔도 기록되지만, 변경할 수 없고 업그레이드하거나 유지할 코드를 선택하기 전까지 분석을 보려면 업그레이드가 필요해요",
           "expired": "만료됨",
           "expiredTitle": "만료됨: 종료일이 지나서 날짜를 지우기 전까지 스캔은 대체 URL 또는 중립 페이지로 이동해요",
           "scanLimit": "스캔 한도 도달",
@@ -7242,7 +7286,7 @@
         },
         "frozenNotice": {
           "title": "{frozen, plural, one {코드 #개가 동결됐어요} other {코드 #개가 동결됐어요}}",
-          "body": "무료 플랜에서는 이 워크스페이스에서 {limit, plural, one {활성 동적 QR 코드 #개를} other {활성 동적 QR 코드 #개를}} 편집하고 측정할 수 있어요. 나머지는 계속 리디렉션되지만, 업그레이드하거나 유지할 코드를 선택하기 전까지는 변경할 수 없고 스캔도 기록되지 않아요.",
+          "body": "무료 플랜에서는 이 워크스페이스의 {limit, plural, one {활성 동적 코드 #개} other {활성 동적 코드 #개}}를 분석과 함께 편집할 수 있어요. 나머지는 계속 리디렉션되고 스캔도 기록되지만, 변경할 수 없고 업그레이드하거나 유지할 코드를 선택하기 전까지 분석을 보려면 업그레이드가 필요해요.",
           "choose": "유지할 코드 선택",
           "upgrade": "업그레이드",
           "howItWorks": "작동 방식",
@@ -7254,9 +7298,9 @@
           "allCodes": "전체 코드",
           "title": "유지할 코드 선택",
           "unlimited": "이 워크스페이스의 플랜은 활성 코드 수에 제한이 없어서 동결되는 코드가 없어요.",
-          "intro": "무료 플랜에서는 이 워크스페이스에서 {limit, plural, one {활성 동적 QR 코드 #개를} other {활성 동적 QR 코드 #개를}} 편집하고 측정할 수 있으며, {counted, number}개가 여기에 포함돼요. 유지할 코드를 체크해 주세요. 다른 코드를 제외하면 그 코드를 유지할 수 있고, 나머지는 계속 리디렉션되지만 동결돼요. <link>작동 방식</link>",
-          "introReadOnly": "무료 플랜에서는 이 워크스페이스에서 {limit, plural, one {활성 동적 QR 코드 #개를} other {활성 동적 QR 코드 #개를}} 편집하고 측정할 수 있으며, {counted, number}개가 여기에 포함돼요. 이 워크스페이스의 소유자, 관리자 또는 멤버가 유지할 코드를 선택할 수 있고, 나머지는 계속 리디렉션되지만 동결돼요. <link>작동 방식</link>",
-          "nothingFrozen": "동결된 코드가 없어서 여기서 선택할 항목이 없어요. 이 워크스페이스의 활성 코드가 무료 플랜에서 유지할 수 있는 수({limit, number})보다 많아지면, 스캔이 가장 많은 코드는 계속 편집하고 측정할 수 있고 여기서 다른 코드를 선택할 수 있어요. <link>작동 방식</link>",
+          "intro": "무료 플랜에서는 이 워크스페이스의 {limit, plural, one {활성 동적 코드 #개} other {활성 동적 코드 #개}}를 분석과 함께 편집할 수 있으며, 현재 {counted, number}개가 여기에 포함돼요. 유지할 코드를 체크하세요. 다른 코드를 제외하면 해당 코드를 유지할 수 있고, 나머지는 계속 리디렉션되고 스캔도 기록되지만 동결돼요. <link>작동 방식</link>",
+          "introReadOnly": "무료 플랜에서는 이 워크스페이스의 {limit, plural, one {활성 동적 코드 #개} other {활성 동적 코드 #개}}를 분석과 함께 편집할 수 있으며, 현재 {counted, number}개가 여기에 포함돼요. 이 워크스페이스의 소유자, 관리자 또는 멤버가 유지할 코드를 선택할 수 있어요. 나머지는 계속 리디렉션되고 스캔도 기록되지만 동결돼요. <link>작동 방식</link>",
+          "nothingFrozen": "동결된 코드가 없어서 여기서 선택할 항목이 없어요. 이 워크스페이스에 무료 플랜에서 유지할 수 있는 수({limit, number})보다 활성 코드가 많아지면, 스캔이 가장 많은 코드가 분석과 함께 편집 가능한 상태로 남고 여기서 다른 코드를 선택할 수 있어요. <link>작동 방식</link>",
           "chosenOfLimit": "{limit, number}개 중 {chosen, number}개 유지",
           "viewOnly": "보기 전용 권한이라 변경할 수 없어요.",
           "scans": "{formatted} {count, plural, one {스캔} other {스캔}}",
@@ -8407,20 +8451,13 @@
           },
           "brandFields": {
             "logo": "로고",
-            "imageUrl": "이미지 URL",
-            "remove": "제거",
-            "use": "사용",
-            "squareWorksBest": "정사각형이 가장 좋아요.",
             "accentColor": "강조 색상",
             "usedSparinglyTheChartAnd": "차트와 로고 타일에만 제한적으로 사용돼요. 비워 두면 흑백으로 유지돼요.",
             "cancel": "취소",
             "logoImageUrl": "로고 이미지 URL",
             "pickTheAccentColor": "강조 색상 선택",
             "none": "없음",
-            "noAccentColor": "강조 색상 없음",
-            "change": "변경",
-            "upload": "업로드",
-            "uploadsAreCroppedToA": "업로드한 이미지는 정사각형으로 잘려요."
+            "noAccentColor": "강조 색상 없음"
           },
           "portalClientsManager": {
             "noFoldersYetMakeOne": "아직 폴더가 없어요. 코드에서 폴더를 만들고 클라이언트의 코드를 넣은 다음 여기서 공유하세요.",
@@ -8528,7 +8565,7 @@
             "proPreview": {
               "title": "Pro 체험",
               "endsOn": "{date}에 종료돼요.",
-              "whenItEnds": "체험이 끝나면 코드는 계속 리디렉션되고, 새로 만드는 항목은 다시 무료 플랜의 한도에 포함돼요. {freezeFromDate}부터는 체험이 끝날 때 활성 코드가 무료 플랜에 포함된 수보다 많으면, 그 수만큼만 편집과 측정이 가능한 상태로 유지되고 나머지는 유료 플랜이 끝날 때처럼 동결돼요. 체험 기간에는 AI 아트와 AI 채팅이 무료 플랜의 허용량으로 유지돼요.",
+              "whenItEnds": "종료되면 코드는 계속 리디렉션되고 새로 만드는 항목은 다시 무료 플랜 한도에 포함돼요. {freezeFromDate}부터는 종료 시점에 무료 플랜에 포함된 수보다 활성 코드가 많으면 그 수만큼만 분석과 함께 편집할 수 있고, 나머지는 유료 플랜이 종료될 때처럼 동결돼요. 동결된 코드는 계속 스캔을 기록하지만, 스캔을 보려면 업그레이드가 필요해요. 체험 기간에도 AI 아트와 AI 채팅은 무료 플랜 사용량으로 유지돼요.",
               "buyToKeep": "이후에도 Pro를 계속 사용하려면 여기에서 구매하세요."
             },
             "teamPlan": "이 워크스페이스의 플랜은 소유자 또는 결제 멤버의 구독을 따라요.",
@@ -8665,7 +8702,7 @@
           "customSlug": "무작위 값 대신 직접 정하는 백하프",
           "scanEmails": "코드를 처음 스캔했을 때와 {first, number}번째, {second, number}번째, {third, number}번째 스캔 때 이메일을 보내 드리고, 주간 요약도 함께 보내 드려요",
           "linkControls": "비밀번호, 시작일과 종료일, 스캔 횟수 제한",
-          "fullHistory": "최근 {years, plural, one {1년} other {#년}}뿐만 아니라 모든 스캔 기록을 돌아볼 수 있어요",
+          "fullHistory": "최근 {months, plural, one {1개월} other {#개월}}뿐 아니라 모든 스캔을 되돌아보세요",
           "price": "Pro는 월 {month} 또는 연 {year}입니다.",
           "seePro": "Pro 보기",
           "hide": "숨기기",
@@ -9003,17 +9040,23 @@
       },
       "scanLabels": {
         "rangeDays": "{days, plural, one {#일} other {#일}}",
+        "rangeMonths": "{months, plural, one {#개월} other {#개월}}",
         "rangeYears": "{years, plural, one {#년} other {#년}}",
         "lastDaysUtc": "최근 {days, number}일 (UTC)",
+        "lastMonthsUtc": "{months, plural, one {최근 1개월(UTC)} other {최근 #개월(UTC)}}",
         "lastYearsUtc": "{years, plural, one {최근 1년 (UTC)} other {최근 #년 (UTC)}}",
         "allCodesLastDays": "모든 코드, 최근 {days, number}일",
+        "allCodesLastMonths": "{months, plural, one {모든 코드, 최근 1개월} other {모든 코드, 최근 #개월}}",
         "allCodesLastYears": "{years, plural, one {모든 코드, 최근 1년} other {모든 코드, 최근 #년}}",
         "allCodesPerDayLastDays": "모든 코드, 일별, 최근 {days, number}일 (UTC)",
+        "allCodesPerDayLastMonths": "{months, plural, one {모든 코드, 일별, 최근 1개월(UTC)} other {모든 코드, 일별, 최근 #개월(UTC)}}",
         "allCodesPerDayLastYears": "{years, plural, one {모든 코드, 일별, 최근 1년 (UTC)} other {모든 코드, 일별, 최근 #년 (UTC)}}",
         "sinceTheCodeWasCreated": "코드를 만든 이후",
         "sinceEachCodeWasCreated": "각 코드 생성 시점부터",
         "eachVisitorCountsOncePerDay": "방문자는 하루에 한 번만 집계돼요",
         "directNoReferrer": "직접 유입 (리퍼러 없음)",
+        "olderScansLocked": "{months, plural, one {#개월보다 오래된 스캔: <link>업그레이드하고 보기</link>} other {#개월보다 오래된 스캔: <link>업그레이드하고 보기</link>}}",
+        "olderScansLockedDays": "{days, number}일보다 오래된 스캔: <link>업그레이드하고 보기</link>",
         "devices": {
           "mobile": "모바일",
           "tablet": "태블릿",
@@ -9080,7 +9123,6 @@
         "moreToCreate": "더 만들기"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "도움말, 새 소식 {value}건",
         "help": "도움말"
       },
       "limitNotice": {
@@ -9093,20 +9135,6 @@
         "navigation": "내비게이션",
         "dashboardAndSettingsPages": "대시보드 및 설정 페이지",
         "openNavigation": "내비게이션 열기"
-      },
-      "whatsNew": {
-        "new": "신규",
-        "whatsNew": "새로운 소식",
-        "newFeaturesAndFixesIn": "QRdx의 새로운 기능과 수정 사항이에요.",
-        "seeAllUpdates": "모든 업데이트 보기",
-        "newFeatures": "새로운 기능",
-        "dismissTitle": "{title} 닫기",
-        "previousUpdate": "이전 업데이트",
-        "nextUpdate": "다음 업데이트",
-        "positionOfTotal": "{total, number}개 중 {position, number}번째",
-        "readOnTheChangelog": "변경 내역에서 읽어보기",
-        "tryIt": "사용해 보기",
-        "close": "닫기"
       },
       "spotlight": {
         "new": "신규",
@@ -9135,7 +9163,6 @@
       "helpLinks": {
         "docs": "문서",
         "help": "도움말 센터",
-        "changelog": "새로운 소식",
         "support": "지원팀에 문의"
       }
     },
@@ -9167,16 +9194,7 @@
       },
       "workspaceLogoField": {
         "logo": "로고",
-        "useAnImageUrl": "이미지 URL 사용",
-        "remove": "삭제",
-        "save": "저장",
-        "squareWorksBestShownIn": "정사각형이 가장 좋아요. 워크스페이스 전환 메뉴와 설정에 표시돼요.",
         "logoImageUrl": "로고 이미지 URL",
-        "changeLogo": "로고 변경",
-        "uploadLogo": "로고 업로드",
-        "theWorkspacesLogo": "워크스페이스 로고예요.",
-        "noLogoYetTheSwitcher": "아직 로고가 없어요. 전환 메뉴에는 첫 글자가 표시돼요.",
-        "uploadsAreCroppedToA": " 업로드한 이미지는 정사각형으로 잘려요.",
         "chooseAPictureUnder10": "10MB 미만의 사진을 선택하세요.",
         "weCouldntReadThatPicture": "사진을 읽을 수 없어요. PNG 또는 JPEG를 사용해 보세요.",
         "thatPictureIsTooLarge": "사진이 너무 커요. 더 작은 사진을 사용해 보세요."
@@ -9196,6 +9214,18 @@
         "moreWorkspacesArePartOf": "워크스페이스 추가는 {pro}와 {business}에서 사용할 수 있어요.",
         "planName": "{planName} 플랜",
         "workspace": "워크스페이스"
+      },
+      "imageField": {
+        "change": "변경",
+        "chooseAnImage": "이미지 선택",
+        "imageOptions": "이미지 옵션",
+        "useAnImageUrl": "이미지 URL 사용",
+        "remove": "삭제",
+        "use": "사용",
+        "cancel": "취소",
+        "sizeHint": "정사각형, 최소 {pixels, number}px, 최대 {megabytes, number}MB까지 가능해요.",
+        "failed": "작업이 완료되지 않았어요. 다시 시도해 주세요.",
+        "sizeHintUrl": "정사각형, 최소 {pixels, number}px."
       }
     },
     "invite": {
@@ -9922,7 +9952,7 @@
       "greeting": "{name}님, 안녕하세요.",
       "ends": "무료 Pro 체험이 {date}에 끝나요. 청구되는 금액은 없어요.",
       "after": "만든 항목은 모두 계속 작동해요. 동적 QR 코드는 계속 리디렉션되고 페이지도 그대로 공개돼요. 계정은 무료 플랜으로 돌아가므로, 새 코드와 페이지 등은 다시 무료 플랜의 한도에 포함돼요.",
-      "overLimit": "종료될 때 무료 플랜에 포함된 개수보다 활성 코드가 많으면, 그 개수만큼만 편집할 수 있고 스캔이 기록돼요(직접 고른 코드, 고르지 않으면 스캔이 가장 많은 코드). 나머지는 계속 리디렉션되지만 업그레이드하거나 유지할 코드를 고르기 전까지 동결돼요.",
+      "overLimit": "종료 시점에 활성 코드가 무료 플랜에 포함된 개수보다 많으면, 그 개수만큼만 분석 데이터와 함께 수정할 수 있어요(직접 고른 코드, 선택하지 않으면 스캔이 가장 많은 코드). 나머지는 계속 리디렉션되고 스캔도 기록되지만 동결되며, 스캔을 확인하려면 업그레이드가 필요해요. 이 상태는 업그레이드하거나 유지할 코드를 선택할 때까지 이어져요.",
       "keep": "Pro를 계속 사용하고 싶다면 체험이 끝나기 전이나 끝난 후에 구매할 수 있어요.",
       "button": "Pro 요금 보기",
       "reply": "사용하는 데 방해가 된 점이 있다면 이 이메일에 답장해 주세요. 모든 답장은 사람이 직접 읽어요.",
@@ -9968,7 +9998,7 @@
       "scanLimitMax": "스캔 제한이 너무 높아요",
       "planRequired": "비밀번호, 일정, 스캔 제한, 대체 URL은 Pro에 포함된 기능이에요.",
       "endBeforeStart": "종료일은 시작일 이후여야 해요",
-      "frozen": "이 코드는 동결되었어요. 워크스페이스가 무료 플랜인데 활성 코드 수가 무료 플랜 허용 한도를 넘어서, 대상, 디자인, 옵션을 변경할 수 없어요. 워크스페이스를 업그레이드하거나 이 코드를 유지할 코드 중 하나로 선택해 주세요(코드 → 유지할 코드 선택). 일시중지, 재개, 보관, 내보내기, 다운로드, 삭제는 계속 사용할 수 있어요."
+      "frozen": "이 코드는 동결 상태입니다. 워크스페이스가 무료 플랜인데 활성 코드가 무료 플랜 포함 수량보다 많아서 대상, 디자인, 옵션을 변경할 수 없어요. 워크스페이스를 업그레이드하거나, 이 코드를 유지할 코드 중 하나로 선택해 주세요(코드 → 유지할 코드 선택). 일시중지, 재개, 보관, 다운로드, 삭제는 그대로 사용할 수 있어요."
     },
     "marketing": {
       "signIn": "이 코드를 관리하려면 로그인하세요.",
@@ -9987,7 +10017,7 @@
         "conversions": "{plan, select, pro {전환 추적은 Pro 기능이에요.} business {전환 추적은 Business 기능이에요.} other {현재 플랜에서는 전환 추적을 사용할 수 없어요.}} 이미 설정된 항목은 계속 끄거나 삭제할 수 있어요.",
         "preciseLocation": "{plan, select, pro {정밀 스캔 위치는 Pro 기능이에요.} business {정밀 스캔 위치는 Business 기능이에요.} other {현재 플랜에서는 정밀 스캔 위치를 사용할 수 없어요.}} 이미 설정된 항목은 계속 끄거나 삭제할 수 있어요."
       },
-      "frozen": "이 코드는 동결되었어요. 워크스페이스가 무료 플랜인데 활성 코드 수가 무료 플랜 허용 한도를 넘어서, 대상, 디자인, 옵션을 변경할 수 없어요. 워크스페이스를 업그레이드하거나 이 코드를 유지할 코드 중 하나로 선택해 주세요(코드 → 유지할 코드 선택). 일시중지, 재개, 보관, 내보내기, 다운로드, 삭제는 계속 사용할 수 있어요."
+      "frozen": "이 코드는 동결 상태입니다. 워크스페이스가 무료 플랜인데 활성 코드가 무료 플랜 포함 수량보다 많아서 대상, 디자인, 옵션을 변경할 수 없어요. 워크스페이스를 업그레이드하거나, 이 코드를 유지할 코드 중 하나로 선택해 주세요(코드 → 유지할 코드 선택). 일시중지, 재개, 보관, 다운로드, 삭제는 그대로 사용할 수 있어요."
     },
     "landingPages": {
       "signIn": "페이지를 관리하려면 로그인하세요.",
@@ -10004,7 +10034,7 @@
       "signIn": "동적 QR 코드를 관리하려면 로그인하세요.",
       "failed": "문제가 발생했어요.",
       "nothingToUpdate": "업데이트할 내용이 없어요",
-      "frozen": "이 코드는 동결되었어요. 워크스페이스가 무료 플랜인데 활성 코드 수가 무료 플랜 허용 한도를 넘어서, 대상, 디자인, 옵션을 변경할 수 없어요. 워크스페이스를 업그레이드하거나 이 코드를 유지할 코드 중 하나로 선택해 주세요(코드 → 유지할 코드 선택). 일시중지, 재개, 보관, 내보내기, 다운로드, 삭제는 계속 사용할 수 있어요."
+      "frozen": "이 코드는 동결 상태입니다. 워크스페이스가 무료 플랜인데 활성 코드가 무료 플랜 포함 수량보다 많아서 대상, 디자인, 옵션을 변경할 수 없어요. 워크스페이스를 업그레이드하거나, 이 코드를 유지할 코드 중 하나로 선택해 주세요(코드 → 유지할 코드 선택). 일시중지, 재개, 보관, 다운로드, 삭제는 그대로 사용할 수 있어요."
     },
     "customDomains": {
       "signIn": "사용자 지정 도메인을 관리하려면 로그인하세요.",

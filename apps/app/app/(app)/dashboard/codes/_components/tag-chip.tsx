@@ -23,6 +23,10 @@ export function TagDot({
   );
 }
 
+/**
+ * The name clips at the pill's width; its 15px line and the 2px of room
+ * around it keep accents, descenders and Thai marks whole.
+ */
 export function TagChip({
   name,
   color,
@@ -35,12 +39,12 @@ export function TagChip({
   return (
     <span
       className={cn(
-        "bg-muted/60 text-foreground inline-flex max-w-40 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] leading-none font-medium",
+        "bg-muted/60 text-foreground inline-flex max-w-40 items-center gap-1 rounded-full border px-2 text-[11px] leading-[15px] font-medium",
         className,
       )}
     >
       <TagDot color={color} className="size-1.5" />
-      <span className="truncate">{name}</span>
+      <span className="-my-0.5 truncate py-0.5">{name}</span>
     </span>
   );
 }

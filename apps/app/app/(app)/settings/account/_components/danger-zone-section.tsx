@@ -194,30 +194,29 @@ export function DangerZoneSection({ summary }: { summary: DeletionSummary }) {
   return (
     <SettingsSection
       description={t("permanentActionsOnYourAccount")}
-      id="danger"
-      title={t("dangerZone")}
-      tone="danger"
-    >
-      {/* What deleting does reads across the row; the button sits at the right. */}
-      <div className="qs-row grid gap-4 py-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-10">
-        <div className="min-w-0 space-y-4">
-          <div className="space-y-1">
-            <p className="qs-row-l text-sm font-medium">{t("deleteAccount")}</p>
-            <p className="qs-row-d text-muted-foreground text-xs leading-relaxed text-pretty">
-              {t("deleteYourAccountAndEverything")}
-            </p>
-          </div>
-          <Consequences items={summary.consequences} />
-          {summary.blockers.length > 0 && <Blockers items={summary.blockers} />}
-        </div>
+      footer={
         <Button
-          className="justify-self-start"
           disabled={summary.blockers.length > 0}
           onClick={() => setOpen(true)}
           variant="destructive"
         >
           {t("deleteAccount2")}
         </Button>
+      }
+      id="danger"
+      title={t("dangerZone")}
+      tone="danger"
+    >
+      {/* What deleting does; the button sits in the footer. */}
+      <div className="qs-row space-y-4 py-5">
+        <div className="space-y-1">
+          <p className="qs-row-l text-sm font-medium">{t("deleteAccount")}</p>
+          <p className="qs-row-d text-muted-foreground text-xs leading-relaxed text-pretty">
+            {t("deleteYourAccountAndEverything")}
+          </p>
+        </div>
+        <Consequences items={summary.consequences} />
+        {summary.blockers.length > 0 && <Blockers items={summary.blockers} />}
       </div>
 
       <DeleteAccountDialog

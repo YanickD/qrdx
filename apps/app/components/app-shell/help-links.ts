@@ -1,4 +1,4 @@
-import { Book1, type Icon, Lifebuoy, Sms, Star } from "iconsax-reactjs";
+import { Book1, type Icon, Lifebuoy, Sms } from "iconsax-reactjs";
 
 /**
  * The Help menu and the ⌘K "Help" group. Each link's name is
@@ -6,7 +6,7 @@ import { Book1, type Icon, Lifebuoy, Sms, Star } from "iconsax-reactjs";
  * keep ⌘K's search working in every language.
  */
 export interface HelpLink {
-  id: "docs" | "help" | "changelog" | "support";
+  id: "docs" | "help" | "support";
   href: string;
   icon: Icon;
   keywords: string[];
@@ -24,12 +24,6 @@ export const HELP_LINKS: readonly HelpLink[] = [
     href: "/docs/help",
     icon: Lifebuoy,
     keywords: ["help center", "faq", "how to", "questions"],
-  },
-  {
-    id: "changelog",
-    href: "/changelogs",
-    icon: Star,
-    keywords: ["what's new", "changelog", "releases", "updates"],
   },
   {
     id: "support",

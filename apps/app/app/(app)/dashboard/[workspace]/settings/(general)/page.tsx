@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   DangerRow,
-  DangerRows,
   SettingsStack,
 } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
@@ -16,8 +15,8 @@ import {
   getTeam,
   listTeamMembers,
 } from "@/app/(app)/dashboard/team/_lib/queries";
+import { SettingsSection } from "@/app/(app)/settings/account/_components/settings-section";
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
-import { PageSection } from "@/components/app-shell/page-section";
 import { WorkspaceAvatar } from "@/components/workspaces/workspace-avatar";
 import { WorkspaceGeneralForm } from "@/components/workspaces/workspace-general-form";
 import { WorkspaceLogoField } from "@/components/workspaces/workspace-logo-field";
@@ -67,35 +66,16 @@ export default async function WorkspaceSettingsPage() {
       />
 
       <SettingsStack>
-        {/* Label and line on the left, the logo, name and URL on the right. */}
-        <PageSection
-          className="qs-row"
+        {/* The logo, name and URL; your own workspace says here how it ends. */}
+        <WorkspaceGeneralForm
+          canEdit={canEdit}
           description={
             canEdit
               ? undefined
               : forbiddenMessage(scope.role, "workspace.update")
           }
-          id="workspace"
-          title={t("workspace")}
-        >
-          <div className="space-y-6">
-            <WorkspaceLogoField
-              canEdit={canEdit}
-              logo={team.logo}
-              name={team.name}
-            />
-            <WorkspaceGeneralForm
-              canEdit={canEdit}
-              name={team.name}
-              slug={team.slug}
-            />
-          </div>
-        </PageSection>
-
-        {/* Last: one ruled row per destructive action, no red box. */}
-        <PageSection
-          className="qs-row"
-          description={
+          name={team.name}
+          note={
             ownWorkspace
               ? t.rich("thisIsYourOwnWorkspace", {
                   link: (chunks) => (
@@ -106,47 +86,65 @@ export default async function WorkspaceSettingsPage() {
                 })
               : undefined
           }
-          id="danger"
-          title={t("dangerZone")}
-          tone="danger"
+          slug={team.slug}
+          title={t("workspace")}
         >
-          {!ownWorkspace && (
-            <DangerRows>
+          <WorkspaceLogoField
+            canEdit={canEdit}
+            logo={team.logo}
+            name={team.name}
+          />
+        </WorkspaceGeneralForm>
+
+        {/* Last, and only where there's something to do: what leaving and
+        deleting do, their buttons in the footer, no red box. Your own
+        workspace can't be left or deleted, so it has none. */}
+        {!ownWorkspace && (
+          <SettingsSection
+            footer={
+              (!isOnlyOwner || canDelete) && (
+                <>
+                  {!isOnlyOwner && (
+                    <LeaveTeamButton
+                      organizationId={team.id}
+                      teamName={team.name}
+                    />
+                  )}
+                  {canDelete && (
+                    <DeleteTeamButton
+                      organizationId={team.id}
+                      teamName={team.name}
+                      teamSlug={team.slug}
+                    />
+                  )}
+                </>
+              )
+            }
+            id="danger"
+            title={t("dangerZone")}
+            tone="danger"
+          >
+            <DangerRow
+              description={
+                <>
+                  {tDanger("youLoseAccessToIts")}
+                  {isOnlyOwner && (
+                    <span className="text-foreground mt-2 block">
+                      {ONLY_OWNER}
+                    </span>
+                  )}
+                </>
+              }
+              title={tDanger("leaveWorkspace")}
+            />
+            {canDelete && (
               <DangerRow
-                description={
-                  <>
-                    {tDanger("youLoseAccessToIts")}
-                    {isOnlyOwner && (
-                      <span className="text-foreground mt-2 block">
-                        {ONLY_OWNER}
-                      </span>
-                    )}
-                  </>
-                }
-                title={tDanger("leaveWorkspace")}
-              >
-                {!isOnlyOwner && (
-                  <LeaveTeamButton
-                    organizationId={team.id}
-                    teamName={team.name}
-                  />
-                )}
-              </DangerRow>
-              {canDelete && (
-                <DangerRow
-                  description={tDanger("thisRemovesTheWorkspaceIts")}
-                  title={tDanger("deleteWorkspace")}
-                >
-                  <DeleteTeamButton
-                    organizationId={team.id}
-                    teamName={team.name}
-                    teamSlug={team.slug}
-                  />
-                </DangerRow>
-              )}
-            </DangerRows>
-          )}
-        </PageSection>
+                description={tDanger("thisRemovesTheWorkspaceIts")}
+                title={tDanger("deleteWorkspace")}
+              />
+            )}
+          </SettingsSection>
+        )}
       </SettingsStack>
     </>
   );
