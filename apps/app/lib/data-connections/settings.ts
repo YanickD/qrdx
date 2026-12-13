@@ -47,6 +47,7 @@ import {
 } from "@repo/integrations/src/sinks/state";
 import { and, eq, sql } from "drizzle-orm";
 import { getInboxPage } from "@/app/api/forms/_lib/responses";
+import { assertAnalyticsUnlocked, leavesFrozenOut } from "@/lib/freeze/server";
 import { SaidError } from "@/lib/integrations-api-text";
 import type { ActiveScope } from "@/lib/scope";
 import {
@@ -134,6 +135,10 @@ export async function exportScansToSheet(
   const connection = await requireConnection(scope.userId, "google-sheets");
   const code = codeId ? await findScopedCode(scope, codeId) : null;
   if (codeId && !code) throw new SaidError(404, "NOT_FOUND", "codeNotFound");
+  // Frozen over a Free limit: its analytics need an upgrade (402 CODE_FROZEN),
+  // and every code's export leaves frozen ones out.
+  if (code) await assertAnalyticsUnlocked(scope, code);
+  const withoutFrozen = await leavesFrozenOut(scope);
   const label = code ? codeLabel(code) : "All codes";
   const client = createGoogleSheetsClient(connection.accessToken);
   const sheet = await client.createSpreadsheet({
@@ -150,6 +155,7 @@ export async function exportScansToSheet(
       codeId,
       cursor,
       limit: Math.min(EXPORT_PAGE, MAX_EXPORT_ROWS - rowsWritten),
+      withoutFrozen,
     });
     if (scans.length === 0) break;
     await client.appendRows(

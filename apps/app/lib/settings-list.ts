@@ -4,14 +4,14 @@ import { user as userTable } from "@repo/database/schema";
 import { type SQL, sql } from "drizzle-orm";
 
 /** The user.settings lists the app appends to (packages/database/schema.ts). */
-export type SettingsListKey = "whatsNewDismissed" | "spotlightsSeen";
+export type SettingsListKey = "spotlightsSeen";
 
 /**
  * user.settings with `values` added to the end of its string list `key`
  * (moved there when already in it) and only the last `limit` kept: one
  * expression for an UPDATE's SET, so writes from two tabs merge instead of
  * one overwriting the other, and other settings stay as they are. Mirrors
- * appendRecent (lib/changelog-feed.ts). Anything in the list that isn't a
+ * appendRecent (lib/spotlights.ts). Anything in the list that isn't a
  * string is dropped; a value that isn't a list counts as empty.
  */
 export function settingsWithAppended(

@@ -226,11 +226,11 @@ class OperationsTest {
 
     @Test
     fun scans() {
-        val scans = client.codes.scans("cm5abc123", ScanRange.DAYS_90, limit = 10, before = "2026-11-01T00:00:00.000Z")
+        val scans = client.codes.scans("cm5abc123", ScanRange.MONTHS_6, limit = 10, before = "2026-11-01T00:00:00.000Z")
         val example = data("getCodeScans")
         assertEquals(example.text("total").toLong(), scans.total)
         assertEquals(example.getValue("series").jsonArray.size, scans.series.size)
-        assertEquals(listOf("90d", "10", "2026-11-01T00:00:00.000Z"), listOf("range", "limit", "before").map { mock.calls.single().query(it) })
+        assertEquals(listOf("6m", "10", "2026-11-01T00:00:00.000Z"), listOf("range", "limit", "before").map { mock.calls.single().query(it) })
     }
 
     @Test

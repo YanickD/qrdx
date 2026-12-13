@@ -8,17 +8,21 @@ import { describe, expect, it } from "vitest";
 import { PLAN_LIMITS, PLANS, UNLIMITED } from "@/lib/plans";
 import { PRODUCT_FACTS } from "@/lib/product-facts";
 import {
-  FREE_SCAN_HISTORY_YEARS,
+  FREE_SCAN_HISTORY_MONTHS,
+  longestMonthsInDays,
   SCAN_HISTORY_DAYS,
   scanHistoryLabel,
-  scanHistoryYears,
+  scanHistoryMonths,
 } from "@/lib/scan-history";
 
 const app = join(import.meta.dirname, "..", "..");
 
 describe("scan history by plan", () => {
-  it("is 1 year on Free and unlimited on Pro and Business", () => {
-    expect(PLAN_LIMITS.free.analyticsRetentionDays).toBe(365);
+  it("is 6 months on Free and unlimited on Pro and Business", () => {
+    expect(FREE_SCAN_HISTORY_MONTHS).toBe(6);
+    // The longest 6 calendar months in a row (July to December): never
+    // less than 6 months back, whichever month it is.
+    expect(PLAN_LIMITS.free.analyticsRetentionDays).toBe(184);
     expect(PLAN_LIMITS.pro.analyticsRetentionDays).toBe(UNLIMITED);
     expect(PLAN_LIMITS.business.analyticsRetentionDays).toBe(UNLIMITED);
   });
@@ -29,8 +33,31 @@ describe("scan history by plan", () => {
         SCAN_HISTORY_DAYS[plan],
       );
     }
-    expect(FREE_SCAN_HISTORY_YEARS).toBe(1);
-    expect(PRODUCT_FACTS.freeScanHistoryYears).toBe(FREE_SCAN_HISTORY_YEARS);
+    expect(PRODUCT_FACTS.freeScanHistoryMonths).toBe(FREE_SCAN_HISTORY_MONTHS);
+    expect(scanHistoryMonths(SCAN_HISTORY_DAYS.free)).toBe(
+      FREE_SCAN_HISTORY_MONTHS,
+    );
+  });
+
+  it("never reaches less far back than as many calendar months, from any day", () => {
+    const days = SCAN_HISTORY_DAYS.free;
+    const DAY = 24 * 60 * 60 * 1000;
+    // Every day of four years, leap day included.
+    for (
+      let time = Date.UTC(2024, 0, 1);
+      time < Date.UTC(2028, 0, 1);
+      time += DAY
+    ) {
+      const now = new Date(time);
+      const monthsBack = Date.UTC(
+        now.getUTCFullYear(),
+        now.getUTCMonth() - FREE_SCAN_HISTORY_MONTHS,
+        now.getUTCDate(),
+      );
+      expect((time - monthsBack) / DAY, now.toISOString()).toBeLessThanOrEqual(
+        days,
+      );
+    }
   });
 
   it("never gets shorter on a more expensive plan", () => {
@@ -67,15 +94,24 @@ describe("scan history by plan", () => {
 });
 
 describe("scanHistoryLabel", () => {
-  it("writes days, years and unlimited as English copy does", () => {
+  it("writes months, days, years and unlimited as English copy does", () => {
+    expect(scanHistoryLabel(184)).toBe("6 months");
+    expect(scanHistoryLabel(31)).toBe("1 month");
     expect(scanHistoryLabel(365)).toBe("1 year");
     expect(scanHistoryLabel(3 * 365)).toBe("3 years");
     expect(scanHistoryLabel(90)).toBe("90 days");
+    expect(scanHistoryLabel(180)).toBe("180 days");
     expect(scanHistoryLabel(1)).toBe("1 day");
     expect(scanHistoryLabel(UNLIMITED)).toBe("unlimited");
-    expect(scanHistoryYears(730)).toBe(2);
-    expect(scanHistoryYears(90)).toBeNull();
-    expect(scanHistoryYears(UNLIMITED)).toBeNull();
+  });
+
+  it("counts months by the longest run of calendar months", () => {
+    expect(longestMonthsInDays(1)).toBe(31);
+    expect(longestMonthsInDays(6)).toBe(184);
+    expect(longestMonthsInDays(12)).toBe(366);
+    expect(scanHistoryMonths(184)).toBe(6);
+    expect(scanHistoryMonths(180)).toBeNull();
+    expect(scanHistoryMonths(UNLIMITED)).toBeNull();
   });
 });
 

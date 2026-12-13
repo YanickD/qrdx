@@ -20,12 +20,13 @@ import {
   useSyncExternalStore,
 } from "react";
 import { markSpotlightSeen } from "@/actions/spotlights";
-import { appendRecent, storedList } from "@/lib/changelog-feed";
 import {
   activeSpotlight,
+  appendRecent,
   SPOTLIGHTS_LIMIT,
   type SpotlightId,
   spotlightStorageKey,
+  storedList,
 } from "@/lib/spotlights";
 import { useDialogOpen } from "./open-dialogs";
 

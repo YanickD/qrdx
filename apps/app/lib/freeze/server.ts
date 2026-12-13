@@ -9,9 +9,9 @@ import {
   organization,
   proPreview,
   qrCode,
+  qrScan,
   subscription,
 } from "@repo/database";
-import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import {
   and,
   count,
@@ -37,6 +37,7 @@ import { ValidationError } from "@/types/errors";
 import {
   canKeepAgainAt,
   FREEZE_EFFECTIVE_AT,
+  FROZEN_ANALYTICS_MESSAGE,
   FROZEN_CODE_MESSAGE,
   FROZEN_PAGE_MESSAGE,
   type FreezeCode,
@@ -48,15 +49,16 @@ import {
 // Applies lib/freeze/rule.ts to a workspace's rows: which active codes are
 // frozen (qr_code.frozen_at) is worked out here and nowhere else, from the
 // plan, the limit, when the workspace moved to Free, its exemption, and
-// the codes' scans, choices and cooldowns. The redirect (app/q/[slug]/
-// resolve.ts, through ./read.ts) and every edit path read the column; they
-// never decide. Called after billing changes (./billing.ts), after a member
-// change (lib/plans.ts registers it with packages/auth), when codes are
-// archived, trashed, restored, deleted or moved, when the owner chooses
-// which codes to keep, and once more before a frozen row refuses an edit or
-// drops a scan, so a row left stale by a plan change with no event heals
-// itself. Page renders read readFreezeStatus, which never throws and reads
-// nothing for a workspace on a paid plan.
+// the codes' scans, choices and cooldowns. Every edit path and every read
+// of a code's analytics read the column; they never decide. The redirect
+// never reads it: a frozen code records its scans like any other
+// (app/q/[slug]/resolve.ts). Called after billing changes (./billing.ts),
+// after a member change (lib/plans.ts registers it with packages/auth), when
+// codes are archived, trashed, restored, deleted or moved, when the owner
+// chooses which codes to keep, and once more before a frozen row refuses an
+// edit or locks its analytics, so a row left stale by a plan change with no
+// event heals itself. Page renders read readFreezeStatus, which never throws
+// and reads nothing for a workspace on a paid plan.
 //
 // Two columns may not exist on an older database (their SQL in the pull
 // request): the cooldown (qr_code.kept_left_at) and the exemption
@@ -98,6 +100,34 @@ const NOTHING: FreezeStatus = {
 /** 402 CODE_FROZEN: the one answer every edit path gives a frozen code. */
 export function frozenError(): HttpError {
   return new HttpError(402, "CODE_FROZEN", FROZEN_CODE_MESSAGE);
+}
+
+/** What a locked read still says about the code: the scans recorded so far. */
+export interface LockedCode {
+  id: string;
+  frozen?: boolean | null;
+  scanCount?: number;
+  lastScannedAt?: Date | null;
+}
+
+/**
+ * The same code for a read of a frozen code's analytics, said about them,
+ * with the total its lock shows (`data.scanCount`, `data.lastScannedAt`).
+ */
+export function frozenAnalyticsError(code?: LockedCode): HttpError {
+  return new HttpError(
+    402,
+    "CODE_FROZEN",
+    FROZEN_ANALYTICS_MESSAGE,
+    undefined,
+    undefined,
+    code?.scanCount === undefined
+      ? undefined
+      : {
+          scanCount: code.scanCount,
+          lastScannedAt: code.lastScannedAt?.toISOString() ?? null,
+        },
+  );
 }
 
 /** The same code for a page whose only openers are frozen, said about the page. */
@@ -183,6 +213,31 @@ export async function assertNotFrozen(
   if (!code.frozenAt) return;
   await syncFreeze(scope);
   if (await frozenAtOf(code.id)) throw frozenError();
+}
+
+/**
+ * Whether a code's analytics are locked: it's frozen over a Free limit
+ * (./rule.ts). Its scans are recorded like any code's; reading them needs
+ * an upgrade, or keeping the code. A frozen row can be stale when the plan
+ * changed with no event, so the workspace is brought in line first, as for
+ * an edit, and only a code still frozen after that is locked. The full
+ * account export never asks (lib/account/export).
+ */
+export async function isAnalyticsLocked(
+  scope: FreezeScope,
+  code: LockedCode,
+): Promise<boolean> {
+  if (!code.frozen) return false;
+  await syncFreeze(scope);
+  return Boolean(await frozenAtOf(code.id));
+}
+
+/** Throws CODE_FROZEN for a read of a frozen code's analytics (the API, MCP, exports). */
+export async function assertAnalyticsUnlocked(
+  scope: FreezeScope,
+  code: LockedCode,
+): Promise<void> {
+  if (await isAnalyticsLocked(scope, code)) throw frozenAnalyticsError(code);
 }
 
 /**
@@ -321,6 +376,40 @@ async function keptLeftAtOf(ids: string[]): Promise<Map<string, Date | null>> {
   );
 }
 
+/**
+ * The scans each frozen code recorded since it was frozen. Frozen codes
+ * record scans like any code, but the ranking counts only those from before
+ * their freeze, so a kept code is never pushed out by them. Codes frozen by
+ * one sync share its time: one grouped count per freeze time, not per code.
+ */
+async function scansSinceFrozen(
+  rows: { id: string; frozenAt: Date | null }[],
+): Promise<Map<string, number>> {
+  const byFreeze = new Map<number, string[]>();
+  for (const row of rows) {
+    if (!row.frozenAt) continue;
+    const at = row.frozenAt.getTime();
+    byFreeze.set(at, [...(byFreeze.get(at) ?? []), row.id]);
+  }
+  const since = new Map<string, number>();
+  for (const [at, ids] of byFreeze) {
+    for (const part of chunks(ids)) {
+      const counted = await db
+        .select({ id: qrScan.qrCodeId, total: count() })
+        .from(qrScan)
+        .where(
+          and(
+            inArray(qrScan.qrCodeId, part),
+            gte(qrScan.scannedAt, new Date(at)),
+          ),
+        )
+        .groupBy(qrScan.qrCodeId);
+      for (const row of counted) since.set(row.id, Number(row.total));
+    }
+  }
+  return since;
+}
+
 async function countWhere(where: SQL): Promise<number> {
   const [row] = await db.select({ total: count() }).from(qrCode).where(where);
   return row?.total ?? 0;
@@ -426,10 +515,11 @@ async function thawWorkspace(scope: FreezeScope): Promise<void> {
  * Free left behind. A Free workspace under its limit, or from before the
  * effective date, reads a count and a stamp and writes nothing (unless rows
  * were frozen earlier, which it thaws). An affected workspace whose frozen
- * count already matches is left as it is without reading its codes (frozen
- * codes gain no scans, so the ranking can't change); `force` re-splits
- * anyway, after a choice. Pass `plan` when it's already known. Page renders
- * use readFreezeStatus instead.
+ * count already matches is left as it is without reading its codes (a
+ * frozen code ranks by its scans up to its freeze, so the scans it records
+ * since can't change the ranking); `force` re-splits anyway, after a
+ * choice. Pass `plan` when it's already known. Page renders use
+ * readFreezeStatus instead.
  */
 export async function syncFreeze(
   scope: FreezeScope,
@@ -507,8 +597,11 @@ export async function syncFreeze(
     .from(qrCode)
     .where(activeCodesOf(scope));
   const cooldowns = await keptLeftAtOf(rows.map((row) => row.id));
+  const sinceFrozen = await scansSinceFrozen(rows);
   const codes: (FreezeCode & { frozenAt: Date | null })[] = rows.map((row) => ({
     ...row,
+    // A frozen code ranks by the scans it had when it was frozen (./rule.ts).
+    scanCount: Math.max(0, row.scanCount - (sinceFrozen.get(row.id) ?? 0)),
     keptLeftAt: cooldowns.get(row.id) ?? null,
   }));
   const outcome = splitKeptAndFrozen({
@@ -554,6 +647,15 @@ export async function readFreezeStatus(
 }
 
 /**
+ * Whether reads across the workspace (scan streams, the Google Sheets export
+ * of every code) leave frozen codes out: something is frozen on Free. Reads
+ * nothing on a paid plan and never throws (readFreezeStatus).
+ */
+export async function leavesFrozenOut(scope: FreezeScope): Promise<boolean> {
+  return (await readFreezeStatus(scope)).frozen > 0;
+}
+
+/**
  * syncFreeze after a change that can move codes in or out of the active
  * set (archive, trash, restore, delete, a move between workspaces) or
  * change the plan (a member change): a failure is logged, never thrown, so
@@ -568,23 +670,6 @@ export async function resyncFreeze(scope: FreezeScope): Promise<void> {
       organizationId: scope.organizationId,
     });
   }
-}
-
-// A scan of a frozen code re-checks its workspace after the response, at
-// most once in a while per workspace, so a row left frozen by a plan change
-// with no event thaws by itself and the next scan counts.
-const scanResyncLimiter = createRateLimiter({
-  limiter: slidingWindow(1, "5 m"),
-});
-
-export async function resyncAfterFrozenScan(scope: FreezeScope): Promise<void> {
-  try {
-    const key = `freeze:scan:${scope.organizationId ?? scope.userId}`;
-    if (!(await scanResyncLimiter.limit(key)).success) return;
-  } catch {
-    // The limiter being down is no reason to skip the check.
-  }
-  await resyncFreeze(scope);
 }
 
 /** One active code of the workspace, as "Choose which codes to keep" lists it. */
@@ -605,7 +690,7 @@ export interface KeepableCodesPage {
   codes: KeepableCode[];
   /** Active codes the limit applies to */
   total: number;
-  /** Of them, kept (editable and measured) now */
+  /** Of them, kept (editable, with readable analytics) now */
   kept: number;
 }
 
@@ -724,8 +809,8 @@ const SHORT_DAY = new Intl.DateTimeFormat("en-US", {
 
 /**
  * Saves the owner's choice a page at a time: `keep` are codes to keep
- * editable and measured, `drop` codes to stop keeping; codes on other
- * pages keep their place. Every id must be an active code the limit
+ * editable with readable analytics, `drop` codes to stop keeping; codes on
+ * other pages keep their place. Every id must be an active code the limit
  * applies to. The kept set never grows past the limit: a code can only be
  * kept once another was dropped, so nothing is displaced unseen. A code
  * still in its cooldown can't be kept, and at most the limit's worth of

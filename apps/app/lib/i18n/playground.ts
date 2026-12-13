@@ -42,7 +42,6 @@ export const CODE_BUILDER_NAMESPACES = [
 export const EDITOR_NAMESPACES = [
   "editor",
   ...CODE_BUILDER_NAMESPACES,
-  "app.shell.whatsNew",
   "playground",
   "scanChecker",
   "limits",

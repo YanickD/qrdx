@@ -29,6 +29,7 @@ import {
   type SplitBreakdownPlan,
   splitBreakdownPlans,
 } from "@/lib/redirect/routing";
+import { scanHistoryMonths } from "@/lib/scan-history";
 import {
   getLanguageBreakdown,
   getScanTimeBreakdown,
@@ -88,26 +89,31 @@ export function TimeCard({
   const { weekdays } = use(scanLabels(use(getAppLocale())));
   const busiestHour = time.hours.indexOf(Math.max(...time.hours));
   const total = time.hours.reduce((sum, value) => sum + value, 0);
+  // "Last 6 months" for a range of whole months, as its button says.
+  const months = scanHistoryMonths(days);
+  const hour = HOURS[busiestHour];
+  const { timeZone } = time;
+  let description: string;
+  if (since) {
+    description =
+      total > 0
+        ? t("sinceDateBusiest", { date: since, timeZone, hour })
+        : t("sinceDate", { date: since, timeZone });
+  } else if (months !== null) {
+    description =
+      total > 0
+        ? t("lastMonthsBusiest", { months, timeZone, hour })
+        : t("lastMonths", { months, timeZone });
+  } else {
+    description =
+      total > 0
+        ? t("lastDaysBusiest", { days, timeZone, hour })
+        : t("lastDays", { days, timeZone });
+  }
   return (
     <PageSection
       action={switcher}
-      description={
-        since
-          ? total > 0
-            ? t("sinceDateBusiest", {
-                date: since,
-                timeZone: time.timeZone,
-                hour: HOURS[busiestHour],
-              })
-            : t("sinceDate", { date: since, timeZone: time.timeZone })
-          : total > 0
-            ? t("lastDaysBusiest", {
-                days,
-                timeZone: time.timeZone,
-                hour: HOURS[busiestHour],
-              })
-            : t("lastDays", { days, timeZone: time.timeZone })
-      }
+      description={description}
       title={t("whenPeopleScan")}
     >
       <div className="grid gap-6 md:grid-cols-2">

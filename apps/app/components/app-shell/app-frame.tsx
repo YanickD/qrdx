@@ -37,8 +37,8 @@ function useNarrow(): boolean {
 
 /**
  * The app's frame, in the clean look (styles/clean-app.css): the side column
- * (full height: the logo and the workspace switcher on top, the areas'
- * links, the notices, Collapse) beside the page column (a 56px top bar,
+ * (full height: the logo on top, the areas' links, then the workspace
+ * switcher, the notices and Collapse) beside the page column (a 56px top bar,
  * then the page). The column is 248px, a 64px rail of icons below 1180px
  * or when collapsed (remembered in this browser); below 768px it opens as
  * a drawer from the top bar instead. The root carries .qx-clean and
