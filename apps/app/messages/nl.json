@@ -6224,7 +6224,6 @@
           "whilePausedScansGoTo": "Tijdens de pauze gaan scans naar je terugval-URL of naar een neutrale pagina met “deze campagne is gepauzeerd”. Beschikbaar in elk abonnement.",
           "lifecycleOnPlan": "Wachtwoorden, start- en einddatums, scanlimieten en terugval-URL’s zijn onderdeel van {plan}.",
           "lifecycleOnPaidPlan": "Wachtwoorden, start- en einddatums, scanlimieten en terugval-URL’s zijn onderdeel van een betaald abonnement.",
-          "upgrade": "Upgraden",
           "removePassword": "Wachtwoord verwijderen",
           "visitorsTypeItOnceThat": "Bezoekers typen het één keer in; die browser blijft 6 uur ontgrendeld. Minimaal 4 tekens.",
           "clear": "Wissen",
@@ -6333,7 +6332,6 @@
           "preciseLocationTurnedOff": "Exacte locatie uitgezet"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "Exacte scanlocaties, van scanners die ervoor kiezen ze te delen, zijn onderdeel van {value}.",
           "preciseLocationsCouldntBeLoaded": "Exacte locaties konden nu niet worden geladen.",
           "turnItOnInSettings": "Zet het aan in Instellingen",
           "noOneSharedTheirLocation": "Niemand heeft in deze periode een locatie gedeeld.",
@@ -8416,10 +8414,8 @@
           "page": {
             "theClientPortalIsntAvailable": "Het klantenportaal is nog niet beschikbaar op deze server.",
             "theClientPortalIsOff": "Het klantenportaal is niet beschikbaar op deze server, dus klanten kunnen het niet openen. Je kunt ze nog wel verwijderen.",
-            "theClientPortalIsPart": "Het klantenportaal maakt deel uit van {business}",
             "inviteAClientByEmail": "Nodig een klant uit via e-mail en kies de mappen die diegene ziet: de codes, scananalyses en gehoste pagina’s, alleen-lezen, onder jouw naam, logo en kleur.",
             "askAWorkspaceOwnerOr": "Vraag een eigenaar van de workspace of een lid met factureringsrechten om te upgraden.",
-            "howTheClientPortalWorks": "Zo werkt het klantenportaal",
             "thisWorkspacesPlanNoLonger": "Het abonnement van deze workspace bevat het klantenportaal niet meer. Klanten kunnen het pas weer openen als de workspace weer op {business} zit. Je kunt ze nog wel verwijderen.",
             "portalAddress": "Portaaladres",
             "clientsSignInHereWith": "Klanten melden zich hier aan met een eenmalige code die naar het uitgenodigde e-mailadres wordt gestuurd. Ze zien alleen hun eigen mappen en kunnen niets wijzigen.",
@@ -8583,10 +8579,7 @@
             "all": "Alle",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} endpoints",
             "docs": "Documentatie",
-            "webhooksArePartOfBusiness": "Webhooks zijn onderdeel van Business",
-            "getASignedHttpsRequest": "Ontvang een ondertekend HTTPS-verzoek zodra er iets gebeurt: scans (elke minuut gebundeld), mijlpalen voor scans, nieuwe of gewijzigde codes en formulierinzendingen. Koppel Zapier, Make of n8n met REST hooks en post meldingen naar Slack of Discord.",
             "teamFeaturesFollowThePlan": "Teamfuncties volgen het abonnement van de eigenaren van het team. Een teameigenaar met Business ontgrendelt webhooks voor het team.",
-            "howWebhooksWork": "Hoe webhooks werken",
             "yourEndpointsAreKeptBut": "Je endpoints blijven bewaard, maar er wordt niets verzonden totdat de werkruimte weer op Business zit. Je kunt ze nog wel verwijderen.",
             "onlyTeamOwnersAndAdmins": "Alleen teameigenaren en beheerders kunnen endpoints toevoegen, wijzigen of testen.",
             "sendScansNewAndChanged": "Stuur scans, nieuwe en gewijzigde codes en formulierreacties naar je eigen server, Zapier of Make.",

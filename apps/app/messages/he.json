@@ -6224,7 +6224,6 @@
           "whilePausedScansGoTo": "בזמן ההשהיה, סריקות מופנות לכתובת הגיבוי שלך, או לדף ניטרלי עם הכיתוב “הקמפיין הזה מושהה”. זמין בכל התוכניות.",
           "lifecycleOnPlan": "סיסמאות, תאריכי התחלה וסיום, מגבלות סריקה וכתובות גיבוי כלולים בתוכנית {plan}.",
           "lifecycleOnPaidPlan": "סיסמאות, תאריכי התחלה וסיום, מגבלות סריקה וכתובות גיבוי כלולים בתוכנית בתשלום.",
-          "upgrade": "שדרוג",
           "removePassword": "הסרת סיסמה",
           "visitorsTypeItOnceThat": "המבקרים מקלידים אותה פעם אחת; הגישה מהדפדפן הזה תישאר פתוחה למשך 6 שעות. לפחות 4 תווים.",
           "clear": "ניקוי",
@@ -6333,7 +6332,6 @@
           "preciseLocationTurnedOff": "המיקום המדויק כובה"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "מיקומי סריקה מדויקים, מסורקים שבוחרים לשתף אותם, כלולים בתוכנית {value}.",
           "preciseLocationsCouldntBeLoaded": "לא ניתן לטעון כרגע את המיקומים המדויקים.",
           "turnItOnInSettings": "להפעלה בהגדרות",
           "noOneSharedTheirLocation": "אף אחד לא שיתף מיקום בתקופה הזו.",
@@ -8416,10 +8414,8 @@
           "page": {
             "theClientPortalIsntAvailable": "פורטל הלקוחות עדיין לא זמין בשרת הזה.",
             "theClientPortalIsOff": "פורטל הלקוחות לא זמין בשרת הזה, ולכן לקוחות לא יכולים לפתוח אותו. עדיין אפשר להסיר אותם.",
-            "theClientPortalIsPart": "פורטל הלקוחות הוא חלק מתוכנית {business}",
             "inviteAClientByEmail": "להזמין לקוח באימייל ולבחור אילו תיקיות הוא יראה: הקודים שלו, ניתוח הסריקות והדפים המתארחים, לקריאה בלבד, תחת השם, הלוגו והצבע שלך.",
             "askAWorkspaceOwnerOr": "יש לבקש מבעל סביבת העבודה או מחבר צוות עם הרשאות חיוב לשדרג.",
-            "howTheClientPortalWorks": "איך פורטל הלקוחות עובד",
             "thisWorkspacesPlanNoLonger": "התוכנית של סביבת העבודה הזו כבר אינה כוללת את פורטל הלקוחות. לקוחות לא יכולים לפתוח אותו עד שסביבת העבודה תחזור לתוכנית {business}. עדיין אפשר להסיר אותם.",
             "portalAddress": "כתובת הפורטל",
             "clientsSignInHereWith": "לקוחות נכנסים כאן באמצעות קוד חד-פעמי שנשלח לכתובת שהוזמנה. הם רואים רק את התיקיות שלהם ולא יכולים לשנות דבר.",
@@ -8583,10 +8579,7 @@
             "all": "הכול",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} נקודות קצה",
             "docs": "תיעוד",
-            "webhooksArePartOfBusiness": "Webhooks כלולים ב-Business",
-            "getASignedHttpsRequest": "קבל בקשת HTTPS חתומה ברגע שמשהו קורה: סריקות (באצווה כל דקה), אבני דרך של סריקות, קודים חדשים או ששונו ושליחות של טפסים. אפשר לחבר את Zapier, Make או n8n באמצעות REST hooks, ולשלוח התראות ל-Slack או ל-Discord.",
             "teamFeaturesFollowThePlan": "יכולות הצוות נקבעות לפי התוכנית של בעלי הצוות. בעלים של צוות בתוכנית Business פותח Webhooks עבור הצוות.",
-            "howWebhooksWork": "איך Webhooks עובדים",
             "yourEndpointsAreKeptBut": "נקודות הקצה שלך נשמרות, אך שום דבר לא נשלח עד שסביבת העבודה תחזור להיות ב-Business. עדיין אפשר למחוק אותן.",
             "onlyTeamOwnersAndAdmins": "רק בעלים ומנהלים של הצוות יכולים להוסיף, לשנות או לבדוק נקודות קצה.",
             "sendScansNewAndChanged": "שליחת סריקות, קודים חדשים ושונו ותגובות לטפסים לשרת שלך, ל-Zapier או ל-Make.",

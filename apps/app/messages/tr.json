@@ -6224,7 +6224,6 @@
           "whilePausedScansGoTo": "Duraklatıldığında taramalar yedek URL’nize veya tarafsız bir \"bu kampanya duraklatıldı\" sayfasına yönlenir. Tüm planlarda kullanılabilir.",
           "lifecycleOnPlan": "Parolalar, başlangıç ve bitiş tarihleri, tarama sınırları ve yedek URL’ler {plan} planına dahildir.",
           "lifecycleOnPaidPlan": "Parolalar, başlangıç ve bitiş tarihleri, tarama sınırları ve yedek URL’ler ücretli planlara dahildir.",
-          "upgrade": "Yükselt",
           "removePassword": "Parolayı kaldır",
           "visitorsTypeItOnceThat": "Ziyaretçiler bunu bir kez girer; o tarayıcının kilidi 6 saat açık kalır. En az 4 karakter.",
           "clear": "Temizle",
@@ -6333,7 +6332,6 @@
           "preciseLocationTurnedOff": "Hassas konum kapatıldı"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "Paylaşmayı seçen tarayıcılardan gelen hassas tarama konumları {value} kapsamındadır.",
           "preciseLocationsCouldntBeLoaded": "Hassas konumlar şu anda yüklenemedi.",
           "turnItOnInSettings": "Ayarlar’dan açın",
           "noOneSharedTheirLocation": "Bu dönemde kimse konumunu paylaşmadı.",
@@ -8416,10 +8414,8 @@
           "page": {
             "theClientPortalIsntAvailable": "Müşteri portalı bu sunucuda henüz kullanılamıyor.",
             "theClientPortalIsOff": "Müşteri portalı bu sunucuda kullanılamadığı için müşteriler portalı açamaz. Yine de onları kaldırabilirsiniz.",
-            "theClientPortalIsPart": "Müşteri portalı {business} planına dahildir",
             "inviteAClientByEmail": "Bir müşteriyi e-postayla davet edin ve görecekleri klasörleri seçin: kodları, tarama analitiği ve barındırılan sayfaları, yalnızca okunabilir şekilde, sizin adınız, logonuz ve renginizle.",
             "askAWorkspaceOwnerOr": "Lütfen bir çalışma alanı sahibinden veya faturalandırma üyesinden planı yükseltmesini isteyin.",
-            "howTheClientPortalWorks": "Müşteri portalı nasıl çalışır",
             "thisWorkspacesPlanNoLonger": "Bu çalışma alanının planı artık müşteri portalını içermiyor. Çalışma alanı yeniden {business} planına geçene kadar müşteriler portalı açamaz. Yine de onları kaldırabilirsiniz.",
             "portalAddress": "Portal adresi",
             "clientsSignInHereWith": "Müşteriler buradan, davet ettiğiniz adrese gönderilen tek kullanımlık kodla giriş yapar. Yalnızca kendi klasörlerini görür ve hiçbir şeyi değiştiremez.",
@@ -8583,10 +8579,7 @@
             "all": "Tümü",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} uç nokta",
             "docs": "Belgeler",
-            "webhooksArePartOfBusiness": "Webhook’lar Business’a dahildir",
-            "getASignedHttpsRequest": "Bir şey olduğu anda imzalı bir HTTPS isteği alın: taramalar (her dakika toplu halde), tarama dönüm noktaları, yeni veya değişen kodlar ve form gönderimleri. Zapier, Make veya n8n’i REST hook’larla bağlayın ve uyarıları Slack ya da Discord’a gönderin.",
             "teamFeaturesFollowThePlan": "Ekip özellikleri ekip sahiplerinin planını izler. Business planındaki bir ekip sahibi, ekip için webhook’ların kilidini açar.",
-            "howWebhooksWork": "Webhook’lar nasıl çalışır",
             "yourEndpointsAreKeptBut": "Uç noktalarınız korunur ancak çalışma alanı yeniden Business planına geçene kadar hiçbir şey gönderilmez. Yine de bunları silebilirsiniz.",
             "onlyTeamOwnersAndAdmins": "Uç noktaları yalnızca ekip sahipleri ve yöneticiler ekleyebilir, değiştirebilir veya test edebilir.",
             "sendScansNewAndChanged": "Taramaları, yeni ve değişen kodları ve form yanıtlarını kendi sunucunuza, Zapier’e veya Make’e gönderin.",

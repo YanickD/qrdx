@@ -6224,7 +6224,6 @@
           "whilePausedScansGoTo": "暫停期間，掃描會前往你的備用網址，或顯示中性的「此活動已暫停」頁面。所有方案皆可使用。",
           "lifecycleOnPlan": "密碼、開始與結束日期、掃描次數上限和備用網址屬於 {plan} 的內容。",
           "lifecycleOnPaidPlan": "密碼、開始與結束日期、掃描次數上限和備用網址屬於付費方案的內容。",
-          "upgrade": "升級",
           "removePassword": "移除密碼",
           "visitorsTypeItOnceThat": "訪客只需輸入一次，該瀏覽器會保持解鎖 6 小時。至少 4 個字元。",
           "clear": "清除",
@@ -6333,7 +6332,6 @@
           "preciseLocationTurnedOff": "已關閉精確位置"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "來自選擇分享位置的掃描者的精確掃描位置，屬於 {value}。",
           "preciseLocationsCouldntBeLoaded": "目前無法載入精確位置。",
           "turnItOnInSettings": "前往設定開啟",
           "noOneSharedTheirLocation": "此期間沒有人分享位置。",
@@ -8416,10 +8414,8 @@
           "page": {
             "theClientPortalIsntAvailable": "此伺服器目前尚未提供客戶入口。",
             "theClientPortalIsOff": "此伺服器未提供客戶入口，因此客戶無法開啟。您仍可移除客戶。",
-            "theClientPortalIsPart": "客戶入口屬於 {business} 方案",
             "inviteAClientByEmail": "透過電子郵件邀請客戶，並選擇他們可查看的資料夾：包含其 QR 碼、掃描分析與託管頁面，僅供檢視，並以您的名稱、標誌和顏色呈現。",
             "askAWorkspaceOwnerOr": "請洽工作區擁有者或帳務成員升級方案。",
-            "howTheClientPortalWorks": "客戶入口的運作方式",
             "thisWorkspacesPlanNoLonger": "此工作區的方案已不包含客戶入口。在工作區再次升級為 {business} 之前，客戶無法開啟入口。您仍可移除客戶。",
             "portalAddress": "入口網址",
             "clientsSignInHereWith": "客戶會在此使用寄到受邀電子郵件地址的一次性驗證碼登入。他們只能看到自己的資料夾，且無法變更任何內容。",
@@ -8583,10 +8579,7 @@
             "all": "全部",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} 個端點",
             "docs": "文件",
-            "webhooksArePartOfBusiness": "Webhook 為 Business 方案功能",
-            "getASignedHttpsRequest": "事件一發生，就會收到一則已簽署的 HTTPS 請求：掃描（每分鐘批次傳送）、掃描里程碑、新增或變更的 QR 碼，以及表單提交。可透過 REST hook 串接 Zapier、Make 或 n8n，並將通知發佈到 Slack 或 Discord。",
             "teamFeaturesFollowThePlan": "團隊功能依團隊擁有者的方案而定。只要有一位團隊擁有者使用 Business，團隊就能使用 Webhook。",
-            "howWebhooksWork": "Webhook 運作方式",
             "yourEndpointsAreKeptBut": "你的端點會保留，但在工作區重新升級至 Business 之前不會傳送任何內容。你仍可刪除。",
             "onlyTeamOwnersAndAdmins": "只有團隊擁有者和管理員能新增、變更或測試端點。",
             "sendScansNewAndChanged": "將掃描、新增與變更的 QR 碼，以及表單回應傳送到你自己的伺服器、Zapier 或 Make。",

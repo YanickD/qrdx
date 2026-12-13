@@ -6224,7 +6224,6 @@
           "whilePausedScansGoTo": "रोके जाने पर स्कैन आपके फ़ॉलबैक URL पर जाते हैं, या \"यह कैंपेन रोका गया है\" वाले सामान्य पेज पर। यह सभी प्लान में उपलब्ध है।",
           "lifecycleOnPlan": "पासवर्ड, शुरू और खत्म होने की तारीखें, स्कैन सीमा और फ़ॉलबैक URL {plan} में शामिल हैं।",
           "lifecycleOnPaidPlan": "पासवर्ड, शुरू और खत्म होने की तारीखें, स्कैन सीमा और फ़ॉलबैक URL पेड प्लान में शामिल हैं।",
-          "upgrade": "अपग्रेड करें",
           "removePassword": "पासवर्ड हटाएँ",
           "visitorsTypeItOnceThat": "विज़िटर इसे एक बार डालते हैं, फिर वह ब्राउज़र 6 घंटे तक अनलॉक रहता है। कम से कम 4 अक्षर।",
           "clear": "हटाएँ",
@@ -6333,7 +6332,6 @@
           "preciseLocationTurnedOff": "सटीक लोकेशन बंद की गई"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "सटीक स्कैन लोकेशन, उन स्कैनर से जो इन्हें शेयर करना चुनते हैं, {value} का हिस्सा हैं।",
           "preciseLocationsCouldntBeLoaded": "सटीक लोकेशन अभी लोड नहीं हो सकीं।",
           "turnItOnInSettings": "सेटिंग्स में चालू करें",
           "noOneSharedTheirLocation": "इस अवधि में किसी ने अपनी लोकेशन शेयर नहीं की।",
@@ -8416,10 +8414,8 @@
           "page": {
             "theClientPortalIsntAvailable": "क्लाइंट पोर्टल अभी इस सर्वर पर उपलब्ध नहीं है।",
             "theClientPortalIsOff": "इस सर्वर पर क्लाइंट पोर्टल उपलब्ध नहीं है, इसलिए क्लाइंट इसे खोल नहीं सकते। आप उन्हें फिर भी हटा सकते हैं।",
-            "theClientPortalIsPart": "क्लाइंट पोर्टल {business} का हिस्सा है",
             "inviteAClientByEmail": "किसी क्लाइंट को ईमेल से आमंत्रित करें और चुनें कि वे कौन से फ़ोल्डर देख सकें: उनके कोड, स्कैन एनालिटिक्स और होस्टेड पेज, सिर्फ़ देखने के लिए, आपके नाम, लोगो और रंग के साथ।",
             "askAWorkspaceOwnerOr": "वर्कस्पेस के ओनर या बिलिंग सदस्य से अपग्रेड करने के लिए कहें।",
-            "howTheClientPortalWorks": "क्लाइंट पोर्टल कैसे काम करता है",
             "thisWorkspacesPlanNoLonger": "इस वर्कस्पेस के प्लान में अब क्लाइंट पोर्टल शामिल नहीं है। जब तक वर्कस्पेस फिर से {business} पर नहीं आता, क्लाइंट इसे खोल नहीं सकते। आप उन्हें अब भी हटा सकते हैं।",
             "portalAddress": "पोर्टल का पता",
             "clientsSignInHereWith": "क्लाइंट यहाँ उस पते पर भेजे गए एक बार वाले कोड से साइन इन करते हैं, जिस पर आपने उन्हें आमंत्रित किया था। वे सिर्फ़ अपने फ़ोल्डर देख सकते हैं और कुछ बदल नहीं सकते।",
@@ -8583,10 +8579,7 @@
             "all": "सभी",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} एंडपॉइंट",
             "docs": "डॉक्स",
-            "webhooksArePartOfBusiness": "Webhooks Business में शामिल हैं",
-            "getASignedHttpsRequest": "कुछ होते ही साइन किया हुआ HTTPS रिक्वेस्ट पाएं: स्कैन (हर मिनट बैच में), स्कैन माइलस्टोन, नए या बदले गए कोड और फ़ॉर्म सबमिशन। REST hooks से Zapier, Make या n8n कनेक्ट करें और Slack या Discord पर अलर्ट भेजें।",
             "teamFeaturesFollowThePlan": "टीम की सुविधाएं टीम के ओनर्स के प्लान के अनुसार चलती हैं। Business पर कोई टीम ओनर होने से टीम के लिए webhooks अनलॉक हो जाते हैं।",
-            "howWebhooksWork": "Webhooks कैसे काम करते हैं",
             "yourEndpointsAreKeptBut": "आपके एंडपॉइंट सुरक्षित रहेंगे, लेकिन वर्कस्पेस के दोबारा Business पर आने तक कुछ नहीं भेजा जाएगा। आप उन्हें अब भी डिलीट कर सकते हैं।",
             "onlyTeamOwnersAndAdmins": "केवल टीम ओनर और एडमिन ही एंडपॉइंट जोड़ सकते हैं, बदल सकते हैं या टेस्ट कर सकते हैं।",
             "sendScansNewAndChanged": "स्कैन, नए और बदले गए कोड और फ़ॉर्म रिस्पॉन्स अपने सर्वर, Zapier या Make पर भेजें।",

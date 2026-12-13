@@ -19931,10 +19931,6 @@
     "source": "bbbe6e2eff94",
     "status": "machine"
   },
-  "app.dashboard.codes.lifecyclePanelForm.upgrade": {
-    "source": "7ec0261b8e8a",
-    "status": "machine"
-  },
   "app.dashboard.codes.lifecyclePanelForm.removePassword": {
     "source": "ddaf79e10a50",
     "status": "machine"
@@ -20301,10 +20297,6 @@
   },
   "app.dashboard.codes.preciseLocationPanel.preciseLocationTurnedOff": {
     "source": "97333ea946e2",
-    "status": "machine"
-  },
-  "app.dashboard.codes.preciseLocationsCard.preciseScanLocationsFromScanners": {
-    "source": "2766fbb81472",
     "status": "machine"
   },
   "app.dashboard.codes.preciseLocationsCard.preciseLocationsCouldntBeLoaded": {
@@ -27319,20 +27311,12 @@
     "source": "5794745bfe8d",
     "status": "machine"
   },
-  "app.dashboard.settings.clients.page.theClientPortalIsPart": {
-    "source": "46d7a98dddf7",
-    "status": "machine"
-  },
   "app.dashboard.settings.clients.page.inviteAClientByEmail": {
     "source": "7bc05346f728",
     "status": "machine"
   },
   "app.dashboard.settings.clients.page.askAWorkspaceOwnerOr": {
     "source": "367621bce527",
-    "status": "machine"
-  },
-  "app.dashboard.settings.clients.page.howTheClientPortalWorks": {
-    "source": "eba701f82986",
     "status": "machine"
   },
   "app.dashboard.settings.clients.page.thisWorkspacesPlanNoLonger": {
@@ -27851,20 +27835,8 @@
     "source": "7af023c43013",
     "status": "machine"
   },
-  "app.dashboard.settings.webhooks.page.webhooksArePartOfBusiness": {
-    "source": "7d854048e043",
-    "status": "machine"
-  },
-  "app.dashboard.settings.webhooks.page.getASignedHttpsRequest": {
-    "source": "3aacfb02660b",
-    "status": "machine"
-  },
   "app.dashboard.settings.webhooks.page.teamFeaturesFollowThePlan": {
     "source": "e27482525916",
-    "status": "machine"
-  },
-  "app.dashboard.settings.webhooks.page.howWebhooksWork": {
-    "source": "53c0190b7544",
     "status": "machine"
   },
   "app.dashboard.settings.webhooks.page.yourEndpointsAreKeptBut": {

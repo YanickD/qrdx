@@ -6224,7 +6224,6 @@
           "whilePausedScansGoTo": "Khi tạm dừng, các lượt quét sẽ chuyển đến URL dự phòng của bạn hoặc một trang trung lập \"chiến dịch này đang tạm dừng\". Có sẵn ở mọi gói.",
           "lifecycleOnPlan": "Mật khẩu, ngày bắt đầu và kết thúc, giới hạn lượt quét và URL dự phòng thuộc gói {plan}.",
           "lifecycleOnPaidPlan": "Mật khẩu, ngày bắt đầu và kết thúc, giới hạn lượt quét và URL dự phòng thuộc các gói trả phí.",
-          "upgrade": "Nâng cấp",
           "removePassword": "Xóa mật khẩu",
           "visitorsTypeItOnceThat": "Khách truy cập chỉ cần nhập một lần; trình duyệt đó sẽ được mở khóa trong 6 giờ. Tối thiểu 4 ký tự.",
           "clear": "Xóa",
@@ -6333,7 +6332,6 @@
           "preciseLocationTurnedOff": "Đã tắt vị trí chính xác"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "Vị trí quét chính xác, từ những người quét chọn chia sẻ, nằm trong {value}.",
           "preciseLocationsCouldntBeLoaded": "Hiện chưa thể tải vị trí chính xác.",
           "turnItOnInSettings": "Bật trong Cài đặt",
           "noOneSharedTheirLocation": "Không ai chia sẻ vị trí trong khoảng thời gian này.",
@@ -8416,10 +8414,8 @@
           "page": {
             "theClientPortalIsntAvailable": "Cổng khách hàng hiện chưa có trên máy chủ này.",
             "theClientPortalIsOff": "Cổng khách hàng không có trên máy chủ này nên khách hàng không thể mở. Bạn vẫn có thể xóa họ.",
-            "theClientPortalIsPart": "Cổng khách hàng là một phần của gói {business}",
             "inviteAClientByEmail": "Mời khách hàng qua email và chọn các thư mục họ được xem: mã của họ, phân tích lượt quét và trang được lưu trữ, chỉ để xem, dưới tên, logo và màu của bạn.",
             "askAWorkspaceOwnerOr": "Hãy nhờ chủ sở hữu không gian làm việc hoặc thành viên phụ trách thanh toán nâng cấp.",
-            "howTheClientPortalWorks": "Cổng khách hàng hoạt động thế nào",
             "thisWorkspacesPlanNoLonger": "Gói hiện tại của không gian làm việc này không còn bao gồm cổng khách hàng. Khách hàng không thể mở cổng cho đến khi không gian làm việc dùng lại gói {business}. Bạn vẫn có thể xóa họ.",
             "portalAddress": "Địa chỉ cổng",
             "clientsSignInHereWith": "Khách hàng đăng nhập tại đây bằng mã dùng một lần gửi đến địa chỉ email bạn đã mời. Họ chỉ thấy các thư mục của mình và không thể thay đổi gì.",
@@ -8583,10 +8579,7 @@
             "all": "Tất cả",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} endpoint",
             "docs": "Tài liệu",
-            "webhooksArePartOfBusiness": "Webhook nằm trong gói Business",
-            "getASignedHttpsRequest": "Nhận yêu cầu HTTPS có chữ ký ngay khi có sự kiện xảy ra: lượt quét (gộp theo từng phút), các mốc lượt quét, mã mới hoặc được thay đổi và các lượt gửi biểu mẫu. Kết nối Zapier, Make hoặc n8n bằng REST hook, và đăng cảnh báo lên Slack hoặc Discord.",
             "teamFeaturesFollowThePlan": "Các tính năng nhóm đi theo gói của chủ sở hữu nhóm. Khi một chủ sở hữu nhóm dùng gói Business, webhook sẽ được mở khóa cho cả nhóm.",
-            "howWebhooksWork": "Cách webhook hoạt động",
             "yourEndpointsAreKeptBut": "Các endpoint của bạn vẫn được giữ lại nhưng sẽ không có gì được gửi cho đến khi không gian làm việc dùng lại gói Business. Bạn vẫn có thể xóa chúng.",
             "onlyTeamOwnersAndAdmins": "Chỉ chủ sở hữu và quản trị viên của nhóm mới có thể thêm, thay đổi hoặc kiểm tra endpoint.",
             "sendScansNewAndChanged": "Gửi lượt quét, mã mới và mã được thay đổi, cũng như phản hồi biểu mẫu đến máy chủ riêng của bạn, Zapier hoặc Make.",

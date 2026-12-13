@@ -6224,7 +6224,6 @@
           "whilePausedScansGoTo": "Semasa dijeda, imbasan dihantar ke URL sandaran anda, atau ke halaman neutral \"kempen ini dijeda\". Tersedia pada setiap pelan.",
           "lifecycleOnPlan": "Kata laluan, tarikh mula dan tamat, had imbasan dan URL sandaran adalah sebahagian daripada {plan}.",
           "lifecycleOnPaidPlan": "Kata laluan, tarikh mula dan tamat, had imbasan dan URL sandaran adalah sebahagian daripada pelan berbayar.",
-          "upgrade": "Naik taraf",
           "removePassword": "Alih keluar kata laluan",
           "visitorsTypeItOnceThat": "Pelawat menaipnya sekali sahaja; pelayar itu kekal dibuka kunci selama 6 jam. Sekurang-kurangnya 4 aksara.",
           "clear": "Kosongkan",
@@ -6333,7 +6332,6 @@
           "preciseLocationTurnedOff": "Lokasi tepat dimatikan"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "Lokasi imbasan yang tepat, daripada pengimbas yang memilih untuk berkongsi, adalah sebahagian daripada {value}.",
           "preciseLocationsCouldntBeLoaded": "Lokasi tepat tidak dapat dimuatkan sekarang.",
           "turnItOnInSettings": "Hidupkan dalam Tetapan",
           "noOneSharedTheirLocation": "Tiada sesiapa berkongsi lokasi mereka dalam tempoh ini.",
@@ -8416,10 +8414,8 @@
           "page": {
             "theClientPortalIsntAvailable": "Portal klien belum tersedia pada pelayan ini.",
             "theClientPortalIsOff": "Portal klien tidak tersedia pada pelayan ini, jadi klien tidak dapat membukanya. Anda masih boleh mengalih keluar mereka.",
-            "theClientPortalIsPart": "Portal klien adalah sebahagian daripada {business}",
             "inviteAClientByEmail": "Jemput klien melalui e-mel dan pilih folder yang mereka boleh lihat: kod, analitik imbasan dan halaman dihoskan mereka, baca sahaja, di bawah nama, logo dan warna anda.",
             "askAWorkspaceOwnerOr": "Minta pemilik ruang kerja atau ahli pengebilan untuk menaik taraf.",
-            "howTheClientPortalWorks": "Cara portal klien berfungsi",
             "thisWorkspacesPlanNoLonger": "Pelan ruang kerja ini tidak lagi termasuk portal klien. Klien tidak dapat membukanya sehingga ruang kerja berada pada {business} semula. Anda masih boleh mengalih keluar mereka.",
             "portalAddress": "Alamat portal",
             "clientsSignInHereWith": "Klien log masuk di sini dengan kod sekali guna yang dihantar ke alamat yang anda jemput. Mereka hanya melihat folder mereka dan tidak dapat mengubah apa-apa.",
@@ -8583,10 +8579,7 @@
             "all": "Semua",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} titik akhir",
             "docs": "Dokumen",
-            "webhooksArePartOfBusiness": "Webhook ialah sebahagian daripada Business",
-            "getASignedHttpsRequest": "Terima permintaan HTTPS yang ditandatangani sebaik sahaja sesuatu berlaku: imbasan (dikumpulkan setiap minit), pencapaian imbasan, kod baharu atau diubah dan penghantaran borang. Sambungkan Zapier, Make atau n8n dengan REST hook, dan hantar makluman ke Slack atau Discord.",
             "teamFeaturesFollowThePlan": "Ciri pasukan mengikut pelan pemilik pasukan. Pemilik pasukan pada Business membuka kunci webhook untuk pasukan.",
-            "howWebhooksWork": "Cara webhook berfungsi",
             "yourEndpointsAreKeptBut": "Titik akhir anda dikekalkan tetapi tiada apa-apa dihantar sehingga ruang kerja berada pada Business semula. Anda masih boleh memadamkannya.",
             "onlyTeamOwnersAndAdmins": "Hanya pemilik dan pentadbir pasukan boleh menambah, mengubah atau menguji titik akhir.",
             "sendScansNewAndChanged": "Hantar imbasan, kod baharu dan diubah, serta respons borang ke pelayan anda sendiri, Zapier atau Make.",

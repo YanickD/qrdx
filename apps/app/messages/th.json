@@ -6224,7 +6224,6 @@
           "whilePausedScansGoTo": "ขณะหยุดชั่วคราว การสแกนจะไปยัง URL สำรองของคุณ หรือหน้าที่แจ้งว่า “แคมเปญนี้หยุดชั่วคราว” ใช้ได้ในทุกแพ็กเกจ",
           "lifecycleOnPlan": "รหัสผ่าน วันเริ่มต้นและวันสิ้นสุด ขีดจำกัดการสแกน และ URL สำรองรวมอยู่ใน {plan}",
           "lifecycleOnPaidPlan": "รหัสผ่าน วันเริ่มต้นและวันสิ้นสุด ขีดจำกัดการสแกน และ URL สำรองรวมอยู่ในแพ็กเกจแบบชำระเงิน",
-          "upgrade": "อัปเกรด",
           "removePassword": "ลบรหัสผ่าน",
           "visitorsTypeItOnceThat": "ผู้เข้าชมพิมพ์เพียงครั้งเดียว เบราว์เซอร์นั้นจะปลดล็อกไว้เป็นเวลา 6 ชั่วโมง อย่างน้อย 4 ตัวอักษร",
           "clear": "ล้าง",
@@ -6333,7 +6332,6 @@
           "preciseLocationTurnedOff": "ปิดตำแหน่งที่แม่นยำแล้ว"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "ตำแหน่งการสแกนที่แม่นยำจากผู้สแกนที่เลือกแชร์ รวมอยู่ใน {value}",
           "preciseLocationsCouldntBeLoaded": "ไม่สามารถโหลดตำแหน่งที่แม่นยำได้ในขณะนี้",
           "turnItOnInSettings": "เปิดใช้ในการตั้งค่า",
           "noOneSharedTheirLocation": "ไม่มีใครแชร์ตำแหน่งในช่วงเวลานี้",
@@ -8416,10 +8414,8 @@
           "page": {
             "theClientPortalIsntAvailable": "เซิร์ฟเวอร์นี้ยังไม่มีพอร์ทัลลูกค้า",
             "theClientPortalIsOff": "เซิร์ฟเวอร์นี้ยังไม่มีพอร์ทัลลูกค้า ลูกค้าจึงเปิดใช้งานไม่ได้ แต่คุณยังลบลูกค้าออกได้",
-            "theClientPortalIsPart": "พอร์ทัลลูกค้าเป็นส่วนหนึ่งของแผน {business}",
             "inviteAClientByEmail": "เชิญลูกค้าทางอีเมลและเลือกโฟลเดอร์ที่ลูกค้าจะเห็น ได้แก่ QR Code การวิเคราะห์การสแกน และหน้าเว็บที่โฮสต์ แบบอ่านอย่างเดียว ภายใต้ชื่อ โลโก้ และสีของคุณ",
             "askAWorkspaceOwnerOr": "โปรดขอให้เจ้าของเวิร์กสเปซหรือสมาชิกที่ดูแลการเรียกเก็บเงินอัปเกรดแผน",
-            "howTheClientPortalWorks": "พอร์ทัลลูกค้าทำงานอย่างไร",
             "thisWorkspacesPlanNoLonger": "แผนของเวิร์กสเปซนี้ไม่รวมพอร์ทัลลูกค้าแล้ว ลูกค้าจะเปิดใช้งานไม่ได้จนกว่าเวิร์กสเปซจะกลับมาใช้แผน {business} แต่คุณยังลบลูกค้าออกได้",
             "portalAddress": "ที่อยู่พอร์ทัล",
             "clientsSignInHereWith": "ลูกค้าเข้าสู่ระบบที่นี่ด้วยรหัสแบบใช้ครั้งเดียวที่ส่งไปยังอีเมลที่คุณเชิญ ลูกค้าจะเห็นเฉพาะโฟลเดอร์ของตนและแก้ไขอะไรไม่ได้",
@@ -8583,10 +8579,7 @@
             "all": "ทั้งหมด",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} endpoint",
             "docs": "เอกสาร",
-            "webhooksArePartOfBusiness": "Webhook เป็นส่วนหนึ่งของ Business",
-            "getASignedHttpsRequest": "รับคำขอ HTTPS ที่ลงนามทันทีเมื่อมีเหตุการณ์เกิดขึ้น ได้แก่ การสแกน (รวมส่งทุกนาที) ไมล์สโตนของการสแกน QR Code ที่สร้างใหม่หรือมีการเปลี่ยนแปลง และการส่งแบบฟอร์ม เชื่อมต่อ Zapier, Make หรือ n8n ด้วย REST hooks และส่งการแจ้งเตือนไปยัง Slack หรือ Discord",
             "teamFeaturesFollowThePlan": "ฟีเจอร์ของทีมเป็นไปตามแพ็กเกจของเจ้าของทีม หากเจ้าของทีมใช้ Business จะปลดล็อก Webhook สำหรับทีม",
-            "howWebhooksWork": "Webhook ทำงานอย่างไร",
             "yourEndpointsAreKeptBut": "ระบบจะเก็บ endpoint ของคุณไว้ แต่จะไม่ส่งสิ่งใดจนกว่าเวิร์กสเปซจะอยู่บน Business อีกครั้ง คุณยังลบ endpoint ได้",
             "onlyTeamOwnersAndAdmins": "เฉพาะเจ้าของและแอดมินของทีมเท่านั้นที่เพิ่ม เปลี่ยนแปลง หรือทดสอบ endpoint ได้",
             "sendScansNewAndChanged": "ส่งการสแกน QR Code ที่สร้างใหม่และที่มีการเปลี่ยนแปลง รวมถึงคำตอบจากแบบฟอร์มไปยังเซิร์ฟเวอร์ของคุณเอง, Zapier หรือ Make",

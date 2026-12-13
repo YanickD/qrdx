@@ -6224,7 +6224,6 @@
           "whilePausedScansGoTo": "Quando il codice è in pausa, le scansioni portano al tuo URL di riserva o a una pagina neutra con la scritta \"questa campagna è in pausa\". Disponibile in tutti i piani.",
           "lifecycleOnPlan": "Password, date di inizio e fine, limiti di scansioni e URL di riserva sono inclusi in {plan}.",
           "lifecycleOnPaidPlan": "Password, date di inizio e fine, limiti di scansioni e URL di riserva sono inclusi in un piano a pagamento.",
-          "upgrade": "Passa a un piano superiore",
           "removePassword": "Rimuovi password",
           "visitorsTypeItOnceThat": "I visitatori la digitano una volta sola; quel browser resta sbloccato per 6 ore. Almeno 4 caratteri.",
           "clear": "Cancella",
@@ -6333,7 +6332,6 @@
           "preciseLocationTurnedOff": "Posizione precisa disattivata"
         },
         "preciseLocationsCard": {
-          "preciseScanLocationsFromScanners": "Le posizioni precise delle scansioni, da parte di chi sceglie di condividerle, fanno parte di {value}.",
           "preciseLocationsCouldntBeLoaded": "Al momento non è stato possibile caricare le posizioni precise.",
           "turnItOnInSettings": "Attivala nelle Impostazioni",
           "noOneSharedTheirLocation": "Nessuno ha condiviso la propria posizione in questo periodo.",
@@ -8416,10 +8414,8 @@
           "page": {
             "theClientPortalIsntAvailable": "Il portale clienti non è ancora disponibile su questo server.",
             "theClientPortalIsOff": "Il portale clienti non è disponibile su questo server, quindi i clienti non possono aprirlo. Puoi comunque rimuoverli.",
-            "theClientPortalIsPart": "Il portale clienti è incluso in {business}",
             "inviteAClientByEmail": "Invita un cliente via email e scegli le cartelle che può vedere: i suoi codici, le statistiche delle scansioni e le pagine ospitate, in sola lettura, con il tuo nome, il tuo logo e il tuo colore.",
             "askAWorkspaceOwnerOr": "Chiedi a un proprietario del workspace o a un membro con accesso alla fatturazione di fare l’upgrade.",
-            "howTheClientPortalWorks": "Come funziona il portale clienti",
             "thisWorkspacesPlanNoLonger": "Il piano di questo workspace non include più il portale clienti. I clienti non potranno aprirlo finché il workspace non sarà di nuovo su {business}. Puoi comunque rimuoverli.",
             "portalAddress": "Indirizzo del portale",
             "clientsSignInHereWith": "I clienti accedono qui con un codice monouso inviato all’indirizzo che hai invitato. Vedono solo le loro cartelle e non possono modificare nulla.",
@@ -8583,10 +8579,7 @@
             "all": "Tutti",
             "lengthMaxWebhookEndpointsEndpoints": "{length, number} / {MAX_WEBHOOK_ENDPOINTS, number} endpoint",
             "docs": "Docs",
-            "webhooksArePartOfBusiness": "I webhook fanno parte di Business",
-            "getASignedHttpsRequest": "Ricevi una richiesta HTTPS firmata nel momento in cui succede qualcosa: scansioni (raggruppate ogni minuto), traguardi di scansione, codici nuovi o modificati e invii dei moduli. Collega Zapier, Make o n8n con i REST hook e invia avvisi a Slack o Discord.",
             "teamFeaturesFollowThePlan": "Le funzioni del team seguono il piano dei proprietari del team. Se un proprietario del team ha Business, i webhook si attivano per tutto il team.",
-            "howWebhooksWork": "Come funzionano i webhook",
             "yourEndpointsAreKeptBut": "I tuoi endpoint vengono conservati, ma non viene inviato nulla finché il workspace non torna su Business. Puoi comunque eliminarli.",
             "onlyTeamOwnersAndAdmins": "Solo i proprietari e gli amministratori del team possono aggiungere, modificare o testare gli endpoint.",
             "sendScansNewAndChanged": "Invia scansioni, codici nuovi e modificati e risposte dei moduli al tuo server, a Zapier o a Make.",
