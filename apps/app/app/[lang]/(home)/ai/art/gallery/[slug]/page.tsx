@@ -190,11 +190,12 @@ export default async function ReadyArtDesignPage({ params }: Props) {
           </>
         ) : (
           <div className="qx-ra-claim">
-            <p className="qx-ra-note">
-              <b>{t("takenTitle")}</b> {t("takenText", { style })}
-            </p>
             <ClientMessages namespaces={["readyArt.item"]}>
-              <ClaimPanel slug={design.slug} taken />
+              <ClaimPanel slug={design.slug} taken>
+                <p className="qx-ra-note">
+                  <b>{t("takenTitle")}</b> {t("takenText", { style })}
+                </p>
+              </ClaimPanel>
             </ClientMessages>
             <div className="hc-btns">
               <LocaleLink className="hc-b sec" href={makeLike}>

@@ -538,7 +538,7 @@ async function main() {
       instructions: [
         "You write the words for one picture in a gallery of AI artworks that each carry a working QR code worked into the picture.",
         "Describe only what the picture shows. Plain, accurate words; no praise, no sales words (no stunning, beautiful, perfect, unique, eye-catching), no exclamation marks.",
-        "Never mention the QR code, scanning, AI, quality or the style's name.",
+        "Never mention the QR code, scanning, AI, quality or the style's name, and don't describe the code's squares, blocks, modules, grid or pixels: describe the scene they're painted with.",
         'Reply with JSON only, no fence: {"title": "...", "description": "...", "tags": ["..."], "useCases": ["..."]}',
         "title: 3 to 7 words, sentence case, no full stop (e.g. \"Lighthouse on a rocky coast at dusk\").",
         "description: one or two sentences, at most 30 words, for alt text: the subject, the setting, the colours and the light.",

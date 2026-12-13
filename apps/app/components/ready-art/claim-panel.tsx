@@ -12,7 +12,7 @@ import {
 import { ArrowRight, DocumentDownload } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
-import { useEffect, useId, useState } from "react";
+import { type ReactNode, useEffect, useId, useState } from "react";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import {
   claimReadyArtAction,
@@ -39,7 +39,16 @@ function firstPick(workspaces: ReadyArtWorkspace[]): ReadyArtWorkspace | undefin
  * for everyone, so the viewer's state is asked for here. Signed out, the
  * button opens the sign-in dialog and comes back to the page.
  */
-export function ClaimPanel({ slug, taken = false }: { slug: string; taken?: boolean }) {
+export function ClaimPanel({
+  slug,
+  taken = false,
+  children,
+}: {
+  slug: string;
+  /** Claimed: only its owner sees anything but `children` (the page's "taken" note). */
+  taken?: boolean;
+  children?: ReactNode;
+}) {
   const t = useTranslations("readyArt.item");
   const format = useFormatter();
   const router = useRouter();
@@ -67,11 +76,11 @@ export function ClaimPanel({ slug, taken = false }: { slug: string; taken?: bool
   }, [slug]);
 
   if (!viewer) {
-    return taken ? null : <div aria-hidden className="qx-ra-claim qx-ra-wait" />;
+    return taken ? children : <div aria-hidden className="qx-ra-claim qx-ra-wait" />;
   }
 
-  // Someone else's: the page says so; only its owner sees anything here.
-  if (taken && !(viewer.signedIn && viewer.owned)) return null;
+  // Someone else's: the page's note says so; its owner gets theirs instead.
+  if (taken && !(viewer.signedIn && viewer.owned)) return children;
 
   if (!viewer.signedIn) {
     return (
