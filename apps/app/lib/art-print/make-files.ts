@@ -4,12 +4,13 @@
 // decoding and the JPEG (./image-io.ts); everything else is the pure
 // modules next to this one.
 
-import { toSVGString } from "qrdx";
+// The worker's QR library: the React-free "qrdx/core".
+import { toSVGString } from "qrdx/core";
 import type {
   AIArtVariant,
   ArtMode,
 } from "@/components/sections/ai-art/config";
-import { encodePng } from "@/lib/ai/art-blend";
+import { encodePng } from "@/lib/ai/art-blend-core";
 import { dataUrlBytes, decodeImage, encodeJpeg } from "./image-io";
 import { resizeLanczos } from "./lanczos";
 import { CODE_QUIET_ZONE_MODULES, plainCodeProps } from "./module-map";

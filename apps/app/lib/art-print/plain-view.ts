@@ -4,14 +4,23 @@
 // does). Shown by the art result's Plain code view, so people can see the
 // art is a real code. Pure.
 
-import type { DecodedImage } from "qrdx";
+import { type DecodedImage, getQRSymbol } from "qrdx";
 import type { ArtMode } from "@/components/sections/ai-art/config";
 import {
   locateGrid,
   type ModuleGrid,
   type QRModuleMap,
-} from "@/lib/ai/art-blend";
-import { artModuleMap, blendStyleFor, expectedArtGrid } from "./module-map";
+} from "@/lib/ai/art-blend-core";
+import {
+  artModuleMap,
+  artSymbolProps,
+  blendStyleFor,
+  expectedArtGrid,
+} from "./module-map";
+
+/** The art's module map, encoded with the page's QR library. */
+export const plainModuleMap = (text: string): QRModuleMap =>
+  artModuleMap(getQRSymbol(artSymbolProps(text)));
 
 export interface PlainCodeLayout {
   /** The image's side, px: the drawing's viewBox */
@@ -29,7 +38,7 @@ export function plainCodeLayout(
   text: string,
   mode: ArtMode = "code",
 ): PlainCodeLayout {
-  const map = artModuleMap(text);
+  const map = plainModuleMap(text);
   const style = blendStyleFor(mode);
   const expected = expectedArtGrid(map.size, mode, pixels.width);
   const found = locateGrid(pixels, map, expected, { wide: style.wideSearch });

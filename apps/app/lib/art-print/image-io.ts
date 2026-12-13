@@ -2,7 +2,7 @@
 // createImageBitmap, and an OffscreenCanvas where there is one (a canvas
 // element otherwise).
 
-import type { DecodedImage } from "qrdx";
+import type { DecodedImage } from "qrdx/core";
 
 /** A data: URL's bytes, without fetch (the CSP keeps data: out of connect-src). */
 export function dataUrlBytes(url: string): Uint8Array {

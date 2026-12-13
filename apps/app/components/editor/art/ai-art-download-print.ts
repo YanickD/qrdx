@@ -139,7 +139,7 @@ export function useArtPrint(source: QrSource) {
   return {
     busy,
     /** What's happening now, for the busy button's label */
-    stepLabel: step ? t(`step.${step}`) : null,
+    stepLabel: busy ? t(`step.${step ?? "locate"}`) : null,
     download,
   };
 }

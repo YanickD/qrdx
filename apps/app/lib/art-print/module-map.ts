@@ -4,8 +4,12 @@
 // image and the text, so the print copy and the plain-code view work these
 // out again. tests/lib/art-print.test.ts checks them against the server's
 // own control image and scene geometry.
+//
+// No QR library import of its own: the page encodes with "qrdx", the print
+// worker with the React-free "qrdx/core" (a worker can't load qrdx's React
+// components), and each passes its symbol in.
 
-import { getQRSymbol, type QRProps } from "qrdx";
+import type { QRProps, QRSymbol } from "qrdx";
 import { type ArtMode, ART_IMAGE_SIZE } from "@/components/sections/ai-art/config";
 import {
   type BlendStyle,
@@ -14,7 +18,7 @@ import {
   moduleKinds,
   type QRModuleMap,
   SCENE_BLEND_STYLE,
-} from "@/lib/ai/art-blend";
+} from "@/lib/ai/art-blend-core";
 
 /** Light border of the code-mode control, in modules (art-image.ts). */
 export const CODE_QUIET_ZONE_MODULES = 6;
@@ -46,9 +50,16 @@ export function plainCodeProps(
   };
 }
 
-/** Every module of the art's code, its value and kind. */
-export function artModuleMap(text: string): QRModuleMap {
-  const symbol = getQRSymbol({ value: text, level: "H" });
+/** What to encode for the art's code: `getQRSymbol(artSymbolProps(text))`. */
+export const artSymbolProps = (text: string): QRProps => ({
+  value: text,
+  level: "H",
+});
+
+/** Every module of the art's code, its value and kind, from its symbol. */
+export function artModuleMap(
+  symbol: Pick<QRSymbol, "size" | "version" | "modules">,
+): QRModuleMap {
   const { size, version, modules } = symbol;
   const dark = new Uint8Array(size * size);
   for (let y = 0; y < size; y++) {

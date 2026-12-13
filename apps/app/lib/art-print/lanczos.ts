@@ -4,7 +4,7 @@
 // uses by default (libvips lanczos3): scripts/ai/art-print-eval.ts
 // measures the two against each other on real art.
 
-import type { DecodedImage } from "qrdx";
+import type { DecodedImage } from "qrdx/core";
 
 const LOBES = 3;
 

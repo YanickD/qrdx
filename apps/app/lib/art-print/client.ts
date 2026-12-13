@@ -1,7 +1,9 @@
 // Makes the print files in a worker of their own (./print-pack.worker.ts),
 // one per job and ended after it, so its memory (a few hundred MB at
-// 3072 px) goes back at once. Where a worker can't run (no Worker, or it
-// fails to load), the same steps run on the page.
+// 3072 px) goes back at once. Where a worker can't run (no Worker, it fails
+// to load, or it doesn't say it's ready in READY_TIMEOUT_MS: a module that
+// throws while a worker loads it may never fire an error), the same steps
+// run on the page.
 import type {
   PrintFiles,
   PrintRequest,
@@ -32,6 +34,9 @@ async function onThePage(
 
 let nextId = 1;
 
+/** How long a new worker may take to load before the page does the job. */
+export const READY_TIMEOUT_MS = 10_000;
+
 /**
  * The print PNG or the pack's files for `request` (see makePrintFiles).
  * Rejects when `signal` aborts.
@@ -56,11 +61,24 @@ export function requestPrintFiles(
   }
   const id = nextId++;
   return new Promise<PrintFiles | null>((resolve, reject) => {
-    let started = false;
+    let ready = false;
+    let settled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const finish = () => {
+      settled = true;
+      clearTimeout(timer);
       signal?.removeEventListener("abort", onAbort);
       worker.terminate();
     };
+    // A worker that never loads: the page does the job instead.
+    const onThePageInstead = () => {
+      if (settled) return;
+      finish();
+      onThePage(request, onStep).then(resolve, reject);
+    };
+    timer = setTimeout(() => {
+      if (!ready) onThePageInstead();
+    }, READY_TIMEOUT_MS);
     const onAbort = () => {
       finish();
       reject(signal?.reason);
@@ -70,8 +88,11 @@ export function requestPrintFiles(
       "message",
       (event: MessageEvent<PrintWorkerResponse>) => {
         const response = event.data;
+        if ("ready" in response) {
+          ready = true;
+          return;
+        }
         if (response.id !== id) return;
-        started = true;
         if ("step" in response) {
           onStep?.(response.step);
           return;
@@ -81,12 +102,14 @@ export function requestPrintFiles(
         else reject(errorOf(response.error));
       },
     );
-    // A worker that didn't load: the page does the job instead.
     worker.addEventListener("error", (event) => {
       event.preventDefault();
+      if (!ready) {
+        onThePageInstead();
+        return;
+      }
       finish();
-      if (started) reject(new Error(event.message || "The print worker failed"));
-      else onThePage(request, onStep).then(resolve, reject);
+      reject(new Error(event.message || "The print worker failed"));
     });
     worker.postMessage({ id, request } satisfies PrintWorkerRequest);
   });

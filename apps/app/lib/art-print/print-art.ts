@@ -21,26 +21,43 @@
 // the art was delivered and checked at, which is also about the size a
 // phone's camera sees it; zbarimg reads the full size in the eval.
 
-import { type DecodedImage, scanQRPixels } from "qrdx";
+// The worker's QR library: the React-free "qrdx/core".
+import {
+  type DecodedImage,
+  getQRSymbol,
+  PIXEL_SCAN_SIZES,
+  scanQRPixels,
+} from "qrdx/core";
 import type {
   AIArtVariant,
   ArtMode,
 } from "@/components/sections/ai-art/config";
 import {
   correctArt,
-  LEAST_BLEND_SCAN_SIZES,
   leastBlendBounds,
   locateGrid,
   type ModuleGrid,
   type PixelScan,
   type QRModuleMap,
-} from "@/lib/ai/art-blend";
+} from "@/lib/ai/art-blend-core";
 import { crispFixedPatterns } from "./crisp";
 import { resizeLanczos } from "./lanczos";
-import { artModuleMap, blendStyleFor, expectedArtGrid } from "./module-map";
+import {
+  artModuleMap,
+  artSymbolProps,
+  blendStyleFor,
+  expectedArtGrid,
+} from "./module-map";
 
 /** Print resolution the PNG and PDF declare, dots per inch. */
 export const ART_PRINT_DPI = 300;
+
+/**
+ * Code widths the gate reads through the camera model: the least blend's
+ * (art-blend.ts LEAST_BLEND_SCAN_SIZES, the delivery gate's plus a smaller
+ * one), from qrdx/core here.
+ */
+export const PRINT_GATE_SIZES: readonly number[] = [200, ...PIXEL_SCAN_SIZES];
 
 /** The delivery gate's decode (scanQRPixels), on any RGBA pixels. */
 export const scanArtPixels: PixelScan = async (pixels, text, sizes) => {
@@ -68,7 +85,7 @@ export async function printGate(
 ): Promise<boolean> {
   const shrunk =
     print.width === side ? print : resizeLanczos(print, side, side);
-  return scan(shrunk, text, LEAST_BLEND_SCAN_SIZES);
+  return scan(shrunk, text, PRINT_GATE_SIZES);
 }
 
 /**
@@ -128,7 +145,9 @@ export function printStrengths(
   // halftone dots, so it starts from the resampled image.
   const from = blend === "least" ? Math.min(Math.max(blendStrength, 0), 1) : 0;
   const cap = Math.max(from, leastBlendBounds(visibility).cap);
-  return [from, ...CLIMB.map((t) => from + (cap - from) * t)]
+  // The delivered image already carries its blend: first try it resampled
+  // with its patterns crisp, then the blend re-run at the new size.
+  return [0, from, ...CLIMB.map((t) => from + (cap - from) * t)]
     .map((s) => Math.round(s * 1000) / 1000)
     .filter((s, i, all) => all.indexOf(s) === i);
 }
@@ -149,7 +168,7 @@ export async function makePrintArt({
   scan = scanArtPixels,
   onStep,
 }: PrintArtInput): Promise<PrintArt | null> {
-  const map = artModuleMap(text);
+  const map = artModuleMap(getQRSymbol(artSymbolProps(text)));
   const style = blendStyleFor(mode);
   await onStep?.("locate");
   const found = locateGrid(

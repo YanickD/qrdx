@@ -1,6 +1,9 @@
 // The print copy and the print pack's files, off the page (./client.ts
 // starts it): resampling, the blend, the scan checks and the PNG take a few
-// seconds at 3072 px, which would stop the page responding.
+// seconds at 3072 px, which would stop the page responding. Nothing here
+// may import qrdx's React entry ("qrdx"): a worker can't load its
+// components (in development their Fast Refresh wrappers throw), so the QR
+// library comes from "qrdx/core" and the blend from art-blend-core.ts.
 import {
   makePrintFiles,
   type PrintFiles,
@@ -11,6 +14,7 @@ import {
 export type PrintWorkerRequest = { id: number; request: PrintRequest };
 
 export type PrintWorkerResponse =
+  | { ready: true }
   | { id: number; step: PrintStep }
   | { id: number; files: PrintFiles | null }
   | { id: number; error: { name: string; message: string } };
@@ -39,3 +43,6 @@ addEventListener("message", (event: MessageEvent<PrintWorkerRequest>) => {
       }),
     );
 });
+
+// Loaded: the page waits for this before trusting the worker with a job.
+reply({ ready: true });

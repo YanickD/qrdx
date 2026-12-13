@@ -17,11 +17,12 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import type { ArtMode } from "@/components/sections/ai-art/config";
 import { dataUrlBytes, decodeImage } from "@/lib/art-print/image-io";
-import { artModuleMap, expectedArtGrid } from "@/lib/art-print/module-map";
+import { expectedArtGrid } from "@/lib/art-print/module-map";
 import {
   type PlainCodeLayout,
   plainCodeLayout,
   plainCodePath,
+  plainModuleMap,
 } from "@/lib/art-print/plain-view";
 
 export type ArtView = "art" | "code";
@@ -82,7 +83,7 @@ export function PlainCodeImage({
 }) {
   const t = useTranslations("editor.art.artPrint");
   const first = useMemo<PlainCodeLayout>(() => {
-    const map = artModuleMap(text);
+    const map = plainModuleMap(text);
     return { side, map, grid: expectedArtGrid(map.size, mode ?? "code", side) };
   }, [text, mode, side]);
   const [located, setLocated] = useState<{
