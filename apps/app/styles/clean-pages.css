@@ -728,7 +728,7 @@
   }
 }
 
-/* the prompt cards: the one the hero is typing gets a soft light passing over it; a fine pointer nudges the arrow */
+/* the prompt cards: the one the hero is typing gets a soft light passing over it (no blue edge); a fine pointer nudges the arrow */
 .qx-clean .qx-mprompt {
   position: relative;
   isolation: isolate;
@@ -739,7 +739,6 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  box-shadow: inset 2px 0 0 var(--hc-blue);
   background: linear-gradient(
     90deg,
     transparent 0%,
@@ -751,9 +750,6 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--t-state) ease;
-}
-[dir="rtl"] .qx-clean .qx-mprompt::before {
-  box-shadow: inset -2px 0 0 var(--hc-blue);
 }
 .qx-clean .qx-mprompt[data-live]::before {
   opacity: 1;

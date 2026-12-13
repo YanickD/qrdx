@@ -24,7 +24,7 @@ export function NextStep({
   className?: string;
 }) {
   return (
-    <div className={cn("border-t px-4 py-4", className)}>
+    <div className={cn("qp-next border-t px-4 py-4", className)}>
       <Button
         className="w-full justify-between"
         disabled={disabled}
@@ -35,7 +35,7 @@ export function NextStep({
         <span className="flex min-w-0 items-center gap-2.5">
           <span
             aria-hidden
-            className="bg-foreground text-background grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-semibold tabular-nums"
+            className="qp-next-n bg-foreground text-background grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-semibold tabular-nums"
           >
             {step}
           </span>
