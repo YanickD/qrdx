@@ -30,7 +30,7 @@
  * needs zbarimg: brew install zbar):
  *   AI_GATEWAY_API_KEY=... bun x tsx --conditions=react-server scripts/ai/ready-art-generate.ts \
  *     --count 12 --max-cost 3 --out ./ready-art-out [--ledger ./spend.json] \
- *     [--attempts 2] [--scene 0.2] [--concurrency 3] [--presets coral-reef,lighthouse] \
+ *     [--attempts 2] [--scene-attempts 3] [--scene 0.2] [--concurrency 3] [--presets coral-reef,lighthouse] \
  *     [--short-link-base https://qrdx.dev] [--dry-run] [--phase all|generate|score]
  *   ... --out ./ready-art-out --retag   (tags and colours the kept designs again; no AI calls)
  *
@@ -313,6 +313,7 @@ async function main() {
       phase: { type: "string", default: "all" },
       retag: { type: "boolean", default: false },
       limit: { type: "string" },
+      "scene-attempts": { type: "string", default: "3" },
     },
   });
   const phase = values.phase;
@@ -325,6 +326,12 @@ async function main() {
   const maxAttempts = Number(values.attempts);
   if (!(Number.isInteger(maxAttempts) && maxAttempts > 0)) {
     fail("--attempts must be a positive integer");
+  }
+  // Scene mode passes less often (its scores run lower): more tries, so
+  // the gallery has a fair share of picture-like designs.
+  const sceneAttempts = Number(values["scene-attempts"]);
+  if (!(Number.isInteger(sceneAttempts) && sceneAttempts > 0)) {
+    fail("--scene-attempts must be a positive integer");
   }
   const sceneShare = Number(values.scene);
   if (!(sceneShare >= 0 && sceneShare <= 1)) fail("--scene is a share, 0 to 1");
@@ -954,7 +961,7 @@ async function main() {
         !manifest.has(item.id) &&
         !tries.some(passesFor(item.id)) &&
         !unscored(item) &&
-        tries.length < maxAttempts
+        tries.length < (item.mode === "scene" ? sceneAttempts : maxAttempts)
       );
     });
     const limit = values.limit ? Number(values.limit) : todo.length;
