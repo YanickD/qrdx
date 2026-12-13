@@ -30,7 +30,7 @@ import {
   ART_PRINT_SIZE,
 } from "@/components/sections/ai-art/config";
 import { downloadImage } from "@/components/sections/ai-art/image-utils";
-import { printFacts } from "@/lib/art-print/pack";
+import { ART_WEB_SIZE, printFacts } from "@/lib/art-print/pack";
 import { ART_PRINT_DPI } from "@/lib/art-print/print-art";
 import { soundEvent } from "@/lib/sound/emit";
 import { useArtPrint } from "./ai-art-download-print";
@@ -170,6 +170,7 @@ export function AIArtDownloadDialog({
             {format !== "png" && (
               <p className="text-muted-foreground text-xs text-pretty">
                 {tp("printNote", { cm: PRINT_CM })}
+                {format === "pack" && ` ${tp("packNote", { web: ART_WEB_SIZE })}`}
               </p>
             )}
             <div className="flex flex-col gap-2">

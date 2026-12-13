@@ -1,13 +1,12 @@
 // The print-size copy of an AI art image, from the delivered image (1024 px):
-// 1. Find the code's grid in it again (lib/ai/art-blend.ts locateGrid, on
-//    the module map rebuilt from the text: ./module-map.ts).
+// 1. Find the code's grid in it again (lib/ai/art-blend-core.ts locateGrid,
+//    on the module map rebuilt from the text: ./module-map.ts).
 // 2. Resample it to the print size with Lanczos-3 (./lanczos.ts).
-// 3. Re-run the least blend at the strength the delivered image was made
-//    with, on the big image's own pixels (nothing for an image delivered as
-//    drawn, nothing for an Image QR redraw, which is already all code).
-// 4. Draw the fixed patterns crisp at the new size (./crisp.ts).
-// 5. The print gate (printGate below). Only if it fails, the strength climbs
-//    toward the run's own cap (its QR visibility), as the least blend would.
+// 3. Draw the finders and alignment patterns crisp at the new size
+//    (./crisp.ts). The delivered image already carries its blend.
+// 4. The print gate (printGate below). Only if it fails, the least blend is
+//    re-run on the big image at the strength the delivered image was made
+//    with, then stronger toward the run's own cap (its QR visibility).
 // Pure pixel math: it runs in the browser (the art is never sent back to
 // the server: ./print-pack.worker.ts) and in tests on fake images.
 //

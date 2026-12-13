@@ -263,7 +263,7 @@ export function AIArtResultPanel({
               title={tp("printPackDetail")}
               variant="outline"
             >
-              {print.busy ? <ModuleOrbit /> : <ArchiveBox />}
+              {print.busy ? <ModuleOrbit aria-hidden /> : <ArchiveBox />}
               {print.busy ? print.stepLabel : tp("printPack")}
             </Button>
             {result.visibility < ART_QR_VISIBILITY.max && (
