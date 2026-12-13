@@ -11320,7 +11320,11 @@
       "artAlt": "{description} A working QR code is worked into the picture.",
       "getTitle": "What you get",
       "get": {
+        "codeTitle": "A dynamic code",
         "code": "A dynamic code with this short link, in the workspace you pick. It counts toward your dynamic codes.",
+        "editTitle": "Yours to point",
+        "filesTitle": "The art file",
+        "onceTitle": "One of a kind",
         "edit": "Point it anywhere and change it whenever you like; its scans are counted like any code's.",
         "files": "The art as a {size, number} px PNG to download, and the code in the dashboard like your others.",
         "once": "Nobody else gets it: the design leaves the gallery when you claim it, and its link is never given to anyone else."

@@ -31,6 +31,7 @@ import { localizedMetadata } from "@/lib/i18n/metadata";
 import { AI_ART_STUDIO_NAMESPACES } from "@/lib/i18n/playground";
 import { requireLocale } from "@/lib/i18n/server";
 import { PLAN_LIMITS } from "@/lib/plans";
+import { READY_ART_GALLERY_HREF } from "@/lib/ready-art/shared";
 import { ALLOWANCES, STEPS, VECTOR_STEPS } from "./content";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -126,11 +127,12 @@ function VectorArtSection({
 
 export default async function AIArtPage() {
   const locale = await requireLocale();
-  const [t, sections, examples, content] = await Promise.all([
+  const [t, sections, examples, content, ready] = await Promise.all([
     getTranslations({ locale, namespace: "aiArt" }),
     getTranslations({ locale, namespace: "sections" }),
     getTranslations({ locale, namespace: "aiArt.artModes.examples" }),
     localizeContent({ steps: STEPS, vectorSteps: VECTOR_STEPS }, locale),
+    getTranslations({ locale, namespace: "readyArt" }),
   ]);
   const idle = (
     <ArtIdleStory
@@ -161,6 +163,11 @@ export default async function AIArtPage() {
               })
             : t("introSoon")
         }
+        more={ready.rich("fromStudio", {
+          link: (chunks) => (
+            <LocaleLink href={READY_ART_GALLERY_HREF}>{chunks}</LocaleLink>
+          ),
+        })}
         title={t("title")}
       >
         {!isArtConfigured && (
