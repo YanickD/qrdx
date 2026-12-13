@@ -11240,5 +11240,101 @@
       "scansOverTimePlacesAndDevices": "Scans over time, places and devices",
       "madeWithQrdx": "Made with QRdx"
     }
+  },
+  "mockups": {
+    "seeItOn": "See it on…",
+    "title": "See it in place",
+    "description": "Your code on real things, at the size each one prints it. Download any of them as a PNG.",
+    "sceneOf": "{index, number} of {count, number}",
+    "previous": "Previous scene",
+    "next": "Next scene",
+    "preparing": "Placing your code…",
+    "couldntMake": "Couldn't place your code in the scene. Try again.",
+    "printedAtCm": "Printed {width, number} cm wide",
+    "printedAtIn": "Printed {width, number} in wide",
+    "scansFrom": {
+      "cm": "scans from about {distance, number} cm",
+      "m": "scans from about {distance, number} m",
+      "in": "scans from about {distance, number} in",
+      "ft": "scans from about {distance, number} ft"
+    },
+    "tooDense": "At this size each dot is {module, number} mm, under the {min, number} mm phones need. Shorten the content or print it bigger.",
+    "downloadSize": "PNG, {width, number, ::group-off} × {height, number, ::group-off} px",
+    "download": "Download PNG",
+    "downloaded": "Mockup downloaded",
+    "subjects": {
+      "tableTent": {
+        "name": "Table tent",
+        "alt": "A folded table tent on a café table with your QR code printed on its front"
+      },
+      "menu": {
+        "name": "Menu",
+        "alt": "A menu card on a slate restaurant table with your QR code printed near the bottom"
+      },
+      "poster": {
+        "name": "Poster",
+        "alt": "A framed A2 poster on a wall with your QR code printed on it"
+      },
+      "flyer": {
+        "name": "Flyer",
+        "alt": "An A5 flyer pinned to a cork board with your QR code printed on it"
+      },
+      "businessCard": {
+        "name": "Business card",
+        "alt": "A business card with your QR code printed on it"
+      },
+      "productLabel": {
+        "name": "Product label",
+        "alt": "A kraft product box with your QR code on a square label on its front"
+      },
+      "shippingBox": {
+        "name": "Shipping box",
+        "alt": "A cardboard shipping box with your QR code on the label on its top"
+      },
+      "tee": {
+        "name": "T-shirt",
+        "alt": "A grey t-shirt laid flat with your QR code printed on the chest"
+      },
+      "toteBag": {
+        "name": "Tote bag",
+        "alt": "A canvas tote bag hanging on a wall with your QR code printed on its front"
+      },
+      "laptopSticker": {
+        "name": "Laptop sticker",
+        "alt": "A closed laptop with your QR code on a square sticker on its lid"
+      },
+      "shopWindow": {
+        "name": "Shop window",
+        "alt": "A shop window with your QR code on a decal on the glass"
+      },
+      "sidewalkSign": {
+        "name": "Sidewalk sign",
+        "alt": "A wooden sidewalk sign outside a café with your QR code on its poster"
+      },
+      "eventTicket": {
+        "name": "Event ticket",
+        "alt": "A paper event ticket with your QR code printed on its stub"
+      },
+      "weddingInvitation": {
+        "name": "Wedding invitation",
+        "alt": "A cream wedding invitation on a linen tablecloth with your QR code printed on it"
+      },
+      "nameBadge": {
+        "name": "Name badge",
+        "alt": "A name badge on a lanyard with your QR code printed on its card"
+      },
+      "coaster": {
+        "name": "Coaster",
+        "alt": "A drink coaster on a bar counter with your QR code printed on it"
+      },
+      "wifiCard": {
+        "name": "Wi-Fi card",
+        "alt": "A small card in a wooden holder on a café counter with your QR code printed on it"
+      },
+      "postcard": {
+        "name": "Postcard",
+        "alt": "A postcard on a desk with your QR code printed on it"
+      }
+    }
   }
 }
