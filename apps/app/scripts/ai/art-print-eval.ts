@@ -97,9 +97,12 @@ async function main() {
 
     // Where the time goes, step by step.
     const steps: Partial<Record<PrintArtStep, number>> = {};
-    let last = performance.now();
-    let lastStep: PrintArtStep | null = null;
-    const started = last;
+    // A holder, so the step set inside onStep is seen after the await.
+    const at: { last: number; step: PrintArtStep | null } = {
+      last: performance.now(),
+      step: null,
+    };
+    const started = at.last;
     const print = await makePrintArt({
       pixels,
       text: manifest.text,
@@ -110,13 +113,13 @@ async function main() {
       size,
       onStep: (step) => {
         const now = performance.now();
-        if (lastStep) steps[lastStep] = (steps[lastStep] ?? 0) + (now - last);
-        lastStep = step;
-        last = now;
+        if (at.step) steps[at.step] = (steps[at.step] ?? 0) + (now - at.last);
+        at.step = step;
+        at.last = now;
       },
     });
     const endAt = performance.now();
-    if (lastStep) steps[lastStep] = (steps[lastStep] ?? 0) + (endAt - last);
+    if (at.step) steps[at.step] = (steps[at.step] ?? 0) + (endAt - at.last);
     const totalMs = Math.round(endAt - started);
 
     // Resampled only, for comparison.

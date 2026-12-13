@@ -68,8 +68,9 @@ export async function encodeJpeg(
   quality: number,
 ): Promise<Uint8Array> {
   const { context, toBlob } = canvas(pixels.width, pixels.height);
+  // The pixels' own buffer, never a shared one (ImageData takes no other).
   const clamped = new Uint8ClampedArray(
-    pixels.data.buffer,
+    pixels.data.buffer as ArrayBuffer,
     pixels.data.byteOffset,
     pixels.data.byteLength,
   );
