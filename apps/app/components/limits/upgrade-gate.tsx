@@ -71,18 +71,18 @@ export function UpgradeGate({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none col-start-1 row-start-1 max-h-[26rem] overflow-hidden opacity-60 select-none [mask-image:linear-gradient(to_bottom,#000,transparent_88%)]"
+        className="pointer-events-none col-start-1 row-start-1 max-h-[26rem] overflow-hidden opacity-60 select-none [mask-image:linear-gradient(to_bottom,#000_30%,transparent)]"
         data-upgrade-gate-preview=""
         inert
       >
         {preview}
       </div>
       <div className="col-start-1 row-start-1 flex items-center justify-center px-4 py-12">
-        <div className="relative flex max-w-sm flex-col items-center gap-3 text-center">
+        <div className="relative isolate flex max-w-sm flex-col items-center gap-3 text-center">
           {/* Lifts the copy off the sample behind it, without a box. */}
           <span
             aria-hidden="true"
-            className="absolute -inset-x-20 -inset-y-12 -z-10 bg-[radial-gradient(closest-side,var(--background)_60%,transparent)]"
+            className="absolute -inset-x-16 -inset-y-10 -z-10 bg-[radial-gradient(closest-side,var(--background)_65%,transparent)]"
           />
           <HairlineFigure className="h-20 w-24" figure={figure} />
           <h2 className="text-base font-semibold text-balance" id={titleId}>
