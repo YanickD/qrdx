@@ -42,6 +42,12 @@ import {
   OFFICIAL_FRAME_COUNT,
   OFFICIAL_FRAME_COUNTS,
 } from "../../../packages/qrdx/src/frames/catalogue/counts";
+import {
+  PRINT_3D_DEFAULTS,
+  PRINT_3D_LIMITS,
+  PRINT_3D_MIN_MODULE_MM,
+  PRINT_3D_MIN_QUIET_ZONE,
+} from "../../../packages/qrdx/src/print-3d-limits";
 import { CORNER_EYE_DOT_PATTERNS } from "../../../packages/qrdx/types/corner-dot";
 import { CORNER_EYE_PATTERNS } from "../../../packages/qrdx/types/corner-eye";
 import { FRAME_STYLES } from "../../../packages/qrdx/types/frame";
@@ -87,6 +93,7 @@ import {
   PRICING,
   SWITCHER_MONEY_BACK_DAYS,
 } from "./pricing";
+import { scanDistanceForModule } from "./print-size";
 import { FREE_SCAN_HISTORY_MONTHS } from "./scan-history";
 
 const MB = 1024 * 1024;
@@ -269,6 +276,27 @@ export const PRODUCT_FACTS = {
   proTeamMembers: PRO_TEAM_MEMBERS,
   /** Path aliases one code can have on its custom domain (lib/path-alias-limits.ts). */
   pathAliasesPerCode: PATH_ALIASES_PER_CODE,
+  // 3D print files (packages/qrdx/src/print-3d-limits.ts), for the docs page
+  // on 3D printing a code
+  /** A 3D print's module when no width is set, in mm: "1". */
+  print3dModuleMm: PRINT_3D_MIN_MODULE_MM,
+  /** Fewest modules of quiet zone a 3D print gets on each side: "2". */
+  print3dQuietZone: PRINT_3D_MIN_QUIET_ZONE,
+  /** How far the modules rise by default, in mm: "1". */
+  print3dModuleHeightMm: PRINT_3D_DEFAULTS.moduleHeightMm,
+  /** The plate's thickness by default, in mm: "2". */
+  print3dBaseMm: PRINT_3D_DEFAULTS.baseMm,
+  /** Widths a 3D print accepts, in mm: "10" to "1000". */
+  print3dMinWidthMm: PRINT_3D_LIMITS.widthMm.min,
+  print3dMaxWidthMm: PRINT_3D_LIMITS.widthMm.max,
+  /** Module heights a 3D print accepts, in mm: "0.2" to "20". */
+  print3dMinModuleHeightMm: PRINT_3D_LIMITS.moduleHeightMm.min,
+  print3dMaxModuleHeightMm: PRINT_3D_LIMITS.moduleHeightMm.max,
+  /** Plate thicknesses a 3D print accepts, in mm: "0.4" to "20". */
+  print3dMinBaseMm: PRINT_3D_LIMITS.baseMm.min,
+  print3dMaxBaseMm: PRINT_3D_LIMITS.baseMm.max,
+  /** How far a print with the default module scans from, in cm (lib/print-size.ts): "25". */
+  print3dScanCm: Math.round(scanDistanceForModule(PRINT_3D_MIN_MODULE_MM) / 10),
 } as const;
 
 export type ProductFact = keyof typeof PRODUCT_FACTS;

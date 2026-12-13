@@ -99,6 +99,7 @@ jobs:
             - apps/app/lib/freeze/rule.ts
             - apps/app/lib/plan-allowances.ts
             - apps/app/lib/path-alias-limits.ts
+            - apps/app/lib/print-size.ts
             - apps/app/lib/affiliates/terms.ts
             - apps/app/lib/invites/terms.ts
             - apps/app/lib/ai/art-models.ts

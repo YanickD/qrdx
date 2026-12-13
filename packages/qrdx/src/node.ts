@@ -8,7 +8,13 @@
 // It draws with qrdx/core (built as dist/core, which this entry imports), so
 // it needs neither react nor react-dom.
 import type { QRProps } from "../types";
-import { DEFAULT_SIZE, getQRAsSVGDataUri, withQRSize } from "./core";
+import {
+  DEFAULT_SIZE,
+  getQRAsSVGDataUri,
+  type IsometricOptions,
+  toIsometricSVGString,
+  withQRSize,
+} from "./core";
 import {
   loadLogoForRasterizer,
   type RasterLogo,
@@ -58,4 +64,38 @@ export async function getQRAsPNG(
   const svgDataUri = await getQRAsSVGDataUri(propsWithLogo);
   const svg = decodeURIComponent(svgDataUri.replace("data:image/svg+xml,", ""));
   return await rasterizeSvgToPng(svg, logo);
+}
+
+export interface QRAsIsometricPNGOptions extends IsometricOptions {
+  /** As for `getQRAsPNG`: whether logos that aren't data URLs are loaded. */
+  loadExternalLogos?: boolean;
+}
+
+/**
+ * The isometric 3D picture (`toIsometricSVGString`) as PNG bytes, without a
+ * browser, `size` pixels wide (default 1024). The logo is loaded as for
+ * `getQRAsPNG` and left out when it can't be. Drawn by
+ * `@resvg/resvg-js`; with only `sharp` installed the logo is left out too,
+ * since sharp skips embedded images and this one lies at an angle.
+ */
+export async function getQRAsIsometricPNG(
+  qrProps: QRProps,
+  options: QRAsIsometricPNGOptions = {}
+): Promise<Uint8Array> {
+  const { loadExternalLogos, ...drawing } = options;
+  const { imageSettings } = qrProps;
+  const logo: RasterLogo | null = imageSettings?.src
+    ? await loadLogoForRasterizer(imageSettings.src, loadExternalLogos === true)
+    : null;
+  let props: QRProps = qrProps;
+  if (imageSettings && logo) {
+    props = {
+      ...qrProps,
+      imageSettings: { ...imageSettings, src: logo.dataUrl },
+    };
+  } else if (imageSettings) {
+    const { imageSettings: _left, ...withoutLogo } = qrProps;
+    props = withoutLogo;
+  }
+  return await rasterizeSvgToPng(toIsometricSVGString(props, drawing), null);
 }

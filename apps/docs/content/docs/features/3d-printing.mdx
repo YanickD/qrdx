@@ -1,0 +1,82 @@
+---
+title: 3D print a QR code
+description: Make an STL or 3MF of a QR code, choose its width and heights, print it in one or two colors, and check that it scans.
+icon: Box
+---
+
+QRdx can turn a code into a model for a 3D printer: a base plate that holds the code and its quiet zone, with the dark modules raised on it. You can also raise the light modules instead, so the dark ones become pockets in a raised surface. The model comes as an STL or a 3MF file, sized in millimeters.
+
+## Make the file in the playground
+
+1. Design the code, then open **Download**.
+2. Under **More formats**, pick **3D**, then **3D print model**.
+3. Set the code's width, the module height, the base and which modules are raised. Under the width, the dialog shows how big each module is and how far the code scans from.
+4. Pick **STL** or **3MF** and download.
+
+The preview shows the model from the front, in the colors it will have. **3D picture** in the same place makes a PNG or SVG picture of the code in 3D instead, for slides and pages; that one isn't for printing.
+
+## What the model holds
+
+- **Square modules.** The model is made from the code's module grid, so every module is a square and the finder eyes print as squares. The body pattern's dots and the eye styles don't carry over: square modules print cleanly at any nozzle size.
+- **No logo.** The modules under the logo stay clear, as on screen, but the logo itself isn't printed.
+- **The quiet zone.** The plate includes the design's margin, and never less than {facts.print3dQuietZone} modules on each side. A scanner needs that light border to find the code.
+- **Two colors.** The plate takes the background color and the raised modules take the dots' color. With the light modules raised, the colors stay where they are: the plate is the dark color and the raised surface the light one, so the code is never printed inverted. A gradient prints as its first color.
+- **Closed meshes.** Every mesh is watertight, with each edge shared by two triangles. Modules that touch only at a corner have that corner cut back by a few hundredths of a millimeter, so the two modules don't share a single edge, which slicers and repair tools flag.
+
+## Width
+
+Without a width, a module is {facts.print3dModuleMm} mm, so the code is as many millimeters wide as it has modules, quiet zone included. A version 2 code is 25 modules across; with a quiet zone of 4 modules on each side it's 33, so it prints 33 mm wide.
+
+A smaller module is hard to print: a common 0.4 mm nozzle needs about that much room to draw each light gap between two dark modules as a line of its own. Make the code bigger rather than smaller. The width can be anything from {facts.print3dMinWidthMm} to {facts.print3dMaxWidthMm} mm.
+
+How far a code scans from depends on its module size. At {facts.print3dModuleMm} mm modules it scans from about {facts.print3dScanCm} cm; twice the width scans from twice as far. The dialog works it out for the width you set, with the same rule as the print-ready download.
+
+## Heights
+
+- **Module height** is how far the raised modules stand above the plate: {facts.print3dModuleHeightMm} mm by default, anything from {facts.print3dMinModuleHeightMm} to {facts.print3dMaxModuleHeightMm} mm. The code is read from above, so it only needs to be tall enough for a few clean layers.
+- **Base** is the plate's thickness: {facts.print3dBaseMm} mm by default, anything from {facts.print3dMinBaseMm} to {facts.print3dMaxBaseMm} mm. A thicker plate is stiffer and less likely to warp.
+
+## One or two colors
+
+The color is what makes the code readable, not the height. Scanners read light and dark, and a code printed in one filament differs from its plate only in height.
+
+- **STL** is one solid: the plate and the raised modules fused. To get two colors from it, change filament (or pause and swap) at the height where the modules start, which is the base thickness. The dialog shows that height under the file choice.
+- **3MF** holds the plate and the modules as two parts in the code's two colors. A printer with more than one filament can give each part its own.
+
+Keep the contrast you'd use on paper: a dark filament for the modules and a light one for the plate, or the other way round with the light modules raised.
+
+## Check it scans
+
+- Print one code at the size you want and scan it with a phone before you print many.
+- If a code doesn't read, look for glare on the tops of the modules and tilt the phone or the code a little.
+- Keep the quiet zone clear: don't put text or a border right against the code.
+
+## In code
+
+The same files come from the library. `getQRAsSTL` returns the STL's bytes, `getQRAs3MF` the 3MF's, and in a browser `downloadQRAs3DPrint` saves either one.
+
+```ts title="lib/print-model.ts"
+import { getQR3DModel, getQRAs3MF, getQRAsSTL, meshToSTL } from "qrdx";
+
+const props = { value: "https://example.com", fgColor: "#111111", bgColor: "#ffffff" };
+
+// One solid, 40 mm wide
+const stl = getQRAsSTL(props, { widthMm: 40 });
+
+// Two colored parts, with taller modules on a thinner plate
+const threeMf = await getQRAs3MF(props, { widthMm: 40, moduleHeightMm: 1.5, baseMm: 1.6 });
+
+// The meshes themselves, to write your own files: one STL per part
+const model = getQR3DModel(props, { widthMm: 40 });
+const plate = meshToSTL(model.plate);
+const modules = meshToSTL(model.modules);
+```
+
+| Option | Default | Range |
+| --- | --- | --- |
+| `widthMm` | {facts.print3dModuleMm} mm a module | {facts.print3dMinWidthMm} to {facts.print3dMaxWidthMm} mm |
+| `moduleHeightMm` | {facts.print3dModuleHeightMm} mm | {facts.print3dMinModuleHeightMm} to {facts.print3dMaxModuleHeightMm} mm |
+| `baseMm` | {facts.print3dBaseMm} mm | {facts.print3dMinBaseMm} to {facts.print3dMaxBaseMm} mm |
+| `raise` | `"dark"` | `"dark"` or `"light"` |
+
+A size outside its range throws a `RangeError`. `getQRAs3MF` loads `fflate` (a dependency of `qrdx`) to zip the file; a page without a bundler maps it in its import map.

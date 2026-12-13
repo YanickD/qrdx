@@ -2291,7 +2291,46 @@
           "3xl": "Poster"
         },
         "finishedSize": "Finished size {width} × {height}",
-        "finishedSizeOnPage": "Finished size {width} × {height} (page {pageWidth} × {pageHeight})"
+        "finishedSizeOnPage": "Finished size {width} × {height} (page {pageWidth} × {pageHeight})",
+        "threeD": {
+          "tile": "3D",
+          "hint": "A 3D picture of the code, or a model to print on a 3D printer.",
+          "kind": "Make",
+          "picture": "3D picture",
+          "print": "3D print model",
+          "pictureHint": "The code as raised blocks, for slides, sites and posts. The tops of the blocks carry the code, so it still scans.",
+          "eyesRedrawn": "In 3D the eyes are drawn as rounded squares, so the code scans. Your design doesn't change.",
+          "printHint": "A base plate with the modules raised, sized in millimeters. The modules are square and the logo's area is left clear.",
+          "raised": "Raised",
+          "raiseDark": "Dark modules",
+          "raiseLight": "Light modules",
+          "blockHeight": "Block height",
+          "heights": {
+            "low": "Low",
+            "medium": "Medium",
+            "high": "High"
+          },
+          "view": "View",
+          "viewFront": "Front",
+          "viewCorner": "Corner",
+          "file": "File",
+          "basePlate": "Base plate",
+          "moduleSize": "Modules {module} mm · scans from about {distance} cm",
+          "moduleHeight": "Module height",
+          "base": "Base",
+          "stl": "STL · one part",
+          "threeMf": "3MF · two colors",
+          "stlHint": "One solid part: the plate and the modules fused.",
+          "oneColor": "A one-color print doesn't scan: change filament at {base} mm, where the modules start, or download the 3MF.",
+          "threeMfHint": "The plate and the modules as two parts in the code's colors, for printers with more than one filament.",
+          "widthRange": "Enter a width between {min} and {max} mm",
+          "cantEncode": "Add content to make a model.",
+          "previewFailed": "The preview couldn't be drawn.",
+          "previewPicture": "3D picture of the QR code",
+          "previewPrint": "The 3D print model, seen from the front",
+          "pictureFormat": "3D picture · {file}",
+          "totalHeight": "Height"
+        }
       },
       "editButton": {
         "edit": "Edit",
