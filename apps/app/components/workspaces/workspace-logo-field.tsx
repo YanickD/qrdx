@@ -1,22 +1,16 @@
 "use client";
 
 import { toast } from "@repo/design-system";
-import {
-  FinderTrace,
-  ModuleOrbit,
-} from "@repo/design-system/components/loaders";
-import { Button } from "@repo/design-system/components/ui/button";
-import { Input } from "@repo/design-system/components/ui/input";
 import { Label } from "@repo/design-system/components/ui/label";
-import { GalleryEdit, Link21 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
-import { type FormEvent, useRef, useState } from "react";
+import { useState } from "react";
 import {
   removeWorkspaceLogo,
   setWorkspaceLogoUrl,
   uploadWorkspaceLogo,
 } from "@/actions/workspace-logo";
 import { useAvailability } from "@/components/availability-provider";
+import { IdentityImageField } from "@/components/image-field/identity-image-field";
 import { useRefreshTeams } from "@/components/org-switcher";
 import { squareImage } from "@/lib/square-image";
 import {
@@ -30,8 +24,9 @@ import {
 import { WorkspaceAvatar } from "./workspace-avatar";
 
 /**
- * The open workspace's logo: upload one (when file storage is set up) or
- * point at an https image; without one the switcher shows the initial.
+ * The open workspace's logo: the square is the control (upload one when file
+ * storage is set up, or point at an https image); without one the switcher
+ * shows the initial.
  */
 export function WorkspaceLogoField({
   name,
@@ -43,180 +38,114 @@ export function WorkspaceLogoField({
   canEdit: boolean;
 }) {
   const t = useTranslations("app.workspaces.workspaceLogoField");
+  const tField = useTranslations("app.workspaces.imageField");
   const refresh = useRefreshTeams();
   const canUpload = useAvailability().has("fileStorage");
-  const inputRef = useRef<HTMLInputElement>(null);
   const [logo, setLogo] = useState(savedLogo);
-  const [busy, setBusy] = useState<"upload" | "url" | "remove" | null>(null);
-  const [urlOpen, setUrlOpen] = useState(false);
-  const [url, setUrl] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const done = (next: string | null, message: string) => {
     setLogo(next);
+    setError(null);
     toast.success(message);
     refresh();
   };
 
-  const onFile = async (file: File | undefined) => {
-    if (!file) return;
+  const onFile = async (file: File) => {
     if (file.size > LOGO_INPUT_MAX_BYTES) {
-      toast.error(t("chooseAPictureUnder10"));
+      setError(t("chooseAPictureUnder10"));
       return;
     }
-    setBusy("upload");
+    setBusy(true);
+    setError(null);
     try {
       let blob: Blob;
       try {
         blob = await squareImage(file, LOGO_PIXELS);
       } catch {
-        toast.error(t("weCouldntReadThatPicture"));
+        setError(t("weCouldntReadThatPicture"));
         return;
       }
       if (blob.size > LOGO_MAX_BYTES) {
-        toast.error(t("thatPictureIsTooLarge"));
+        setError(t("thatPictureIsTooLarge"));
         return;
       }
       const form = new FormData();
       form.append("logo", new File([blob], "logo", { type: blob.type }));
       const result = await uploadWorkspaceLogo(form);
       if (!result.ok) {
-        toast.error(result.error);
+        setError(result.error);
         return;
       }
       done(result.logo, "Logo updated");
     } finally {
-      setBusy(null);
-      if (inputRef.current) inputRef.current.value = "";
+      setBusy(false);
     }
   };
 
-  const saveUrl = async (event: FormEvent) => {
-    event.preventDefault();
-    const problem = logoUrlProblem(url.trim());
+  const saveUrl = async (url: string) => {
+    const problem = logoUrlProblem(url);
     if (problem) {
-      toast.error(problem);
-      return;
+      setError(problem);
+      return false;
     }
-    setBusy("url");
+    setBusy(true);
+    setError(null);
     try {
-      const result = await setWorkspaceLogoUrl({ url: url.trim() });
+      const result = await setWorkspaceLogoUrl({ url });
       if (!result.ok) {
-        toast.error(result.error);
-        return;
+        setError(result.error);
+        return false;
       }
-      setUrlOpen(false);
-      setUrl("");
       done(result.logo, "Logo updated");
+      return true;
     } finally {
-      setBusy(null);
+      setBusy(false);
     }
   };
 
   const remove = async () => {
-    setBusy("remove");
+    setBusy(true);
+    setError(null);
     try {
       const result = await removeWorkspaceLogo();
       if (!result.ok) {
-        toast.error(result.error);
+        setError(result.error);
         return;
       }
       done(null, "Logo removed");
     } finally {
-      setBusy(null);
+      setBusy(false);
     }
   };
 
   return (
     <div className="space-y-3">
       <Label>{t("logo")}</Label>
-      <div className="flex flex-wrap items-center gap-4">
-        <WorkspaceAvatar logo={logo} name={name} size="lg" />
-        {canEdit ? (
-          <div className="flex flex-wrap gap-2">
-            {canUpload && (
-              <>
-                <input
-                  accept={LOGO_INPUT_ACCEPT}
-                  className="sr-only"
-                  id="workspace-logo-file"
-                  onChange={(event) => onFile(event.target.files?.[0])}
-                  ref={inputRef}
-                  tabIndex={-1}
-                  type="file"
-                />
-                <Button
-                  disabled={busy !== null}
-                  onClick={() => inputRef.current?.click()}
-                  size="sm"
-                  type="button"
-                  variant="outline"
-                >
-                  {busy === "upload" ? (
-                    <FinderTrace aria-hidden />
-                  ) : (
-                    <GalleryEdit aria-hidden />
-                  )}
-                  {logo ? t("changeLogo") : t("uploadLogo")}
-                </Button>
-              </>
-            )}
-            <Button
-              aria-expanded={urlOpen}
-              disabled={busy !== null}
-              onClick={() => setUrlOpen((open) => !open)}
-              size="sm"
-              type="button"
-              variant="ghost"
-            >
-              <Link21 aria-hidden />
-              {t("useAnImageUrl")}
-            </Button>
-            {logo && (
-              <Button
-                disabled={busy !== null}
-                onClick={remove}
-                size="sm"
-                type="button"
-                variant="ghost"
-              >
-                {busy === "remove" && <ModuleOrbit aria-hidden />}
-                {t("remove")}
-              </Button>
-            )}
-          </div>
-        ) : (
-          <p className="text-muted-foreground text-sm">
-            {logo ? t("theWorkspacesLogo") : t("noLogoYetTheSwitcher")}
-          </p>
-        )}
-      </div>
-      {canEdit && urlOpen && (
-        <form className="flex flex-col gap-2 sm:flex-row" onSubmit={saveUrl}>
-          <Input
-            aria-label={t("logoImageUrl")}
-            autoComplete="off"
-            inputMode="url"
-            maxLength={LOGO_URL_MAX_LENGTH}
-            onChange={(event) => setUrl(event.target.value)}
-            placeholder="https://example.com/logo.png"
-            required
-            type="url"
-            value={url}
-          />
-          <Button
-            disabled={busy !== null || !url.trim()}
-            size="sm"
-            type="submit"
-          >
-            {busy === "url" && <ModuleOrbit aria-hidden />}
-            {t("save")}
-          </Button>
-        </form>
-      )}
-      <p className="text-muted-foreground text-xs text-pretty">
-        {t("squareWorksBestShownIn")}
-        {canUpload ? t("uploadsAreCroppedToA") : ""}
-      </p>
+      <IdentityImageField
+        accept={LOGO_INPUT_ACCEPT}
+        busy={busy}
+        canUpload={canUpload}
+        disabled={!canEdit}
+        error={error}
+        hasImage={Boolean(logo)}
+        hint={
+          canEdit &&
+          tField("sizeHint", {
+            pixels: LOGO_PIXELS,
+            megabytes: LOGO_INPUT_MAX_BYTES / (1024 * 1024),
+          })
+        }
+        onFile={onFile}
+        onRemove={remove}
+        onUrl={saveUrl}
+        picture={
+          <WorkspaceAvatar logo={logo} name={name} size="lg" tone="muted" />
+        }
+        urlLabel={t("logoImageUrl")}
+        urlMaxLength={LOGO_URL_MAX_LENGTH}
+      />
     </div>
   );
 }

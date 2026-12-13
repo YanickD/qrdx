@@ -14,42 +14,93 @@
  *   short muted note at the left, the section's main action at the right;
  *   on phones the action goes full width under the note.
  *
+ * Every other section on a settings page (a PageSection, a hand-made
+ * .qa-sec) is drawn as the same box, its parts on the card's padding.
  * Loaded after clean-calm.css (whose settings rules draw sections as
- * dividers without a box), so these win inside a card. Pages that aren't
- * settings keep PageSection boxless: nothing here reaches a section
- * without .qs-card. Both themes through the clean tokens.
+ * dividers without a box), so these win. Pages that aren't settings keep
+ * PageSection boxless: nothing here reaches a section outside .qs or
+ * .qs-set. Both themes through the clean tokens.
  */
 
 /* =================== the stack of cards =================== */
 
 /* Workspace settings: cards with space between them instead of a ruled stack. */
-.qx-app .qs-stack:has(> .qs-card) {
+.qx-app .qs-stack:has(> .qa-sec) {
   gap: 20px;
-}
-.qx-app .qs-stack > .qa-sec.qs-card {
-  display: block;
-  margin: 0;
 }
 
 /* =================== the card =================== */
 
-.qx-app .qa-sec.qs-card {
+/* Every settings section (account .qs, workspace .qs-set) is a card, made with SettingsSection (.qs-card) or not; a
+   section inside a section stays as it is. */
+.qx-app :is(.qs, .qs-set) .qa-sec:not(.qa-sec .qa-sec) {
+  display: block;
+  margin: 0;
   padding: 0;
   border: 1px solid var(--hc-line);
   background: var(--card);
 }
 
-/* The header: title and pill on one line, the description under them. */
-.qx-app .qa-sec.qs-card > .qa-sec-h {
+/* The header: title and pill on one line, the description under them; a hairline under it when more follows. */
+.qx-app :is(.qs, .qs-set) .qa-sec:not(.qa-sec .qa-sec) > .qa-sec-h {
   margin: 0;
   padding: 20px 24px 18px;
   border-bottom: 0;
 }
-.qx-app .qa-sec.qs-card > .qa-sec-h:not(:last-child) {
+.qx-app
+  :is(.qs, .qs-set)
+  .qa-sec:not(.qa-sec .qa-sec)
+  > .qa-sec-h:not(:last-child) {
   border-bottom: 1px solid var(--hc-line);
 }
-.qx-app .qa-sec.qs-card > .qa-sec-h .qa-sec-d {
+.qx-app :is(.qs, .qs-set) .qa-sec:not(.qa-sec .qa-sec) .qa-sec-d {
   max-width: 68ch;
+}
+@media (min-width: 1024px) {
+  /* A workspace field section (.qs-row) reads top to bottom inside its card too. */
+  .qx-app .qs-set .qa-sec.qs-row:not(.qa-sec .qa-sec) {
+    display: block;
+  }
+  .qx-app .qs-set .qa-sec.qs-row:not(.qa-sec .qa-sec) > .qa-sec-h {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}
+
+/* A section that isn't a SettingsSection: its parts on the card's padding (a .qs-flush part runs edge to edge). */
+.qx-app :is(.qs, .qs-set) .qa-sec:not(.qs-card, .qa-sec .qa-sec) > :not(.qa-sec-h) {
+  margin: 0;
+  padding-inline: 24px;
+}
+.qx-app
+  :is(.qs, .qs-set)
+  .qa-sec:not(.qs-card, .qa-sec .qa-sec)
+  > .qa-sec-h
+  + :not(.qs-flush, .qs-rows, .qs-foot) {
+  padding-top: 20px;
+}
+.qx-app
+  :is(.qs, .qs-set)
+  .qa-sec:not(.qs-card, .qa-sec .qa-sec)
+  > :not(.qa-sec-h)
+  + :not(.qs-flush, .qs-foot) {
+  margin-top: 16px;
+}
+.qx-app
+  :is(.qs, .qs-set)
+  .qa-sec:not(.qs-card, .qa-sec .qa-sec)
+  > :last-child:not(.qa-sec-h, .qs-flush, .qs-rows, .qs-foot) {
+  padding-bottom: 24px;
+}
+.qx-app :is(.qs, .qs-set) .qa-sec:not(.qs-card, .qa-sec .qa-sec) > .qs-flush {
+  padding-inline: 0;
+}
+.qx-app :is(.qs, .qs-set) .qa-sec:not(.qa-sec .qa-sec) > .qs-foot {
+  margin: 0;
+  padding: 14px 24px;
+  border-top: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
 }
 
 /* The body: the rows on the card's padding, a faint line between them. */
@@ -63,7 +114,7 @@
 .qx-app .qa-sec.qs-card > .qs-card-body > * {
   border-color: var(--qc-div, var(--hc-line));
 }
-.qx-app .qa-sec.qs-card .qs-bleed {
+.qx-app :is(.qs, .qs-set) .qa-sec:not(.qa-sec .qa-sec) .qs-bleed {
   width: auto;
   margin-inline: -24px;
 }
@@ -97,13 +148,17 @@
 }
 
 @media (max-width: 639px) {
-  .qx-app .qa-sec.qs-card > .qa-sec-h {
+  .qx-app :is(.qs, .qs-set) .qa-sec:not(.qa-sec .qa-sec) > .qa-sec-h {
     padding: 16px 16px 14px;
   }
-  .qx-app .qa-sec.qs-card > .qs-card-body {
+  .qx-app .qa-sec.qs-card > .qs-card-body,
+  .qx-app
+    :is(.qs, .qs-set)
+    .qa-sec:not(.qs-card, .qa-sec .qa-sec)
+    > :not(.qa-sec-h, .qs-flush) {
     padding-inline: 16px;
   }
-  .qx-app .qa-sec.qs-card .qs-bleed {
+  .qx-app :is(.qs, .qs-set) .qa-sec:not(.qa-sec .qa-sec) .qs-bleed {
     margin-inline: -16px;
   }
   .qx-app .qa-sec.qs-card > .qs-card-foot {
@@ -147,4 +202,176 @@
   flex: none;
   background: var(--hc-blue);
   content: "";
+}
+
+/* =================== parts inside a card =================== */
+
+/* The danger zone's rows (settings-ui.tsx DangerRow): the card's faint lines between them, the buttons in the footer. */
+.qx-app .qa-sec.qs-card > .qs-card-body > .qs-dz-row {
+  padding-block: 18px;
+  border-top-width: 0;
+}
+
+/* =================== the identity image field =================== */
+
+/* The image is the control (components/image-field/identity-image-field.tsx): a 64 px square (a circle for a person),
+   "Change" on a dark wash under a fine pointer and on keyboard focus, a dashed blue edge while a file is dragged
+   over, a thin running bar while it uploads, and the "…" menu at its corner. */
+.qx-img {
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+.qx-img-btn {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg3);
+  -webkit-tap-highlight-color: transparent;
+}
+.qx-img[data-shape="circle"] .qx-img-btn {
+  border-radius: 9999px;
+}
+/* The picture fills the square: the callers' tiles drop their own size, corners and ring here. */
+.qx-img-btn > :first-child {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.qx-img[data-shape="circle"] .qx-img-btn > :first-child {
+  border-radius: 9999px !important;
+}
+.qx-img-btn:not([data-static]) {
+  cursor: pointer;
+  transition: transform var(--t-press, 120ms) var(--ease-out, ease-out);
+}
+.qx-img-btn:not([data-static], :disabled):active {
+  transform: scale(0.97);
+}
+.qx-img-btn:focus-visible {
+  outline: 2px solid var(--qa-blue2, var(--hc-blue));
+  outline-offset: 2px;
+}
+.qx-img-btn[data-drag] {
+  outline: 1.5px dashed var(--hc-blue);
+  outline-offset: 3px;
+}
+.qx-img-ov {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: rgb(11 11 12 / 0.62);
+  font: 500 11px / 1 var(--hc-sans);
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms var(--ease-out, ease-out);
+}
+.qx-img-ov svg {
+  width: 16px;
+  height: 16px;
+}
+.qx-img-btn:focus-visible .qx-img-ov,
+.qx-img-btn[data-drag] .qx-img-ov {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-img-btn:not(:disabled):hover .qx-img-ov {
+    opacity: 1;
+  }
+}
+/* Uploading: the picture dims, a thin bar runs along its foot. */
+.qx-img-busy {
+  position: absolute;
+  inset: 0;
+  background: rgb(11 11 12 / 0.35);
+}
+.qx-img-busy > i {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.25);
+}
+.qx-img-busy > i::after {
+  position: absolute;
+  inset-block: 0;
+  width: 40%;
+  background: var(--hc-blue);
+  content: "";
+  animation: qx-img-run 1.1s var(--ease-out, ease-out) infinite;
+}
+@keyframes qx-img-run {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+/* The "…" menu: a small square at the top right corner. */
+.qx-img-more {
+  position: absolute;
+  top: -8px;
+  inset-inline-end: -8px;
+  display: flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  color: var(--hc-ink2);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--t-colour, 150ms) ease,
+    transform var(--t-press, 120ms) var(--ease-out, ease-out);
+}
+.qx-img-more svg {
+  width: 14px;
+  height: 14px;
+}
+.qx-img-more:active {
+  transform: scale(0.97);
+}
+.qx-img-more:focus-visible {
+  outline: 2px solid var(--qa-blue2, var(--hc-blue));
+  outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-img-more:hover {
+    border-color: var(--hc-ink2);
+  }
+}
+@media (pointer: coarse) {
+  /* A finger's target: the visible square stays small, the hit area grows. */
+  .qx-img-more::after {
+    position: absolute;
+    inset: -8px;
+    content: "";
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qx-img-busy > i::after {
+    width: 100%;
+    animation: none;
+    opacity: 0.6;
+  }
+  .qx-img-btn:not([data-static], :disabled):active,
+  .qx-img-more:active {
+    transform: none;
+  }
 }

@@ -11,9 +11,10 @@ import { Button } from "@repo/design-system/components/ui/button";
 import { Input } from "@repo/design-system/components/ui/input";
 import { Label } from "@repo/design-system/components/ui/label";
 import { cn } from "@repo/design-system/lib/utils";
-import { CloseCircle, GalleryEdit, Link21 } from "iconsax-reactjs";
-import { type FormEvent, useEffect, useId, useRef, useState } from "react";
+import { CloseCircle } from "iconsax-reactjs";
+import { type FormEvent, useEffect, useId, useState } from "react";
 import { useAvailability } from "@/components/availability-provider";
+import { IdentityImageField } from "@/components/image-field/identity-image-field";
 import {
   accentUse,
   BRAND_NAME_MAX,
@@ -119,9 +120,9 @@ export function BrandFields({
   disabled?: boolean;
 }) {
   const t = useTranslations("app.dashboard.settings.clients.brandFields");
+  const tField = useTranslations("app.workspaces.imageField");
   const id = useId();
   const canUpload = useAvailability().has("fileStorage");
-  const fileRef = useRef<HTMLInputElement>(null);
   const [name, setName] = useState(brand?.name ?? "");
   const [accent, setAccent] = useState(brand?.accent ?? "");
   const [accentText, setAccentText] = useState(brand?.accent ?? "");
@@ -132,10 +133,10 @@ export function BrandFields({
     | { kind: "url"; url: string }
     | { kind: "remove" }
   >({ kind: "keep" });
-  const [urlOpen, setUrlOpen] = useState(false);
-  const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // A picture that can't be used: one line under the logo.
+  const [logoError, setLogoError] = useState<string | null>(null);
 
   useEffect(
     () => () => {
@@ -153,36 +154,33 @@ export function BrandFields({
           ? null
           : (brand?.logo ?? null);
 
-  const onFile = async (file: File | undefined) => {
-    if (!file) return;
+  const onFile = async (file: File) => {
     if (file.size > LOGO_INPUT_MAX_BYTES) {
-      setError("Choose a picture under 10 MB.");
+      setLogoError("Choose a picture under 10 MB.");
       return;
     }
     try {
       const blob = await squareImage(file, LOGO_PIXELS);
       if (blob.size > LOGO_MAX_BYTES) {
-        setError("That picture is too large. Try a smaller one.");
+        setLogoError("That picture is too large. Try a smaller one.");
         return;
       }
-      setError(null);
+      setLogoError(null);
       setLogo({ kind: "file", blob, preview: URL.createObjectURL(blob) });
     } catch {
-      setError("We couldn't read that picture. Try a PNG or JPEG.");
-    } finally {
-      if (fileRef.current) fileRef.current.value = "";
+      setLogoError("We couldn't read that picture. Try a PNG or JPEG.");
     }
   };
 
-  const applyUrl = () => {
-    const problem = logoUrlProblem(url.trim());
+  const applyUrl = (url: string) => {
+    const problem = logoUrlProblem(url);
     if (problem) {
-      setError(problem);
-      return;
+      setLogoError(problem);
+      return false;
     }
-    setError(null);
-    setLogo({ kind: "url", url: url.trim() });
-    setUrlOpen(false);
+    setLogoError(null);
+    setLogo({ kind: "url", url });
+    return true;
   };
 
   const submit = async (event: FormEvent) => {
@@ -243,96 +241,37 @@ export function BrandFields({
 
       <div className="space-y-2">
         <Label>{t("logo")}</Label>
-        <div className="flex flex-wrap items-center gap-3">
-          <BrandTile
-            accent={normalizeAccent(accent)}
-            logo={shownLogo}
-            name={name || "?"}
-            size="lg"
-          />
-          <div className="flex flex-wrap gap-1.5">
-            {canUpload && (
-              <>
-                <input
-                  accept={LOGO_INPUT_ACCEPT}
-                  className="sr-only"
-                  id={`${id}-file`}
-                  onChange={(event) => onFile(event.target.files?.[0])}
-                  ref={fileRef}
-                  tabIndex={-1}
-                  type="file"
-                />
-                <Button
-                  disabled={off}
-                  onClick={() => fileRef.current?.click()}
-                  size="sm"
-                  type="button"
-                  variant="outline"
-                >
-                  <GalleryEdit aria-hidden />
-                  {shownLogo ? t("change") : t("upload")}
-                </Button>
-              </>
-            )}
-            <Button
-              aria-expanded={urlOpen}
-              disabled={off}
-              onClick={() => setUrlOpen((open) => !open)}
-              size="sm"
-              type="button"
-              variant="ghost"
-            >
-              <Link21 aria-hidden />
-              {t("imageUrl")}
-            </Button>
-            {shownLogo && (
-              <Button
-                disabled={off}
-                onClick={() => setLogo({ kind: "remove" })}
-                size="sm"
-                type="button"
-                variant="ghost"
-              >
-                <CloseCircle aria-hidden />
-                {t("remove")}
-              </Button>
-            )}
-          </div>
-        </div>
-        {urlOpen && (
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <Input
-              aria-label={t("logoImageUrl")}
-              autoComplete="off"
-              disabled={off}
-              inputMode="url"
-              maxLength={LOGO_URL_MAX_LENGTH}
-              onChange={(event) => setUrl(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  applyUrl();
-                }
-              }}
-              placeholder="https://example.com/logo.png"
-              type="url"
-              value={url}
+        <IdentityImageField
+          accept={LOGO_INPUT_ACCEPT}
+          canUpload={canUpload}
+          disabled={off}
+          error={logoError}
+          hasImage={Boolean(shownLogo)}
+          hint={tField("sizeHint", {
+            pixels: LOGO_PIXELS,
+            megabytes: LOGO_INPUT_MAX_BYTES / (1024 * 1024),
+          })}
+          onFile={(file) => void onFile(file)}
+          onRemove={() => {
+            setLogoError(null);
+            setLogo({ kind: "remove" });
+          }}
+          onUrl={applyUrl}
+          picture={
+            <BrandTile
+              accent={normalizeAccent(accent)}
+              // Without an accent the initial sits on the kit's grey here.
+              className={
+                normalizeAccent(accent) ? undefined : "bg-muted text-foreground"
+              }
+              logo={shownLogo}
+              name={name || "?"}
+              size="lg"
             />
-            <Button
-              disabled={off || !url.trim()}
-              onClick={applyUrl}
-              size="sm"
-              type="button"
-              variant="outline"
-            >
-              {t("use")}
-            </Button>
-          </div>
-        )}
-        <p className="text-muted-foreground text-xs">
-          {t("squareWorksBest")}
-          {canUpload && <> {t("uploadsAreCroppedToA")}</>}
-        </p>
+          }
+          urlLabel={t("logoImageUrl")}
+          urlMaxLength={LOGO_URL_MAX_LENGTH}
+        />
       </div>
 
       <div className="space-y-1.5">

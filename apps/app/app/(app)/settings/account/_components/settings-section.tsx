@@ -25,7 +25,8 @@ export function SettingsSection({
   className,
   children,
 }: {
-  id: string;
+  /** The section's id (anchor links); made up when left out */
+  id?: string;
   title: ReactNode;
   description?: ReactNode;
   /** Beside the title: a SettingsPill with a state the code knows */

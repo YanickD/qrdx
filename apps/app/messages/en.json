@@ -9598,6 +9598,16 @@
         "moreWorkspacesArePartOf": "More workspaces are part of {pro} and {business}.",
         "planName": "{planName} plan",
         "workspace": "Workspace"
+      },
+      "imageField": {
+        "change": "Change",
+        "chooseAnImage": "Choose an image",
+        "imageOptions": "Image options",
+        "useAnImageUrl": "Use an image URL",
+        "remove": "Remove",
+        "use": "Use",
+        "cancel": "Cancel",
+        "sizeHint": "Square, at least {pixels, number} px, up to {megabytes, number} MB."
       }
     },
     "invite": {
