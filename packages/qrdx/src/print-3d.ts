@@ -469,8 +469,9 @@ export function getQR3DModel(props: QRProps, options: Print3DOptions = {}): QR3D
     cut: [0, baseMm],
     bands: [baseMm],
   });
-  // The fused solid's cut corners leave small triangles of plate top
-  addCutFloors(solid, raised, moduleMm, baseMm);
+  // The fused solid's cut corners leave small triangles of plate: their
+  // tops at the plate's top and their bottoms on the bed
+  addCutFloors(solid, raised, moduleMm, 0, baseMm);
   return {
     widthMm,
     moduleMm,
@@ -485,8 +486,14 @@ export function getQR3DModel(props: QRProps, options: Print3DOptions = {}): QR3D
   };
 }
 
-/** The plate's top where the fused solid's raised corners are cut back. */
-function addCutFloors(mesh: MeshBuilder, raised: boolean[][], moduleMm: number, z: number) {
+/** The plate under the fused solid's cut-back raised corners: a top at z1 and a bottom at z0. */
+function addCutFloors(
+  mesh: MeshBuilder,
+  raised: boolean[][],
+  moduleMm: number,
+  z0: number,
+  z1: number
+) {
   const n = raised.length;
   const at = (c: number, r: number) => Boolean(raised[r]?.[c]);
   const point = (i: number, j: number): Point2 => [i * moduleMm, (n - j) * moduleMm];
@@ -516,9 +523,14 @@ function addCutFloors(mesh: MeshBuilder, raised: boolean[][], moduleMm: number, 
         const a = [here[0] + (before[0] - here[0]) * gap, here[1] + (before[1] - here[1]) * gap] as Point2;
         const b = [here[0] + (after[0] - here[0]) * gap, here[1] + (after[1] - here[1]) * gap] as Point2;
         mesh.triangle(
-          mesh.vertex(a[0], a[1], z),
-          mesh.vertex(here[0], here[1], z),
-          mesh.vertex(b[0], b[1], z)
+          mesh.vertex(a[0], a[1], z1),
+          mesh.vertex(here[0], here[1], z1),
+          mesh.vertex(b[0], b[1], z1)
+        );
+        mesh.triangle(
+          mesh.vertex(a[0], a[1], z0),
+          mesh.vertex(b[0], b[1], z0),
+          mesh.vertex(here[0], here[1], z0)
         );
       }
     }
