@@ -18,9 +18,13 @@ import sharp from "sharp";
 import { aiArtPresetPreview } from "@/components/sections/ai-art/preset-meta";
 import { STYLE_PREVIEW_SIZE } from "./catalogue";
 
-/** The white gap between two codes on a card, and round the four. */
-const GAP = 16;
-const QUAD_PAD = 8;
+/**
+ * The white gap between two codes on a card, and round the four. Kept small
+ * so the four are as big as they can be (150 px): at 142 px one of them
+ * (cozy cats) no longer scanned from the card.
+ */
+const GAP = 8;
+const QUAD_PAD = 4;
 
 /** A style card's code: the whole picture box. */
 export const OG_CODE_SIDE = OG_PICTURE_INNER;
