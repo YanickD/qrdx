@@ -9,6 +9,11 @@ import {
   scanDistanceForModule,
 } from "@/lib/print-size";
 
+/**
+ * Print resolution the PNG and PDF declare, dots per inch. Here, not in
+ * ./print-art.ts, so the page can read it without loading qrdx/core.
+ */
+export const ART_PRINT_DPI = 300;
 /** Side of the web copy, px. */
 export const ART_WEB_SIZE = 1600;
 /** JPEG quality of the web copy, 0–1. */

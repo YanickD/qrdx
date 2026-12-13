@@ -2582,6 +2582,7 @@
           "svg": "{file}: the plain QR code the artwork carries, as vector art, for when you need the code on its own.",
           "self": "{file}: this note.",
           "distance": "Printed {cm, number, ::precision-integer} cm wide, phones read the code from about {metres, number, ::.#} m ({feet, number, ::precision-integer} ft) away. Printed smaller, they need to be closer.",
+          "larger": "To print it larger, scale the PNG or the PDF up in your print or layout app. The code stays sharp and scans from further away, but the picture gets softer, since it's enlarged from a {source, number, ::group-off} px image: at {largerCm, number, ::precision-integer} cm wide it prints at {largerDpi, number} dpi, fine for a poster seen from a few steps away.",
           "opens": "The code opens: {text}",
           "madeWith": "Made with {brand}."
         }

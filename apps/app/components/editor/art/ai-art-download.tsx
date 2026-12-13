@@ -30,8 +30,11 @@ import {
   ART_PRINT_SIZE,
 } from "@/components/sections/ai-art/config";
 import { downloadImage } from "@/components/sections/ai-art/image-utils";
-import { ART_WEB_SIZE, printFacts } from "@/lib/art-print/pack";
-import { ART_PRINT_DPI } from "@/lib/art-print/print-art";
+import {
+  ART_PRINT_DPI,
+  ART_WEB_SIZE,
+  printFacts,
+} from "@/lib/art-print/pack";
 import { soundEvent } from "@/lib/sound/emit";
 import { useArtPrint } from "./ai-art-download-print";
 import { applyResultAsImageQR } from "./art-canvas";

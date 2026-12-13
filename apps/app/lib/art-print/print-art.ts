@@ -48,9 +48,6 @@ import {
   expectedArtGrid,
 } from "./module-map";
 
-/** Print resolution the PNG and PDF declare, dots per inch. */
-export const ART_PRINT_DPI = 300;
-
 /**
  * Code widths the gate reads through the camera model: the least blend's
  * (art-blend.ts LEAST_BLEND_SCAN_SIZES, the delivery gate's plus a smaller

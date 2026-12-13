@@ -14,12 +14,14 @@ import { useState } from "react";
 import type { AIArtRun } from "@/components/sections/ai-art/ai-art-run";
 import {
   type AIArtVariant,
+  ART_IMAGE_SIZE,
   ART_PRINT_SIZE,
 } from "@/components/sections/ai-art/config";
 import { saveBlob } from "@/components/sections/ai-art/image-utils";
 import { requestPrintFiles } from "@/lib/art-print/client";
 import type { PrintFiles, PrintStep } from "@/lib/art-print/make-files";
 import {
+  ART_PRINT_DPI,
   ART_WEB_SIZE,
   buildPrintPackZip,
   type PrintPackNames,
@@ -61,7 +63,20 @@ export function printPackReadme(
       "",
     );
   }
-  lines.push(t("readme.opens", { text }), "", t("readme.madeWith", { brand: BRAND_NAME }), "");
+  // Larger prints: twice the width at half the resolution, enlarged by the
+  // print app; the art is from ART_IMAGE_SIZE px, so it gets softer.
+  lines.push(
+    t("readme.larger", {
+      source: ART_IMAGE_SIZE,
+      largerCm: cm * 2,
+      largerDpi: ART_PRINT_DPI / 2,
+    }),
+    "",
+    t("readme.opens", { text }),
+    "",
+    t("readme.madeWith", { brand: BRAND_NAME }),
+    "",
+  );
   return lines.join("\n");
 }
 

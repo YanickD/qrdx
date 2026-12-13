@@ -15,6 +15,7 @@ import { dataUrlBytes, decodeImage, encodeJpeg } from "./image-io";
 import { resizeLanczos } from "./lanczos";
 import { CODE_QUIET_ZONE_MODULES, plainCodeProps } from "./module-map";
 import {
+  ART_PRINT_DPI,
   ART_WEB_QUALITY,
   ART_WEB_SIZE,
   type PrintFacts,
@@ -22,12 +23,7 @@ import {
 } from "./pack";
 import { pngToPdf } from "./pdf";
 import { withPngDpi } from "./png";
-import {
-  ART_PRINT_DPI,
-  makePrintArt,
-  type PrintArtStep,
-  printGate,
-} from "./print-art";
+import { makePrintArt, type PrintArtStep, printGate } from "./print-art";
 
 export interface PrintRequest {
   /** The print PNG only, or every file of the pack */
