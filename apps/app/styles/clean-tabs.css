@@ -9,7 +9,8 @@
  * (role="tablist" / role="tab", aria-selected), inside the clean scope: the signed-in app (.qx-app's tokens) and
  * the public pages (the kit's hc- tokens, the fallbacks below). A vertical tablist (aria-orientation="vertical",
  * the numbers' figures) isn't a strip and keeps its own look. Link rows that are tabs without the roles take the
- * same look through .qx-tabnav (a code's Overview, Analytics and Settings) and the community's .qx-cm-tabs.
+ * same look through .qx-tabnav (a code's Overview, Analytics and Settings), the community's .qx-cm-tabs and the
+ * admin's .qad-tabs.
  * The playground's panel tabs run edge to edge (clean-playground.css, loaded after this file).
  */
 
@@ -182,12 +183,47 @@
   }
 }
 
+/* The admin's tabs (.qad-tabs, clean-admin.css: a user's Overview, Codes and pages, Connections, Activity): the
+   same box; the blue underline steps aside. */
+.qx-clean .qad-tabs {
+  width: fit-content;
+  gap: 0;
+  border: 1px solid var(--hc-line2);
+}
+.qx-clean .qad-tabs > a {
+  height: 34px;
+  font-size: 13.5px;
+  transition:
+    background-color var(--t-colour) ease,
+    color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+.qx-clean .qad-tabs > a + a {
+  border-inline-start: 1px solid var(--hc-line2);
+}
+.qx-clean .qad-tabs > a[aria-current="page"] {
+  background: var(--qa-sel, var(--hc-bg3));
+  font-weight: 400;
+}
+.qx-clean .qad-tabs > a[aria-current="page"]::after {
+  display: none;
+}
+.qx-clean .qad-tabs > a:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qad-tabs > a:not([aria-current="page"]):hover {
+    background: var(--qa-hov, var(--hc-bg2));
+  }
+}
+
 /* Reduced motion: no press. */
 @media (prefers-reduced-motion: reduce) {
   :is(.qx-clean, :root:has(.qx-clean))
     :is([data-slot="tabs-trigger"], [role="tab"]):active,
   :is(.qx-clean, :root:has(.qx-clean)) .qx-tabnav a:active,
-  .qx-clean .qx-cm-tabs .hc-in > div > a:active {
+  .qx-clean .qx-cm-tabs .hc-in > div > a:active,
+  .qx-clean .qad-tabs > a:active {
     transform: none;
   }
 }
