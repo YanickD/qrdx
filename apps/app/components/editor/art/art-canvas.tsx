@@ -49,11 +49,10 @@ import { useQREditorStore } from "@/store/editor-store";
 import { useArtPrint } from "./ai-art-download-print";
 import { artRequestFor } from "./ai-art-intent";
 import {
-  ArtViewTabs,
-  artViewPanelProps,
+  ArtViewToggle,
   PlainCodeImage,
   useArtView,
-} from "./art-view-tabs";
+} from "./art-view-toggle";
 
 const displayLink = (text: string) => text.replace(/^https?:\/\//, "");
 
@@ -324,7 +323,7 @@ export function ArtCanvas() {
             </p>
           )}
         </div>
-        {viewing && <ArtViewTabs state={artView} />}
+        {viewing && <ArtViewToggle state={artView} />}
         {isMobile ? (
           <Button
             aria-label={t("backToCode")}
@@ -349,7 +348,6 @@ export function ArtCanvas() {
             width: "min(100cqw, 100cqh)",
             height: "min(100cqw, 100cqh)",
           }}
-          {...(viewing ? artViewPanelProps(artView) : {})}
         >
           {variant && result && viewing && artView.view === "code" ? (
             <PlainCodeImage

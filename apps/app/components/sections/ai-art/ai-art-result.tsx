@@ -23,11 +23,10 @@ import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useArtPrint } from "@/components/editor/art/ai-art-download-print";
 import {
-  ArtViewTabs,
-  artViewPanelProps,
+  ArtViewToggle,
   PlainCodeImage,
   useArtView,
-} from "@/components/editor/art/art-view-tabs";
+} from "@/components/editor/art/art-view-toggle";
 import type { AIArtRun } from "./ai-art-run";
 import { type AIArtVariant, ART_QR_VISIBILITY } from "./config";
 import {
@@ -151,7 +150,6 @@ export function AIArtResultPanel({
       <div
         className="bg-muted relative aspect-square w-full overflow-hidden rounded-xl border"
         ref={square}
-        {...(viewing ? artViewPanelProps(artView) : {})}
       >
         {variant && result && viewing && artView.view === "code" ? (
           <PlainCodeImage
@@ -198,7 +196,7 @@ export function AIArtResultPanel({
         )}
       </div>
 
-      {viewing && <ArtViewTabs className="self-start" state={artView} />}
+      {viewing && <ArtViewToggle className="self-start" state={artView} />}
 
       {result && result.variants.length > 1 && (
         <div
