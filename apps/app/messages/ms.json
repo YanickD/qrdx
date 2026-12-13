@@ -4674,7 +4674,9 @@
           "showMyProfilePicture": "Tunjukkan gambar profil saya",
           "addAProfilePictureAbove": "Tambah gambar profil di atas untuk memaparkannya",
           "savedYourProfileIsAt": "Disimpan. Profil anda berada di /community/@{handle}",
-          "saved": "Disimpan."
+          "saved": "Disimpan.",
+          "publicPage": "Halaman awam",
+          "noPublicPage": "Tiada halaman awam"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Padam akaun anda?",
@@ -4910,7 +4912,11 @@
           "linkCopied": "Pautan disalin",
           "couldntCopySelectTheLink": "Tidak dapat menyalin. Pilih pautan itu dan salin sendiri.",
           "paypalEmailSaved": "E-mel PayPal disimpan",
-          "codeSaved": "Kod disimpan"
+          "codeSaved": "Kod disimpan",
+          "copyLink": "Salin pautan",
+          "download": "Muat turun",
+          "downloadQrCode": "Muat turun kod QR",
+          "downloadFailed": "Muat turun tidak berjaya. Sila cuba lagi."
         },
         "page": {
           "none": "Tiada",
@@ -4962,7 +4968,34 @@
           "notSet": "Belum ditetapkan",
           "pagePageOfPagecount": "Halaman {page, number} daripada {pageCount, number}",
           "previous": "Sebelumnya",
-          "next": "Seterusnya"
+          "next": "Seterusnya",
+          "viewTerms": "Lihat terma",
+          "commissionTerm": "{percent, number}% daripada setiap bayaran selama {months, number} bulan",
+          "payoutTerm": "Dibayar melalui {method} bermula {minimum}",
+          "holdTerm": "Tempoh tahanan {days, number} hari",
+          "qrForYourLink": "Pautan rujukan anda sebagai kod QR",
+          "payoutSettings": "Tetapan pembayaran",
+          "tabs": {
+            "overview": "Gambaran keseluruhan",
+            "commissions": "Komisen",
+            "payouts": "Pembayaran",
+            "settings": "Tetapan"
+          },
+          "shareYourLink": "Kongsi pautan anda",
+          "shareYourLinkBody": "Siarkan, hantar atau letakkan dalam surat berita. Orang yang mendaftar melaluinya ialah rujukan anda.",
+          "printYourCode": "Cetak kod anda",
+          "printYourCodeBody": "Pautan anda sebagai kod QR, untuk risalah, kad meja atau cermin kedai.",
+          "getPaid": "Terima bayaran",
+          "getPaidBody": "Kami membayar melalui {method} sekali sebulan, apabila jumlah yang perlu dibayar mencapai {minimum}.",
+          "addPaypalEmail": "Tambah e-mel PayPal",
+          "paypalEmailAdded": "E-mel PayPal ditambah",
+          "questionsReadHowItWorks": "Ada soalan? <link>Baca cara ia berfungsi</link>.",
+          "activity": "Aktiviti",
+          "activityDescription": "Pendaftaran melalui pautan anda setiap minggu, beserta jumlah setakat ini.",
+          "noVisitsYet": "Belum ada lawatan",
+          "noVisitsYetBody": "Kongsi pautan anda. Pendaftaran melaluinya akan dipaparkan di sini minggu demi minggu.",
+          "noSignUpsYet": "Belum ada pendaftaran",
+          "noSignUpsYetBody": "Pautan anda mempunyai lawatan. Pendaftaran melaluinya akan dipaparkan di sini minggu demi minggu."
         }
       },
       "authorizedApps": {
@@ -9172,6 +9205,18 @@
         "moreWorkspacesArePartOf": "Lebih banyak ruang kerja disertakan dalam {pro} dan {business}.",
         "planName": "Pelan {planName}",
         "workspace": "Ruang kerja"
+      },
+      "imageField": {
+        "change": "Tukar",
+        "chooseAnImage": "Pilih imej",
+        "imageOptions": "Pilihan imej",
+        "useAnImageUrl": "Guna URL imej",
+        "remove": "Buang",
+        "use": "Guna",
+        "cancel": "Batal",
+        "sizeHint": "Segi empat sama, sekurang-kurangnya {pixels, number} px, sehingga {megabytes, number} MB.",
+        "failed": "Tidak berjaya. Sila cuba lagi.",
+        "sizeHintUrl": "Segi empat sama, sekurang-kurangnya {pixels, number} px."
       }
     },
     "invite": {

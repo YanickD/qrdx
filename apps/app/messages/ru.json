@@ -4674,7 +4674,9 @@
           "showMyProfilePicture": "Показывать фото профиля",
           "addAProfilePictureAbove": "Чтобы показывать фото, добавьте его выше",
           "savedYourProfileIsAt": "Сохранено. Ваш профиль: /community/@{handle}",
-          "saved": "Сохранено."
+          "saved": "Сохранено.",
+          "publicPage": "Публичная страница",
+          "noPublicPage": "Нет публичной страницы"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Удалить аккаунт?",
@@ -4910,7 +4912,11 @@
           "linkCopied": "Ссылка скопирована",
           "couldntCopySelectTheLink": "Не удалось скопировать. Выделите ссылку и скопируйте её вручную.",
           "paypalEmailSaved": "Email PayPal сохранён",
-          "codeSaved": "Код сохранён"
+          "codeSaved": "Код сохранён",
+          "copyLink": "Копировать ссылку",
+          "download": "Скачать",
+          "downloadQrCode": "Скачать QR-код",
+          "downloadFailed": "Не удалось скачать. Попробуйте ещё раз."
         },
         "page": {
           "none": "Нет",
@@ -4962,7 +4968,34 @@
           "notSet": "Не задано",
           "pagePageOfPagecount": "Страница {page, number} из {pageCount, number}",
           "previous": "Назад",
-          "next": "Далее"
+          "next": "Далее",
+          "viewTerms": "Смотреть условия",
+          "commissionTerm": "{percent, number}% с каждого платежа в течение {months, number} мес.",
+          "payoutTerm": "Выплата через {method} от {minimum}",
+          "holdTerm": "Период удержания: {days, number} дн.",
+          "qrForYourLink": "Ваша реферальная ссылка в виде QR-кода",
+          "payoutSettings": "Настройки выплат",
+          "tabs": {
+            "overview": "Обзор",
+            "commissions": "Комиссии",
+            "payouts": "Выплаты",
+            "settings": "Настройки"
+          },
+          "shareYourLink": "Поделитесь ссылкой",
+          "shareYourLinkBody": "Опубликуйте её, отправьте или добавьте в рассылку. Люди, которые зарегистрируются по ней, станут вашими рефералами.",
+          "printYourCode": "Распечатайте код",
+          "printYourCodeBody": "Ваша ссылка в виде QR-кода для листовки, тейбл-тента или витрины магазина.",
+          "getPaid": "Получайте выплаты",
+          "getPaidBody": "Мы платим через {method} раз в месяц, когда сумма к выплате достигает {minimum}.",
+          "addPaypalEmail": "Добавить email PayPal",
+          "paypalEmailAdded": "Email PayPal добавлен",
+          "questionsReadHowItWorks": "Вопросы? <link>Читайте, как это работает</link>.",
+          "activity": "Активность",
+          "activityDescription": "Регистрации по вашей ссылке по неделям и общие итоги на сегодня.",
+          "noVisitsYet": "Пока нет визитов",
+          "noVisitsYetBody": "Поделитесь своей ссылкой. Регистрации по ней появятся здесь по неделям.",
+          "noSignUpsYet": "Пока нет регистраций",
+          "noSignUpsYetBody": "По вашей ссылке уже есть переходы. Регистрации по ней появятся здесь по неделям."
         }
       },
       "authorizedApps": {
@@ -9172,6 +9205,18 @@
         "moreWorkspacesArePartOf": "Дополнительные рабочие пространства входят в {pro} и {business}.",
         "planName": "Тариф {planName}",
         "workspace": "Рабочее пространство"
+      },
+      "imageField": {
+        "change": "Изменить",
+        "chooseAnImage": "Выбрать изображение",
+        "imageOptions": "Параметры",
+        "useAnImageUrl": "Указать URL",
+        "remove": "Удалить",
+        "use": "Использовать",
+        "cancel": "Отмена",
+        "sizeHint": "Квадратное, не менее {pixels, number} px, до {megabytes, number} МБ.",
+        "failed": "Не получилось. Попробуйте ещё раз.",
+        "sizeHintUrl": "Квадратное, не менее {pixels, number} px."
       }
     },
     "invite": {

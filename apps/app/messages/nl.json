@@ -4674,7 +4674,9 @@
           "showMyProfilePicture": "Mijn profielfoto tonen",
           "addAProfilePictureAbove": "Voeg hierboven een profielfoto toe om er een te tonen",
           "savedYourProfileIsAt": "Opgeslagen. Je profiel staat op /community/@{handle}",
-          "saved": "Opgeslagen."
+          "saved": "Opgeslagen.",
+          "publicPage": "Openbare pagina",
+          "noPublicPage": "Geen openbare pagina"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Je account verwijderen?",
@@ -4910,7 +4912,11 @@
           "linkCopied": "Link gekopieerd",
           "couldntCopySelectTheLink": "Kopiëren is niet gelukt. Selecteer de link en kopieer hem zelf.",
           "paypalEmailSaved": "PayPal-e-mailadres opgeslagen",
-          "codeSaved": "Code opgeslagen"
+          "codeSaved": "Code opgeslagen",
+          "copyLink": "Link kopiëren",
+          "download": "Downloaden",
+          "downloadQrCode": "QR-code downloaden",
+          "downloadFailed": "De download is mislukt. Probeer het opnieuw."
         },
         "page": {
           "none": "Geen",
@@ -4962,7 +4968,34 @@
           "notSet": "Niet ingesteld",
           "pagePageOfPagecount": "Pagina {page, number} van {pageCount, number}",
           "previous": "Vorige",
-          "next": "Volgende"
+          "next": "Volgende",
+          "viewTerms": "Voorwaarden bekijken",
+          "commissionTerm": "{percent, number}% van elke betaling gedurende {months, number} maanden",
+          "payoutTerm": "Uitbetaald via {method} vanaf {minimum}",
+          "holdTerm": "Wachttijd van {days, number} dagen",
+          "qrForYourLink": "Je verwijslink als QR-code",
+          "payoutSettings": "Uitbetalingsinstellingen",
+          "tabs": {
+            "overview": "Overzicht",
+            "commissions": "Commissies",
+            "payouts": "Uitbetalingen",
+            "settings": "Instellingen"
+          },
+          "shareYourLink": "Deel je link",
+          "shareYourLinkBody": "Plaats hem online, stuur hem door of zet hem in een nieuwsbrief. Mensen die zich daarmee aanmelden, zijn je verwijzingen.",
+          "printYourCode": "Print je code",
+          "printYourCodeBody": "Je link als QR-code, voor een flyer, een tafelaansteker of een etalageruit.",
+          "getPaid": "Laat je uitbetalen",
+          "getPaidBody": "We betalen één keer per maand via {method}, zodra het uitbetaalbare bedrag {minimum} bereikt.",
+          "addPaypalEmail": "PayPal-e-mail toevoegen",
+          "paypalEmailAdded": "PayPal-e-mail toegevoegd",
+          "questionsReadHowItWorks": "Vragen? <link>Lees hoe het werkt</link>.",
+          "activity": "Activiteit",
+          "activityDescription": "Aanmeldingen via je link per week, en de totalen tot nu toe.",
+          "noVisitsYet": "Nog geen bezoeken",
+          "noVisitsYetBody": "Deel je link. Aanmeldingen via je link zie je hier per week.",
+          "noSignUpsYet": "Nog geen aanmeldingen",
+          "noSignUpsYetBody": "Je link heeft bezoeken. Aanmeldingen via je link zie je hier per week."
         }
       },
       "authorizedApps": {
@@ -9172,6 +9205,18 @@
         "moreWorkspacesArePartOf": "Meer workspaces horen bij {pro} en {business}.",
         "planName": "{planName}-abonnement",
         "workspace": "Werkruimte"
+      },
+      "imageField": {
+        "change": "Wijzigen",
+        "chooseAnImage": "Kies een afbeelding",
+        "imageOptions": "Afbeeldingsopties",
+        "useAnImageUrl": "Gebruik een afbeeldings-URL",
+        "remove": "Verwijderen",
+        "use": "Gebruiken",
+        "cancel": "Annuleren",
+        "sizeHint": "Vierkant, minstens {pixels, number} px, tot {megabytes, number} MB.",
+        "failed": "Dat is niet gelukt. Probeer het opnieuw.",
+        "sizeHintUrl": "Vierkant, minstens {pixels, number} px."
       }
     },
     "invite": {

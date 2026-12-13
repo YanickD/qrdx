@@ -4674,7 +4674,9 @@
           "showMyProfilePicture": "إظهار صورة ملفي الشخصي",
           "addAProfilePictureAbove": "أضف صورة للملف الشخصي أعلاه لإظهارها",
           "savedYourProfileIsAt": "تم الحفظ. ملفك الشخصي على /community/@{handle}",
-          "saved": "تم الحفظ."
+          "saved": "تم الحفظ.",
+          "publicPage": "الصفحة العامة",
+          "noPublicPage": "لا توجد صفحة عامة"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "حذف حسابك؟",
@@ -4910,7 +4912,11 @@
           "linkCopied": "تم نسخ الرابط",
           "couldntCopySelectTheLink": "تعذّر النسخ. حدّد الرابط وانسخه يدويًا.",
           "paypalEmailSaved": "تم حفظ بريد PayPal",
-          "codeSaved": "تم حفظ الرمز"
+          "codeSaved": "تم حفظ الرمز",
+          "copyLink": "نسخ الرابط",
+          "download": "تنزيل",
+          "downloadQrCode": "تنزيل رمز QR",
+          "downloadFailed": "تعذّر التنزيل. يُرجى المحاولة مرة أخرى."
         },
         "page": {
           "none": "لا شيء",
@@ -4962,7 +4968,34 @@
           "notSet": "غير محدد",
           "pagePageOfPagecount": "الصفحة {page, number} من {pageCount, number}",
           "previous": "السابق",
-          "next": "التالي"
+          "next": "التالي",
+          "viewTerms": "عرض الشروط",
+          "commissionTerm": "{percent, number}% من كل دفعة لمدة {months, number} أشهر",
+          "payoutTerm": "الدفع عبر {method} بدءًا من {minimum}",
+          "holdTerm": "فترة انتظار مدتها {days, number} يومًا",
+          "qrForYourLink": "رابط الإحالة الخاص بك على شكل رمز QR",
+          "payoutSettings": "إعدادات الدفعات",
+          "tabs": {
+            "overview": "نظرة عامة",
+            "commissions": "العمولات",
+            "payouts": "الدفعات",
+            "settings": "الإعدادات"
+          },
+          "shareYourLink": "شارك رابطك",
+          "shareYourLinkBody": "انشره أو أرسله أو ضعه في نشرة بريدية. كل من يسجّل من خلاله يُحتسب من إحالاتك.",
+          "printYourCode": "اطبع رمزك",
+          "printYourCodeBody": "رابطك على شكل رمز QR، لتضعه على نشرة ورقية أو حامل طاولة أو واجهة متجر.",
+          "getPaid": "استلم أرباحك",
+          "getPaidBody": "ندفع عبر {method} مرة في الشهر، عندما يبلغ المبلغ المستحق {minimum}.",
+          "addPaypalEmail": "إضافة بريد PayPal",
+          "paypalEmailAdded": "تمت إضافة بريد PayPal",
+          "questionsReadHowItWorks": "لديك أسئلة؟ <link>اقرأ كيف يعمل</link>.",
+          "activity": "النشاط",
+          "activityDescription": "عمليات التسجيل عبر رابطك كل أسبوع، والإجماليات حتى الآن.",
+          "noVisitsYet": "لا زيارات بعد",
+          "noVisitsYetBody": "شارك رابطك. ستظهر هنا عمليات التسجيل من خلاله أسبوعًا بأسبوع.",
+          "noSignUpsYet": "لا عمليات تسجيل بعد",
+          "noSignUpsYetBody": "يحتوي رابطك على زيارات. ستظهر هنا عمليات التسجيل عبره أسبوعًا بعد أسبوع."
         }
       },
       "authorizedApps": {
@@ -9172,6 +9205,18 @@
         "moreWorkspacesArePartOf": "المزيد من مساحات العمل متوفر ضمن {pro} و{business}.",
         "planName": "خطة {planName}",
         "workspace": "مساحة العمل"
+      },
+      "imageField": {
+        "change": "تغيير",
+        "chooseAnImage": "اختيار صورة",
+        "imageOptions": "خيارات الصورة",
+        "useAnImageUrl": "استخدام رابط صورة",
+        "remove": "إزالة",
+        "use": "استخدام",
+        "cancel": "إلغاء",
+        "sizeHint": "مربعة، بعرض {pixels, number} px على الأقل، وحتى {megabytes, number} MB.",
+        "failed": "لم تنجح العملية. يُرجى المحاولة مرة أخرى.",
+        "sizeHintUrl": "مربعة، بعرض {pixels, number} px على الأقل."
       }
     },
     "invite": {

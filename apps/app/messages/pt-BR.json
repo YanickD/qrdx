@@ -4674,7 +4674,9 @@
           "showMyProfilePicture": "Mostrar minha foto de perfil",
           "addAProfilePictureAbove": "Adicione uma foto de perfil acima para exibi-la",
           "savedYourProfileIsAt": "Salvo. Seu perfil está em /community/@{handle}",
-          "saved": "Salvo."
+          "saved": "Salvo.",
+          "publicPage": "Página pública",
+          "noPublicPage": "Sem página pública"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Excluir sua conta?",
@@ -4910,7 +4912,11 @@
           "linkCopied": "Link copiado",
           "couldntCopySelectTheLink": "Não foi possível copiar. Selecione o link e copie manualmente.",
           "paypalEmailSaved": "E-mail do PayPal salvo",
-          "codeSaved": "Código salvo"
+          "codeSaved": "Código salvo",
+          "copyLink": "Copiar link",
+          "download": "Baixar",
+          "downloadQrCode": "Baixar QR code",
+          "downloadFailed": "Não foi possível baixar. Tente novamente."
         },
         "page": {
           "none": "Nenhum",
@@ -4962,7 +4968,34 @@
           "notSet": "Não definido",
           "pagePageOfPagecount": "Página {page, number} de {pageCount, number}",
           "previous": "Anterior",
-          "next": "Próxima"
+          "next": "Próxima",
+          "viewTerms": "Ver termos",
+          "commissionTerm": "{percent, number}% de cada pagamento por {months, number} meses",
+          "payoutTerm": "Pago por {method} a partir de {minimum}",
+          "holdTerm": "Período de carência de {days, number} dias",
+          "qrForYourLink": "Seu link de indicação como QR code",
+          "payoutSettings": "Config. de pagamento",
+          "tabs": {
+            "overview": "Visão geral",
+            "commissions": "Comissões",
+            "payouts": "Pagamentos",
+            "settings": "Configurações"
+          },
+          "shareYourLink": "Compartilhe seu link",
+          "shareYourLinkBody": "Poste, envie ou coloque em uma newsletter. Quem se cadastrar por ele será sua indicação.",
+          "printYourCode": "Imprima seu código",
+          "printYourCodeBody": "Seu link como QR code, para um panfleto, um display de mesa ou uma vitrine.",
+          "getPaid": "Receba",
+          "getPaidBody": "Pagamos por {method} uma vez por mês, quando o valor a pagar chegar a {minimum}.",
+          "addPaypalEmail": "Adicionar e-mail do PayPal",
+          "paypalEmailAdded": "E-mail do PayPal adicionado",
+          "questionsReadHowItWorks": "Dúvidas? <link>Veja como funciona</link>.",
+          "activity": "Atividade",
+          "activityDescription": "Cadastros pelo seu link a cada semana e os totais até agora.",
+          "noVisitsYet": "Nenhuma visita ainda",
+          "noVisitsYetBody": "Compartilhe seu link. Os cadastros feitos por ele aparecem aqui, semana a semana.",
+          "noSignUpsYet": "Nenhum cadastro ainda",
+          "noSignUpsYetBody": "Seu link já teve visitas. Os cadastros feitos por ele aparecem aqui, semana a semana."
         }
       },
       "authorizedApps": {
@@ -9172,6 +9205,18 @@
         "moreWorkspacesArePartOf": "Mais workspaces fazem parte dos planos {pro} e {business}.",
         "planName": "Plano {planName}",
         "workspace": "Workspace"
+      },
+      "imageField": {
+        "change": "Trocar",
+        "chooseAnImage": "Escolher uma imagem",
+        "imageOptions": "Opções de imagem",
+        "useAnImageUrl": "Usar a URL de uma imagem",
+        "remove": "Remover",
+        "use": "Usar",
+        "cancel": "Cancelar",
+        "sizeHint": "Quadrada, com pelo menos {pixels, number} px e até {megabytes, number} MB.",
+        "failed": "Não deu certo. Tente de novo.",
+        "sizeHintUrl": "Quadrada, com pelo menos {pixels, number} px."
       }
     },
     "invite": {

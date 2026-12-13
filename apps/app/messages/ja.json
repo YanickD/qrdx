@@ -4674,7 +4674,9 @@
           "showMyProfilePicture": "プロフィール画像を表示する",
           "addAProfilePictureAbove": "表示するには、上でプロフィール画像を追加してください",
           "savedYourProfileIsAt": "保存しました。プロフィールは /community/@{handle} にあります",
-          "saved": "保存しました。"
+          "saved": "保存しました。",
+          "publicPage": "公開ページ",
+          "noPublicPage": "公開ページなし"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "アカウントを削除しますか？",
@@ -4910,7 +4912,11 @@
           "linkCopied": "リンクをコピーしました",
           "couldntCopySelectTheLink": "コピーできませんでした。リンクを選択して、手動でコピーしてください。",
           "paypalEmailSaved": "PayPalのメールアドレスを保存しました",
-          "codeSaved": "コードを保存しました"
+          "codeSaved": "コードを保存しました",
+          "copyLink": "リンクをコピー",
+          "download": "ダウンロード",
+          "downloadQrCode": "QRコードをダウンロード",
+          "downloadFailed": "ダウンロードできませんでした。もう一度お試しください。"
         },
         "page": {
           "none": "なし",
@@ -4962,7 +4968,34 @@
           "notSet": "未設定",
           "pagePageOfPagecount": "{page, number}/{pageCount, number}ページ",
           "previous": "前へ",
-          "next": "次へ"
+          "next": "次へ",
+          "viewTerms": "規約を見る",
+          "commissionTerm": "各お支払いの{percent, number}%を{months, number}か月間",
+          "payoutTerm": "{minimum}から{method}でお支払い",
+          "holdTerm": "{days, number}日間の保留期間",
+          "qrForYourLink": "QRコードにした紹介リンク",
+          "payoutSettings": "支払い設定",
+          "tabs": {
+            "overview": "概要",
+            "commissions": "報酬",
+            "payouts": "支払い",
+            "settings": "設定"
+          },
+          "shareYourLink": "リンクを共有",
+          "shareYourLinkBody": "投稿したり、送ったり、ニュースレターに載せたりしてください。このリンクから登録した人があなたの紹介になります。",
+          "printYourCode": "コードを印刷",
+          "printYourCodeBody": "リンクをQRコードにしたものです。チラシやテーブルPOP、店舗のウィンドウにご利用ください。",
+          "getPaid": "報酬を受け取る",
+          "getPaidBody": "お支払い可能額が{minimum}に達すると、月1回{method}でお支払いします。",
+          "addPaypalEmail": "PayPalのメールを追加",
+          "paypalEmailAdded": "PayPalのメールを追加しました",
+          "questionsReadHowItWorks": "ご不明な点は<link>仕組みをご覧ください</link>。",
+          "activity": "アクティビティ",
+          "activityDescription": "あなたのリンクからの週ごとの登録数と、これまでの合計です。",
+          "noVisitsYet": "訪問はまだありません",
+          "noVisitsYetBody": "リンクを共有してください。このリンクからの登録が週ごとにここに表示されます。",
+          "noSignUpsYet": "登録はまだありません",
+          "noSignUpsYetBody": "リンクへの訪問がありました。リンク経由のサインアップは、週ごとにここに表示されます。"
         }
       },
       "authorizedApps": {
@@ -9172,6 +9205,18 @@
         "moreWorkspacesArePartOf": "複数のワークスペースは{pro}と{business}でご利用いただけます。",
         "planName": "{planName}プラン",
         "workspace": "ワークスペース"
+      },
+      "imageField": {
+        "change": "変更",
+        "chooseAnImage": "画像を選択",
+        "imageOptions": "画像のオプション",
+        "useAnImageUrl": "画像URLを使用",
+        "remove": "削除",
+        "use": "使用",
+        "cancel": "キャンセル",
+        "sizeHint": "正方形で、{pixels, number}px以上、{megabytes, number}MBまでです。",
+        "failed": "うまくいきませんでした。もう一度お試しください。",
+        "sizeHintUrl": "正方形で、{pixels, number}px以上です。"
       }
     },
     "invite": {

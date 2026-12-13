@@ -4674,7 +4674,9 @@
           "showMyProfilePicture": "Tampilkan foto profil saya",
           "addAProfilePictureAbove": "Tambahkan foto profil di atas untuk menampilkannya",
           "savedYourProfileIsAt": "Tersimpan. Profil Anda ada di /community/@{handle}",
-          "saved": "Tersimpan."
+          "saved": "Tersimpan.",
+          "publicPage": "Halaman publik",
+          "noPublicPage": "Tidak ada halaman publik"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "Hapus akun Anda?",
@@ -4910,7 +4912,11 @@
           "linkCopied": "Tautan disalin",
           "couldntCopySelectTheLink": "Tidak dapat menyalin. Pilih tautan lalu salin sendiri.",
           "paypalEmailSaved": "Email PayPal disimpan",
-          "codeSaved": "Kode tersimpan"
+          "codeSaved": "Kode tersimpan",
+          "copyLink": "Salin tautan",
+          "download": "Unduh",
+          "downloadQrCode": "Unduh kode QR",
+          "downloadFailed": "Pengunduhan gagal. Silakan coba lagi."
         },
         "page": {
           "none": "Tidak ada",
@@ -4962,7 +4968,34 @@
           "notSet": "Belum diatur",
           "pagePageOfPagecount": "Halaman {page, number} dari {pageCount, number}",
           "previous": "Sebelumnya",
-          "next": "Berikutnya"
+          "next": "Berikutnya",
+          "viewTerms": "Lihat ketentuan",
+          "commissionTerm": "{percent, number}% dari setiap pembayaran selama {months, number} bulan",
+          "payoutTerm": "Dibayar via {method} mulai {minimum}",
+          "holdTerm": "Masa penahanan {days, number} hari",
+          "qrForYourLink": "Tautan referral Anda sebagai kode QR",
+          "payoutSettings": "Pengaturan pembayaran",
+          "tabs": {
+            "overview": "Ringkasan",
+            "commissions": "Komisi",
+            "payouts": "Pembayaran",
+            "settings": "Pengaturan"
+          },
+          "shareYourLink": "Bagikan tautan Anda",
+          "shareYourLinkBody": "Unggah di media sosial, kirim langsung, atau masukkan ke buletin. Orang yang mendaftar lewat tautan ini adalah referral Anda.",
+          "printYourCode": "Cetak kode Anda",
+          "printYourCodeBody": "Tautan Anda sebagai kode QR, untuk brosur, tent card meja, atau etalase toko.",
+          "getPaid": "Terima pembayaran",
+          "getPaidBody": "Kami membayar lewat {method} sebulan sekali, saat jumlah yang dapat dibayarkan mencapai {minimum}.",
+          "addPaypalEmail": "Tambah email PayPal",
+          "paypalEmailAdded": "Email PayPal ditambahkan",
+          "questionsReadHowItWorks": "Ada pertanyaan? <link>Baca cara kerjanya</link>.",
+          "activity": "Aktivitas",
+          "activityDescription": "Pendaftaran lewat tautan Anda setiap minggu, beserta total sejauh ini.",
+          "noVisitsYet": "Belum ada kunjungan",
+          "noVisitsYetBody": "Bagikan tautan Anda. Pendaftaran lewat tautan tersebut akan tampil di sini per minggu.",
+          "noSignUpsYet": "Belum ada pendaftaran",
+          "noSignUpsYetBody": "Tautan Anda sudah dikunjungi. Pendaftaran melalui tautan tersebut akan muncul di sini per minggu."
         }
       },
       "authorizedApps": {
@@ -9172,6 +9205,18 @@
         "moreWorkspacesArePartOf": "Workspace tambahan tersedia di {pro} dan {business}.",
         "planName": "Paket {planName}",
         "workspace": "Ruang kerja"
+      },
+      "imageField": {
+        "change": "Ubah",
+        "chooseAnImage": "Pilih gambar",
+        "imageOptions": "Opsi gambar",
+        "useAnImageUrl": "Gunakan URL gambar",
+        "remove": "Hapus",
+        "use": "Gunakan",
+        "cancel": "Batal",
+        "sizeHint": "Persegi, minimal {pixels, number} px, maksimal {megabytes, number} MB.",
+        "failed": "Tidak berhasil. Silakan coba lagi.",
+        "sizeHintUrl": "Persegi, minimal {pixels, number} px."
       }
     },
     "invite": {

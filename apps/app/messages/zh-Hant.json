@@ -4674,7 +4674,9 @@
           "showMyProfilePicture": "顯示我的大頭貼",
           "addAProfilePictureAbove": "請先在上方新增大頭貼才能顯示",
           "savedYourProfileIsAt": "已儲存。你的檔案位於 /community/@{handle}",
-          "saved": "已儲存。"
+          "saved": "已儲存。",
+          "publicPage": "公開頁面",
+          "noPublicPage": "沒有公開頁面"
         },
         "dangerZoneSection": {
           "deleteYourAccount": "要刪除你的帳號嗎？",
@@ -4910,7 +4912,11 @@
           "linkCopied": "已複製連結",
           "couldntCopySelectTheLink": "無法複製。請選取連結後自行複製。",
           "paypalEmailSaved": "已儲存 PayPal 電子郵件",
-          "codeSaved": "已儲存代碼"
+          "codeSaved": "已儲存代碼",
+          "copyLink": "複製連結",
+          "download": "下載",
+          "downloadQrCode": "下載 QR 碼",
+          "downloadFailed": "下載失敗，請再試一次。"
         },
         "page": {
           "none": "無",
@@ -4962,7 +4968,34 @@
           "notSet": "未設定",
           "pagePageOfPagecount": "第 {page, number} 頁，共 {pageCount, number} 頁",
           "previous": "上一頁",
-          "next": "下一頁"
+          "next": "下一頁",
+          "viewTerms": "查看條款",
+          "commissionTerm": "每筆付款的 {percent, number}%，為期 {months, number} 個月",
+          "payoutTerm": "滿 {minimum} 即以 {method} 支付",
+          "holdTerm": "{days, number} 天保留期",
+          "qrForYourLink": "以 QR 碼呈現的推薦連結",
+          "payoutSettings": "撥款設定",
+          "tabs": {
+            "overview": "總覽",
+            "commissions": "佣金",
+            "payouts": "撥款",
+            "settings": "設定"
+          },
+          "shareYourLink": "分享你的連結",
+          "shareYourLinkBody": "可以張貼、傳送，或放進電子報。透過這個連結註冊的人就是你的推薦對象。",
+          "printYourCode": "列印你的 QR 碼",
+          "printYourCodeBody": "將你的連結做成 QR 碼，可用於傳單、桌卡或店面櫥窗。",
+          "getPaid": "領取款項",
+          "getPaidBody": "我們每月以 {method} 支付一次，應付金額達 {minimum} 時撥款。",
+          "addPaypalEmail": "新增 PayPal 電子郵件",
+          "paypalEmailAdded": "已新增 PayPal 電子郵件",
+          "questionsReadHowItWorks": "有疑問嗎？<link>了解運作方式</link>。",
+          "activity": "活動",
+          "activityDescription": "每週透過你的連結完成的註冊數，以及目前的總計。",
+          "noVisitsYet": "尚無造訪紀錄",
+          "noVisitsYetBody": "分享你的連結後，透過連結完成的註冊會依週顯示在這裡。",
+          "noSignUpsYet": "尚無註冊",
+          "noSignUpsYetBody": "你的連結已有訪客。透過它完成的註冊會按週顯示在這裡。"
         }
       },
       "authorizedApps": {
@@ -9172,6 +9205,18 @@
         "moreWorkspacesArePartOf": "更多工作區包含在 {pro} 與 {business} 方案中。",
         "planName": "{planName} 方案",
         "workspace": "工作區"
+      },
+      "imageField": {
+        "change": "更換",
+        "chooseAnImage": "選擇圖片",
+        "imageOptions": "圖片選項",
+        "useAnImageUrl": "使用圖片網址",
+        "remove": "移除",
+        "use": "使用",
+        "cancel": "取消",
+        "sizeHint": "正方形，至少 {pixels, number} px，最大 {megabytes, number} MB。",
+        "failed": "操作失敗，請再試一次。",
+        "sizeHintUrl": "正方形，至少 {pixels, number} px。"
       }
     },
     "invite": {
