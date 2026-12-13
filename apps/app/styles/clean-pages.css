@@ -1166,7 +1166,7 @@
 }
 /* the other categories: a hairline cell each, its name and how many styles */
 .qx-clean .qx-style-cats-row {
-  padding-block: 28px 36px;
+  padding: 28px var(--hc-px) 36px;
 }
 .qx-clean .qx-style-cats {
   display: flex;

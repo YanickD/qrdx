@@ -365,6 +365,9 @@ let nextConfig: NextConfig = {
   // disk when /conversions.js is built; traced in case it's ever rebuilt.
   outputFileTracingIncludes: {
     "/**": [OG_FONT_GLOB],
+    // The AI art style pages' Open Graph cards draw the style previews
+    // (components/sections/ai-art-styles/og.tsx reads them from public/).
+    "/*/ai/art/styles/**": ["./public/images/ai-art-styles/*.webp"],
     "/conversions.js": ["./ee/conversions/conversions.js"],
   },
   serverExternalPackages: ["shiki", "@takumi-rs/core"],
