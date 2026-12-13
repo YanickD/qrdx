@@ -15,9 +15,11 @@ import { remarkNpmStatus } from "./lib/remark-npm-status";
 import { remarkProductFacts } from "./lib/remark-product-facts";
 import { gitFileDate } from "./lib/seo-dates";
 
-// The app's MDX collections, read through lib/content-source.ts: the legal
-// pages and the changelog. The docs are the docs site's
-// (apps/docs/source.config.ts).
+// The app's MDX collections: the legal pages (read through
+// lib/content-source.ts) and the changelog, whose entries the marketing site
+// compiles from the core for qrdx.dev/changelogs (the app itself doesn't
+// show them); its schema here keeps them checked in the core's build. The
+// docs are the docs site's (apps/docs/source.config.ts).
 export const legal = defineDocs({
   dir: "content/legal",
   docs: {
@@ -53,8 +55,8 @@ export const changelog = defineDocs({
         .optional(),
       /**
        * A 16:9 picture (1600×900): a site path such as
-       * /changelog/<slug>/cover.webp, or a media key (lib/media.ts). Entries
-       * with one show as cards in the app's sidebar and on /changelogs.
+       * /changelog/<slug>/cover.webp, or a media key (lib/media.ts), shown on
+       * /changelogs.
        */
       image: z.string().optional(),
       /** The picture in the dark theme */
@@ -63,7 +65,7 @@ export const changelog = defineDocs({
       imageAlt: z.string().optional(),
       /** A clip's media key (/videos/…, served through lib/media.ts) */
       video: z.string().optional(),
-      /** "Try it" in the app's modal; an in-app path */
+      /** A "Try it" link: an in-app path */
       cta: z
         .object({
           label: z.string().optional(),
@@ -71,8 +73,9 @@ export const changelog = defineDocs({
         })
         .optional(),
       /**
-       * Opens the entry in the app once by itself, for people who joined
-       * before it (components/app-shell/whats-new.tsx). One per release.
+       * Opened the entry in the app once by itself; the app's "What's new"
+       * that did so was removed (13 Dec 2026), and the flag stays so the
+       * entries that carry it still validate.
        */
       announce: z.boolean().optional(),
     }),

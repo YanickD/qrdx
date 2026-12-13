@@ -9123,7 +9123,6 @@
         "moreToCreate": "और बनाएँ"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "मदद, {value} नए अपडेट",
         "help": "मदद"
       },
       "limitNotice": {
@@ -9136,20 +9135,6 @@
         "navigation": "नेविगेशन",
         "dashboardAndSettingsPages": "डैशबोर्ड और सेटिंग्स के पेज",
         "openNavigation": "नेविगेशन खोलें"
-      },
-      "whatsNew": {
-        "new": "नया",
-        "whatsNew": "नया क्या है",
-        "newFeaturesAndFixesIn": "QRdx के नए फ़ीचर और फ़िक्स।",
-        "seeAllUpdates": "सभी अपडेट देखें",
-        "newFeatures": "नए फ़ीचर",
-        "dismissTitle": "{title} बंद करें",
-        "previousUpdate": "पिछला अपडेट",
-        "nextUpdate": "अगला अपडेट",
-        "positionOfTotal": "{total, number} में से {position, number}",
-        "readOnTheChangelog": "चेंजलॉग में पढ़ें",
-        "tryIt": "आज़माएँ",
-        "close": "बंद करें"
       },
       "spotlight": {
         "new": "नया",
@@ -9178,7 +9163,6 @@
       "helpLinks": {
         "docs": "डॉक्स",
         "help": "हेल्प सेंटर",
-        "changelog": "नया क्या है",
         "support": "सपोर्ट से संपर्क करें"
       }
     },

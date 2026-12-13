@@ -9123,7 +9123,6 @@
         "moreToCreate": "Ещё для создания"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Справка, новых обновлений: {value}",
         "help": "Справка"
       },
       "limitNotice": {
@@ -9136,20 +9135,6 @@
         "navigation": "Навигация",
         "dashboardAndSettingsPages": "Панель управления и настройки",
         "openNavigation": "Открыть навигацию"
-      },
-      "whatsNew": {
-        "new": "Новое",
-        "whatsNew": "Что нового",
-        "newFeaturesAndFixesIn": "Новые функции и исправления в QRdx.",
-        "seeAllUpdates": "Все обновления",
-        "newFeatures": "Новые функции",
-        "dismissTitle": "Скрыть: {title}",
-        "previousUpdate": "Предыдущее обновление",
-        "nextUpdate": "Следующее обновление",
-        "positionOfTotal": "{position, number} из {total, number}",
-        "readOnTheChangelog": "Читать в журнале изменений",
-        "tryIt": "Попробовать",
-        "close": "Закрыть"
       },
       "spotlight": {
         "new": "Новое",
@@ -9178,7 +9163,6 @@
       "helpLinks": {
         "docs": "Документация",
         "help": "Справочный центр",
-        "changelog": "Что нового",
         "support": "Связаться с поддержкой"
       }
     },

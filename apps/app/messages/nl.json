@@ -9123,7 +9123,6 @@
         "moreToCreate": "Meer om te maken"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Help, {value} nieuwe updates",
         "help": "Help"
       },
       "limitNotice": {
@@ -9136,20 +9135,6 @@
         "navigation": "Navigatie",
         "dashboardAndSettingsPages": "Dashboard- en instellingenpagina’s",
         "openNavigation": "Navigatie openen"
-      },
-      "whatsNew": {
-        "new": "Nieuw",
-        "whatsNew": "Wat is er nieuw",
-        "newFeaturesAndFixesIn": "Nieuwe functies en oplossingen in QRdx.",
-        "seeAllUpdates": "Alle updates bekijken",
-        "newFeatures": "Nieuwe functies",
-        "dismissTitle": "{title} sluiten",
-        "previousUpdate": "Vorige update",
-        "nextUpdate": "Volgende update",
-        "positionOfTotal": "{position, number} van {total, number}",
-        "readOnTheChangelog": "Lees de changelog",
-        "tryIt": "Probeer het",
-        "close": "Sluiten"
       },
       "spotlight": {
         "new": "Nieuw",
@@ -9178,7 +9163,6 @@
       "helpLinks": {
         "docs": "Docs",
         "help": "Helpcentrum",
-        "changelog": "Wat is er nieuw",
         "support": "Contact met support"
       }
     },

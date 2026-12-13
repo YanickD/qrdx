@@ -9123,7 +9123,6 @@
         "moreToCreate": "Daha fazlasını oluştur"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Yardım, {value} yeni güncelleme",
         "help": "Yardım"
       },
       "limitNotice": {
@@ -9136,20 +9135,6 @@
         "navigation": "Gezinme",
         "dashboardAndSettingsPages": "Panel ve ayar sayfaları",
         "openNavigation": "Gezinmeyi aç"
-      },
-      "whatsNew": {
-        "new": "Yeni",
-        "whatsNew": "Yenilikler",
-        "newFeaturesAndFixesIn": "QRdx’teki yeni özellikler ve düzeltmeler.",
-        "seeAllUpdates": "Tüm güncellemeleri gör",
-        "newFeatures": "Yeni özellikler",
-        "dismissTitle": "{title} öğesini kapat",
-        "previousUpdate": "Önceki güncelleme",
-        "nextUpdate": "Sonraki güncelleme",
-        "positionOfTotal": "{position, number} / {total, number}",
-        "readOnTheChangelog": "Değişiklik günlüğünde oku",
-        "tryIt": "Dene",
-        "close": "Kapat"
       },
       "spotlight": {
         "new": "Yeni",
@@ -9178,7 +9163,6 @@
       "helpLinks": {
         "docs": "Belgeler",
         "help": "Yardım merkezi",
-        "changelog": "Yenilikler",
         "support": "Destekle iletişime geçin"
       }
     },

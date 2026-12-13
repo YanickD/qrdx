@@ -9123,7 +9123,6 @@
         "moreToCreate": "更多创建选项"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "帮助，{value} 条新动态",
         "help": "帮助"
       },
       "limitNotice": {
@@ -9136,20 +9135,6 @@
         "navigation": "导航",
         "dashboardAndSettingsPages": "控制台和设置页面",
         "openNavigation": "打开导航"
-      },
-      "whatsNew": {
-        "new": "新",
-        "whatsNew": "新功能",
-        "newFeaturesAndFixesIn": "QRdx 的新功能和修复。",
-        "seeAllUpdates": "查看全部更新",
-        "newFeatures": "新功能",
-        "dismissTitle": "关闭{title}",
-        "previousUpdate": "上一条更新",
-        "nextUpdate": "下一条更新",
-        "positionOfTotal": "第 {position, number} 条，共 {total, number} 条",
-        "readOnTheChangelog": "在更新日志中阅读",
-        "tryIt": "试一试",
-        "close": "关闭"
       },
       "spotlight": {
         "new": "新",
@@ -9178,7 +9163,6 @@
       "helpLinks": {
         "docs": "文档",
         "help": "帮助中心",
-        "changelog": "更新动态",
         "support": "联系支持"
       }
     },

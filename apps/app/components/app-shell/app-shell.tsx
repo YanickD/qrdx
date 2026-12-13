@@ -1,21 +1,17 @@
 import { type ReactNode, Suspense } from "react";
 import { CodeOptionPlansProvider } from "@/app/(app)/dashboard/codes/_components/code-options";
 import { codeOptionPlansFor } from "@/app/(app)/dashboard/codes/_lib/code-option-plans";
-import { changelogBodies } from "@/components/changelog/changelog-body";
 import { SkeletonProvider } from "@/components/clean/skeleton";
 import { LimitDialogHost } from "@/components/limits/limit-dialog";
 import { PlanLimitsProvider } from "@/components/limits/plan-limits-provider";
 import { WorkspaceProvider } from "@/components/workspace-provider";
 import { env } from "@/env";
-import { toDay } from "@/lib/changelog-feed";
-import { getChangelogFeed } from "@/lib/changelog-feed-server";
 import { AppFrame } from "./app-frame";
 import { CreateProvider } from "./create-actions";
 import { SpotlightProvider } from "./feature-spotlight";
 import { PastDueBanner } from "./past-due-banner";
 import { SetupGuide } from "./setup-guide";
 import { getShellData, getShellLimitWarnings } from "./shell-data";
-import { WhatsNewProvider } from "./whats-new";
 
 /**
  * Shared chrome for /dashboard/<slug> and /settings: top bar, sidebar,
@@ -26,8 +22,6 @@ export async function AppShell({ children }: { children: ReactNode }) {
   const shell = await getShellData();
   // Streamed into the sidebar: the page never waits on the counts.
   const limitWarnings = shell ? getShellLimitWarnings() : null;
-  const seen = shell?.changelogSeen ?? null;
-  const items = getChangelogFeed();
 
   const content = (
     // Skeletons and their reveals for every page in the shell (components/clean/skeleton.tsx).
@@ -35,40 +29,29 @@ export async function AppShell({ children }: { children: ReactNode }) {
       <WorkspaceProvider workspace={shell?.workspace ?? null}>
         <PlanLimitsProvider value={shell?.limits ?? null}>
           <SpotlightProvider
-            seen={seen?.spotlights ?? []}
-            viewerId={seen?.viewerId ?? null}
+            seen={shell?.spotlights?.seen ?? []}
+            viewerId={shell?.spotlights?.viewerId ?? null}
           >
-            <WhatsNewProvider
-              // The release notes for the entry modal, rendered here once.
-              bodies={changelogBodies(
-                items.map((item) => item.slug),
-                "text-sm",
-              )}
-              items={items}
-              seen={seen}
-              today={toDay(new Date()) ?? ""}
-            >
-              <CreateProvider codes={shell?.codes ?? null}>
-                <AppFrame
-                  // Docs search goes through the docs site (/api/search).
-                  docsSearch={Boolean(env.DOCS_ZONE_URL)}
-                  limitWarnings={limitWarnings}
-                  // A failed payment's banner, streamed: pages never wait on it.
-                  notice={
-                    <Suspense fallback={null}>
-                      <PastDueBanner />
-                    </Suspense>
-                  }
-                  shell={shell}
-                >
-                  {children}
-                </AppFrame>
-                {/* "Get set up", bottom right: loads its own tasks. */}
-                <SetupGuide />
-              </CreateProvider>
-              {/* The card a LIMIT_REACHED answer opens (components/limits). */}
-              <LimitDialogHost />
-            </WhatsNewProvider>
+            <CreateProvider codes={shell?.codes ?? null}>
+              <AppFrame
+                // Docs search goes through the docs site (/api/search).
+                docsSearch={Boolean(env.DOCS_ZONE_URL)}
+                limitWarnings={limitWarnings}
+                // A failed payment's banner, streamed: pages never wait on it.
+                notice={
+                  <Suspense fallback={null}>
+                    <PastDueBanner />
+                  </Suspense>
+                }
+                shell={shell}
+              >
+                {children}
+              </AppFrame>
+              {/* "Get set up", bottom right: loads its own tasks. */}
+              <SetupGuide />
+            </CreateProvider>
+            {/* The card a LIMIT_REACHED answer opens (components/limits). */}
+            <LimitDialogHost />
           </SpotlightProvider>
         </PlanLimitsProvider>
       </WorkspaceProvider>

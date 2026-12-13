@@ -29651,10 +29651,6 @@
     "source": "b1b5b0d7da32",
     "status": "machine"
   },
-  "app.shell.helpMenu.helpValueNewUpdates": {
-    "source": "860b18f21b41",
-    "status": "machine"
-  },
   "app.shell.helpMenu.help": {
     "source": "b79cac926e0b",
     "status": "machine"
@@ -29685,54 +29681,6 @@
   },
   "app.shell.mobileNav.openNavigation": {
     "source": "0ed77fd2619b",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.new": {
-    "source": "18fdd549b2ed",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.whatsNew": {
-    "source": "135e912e8905",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.newFeaturesAndFixesIn": {
-    "source": "16f8b54f3da8",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.seeAllUpdates": {
-    "source": "c7c3273cc231",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.newFeatures": {
-    "source": "77c26dac9096",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.dismissTitle": {
-    "source": "d4d093af8c7f",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.previousUpdate": {
-    "source": "fa59c435bde3",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.nextUpdate": {
-    "source": "2ae2d4056e8d",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.positionOfTotal": {
-    "source": "dc277926a025",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.readOnTheChangelog": {
-    "source": "2f8f4b221a0b",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.tryIt": {
-    "source": "fe6951113784",
-    "status": "machine"
-  },
-  "app.shell.whatsNew.close": {
-    "source": "7d9eb7acb13e",
     "status": "machine"
   },
   "app.shell.spotlight.new": {
@@ -29821,10 +29769,6 @@
   },
   "app.shell.helpLinks.help": {
     "source": "e2f55c84f3b4",
-    "status": "machine"
-  },
-  "app.shell.helpLinks.changelog": {
-    "source": "135e912e8905",
     "status": "machine"
   },
   "app.shell.helpLinks.support": {

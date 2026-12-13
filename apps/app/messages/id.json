@@ -9123,7 +9123,6 @@
         "moreToCreate": "Lainnya untuk dibuat"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Bantuan, {value} pembaruan baru",
         "help": "Bantuan"
       },
       "limitNotice": {
@@ -9136,20 +9135,6 @@
         "navigation": "Navigasi",
         "dashboardAndSettingsPages": "Halaman dasbor dan pengaturan",
         "openNavigation": "Buka navigasi"
-      },
-      "whatsNew": {
-        "new": "Baru",
-        "whatsNew": "Yang baru",
-        "newFeaturesAndFixesIn": "Fitur baru dan perbaikan di QRdx.",
-        "seeAllUpdates": "Lihat semua pembaruan",
-        "newFeatures": "Fitur baru",
-        "dismissTitle": "Tutup {title}",
-        "previousUpdate": "Pembaruan sebelumnya",
-        "nextUpdate": "Pembaruan berikutnya",
-        "positionOfTotal": "{position, number} dari {total, number}",
-        "readOnTheChangelog": "Baca di changelog",
-        "tryIt": "Coba",
-        "close": "Tutup"
       },
       "spotlight": {
         "new": "Baru",
@@ -9178,7 +9163,6 @@
       "helpLinks": {
         "docs": "Dokumen",
         "help": "Pusat bantuan",
-        "changelog": "Yang baru",
         "support": "Hubungi dukungan"
       }
     },

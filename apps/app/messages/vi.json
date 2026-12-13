@@ -9123,7 +9123,6 @@
         "moreToCreate": "Tạo thêm"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Trợ giúp, {value} cập nhật mới",
         "help": "Trợ giúp"
       },
       "limitNotice": {
@@ -9136,20 +9135,6 @@
         "navigation": "Điều hướng",
         "dashboardAndSettingsPages": "Các trang bảng điều khiển và cài đặt",
         "openNavigation": "Mở điều hướng"
-      },
-      "whatsNew": {
-        "new": "Mới",
-        "whatsNew": "Có gì mới",
-        "newFeaturesAndFixesIn": "Tính năng mới và bản sửa lỗi trong QRdx.",
-        "seeAllUpdates": "Xem tất cả cập nhật",
-        "newFeatures": "Tính năng mới",
-        "dismissTitle": "Ẩn {title}",
-        "previousUpdate": "Cập nhật trước",
-        "nextUpdate": "Cập nhật tiếp",
-        "positionOfTotal": "{position, number} trên {total, number}",
-        "readOnTheChangelog": "Đọc trong nhật ký thay đổi",
-        "tryIt": "Dùng thử",
-        "close": "Đóng"
       },
       "spotlight": {
         "new": "Mới",
@@ -9178,7 +9163,6 @@
       "helpLinks": {
         "docs": "Tài liệu",
         "help": "Trung tâm trợ giúp",
-        "changelog": "Có gì mới",
         "support": "Liên hệ hỗ trợ"
       }
     },

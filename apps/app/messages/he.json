@@ -9123,7 +9123,6 @@
         "moreToCreate": "עוד אפשרויות ליצירה"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "עזרה, {value} עדכונים חדשים",
         "help": "עזרה"
       },
       "limitNotice": {
@@ -9136,20 +9135,6 @@
         "navigation": "ניווט",
         "dashboardAndSettingsPages": "לוח בקרה ודפי הגדרות",
         "openNavigation": "פתיחת הניווט"
-      },
-      "whatsNew": {
-        "new": "חדש",
-        "whatsNew": "מה חדש",
-        "newFeaturesAndFixesIn": "תכונות חדשות ותיקונים ב-QRdx.",
-        "seeAllUpdates": "לכל העדכונים",
-        "newFeatures": "תכונות חדשות",
-        "dismissTitle": "סגירת {title}",
-        "previousUpdate": "העדכון הקודם",
-        "nextUpdate": "העדכון הבא",
-        "positionOfTotal": "{position, number} מתוך {total, number}",
-        "readOnTheChangelog": "לקריאה ביומן השינויים",
-        "tryIt": "נסו",
-        "close": "סגירה"
       },
       "spotlight": {
         "new": "חדש",
@@ -9178,7 +9163,6 @@
       "helpLinks": {
         "docs": "תיעוד",
         "help": "מרכז העזרה",
-        "changelog": "מה חדש",
         "support": "יצירת קשר עם התמיכה"
       }
     },
