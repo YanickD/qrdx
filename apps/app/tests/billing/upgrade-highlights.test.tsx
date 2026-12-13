@@ -6,7 +6,11 @@
 import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
 import { buildUpgradeHighlights } from "@/components/sections/pricing/upgrade-highlights";
-import { AI_ART_PER_MONTH, CUSTOM_DOMAINS } from "@/lib/plan-allowances";
+import {
+  AI_ART_PER_MONTH,
+  CUSTOM_DOMAINS,
+  READY_ART_ALLOWANCE,
+} from "@/lib/plan-allowances";
 import { PLAN_LIMITS } from "@/lib/plans";
 import { SHORT_LINK_BASE } from "@/lib/short-links";
 import en from "@/messages/en.json";
@@ -30,6 +34,8 @@ function english(options?: Parameters<typeof buildUpgradeHighlights>[0]) {
           return `${t("pro.customSlug")} [${line.example}]`;
         case "aiArt":
           return t("pro.aiArt", { aiArt: line.aiArt });
+        case "readyArt":
+          return t("pro.readyArt", { readyArt: line.readyArt });
         default:
           return t(`pro.${line.key}`);
       }
@@ -54,8 +60,15 @@ describe("Pro's list", () => {
       "An email at each scan milestone, plus a weekly summary",
       "Passwords, start and end dates, and scan limits",
       `${AI_ART_PER_MONTH.pro} AI art images a month`,
+      `${READY_ART_ALLOWANCE.pro.count} ready-made designs a month from the AI art gallery`,
       "Unlimited dynamic codes, hosted pages and scan history",
     ]);
+  });
+
+  it("drops the ready-made designs where the deployment says so", () => {
+    expect(english({ readyArt: false }).pro).not.toContainEqual(
+      expect.stringContaining("ready-made"),
+    );
   });
 
   it("says only what Pro has", () => {

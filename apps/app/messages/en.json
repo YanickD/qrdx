@@ -205,6 +205,7 @@
           "scanEmails": "An email at each scan milestone, plus a weekly summary",
           "linkControls": "Passwords, start and end dates, and scan limits",
           "aiArt": "{aiArt, plural, one {# AI art image} other {# AI art images}} a month",
+          "readyArt": "{readyArt, plural, one {# ready-made design} other {# ready-made designs}} a month from the AI art gallery",
           "unlimited": "Unlimited dynamic codes, hosted pages and scan history"
         },
         "business": {
@@ -7521,7 +7522,13 @@
           "uploadASmallerOneIn": "Upload a smaller one in the code's design.",
           "yourLogoWasTooLarge": "Your logo was too large to save with the page's code."
         },
-        "nfcCard": {
+        "readyArtCard": {
+        "title": "Ready-made AI art",
+        "description": "This code carries a design from the ready-made gallery. The file here has no Preview tag, so it scans.",
+        "download": "Download PNG ({size, number} px)",
+        "designPage": "Design page"
+      },
+      "nfcCard": {
           "nfcBusinessCard": "NFC business card",
           "putThisCardOnAn": "Put this card on an NFC card or sticker. A tap opens it, counted apart from scans.",
           "writeThisCodesLinkTo": "Write this code's link to an NFC tag. A tap opens it, counted apart from scans.",

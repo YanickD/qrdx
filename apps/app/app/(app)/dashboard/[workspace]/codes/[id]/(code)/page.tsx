@@ -18,6 +18,7 @@ import {
 } from "@/app/(app)/dashboard/codes/[id]/_components/analytics-lock";
 import { AnalyticsTab } from "@/app/(app)/dashboard/codes/[id]/_components/analytics-tab";
 import { CodeTabsNav } from "@/app/(app)/dashboard/codes/[id]/_components/code-tabs-nav";
+import { ReadyArtCard } from "@/app/(app)/dashboard/codes/_components/ready-art-card";
 import { OverviewTab } from "@/app/(app)/dashboard/codes/[id]/_components/overview-tab";
 import { SettingsTab } from "@/app/(app)/dashboard/codes/[id]/_components/settings-tab";
 import { ViewOnly } from "@/components/workspaces/view-only";
@@ -102,6 +103,9 @@ export default async function CodeDetailPage({
           <CodeTabsNav codeId={code.id} current={tab} slug={slug} />
         </div>
 
+        {tab === "overview" && (
+          <ReadyArtCard codeId={code.id} organizationId={scope.organizationId} />
+        )}
         {tab === "overview" && (
           <OverviewTab
             code={code}
