@@ -69,7 +69,7 @@ export function SessionsSection({ sessions }: { sessions: SessionView[] }) {
 
   return (
     <SettingsSection
-      action={
+      footer={
         <Button
           disabled={others === 0}
           onClick={() => setConfirmAll(true)}

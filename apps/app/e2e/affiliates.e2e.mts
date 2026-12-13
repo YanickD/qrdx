@@ -33,6 +33,7 @@ import { execFileSync, execSync } from "node:child_process";
 import { createHmac } from "node:crypto";
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { AFFILIATE_TERMS_VERSION } from "../lib/affiliates/terms";
 import { launch, sleep } from "./cdp.mjs";
 
 const env = (name: string) => process.env[`AFF_E2E_${name}`] ?? "";
@@ -496,7 +497,11 @@ async function turnOnTwoFactor(email: string): Promise<string[]> {
     { timeout: 15_000 },
   );
   if (chose === "radio") await clickButton("Continue", '[role="dialog"]');
-  await waitFor(() => Boolean(document.querySelector('[role="dialog"] code')));
+  // The step's skeleton shows a sample key (all A's) until the real one comes.
+  await waitFor(() => {
+    const key = document.querySelector('[role="dialog"] code')?.textContent;
+    return Boolean(key) && !/^[A\s]+$/.test(key ?? "");
+  });
   const secret = (
     (await evaluate(
       () => document.querySelector('[role="dialog"] code')?.textContent ?? "",
@@ -736,7 +741,15 @@ async function program() {
   }
   check(
     "signed out, it asks you to sign in to apply",
-    await waitText("Sign in to apply"),
+    // The link's own words: the public pages draw buttons in capitals.
+    await waitFor(() =>
+      [...document.querySelectorAll("a")].some(
+        (a) => a.textContent?.trim() === "Sign in to apply",
+      ),
+    ).then(
+      () => true,
+      () => false,
+    ),
   );
   await cookieBanner("Reject all");
   await shot("affiliates-public");
@@ -771,7 +784,7 @@ async function program() {
     "the terms version is stored with the acceptance",
     sql(
       `select application->>'termsVersion' from affiliate where user_id=${q(userId(ANA))}`,
-    ) === "2026-11-10",
+    ) === AFFILIATE_TERMS_VERSION,
   );
   const affiliateId = sql(`select id from affiliate where code=${q(code)}`);
   await goto(`${BASE}/settings/affiliate`);
@@ -818,7 +831,7 @@ async function program() {
 
   console.log("the affiliate adds a PayPal email");
   await restoreCookies(anaCookies);
-  await goto(`${BASE}/settings/affiliate`);
+  await goto(`${BASE}/settings/affiliate?tab=settings`);
   check("their link is shown", await waitText(`/r/${code}`));
   await fill("PayPal email", "ana-payouts@paypal.example");
   await clickButton("Save");
@@ -922,7 +935,7 @@ async function program() {
 
   console.log("the affiliate chooses their own code, once");
   await restoreCookies(anaCookies);
-  await goto(`${BASE}/settings/affiliate`);
+  await goto(`${BASE}/settings/affiliate?tab=settings`);
   await fill("New code", `ana-${RUN}`);
   await clickButton("Change once");
   check(
@@ -1094,7 +1107,7 @@ async function program() {
 
   console.log("the affiliate sees the payout");
   await restoreCookies(anaCookies);
-  await goto(`${BASE}/settings/affiliate`);
+  await goto(`${BASE}/settings/affiliate?tab=payouts`);
   check("the payout is listed", await waitText("8AB12345CD678901E"));
   check(
     "and counted as paid",

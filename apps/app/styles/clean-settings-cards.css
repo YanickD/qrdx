@@ -1,0 +1,757 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: ordered by part, as clean-app.css is; no two of these rules style the same element */
+/*
+ * Settings sections as cards (13 Dec 2026), on every settings page: account
+ * settings (.qs) and workspace settings (.qs-set) alike. SettingsSection
+ * (app/(app)/settings/account/_components/settings-section.tsx) puts
+ * .qs-card on its PageSection:
+ *
+ * - one hairline box, square, on the card surface;
+ * - the header: the title, a status pill beside it (.qs-pill: a muted chip,
+ *   a small blue square before the word when the state is on), the
+ *   description under it, a hairline under all of it when more follows;
+ * - the body: the section's rows (.qs-card-body), separated by faint lines;
+ * - the footer strip (.qs-card-foot) on the sunken grey under a hairline: a
+ *   short muted note at the left, the section's main action at the right;
+ *   on phones the action goes full width under the note.
+ *
+ * Every other section on a settings page (a PageSection, a hand-made
+ * .qa-sec) is drawn as the same box, its parts on the card's padding.
+ * Loaded after clean-calm.css (whose settings rules draw sections as
+ * dividers without a box), so these win. Pages that aren't settings keep
+ * PageSection boxless: nothing here reaches a section outside .qs or
+ * .qs-set. Both themes through the clean tokens.
+ */
+
+/* =================== the stack of cards =================== */
+
+/* Workspace settings: cards with space between them instead of a ruled stack. */
+.qx-app .qs-stack:has(> .qa-sec) {
+  gap: 20px;
+}
+
+/* =================== the card =================== */
+
+/* Every settings section (account .qs, workspace .qs-set) is a card, made with SettingsSection (.qs-card) or not; a
+   section inside a section stays as it is. */
+.qx-app :is(.qs, .qs-set) .qa-sec:not(.qa-sec .qa-sec) {
+  display: block;
+  padding: 0;
+  border: 1px solid var(--hc-line);
+  background: var(--card);
+}
+
+/* The header: title and pill on one line, the description under them; a hairline under it when more follows. */
+.qx-app :is(.qs, .qs-set) .qa-sec:not(.qa-sec .qa-sec) > .qa-sec-h {
+  margin: 0;
+  padding: 20px 24px 18px;
+  border-bottom: 0;
+}
+.qx-app
+  :is(.qs, .qs-set)
+  .qa-sec:not(.qa-sec .qa-sec)
+  > .qa-sec-h:not(:last-child) {
+  border-bottom: 1px solid var(--hc-line);
+}
+.qx-app :is(.qs, .qs-set) .qa-sec:not(.qa-sec .qa-sec) .qa-sec-d {
+  max-width: 68ch;
+}
+@media (min-width: 1024px) {
+  /* A workspace field section (.qs-row) reads top to bottom inside its card too. */
+  .qx-app .qs-set .qa-sec.qs-row:not(.qa-sec .qa-sec) {
+    display: block;
+  }
+  .qx-app .qs-set .qa-sec.qs-row:not(.qa-sec .qa-sec) > .qa-sec-h {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}
+
+/* A section that isn't a SettingsSection: its parts on the card's padding (a .qs-flush part runs edge to edge). */
+.qx-app
+  :is(.qs, .qs-set)
+  .qa-sec:not(.qs-card, .qa-sec .qa-sec)
+  > :not(.qa-sec-h) {
+  margin: 0;
+  padding-inline: 24px;
+}
+.qx-app
+  :is(.qs, .qs-set)
+  .qa-sec:not(.qs-card, .qa-sec .qa-sec)
+  > .qa-sec-h
+  + :not(.qs-flush, .qs-rows, .qs-foot) {
+  padding-top: 20px;
+}
+.qx-app
+  :is(.qs, .qs-set)
+  .qa-sec:not(.qs-card, .qa-sec .qa-sec)
+  > :not(.qa-sec-h)
+  + :not(.qs-flush, .qs-foot) {
+  margin-top: 16px;
+}
+.qx-app
+  :is(.qs, .qs-set)
+  .qa-sec:not(.qs-card, .qa-sec .qa-sec)
+  > :last-child:not(.qa-sec-h, .qs-flush, .qs-rows, .qs-foot) {
+  padding-bottom: 24px;
+}
+.qx-app :is(.qs, .qs-set) .qa-sec:not(.qs-card, .qa-sec .qa-sec) > .qs-flush {
+  padding-inline: 0;
+}
+.qx-app :is(.qs, .qs-set) .qa-sec:not(.qa-sec .qa-sec) > .qs-foot {
+  margin: 0;
+  padding: 14px 24px;
+  border-top: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+}
+
+/* The body: the rows on the card's padding, a faint line between them. */
+.qx-app .qa-sec.qs-card > .qs-card-body {
+  margin: 0;
+  padding: 0 24px;
+}
+.qx-app .qa-sec.qs-card > .qs-card-body:empty {
+  display: none;
+}
+.qx-app .qa-sec.qs-card > .qs-card-body > * {
+  border-color: var(--qc-div, var(--hc-line));
+}
+.qx-app :is(.qs, .qs-set) .qa-sec:not(.qa-sec .qa-sec) .qs-bleed {
+  width: auto;
+  margin-inline: -24px;
+}
+
+/* The footer strip: the sunken grey, the note at the left, the action at the right. */
+.qx-app .qa-sec.qs-card > .qs-card-foot {
+  display: flex;
+  min-height: 60px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 0;
+  padding: 12px 24px;
+  border-top: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+}
+.qs-card-note {
+  min-width: 0;
+  flex: 1 1 18rem;
+  max-width: 68ch;
+  font: 400 13px / 19.5px var(--hc-sans);
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+.qs-card-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+@media (max-width: 639px) {
+  .qx-app :is(.qs, .qs-set) .qa-sec:not(.qa-sec .qa-sec) > .qa-sec-h {
+    padding: 16px 16px 14px;
+  }
+  .qx-app .qa-sec.qs-card > .qs-card-body,
+  .qx-app
+    :is(.qs, .qs-set)
+    .qa-sec:not(.qs-card, .qa-sec .qa-sec)
+    > :not(.qa-sec-h, .qs-flush) {
+    padding-inline: 16px;
+  }
+  .qx-app :is(.qs, .qs-set) .qa-sec:not(.qa-sec .qa-sec) .qs-bleed {
+    margin-inline: -16px;
+  }
+  .qx-app .qa-sec.qs-card > .qs-card-foot {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 16px 16px;
+  }
+  .qs-card-note {
+    flex: none;
+  }
+  .qs-card-acts {
+    flex-direction: column;
+    margin-inline-start: 0;
+  }
+  .qs-card-acts > * {
+    width: 100%;
+  }
+}
+
+/* =================== the status pill =================== */
+
+.qs-pill {
+  display: inline-flex;
+  height: 22px;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 8px;
+  border: 1px solid var(--hc-line2);
+  background: var(--qa-sel, var(--hc-bg3));
+  font: 500 12px / 1 var(--hc-sans);
+  color: var(--hc-mute);
+  white-space: nowrap;
+}
+.qs-pill[data-on] {
+  color: var(--hc-ink);
+}
+.qs-pill[data-on]::before {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: var(--hc-blue);
+  content: "";
+}
+
+/* =================== parts inside a card =================== */
+
+/* The danger zone's rows (settings-ui.tsx DangerRow): the card's faint lines between them, the buttons in the footer. */
+.qx-app .qa-sec.qs-card > .qs-card-body > .qs-dz-row {
+  padding-block: 18px;
+  border-top-width: 0;
+}
+
+/* =================== the identity image field =================== */
+
+/* The image is the control (components/image-field/identity-image-field.tsx): a 64 px square (a circle for a person),
+   "Change" on a dark wash under a fine pointer and on keyboard focus, a dashed blue edge while a file is dragged
+   over, a thin running bar while it uploads, and the "…" menu at its corner. */
+.qx-img {
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+.qx-img-btn {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg3);
+  -webkit-tap-highlight-color: transparent;
+}
+.qx-img[data-shape="circle"] .qx-img-btn {
+  border-radius: 9999px;
+}
+/* The picture fills the square: the callers' tiles drop their own size, corners and ring here (this file is outside the
+   cascade layers, so it outranks their utility classes). */
+.qx-img-btn > :first-child {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.qx-img[data-shape="circle"] .qx-img-btn > :first-child {
+  border-radius: 9999px;
+}
+.qx-img-btn:not([data-static]) {
+  cursor: pointer;
+  transition: transform var(--t-press, 120ms) var(--ease-out, ease-out);
+}
+.qx-img-btn:not([data-static], :disabled):active {
+  transform: scale(0.97);
+}
+.qx-img-btn:focus-visible {
+  outline: 2px solid var(--qa-blue2, var(--hc-blue));
+  outline-offset: 2px;
+}
+.qx-img-btn[data-drag] {
+  outline: 1.5px dashed var(--hc-blue);
+  outline-offset: 3px;
+}
+.qx-img-ov {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: rgb(11 11 12 / 0.78);
+  font: 500 11px / 1 var(--hc-sans);
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms var(--ease-out, ease-out);
+}
+.qx-img-ov svg {
+  width: 16px;
+  height: 16px;
+}
+.qx-img-btn:focus-visible .qx-img-ov,
+.qx-img-btn[data-drag] .qx-img-ov {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-img-btn:not(:disabled):hover .qx-img-ov {
+    opacity: 1;
+  }
+}
+/* Uploading: the picture dims, a thin bar runs along its foot. */
+.qx-img-busy {
+  position: absolute;
+  inset: 0;
+  background: rgb(11 11 12 / 0.35);
+}
+.qx-img-busy > i {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.25);
+}
+.qx-img-busy > i::after {
+  position: absolute;
+  inset-block: 0;
+  width: 40%;
+  background: var(--hc-blue);
+  content: "";
+  animation: qx-img-run 1.1s var(--ease-out, ease-out) infinite;
+}
+@keyframes qx-img-run {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+/* The "…" menu: a small square at the top right corner. */
+.qx-img-more {
+  position: absolute;
+  top: -8px;
+  inset-inline-end: -8px;
+  display: flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  color: var(--hc-ink2);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--t-colour, 150ms) ease,
+    transform var(--t-press, 120ms) var(--ease-out, ease-out);
+}
+.qx-img-more svg {
+  width: 14px;
+  height: 14px;
+}
+.qx-img-more:active {
+  transform: scale(0.97);
+}
+.qx-img-more:focus-visible {
+  outline: 2px solid var(--qa-blue2, var(--hc-blue));
+  outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-img-more:hover {
+    border-color: var(--hc-ink2);
+  }
+}
+@media (pointer: coarse) {
+  /* A finger's target: the visible square stays small, the hit area grows. */
+  .qx-img-more::after {
+    position: absolute;
+    inset: -8px;
+    content: "";
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qx-img-busy > i::after {
+    width: 100%;
+    animation: none;
+    opacity: 0.6;
+  }
+  .qx-img-btn:not([data-static], :disabled):active,
+  .qx-img-more:active {
+    transform: none;
+  }
+}
+
+/* =================== the referral page (/settings/affiliate, .qa-ref) =================== */
+
+/* The top card: the link and its terms at the left, the link as a QR code on a blue-washed grid at the right. */
+.qa-ref-top {
+  display: grid;
+  border: 1px solid var(--hc-line);
+  background: var(--card);
+}
+@media (min-width: 900px) {
+  .qa-ref-top {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+}
+.qa-ref-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+}
+.qa-ref-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.qa-ref-head h2 {
+  font: 600 15px / 22px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qa-ref-head .qa-more {
+  margin-inline-start: auto;
+}
+.qa-ref-lede {
+  font: 400 14px / 21px var(--hc-sans);
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+.qa-ref-link {
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+}
+.qa-ref-link code {
+  min-width: 0;
+  flex: 1;
+  padding: 9px 12px;
+  font: 400 13px / 20px var(--hc-mono);
+  color: var(--hc-ink);
+  overflow-wrap: anywhere;
+}
+/* The ink button: Copy at the field's end. */
+.qx-app .qa-ref-link .qa-ink[data-slot="button"] {
+  height: auto;
+  min-height: 38px;
+  border-radius: 0;
+  background: var(--hc-ink);
+  color: var(--hc-bg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-app .qa-ref-link .qa-ink[data-slot="button"]:hover {
+    background: var(--hc-ink2);
+  }
+}
+/* The terms: one line each with its icon, the holding period as the box's own foot. */
+.qa-ref-terms {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+}
+.qa-ref-terms > li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font: 400 13.5px / 20px var(--hc-sans);
+  color: var(--hc-ink2);
+}
+.qa-ref-terms > li > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--hc-mute);
+}
+.qa-ref-terms > .qa-ref-terms-foot {
+  border-top: 1px solid var(--hc-line);
+  color: var(--hc-mute);
+}
+.qa-ref-hint {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--hc-dim);
+  text-underline-offset: 4px;
+  cursor: help;
+}
+.qa-ref-hint:focus-visible {
+  outline: 2px solid var(--qa-blue2, var(--hc-blue));
+  outline-offset: 2px;
+}
+.qa-ref-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px 24px;
+  border-top: 1px solid var(--hc-line);
+  background:
+    linear-gradient(var(--hc-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--hc-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(circle at 50% 45%, var(--hc-blue-t), transparent 70%),
+    var(--hc-bg2);
+}
+@media (min-width: 900px) {
+  .qa-ref-side {
+    border-top: 0;
+    border-inline-start: 1px solid var(--hc-line);
+  }
+}
+/* The code on a white tile, whatever the theme, so it scans. */
+.qa-ref-qr {
+  width: 168px;
+  padding: 10px;
+  border: 1px solid var(--hc-line2);
+  background: #fff;
+}
+@media (max-width: 639px) {
+  .qa-ref-main {
+    padding: 16px;
+  }
+  .qa-ref-side {
+    padding: 20px 16px;
+  }
+  .qa-ref-qr {
+    width: 136px;
+  }
+}
+
+/* Activity (wide) beside Earnings (narrow), stacked below 1024 px. */
+.qa-ref-row {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 1024px) {
+  .qa-ref-row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .qx-app .qs .qa-ref-row > .qa-sec.qs-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .qa-ref-row > .qa-sec > .qs-card-body {
+    flex: 1;
+  }
+}
+.qa-ref-chart {
+  height: 220px;
+  padding-block: 16px 8px;
+}
+.qa-ref-empty {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.qa-ref-empty > svg {
+  position: absolute;
+  inset: 12px 0;
+  width: 100%;
+  height: calc(100% - 24px);
+  fill: none;
+  stroke: var(--hc-line2);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+  vector-effect: non-scaling-stroke;
+}
+.qa-ref-empty > :not(svg) {
+  position: relative;
+}
+/* The words sit on the card, over the sample line. */
+.qa-ref-empty > :is(b, p) {
+  padding: 1px 8px;
+  background: var(--card);
+}
+.qa-ref-empty .qs-tile {
+  background: var(--card);
+}
+.qa-ref-empty b {
+  font: 600 14px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qa-ref-empty p {
+  max-width: 34ch;
+  font: 400 13px / 19px var(--hc-sans);
+  color: var(--hc-mute);
+}
+.qa-ref-money {
+  display: flex;
+  flex-direction: column;
+}
+.qa-ref-money > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-block: 14px;
+}
+.qa-ref-money > div + div {
+  border-top: 1px solid var(--qc-div, var(--hc-line));
+}
+.qa-ref-money dt {
+  font: 400 13px / 18px var(--hc-sans);
+  color: var(--hc-mute);
+}
+.qa-ref-money dd {
+  font: 600 20px / 26px var(--hc-sans);
+  letter-spacing: -0.2px;
+  color: var(--hc-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The Overview: three equal cards, each a figure, a title, two lines and one button. */
+.qa-ref-steps {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 900px) {
+  .qa-ref-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.qa-ref-step {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--hc-line);
+  background: var(--card);
+}
+.qa-ref-fig {
+  display: flex;
+  height: 148px;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+}
+.qa-ref-step h3 {
+  padding: 18px 20px 4px;
+  font: 600 14.5px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qa-ref-step p {
+  flex: 1;
+  padding: 0 20px;
+  font: 400 13px / 19.5px var(--hc-sans);
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+.qa-ref-step-act {
+  padding: 16px 20px 20px;
+}
+
+/* The figures: hairlines, one blue thing each. */
+.qa-fig-share {
+  display: grid;
+  grid-template-columns: repeat(3, 30px);
+  gap: 8px;
+}
+.qa-fig-share > span {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hc-line2);
+  background: var(--card);
+  color: var(--hc-dim);
+}
+.qa-fig-share > span[data-on] {
+  border-color: var(--hc-blue);
+  color: var(--qa-blue2, var(--hc-blue));
+}
+.qa-fig-share svg {
+  width: 15px;
+  height: 15px;
+}
+.qa-fig-print {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.qa-fig-tent {
+  position: relative;
+  display: flex;
+  width: 78px;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 9px 10px;
+  border: 1px solid var(--hc-line2);
+  background: var(--card);
+}
+/* The tent's side, going back from its right edge. */
+.qa-fig-tent::after {
+  position: absolute;
+  top: -1px;
+  inset-inline-start: 100%;
+  width: 18px;
+  height: calc(100% + 2px);
+  border: 1px solid var(--hc-line2);
+  border-inline-start: 0;
+  background: var(--hc-bg3);
+  content: "";
+  transform: skewY(-24deg);
+  transform-origin: left top;
+}
+.qa-fig-qr {
+  width: 52px;
+  padding: 3px;
+  border: 1px solid var(--hc-blue);
+  background: #fff;
+}
+.qa-fig-tent > i {
+  width: 48px;
+  height: 3px;
+  background: var(--hc-line2);
+}
+.qa-fig-tent > i + i {
+  width: 30px;
+}
+.qa-fig-table {
+  width: 150px;
+  height: 1px;
+  background: var(--hc-line2);
+}
+.qa-fig-paid {
+  width: 180px;
+  height: 108px;
+}
+.qa-fig-paid .f {
+  fill: var(--card);
+  stroke: var(--hc-line2);
+}
+.qa-fig-paid .b {
+  fill: none;
+  stroke: var(--hc-line2);
+}
+.qa-fig-paid .t,
+.qa-fig-paid .m {
+  stroke: var(--hc-line2);
+  stroke-width: 3;
+}
+.qa-fig-paid .t2 {
+  stroke: var(--hc-ink2);
+  stroke-width: 3;
+}
+.qa-fig-paid .ok {
+  fill: var(--hc-blue);
+}
+.qa-fig-paid .tick {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: square;
+}
