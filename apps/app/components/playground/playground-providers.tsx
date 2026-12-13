@@ -6,8 +6,9 @@ import { KeyboardShortcutProvider } from "@/lib/hooks/use-keyboard-shortcuts";
 import { UserSettingsProvider } from "@/lib/hooks/user-settings-provider";
 
 export const Providers = ({ children }: { children: React.ReactNode }) => {
-  // Skeletons in the clean look (the editor's loading view, its panels'),
-  // as the app shell sets them up for the dashboard.
+  // The loading bars the editor's shared parts draw (the logo gallery, the
+  // community sheet, the content forms' pickers, the code while it loads),
+  // set up as the app shell sets them up for the dashboard.
   return (
     <SkeletonProvider>
       <UserSettingsProvider>

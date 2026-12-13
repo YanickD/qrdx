@@ -1,0 +1,229 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: ordered by part, as clean-app.css is; no two of these rules style the same element */
+/*
+ * Every tab strip in the clean look in one box style (owner, 13 Dec 2026: "all tabs should use the box style to
+ * maintain the theme"): the dashboard's segmented control (.qd-seg, clean-dash.css). Cells that share their
+ * hairlines inside one hairline box, square; the open one on the selection grey in ink; the row grey under a fine
+ * pointer; a blue edge inside on keyboard focus; a short press. Both themes.
+ *
+ * One rule for Radix's Tabs (data-slot tabs-list / tabs-trigger) and for hand-made rows with the tab roles
+ * (role="tablist" / role="tab", aria-selected), inside the clean scope: the signed-in app (.qx-app's tokens) and
+ * the public pages (the kit's hc- tokens, the fallbacks below). A vertical tablist (aria-orientation="vertical",
+ * the numbers' figures) isn't a strip and keeps its own look. Link rows that are tabs without the roles take the
+ * same look through .qx-tabnav (a code's Overview, Analytics and Settings), the community's .qx-cm-tabs and the
+ * admin's .qad-tabs.
+ * The playground's panel tabs run edge to edge (clean-playground.css, loaded after this file).
+ */
+
+/* =================== Radix Tabs and role="tablist" rows =================== */
+
+:is(.qx-clean, :root:has(.qx-clean))
+  :is([data-slot="tabs-list"], [role="tablist"]):not(
+    [aria-orientation="vertical"]
+  ) {
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--hc-line2);
+  border-radius: 0;
+  background: var(--hc-bg);
+  box-shadow: none;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  :is([data-slot="tabs-trigger"], [role="tab"]):not(
+    [aria-orientation="vertical"] > *
+  ) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--hc-sans);
+  color: var(--hc-mute);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background-color var(--t-colour) ease,
+    color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  :is([data-slot="tabs-trigger"], [role="tab"])
+  + :is([data-slot="tabs-trigger"], [role="tab"]):not(
+    [aria-orientation="vertical"] > *
+  ) {
+  border-inline-start: 1px solid var(--hc-line2);
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  :is([data-slot="tabs-trigger"], [role="tab"]):is(
+    [data-state="active"],
+    [aria-selected="true"]
+  ):not([aria-orientation="vertical"] > *) {
+  background: var(--qa-sel, var(--hc-bg3));
+  color: var(--hc-ink);
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  :is([data-slot="tabs-trigger"], [role="tab"]):not(
+    [aria-orientation="vertical"] > *
+  ):focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2, var(--hc-blue));
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  :is([data-slot="tabs-trigger"], [role="tab"]):not(
+    [aria-orientation="vertical"] > *,
+    :disabled
+  ):active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.qx-clean, :root:has(.qx-clean))
+    :is([data-slot="tabs-trigger"], [role="tab"]):not(
+      [data-state="active"],
+      [aria-selected="true"],
+      :disabled,
+      [aria-orientation="vertical"] > *
+    ):hover {
+    background: var(--qa-hov, var(--hc-bg2));
+    color: var(--hc-ink);
+  }
+}
+
+/* =================== link rows that are tabs =================== */
+
+/* .qx-tabnav: a <nav> whose list's links are tabs (aria-current="page"): the same box, sized like .qd-seg. */
+:is(.qx-clean, :root:has(.qx-clean)) .qx-tabnav {
+  border-bottom: 0;
+}
+:is(.qx-clean, :root:has(.qx-clean)) .qx-tabnav > ul {
+  display: inline-flex;
+  max-width: 100%;
+  gap: 0;
+  margin: 0;
+  overflow-x: auto;
+  border: 1px solid var(--hc-line2);
+  scrollbar-width: none;
+}
+:is(.qx-clean, :root:has(.qx-clean)) .qx-tabnav > ul > li + li {
+  border-inline-start: 1px solid var(--hc-line2);
+}
+:is(.qx-clean, :root:has(.qx-clean)) .qx-tabnav a {
+  height: 34px;
+  padding-inline: 12px;
+  border: 0;
+  font: 400 13.5px / 1 var(--hc-sans);
+  color: var(--hc-mute);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--t-colour) ease,
+    color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+:is(.qx-clean, :root:has(.qx-clean)) .qx-tabnav a[aria-current="page"] {
+  background: var(--qa-sel, var(--hc-bg3));
+  color: var(--hc-ink);
+}
+:is(.qx-clean, :root:has(.qx-clean)) .qx-tabnav a:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2, var(--hc-blue));
+}
+:is(.qx-clean, :root:has(.qx-clean)) .qx-tabnav a:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.qx-clean, :root:has(.qx-clean))
+    .qx-tabnav
+    a:not([aria-current="page"]):hover {
+    background: var(--qa-hov, var(--hc-bg2));
+    color: var(--hc-ink);
+  }
+}
+
+/* The community's type tabs (components/community/community-tabs.tsx, a profile's item types): the row stays in the
+   frame under the header; its links become the box's cells and the sliding underline bar steps aside. */
+.qx-clean .qx-cm-tabs .hc-in > div {
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--hc-px, 18px));
+  gap: 0;
+  margin: 10px var(--hc-px, 18px);
+  padding: 0;
+  border: 1px solid var(--hc-line2);
+}
+.qx-clean .qx-cm-tabs .hc-in > div > a {
+  display: inline-flex;
+  height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  font: 400 13.5px / 1 var(--hc-sans);
+  white-space: nowrap;
+  transition:
+    background-color var(--t-colour) ease,
+    color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+.qx-clean .qx-cm-tabs .hc-in > div > a + a {
+  border-inline-start: 1px solid var(--hc-line2);
+}
+.qx-clean .qx-cm-tabs .hc-in > div > a[aria-current="page"] {
+  background: var(--hc-bg3);
+  color: var(--hc-ink);
+}
+.qx-clean .qx-cm-tabs .hc-in > div > a > span[aria-hidden] {
+  display: none;
+}
+.qx-clean .qx-cm-tabs .hc-in > div > a:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--hc-blue);
+}
+.qx-clean .qx-cm-tabs .hc-in > div > a:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-cm-tabs .hc-in > div > a:not([aria-current="page"]):hover {
+    background: var(--hc-bg2);
+  }
+}
+
+/* The admin's tabs (.qad-tabs, clean-admin.css: a user's Overview, Codes and pages, Connections, Activity): the
+   same box; the blue underline steps aside. */
+.qx-clean .qad-tabs {
+  width: fit-content;
+  gap: 0;
+  border: 1px solid var(--hc-line2);
+}
+.qx-clean .qad-tabs > a {
+  height: 34px;
+  font-size: 13.5px;
+  transition:
+    background-color var(--t-colour) ease,
+    color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+.qx-clean .qad-tabs > a + a {
+  border-inline-start: 1px solid var(--hc-line2);
+}
+.qx-clean .qad-tabs > a[aria-current="page"] {
+  background: var(--qa-sel, var(--hc-bg3));
+  font-weight: 400;
+}
+.qx-clean .qad-tabs > a[aria-current="page"]::after {
+  display: none;
+}
+.qx-clean .qad-tabs > a:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qad-tabs > a:not([aria-current="page"]):hover {
+    background: var(--qa-hov, var(--hc-bg2));
+  }
+}
+
+/* Reduced motion: no press. */
+@media (prefers-reduced-motion: reduce) {
+  :is(.qx-clean, :root:has(.qx-clean))
+    :is([data-slot="tabs-trigger"], [role="tab"]):active,
+  :is(.qx-clean, :root:has(.qx-clean)) .qx-tabnav a:active,
+  .qx-clean .qx-cm-tabs .hc-in > div > a:active,
+  .qx-clean .qad-tabs > a:active {
+    transform: none;
+  }
+}

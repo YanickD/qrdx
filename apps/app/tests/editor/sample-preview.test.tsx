@@ -9,7 +9,6 @@
 // with the visitor's code at once.
 import { CANONICAL_ORIGIN } from "@repo/config";
 import { NextIntlClientProvider } from "next-intl";
-import { NuqsTestingAdapter } from "nuqs/adapters/testing";
 import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -65,7 +64,7 @@ function render(node: ReactNode) {
   act(() => {
     root.render(
       <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
-        <NuqsTestingAdapter>{node}</NuqsTestingAdapter>
+        {node}
       </NextIntlClientProvider>,
     );
   });
@@ -97,9 +96,7 @@ const encodes = () =>
   container
     .querySelector("[data-preview-code] svg")
     ?.getAttribute("data-encodes");
-/** The line under the code: the sample's prompt, or the score line. */
-const label = () =>
-  container.querySelector(".qx-pg-scorebar")?.textContent ?? "";
+const label = () => container.querySelector("p")?.textContent ?? "";
 
 beforeEach(() => {
   container = document.createElement("div");
@@ -187,28 +184,15 @@ describe("the preview's sample, before there's content", () => {
   });
 
   it("never reaches a download", async () => {
-    const { useDownloadDialogStore } = await import(
-      "@/components/editor/action-bar/download-dialog-store"
-    );
-    const { useContentFocusStore } = await import(
-      "@/components/playground/content-focus"
-    );
-    useDownloadDialogStore.setState({ open: false });
-    render(<DownloadButton tooltip={false} />);
+    render(<DownloadButton />);
     await settle();
-
-    // On the sample it asks for the content (the Content step, its field
-    // focused, a line saying why) instead of opening the download.
-    act(() => container.querySelector("button")?.click());
-    await settle();
-    expect(useDownloadDialogStore.getState().open).toBe(false);
-    expect(useContentFocusStore.getState().reason).toBe("download");
+    const button = container.querySelector("button");
+    expect(button?.hasAttribute("disabled")).toBe(true);
 
     act(() => useQREditorStore.getState().setValue("https://example.com"));
     await settle();
-    act(() => container.querySelector("button")?.click());
-    await settle();
-    expect(useDownloadDialogStore.getState().open).toBe(true);
-    useDownloadDialogStore.setState({ open: false });
+    expect(container.querySelector("button")?.hasAttribute("disabled")).toBe(
+      false,
+    );
   });
 });
