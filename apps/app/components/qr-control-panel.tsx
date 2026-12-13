@@ -43,7 +43,8 @@ const scrollAreaClass =
 // icons drop so the labels still fit.
 // qp-tabs, qp-tab: the tabs as the app's segmented cells in the clean look
 // (styles/clean-playground.css).
-const listClass = "qp-tablist flex h-11 w-full gap-0 rounded-none bg-transparent p-0";
+const listClass =
+  "qp-tablist flex h-11 w-full gap-0 rounded-none bg-transparent p-0";
 const triggerClass =
   "qp-tab text-muted-foreground hover:text-foreground data-[state=active]:border-foreground data-[state=active]:text-foreground dark:data-[state=active]:border-foreground h-full flex-auto gap-1.5 rounded-none border-0 border-b-2 border-transparent bg-transparent px-1 text-[13px] shadow-none transition-colors data-[state=active]:bg-transparent data-[state=active]:shadow-none dark:data-[state=active]:bg-transparent [&>svg]:@max-[19.5rem]:hidden";
 
