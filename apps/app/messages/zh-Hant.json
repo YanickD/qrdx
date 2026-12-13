@@ -9065,7 +9065,6 @@
         "moreToCreate": "更多建立選項"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "說明，{value} 則新更新",
         "help": "說明"
       },
       "limitNotice": {
@@ -9078,20 +9077,6 @@
         "navigation": "導覽",
         "dashboardAndSettingsPages": "儀表板與設定頁面",
         "openNavigation": "開啟導覽"
-      },
-      "whatsNew": {
-        "new": "新",
-        "whatsNew": "新功能",
-        "newFeaturesAndFixesIn": "QRdx 的新功能與修正。",
-        "seeAllUpdates": "查看所有更新",
-        "newFeatures": "新功能",
-        "dismissTitle": "關閉{title}",
-        "previousUpdate": "上一則更新",
-        "nextUpdate": "下一則更新",
-        "positionOfTotal": "第 {position, number} 則，共 {total, number} 則",
-        "readOnTheChangelog": "前往更新日誌閱讀",
-        "tryIt": "試試看",
-        "close": "關閉"
       },
       "spotlight": {
         "new": "新",
@@ -9120,7 +9105,6 @@
       "helpLinks": {
         "docs": "文件",
         "help": "說明中心",
-        "changelog": "最新消息",
         "support": "聯絡支援團隊"
       }
     },

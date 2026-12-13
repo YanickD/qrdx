@@ -634,16 +634,6 @@
   }
 }
 
-/* The help button's unread dot: a small blue square. */
-.qa-dot {
-  position: absolute;
-  top: 7px;
-  inset-inline-end: 7px;
-  width: 6px;
-  height: 6px;
-  background: var(--hc-blue);
-}
-
 /* The account menu's button: the person's face (a circle) in a 36 px hairline circle; its hover fill and focus ring
    are that circle too (clean.css [data-avatar-frame]). */
 .qa-top .qa-me {

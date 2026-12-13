@@ -9065,7 +9065,6 @@
         "moreToCreate": "المزيد للإنشاء"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "المساعدة، {value} تحديثات جديدة",
         "help": "المساعدة"
       },
       "limitNotice": {
@@ -9078,20 +9077,6 @@
         "navigation": "التنقل",
         "dashboardAndSettingsPages": "صفحات لوحة التحكم والإعدادات",
         "openNavigation": "فتح قائمة التنقل"
-      },
-      "whatsNew": {
-        "new": "جديد",
-        "whatsNew": "الجديد",
-        "newFeaturesAndFixesIn": "ميزات جديدة وإصلاحات في QRdx.",
-        "seeAllUpdates": "عرض كل التحديثات",
-        "newFeatures": "ميزات جديدة",
-        "dismissTitle": "تجاهل {title}",
-        "previousUpdate": "التحديث السابق",
-        "nextUpdate": "التحديث التالي",
-        "positionOfTotal": "{position, number} من {total, number}",
-        "readOnTheChangelog": "اقرأ في سجل التغييرات",
-        "tryIt": "جرّبه",
-        "close": "إغلاق"
       },
       "spotlight": {
         "new": "جديد",
@@ -9120,7 +9105,6 @@
       "helpLinks": {
         "docs": "الوثائق",
         "help": "مركز المساعدة",
-        "changelog": "ما الجديد",
         "support": "التواصل مع الدعم"
       }
     },

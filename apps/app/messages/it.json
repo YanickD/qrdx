@@ -9065,7 +9065,6 @@
         "moreToCreate": "Altro da creare"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Aiuto, {value} novità",
         "help": "Aiuto"
       },
       "limitNotice": {
@@ -9078,20 +9077,6 @@
         "navigation": "Navigazione",
         "dashboardAndSettingsPages": "Pagine della dashboard e delle impostazioni",
         "openNavigation": "Apri la navigazione"
-      },
-      "whatsNew": {
-        "new": "Novità",
-        "whatsNew": "Novità",
-        "newFeaturesAndFixesIn": "Nuove funzionalità e correzioni in QRdx.",
-        "seeAllUpdates": "Vedi tutti gli aggiornamenti",
-        "newFeatures": "Novità",
-        "dismissTitle": "Chiudi {title}",
-        "previousUpdate": "Aggiornamento precedente",
-        "nextUpdate": "Aggiornamento successivo",
-        "positionOfTotal": "{position, number} di {total, number}",
-        "readOnTheChangelog": "Leggi nel changelog",
-        "tryIt": "Provalo",
-        "close": "Chiudi"
       },
       "spotlight": {
         "new": "Novità",
@@ -9120,7 +9105,6 @@
       "helpLinks": {
         "docs": "Documenti",
         "help": "Centro assistenza",
-        "changelog": "Novità",
         "support": "Contatta il supporto"
       }
     },

@@ -156,8 +156,8 @@
         "short": "Guides and news"
       },
       "changelog": {
-        "description": "What's new in QRdx",
-        "short": "What's new"
+        "description": "Every QRdx release and what changed",
+        "short": "Release notes"
       },
       "tools": {
         "description": "Scanner, scan checker, print size and more",
@@ -9498,7 +9498,6 @@
         "moreToCreate": "More to create"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "Help, {value} new updates",
         "help": "Help"
       },
       "limitNotice": {
@@ -9511,20 +9510,6 @@
         "navigation": "Navigation",
         "dashboardAndSettingsPages": "Dashboard and settings pages",
         "openNavigation": "Open navigation"
-      },
-      "whatsNew": {
-        "new": "New",
-        "whatsNew": "What's new",
-        "newFeaturesAndFixesIn": "New features and fixes in QRdx.",
-        "seeAllUpdates": "See all updates",
-        "newFeatures": "New features",
-        "dismissTitle": "Dismiss {title}",
-        "previousUpdate": "Previous update",
-        "nextUpdate": "Next update",
-        "positionOfTotal": "{position, number} of {total, number}",
-        "readOnTheChangelog": "Read on the changelog",
-        "tryIt": "Try it",
-        "close": "Close"
       },
       "spotlight": {
         "new": "New",
@@ -9553,7 +9538,6 @@
       "helpLinks": {
         "docs": "Docs",
         "help": "Help center",
-        "changelog": "What's new",
         "support": "Contact support"
       }
     },

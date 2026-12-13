@@ -9065,7 +9065,6 @@
         "moreToCreate": "その他の作成"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "ヘルプ、新着アップデート{value}件",
         "help": "ヘルプ"
       },
       "limitNotice": {
@@ -9078,20 +9077,6 @@
         "navigation": "ナビゲーション",
         "dashboardAndSettingsPages": "ダッシュボードと設定のページ",
         "openNavigation": "ナビゲーションを開く"
-      },
-      "whatsNew": {
-        "new": "新着",
-        "whatsNew": "新着情報",
-        "newFeaturesAndFixesIn": "QRdxの新機能と修正です。",
-        "seeAllUpdates": "すべてのアップデートを見る",
-        "newFeatures": "新機能",
-        "dismissTitle": "{title}を閉じる",
-        "previousUpdate": "前のお知らせ",
-        "nextUpdate": "次のお知らせ",
-        "positionOfTotal": "{position, number}/{total, number}",
-        "readOnTheChangelog": "変更履歴で読む",
-        "tryIt": "試してみる",
-        "close": "閉じる"
       },
       "spotlight": {
         "new": "新着",
@@ -9120,7 +9105,6 @@
       "helpLinks": {
         "docs": "ドキュメント",
         "help": "ヘルプセンター",
-        "changelog": "新着情報",
         "support": "サポートに連絡"
       }
     },

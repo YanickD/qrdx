@@ -9065,7 +9065,6 @@
         "moreToCreate": "สร้างอย่างอื่นเพิ่มเติม"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "ความช่วยเหลือ มีอัปเดตใหม่ {value} รายการ",
         "help": "ความช่วยเหลือ"
       },
       "limitNotice": {
@@ -9078,20 +9077,6 @@
         "navigation": "การนำทาง",
         "dashboardAndSettingsPages": "หน้าแดชบอร์ดและการตั้งค่า",
         "openNavigation": "เปิดการนำทาง"
-      },
-      "whatsNew": {
-        "new": "ใหม่",
-        "whatsNew": "มีอะไรใหม่",
-        "newFeaturesAndFixesIn": "ฟีเจอร์ใหม่และการแก้ไขใน QRdx",
-        "seeAllUpdates": "ดูอัปเดตทั้งหมด",
-        "newFeatures": "ฟีเจอร์ใหม่",
-        "dismissTitle": "ปิด {title}",
-        "previousUpdate": "อัปเดตก่อนหน้า",
-        "nextUpdate": "อัปเดตถัดไป",
-        "positionOfTotal": "{position, number} จาก {total, number}",
-        "readOnTheChangelog": "อ่านในบันทึกการเปลี่ยนแปลง",
-        "tryIt": "ลองใช้",
-        "close": "ปิด"
       },
       "spotlight": {
         "new": "ใหม่",
@@ -9120,7 +9105,6 @@
       "helpLinks": {
         "docs": "เอกสาร",
         "help": "ศูนย์ช่วยเหลือ",
-        "changelog": "มีอะไรใหม่",
         "support": "ติดต่อฝ่ายสนับสนุน"
       }
     },

@@ -9065,7 +9065,6 @@
         "moreToCreate": "더 만들기"
       },
       "helpMenu": {
-        "helpValueNewUpdates": "도움말, 새 소식 {value}건",
         "help": "도움말"
       },
       "limitNotice": {
@@ -9078,20 +9077,6 @@
         "navigation": "내비게이션",
         "dashboardAndSettingsPages": "대시보드 및 설정 페이지",
         "openNavigation": "내비게이션 열기"
-      },
-      "whatsNew": {
-        "new": "신규",
-        "whatsNew": "새로운 소식",
-        "newFeaturesAndFixesIn": "QRdx의 새로운 기능과 수정 사항이에요.",
-        "seeAllUpdates": "모든 업데이트 보기",
-        "newFeatures": "새로운 기능",
-        "dismissTitle": "{title} 닫기",
-        "previousUpdate": "이전 업데이트",
-        "nextUpdate": "다음 업데이트",
-        "positionOfTotal": "{total, number}개 중 {position, number}번째",
-        "readOnTheChangelog": "변경 내역에서 읽어보기",
-        "tryIt": "사용해 보기",
-        "close": "닫기"
       },
       "spotlight": {
         "new": "신규",
@@ -9120,7 +9105,6 @@
       "helpLinks": {
         "docs": "문서",
         "help": "도움말 센터",
-        "changelog": "새로운 소식",
         "support": "지원팀에 문의"
       }
     },
