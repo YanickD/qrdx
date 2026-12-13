@@ -26,6 +26,11 @@ export interface AIArtRun {
   text: string;
   visibility: number;
   creativity: number;
+  /**
+   * How the code sits in the art, as the response said: the print copy
+   * and the plain-code view look for it there (lib/art-print)
+   */
+  mode?: ArtMode;
 }
 
 /** A failed /api/ai/art response, with its JSON error body. */
@@ -234,13 +239,14 @@ export async function runAIArt(
       return { status: "failed", error, credits };
     }
 
-    const [{ text, visibility, creativity }] = done as [AIArtResult];
+    const [{ text, visibility, creativity, mode }] = done as [AIArtResult];
     const run: AIArtRun = {
       variants: done.map((item) => item.variant),
       failed: failures.length,
       text,
       visibility,
       creativity,
+      mode,
     };
     store.setState({ run });
     return {
