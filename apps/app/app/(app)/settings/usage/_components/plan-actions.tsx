@@ -43,3 +43,25 @@ export function PlanActions({
     </>
   );
 }
+
+/**
+ * The trial's terms in the plan card's footer note, beside its buttons: the
+ * card and the price after the trial first, then, quieter, AI during it and
+ * what cancelling means.
+ */
+export function PlanTrialNote({
+  note,
+  whenItEnds,
+}: {
+  note: string;
+  whenItEnds: string;
+}) {
+  return (
+    <>
+      <span className="block">{note}</span>
+      <span className="text-muted-foreground/80 block text-xs">
+        {whenItEnds}
+      </span>
+    </>
+  );
+}

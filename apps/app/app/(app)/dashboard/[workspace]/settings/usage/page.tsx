@@ -10,7 +10,10 @@ import { FrozenNotice } from "@/app/(app)/dashboard/codes/_components/frozen-not
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
 import { SettingsSection } from "@/app/(app)/settings/account/_components/settings-section";
-import { PlanActions } from "@/app/(app)/settings/usage/_components/plan-actions";
+import {
+  PlanActions,
+  PlanTrialNote,
+} from "@/app/(app)/settings/usage/_components/plan-actions";
 import { UsageMeters } from "@/app/(app)/settings/usage/_components/usage-meters";
 import { getMeterIntl } from "@/app/(app)/settings/usage/_lib/meter-intl";
 import {
@@ -201,20 +204,16 @@ export default async function UsagePage({
           id="plan"
           note={
             offerPreview && (
-              <>
-                <span className="block">
-                  {tPreview("note", {
-                    price: trialPrice,
-                    interval: "month",
-                    reminderDays: PRO_TRIAL_REMINDER_DAYS,
-                  })}
-                </span>
-                <span className="text-muted-foreground/80 block text-xs">
-                  {tPreview("whenItEnds", {
-                    freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
-                  })}
-                </span>
-              </>
+              <PlanTrialNote
+                note={tPreview("note", {
+                  price: trialPrice,
+                  interval: "month",
+                  reminderDays: PRO_TRIAL_REMINDER_DAYS,
+                })}
+                whenItEnds={tPreview("whenItEnds", {
+                  freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
+                })}
+              />
             )
           }
           title={
