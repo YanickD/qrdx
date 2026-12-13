@@ -35,7 +35,6 @@
    section inside a section stays as it is. */
 .qx-app :is(.qs, .qs-set) .qa-sec:not(.qa-sec .qa-sec) {
   display: block;
-  margin: 0;
   padding: 0;
   border: 1px solid var(--hc-line);
   background: var(--card);
@@ -566,6 +565,11 @@
 }
 .qa-ref-empty > :not(svg) {
   position: relative;
+}
+/* The words sit on the card, over the sample line. */
+.qa-ref-empty > :is(b, p) {
+  padding: 1px 8px;
+  background: var(--card);
 }
 .qa-ref-empty .qs-tile {
   background: var(--card);

@@ -1,3 +1,4 @@
+import { SettingsSection } from "@/app/(app)/settings/account/_components/settings-section";
 import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Add } from "iconsax-reactjs";
@@ -9,7 +10,6 @@ import {
   SettingsTag,
 } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { UpgradePlanButton } from "@/app/(app)/dashboard/webhooks/_components/upgrade-plan-button";
-import { PageSection } from "@/components/app-shell/page-section";
 import { ConfirmIdentityProvider } from "@/components/confirm-identity/provider";
 import { getAppTranslations } from "@/lib/i18n/app-locale";
 import type { OAuthAppsOverview } from "@/lib/oauth-apps/service";
@@ -36,8 +36,8 @@ function OAuthAppsSection({
   const atLimit = apps.length >= limit;
 
   return (
-    <PageSection
-      action={
+    <SettingsSection
+      footer={
         canManage &&
         (atLimit ? (
           <Button disabled size="sm" variant="outline">
@@ -53,7 +53,7 @@ function OAuthAppsSection({
           </Button>
         ))
       }
-      aside={
+      status={
         <>
           <SettingsTag>
             {apps.length} / {limit} {limit === 1 ? t("app") : t("apps")}
@@ -105,7 +105,7 @@ function OAuthAppsSection({
       ) : (
         <OAuthAppList apps={apps} base={base} />
       )}
-    </PageSection>
+    </SettingsSection>
   );
 }
 
