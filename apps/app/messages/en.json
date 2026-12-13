@@ -1864,6 +1864,105 @@
       "label": "An example chat: the assistant sends a prompt, calls QRdx's {tool} tool and shows the QR code it gets back."
     }
   },
+  "qrScenes": {
+    "metaTitle": "3D QR Code Scenes",
+    "metaDescription": "Paste a link, pick a small 3D scene and turn it to face you: its parts line up into a working QR code for your link. Free, with no account, and nothing is stored.",
+    "crumb": "QR code scenes",
+    "title": "3D QR code scenes",
+    "intro1": "Paste a link and pick a small 3D scene. At an angle it's a scene; turn it to face you and its parts line up into a working QR code for your link.",
+    "intro2": "Share it, or download the picture to post. It's free, there's no account, and nothing you type is stored.",
+    "toolLabel": "QR code scene maker",
+    "howTitle": "How it works",
+    "howSub": "The scene is built from your code, so the code is there all along: you only see it once the scene faces you.",
+    "steps": {
+      "linkTitle": "Paste a link",
+      "linkText": "Any web link that starts with https:// or http://, up to {max, number} characters. It goes into the code exactly as you typed it: no short link, no redirect.",
+      "sceneTitle": "Pick a scene",
+      "sceneText": "Each part of the scene sits on a run of the code's dark squares, and the ground is the light ones. Walls, windows, page edges and ribbons are on the sides.",
+      "turnTitle": "Turn it to face you",
+      "turnText": "Click or tap the scene, press Space, or drag across it. Seen straight on, the sides vanish and the tops of the parts are the code, so a phone camera can read it.",
+      "shareTitle": "Share or download it",
+      "shareText": "The share link keeps your link after the # in the address, a part browsers never send to a server, so it stays in the browser. Nothing is stored, and there's no account."
+    },
+    "facts": {
+      "static": "A plain static code for your link, exactly as typed",
+      "stored": "Nothing is stored, and there's no account",
+      "hash": "The share link keeps your link after the #, so it stays in the browser"
+    },
+    "faqTitle": "QR code scenes FAQ",
+    "faq": {
+      "scanQuestion": "Does the code in the scene really scan?",
+      "scanAnswer": "Yes, once the scene faces you. The tops of its parts are exactly the code's dark squares, so a phone camera can read it from the screen or from a picture you downloaded while it faced you. At an angle it's a scene, not a code.",
+      "privateQuestion": "Is my link stored or sent anywhere?",
+      "privateAnswer": "No. The scene is drawn in your browser, and your link isn't sent to QRdx or saved. The share link carries it after the # in the address, a part browsers never send to a server.",
+      "codeQuestion": "What does the code hold?",
+      "codeAnswer": "Your link exactly as you typed it: no short link, no redirect and no tracking. It's a static code, so it keeps working as long as the link does, and its scans aren't counted.",
+      "changeQuestion": "Can I change the link later?",
+      "changeAnswer": "No. The link is in the code itself, so a new link means a new scene. To change where a code points after you've shared it, use a dynamic QR code, which needs a QRdx account.",
+      "downloadQuestion": "What can I download?",
+      "downloadAnswer": "The scene as it is on screen, as a {size, number} × {size, number} pixel PNG, and the plain code for the same link as a PNG or an SVG. Turn the scene to face you before you download the picture if it should scan.",
+      "linksQuestion": "Which links can I use?",
+      "linksAnswer": "Web links that start with https:// or http://, up to {max, number} characters. A longer link makes a denser code with smaller parts, which is harder to read as a scene.",
+      "webglQuestion": "Why can't I see the scene?",
+      "webglAnswer": "The scenes are drawn with WebGL, which some browsers and devices turn off. Without it, the page shows your plain code and a still picture of the scene drawn for {host}."
+    },
+    "scenes": {
+      "rooftops": {
+        "name": "Rooftops",
+        "line": "A village under snow; the slate roofs are the code."
+      },
+      "towers": {
+        "name": "Towers",
+        "line": "A city block in the evening; the tower roofs are the code."
+      },
+      "books": {
+        "name": "Books",
+        "line": "Stacks of books on a reading table; the covers are the code."
+      },
+      "gifts": {
+        "name": "Gifts",
+        "line": "Wrapped boxes on white paper; the lids are the code."
+      }
+    },
+    "tool": {
+      "linkLabel": "Your link",
+      "linkPlaceholder": "https://",
+      "linkHint": "A web link starting with https:// or http://, up to {max, number} characters.",
+      "draw": "Make the scene",
+      "example": "Showing an example for {host}. Paste your link to make your own.",
+      "errors": {
+        "empty": "Paste or type a link first.",
+        "notALink": "That isn't a full web link. Write it out, starting with https://",
+        "notHttp": "Only web links (https:// or http://) can go in a scene.",
+        "tooLong": "That link is too long for a scene. Use one of up to {max, number} characters."
+      },
+      "sceneLegend": "Scene",
+      "canvasLabel": "{scene} scene. Turn it to face you",
+      "loading": "Drawing the scene",
+      "stateAngle": "At an angle",
+      "stateTurning": "Turning",
+      "stateFacing": "Facing you: scan it",
+      "turn": "Turn to face you",
+      "turnBack": "Turn back",
+      "turnHint": "Click or tap the scene, press Space, or drag across it.",
+      "shareLegend": "Share",
+      "copyLink": "Copy link",
+      "copied": "Copied",
+      "copyFailed": "Couldn't copy the link. Copy it from the address bar instead.",
+      "share": "Share",
+      "shareTitle": "A QR code scene",
+      "shareFailed": "Sharing didn't open. Copy the link instead.",
+      "downloadLegend": "Download",
+      "downloadPicture": "Picture",
+      "downloadPictureNote": "What you see now, {size, number} × {size, number} pixels",
+      "downloadCodePng": "Plain code PNG",
+      "downloadCodeSvg": "Plain code SVG",
+      "downloadFailed": "The download didn't work. Try again.",
+      "fallbackNote": "This browser can't draw 3D scenes (WebGL is off or missing), so here's your plain code and a picture of the scene.",
+      "fallbackCode": "Your plain code",
+      "fallbackExample": "Example: this scene drawn for {host}"
+    }
+  },
   "ai": {
     "metaTitle": "AI QR Code Generator: Design QR Codes From a Prompt",
     "metaDescription": "Describe a QR code and QRdx's AI designs it, repairs it until the scan score is Great and asks before changing your editor. Free accounts get {count, number} AI requests a month.",
@@ -11270,6 +11369,12 @@
       "title": "QR codes from Claude, ChatGPT and Cursor",
       "description": "A free MCP server for styled QR codes, Wi-Fi, vCard and more.",
       "footer": "Free · Open source · No account or API key"
+    },
+    "qrScenes": {
+      "label": "QR scenes",
+      "title": "A 3D scene that turns into your QR code",
+      "description": "Paste a link, pick a scene and turn it to face you: its parts line up into a working QR code.",
+      "footer": "Free · No account · Nothing stored"
     },
     "playground": {
       "label": "Designer",

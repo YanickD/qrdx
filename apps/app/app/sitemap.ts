@@ -151,6 +151,12 @@ function entries(docs: Entry[]): Entry[] {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: url("/qr-scenes"),
+      lastModified: pageDate("/qr-scenes"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
     // The affiliate terms only where the program runs.
     ...legal
       .filter((page) => isPathAvailable(page.url))
