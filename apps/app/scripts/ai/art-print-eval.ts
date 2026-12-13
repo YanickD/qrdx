@@ -24,7 +24,10 @@ import { basename, dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { decodePNGPixels } from "qrdx";
 import sharp from "sharp";
-import type { AIArtVariant, ArtMode } from "../../components/sections/ai-art/config";
+import type {
+  AIArtVariant,
+  ArtMode,
+} from "../../components/sections/ai-art/config";
 import { encodePng } from "../../lib/ai/art-blend";
 import { resizeLanczos } from "../../lib/art-print/lanczos";
 import {
@@ -73,101 +76,111 @@ async function zbarViews(file: string) {
   const phone = file.replace(/\.png$/, "-phone.png");
   const blurred = file.replace(/\.png$/, "-phone-blur.png");
   await sharp(file).resize(480, 480, { kernel: "mitchell" }).toFile(phone);
-  await sharp(file).resize(480, 480, { kernel: "mitchell" }).blur(1).toFile(blurred);
+  await sharp(file)
+    .resize(480, 480, { kernel: "mitchell" })
+    .blur(1)
+    .toFile(blurred);
   return { full: zbar(file), phone: zbar(phone), phoneBlur: zbar(blurred) };
 }
 
 const ms = (from: number) => Math.round(performance.now() - from);
 
 async function main() {
-const rows: string[] = [];
-for (const entry of manifest.images) {
-  const png = new Uint8Array(readFileSync(join(dirname(manifestPath), entry.file)));
-  const pixels = await decodePNGPixels(png);
-  if (!pixels) throw new Error(`Unreadable PNG: ${entry.file}`);
-  const name = basename(entry.file, ".png");
+  const rows: string[] = [];
+  for (const entry of manifest.images) {
+    const png = new Uint8Array(
+      readFileSync(join(dirname(manifestPath), entry.file)),
+    );
+    const pixels = await decodePNGPixels(png);
+    if (!pixels) throw new Error(`Unreadable PNG: ${entry.file}`);
+    const name = basename(entry.file, ".png");
 
-  // Where the time goes, step by step.
-  const steps: Partial<Record<PrintArtStep, number>> = {};
-  let last = performance.now();
-  let lastStep: PrintArtStep | null = null;
-  const started = last;
-  const print = await makePrintArt({
-    pixels,
-    text: manifest.text,
-    mode: entry.mode,
-    blend: entry.blend,
-    blendStrength: entry.blendStrength,
-    visibility: manifest.visibility,
-    size,
-    onStep: (step) => {
-      const now = performance.now();
-      if (lastStep) steps[lastStep] = (steps[lastStep] ?? 0) + (now - last);
-      lastStep = step;
-      last = now;
-    },
-  });
-  const endAt = performance.now();
-  if (lastStep) steps[lastStep] = (steps[lastStep] ?? 0) + (endAt - last);
-  const totalMs = Math.round(endAt - started);
+    // Where the time goes, step by step.
+    const steps: Partial<Record<PrintArtStep, number>> = {};
+    let last = performance.now();
+    let lastStep: PrintArtStep | null = null;
+    const started = last;
+    const print = await makePrintArt({
+      pixels,
+      text: manifest.text,
+      mode: entry.mode,
+      blend: entry.blend,
+      blendStrength: entry.blendStrength,
+      visibility: manifest.visibility,
+      size,
+      onStep: (step) => {
+        const now = performance.now();
+        if (lastStep) steps[lastStep] = (steps[lastStep] ?? 0) + (now - last);
+        lastStep = step;
+        last = now;
+      },
+    });
+    const endAt = performance.now();
+    if (lastStep) steps[lastStep] = (steps[lastStep] ?? 0) + (endAt - last);
+    const totalMs = Math.round(endAt - started);
 
-  // Resampled only, for comparison.
-  const plain = resizeLanczos(pixels, size, size);
-  const plainGate = await printGate(plain, manifest.text, pixels.width);
-  const plainFile = join(out, `${name}-resampled.png`);
-  writeFileSync(plainFile, encodePng(plain));
+    // Resampled only, for comparison.
+    const plain = resizeLanczos(pixels, size, size);
+    const plainGate = await printGate(plain, manifest.text, pixels.width);
+    const plainFile = join(out, `${name}-resampled.png`);
+    writeFileSync(plainFile, encodePng(plain));
 
-  // This Lanczos-3 against sharp's.
-  const viaSharp = await sharp(png)
-    .resize(size, size, { kernel: "lanczos3" })
-    .removeAlpha()
-    .raw()
-    .toBuffer();
-  let diff = 0;
-  let maxDiff = 0;
-  for (let p = 0, q = 0; p < plain.data.length; p += 4, q += 3) {
-    for (let c = 0; c < 3; c++) {
-      const d = Math.abs((plain.data[p + c] as number) - (viaSharp[q + c] as number));
-      diff += d;
-      if (d > maxDiff) maxDiff = d;
+    // This Lanczos-3 against sharp's.
+    const viaSharp = await sharp(png)
+      .resize(size, size, { kernel: "lanczos3" })
+      .removeAlpha()
+      .raw()
+      .toBuffer();
+    let diff = 0;
+    let maxDiff = 0;
+    for (let p = 0, q = 0; p < plain.data.length; p += 4, q += 3) {
+      for (let c = 0; c < 3; c++) {
+        const d = Math.abs(
+          (plain.data[p + c] as number) - (viaSharp[q + c] as number),
+        );
+        diff += d;
+        if (d > maxDiff) maxDiff = d;
+      }
     }
-  }
-  const meanDiff = diff / ((plain.data.length / 4) * 3);
+    const meanDiff = diff / ((plain.data.length / 4) * 3);
 
-  let printCell = "not made (no strength passed the gate)";
-  let views = { full: null, phone: null, phoneBlur: null } as Record<string, boolean | null>;
-  let encodeMs = 0;
-  let bytes = 0;
-  if (print) {
-    const encodeStart = performance.now();
-    const printPng = encodePng(print.pixels);
-    encodeMs = ms(encodeStart);
-    bytes = printPng.length;
-    const file = join(out, `${name}-print.png`);
-    writeFileSync(file, printPng);
-    views = await zbarViews(file);
-    printCell = `strength ${print.strength ?? "none (grid not found)"}, fit ${print.grid?.fit.toFixed(3) ?? "n/a"}, ${print.tries} gate run(s)`;
+    let printCell = "not made (no strength passed the gate)";
+    let views = { full: null, phone: null, phoneBlur: null } as Record<
+      string,
+      boolean | null
+    >;
+    let encodeMs = 0;
+    let bytes = 0;
+    if (print) {
+      const encodeStart = performance.now();
+      const printPng = encodePng(print.pixels);
+      encodeMs = ms(encodeStart);
+      bytes = printPng.length;
+      const file = join(out, `${name}-print.png`);
+      writeFileSync(file, printPng);
+      views = await zbarViews(file);
+      printCell = `strength ${print.strength ?? "none (grid not found)"}, fit ${print.grid?.fit.toFixed(3) ?? "n/a"}, ${print.tries} gate run(s)`;
+    }
+    const plainViews = await zbarViews(plainFile);
+    const fmt = (v: boolean | null) => (v === null ? "n/a" : v ? "yes" : "NO");
+    const stepText = Object.entries(steps)
+      .map(([step, t]) => `${step} ${Math.round(t as number)}`)
+      .join(", ");
+    rows.push(
+      `| ${name} | ${entry.mode}, ${entry.blend} ${entry.blendStrength} | ${printCell} | ${print ? "yes" : "NO"} | ${fmt(views.full ?? null)} / ${fmt(views.phone ?? null)} / ${fmt(views.phoneBlur ?? null)} | ${plainGate ? "yes" : "NO"} | ${fmt(plainViews.full)} / ${fmt(plainViews.phone)} / ${fmt(plainViews.phoneBlur)} | ${totalMs} ms (${stepText}) | ${encodeMs} ms, ${(bytes / 1e6).toFixed(1)} MB | ${meanDiff.toFixed(2)} / ${maxDiff} |`,
+    );
+    console.log(rows.at(-1));
   }
-  const plainViews = await zbarViews(plainFile);
-  const fmt = (v: boolean | null) => (v === null ? "n/a" : v ? "yes" : "NO");
-  const stepText = Object.entries(steps)
-    .map(([step, t]) => `${step} ${Math.round(t as number)}`)
-    .join(", ");
-  rows.push(
-    `| ${name} | ${entry.mode}, ${entry.blend} ${entry.blendStrength} | ${printCell} | ${print ? "yes" : "NO"} | ${fmt(views.full ?? null)} / ${fmt(views.phone ?? null)} / ${fmt(views.phoneBlur ?? null)} | ${plainGate ? "yes" : "NO"} | ${fmt(plainViews.full)} / ${fmt(plainViews.phone)} / ${fmt(plainViews.phoneBlur)} | ${totalMs} ms (${stepText}) | ${encodeMs} ms, ${(bytes / 1e6).toFixed(1)} MB | ${meanDiff.toFixed(2)} / ${maxDiff} |`,
-  );
-  console.log(rows.at(-1));
-}
 
-const table = [
-  `Print copy at ${size} px of ${manifest.images.length} images (${manifest.text}, visibility ${manifest.visibility}).`,
-  "",
-  "| image | delivered as | print copy | gate | zbar full / phone / phone+blur | resampled only: gate | resampled only: zbar | make (ms per step) | PNG encode, size | vs sharp enlarging: mean / max abs diff |",
-  "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
-  ...rows,
-].join("\n");
-writeFileSync(join(out, "results.md"), `${table}\n`);
-console.log(`\n${table}\n\n${out}`);
+  const table = [
+    `Print copy at ${size} px of ${manifest.images.length} images (${manifest.text}, visibility ${manifest.visibility}).`,
+    "",
+    "| image | delivered as | print copy | gate | zbar full / phone / phone+blur | resampled only: gate | resampled only: zbar | make (ms per step) | PNG encode, size | vs sharp enlarging: mean / max abs diff |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    ...rows,
+  ].join("\n");
+  writeFileSync(join(out, "results.md"), `${table}\n`);
+  console.log(`\n${table}\n\n${out}`);
 }
 
 main().catch((error: unknown) => {

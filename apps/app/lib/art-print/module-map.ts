@@ -10,7 +10,10 @@
 // components), and each passes its symbol in.
 
 import type { QRProps, QRSymbol } from "qrdx";
-import { type ArtMode, ART_IMAGE_SIZE } from "@/components/sections/ai-art/config";
+import {
+  ART_IMAGE_SIZE,
+  type ArtMode,
+} from "@/components/sections/ai-art/config";
 import {
   type BlendStyle,
   CODE_BLEND_STYLE,

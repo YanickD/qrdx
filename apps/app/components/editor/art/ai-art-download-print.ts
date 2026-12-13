@@ -6,6 +6,7 @@
 // adds the README's words, zips the pack and saves it. Free, like the
 // delivered PNG: whoever has the result may download every file.
 
+import type { QrSource } from "@repo/analytics";
 import { track } from "@repo/analytics";
 import { BRAND_NAME } from "@repo/config";
 import { toast } from "@repo/design-system";
@@ -27,7 +28,6 @@ import {
   type PrintPackNames,
   printPackNames,
 } from "@/lib/art-print/pack";
-import type { QrSource } from "@repo/analytics";
 
 export type ArtPrintKind = "png" | "pack";
 

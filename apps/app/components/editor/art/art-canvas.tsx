@@ -48,11 +48,7 @@ import { useArtSessionStore } from "@/store/art-session-store";
 import { useQREditorStore } from "@/store/editor-store";
 import { useArtPrint } from "./ai-art-download-print";
 import { artRequestFor } from "./ai-art-intent";
-import {
-  ArtViewToggle,
-  PlainCodeImage,
-  useArtView,
-} from "./art-view-toggle";
+import { ArtViewToggle, PlainCodeImage, useArtView } from "./art-view-toggle";
 
 const displayLink = (text: string) => text.replace(/^https?:\/\//, "");
 

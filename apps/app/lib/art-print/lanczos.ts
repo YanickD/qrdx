@@ -39,7 +39,7 @@ interface Taps {
 function taps(from: number, to: number): Taps {
   const scale = to / from;
   const support = scale < 1 ? LOBES / scale : LOBES;
-  const stretch = scale < 1 ? scale : 1;
+  const stretch = Math.min(scale, 1);
   const count = Math.ceil(support) * 2 + 1;
   const first = new Int32Array(to);
   const weights = new Float32Array(to * count);

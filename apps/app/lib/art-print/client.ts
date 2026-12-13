@@ -4,11 +4,7 @@
 // to load, or it doesn't say it's ready in READY_TIMEOUT_MS: a module that
 // throws while a worker loads it may never fire an error), the same steps
 // run on the page.
-import type {
-  PrintFiles,
-  PrintRequest,
-  PrintStep,
-} from "./make-files";
+import type { PrintFiles, PrintRequest, PrintStep } from "./make-files";
 import type {
   PrintWorkerRequest,
   PrintWorkerResponse,

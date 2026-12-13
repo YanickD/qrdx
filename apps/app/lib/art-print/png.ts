@@ -78,7 +78,8 @@ export function withPngDpi(png: Uint8Array, dpi: number): Uint8Array {
   const afterIhdr = ihdr.start + 12 + ihdr.length;
   const parts: Uint8Array[] = [png.subarray(0, afterIhdr), phys];
   for (const c of chunks.slice(1)) {
-    if (c.type !== "pHYs") parts.push(png.subarray(c.start, c.start + 12 + c.length));
+    if (c.type !== "pHYs")
+      parts.push(png.subarray(c.start, c.start + 12 + c.length));
   }
   const out = new Uint8Array(parts.reduce((sum, p) => sum + p.length, 0));
   let offset = 0;
@@ -92,7 +93,7 @@ export function withPngDpi(png: Uint8Array, dpi: number): Uint8Array {
 /** The resolution a PNG declares, in dots per inch, or null without one. */
 export function pngDpi(png: Uint8Array): number | null {
   const phys = pngChunks(png).find((c) => c.type === "pHYs");
-  if (!phys || phys.length !== 9 || png[phys.data + 8] !== 1) return null;
+  if (phys?.length !== 9 || png[phys.data + 8] !== 1) return null;
   const view = new DataView(png.buffer, png.byteOffset + phys.data, 9);
   return Math.round(view.getUint32(0) * METRES_PER_INCH);
 }

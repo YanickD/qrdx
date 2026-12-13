@@ -73,7 +73,11 @@ export async function encodeJpeg(
     pixels.data.byteOffset,
     pixels.data.byteLength,
   );
-  context.putImageData(new ImageData(clamped, pixels.width, pixels.height), 0, 0);
+  context.putImageData(
+    new ImageData(clamped, pixels.width, pixels.height),
+    0,
+    0,
+  );
   const blob = await toBlob("image/jpeg", quality);
   return new Uint8Array(await blob.arrayBuffer());
 }

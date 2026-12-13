@@ -106,12 +106,8 @@ export function PlainCodeImage({
     };
   }, [imageUrl, text, mode]);
 
-  const layout =
-    located?.imageUrl === imageUrl ? located.layout : first;
-  const path = useMemo(
-    () => plainCodePath(layout.map, layout.grid),
-    [layout],
-  );
+  const layout = located?.imageUrl === imageUrl ? located.layout : first;
+  const path = useMemo(() => plainCodePath(layout.map, layout.grid), [layout]);
   return (
     <svg
       aria-label={t("plainCodeAlt", { text })}

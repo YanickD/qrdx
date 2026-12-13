@@ -10,7 +10,12 @@ import { type DecodedImage, decodePNGPixels, getQRSymbol } from "qrdx";
 import sharp from "sharp";
 import { beforeAll, describe, expect, it } from "vitest";
 import { printPackReadme } from "@/components/editor/art/ai-art-download-print";
-import { encodePng, leastBlendBounds, moduleKinds } from "@/lib/ai/art-blend";
+import {
+  encodePng,
+  LEAST_BLEND_SCAN_SIZES,
+  leastBlendBounds,
+  moduleKinds,
+} from "@/lib/ai/art-blend";
 import {
   type ControlImage,
   controlGrid,
@@ -39,6 +44,7 @@ import {
   printPackNames,
 } from "@/lib/art-print/pack";
 import { pngToPdf } from "@/lib/art-print/pdf";
+import { plainCodeLayout, plainCodePath } from "@/lib/art-print/plain-view";
 import { pngChunks, pngDpi, pngRows, withPngDpi } from "@/lib/art-print/png";
 import {
   makePrintArt,
@@ -46,8 +52,6 @@ import {
   printGate,
   printStrengths,
 } from "@/lib/art-print/print-art";
-import { plainCodeLayout, plainCodePath } from "@/lib/art-print/plain-view";
-import { LEAST_BLEND_SCAN_SIZES } from "@/lib/ai/art-blend";
 import en from "@/messages/en.json";
 import { paintedArt, texturedArt } from "../support/ai-art-images";
 
@@ -93,7 +97,8 @@ beforeAll(async () => {
 describe("Lanczos-3", () => {
   it("is 1 at 0, 0 at the other integers and outside ±3", () => {
     expect(lanczos3(0)).toBe(1);
-    for (const x of [1, 2, -1, -2]) expect(Math.abs(lanczos3(x))).toBeLessThan(1e-12);
+    for (const x of [1, 2, -1, -2])
+      expect(Math.abs(lanczos3(x))).toBeLessThan(1e-12);
     expect(lanczos3(3)).toBe(0);
     expect(lanczos3(-3.5)).toBe(0);
   });
@@ -136,7 +141,9 @@ describe("Lanczos-3", () => {
     let sum = 0;
     for (let p = 0, q = 0; p < ours.data.length; p += 4, q += 3) {
       for (let c = 0; c < 3; c++) {
-        sum += Math.abs((ours.data[p + c] as number) - (theirs[q + c] as number));
+        sum += Math.abs(
+          (ours.data[p + c] as number) - (theirs[q + c] as number),
+        );
       }
     }
     // Measured 1.98 on this image (0.79 on a smoother one).
@@ -210,7 +217,9 @@ describe("the finders and alignment patterns drawn crisp", () => {
     const ring = (p: NonNullable<typeof topLeft>, x: number, y: number) =>
       p.ring[y * p.side + x];
     // Top left: the finder at (0, 0), the separator on row and column 7.
-    expect([0, 1, 2, 3].map((d) => ring(topLeft as never, d, d))).toEqual([1, 2, 3, 3]);
+    expect([0, 1, 2, 3].map((d) => ring(topLeft as never, d, d))).toEqual([
+      1, 2, 3, 3,
+    ]);
     expect(ring(topLeft as never, 3, 3)).toBe(3);
     expect(ring(topLeft as never, 7, 0)).toBe(0);
     // Top right: its separator is on column 0 of its box.
@@ -223,8 +232,12 @@ describe("the finders and alignment patterns drawn crisp", () => {
       0.2126 * (rgb[0] as number) +
       0.7152 * (rgb[1] as number) +
       0.0722 * (rgb[2] as number);
-    expect(l(crispColor([120, 110, 90], true))).toBeLessThanOrEqual(CRISP_DARK_MAX + 1e-9);
-    expect(l(crispColor([120, 110, 90], false))).toBeGreaterThanOrEqual(CRISP_LIGHT_MIN - 1e-9);
+    expect(l(crispColor([120, 110, 90], true))).toBeLessThanOrEqual(
+      CRISP_DARK_MAX + 1e-9,
+    );
+    expect(l(crispColor([120, 110, 90], false))).toBeGreaterThanOrEqual(
+      CRISP_LIGHT_MIN - 1e-9,
+    );
     expect(crispColor([20, 22, 25], true)).toEqual([20, 22, 25]);
     expect(crispColor([240, 238, 230], false)).toEqual([240, 238, 230]);
   });
@@ -240,25 +253,35 @@ describe("the finders and alignment patterns drawn crisp", () => {
     const ring: number[] = [];
     for (let m = 0; m < 7; m++) {
       for (const f of [0.3, 0.5, 0.7]) {
-        ring.push(out.data[px(left + (m + f) * pitch, top + 0.5 * pitch)] as number);
-        ring.push(out.data[px(left + 0.5 * pitch, top + (m + f) * pitch)] as number);
+        ring.push(
+          out.data[px(left + (m + f) * pitch, top + 0.5 * pitch)] as number,
+        );
+        ring.push(
+          out.data[px(left + 0.5 * pitch, top + (m + f) * pitch)] as number,
+        );
       }
     }
     expect(new Set(ring).size).toBe(1);
     expect(ring[0] as number).toBeLessThanOrEqual(CRISP_DARK_MAX + 1);
     // A data module's middle is untouched.
-    const data = control.map.kinds.findIndex((k, i) => k === 0 && i > control.modules * 9);
+    const data = control.map.kinds.findIndex(
+      (k, i) => k === 0 && i > control.modules * 9,
+    );
     const mx = data % control.modules;
     const my = Math.floor(data / control.modules);
     const i = px(left + (mx + 0.5) * pitch, top + (my + 0.5) * pitch);
-    expect([...out.data.subarray(i, i + 3)]).toEqual([...textured.data.subarray(i, i + 3)]);
+    expect([...out.data.subarray(i, i + 3)]).toEqual([
+      ...textured.data.subarray(i, i + 3),
+    ]);
   });
 });
 
 describe("the print copy", () => {
   it("tries the delivered image first, then the blend, then up to the cap", () => {
     expect(printStrengths("none", 0, 50)).toEqual([0, 0.15, 0.4, 1]);
-    expect(printStrengths("least", 0.35, 50)).toEqual([0, 0.35, 0.448, 0.61, 1]);
+    expect(printStrengths("least", 0.35, 50)).toEqual([
+      0, 0.35, 0.448, 0.61, 1,
+    ]);
     // An Image QR redraw is never strengthened from its own strength.
     expect(printStrengths("image-qr", 1, 50)).toEqual([0, 0.15, 0.4, 1]);
     // Low visibility caps it lower (leastBlendBounds).
@@ -272,10 +295,15 @@ describe("the print copy", () => {
 
   it("checks the print copy shrunk back to the delivered size", async () => {
     const seen: number[] = [];
-    const passed = await printGate(flat(64, 64, [255, 255, 255]), TEXT, 32, async (p) => {
-      seen.push(p.width, p.height);
-      return true;
-    });
+    const passed = await printGate(
+      flat(64, 64, [255, 255, 255]),
+      TEXT,
+      32,
+      async (p) => {
+        seen.push(p.width, p.height);
+        return true;
+      },
+    );
     expect(passed).toBe(true);
     expect(seen).toEqual([32, 32]);
   });
@@ -301,7 +329,9 @@ describe("the print copy", () => {
     expect(tries).toBe(1);
     const server = controlGrid(control);
     expect(print?.grid?.pitch as number).toBeCloseTo(server.pitch * 2, 0);
-    expect(Math.abs((print?.grid?.left as number) - server.left * 2)).toBeLessThan(server.pitch);
+    expect(
+      Math.abs((print?.grid?.left as number) - server.left * 2),
+    ).toBeLessThan(server.pitch);
   });
 
   it("re-runs the blend only when the gate fails, then gives up at the cap", async () => {
@@ -346,7 +376,9 @@ describe("the print copy", () => {
   });
 
   it("passes the real gate on fake art that scans as delivered", async () => {
-    const delivered = await pixelsOf(await paintedArt(control.png, { keep: 0.9 }));
+    const delivered = await pixelsOf(
+      await paintedArt(control.png, { keep: 0.9 }),
+    );
     expect(await printGate(delivered, TEXT, delivered.width)).toBe(true);
     const print = await makePrintArt({
       pixels: delivered,
@@ -382,7 +414,12 @@ describe("the PNG's resolution and rows", () => {
     expect(rows.idat.length).toBe(idats.reduce((s, c) => s + c.length, 0));
     const rgba = new Uint8Array(
       await sharp({
-        create: { width: 4, height: 4, channels: 4, background: { r: 1, g: 2, b: 3, alpha: 0.5 } },
+        create: {
+          width: 4,
+          height: 4,
+          channels: 4,
+          background: { r: 1, g: 2, b: 3, alpha: 0.5 },
+        },
       })
         .png()
         .toBuffer(),
@@ -397,14 +434,19 @@ describe("the PDF", () => {
   const latin1 = (bytes: Uint8Array) => new TextDecoder("latin1").decode(bytes);
 
   it("is one page of the print size, with a cross-reference table that points at its objects", () => {
-    const pdf = pngToPdf(png(), { widthMm: (3072 / 300) * 25.4, title: "Art (print) \\ size" });
+    const pdf = pngToPdf(png(), {
+      widthMm: (3072 / 300) * 25.4,
+      title: "Art (print) \\ size",
+    });
     const text = latin1(pdf);
     expect(text.startsWith("%PDF-1.4\n")).toBe(true);
     expect(text).toContain("/MediaBox [0 0 737.28 737.28]");
     expect(text).toContain("/Title (Art \\(print\\) \\\\ size)");
     const startxref = Number(text.match(/startxref\n(\d+)\n%%EOF\n$/)?.[1]);
     expect(text.slice(startxref, startxref + 4)).toBe("xref");
-    const offsets = [...text.slice(startxref).matchAll(/^(\d{10}) 00000 n $/gm)].map((m) => Number(m[1]));
+    const offsets = [
+      ...text.slice(startxref).matchAll(/^(\d{10}) 00000 n $/gm),
+    ].map((m) => Number(m[1]));
     expect(offsets).toHaveLength(6);
     offsets.forEach((offset, i) => {
       const head = `${i + 1} 0 obj\n`;
@@ -422,7 +464,9 @@ describe("the PDF", () => {
     const { idat } = pngRows(source);
     expect(length).toBe(idat.length);
     expect([...pdf.subarray(start, start + length)]).toEqual([...idat]);
-    expect(text).toContain("/Predictor 15 /Colors 3 /BitsPerComponent 8 /Columns 48");
+    expect(text).toContain(
+      "/Predictor 15 /Colors 3 /BitsPerComponent 8 /Columns 48",
+    );
   });
 });
 
@@ -463,9 +507,17 @@ describe("the pack", () => {
       svg: "<svg/>",
       readme: "hello\n",
     };
-    const zip = buildPrintPackZip(files, names, new Date(Date.UTC(2026, 11, 14)));
+    const zip = buildPrintPackZip(
+      files,
+      names,
+      new Date(Date.UTC(2026, 11, 14)),
+    );
     const back = unzipSync(zip);
-    expect(Object.keys(back).sort()).toEqual(Object.values(names).filter((n) => n !== names.zip).sort());
+    expect(Object.keys(back).sort()).toEqual(
+      Object.values(names)
+        .filter((n) => n !== names.zip)
+        .sort(),
+    );
     expect([...(back[names.png] as Uint8Array)]).toEqual([...files.png]);
     expect(new TextDecoder().decode(back[names.readme])).toBe("hello\n");
     // Each local header's compression method: 0 stored, 8 deflated.
@@ -475,7 +527,9 @@ describe("the pack", () => {
       const size = view.getUint32(at + 18, true);
       const nameLength = view.getUint16(at + 26, true);
       const extra = view.getUint16(at + 28, true);
-      const name = new TextDecoder().decode(zip.subarray(at + 30, at + 30 + nameLength));
+      const name = new TextDecoder().decode(
+        zip.subarray(at + 30, at + 30 + nameLength),
+      );
       methods[name] = view.getUint16(at + 8, true);
       at += 30 + nameLength + extra + size;
     }

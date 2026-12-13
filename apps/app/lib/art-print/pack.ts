@@ -34,7 +34,11 @@ export interface PrintFacts {
 }
 
 /** What `size` px at `dpi` prints as, for a code `pitch` px per module. */
-export function printFacts(size: number, dpi: number, pitch: number): PrintFacts {
+export function printFacts(
+  size: number,
+  dpi: number,
+  pitch: number,
+): PrintFacts {
   const widthMm = (size / dpi) * 25.4;
   const moduleMm = (pitch / size) * widthMm;
   return {

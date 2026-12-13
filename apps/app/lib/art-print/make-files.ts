@@ -92,7 +92,9 @@ export async function makePrintFiles(
   // The web copy, from the print copy, checked again as a JPEG.
   const web = resizeLanczos(print.pixels, ART_WEB_SIZE, ART_WEB_SIZE);
   const jpg = await encodeJpeg(web, ART_WEB_QUALITY);
-  if (!(await printGate(await decodeImage(jpg), request.text, delivered.width))) {
+  if (
+    !(await printGate(await decodeImage(jpg), request.text, delivered.width))
+  ) {
     return null;
   }
   files.jpg = jpg;

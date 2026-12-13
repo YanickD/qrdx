@@ -80,14 +80,17 @@ const pick = async (label: string) => {
 
 describe("Art | Plain code", () => {
   it("starts on the art, as a pair of radio choices", () => {
-    expect(container.querySelector(`[aria-label="${copy.view}"]`)?.getAttribute("role")).toBe(
-      "radiogroup",
-    );
-    expect(choices().map(({ element }) => element.getAttribute("role"))).toEqual([
-      "radio",
-      "radio",
-    ]);
-    expect(choices().map(({ label, on, checked }) => [label, on, checked])).toEqual([
+    expect(
+      container
+        .querySelector(`[aria-label="${copy.view}"]`)
+        ?.getAttribute("role"),
+    ).toBe("radiogroup");
+    expect(
+      choices().map(({ element }) => element.getAttribute("role")),
+    ).toEqual(["radio", "radio"]);
+    expect(
+      choices().map(({ label, on, checked }) => [label, on, checked]),
+    ).toEqual([
       [copy.art, true, "true"],
       [copy.plainCode, false, "false"],
     ]);
@@ -104,7 +107,9 @@ describe("Art | Plain code", () => {
       copy.plainCodeAlt.replace("{text}", TEXT),
     );
     expect(svg?.getAttribute("viewBox")).toBe("0 0 1024 1024");
-    expect(svg?.querySelector("path")?.getAttribute("d")).toMatch(/^M[\d.]+ [\d.]+h/);
+    expect(svg?.querySelector("path")?.getAttribute("d")).toMatch(
+      /^M[\d.]+ [\d.]+h/,
+    );
 
     await pick(copy.art);
     expect(choices().map(({ on }) => on)).toEqual([true, false]);

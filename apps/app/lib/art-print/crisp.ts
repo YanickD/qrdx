@@ -88,7 +88,12 @@ export function fixedPatterns(map: QRModuleMap): FixedPattern[] {
   const { size, kinds } = map;
   const patterns: FixedPattern[] = [];
   // Finders: 7 × 7 with a one-module separator on the two inner sides.
-  const finder = (x0: number, y0: number, sepLeft: boolean, sepTop: boolean) => {
+  const finder = (
+    x0: number,
+    y0: number,
+    sepLeft: boolean,
+    sepTop: boolean,
+  ) => {
     const box = new Int8Array(64);
     for (let y = 0; y < 8; y++) {
       for (let x = 0; x < 8; x++) {
@@ -199,9 +204,17 @@ export function crispFixedPatterns(
         const y0 = top + my * pitch;
         const x1 = x0 + pitch;
         const y1 = y0 + pitch;
-        for (let y = Math.max(by0, Math.floor(y0)); y < Math.min(by1, Math.ceil(y1)); y++) {
+        for (
+          let y = Math.max(by0, Math.floor(y0));
+          y < Math.min(by1, Math.ceil(y1));
+          y++
+        ) {
           const cy = Math.min(y + 1, y1) - Math.max(y, y0);
-          for (let x = Math.max(bx0, Math.floor(x0)); x < Math.min(bx1, Math.ceil(x1)); x++) {
+          for (
+            let x = Math.max(bx0, Math.floor(x0));
+            x < Math.min(bx1, Math.ceil(x1));
+            x++
+          ) {
             const c = (Math.min(x + 1, x1) - Math.max(x, x0)) * cy;
             if (c <= 0) continue;
             const k = (y - by0) * bw + (x - bx0);
@@ -222,7 +235,9 @@ export function crispFixedPatterns(
         const i = (y * width + x) * 4;
         for (let ch = 0; ch < 3; ch++) {
           const painted = (sum[k * 3 + ch] as number) / total;
-          data[i + ch] = Math.round((source[i + ch] as number) * (1 - c) + painted * c);
+          data[i + ch] = Math.round(
+            (source[i + ch] as number) * (1 - c) + painted * c,
+          );
         }
       }
     }
