@@ -66,16 +66,13 @@ export function SampleList({
   );
 }
 
-/** A button drawn with the real button's look, with nothing to press. */
-export function SampleButton({
-  variant = "default",
-  children,
-}: {
-  variant?: "default" | "outline";
-  children: ReactNode;
-}) {
+/**
+ * A button drawn with the real button's shape, with nothing to press:
+ * outlined, so the gate's own Upgrade stays the only filled button.
+ */
+export function SampleButton({ children }: { children: ReactNode }) {
   return (
-    <span className={cn(buttonVariants({ variant }), "shrink-0")}>
+    <span className={cn(buttonVariants({ variant: "outline" }), "shrink-0")}>
       {children}
     </span>
   );

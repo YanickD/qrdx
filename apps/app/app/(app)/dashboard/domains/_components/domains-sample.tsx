@@ -56,7 +56,7 @@ export function DomainsSample({
               </div>
               <SampleBar className="w-64" />
             </div>
-            <SampleButton variant="outline">
+            <SampleButton>
               <RefreshCw />
               {checkDns}
             </SampleButton>
