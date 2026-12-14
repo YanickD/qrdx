@@ -5638,6 +5638,13 @@
           "turnedOn": "Nota daripada pasukan dihidupkan",
           "turnedOff": "Nota daripada pasukan dimatikan"
         },
+        "blogReplies": {
+          "title": "Balasan di blog",
+          "description": "E-mel apabila seseorang membalas komen anda di blog QRdx, atau dalam utas yang anda mulakan. Paling banyak satu e-mel sejam bagi setiap utas.",
+          "label": "E-mel balasan kepada komen blog saya",
+          "turnedOn": "E-mel balasan dihidupkan",
+          "turnedOff": "E-mel balasan dimatikan"
+        },
         "page": {
           "emailIsntSetUpOn": "E-mel belum disediakan pada pelayan ini (RESEND_API_KEY dan EMAIL_FROM), jadi makluman dan ringkasan e-mel disimpan tetapi tidak dihantar. Makluman Slack dan Discord masih berfungsi. <link>Panduan penyediaan</link>",
           "chooseWhatQrdxTellsYou": "Pilih perkara yang QRdx beritahu anda: melalui e-mel, atau dalam Slack dan Discord.",
@@ -9971,6 +9978,14 @@
       "moneyBack": "Jika {plan} tidak sesuai untuk anda, balas dalam tempoh {days, number} hari selepas pembayaran anda dan kami akan membayar balik sepenuhnya. Anda tidak perlu memberikan sebab.",
       "reply": "Anda juga boleh membalas dengan apa-apa sahaja: soalan, sesuatu yang tiada, atau kegunaan anda untuk QRdx. Setiap balasan dibaca oleh seorang manusia.",
       "reason": "Anda menerima e-mel ini kerana anda baru sahaja memulakan pelan QRdx {plan}."
+    },
+    "blogReply": {
+      "subject": "{name} membalas komen anda",
+      "preview": "{name} membalas di “{post}”",
+      "heading": "Balasan baharu pada komen anda",
+      "intro": "{name} membalas komen anda pada “{post}”:",
+      "button": "Baca balasan",
+      "why": "Anda menerima e-mel ini kerana anda telah mengulas di blog QRdx."
     }
   },
   "codeActions": {

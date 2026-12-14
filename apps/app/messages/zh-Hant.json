@@ -5638,6 +5638,13 @@
           "turnedOn": "已開啟團隊來信",
           "turnedOff": "已關閉團隊來信"
         },
+        "blogReplies": {
+          "title": "部落格的回覆",
+          "description": "當有人回覆你在 QRdx 部落格上的留言，或回覆你發起的討論串時，我們會寄送電子郵件通知。每個討論串每小時最多一封。",
+          "label": "有人回覆我的部落格留言時，寄電子郵件給我",
+          "turnedOn": "已開啟回覆通知郵件",
+          "turnedOff": "已關閉回覆通知郵件"
+        },
         "page": {
           "emailIsntSetUpOn": "此伺服器尚未設定電子郵件（RESEND_API_KEY 和 EMAIL_FROM），因此電子郵件提醒與摘要會儲存但不會寄出。Slack 和 Discord 提醒仍可正常運作。<link>設定指南</link>",
           "chooseWhatQrdxTellsYou": "選擇 QRdx 要通知你哪些內容：透過電子郵件，或在 Slack 和 Discord 中接收。",
@@ -9971,6 +9978,14 @@
       "moneyBack": "如果 {plan} 不適合您，請在付款後 {days, number} 天內回覆這封郵件，我們會全額退款，您不需要說明原因。",
       "reply": "也歡迎您回覆其他內容：一個問題、缺少的功能，或是您如何使用 QRdx。每一封回覆都有專人閱讀。",
       "reason": "您收到這封郵件，是因為您剛開始使用 QRdx {plan} 方案。"
+    },
+    "blogReply": {
+      "subject": "{name} 回覆了你的留言",
+      "preview": "{name} 在「{post}」回覆了",
+      "heading": "你的留言有新回覆",
+      "intro": "{name} 回覆了你在「{post}」的留言：",
+      "button": "查看回覆",
+      "why": "你會收到這封郵件，是因為你在 QRdx 部落格留過言。"
     }
   },
   "codeActions": {

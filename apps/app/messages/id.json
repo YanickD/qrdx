@@ -5638,6 +5638,13 @@
           "turnedOn": "Catatan dari tim diaktifkan",
           "turnedOff": "Catatan dari tim dinonaktifkan"
         },
+        "blogReplies": {
+          "title": "Balasan di blog",
+          "description": "Email saat seseorang membalas komentar Anda di blog QRdx, atau di utas yang Anda mulai. Paling banyak satu email per jam untuk setiap utas.",
+          "label": "Kirim email balasan atas komentar blog saya",
+          "turnedOn": "Email balasan diaktifkan",
+          "turnedOff": "Email balasan dinonaktifkan"
+        },
         "page": {
           "emailIsntSetUpOn": "Email belum disiapkan di server ini (RESEND_API_KEY dan EMAIL_FROM), sehingga peringatan dan ringkasan email disimpan tetapi tidak dikirim. Peringatan Slack dan Discord tetap berfungsi. <link>Panduan penyiapan</link>",
           "chooseWhatQrdxTellsYou": "Pilih hal apa saja yang QRdx informasikan kepada Anda: lewat email, atau di Slack dan Discord.",
@@ -9971,6 +9978,14 @@
       "moneyBack": "Jika {plan} kurang cocok untuk Anda, balas dalam {days, number} hari setelah pembayaran dan kami akan mengembalikan dana Anda sepenuhnya. Anda tidak perlu menyebutkan alasan.",
       "reply": "Anda juga boleh membalas dengan hal lain: pertanyaan, fitur yang belum ada, atau untuk apa Anda menggunakan QRdx. Setiap balasan dibaca oleh manusia.",
       "reason": "Anda menerima email ini karena Anda baru saja memulai paket QRdx {plan}."
+    },
+    "blogReply": {
+      "subject": "{name} membalas komentar Anda",
+      "preview": "{name} membalas di “{post}”",
+      "heading": "Balasan baru untuk komentar Anda",
+      "intro": "{name} membalas komentar Anda di “{post}”:",
+      "button": "Baca balasan",
+      "why": "Anda menerima email ini karena Anda berkomentar di blog QRdx."
     }
   },
   "codeActions": {

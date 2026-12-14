@@ -5638,6 +5638,13 @@
           "turnedOn": "Ekipten notlar açık",
           "turnedOff": "Ekipten notlar kapalı"
         },
+        "blogReplies": {
+          "title": "Blogdaki yanıtlar",
+          "description": "Biri QRdx blogundaki yorumunuza veya başlattığınız bir konuya yanıt verdiğinde e-posta gönderilir. Her konu için saatte en fazla bir e-posta alırsınız.",
+          "label": "Blog yorumlarıma gelen yanıtları e-postayla bildir",
+          "turnedOn": "Yanıt e-postaları açık",
+          "turnedOff": "Yanıt e-postaları kapalı"
+        },
         "page": {
           "emailIsntSetUpOn": "Bu sunucuda e-posta kurulu değil (RESEND_API_KEY ve EMAIL_FROM), bu yüzden e-posta uyarıları ve özetleri kaydedilir ancak gönderilmez. Slack ve Discord uyarıları yine de çalışır. <link>Kurulum kılavuzu</link>",
           "chooseWhatQrdxTellsYou": "QRdx’in size hangi konularda bilgi vereceğini seçin: e-posta ile veya Slack ve Discord üzerinden.",
@@ -9971,6 +9978,14 @@
       "moneyBack": "{plan} size uygun değilse ödemenizden sonraki {days, number} gün içinde yanıtlayın, ücretin tamamını iade edelim. Neden belirtmeniz gerekmez.",
       "reply": "Başka bir şey için de yanıtlayabilirsiniz: bir soru, eksik bir şey ya da QRdx’i ne için kullandığınız. Her yanıtı bir insan okur.",
       "reason": "Bunu, yeni bir QRdx {plan} planı başlattığınız için alıyorsunuz."
+    },
+    "blogReply": {
+      "subject": "{name} yorumunuza yanıt verdi",
+      "preview": "{name}, “{post}” yazısına yanıt verdi",
+      "heading": "Yorumunuza yeni yanıt",
+      "intro": "{name}, “{post}” yazısındaki yorumunuza yanıt verdi:",
+      "button": "Yanıtı okuyun",
+      "why": "Bu e-postayı, QRdx blogunda yorum yaptığınız için alıyorsunuz."
     }
   },
   "codeActions": {

@@ -5638,6 +5638,13 @@
           "turnedOn": "팀의 메모를 받아요",
           "turnedOff": "팀의 메모를 받지 않아요"
         },
+        "blogReplies": {
+          "title": "블로그 답글",
+          "description": "누군가 QRdx 블로그에서 내 댓글에 답글을 남기거나 내가 시작한 스레드에 답글을 남기면 이메일로 알려드려요. 스레드마다 한 시간에 최대 한 번만 보내요.",
+          "label": "내 블로그 댓글의 답글을 이메일로 받기",
+          "turnedOn": "답글 이메일을 켰어요",
+          "turnedOff": "답글 이메일을 껐어요"
+        },
         "page": {
           "emailIsntSetUpOn": "이 서버에 이메일이 설정되어 있지 않아(RESEND_API_KEY 및 EMAIL_FROM) 이메일 알림과 요약은 저장만 되고 발송되지 않습니다. Slack과 Discord 알림은 계속 작동합니다. <link>설정 가이드</link>",
           "chooseWhatQrdxTellsYou": "QRdx가 알려드릴 내용을 선택하세요. 이메일 또는 Slack과 Discord로 받을 수 있어요.",
@@ -9971,6 +9978,14 @@
       "moneyBack": "{plan}이(가) 맞지 않는다면 결제일로부터 {days, number}일 이내에 답장해 주세요. 전액 환불해 드려요. 이유는 말씀하지 않으셔도 돼요.",
       "reply": "다른 내용도 편하게 답장해 주세요. 궁금한 점, 부족한 기능, QRdx를 어떻게 쓰고 계신지 모두 좋아요. 모든 답장은 사람이 직접 읽어요.",
       "reason": "QRdx {plan} 플랜을 막 시작해서 이 이메일을 받으셨어요."
+    },
+    "blogReply": {
+      "subject": "{name}님이 회원님의 댓글에 답글을 남겼어요",
+      "preview": "{name}님이 “{post}”에 답글을 남겼어요",
+      "heading": "내 댓글에 새 답글이 달렸어요",
+      "intro": "{name}님이 “{post}”에 남긴 회원님의 댓글에 답글을 남겼어요:",
+      "button": "답글 보기",
+      "why": "QRdx 블로그에 댓글을 남기셔서 이 이메일을 받으셨어요."
     }
   },
   "codeActions": {

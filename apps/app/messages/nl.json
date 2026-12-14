@@ -5638,6 +5638,13 @@
           "turnedOn": "Berichten van het team staan aan",
           "turnedOff": "Berichten van het team staan uit"
         },
+        "blogReplies": {
+          "title": "Reacties op de blog",
+          "description": "Een e-mail als iemand reageert op je reactie op de QRdx-blog, of in een discussie die je zelf bent gestart. Maximaal één per uur voor elke discussie.",
+          "label": "Mail me reacties op mijn blogreacties",
+          "turnedOn": "Reactiemails staan aan",
+          "turnedOff": "Reactiemails staan uit"
+        },
         "page": {
           "emailIsntSetUpOn": "E-mail is niet ingesteld op deze server (RESEND_API_KEY en EMAIL_FROM), dus e-mailmeldingen en overzichten worden opgeslagen maar niet verzonden. Meldingen in Slack en Discord werken nog steeds. <link>Installatiegids</link>",
           "chooseWhatQrdxTellsYou": "Kies waarover QRdx je informeert: per e-mail, of in Slack en Discord.",
@@ -9971,6 +9978,14 @@
       "moneyBack": "Past {plan} niet bij je? Reageer dan binnen {days, number} dagen na je betaling en we storten het volledige bedrag terug. Je hoeft geen reden op te geven.",
       "reply": "En reageer gerust ook met iets anders: een vraag, iets wat je mist, of waarvoor je QRdx gebruikt. Elke reactie wordt door een mens gelezen.",
       "reason": "Je krijgt dit omdat je zojuist een QRdx {plan}-abonnement bent gestart."
+    },
+    "blogReply": {
+      "subject": "{name} reageerde op je reactie",
+      "preview": "{name} reageerde op “{post}”",
+      "heading": "Nieuw antwoord op je reactie",
+      "intro": "{name} reageerde op je reactie bij “{post}”:",
+      "button": "Lees het antwoord",
+      "why": "Je krijgt dit bericht omdat je een reactie op de QRdx-blog hebt geplaatst."
     }
   },
   "codeActions": {

@@ -17951,6 +17951,26 @@
     "source": "12cbb3403572",
     "status": "machine"
   },
+  "app.settings.notifications.blogReplies.title": {
+    "source": "9c0e055e21c7",
+    "status": "machine"
+  },
+  "app.settings.notifications.blogReplies.description": {
+    "source": "a585dd75b422",
+    "status": "machine"
+  },
+  "app.settings.notifications.blogReplies.label": {
+    "source": "5ef16b4bcfab",
+    "status": "machine"
+  },
+  "app.settings.notifications.blogReplies.turnedOn": {
+    "source": "5a6bec16ee72",
+    "status": "machine"
+  },
+  "app.settings.notifications.blogReplies.turnedOff": {
+    "source": "15ebd4f0e8bc",
+    "status": "machine"
+  },
   "app.settings.notifications.page.emailIsntSetUpOn": {
     "source": "d5d328db1109",
     "status": "machine"
@@ -32213,6 +32233,30 @@
   },
   "emails.newCustomer.reason": {
     "source": "6f872c3af515",
+    "status": "machine"
+  },
+  "emails.blogReply.subject": {
+    "source": "669fb7c8a972",
+    "status": "machine"
+  },
+  "emails.blogReply.preview": {
+    "source": "ef74d710965e",
+    "status": "machine"
+  },
+  "emails.blogReply.heading": {
+    "source": "3bf3a6ae95c8",
+    "status": "machine"
+  },
+  "emails.blogReply.intro": {
+    "source": "2ab821a4a492",
+    "status": "machine"
+  },
+  "emails.blogReply.button": {
+    "source": "399ca423dda8",
+    "status": "machine"
+  },
+  "emails.blogReply.why": {
+    "source": "bfae3b6eac13",
     "status": "machine"
   },
   "codeActions.lifecycle.signIn": {

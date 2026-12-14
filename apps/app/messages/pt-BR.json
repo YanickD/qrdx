@@ -5638,6 +5638,13 @@
           "turnedOn": "Recados da equipe ativados",
           "turnedOff": "Recados da equipe desativados"
         },
+        "blogReplies": {
+          "title": "Respostas no blog",
+          "description": "Um e-mail quando alguém responde ao seu comentário no blog da QRdx ou em uma conversa que você iniciou. No máximo um por hora para cada conversa.",
+          "label": "Receber por e-mail as respostas aos meus comentários no blog",
+          "turnedOn": "E-mails de resposta ativados",
+          "turnedOff": "E-mails de resposta desativados"
+        },
         "page": {
           "emailIsntSetUpOn": "O e-mail não está configurado neste servidor (RESEND_API_KEY e EMAIL_FROM), então os alertas e resumos por e-mail são salvos, mas não enviados. Os alertas do Slack e do Discord continuam funcionando. <link>Guia de configuração</link>",
           "chooseWhatQrdxTellsYou": "Escolha o que o QRdx avisa para você: por e-mail, no Slack e no Discord.",
@@ -9971,6 +9978,14 @@
       "moneyBack": "Se o {plan} não for o ideal para você, responda em até {days, number} dias após o pagamento e faremos o reembolso total. Você não precisa dar nenhum motivo.",
       "reply": "E responda também com qualquer outra coisa: uma dúvida, algo que está faltando ou para que você usa o QRdx. Uma pessoa lê todas as respostas.",
       "reason": "Você está recebendo este e-mail porque acabou de começar um plano {plan} do QRdx."
+    },
+    "blogReply": {
+      "subject": "{name} respondeu ao seu comentário",
+      "preview": "{name} respondeu em “{post}”",
+      "heading": "Nova resposta ao seu comentário",
+      "intro": "{name} respondeu ao seu comentário em “{post}”:",
+      "button": "Ler a resposta",
+      "why": "Você recebe este e-mail porque comentou no blog do QRdx."
     }
   },
   "codeActions": {
