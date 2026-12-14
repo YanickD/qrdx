@@ -142,6 +142,10 @@ describe("PRODUCT_FACTS", () => {
       freeAiArtPerMonth: 3,
       proAiArtPerMonth: 30,
       businessAiArtPerMonth: 150,
+      // The owner's numbers (13 Dec 2026): Free 1 in total, Pro 5, Business 20 a month.
+      freeReadyArt: 1,
+      proReadyArtPerMonth: 5,
+      businessReadyArtPerMonth: 20,
       // lib/plan-allowances.ts, PLAN_LIMITS.*.storageBytes, maxFileBytes,
       // formResponsesPerMonth and pro.teamMembers
       freeStorage: "50 MB",
@@ -156,6 +160,18 @@ describe("PRODUCT_FACTS", () => {
       proTeamMembers: 3,
       // lib/path-alias-limits.ts
       pathAliasesPerCode: 5,
+      // packages/qrdx/src/print-3d-limits.ts, and lib/print-size.ts's scan distance
+      print3dModuleMm: 1,
+      print3dQuietZone: 2,
+      print3dModuleHeightMm: 1,
+      print3dBaseMm: 2,
+      print3dMinWidthMm: 10,
+      print3dMaxWidthMm: 1000,
+      print3dMinModuleHeightMm: 0.2,
+      print3dMaxModuleHeightMm: 20,
+      print3dMinBaseMm: 0.4,
+      print3dMaxBaseMm: 20,
+      print3dScanCm: 25,
     });
     expect(FRAME_STYLES).toContain("none");
     // Every built-in frame is a spec named by one style; none is official

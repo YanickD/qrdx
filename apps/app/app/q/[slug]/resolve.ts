@@ -1,4 +1,9 @@
-import { database as db, landingPage, qrCode } from "@repo/database";
+import {
+  database as db,
+  landingPage,
+  qrCode,
+  readyArtDesign,
+} from "@repo/database";
 import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import { and, asc, eq, isNull } from "drizzle-orm";
 import { after, type NextRequest } from "next/server";
@@ -7,6 +12,7 @@ import { scanPagesIntlFor } from "@/lib/i18n/scan-pages";
 // NFC taps: `?nfc` on the short link marks the scan as a tap (lib/nfc/links.ts).
 import { scanSourceOf } from "@/lib/nfc/links";
 import { aliasCode } from "@/lib/path-alias-store";
+import { readyArtHref } from "@/lib/ready-art/shared";
 import { type RedirectCode, redirectCodeColumns } from "@/lib/redirect/code";
 import {
   evaluateLifecycle,
@@ -71,6 +77,26 @@ async function findGtinCode(
     .orderBy(asc(qrCode.createdAt))
     .limit(10);
   return rows.find((row) => row.isActive && !row.archivedAt) ?? rows[0] ?? null;
+}
+
+/** The gallery page of the available ready-made design with this slug, if any. */
+async function unclaimedDesignHref(slug: string): Promise<string | null> {
+  try {
+    const [design] = await db
+      .select({ slug: readyArtDesign.slug })
+      .from(readyArtDesign)
+      .where(
+        and(
+          eq(readyArtDesign.slug, slug),
+          eq(readyArtDesign.status, "available"),
+        ),
+      )
+      .limit(1);
+    return design ? readyArtHref(design.slug) : null;
+  } catch {
+    // The table may not exist yet; a missing code is a 404 either way.
+    return null;
+  }
 }
 
 // Generous enough for a venue full of people behind one IP; stops slug enumeration.
@@ -152,6 +178,12 @@ export async function resolveShortLink(
     return scanStatusPage(request, "rate-limited");
   }
   if (!code) {
+    // A ready-made art design nobody has claimed yet (someone scanned the
+    // gallery's picture): its page in the gallery.
+    if ("slug" in lookup && !customDomainId) {
+      const design = await unclaimedDesignHref(lookup.slug);
+      if (design) return redirect(new URL(design, request.url).toString(), 302);
+    }
     return scanStatusPage(request, "not-found");
   }
   // Only the owner archiving or trashing, or an admin disabling, turns a code

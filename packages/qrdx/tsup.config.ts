@@ -372,8 +372,8 @@ export default defineConfig([
     esbuildPlugins: [angularPartial, sharedCore(".js", [])],
   },
   // ── qrdx/vanilla as one file for <script type="module">, no bundler ─────
-  // zod is inlined; jspdf and jsqr stay on-demand imports (an import map
-  // provides them), and the official frame library's data is left out.
+  // zod is inlined; jspdf, jsqr and fflate stay on-demand imports (an import
+  // map provides them), and the official frame library's data is left out.
   {
     ...shared,
     entry: { "vanilla.browser": "src/vanilla-browser.ts" },

@@ -14,6 +14,31 @@ import { canvasToTIFF, TIFF_MIME } from "./tiff";
 import { blobToDataUrl, canvasToWebP } from "./webp";
 
 export async function getQRAsSVGDataUri(props: QRProps) {
+  const updatedProps = await withEmbeddedLogo(props);
+
+  // Filter out props that aren't valid for QRCodeSVG (like hideLogo, url, etc.)
+  // Exports never carry the preview's frame label or part markers.
+  const {
+    hideLogo: _hideLogo,
+    url: _url,
+    logo: _logo,
+    scale: _scale,
+    frameLabelMarkers: _frameLabelMarkers,
+    partMarkers: _partMarkers,
+    ...validSVGProps
+  } = updatedProps as any;
+
+  // The same markup <QRCodeSVG> renders, drawn without React
+  const svgString = toSVGString(validSVGProps);
+
+  return `data:image/svg+xml,${encodeURIComponent(svgString)}`;
+}
+
+/**
+ * The props with their logo as a data URL, so the markup drawn from them
+ * holds the logo itself. A logo that can't be loaded is left out.
+ */
+export async function withEmbeddedLogo(props: QRProps): Promise<QRProps> {
   // If there's an image in imageSettings, convert it to base64 first
   let updatedProps = { ...props };
   if (props.imageSettings?.src) {
@@ -35,23 +60,7 @@ export async function getQRAsSVGDataUri(props: QRProps) {
       updatedProps = propsWithoutImage;
     }
   }
-
-  // Filter out props that aren't valid for QRCodeSVG (like hideLogo, url, etc.)
-  // Exports never carry the preview's frame label or part markers.
-  const {
-    hideLogo: _hideLogo,
-    url: _url,
-    logo: _logo,
-    scale: _scale,
-    frameLabelMarkers: _frameLabelMarkers,
-    partMarkers: _partMarkers,
-    ...validSVGProps
-  } = updatedProps as any;
-
-  // The same markup <QRCodeSVG> renders, drawn without React
-  const svgString = toSVGString(validSVGProps);
-
-  return `data:image/svg+xml,${encodeURIComponent(svgString)}`;
+  return updatedProps;
 }
 
 const getBase64Image = (imgUrl: string) =>

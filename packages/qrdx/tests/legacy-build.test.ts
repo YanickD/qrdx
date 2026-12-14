@@ -154,7 +154,9 @@ describe.runIf(built)("the legacy build", () => {
         imports(file).filter((specifier) => !specifier.startsWith("."))
       )
     );
+    // fflate (a dependency, like jsqr) is loaded on demand for the 3MF file
     expect([...packages].sort()).toEqual([
+      "fflate",
       "jspdf",
       "jsqr",
       "preact",

@@ -6,6 +6,7 @@ import {
 } from "@repo/config";
 import type { useTranslations } from "next-intl";
 import { INVITE_BONUS_CODES } from "@/lib/invites/terms";
+import { READY_ART_ALLOWANCE } from "@/lib/plan-allowances";
 
 type ReasonTranslator = ReturnType<typeof useTranslations<"auth.reasons">>;
 
@@ -28,6 +29,8 @@ export function reasonLine(
       return t("aiArt");
     case "ai_chat":
       return t("aiChat", { count: AI_REQUEST_FREE_TIER_LIMIT });
+    case "claim_art":
+      return t("claimArt", { count: READY_ART_ALLOWANCE.free.count });
     case "upload_frame":
       return t("uploadFrame");
     case "publish_frame":
