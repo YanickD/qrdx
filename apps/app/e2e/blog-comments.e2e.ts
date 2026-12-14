@@ -40,7 +40,11 @@ async function codeFromLog(email: string, since: number): Promise<string> {
     `sign-in code for ${email.replace(/[.+]/g, "\\$&")}: (\\d{6})`,
   );
   for (let i = 0; i < 80; i++) {
-    const found = readFileSync(LOG, "utf8").slice(since).match(pattern);
+    // `since` is a size in bytes, and the log has multi-byte characters.
+    const found = readFileSync(LOG)
+      .subarray(since)
+      .toString("utf8")
+      .match(pattern);
     if (found?.[1]) return found[1];
     await sleep(250);
   }
