@@ -2,7 +2,7 @@
 // how often. Off for accounts with two-step verification, for anyone in a
 // workspace that requires it, and in an account's first day; at most once a
 // day; Not now puts it away for 30 days.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, it as test } from "vitest";
 import {
   readTwoStepPrompt,
   shownRecord,
@@ -16,7 +16,9 @@ const NOW = new Date("2026-12-14T10:00:00Z");
 const hoursAgo = (hours: number) =>
   new Date(NOW.getTime() - hours * 60 * 60 * 1000);
 
-const facts = (patch: Partial<TwoStepPromptFacts> = {}): TwoStepPromptFacts => ({
+const facts = (
+  patch: Partial<TwoStepPromptFacts> = {},
+): TwoStepPromptFacts => ({
   now: NOW,
   twoFactorOn: false,
   accountCreatedAt: hoursAgo(24 * 40),
@@ -69,9 +71,9 @@ describe("the stored record", () => {
   it("reads anything unreadable as never shown", () => {
     expect(readTwoStepPrompt(null)).toEqual({});
     expect(readTwoStepPrompt("x")).toEqual({});
-    expect(readTwoStepPrompt({ shownAt: "not a date", snoozedUntil: 3 })).toEqual(
-      {},
-    );
+    expect(
+      readTwoStepPrompt({ shownAt: "not a date", snoozedUntil: 3 }),
+    ).toEqual({});
   });
 
   it("keeps the times it can read, as ISO strings", () => {
@@ -87,7 +89,7 @@ describe("the stored record", () => {
   });
 });
 
-it("Set up opens the two-step card in Profile & security and starts it", () => {
+test("Set up opens the two-step card in Profile & security and starts it", () => {
   expect(TWO_STEP_SETUP_HREF).toBe(
     "/settings/account?setup=two-step#two-factor",
   );

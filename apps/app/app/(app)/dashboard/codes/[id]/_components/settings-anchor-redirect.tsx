@@ -11,7 +11,11 @@ const OPTION_ANCHORS = new Set(Object.values(CODE_OPTION_ANCHORS));
  * an old link to one (?tab=settings#utm, #routing, #access, #tracking)
  * goes on to the form, where the anchor opens that option's panel.
  */
-export function SettingsAnchorRedirect({ overviewHref }: { overviewHref: string }) {
+export function SettingsAnchorRedirect({
+  overviewHref,
+}: {
+  overviewHref: string;
+}) {
   const router = useRouter();
   useEffect(() => {
     const anchor = window.location.hash.replace(/^#/, "");

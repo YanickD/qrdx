@@ -146,7 +146,7 @@ export default async function CodeDetailPage({
             />
           ))}
         {tab === "settings" && (
-          // Shared by the routing, UTM and pixels panels (streams in).
+          // Precise location and history (the options are chips on the form).
           <ViewOnly
             notice="You have view-only access, so this code's settings can't be changed."
             readOnly={readOnly}

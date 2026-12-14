@@ -31,7 +31,10 @@ import {
 } from "@/app/(app)/dashboard/codes/_lib/organize-shared";
 import type { QrCodeListItem } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import type { DomainOptions } from "@/app/(app)/dashboard/domains/_lib/domains";
-import { FolderField, TagsField } from "@/components/code-builder/builder-organize";
+import {
+  FolderField,
+  TagsField,
+} from "@/components/code-builder/builder-organize";
 import { savedCodeState } from "@/components/code-builder/in-place";
 import { builderServices } from "@/components/code-builder/services";
 import { submitUpdate } from "@/components/code-builder/submit";
@@ -283,7 +286,8 @@ export function CodeEditForm({
         try {
           const noted = await setQrCodeNotes({ id: code.id, notes });
           if (noted.success) savedNotes = notes.trim();
-          else warnings.push(t("notesNotSaved", { reason: noted.error.message }));
+          else
+            warnings.push(t("notesNotSaved", { reason: noted.error.message }));
         } catch {
           warnings.push(t("notesNotSaved", { reason: t("noConnection") }));
         }
@@ -489,7 +493,7 @@ export function CodeEditForm({
         </div>
 
         {dirty && editable && (
-          <div className="qc-form-save" role="region" aria-label={t("save")}>
+          <section aria-label={t("save")} className="qc-form-save">
             <p aria-live="polite" className="text-sm font-medium">
               {t("unsavedChanges")}
             </p>
@@ -508,7 +512,7 @@ export function CodeEditForm({
                 {t("save")}
               </Button>
             </div>
-          </div>
+          </section>
         )}
       </div>
       {footnote}

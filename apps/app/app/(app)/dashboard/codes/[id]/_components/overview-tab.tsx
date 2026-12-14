@@ -12,7 +12,10 @@ import {
   type CodeOptionId,
   codeOptionStatus,
 } from "@/app/(app)/dashboard/codes/_lib/code-options";
-import { listFolders, listTags } from "@/app/(app)/dashboard/codes/_lib/organize";
+import {
+  listFolders,
+  listTags,
+} from "@/app/(app)/dashboard/codes/_lib/organize";
 import {
   getCodeCreatorName,
   type QrCodeListItem,

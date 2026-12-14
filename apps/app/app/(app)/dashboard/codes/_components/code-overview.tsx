@@ -148,7 +148,11 @@ export function CodeHeader({
         <div className="flex shrink-0 flex-wrap items-center gap-1.5">
           {hostedPage && (
             // Viewers and billing members open the page read-only.
-            <Button asChild size="sm" variant={canWrite ? "default" : "outline"}>
+            <Button
+              asChild
+              size="sm"
+              variant={canWrite ? "default" : "outline"}
+            >
               <Link href={hostedPage.editHref}>
                 <Pencil />
                 {canWrite ? t("editPage") : t("openPage")}
@@ -160,7 +164,10 @@ export function CodeHeader({
             {t("copyLink")}
           </Button>
           <Button asChild size="sm" variant="outline">
-            <Link aria-label={t("scansViewAnalytics", { scans })} href={analyticsHref}>
+            <Link
+              aria-label={t("scansViewAnalytics", { scans })}
+              href={analyticsHref}
+            >
               <Chart />
               <span className="tabular-nums">{scans}</span>
             </Link>

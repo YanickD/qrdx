@@ -83,7 +83,10 @@ export function TwoStepPrompt({ passkeys }: { passkeys: boolean }) {
       {/* Reduced motion: it appears in place (the kit's dialog zooms in). */}
       <DialogContent className="gap-0 overflow-hidden p-0 motion-reduce:animate-none sm:max-w-md">
         <div className="qc-panel border-0 border-b">
-          <HairlineFigure className="mx-auto h-36 w-44" figure="AuthorizedApp" />
+          <HairlineFigure
+            className="mx-auto h-36 w-44"
+            figure="AuthorizedApp"
+          />
         </div>
         <div className="space-y-4 p-6">
           <DialogHeader className="text-start">
@@ -94,11 +97,17 @@ export function TwoStepPrompt({ passkeys }: { passkeys: boolean }) {
           </DialogHeader>
           <ul className="space-y-2 text-sm">
             <li className="flex gap-2.5">
-              <TickSquare aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
+              <TickSquare
+                aria-hidden
+                className="text-primary mt-0.5 size-4 shrink-0"
+              />
               <span>{passkeys ? t("methods") : t("methodsApp")}</span>
             </li>
             <li className="flex gap-2.5">
-              <TickSquare aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
+              <TickSquare
+                aria-hidden
+                className="text-primary mt-0.5 size-4 shrink-0"
+              />
               <span>{t("backupCodes")}</span>
             </li>
           </ul>

@@ -31,6 +31,7 @@ import { emailIntl } from "@/lib/i18n/email";
 import { signInPath } from "@/lib/safe-redirect";
 import { scanGeo } from "@/lib/scans";
 import { isStorageConfigured } from "@/lib/storage/r2";
+import { TWO_STEP_SETUP_PARAM } from "@/lib/two-step-prompt";
 import { SettingsHeader } from "../components/settings-header";
 import { AccountToc } from "./_components/account-toc";
 import { CommunityProfileSection } from "./_components/community-profile-section";
@@ -42,7 +43,6 @@ import {
   type LinkOutcome,
   SignInMethodsSection,
 } from "./_components/sign-in-methods-section";
-import { TWO_STEP_SETUP_PARAM } from "@/lib/two-step-prompt";
 import { TwoFactorSection } from "./_components/two-factor-section";
 import { WorkspaceTwoFactorNotice } from "./_components/workspace-two-factor-notice";
 
