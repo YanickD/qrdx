@@ -6445,7 +6445,8 @@
         },
         "overviewTab": {
           "last7Days": "最近 7 天",
-          "lastScan": "最近一次扫描"
+          "lastScan": "最近一次扫描",
+          "scansCount": "{count, plural, one {{value} 次扫描} other {{value} 次扫描}}"
         },
         "pixelsPanel": {
           "conversionTracking": "转化追踪",
@@ -6818,7 +6819,33 @@
           "frozenChoose": "选择要保留的二维码",
           "howItWorks": "工作原理",
           "editPage": "编辑页面",
-          "openPage": "打开页面"
+          "openPage": "打开页面",
+          "codes": "二维码",
+          "breadcrumb": "导航路径",
+          "copyLink": "复制链接",
+          "couldntCopy": "无法复制短链接",
+          "scansViewAnalytics": "{scans}：查看分析",
+          "qrCode": "二维码"
+        },
+        "codeForm": {
+          "destinationUrl": "目标网址",
+          "opens": "打开",
+          "title": "标题",
+          "titlePlaceholder": "桌牌，春季菜单",
+          "notes": "备注",
+          "notesPlaceholder": "印在哪里、谁提出的需求、接下来要改什么",
+          "options": "选项",
+          "unsavedChanges": "更改尚未保存",
+          "discard": "放弃",
+          "save": "保存",
+          "viewOnly": "你只有查看权限，因此无法更改此二维码。",
+          "notesNotSaved": "备注未能保存：{reason}",
+          "noConnection": "无法连接到 QRdx。",
+          "createdBy": "由 {name} 创建 · {date}",
+          "created": "创建于 {date}",
+          "foldersFailed": "无法加载文件夹。",
+          "tagsFailed": "无法加载标签。",
+          "domainsFailed": "无法加载自定义域名，因此目前无法更改短链接。"
         },
         "codeQr": {
           "gifWouldNotScan": "GIF 仅支持 256 种颜色，而此设计需要更多颜色：缩减到 256 色后将无法扫描。请改为下载 PNG。",
@@ -9324,6 +9351,15 @@
         "docs": "文档",
         "help": "帮助中心",
         "support": "联系支持"
+      },
+      "twoStepPrompt": {
+        "title": "开启两步验证",
+        "body": "登录后，QRdx 还会要求进行第二步验证，因此仅凭邮箱访问权限无法进入你的账户和其中的二维码。",
+        "methods": "可使用通行密钥（指纹、面部或屏幕锁）或验证器应用中的验证码。",
+        "methodsApp": "使用手机上验证器应用中的验证码。",
+        "backupCodes": "你会获得备用码，以备手机或通行密钥不在身边时使用。",
+        "notNow": "暂不设置",
+        "setUp": "设置两步验证"
       }
     },
     "workspaces": {

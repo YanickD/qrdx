@@ -6445,7 +6445,8 @@
         },
         "overviewTab": {
           "last7Days": "7 הימים האחרונים",
-          "lastScan": "סריקה אחרונה"
+          "lastScan": "סריקה אחרונה",
+          "scansCount": "{count, plural, one {{value} סריקה} other {{value} סריקות}}"
         },
         "pixelsPanel": {
           "conversionTracking": "מעקב המרות",
@@ -6818,7 +6819,33 @@
           "frozenChoose": "בחירת הקודים לשמירה",
           "howItWorks": "איך זה עובד",
           "editPage": "עריכת דף",
-          "openPage": "פתיחת דף"
+          "openPage": "פתיחת דף",
+          "codes": "קודים",
+          "breadcrumb": "שביל ניווט",
+          "copyLink": "העתקת קישור",
+          "couldntCopy": "לא ניתן היה להעתיק את הקישור הקצר",
+          "scansViewAnalytics": "{scans}: צפייה בנתונים",
+          "qrCode": "קוד QR"
+        },
+        "codeForm": {
+          "destinationUrl": "כתובת היעד",
+          "opens": "נפתח",
+          "title": "כותרת",
+          "titlePlaceholder": "עמידון שולחן, תפריט אביב",
+          "notes": "הערות",
+          "notesPlaceholder": "איפה הוא מודפס, מי ביקש אותו, מה לשנות בהמשך",
+          "options": "אפשרויות",
+          "unsavedChanges": "שינויים שלא נשמרו",
+          "discard": "ביטול שינויים",
+          "save": "שמירה",
+          "viewOnly": "יש לך גישת צפייה בלבד, ולכן אי אפשר לשנות את הקוד הזה.",
+          "notesNotSaved": "ההערות לא נשמרו: {reason}",
+          "noConnection": "לא ניתן להתחבר ל-QRdx.",
+          "createdBy": "נוצר על ידי {name} · {date}",
+          "created": "נוצר ב-{date}",
+          "foldersFailed": "לא ניתן היה לטעון את התיקיות.",
+          "tagsFailed": "לא ניתן היה לטעון את התגיות.",
+          "domainsFailed": "לא ניתן היה לטעון את הדומיינים המותאמים אישית, ולכן אי אפשר לשנות את הקישור הקצר כרגע."
         },
         "codeQr": {
           "gifWouldNotScan": "GIF מכיל 256 צבעים, והעיצוב הזה צריך יותר: לאחר הקטנה ל-256 הוא לא ייסרק. אפשר להוריד PNG במקום.",
@@ -9324,6 +9351,15 @@
         "docs": "תיעוד",
         "help": "מרכז העזרה",
         "support": "יצירת קשר עם התמיכה"
+      },
+      "twoStepPrompt": {
+        "title": "הפעלת אימות דו-שלבי",
+        "body": "לאחר ההתחברות, QRdx מבקש גם שלב שני, כך שגישה לאימייל בלבד לא מספיקה כדי להיכנס לחשבון שלך ולקודים שלו.",
+        "methods": "אפשר להשתמש ב-passkey (טביעת אצבע, זיהוי פנים או נעילת מסך) או בקוד מאפליקציית אימות.",
+        "methodsApp": "אפשר להשתמש בקוד מאפליקציית אימות בטלפון.",
+        "backupCodes": "תקבל קודי גיבוי ליום שבו הטלפון או ה-passkey לא איתך.",
+        "notNow": "לא עכשיו",
+        "setUp": "הגדרת אימות דו-שלבי"
       }
     },
     "workspaces": {

@@ -6445,7 +6445,8 @@
         },
         "overviewTab": {
           "last7Days": "Últimos 7 dias",
-          "lastScan": "Última leitura"
+          "lastScan": "Última leitura",
+          "scansCount": "{count, plural, one {{value} leitura} other {{value} leituras}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Rastreamento de conversões",
@@ -6818,7 +6819,33 @@
           "frozenChoose": "Escolher quais códigos manter",
           "howItWorks": "Como funciona",
           "editPage": "Editar página",
-          "openPage": "Abrir página"
+          "openPage": "Abrir página",
+          "codes": "Códigos",
+          "breadcrumb": "Trilha de navegação",
+          "copyLink": "Copiar link",
+          "couldntCopy": "Não foi possível copiar o link curto",
+          "scansViewAnalytics": "{scans}: ver análises",
+          "qrCode": "QR code"
+        },
+        "codeForm": {
+          "destinationUrl": "URL de destino",
+          "opens": "Abre",
+          "title": "Título",
+          "titlePlaceholder": "Display de mesa, cardápio de primavera",
+          "notes": "Notas",
+          "notesPlaceholder": "Onde foi impresso, quem pediu, o que mudar depois",
+          "options": "Opções",
+          "unsavedChanges": "Alterações não salvas",
+          "discard": "Descartar",
+          "save": "Salvar",
+          "viewOnly": "Você tem acesso somente para visualização, então este código não pode ser alterado.",
+          "notesNotSaved": "As notas não foram salvas: {reason}",
+          "noConnection": "não foi possível conectar ao QRdx.",
+          "createdBy": "Criado por {name} · {date}",
+          "created": "Criado em {date}",
+          "foldersFailed": "Não foi possível carregar as pastas.",
+          "tagsFailed": "Não foi possível carregar as tags.",
+          "domainsFailed": "Não foi possível carregar os domínios personalizados, então o link curto não pode ser alterado agora."
         },
         "codeQr": {
           "gifWouldNotScan": "Um GIF comporta 256 cores, e este design precisa de mais: reduzido a 256, ele não seria mais lido. Baixe um PNG.",
@@ -9324,6 +9351,15 @@
         "docs": "Docs",
         "help": "Central de ajuda",
         "support": "Falar com o suporte"
+      },
+      "twoStepPrompt": {
+        "title": "Ative a verificação em duas etapas",
+        "body": "Depois de entrar, o QRdx também pede uma segunda etapa, então ter acesso ao seu e-mail não basta para entrar na sua conta e nos seus códigos.",
+        "methods": "Use uma passkey (sua digital, rosto ou bloqueio de tela) ou um código de um app autenticador.",
+        "methodsApp": "Use um código de um app autenticador no seu celular.",
+        "backupCodes": "Você recebe códigos de backup para o dia em que seu celular ou sua passkey não estiver com você.",
+        "notNow": "Agora não",
+        "setUp": "Configurar verificação"
       }
     },
     "workspaces": {

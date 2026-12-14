@@ -6445,7 +6445,8 @@
         },
         "overviewTab": {
           "last7Days": "7 derniers jours",
-          "lastScan": "Dernier scan"
+          "lastScan": "Dernier scan",
+          "scansCount": "{count, plural, one {{value} scan} other {{value} scans}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Suivi des conversions",
@@ -6818,7 +6819,33 @@
           "frozenChoose": "Choisir les codes à garder",
           "howItWorks": "Comment ça marche",
           "editPage": "Modifier la page",
-          "openPage": "Ouvrir la page"
+          "openPage": "Ouvrir la page",
+          "codes": "Codes",
+          "breadcrumb": "Fil d’Ariane",
+          "copyLink": "Copier le lien",
+          "couldntCopy": "Impossible de copier le lien court",
+          "scansViewAnalytics": "{scans} : voir les statistiques",
+          "qrCode": "QR code"
+        },
+        "codeForm": {
+          "destinationUrl": "URL de destination",
+          "opens": "S’ouvre sur",
+          "title": "Titre",
+          "titlePlaceholder": "Chevalet de table, menu de printemps",
+          "notes": "Notes",
+          "notesPlaceholder": "Où il est imprimé, qui l’a demandé, ce qu’il faudra modifier ensuite",
+          "options": "Options",
+          "unsavedChanges": "Modifications non enregistrées",
+          "discard": "Annuler",
+          "save": "Enregistrer",
+          "viewOnly": "Vous avez un accès en lecture seule : ce code ne peut pas être modifié.",
+          "notesNotSaved": "Notes non enregistrées : {reason}",
+          "noConnection": "QRdx est injoignable.",
+          "createdBy": "Créé par {name} · {date}",
+          "created": "Créé le {date}",
+          "foldersFailed": "Impossible de charger les dossiers.",
+          "tagsFailed": "Impossible de charger les tags.",
+          "domainsFailed": "Impossible de charger les domaines personnalisés : le lien court ne peut pas être modifié pour le moment."
         },
         "codeQr": {
           "gifWouldNotScan": "Un GIF contient 256 couleurs et ce design en demande davantage : réduit à 256, il ne serait plus scannable. Téléchargez plutôt un PNG.",
@@ -9324,6 +9351,15 @@
         "docs": "Docs",
         "help": "Centre d’aide",
         "support": "Contacter le support"
+      },
+      "twoStepPrompt": {
+        "title": "Activez la validation en deux étapes",
+        "body": "Après votre connexion, QRdx demande aussi une seconde étape : l’accès à votre e-mail ne suffit donc pas pour entrer dans votre compte et accéder à vos codes.",
+        "methods": "Utilisez une clé d’accès (empreinte digitale, visage ou verrouillage d’écran) ou un code issu d’une application d’authentification.",
+        "methodsApp": "Utilisez un code issu d’une application d’authentification sur votre téléphone.",
+        "backupCodes": "Vous recevez des codes de secours pour le jour où votre téléphone ou votre clé d’accès n’est pas avec vous.",
+        "notNow": "Plus tard",
+        "setUp": "Configurer la double étape"
       }
     },
     "workspaces": {

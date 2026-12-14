@@ -6445,7 +6445,8 @@
         },
         "overviewTab": {
           "last7Days": "過去7日間",
-          "lastScan": "最終スキャン"
+          "lastScan": "最終スキャン",
+          "scansCount": "{count, plural, one {{value}回のスキャン} other {{value}回のスキャン}}"
         },
         "pixelsPanel": {
           "conversionTracking": "コンバージョントラッキング",
@@ -6818,7 +6819,33 @@
           "frozenChoose": "残すコードを選択",
           "howItWorks": "仕組み",
           "editPage": "ページを編集",
-          "openPage": "ページを開く"
+          "openPage": "ページを開く",
+          "codes": "コード",
+          "breadcrumb": "パンくずリスト",
+          "copyLink": "リンクをコピー",
+          "couldntCopy": "短縮リンクをコピーできませんでした",
+          "scansViewAnalytics": "{scans}：分析を表示",
+          "qrCode": "QRコード"
+        },
+        "codeForm": {
+          "destinationUrl": "遷移先URL",
+          "opens": "開く先",
+          "title": "タイトル",
+          "titlePlaceholder": "テーブルプレート、春のメニュー",
+          "notes": "メモ",
+          "notesPlaceholder": "印刷した場所、依頼した人、次に変更すること",
+          "options": "オプション",
+          "unsavedChanges": "未保存の変更",
+          "discard": "破棄",
+          "save": "保存",
+          "viewOnly": "閲覧のみのアクセス権のため、このコードは変更できません。",
+          "notesNotSaved": "メモを保存できませんでした：{reason}",
+          "noConnection": "QRdxに接続できませんでした。",
+          "createdBy": "作成者：{name}・{date}",
+          "created": "作成日：{date}",
+          "foldersFailed": "フォルダを読み込めませんでした。",
+          "tagsFailed": "タグを読み込めませんでした。",
+          "domainsFailed": "カスタムドメインを読み込めなかったため、現在は短縮リンクを変更できません。"
         },
         "codeQr": {
           "gifWouldNotScan": "GIFで使える色は256色までですが、このデザインにはそれ以上の色が必要です。256色に減らすとスキャンできなくなります。代わりにPNGをダウンロードしてください。",
@@ -9324,6 +9351,15 @@
         "docs": "ドキュメント",
         "help": "ヘルプセンター",
         "support": "サポートに連絡"
+      },
+      "twoStepPrompt": {
+        "title": "2段階認証をオンにする",
+        "body": "サインイン後にQRdxは2つ目のステップも求めるため、メールにアクセスできるだけではアカウントやコードにアクセスできません。",
+        "methods": "パスキー（指紋、顔、画面ロック）または認証アプリのコードを使用します。",
+        "methodsApp": "スマートフォンの認証アプリのコードを使用します。",
+        "backupCodes": "スマートフォンやパスキーが手元にないときのために、バックアップコードを受け取れます。",
+        "notNow": "後で",
+        "setUp": "2段階認証を設定"
       }
     },
     "workspaces": {

@@ -6445,7 +6445,8 @@
         },
         "overviewTab": {
           "last7Days": "Letzte 7 Tage",
-          "lastScan": "Letzter Scan"
+          "lastScan": "Letzter Scan",
+          "scansCount": "{count, plural, one {{value} Scan} other {{value} Scans}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Conversion-Tracking",
@@ -6818,7 +6819,33 @@
           "frozenChoose": "Codes zum Behalten auswählen",
           "howItWorks": "So funktioniert’s",
           "editPage": "Seite bearbeiten",
-          "openPage": "Seite öffnen"
+          "openPage": "Seite öffnen",
+          "codes": "Codes",
+          "breadcrumb": "Brotkrümelnavigation",
+          "copyLink": "Link kopieren",
+          "couldntCopy": "Kurzlink konnte nicht kopiert werden",
+          "scansViewAnalytics": "{scans}: Analytics ansehen",
+          "qrCode": "QR-Code"
+        },
+        "codeForm": {
+          "destinationUrl": "Ziel-URL",
+          "opens": "Öffnet",
+          "title": "Titel",
+          "titlePlaceholder": "Tischaufsteller, Frühlingskarte",
+          "notes": "Notizen",
+          "notesPlaceholder": "Wo er gedruckt ist, wer ihn angefragt hat, was als Nächstes zu ändern ist",
+          "options": "Optionen",
+          "unsavedChanges": "Ungespeicherte Änderungen",
+          "discard": "Verwerfen",
+          "save": "Speichern",
+          "viewOnly": "Du hast nur Leserechte, deshalb kann dieser Code nicht geändert werden.",
+          "notesNotSaved": "Die Notizen wurden nicht gespeichert: {reason}",
+          "noConnection": "QRdx war nicht erreichbar.",
+          "createdBy": "Erstellt von {name} · {date}",
+          "created": "Erstellt am {date}",
+          "foldersFailed": "Ordner konnten nicht geladen werden.",
+          "tagsFailed": "Tags konnten nicht geladen werden.",
+          "domainsFailed": "Eigene Domains konnten nicht geladen werden, deshalb kann der Kurzlink gerade nicht geändert werden."
         },
         "codeQr": {
           "gifWouldNotScan": "Ein GIF kann 256 Farben enthalten, dieses Design braucht mehr: Auf 256 reduziert, ließe es sich nicht mehr scannen. Lade stattdessen ein PNG herunter.",
@@ -9324,6 +9351,15 @@
         "docs": "Doku",
         "help": "Hilfecenter",
         "support": "Support kontaktieren"
+      },
+      "twoStepPrompt": {
+        "title": "Zwei-Schritt-Verifizierung aktivieren",
+        "body": "Nach der Anmeldung fragt QRdx zusätzlich einen zweiten Schritt ab. So reicht der Zugriff auf dein E-Mail-Postfach allein nicht aus, um in dein Konto und deine Codes zu kommen.",
+        "methods": "Nutze einen Passkey (Fingerabdruck, Gesicht oder Bildschirmsperre) oder einen Code aus einer Authenticator-App.",
+        "methodsApp": "Nutze einen Code aus einer Authenticator-App auf deinem Smartphone.",
+        "backupCodes": "Du bekommst Backup-Codes für den Tag, an dem dein Smartphone oder Passkey nicht bei dir ist.",
+        "notNow": "Nicht jetzt",
+        "setUp": "Zwei-Schritt einrichten"
       }
     },
     "workspaces": {

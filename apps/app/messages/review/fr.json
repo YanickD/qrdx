@@ -20683,6 +20683,10 @@
     "source": "bfe793712fde",
     "status": "machine"
   },
+  "app.dashboard.codes.overviewTab.scansCount": {
+    "source": "29704843122c",
+    "status": "machine"
+  },
   "app.dashboard.codes.pixelsPanel.conversionTracking": {
     "source": "aae4595b0b76",
     "status": "machine"
@@ -21965,6 +21969,102 @@
   },
   "app.dashboard.codes.codeOverview.openPage": {
     "source": "af0303342a01",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeOverview.codes": {
+    "source": "e0d1d308a679",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeOverview.breadcrumb": {
+    "source": "2bd873d6c734",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeOverview.copyLink": {
+    "source": "dbf362d4f210",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeOverview.couldntCopy": {
+    "source": "82484d20f5c1",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeOverview.scansViewAnalytics": {
+    "source": "cbb98dd761f1",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeOverview.qrCode": {
+    "source": "2c24d35a117c",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.destinationUrl": {
+    "source": "007f7ef38606",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.opens": {
+    "source": "21a71f3e3356",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.title": {
+    "source": "7e8cd2056da7",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.titlePlaceholder": {
+    "source": "db32edb2d510",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.notes": {
+    "source": "8a7525b1492f",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.notesPlaceholder": {
+    "source": "12afd15127ae",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.options": {
+    "source": "d0db8b5e364b",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.unsavedChanges": {
+    "source": "a710c2b90913",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.discard": {
+    "source": "eb1a70e39274",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.save": {
+    "source": "1509f561f241",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.viewOnly": {
+    "source": "7061e8b6ebb6",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.notesNotSaved": {
+    "source": "c21d4902d44b",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.noConnection": {
+    "source": "d9b8e543b576",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.createdBy": {
+    "source": "d51975e91fe8",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.created": {
+    "source": "e0c0a13ea2c2",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.foldersFailed": {
+    "source": "a2b925920bc8",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.tagsFailed": {
+    "source": "776ad6138134",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeForm.domainsFailed": {
+    "source": "2695423be530",
     "status": "machine"
   },
   "app.dashboard.codes.codeQr.gifWouldNotScan": {
@@ -30293,6 +30393,34 @@
   },
   "app.shell.helpLinks.support": {
     "source": "814f4ed2d5bd",
+    "status": "machine"
+  },
+  "app.shell.twoStepPrompt.title": {
+    "source": "b13bf12727b6",
+    "status": "machine"
+  },
+  "app.shell.twoStepPrompt.body": {
+    "source": "1791f2e418db",
+    "status": "machine"
+  },
+  "app.shell.twoStepPrompt.methods": {
+    "source": "eb4637f96834",
+    "status": "machine"
+  },
+  "app.shell.twoStepPrompt.methodsApp": {
+    "source": "df2b0055394d",
+    "status": "machine"
+  },
+  "app.shell.twoStepPrompt.backupCodes": {
+    "source": "0fe56d28b064",
+    "status": "machine"
+  },
+  "app.shell.twoStepPrompt.notNow": {
+    "source": "a0e63d7c7125",
+    "status": "machine"
+  },
+  "app.shell.twoStepPrompt.setUp": {
+    "source": "ec006833dc03",
     "status": "machine"
   },
   "app.workspaces.createWorkspaceDialog.createAWorkspace": {

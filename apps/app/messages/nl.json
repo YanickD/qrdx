@@ -6445,7 +6445,8 @@
         },
         "overviewTab": {
           "last7Days": "Laatste 7 dagen",
-          "lastScan": "Laatste scan"
+          "lastScan": "Laatste scan",
+          "scansCount": "{count, plural, one {{value} scan} other {{value} scans}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Conversietracking",
@@ -6818,7 +6819,33 @@
           "frozenChoose": "Kies welke codes je houdt",
           "howItWorks": "Hoe het werkt",
           "editPage": "Pagina bewerken",
-          "openPage": "Pagina openen"
+          "openPage": "Pagina openen",
+          "codes": "Codes",
+          "breadcrumb": "Kruimelpad",
+          "copyLink": "Link kopiëren",
+          "couldntCopy": "Kopiëren van de korte link is mislukt",
+          "scansViewAnalytics": "{scans}: bekijk analytics",
+          "qrCode": "QR-code"
+        },
+        "codeForm": {
+          "destinationUrl": "Bestemmings-URL",
+          "opens": "Opent",
+          "title": "Titel",
+          "titlePlaceholder": "Tafelaansteker, lentemenu",
+          "notes": "Notities",
+          "notesPlaceholder": "Waar het is gedrukt, wie erom vroeg, wat je hierna wilt aanpassen",
+          "options": "Opties",
+          "unsavedChanges": "Niet-opgeslagen wijzigingen",
+          "discard": "Negeren",
+          "save": "Opslaan",
+          "viewOnly": "Je hebt alleen leestoegang, dus deze code kan niet worden gewijzigd.",
+          "notesNotSaved": "De notities zijn niet opgeslagen: {reason}",
+          "noConnection": "kon QRdx niet bereiken.",
+          "createdBy": "Gemaakt door {name} · {date}",
+          "created": "Gemaakt op {date}",
+          "foldersFailed": "Mappen konden niet worden geladen.",
+          "tagsFailed": "Tags konden niet worden geladen.",
+          "domainsFailed": "Eigen domeinen konden niet worden geladen, dus de korte link kan nu niet worden gewijzigd."
         },
         "codeQr": {
           "gifWouldNotScan": "Een GIF bevat 256 kleuren en dit ontwerp heeft er meer nodig: teruggebracht tot 256 is de code niet meer te scannen. Download in plaats daarvan een PNG.",
@@ -9324,6 +9351,15 @@
         "docs": "Docs",
         "help": "Helpcentrum",
         "support": "Contact met support"
+      },
+      "twoStepPrompt": {
+        "title": "Zet tweestapsverificatie aan",
+        "body": "Nadat je bent ingelogd, vraagt QRdx ook om een tweede stap. Toegang tot je e-mail alleen is dan niet genoeg om in je account en je codes te komen.",
+        "methods": "Gebruik een passkey (je vingerafdruk, gezicht of schermvergrendeling) of een code uit een authenticator-app.",
+        "methodsApp": "Gebruik een code uit een authenticator-app op je telefoon.",
+        "backupCodes": "Je krijgt back-upcodes voor de dag dat je telefoon of passkey er niet bij is.",
+        "notNow": "Niet nu",
+        "setUp": "Stel tweestaps in"
       }
     },
     "workspaces": {

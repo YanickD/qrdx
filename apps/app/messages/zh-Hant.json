@@ -6445,7 +6445,8 @@
         },
         "overviewTab": {
           "last7Days": "最近 7 天",
-          "lastScan": "最後掃描"
+          "lastScan": "最後掃描",
+          "scansCount": "{count, plural, one {{value} 次掃描} other {{value} 次掃描}}"
         },
         "pixelsPanel": {
           "conversionTracking": "轉換追蹤",
@@ -6818,7 +6819,33 @@
           "frozenChoose": "選擇要保留的 QR 碼",
           "howItWorks": "運作方式",
           "editPage": "編輯頁面",
-          "openPage": "開啟頁面"
+          "openPage": "開啟頁面",
+          "codes": "QR 碼",
+          "breadcrumb": "導覽路徑",
+          "copyLink": "複製連結",
+          "couldntCopy": "無法複製短連結",
+          "scansViewAnalytics": "{scans}：查看分析",
+          "qrCode": "QR 碼"
+        },
+        "codeForm": {
+          "destinationUrl": "目的地網址",
+          "opens": "開啟",
+          "title": "標題",
+          "titlePlaceholder": "桌牌、春季菜單",
+          "notes": "備註",
+          "notesPlaceholder": "印在哪裡、誰要求的、接下來要改什麼",
+          "options": "選項",
+          "unsavedChanges": "尚未儲存的變更",
+          "discard": "捨棄",
+          "save": "儲存",
+          "viewOnly": "你只有檢視權限，因此無法變更這個 QR 碼。",
+          "notesNotSaved": "備註未能儲存：{reason}",
+          "noConnection": "無法連線到 QRdx。",
+          "createdBy": "由 {name} 建立 · {date}",
+          "created": "建立於 {date}",
+          "foldersFailed": "無法載入資料夾。",
+          "tagsFailed": "無法載入標籤。",
+          "domainsFailed": "無法載入自訂網域，因此目前無法變更短連結。"
         },
         "codeQr": {
           "gifWouldNotScan": "GIF 只能容納 256 種顏色，而此設計需要更多顏色：縮減為 256 色後將無法掃描。請改為下載 PNG。",
@@ -9324,6 +9351,15 @@
         "docs": "文件",
         "help": "說明中心",
         "support": "聯絡支援團隊"
+      },
+      "twoStepPrompt": {
+        "title": "開啟兩步驟驗證",
+        "body": "登入後，QRdx 還會要求第二個步驟，因此光是能存取你的電子郵件，並不足以進入你的帳號和其中的 QR 碼。",
+        "methods": "可使用通行密鑰（指紋、臉部或螢幕鎖定），或驗證器應用程式產生的驗證碼。",
+        "methodsApp": "使用手機上驗證器應用程式產生的驗證碼。",
+        "backupCodes": "你會取得備用碼，以備手機或通行密鑰不在身邊時使用。",
+        "notNow": "暫時不要",
+        "setUp": "設定兩步驟驗證"
       }
     },
     "workspaces": {

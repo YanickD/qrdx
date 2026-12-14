@@ -6445,7 +6445,8 @@
         },
         "overviewTab": {
           "last7Days": "최근 7일",
-          "lastScan": "마지막 스캔"
+          "lastScan": "마지막 스캔",
+          "scansCount": "{count, plural, one {스캔 {value}회} other {스캔 {value}회}}"
         },
         "pixelsPanel": {
           "conversionTracking": "전환 추적",
@@ -6818,7 +6819,33 @@
           "frozenChoose": "유지할 코드 선택",
           "howItWorks": "작동 방식",
           "editPage": "페이지 편집",
-          "openPage": "페이지 열기"
+          "openPage": "페이지 열기",
+          "codes": "코드",
+          "breadcrumb": "이동 경로",
+          "copyLink": "링크 복사",
+          "couldntCopy": "짧은 링크를 복사하지 못했어요",
+          "scansViewAnalytics": "{scans}: 분석 보기",
+          "qrCode": "QR 코드"
+        },
+        "codeForm": {
+          "destinationUrl": "대상 URL",
+          "opens": "열기 방식",
+          "title": "제목",
+          "titlePlaceholder": "테이블 텐트, 봄 메뉴",
+          "notes": "메모",
+          "notesPlaceholder": "인쇄된 위치, 요청한 사람, 다음에 바꿀 내용",
+          "options": "옵션",
+          "unsavedChanges": "저장되지 않은 변경 사항",
+          "discard": "취소",
+          "save": "저장",
+          "viewOnly": "보기 전용 권한이라 이 코드를 변경할 수 없어요.",
+          "notesNotSaved": "메모를 저장하지 못했어요: {reason}",
+          "noConnection": "QRdx에 연결할 수 없어요.",
+          "createdBy": "{name} 생성 · {date}",
+          "created": "{date} 생성",
+          "foldersFailed": "폴더를 불러오지 못했어요.",
+          "tagsFailed": "태그를 불러오지 못했어요.",
+          "domainsFailed": "사용자 지정 도메인을 불러오지 못해 지금은 짧은 링크를 변경할 수 없어요."
         },
         "codeQr": {
           "gifWouldNotScan": "GIF는 256가지 색상만 담을 수 있는데, 이 디자인은 더 많은 색상이 필요해요. 256색으로 줄이면 더 이상 스캔되지 않아요. 대신 PNG로 다운로드하세요.",
@@ -9324,6 +9351,15 @@
         "docs": "문서",
         "help": "도움말 센터",
         "support": "지원팀에 문의"
+      },
+      "twoStepPrompt": {
+        "title": "2단계 인증 켜기",
+        "body": "로그인한 후 QRdx가 두 번째 단계도 요청하므로, 이메일 접근만으로는 계정과 코드에 들어올 수 없어요.",
+        "methods": "패스키(지문, 얼굴 또는 화면 잠금)나 인증 앱의 코드를 사용하세요.",
+        "methodsApp": "휴대폰의 인증 앱에서 받은 코드를 사용하세요.",
+        "backupCodes": "휴대폰이나 패스키가 곁에 없는 날을 위해 백업 코드를 받아요.",
+        "notNow": "나중에 할게요",
+        "setUp": "2단계 인증 설정"
       }
     },
     "workspaces": {

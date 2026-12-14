@@ -6445,7 +6445,8 @@
         },
         "overviewTab": {
           "last7Days": "7 hari terakhir",
-          "lastScan": "Pemindaian terakhir"
+          "lastScan": "Pemindaian terakhir",
+          "scansCount": "{count, plural, one {{value} pemindaian} other {{value} pemindaian}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Pelacakan konversi",
@@ -6818,7 +6819,33 @@
           "frozenChoose": "Pilih kode yang dipertahankan",
           "howItWorks": "Cara kerjanya",
           "editPage": "Edit halaman",
-          "openPage": "Buka halaman"
+          "openPage": "Buka halaman",
+          "codes": "Kode",
+          "breadcrumb": "Breadcrumb",
+          "copyLink": "Salin tautan",
+          "couldntCopy": "Tautan pendek tidak dapat disalin",
+          "scansViewAnalytics": "{scans}: lihat analitik",
+          "qrCode": "Kode QR"
+        },
+        "codeForm": {
+          "destinationUrl": "URL tujuan",
+          "opens": "Membuka",
+          "title": "Judul",
+          "titlePlaceholder": "Tent card meja, menu musim semi",
+          "notes": "Catatan",
+          "notesPlaceholder": "Tempat kode dicetak, siapa yang memintanya, apa yang diubah berikutnya",
+          "options": "Opsi",
+          "unsavedChanges": "Perubahan belum disimpan",
+          "discard": "Buang",
+          "save": "Simpan",
+          "viewOnly": "Anda hanya memiliki akses lihat, sehingga kode ini tidak dapat diubah.",
+          "notesNotSaved": "Catatan tidak tersimpan: {reason}",
+          "noConnection": "tidak dapat terhubung ke QRdx.",
+          "createdBy": "Dibuat oleh {name} · {date}",
+          "created": "Dibuat {date}",
+          "foldersFailed": "Folder tidak dapat dimuat.",
+          "tagsFailed": "Tag tidak dapat dimuat.",
+          "domainsFailed": "Domain kustom tidak dapat dimuat, sehingga tautan pendek tidak dapat diubah saat ini."
         },
         "codeQr": {
           "gifWouldNotScan": "GIF hanya mendukung 256 warna, sedangkan desain ini membutuhkan lebih banyak: jika dikurangi menjadi 256, kode tidak akan bisa dipindai lagi. Unduh PNG sebagai gantinya.",
@@ -9324,6 +9351,15 @@
         "docs": "Dokumen",
         "help": "Pusat bantuan",
         "support": "Hubungi dukungan"
+      },
+      "twoStepPrompt": {
+        "title": "Aktifkan verifikasi dua langkah",
+        "body": "Setelah Anda masuk, QRdx juga meminta langkah kedua, sehingga akses ke email Anda saja tidak cukup untuk masuk ke akun dan kode Anda.",
+        "methods": "Gunakan passkey (sidik jari, wajah, atau kunci layar Anda) atau kode dari aplikasi autentikator.",
+        "methodsApp": "Gunakan kode dari aplikasi autentikator di ponsel Anda.",
+        "backupCodes": "Anda mendapatkan kode cadangan untuk saat ponsel atau passkey Anda tidak ada bersama Anda.",
+        "notNow": "Nanti saja",
+        "setUp": "Siapkan dua langkah"
       }
     },
     "workspaces": {
