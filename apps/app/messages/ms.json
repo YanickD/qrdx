@@ -205,6 +205,7 @@
           "scanEmails": "E-mel pada setiap pencapaian imbasan, serta ringkasan mingguan",
           "linkControls": "Kata laluan, tarikh mula dan tamat, serta had imbasan",
           "aiArt": "{aiArt, plural, one {# imej seni AI} other {# imej seni AI}} sebulan",
+          "readyArt": "{readyArt, plural, other {# reka bentuk siap pakai}} sebulan daripada galeri seni AI",
           "unlimited": "Kod dinamik, halaman dihoskan dan sejarah imbasan tanpa had"
         },
         "business": {
@@ -1464,6 +1465,105 @@
       "label": "Contoh sembang: pembantu menghantar gesaan, memanggil alat {tool} QRdx dan memaparkan kod QR yang diterima."
     }
   },
+  "qrScenes": {
+    "metaTitle": "Babak Kod QR 3D",
+    "metaDescription": "Tampal pautan, pilih babak 3D kecil dan pusingkan menghadap anda: bahagian-bahagiannya tersusun menjadi kod QR yang berfungsi untuk pautan anda. Percuma, tanpa akaun dan tiada apa-apa disimpan.",
+    "crumb": "Babak kod QR",
+    "title": "Babak kod QR 3D",
+    "intro1": "Tampal pautan dan pilih babak 3D kecil. Dari sudut condong, ia sebuah babak; pusingkan menghadap anda dan bahagian-bahagiannya tersusun menjadi kod QR yang berfungsi untuk pautan anda.",
+    "intro2": "Kongsikannya, atau muat turun gambar untuk disiarkan. Ia percuma, tanpa akaun dan tiada apa yang anda taip disimpan.",
+    "toolLabel": "Pembuat babak kod QR",
+    "howTitle": "Cara ia berfungsi",
+    "howSub": "Babak ini dibina daripada kod anda, jadi kod itu sentiasa ada: anda hanya melihatnya apabila babak menghadap anda.",
+    "steps": {
+      "linkTitle": "Tampal pautan",
+      "linkText": "Mana-mana pautan web yang bermula dengan https:// atau http://, sehingga {max, number} aksara. Ia dimasukkan ke dalam kod tepat seperti yang anda taip: tiada pautan pendek, tiada ubah hala.",
+      "sceneTitle": "Pilih babak",
+      "sceneText": "Setiap bahagian babak terletak pada satu jujukan petak gelap kod, dan permukaan tanah ialah petak cerahnya. Dinding, tingkap, tepi halaman dan reben berada di bahagian tepi.",
+      "turnTitle": "Pusingkan menghadap anda",
+      "turnText": "Klik atau ketik babak itu, tekan Space, atau seret merentasinya. Apabila dilihat dari depan, bahagian tepi hilang dan bahagian atas setiap komponen ialah kod itu, supaya kamera telefon dapat membacanya.",
+      "shareTitle": "Kongsi atau muat turun",
+      "shareText": "Pautan kongsi menyimpan pautan anda selepas # pada alamat, bahagian yang tidak pernah dihantar oleh pelayar ke pelayan, jadi ia kekal dalam pelayar. Tiada apa-apa disimpan dan tiada akaun diperlukan."
+    },
+    "facts": {
+      "static": "Kod statik biasa untuk pautan anda, tepat seperti yang ditaip",
+      "stored": "Tiada apa-apa disimpan dan tiada akaun diperlukan",
+      "hash": "Pautan kongsi menyimpan pautan anda selepas #, jadi ia kekal dalam pelayar"
+    },
+    "faqTitle": "Soalan lazim babak kod QR",
+    "faq": {
+      "scanQuestion": "Adakah kod dalam babak itu benar-benar boleh diimbas?",
+      "scanAnswer": "Ya, apabila babak menghadap anda. Bahagian atas komponennya tepat sama dengan petak gelap kod, jadi kamera telefon boleh membacanya daripada skrin atau gambar yang anda muat turun semasa ia menghadap anda. Dari sudut condong, ia sebuah babak, bukan kod.",
+      "privateQuestion": "Adakah pautan saya disimpan atau dihantar ke mana-mana?",
+      "privateAnswer": "Tidak. Babak ini dilukis dalam pelayar anda, dan pautan anda tidak dihantar kepada QRdx atau disimpan. Pautan kongsi membawanya selepas # pada alamat, bahagian yang tidak pernah dihantar oleh pelayar ke pelayan.",
+      "codeQuestion": "Apa yang disimpan dalam kod?",
+      "codeAnswer": "Pautan anda tepat seperti yang anda taip: tiada pautan pendek, tiada ubah hala dan tiada penjejakan. Ia kod statik, jadi ia terus berfungsi selagi pautan itu berfungsi, dan imbasannya tidak dikira.",
+      "changeQuestion": "Bolehkah saya tukar pautan kemudian?",
+      "changeAnswer": "Tidak. Pautan berada dalam kod itu sendiri, jadi pautan baharu bermaksud babak baharu. Untuk menukar destinasi kod selepas dikongsi, gunakan kod QR dinamik, yang memerlukan akaun QRdx.",
+      "downloadQuestion": "Apa yang boleh dimuat turun?",
+      "downloadAnswer": "Babak seperti yang dipaparkan pada skrin, sebagai PNG {size, number} × {size, number} piksel, serta kod biasa untuk pautan yang sama sebagai PNG atau SVG. Putarkan babak itu menghadap anda sebelum memuat turun gambar jika ia perlu diimbas.",
+      "linksQuestion": "Pautan apakah yang boleh saya guna?",
+      "linksAnswer": "Pautan web yang bermula dengan https:// atau http://, sehingga {max, number} aksara. Pautan yang lebih panjang menghasilkan kod yang lebih padat dengan bahagian yang lebih kecil, lalu lebih sukar dibaca sebagai babak.",
+      "webglQuestion": "Mengapa saya tidak nampak babak itu?",
+      "webglAnswer": "Babak dilukis menggunakan WebGL, yang dimatikan pada sesetengah pelayar dan peranti. Tanpanya, halaman ini memaparkan kod biasa anda dan gambar pegun babak yang dilukis untuk {host}."
+    },
+    "scenes": {
+      "rooftops": {
+        "name": "Bumbung",
+        "line": "Sebuah kampung di bawah salji; bumbung batu sabak itulah kodnya."
+      },
+      "towers": {
+        "name": "Menara",
+        "line": "Sebuah blok bandar pada waktu petang; bumbung menara itulah kodnya."
+      },
+      "books": {
+        "name": "Buku",
+        "line": "Timbunan buku di atas meja bacaan; kulit bukunya ialah kodnya."
+      },
+      "gifts": {
+        "name": "Hadiah",
+        "line": "Kotak berbalut di atas kertas putih; penutupnya ialah kodnya."
+      }
+    },
+    "tool": {
+      "linkLabel": "Pautan anda",
+      "linkPlaceholder": "https://",
+      "linkHint": "Pautan web yang bermula dengan https:// atau http://, sehingga {max, number} aksara.",
+      "draw": "Hasilkan babak",
+      "example": "Memaparkan contoh untuk {host}. Tampal pautan anda untuk membuat babak sendiri.",
+      "errors": {
+        "empty": "Tampal atau taip pautan dahulu.",
+        "notALink": "Itu bukan pautan web yang lengkap. Tulis sepenuhnya, bermula dengan https://",
+        "notHttp": "Hanya pautan web (https:// atau http://) boleh dimasukkan ke dalam babak.",
+        "tooLong": "Pautan itu terlalu panjang untuk babak. Gunakan pautan sehingga {max, number} aksara."
+      },
+      "sceneLegend": "Babak",
+      "canvasLabel": "Babak {scene}. Putarkan menghadap anda",
+      "loading": "Melukis babak",
+      "stateAngle": "Pada sudut",
+      "stateTurning": "Memutar",
+      "stateFacing": "Menghadap anda: imbas",
+      "turn": "Putar menghadap anda",
+      "turnBack": "Putar semula",
+      "turnHint": "Klik atau ketik pada babak itu, tekan Space, atau seret merentasinya.",
+      "shareLegend": "Kongsi",
+      "copyLink": "Salin pautan",
+      "copied": "Disalin",
+      "copyFailed": "Pautan tidak dapat disalin. Salin daripada bar alamat sebaliknya.",
+      "share": "Kongsi",
+      "shareTitle": "Babak kod QR",
+      "shareFailed": "Perkongsian tidak dapat dibuka. Salin pautan sebaliknya.",
+      "downloadLegend": "Muat turun",
+      "downloadPicture": "Gambar",
+      "downloadPictureNote": "Apa yang anda lihat sekarang, {size, number} × {size, number} piksel",
+      "downloadCodePng": "Kod biasa PNG",
+      "downloadCodeSvg": "Kod biasa SVG",
+      "downloadFailed": "Muat turun tidak berjaya. Sila cuba lagi.",
+      "fallbackNote": "Pelayar ini tidak dapat melukis babak 3D (WebGL dimatikan atau tiada), jadi ini kod biasa anda dan gambar babak tersebut.",
+      "fallbackCode": "Kod biasa anda",
+      "fallbackExample": "Contoh: babak ini dilukis untuk {host}"
+    }
+  },
   "ai": {
     "metaTitle": "Penjana Kod QR AI: Reka Bentuk Kod QR Daripada Satu Gesaan",
     "metaDescription": "Terangkan kod QR dan AI QRdx akan mereka bentuknya, membaikinya sehingga skor imbasan Great dan bertanya sebelum mengubah editor anda. Akaun Percuma mendapat {count, number} permintaan AI sebulan.",
@@ -1538,7 +1638,8 @@
       "featured": "Pilihan utama",
       "all": "Semua",
       "someStyles": "{shown, number} daripada {total, number} gaya.",
-      "allStyles": "{total, number} gaya."
+      "allStyles": "{total, number} gaya.",
+      "aboutStyle": "Tentang gaya {name}"
     },
     "aiArtResult": {
       "yourQrArtWillAppear": "Seni QR anda akan dipaparkan di sini",
@@ -1791,7 +1892,46 @@
           "3xl": "Poster"
         },
         "finishedSize": "Saiz siap {width} × {height}",
-        "finishedSizeOnPage": "Saiz siap {width} × {height} (halaman {pageWidth} × {pageHeight})"
+        "finishedSizeOnPage": "Saiz siap {width} × {height} (halaman {pageWidth} × {pageHeight})",
+        "threeD": {
+          "tile": "3D",
+          "hint": "Gambar 3D bagi kod ini, atau model untuk dicetak pada pencetak 3D.",
+          "kind": "Hasilkan",
+          "picture": "Gambar 3D",
+          "print": "Model cetakan 3D",
+          "pictureHint": "Kod dalam bentuk blok timbul, untuk slaid, laman dan siaran. Bahagian atas blok membawa kod, jadi kod masih boleh diimbas.",
+          "eyesRedrawn": "Dalam 3D, mata kod dilukis sebagai petak bulat supaya kod boleh diimbas. Reka bentuk anda tidak berubah.",
+          "printHint": "Plat asas dengan modul timbul, dalam saiz milimeter. Modul berbentuk petak dan kawasan logo dibiarkan kosong.",
+          "raised": "Timbul",
+          "raiseDark": "Modul gelap",
+          "raiseLight": "Modul cerah",
+          "blockHeight": "Tinggi blok",
+          "heights": {
+            "low": "Rendah",
+            "medium": "Sederhana",
+            "high": "Tinggi"
+          },
+          "view": "Paparan",
+          "viewFront": "Depan",
+          "viewCorner": "Sudut",
+          "file": "Fail",
+          "basePlate": "Plat asas",
+          "moduleSize": "Modul {module} mm · boleh diimbas dari kira-kira {distance} cm",
+          "moduleHeight": "Tinggi modul",
+          "base": "Asas",
+          "stl": "STL · satu bahagian",
+          "threeMf": "3MF · dua warna",
+          "stlHint": "Satu bahagian pepejal: plat dan modul disatukan.",
+          "oneColor": "Cetakan satu warna tidak boleh diimbas: tukar filamen pada {base} mm, iaitu tempat modul bermula, atau muat turun 3MF.",
+          "threeMfHint": "Plat dan modul sebagai dua bahagian dalam warna kod, untuk pencetak dengan lebih daripada satu filamen.",
+          "widthRange": "Masukkan lebar antara {min} dengan {max} mm",
+          "cantEncode": "Tambah kandungan untuk membuat model.",
+          "previewFailed": "Pratonton tidak dapat dilukis.",
+          "previewPicture": "Gambar 3D kod QR",
+          "previewPrint": "Model cetakan 3D, dilihat dari depan",
+          "pictureFormat": "Gambar 3D · {file}",
+          "totalHeight": "Ketinggian"
+        }
       },
       "editButton": {
         "edit": "Edit",
@@ -2147,6 +2287,45 @@
         "couldntPrepareThePrintSize": "Tidak dapat menyediakan imej saiz cetak",
         "nowAnImageQrCode": "Kini kod Image QR",
         "couldntTurnThisImageInto": "Tidak dapat menukar imej ini kepada kod Image QR"
+      },
+      "artPrint": {
+        "printPng": "PNG cetakan",
+        "printPngDetail": "{size, number, ::group-off} px, {cm, number, ::precision-integer} cm",
+        "printPack": "Pek cetakan",
+        "printPackDetail": "ZIP, 5 fail",
+        "downloadPrintPng": "Muat turun PNG cetakan",
+        "downloadPrintPack": "Muat turun pek cetakan",
+        "description": "Seni AI ialah imej: PNG, salinan bersaiz cetakan, atau pek cetakan dengan PDF dan kod biasa sebagai SVG. Untuk seni itu sendiri sebagai SVG, PDF atau EPS, gunakan Use as Image QR.",
+        "printNote": "Lebar {cm, number, ::precision-integer} cm pada 300 dpi. Kod dijadikan tajam semula pada saiz itu dan disemak boleh diimbas sebelum anda menerimanya. Dibuat dalam pelayar anda, dalam beberapa saat.",
+        "packNote": "Bersamanya: imej yang sama sebagai halaman PDF, JPG {web, number, ::group-off} px untuk web, kod biasa sebagai SVG dan fail README.",
+        "didntPass": "Salinan bersaiz cetakan tidak lulus semakan imbasan",
+        "downloadDelivered": "Muat turun imej {width, number, ::group-off} px sebagai gantinya.",
+        "couldntPrepare": "Tidak dapat menyediakan fail cetakan",
+        "step": {
+          "locate": "Mencari kod…",
+          "resample": "Membesarkan seni…",
+          "correct": "Menajamkan kod…",
+          "check": "Menyemak kod boleh diimbas…",
+          "encode": "Menulis PNG…",
+          "pack": "Memampatkan fail…"
+        },
+        "view": "Lihat",
+        "art": "Seni",
+        "plainCode": "Kod biasa",
+        "plainCodeAlt": "Kod QR biasa yang dibawa oleh karya seni ini, mengekodkan {text}",
+        "readme": {
+          "title": "Pek cetakan seni AI {brand}",
+          "inside": "Kandungan di dalam:",
+          "png": "{file}: karya seni, {size, number, ::group-off} × {size, number, ::group-off} px pada 300 dpi, lebar {cm, number, ::precision-integer} cm ({inches, number, ::.#} in) apabila dicetak. Kodnya dijadikan tajam semula pada saiz ini dan disemak boleh diimbas.",
+          "pdf": "{file}: imej yang sama pada halaman {cm, number, ::precision-integer} × {cm, number, ::precision-integer} cm, untuk kedai cetak.",
+          "jpg": "{file}: salinan {size, number, ::group-off} px untuk laman web dan hantaran media sosial.",
+          "svg": "{file}: kod QR biasa yang dibawa oleh karya seni itu, sebagai seni vektor, apabila anda memerlukan kod tersebut secara berasingan.",
+          "self": "{file}: nota ini.",
+          "distance": "Jika dicetak selebar {cm, number, ::precision-integer} cm, telefon boleh membaca kod ini dari jarak kira-kira {metres, number, ::.#} m ({feet, number, ::precision-integer} kaki). Jika dicetak lebih kecil, telefon perlu lebih dekat.",
+          "larger": "Untuk mencetaknya lebih besar, besarkan PNG atau PDF dalam aplikasi cetakan atau reka letak anda. Kod kekal tajam dan boleh diimbas dari jarak yang lebih jauh, tetapi gambar menjadi kurang tajam kerana ia dibesarkan daripada imej {source, number, ::group-off} px: pada lebar {largerCm, number, ::precision-integer} cm, ia dicetak pada {largerDpi, number} dpi, memadai untuk poster yang dilihat dari beberapa langkah jauhnya.",
+          "opens": "Kod ini membuka: {text}",
+          "madeWith": "Dibuat dengan {brand}."
+        }
       },
       "aiArtPanel": {
         "style": "Gaya",
@@ -7121,6 +7300,12 @@
           "uploadASmallerOneIn": "Muat naik yang lebih kecil dalam reka bentuk kod.",
           "yourLogoWasTooLarge": "Logo anda terlalu besar untuk disimpan bersama kod halaman."
         },
+        "readyArtCard": {
+          "title": "Seni AI siap pakai",
+          "description": "Kod ini membawa reka bentuk daripada galeri siap pakai. Fail di sini tiada tag Preview, jadi ia boleh diimbas.",
+          "download": "Muat turun PNG ({size, number} px)",
+          "designPage": "Halaman reka bentuk"
+        },
         "nfcCard": {
           "nfcBusinessCard": "Kad perniagaan NFC",
           "putThisCardOnAn": "Letakkan kad ini pada kad atau pelekat NFC. Satu ketukan membukanya dan dikira berasingan daripada imbasan.",
@@ -9064,8 +9249,6 @@
       },
       "appSidebar": {
         "backToLabel": "Kembali ke {label}",
-        "expandSidebar": "Kembangkan bar sisi",
-        "collapseSidebar": "Runtuhkan bar sisi",
         "upgrade": "Naik taraf",
         "upgradeToPro": "Naik taraf ke Pro",
         "codesUsed": "{used} daripada {limit} kod dinamik"
@@ -10289,6 +10472,7 @@
       "hostedPage": "Halaman dihoskan disimpan dalam akaun anda, jadi anda boleh mengubahnya selepas dicetak.",
       "aiArt": "Seni AI berfungsi dengan akaun percuma, yang disertakan dengan imej bulanan.",
       "aiChat": "Pereka AI memerlukan akaun percuma. Akaun percuma mendapat {count, number} permintaan sebulan.",
+      "claimArt": "Untuk menuntut reka bentuk siap pakai, anda memerlukan akaun percuma, yang merangkumi {count, plural, one {# reka bentuk} other {# reka bentuk}}.",
       "uploadFrame": "Memuat naik bingkai anda sendiri memerlukan akaun percuma.",
       "publishFrame": "Berkongsi bingkai dengan komuniti memerlukan akaun percuma.",
       "communityAction": "Menyukai, meletakkan penanda halaman, menyalin dan menerbitkan reka bentuk komuniti memerlukan akaun percuma.",
@@ -10831,6 +11015,12 @@
       "description": "Pelayan MCP percuma untuk kod QR bergaya, Wi-Fi, vCard dan banyak lagi.",
       "footer": "Percuma · Sumber terbuka · Tanpa akaun atau kunci API"
     },
+    "qrScenes": {
+      "label": "Babak QR",
+      "title": "Babak 3D yang bertukar menjadi kod QR anda",
+      "description": "Tampal pautan, pilih babak dan putarkannya menghadap anda: bahagian-bahagiannya tersusun menjadi kod QR yang berfungsi.",
+      "footer": "Percuma · Tanpa akaun · Tiada apa disimpan"
+    },
     "playground": {
       "label": "Pereka",
       "title": "Reka kod QR tersuai",
@@ -10840,6 +11030,521 @@
       "scanReport": "Laporan imbasan",
       "scansOverTimePlacesAndDevices": "Imbasan mengikut masa, lokasi dan peranti",
       "madeWithQrdx": "Dibuat dengan QRdx"
+    }
+  },
+  "readyArt": {
+    "metaTitle": "Kod QR seni AI sedia dibuat",
+    "metaDescription": "Kod QR seni AI yang siap, setiap satu disemak boleh diimbas dan dilukis di atas pautan pendeknya sendiri. Tuntut satu dan ia menjadi kod dinamik dalam ruang kerja anda, dan tiada orang lain memilikinya.",
+    "crumbAi": "AI",
+    "crumbArt": "Seni AI",
+    "crumbGallery": "Sedia dibuat",
+    "title": "Kod seni AI sedia dibuat",
+    "titleRest": "Siap dan disemak boleh diimbas.",
+    "lede": "Setiap reka bentuk dilukis di atas pautan pendeknya sendiri. Tuntut satu dan pautan itu menjadi kod dinamik dalam ruang kerja anda yang boleh anda halakan ke mana-mana sahaja. Tiada orang lain memiliki kod ini.",
+    "allowance": "Percuma termasuk {free, plural, other {# reka bentuk}}. Pro termasuk {pro, number} sebulan dan Business {business, number} sebulan.",
+    "fromStudio": "Atau ambil reka bentuk siap daripada <link>galeri sedia dibuat</link>.",
+    "search": "Cari reka bentuk",
+    "searchLabel": "Cari reka bentuk sedia dibuat",
+    "category": "Kategori",
+    "allCategories": "Semua kategori",
+    "style": "Gaya",
+    "allStyles": "Semua gaya",
+    "use": "Kegunaan",
+    "anyUse": "Semua kegunaan",
+    "color": "Warna",
+    "anyColor": "Semua warna",
+    "show": "Tunjuk",
+    "clear": "Kosongkan",
+    "results": "{count, plural, other {# reka bentuk}}",
+    "empty": "Tiada reka bentuk sepadan dengan penapis ini.",
+    "emptyAll": "Belum ada reka bentuk sedia dibuat di sini.",
+    "previous": "Sebelumnya",
+    "next": "Seterusnya",
+    "pageOf": "Halaman {page, number} daripada {pages, number}",
+    "ownTitle": "Mahu yang anda sendiri?",
+    "ownText": "Hasilkan seni AI di atas pautan anda sendiri dalam studio. Setiap imej menggunakan satu daripada imej seni AI bulanan anda.",
+    "ownButton": "Buka studio seni AI",
+    "useCases": {
+      "menu": "Menu",
+      "poster": "Poster",
+      "flyer": "Risalah",
+      "business-card": "Kad perniagaan",
+      "packaging": "Pembungkusan",
+      "event": "Acara",
+      "wedding": "Perkahwinan",
+      "shop": "Kedai",
+      "social": "Hantaran sosial",
+      "travel": "Pelancongan"
+    },
+    "colors": {
+      "red": "Merah",
+      "orange": "Oren",
+      "yellow": "Kuning",
+      "green": "Hijau",
+      "teal": "Teal",
+      "blue": "Biru",
+      "purple": "Ungu",
+      "pink": "Merah jambu",
+      "brown": "Coklat",
+      "black": "Hitam",
+      "white": "Putih",
+      "grey": "Kelabu"
+    },
+    "item": {
+      "metaTitle": "{title}: kod QR seni AI siap pakai",
+      "metaDescription": "{description} Kod QR seni AI yang siap dalam gaya {style}, disemak untuk memastikan ia boleh diimbas. Tuntut sebagai kod dinamik.",
+      "available": "Tersedia",
+      "taken": "Telah diambil",
+      "styleLabel": "Gaya",
+      "categoryLabel": "Kategori",
+      "linkLabel": "Pautan pendek",
+      "scanLabel": "Semakan imbasan",
+      "scanValue": "{score, number} daripada 100, {grade, select, great {Cemerlang} ok {Baik} other {Berisiko}}",
+      "scanHow": "Disimpan hanya selepas berjaya diimbas dengan tiga cara: semakan saluran seni itu sendiri, zbar, dan skor imbasan yang digunakan untuk menilai kamera telefon.",
+      "codeAlt": "Kod QR biasa di bawah karya seni, untuk {link}, dengan tag Pratonton di satu sudut",
+      "previewTag": "Pratonton",
+      "previewNote": "Tag Pratonton menghalang gambar di sini daripada diimbas sehingga reka bentuk dituntut. Fail yang anda terima tidak mempunyai tag.",
+      "artAlt": "{description} Kod QR yang berfungsi disepadukan ke dalam gambar.",
+      "getTitle": "Apa yang anda dapat",
+      "get": {
+        "codeTitle": "Kod QR dinamik",
+        "code": "Kod QR dinamik dengan pautan pendek ini, dalam ruang kerja yang anda pilih. Ia dikira dalam kod QR dinamik anda.",
+        "editTitle": "Anda tentukan arahnya",
+        "filesTitle": "Fail karya seni",
+        "onceTitle": "Satu-satunya",
+        "edit": "Halakan ke mana-mana sahaja dan ubah bila-bila masa; imbasannya dikira seperti kod lain.",
+        "files": "Karya seni sebagai PNG {size, number} px tanpa tag Pratonton, dan kod itu dalam papan pemuka anda bersama yang lain.",
+        "once": "Tiada orang lain boleh memilikinya: reka bentuk ini keluar dari galeri apabila anda menuntutnya, dan pautannya tidak akan diberikan kepada orang lain."
+      },
+      "claim": "Tuntut reka bentuk ini",
+      "signInToClaim": "Log masuk untuk menuntut",
+      "left": "{remaining, number} daripada {limit, number} berbaki{per, select, month { bulan ini} other {}}",
+      "usedFree": "Anda telah menuntut {limit, plural, other {# reka bentuk}} yang disertakan dalam pelan Percuma.",
+      "usedMonth": "Anda telah menuntut kesemua {limit, number} bulan ini. Lagi pada {date}.",
+      "seePlans": "Lihat pelan",
+      "takenTitle": "Seseorang telah menuntut reka bentuk ini",
+      "takenText": "Reka bentuk ini tiada lagi dalam galeri dan pautannya milik mereka. Buat yang serupa dalam gaya {style}: ini menggunakan satu daripada imej seni AI bulanan anda.",
+      "makeLike": "Buat yang serupa",
+      "yoursTitle": "Reka bentuk ini milik anda",
+      "yoursText": "Ia kod QR dinamik dalam {workspace}.",
+      "openCode": "Buka kod",
+      "download": "Muat turun karya seni (PNG)",
+      "relatedTitle": "Lagi yang serupa",
+      "relatedSub": "Reka bentuk lain dalam gaya dan kategori yang sama.",
+      "dialog": {
+        "title": "Tuntut reka bentuk ini",
+        "intro": "Pautan pendeknya menjadi kod QR dinamik dalam ruang kerja anda.",
+        "workspace": "Ruang kerja",
+        "destination": "Ke mana kod ini menuju (pilihan)",
+        "destinationHint": "Anda boleh mengubahnya kemudian. Selagi belum ditetapkan, kod ini membuka halaman reka bentuk ini.",
+        "confirm": "Tuntut",
+        "claiming": "Menuntut…",
+        "cancel": "Batal",
+        "viewer": "Peranan anda dalam ruang kerja ini tidak boleh membuat kod.",
+        "allowanceLeft": "{remaining, number} daripada {limit, number} berbaki dalam {workspace}{per, select, month { bulan ini} other {}}.",
+        "allowanceUsed": "{workspace} tiada lagi reka bentuk siap pakai{per, select, month { bulan ini} other {}}.",
+        "done": "Telah dituntut. Ia kini kod QR dinamik dalam {workspace}."
+      },
+      "errors": {
+        "taken": "Orang lain baru sahaja menuntut reka bentuk ini.",
+        "allowance": "Reka bentuk siap pakai bagi pelan anda telah habis digunakan buat masa ini.",
+        "codeLimit": "Ruang kerja ini tiada ruang untuk satu lagi kod QR dinamik. Arkibkan satu atau naik taraf.",
+        "destination": "Semak pautan: ia mestilah alamat web yang lengkap.",
+        "forbidden": "Peranan anda dalam ruang kerja ini tidak boleh membuat kod.",
+        "generic": "Tidak dapat menuntut reka bentuk ini. Sila cuba lagi."
+      }
+    }
+  },
+  "aiArtStyles": {
+    "metaTitle": "Kod QR {name}: Seni AI yang Boleh Diimbas",
+    "metaDescription": "Kod QR yang dilukis oleh AI dalam gaya {name} dan disemak boleh diimbas sebelum anda memuat turun. Akaun Percuma mendapat {free, number} imej sebulan.",
+    "categoryMetaTitle": "Seni Kod QR {name}: {count, number} Gaya AI",
+    "categoryMetaDescription": "{count, number} gaya seni AI untuk kod QR dalam {name}, masing-masing dengan pratonton yang boleh diimbas. Pilih satu dan QRdx melukis pautan anda dalam gaya itu.",
+    "crumb": "Seni QR AI",
+    "title": "Kod QR {name}",
+    "more": "Buka studio dengan gaya ini dipilih dan tambahkan pautan anda. QRdx menyahkod setiap imej sebelum anda menerimanya, dan imej yang tidak boleh diimbas tidak akan dihantar atau dikira.",
+    "make": "Buat satu dalam gaya ini",
+    "allStyles": "Semua {count, number} gaya",
+    "facts": {
+      "free": "Akaun Percuma mendapat {count, number} imej sebulan",
+      "checked": "Setiap imej dinyahkod sebelum anda memuat turunnya"
+    },
+    "previewName": "Seni kod QR {name}",
+    "previewAlt": "Kod QR yang dilukis dalam gaya {name}",
+    "previewCaption": "Pratonton ini boleh diimbas: ia membuka {link}.",
+    "howTitle": "Buat kod QR {name} anda",
+    "steps": {
+      "open": {
+        "title": "Buka studio",
+        "text": "Butang di atas membuka studio seni AI dengan {name} dipilih dan perihalannya telah diisi."
+      },
+      "link": {
+        "title": "Tambah pautan anda",
+        "text": "Taip pautan atau teks yang dibuka oleh kod ini. Ubah perihalan jika anda mahukan babak yang berbeza."
+      },
+      "download": {
+        "title": "Muat turun",
+        "text": "QRdx melukis kod itu dan menyahkod setiap imej. Uji imej yang anda pilih dengan kamera telefon sebelum mencetaknya."
+      }
+    },
+    "relatedTitle": "Lagi gaya {category}",
+    "relatedSub": "Setiap satu mempunyai halaman seperti ini, dengan pratonton yang boleh diimbas.",
+    "seeCategory": "Semua gaya {category}",
+    "categoryTitle": "Seni kod QR {name}",
+    "categoryTitleRest": "{count, plural, one {# gaya AI} other {# gaya AI}}",
+    "categoryStyles": "Gaya {name}",
+    "openStudio": "Buka studio seni AI",
+    "otherCategories": "Lagi kategori",
+    "otherCategoriesSub": "Setiap kategori gaya seni AI, beserta bilangan gayanya.",
+    "og": {
+      "label": "Gaya seni QR AI",
+      "categoryLabel": "Gaya seni QR AI",
+      "footer": "Disahkan boleh diimbas"
+    },
+    "categories": {
+      "nature": {
+        "name": "Alam semula jadi",
+        "description": "Pemandangan, bunga dan air, daripada terumbu karang dan padang rumput hingga tasik gunung dan cahaya utara. Gaya ini sesuai untuk pusat taman, jenama luar rumah, kedai ladang dan apa-apa cetakan untuk musim bunga atau musim panas."
+      },
+      "animals": {
+        "name": "Haiwan",
+        "description": "Haiwan peliharaan dan hidupan liar, daripada kucing dan anak anjing hingga musang, harimau dan penguin. Gaya ini sesuai untuk kedai haiwan peliharaan, klinik veterinar, zoo, badan amal alam semula jadi dan acara kanak-kanak."
+      },
+      "places": {
+        "name": "Tempat",
+        "description": "Bandar kecil dan bandar besar yang mudah dikenali, seperti perkampungan pulau Greece, bumbung Paris, Venice dan lorong Tokyo pada waktu malam. Gaya ini sesuai untuk restoran, hotel, lawatan pelancongan dan agensi pelancongan."
+      },
+      "architecture": {
+        "name": "Seni bina",
+        "description": "Bangunan sebagai subjek utama: rumah api, kuil, gerbang, perpustakaan, vila dan konkrit mentah. Gaya ini sesuai untuk hotel, muzium, arkitek, hartanah dan mana-mana tempat yang bangunannya menjadi kisah utama."
+      },
+      "painting": {
+        "name": "Lukisan",
+        "description": "Pemandangan yang dilukis dengan tangan menggunakan minyak, gouache, cat air, pastel atau dakwat, serta dalam gaya aliran lukisan terdahulu. Gaya ini sesuai untuk galeri, kelas seni, ladang anggur dan jemputan bercetak."
+      },
+      "illustration": {
+        "name": "Ilustrasi",
+        "description": "Dunia yang dilukis dan dimodelkan: babak buku cerita, seni piksel, vektor rata, low poly, tanah liat dan pelekat. Gaya ini sesuai untuk permainan, aplikasi, jenama kanak-kanak dan pembungkusan yang ceria."
+      },
+      "photo": {
+        "name": "Fotografi",
+        "description": "Foto dengan teknik yang jelas kelihatan, seperti pemandangan dron, tilt-shift, inframerah, pendedahan panjang, butiran filem dan cetakan suria. Gaya ini sesuai untuk pelancongan, fotografi dan acara malam."
+      },
+      "craft": {
+        "name": "Kraf & tekstur",
+        "description": "Tekstur buatan tangan: kaca berwarna, mozek, benang bulu, kuilt, sulaman, kertas, kayu dan marmar. Gaya ini sesuai untuk pembuat kraf, pameran kraf, barangan rumah dan kedai hadiah."
+      },
+      "pattern": {
+        "name": "Abstrak & corak",
+        "description": "Corak rata dan permukaan abstrak, daripada blok warna dan bentuk Bauhaus hingga cetakan tekstil, kerajang holografik dan cat tuang. Gaya ini sesuai untuk studio reka bentuk, tag fesyen dan pembungkusan."
+      },
+      "retro": {
+        "name": "Retro & grafik",
+        "description": "Gaya dari dekad lalu: kedai makan 50-an, pusaran 70-an, synthwave 80-an, vaporwave 90-an dan krom Y2K, bersama pop art dan pelan biru. Sesuai untuk bar, malam muzik, kedai vintaj dan pakaian jalanan."
+      },
+      "food": {
+        "name": "Makanan & minuman",
+        "description": "Makanan dan minuman seperti yang kelihatan di atas meja, daripada buah-buahan dan roti hingga ramen, sushi, taco, kopi dan matcha. Gaya ini sesuai untuk menu, kad meja, beg bungkus dan label makanan."
+      },
+      "culture": {
+        "name": "Tradisi dunia",
+        "description": "Kraf dan corak dari seluruh dunia, seperti tembikar Talavera, jubin zellige dan azulejo, wax print, shibori dan batik. Gaya ini sesuai untuk restoran, kedai fabrik dan jubin, serta festival."
+      },
+      "seasonal": {
+        "name": "Bermusim",
+        "description": "Perayaan dan musim, daripada Krismas, Tahun Baharu Cina, Deepavali dan Ramadan hingga Halloween, Easter dan Holi. Gunakannya untuk kad, jemputan, menu perayaan dan jualan bermusim."
+      },
+      "fantasy": {
+        "name": "Fantasi & sains fiksyen",
+        "description": "Tempat yang tidak wujud: bandar tenggelam, pulau terapung, gua naga, kedai ramuan dan planet asing. Sesuai untuk permainan, buku, bilik melarikan diri dan majlis bertema."
+      }
+    },
+    "styles": {
+      "coral-reef": "Air biru kehijauan, karang dan ikan tropika, dengan sinaran matahari menembusi laut. Sesuai untuk risalah kedai selam, tiket akuarium atau menu bar tepi pantai.",
+      "sunflowers": "Bunga matahari kuning yang tinggi dengan latar langit musim panas biru pekat, dalam perincian yang tajam. Sesuai untuk papan tanda gerai ladang, poster pasar musim panas atau paket benih.",
+      "autumn-forest": "Daun merah dan emas di atas laluan yang berliku, dengan kabus lembut dan pancaran sinar matahari. Gunakannya pada poster acara musim luruh, papan tanda denai atau menu bermusim sebuah kafe.",
+      "desert-dunes": "Bukit pasir bergelombang ketika matahari terbenam, dilihat dari atas, dengan bayang panjang dan pasir beralun. Sesuai untuk risalah pelancongan, lawatan padang pasir dan pembungkusan warna hangat.",
+      "maple-leaves": "Kanopi daun maple merah dan oren yang disinari matahari musim luruh dari belakang. Sesuai untuk kedai teh, menu restoran Jepun atau jemputan musim luruh.",
+      "lavender-fields": "Barisan lavender ungu pada waktu emas, dengan sebatang pokok di kaki langit. Sesuai untuk label sabun dan lilin, kad kedai bunga atau jemputan perkahwinan musim panas.",
+      "tulip-fields": "Jalur tulip merah, merah jambu, kuning dan putih di bawah langit musim bunga, dengan kincir angin di kejauhan. Gunakannya untuk pusat taman, pameran bunga atau poster jualan musim bunga.",
+      "wildflower-meadow": "Popi, bunga daisi dan lavender di padang rumput yang rimbun, dengan lebah dan kabur yang lembut. Sesuai untuk balang madu, paket benih dan label kedai bunga. Warna pastel lembut ini berkontras rendah, jadi tingkatkan keterlihatan QR jika telefon lambat mengimbasnya.",
+      "zen-garden": "Kolam koi, bunga sakura, tanglung batu dan lumut dalam cahaya pagi yang tenang. Sesuai untuk spa, studio yoga, rumah teh atau restoran Jepun.",
+      "lotus-pond": "Bunga teratai merah jambu dan daun bulat di kolam yang tenang dalam kabus pagi. Sesuai untuk spa, kelas meditasi atau label kesejahteraan. Kabus melembutkan kontras, jadi tingkatkan keterlihatan QR jika telefon lambat mengimbasnya.",
+      "succulents": "Roset sukulen berwarna hijau sage, merah jambu pudar dan ungu muda, dilihat dari atas. Sesuai untuk tag kedai tumbuhan, menu kafe taman atau pembungkusan pastel.",
+      "mountain-lake": "Tasik alpine yang jernih dengan puncak bersalji dan pokok pain terpantul padanya pada waktu emas. Gunakannya untuk hotel, sekolah ski, kedai aktiviti luar atau papan tanda denai mendaki.",
+      "northern-lights": "Aurora hijau dan ungu di atas tasik beku dan hutan bersalji pada waktu malam. Sesuai untuk poster pelancongan, tiket lawatan musim sejuk atau risalah acara malam.",
+      "cozy-cats": "Dua ekor kucing gebu meringkuk di atas selimut kait di tepi tingkap yang cerah. Sesuai untuk kafe kucing, kedai haiwan peliharaan, kad peringatan klinik veterinar atau risalah pengambilan anak angkat sebuah pusat penyelamat.",
+      "puppies": "Sebakul anak anjing golden retriever di taman musim bunga. Sesuai untuk pendandan anjing, label makanan haiwan peliharaan, klinik veterinar atau poster kelas anak anjing.",
+      "red-fox": "Seekor musang merah di padang bersalji pada waktu emas, bulu musim sejuknya disinari dari belakang. Sesuai untuk taman hidupan liar, jenama aktiviti luar atau kad ucapan musim sejuk.",
+      "parrots": "Burung kakak tua dan macaw merah di celah daun tropika, dalam warna merah, biru dan kuning yang terang. Gunakannya untuk zoo, menu bar tropika atau poster festival musim panas.",
+      "hummingbirds": "Burung kolibri berkilauan di sekeliling bunga tropika merah dan oren. Sesuai untuk kedai taman, papan tanda rizab alam semula jadi atau kad kedai bunga.",
+      "highland-cow": "Seekor lembu highland berbulu lebat berwarna jingga di tengah erika ungu di atas bukit berkabus. Sesuai untuk kedai ladang, label produk Scotland, menu pub atau B&B di kawasan luar bandar.",
+      "koi-pond": "Ikan koi oren, putih dan hitam di celah daun teratai, dilihat dari atas. Sesuai untuk bar sushi, taman Jepun, pembekal kolam atau menu restoran yang tenang.",
+      "peacock-feathers": "Gambar dekat bulu merak dalam warna teal, zamrud dan emas. Sesuai untuk pembuat barang kemas, label butik, jemputan malam atau pembungkusan mewah.",
+      "panda": "Seekor panda gergasi makan buluh di hutan hijau yang berkabus. Sesuai untuk zoo, restoran Cina, acara kanak-kanak atau badan amal hidupan liar.",
+      "snowy-owl": "Seekor burung hantu salji putih di dahan berbunga ais, dengan salji turun di hutan. Gunakannya pada kad musim sejuk atau paparan kedai buku. Putih atas putih berkontras rendah, jadi tingkatkan keterlihatan QR jika telefon lambat mengimbasnya.",
+      "hedgehog": "Seekor landak kecil di celah daun musim luruh dan cendawan, dalam cahaya hangat. Sesuai untuk kedai kanak-kanak, jalan-jalan di hutan, pesta musim luruh atau label alat tulis.",
+      "flamingos": "Sekawan flamingo merah jambu meredah laguna biru kehijauan. Sesuai untuk bar tepi pantai, jemputan parti musim panas, menu koktel atau tag pakaian renang.",
+      "honeybees": "Lebah di atas sarang madu keemasan yang menitiskan madu, dalam cahaya ambar yang hangat. Sesuai untuk balang madu, gerai pemelihara lebah, kedai roti atau kedai ladang.",
+      "tiger": "Seekor harimau Bengal berehat di celah daun hutan hijau, belang oren dan hitamnya dalam sinar matahari yang berbalam. Gunakannya untuk zoo, pasukan sukan, badan amal hidupan liar atau pembungkusan yang berani.",
+      "penguins": "Koloni penguin di atas gunung ais biru dalam cahaya kutub yang jernih. Sesuai untuk akuarium, jualan musim sejuk, acara kanak-kanak atau label minuman sejuk.",
+      "mediterranean-town": "Rumah putih berkubah biru di atas tebing di tepi laut, dengan bunga bougainvillea di bawah matahari yang terik. Sesuai untuk restoran Yunani, agensi pelancongan atau menu musim panas.",
+      "paris-rooftops": "Bumbung zink dan serombong asap di bawah matahari terbit berwarna merah jambu, lengkap dengan balkoni besi. Sesuai untuk kedai roti atau kafe Perancis, kedai buku atau poster pelancongan.",
+      "alpine-village": "Sebuah kampung gunung berasaskan salji pada waktu senja, tingkapnya bercahaya di celah pokok pain. Sesuai untuk resort ski, kad tempahan chalet, pasar Krismas atau menu musim sejuk.",
+      "marrakech-souk": "Pasar Maghribi dengan tanglung loyang, permaidani, timbunan rempah dan bakul dalam cahaya hangat. Gunakannya untuk restoran Maghribi, kedai permaidani atau rempah, atau risalah pelancongan.",
+      "cliffside-village": "Rumah berwarna-warni bertingkat di atas pelabuhan kecil, dengan bot nelayan di laut biru kehijauan. Sesuai untuk restoran Itali, hotel tepi pantai atau poster pelancongan musim panas.",
+      "lisbon-tram": "Sebuah trem kuning mendaki jalan berbatu melepasi bangunan berjubin dan bumbung terakota. Sesuai untuk kafe Portugis, lawatan bandar, panduan pelancongan atau kedai cenderamata.",
+      "aerial-farmland": "Ladang berpetak-petak dalam warna hijau dan emas yang lembut, pagar semak dan sungai berliku, dilihat dari dron. Sesuai untuk ladang atau label makanan. Warna lembut ini berkontras rendah, jadi tingkatkan keterlihatan QR jika telefon lambat mengimbasnya.",
+      "havana-street": "Bangunan kolonial berwarna pastel, bidai kayu dan kereta konvertible antik dalam cahaya hangat Caribbean. Sesuai untuk bar Cuba, malam salsa, tempat muzik atau risalah pelancongan.",
+      "venice-canals": "Terusan yang tenang dengan gondola, istana berwarna pastel dan jambatan kecil, terpantul di air hijau. Sesuai untuk restoran Itali, jemputan perkahwinan atau poster pelancongan.",
+      "tokyo-alley": "Lorong sempit di Tokyo pada waktu malam, dengan tanglung kertas, kedai kecil dan batu jalan yang basah. Sesuai untuk kedai ramen, menu izakaya atau poster pasar malam.",
+      "city-skyline": "Pencakar langit pada waktu biru dengan tingkap bercahaya terpantul di sungai. Sesuai untuk pejabat, papan tanda hartanah, tanda nama persidangan atau lawatan bandar.",
+      "neon-city": "Jalan bandar masa depan yang hujan pada waktu malam, penuh dengan papan tanda neon dan pantulan. Sesuai untuk acara permainan, bar, pertemuan teknologi atau risalah kelab.",
+      "lighthouse": "Rumah api merah dan putih di tanjung hijau di atas laut biru tua. Sesuai untuk kafe tepi laut, kelab belayar, hotel tepi pantai atau lawatan pelabuhan.",
+      "painted-townhouses": "Jalan cerah dengan rumah teres yang dicat merah jambu, hijau pudina, kuning dan biru langit. Sesuai untuk ejen hartanah, panduan kejiranan, kedai cat atau pesta jalanan.",
+      "onion-domes": "Kubah bawang berjalur dan berpusar dalam warna merah, hijau, biru dan emas dengan latar langit musim sejuk. Sesuai untuk restoran Eropah Timur, pesta musim sejuk atau poster pelancongan.",
+      "pagoda-temple": "Pagoda kayu merah di celah pokok maple musim luruh, dengan tanglung batu dan laluan berlumut. Sesuai untuk restoran Jepun, kedai teh, panduan pelancongan atau lawatan ke kuil.",
+      "moorish-arches": "Gerbang ladam kuda berukir, jubin berwarna dan kolam pantulan dalam cahaya keemasan yang hangat. Sesuai untuk restoran Sepanyol atau Maghribi, hotel atau lawatan.",
+      "grand-library": "Rak buku kayu yang tinggi, tangga beroda dan lampu loyang di bawah siling melengkung. Sesuai untuk kedai buku, acara perpustakaan, sekolah, kelab membaca atau kulit belakang buku.",
+      "modern-villa": "Vila berdinding kaca dengan kolam infiniti, teres batu putih dan pokok zaitun. Sesuai untuk penginapan percutian, arkitek, penyenaraian hartanah atau hotel.",
+      "classical-columns": "Tiang marmar putih sebuah kuil purba dengan latar langit biru tua. Sesuai untuk muzium, firma guaman, universiti atau restoran Yunani.",
+      "brutalist": "Bangunan konkrit dengan balkoni berulang, bayang-bayang pekat dan tekstur kasar. Sesuai untuk ceramah seni bina, studio reka bentuk, galeri atau jenama monokrom.",
+      "gothic-cathedral": "Bahagian hadapan katedral gothic daripada batu gelap, dengan menara kembar, tingkap ros dan pintu bersegi tajam berlatarkan langit pucat. Sesuai untuk gereja, konsert koir, lawatan warisan atau muzium sejarah.",
+      "oil-painting": "Rumah api di pantai berbatu pada waktu matahari terbenam dalam cat minyak yang tebal, dengan sapuan berus yang kelihatan. Sesuai untuk galeri, kelas seni, kedai bingkai atau restoran tepi pantai.",
+      "fauvist": "Pekan pelabuhan yang dilukis dengan warna merah jambu, hijau dan jingga yang berani dan tidak semula jadi, dengan sapuan berus yang bebas. Sesuai untuk pameran seni, poster galeri atau pembungkusan yang berwarna-warni.",
+      "gouache-hills": "Bukit bergelombang, pokok sipres dan jalan berliku dalam gouache rata: hijau pekat, oker dan biru. Sesuai untuk ladang anggur, kedai deli Itali, poster pelancongan atau kulit buku.",
+      "ukiyo-e": "Ombak besar dengan gunung di kejauhan, sebagai cetakan blok kayu Jepun dalam warna biru dan krim. Sesuai untuk bar sushi, kedai luncur air, kafe Jepun atau kedai cetakan.",
+      "botanical-watercolor": "Bunga liar dan daun dalam warna air yang lembut di atas kertas bertekstur. Sesuai untuk jemputan perkahwinan, kedai bunga, atau label teh dan sabun. Rona pucat ini berkontras rendah, jadi tingkatkan keterlihatan QR jika telefon lambat mengimbasnya.",
+      "soft-pastel": "Ladang bunga matahari yang dilukis dengan pastel kapur lembut, dengan sapuan berbutir di atas kertas berwarna. Sesuai untuk buku kanak-kanak, kelas seni atau kad ucapan. Warna lembut ini mengurangkan kontras, jadi tingkatkan keterlihatan QR jika telefon lambat mengimbasnya.",
+      "impressionist": "Kolam teratai dan jambatan kayu kecil dengan sapuan berus yang lembut dan terputus-putus serta warna hijau dan merah jambu pastel. Sesuai untuk taman, galeri, perkahwinan atau menu kafe.",
+      "persian-miniature": "Taman berdinding dengan pokok sipres, air pancut dan bunga, dilukis dengan daun emas dan warna permata. Sesuai untuk restoran Parsi, kedai permaidani, muzium atau jemputan yang berhias.",
+      "bird-and-flower": "Dahan magnolia dan burung penyanyi dalam garisan dakwat halus dan warna lembut di atas sutera. Sesuai untuk rumah teh, restoran Cina, galeri atau jemputan yang elegan.",
+      "cubist-still-life": "Sebuah gitar, mangkuk buah dan botol yang dipecahkan menjadi satah bertindih dalam warna oker, biru dan coklat. Sesuai untuk tempat muzik, galeri, bar wain atau sekolah seni.",
+      "dutch-still-life": "Sejambak penuh bunga tulip, ros dan peoni di atas birai batu, dalam warna gelap yang hangat seperti lukisan minyak lama. Sesuai untuk kedai bunga, label wain, muzium atau jamuan makan malam rasmi.",
+      "seaside-sketch": "Sebuah pelabuhan dengan bot layar yang dilukis dengan pantas di luar rumah, dalam warna biru dan putih yang segar. Sesuai untuk kafe tepi laut, sekolah belayar, pesta musim panas atau kelas seni.",
+      "ink-wash": "Gunung berkabus dan pokok pain dalam dakwat hitam di atas kertas beras, dengan kecerunan kelabu yang lembut. Sesuai untuk kedai teh, kelas kaligrafi, spa atau jenama hitam putih.",
+      "graffiti-wall": "Dinding bata yang dipenuhi mural semburan cat berupa gelembung, anak panah, bintang dan lelehan dalam warna magenta, hijau limau dan biru elektrik. Sesuai untuk kedai papan selaju, pesta jalanan, pusat belia atau malam muzik.",
+      "brush-flourishes": "Sapuan berus hitam yang melebar, gelung dan percikan dakwat di atas kertas beras warna krim, seperti kaligrafi tanpa huruf. Sesuai untuk kelas kaligrafi, rumah teh, studio reka bentuk atau jenama hitam putih.",
+      "storybook": "Sebuah keluarga musang di dalam liang yang selesa, dilukis seperti buku kanak-kanak dalam cahaya lampu yang hangat. Sesuai untuk kedai buku, taska, majlis hari jadi kanak-kanak atau poster waktu bercerita.",
+      "voxel-island": "Sebuah pulau kecil terapung yang dibina daripada kiub, lengkap dengan pokok, air terjun dan rumah kecil. Sesuai untuk studio permainan, malam bermain permainan video, kelas pengekodan kanak-kanak atau kedai mainan.",
+      "retro-poster": "Gunung dan sungai dalam bentuk poster pelancongan lama: warna rata dengan tekstur cetakan skrin. Sesuai untuk taman negara, kedai aktiviti luar, kilang bir atau agensi pelancongan.",
+      "anime-sky": "Sebuah pekan di lereng bukit di bawah langit musim panas yang luas dengan awan menjulang, dilukis seperti seni latar anime. Sesuai untuk kedai komik, kelab anime, acara musim panas atau pesta belia.",
+      "kawaii-sweets": "Kek, mochi dan macaron dengan wajah ceria dalam warna merah jambu pastel dan pudina. Sesuai untuk kedai pencuci mulut, kedai teh buih, majlis kanak-kanak atau pembungkusan comel. Warna pastel mempunyai kontras yang rendah, jadi tingkatkan keterlihatan QR jika telefon lambat membacanya.",
+      "pixel-art": "Sebuah istana, air terjun dan hutan dalam piksel permainan video 16-bit dengan palet warna yang cerah. Sesuai untuk studio permainan, arked, malam permainan retro atau pertemuan teknologi.",
+      "paper-collage": "Pemandangan tropika daripada kertas potong berlapis, dengan tepi koyak, matahari dan ombak dalam warna rata yang berani. Sesuai untuk kedai kraf, bengkel kanak-kanak, menu musim panas atau flaiyer pesta.",
+      "isometric-city": "Sebuah blok bandar mini dalam 3D isometrik, dengan kereta kecil, pokok dan kedai dalam warna pastel. Sesuai untuk syarikat permulaan, panduan bandar, aplikasi atau papan tanda hartanah.",
+      "flat-vector": "Bukit beralun, jalan berliku dan sebuah pekan kecil dalam bentuk rata yang kemas dan kecerunan yang licin. Sesuai untuk aplikasi, laman web, flaiyer syarikat permulaan atau jenama moden.",
+      "low-poly": "Gunung, pokok pain dan tasik dalam 3D low poly berfaset dengan cahaya pastel yang lembut. Sesuai untuk jenama teknologi, aplikasi aktiviti luar, permainan atau poster moden.",
+      "cottage-garden": "Sebuah pondok beratap rumbia dengan pagar kayu, ros memanjat dan taman bunga dalam cat air dan dakwat. Sesuai untuk pusat taman, rumah teh, penginapan sarapan atau majlis perkahwinan.",
+      "sticker-sheet": "Pelekat potong acuan berkilat bergambar tumbuhan, cawan kopi, bintang dan awan dengan sempadan putih. Sesuai untuk kedai alat tulis, kafe, pelekat komputer riba atau jenama kanak-kanak.",
+      "treasure-map": "Peta harta karun lama di atas kertas perkamen usang, dengan pulau, ros kompas dan ular laut. Sesuai untuk bilik melarikan diri, denai muzium, pemburuan harta atau majlis bertema lanun.",
+      "clay-diorama": "Sebuah kampung tanah liat kecil buatan tangan dengan bot dan rumah api, dicahayakan seperti set animasi henti gerak. Sesuai untuk kedai mainan, studio animasi, acara kanak-kanak atau pembungkusan yang ceria.",
+      "comic-book": "Jalan bandar waktu senja yang dilukis sebagai panel komik, dengan dakwat hitam tebal, warna rata, titik separuh ton dan garisan kelajuan. Sesuai untuk kedai komik, konvensyen, malam permainan atau acara kanak-kanak.",
+      "toy-bricks": "Sebuah pekan pelabuhan kecil yang dibina daripada bata mainan plastik berkilat, dengan bumbung merah, pokok dan bot dalam warna asas. Sesuai untuk kedai mainan, majlis kanak-kanak, kelab pembuat atau hari berekreasi bersama keluarga.",
+      "isometric-garden": "Sebuah taman kecil berdinding di atas blok tanah terapung dalam 3D isometrik, dengan rumah hijau, kolam teratai dan pokok buah-buahan. Sesuai untuk pusat taman, kedai tumbuhan, aplikasi berkebun atau pasar petani.",
+      "line-art": "Daun dan bunga dalam pasu yang dilukis sebagai satu garisan hitam berterusan di atas kertas putih hangat. Sesuai untuk kedai bunga, jenama alat tulis, kad jemputan perkahwinan atau papan tanda kedai yang tenang dan minimalis.",
+      "hot-air-balloons": "Belon udara panas yang berwarna-warni di atas lembah batuan ketika matahari terbit. Sesuai untuk agensi pelancongan, pesta, jemputan majlis perayaan atau tempahan lawatan.",
+      "aerial-beach": "Ombak turkuoyis bergulung ke atas pasir putih, dilihat dari dron, dengan beberapa payung. Sesuai untuk kelab pantai, sekolah luncur ombak, hotel atau pembungkusan losyen pelindung matahari.",
+      "tilt-shift": "Sebuah pekan tepi laut dan pelabuhan yang difoto supaya kelihatan seperti model miniatur. Sesuai untuk lawatan bandar, kedai mainan, pejabat pelancongan atau panduan perjalanan.",
+      "infrared": "Sebuah tasik dengan pokok berdaun merah jambu dan putih serta air biru kehijauan pekat, sebagai foto inframerah. Sesuai untuk galeri foto atau keluaran muzik. Daun yang pucat mengurangkan kontras, jadi tingkatkan keterlihatan QR jika telefon lambat membacanya.",
+      "light-trails": "Jalur merah dan putih lalu lintas yang berliku di jalan gunung waktu senja. Sesuai untuk pengedar kereta, syarikat teksi atau penghantaran, perlumbaan malam atau panduan perjalanan jalan raya.",
+      "film-35mm": "Pondok pantai pastel di laluan papan tepi laut, dirakam pada filem 35mm yang hangat dengan bijian halus. Sesuai untuk makmal foto, kedai vintaj atau kulit album. Warna yang pudar mempunyai kontras yang rendah, jadi tingkatkan keterlihatan QR jika telefon lambat membacanya.",
+      "milky-way": "Bima Sakti melengkung di atas padang pasir berbatuan, dengan beribu-ribu bintang di langit yang gelap. Sesuai untuk planetarium, lawatan pemerhatian bintang, tapak perkhemahan atau acara malam.",
+      "dew-drops": "Titisan embun pada sarang labah-labah dan rumput ketika matahari terbit, dengan cahaya berkilauan dan kabur hijau yang lembut. Sesuai untuk penjagaan kulit, kedai taman, spa atau jenama mesra alam.",
+      "cyanotype": "Pakis dan bunga liar sebagai cetakan suria biru Prusia pada kertas bertekstur. Sesuai untuk taman botani, bengkel cetakan, kedai alat tulis atau jenama biru dan putih.",
+      "neon-signs": "Tiub neon bercahaya berbentuk pokok palma, flamingo, jantung dan bulan pada dinding bata yang gelap. Sesuai untuk bar, kelab malam, kedai makan lewat malam atau pesta musim panas.",
+      "minimal-black-white": "Sekuntum bunga calla lily putih pada latar belakang hitam pekat, dengan cahaya studio hitam putih yang tajam. Sesuai untuk galeri, kedai bunga, jurugambar, label fesyen atau acara yang elegan.",
+      "stained-glass": "Tingkap katedral bercorak bunga dan burung dalam warna permata yang bercahaya dengan garisan plumbum yang gelap. Sesuai untuk gereja, konsert, studio kaca atau muzium.",
+      "yarn-balls": "Sebakul gulungan benang dalam warna koral, kuning mustard, teal dan merah jambu bersama jarum kayu. Sesuai untuk kedai benang, kelab mengait, pameran kraf atau buku corak.",
+      "mosaic": "Ikan lumba-lumba dan ombak daripada jubin batu kecil berwarna terakota dan biru, seperti lantai Rom purba. Sesuai untuk muzium, kedai jubin, restoran Mediterranean atau kolam renang.",
+      "blown-glass": "Pasu dan mangkuk kaca tiup dalam warna ambar, biru kobalt dan hijau zamrud di ambang tingkap yang cerah. Sesuai untuk studio kaca, kedai galeri, kedai hadiah atau label hiasan rumah.",
+      "patchwork-quilt": "Gebar tampalan buatan tangan daripada kain berbunga dan gingham dengan jahitan yang kelihatan. Sesuai untuk kedai kain, kumpulan kuilt, pameran desa atau tag barangan rumah.",
+      "embroidery": "Kalungan bunga yang disulam tangan dengan benang sutera berwarna pada kain linen. Sesuai untuk tukang jahit, kedai kraf, kad jemputan perkahwinan atau tag pakaian.",
+      "papercut": "Hutan dengan rusa daripada kertas berlapis, dengan bayang lembut di antara lapisan dalam warna teal dan oren. Sesuai untuk kedai kertas, buku kanak-kanak, pusat alam semula jadi atau kad ucapan.",
+      "knitted-wool": "Selimut kait tebal berwarna karamel dan krim dengan jahitan kabel yang besar. Sesuai untuk kedai bulu, label pakaian musim sejuk atau kafe yang selesa. Warna pucatnya rendah kontras, jadi tingkatkan keterlihatan QR jika telefon lambat mengimbasnya.",
+      "felted-wool": "Padang rumput felt jarum dengan biri-biri, cendawan dan bunga, semuanya lembut dan gebu. Sesuai untuk kedai kraf, jenama kanak-kanak, kedai ladang atau tag hadiah buatan tangan.",
+      "wood-inlay": "Bunga dan sempadan geometri yang disisip dalam kayu oak, walnut dan maple yang digilap. Sesuai untuk tukang kayu, kedai perabot, pembuat gitar atau kotak wain.",
+      "macrame": "Hiasan dinding makrame krim dengan simpulan, rumbai dan manik kayu pada dinding beige. Sesuai untuk studio yoga atau label hiasan rumah. Krim pada beige rendah kontras, jadi tingkatkan keterlihatan QR jika telefon lambat mengimbasnya.",
+      "origami": "Burung jenjang, bunga dan perahu kertas yang dilipat daripada kertas pastel di atas meja putih. Sesuai untuk jenama alat tulis, bengkel kanak-kanak atau meja perkahwinan. Warna pastel pada putih rendah kontras, jadi tingkatkan keterlihatan QR jika telefon lambat mengimbasnya.",
+      "marble": "Marmar putih yang digilap dengan urat emas dan kelabu. Sesuai untuk tukang emas, salon, hotel, label kosmetik atau kad jemputan perkahwinan. Marmar putih rendah kontras, jadi tingkatkan keterlihatan QR jika telefon lambat mengimbasnya.",
+      "paper-quilling": "Bunga, daun dan sulur daripada gulungan kertas yang digulung padat dalam warna koral, teal dan kuning mustard, tegak di atas kad putih. Sesuai untuk kedai kraf, jenama alat tulis, bengkel kanak-kanak atau tag hadiah.",
+      "marble-sculpture": "Relief marmar putih berukir dengan daun akantus, ros dan kain berjuntai mengalir, dengan bayang dalam hasil pahatan. Sesuai untuk muzium, tukang batu, konsert klasik atau hotel mewah.",
+      "color-blocks": "Blok bertindih berwarna merah tepu, biru kobalt, oren dan merah jambu, rata dan moden. Sesuai untuk studio reka bentuk, poster pameran, tag fesyen atau pembungkusan yang berani.",
+      "tropical-print": "Daun monstera dan palma dengan bunga raya merah jambu, sebagai cetakan tekstil rata yang berani. Sesuai untuk bar pantai, label pakaian renang, menu musim panas atau kad jemputan pesta.",
+      "lemon-print": "Lemon kuning dan daun hijau yang berulang pada latar belakang biru terang. Sesuai untuk gerai limau, kedai deli Itali, menu musim panas atau label tekstil dapur.",
+      "bauhaus": "Bulatan, separuh bulatan dan segi empat sama dalam warna primer merah, kuning dan biru pada latar krim. Sesuai untuk sekolah reka bentuk, galeri, firma seni bina atau poster moden.",
+      "memphis": "Garisan berliku, segi tiga, titik dan bentuk konfeti dalam warna pastel dan warna berani. Sesuai untuk pesta, jenama kanak-kanak, agensi kreatif atau pembungkusan bertema 80-an.",
+      "holographic": "Permukaan kerajang berwarna pelangi yang berubah-ubah dalam warna pastel dengan tekstur berkedut. Sesuai untuk jenama kecantikan, keluaran muzik, malam kelab atau pembungkusan gaya Y2K. Warna pastel yang pucat rendah kontras, jadi tingkatkan keterlihatan QR jika telefon lambat mengimbasnya.",
+      "geode": "Geod akik yang dihiris dengan jalur lavender, biru dan krim di sekeliling hablur yang berkilauan. Sesuai untuk kedai hablur, tukang emas, kedai muzium atau jenama kesejahteraan.",
+      "kaleidoscope": "Serpihan kaca berwarna permata, bunga dan kepingan yang disusun dalam corak simetri. Sesuai untuk festival muzik, galeri, studio yoga atau label yang berwarna-warni.",
+      "fluid-art": "Sel berpusar dalam warna teal, emas, putih dan koral pada akrilik tuang yang berkilat. Sesuai untuk studio seni, label kosmetik, kafe atau jenama moden.",
+      "toile": "Pemandangan desa dengan pokok, pondok dan burung dalam garisan biru halus pada latar krim, seperti kain toile Perancis. Sesuai untuk perkahwinan, kedai roti, kedai barangan rumah atau label klasik.",
+      "mandala": "Mandala simetri daripada kelopak berlapis dan kerja titik yang dilukis dalam warna turkuois, koral, kunyit dan indigo pada latar krim yang hangat. Sesuai untuk studio yoga, kelas meditasi, kedai rempah atau gerai festival.",
+      "ink-doodles": "Corak padat berupa lingkaran berpusar, sisik ikan, kelopak, petak dan jalur anyaman yang dilukis dengan tangan menggunakan dakwat hitam pada kertas putih. Sesuai untuk jenama buku lakaran, kelas seni, buku mewarna atau kedai buku.",
+      "synthwave": "Matahari terbenam gaya 80-an dengan matahari berjalur di atas grid neon dan siluet pokok palma, dalam warna magenta dan sian. Sesuai untuk malam permainan retro, kelab, keluaran muzik atau arked.",
+      "pop-art": "Sundae ceri dengan garis luar hitam yang tebal, titik halftone gaya komik dan warna primer yang terang. Sesuai untuk kedai ais krim, kafe gaya diner, kedai komik atau flyer parti.",
+      "vaporwave": "Patung dada marmar, lantai berpetak dan pokok palma di bawah langit merah jambu dan teal pastel. Sesuai untuk keluaran muzik, jenama pakaian jalanan, malam kelab atau zin reka bentuk.",
+      "groovy-70s": "Bunga beralun dan pelangi berpusar dalam warna oren, mustard, coklat dan merah jambu. Sesuai untuk kedai vintaj, kedai rekod, parti gaya 70-an atau festival muzik.",
+      "retro-pool": "Kolam renang gaya pertengahan abad dengan air turkuois, kerusi berbaring merah jambu, pokok palma dan payung berjalur. Sesuai untuk motel, parti kolam, menu musim panas atau jenama pakaian renang.",
+      "vintage-circus": "Khemah berjalur merah dan krim, bunting, kuda karusel dan lampu dalam warna hangat bergaya klasik. Sesuai untuk pesta keriangan, parti kanak-kanak, gerai bertih jagung atau poster teater.",
+      "fifties-diner": "Kafe diner tahun 1950-an dengan bangku merah, lantai berpetak, kerusi tinggi berkrom dan jukebox. Sesuai untuk kedai burger, menu milkshake, malam rock and roll atau kafe retro.",
+      "y2k": "Bentuk krom bergelembung, plastik lutsinar dan rama-rama dalam warna biru muda dan perak. Sesuai untuk jenama fesyen, keluaran muzik atau jemputan parti. Biru pucat dan perak mempunyai kontras yang rendah, jadi tingkatkan keterlihatan QR jika telefon lambat mengimbasnya.",
+      "glitch-art": "Matahari terbenam pastel yang dipecahkan oleh pemisahan RGB, piksel tersusun dan garis imbasan. Sesuai untuk acara teknologi, malam muzik elektronik, studio permainan atau agensi digital.",
+      "blueprint": "Bot layar vintaj yang dilukis dengan garis putih halus pada grid biru sian. Sesuai untuk jurutera, arkitek, ruang pembuat, kelab belayar atau kedai perkakasan.",
+      "botanical-engraving": "Spesimen tumbuhan yang diukir dengan garis silang halus, diwarnai dengan tangan pada kertas lama. Sesuai untuk farmasi tradisional, jenama teh herba, pusat taman atau kedai buku.",
+      "art-deco": "Pancaran matahari emas, gerbang berundak, kipas dan chevron bertatah pada ukiran hitam dan hijau zamrud, dalam gaya art deco 1920-an. Sesuai untuk bar koktel, teater, malam jaz atau majlis perkahwinan.",
+      "art-nouveau": "Iris, lili dan pokok menjalar yang mengalir di dalam bingkai melengkung yang berhias, dalam warna sage lembut, oker dan krim dengan tekstur cetakan antik. Sesuai untuk kedai bunga, rumah teh, jenama minyak wangi atau kedai buku.",
+      "tattoo-flash": "Helaian flash tatu gaya lama berisi ros, burung layang-layang, sauh, harimau kumbang dan hati suci dengan garis luar tebal dan warna rata. Sesuai untuk studio tatu, kedai gunting rambut lelaki, kedai rekod atau acara penunggang motosikal.",
+      "retro-futurism": "Bandar masa depan tahun 1960-an dengan rumah berkubah, monorel, kereta piring terbang dan menara roket dalam warna teal, krim dan oren. Sesuai untuk muzium sains, kafe diner retro, konvensyen fiksyen sains atau kedai vintaj.",
+      "strawberries": "Semangkuk strawberi merah yang masak dengan daun hijau di atas kain linen putih. Sesuai untuk ladang buah, jenama jem, menu pencuci mulut atau gerai pasar musim panas.",
+      "vineyard": "Barisan pokok anggur di Tuscany pada waktu keemasan, dengan pokok saiprus dan bukit bergelombang. Sesuai untuk kilang wain, label wain, acara pencicipan atau restoran Itali.",
+      "fruit-market": "Gerai pasar yang penuh dengan oren, lemon, anggur dan tembikai. Sesuai untuk kedai runcit, bar jus, pasar petani atau flyer penghantaran makanan.",
+      "macarons": "Barisan macaron pastel dalam warna merah jambu, pistachio, lavender dan lemon di atas kaunter marmar. Sesuai untuk kedai pastri, menu pencuci mulut atau cenderamata perkahwinan. Warna pastel mempunyai kontras yang rendah, jadi tingkatkan keterlihatan QR jika telefon lambat mengimbasnya.",
+      "ramen": "Semangkuk ramen yang berasap dengan telur separuh masak, chashu, daun bawang dan nori, dilihat dari atas. Sesuai untuk kedai ramen, menu kedai mi atau trak makanan.",
+      "latte-art": "Meja kafe dilihat dari atas, dengan seni latte, croissant dan biji kopi di atas kayu gelap. Sesuai untuk kad meja kedai kopi, kad kesetiaan, beg pemanggang kopi atau menu sarapan.",
+      "sushi": "Hidangan sushi dilihat dari atas dengan salmon, tuna dan gulung di atas batu sabak, bersama sepit makan. Sesuai untuk menu restoran sushi, beg penghantaran atau kotak bungkus.",
+      "citrus-slices": "Hirisan oren, lemon, limau nipis dan limau gedang di atas pinggan teal gelap. Sesuai untuk bar jus, menu koktel, label minuman ringan atau pasar musim panas.",
+      "breakfast-bowl": "Yogurt dengan beri biru, strawberi, granola dan pudina, dilihat dari atas. Sesuai untuk kafe brunch, kedai makanan kesihatan, jenama granola atau bar snek gim.",
+      "matcha": "Semangkuk matcha hijau terang dengan pengacau buluh dan manisan di atas kain linen. Sesuai untuk kedai teh, kafe Jepun, jenama matcha atau menu brunch yang tenang.",
+      "bakery-bread": "Roti sourdough dan baguette dengan kerak keemasan serta taburan tepung di atas kain linen. Sesuai untuk kedai roti, beg roti, gerai pasar petani atau menu deli.",
+      "street-tacos": "Taco dengan lobak merah, ketumbar, limau nipis dan salsa di atas meja jubin yang cerah. Sesuai untuk taqueria, trak makanan, menu restoran Mexico atau festival makanan jalanan.",
+      "spice-market": "Mangkuk dan longgokan kunyit, paprika, kunyit bunga dan buah pelaga di gerai pasar, dilihat dari atas. Sesuai untuk restoran India, kedai rempah atau kelas memasak.",
+      "dim-sum": "Pengukus buluh berisi dumpling, pau dan siu mai bersama cawan teh dan wap yang naik. Sesuai untuk restoran dim sum, makanan bawa pulang Cina, rumah teh atau pesta makanan.",
+      "talavera": "Tembikar putih berkilat yang dilukis dengan bunga berani dalam warna biru kobalt, kuning dan hijau, seperti Talavera Mexico. Sesuai untuk restoran Mexico, kedai tembikar, penjual jubin atau gerai pasar.",
+      "papel-picado": "Barisan sepanduk kertas potong berwarna-warni dengan potongan bunga yang digantung merentasi halaman dalam yang cerah. Sesuai untuk fiesta, restoran Mexico, acara Hari Orang Mati atau jemputan parti.",
+      "zellige": "Jubin buatan tangan yang berkilat dalam warna hijau zamrud, biru kobalt dan putih membentuk bintang lapan bucu, seperti zellige Maghribi. Sesuai untuk kedai jubin, restoran Maghribi, hammam atau rumah tamu.",
+      "azulejo": "Jubin biru dan putih yang dilukis tangan dengan bunga berhias, seperti azulejo Portugis. Sesuai untuk kafe Portugis, kedai jubin, restoran makanan laut atau panduan pelancongan.",
+      "wax-print": "Bulatan, daun dan bentuk yang berani dalam warna oren, teal, kuning dan hitam, seperti kain cetakan lilin Afrika Barat. Sesuai untuk label fesyen, kedai kain, pesta atau restoran.",
+      "truck-art": "Bunga, burung merak dan sempadan geometri yang terang dalam warna merah, hijau, kuning dan biru berkilat, seperti seni lori Asia Selatan. Sesuai untuk gerai makanan jalanan, kedai chai, pesta atau jenama yang berwarna-warni.",
+      "iznik": "Jubin Uthmaniyyah dengan bunga tulip, anyelir dan daun dalam warna turquoise, biru kobalt dan merah tomato di atas latar putih. Sesuai untuk restoran Turki, kedai seramik, muzium atau lawatan warisan.",
+      "blue-white-porcelain": "Gelung teratai dan awan yang dilukis dalam warna biru kobalt pada porselin putih berkilat. Sesuai untuk restoran Cina, rumah teh, kedai barangan antik atau muzium.",
+      "shibori": "Kapas celup indigo dengan corak lipatan dan ikatan dalam warna biru tua dan putih, seperti shibori Jepun. Sesuai untuk studio tekstil, label pakaian, kedai Jepun atau bengkel pewarnaan.",
+      "batik": "Bunga dan burung rintang lilin dalam warna indigo, coklat dan krim dengan garisan retak halus, seperti batik Indonesia. Sesuai untuk kedai kain, restoran Indonesia, label fesyen atau pameran kraf.",
+      "christmas-ornaments": "Bebola kaca, dahan pain, beri merah dan lampu pari-pari keemasan dalam kabur yang lembut. Sesuai untuk kad Krismas, menu musim cuti, tag hadiah atau jualan Disember.",
+      "winter-cabin": "Sebuah pondok kayu balak yang bersalji pada waktu malam dengan lampu yang hangat, pokok Krismas dan salji yang turun. Sesuai untuk jemputan Krismas, pondok ski, pasar musim sejuk atau penginapan percutian.",
+      "halloween": "Tanglung labu yang bercahaya di ladang labu di bawah bulan purnama, menyeramkan tetapi comel. Sesuai untuk parti Halloween, rumah berhantu, kedai kostum atau menu Oktober.",
+      "spring-blossom": "Pokok sakura yang mekar sepenuhnya di tepi terusan, dengan kelopak yang berterbangan dalam cahaya merah jambu yang lembut. Sesuai untuk pesta musim bunga, kedai bunga atau majlis perkahwinan. Warna merah jambu lembut ini rendah kontrasnya, jadi tingkatkan keterlihatan QR jika telefon lambat mengimbasnya.",
+      "diwali": "Ratusan pelita minyak yang bercahaya, corak rangoli dan kalungan bunga marigold di halaman dalam pada waktu malam. Sesuai untuk kad Deepavali, kotak manisan, menu perayaan atau sambutan komuniti.",
+      "lunar-new-year": "Tanglung kertas merah dan bunga plum dengan sentuhan emas dalam cahaya perayaan yang hangat. Sesuai untuk kad Tahun Baharu Cina, sampul merah, menu perayaan restoran atau perarakan.",
+      "valentines": "Bunga ros merah dan merah jambu, kelopak bunga dan coklat berbentuk hati di atas sutera krim. Sesuai untuk kad Valentine, kedai bunga, kotak coklat atau makan malam berdua.",
+      "easter-eggs": "Telur berwarna pastel yang dilukis dalam sarang bersama bunga tulip dan daisi dalam cahaya pagi yang lembut. Sesuai untuk pemburuan telur Paskah, kedai roti atau jualan musim bunga. Warna pastel ini rendah kontrasnya, jadi tingkatkan keterlihatan QR jika telefon lambat mengimbasnya.",
+      "holi": "Awan serbuk warna merah jambu, kuning, hijau dan biru yang meletus di hadapan dinding putih. Sesuai untuk parti Holi, pesta musim bunga, acara tarian atau jenama yang berwarna-warni.",
+      "summer-beach": "Payung berjalur, papan luncur dan kulit kerang di tepi air turquoise yang jernih pada hari yang cerah. Sesuai untuk bar tepi pantai, gerai aiskrim, sekolah luncur atau jualan musim panas.",
+      "harvest-table": "Labu, epal, gandum, lilin dan daun musim luruh di atas kain linen dalam cahaya keemasan yang hangat. Sesuai untuk makan malam Thanksgiving, pesta tuaian, kedai ladang atau menu musim luruh.",
+      "mid-autumn": "Tanglung kertas yang bercahaya, kuih bulan dan bunga osmanthus di bawah bulan purnama. Sesuai untuk kad Pesta Pertengahan Musim Luruh, kotak kuih bulan, kedai roti atau perarakan tanglung.",
+      "ramadan-lanterns": "Tanglung loyang berhias yang bercahaya di sebelah bulan sabit, buah kurma dan kain yang lembut. Sesuai untuk jemputan berbuka puasa, kad Aidilfitri, menu Ramadan restoran atau kotak kurma.",
+      "hanukkah": "Sebuah menorah yang bercahaya dengan lilin biru dan putih, dreidel perak dan syiling emas. Sesuai untuk kad Hanukkah, jemputan parti, tag hadiah atau jualan musim cuti.",
+      "new-year-fireworks": "Bunga api keemasan meletus di atas garis langit bandar pada tengah malam, terpantul di sungai. Sesuai untuk parti malam Tahun Baharu, acara kira detik, bar atau kad ucapan.",
+      "winter-frost": "Kristal fros dan kepingan salji pada tingkap dalam warna biru ais dan putih. Sesuai untuk jualan musim sejuk, gelanggang luncur ais atau kad musim cuti. Biru pucat pada latar putih rendah kontrasnya, jadi tingkatkan keterlihatan QR jika telefon lambat mengimbasnya.",
+      "sunken-city": "Tiang marmar sebuah bandar yang tenggelam di celah karang dan ikan, dengan sinar matahari dari permukaan. Sesuai untuk akuarium, buku fantasi, kedai menyelam atau parti bertema.",
+      "floating-islands": "Pulau terapung dengan air terjun, cerun hijau dan runtuhan purba di langit yang cerah. Sesuai untuk permainan, buku fantasi, taman tema atau acara permainan.",
+      "sky-castle": "Sebuah istana putih dengan menara tinggi di atas awan di bawah matahari terbenam yang keemasan. Sesuai untuk novel fantasi, parti kanak-kanak, majlis perkahwinan atau pelancaran permainan.",
+      "dragon-lair": "Seekor naga yang sedang tidur di atas longgokan syiling emas dalam gua yang luas, diterangi hablur bercahaya. Sesuai untuk kedai permainan papan, buku fantasi, kelab permainan meja atau malam permainan.",
+      "crystal-cave": "Sebuah gua luas dengan hablur ungu dan biru yang gergasi serta alur cahaya. Sesuai untuk kedai hablur, permainan fantasi, persembahan silap mata atau kelab malam.",
+      "glowing-mushrooms": "Hutan terpesona dengan cendawan bercahaya, kelip-kelip dan lumut pada waktu senja. Sesuai untuk buku fantasi, festival, sesi bercerita kanak-kanak atau bilik melarikan diri.",
+      "steampunk": "Sebuah bilik mesin dengan gear loyang, paip tembaga dan tolok di bawah cahaya lampu yang hangat. Sesuai untuk tukang jam, ruang pembuat, konvensyen steampunk atau kilang bir kraf.",
+      "space-nebula": "Nebula berwarna-warni dengan bintang dan sebuah planet bergelang di angkasa lepas. Sesuai untuk planetarium, pameran sains, buku fiksyen sains atau pelancaran teknologi.",
+      "ice-palace": "Istana ais berkilauan dengan menara beku dan tiang ais dalam cahaya biru pucat serta salji yang berterbangan. Sesuai untuk parti musim sejuk atau persembahan luncur ais. Warna biru pucat mempunyai kontras yang rendah, jadi tingkatkan keterlihatan QR jika telefon lambat membacanya.",
+      "alien-planet": "Sebuah planet yang pelik dengan tumbuhan seperti karang, dua bulan dan langit pastel. Sesuai untuk buku fiksyen sains, permainan, muzium sains atau parti bertema angkasa.",
+      "potion-shop": "Kedai ahli sihir dengan rak botol ramuan bercahaya, herba kering, lilin dan buku lama. Sesuai untuk bar koktel, bilik melarikan diri, kedai buku atau parti Halloween.",
+      "fairy-village": "Rumah cendawan berpintu bulat, tanglung dan bunga dalam taman berlumut. Sesuai untuk parti kanak-kanak, kedai mainan, pusat taman atau buku kanak-kanak.",
+      "surreal-dreamscape": "Tangga menuju awan merah jambu, sebuah pintu keseorangan di atas laut yang tenang dan bulan pucat yang besar. Sesuai untuk galeri, keluaran muzik atau malam puisi. Warna pastel mempunyai kontras yang rendah, jadi tingkatkan keterlihatan QR jika telefon lambat membacanya."
+    }
+  },
+  "mockups": {
+    "seeItOn": "Lihat pada…",
+    "title": "Lihat hasilnya",
+    "description": "Kod anda pada barangan sebenar, pada saiz cetakan masing-masing. Muat turun mana-mana satu sebagai PNG.",
+    "sceneOf": "{index, number} daripada {count, number}",
+    "previous": "Babak sebelumnya",
+    "next": "Babak seterusnya",
+    "preparing": "Meletakkan kod anda…",
+    "couldntMake": "Tidak dapat meletakkan kod anda dalam babak ini. Cuba lagi.",
+    "printedAtCm": "Dicetak selebar {width, number} cm",
+    "printedAtIn": "Dicetak selebar {width, number} in",
+    "scansFrom": {
+      "cm": "boleh diimbas dari sekitar {distance, number} cm",
+      "m": "boleh diimbas dari sekitar {distance, number} m",
+      "in": "boleh diimbas dari sekitar {distance, number} in",
+      "ft": "boleh diimbas dari sekitar {distance, number} kaki"
+    },
+    "tooDense": "Pada saiz ini, setiap titik ialah {module, number} mm, kurang daripada {min, number} mm yang diperlukan telefon. Pendekkan kandungan atau cetak dengan saiz lebih besar.",
+    "downloadSize": "PNG, {width, number, ::group-off} × {height, number, ::group-off} px",
+    "download": "Muat turun PNG",
+    "downloaded": "Mockup dimuat turun",
+    "subjects": {
+      "tableTent": {
+        "name": "Kad meja",
+        "alt": "Kad meja berlipat di atas meja kafe dengan kod QR anda dicetak di bahagian hadapannya"
+      },
+      "menu": {
+        "name": "Menu",
+        "alt": "Kad menu di atas meja restoran batu tulis dengan kod QR anda dicetak berhampiran bahagian bawah"
+      },
+      "poster": {
+        "name": "Poster",
+        "alt": "Poster A2 berbingkai di dinding dengan kod QR anda dicetak padanya"
+      },
+      "flyer": {
+        "name": "Risalah",
+        "alt": "Risalah A5 yang dipinkan pada papan gabus dengan kod QR anda dicetak padanya"
+      },
+      "businessCard": {
+        "name": "Kad perniagaan",
+        "alt": "Kad perniagaan dengan kod QR anda dicetak padanya"
+      },
+      "productLabel": {
+        "name": "Label produk",
+        "alt": "Kotak produk kraf dengan kod QR anda pada label segi empat sama di bahagian hadapannya"
+      },
+      "shippingBox": {
+        "name": "Kotak penghantaran",
+        "alt": "Kotak penghantaran kadbod dengan kod QR anda pada label di bahagian atasnya"
+      },
+      "tee": {
+        "name": "Baju-T",
+        "alt": "Baju-T kelabu dibentangkan rata dengan kod QR anda dicetak pada bahagian dada"
+      },
+      "toteBag": {
+        "name": "Beg tote",
+        "alt": "Beg tote kanvas tergantung pada dinding dengan kod QR anda dicetak di bahagian hadapannya"
+      },
+      "laptopSticker": {
+        "name": "Pelekat komputer riba",
+        "alt": "Komputer riba tertutup dengan kod QR anda pada pelekat segi empat sama di penutupnya"
+      },
+      "shopWindow": {
+        "name": "Tingkap kedai",
+        "alt": "Tingkap kedai dengan kod QR anda pada pelekat di atas cermin"
+      },
+      "sidewalkSign": {
+        "name": "Papan tanda kaki lima",
+        "alt": "Papan tanda kaki lima kayu di luar kafe dengan kod QR anda pada posternya"
+      },
+      "eventTicket": {
+        "name": "Tiket acara",
+        "alt": "Tiket acara kertas dengan kod QR anda dicetak pada bahagian kepingnya"
+      },
+      "weddingInvitation": {
+        "name": "Kad jemputan kahwin",
+        "alt": "Kad jemputan kahwin berwarna krim di atas alas meja linen dengan kod QR anda dicetak padanya"
+      },
+      "nameBadge": {
+        "name": "Tag nama",
+        "alt": "Tag nama pada tali leher dengan kod QR anda dicetak pada kadnya"
+      },
+      "coaster": {
+        "name": "Alas cawan",
+        "alt": "Alas cawan minuman di atas kaunter bar dengan kod QR anda dicetak padanya"
+      },
+      "wifiCard": {
+        "name": "Kad Wi-Fi",
+        "alt": "Kad kecil dalam pemegang kayu di atas kaunter kafe dengan kod QR anda dicetak padanya"
+      },
+      "postcard": {
+        "name": "Poskad",
+        "alt": "Poskad di atas meja dengan kod QR anda dicetak padanya"
+      }
     }
   }
 }

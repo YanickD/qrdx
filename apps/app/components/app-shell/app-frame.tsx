@@ -2,25 +2,15 @@
 
 import { cleanFonts } from "@repo/design-system/lib/clean-fonts";
 import { cn } from "@repo/design-system/lib/utils";
-import { type ReactNode, useCallback, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import type { Meter } from "@/app/(app)/settings/usage/_lib/meters";
 import { AppSidebar } from "./app-sidebar";
 import { AppTopBar } from "./app-topbar";
 import type { ShellData } from "./shell-data";
 import { useDarkDefault } from "./use-dark-default";
 
-const COLLAPSED_KEY = "qrdx:sidebar-collapsed";
-
-/** Below this width the side column is the icon rail whatever was chosen (styles/clean-app.css). */
+/** Below this width the side column is the icon rail (styles/clean-app.css). */
 const RAIL_QUERY = "(max-width: 1179px)";
-
-function readCollapsed(): boolean {
-  try {
-    return window.localStorage.getItem(COLLAPSED_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
 
 /** Whether the window is narrow enough that the side column is a rail. */
 function useNarrow(): boolean {
@@ -38,10 +28,10 @@ function useNarrow(): boolean {
 /**
  * The app's frame, in the clean look (styles/clean-app.css): the side column
  * (full height: the logo on top, the areas' links, then the workspace
- * switcher, the notices and Collapse) beside the page column (a 56px top bar,
- * then the page). The column is 248px, a 64px rail of icons below 1180px
- * or when collapsed (remembered in this browser); below 768px it opens as
- * a drawer from the top bar instead. The root carries .qx-clean and
+ * switcher and the notices) beside the page column (a 56px top bar, then the
+ * page). The column is 248px, a 64px rail of icons below 1180px; below 768px
+ * it opens as a drawer from the top bar instead. It doesn't collapse by
+ * choice (owner, 14 Dec 2026). The root carries .qx-clean and
  * .qx-app, so every page in it and what they portal share the tokens.
  */
 export function AppFrame({
@@ -60,18 +50,7 @@ export function AppFrame({
   notice?: ReactNode;
   children: ReactNode;
 }) {
-  const [collapsed, setCollapsedState] = useState(false);
-  useEffect(() => setCollapsedState(readCollapsed()), []);
-  const setCollapsed = useCallback((next: boolean) => {
-    setCollapsedState(next);
-    try {
-      window.localStorage.setItem(COLLAPSED_KEY, next ? "1" : "0");
-    } catch {
-      // Blocked storage: it stays as chosen until the page reloads.
-    }
-  }, []);
-  const narrow = useNarrow();
-  const rail = collapsed || narrow;
+  const rail = useNarrow();
   useDarkDefault();
 
   return (
@@ -80,10 +59,7 @@ export function AppFrame({
     // window (the column is a drawer there). --app-sidebar-width (set by the
     // stylesheet for each shape) is what the column takes, so fixed layers
     // over the page (the lists' selection bar) centre on the page beside it.
-    <div
-      className={cn(cleanFonts, "qx-clean qx-app qa-calm qa-frame")}
-      data-rail={collapsed ? "on" : "off"}
-    >
+    <div className={cn(cleanFonts, "qx-clean qx-app qa-calm qa-frame")}>
       <aside
         className={cn("qa-side", rail && "qa-rail")}
         data-state={rail ? "collapsed" : "expanded"}
@@ -91,8 +67,6 @@ export function AppFrame({
         <AppSidebar
           collapsed={rail}
           limitWarnings={limitWarnings}
-          // The rail below 1180px isn't a choice: no toggle to expand into.
-          onCollapsedChange={setCollapsed}
           shell={shell}
         />
       </aside>

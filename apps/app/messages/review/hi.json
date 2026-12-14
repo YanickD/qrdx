@@ -471,6 +471,10 @@
     "source": "ed2090a501e2",
     "status": "reviewed"
   },
+  "nav.getProDialog.highlights.pro.readyArt": {
+    "source": "de0d277d776f",
+    "status": "machine"
+  },
   "nav.getProDialog.highlights.pro.unlimited": {
     "source": "2dba8c64509b",
     "status": "reviewed"
@@ -4483,6 +4487,314 @@
     "source": "541dde6d03d0",
     "status": "machine"
   },
+  "qrScenes.metaTitle": {
+    "source": "4fc320aaffe3",
+    "status": "machine"
+  },
+  "qrScenes.metaDescription": {
+    "source": "7a67850e8ed1",
+    "status": "machine"
+  },
+  "qrScenes.crumb": {
+    "source": "ab5a8ed0b1ac",
+    "status": "machine"
+  },
+  "qrScenes.title": {
+    "source": "735b869238f2",
+    "status": "machine"
+  },
+  "qrScenes.intro1": {
+    "source": "edbef80e5871",
+    "status": "machine"
+  },
+  "qrScenes.intro2": {
+    "source": "405a57fab43c",
+    "status": "machine"
+  },
+  "qrScenes.toolLabel": {
+    "source": "8aaa851b2f5b",
+    "status": "machine"
+  },
+  "qrScenes.howTitle": {
+    "source": "9c870aa6e5e9",
+    "status": "machine"
+  },
+  "qrScenes.howSub": {
+    "source": "5f5ab5919430",
+    "status": "machine"
+  },
+  "qrScenes.steps.linkTitle": {
+    "source": "8275f7c22a05",
+    "status": "machine"
+  },
+  "qrScenes.steps.linkText": {
+    "source": "ed139fa76a61",
+    "status": "machine"
+  },
+  "qrScenes.steps.sceneTitle": {
+    "source": "b5182520709c",
+    "status": "machine"
+  },
+  "qrScenes.steps.sceneText": {
+    "source": "949393335724",
+    "status": "machine"
+  },
+  "qrScenes.steps.turnTitle": {
+    "source": "1a2565974c82",
+    "status": "machine"
+  },
+  "qrScenes.steps.turnText": {
+    "source": "5408bb2aae3c",
+    "status": "machine"
+  },
+  "qrScenes.steps.shareTitle": {
+    "source": "32d88c512430",
+    "status": "machine"
+  },
+  "qrScenes.steps.shareText": {
+    "source": "e1838dabb192",
+    "status": "machine"
+  },
+  "qrScenes.facts.static": {
+    "source": "4292e5466cb8",
+    "status": "machine"
+  },
+  "qrScenes.facts.stored": {
+    "source": "fe4f9add0cbe",
+    "status": "machine"
+  },
+  "qrScenes.facts.hash": {
+    "source": "d08fd4800aed",
+    "status": "machine"
+  },
+  "qrScenes.faqTitle": {
+    "source": "f22c4830d19e",
+    "status": "machine"
+  },
+  "qrScenes.faq.scanQuestion": {
+    "source": "64fb619dff12",
+    "status": "machine"
+  },
+  "qrScenes.faq.scanAnswer": {
+    "source": "f8e43435d181",
+    "status": "machine"
+  },
+  "qrScenes.faq.privateQuestion": {
+    "source": "d1d06faa6214",
+    "status": "machine"
+  },
+  "qrScenes.faq.privateAnswer": {
+    "source": "05fe50aeb80d",
+    "status": "machine"
+  },
+  "qrScenes.faq.codeQuestion": {
+    "source": "d32a940fa603",
+    "status": "machine"
+  },
+  "qrScenes.faq.codeAnswer": {
+    "source": "a8142bfdaf8d",
+    "status": "machine"
+  },
+  "qrScenes.faq.changeQuestion": {
+    "source": "b258516f5344",
+    "status": "machine"
+  },
+  "qrScenes.faq.changeAnswer": {
+    "source": "52fea7fc60b6",
+    "status": "machine"
+  },
+  "qrScenes.faq.downloadQuestion": {
+    "source": "0a2a387f03aa",
+    "status": "machine"
+  },
+  "qrScenes.faq.downloadAnswer": {
+    "source": "7cb10bd22228",
+    "status": "machine"
+  },
+  "qrScenes.faq.linksQuestion": {
+    "source": "8107623851d0",
+    "status": "machine"
+  },
+  "qrScenes.faq.linksAnswer": {
+    "source": "9eebb60f2099",
+    "status": "machine"
+  },
+  "qrScenes.faq.webglQuestion": {
+    "source": "61538631701b",
+    "status": "machine"
+  },
+  "qrScenes.faq.webglAnswer": {
+    "source": "b42f43d0fead",
+    "status": "machine"
+  },
+  "qrScenes.scenes.rooftops.name": {
+    "source": "2f7aa0456b4f",
+    "status": "machine"
+  },
+  "qrScenes.scenes.rooftops.line": {
+    "source": "f11a13fe91ea",
+    "status": "machine"
+  },
+  "qrScenes.scenes.towers.name": {
+    "source": "471b9b621a96",
+    "status": "machine"
+  },
+  "qrScenes.scenes.towers.line": {
+    "source": "9e61b006dce6",
+    "status": "machine"
+  },
+  "qrScenes.scenes.books.name": {
+    "source": "9da7f76bc81d",
+    "status": "machine"
+  },
+  "qrScenes.scenes.books.line": {
+    "source": "c368aea5c6fd",
+    "status": "machine"
+  },
+  "qrScenes.scenes.gifts.name": {
+    "source": "67a025d8b0ec",
+    "status": "machine"
+  },
+  "qrScenes.scenes.gifts.line": {
+    "source": "f7083fdbb02b",
+    "status": "machine"
+  },
+  "qrScenes.tool.linkLabel": {
+    "source": "0afdb9bcf849",
+    "status": "machine"
+  },
+  "qrScenes.tool.linkPlaceholder": {
+    "source": "66dfeeedabf1",
+    "status": "machine"
+  },
+  "qrScenes.tool.linkHint": {
+    "source": "e20516bb6ed2",
+    "status": "machine"
+  },
+  "qrScenes.tool.draw": {
+    "source": "c54c22eb3c02",
+    "status": "machine"
+  },
+  "qrScenes.tool.example": {
+    "source": "25af900cdf59",
+    "status": "machine"
+  },
+  "qrScenes.tool.errors.empty": {
+    "source": "e639736243f5",
+    "status": "machine"
+  },
+  "qrScenes.tool.errors.notALink": {
+    "source": "9b0465ae26f7",
+    "status": "machine"
+  },
+  "qrScenes.tool.errors.notHttp": {
+    "source": "3b5d05889d30",
+    "status": "machine"
+  },
+  "qrScenes.tool.errors.tooLong": {
+    "source": "bf01d86d8246",
+    "status": "machine"
+  },
+  "qrScenes.tool.sceneLegend": {
+    "source": "477e5af2fd7e",
+    "status": "machine"
+  },
+  "qrScenes.tool.canvasLabel": {
+    "source": "96b01c64eff9",
+    "status": "machine"
+  },
+  "qrScenes.tool.loading": {
+    "source": "b63c3460b9b1",
+    "status": "machine"
+  },
+  "qrScenes.tool.stateAngle": {
+    "source": "a013202e8e93",
+    "status": "machine"
+  },
+  "qrScenes.tool.stateTurning": {
+    "source": "40635860a307",
+    "status": "machine"
+  },
+  "qrScenes.tool.stateFacing": {
+    "source": "23beb3c5adb1",
+    "status": "machine"
+  },
+  "qrScenes.tool.turn": {
+    "source": "10971364da7e",
+    "status": "machine"
+  },
+  "qrScenes.tool.turnBack": {
+    "source": "c89d0a563cc8",
+    "status": "machine"
+  },
+  "qrScenes.tool.turnHint": {
+    "source": "44b20d7262f2",
+    "status": "machine"
+  },
+  "qrScenes.tool.shareLegend": {
+    "source": "29887a5ff984",
+    "status": "machine"
+  },
+  "qrScenes.tool.copyLink": {
+    "source": "dbf362d4f210",
+    "status": "machine"
+  },
+  "qrScenes.tool.copied": {
+    "source": "8d525e5f158b",
+    "status": "machine"
+  },
+  "qrScenes.tool.copyFailed": {
+    "source": "55cbc7aff930",
+    "status": "machine"
+  },
+  "qrScenes.tool.share": {
+    "source": "29887a5ff984",
+    "status": "machine"
+  },
+  "qrScenes.tool.shareTitle": {
+    "source": "1fe87fc5803e",
+    "status": "machine"
+  },
+  "qrScenes.tool.shareFailed": {
+    "source": "7b80a16cd9f8",
+    "status": "machine"
+  },
+  "qrScenes.tool.downloadLegend": {
+    "source": "d6eafe823591",
+    "status": "machine"
+  },
+  "qrScenes.tool.downloadPicture": {
+    "source": "9a1c54f55e7c",
+    "status": "machine"
+  },
+  "qrScenes.tool.downloadPictureNote": {
+    "source": "38d87b610700",
+    "status": "machine"
+  },
+  "qrScenes.tool.downloadCodePng": {
+    "source": "381d723b646e",
+    "status": "machine"
+  },
+  "qrScenes.tool.downloadCodeSvg": {
+    "source": "f72aa3bb3266",
+    "status": "machine"
+  },
+  "qrScenes.tool.downloadFailed": {
+    "source": "a3a157be2a86",
+    "status": "machine"
+  },
+  "qrScenes.tool.fallbackNote": {
+    "source": "590afcdff036",
+    "status": "machine"
+  },
+  "qrScenes.tool.fallbackCode": {
+    "source": "56ee84965a99",
+    "status": "machine"
+  },
+  "qrScenes.tool.fallbackExample": {
+    "source": "c021656b4d37",
+    "status": "machine"
+  },
   "ai.metaTitle": {
     "source": "92de12b2c95a",
     "status": "machine"
@@ -4701,6 +5013,10 @@
   },
   "aiArt.aiArtPresetGallery.allStyles": {
     "source": "eacdb070abc4",
+    "status": "machine"
+  },
+  "aiArt.aiArtPresetGallery.aboutStyle": {
+    "source": "af7c234811f4",
     "status": "machine"
   },
   "aiArt.aiArtResult.yourQrArtWillAppear": {
@@ -5557,6 +5873,146 @@
   },
   "editor.actionBar.downloadDialog.finishedSizeOnPage": {
     "source": "af4705c86c34",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.tile": {
+    "source": "fcffba982815",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.hint": {
+    "source": "f976afd0c456",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.kind": {
+    "source": "ccdd25d4230f",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.picture": {
+    "source": "40c3d532de2d",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.print": {
+    "source": "6a100971e2cd",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.pictureHint": {
+    "source": "41cd10d221fb",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.eyesRedrawn": {
+    "source": "633470227c40",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.printHint": {
+    "source": "d7a05437308b",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.raised": {
+    "source": "b4a8bf1f6b29",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.raiseDark": {
+    "source": "90eb17646db9",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.raiseLight": {
+    "source": "5dede14117b3",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.blockHeight": {
+    "source": "cc3bf438e0ff",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.heights.low": {
+    "source": "f793de205ead",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.heights.medium": {
+    "source": "8e588cd18774",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.heights.high": {
+    "source": "c4ebc6d4a583",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.view": {
+    "source": "dcc839a4015c",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.viewFront": {
+    "source": "a61759020289",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.viewCorner": {
+    "source": "adfde70bdb68",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.file": {
+    "source": "50009ce1da4d",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.basePlate": {
+    "source": "a44ad62078c0",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.moduleSize": {
+    "source": "6c362f91b5bb",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.moduleHeight": {
+    "source": "9233dd602565",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.base": {
+    "source": "7b47361aad19",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.stl": {
+    "source": "cc838da0224d",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.threeMf": {
+    "source": "5a0fdf44a564",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.stlHint": {
+    "source": "8cc1608c04bb",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.oneColor": {
+    "source": "7876f6a35660",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.threeMfHint": {
+    "source": "949945190bc9",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.widthRange": {
+    "source": "7bf79b5379ce",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.cantEncode": {
+    "source": "f9722b23912b",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.previewFailed": {
+    "source": "f8b9d0cea6c8",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.previewPicture": {
+    "source": "9568a3bb8b2e",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.previewPrint": {
+    "source": "f8f0ea22efc5",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.pictureFormat": {
+    "source": "6cbe761ba9c4",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.threeD.totalHeight": {
+    "source": "bfe2eca40179",
     "status": "machine"
   },
   "editor.actionBar.editButton.edit": {
@@ -6625,6 +7081,138 @@
   },
   "editor.art.aiArtDownload.couldntTurnThisImageInto": {
     "source": "7dd641c48261",
+    "status": "machine"
+  },
+  "editor.art.artPrint.printPng": {
+    "source": "0a86ade48418",
+    "status": "machine"
+  },
+  "editor.art.artPrint.printPngDetail": {
+    "source": "ad152055974a",
+    "status": "machine"
+  },
+  "editor.art.artPrint.printPack": {
+    "source": "2d84c82ee07f",
+    "status": "machine"
+  },
+  "editor.art.artPrint.printPackDetail": {
+    "source": "a1fde84f811e",
+    "status": "machine"
+  },
+  "editor.art.artPrint.downloadPrintPng": {
+    "source": "8e9fc0b1d9c3",
+    "status": "machine"
+  },
+  "editor.art.artPrint.downloadPrintPack": {
+    "source": "3c5af592d2b4",
+    "status": "machine"
+  },
+  "editor.art.artPrint.description": {
+    "source": "1a19dafc7c05",
+    "status": "machine"
+  },
+  "editor.art.artPrint.printNote": {
+    "source": "fafd62210d38",
+    "status": "machine"
+  },
+  "editor.art.artPrint.packNote": {
+    "source": "948ca366ceb0",
+    "status": "machine"
+  },
+  "editor.art.artPrint.didntPass": {
+    "source": "f5dfbd5ebe96",
+    "status": "machine"
+  },
+  "editor.art.artPrint.downloadDelivered": {
+    "source": "e5b48adadd18",
+    "status": "machine"
+  },
+  "editor.art.artPrint.couldntPrepare": {
+    "source": "ec32251abdd9",
+    "status": "machine"
+  },
+  "editor.art.artPrint.step.locate": {
+    "source": "685a48a45cb0",
+    "status": "machine"
+  },
+  "editor.art.artPrint.step.resample": {
+    "source": "06a293d9f1c4",
+    "status": "machine"
+  },
+  "editor.art.artPrint.step.correct": {
+    "source": "3269077688ab",
+    "status": "machine"
+  },
+  "editor.art.artPrint.step.check": {
+    "source": "53d23d34ccb1",
+    "status": "machine"
+  },
+  "editor.art.artPrint.step.encode": {
+    "source": "f7e318edaa18",
+    "status": "machine"
+  },
+  "editor.art.artPrint.step.pack": {
+    "source": "7013af945a40",
+    "status": "machine"
+  },
+  "editor.art.artPrint.view": {
+    "source": "dcc839a4015c",
+    "status": "machine"
+  },
+  "editor.art.artPrint.art": {
+    "source": "75df3579c730",
+    "status": "machine"
+  },
+  "editor.art.artPrint.plainCode": {
+    "source": "57af3169fdb4",
+    "status": "machine"
+  },
+  "editor.art.artPrint.plainCodeAlt": {
+    "source": "d903e80306cb",
+    "status": "machine"
+  },
+  "editor.art.artPrint.readme.title": {
+    "source": "73fbff1a980b",
+    "status": "machine"
+  },
+  "editor.art.artPrint.readme.inside": {
+    "source": "8dfe01f41460",
+    "status": "machine"
+  },
+  "editor.art.artPrint.readme.png": {
+    "source": "e503dfda360f",
+    "status": "machine"
+  },
+  "editor.art.artPrint.readme.pdf": {
+    "source": "e125274e2df6",
+    "status": "machine"
+  },
+  "editor.art.artPrint.readme.jpg": {
+    "source": "ba3074220694",
+    "status": "machine"
+  },
+  "editor.art.artPrint.readme.svg": {
+    "source": "498ba5fc6795",
+    "status": "machine"
+  },
+  "editor.art.artPrint.readme.self": {
+    "source": "565644d41450",
+    "status": "machine"
+  },
+  "editor.art.artPrint.readme.distance": {
+    "source": "388d5026beae",
+    "status": "machine"
+  },
+  "editor.art.artPrint.readme.larger": {
+    "source": "8afc571f7242",
+    "status": "machine"
+  },
+  "editor.art.artPrint.readme.opens": {
+    "source": "e6466702072f",
+    "status": "machine"
+  },
+  "editor.art.artPrint.readme.madeWith": {
+    "source": "c6edf87473e4",
     "status": "machine"
   },
   "editor.art.aiArtPanel.style": {
@@ -23083,6 +23671,22 @@
     "source": "9155878310b0",
     "status": "machine"
   },
+  "app.dashboard.codes.readyArtCard.title": {
+    "source": "87217f09135f",
+    "status": "machine"
+  },
+  "app.dashboard.codes.readyArtCard.description": {
+    "source": "ab897022d31e",
+    "status": "machine"
+  },
+  "app.dashboard.codes.readyArtCard.download": {
+    "source": "517e7f2db5ce",
+    "status": "machine"
+  },
+  "app.dashboard.codes.readyArtCard.designPage": {
+    "source": "6d9e21f44b4c",
+    "status": "machine"
+  },
   "app.dashboard.codes.nfcCard.nfcBusinessCard": {
     "source": "c511c7ef4f06",
     "status": "machine"
@@ -29447,14 +30051,6 @@
     "source": "e47ed0abc2c7",
     "status": "machine"
   },
-  "app.shell.appSidebar.expandSidebar": {
-    "source": "37a5d6485e10",
-    "status": "machine"
-  },
-  "app.shell.appSidebar.collapseSidebar": {
-    "source": "aab31cde23ba",
-    "status": "machine"
-  },
   "app.shell.appSidebar.upgrade": {
     "source": "7ec0261b8e8a",
     "status": "machine"
@@ -33231,6 +33827,10 @@
     "source": "bfd2df846e7c",
     "status": "reviewed"
   },
+  "auth.reasons.claimArt": {
+    "source": "38fd91e7c690",
+    "status": "machine"
+  },
   "auth.reasons.uploadFrame": {
     "source": "f74270b3a592",
     "status": "reviewed"
@@ -34995,6 +35595,22 @@
     "source": "807610197ca7",
     "status": "machine"
   },
+  "ogImages.qrScenes.label": {
+    "source": "75b2ee774764",
+    "status": "machine"
+  },
+  "ogImages.qrScenes.title": {
+    "source": "e12f7f22969d",
+    "status": "machine"
+  },
+  "ogImages.qrScenes.description": {
+    "source": "7873ac314374",
+    "status": "machine"
+  },
+  "ogImages.qrScenes.footer": {
+    "source": "d44d44426dbe",
+    "status": "machine"
+  },
   "ogImages.playground.label": {
     "source": "8b6d8e40753a",
     "status": "machine"
@@ -35017,6 +35633,1658 @@
   },
   "ogImages.statsReport.madeWithQrdx": {
     "source": "fe75f54e21c5",
+    "status": "machine"
+  },
+  "readyArt.metaTitle": {
+    "source": "186a3aea83f3",
+    "status": "machine"
+  },
+  "readyArt.metaDescription": {
+    "source": "e0c7d0af8565",
+    "status": "machine"
+  },
+  "readyArt.crumbAi": {
+    "source": "11fb682be0a0",
+    "status": "machine"
+  },
+  "readyArt.crumbArt": {
+    "source": "c08f6cd236cd",
+    "status": "machine"
+  },
+  "readyArt.crumbGallery": {
+    "source": "d21b326fb119",
+    "status": "machine"
+  },
+  "readyArt.title": {
+    "source": "876b40e7f30b",
+    "status": "machine"
+  },
+  "readyArt.titleRest": {
+    "source": "3e65dd49d261",
+    "status": "machine"
+  },
+  "readyArt.lede": {
+    "source": "ff561c05fcfe",
+    "status": "machine"
+  },
+  "readyArt.allowance": {
+    "source": "5fa0e79cf697",
+    "status": "machine"
+  },
+  "readyArt.fromStudio": {
+    "source": "cb111ba2537b",
+    "status": "machine"
+  },
+  "readyArt.search": {
+    "source": "74ecff8f471c",
+    "status": "machine"
+  },
+  "readyArt.searchLabel": {
+    "source": "009ec087c689",
+    "status": "machine"
+  },
+  "readyArt.category": {
+    "source": "292c06f0045a",
+    "status": "machine"
+  },
+  "readyArt.allCategories": {
+    "source": "9d5097a83710",
+    "status": "machine"
+  },
+  "readyArt.style": {
+    "source": "7e744141b40e",
+    "status": "machine"
+  },
+  "readyArt.allStyles": {
+    "source": "7009bdcf113b",
+    "status": "machine"
+  },
+  "readyArt.use": {
+    "source": "c36d819e7bc6",
+    "status": "machine"
+  },
+  "readyArt.anyUse": {
+    "source": "cbe95f4f7c5e",
+    "status": "machine"
+  },
+  "readyArt.color": {
+    "source": "3a9dfa58df63",
+    "status": "machine"
+  },
+  "readyArt.anyColor": {
+    "source": "93e6156227d5",
+    "status": "machine"
+  },
+  "readyArt.show": {
+    "source": "0df6f1cad36c",
+    "status": "machine"
+  },
+  "readyArt.clear": {
+    "source": "83b12c2216ef",
+    "status": "machine"
+  },
+  "readyArt.results": {
+    "source": "43148c6953ff",
+    "status": "machine"
+  },
+  "readyArt.empty": {
+    "source": "0e87826a53f7",
+    "status": "machine"
+  },
+  "readyArt.emptyAll": {
+    "source": "3754697427dc",
+    "status": "machine"
+  },
+  "readyArt.previous": {
+    "source": "a57b08a480b8",
+    "status": "machine"
+  },
+  "readyArt.next": {
+    "source": "1ff57a29d7c9",
+    "status": "machine"
+  },
+  "readyArt.pageOf": {
+    "source": "358e7bd1cd24",
+    "status": "machine"
+  },
+  "readyArt.ownTitle": {
+    "source": "3555f9e2b9f2",
+    "status": "machine"
+  },
+  "readyArt.ownText": {
+    "source": "cdf994aa537b",
+    "status": "machine"
+  },
+  "readyArt.ownButton": {
+    "source": "ee5172bb6578",
+    "status": "machine"
+  },
+  "readyArt.useCases.menu": {
+    "source": "93534e3e8a8d",
+    "status": "machine"
+  },
+  "readyArt.useCases.poster": {
+    "source": "1c73841afe31",
+    "status": "machine"
+  },
+  "readyArt.useCases.flyer": {
+    "source": "532704bc3aa5",
+    "status": "machine"
+  },
+  "readyArt.useCases.business-card": {
+    "source": "5699dea1d828",
+    "status": "machine"
+  },
+  "readyArt.useCases.packaging": {
+    "source": "0d62bb01df4e",
+    "status": "machine"
+  },
+  "readyArt.useCases.event": {
+    "source": "8d14f6e72de8",
+    "status": "machine"
+  },
+  "readyArt.useCases.wedding": {
+    "source": "8ca3e625dae1",
+    "status": "machine"
+  },
+  "readyArt.useCases.shop": {
+    "source": "ae71ba566c67",
+    "status": "machine"
+  },
+  "readyArt.useCases.social": {
+    "source": "65276eae5103",
+    "status": "machine"
+  },
+  "readyArt.useCases.travel": {
+    "source": "d2b98fb53714",
+    "status": "machine"
+  },
+  "readyArt.colors.red": {
+    "source": "ba19e9c3d5f4",
+    "status": "machine"
+  },
+  "readyArt.colors.orange": {
+    "source": "78e7771b8b46",
+    "status": "machine"
+  },
+  "readyArt.colors.yellow": {
+    "source": "19dd83f11752",
+    "status": "machine"
+  },
+  "readyArt.colors.green": {
+    "source": "d486dfbd5fb5",
+    "status": "machine"
+  },
+  "readyArt.colors.teal": {
+    "source": "fa15a5c1d610",
+    "status": "machine"
+  },
+  "readyArt.colors.blue": {
+    "source": "ec7d56a01607",
+    "status": "machine"
+  },
+  "readyArt.colors.purple": {
+    "source": "7d465fb9b931",
+    "status": "machine"
+  },
+  "readyArt.colors.pink": {
+    "source": "bd38ed773240",
+    "status": "machine"
+  },
+  "readyArt.colors.brown": {
+    "source": "18f285592896",
+    "status": "machine"
+  },
+  "readyArt.colors.black": {
+    "source": "c6cfe6e4f129",
+    "status": "machine"
+  },
+  "readyArt.colors.white": {
+    "source": "3495e757855a",
+    "status": "machine"
+  },
+  "readyArt.colors.grey": {
+    "source": "d4ac58091b02",
+    "status": "machine"
+  },
+  "readyArt.item.metaTitle": {
+    "source": "2897d2d22865",
+    "status": "machine"
+  },
+  "readyArt.item.metaDescription": {
+    "source": "54a7a3b5500c",
+    "status": "machine"
+  },
+  "readyArt.item.available": {
+    "source": "e674447337e8",
+    "status": "machine"
+  },
+  "readyArt.item.taken": {
+    "source": "c76e6790bc5b",
+    "status": "machine"
+  },
+  "readyArt.item.styleLabel": {
+    "source": "7e744141b40e",
+    "status": "machine"
+  },
+  "readyArt.item.categoryLabel": {
+    "source": "292c06f0045a",
+    "status": "machine"
+  },
+  "readyArt.item.linkLabel": {
+    "source": "f44e613ad8ad",
+    "status": "machine"
+  },
+  "readyArt.item.scanLabel": {
+    "source": "31d78d35c70a",
+    "status": "machine"
+  },
+  "readyArt.item.scanValue": {
+    "source": "585dbee33468",
+    "status": "machine"
+  },
+  "readyArt.item.scanHow": {
+    "source": "26ba0d5bfadc",
+    "status": "machine"
+  },
+  "readyArt.item.codeAlt": {
+    "source": "115d4f77b2b8",
+    "status": "machine"
+  },
+  "readyArt.item.previewTag": {
+    "source": "324b134f57c7",
+    "status": "machine"
+  },
+  "readyArt.item.previewNote": {
+    "source": "458b08519d2f",
+    "status": "machine"
+  },
+  "readyArt.item.artAlt": {
+    "source": "e199ef1890ad",
+    "status": "machine"
+  },
+  "readyArt.item.getTitle": {
+    "source": "41a1acbef296",
+    "status": "machine"
+  },
+  "readyArt.item.get.codeTitle": {
+    "source": "29dd22c59ac0",
+    "status": "machine"
+  },
+  "readyArt.item.get.code": {
+    "source": "1056e13fbd8f",
+    "status": "machine"
+  },
+  "readyArt.item.get.editTitle": {
+    "source": "e13870159756",
+    "status": "machine"
+  },
+  "readyArt.item.get.filesTitle": {
+    "source": "3928b4d17e3f",
+    "status": "machine"
+  },
+  "readyArt.item.get.onceTitle": {
+    "source": "6c02c08af2f8",
+    "status": "machine"
+  },
+  "readyArt.item.get.edit": {
+    "source": "0044968e6299",
+    "status": "machine"
+  },
+  "readyArt.item.get.files": {
+    "source": "a1087e9a0a35",
+    "status": "machine"
+  },
+  "readyArt.item.get.once": {
+    "source": "427edabe83aa",
+    "status": "machine"
+  },
+  "readyArt.item.claim": {
+    "source": "462c34421def",
+    "status": "machine"
+  },
+  "readyArt.item.signInToClaim": {
+    "source": "2ae5d35c8c59",
+    "status": "machine"
+  },
+  "readyArt.item.left": {
+    "source": "4107460c62e0",
+    "status": "machine"
+  },
+  "readyArt.item.usedFree": {
+    "source": "566a9f6bbc29",
+    "status": "machine"
+  },
+  "readyArt.item.usedMonth": {
+    "source": "e7dd9553deee",
+    "status": "machine"
+  },
+  "readyArt.item.seePlans": {
+    "source": "d989893356ee",
+    "status": "machine"
+  },
+  "readyArt.item.takenTitle": {
+    "source": "43f569829e05",
+    "status": "machine"
+  },
+  "readyArt.item.takenText": {
+    "source": "218cdd76e521",
+    "status": "machine"
+  },
+  "readyArt.item.makeLike": {
+    "source": "6938b7af9e7e",
+    "status": "machine"
+  },
+  "readyArt.item.yoursTitle": {
+    "source": "a669206f6acf",
+    "status": "machine"
+  },
+  "readyArt.item.yoursText": {
+    "source": "94d505a278b2",
+    "status": "machine"
+  },
+  "readyArt.item.openCode": {
+    "source": "b2e24d1d2658",
+    "status": "machine"
+  },
+  "readyArt.item.download": {
+    "source": "fa8f83dabf8b",
+    "status": "machine"
+  },
+  "readyArt.item.relatedTitle": {
+    "source": "ee548a882ea6",
+    "status": "machine"
+  },
+  "readyArt.item.relatedSub": {
+    "source": "9673f8cfae95",
+    "status": "machine"
+  },
+  "readyArt.item.dialog.title": {
+    "source": "462c34421def",
+    "status": "machine"
+  },
+  "readyArt.item.dialog.intro": {
+    "source": "1b88788564de",
+    "status": "machine"
+  },
+  "readyArt.item.dialog.workspace": {
+    "source": "87bb59ba2f92",
+    "status": "machine"
+  },
+  "readyArt.item.dialog.destination": {
+    "source": "3bcdc289903a",
+    "status": "machine"
+  },
+  "readyArt.item.dialog.destinationHint": {
+    "source": "76f2b77281c9",
+    "status": "machine"
+  },
+  "readyArt.item.dialog.confirm": {
+    "source": "3d4b24e9d259",
+    "status": "machine"
+  },
+  "readyArt.item.dialog.claiming": {
+    "source": "702f4ab2f2de",
+    "status": "machine"
+  },
+  "readyArt.item.dialog.cancel": {
+    "source": "19766ed6ccb2",
+    "status": "machine"
+  },
+  "readyArt.item.dialog.viewer": {
+    "source": "0aa6bd5b943d",
+    "status": "machine"
+  },
+  "readyArt.item.dialog.allowanceLeft": {
+    "source": "15cb24a7fcf4",
+    "status": "machine"
+  },
+  "readyArt.item.dialog.allowanceUsed": {
+    "source": "10209b073a85",
+    "status": "machine"
+  },
+  "readyArt.item.dialog.done": {
+    "source": "1fdb25924460",
+    "status": "machine"
+  },
+  "readyArt.item.errors.taken": {
+    "source": "5c69e4ad1ef0",
+    "status": "machine"
+  },
+  "readyArt.item.errors.allowance": {
+    "source": "569313ce00b6",
+    "status": "machine"
+  },
+  "readyArt.item.errors.codeLimit": {
+    "source": "a4ada4e31fdb",
+    "status": "machine"
+  },
+  "readyArt.item.errors.destination": {
+    "source": "db84e8c37fd4",
+    "status": "machine"
+  },
+  "readyArt.item.errors.forbidden": {
+    "source": "0aa6bd5b943d",
+    "status": "machine"
+  },
+  "readyArt.item.errors.generic": {
+    "source": "b121b274ca28",
+    "status": "machine"
+  },
+  "aiArtStyles.metaTitle": {
+    "source": "6fdde3c7ede7",
+    "status": "machine"
+  },
+  "aiArtStyles.metaDescription": {
+    "source": "d3a3c7bab1db",
+    "status": "machine"
+  },
+  "aiArtStyles.categoryMetaTitle": {
+    "source": "f45a7ec135e0",
+    "status": "machine"
+  },
+  "aiArtStyles.categoryMetaDescription": {
+    "source": "6e34c224c720",
+    "status": "machine"
+  },
+  "aiArtStyles.crumb": {
+    "source": "fbd1abbf8fdc",
+    "status": "machine"
+  },
+  "aiArtStyles.title": {
+    "source": "42269caaa4c3",
+    "status": "machine"
+  },
+  "aiArtStyles.more": {
+    "source": "04fd6fa6dcdb",
+    "status": "machine"
+  },
+  "aiArtStyles.make": {
+    "source": "489be97191eb",
+    "status": "machine"
+  },
+  "aiArtStyles.allStyles": {
+    "source": "71b0353a5612",
+    "status": "machine"
+  },
+  "aiArtStyles.facts.free": {
+    "source": "0ce370fc7035",
+    "status": "machine"
+  },
+  "aiArtStyles.facts.checked": {
+    "source": "65f04ecbb9fc",
+    "status": "machine"
+  },
+  "aiArtStyles.previewName": {
+    "source": "37856fdc2c1e",
+    "status": "machine"
+  },
+  "aiArtStyles.previewAlt": {
+    "source": "0dfd62ffe82e",
+    "status": "machine"
+  },
+  "aiArtStyles.previewCaption": {
+    "source": "60efe31dbfeb",
+    "status": "machine"
+  },
+  "aiArtStyles.howTitle": {
+    "source": "b7048bb7814a",
+    "status": "machine"
+  },
+  "aiArtStyles.steps.open.title": {
+    "source": "98a37db60a3c",
+    "status": "machine"
+  },
+  "aiArtStyles.steps.open.text": {
+    "source": "6bbe68884738",
+    "status": "machine"
+  },
+  "aiArtStyles.steps.link.title": {
+    "source": "6a2de43079dd",
+    "status": "machine"
+  },
+  "aiArtStyles.steps.link.text": {
+    "source": "823ed5010a66",
+    "status": "machine"
+  },
+  "aiArtStyles.steps.download.title": {
+    "source": "3273c402fe61",
+    "status": "machine"
+  },
+  "aiArtStyles.steps.download.text": {
+    "source": "e0e053e69051",
+    "status": "machine"
+  },
+  "aiArtStyles.relatedTitle": {
+    "source": "3ba85262fb79",
+    "status": "machine"
+  },
+  "aiArtStyles.relatedSub": {
+    "source": "c7ab13b2911c",
+    "status": "machine"
+  },
+  "aiArtStyles.seeCategory": {
+    "source": "fc5578109af4",
+    "status": "machine"
+  },
+  "aiArtStyles.categoryTitle": {
+    "source": "37856fdc2c1e",
+    "status": "machine"
+  },
+  "aiArtStyles.categoryTitleRest": {
+    "source": "f3f2f0816abc",
+    "status": "machine"
+  },
+  "aiArtStyles.categoryStyles": {
+    "source": "af43fb3c59cd",
+    "status": "machine"
+  },
+  "aiArtStyles.openStudio": {
+    "source": "ee5172bb6578",
+    "status": "machine"
+  },
+  "aiArtStyles.otherCategories": {
+    "source": "0faf530c0add",
+    "status": "machine"
+  },
+  "aiArtStyles.otherCategoriesSub": {
+    "source": "226a78638b44",
+    "status": "machine"
+  },
+  "aiArtStyles.og.label": {
+    "source": "020c6a8e40f9",
+    "status": "machine"
+  },
+  "aiArtStyles.og.categoryLabel": {
+    "source": "7b67de567222",
+    "status": "machine"
+  },
+  "aiArtStyles.og.footer": {
+    "source": "4d1a740bf75f",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.nature.name": {
+    "source": "c71ce8ccf3b4",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.nature.description": {
+    "source": "6e44042d5c99",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.animals.name": {
+    "source": "85c3f9fa6f30",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.animals.description": {
+    "source": "890b1d0fe992",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.places.name": {
+    "source": "eb5cfb73677d",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.places.description": {
+    "source": "eee3814f2c8a",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.architecture.name": {
+    "source": "cd74053c5481",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.architecture.description": {
+    "source": "690227a86f16",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.painting.name": {
+    "source": "3c080b85b195",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.painting.description": {
+    "source": "48f48a33c664",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.illustration.name": {
+    "source": "c659a0d0edc2",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.illustration.description": {
+    "source": "9eafeb79cfb9",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.photo.name": {
+    "source": "7be8b75c22f4",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.photo.description": {
+    "source": "7eed92d45f77",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.craft.name": {
+    "source": "5f29cfbc5f61",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.craft.description": {
+    "source": "0b1f07c4cff9",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.pattern.name": {
+    "source": "56a6d92e798a",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.pattern.description": {
+    "source": "19a1c16a07d6",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.retro.name": {
+    "source": "6e957a05e546",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.retro.description": {
+    "source": "c82bd904948d",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.food.name": {
+    "source": "48f1e8beb4c3",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.food.description": {
+    "source": "f568255fda0f",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.culture.name": {
+    "source": "1501df476a61",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.culture.description": {
+    "source": "7fdde88af33d",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.seasonal.name": {
+    "source": "7237db5b67a1",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.seasonal.description": {
+    "source": "338c4bc92c28",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.fantasy.name": {
+    "source": "851976c2a458",
+    "status": "machine"
+  },
+  "aiArtStyles.categories.fantasy.description": {
+    "source": "4554a03b999c",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.coral-reef": {
+    "source": "72801b211940",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.sunflowers": {
+    "source": "b70b28a772b3",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.autumn-forest": {
+    "source": "6ac141195129",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.desert-dunes": {
+    "source": "ede0d9255707",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.maple-leaves": {
+    "source": "c85f66d50c18",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.lavender-fields": {
+    "source": "6e4a8e230068",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.tulip-fields": {
+    "source": "22f4691871d3",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.wildflower-meadow": {
+    "source": "8248b479fbab",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.zen-garden": {
+    "source": "7a559f9d514e",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.lotus-pond": {
+    "source": "6d50a5af3c8d",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.succulents": {
+    "source": "b02939a349b1",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.mountain-lake": {
+    "source": "71822a45ec48",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.northern-lights": {
+    "source": "61a616fd50bc",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.cozy-cats": {
+    "source": "d5370fe6c218",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.puppies": {
+    "source": "a00e29729b58",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.red-fox": {
+    "source": "809ccac295a6",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.parrots": {
+    "source": "064929d849bd",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.hummingbirds": {
+    "source": "278754c8cbe9",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.highland-cow": {
+    "source": "f235abe3d61c",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.koi-pond": {
+    "source": "304ecdae79bc",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.peacock-feathers": {
+    "source": "549d484cdf95",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.panda": {
+    "source": "24bfb2586c66",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.snowy-owl": {
+    "source": "2d9249cb35ed",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.hedgehog": {
+    "source": "4a12e6ad1b2d",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.flamingos": {
+    "source": "3040a5db896d",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.honeybees": {
+    "source": "c68e6ebabffd",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.tiger": {
+    "source": "a38187cb7f54",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.penguins": {
+    "source": "8bd0dfa56efd",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.mediterranean-town": {
+    "source": "224055f2f4ae",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.paris-rooftops": {
+    "source": "d02b6a84b655",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.alpine-village": {
+    "source": "39c199ee9453",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.marrakech-souk": {
+    "source": "af601332370b",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.cliffside-village": {
+    "source": "8cbcc79b5cf4",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.lisbon-tram": {
+    "source": "4855bd1faa7e",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.aerial-farmland": {
+    "source": "4984c1367e1b",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.havana-street": {
+    "source": "01e1e8f9f832",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.venice-canals": {
+    "source": "d634320ca39c",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.tokyo-alley": {
+    "source": "655803f01a87",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.city-skyline": {
+    "source": "478d33e2dfc0",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.neon-city": {
+    "source": "81bacf5f031f",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.lighthouse": {
+    "source": "81aebfc070c8",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.painted-townhouses": {
+    "source": "0a6a8d360ae5",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.onion-domes": {
+    "source": "39bf08988b53",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.pagoda-temple": {
+    "source": "1bba9161f215",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.moorish-arches": {
+    "source": "13db0329912d",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.grand-library": {
+    "source": "b5250b324a3a",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.modern-villa": {
+    "source": "30f28edee070",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.classical-columns": {
+    "source": "2ee5f7ad0fdc",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.brutalist": {
+    "source": "b0d90acac2f7",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.gothic-cathedral": {
+    "source": "ca1b15648705",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.oil-painting": {
+    "source": "2e318b02a261",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.fauvist": {
+    "source": "2e38f59ba070",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.gouache-hills": {
+    "source": "45fe63993032",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.ukiyo-e": {
+    "source": "e4b37d2e3df6",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.botanical-watercolor": {
+    "source": "e3dd98f79456",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.soft-pastel": {
+    "source": "1c84c2cfc8e1",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.impressionist": {
+    "source": "822bbc682895",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.persian-miniature": {
+    "source": "4f3964128338",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.bird-and-flower": {
+    "source": "2a4b4743e8f4",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.cubist-still-life": {
+    "source": "ce3a4f1c9d12",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.dutch-still-life": {
+    "source": "7a0fc268dd21",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.seaside-sketch": {
+    "source": "d0bdae4a24a0",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.ink-wash": {
+    "source": "f1d45f00f35f",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.graffiti-wall": {
+    "source": "25da56159f4c",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.brush-flourishes": {
+    "source": "9b4e1c8a450e",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.storybook": {
+    "source": "576994341d9b",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.voxel-island": {
+    "source": "0e57518f9f27",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.retro-poster": {
+    "source": "d352ea6fa940",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.anime-sky": {
+    "source": "e9a9e8c43fc1",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.kawaii-sweets": {
+    "source": "d9defc4a1180",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.pixel-art": {
+    "source": "dfdd65b72086",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.paper-collage": {
+    "source": "1ab943e70576",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.isometric-city": {
+    "source": "726d7589bdde",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.flat-vector": {
+    "source": "6055992c557a",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.low-poly": {
+    "source": "4ca51d3089a8",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.cottage-garden": {
+    "source": "0a9ba6249a12",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.sticker-sheet": {
+    "source": "5c87faa562fc",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.treasure-map": {
+    "source": "f14e352db2c5",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.clay-diorama": {
+    "source": "e5804816abfc",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.comic-book": {
+    "source": "3d0da644b852",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.toy-bricks": {
+    "source": "e0cf2ba317e9",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.isometric-garden": {
+    "source": "2e9568fc1826",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.line-art": {
+    "source": "3dc077859764",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.hot-air-balloons": {
+    "source": "eef8d5ad7b37",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.aerial-beach": {
+    "source": "2fe4a511ff53",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.tilt-shift": {
+    "source": "17ea630e4dc0",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.infrared": {
+    "source": "56f616662aab",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.light-trails": {
+    "source": "11fdee47df81",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.film-35mm": {
+    "source": "ec4c2f2e598c",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.milky-way": {
+    "source": "a18d19f3b24f",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.dew-drops": {
+    "source": "69d474e34ba1",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.cyanotype": {
+    "source": "0632d8b33095",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.neon-signs": {
+    "source": "e582cb8514a7",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.minimal-black-white": {
+    "source": "fcc5bf61a0c9",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.stained-glass": {
+    "source": "c722b4409e74",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.yarn-balls": {
+    "source": "becc26eaf54e",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.mosaic": {
+    "source": "47274be180ee",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.blown-glass": {
+    "source": "fc09b53c5a31",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.patchwork-quilt": {
+    "source": "05bd01a6c064",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.embroidery": {
+    "source": "1370ed1b37d4",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.papercut": {
+    "source": "05af0426f996",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.knitted-wool": {
+    "source": "56520c5b5ffe",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.felted-wool": {
+    "source": "4b1cccbb5037",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.wood-inlay": {
+    "source": "6fe5f32bbc58",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.macrame": {
+    "source": "5c8db90a5c57",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.origami": {
+    "source": "8be5e56795f6",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.marble": {
+    "source": "f4694e482af1",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.paper-quilling": {
+    "source": "b29d36d3f729",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.marble-sculpture": {
+    "source": "644462cbd1c2",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.color-blocks": {
+    "source": "8c45ba2bb078",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.tropical-print": {
+    "source": "ab0de724cd40",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.lemon-print": {
+    "source": "16cf7dd21abc",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.bauhaus": {
+    "source": "261a49d917b1",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.memphis": {
+    "source": "9bee667a38d9",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.holographic": {
+    "source": "3927412fae3c",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.geode": {
+    "source": "01c0ecb71de4",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.kaleidoscope": {
+    "source": "2b31a6175285",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.fluid-art": {
+    "source": "5c333d3350ae",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.toile": {
+    "source": "b4a1ba28f5cb",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.mandala": {
+    "source": "d1bba3b30bf9",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.ink-doodles": {
+    "source": "faf75fdf4503",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.synthwave": {
+    "source": "89d85dec3467",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.pop-art": {
+    "source": "cc8fbbd08c74",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.vaporwave": {
+    "source": "fff6b0b0af99",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.groovy-70s": {
+    "source": "bf9705641686",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.retro-pool": {
+    "source": "e88dc2239f24",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.vintage-circus": {
+    "source": "bc53c73220f0",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.fifties-diner": {
+    "source": "074dda329950",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.y2k": {
+    "source": "6e50b51058e7",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.glitch-art": {
+    "source": "031e22d88166",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.blueprint": {
+    "source": "aedb61a75c0c",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.botanical-engraving": {
+    "source": "425559eb376b",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.art-deco": {
+    "source": "6b7ff1159794",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.art-nouveau": {
+    "source": "0c4d36ccdcf1",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.tattoo-flash": {
+    "source": "15a3b5b07ac7",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.retro-futurism": {
+    "source": "eb1822079863",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.strawberries": {
+    "source": "d011b8ac9535",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.vineyard": {
+    "source": "c615f26548ca",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.fruit-market": {
+    "source": "9b4fd0128b23",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.macarons": {
+    "source": "61a3049c605c",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.ramen": {
+    "source": "6019ebe3a649",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.latte-art": {
+    "source": "d38c1bc5c1e5",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.sushi": {
+    "source": "077549b888e3",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.citrus-slices": {
+    "source": "76cd34fd7b73",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.breakfast-bowl": {
+    "source": "beb2fc54c71a",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.matcha": {
+    "source": "a502a27acf21",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.bakery-bread": {
+    "source": "09934907f61f",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.street-tacos": {
+    "source": "1f288c7e6441",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.spice-market": {
+    "source": "315708350c51",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.dim-sum": {
+    "source": "61d0c39e1fa2",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.talavera": {
+    "source": "cd7aeeff9939",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.papel-picado": {
+    "source": "1b1e95feef6a",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.zellige": {
+    "source": "b8afc061e315",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.azulejo": {
+    "source": "79b2771e127d",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.wax-print": {
+    "source": "e0af115db8cf",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.truck-art": {
+    "source": "7720df98dd71",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.iznik": {
+    "source": "d43b349689b0",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.blue-white-porcelain": {
+    "source": "e3f24fb3901b",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.shibori": {
+    "source": "8208bff11404",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.batik": {
+    "source": "4f20c2a7e848",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.christmas-ornaments": {
+    "source": "8767e447b3b0",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.winter-cabin": {
+    "source": "da51bf506ee7",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.halloween": {
+    "source": "4595f04919c8",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.spring-blossom": {
+    "source": "09d7a4e8b704",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.diwali": {
+    "source": "fd80186344e4",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.lunar-new-year": {
+    "source": "dc2c0f5e7a1e",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.valentines": {
+    "source": "8719ddd3f5b9",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.easter-eggs": {
+    "source": "d843cd9ee7d5",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.holi": {
+    "source": "5310d8855a4f",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.summer-beach": {
+    "source": "358e782760e8",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.harvest-table": {
+    "source": "2bd8280ebf83",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.mid-autumn": {
+    "source": "f64c9afb4881",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.ramadan-lanterns": {
+    "source": "a7312c7506ac",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.hanukkah": {
+    "source": "ede44f624e7f",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.new-year-fireworks": {
+    "source": "46a79d28d52f",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.winter-frost": {
+    "source": "7896fde9ee77",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.sunken-city": {
+    "source": "c440a4557d64",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.floating-islands": {
+    "source": "0414f218e443",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.sky-castle": {
+    "source": "060eb2acfac1",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.dragon-lair": {
+    "source": "3bc40aaac926",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.crystal-cave": {
+    "source": "2e7e11d62daa",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.glowing-mushrooms": {
+    "source": "082dab523788",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.steampunk": {
+    "source": "c921ec8231b4",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.space-nebula": {
+    "source": "12944f28ddce",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.ice-palace": {
+    "source": "649d84b03098",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.alien-planet": {
+    "source": "097d4e8ad06e",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.potion-shop": {
+    "source": "ec3809c1dc9f",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.fairy-village": {
+    "source": "bf3739d14d03",
+    "status": "machine"
+  },
+  "aiArtStyles.styles.surreal-dreamscape": {
+    "source": "72376ba8f451",
+    "status": "machine"
+  },
+  "mockups.seeItOn": {
+    "source": "51b9197b6256",
+    "status": "machine"
+  },
+  "mockups.title": {
+    "source": "e1dc2048deda",
+    "status": "machine"
+  },
+  "mockups.description": {
+    "source": "f452fc941c99",
+    "status": "machine"
+  },
+  "mockups.sceneOf": {
+    "source": "b6dc8ad4b573",
+    "status": "machine"
+  },
+  "mockups.previous": {
+    "source": "d8e21c40dcce",
+    "status": "machine"
+  },
+  "mockups.next": {
+    "source": "b36a68683301",
+    "status": "machine"
+  },
+  "mockups.preparing": {
+    "source": "82269fa4f1ef",
+    "status": "machine"
+  },
+  "mockups.couldntMake": {
+    "source": "d76c5044bc3b",
+    "status": "machine"
+  },
+  "mockups.printedAtCm": {
+    "source": "049a465cd44b",
+    "status": "machine"
+  },
+  "mockups.printedAtIn": {
+    "source": "296ff571a5aa",
+    "status": "machine"
+  },
+  "mockups.scansFrom.cm": {
+    "source": "f39c4b8595e4",
+    "status": "machine"
+  },
+  "mockups.scansFrom.m": {
+    "source": "da672b61419a",
+    "status": "machine"
+  },
+  "mockups.scansFrom.in": {
+    "source": "04824bde7f12",
+    "status": "machine"
+  },
+  "mockups.scansFrom.ft": {
+    "source": "8f1c002b3a5f",
+    "status": "machine"
+  },
+  "mockups.tooDense": {
+    "source": "05c0d4819a4f",
+    "status": "machine"
+  },
+  "mockups.downloadSize": {
+    "source": "64cc0c3e539a",
+    "status": "machine"
+  },
+  "mockups.download": {
+    "source": "c61867c5855b",
+    "status": "machine"
+  },
+  "mockups.downloaded": {
+    "source": "d1ad45dd044c",
+    "status": "machine"
+  },
+  "mockups.subjects.tableTent.name": {
+    "source": "b6f958f05a78",
+    "status": "machine"
+  },
+  "mockups.subjects.tableTent.alt": {
+    "source": "ecbeadd7ad66",
+    "status": "machine"
+  },
+  "mockups.subjects.menu.name": {
+    "source": "99af6606ff9d",
+    "status": "machine"
+  },
+  "mockups.subjects.menu.alt": {
+    "source": "dc75777d2052",
+    "status": "machine"
+  },
+  "mockups.subjects.poster.name": {
+    "source": "1ba76ea7e3d9",
+    "status": "machine"
+  },
+  "mockups.subjects.poster.alt": {
+    "source": "22e22740491e",
+    "status": "machine"
+  },
+  "mockups.subjects.flyer.name": {
+    "source": "9dce86898f29",
+    "status": "machine"
+  },
+  "mockups.subjects.flyer.alt": {
+    "source": "e6f7bcef0b40",
+    "status": "machine"
+  },
+  "mockups.subjects.businessCard.name": {
+    "source": "7853854e464f",
+    "status": "machine"
+  },
+  "mockups.subjects.businessCard.alt": {
+    "source": "c1e721b7a93a",
+    "status": "machine"
+  },
+  "mockups.subjects.productLabel.name": {
+    "source": "ab433cbc0264",
+    "status": "machine"
+  },
+  "mockups.subjects.productLabel.alt": {
+    "source": "02f46d7aca7e",
+    "status": "machine"
+  },
+  "mockups.subjects.shippingBox.name": {
+    "source": "a13eec8f6c35",
+    "status": "machine"
+  },
+  "mockups.subjects.shippingBox.alt": {
+    "source": "f2525624f7c7",
+    "status": "machine"
+  },
+  "mockups.subjects.tee.name": {
+    "source": "d977e091ea89",
+    "status": "machine"
+  },
+  "mockups.subjects.tee.alt": {
+    "source": "3d04d1e122ef",
+    "status": "machine"
+  },
+  "mockups.subjects.toteBag.name": {
+    "source": "d67b40d7fd55",
+    "status": "machine"
+  },
+  "mockups.subjects.toteBag.alt": {
+    "source": "46b3198bf72b",
+    "status": "machine"
+  },
+  "mockups.subjects.laptopSticker.name": {
+    "source": "9a68dd1f12c1",
+    "status": "machine"
+  },
+  "mockups.subjects.laptopSticker.alt": {
+    "source": "513326c6103f",
+    "status": "machine"
+  },
+  "mockups.subjects.shopWindow.name": {
+    "source": "67660df403c5",
+    "status": "machine"
+  },
+  "mockups.subjects.shopWindow.alt": {
+    "source": "ba074de2b86d",
+    "status": "machine"
+  },
+  "mockups.subjects.sidewalkSign.name": {
+    "source": "f9174188bc84",
+    "status": "machine"
+  },
+  "mockups.subjects.sidewalkSign.alt": {
+    "source": "a1b8471fcf4a",
+    "status": "machine"
+  },
+  "mockups.subjects.eventTicket.name": {
+    "source": "549e079be4c5",
+    "status": "machine"
+  },
+  "mockups.subjects.eventTicket.alt": {
+    "source": "06afa1a2ce2a",
+    "status": "machine"
+  },
+  "mockups.subjects.weddingInvitation.name": {
+    "source": "008a06a9f20c",
+    "status": "machine"
+  },
+  "mockups.subjects.weddingInvitation.alt": {
+    "source": "bc9b911759f9",
+    "status": "machine"
+  },
+  "mockups.subjects.nameBadge.name": {
+    "source": "3d33dc0484e1",
+    "status": "machine"
+  },
+  "mockups.subjects.nameBadge.alt": {
+    "source": "6d5923cbe8d4",
+    "status": "machine"
+  },
+  "mockups.subjects.coaster.name": {
+    "source": "a7efa300c4f2",
+    "status": "machine"
+  },
+  "mockups.subjects.coaster.alt": {
+    "source": "904ec710a3f2",
+    "status": "machine"
+  },
+  "mockups.subjects.wifiCard.name": {
+    "source": "c792f4c0a2a6",
+    "status": "machine"
+  },
+  "mockups.subjects.wifiCard.alt": {
+    "source": "7858abf1d413",
+    "status": "machine"
+  },
+  "mockups.subjects.postcard.name": {
+    "source": "01291723057c",
+    "status": "machine"
+  },
+  "mockups.subjects.postcard.alt": {
+    "source": "08b7189e75bb",
     "status": "machine"
   }
 }

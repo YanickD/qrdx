@@ -205,6 +205,7 @@
           "scanEmails": "Her tarama eşiğinde bir e-posta ve haftalık özet",
           "linkControls": "Parolalar, başlangıç ve bitiş tarihleri ile tarama limitleri",
           "aiArt": "Ayda {aiArt, plural, one {# yapay zeka sanat görseli} other {# yapay zeka sanat görseli}}",
+          "readyArt": "Yapay zekâ sanat galerisinden ayda {readyArt, plural, one {# hazır tasarım} other {# hazır tasarım}}",
           "unlimited": "Sınırsız dinamik QR kod, barındırılan sayfa ve tarama geçmişi"
         },
         "business": {
@@ -1464,6 +1465,105 @@
       "label": "Örnek bir sohbet: asistan bir istem gönderir, QRdx’in {tool} aracını çağırır ve gelen QR kodu gösterir."
     }
   },
+  "qrScenes": {
+    "metaTitle": "3D QR Kod Sahneleri",
+    "metaDescription": "Bir bağlantı yapıştırın, küçük bir 3D sahne seçin ve size dönük hâle getirin: parçaları hizalanarak bağlantınız için çalışan bir QR kod oluşturur. Ücretsiz, hesapsız ve hiçbir şey saklanmaz.",
+    "crumb": "QR kod sahneleri",
+    "title": "3D QR kod sahneleri",
+    "intro1": "Bir bağlantı yapıştırın ve küçük bir 3D sahne seçin. Açılı bakıldığında bir sahnedir; size doğru çevirdiğinizde parçaları hizalanarak bağlantınız için çalışan bir QR kod oluşturur.",
+    "intro2": "Paylaşın ya da paylaşmak için görseli indirin. Ücretsizdir, hesap gerektirmez ve yazdığınız hiçbir şey saklanmaz.",
+    "toolLabel": "QR kod sahnesi oluşturucu",
+    "howTitle": "Nasıl çalışır",
+    "howSub": "Sahne sizin kodunuzdan oluşturulur, yani kod en baştan oradadır: onu yalnızca sahne size dönükken görürsünüz.",
+    "steps": {
+      "linkTitle": "Bağlantı yapıştırın",
+      "linkText": "https:// veya http:// ile başlayan herhangi bir web bağlantısı, en fazla {max, number} karakter. Koda yazdığınız şekliyle girer: kısa bağlantı yok, yönlendirme yok.",
+      "sceneTitle": "Bir sahne seçin",
+      "sceneText": "Sahnenin her parçası kodun koyu karelerinden oluşan bir dizinin üzerinde durur, zemin ise açık karelerdir. Duvarlar, pencereler, sayfa kenarları ve kurdeleler yan yüzlerdedir.",
+      "turnTitle": "Size doğru çevirin",
+      "turnText": "Sahneye tıklayın ya da dokunun, Boşluk tuşuna basın veya üzerinde sürükleyin. Düz karşıdan bakıldığında yan yüzler kaybolur ve parçaların üst yüzleri kod olur; böylece telefon kamerası okuyabilir.",
+      "shareTitle": "Paylaşın veya indirin",
+      "shareText": "Paylaşım bağlantısı, bağlantınızı adresteki # işaretinden sonra tutar; tarayıcıların hiçbir zaman sunucuya göndermediği bir bölümdür, bu yüzden tarayıcıda kalır. Hiçbir şey saklanmaz ve hesap gerekmez."
+    },
+    "facts": {
+      "static": "Bağlantınız için, yazdığınız şekliyle sade bir statik QR kod",
+      "stored": "Hiçbir şey saklanmaz ve hesap gerekmez",
+      "hash": "Paylaşım bağlantısı, bağlantınızı # işaretinden sonra tutar; bu yüzden tarayıcıda kalır"
+    },
+    "faqTitle": "QR kod sahneleri SSS",
+    "faq": {
+      "scanQuestion": "Sahnedeki kod gerçekten okunuyor mu?",
+      "scanAnswer": "Evet, sahne size dönük olduğunda. Parçalarının üst yüzleri tam olarak kodun koyu kareleridir; bu yüzden telefon kamerası kodu ekrandan ya da sahne size dönükken indirdiğiniz görselden okuyabilir. Açılı bakıldığında bu bir sahnedir, kod değil.",
+      "privateQuestion": "Bağlantım saklanıyor mu ya da bir yere gönderiliyor mu?",
+      "privateAnswer": "Hayır. Sahne tarayıcınızda çizilir; bağlantınız QRdx’e gönderilmez ve kaydedilmez. Paylaşım bağlantısı onu adresteki # işaretinden sonra taşır; tarayıcıların hiçbir zaman sunucuya göndermediği bir bölümdür.",
+      "codeQuestion": "Kod neyi içerir?",
+      "codeAnswer": "Bağlantınızı yazdığınız şekliyle: kısa bağlantı yok, yönlendirme yok, izleme yok. Statik bir koddur; bağlantı çalıştığı sürece o da çalışır ve taramaları sayılmaz.",
+      "changeQuestion": "Bağlantıyı sonra değiştirebilir miyim?",
+      "changeAnswer": "Hayır. Bağlantı kodun içindedir, yani yeni bir bağlantı yeni bir sahne demektir. Paylaştıktan sonra bir kodun yöneldiği yeri değiştirmek için QRdx hesabı gerektiren dinamik QR kod kullanın.",
+      "downloadQuestion": "Ne indirebilirim?",
+      "downloadAnswer": "Ekrandaki hâliyle sahne {size, number} × {size, number} piksellik bir PNG olarak iner; aynı bağlantının sade kodu da PNG veya SVG olarak indirilir. Resim taranabilsin istiyorsanız, indirmeden önce sahneyi size dönük hâle getirin.",
+      "linksQuestion": "Hangi bağlantıları kullanabilirim?",
+      "linksAnswer": "https:// veya http:// ile başlayan, en çok {max, number} karakterlik web bağlantıları. Daha uzun bir bağlantı, daha küçük parçalardan oluşan daha yoğun bir kod üretir; bu da sahne olarak okumayı zorlaştırır.",
+      "webglQuestion": "Sahneyi neden göremiyorum?",
+      "webglAnswer": "Sahneler, bazı tarayıcı ve cihazlarda kapalı olan WebGL ile çizilir. WebGL olmadan sayfada sade kodunuz ve {host} için çizilmiş sahnenin sabit bir resmi görünür."
+    },
+    "scenes": {
+      "rooftops": {
+        "name": "Çatılar",
+        "line": "Karla kaplı bir köy; kod, kayrak çatılardır."
+      },
+      "towers": {
+        "name": "Kuleler",
+        "line": "Akşam vakti bir şehir bloğu; kod, kulelerin çatılarıdır."
+      },
+      "books": {
+        "name": "Kitaplar",
+        "line": "Okuma masasında kitap yığınları; kod, kapaklardır."
+      },
+      "gifts": {
+        "name": "Hediyeler",
+        "line": "Beyaz kâğıt üzerinde sarılı kutular; kod, kapaklardır."
+      }
+    },
+    "tool": {
+      "linkLabel": "Bağlantınız",
+      "linkPlaceholder": "https://",
+      "linkHint": "https:// veya http:// ile başlayan, en çok {max, number} karakterlik bir web bağlantısı.",
+      "draw": "Sahneyi oluştur",
+      "example": "{host} için bir örnek gösteriliyor. Kendi sahnenizi oluşturmak için bağlantınızı yapıştırın.",
+      "errors": {
+        "empty": "Önce bir bağlantı yapıştırın veya yazın.",
+        "notALink": "Bu tam bir web bağlantısı değil. Bağlantıyı https:// ile başlayarak eksiksiz yazın.",
+        "notHttp": "Sahneye yalnızca web bağlantıları (https:// veya http://) eklenebilir.",
+        "tooLong": "Bu bağlantı bir sahne için çok uzun. En çok {max, number} karakterlik bir bağlantı kullanın."
+      },
+      "sceneLegend": "Sahne",
+      "canvasLabel": "{scene} sahnesi. Size dönük hâle getirin",
+      "loading": "Sahne çiziliyor",
+      "stateAngle": "Açılı duruyor",
+      "stateTurning": "Dönüyor",
+      "stateFacing": "Size dönük: tarayın",
+      "turn": "Bana doğru çevir",
+      "turnBack": "Geri çevir",
+      "turnHint": "Sahneye tıklayın veya dokunun, Boşluk tuşuna basın ya da üzerinde sürükleyin.",
+      "shareLegend": "Paylaş",
+      "copyLink": "Bağlantıyı kopyala",
+      "copied": "Kopyalandı",
+      "copyFailed": "Bağlantı kopyalanamadı. Bunun yerine adres çubuğundan kopyalayın.",
+      "share": "Paylaş",
+      "shareTitle": "Bir QR kod sahnesi",
+      "shareFailed": "Paylaşım açılmadı. Bunun yerine bağlantıyı kopyalayın.",
+      "downloadLegend": "İndir",
+      "downloadPicture": "Resim",
+      "downloadPictureNote": "Şu an gördüğünüz görüntü, {size, number} × {size, number} piksel",
+      "downloadCodePng": "Düz kod PNG",
+      "downloadCodeSvg": "Düz kod SVG",
+      "downloadFailed": "İndirme işe yaramadı. Tekrar deneyin.",
+      "fallbackNote": "Bu tarayıcı 3D sahneleri çizemiyor (WebGL kapalı ya da yok), bu yüzden düz kodunuzu ve sahnenin bir resmini gösteriyoruz.",
+      "fallbackCode": "Düz kodunuz",
+      "fallbackExample": "Örnek: {host} için çizilmiş bu sahne"
+    }
+  },
   "ai": {
     "metaTitle": "Yapay Zeka QR Kod Oluşturucu: Bir İstemle QR Kod Tasarlayın",
     "metaDescription": "Bir QR kodu tarif edin, QRdx’in yapay zekası onu tasarlasın, tarama puanı Harika olana kadar onarsın ve düzenleyicinizde bir şeyi değiştirmeden önce size sorsun. Ücretsiz hesaplar ayda {count, number} yapay zeka isteği alır.",
@@ -1538,7 +1638,8 @@
       "featured": "Öne çıkanlar",
       "all": "Tümü",
       "someStyles": "{total, number} stilden {shown, number} tanesi.",
-      "allStyles": "{total, number} stil."
+      "allStyles": "{total, number} stil.",
+      "aboutStyle": "{name} stili hakkında"
     },
     "aiArtResult": {
       "yourQrArtWillAppear": "QR sanatınız burada görünecek",
@@ -1791,7 +1892,46 @@
           "3xl": "Poster"
         },
         "finishedSize": "Bitmiş boyut {width} × {height}",
-        "finishedSizeOnPage": "Bitmiş boyut {width} × {height} (sayfa {pageWidth} × {pageHeight})"
+        "finishedSizeOnPage": "Bitmiş boyut {width} × {height} (sayfa {pageWidth} × {pageHeight})",
+        "threeD": {
+          "tile": "3B",
+          "hint": "Kodun 3B bir görseli ya da 3B yazıcıda basılacak bir model.",
+          "kind": "Tür",
+          "picture": "3B görsel",
+          "print": "3B baskı modeli",
+          "pictureHint": "Kod, yükseltilmiş bloklar olarak sunulur; slayt, site ve gönderiler için uygundur. Blokların üst yüzeyleri kodu taşıdığından kod yine de okunur.",
+          "eyesRedrawn": "3B'de gözler yuvarlatılmış kareler olarak çizilir, böylece kod okunur. Tasarımınız değişmez.",
+          "printHint": "Modüllerin yükseltildiği bir taban plakası; ölçüleri milimetre cinsindendir. Modüller karedir ve logonun alanı boş bırakılır.",
+          "raised": "Yükselen",
+          "raiseDark": "Koyu modüller",
+          "raiseLight": "Açık modüller",
+          "blockHeight": "Blok yüksekliği",
+          "heights": {
+            "low": "Düşük",
+            "medium": "Orta",
+            "high": "Yüksek"
+          },
+          "view": "Görünüm",
+          "viewFront": "Ön",
+          "viewCorner": "Köşe",
+          "file": "Dosya",
+          "basePlate": "Taban plakası",
+          "moduleSize": "Modüller {module} mm · yaklaşık {distance} cm mesafeden taranır",
+          "moduleHeight": "Modül yüksekliği",
+          "base": "Taban",
+          "stl": "STL · tek parça",
+          "threeMf": "3MF · iki renk",
+          "stlHint": "Tek katı parça: plaka ve modüller birleştirilmiş.",
+          "oneColor": "Tek renkli baskı taranmaz: modüllerin başladığı {base} mm'de filamenti değiştirin ya da 3MF dosyasını indirin.",
+          "threeMfHint": "Plaka ve modüller, kodun renklerinde iki parça olarak gelir; birden fazla filament kullanan yazıcılar içindir.",
+          "widthRange": "{min} ile {max} mm arasında bir genişlik girin",
+          "cantEncode": "Model oluşturmak için içerik ekleyin.",
+          "previewFailed": "Önizleme çizilemedi.",
+          "previewPicture": "QR kodun 3D resmi",
+          "previewPrint": "3D baskı modeli, önden görünüm",
+          "pictureFormat": "3D resim · {file}",
+          "totalHeight": "Yükseklik"
+        }
       },
       "editButton": {
         "edit": "Düzenle",
@@ -2147,6 +2287,45 @@
         "couldntPrepareThePrintSize": "Baskı boyutlu görsel hazırlanamadı",
         "nowAnImageQrCode": "Artık bir Image QR kod",
         "couldntTurnThisImageInto": "Bu görsel Image QR koda dönüştürülemedi"
+      },
+      "artPrint": {
+        "printPng": "Baskı PNG",
+        "printPngDetail": "{size, number, ::group-off} px, {cm, number, ::precision-integer} cm",
+        "printPack": "Baskı paketi",
+        "printPackDetail": "ZIP, 5 dosya",
+        "downloadPrintPng": "Baskı PNG’sini indir",
+        "downloadPrintPack": "Baskı paketini indir",
+        "description": "Yapay zekâ sanatı bir görseldir: PNG, baskı boyutunda bir kopya veya PDF ile düz kodu SVG olarak içeren baskı paketi. Sanatın kendisini SVG, PDF veya EPS olarak almak için Use as Image QR seçeneğini kullanın.",
+        "printNote": "300 dpi’de {cm, number, ::precision-integer} cm genişliğinde. Kod bu boyutta yeniden netleştirilir ve siz almadan önce taranabildiği kontrol edilir. Tarayıcınızda, birkaç saniyede hazırlanır.",
+        "packNote": "Yanında: aynı görsel PDF sayfası olarak, web için {web, number, ::group-off} px JPG, düz kod SVG olarak ve bir README.",
+        "didntPass": "Baskı boyutundaki kopya tarama kontrolünden geçemedi",
+        "downloadDelivered": "Bunun yerine {width, number, ::group-off} px görseli indirin.",
+        "couldntPrepare": "Baskı dosyaları hazırlanamadı",
+        "step": {
+          "locate": "Kod bulunuyor…",
+          "resample": "Sanat büyütülüyor…",
+          "correct": "Kod netleştiriliyor…",
+          "check": "Taranabilirlik kontrol ediliyor…",
+          "encode": "PNG yazılıyor…",
+          "pack": "Dosyalar paketleniyor…"
+        },
+        "view": "Görünüm",
+        "art": "Sanat",
+        "plainCode": "Düz kod",
+        "plainCodeAlt": "Bu sanat eserinin taşıdığı düz QR kod, içeriği: {text}",
+        "readme": {
+          "title": "{brand} yapay zekâ sanatı baskı paketi",
+          "inside": "Paketin içeriği:",
+          "png": "{file}: sanat eseri, 300 dpi’de {size, number, ::group-off} × {size, number, ::group-off} px, baskıda {cm, number, ::precision-integer} cm ({inches, number, ::.#} inç) genişliğinde. Kodu bu boyutta yeniden netleştirildi ve taranabildiği kontrol edildi.",
+          "pdf": "{file}: baskı için aynı görsel, {cm, number, ::precision-integer} × {cm, number, ::precision-integer} cm boyutunda bir sayfada.",
+          "jpg": "{file}: web siteleri ve sosyal medya paylaşımları için {size, number, ::group-off} px boyutunda bir kopya.",
+          "svg": "{file}: görselin taşıdığı sade QR kod, vektör çizim olarak. Kodu tek başına kullanmanız gerektiğinde işe yarar.",
+          "self": "{file}: bu not.",
+          "distance": "{cm, number, ::precision-integer} cm genişliğinde basıldığında telefonlar kodu yaklaşık {metres, number, ::.#} m ({feet, number, ::precision-integer} ft) uzaklıktan okur. Daha küçük basılırsa daha yakın durmaları gerekir.",
+          "larger": "Daha büyük basmak için PNG veya PDF dosyasını baskı ya da sayfa düzeni uygulamanızda büyütün. Kod net kalır ve daha uzaktan taranır, ancak görsel {source, number, ::group-off} px boyutundaki bir görselden büyütüldüğü için biraz yumuşar: {largerCm, number, ::precision-integer} cm genişliğinde {largerDpi, number} dpi ile basılır, birkaç adım uzaktan bakılan bir poster için yeterlidir.",
+          "opens": "Kodun açtığı adres: {text}",
+          "madeWith": "{brand} ile yapıldı."
+        }
       },
       "aiArtPanel": {
         "style": "Stil",
@@ -7121,6 +7300,12 @@
           "uploadASmallerOneIn": "Kodun tasarımında daha küçük bir tane yükleyin.",
           "yourLogoWasTooLarge": "Logonuz, sayfanın koduyla birlikte kaydedilemeyecek kadar büyüktü."
         },
+        "readyArtCard": {
+          "title": "Hazır yapay zekâ sanatı",
+          "description": "Bu kod, hazır galeriden bir tasarım içeriyor. Buradaki dosyada Önizleme etiketi olmadığı için taranabilir.",
+          "download": "PNG indir ({size, number} px)",
+          "designPage": "Tasarım sayfası"
+        },
         "nfcCard": {
           "nfcBusinessCard": "NFC kartvizit",
           "putThisCardOnAn": "Bu kartı bir NFC kartına veya etiketine koyun. Dokunma ile açılır ve taramalardan ayrı sayılır.",
@@ -9064,8 +9249,6 @@
       },
       "appSidebar": {
         "backToLabel": "{label} sayfasına dön",
-        "expandSidebar": "Kenar çubuğunu genişlet",
-        "collapseSidebar": "Kenar çubuğunu daralt",
         "upgrade": "Yükselt",
         "upgradeToPro": "Pro’ya yükselt",
         "codesUsed": "{used} / {limit} dinamik kod"
@@ -10289,6 +10472,7 @@
       "hostedPage": "Barındırılan sayfalar hesabınızda yaşar, bu yüzden yazdırdıktan sonra da değiştirebilirsiniz.",
       "aiArt": "Yapay zekâ sanatı, aylık görseller sunan ücretsiz bir hesapla çalışır.",
       "aiChat": "Yapay zekâ tasarımcısı için ücretsiz bir hesap gerekir. Ücretsiz hesaplar ayda {count, number} istek hakkı alır.",
+      "claimArt": "Hazır bir tasarımı almak için ücretsiz bir hesap gerekir; bu hesap {count, plural, one {# tasarım} other {# tasarım}} içerir.",
       "uploadFrame": "Kendi çerçevelerinizi yüklemek için ücretsiz bir hesap gerekir.",
       "publishFrame": "Bir çerçeveyi toplulukla paylaşmak için ücretsiz bir hesap gerekir.",
       "communityAction": "Topluluk tasarımlarını beğenmek, yer işareti eklemek, kopyalamak ve yayınlamak için ücretsiz bir hesap gerekir.",
@@ -10831,6 +11015,12 @@
       "description": "Stilli QR kodlar, Wi-Fi, vCard ve daha fazlası için ücretsiz bir MCP sunucusu.",
       "footer": "Ücretsiz · Açık kaynak · Hesap veya API anahtarı yok"
     },
+    "qrScenes": {
+      "label": "QR sahneleri",
+      "title": "QR kodunuza dönüşen 3D bir sahne",
+      "description": "Bir bağlantı yapıştırın, bir sahne seçin ve kendinize doğru çevirin: parçaları hizalanarak çalışan bir QR koda dönüşür.",
+      "footer": "Ücretsiz · Hesap gerekmez · Hiçbir şey saklanmaz"
+    },
     "playground": {
       "label": "Tasarımcı",
       "title": "Özel bir QR kod tasarlayın",
@@ -10840,6 +11030,521 @@
       "scanReport": "Tarama raporu",
       "scansOverTimePlacesAndDevices": "Zamana, konumlara ve cihazlara göre taramalar",
       "madeWithQrdx": "QRdx ile yapıldı"
+    }
+  },
+  "readyArt": {
+    "metaTitle": "Hazır yapay zekâ sanatı QR kodları",
+    "metaDescription": "Taramaya uygunluğu kontrol edilmiş, kendi kısa bağlantısının üzerine boyanmış hazır yapay zekâ sanatı QR kodları. Birini sahiplenin; çalışma alanınızda dinamik QR kod olur ve başka kimsede olmaz.",
+    "crumbAi": "Yapay zekâ",
+    "crumbArt": "YZ sanatı",
+    "crumbGallery": "Hazır",
+    "title": "Hazır yapay zekâ sanatı kodları",
+    "titleRest": "Tamamlanmış ve taramaya uygun.",
+    "lede": "Her tasarım kendi kısa bağlantısının üzerine boyanmıştır. Birini sahiplenin; bu bağlantı çalışma alanınızda istediğiniz yere yönlendirebileceğiniz dinamik bir QR koda dönüşür. Bu kod başka kimsede yoktur.",
+    "allowance": "Ücretsiz planda {free, plural, one {# tasarım} other {# tasarım}} var. Pro planda ayda {pro, number}, Business planda ayda {business, number} tasarım var.",
+    "fromStudio": "Ya da <link>hazır galeriden</link> tamamlanmış bir tasarım alın.",
+    "search": "Tasarım ara",
+    "searchLabel": "Hazır tasarımlarda ara",
+    "category": "Kategori",
+    "allCategories": "Tüm kategoriler",
+    "style": "Stil",
+    "allStyles": "Tüm stiller",
+    "use": "Kullanım",
+    "anyUse": "Her kullanım",
+    "color": "Renk",
+    "anyColor": "Herhangi bir renk",
+    "show": "Göster",
+    "clear": "Temizle",
+    "results": "{count, plural, one {# tasarım} other {# tasarım}}",
+    "empty": "Bu filtrelere uyan tasarım yok.",
+    "emptyAll": "Burada henüz hazır tasarım yok.",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "pageOf": "Sayfa {page, number} / {pages, number}",
+    "ownTitle": "Kendinize özel bir tane ister misiniz?",
+    "ownText": "Stüdyoda kendi bağlantınızın üzerine yapay zekâ sanatı oluşturun. Her görsel, aylık yapay zekâ sanatı görsel hakkınızdan birini kullanır.",
+    "ownButton": "AI sanat stüdyosunu açın",
+    "useCases": {
+      "menu": "Menüler",
+      "poster": "Posterler",
+      "flyer": "Broşürler",
+      "business-card": "Kartvizitler",
+      "packaging": "Ambalaj",
+      "event": "Etkinlikler",
+      "wedding": "Düğünler",
+      "shop": "Mağazalar",
+      "social": "Sosyal medya",
+      "travel": "Seyahat"
+    },
+    "colors": {
+      "red": "Kırmızı",
+      "orange": "Turuncu",
+      "yellow": "Sarı",
+      "green": "Yeşil",
+      "teal": "Turkuaz",
+      "blue": "Mavi",
+      "purple": "Mor",
+      "pink": "Pembe",
+      "brown": "Kahverengi",
+      "black": "Siyah",
+      "white": "Beyaz",
+      "grey": "Gri"
+    },
+    "item": {
+      "metaTitle": "{title}: hazır AI sanat QR kodu",
+      "metaDescription": "{description} {style} stilinde, taranabilirliği kontrol edilmiş, hazır bir AI sanat QR kodu. Dinamik QR kod olarak sahiplenin.",
+      "available": "Uygun",
+      "taken": "Alındı",
+      "styleLabel": "Stil",
+      "categoryLabel": "Kategori",
+      "linkLabel": "Kısa bağlantı",
+      "scanLabel": "Tarama kontrolü",
+      "scanValue": "100 üzerinden {score, number}, {grade, select, great {Harika} ok {Uygun} other {Riskli}}",
+      "scanHow": "Yalnızca üç yöntemle tarandıktan sonra saklandı: görsel üretim hattının kendi kontrolü, zbar ve telefon kamerasının puanlandığı tarama skoru.",
+      "codeAlt": "Görselin altındaki, {link} için düz QR kod; köşelerden birinde Önizleme etiketi var",
+      "previewTag": "Önizleme",
+      "previewNote": "Önizleme etiketi, tasarım sahiplenilene kadar buradaki görsellerin taranmasını engeller. Alacağınız dosyada etiket yoktur.",
+      "artAlt": "{description} Görsele çalışan bir QR kod işlenmiştir.",
+      "getTitle": "Neler alırsınız",
+      "get": {
+        "codeTitle": "Dinamik bir QR kod",
+        "code": "Seçtiğiniz çalışma alanında, bu kısa bağlantıya sahip dinamik bir QR kod. Dinamik QR kod hakkınızdan sayılır.",
+        "editTitle": "Yönlendirmesi sizde",
+        "filesTitle": "Görsel dosyası",
+        "onceTitle": "Tek ve benzersiz",
+        "edit": "İstediğiniz yere yönlendirin, dilediğiniz zaman değiştirin; taramaları da diğer kodlar gibi sayılır.",
+        "files": "Görsel, Önizleme etiketi olmadan {size, number} px PNG olarak gelir; kod da diğerleriyle birlikte panelinizde yer alır.",
+        "once": "Bunu başka kimse alamaz: tasarımı sahiplendiğinizde galeriden kalkar ve bağlantısı hiçbir zaman başkasına verilmez."
+      },
+      "claim": "Bu tasarımı sahiplen",
+      "signInToClaim": "Sahiplenmek için giriş yapın",
+      "left": "{limit, number} hakkınızdan {remaining, number} tanesi kaldı{per, select, month { (bu ay)} other {}}",
+      "usedFree": "Ücretsiz planın içerdiği {limit, plural, one {tasarımı} other {# tasarımı}} sahiplendiniz.",
+      "usedMonth": "Bu ayki {limit, number} hakkınızın tamamını kullandınız. Yenisi {date} tarihinde.",
+      "seePlans": "Planları gör",
+      "takenTitle": "Bu tasarım sahiplenildi",
+      "takenText": "Artık galeride değil ve bağlantısı sahiplenen kişiye ait. {style} tarzında benzerini oluşturabilirsiniz; bu, aylık yapay zekâ görseli hakkınızdan birini kullanır.",
+      "makeLike": "Benzerini oluştur",
+      "yoursTitle": "Bu tasarım sizin",
+      "yoursText": "{workspace} çalışma alanında dinamik bir QR kod.",
+      "openCode": "Kodu aç",
+      "download": "Görseli indir (PNG)",
+      "relatedTitle": "Benzerleri",
+      "relatedSub": "Aynı stil ve kategorideki diğer tasarımlar.",
+      "dialog": {
+        "title": "Bu tasarımı sahiplenin",
+        "intro": "Kısa bağlantısı, çalışma alanınızda dinamik QR kod olur.",
+        "workspace": "Çalışma alanı",
+        "destination": "Kodun yönleneceği yer (isteğe bağlı)",
+        "destinationHint": "Daha sonra değiştirebilirsiniz. Siz belirleyene kadar kod, bu tasarımın sayfasını açar.",
+        "confirm": "Sahiplen",
+        "claiming": "Sahipleniyor…",
+        "cancel": "İptal",
+        "viewer": "Bu çalışma alanındaki rolünüz kod oluşturmaya izin vermiyor.",
+        "allowanceLeft": "{workspace} içinde{per, select, month { bu ay} other {}} {limit, number} hakkınızdan {remaining, number} tanesi kaldı.",
+        "allowanceUsed": "{workspace} için{per, select, month { bu ay} other {}} hazır tasarım hakkı kalmadı.",
+        "done": "Sahiplenildi. Artık {workspace} içinde dinamik QR kod."
+      },
+      "errors": {
+        "taken": "Bu tasarımı az önce başka biri sahiplendi.",
+        "allowance": "Planınızdaki hazır tasarım hakkı şimdilik doldu.",
+        "codeLimit": "Bu çalışma alanında başka bir dinamik QR kod için yer yok. Birini arşivleyin veya planınızı yükseltin.",
+        "destination": "Bağlantıyı kontrol edin: tam bir web adresi olmalı.",
+        "forbidden": "Bu çalışma alanındaki rolünüz kod oluşturmaya izin vermiyor.",
+        "generic": "Bu tasarım sahiplenilemedi. Lütfen tekrar deneyin."
+      }
+    }
+  },
+  "aiArtStyles": {
+    "metaTitle": "{name} QR Kod: Taranabilen Yapay Zeka Sanatı",
+    "metaDescription": "{name} tarzında yapay zeka tarafından çizilen ve indirmeden önce taranabildiği doğrulanan bir QR kod. Ücretsiz hesaplar ayda {free, number} görsel alır.",
+    "categoryMetaTitle": "{name} QR Kod Sanatı: {count, number} Yapay Zeka Stili",
+    "categoryMetaDescription": "{name} kategorisinde QR kodlar için {count, number} yapay zeka sanat stili, her birinde taranabilen bir önizleme var. Birini seçin, QRdx bağlantınızı bu stilde çizsin.",
+    "crumb": "Yapay zeka QR sanatı",
+    "title": "{name} QR kod",
+    "more": "Stüdyoyu bu stil seçili olarak açın ve bağlantınızı ekleyin. QRdx, size ulaşmadan önce her görseli çözümler; taranmayan görsel asla teslim edilmez ve sayılmaz.",
+    "make": "Bu stilde bir tane oluşturun",
+    "allStyles": "Tüm {count, number} stil",
+    "facts": {
+      "free": "Ücretsiz hesaplar ayda {count, number} görsel alır",
+      "checked": "Her görsel, indirmeden önce çözümlenir"
+    },
+    "previewName": "{name} QR kod sanatı",
+    "previewAlt": "{name} stilinde çizilmiş bir QR kod",
+    "previewCaption": "Bu önizleme taranır: {link} adresini açar.",
+    "howTitle": "{name} QR kodunuzu oluşturun",
+    "steps": {
+      "open": {
+        "title": "Stüdyoyu açın",
+        "text": "Yukarıdaki düğme, yapay zeka sanat stüdyosunu {name} seçili ve açıklaması doldurulmuş olarak açar."
+      },
+      "link": {
+        "title": "Bağlantınızı ekleyin",
+        "text": "Kodun açacağı bağlantıyı veya metni yazın. Farklı bir sahne istiyorsanız açıklamayı değiştirin."
+      },
+      "download": {
+        "title": "İndirin",
+        "text": "QRdx kodu çizer ve her görseli çözümler. Seçtiğiniz görseli yazdırmadan önce telefon kamerasıyla test edin."
+      }
+    },
+    "relatedTitle": "Diğer {category} stilleri",
+    "relatedSub": "Her birinin bunun gibi bir sayfası ve taranabilen bir önizlemesi var.",
+    "seeCategory": "Tüm {category} stilleri",
+    "categoryTitle": "{name} QR kod sanatı",
+    "categoryTitleRest": "{count, plural, one {# yapay zeka stili} other {# yapay zeka stili}}",
+    "categoryStyles": "{name} stilleri",
+    "openStudio": "Yapay zeka sanat stüdyosunu açın",
+    "otherCategories": "Diğer kategoriler",
+    "otherCategoriesSub": "Yapay zeka sanat stillerinin tüm kategorileri ve her birindeki stil sayısı.",
+    "og": {
+      "label": "Yapay zekâ QR sanat stili",
+      "categoryLabel": "Yapay zekâ QR sanat stilleri",
+      "footer": "Taranabilirliği denetlendi"
+    },
+    "categories": {
+      "nature": {
+        "name": "Doğa",
+        "description": "Mercan resiflerinden çayırlara, dağ göllerinden kuzey ışıklarına kadar manzaralar, çiçekler ve su. Bahçe merkezleri, açık hava markaları, çiftlik dükkânları ve ilkbahar ya da yaz için basılan her şey için uygundur."
+      },
+      "animals": {
+        "name": "Hayvanlar",
+        "description": "Kedi ve yavru köpeklerden tilki, kaplan ve penguenlere kadar evcil hayvanlar ve yaban hayatı. Evcil hayvan dükkânları, veterinerler, hayvanat bahçeleri, doğa dernekleri ve çocuk etkinlikleri için uygundur."
+      },
+      "places": {
+        "name": "Yerler",
+        "description": "Bir Yunan adası köyü, Paris çatıları, Venedik ve gece Tokyo’da bir sokak gibi insanların bir bakışta tanıdığı kasaba ve şehirler. Restoranlar, oteller, turlar ve seyahat acenteleri için uygundur."
+      },
+      "architecture": {
+        "name": "Mimari",
+        "description": "Konusu bina olan tasarımlar: deniz fenerleri, tapınaklar, kemerler, kütüphaneler, villalar ve ham beton. Oteller, müzeler, mimarlar, emlak ve hikâyesi binası olan her yer için uygundur."
+      },
+      "painting": {
+        "name": "Resim",
+        "description": "Yağlıboya, guaj, suluboya, pastel veya mürekkeple elle yapılmış sahneler ve eski resim ekollerinin görünümü. Galeriler, sanat kursları, şarap imalathaneleri ve basılı davetiyeler için uygundur."
+      },
+      "illustration": {
+        "name": "İllüstrasyon",
+        "description": "Çizilmiş ve modellenmiş dünyalar: masal kitabı sahneleri, piksel sanat, düz vektör, low poly, kil ve çıkartmalar. Oyunlar, uygulamalar, çocuk markaları ve eğlenceli ambalajlar için uygundur."
+      },
+      "photo": {
+        "name": "Fotoğrafçılık",
+        "description": "Dron görüntüleri, tilt-shift, kızılötesi, uzun pozlama, film greni ve güneş baskıları gibi tekniği göze çarpan fotoğraflar. Seyahat, fotoğrafçılık ve gece etkinlikleri için uygundur."
+      },
+      "craft": {
+        "name": "El işi ve doku",
+        "description": "El yapımı dokular: vitray, mozaik, iplik, kapitone, nakış, kâğıt, ahşap ve mermer. Üreticiler, el sanatları fuarları, ev eşyaları ve hediyelik eşya dükkânları için uygundur."
+      },
+      "pattern": {
+        "name": "Soyut ve desen",
+        "description": "Renk bloklarından ve Bauhaus şekillerinden tekstil baskılarına, holografik folyoya ve dökme boyaya kadar düz desenler ve soyut yüzeyler. Tasarım stüdyoları, moda etiketleri ve ambalajlar için uygundur."
+      },
+      "retro": {
+        "name": "Retro ve grafik",
+        "description": "Geçmiş on yılların görünümleri: 50’ler diner’ları, 70’ler spiralleri, 80’ler synthwave, 90’lar vaporwave ve Y2K krom; ayrıca pop art ve mavi baskılar. Barlar, müzik geceleri, vintage dükkânlar ve sokak giyimi için uygundur."
+      },
+      "food": {
+        "name": "Yiyecek ve içecek",
+        "description": "Meyve ve ekmekten ramen, suşi, taco, kahve ve matchaya kadar masada göründüğü gibi yiyecek ve içecekler. Menüler, masa üstü standları, paket servis poşetleri ve gıda etiketleri için uygundur."
+      },
+      "culture": {
+        "name": "Dünya gelenekleri",
+        "description": "Talavera çömlekçiliği, zellige ve azulejo çinileri, wax print, shibori ve batik gibi dünyanın dört bir yanından el sanatları ve desenler. Restoranlar, kumaş ve çini dükkânları ile festivaller için uygundur."
+      },
+      "seasonal": {
+        "name": "Mevsimsel",
+        "description": "Noel, Ay Yeni Yılı, Diwali ve Ramazan’dan Cadılar Bayramı, Paskalya ve Holi’ye kadar bayramlar ve mevsimler. Kartlar, davetiyeler, bayram menüleri ve mevsimlik indirimler için kullanın."
+      },
+      "fantasy": {
+        "name": "Fantastik ve bilimkurgu",
+        "description": "Var olmayan yerler: batık şehirler, yüzen adalar, ejderha mağaraları, iksir dükkânları ve uzaylı gezegenler. Oyunlara, kitaplara, kaçış odalarına ve tema partilerine uygundur."
+      }
+    },
+    "styles": {
+      "coral-reef": "Turkuaz su, mercanlar ve tropikal balıklar; denizin içine süzülen güneş ışınlarıyla. Bir dalış mağazasının broşürüne, akvaryum biletine veya plaj barının menüsüne uygundur.",
+      "sunflowers": "Derin mavi bir yaz gökyüzüne karşı net ayrıntılarla uzun sarı ayçiçekleri. Çiftlik standı tabelasında, yaz pazarı posterinde veya tohum paketinde işe yarar.",
+      "autumn-forest": "Kıvrımlı bir patika üzerinde kırmızı ve altın sarısı yapraklar, yumuşak sis ve güneş huzmeleri. Sonbahar etkinliği posterinde, yürüyüş parkuru tabelasında veya bir kafenin sezonluk menüsünde kullanın.",
+      "desert-dunes": "Gün batımında yukarıdan görülen dalgalı kum tepeleri, uzun gölgeler ve dalgacıklı kum. Seyahat broşürlerine, çöl turlarına ve sıcak tonlu ambalajlara yakışır.",
+      "maple-leaves": "Arkadan sonbahar güneşiyle aydınlanan kırmızı ve turuncu akçaağaç yapraklarından bir çatı. Çay dükkânına, bir Japon restoranının menüsüne veya sonbahar davetiyesine uygundur.",
+      "lavender-fields": "Altın saatte mor lavanta sıraları ve ufukta tek bir ağaç. Sabun ve mum etiketlerinde, çiçekçi kartında veya yaz düğünü davetiyesinde işe yarar.",
+      "tulip-fields": "Bahar gökyüzü altında kırmızı, pembe, sarı ve beyaz lale şeritleri, uzakta bir yel değirmeni. Bahçe merkezi, çiçek fuarı veya bahar indirimi posteri için kullanın.",
+      "wildflower-meadow": "Yoğun bir çayırda gelincikler, papatyalar ve lavantalar; arılar ve yumuşak bir bulanıklıkla. Bal kavanozlarına, tohum paketlerine ve çiçekçi etiketlerine uygundur. Yumuşak pastel tonların kontrastı düşüktür; telefon zor okuyorsa QR görünürlüğünü artırın.",
+      "zen-garden": "Sakin bir sabah ışığında koi havuzu, kiraz çiçekleri, taş fenerler ve yosun. Spa, yoga stüdyosu, çay evi veya Japon restoranı için uygundur.",
+      "lotus-pond": "Sabah sisinde durgun bir gölette pembe lotus çiçekleri ve yuvarlak yapraklar. Spa, meditasyon dersi veya sağlıklı yaşam etiketi için uygundur. Sis kontrastı yumuşatır; telefon zor okuyorsa QR görünürlüğünü artırın.",
+      "succulents": "Yukarıdan görülen adaçayı yeşili, toz pembe ve eflatun sukulent rozetleri. Bitki dükkânı etiketlerine, bahçe kafesinin menüsüne veya pastel ambalajlara uygundur.",
+      "mountain-lake": "Altın saatte karlı zirvelerin ve çamların yansıdığı berrak bir alp gölü. Otel, kayak okulu, doğa sporları mağazası veya yürüyüş parkuru tabelası için kullanın.",
+      "northern-lights": "Geceleyin donmuş bir göl ve karlı bir ormanın üzerinde yeşil ve mor kuzey ışıkları. Seyahat posterinde, kış turu biletinde veya gece etkinliği broşüründe işe yarar.",
+      "cozy-cats": "Güneşli bir pencerenin yanında örgü battaniyede kıvrılmış iki tüylü kedi. Kedi kafesine, evcil hayvan dükkânına, veterinerin hatırlatma kartına veya barınağın sahiplendirme broşürüne uygundur.",
+      "puppies": "Bahar bahçesinde bir sepet dolusu golden retriever yavrusu. Köpek kuaförü, mama etiketi, veteriner kliniği veya yavru köpek eğitimi posteri için uygundur.",
+      "red-fox": "Altın saatte karlı bir çayırda kızıl tilki; kış tüyleri arkadan aydınlanıyor. Yaban hayatı parkına, doğa markasına veya kış tebrik kartına uygundur.",
+      "parrots": "Tropikal yapraklar arasında kırmızı, mavi ve sarı canlı renklerde kırmızı ara papağanları ve diğer papağanlar. Hayvanat bahçesi, tropikal barın menüsü veya yaz festivali posteri için kullanın.",
+      "hummingbirds": "Kırmızı ve turuncu tropikal çiçeklerin çevresinde ışıltılı sinekkuşları. Bahçe dükkânına, doğa koruma alanı tabelalarına veya çiçekçi kartına uygundur.",
+      "highland-cow": "Sisli bir tepede mor fundalıkta tüylü, kızıl bir Highland ineği. Çiftlik dükkânı, İskoç ürün etiketi, pub menüsü veya kırsal pansiyon için uygundur.",
+      "koi-pond": "Yukarıdan görülen nilüfer yaprakları arasında turuncu, beyaz ve siyah koi balıkları. Suşi barına, Japon bahçesine, gölet malzemecisine veya sakin bir restoran menüsüne uygundur.",
+      "peacock-feathers": "Deniz mavisi, zümrüt yeşili ve altın tonlarında tavus kuşu tüylerinin yakın çekimi. Kuyumcu, butik etiketleri, akşam davetiyesi veya lüks ambalaj için uygundur.",
+      "panda": "Sisli yeşil bir ormanda bambu yiyen dev panda. Hayvanat bahçesi, Çin restoranı, çocuk etkinliği veya yaban hayatı vakfı için uygundur.",
+      "snowy-owl": "Buzla kaplı bir dalda beyaz bir kar baykuşu ve ormanda yağan kar. Kış kartında veya kitabevi vitrininde kullanın. Beyaz üzerine beyazın kontrastı düşüktür; telefon zor okuyorsa QR görünürlüğünü artırın.",
+      "hedgehog": "Sıcak ışıkta sonbahar yaprakları ve mantarlar arasında minik bir kirpi. Çocuk mağazasına, orman yürüyüşüne, sonbahar fuarına veya kırtasiye etiketine uygundur.",
+      "flamingos": "Turkuaz bir lagünde su içinde yürüyen pembe flamingo sürüsü. Plaj barı, yaz partisi davetiyesi, kokteyl menüsü veya mayo etiketleri için uygundur.",
+      "honeybees": "Sıcak kehribar ışığında, bal damlayan altın renkli petekte arılar. Bal kavanozlarına, arıcı standına, fırına veya çiftlik dükkânına uygundur.",
+      "tiger": "Yeşil orman yapraklarında dinlenen bir Bengal kaplanı; turuncu ve siyah çizgileri benekli güneş ışığında. Hayvanat bahçesi, spor takımı, yaban hayatı vakfı veya iddialı ambalaj için kullanın.",
+      "penguins": "Berrak kutup ışığında mavi buz dağları üzerinde bir penguen kolonisi. Akvaryum, kış indirimi, çocuk etkinliği veya soğuk içecek etiketi için uygundur.",
+      "mediterranean-town": "Parlak güneş altında, denize bakan bir uçurumda mavi kubbeli beyaz evler ve begonviller. Yunan restoranı, seyahat acentesi veya yaz menüsü için uygundur.",
+      "paris-rooftops": "Pembe bir gün doğumunun altında çinko çatılar, bacalar ve demir balkonlar. Fransız bir fırın ya da kafe, bir kitapçı veya bir seyahat posteri için uygundur.",
+      "alpine-village": "Alacakaranlıkta karla kaplı bir dağ köyü, çamların arasında parlayan pencereler. Bir kayak merkezi, bir şalenin rezervasyon kartı, bir Noel pazarı veya bir kış menüsü için uygundur.",
+      "marrakech-souk": "Sıcak bir ışıkta pirinç fenerler, halılar, baharat külahları ve sepetlerle dolu Fas pazarı. Bir Fas restoranı, bir halı veya baharat dükkânı ya da bir seyahat broşürü için kullanın.",
+      "cliffside-village": "Küçük bir limanın üstünde sıralanmış renkli evler ve turkuaz denizde balıkçı tekneleri. Bir İtalyan restoranı, bir sahil oteli veya bir yaz seyahati posteri için uygundur.",
+      "lisbon-tram": "Çini kaplı cepheler ve kiremit çatıların yanından arnavut kaldırımlı bir sokakta yokuş çıkan sarı bir tramvay. Portekiz kafesi, şehir turu, seyahat rehberi veya hediyelik eşya dükkânı için işe yarar.",
+      "aerial-farmland": "Bir drondan görünen, yumuşak yeşil ve altın tonlarında yama gibi tarlalar, çitler ve kıvrılan bir nehir. Bir çiftlik veya gıda etiketi için uygundur. Yumuşak renklerin kontrastı düşüktür; telefon zor okuyorsa QR görünürlüğünü artırın.",
+      "havana-street": "Sıcak Karayip ışığında pastel sömürge cepheleri, ahşap panjurlar ve eski model bir üstü açık araba. Bir Küba barı, bir salsa gecesi, bir müzik mekânı veya bir seyahat broşürü için uygundur.",
+      "venice-canals": "Gondollar, pastel saraylar ve küçük köprülerle sakin bir kanal, yeşil suda yansıyor. Bir İtalyan restoranı, bir düğün davetiyesi veya bir seyahat posteri için işe yarar.",
+      "tokyo-alley": "Gece Tokyo’da dar bir sokak; kâğıt fenerler, küçük dükkân cepheleri ve ıslak arnavut kaldırımı. Bir ramen barı, bir izakaya menüsü veya bir gece pazarı posteri için uygundur.",
+      "city-skyline": "Mavi saatte gökdelenler ve bir nehirde yansıyan ışıklı pencereler. Bir ofis, bir emlak tabelası, bir konferans yakası kartı veya bir şehir turu için uygundur.",
+      "neon-city": "Gece, neon tabelalar ve yansımalarla dolu, yağmurlu, geleceğe ait bir şehir sokağı. Bir oyun etkinliği, bir bar, bir teknoloji buluşması veya bir kulüp broşürü için işe yarar.",
+      "lighthouse": "Derin mavi bir denizin üstünde yeşil bir burunda kırmızı beyaz bir deniz feneri. Bir sahil kafesi, bir yelken kulübü, bir sahil oteli veya bir liman turu için uygundur.",
+      "painted-townhouses": "Pembe, nane yeşili, sarı ve gökyüzü mavisine boyanmış sıra evlerden oluşan güneşli bir sokak. Bir emlak ofisi, bir mahalle rehberi, bir boya mağazası veya bir sokak festivali için işe yarar.",
+      "onion-domes": "Kış gökyüzüne karşı kırmızı, yeşil, mavi ve altın rengi çizgili ve girdaplı soğan kubbeler. Bir Doğu Avrupa restoranı, bir kış fuarı veya bir seyahat posteri için uygundur.",
+      "pagoda-temple": "Sonbahar akçaağaçları arasında kırmızı ahşap bir pagoda, taş fenerler ve yosunlu bir patika. Bir Japon restoranı, bir çay dükkânı, bir seyahat rehberi veya bir tapınak ziyareti için uygundur.",
+      "moorish-arches": "Sıcak altın ışıkta oyma at nalı kemerler, renkli çiniler ve bir yansıma havuzu. Bir İspanyol veya Fas restoranı, bir otel ya da bir tur için işe yarar.",
+      "grand-library": "Kemerli bir tavanın altında yüksek ahşap kitaplıklar, kayar merdivenler ve pirinç lambalar. Bir kitapçı, bir kütüphane etkinliği, bir okul, bir okuma kulübü veya bir kitabın arka kapağı için uygundur.",
+      "modern-villa": "Cam duvarlı, sonsuzluk havuzlu, beyaz taş teraslı ve zeytin ağaçlı bir villa. Bir tatil kiralığı, bir mimar, bir emlak ilanı veya bir otel için uygundur.",
+      "classical-columns": "Derin mavi bir gökyüzüne karşı antik bir tapınağın beyaz mermer sütunları. Bir müze, bir hukuk bürosu, bir üniversite veya bir Yunan restoranı için işe yarar.",
+      "brutalist": "Tekrar eden balkonları, derin gölgeleri ve ham dokusuyla bir beton bina. Bir mimarlık konuşması, bir tasarım stüdyosu, bir galeri veya tek renkli bir marka için uygundur.",
+      "gothic-cathedral": "Koyu taştan bir gotik katedralin cephesi; ikiz kuleler, bir gül pencere ve soluk bir gökyüzüne karşı sivri kapı kemerleri. Bir kilise, bir koro konseri, bir miras turu veya bir tarih müzesi için uygundur.",
+      "oil-painting": "Gün batımında kayalık bir kıyıda bir deniz feneri, kalın yağlı boyayla ve fırça darbeleri görünür biçimde. Bir galeri, bir sanat dersi, bir çerçeveleme dükkânı veya bir sahil restoranı için uygundur.",
+      "fauvist": "Cesur, doğal olmayan pembe, yeşil ve turuncularla, serbest fırça işçiliğiyle boyanmış bir liman kasabası. Bir sanat fuarı, bir galeri posteri veya renkli bir ambalaj için işe yarar.",
+      "gouache-hills": "Düz guaj tekniğinde dalgalı tepeler, selvi ağaçları ve kıvrılan bir yol: doygun yeşiller, aşı boyası ve mavi. Bir şaraphane, bir İtalyan şarküteri, bir seyahat posteri veya bir kitap kapağı için uygundur.",
+      "ukiyo-e": "Uzakta bir dağın göründüğü büyük bir dalga; mavi ve krem renkte bir Japon ahşap baskısı. Bir suşi barı, bir sörf dükkânı, bir Japon kafesi veya bir baskı atölyesi için uygundur.",
+      "botanical-watercolor": "Dokulu kâğıt üzerinde yumuşak suluboyayla yabani çiçekler ve yapraklar. Bir düğün davetiyesi, bir çiçekçi ya da çay ve sabun etiketleri için işe yarar. Soluk lekelerin kontrastı düşüktür; telefon zor okuyorsa QR görünürlüğünü artırın.",
+      "soft-pastel": "Tonlu kâğıt üzerinde taneli darbelerle, yumuşak tebeşir pastelle çizilmiş bir ayçiçeği tarlası. Bir çocuk kitabı, bir sanat dersi veya bir tebrik kartı için uygundur. Yumuşak tonlar kontrastı düşürür; telefon zor okuyorsa QR görünürlüğünü artırın.",
+      "impressionist": "Yumuşak, kırık fırça darbeleri ve pastel yeşil ile pembelerle bir nilüfer göleti ve küçük bir ahşap köprü. Bir bahçe, bir galeri, bir düğün veya bir kafe menüsü için uygundur.",
+      "persian-miniature": "Servilerin, çeşmelerin ve çiçeklerin olduğu, altın varak ve mücevher renkleriyle boyanmış surlarla çevrili bir bahçe. Bir İran restoranı, bir halı dükkânı, bir müze veya süslü bir davetiye için uygundur.",
+      "bird-and-flower": "İpek üzerine ince mürekkep çizgileri ve yumuşak renklerle manolya dalları ve ötücü kuşlar. Bir çay evi, bir Çin restoranı, bir galeri veya şık bir davetiye için işe yarar.",
+      "cubist-still-life": "Koyu sarı, mavi ve kahverengi tonlarında, üst üste binen yüzeylere bölünmüş bir gitar, bir meyve kasesi ve bir şişe. Bir müzik mekânına, galeriye, şarap barına veya sanat okuluna uygundur.",
+      "dutch-still-life": "Taş bir çıkıntının üzerinde lale, gül ve şakayıklardan oluşan dolgun bir buket; eski yağlı boya tabloların koyu ve sıcak tonlarında. Bir çiçekçiye, şarap etiketine, müzeye veya resmi bir akşam yemeğine yakışır.",
+      "seaside-sketch": "Açık havada hızlıca boyanmış, yelkenlilerle dolu bir liman; ferah mavi ve beyaz tonlarında. Sahil kafesi, yelken okulu, yaz festivali veya resim dersi için uygundur.",
+      "ink-wash": "Pirinç kâğıdı üzerine siyah mürekkeple çizilmiş, yumuşak gri geçişli puslu dağlar ve çam ağaçları. Çay dükkânına, hat dersine, spaya veya siyah beyaz bir markaya uygundur.",
+      "graffiti-wall": "Macenta, limon yeşili ve elektrik mavisi renklerinde baloncuklar, oklar, yıldızlar ve akıntılarla dolu, sprey boyayla yapılmış bir duvar resmiyle kaplı tuğla duvar. Kaykay dükkânı, sokak festivali, gençlik merkezi veya müzik gecesi için uygundur.",
+      "brush-flourishes": "Krem rengi pirinç kâğıdı üzerinde geniş siyah fırça darbeleri, halkalar ve mürekkep sıçramaları; harfsiz bir hat sanatı gibi. Hat dersine, çay evine, tasarım stüdyosuna veya siyah beyaz bir markaya uygundur.",
+      "storybook": "Sıcak lamba ışığında, çocuk kitabı gibi boyanmış, rahat bir yuvada yaşayan tilki ailesi. Kitapçı, kreş, çocuk partisi veya masal saati afişi için uygundur.",
+      "voxel-island": "Küplerden yapılmış, ağaçları, şelalesi ve minik bir evi olan küçük bir yüzen ada. Oyun stüdyosuna, oyun gecesine, çocuklar için kodlama dersine veya oyuncak mağazasına uygundur.",
+      "retro-poster": "Eski bir seyahat afişi gibi dağlar ve bir nehir: serigrafi dokusuna sahip düz renkler. Milli parka, outdoor mağazasına, bira fabrikasına veya seyahat acentesine uygundur.",
+      "anime-sky": "Dev yaz gökyüzü altında, yükselen bulutların önünde bir yamaç kasabası; anime arka plan çizimi tarzında. Çizgi roman dükkânı, anime kulübü, yaz etkinliği veya gençlik festivali için uygundur.",
+      "kawaii-sweets": "Pastel pembe ve nane yeşili tonlarında, mutlu yüzlü pastalar, mochi ve makaronlar. Tatlı dükkânına, bubble tea barına, çocuk partisine veya sevimli ambalajlara uygundur. Pastel renklerin kontrastı düşüktür; telefon zor okursa QR görünürlüğünü artırın.",
+      "pixel-art": "Parlak renk paletiyle 16 bit video oyunu pikselleriyle çizilmiş bir kale, şelaleler ve bir orman. Oyun stüdyosuna, atari salonuna, retro oyun gecesine veya teknoloji buluşmasına uygundur.",
+      "paper-collage": "Katmanlı kesilmiş kâğıttan yapılmış tropikal bir sahne; yırtık kenarlar, bir güneş ve canlı düz renklerde dalgalar. El sanatları dükkânına, çocuk atölyesine, yaz menüsüne veya festival broşürüne uygundur.",
+      "isometric-city": "İzometrik 3D olarak çizilmiş minyatür bir şehir bloğu; pastel renklerde minik arabalar, ağaçlar ve dükkânlar. Girişime, şehir rehberine, uygulamaya veya emlak tabelasına uygundur.",
+      "flat-vector": "Sade düz şekiller ve yumuşak geçişlerle çizilmiş yumuşak tepeler, kıvrımlı bir yol ve küçük bir kasaba. Uygulamaya, web sitesine, bir girişimin broşürüne veya modern bir markaya uygundur.",
+      "low-poly": "Yumuşak pastel ışıkta, yüzeyli low poly 3D olarak çizilmiş dağlar, çam ağaçları ve bir göl. Teknoloji markasına, outdoor uygulamasına, oyuna veya modern bir afişe uygundur.",
+      "cottage-garden": "Suluboya ve mürekkeple çizilmiş; kamış çatılı bir kır evi, tahta çit, tırmanan güller ve çiçek bahçesi. Bahçe merkezine, çay salonuna, pansiyona veya düğüne uygundur.",
+      "sticker-sheet": "Beyaz kenarlıklı, parlak ve kalıpla kesilmiş bitki, kahve fincanı, yıldız ve bulut çıkartmaları. Kırtasiyeye, kafeye, dizüstü bilgisayar çıkartmasına veya çocuk markasına uygundur.",
+      "treasure-map": "Eskimiş parşömen üzerinde adalar, bir pusula gülü ve deniz yılanları olan eski bir hazine haritası. Kaçış odasına, müze rotasına, hazine avına veya korsan partisine uygundur.",
+      "clay-diorama": "Tekneleri ve bir deniz feneri olan, el yapımı minik bir kil köy; stop-motion setindeki gibi aydınlatılmış. Oyuncak mağazasına, animasyon stüdyosuna, çocuk etkinliğine veya eğlenceli ambalajlara uygundur.",
+      "comic-book": "Çizgi roman karesi gibi çizilmiş, alacakaranlıkta bir şehir sokağı; kalın siyah mürekkep çizgiler, düz renkler, yarım ton noktalar ve hız çizgileri. Çizgi roman dükkânına, fuara, oyun gecesine veya çocuk etkinliğine uygundur.",
+      "toy-bricks": "Parlak plastik oyuncak tuğlalardan yapılmış küçük bir liman kasabası; ana renklerde kırmızı çatılar, ağaçlar ve tekneler. Oyuncak dükkânına, çocuk partisine, maker kulübüne veya aile gününe uygundur.",
+      "isometric-garden": "İzometrik 3D olarak, yüzen bir toprak bloğunun üzerinde duvarlarla çevrili minik bir bahçe; bir sera, nilüfer göleti ve meyve ağaçları var. Bahçe merkezine, bitki dükkânına, bahçecilik uygulamasına veya üretici pazarına uygundur.",
+      "line-art": "Sıcak beyaz kâğıt üzerinde tek, kesintisiz bir siyah çizgiyle çizilmiş, vazodaki yapraklar ve çiçekler. Çiçekçiye, kırtasiye markasına, düğün davetiyesine veya sakin, minimal bir dükkân tabelasına uygundur.",
+      "hot-air-balloons": "Gün doğumunda kaya oluşumlarından oluşan bir vadinin üzerinde rengârenk sıcak hava balonları. Seyahat acentesine, festivale, kutlama davetiyesine veya tur rezervasyonuna uygundur.",
+      "aerial-beach": "Dronla görülen, beyaz kuma vuran turkuaz dalgalar ve birkaç şemsiye. Plaj kulübüne, sörf okuluna, otele veya güneş kremi ambalajına uygundur.",
+      "tilt-shift": "Minyatür bir maket gibi görünecek şekilde fotoğraflanmış bir sahil kasabası ve limanı. Şehir turuna, oyuncak mağazasına, turizm ofisine veya seyahat rehberine uygundur.",
+      "infrared": "Kızılötesi fotoğraf olarak, pembe ve beyaz yapraklı ağaçların bulunduğu bir göl ve koyu turkuaz su. Fotoğraf galerisine veya müzik albümü çıkışına uygundur. Soluk yapraklar kontrastı düşürür; telefon zor okursa QR görünürlüğünü artırın.",
+      "light-trails": "Alacakaranlıkta bir dağ yolu boyunca kıvrılan kırmızı ve beyaz trafik ışık izleri. Araba bayisine, taksi veya kurye firmasına, gece yarışına veya yol gezisi rehberine uygundur.",
+      "film-35mm": "Sahil yürüyüş yolundaki pastel plaj kulübeleri; sıcak tonlu 35mm filmle, yumuşak greniyle çekilmiş. Fotoğraf laboratuvarına, vintage dükkâna veya albüm kapağına uygundur. Solgun renklerin kontrastı düşüktür; telefon zor okursa QR görünürlüğünü artırın.",
+      "milky-way": "Karanlık gökyüzünde binlerce yıldızla, kaya oluşumlarından oluşan bir çölün üzerinde kemer çizen Samanyolu. Bir planetaryum, yıldız gözlem turu, kamp alanı veya gece etkinliği için uygundur.",
+      "dew-drops": "Gün doğumunda bir örümcek ağı ve çimenler üzerindeki çiy damlaları, parıldayan ışık ve yumuşak yeşil bir bulanıklıkla. Cilt bakımı, bahçe mağazası, spa veya çevre dostu bir marka için işe yarar.",
+      "cyanotype": "Dokulu kâğıt üzerinde Prusya mavisi bir güneş baskısı olarak eğrelti otları ve kır çiçekleri. Botanik bahçesi, baskı atölyesi, kırtasiye mağazası veya mavi beyaz bir marka için uygundur.",
+      "neon-signs": "Koyu tuğla bir duvarda palmiye, flamingo, kalp ve ay şeklinde parlayan neon tüpler. Bar, gece kulübü, gece geç saatlere kadar açık bir lokanta veya yaz partisi için uygundur.",
+      "minimal-black-white": "Derin siyah bir arka planda tek bir beyaz kalla, net siyah beyaz stüdyo ışığında. Galeri, çiçekçi, fotoğrafçı, moda markası veya şık bir etkinlik için işe yarar.",
+      "stained-glass": "Parlayan mücevher tonlarında ve koyu kurşun çizgilerle çiçekler ve kuşlardan oluşan bir katedral penceresi. Kilise, konser, cam atölyesi veya müze için uygundur.",
+      "yarn-balls": "Mercan, hardal, petrol mavisi ve pembe renklerde yün yumaklarıyla dolu, ahşap şişlerin bulunduğu bir sepet. Yün mağazası, örgü kulübü, el sanatları fuarı veya desen kitapçığı için işe yarar.",
+      "mosaic": "Antik bir Roma zemini gibi, kiremit ve mavi renkli küçük taş karolardan yapılmış yunuslar ve dalgalar. Müze, karo mağazası, Akdeniz restoranı veya havuz için uygundur.",
+      "blown-glass": "Güneşli bir pencere pervazında kehribar, kobalt ve zümrüt renklerinde üflemeli cam vazolar ve kâseler. Cam atölyesi, galeri mağazası, hediyelik eşya dükkânı veya ev dekorasyonu markası için uygundur.",
+      "patchwork-quilt": "Belirgin dikişlere sahip, çiçekli ve ekose kumaşlardan yapılmış el yapımı bir patchwork yorgan. Kumaş mağazası, yorgan yapım grubu, kır fuarı veya ev eşyası etiketleri için işe yarar.",
+      "embroidery": "Keten üzerine renkli ipek iplikle elde işlenmiş çiçekli bir çelenk. Terzi, el sanatları dükkânı, düğün davetiyesi veya kıyafet etiketleri için uygundur.",
+      "papercut": "Katmanlı kâğıttan geyikli bir orman; katmanlar arasında petrol mavisi ve turuncu renklerde yumuşak gölgeler var. Kâğıt dükkânı, çocuk kitabı, doğa merkezi veya tebrik kartı için uygundur.",
+      "knitted-wool": "Karamel ve krem renklerinde, büyük örgü motifli kalın bir örgü battaniye. Yün mağazası, kışlık giyim markası veya sıcak bir kafe için işe yarar. Açık tonlar düşük kontrastlı olduğundan, telefon okumakta yavaşsa QR görünürlüğünü artırın.",
+      "felted-wool": "Koyunlar, mantarlar ve çiçeklerle iğne keçeleme tekniğiyle yapılmış, tamamen yumuşak ve tüylü bir çayır. El sanatları dükkânı, çocuk markası, çiftlik mağazası veya el yapımı hediye etiketi için uygundur.",
+      "wood-inlay": "Parlatılmış meşe, ceviz ve akçaağaç ağaçlarına kakma yapılmış çiçekler ve geometrik kenarlıklar. Marangoz, mobilya mağazası, gitar yapımcısı veya şarap kutusu için uygundur.",
+      "macrame": "Bej bir duvarda düğümler, püsküller ve ahşap boncuklarla krem rengi bir makrome duvar süsü. Yoga stüdyosu veya ev dekorasyonu markası için işe yarar. Bej üzerinde krem düşük kontrastlı olduğundan, telefon okumakta yavaşsa QR görünürlüğünü artırın.",
+      "origami": "Beyaz bir masada pastel kâğıttan katlanmış turnalar, çiçekler ve tekneler. Kırtasiye markası, çocuk atölyesi veya düğün masası için uygundur. Beyaz üzerinde pastel tonlar düşük kontrastlı olduğundan, telefon okumakta yavaşsa QR görünürlüğünü artırın.",
+      "marble": "Altın ve gri damarlı parlatılmış beyaz mermer. Kuyumcu, kuaför salonu, otel, kozmetik markası veya düğün davetiyesi için uygundur. Beyaz mermer düşük kontrastlı olduğundan, telefon okumakta yavaşsa QR görünürlüğünü artırın.",
+      "paper-quilling": "Beyaz karton üzerinde duran, mercan, petrol mavisi ve hardal renklerinde sıkıca sarılmış kâğıt spirallerden yapılmış çiçekler, yapraklar ve asmalar. El sanatları dükkânı, kırtasiye markası, çocuk atölyesi veya hediye etiketi için uygundur.",
+      "marble-sculpture": "Akantus yaprakları, güller ve akan kumaş kıvrımlarından oluşan, derin keski gölgeleri olan oyma beyaz mermer bir kabartma. Müze, taş ustası, klasik müzik konseri veya büyük bir otel için uygundur.",
+      "color-blocks": "Birbirinin üzerine binen, doygun kırmızı, kobalt, turuncu ve pembe bloklar; düz ve modern. Tasarım stüdyosu, sergi afişi, moda etiketi veya iddialı bir ambalaj için işe yarar.",
+      "tropical-print": "Pembe hibiskusla birlikte monstera ve palmiye yaprakları, cesur ve düz bir tekstil baskısı olarak. Plaj barı, mayo markası, yaz menüsü veya parti davetiyesi için uygundur.",
+      "lemon-print": "Parlak mavi bir arka planda tekrarlanan sarı limonlar ve yeşil yapraklar. Limonata tezgâhı, İtalyan şarküterisi, yaz menüsü veya mutfak tekstili etiketi için uygundur.",
+      "bauhaus": "Krem rengi üzerinde ana renkler olan kırmızı, sarı ve mavi daireler, yarım daireler ve kareler. Tasarım okulu, galeri, mimarlık ofisi veya modern bir afiş için işe yarar.",
+      "memphis": "Pastel ve canlı renklerde kıvrımlı çizgiler, üçgenler, noktalar ve konfeti şekilleri. Parti, çocuk markası, yaratıcı ajans veya 80’ler temalı ambalaj için uygundur.",
+      "holographic": "Değişen gökkuşağı pastelleri ve buruşuk bir dokuya sahip yanardöner folyo yüzey. Güzellik markası, müzik albümü çıkışı, kulüp gecesi veya Y2K tarzı ambalaj için uygundur. Soluk pastel tonlar düşük kontrastlı olduğundan, telefon okumakta yavaşsa QR görünürlüğünü artırın.",
+      "geode": "Parıldayan kristallerin çevresinde lavanta, mavi ve krem renkli bantlar bulunan, dilimlenmiş bir akik jeodu. Kristal dükkânı, kuyumcu, müze mağazası veya sağlıklı yaşam markası için işe yarar.",
+      "kaleidoscope": "Simetrik bir desende düzenlenmiş mücevher tonlarında cam parçaları, çiçekler ve kırıklar. Müzik festivali, galeri, yoga stüdyosu veya renkli bir etiket için uygundur.",
+      "fluid-art": "Parlak dökme akrilikte petrol mavisi, altın, beyaz ve mercan renklerinde dönen hücreler. Sanat stüdyosu, kozmetik markası, kafe veya modern bir marka için uygundur.",
+      "toile": "Fransız toile kumaşı gibi, krem rengi üzerinde ince mavi çizgilerle ağaçlar, kır evleri ve kuşlardan oluşan pastoral sahneler. Düğün, fırın, ev eşyası mağazası veya klasik bir etiket için işe yarar.",
+      "mandala": "Sıcak krem rengi zemin üzerine turkuaz, mercan, safran ve çivit mavisiyle boyanmış, katmanlı yapraklar ve nokta işlerinden oluşan simetrik bir mandala. Yoga stüdyosu, meditasyon dersi, baharat dükkânı veya festival tezgâhı için uygundur.",
+      "ink-doodles": "Beyaz kâğıda siyah mürekkeple elle çizilmiş spiraller, balık pulları, yapraklar, ekoseler ve örgü bantlardan oluşan yoğun bir desen. Çizim defteri markası, sanat dersi, boyama kitabı veya kitabevi için işe yarar.",
+      "synthwave": "Macenta ve camgöbeği tonlarında, neon bir ızgara ile palmiye siluetlerinin üzerinde çizgili bir güneşin yer aldığı 80'ler gün batımı. Retro oyun gecesi, kulüp, müzik çıkışı veya atari salonu için uygundur.",
+      "pop-art": "Kalın siyah konturlar, çizgi roman yarım ton noktaları ve parlak ana renklerle çizilmiş vişneli bir dondurma sundae. Dondurmacı, diner, çizgi roman dükkânı veya parti afişi için işe yarar.",
+      "vaporwave": "Pastel pembe ve deniz mavisi bir gökyüzünün altında mermer bir büst, damalı bir zemin ve palmiye ağaçları. Müzik çıkışı, sokak giyim markası, kulüp gecesi veya tasarım fanzini için uygundur.",
+      "groovy-70s": "Turuncu, hardal, kahverengi ve pembe tonlarında dalgalı çiçekler ve dönen gökkuşakları. Vintage dükkân, plak mağazası, 70'ler partisi veya müzik festivali için uygundur.",
+      "retro-pool": "Turkuaz sulu, pembe şezlonglu, palmiyeli ve çizgili şemsiyeli yüzyıl ortası tarzı bir havuz. Motel, havuz partisi, yaz menüsü veya mayo markası için işe yarar.",
+      "vintage-circus": "Sıcak, eski usul renklerde kırmızı-krem çizgili çadırlar, flamalar, atlıkarınca atları ve ışıklar. Panayır, çocuk partisi, patlamış mısır tezgâhı veya tiyatro afişi için uygundur.",
+      "fifties-diner": "Kırmızı koltukları, damalı zemini, krom tabureleri ve jukeboxı olan 1950'ler tarzı bir diner. Burger bar, milkshake menüsü, rock and roll gecesi veya retro kafe için uygundur.",
+      "y2k": "Bebek mavisi ve gümüş tonlarında kabarcıklı krom şekiller, şeffaf plastik ve kelebekler. Moda markası, müzik çıkışı veya parti daveti için işe yarar. Açık mavi ve gümüşün kontrastı düşüktür; telefon kodu geç okursa QR görünürlüğünü artırın.",
+      "glitch-art": "RGB kaymaları, sıralanmış pikseller ve tarama çizgileriyle bozulmuş pastel bir gün batımı. Teknoloji etkinliği, elektronik müzik gecesi, oyun stüdyosu veya dijital ajans için uygundur.",
+      "blueprint": "Camgöbeği mavisi bir ızgara üzerine ince beyaz çizgilerle çizilmiş eski bir yelkenli. Mühendis, mimar, maker alanı, yelken kulübü veya hırdavatçı için uygundur.",
+      "botanical-engraving": "İnce çapraz tarama çizgileriyle oyulmuş, yıpranmış kâğıt üzerine elle renklendirilmiş bitki örnekleri. Aktar, bitki çayı etiketi, bahçe merkezi veya kitabevi için işe yarar.",
+      "art-deco": "1920'ler art deco tarzında, siyah ve zümrüt yeşili lake üzerine işlenmiş altın güneş ışınları, basamaklı kemerler, yelpazeler ve şevronlar. Kokteyl barı, tiyatro, caz gecesi veya düğün için uygundur.",
+      "art-nouveau": "Süslü kemerli bir çerçevenin içinde süsen, zambak ve akan sarmaşıklar; yumuşak adaçayı yeşili, hardal sarısı ve krem tonları ile antika baskı dokusu. Çiçekçi, çay salonu, parfüm etiketi veya kitabevi için işe yarar.",
+      "tattoo-flash": "Kalın konturlar ve düz renklerle çizilmiş güller, kırlangıçlar, bir çapa, bir panter ve bir kutsal kalpten oluşan old school dövme flash sayfası. Dövme stüdyosu, berber, plak dükkânı veya motorcu etkinliği için uygundur.",
+      "retro-futurism": "Turkuaz, krem ve turuncu tonlarında kubbe evler, monoray, uçan daire arabalar ve roket kulelerinden oluşan 1960'lar tarzı geleceğin şehri. Bilim müzesi, retro diner, bilim kurgu fuarı veya vintage mağaza için işe yarar.",
+      "strawberries": "Beyaz keten üzerinde yeşil yapraklı, olgun kırmızı çileklerle dolu bir kase. Meyve çiftliği, reçel etiketi, tatlı menüsü veya yaz pazarı tezgâhı için uygundur.",
+      "vineyard": "Altın saatte Toskana'da sıra sıra asmalar, selvi ağaçları ve dalgalı tepeler. Şarap üreticisi, şarap etiketi, tadım etkinliği veya İtalyan restoranı için işe yarar.",
+      "fruit-market": "Portakal, limon, üzüm ve kavunlarla dolu bir pazar tezgâhı. Manav, meyve suyu barı, üretici pazarı veya yemek siparişi afişi için uygundur.",
+      "macarons": "Mermer bir tezgâhta pembe, antep fıstığı, lavanta ve limon renklerinde sıra sıra pastel makaronlar. Pastane, tatlı menüsü veya düğün hediyesi için uygundur. Pastel tonların kontrastı düşüktür; telefon kodu geç okursa QR görünürlüğünü artırın.",
+      "ramen": "Üstten görünen, yumuşak yumurtalı, chashulu, yeşil soğanlı ve norili, buharı tüten bir kase ramen. Ramen barı, erişte dükkânının menüsü veya yemek kamyonu için işe yarar.",
+      "latte-art": "Koyu ahşap üzerinde latte art, kruvasan ve kahve çekirdekleriyle üstten görünen bir kafe masası. Kahve dükkânının masa standı, sadakat kartı, kavurmacı paketi veya kahvaltı menüsü için uygundur.",
+      "sushi": "Yukarıdan görünen, arduvaz üzerinde somon, ton balığı ve rulolardan oluşan, çubuklu bir suşi tabağı. Suşi restoranının menüsü, paket servis çantası veya paket kutusu için uygundur.",
+      "citrus-slices": "Koyu turkuaz bir tabakta portakal, limon, misket limonu ve greyfurt dilimleri. Meyve suyu barı, kokteyl menüsü, gazlı içecek etiketi veya yaz pazarı için işe yarar.",
+      "breakfast-bowl": "Yukarıdan görünen yaban mersinli, çilekli, granolalı ve naneli yoğurt. Brunch kafesi, sağlıklı gıda mağazası, granola etiketi veya spor salonunun atıştırmalık barı için uygundur.",
+      "matcha": "Keten üzerinde bambu çırpıcı ve tatlılarla birlikte parlak yeşil bir kase matcha. Çay dükkânı, Japon kafesi, matcha etiketi veya sakin bir brunch menüsü için uygundur.",
+      "bakery-bread": "Keten üzerinde altın renkli kabuklu ve un serpilmiş ekşi mayalı ekmekler ile baget. Fırın, ekmek poşeti, üretici pazarı tezgâhı veya şarküteri menüsü için işe yarar.",
+      "street-tacos": "Parlak çinili bir masada turp, kişniş, misket limonu ve salsalı tacolar. Taqueria, yemek kamyonu, Meksika restoranının menüsü veya sokak lezzetleri festivali için uygundur.",
+      "spice-market": "Bir pazar tezgâhında, yukarıdan görünen kaselerde ve yığınlarda zerdeçal, kırmızı biber, safran ve kakule. Hint restoranı, baharat dükkânı veya yemek kursu için uygundur.",
+      "dim-sum": "Bambu buhar sepetlerinde mantı, çörek ve shumai; yanında çay fincanları ve yükselen buhar. Dim sum restoranı, Çin usulü paket yemek, çay evi veya yemek festivali için uygundur.",
+      "talavera": "Meksika Talavera çinisi gibi, kobalt, sarı ve yeşil renklerde cesur çiçeklerle boyanmış parlak beyaz çanak çömlek. Meksika restoranı, çömlek dükkânı, çini satıcısı veya pazar tezgâhı için uygundur.",
+      "papel-picado": "Güneşli bir avluda gerilmiş, çiçek desenli oyma işlemeleri olan rengârenk kesme kâğıt flamaların sıraları. Fiesta, Meksika restoranı, Ölüler Günü etkinliği veya parti daveti için uygundur.",
+      "zellige": "Fas zelligi gibi, zümrüt yeşili, kobalt ve beyaz renklerde sekiz köşeli yıldızlar oluşturan parlak, el yapımı çiniler. Çini dükkânı, Fas restoranı, hamam veya pansiyon için uygundur.",
+      "azulejo": "Portekiz azulejolarında olduğu gibi, süslü çiçeklerle el boyaması mavi beyaz çiniler. Portekiz kafesi, çini dükkânı, deniz ürünleri restoranı veya seyahat rehberi için uygundur.",
+      "wax-print": "Batı Afrika wax print kumaşlarındaki gibi turuncu, turkuaz yeşili, sarı ve siyah renklerde iri daireler, yapraklar ve şekiller. Moda markası, kumaş mağazası, festival veya restoran için uygundur.",
+      "truck-art": "Güney Asya kamyon sanatındaki gibi parlak kırmızı, yeşil, sarı ve mavi renklerde canlı çiçekler, tavus kuşları ve geometrik kenar süsleri. Sokak yemeği tezgâhı, çay dükkânı, festival veya renkli bir marka için uygundur.",
+      "iznik": "Beyaz zemin üzerinde turkuaz, kobalt ve domates kırmızısıyla lale, karanfil ve yaprak motifli Osmanlı çinileri. Türk restoranı, seramik dükkânı, müze veya miras turu için uygundur.",
+      "blue-white-porcelain": "Parlak beyaz porselen üzerine kobaltla boyanmış lotus kıvrımları ve bulutlar. Çin restoranı, çay evi, antikacı veya müze için uygundur.",
+      "shibori": "Japon shibori tekniğindeki gibi, katlanıp bağlanarak elde edilmiş koyu mavi ve beyaz desenlerle çivit boyalı pamuk. Tekstil atölyesi, giyim markası, Japon dükkânı veya boya atölyesi için uygundur.",
+      "batik": "Endonezya batiği gibi, çivit mavisi, kahverengi ve krem renklerinde, ince çatlak çizgili, mumla direnç tekniğiyle yapılmış çiçekler ve kuşlar. Kumaş mağazası, Endonezya restoranı, moda markası veya el sanatları fuarı için uygundur.",
+      "christmas-ornaments": "Yumuşak bir bulanıklık içinde cam toplar, çam dalları, kırmızı meyveler ve altın sarısı peri ışıkları. Noel kartı, yılbaşı menüsü, hediye etiketi veya Aralık indirimi için uygundur.",
+      "winter-cabin": "Gece vakti, sıcak ışıklar, Noel ağaçları ve yağan kar eşliğinde karla kaplı bir kütük ev. Noel daveti, kayak evi, kış pazarı veya tatil kiralığı için uygundur.",
+      "halloween": "Dolunay altında bir balkabağı tarlasında parlayan oyma balkabağı fenerleri; ürkütücü ama sevimli. Cadılar Bayramı partisi, korku evi, kostüm dükkânı veya Ekim menüsü için uygundur.",
+      "spring-blossom": "Bir kanal boyunca tam çiçek açmış kiraz ağaçları ve yumuşak pembe ışıkta savrulan taç yapraklar. Bahar festivali, çiçekçi veya düğün için uygundur. Yumuşak pembeler düşük kontrastlıdır; bir telefon okumakta yavaş kalırsa QR görünürlüğünü artırın.",
+      "diwali": "Geceleyin bir avluda yüzlerce parlayan yağ lambası, rangoli desenleri ve kadife çiçeği çelenkleri. Diwali kartı, tatlı kutusu, festival menüsü veya topluluk kutlaması için uygundur.",
+      "lunar-new-year": "Sıcak, şenlikli bir ışıkta kırmızı kâğıt fenerler ve altın vurgulu erik çiçekleri. Ay Yeni Yılı kartı, kırmızı zarf, bir restoranın bayram menüsü veya geçit töreni için uygundur.",
+      "valentines": "Krem rengi ipek üzerinde kırmızı ve pembe güller, taç yapraklar ve kalp şeklinde çikolatalar. Sevgililer Günü kartı, çiçekçi, çikolata kutusu veya iki kişilik akşam yemeği için uygundur.",
+      "easter-eggs": "Yumuşak sabah ışığında laleler ve papatyalarla bir yuvadaki pastel boyalı yumurtalar. Paskalya yumurta avı, fırın veya bahar indirimi için uygundur. Pastel tonlar düşük kontrastlıdır; bir telefon okumakta yavaş kalırsa QR görünürlüğünü artırın.",
+      "holi": "Beyaz bir duvarın önünde patlayan pembe, sarı, yeşil ve mavi renkli toz boya bulutları. Holi partisi, bahar festivali, dans etkinliği veya renkli bir marka için uygundur.",
+      "summer-beach": "Güneşli bir günde berrak turkuaz suyun kenarında çizgili şemsiyeler, bir sörf tahtası ve deniz kabukları. Plaj barı, dondurma tezgâhı, sörf okulu veya yaz indirimi için uygundur.",
+      "harvest-table": "Sıcak altın ışıkta keten örtü üzerinde balkabakları, elmalar, buğday, mumlar ve sonbahar yaprakları. Şükran Günü yemeği, hasat festivali, çiftlik dükkânı veya sonbahar menüsü için uygundur.",
+      "mid-autumn": "Dolunay altında parlayan kâğıt fenerler, ay kekleri ve osmanthus çiçekleri. Ay Festivali kartı, ay keki kutusu, fırın veya fener yürüyüşü için uygundur.",
+      "ramadan-lanterns": "Hilal şeklinde bir ayın, hurmaların ve yumuşak kumaşların yanında parlayan süslü pirinç fenerler. İftar daveti, bayram kartı, bir restoranın Ramazan menüsü veya hurma kutusu için uygundur.",
+      "hanukkah": "Mavi ve beyaz mumlu parlayan bir menora, gümüş dreidel’lar ve altın paralar. Hanuka kartı, parti daveti, hediye etiketi veya bayram indirimi için uygundur.",
+      "new-year-fireworks": "Gece yarısı bir şehir siluetinin üzerinde patlayan ve nehre yansıyan altın rengi havai fişekler. Yılbaşı gecesi partisi, geri sayım etkinliği, bar veya tebrik kartı için uygundur.",
+      "winter-frost": "Bir pencerede buz mavisi ve beyaz tonlarında buz kristalleri ve kar taneleri. Kış indirimi, buz pateni pisti veya bayram kartı için uygundur. Beyaz üzerinde soluk mavi düşük kontrastlıdır; bir telefon okumakta yavaş kalırsa QR görünürlüğünü artırın.",
+      "sunken-city": "Mercanlar ve balıklar arasında batık bir şehrin mermer sütunları ve yüzeyden gelen güneş ışınları. Akvaryum, fantastik kitap, dalış dükkânı veya temalı parti için uygundur.",
+      "floating-islands": "Parlak bir gökyüzünde şelaleleri, yeşil yamaçları ve kadim kalıntıları olan yüzen adalar. Oyun, fantastik kitap, tema parkı veya oyun etkinliği için uygundur.",
+      "sky-castle": "Altın rengi bir gün batımının üzerinde, bir bulutun üstünde yüksek kuleleri olan beyaz bir kale. Fantastik roman, çocuk partisi, düğün veya oyun lansmanı için uygundur.",
+      "dragon-lair": "Işıldayan kristallerle aydınlanan geniş bir mağarada, altın sikke yığınının üzerinde uyuyan bir ejderha. Bir kutu oyunu mağazasına, fantastik bir kitaba, bir masaüstü oyun kulübüne ya da bir oyun gecesine uygundur.",
+      "crystal-cave": "Işık huzmeleriyle dolu, devasa mor ve mavi kristallerden oluşan geniş bir mağara. Bir kristal dükkânı, bir fantastik oyun, bir sihir gösterisi ya da bir gece kulübü için işe yarar.",
+      "glowing-mushrooms": "Alacakaranlıkta parlayan mantarlar, ateşböcekleri ve yosunlarla dolu büyülü bir orman. Fantastik bir kitaba, bir festivale, çocuklar için bir masal saatine ya da bir kaçış odasına yakışır.",
+      "steampunk": "Sıcak lamba ışığında pirinç dişliler, bakır borular ve göstergelerle dolu bir makine dairesi. Bir saatçiye, bir yapımcı atölyesine, bir steampunk buluşmasına ya da bir butik bira üreticisine uygundur.",
+      "space-nebula": "Derin uzayda yıldızlar ve halkalı bir gezegenle birlikte renkli bir nebula. Bir planetaryuma, bir bilim fuarına, bir bilim kurgu kitabına ya da bir teknoloji lansmanına uygundur.",
+      "ice-palace": "Soluk mavi ışık ve savrulan karla çevrili, donmuş kuleleri ve buz sarkıtlarıyla parıldayan bir buz sarayı. Bir kış partisine ya da buz pateni gösterisine yakışır. Soluk mavilerin kontrastı düşüktür; bir telefon okumakta yavaşsa QR görünürlüğünü artırın.",
+      "alien-planet": "Mercan benzeri bitkileri, iki ayı ve pastel renkli bir gökyüzü olan tuhaf bir gezegen. Bir bilim kurgu kitabına, bir oyuna, bir bilim müzesine ya da uzay temalı bir partiye uygundur.",
+      "potion-shop": "Raflarında parlayan iksir şişeleri, kurutulmuş otlar, mumlar ve eski kitaplar bulunan bir büyücü dükkânı. Bir kokteyl barına, bir kaçış odasına, bir kitapçıya ya da bir Cadılar Bayramı partisine uygundur.",
+      "fairy-village": "Yosunlu bir bahçede yuvarlak kapılı mantar evler, fenerler ve çiçekler. Bir çocuk partisine, bir oyuncak mağazasına, bir bahçe merkezine ya da bir çocuk kitabına yakışır.",
+      "surreal-dreamscape": "Pembe bulutlara çıkan bir merdiven, durgun bir denizin üzerinde tek başına duran bir kapı ve dev, soluk bir ay. Bir galeriye, bir müzik çıkışına ya da bir şiir gecesine uygundur. Pastel tonların kontrastı düşüktür; bir telefon okumakta yavaşsa QR görünürlüğünü artırın."
+    }
+  },
+  "mockups": {
+    "seeItOn": "Şunun üzerinde gör…",
+    "title": "Yerinde görün",
+    "description": "QR kodunuz gerçek nesneler üzerinde, her birinin basıldığı boyutta. Herhangi birini PNG olarak indirebilirsiniz.",
+    "sceneOf": "{index, number} / {count, number}",
+    "previous": "Önceki sahne",
+    "next": "Sonraki sahne",
+    "preparing": "Kodunuz yerleştiriliyor…",
+    "couldntMake": "Kodunuz sahneye yerleştirilemedi. Lütfen tekrar deneyin.",
+    "printedAtCm": "{width, number} cm genişliğinde basılır",
+    "printedAtIn": "{width, number} inç genişliğinde basılır",
+    "scansFrom": {
+      "cm": "yaklaşık {distance, number} cm mesafeden taranır",
+      "m": "yaklaşık {distance, number} m mesafeden taranır",
+      "in": "yaklaşık {distance, number} inç mesafeden taranır",
+      "ft": "yaklaşık {distance, number} ft mesafeden taranır"
+    },
+    "tooDense": "Bu boyutta her nokta {module, number} mm olur; bu, telefonların gerektirdiği {min, number} mm değerinin altındadır. İçeriği kısaltın veya daha büyük basın.",
+    "downloadSize": "PNG, {width, number, ::group-off} × {height, number, ::group-off} piksel",
+    "download": "PNG indir",
+    "downloaded": "Mockup indirildi",
+    "subjects": {
+      "tableTent": {
+        "name": "Masa standı",
+        "alt": "Bir kafe masasında, ön yüzüne QR kodunuz basılmış katlanmış masa standı"
+      },
+      "menu": {
+        "name": "Menü",
+        "alt": "Kayrak bir restoran masasında, alt kısmına yakın yerde QR kodunuz basılmış menü kartı"
+      },
+      "poster": {
+        "name": "Poster",
+        "alt": "Duvarda, üzerine QR kodunuz basılmış çerçeveli bir A2 poster"
+      },
+      "flyer": {
+        "name": "Broşür",
+        "alt": "Mantar panoya iğnelenmiş, üzerine QR kodunuz basılmış bir A5 broşür"
+      },
+      "businessCard": {
+        "name": "Kartvizit",
+        "alt": "Üzerine QR kodunuz basılmış bir kartvizit"
+      },
+      "productLabel": {
+        "name": "Ürün etiketi",
+        "alt": "Ön yüzündeki kare etikette QR kodunuz bulunan kraft bir ürün kutusu"
+      },
+      "shippingBox": {
+        "name": "Kargo kutusu",
+        "alt": "Üst kısmındaki etikette QR kodunuzun bulunduğu bir karton kargo kutusu"
+      },
+      "tee": {
+        "name": "Tişört",
+        "alt": "Göğüs kısmına QR kodunuzun basıldığı, düz serilmiş gri bir tişört"
+      },
+      "toteBag": {
+        "name": "Bez çanta",
+        "alt": "Ön yüzüne QR kodunuzun basıldığı, duvara asılmış kanvas bir bez çanta"
+      },
+      "laptopSticker": {
+        "name": "Laptop çıkartması",
+        "alt": "Kapağındaki kare çıkartmada QR kodunuzun bulunduğu kapalı bir dizüstü bilgisayar"
+      },
+      "shopWindow": {
+        "name": "Mağaza vitrini",
+        "alt": "Camındaki yapışkanlı etikette QR kodunuzun bulunduğu bir mağaza vitrini"
+      },
+      "sidewalkSign": {
+        "name": "Kaldırım tabelası",
+        "alt": "Bir kafenin önünde, afişinde QR kodunuzun bulunduğu ahşap bir kaldırım tabelası"
+      },
+      "eventTicket": {
+        "name": "Etkinlik bileti",
+        "alt": "Koçanına QR kodunuzun basıldığı kağıt bir etkinlik bileti"
+      },
+      "weddingInvitation": {
+        "name": "Düğün davetiyesi",
+        "alt": "Keten bir masa örtüsünün üzerinde duran, üzerine QR kodunuzun basıldığı krem rengi bir düğün davetiyesi"
+      },
+      "nameBadge": {
+        "name": "Yaka kartı",
+        "alt": "Kartına QR kodunuzun basıldığı, askılı bir yaka kartı"
+      },
+      "coaster": {
+        "name": "Bardak altlığı",
+        "alt": "Bar tezgâhında duran, üzerine QR kodunuzun basıldığı bir bardak altlığı"
+      },
+      "wifiCard": {
+        "name": "Wi-Fi kartı",
+        "alt": "Bir kafe tezgâhında ahşap bir tutucunun içinde duran, üzerine QR kodunuzun basıldığı küçük bir kart"
+      },
+      "postcard": {
+        "name": "Kartpostal",
+        "alt": "Bir masanın üzerinde duran, üzerine QR kodunuzun basıldığı bir kartpostal"
+      }
     }
   }
 }
