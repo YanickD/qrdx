@@ -12,6 +12,7 @@ import { SpotlightProvider } from "./feature-spotlight";
 import { PastDueBanner } from "./past-due-banner";
 import { SetupGuide } from "./setup-guide";
 import { getShellData, getShellLimitWarnings } from "./shell-data";
+import { TwoStepPromptGate } from "./two-step-prompt-gate";
 
 /**
  * Shared chrome for /dashboard/<slug> and /settings: top bar, sidebar,
@@ -49,6 +50,12 @@ export async function AppShell({ children }: { children: ReactNode }) {
               </AppFrame>
               {/* "Get set up", bottom right: loads its own tasks. */}
               <SetupGuide />
+              {/* "Turn on two-step verification", when it's due: streamed. */}
+              {shell && (
+                <Suspense fallback={null}>
+                  <TwoStepPromptGate />
+                </Suspense>
+              )}
             </CreateProvider>
             {/* The card a LIMIT_REACHED answer opens (components/limits). */}
             <LimitDialogHost />

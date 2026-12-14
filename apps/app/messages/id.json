@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "Tautan NFC disalin"
           }
         },
-        "page": {
-          "allCodes": "Semua kode"
-        },
         "import": {
           "page": {
             "allCodes": "Semua kode",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, other {{names} tersimpan dari saat kode ini membuka halaman yang di-hosting. Tautan situs web tidak memuatnya. Pengaturan ini berfungsi lagi jika Anda beralih kembali dengan Ubah jenis.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Halaman yang di-hosting",
           "thePageThisCodeOpened": "Halaman yang dibuka oleh kode ini telah dihapus, sehingga pemindaian menampilkan \"tidak ditemukan\". Gunakan Ubah jenis untuk mengarahkannya ke tautan situs web atau halaman baru.",
           "scansOpenTitle": "Pemindaian membuka “{title}” ({label}).",
           "scansOpenYourPage": "Pemindaian membuka halaman Anda ({label})."
@@ -6447,16 +6443,10 @@
           "starts": "Mulai",
           "ends": "Berakhir"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Akses & jadwal"
-        },
         "overviewTab": {
-          "scans": "Pemindaian",
-          "viewAnalytics": "Lihat analitik",
-          "options": "Opsi",
-          "total": "Total",
           "last7Days": "7 hari terakhir",
-          "lastScan": "Pemindaian terakhir"
+          "lastScan": "Pemindaian terakhir",
+          "scansCount": "{count, plural, one {{value} pemindaian} other {{value} pemindaian}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Pelacakan konversi",
@@ -6820,8 +6810,6 @@
         },
         "codeOverview": {
           "heldNote": "Menunggu pemeriksaan keamanan. Tautan dari akun baru ke beberapa jenis alamat, seperti pemendek URL, alamat IP, atau domain yang menyerupai domain lain, diperiksa oleh seseorang sebelum aktif, sehingga kode ini nonaktif sampai saat itu. Jangan dicetak dulu. Pertanyaan: {email}",
-          "editLink": "Edit tautan",
-          "changeType": "Ubah tipe",
           "shortLinkEncodedInThe": "Tautan pendek (dikodekan dalam kode QR)",
           "opens": "Membuka",
           "editDesignInPlayground": "Edit desain di Playground",
@@ -6831,7 +6819,33 @@
           "frozenChoose": "Pilih kode yang dipertahankan",
           "howItWorks": "Cara kerjanya",
           "editPage": "Edit halaman",
-          "openPage": "Buka halaman"
+          "openPage": "Buka halaman",
+          "codes": "Kode",
+          "breadcrumb": "Breadcrumb",
+          "copyLink": "Salin tautan",
+          "couldntCopy": "Tautan pendek tidak dapat disalin",
+          "scansViewAnalytics": "{scans}: lihat analitik",
+          "qrCode": "Kode QR"
+        },
+        "codeForm": {
+          "destinationUrl": "URL tujuan",
+          "opens": "Membuka",
+          "title": "Judul",
+          "titlePlaceholder": "Tent card meja, menu musim semi",
+          "notes": "Catatan",
+          "notesPlaceholder": "Tempat kode dicetak, siapa yang memintanya, apa yang diubah berikutnya",
+          "options": "Opsi",
+          "unsavedChanges": "Perubahan belum disimpan",
+          "discard": "Buang",
+          "save": "Simpan",
+          "viewOnly": "Anda hanya memiliki akses lihat, sehingga kode ini tidak dapat diubah.",
+          "notesNotSaved": "Catatan tidak tersimpan: {reason}",
+          "noConnection": "tidak dapat terhubung ke QRdx.",
+          "createdBy": "Dibuat oleh {name} · {date}",
+          "created": "Dibuat {date}",
+          "foldersFailed": "Folder tidak dapat dimuat.",
+          "tagsFailed": "Tag tidak dapat dimuat.",
+          "domainsFailed": "Domain kustom tidak dapat dimuat, sehingga tautan pendek tidak dapat diubah saat ini."
         },
         "codeQr": {
           "gifWouldNotScan": "GIF hanya mendukung 256 warna, sedangkan desain ini membutuhkan lebih banyak: jika dikurangi menjadi 256, kode tidak akan bisa dipindai lagi. Unduh PNG sebagai gantinya.",
@@ -9337,6 +9351,15 @@
         "docs": "Dokumen",
         "help": "Pusat bantuan",
         "support": "Hubungi dukungan"
+      },
+      "twoStepPrompt": {
+        "title": "Aktifkan verifikasi dua langkah",
+        "body": "Setelah Anda masuk, QRdx juga meminta langkah kedua, sehingga akses ke email Anda saja tidak cukup untuk masuk ke akun dan kode Anda.",
+        "methods": "Gunakan passkey (sidik jari, wajah, atau kunci layar Anda) atau kode dari aplikasi autentikator.",
+        "methodsApp": "Gunakan kode dari aplikasi autentikator di ponsel Anda.",
+        "backupCodes": "Anda mendapatkan kode cadangan untuk saat ponsel atau passkey Anda tidak ada bersama Anda.",
+        "notNow": "Nanti saja",
+        "setUp": "Siapkan dua langkah"
       }
     },
     "workspaces": {

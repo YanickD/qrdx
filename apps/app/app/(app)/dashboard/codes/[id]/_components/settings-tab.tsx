@@ -1,70 +1,38 @@
 import { Suspense } from "react";
-import type { CodeOptionPlans } from "@/app/(app)/dashboard/codes/_lib/code-options";
+import { codeTabHref } from "@/app/(app)/dashboard/codes/_lib/code-tabs";
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
-import { isFeatureAvailable } from "@/lib/feature-availability";
 import { cheapestPlanWith } from "@/lib/plans";
 import type { PaidPlan } from "@/lib/pricing";
+import { requestWorkspaceSlug } from "@/lib/scope";
 import { HistoryPanel } from "./history-panel";
 import { InactiveSettingsNotice } from "./inactive-settings-notice";
-import { LifecyclePanel } from "./lifecycle-panel";
-import { PixelsPanel } from "./pixels-panel";
 import { PreciseLocationPanel } from "./precise-location-panel";
-import { type MarketingSettingsPromise, RoutingPanel } from "./routing-panel";
-import { UtmPanel } from "./utm-panel";
+import type { MarketingSettingsPromise } from "./routing-panel";
+import { SettingsAnchorRedirect } from "./settings-anchor-redirect";
 
 /**
- * The Settings tab: every option's panel, then the version history. The
- * ids are the anchors the option buttons link to (CODE_OPTION_ANCHORS).
+ * The Settings tab: what has no chip on the code's form. Precise scan
+ * location and the version history. The options (UTM, routing, A/B test,
+ * password, schedule, pixels, conversions) are chips on the form (Overview);
+ * old links to their anchors here go on to it (SettingsAnchorRedirect).
  */
-export function SettingsTab({
+export async function SettingsTab({
   code,
-  plans,
   marketing,
 }: {
   code: QrCodeView;
-  plans: CodeOptionPlans;
   marketing: MarketingSettingsPromise;
 }) {
-  const required = plans.options;
+  const slug = await requestWorkspaceSlug();
   return (
     <div className="flex flex-col gap-4">
+      <SettingsAnchorRedirect
+        overviewHref={codeTabHref(slug, code.id, "overview")}
+      />
       {/* Settings of the other type, kept after a type change */}
       <Suspense fallback={null}>
         <InactiveSettingsNotice settings={marketing} />
       </Suspense>
-      <section className="scroll-mt-20" id="access">
-        <LifecyclePanel
-          codeId={code.id}
-          plan={required.password.requiredPlan}
-        />
-      </section>
-      {/* Hosted pages don't redirect: nothing to route or tag. */}
-      {code.kind !== "page" && (
-        <>
-          <section className="scroll-mt-20" id="routing">
-            <RoutingPanel
-              plan={required.routing.requiredPlan}
-              settings={marketing}
-            />
-          </section>
-          <section className="scroll-mt-20" id="utm">
-            <UtmPanel plan={required.utm.requiredPlan} settings={marketing} />
-          </section>
-        </>
-      )}
-      {/* Website links only offer conversion tracking (ee/conversions, QRdx
-          licence key). */}
-      {(code.kind === "page" || isFeatureAvailable("conversions")) && (
-        <section className="scroll-mt-20" id="tracking">
-          <PixelsPanel
-            plans={{
-              pixels: required.pixels.requiredPlan,
-              conversions: required.conversions.requiredPlan,
-            }}
-            settings={marketing}
-          />
-        </section>
-      )}
       {/* Precise scan location (lib/scan-location), redirects and pages alike. */}
       <section className="scroll-mt-20" id="location">
         <PreciseLocationPanel

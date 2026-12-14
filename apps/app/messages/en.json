@@ -6463,9 +6463,6 @@
             "nfcLinkCopied": "NFC link copied"
           }
         },
-        "page": {
-          "allCodes": "All codes"
-        },
         "import": {
           "page": {
             "allCodes": "All codes",
@@ -6792,7 +6789,6 @@
           "savedFromPage": "{count, plural, one {{names} is saved from when this code opened a hosted page. Website links don't load it. It works again if you switch back with Change type.} other {{names} are saved from when this code opened a hosted page. Website links don't load them. They work again if you switch back with Change type.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Hosted page",
           "thePageThisCodeOpened": "The page this code opened was deleted, so scans show \"not found\". Use Change type to point it at a website link or a new page.",
           "scansOpenTitle": "Scans open “{title}” ({label}).",
           "scansOpenYourPage": "Scans open your page ({label})."
@@ -6847,16 +6843,10 @@
           "starts": "Starts",
           "ends": "Ends"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Access & schedule"
-        },
         "overviewTab": {
-          "scans": "Scans",
-          "viewAnalytics": "View analytics",
-          "options": "Options",
-          "total": "Total",
           "last7Days": "Last 7 days",
-          "lastScan": "Last scan"
+          "lastScan": "Last scan",
+          "scansCount": "{count, plural, one {{value} scan} other {{value} scans}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Conversion tracking",
@@ -7220,8 +7210,6 @@
         },
         "codeOverview": {
           "heldNote": "Waiting for a safety check. Links from new accounts to some kinds of addresses, such as URL shorteners, IP addresses or lookalike domains, are checked by a person before they go live, so this code is off until then. Don't print it yet. Questions: {email}",
-          "editLink": "Edit link",
-          "changeType": "Change type",
           "shortLinkEncodedInThe": "Short link (encoded in the QR code)",
           "opens": "Opens",
           "editDesignInPlayground": "Edit design in playground",
@@ -7231,7 +7219,33 @@
           "frozenChoose": "Choose which codes to keep",
           "howItWorks": "How it works",
           "editPage": "Edit page",
-          "openPage": "Open page"
+          "openPage": "Open page",
+          "codes": "Codes",
+          "breadcrumb": "Breadcrumb",
+          "copyLink": "Copy link",
+          "couldntCopy": "Couldn't copy the short link",
+          "scansViewAnalytics": "{scans}: view analytics",
+          "qrCode": "QR code"
+        },
+        "codeForm": {
+          "destinationUrl": "Destination URL",
+          "opens": "Opens",
+          "title": "Title",
+          "titlePlaceholder": "Table tent, spring menu",
+          "notes": "Notes",
+          "notesPlaceholder": "Where it's printed, who asked for it, what to change next",
+          "options": "Options",
+          "unsavedChanges": "Unsaved changes",
+          "discard": "Discard",
+          "save": "Save",
+          "viewOnly": "You have view-only access, so this code can't be changed.",
+          "notesNotSaved": "The notes weren't saved: {reason}",
+          "noConnection": "couldn't reach QRdx.",
+          "createdBy": "Created by {name} · {date}",
+          "created": "Created {date}",
+          "foldersFailed": "Folders couldn't be loaded.",
+          "tagsFailed": "Tags couldn't be loaded.",
+          "domainsFailed": "Custom domains couldn't be loaded, so the short link can't be changed right now."
         },
         "codeQr": {
           "gifWouldNotScan": "A GIF holds 256 colors, and this design needs more: reduced to 256, it would no longer scan. Download a PNG instead.",
@@ -9737,6 +9751,15 @@
         "docs": "Docs",
         "help": "Help center",
         "support": "Contact support"
+      },
+      "twoStepPrompt": {
+        "title": "Turn on two-step verification",
+        "body": "After you sign in, QRdx also asks for a second step, so access to your email alone isn't enough to get into your account and its codes.",
+        "methods": "Use a passkey (your fingerprint, face or screen lock) or a code from an authenticator app.",
+        "methodsApp": "Use a code from an authenticator app on your phone.",
+        "backupCodes": "You get backup codes for the day your phone or passkey isn't with you.",
+        "notNow": "Not now",
+        "setUp": "Set up two-step"
       }
     },
     "workspaces": {

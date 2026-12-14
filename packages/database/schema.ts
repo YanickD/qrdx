@@ -45,6 +45,12 @@ export interface UserSettings {
    * app only (apps/app/actions/spotlights.ts).
    */
   spotlightsSeen?: string[];
+  /**
+   * The prompt to turn on two-step verification (apps/app/lib/two-step-
+   * prompt.ts): when it last showed and the "Not now" that puts it away
+   * (ISO times). Written by the app only (apps/app/actions/two-step-prompt.ts).
+   */
+  twoStepPrompt?: { shownAt?: string; snoozedUntil?: string };
 }
 
 export const page = pgTable("page", {

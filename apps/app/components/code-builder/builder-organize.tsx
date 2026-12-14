@@ -47,11 +47,14 @@ export function FolderField({
   value,
   onChange,
   disabled,
+  id = "code-builder-folder",
 }: {
   folders: FolderRow[] | null;
   value: string | null;
   onChange: (folderId: string | null) => void;
   disabled?: boolean;
+  /** The select's id (the code page's form and the builder can be open together) */
+  id?: string;
 }) {
   const t = useTranslations("codeBuilder.builderOrganize");
   const flat = useMemo(
@@ -60,13 +63,13 @@ export function FolderField({
   );
   return (
     <div className="min-w-0 space-y-1.5">
-      <Label htmlFor="code-builder-folder">{t("folder")}</Label>
+      <Label htmlFor={id}>{t("folder")}</Label>
       <Select
         disabled={disabled || folders === null}
         onValueChange={(next) => onChange(next === NO_FOLDER ? null : next)}
         value={value ?? NO_FOLDER}
       >
-        <SelectTrigger className="w-full" id="code-builder-folder">
+        <SelectTrigger className="w-full" id={id}>
           <SelectValue placeholder={t("noFolder")} />
         </SelectTrigger>
         {/* Above the code builder's dialog (z-[99]) */}
@@ -93,6 +96,7 @@ export function TagsField({
   disabled,
   action,
   children,
+  id = "code-builder-tags",
 }: {
   tags: TagRow[] | null;
   value: string[];
@@ -103,6 +107,8 @@ export function TagsField({
   action?: ReactNode;
   /** Under the field (the builder's suggested tags) */
   children?: ReactNode;
+  /** The field's id (the code page's form and the builder can be open together) */
+  id?: string;
 }) {
   const t = useTranslations("codeBuilder.builderOrganize");
   // The server's messages come in this page's language.
@@ -149,7 +155,7 @@ export function TagsField({
   return (
     <div className="min-w-0 space-y-1.5">
       <div className="flex items-center justify-between gap-2">
-        <Label htmlFor="code-builder-tags">{t("tags")}</Label>
+        <Label htmlFor={id}>{t("tags")}</Label>
         {action}
       </div>
       <Popover onOpenChange={setOpen} open={open}>
@@ -157,7 +163,7 @@ export function TagsField({
           <button
             className="border-input focus-visible:ring-ring/50 focus-visible:border-ring flex min-h-9 w-full min-w-0 flex-wrap items-center gap-1 rounded-md border px-2 py-1 text-start text-sm shadow-xs outline-none focus-visible:ring-[3px] disabled:opacity-50 dark:bg-input/30"
             disabled={disabled || tags === null}
-            id="code-builder-tags"
+            id={id}
             type="button"
           >
             {selected.length === 0 ? (

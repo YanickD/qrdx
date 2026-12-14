@@ -598,6 +598,81 @@
   }
 }
 
+/* The code's page is its edit form (code-edit-form.tsx): one panel of fields, the option chips under a hairline, and
+   the save strip once something changed, held at the bottom of the window while the form scrolls. */
+.qc-crumb {
+  color: var(--hc-mute);
+  transition: color var(--t-colour) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qc-crumb:hover {
+    color: var(--hc-ink);
+  }
+}
+.qc-form-opts {
+  border-top: 1px solid var(--qc-div);
+}
+.qc-form-save {
+  position: sticky;
+  bottom: calc(var(--setup-guide-clearance, 0px));
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 12px 10px 20px;
+  border-top: 1px solid var(--hc-line);
+  background: var(--qc-panel);
+}
+/* An option chip: a hairline square; the ones set up on the selection grey with ink text. */
+.qc-chip {
+  border-color: var(--hc-line);
+  background: transparent;
+  color: var(--hc-ink2);
+  transition:
+    background-color var(--t-colour) ease,
+    border-color var(--t-colour) ease;
+}
+.qc-chip-on {
+  border-color: var(--hc-line2);
+  background: var(--qc-hov);
+  color: var(--hc-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qc-chip:hover {
+    background: var(--qc-hov);
+  }
+}
+.qc-chip:active {
+  transform: scale(0.97);
+}
+/* Beside the form the column is narrow at any screen: a section there (NFC) keeps its button under its words. */
+.qc-cp-side .qa-sec-h {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.qc-cp-side .qa-sec-h > :last-child > a {
+  width: 100%;
+}
+/* The code's week and last scan, beside the form: label left, figure right, a faint line between. */
+.qc-facts > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+}
+.qc-facts > div + div {
+  border-top: 1px solid var(--qc-div);
+}
+@media (prefers-reduced-motion: reduce) {
+  .qc-chip:active {
+    transform: none;
+  }
+}
+
 /* =================== settings =================== */
 
 /* Account settings read like the workspace's (clean-settings.css .qs-stack): each section on one divider, its heading
@@ -676,7 +751,7 @@
   max-width: 1120px;
   margin-inline: auto;
 }
-.qa-calm .qa-page > .qa-in:has(.qc-code, .qs, .qs-set) {
+.qa-calm .qa-page > .qa-in:has(.qc-cp-title, .qs, .qs-set) {
   max-width: 1040px;
 }
 

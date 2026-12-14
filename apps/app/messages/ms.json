@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "Pautan NFC disalin"
           }
         },
-        "page": {
-          "allCodes": "Semua kod"
-        },
         "import": {
           "page": {
             "allCodes": "Semua kod",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, one {{names} disimpan sejak kod ini membuka halaman dihoskan. Pautan laman web tidak memuatkannya. Ia berfungsi semula jika anda bertukar kembali dengan Tukar jenis.} other {{names} disimpan sejak kod ini membuka halaman dihoskan. Pautan laman web tidak memuatkannya. Ia berfungsi semula jika anda bertukar kembali dengan Tukar jenis.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Halaman dihoskan",
           "thePageThisCodeOpened": "Halaman yang dibuka oleh kod ini telah dipadamkan, jadi imbasan memaparkan \"tidak ditemui\". Gunakan Tukar jenis untuk mengarahkannya ke pautan laman web atau halaman baharu.",
           "scansOpenTitle": "Imbasan membuka “{title}” ({label}).",
           "scansOpenYourPage": "Imbasan membuka halaman anda ({label})."
@@ -6447,16 +6443,10 @@
           "starts": "Bermula",
           "ends": "Tamat"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Akses & jadual"
-        },
         "overviewTab": {
-          "scans": "Imbasan",
-          "viewAnalytics": "Lihat analitik",
-          "options": "Pilihan",
-          "total": "Jumlah",
           "last7Days": "7 hari lepas",
-          "lastScan": "Imbasan terakhir"
+          "lastScan": "Imbasan terakhir",
+          "scansCount": "{count, plural, one {{value} imbasan} other {{value} imbasan}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Penjejakan penukaran",
@@ -6820,8 +6810,6 @@
         },
         "codeOverview": {
           "heldNote": "Menunggu semakan keselamatan. Pautan daripada akaun baharu ke sesetengah jenis alamat, seperti pemendek URL, alamat IP atau domain serupa, disemak oleh seorang manusia sebelum disiarkan, jadi kod ini dimatikan sehingga itu. Jangan cetak lagi. Pertanyaan: {email}",
-          "editLink": "Edit pautan",
-          "changeType": "Tukar jenis",
           "shortLinkEncodedInThe": "Pautan pendek (dikodkan dalam kod QR)",
           "opens": "Membuka",
           "editDesignInPlayground": "Edit reka bentuk dalam Playground",
@@ -6831,7 +6819,33 @@
           "frozenChoose": "Pilih kod yang ingin disimpan",
           "howItWorks": "Cara ia berfungsi",
           "editPage": "Edit halaman",
-          "openPage": "Buka halaman"
+          "openPage": "Buka halaman",
+          "codes": "Kod",
+          "breadcrumb": "Breadcrumb",
+          "copyLink": "Salin pautan",
+          "couldntCopy": "Tidak dapat menyalin pautan pendek",
+          "scansViewAnalytics": "{scans}: lihat analitik",
+          "qrCode": "Kod QR"
+        },
+        "codeForm": {
+          "destinationUrl": "URL destinasi",
+          "opens": "Membuka",
+          "title": "Tajuk",
+          "titlePlaceholder": "Penyangga meja, menu musim bunga",
+          "notes": "Nota",
+          "notesPlaceholder": "Tempat ia dicetak, siapa yang memintanya, apa yang perlu diubah seterusnya",
+          "options": "Pilihan",
+          "unsavedChanges": "Perubahan belum disimpan",
+          "discard": "Buang",
+          "save": "Simpan",
+          "viewOnly": "Anda hanya mempunyai akses lihat sahaja, jadi kod ini tidak boleh diubah.",
+          "notesNotSaved": "Nota tidak disimpan: {reason}",
+          "noConnection": "tidak dapat menghubungi QRdx.",
+          "createdBy": "Dicipta oleh {name} · {date}",
+          "created": "Dicipta {date}",
+          "foldersFailed": "Folder tidak dapat dimuatkan.",
+          "tagsFailed": "Tag tidak dapat dimuatkan.",
+          "domainsFailed": "Domain tersuai tidak dapat dimuatkan, jadi pautan pendek tidak boleh diubah buat masa ini."
         },
         "codeQr": {
           "gifWouldNotScan": "GIF hanya menyokong 256 warna, dan reka bentuk ini memerlukan lebih banyak: jika dikurangkan kepada 256, kod ini tidak lagi boleh diimbas. Muat turun PNG sebaliknya.",
@@ -9337,6 +9351,15 @@
         "docs": "Dokumen",
         "help": "Pusat bantuan",
         "support": "Hubungi sokongan"
+      },
+      "twoStepPrompt": {
+        "title": "Hidupkan pengesahan dua langkah",
+        "body": "Selepas anda log masuk, QRdx turut meminta langkah kedua, jadi akses kepada e-mel anda sahaja tidak cukup untuk memasuki akaun dan kod anda.",
+        "methods": "Gunakan passkey (cap jari, wajah atau kunci skrin anda) atau kod daripada aplikasi pengesah.",
+        "methodsApp": "Gunakan kod daripada aplikasi pengesah pada telefon anda.",
+        "backupCodes": "Anda akan mendapat kod sandaran untuk hari apabila telefon atau passkey anda tiada bersama anda.",
+        "notNow": "Bukan sekarang",
+        "setUp": "Sediakan dua langkah"
       }
     },
     "workspaces": {

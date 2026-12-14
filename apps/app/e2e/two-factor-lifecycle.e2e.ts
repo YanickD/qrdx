@@ -553,13 +553,25 @@ async function chooseAuthenticatorApp(page: Page) {
   await clickInDialog(page, "Continue");
 }
 
+/**
+ * The key the setup dialog shows. While it's made, the dialog's skeleton
+ * draws a sample key ([skullet-loading]) that can still be there as the real
+ * one reveals: only a visible key outside it counts (as in two-factor.e2e.ts).
+ */
 async function readSecret(page: Page): Promise<string> {
   await page.waitFor(() =>
-    Boolean(document.querySelector('[role="dialog"] code')),
+    Boolean(
+      [...document.querySelectorAll('[role="dialog"] code')].find(
+        (el) => !el.closest("[skullet-loading]") && window.__e2e.visible(el),
+      ),
+    ),
   );
   return (
     (await page.evaluate(
-      () => document.querySelector('[role="dialog"] code')?.textContent ?? "",
+      () =>
+        [...document.querySelectorAll('[role="dialog"] code')].find(
+          (el) => !el.closest("[skullet-loading]") && window.__e2e.visible(el),
+        )?.textContent ?? "",
     )) as string
   ).replace(/\s+/g, "");
 }

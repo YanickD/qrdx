@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "NFC-link gekopieerd"
           }
         },
-        "page": {
-          "allCodes": "Alle codes"
-        },
         "import": {
           "page": {
             "allCodes": "Alle codes",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, one {{names} is bewaard van toen deze code een gehoste pagina opende. Websitelinks laden dit niet. Het werkt weer als je terugschakelt met Type wijzigen.} other {{names} zijn bewaard van toen deze code een gehoste pagina opende. Websitelinks laden ze niet. Ze werken weer als je terugschakelt met Type wijzigen.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Gehoste pagina",
           "thePageThisCodeOpened": "De pagina die deze code opende is verwijderd, dus scans tonen “niet gevonden”. Gebruik Type wijzigen om de code naar een websitelink of een nieuwe pagina te laten verwijzen.",
           "scansOpenTitle": "Scans openen “{title}” ({label}).",
           "scansOpenYourPage": "Scans openen je pagina ({label})."
@@ -6447,16 +6443,10 @@
           "starts": "Start",
           "ends": "Eindigt"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Toegang & planning"
-        },
         "overviewTab": {
-          "scans": "Scans",
-          "viewAnalytics": "Analytics bekijken",
-          "options": "Opties",
-          "total": "Totaal",
           "last7Days": "Laatste 7 dagen",
-          "lastScan": "Laatste scan"
+          "lastScan": "Laatste scan",
+          "scansCount": "{count, plural, one {{value} scan} other {{value} scans}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Conversietracking",
@@ -6820,8 +6810,6 @@
         },
         "codeOverview": {
           "heldNote": "Wacht op een veiligheidscontrole. Links van nieuwe accounts naar bepaalde soorten adressen, zoals URL-verkorters, IP-adressen of domeinen die op andere lijken, worden door een persoon gecontroleerd voordat ze live gaan. Daarom staat deze code tot die tijd uit. Print hem nog niet. Vragen: {email}",
-          "editLink": "Link bewerken",
-          "changeType": "Type wijzigen",
           "shortLinkEncodedInThe": "Korte link (in de QR-code gecodeerd)",
           "opens": "Opent",
           "editDesignInPlayground": "Ontwerp bewerken in Playground",
@@ -6831,7 +6819,33 @@
           "frozenChoose": "Kies welke codes je houdt",
           "howItWorks": "Hoe het werkt",
           "editPage": "Pagina bewerken",
-          "openPage": "Pagina openen"
+          "openPage": "Pagina openen",
+          "codes": "Codes",
+          "breadcrumb": "Kruimelpad",
+          "copyLink": "Link kopiëren",
+          "couldntCopy": "Kopiëren van de korte link is mislukt",
+          "scansViewAnalytics": "{scans}: bekijk analytics",
+          "qrCode": "QR-code"
+        },
+        "codeForm": {
+          "destinationUrl": "Bestemmings-URL",
+          "opens": "Opent",
+          "title": "Titel",
+          "titlePlaceholder": "Tafelaansteker, lentemenu",
+          "notes": "Notities",
+          "notesPlaceholder": "Waar het is gedrukt, wie erom vroeg, wat je hierna wilt aanpassen",
+          "options": "Opties",
+          "unsavedChanges": "Niet-opgeslagen wijzigingen",
+          "discard": "Negeren",
+          "save": "Opslaan",
+          "viewOnly": "Je hebt alleen leestoegang, dus deze code kan niet worden gewijzigd.",
+          "notesNotSaved": "De notities zijn niet opgeslagen: {reason}",
+          "noConnection": "kon QRdx niet bereiken.",
+          "createdBy": "Gemaakt door {name} · {date}",
+          "created": "Gemaakt op {date}",
+          "foldersFailed": "Mappen konden niet worden geladen.",
+          "tagsFailed": "Tags konden niet worden geladen.",
+          "domainsFailed": "Eigen domeinen konden niet worden geladen, dus de korte link kan nu niet worden gewijzigd."
         },
         "codeQr": {
           "gifWouldNotScan": "Een GIF bevat 256 kleuren en dit ontwerp heeft er meer nodig: teruggebracht tot 256 is de code niet meer te scannen. Download in plaats daarvan een PNG.",
@@ -9337,6 +9351,15 @@
         "docs": "Docs",
         "help": "Helpcentrum",
         "support": "Contact met support"
+      },
+      "twoStepPrompt": {
+        "title": "Zet tweestapsverificatie aan",
+        "body": "Nadat je bent ingelogd, vraagt QRdx ook om een tweede stap. Toegang tot je e-mail alleen is dan niet genoeg om in je account en je codes te komen.",
+        "methods": "Gebruik een passkey (je vingerafdruk, gezicht of schermvergrendeling) of een code uit een authenticator-app.",
+        "methodsApp": "Gebruik een code uit een authenticator-app op je telefoon.",
+        "backupCodes": "Je krijgt back-upcodes voor de dag dat je telefoon of passkey er niet bij is.",
+        "notNow": "Niet nu",
+        "setUp": "Stel tweestaps in"
       }
     },
     "workspaces": {

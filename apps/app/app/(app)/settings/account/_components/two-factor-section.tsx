@@ -26,10 +26,13 @@ import { TwoFactorSettings } from "./two-factor-settings";
 export async function TwoFactorSection({
   userId,
   email,
+  startSetup = false,
 }: {
   /** The signed-in user (the page has already checked the session) */
   userId: string;
   email: string;
+  /** Arrived from the two-step prompt's Set up (?setup=two-step) */
+  startSetup?: boolean;
 }) {
   const requestHeaders = await headers();
   const passkeysHere = passkeysWorkHere(requestHeaders);
@@ -76,6 +79,7 @@ export async function TwoFactorSection({
       methods={methods}
       passkeys={passkeys}
       passkeysHere={passkeysHere}
+      startSetup={startSetup}
       resetDueDate={
         methods.on && pendingReset
           ? formatTwoFactorResetDate(pendingReset.dueAt)
