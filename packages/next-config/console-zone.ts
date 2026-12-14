@@ -237,9 +237,11 @@ export function adminConsoleAddress({
 /**
  * Sections only the console has (no app/(app)/admin/<section> here): its
  * Email page sends personal notes through this app's signed endpoints
- * (/api/internal/console/emails/*).
+ * (/api/internal/console/emails/*), and its Blog comments page moderates
+ * the comments on qrdx.dev's blog (the marketing site's; a deployment
+ * without it has no blog).
  */
-export const CONSOLE_ONLY_SECTIONS = ["email"] as const;
+export const CONSOLE_ONLY_SECTIONS = ["email", "blog-comments"] as const;
 
 /**
  * Every section the console at its own address serves at /<section>: each

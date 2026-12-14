@@ -5817,6 +5817,13 @@
           "turnedOn": "已开启团队来信",
           "turnedOff": "已关闭团队来信"
         },
+        "blogReplies": {
+          "title": "博客回复",
+          "description": "当有人回复您在 QRdx 博客上的评论，或回复您发起的讨论串时，向您发送一封邮件。每个讨论串每小时最多一封。",
+          "label": "通过邮件通知我博客评论的回复",
+          "turnedOn": "回复邮件通知已开启",
+          "turnedOff": "回复邮件通知已关闭"
+        },
         "page": {
           "emailIsntSetUpOn": "此服务器尚未设置电子邮件（RESEND_API_KEY 和 EMAIL_FROM），因此邮件提醒和摘要只会保存，不会发送。Slack 和 Discord 提醒仍可使用。<link>设置指南</link>",
           "chooseWhatQrdxTellsYou": "选择 QRdx 通知你的内容：通过电子邮件，或在 Slack 和 Discord 中接收。",
@@ -10177,6 +10184,14 @@
       "moneyBack": "如果 {plan} 不适合你，请在付款后 {days, number} 天内回复这封邮件，我们会全额退款，无需说明原因。",
       "reply": "其他任何事也欢迎回复：一个问题、缺少的功能，或者你用 QRdx 做什么。每一封回复都有真人阅读。",
       "reason": "你收到这封邮件，是因为你刚刚开通了 QRdx {plan} 套餐。"
+    },
+    "blogReply": {
+      "subject": "{name} 回复了你的评论",
+      "preview": "{name} 在“{post}”中回复了你",
+      "heading": "你的评论有了新回复",
+      "intro": "{name} 回复了你在“{post}”下的评论：",
+      "button": "查看回复",
+      "why": "你收到这封邮件，是因为你在 QRdx 博客上发表过评论。"
     }
   },
   "codeActions": {

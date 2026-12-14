@@ -5817,6 +5817,13 @@
           "turnedOn": "Đã bật thư từ đội ngũ",
           "turnedOff": "Đã tắt thư từ đội ngũ"
         },
+        "blogReplies": {
+          "title": "Phản hồi trên blog",
+          "description": "Một email khi có người phản hồi bình luận của bạn trên blog QRdx, hoặc trong chuỗi thảo luận do bạn bắt đầu. Tối đa một email mỗi giờ cho mỗi chuỗi thảo luận.",
+          "label": "Gửi email cho tôi khi có phản hồi bình luận blog của tôi",
+          "turnedOn": "Đã bật email phản hồi",
+          "turnedOff": "Đã tắt email phản hồi"
+        },
         "page": {
           "emailIsntSetUpOn": "Email chưa được thiết lập trên máy chủ này (RESEND_API_KEY và EMAIL_FROM), nên cảnh báo và bản tóm tắt qua email được lưu nhưng không được gửi. Cảnh báo qua Slack và Discord vẫn hoạt động. <link>Hướng dẫn thiết lập</link>",
           "chooseWhatQrdxTellsYou": "Chọn những gì QRdx sẽ thông báo cho bạn: qua email, hoặc trong Slack và Discord.",
@@ -10177,6 +10184,14 @@
       "moneyBack": "Nếu {plan} không phù hợp với bạn, hãy trả lời email này trong vòng {days, number} ngày kể từ khi thanh toán và chúng tôi sẽ hoàn lại toàn bộ số tiền. Bạn không cần nêu lý do.",
       "reply": "Bạn cũng có thể trả lời để chia sẻ bất cứ điều gì khác: một câu hỏi, một thứ còn thiếu, hoặc bạn dùng QRdx để làm gì. Mỗi phản hồi đều có người đọc.",
       "reason": "Bạn nhận được email này vì bạn vừa bắt đầu dùng gói QRdx {plan}."
+    },
+    "blogReply": {
+      "subject": "{name} đã trả lời bình luận của bạn",
+      "preview": "{name} đã trả lời trong “{post}”",
+      "heading": "Có phản hồi mới cho bình luận của bạn",
+      "intro": "{name} đã trả lời bình luận của bạn trong “{post}”:",
+      "button": "Đọc phản hồi",
+      "why": "Bạn nhận được email này vì đã bình luận trên blog QRdx."
     }
   },
   "codeActions": {
