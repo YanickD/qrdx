@@ -6856,7 +6856,8 @@
           "options": "Options",
           "total": "Total",
           "last7Days": "Last 7 days",
-          "lastScan": "Last scan"
+          "lastScan": "Last scan",
+          "scansCount": "{count, plural, one {{value} scan} other {{value} scans}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Conversion tracking",
@@ -7231,7 +7232,33 @@
           "frozenChoose": "Choose which codes to keep",
           "howItWorks": "How it works",
           "editPage": "Edit page",
-          "openPage": "Open page"
+          "openPage": "Open page",
+          "codes": "Codes",
+          "breadcrumb": "Breadcrumb",
+          "copyLink": "Copy link",
+          "couldntCopy": "Couldn't copy the short link",
+          "scansViewAnalytics": "{scans}: view analytics",
+          "qrCode": "QR code"
+        },
+        "codeForm": {
+          "destinationUrl": "Destination URL",
+          "opens": "Opens",
+          "title": "Title",
+          "titlePlaceholder": "Table tent, spring menu",
+          "notes": "Notes",
+          "notesPlaceholder": "Where it's printed, who asked for it, what to change next",
+          "options": "Options",
+          "unsavedChanges": "Unsaved changes",
+          "discard": "Discard",
+          "save": "Save",
+          "viewOnly": "You have view-only access, so this code can't be changed.",
+          "notesNotSaved": "The notes weren't saved: {reason}",
+          "noConnection": "couldn't reach QRdx.",
+          "createdBy": "Created by {name} · {date}",
+          "created": "Created {date}",
+          "foldersFailed": "Folders couldn't be loaded.",
+          "tagsFailed": "Tags couldn't be loaded.",
+          "domainsFailed": "Custom domains couldn't be loaded, so the short link can't be changed right now."
         },
         "codeQr": {
           "gifWouldNotScan": "A GIF holds 256 colors, and this design needs more: reduced to 256, it would no longer scan. Download a PNG instead.",

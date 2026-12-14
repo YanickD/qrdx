@@ -112,11 +112,12 @@ export function CodeActionsMenu({
   code: MenuCode;
   showAnalyticsLink?: boolean;
   /**
-   * On the code's own page, which has its Download button and design link:
-   * the menu leaves out the downloads, print-ready and the playground.
+   * On the code's own page, which is its edit form and has its Download
+   * button and design link: the menu leaves out Edit link, the downloads,
+   * print-ready and the playground.
    */
   codePage?: boolean;
-  /** Offers "Change type" (the code page of a code with a hosted page) */
+  /** Offers "Change type" (the code's own page) */
   onChangeType?: () => void;
   /** Where to go once the code is moved to the trash (default: stay and refresh) */
   afterDelete?: string;
@@ -438,7 +439,7 @@ export function CodeActionsMenu({
               {t("frozen")}
             </DropdownMenuLabel>
           )}
-          {menu.editable && (
+          {menu.editable && !codePage && (
             <DropdownMenuItem onSelect={handlers.edit}>
               <Pencil /> {t("editLinkValue")} {keyHint("edit")}
             </DropdownMenuItem>
@@ -460,7 +461,8 @@ export function CodeActionsMenu({
           )}
           {showAnalyticsLink && menu.editable && (
             <DropdownMenuItem asChild>
-              <Link href={codeTabHref(workspaceSlug, code.id, "settings")}>
+              {/* The code's page is its form, with the option chips. */}
+              <Link href={codeTabHref(workspaceSlug, code.id, "overview")}>
                 <Setting2 /> {t("codeSettings")}
               </Link>
             </DropdownMenuItem>
