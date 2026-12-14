@@ -3,7 +3,11 @@
 // numbers they quote. The words are nav.getProDialog.highlights.* in
 // messages/en.json, translated with the rest of the app. Client-safe, so the
 // catalog stays out of its bundle.
-import { AI_ART_PER_MONTH, CUSTOM_DOMAINS } from "@/lib/plan-allowances";
+import {
+  AI_ART_PER_MONTH,
+  CUSTOM_DOMAINS,
+  READY_ART_ALLOWANCE,
+} from "@/lib/plan-allowances";
 import { SHORT_LINK_BASE } from "@/lib/short-links";
 
 /**
@@ -18,6 +22,7 @@ export type ProHighlight =
   | { key: "scanEmails" }
   | { key: "linkControls" }
   | { key: "aiArt"; aiArt: number }
+  | { key: "readyArt"; readyArt: number }
   | { key: "unlimited" };
 
 export type BusinessHighlight =
@@ -46,6 +51,8 @@ export function buildUpgradeHighlights(
     customDomains?: boolean;
     email?: boolean;
     aiArt?: boolean;
+    /** The ready-made AI art gallery's designs (lib/ready-art), shown with AI art */
+    readyArt?: boolean;
     whiteLabel?: boolean;
     conversions?: boolean;
   } = {},
@@ -65,6 +72,9 @@ export function buildUpgradeHighlights(
   pro.push({ key: "linkControls" });
   if (options.aiArt !== false) {
     pro.push({ key: "aiArt", aiArt: AI_ART_PER_MONTH.pro });
+  }
+  if (options.readyArt !== false && options.aiArt !== false) {
+    pro.push({ key: "readyArt", readyArt: READY_ART_ALLOWANCE.pro.count });
   }
   pro.push({ key: "unlimited" });
   return {

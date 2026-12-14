@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { getCodeMarketing } from "@/actions/code-marketing";
 import { CodeOptionPlansProvider } from "@/app/(app)/dashboard/codes/_components/code-options";
 import { CodeHeader } from "@/app/(app)/dashboard/codes/_components/code-overview";
+import { ReadyArtCard } from "@/app/(app)/dashboard/codes/_components/ready-art-card";
 import { codeOptionPlansFor } from "@/app/(app)/dashboard/codes/_lib/code-option-plans";
 import { resolveCodeTab } from "@/app/(app)/dashboard/codes/_lib/code-tabs";
 import {
@@ -115,6 +116,12 @@ export default async function CodeDetailPage({
           <CodeTabsNav codeId={code.id} current={tab} slug={slug} />
         </div>
 
+        {tab === "overview" && (
+          <ReadyArtCard
+            codeId={code.id}
+            organizationId={scope.organizationId}
+          />
+        )}
         {tab === "overview" && (
           <OverviewTab
             code={code}

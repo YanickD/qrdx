@@ -94,6 +94,10 @@ export function GetProDialog({
         return { text: t("highlights.pro.customSlug"), example: line.example };
       case "aiArt":
         return { text: t("highlights.pro.aiArt", { aiArt: line.aiArt }) };
+      case "readyArt":
+        return {
+          text: t("highlights.pro.readyArt", { readyArt: line.readyArt }),
+        };
       default:
         return { text: t(`highlights.pro.${line.key}`) };
     }

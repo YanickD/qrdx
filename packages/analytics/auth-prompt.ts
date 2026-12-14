@@ -13,6 +13,8 @@ export const AUTH_PROMPT_REASONS = [
   "hosted_page",
   "ai_art",
   "ai_chat",
+  // Claiming a ready-made AI art design (apps/app/app/[lang]/(home)/ai/art/gallery)
+  "claim_art",
   "upload_frame",
   "publish_frame",
   "community_action",

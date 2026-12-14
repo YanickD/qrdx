@@ -139,6 +139,10 @@ export const env = validateTogether(() =>
       R2_BUCKET: z.string().min(1).optional(),
       // Public bucket URL or custom domain for served files (else presigned GETs)
       R2_PUBLIC_BASE_URL: z.url().optional(),
+      // Development only: a folder that stands in for the bucket for the
+      // ready-made art gallery's images (scripts/ai/ready-art-seed.ts
+      // --local-store writes it); ignored in production
+      READY_ART_LOCAL_DIR: z.string().min(1).optional(),
 
       // Google Web Risk lookups of destination URLs
       WEB_RISK_API_KEY: z.string().min(1).optional(),
@@ -341,6 +345,7 @@ export const env = validateTogether(() =>
       R2_SECRET_ACCESS_KEY: process.env.R2_SECRET_ACCESS_KEY,
       R2_BUCKET: process.env.R2_BUCKET,
       R2_PUBLIC_BASE_URL: process.env.R2_PUBLIC_BASE_URL,
+      READY_ART_LOCAL_DIR: process.env.READY_ART_LOCAL_DIR,
       WEB_RISK_API_KEY: process.env.WEB_RISK_API_KEY,
       SAFETY_YOUNG_ACCOUNT_DAYS: process.env.SAFETY_YOUNG_ACCOUNT_DAYS,
       SAFETY_YOUNG_ACCOUNT_DYNAMIC_PER_HOUR:
