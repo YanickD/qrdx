@@ -9064,8 +9064,6 @@
       },
       "appSidebar": {
         "backToLabel": "{label}(으)로 돌아가기",
-        "expandSidebar": "사이드바 펼치기",
-        "collapseSidebar": "사이드바 접기",
         "upgrade": "업그레이드",
         "upgradeToPro": "Pro로 업그레이드",
         "codesUsed": "동적 코드 {limit}개 중 {used}개 사용"

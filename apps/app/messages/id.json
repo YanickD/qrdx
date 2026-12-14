@@ -9064,8 +9064,6 @@
       },
       "appSidebar": {
         "backToLabel": "Kembali ke {label}",
-        "expandSidebar": "Perluas sidebar",
-        "collapseSidebar": "Ciutkan sidebar",
         "upgrade": "Upgrade",
         "upgradeToPro": "Upgrade ke Pro",
         "codesUsed": "{used} dari {limit} kode dinamis"

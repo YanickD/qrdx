@@ -9064,8 +9064,6 @@
       },
       "appSidebar": {
         "backToLabel": "Terug naar {label}",
-        "expandSidebar": "Zijbalk uitklappen",
-        "collapseSidebar": "Zijbalk invouwen",
         "upgrade": "Upgraden",
         "upgradeToPro": "Upgraden naar Pro",
         "codesUsed": "{used} van {limit} dynamische codes"

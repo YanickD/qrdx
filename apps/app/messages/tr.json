@@ -9064,8 +9064,6 @@
       },
       "appSidebar": {
         "backToLabel": "{label} sayfasına dön",
-        "expandSidebar": "Kenar çubuğunu genişlet",
-        "collapseSidebar": "Kenar çubuğunu daralt",
         "upgrade": "Yükselt",
         "upgradeToPro": "Pro’ya yükselt",
         "codesUsed": "{used} / {limit} dinamik kod"

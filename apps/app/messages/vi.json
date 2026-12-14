@@ -9064,8 +9064,6 @@
       },
       "appSidebar": {
         "backToLabel": "Quay lại {label}",
-        "expandSidebar": "Mở rộng thanh bên",
-        "collapseSidebar": "Thu gọn thanh bên",
         "upgrade": "Nâng cấp",
         "upgradeToPro": "Nâng cấp lên Pro",
         "codesUsed": "{used}/{limit} mã QR động"

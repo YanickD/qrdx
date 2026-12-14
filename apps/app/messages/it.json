@@ -9064,8 +9064,6 @@
       },
       "appSidebar": {
         "backToLabel": "Torna a {label}",
-        "expandSidebar": "Espandi barra laterale",
-        "collapseSidebar": "Comprimi barra laterale",
         "upgrade": "Passa a Pro",
         "upgradeToPro": "Passa a Pro",
         "codesUsed": "{used} di {limit} codici dinamici"

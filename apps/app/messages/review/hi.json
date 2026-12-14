@@ -29447,14 +29447,6 @@
     "source": "e47ed0abc2c7",
     "status": "machine"
   },
-  "app.shell.appSidebar.expandSidebar": {
-    "source": "37a5d6485e10",
-    "status": "machine"
-  },
-  "app.shell.appSidebar.collapseSidebar": {
-    "source": "aab31cde23ba",
-    "status": "machine"
-  },
   "app.shell.appSidebar.upgrade": {
     "source": "7ec0261b8e8a",
     "status": "machine"

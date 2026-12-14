@@ -9064,8 +9064,6 @@
       },
       "appSidebar": {
         "backToLabel": "Назад: {label}",
-        "expandSidebar": "Розгорнути бічну панель",
-        "collapseSidebar": "Згорнути бічну панель",
         "upgrade": "Оновити",
         "upgradeToPro": "Перейти на Pro",
         "codesUsed": "{used} із {limit} динамічних кодів"

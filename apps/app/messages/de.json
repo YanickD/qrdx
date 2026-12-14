@@ -9064,8 +9064,6 @@
       },
       "appSidebar": {
         "backToLabel": "Zurück zu {label}",
-        "expandSidebar": "Seitenleiste ausklappen",
-        "collapseSidebar": "Seitenleiste einklappen",
         "upgrade": "Upgraden",
         "upgradeToPro": "Auf Pro upgraden",
         "codesUsed": "{used} von {limit} dynamischen Codes"

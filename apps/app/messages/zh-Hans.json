@@ -9064,8 +9064,6 @@
       },
       "appSidebar": {
         "backToLabel": "返回{label}",
-        "expandSidebar": "展开侧边栏",
-        "collapseSidebar": "收起侧边栏",
         "upgrade": "升级",
         "upgradeToPro": "升级到 Pro",
         "codesUsed": "{used}/{limit} 个动态二维码"

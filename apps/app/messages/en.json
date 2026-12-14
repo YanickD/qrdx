@@ -9642,8 +9642,6 @@
       },
       "appSidebar": {
         "backToLabel": "Back to {label}",
-        "expandSidebar": "Expand sidebar",
-        "collapseSidebar": "Collapse sidebar",
         "upgrade": "Upgrade",
         "upgradeToPro": "Upgrade to Pro",
         "codesUsed": "{used} of {limit} dynamic codes"
