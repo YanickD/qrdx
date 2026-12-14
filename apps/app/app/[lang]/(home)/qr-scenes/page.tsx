@@ -6,8 +6,8 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import {
   Band,
+  Crumbs,
   Faq,
-  PageHero,
   Row,
   SectionHead,
 } from "@/components/clean/parts";
@@ -91,37 +91,36 @@ export default async function QrScenesPage() {
           ],
         }}
       />
-      <PageHero
-        crumbs={[
-          { name: common("home"), path: "/" },
-          { name: common("tools"), path: "/tools" },
-          { name: t("crumb"), path: "/qr-scenes" },
-        ]}
-        title={t("title")}
-        lede={t("intro1")}
-        more={t("intro2")}
-      >
-        <ul className="qx-facts">
-          {FACTS.map((fact) => (
-            <li key={fact}>
-              <TickCircle aria-hidden />
-              {t(`facts.${fact}`)}
-            </li>
-          ))}
-        </ul>
-      </PageHero>
+      {/* The stage: the scene full-bleed under the header, the bar on it */}
+      <section aria-label={t("toolLabel")} data-qr-scenes-tool="">
+        <ClientMessages namespaces={TOOL_MESSAGES}>
+          <QrScenesTool>
+            <Crumbs
+              crumbs={[
+                { name: common("home"), path: "/" },
+                { name: common("tools"), path: "/tools" },
+                { name: t("crumb"), path: "/qr-scenes" },
+              ]}
+            />
+            <h1>{t("title")}</h1>
+            <p>{t("stageLede")}</p>
+          </QrScenesTool>
+        </ClientMessages>
+      </section>
 
-      {/* The tool on the stage: link, scene, the 3D view, share and download. */}
-      <section
-        aria-label={t("toolLabel")}
-        className="hc-row"
-        data-qr-scenes-tool=""
-      >
-        <div className="hc-in hc-stage qx-stage">
-          <ClientMessages namespaces={TOOL_MESSAGES}>
-            <QrScenesTool />
-          </ClientMessages>
-        </div>
+      <section aria-labelledby="about">
+        <SectionHead id="about" title={t("aboutTitle")} sub={t("intro1")} />
+        <Row inner="qx-scenes-about">
+          <p className="qx-lede2">{t("intro2")}</p>
+          <ul className="qx-facts">
+            {FACTS.map((fact) => (
+              <li key={fact}>
+                <TickCircle aria-hidden />
+                {t(`facts.${fact}`)}
+              </li>
+            ))}
+          </ul>
+        </Row>
       </section>
       <Band />
 

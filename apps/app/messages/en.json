@@ -1867,19 +1867,21 @@
   },
   "qrScenes": {
     "metaTitle": "3D QR Code Scenes",
-    "metaDescription": "Paste a link, pick a small 3D scene and turn it to face you: its parts line up into a working QR code for your link. Free, with no account, and nothing is stored.",
+    "metaDescription": "Paste a link and get a small 3D winter village on a hill. Turn it to face you and its roofs line up into a working QR code for your link. Free, with no account, and nothing is stored.",
     "crumb": "QR code scenes",
     "title": "3D QR code scenes",
-    "intro1": "Paste a link and pick a small 3D scene. At an angle it's a scene; turn it to face you and its parts line up into a working QR code for your link.",
+    "intro1": "Paste a link and a small 3D scene is built from its QR code. At an angle it's a snowy village on a hill; turn it to face you and its roofs line up into a working QR code for your link.",
     "intro2": "Share it, or download the picture to post. It's free, there's no account, and nothing you type is stored.",
     "toolLabel": "QR code scene maker",
+    "stageLede": "A snowy hill village that turns into your QR code.",
+    "aboutTitle": "A scene with your code inside",
     "howTitle": "How it works",
     "howSub": "The scene is built from your code, so the code is there all along: you only see it once the scene faces you.",
     "steps": {
       "linkTitle": "Paste a link",
       "linkText": "Any web link that starts with https:// or http://, up to {max, number} characters. It goes into the code exactly as you typed it: no short link, no redirect.",
-      "sceneTitle": "Pick a scene",
-      "sceneText": "Each part of the scene sits on a run of the code's dark squares, and the ground is the light ones. Walls, windows, page edges and ribbons are on the sides.",
+      "sceneTitle": "Look at it at an angle",
+      "sceneText": "It's a village on a snowy hill. Each roof, pine and hedge stands on the code's dark squares and the snow is the light ones; walls, windows and lamps are on the sides.",
       "turnTitle": "Turn it to face you",
       "turnText": "Click or tap the scene, press Space, or drag across it. Seen straight on, the sides vanish and the tops of the parts are the code, so a phone camera can read it.",
       "shareTitle": "Share or download it",
@@ -1923,6 +1925,10 @@
       "gifts": {
         "name": "Gifts",
         "line": "Wrapped boxes on white paper; the lids are the code."
+      },
+      "village": {
+        "name": "Hill village",
+        "line": "A snowy village climbing a hill; the roofs are the code."
       }
     },
     "tool": {
@@ -1930,6 +1936,7 @@
       "linkPlaceholder": "https://",
       "linkHint": "A web link starting with https:// or http://, up to {max, number} characters.",
       "draw": "Make the scene",
+      "make": "Make",
       "example": "Showing an example for {host}. Paste your link to make your own.",
       "errors": {
         "empty": "Paste or type a link first.",
@@ -1946,11 +1953,15 @@
       "turn": "Turn to face you",
       "turnBack": "Turn back",
       "turnHint": "Click or tap the scene, press Space, or drag across it.",
+      "hint": "Click the scene or press Space to see the code",
+      "hintTouch": "Tap the scene to see the code",
+      "scanNow": "Scan it now",
       "shareLegend": "Share",
       "copyLink": "Copy link",
       "copied": "Copied",
       "copyFailed": "Couldn't copy the link. Copy it from the address bar instead.",
       "share": "Share",
+      "shareDevice": "Share with an app",
       "shareTitle": "A QR code scene",
       "shareFailed": "Sharing didn't open. Copy the link instead.",
       "downloadLegend": "Download",

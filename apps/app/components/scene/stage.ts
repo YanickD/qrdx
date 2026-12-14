@@ -37,9 +37,11 @@ export interface Stage {
   resize: () => void;
   /**
    * Where on the canvas the scene sits (the rest is backdrop): the page
-   * keeps it clear of the control bar. Null for the whole canvas.
+   * keeps it clear of the control bar. `faced` is where the code goes when
+   * it faces you (clear of the cookie banner too); the view eases from one
+   * to the other as it turns. Null for the whole canvas.
    */
-  setFrame: (frame: FrameRect | null) => void;
+  setFrame: (frame: FrameRect | null, faced?: FrameRect | null) => void;
   /** 0 = at an angle, 1 = facing the viewer (the readable code) */
   setTurn: (turn: number) => void;
   /**
@@ -208,11 +210,21 @@ export function createStage(
   const white = new THREE.Color(0xff_ff_ff);
   let turn = 0;
   let frame: FrameRect | null = null;
+  let facedFrame: FrameRect | null = null;
   let viewport = { width: 1, height: 1 };
   /** The scene's place on the drawing (fractions), and its aspect */
   const placeOf = () => {
     const { width, height } = viewport;
-    const rect = frame ?? { x: 0, y: 0, width, height };
+    const whole = { x: 0, y: 0, width, height };
+    const from = frame ?? whole;
+    const to = facedFrame ?? from;
+    const k = turn * turn * (3 - 2 * turn);
+    const rect = {
+      x: lerp(from.x, to.x, k),
+      y: lerp(from.y, to.y, k),
+      width: lerp(from.width, to.width, k),
+      height: lerp(from.height, to.height, k),
+    };
     return {
       aspect: rect.width / Math.max(1, rect.height),
       sx: rect.width / width,
@@ -245,8 +257,10 @@ export function createStage(
     const fov = Math.exp(
       lerp(Math.log(angled.fov), Math.log(FACED_FOV), t ** 1.6),
     );
+    // On a tall, narrow frame (a phone) the base may run off the sides a
+    // little, so the village itself is larger
     const angledRadius = hero
-      ? angledView.radius(aspect)
+      ? angledView.radius(aspect) * (aspect < 0.9 ? 0.86 : 1)
       : half * angled.zoom;
     const radius = lerp(angledRadius, half, t);
     const pitch = lerp(angled.pitch, 90, t);
@@ -373,20 +387,26 @@ export function createStage(
     snapshot(width, height, time = 0) {
       const previous = { ...viewport };
       const previousFrame = frame;
+      const previousFaced = facedFrame;
       frame = null;
+      facedFrame = null;
       setSize(width, height, 1);
       applyTurn();
       tick(time);
       draw();
       const url = canvas.toDataURL("image/png");
       frame = previousFrame;
+      facedFrame = previousFaced;
       setSize(previous.width, previous.height, pixelRatio);
       applyTurn();
       draw();
       return url;
     },
-    setFrame(next) {
-      frame = next && next.width > 0 && next.height > 0 ? next : null;
+    setFrame(next, faced) {
+      const usable = (rect?: FrameRect | null) =>
+        rect && rect.width > 0 && rect.height > 0 ? rect : null;
+      frame = usable(next);
+      facedFrame = usable(faced);
       setSize(viewport.width, viewport.height, pixelRatio);
       applyTurn();
     },

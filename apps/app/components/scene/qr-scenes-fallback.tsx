@@ -10,9 +10,10 @@ export const sceneExampleSrc = (scene: SceneId) =>
   `/images/qr-scenes/${scene}-example.webp`;
 
 /**
- * The /qr-scenes page without WebGL: the visitor's own plain code (an SVG
+ * The /qr-scenes stage without WebGL: the visitor's own plain code (an SVG
  * of their link, from the engine) and a still picture of the scene, which
- * is an example drawn for qrdx.dev and says so.
+ * is an example drawn for qrdx.dev and says so. Side by side on the stage,
+ * one above the other on phones.
  */
 export function SceneFallback({
   link,
@@ -50,38 +51,34 @@ export function SceneFallback({
   }, [link]);
 
   return (
-    <div className="flex flex-col gap-4" data-scene-fallback="">
-      <div className="border border-[var(--hc-line2)] bg-[var(--hc-bg)]">
-        {code ? (
+    <div className="qs-fallback" data-scene-fallback="">
+      <div className="qs-fallback-pair">
+        <figure>
+          {code ? (
+            <img
+              alt={t("fallbackCode")}
+              data-plain-code=""
+              height={1024}
+              src={code}
+              width={1024}
+            />
+          ) : (
+            <div aria-hidden className="qs-fallback-blank" />
+          )}
+          <figcaption>{t("fallbackCode")}</figcaption>
+        </figure>
+        <figure>
           <img
-            alt={t("fallbackCode")}
-            className="block aspect-square w-full"
-            data-plain-code=""
-            height={1024}
-            src={code}
-            width={1024}
+            alt={sceneName}
+            decoding="async"
+            height={1200}
+            src={sceneExampleSrc(scene)}
+            width={1200}
           />
-        ) : (
-          <div aria-hidden className="aspect-square w-full" />
-        )}
+          <figcaption>{t("fallbackExample", { host: CANONICAL_HOST })}</figcaption>
+        </figure>
       </div>
-      <p className="text-[14px] leading-[22px] text-[var(--hc-mute)]">
-        {t("fallbackNote")}
-      </p>
-      <figure className="flex items-center gap-4 border border-[var(--hc-line2)] bg-[var(--hc-bg)] p-3">
-        <img
-          alt={sceneName}
-          className="size-[112px] shrink-0 object-cover sm:size-[144px]"
-          decoding="async"
-          height={1200}
-          loading="lazy"
-          src={sceneExampleSrc(scene)}
-          width={1200}
-        />
-        <figcaption className="text-[13.5px] leading-[20px] text-[var(--hc-mute)]">
-          {t("fallbackExample", { host: CANONICAL_HOST })}
-        </figcaption>
-      </figure>
+      <p>{t("fallbackNote")}</p>
     </div>
   );
 }
