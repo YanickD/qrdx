@@ -20,6 +20,9 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}/;
 const STREET =
   /\b\d{1,5}[a-z]?\s+(?:[\p{L}'.-]+\s+){0,3}(?:street|st|avenue|ave|road|rd|lane|ln|boulevard|blvd|drive|dr|way|court|ct|place|pl|square|sq|strasse|straße|str|rue|calle|via|weg|gasse|marg|nagar)\b/iu;
 
+/** Whether `text` holds an email address (also refused in blog comments). */
+export const hasEmailAddress = (text: string) => EMAIL.test(text);
+
 const hasPhone = (text: string) =>
   (text.match(PHONE_RUN) ?? []).some(
     (run) => run.replace(/\D/g, "").length >= 7 && !ISO_DATE.test(run),
@@ -38,7 +41,7 @@ export function textProblem(
   text: string,
   messages: CommunityCheckMessages = COMMUNITY_CHECK_MESSAGES,
 ): string | null {
-  if (EMAIL.test(text)) return messages.noEmails;
+  if (hasEmailAddress(text)) return messages.noEmails;
   if (LINK.test(text)) return messages.noLinks;
   if (HANDLE.test(text)) return messages.noHandles;
   if (hasPhone(text)) return messages.noPhones;

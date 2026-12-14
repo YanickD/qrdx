@@ -1,17 +1,20 @@
 import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import type { NextRequest } from "next/server";
+import { setBlogReplyEmails } from "@/lib/blog/reply-settings";
 import { setTeamNotes } from "@/lib/email/team-notes";
 import { applyUnsubscribe } from "@/lib/events/notification-settings";
 import { EVENT_INFO } from "@/lib/events/types";
 import {
   type UnsubscribeScope,
+  verifyBlogRepliesToken,
   verifyTeamNotesToken,
   verifyUnsubscribeToken,
 } from "@/lib/events/unsubscribe";
 import { getClientIp } from "@/lib/request-guards";
 
-// Unsubscribe links in alert and digest emails, and the link in notes from
-// the QRdx team (lib/email/team-notes.ts). GET shows a confirmation button
+// Unsubscribe links in alert and digest emails, the link in notes from the
+// QRdx team (lib/email/team-notes.ts) and the one in blog reply emails
+// (lib/blog/reply-email.tsx). GET shows a confirmation button
 // (link scanners must not unsubscribe anyone); POST applies it, which also
 // serves RFC 8058 one-click requests from mail clients. No sign-in.
 
@@ -94,6 +97,16 @@ export async function GET(request: NextRequest) {
 </form>`,
     );
   }
+  if (verifyBlogRepliesToken(token)) {
+    return page(
+      "Stop reply emails",
+      `<h1>Stop emails about replies on the blog?</h1>
+<p>These tell you when someone replies to your comment on the QRdx blog. Your other emails don't change. You can turn them back on in notification settings.</p>
+<form method="post" action="?token=${encodeURIComponent(token)}">
+  <button type="submit">Stop reply emails</button>
+</form>`,
+    );
+  }
   const parsed = verifyUnsubscribeToken(token);
   if (!parsed) return invalid();
   return page(
@@ -116,11 +129,14 @@ export async function POST(request: NextRequest) {
   }
   const token = request.nextUrl.searchParams.get("token") ?? "";
   const teamNotesUser = verifyTeamNotesToken(token);
-  const parsed = teamNotesUser ? null : verifyUnsubscribeToken(token);
-  if (!(teamNotesUser || parsed)) return invalid();
+  const blogRepliesUser = teamNotesUser ? null : verifyBlogRepliesToken(token);
+  const parsed =
+    teamNotesUser || blogRepliesUser ? null : verifyUnsubscribeToken(token);
+  if (!(teamNotesUser || blogRepliesUser || parsed)) return invalid();
 
   try {
     if (teamNotesUser) await setTeamNotes(teamNotesUser, false);
+    else if (blogRepliesUser) await setBlogReplyEmails(blogRepliesUser, false);
     else if (parsed) await applyUnsubscribe(parsed.settingId, parsed.event);
   } catch (error) {
     console.error("Unsubscribe failed:", error);
@@ -128,6 +144,14 @@ export async function POST(request: NextRequest) {
       "Something went wrong",
       `<h1>Something went wrong</h1><p>Please try again, or turn emails off in <a href="/settings/notifications">notification settings</a>.</p>`,
       500,
+    );
+  }
+  if (blogRepliesUser) {
+    return page(
+      "Reply emails stopped",
+      `<h1>Reply emails stopped</h1>
+<p>You won't get emails about replies to your comments on the QRdx blog anymore. Your other emails don't change.</p>
+<a class="button" href="/settings/notifications">Notification settings</a>`,
     );
   }
   if (!parsed) {

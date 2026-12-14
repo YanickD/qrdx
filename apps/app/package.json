@@ -15,6 +15,7 @@
     "test:e2e": "tsx e2e/playground.e2e.ts",
     "test:e2e:app": "tsx e2e/app.e2e.ts",
     "test:e2e:site": "tsx e2e/site.e2e.ts",
+    "test:e2e:blog": "tsx e2e/blog-comments.e2e.ts",
     "test:e2e:passkeys": "tsx e2e/passkeys.e2e.ts",
     "test:e2e:passkey-after-email": "tsx e2e/passkey-after-email.e2e.ts",
     "registry:build": "tsx ../../packages/docs-assets/registry/build.ts --out public/r",

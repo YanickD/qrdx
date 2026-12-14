@@ -102,3 +102,30 @@ export function teamNotesUnsubscribeUrl(userId: string): string {
   url.searchParams.set("token", createTeamNotesToken(userId));
   return url.toString();
 }
+
+// Emails about replies to someone's blog comments (lib/blog/reply-email.tsx)
+// are one setting per person too: "<userId>:blog-replies". It isn't an event
+// or "team-notes", so no other kind of token passes for it.
+const BLOG_REPLIES = "blog-replies";
+
+export function createBlogRepliesToken(userId: string): string {
+  const payload = Buffer.from(`${userId}:${BLOG_REPLIES}`).toString(
+    "base64url",
+  );
+  return `${payload}.${sign(payload)}`;
+}
+
+/** The user a "stop blog reply emails" token names, or null. */
+export function verifyBlogRepliesToken(token: string): string | null {
+  const decoded = verifiedPayload(token);
+  const suffix = `:${BLOG_REPLIES}`;
+  if (!decoded?.endsWith(suffix)) return null;
+  return decoded.slice(0, -suffix.length) || null;
+}
+
+/** The one-click link that turns blog reply emails off for this person. */
+export function blogRepliesUnsubscribeUrl(userId: string): string {
+  const url = new URL(UNSUBSCRIBE_PATH, baseUrl.origin);
+  url.searchParams.set("token", createBlogRepliesToken(userId));
+  return url.toString();
+}

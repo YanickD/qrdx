@@ -9,6 +9,7 @@ import {
 import { SUPPORT_EMAIL } from "@repo/config";
 import {
   barcode,
+  blogComment,
   brandKit,
   communityItem,
   communityLike,
@@ -179,6 +180,19 @@ async function uncountCommunityReactions(userId: string): Promise<void> {
           ),
         ),
     ]);
+  } catch (error) {
+    if (!isMissingSchemaError(error)) throw error;
+  }
+}
+
+/** Erases the user's blog comments (nothing to do before the table exists). */
+async function eraseBlogComments(userId: string): Promise<void> {
+  const now = new Date();
+  try {
+    await db
+      .update(blogComment)
+      .set({ status: "deleted", body: "", deletedAt: now, updatedAt: now })
+      .where(eq(blogComment.userId, userId));
   } catch (error) {
     if (!isMissingSchemaError(error)) throw error;
   }
@@ -433,6 +447,12 @@ export async function executeAccountDeletion({
   //     community tables exist. Their own profile and items cascade with
   //     the user row.
   await uncountCommunityReactions(userId);
+
+  // 6b'. Blog comments: their text is erased first (the rows stay, without
+  //      an author, so others' replies keep their thread and show "Comment
+  //      deleted"); their reports of others' comments lose the reporter with
+  //      the user row.
+  await eraseBlogComments(userId);
 
   // 6c. Affiliate payouts stay for the books, without the PayPal address
   //     (the affiliate and user ids are set to null with the user row).
