@@ -8,6 +8,7 @@ import {
   qrCode,
   qrCodeTag,
   tag,
+  user,
 } from "@repo/database";
 import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import cuid from "cuid";
@@ -836,6 +837,43 @@ export async function getCode(
   id: string,
 ): Promise<QrCodeView> {
   return toOneCodeView(await findCodeRow(scope, id));
+}
+
+/**
+ * One code as a list row has it (its folder, tags and notes too), for the
+ * code's page, which is its edit form.
+ */
+export async function getCodeItem(
+  scope: ActiveScope,
+  id: string,
+): Promise<QrCodeListItem> {
+  const row = await findCodeRow(scope, id);
+  const [view, tags] = await Promise.all([
+    toOneCodeView(row),
+    getCodeTags([row.id]),
+  ]);
+  return {
+    ...view,
+    kind: row.kind,
+    folderId: row.folderId,
+    isFavorite: row.isFavorite,
+    notes: row.notes,
+    pausedAt: row.pausedAt,
+    deletedAt: row.deletedAt,
+    tags: tags.get(row.id) ?? [],
+  };
+}
+
+/** The name of the person who made a code; null when they're gone. */
+export async function getCodeCreatorName(
+  code: Pick<QrCodeView, "createdBy">,
+): Promise<string | null> {
+  const [row] = await db
+    .select({ name: user.name })
+    .from(user)
+    .where(eq(user.id, code.createdBy))
+    .limit(1);
+  return row?.name || null;
 }
 
 // ─── Mutations ───────────────────────────────────────────────────────────────

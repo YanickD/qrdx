@@ -45,3 +45,16 @@ export function settingsWithAppended(
     ) kept
   )))::json`;
 }
+
+/** The user.settings objects the app sets whole (packages/database/schema.ts). */
+export type SettingsValueKey = "twoStepPrompt";
+
+/**
+ * user.settings with `key` set to `value` (JSON), other settings as they
+ * are: one expression for an UPDATE's SET, so it never overwrites what
+ * another tab wrote to another key.
+ */
+export function settingsWithValue(key: SettingsValueKey, value: unknown): SQL {
+  const settings = sql`(case when jsonb_typeof(${userTable.settings}::jsonb) = 'object' then ${userTable.settings}::jsonb else '{}'::jsonb end)`;
+  return sql`(${settings} || jsonb_build_object(${key}::text, ${JSON.stringify(value)}::jsonb))::json`;
+}

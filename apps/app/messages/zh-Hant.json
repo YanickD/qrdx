@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "已複製 NFC 連結"
           }
         },
-        "page": {
-          "allCodes": "所有 QR 碼"
-        },
         "import": {
           "page": {
             "allCodes": "所有 QR 碼",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, other {{names} 是此 QR 碼還開啟託管頁面時留下的設定。網站連結不會載入。若用「變更類型」切換回來，就能再次生效。}}"
         },
         "landingPagePanel": {
-          "hostedPage": "託管頁面",
           "thePageThisCodeOpened": "此 QR 碼原本開啟的頁面已被刪除，因此掃描時會顯示「找不到」。請用「變更類型」改為指向網站連結或新頁面。",
           "scansOpenTitle": "掃描後會開啟「{title}」（{label}）。",
           "scansOpenYourPage": "掃描後會開啟你的頁面（{label}）。"
@@ -6447,16 +6443,10 @@
           "starts": "開始",
           "ends": "結束"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "存取與排程"
-        },
         "overviewTab": {
-          "scans": "掃描",
-          "viewAnalytics": "檢視分析",
-          "options": "選項",
-          "total": "總計",
           "last7Days": "最近 7 天",
-          "lastScan": "最後掃描"
+          "lastScan": "最後掃描",
+          "scansCount": "{count, plural, one {{value} 次掃描} other {{value} 次掃描}}"
         },
         "pixelsPanel": {
           "conversionTracking": "轉換追蹤",
@@ -6820,8 +6810,6 @@
         },
         "codeOverview": {
           "heldNote": "正在等待安全檢查。新帳號中指向某些類型網址的連結，例如縮網址、IP 位址或外觀相似的網域，會先由人工審查才會上線，因此在此之前這個 QR 碼不會生效。請先不要列印。如有疑問：{email}",
-          "editLink": "編輯連結",
-          "changeType": "變更類型",
           "shortLinkEncodedInThe": "短連結（編入 QR 碼）",
           "opens": "開啟",
           "editDesignInPlayground": "在 Playground 中編輯設計",
@@ -6831,7 +6819,33 @@
           "frozenChoose": "選擇要保留的 QR 碼",
           "howItWorks": "運作方式",
           "editPage": "編輯頁面",
-          "openPage": "開啟頁面"
+          "openPage": "開啟頁面",
+          "codes": "QR 碼",
+          "breadcrumb": "導覽路徑",
+          "copyLink": "複製連結",
+          "couldntCopy": "無法複製短連結",
+          "scansViewAnalytics": "{scans}：查看分析",
+          "qrCode": "QR 碼"
+        },
+        "codeForm": {
+          "destinationUrl": "目的地網址",
+          "opens": "開啟",
+          "title": "標題",
+          "titlePlaceholder": "桌牌、春季菜單",
+          "notes": "備註",
+          "notesPlaceholder": "印在哪裡、誰要求的、接下來要改什麼",
+          "options": "選項",
+          "unsavedChanges": "尚未儲存的變更",
+          "discard": "捨棄",
+          "save": "儲存",
+          "viewOnly": "你只有檢視權限，因此無法變更這個 QR 碼。",
+          "notesNotSaved": "備註未能儲存：{reason}",
+          "noConnection": "無法連線到 QRdx。",
+          "createdBy": "由 {name} 建立 · {date}",
+          "created": "建立於 {date}",
+          "foldersFailed": "無法載入資料夾。",
+          "tagsFailed": "無法載入標籤。",
+          "domainsFailed": "無法載入自訂網域，因此目前無法變更短連結。"
         },
         "codeQr": {
           "gifWouldNotScan": "GIF 只能容納 256 種顏色，而此設計需要更多顏色：縮減為 256 色後將無法掃描。請改為下載 PNG。",
@@ -9337,6 +9351,15 @@
         "docs": "文件",
         "help": "說明中心",
         "support": "聯絡支援團隊"
+      },
+      "twoStepPrompt": {
+        "title": "開啟兩步驟驗證",
+        "body": "登入後，QRdx 還會要求第二個步驟，因此光是能存取你的電子郵件，並不足以進入你的帳號和其中的 QR 碼。",
+        "methods": "可使用通行密鑰（指紋、臉部或螢幕鎖定），或驗證器應用程式產生的驗證碼。",
+        "methodsApp": "使用手機上驗證器應用程式產生的驗證碼。",
+        "backupCodes": "你會取得備用碼，以備手機或通行密鑰不在身邊時使用。",
+        "notNow": "暫時不要",
+        "setUp": "設定兩步驟驗證"
       }
     },
     "workspaces": {

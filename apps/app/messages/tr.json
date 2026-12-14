@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "NFC bağlantısı kopyalandı"
           }
         },
-        "page": {
-          "allCodes": "Tüm kodlar"
-        },
         "import": {
           "page": {
             "allCodes": "Tüm kodlar",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, one {{names}, bu kod barındırılan bir sayfayı açarken kaydedilmişti. Web sitesi bağlantıları bunu yüklemez. Tür değiştir ile geri dönerseniz yeniden çalışır.} other {{names}, bu kod barındırılan bir sayfayı açarken kaydedilmişti. Web sitesi bağlantıları bunları yüklemez. Tür değiştir ile geri dönerseniz yeniden çalışırlar.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Barındırılan sayfa",
           "thePageThisCodeOpened": "Bu kodun açtığı sayfa silindi, bu yüzden taramalarda \"bulunamadı\" görünür. Kodu bir web sitesi bağlantısına veya yeni bir sayfaya yönlendirmek için Tür değiştir’i kullanın.",
           "scansOpenTitle": "Taramalar “{title}” sayfasını açar ({label}).",
           "scansOpenYourPage": "Taramalar sayfanızı açar ({label})."
@@ -6447,16 +6443,10 @@
           "starts": "Başlangıç",
           "ends": "Bitiş"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Erişim ve zamanlama"
-        },
         "overviewTab": {
-          "scans": "Taramalar",
-          "viewAnalytics": "Analizleri görüntüle",
-          "options": "Seçenekler",
-          "total": "Toplam",
           "last7Days": "Son 7 gün",
-          "lastScan": "Son tarama"
+          "lastScan": "Son tarama",
+          "scansCount": "{count, plural, one {{value} tarama} other {{value} tarama}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Dönüşüm takibi",
@@ -6820,8 +6810,6 @@
         },
         "codeOverview": {
           "heldNote": "Güvenlik kontrolü bekleniyor. Yeni hesaplardan gelen ve URL kısaltıcılar, IP adresleri veya benzer görünümlü alan adları gibi bazı adres türlerine giden bağlantılar yayına girmeden önce bir kişi tarafından kontrol edilir; bu nedenle bu kod o zamana kadar kapalıdır. Henüz yazdırmayın. Sorularınız için: {email}",
-          "editLink": "Bağlantıyı düzenle",
-          "changeType": "Türü değiştir",
           "shortLinkEncodedInThe": "Kısa bağlantı (QR koda kodlanır)",
           "opens": "Açılış",
           "editDesignInPlayground": "Tasarımı Playground’da düzenle",
@@ -6831,7 +6819,33 @@
           "frozenChoose": "Hangi kodların kalacağını seçin",
           "howItWorks": "Nasıl çalışır",
           "editPage": "Sayfayı düzenle",
-          "openPage": "Sayfayı aç"
+          "openPage": "Sayfayı aç",
+          "codes": "Kodlar",
+          "breadcrumb": "Gezinti yolu",
+          "copyLink": "Linki kopyala",
+          "couldntCopy": "Kısa bağlantı kopyalanamadı",
+          "scansViewAnalytics": "{scans}: analitiği görüntüle",
+          "qrCode": "QR kod"
+        },
+        "codeForm": {
+          "destinationUrl": "Hedef URL",
+          "opens": "Açılış",
+          "title": "Başlık",
+          "titlePlaceholder": "Masa kartı, bahar menüsü",
+          "notes": "Notlar",
+          "notesPlaceholder": "Nerede basıldı, kim istedi, sırada ne değişecek",
+          "options": "Seçenekler",
+          "unsavedChanges": "Kaydedilmemiş değişiklik",
+          "discard": "Vazgeç",
+          "save": "Kaydet",
+          "viewOnly": "Yalnızca görüntüleme erişiminiz var, bu yüzden bu kod değiştirilemez.",
+          "notesNotSaved": "Notlar kaydedilmedi: {reason}",
+          "noConnection": "QRdx’e ulaşılamadı.",
+          "createdBy": "Oluşturan: {name} · {date}",
+          "created": "Oluşturulma: {date}",
+          "foldersFailed": "Klasörler yüklenemedi.",
+          "tagsFailed": "Etiketler yüklenemedi.",
+          "domainsFailed": "Özel alan adları yüklenemedi, bu yüzden kısa bağlantı şu anda değiştirilemiyor."
         },
         "codeQr": {
           "gifWouldNotScan": "Bir GIF 256 renk içerir ve bu tasarımın daha fazlasına ihtiyacı var: 256 renge düşürülürse artık taranamaz. Bunun yerine PNG indirin.",
@@ -9337,6 +9351,15 @@
         "docs": "Belgeler",
         "help": "Yardım merkezi",
         "support": "Destekle iletişime geçin"
+      },
+      "twoStepPrompt": {
+        "title": "İki adımlı doğrulamayı açın",
+        "body": "Oturum açtıktan sonra QRdx ayrıca ikinci bir adım ister; böylece yalnızca e-postanıza erişim, hesabınıza ve kodlarınıza girmek için yeterli olmaz.",
+        "methods": "Bir geçiş anahtarı (parmak iziniz, yüzünüz veya ekran kilidiniz) ya da kimlik doğrulayıcı uygulamadan bir kod kullanın.",
+        "methodsApp": "Telefonunuzdaki kimlik doğrulayıcı uygulamadan bir kod kullanın.",
+        "backupCodes": "Telefonunuz veya geçiş anahtarınız yanınızda olmadığı gün için yedek kodlar alırsınız.",
+        "notNow": "Şimdi değil",
+        "setUp": "İki adımlı doğrulamayı kur"
       }
     },
     "workspaces": {

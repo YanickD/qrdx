@@ -112,6 +112,7 @@ export function SlugField({
   onUpgrade,
   pending = false,
   action,
+  id = "code-slug",
 }: {
   value: string;
   onChange: (value: string) => void;
@@ -131,16 +132,18 @@ export function SlugField({
   pending?: boolean;
   /** A small action on the label row (the builder's "Suggest") */
   action?: ReactNode;
+  /** The input's id (the code page's form and the builder can be open together) */
+  id?: string;
 }) {
   const t = useTranslations("app.dashboard.codes.slugField");
   const locale = useLocale();
-  const describedBy = "code-slug-status";
+  const describedBy = `${id}-status`;
   // Plans with custom back-halves (lib/plans.ts), when the page knows them.
   const slugPlans = useKnownCodeOptionPlans()?.upgrades.customSlugs ?? [];
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
-        <Label htmlFor="code-slug">
+        <Label htmlFor={id}>
           {t.rich("customBackHalfOptional", {
             span: (chunks) => (
               <span className="text-muted-foreground font-normal">
@@ -181,7 +184,7 @@ export function SlugField({
           autoComplete="off"
           className="h-full min-w-0 flex-1 rounded-none border-0 ps-2 shadow-none focus-visible:ring-0 disabled:opacity-100 dark:bg-transparent"
           disabled={disabled || !allowed || pending}
-          id="code-slug"
+          id={id}
           maxLength={CUSTOM_SLUG_MAX}
           onChange={(event) => onChange(event.target.value)}
           placeholder={

@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "Skopiowano link NFC"
           }
         },
-        "page": {
-          "allCodes": "Wszystkie kody"
-        },
         "import": {
           "page": {
             "allCodes": "Wszystkie kody",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, one {Z czasu, gdy ten kod otwierał hostowaną stronę, zapisano: {names}. Linki do witryn tego nie wczytują. Po powrocie przez Zmień typ znów będzie to działać.} other {Z czasu, gdy ten kod otwierał hostowaną stronę, zapisano: {names}. Linki do witryn tego nie wczytują. Po powrocie przez Zmień typ znów będzie to działać.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Hostowana strona",
           "thePageThisCodeOpened": "Strona, którą otwierał ten kod, została usunięta, więc skany pokazują „nie znaleziono”. Użyj opcji Zmień typ, aby skierować kod na link do witryny lub nową stronę.",
           "scansOpenTitle": "Skany otwierają „{title}” ({label}).",
           "scansOpenYourPage": "Skany otwierają Twoją stronę ({label})."
@@ -6447,16 +6443,10 @@
           "starts": "Start",
           "ends": "Kończy się"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Dostęp i harmonogram"
-        },
         "overviewTab": {
-          "scans": "Skany",
-          "viewAnalytics": "Zobacz analitykę",
-          "options": "Opcje",
-          "total": "Łącznie",
           "last7Days": "Ostatnie 7 dni",
-          "lastScan": "Ostatni skan"
+          "lastScan": "Ostatni skan",
+          "scansCount": "{count, plural, one {{value} skan} few {{value} skany} many {{value} skanów} other {{value} skanu}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Śledzenie konwersji",
@@ -6820,8 +6810,6 @@
         },
         "codeOverview": {
           "heldNote": "Czeka na kontrolę bezpieczeństwa. Linki z nowych kont do niektórych rodzajów adresów, takich jak skracacze linków, adresy IP czy domeny łudząco podobne do innych, są przed uruchomieniem sprawdzane przez człowieka, więc do tego czasu kod jest wyłączony. Nie drukuj go jeszcze. Pytania: {email}",
-          "editLink": "Edytuj link",
-          "changeType": "Zmień typ",
           "shortLinkEncodedInThe": "Krótki link (zakodowany w kodzie QR)",
           "opens": "Otwiera",
           "editDesignInPlayground": "Edytuj projekt w Playground",
@@ -6831,7 +6819,33 @@
           "frozenChoose": "Wybierz kody do zachowania",
           "howItWorks": "Jak to działa",
           "editPage": "Edytuj stronę",
-          "openPage": "Otwórz stronę"
+          "openPage": "Otwórz stronę",
+          "codes": "Kody",
+          "breadcrumb": "Ścieżka",
+          "copyLink": "Kopiuj link",
+          "couldntCopy": "Nie udało się skopiować krótkiego linku",
+          "scansViewAnalytics": "{scans}: zobacz statystyki",
+          "qrCode": "Kod QR"
+        },
+        "codeForm": {
+          "destinationUrl": "Docelowy URL",
+          "opens": "Otwiera",
+          "title": "Tytuł",
+          "titlePlaceholder": "Stojak na stół, menu wiosenne",
+          "notes": "Notatki",
+          "notesPlaceholder": "Gdzie został wydrukowany, kto o niego poprosił, co zmienić następnym razem",
+          "options": "Opcje",
+          "unsavedChanges": "Niezapisane zmiany",
+          "discard": "Odrzuć",
+          "save": "Zapisz",
+          "viewOnly": "Masz dostęp tylko do podglądu, więc tego kodu nie można zmienić.",
+          "notesNotSaved": "Notatek nie zapisano: {reason}",
+          "noConnection": "nie udało się połączyć z QRdx.",
+          "createdBy": "Utworzone przez {name} · {date}",
+          "created": "Utworzono {date}",
+          "foldersFailed": "Nie udało się wczytać folderów.",
+          "tagsFailed": "Nie udało się wczytać tagów.",
+          "domainsFailed": "Nie udało się wczytać domen niestandardowych, więc krótkiego linku nie można teraz zmienić."
         },
         "codeQr": {
           "gifWouldNotScan": "GIF obsługuje 256 kolorów, a ten projekt potrzebuje ich więcej: po zredukowaniu do 256 kod przestałby się skanować. Pobierz zamiast tego PNG.",
@@ -9337,6 +9351,15 @@
         "docs": "Dokumentacja",
         "help": "Centrum pomocy",
         "support": "Skontaktuj się z pomocą"
+      },
+      "twoStepPrompt": {
+        "title": "Włącz weryfikację dwuetapową",
+        "body": "Po zalogowaniu QRdx prosi też o drugi krok, więc sam dostęp do Twojej poczty nie wystarczy, by wejść na konto i do jego kodów.",
+        "methods": "Użyj klucza dostępu (odcisku palca, twarzy lub blokady ekranu) albo kodu z aplikacji uwierzytelniającej.",
+        "methodsApp": "Użyj kodu z aplikacji uwierzytelniającej na telefonie.",
+        "backupCodes": "Dostajesz kody zapasowe na dzień, w którym nie masz przy sobie telefonu ani klucza dostępu.",
+        "notNow": "Nie teraz",
+        "setUp": "Włącz weryfikację"
       }
     },
     "workspaces": {
