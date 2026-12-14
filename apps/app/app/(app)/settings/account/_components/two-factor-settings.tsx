@@ -30,7 +30,13 @@ import {
 import { DocumentText, FingerScan, Mobile, More } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useCallback, useEffect, useState } from "react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { FeatureSpotlight } from "@/components/app-shell/feature-spotlight";
 import { ensureConfirmed } from "@/components/confirm-identity/actions";
 import { useConfirmation } from "@/components/confirm-identity/provider";
@@ -44,6 +50,7 @@ import {
 import { BACKUP_CODE_COUNT } from "@/lib/auth/two-factor";
 import type { Translator } from "@/lib/i18n/translator";
 import { browserHasPasskeys } from "@/lib/passkeys";
+import { TWO_STEP_SETUP_PARAM } from "@/lib/two-step-prompt";
 import { removePasskey } from "../_lib/passkey-actions";
 import {
   regenerateBackupCodes,
@@ -126,6 +133,7 @@ export function TwoFactorSettings({
   email,
   defaultPasskeyName,
   resetDueDate = null,
+  startSetup = false,
 }: {
   methods: TwoFactorMethods;
   passkeys: PasskeyView[];
@@ -136,6 +144,8 @@ export function TwoFactorSettings({
   defaultPasskeyName: string;
   /** Support's turn-off is waiting: the day it happens */
   resetDueDate?: string | null;
+  /** Start turning it on as the page opens (the two-step prompt's Set up) */
+  startSetup?: boolean;
 }) {
   const t = useTranslations("app.settings.account.twoFactorSettings");
   const router = useRouter();
@@ -186,6 +196,25 @@ export function TwoFactorSettings({
     );
 
   const closeSetup = useCallback(() => setSetupStart(null), []);
+
+  // Set up in the two-step prompt starts the same Turn on, once the page
+  // knows whether passkeys work in this browser; the address loses its
+  // ?setup so a reload doesn't start it again.
+  const startedSetup = useRef(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: turnOn reads the same state; once per visit
+  useEffect(() => {
+    if (!startSetup || startedSetup.current || methods.on) return;
+    if (supported === null) return;
+    startedSetup.current = true;
+    const url = new URL(window.location.href);
+    url.searchParams.delete(TWO_STEP_SETUP_PARAM);
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${url.pathname}${url.search}${url.hash}`,
+    );
+    void turnOn();
+  }, [startSetup, methods.on, supported]);
 
   const runConfirmed = async () => {
     if (!confirming || busy) return;

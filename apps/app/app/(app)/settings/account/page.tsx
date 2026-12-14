@@ -42,6 +42,7 @@ import {
   type LinkOutcome,
   SignInMethodsSection,
 } from "./_components/sign-in-methods-section";
+import { TWO_STEP_SETUP_PARAM } from "@/lib/two-step-prompt";
 import { TwoFactorSection } from "./_components/two-factor-section";
 import { WorkspaceTwoFactorNotice } from "./_components/workspace-two-factor-notice";
 
@@ -232,7 +233,12 @@ export default async function AccountPage({
               userId={userId}
             />
 
-            <TwoFactorSection email={session.user.email} userId={userId} />
+            <TwoFactorSection
+              email={session.user.email}
+              // The two-step prompt's Set up (lib/two-step-prompt.ts).
+              startSetup={first(params[TWO_STEP_SETUP_PARAM]) === "two-step"}
+              userId={userId}
+            />
 
             <SessionsSection sessions={sessions} />
 

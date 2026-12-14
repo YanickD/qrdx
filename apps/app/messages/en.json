@@ -9764,6 +9764,15 @@
         "docs": "Docs",
         "help": "Help center",
         "support": "Contact support"
+      },
+      "twoStepPrompt": {
+        "title": "Turn on two-step verification",
+        "body": "After you sign in, QRdx also asks for a second step, so access to your email alone isn't enough to get into your account and its codes.",
+        "methods": "Use a passkey (your fingerprint, face or screen lock) or a code from an authenticator app.",
+        "methodsApp": "Use a code from an authenticator app on your phone.",
+        "backupCodes": "You get backup codes for the day your phone or passkey isn't with you.",
+        "notNow": "Not now",
+        "setUp": "Set up two-step"
       }
     },
     "workspaces": {
