@@ -9064,8 +9064,6 @@
       },
       "appSidebar": {
         "backToLabel": "返回{label}",
-        "expandSidebar": "展開側邊欄",
-        "collapseSidebar": "收合側邊欄",
         "upgrade": "升級",
         "upgradeToPro": "升級至 Pro",
         "codesUsed": "已使用 {used} / {limit} 個動態 QR 碼"

@@ -9064,8 +9064,6 @@
       },
       "appSidebar": {
         "backToLabel": "{label} पर वापस जाएँ",
-        "expandSidebar": "साइडबार फैलाएँ",
-        "collapseSidebar": "साइडबार समेटें",
         "upgrade": "अपग्रेड करें",
         "upgradeToPro": "Pro में अपग्रेड करें",
         "codesUsed": "{limit} में से {used} डायनेमिक कोड"

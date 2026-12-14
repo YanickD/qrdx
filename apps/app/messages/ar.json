@@ -9064,8 +9064,6 @@
       },
       "appSidebar": {
         "backToLabel": "العودة إلى {label}",
-        "expandSidebar": "توسيع الشريط الجانبي",
-        "collapseSidebar": "طي الشريط الجانبي",
         "upgrade": "الترقية",
         "upgradeToPro": "الترقية إلى Pro",
         "codesUsed": "{used} من {limit} رمز ديناميكي"

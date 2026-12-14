@@ -8,12 +8,7 @@ import {
   TooltipTrigger,
 } from "@repo/design-system/components/ui/tooltip";
 import { cn } from "@repo/design-system/lib/utils";
-import {
-  ArrowLeft,
-  type Icon,
-  SidebarLeft,
-  SidebarRight,
-} from "iconsax-reactjs";
+import { ArrowLeft, type Icon } from "iconsax-reactjs";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -361,9 +356,9 @@ function CodesUsage({
  * (nav-areas.ts) are the dashboard, Codes, Pages & forms and Settings; the
  * URL picks the open one, and changing it slides the panels sideways
  * (deeper from the right, back from the left; instant with reduced
- * motion). The logo (top), and the workspace switcher, the notices and
- * Collapse (the foot) stay put in every area.
- * `collapsed` turns it into an icon rail (desktop only).
+ * motion). The logo (top), and the workspace switcher and the notices (the
+ * foot) stay put in every area.
+ * `collapsed` turns it into an icon rail (narrow desktop windows only).
  * Without shell data (signed out, or the lookup failed) only the account
  * settings are listed.
  */
@@ -371,7 +366,6 @@ export function AppSidebar({
   shell,
   limitWarnings = null,
   collapsed = false,
-  onCollapsedChange,
   onNavigate,
   onAreaNavigate,
 }: {
@@ -379,14 +373,11 @@ export function AppSidebar({
   /** Limits at 90% or more, streamed from the server (app-shell.tsx) */
   limitWarnings?: Promise<Meter[]> | null;
   collapsed?: boolean;
-  /** Present on the desktop rail, which can collapse; absent in the sheet. */
-  onCollapsedChange?: (collapsed: boolean) => void;
   /** A page was picked (the sheet closes) */
   onNavigate?: () => void;
   /** Another area was opened at `href` (the sheet stays open to show it) */
   onAreaNavigate?: (href: string) => void;
 }) {
-  const t = useTranslations("app.shell.appSidebar");
   const tb = useTranslations("app.shell.appTopbar");
   const pathname = usePathname();
   const create = useCreate();
@@ -484,7 +475,7 @@ export function AppSidebar({
       </div>
 
       {/* The foot: the workspace you're in (its menu opens upward; the rail
-          keeps its tile), then the notices and Collapse. */}
+          keeps its tile), then the notices. */}
       {shell && (
         <div className="qa-ws-row">
           <OrgSwitcher
@@ -519,26 +510,6 @@ export function AppSidebar({
           </Suspense>
         )}
       </div>
-
-      {onCollapsedChange && (
-        <div className="qa-coll">
-          <RailTip collapsed={collapsed} label={t("expandSidebar")}>
-            <button
-              aria-label={collapsed ? t("expandSidebar") : undefined}
-              className="qa-it"
-              onClick={() => onCollapsedChange(!collapsed)}
-              type="button"
-            >
-              {collapsed ? (
-                <SidebarRight aria-hidden className="rtl:-scale-x-100" />
-              ) : (
-                <SidebarLeft aria-hidden className="rtl:-scale-x-100" />
-              )}
-              {!collapsed && <span>{t("collapseSidebar")}</span>}
-            </button>
-          </RailTip>
-        </div>
-      )}
     </div>
   );
 }

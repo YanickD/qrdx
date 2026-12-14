@@ -9064,8 +9064,6 @@
       },
       "appSidebar": {
         "backToLabel": "Назад: {label}",
-        "expandSidebar": "Развернуть боковую панель",
-        "collapseSidebar": "Свернуть боковую панель",
         "upgrade": "Улучшить план",
         "upgradeToPro": "Перейти на Pro",
         "codesUsed": "{used} из {limit} динамических кодов"

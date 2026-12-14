@@ -9064,8 +9064,6 @@
       },
       "appSidebar": {
         "backToLabel": "חזרה אל {label}",
-        "expandSidebar": "הרחבת סרגל הצד",
-        "collapseSidebar": "כיווץ סרגל הצד",
         "upgrade": "שדרוג",
         "upgradeToPro": "שדרוג ל-Pro",
         "codesUsed": "{used} מתוך {limit} קודים דינמיים"

@@ -9064,8 +9064,6 @@
       },
       "appSidebar": {
         "backToLabel": "กลับไปที่ {label}",
-        "expandSidebar": "ขยายแถบด้านข้าง",
-        "collapseSidebar": "ย่อแถบด้านข้าง",
         "upgrade": "อัปเกรด",
         "upgradeToPro": "อัปเกรดเป็น Pro",
         "codesUsed": "{used} จาก {limit} QR Code แบบไดนามิก"

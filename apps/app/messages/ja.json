@@ -9064,8 +9064,6 @@
       },
       "appSidebar": {
         "backToLabel": "{label}に戻る",
-        "expandSidebar": "サイドバーを展開",
-        "collapseSidebar": "サイドバーを折りたたむ",
         "upgrade": "アップグレード",
         "upgradeToPro": "Proにアップグレード",
         "codesUsed": "動的コード {used}/{limit}"
