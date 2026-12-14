@@ -47,6 +47,7 @@ describe("the admin menu by job", () => {
       "/admin/audit-log",
       "/admin/health",
       "/admin/email",
+      "/admin/blog-comments",
     ]);
   });
 

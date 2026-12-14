@@ -102,6 +102,7 @@ describe("adminConsoleRedirects", () => {
         "health",
         "search",
         "email",
+        "blog-comments",
       ].flatMap((section) => [
         rule(`/admin/${section}`, `${URL_}/${section}`),
         rule(`/admin/${section}/:path+`, `${URL_}/${section}/:path+`),
@@ -331,6 +332,7 @@ describe("the admin menu with the console at its own address", () => {
       `${URL_}/audit-log`,
       `${URL_}/health`,
       `${URL_}/email`,
+      `${URL_}/blog-comments`,
     ]);
   });
 
