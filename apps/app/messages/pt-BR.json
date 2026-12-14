@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "Link NFC copiado"
           }
         },
-        "page": {
-          "allCodes": "Todos os códigos"
-        },
         "import": {
           "page": {
             "allCodes": "Todos os códigos",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, one {{names} está salvo de quando este código abria uma página hospedada. Links de site não carregam isso. Volta a funcionar se você voltar com Alterar tipo.} other {{names} estão salvos de quando este código abria uma página hospedada. Links de site não carregam isso. Voltam a funcionar se você voltar com Alterar tipo.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Página hospedada",
           "thePageThisCodeOpened": "A página que este código abria foi excluída, então as leituras mostram \"não encontrada\". Use Alterar tipo para apontá-lo para um link de site ou uma nova página.",
           "scansOpenTitle": "Leituras abrem “{title}” ({label}).",
           "scansOpenYourPage": "Leituras abrem sua página ({label})."
@@ -6447,14 +6443,7 @@
           "starts": "Início",
           "ends": "Termina"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Acesso e agendamento"
-        },
         "overviewTab": {
-          "scans": "Leituras",
-          "viewAnalytics": "Ver análises",
-          "options": "Opções",
-          "total": "Total",
           "last7Days": "Últimos 7 dias",
           "lastScan": "Última leitura"
         },
@@ -6820,8 +6809,6 @@
         },
         "codeOverview": {
           "heldNote": "Aguardando verificação de segurança. Links de contas novas para alguns tipos de endereço, como encurtadores de URL, endereços IP ou domínios parecidos com outros, são verificados por uma pessoa antes de entrar no ar, então este código fica desativado até lá. Não o imprima ainda. Dúvidas: {email}",
-          "editLink": "Editar link",
-          "changeType": "Alterar tipo",
           "shortLinkEncodedInThe": "Link curto (codificado no QR code)",
           "opens": "Abre",
           "editDesignInPlayground": "Editar design no Playground",

@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "Đã sao chép liên kết NFC"
           }
         },
-        "page": {
-          "allCodes": "Tất cả mã"
-        },
         "import": {
           "page": {
             "allCodes": "Tất cả mã",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, other {{names} được giữ lại từ khi mã này mở một trang được lưu trữ. Liên kết trang web không tải đến. Sẽ dùng lại được nếu bạn chuyển lại bằng Change type.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Trang được lưu trữ",
           "thePageThisCodeOpened": "Trang mà mã này từng mở đã bị xóa, nên các lượt quét sẽ hiện \"không tìm thấy\". Hãy dùng Change type để trỏ mã tới một liên kết trang web hoặc một trang mới.",
           "scansOpenTitle": "Lượt quét mở “{title}” ({label}).",
           "scansOpenYourPage": "Lượt quét mở trang của bạn ({label})."
@@ -6447,14 +6443,7 @@
           "starts": "Bắt đầu",
           "ends": "Kết thúc"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Truy cập & lịch trình"
-        },
         "overviewTab": {
-          "scans": "Lượt quét",
-          "viewAnalytics": "Xem phân tích",
-          "options": "Tùy chọn",
-          "total": "Tổng",
           "last7Days": "7 ngày qua",
           "lastScan": "Lượt quét gần nhất"
         },
@@ -6820,8 +6809,6 @@
         },
         "codeOverview": {
           "heldNote": "Đang chờ kiểm tra an toàn. Liên kết từ các tài khoản mới đến một số loại địa chỉ, chẳng hạn như trình rút gọn URL, địa chỉ IP hoặc tên miền giả mạo, sẽ được một người kiểm tra trước khi hoạt động, nên mã này sẽ tắt cho đến lúc đó. Bạn chưa nên in mã này. Mọi thắc mắc: {email}",
-          "editLink": "Sửa liên kết",
-          "changeType": "Đổi loại",
           "shortLinkEncodedInThe": "Liên kết ngắn (được mã hóa trong mã QR)",
           "opens": "Mở ra",
           "editDesignInPlayground": "Sửa thiết kế trong Playground",

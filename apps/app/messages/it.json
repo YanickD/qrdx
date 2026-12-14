@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "Link NFC copiato"
           }
         },
-        "page": {
-          "allCodes": "Tutti i codici"
-        },
         "import": {
           "page": {
             "allCodes": "Tutti i codici",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, one {{names} è salvato da quando questo codice apriva una pagina ospitata. I link a siti web non lo caricano. Torna a funzionare se riattivi il tipo precedente con Cambia tipo.} other {{names} sono salvati da quando questo codice apriva una pagina ospitata. I link a siti web non li caricano. Tornano a funzionare se riattivi il tipo precedente con Cambia tipo.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Pagina ospitata",
           "thePageThisCodeOpened": "La pagina aperta da questo codice è stata eliminata, quindi le scansioni mostrano \"non trovata\". Usa Cambia tipo per indirizzarlo a un link a un sito web o a una nuova pagina.",
           "scansOpenTitle": "Le scansioni aprono “{title}” ({label}).",
           "scansOpenYourPage": "Le scansioni aprono la tua pagina ({label})."
@@ -6447,14 +6443,7 @@
           "starts": "Inizio",
           "ends": "Termina"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Accesso e programmazione"
-        },
         "overviewTab": {
-          "scans": "Scansioni",
-          "viewAnalytics": "Vedi analisi",
-          "options": "Opzioni",
-          "total": "Totale",
           "last7Days": "Ultimi 7 giorni",
           "lastScan": "Ultima scansione"
         },
@@ -6820,8 +6809,6 @@
         },
         "codeOverview": {
           "heldNote": "In attesa di un controllo di sicurezza. I link degli account nuovi verso alcuni tipi di indirizzi, come URL shortener, indirizzi IP o domini che imitano altri domini, vengono controllati da una persona prima di andare online, quindi questo codice resta disattivato fino ad allora. Non stamparlo ancora. Domande: {email}",
-          "editLink": "Modifica link",
-          "changeType": "Cambia tipo",
           "shortLinkEncodedInThe": "Link breve (codificato nel QR code)",
           "opens": "Apre",
           "editDesignInPlayground": "Modifica il design nel Playground",

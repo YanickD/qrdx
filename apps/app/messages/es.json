@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "Enlace NFC copiado"
           }
         },
-        "page": {
-          "allCodes": "Todos los códigos"
-        },
         "import": {
           "page": {
             "allCodes": "Todos los códigos",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, one {{names} se guardó de cuando este código abría una página alojada. Los enlaces a sitios web no lo cargan. Vuelve a funcionar si regresas con Cambiar tipo.} other {{names} se guardaron de cuando este código abría una página alojada. Los enlaces a sitios web no los cargan. Vuelven a funcionar si regresas con Cambiar tipo.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Página alojada",
           "thePageThisCodeOpened": "La página que abría este código se eliminó, así que los escaneos muestran \"no encontrada\". Usa Cambiar tipo para dirigirlo a un enlace web o a una página nueva.",
           "scansOpenTitle": "Los escaneos abren “{title}” ({label}).",
           "scansOpenYourPage": "Los escaneos abren tu página ({label})."
@@ -6447,14 +6443,7 @@
           "starts": "Inicio",
           "ends": "Termina"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Acceso y programación"
-        },
         "overviewTab": {
-          "scans": "Escaneos",
-          "viewAnalytics": "Ver analíticas",
-          "options": "Opciones",
-          "total": "Total",
           "last7Days": "Últimos 7 días",
           "lastScan": "Último escaneo"
         },
@@ -6820,8 +6809,6 @@
         },
         "codeOverview": {
           "heldNote": "Pendiente de revisión de seguridad. Los enlaces de cuentas nuevas a ciertos tipos de direcciones, como acortadores de URL, direcciones IP o dominios que imitan a otros, los revisa una persona antes de publicarse, por lo que este código está desactivado hasta entonces. No lo imprimas todavía. Preguntas: {email}",
-          "editLink": "Editar enlace",
-          "changeType": "Cambiar tipo",
           "shortLinkEncodedInThe": "Enlace corto (codificado en el código QR)",
           "opens": "Abre",
           "editDesignInPlayground": "Editar diseño en Playground",

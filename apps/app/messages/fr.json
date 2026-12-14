@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "Lien NFC copié"
           }
         },
-        "page": {
-          "allCodes": "Tous les codes"
-        },
         "import": {
           "page": {
             "allCodes": "Tous les codes",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, one {{names} est conservé depuis l’époque où ce code ouvrait une page hébergée. Les liens de site web ne le chargent pas. Il fonctionne de nouveau si vous revenez en arrière avec Changer le type.} other {{names} sont conservés depuis l’époque où ce code ouvrait une page hébergée. Les liens de site web ne les chargent pas. Ils fonctionnent de nouveau si vous revenez en arrière avec Changer le type.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Page hébergée",
           "thePageThisCodeOpened": "La page ouverte par ce code a été supprimée : les scans affichent donc « introuvable ». Utilisez Changer de type pour le rediriger vers un lien de site web ou une nouvelle page.",
           "scansOpenTitle": "Les scans ouvrent «\\u00a0{title}\\u00a0» ({label}).",
           "scansOpenYourPage": "Les scans ouvrent votre page ({label})."
@@ -6447,14 +6443,7 @@
           "starts": "Début",
           "ends": "Fin"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Accès et planning"
-        },
         "overviewTab": {
-          "scans": "Scans",
-          "viewAnalytics": "Voir les analyses",
-          "options": "Options",
-          "total": "Total",
           "last7Days": "7 derniers jours",
           "lastScan": "Dernier scan"
         },
@@ -6820,8 +6809,6 @@
         },
         "codeOverview": {
           "heldNote": "En attente de vérification de sécurité. Les liens des nouveaux comptes vers certains types d’adresses, comme les raccourcisseurs d’URL, les adresses IP ou les domaines trompeurs, sont vérifiés par une personne avant leur mise en ligne. Ce code est donc désactivé d’ici là. Ne l’imprimez pas encore. Des questions ? {email}",
-          "editLink": "Modifier le lien",
-          "changeType": "Changer de type",
           "shortLinkEncodedInThe": "Lien court (encodé dans le QR code)",
           "opens": "Ouvre",
           "editDesignInPlayground": "Modifier le design dans Playground",

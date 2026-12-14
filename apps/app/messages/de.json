@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "NFC-Link kopiert"
           }
         },
-        "page": {
-          "allCodes": "Alle Codes"
-        },
         "import": {
           "page": {
             "allCodes": "Alle Codes",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, one {{names} stammt noch aus der Zeit, als dieser Code eine gehostete Seite geöffnet hat. Website-Links laden das nicht. Es gilt wieder, wenn du mit „Typ ändern“ zurückwechselst.} other {{names} stammen noch aus der Zeit, als dieser Code eine gehostete Seite geöffnet hat. Website-Links laden sie nicht. Sie gelten wieder, wenn du mit „Typ ändern“ zurückwechselst.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Gehostete Seite",
           "thePageThisCodeOpened": "Die Seite, die dieser Code geöffnet hat, wurde gelöscht, daher zeigen Scans „nicht gefunden“ an. Mit „Typ ändern“ kannst du ihn auf einen Website-Link oder eine neue Seite verweisen.",
           "scansOpenTitle": "Scans öffnen „{title}“ ({label}).",
           "scansOpenYourPage": "Scans öffnen deine Seite ({label})."
@@ -6447,14 +6443,7 @@
           "starts": "Start",
           "ends": "Endet"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Zugriff & Zeitplan"
-        },
         "overviewTab": {
-          "scans": "Scans",
-          "viewAnalytics": "Analytics ansehen",
-          "options": "Optionen",
-          "total": "Gesamt",
           "last7Days": "Letzte 7 Tage",
           "lastScan": "Letzter Scan"
         },
@@ -6820,8 +6809,6 @@
         },
         "codeOverview": {
           "heldNote": "Wartet auf Sicherheitsprüfung. Links von neuen Konten zu bestimmten Arten von Adressen, etwa URL-Kürzern, IP-Adressen oder täuschend ähnlichen Domains, werden von einer Person geprüft, bevor sie live gehen. Bis dahin ist dieser Code deaktiviert. Drucke ihn noch nicht. Fragen: {email}",
-          "editLink": "Link bearbeiten",
-          "changeType": "Typ ändern",
           "shortLinkEncodedInThe": "Kurzlink (im QR-Code codiert)",
           "opens": "Öffnet",
           "editDesignInPlayground": "Design im Playground bearbeiten",

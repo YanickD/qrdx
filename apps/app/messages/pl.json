@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "Skopiowano link NFC"
           }
         },
-        "page": {
-          "allCodes": "Wszystkie kody"
-        },
         "import": {
           "page": {
             "allCodes": "Wszystkie kody",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, one {Z czasu, gdy ten kod otwierał hostowaną stronę, zapisano: {names}. Linki do witryn tego nie wczytują. Po powrocie przez Zmień typ znów będzie to działać.} other {Z czasu, gdy ten kod otwierał hostowaną stronę, zapisano: {names}. Linki do witryn tego nie wczytują. Po powrocie przez Zmień typ znów będzie to działać.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Hostowana strona",
           "thePageThisCodeOpened": "Strona, którą otwierał ten kod, została usunięta, więc skany pokazują „nie znaleziono”. Użyj opcji Zmień typ, aby skierować kod na link do witryny lub nową stronę.",
           "scansOpenTitle": "Skany otwierają „{title}” ({label}).",
           "scansOpenYourPage": "Skany otwierają Twoją stronę ({label})."
@@ -6447,14 +6443,7 @@
           "starts": "Start",
           "ends": "Kończy się"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Dostęp i harmonogram"
-        },
         "overviewTab": {
-          "scans": "Skany",
-          "viewAnalytics": "Zobacz analitykę",
-          "options": "Opcje",
-          "total": "Łącznie",
           "last7Days": "Ostatnie 7 dni",
           "lastScan": "Ostatni skan"
         },
@@ -6820,8 +6809,6 @@
         },
         "codeOverview": {
           "heldNote": "Czeka na kontrolę bezpieczeństwa. Linki z nowych kont do niektórych rodzajów adresów, takich jak skracacze linków, adresy IP czy domeny łudząco podobne do innych, są przed uruchomieniem sprawdzane przez człowieka, więc do tego czasu kod jest wyłączony. Nie drukuj go jeszcze. Pytania: {email}",
-          "editLink": "Edytuj link",
-          "changeType": "Zmień typ",
           "shortLinkEncodedInThe": "Krótki link (zakodowany w kodzie QR)",
           "opens": "Otwiera",
           "editDesignInPlayground": "Edytuj projekt w Playground",

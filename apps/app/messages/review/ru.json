@@ -19339,10 +19339,6 @@
     "source": "2e85be6f4a90",
     "status": "machine"
   },
-  "app.dashboard.codes.page.allCodes": {
-    "source": "2e2b6c46649f",
-    "status": "machine"
-  },
   "app.dashboard.codes.import.page.allCodes": {
     "source": "2e2b6c46649f",
     "status": "machine"
@@ -20483,10 +20479,6 @@
     "source": "d4a97d8d0ecc",
     "status": "machine"
   },
-  "app.dashboard.codes.landingPagePanel.hostedPage": {
-    "source": "26b569e208d6",
-    "status": "machine"
-  },
   "app.dashboard.codes.landingPagePanel.thePageThisCodeOpened": {
     "source": "a1fbce799db8",
     "status": "machine"
@@ -20681,26 +20673,6 @@
   },
   "app.dashboard.codes.lifecyclePanelForm.ends": {
     "source": "e98982c9f2ba",
-    "status": "machine"
-  },
-  "app.dashboard.codes.lifecyclePanel.accessSchedule": {
-    "source": "9ee6f86b7f2f",
-    "status": "machine"
-  },
-  "app.dashboard.codes.overviewTab.scans": {
-    "source": "d128917a9540",
-    "status": "machine"
-  },
-  "app.dashboard.codes.overviewTab.viewAnalytics": {
-    "source": "1acacc4d4ecf",
-    "status": "machine"
-  },
-  "app.dashboard.codes.overviewTab.options": {
-    "source": "d0db8b5e364b",
-    "status": "machine"
-  },
-  "app.dashboard.codes.overviewTab.total": {
-    "source": "c9b3c38247f7",
     "status": "machine"
   },
   "app.dashboard.codes.overviewTab.last7Days": {
@@ -21953,14 +21925,6 @@
   },
   "app.dashboard.codes.codeOverview.heldNote": {
     "source": "8ed6f7b36c45",
-    "status": "machine"
-  },
-  "app.dashboard.codes.codeOverview.editLink": {
-    "source": "94026ca2d09f",
-    "status": "machine"
-  },
-  "app.dashboard.codes.codeOverview.changeType": {
-    "source": "2ce93e285f3f",
     "status": "machine"
   },
   "app.dashboard.codes.codeOverview.shortLinkEncodedInThe": {

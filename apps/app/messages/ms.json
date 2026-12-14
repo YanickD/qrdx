@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "Pautan NFC disalin"
           }
         },
-        "page": {
-          "allCodes": "Semua kod"
-        },
         "import": {
           "page": {
             "allCodes": "Semua kod",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, one {{names} disimpan sejak kod ini membuka halaman dihoskan. Pautan laman web tidak memuatkannya. Ia berfungsi semula jika anda bertukar kembali dengan Tukar jenis.} other {{names} disimpan sejak kod ini membuka halaman dihoskan. Pautan laman web tidak memuatkannya. Ia berfungsi semula jika anda bertukar kembali dengan Tukar jenis.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Halaman dihoskan",
           "thePageThisCodeOpened": "Halaman yang dibuka oleh kod ini telah dipadamkan, jadi imbasan memaparkan \"tidak ditemui\". Gunakan Tukar jenis untuk mengarahkannya ke pautan laman web atau halaman baharu.",
           "scansOpenTitle": "Imbasan membuka “{title}” ({label}).",
           "scansOpenYourPage": "Imbasan membuka halaman anda ({label})."
@@ -6447,14 +6443,7 @@
           "starts": "Bermula",
           "ends": "Tamat"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Akses & jadual"
-        },
         "overviewTab": {
-          "scans": "Imbasan",
-          "viewAnalytics": "Lihat analitik",
-          "options": "Pilihan",
-          "total": "Jumlah",
           "last7Days": "7 hari lepas",
           "lastScan": "Imbasan terakhir"
         },
@@ -6820,8 +6809,6 @@
         },
         "codeOverview": {
           "heldNote": "Menunggu semakan keselamatan. Pautan daripada akaun baharu ke sesetengah jenis alamat, seperti pemendek URL, alamat IP atau domain serupa, disemak oleh seorang manusia sebelum disiarkan, jadi kod ini dimatikan sehingga itu. Jangan cetak lagi. Pertanyaan: {email}",
-          "editLink": "Edit pautan",
-          "changeType": "Tukar jenis",
           "shortLinkEncodedInThe": "Pautan pendek (dikodkan dalam kod QR)",
           "opens": "Membuka",
           "editDesignInPlayground": "Edit reka bentuk dalam Playground",

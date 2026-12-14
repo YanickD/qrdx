@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "已复制 NFC 链接"
           }
         },
-        "page": {
-          "allCodes": "全部二维码"
-        },
         "import": {
           "page": {
             "allCodes": "全部二维码",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, one {{names} 是此二维码打开托管页面时保存下来的设置，网站链接不会加载。如果通过“更改类型”切换回去，将重新生效。} other {{names} 是此二维码打开托管页面时保存下来的设置，网站链接不会加载。如果通过“更改类型”切换回去，将重新生效。}}"
         },
         "landingPagePanel": {
-          "hostedPage": "托管页面",
           "thePageThisCodeOpened": "此二维码原本打开的页面已被删除，因此扫描后会显示“未找到”。请使用“更改类型”，将其指向网站链接或新页面。",
           "scansOpenTitle": "扫描将打开“{title}”（{label}）。",
           "scansOpenYourPage": "扫描将打开你的页面（{label}）。"
@@ -6447,14 +6443,7 @@
           "starts": "开始",
           "ends": "结束"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "访问与时间安排"
-        },
         "overviewTab": {
-          "scans": "扫描",
-          "viewAnalytics": "查看分析",
-          "options": "选项",
-          "total": "总计",
           "last7Days": "最近 7 天",
           "lastScan": "最近一次扫描"
         },
@@ -6820,8 +6809,6 @@
         },
         "codeOverview": {
           "heldNote": "等待安全检查。新账户中指向某些类型地址（如短链接服务、IP 地址或仿冒域名）的链接，在上线前会由专人检查，因此在此之前该二维码处于停用状态。请暂时不要打印。如有疑问：{email}",
-          "editLink": "编辑链接",
-          "changeType": "更改类型",
           "shortLinkEncodedInThe": "短链接（编码在二维码中）",
           "opens": "打开",
           "editDesignInPlayground": "在 Playground 中编辑设计",

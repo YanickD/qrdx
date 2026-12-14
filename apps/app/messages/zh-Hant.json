@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "已複製 NFC 連結"
           }
         },
-        "page": {
-          "allCodes": "所有 QR 碼"
-        },
         "import": {
           "page": {
             "allCodes": "所有 QR 碼",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, other {{names} 是此 QR 碼還開啟託管頁面時留下的設定。網站連結不會載入。若用「變更類型」切換回來，就能再次生效。}}"
         },
         "landingPagePanel": {
-          "hostedPage": "託管頁面",
           "thePageThisCodeOpened": "此 QR 碼原本開啟的頁面已被刪除，因此掃描時會顯示「找不到」。請用「變更類型」改為指向網站連結或新頁面。",
           "scansOpenTitle": "掃描後會開啟「{title}」（{label}）。",
           "scansOpenYourPage": "掃描後會開啟你的頁面（{label}）。"
@@ -6447,14 +6443,7 @@
           "starts": "開始",
           "ends": "結束"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "存取與排程"
-        },
         "overviewTab": {
-          "scans": "掃描",
-          "viewAnalytics": "檢視分析",
-          "options": "選項",
-          "total": "總計",
           "last7Days": "最近 7 天",
           "lastScan": "最後掃描"
         },
@@ -6820,8 +6809,6 @@
         },
         "codeOverview": {
           "heldNote": "正在等待安全檢查。新帳號中指向某些類型網址的連結，例如縮網址、IP 位址或外觀相似的網域，會先由人工審查才會上線，因此在此之前這個 QR 碼不會生效。請先不要列印。如有疑問：{email}",
-          "editLink": "編輯連結",
-          "changeType": "變更類型",
           "shortLinkEncodedInThe": "短連結（編入 QR 碼）",
           "opens": "開啟",
           "editDesignInPlayground": "在 Playground 中編輯設計",

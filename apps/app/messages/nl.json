@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "NFC-link gekopieerd"
           }
         },
-        "page": {
-          "allCodes": "Alle codes"
-        },
         "import": {
           "page": {
             "allCodes": "Alle codes",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, one {{names} is bewaard van toen deze code een gehoste pagina opende. Websitelinks laden dit niet. Het werkt weer als je terugschakelt met Type wijzigen.} other {{names} zijn bewaard van toen deze code een gehoste pagina opende. Websitelinks laden ze niet. Ze werken weer als je terugschakelt met Type wijzigen.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Gehoste pagina",
           "thePageThisCodeOpened": "De pagina die deze code opende is verwijderd, dus scans tonen “niet gevonden”. Gebruik Type wijzigen om de code naar een websitelink of een nieuwe pagina te laten verwijzen.",
           "scansOpenTitle": "Scans openen “{title}” ({label}).",
           "scansOpenYourPage": "Scans openen je pagina ({label})."
@@ -6447,14 +6443,7 @@
           "starts": "Start",
           "ends": "Eindigt"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Toegang & planning"
-        },
         "overviewTab": {
-          "scans": "Scans",
-          "viewAnalytics": "Analytics bekijken",
-          "options": "Opties",
-          "total": "Totaal",
           "last7Days": "Laatste 7 dagen",
           "lastScan": "Laatste scan"
         },
@@ -6820,8 +6809,6 @@
         },
         "codeOverview": {
           "heldNote": "Wacht op een veiligheidscontrole. Links van nieuwe accounts naar bepaalde soorten adressen, zoals URL-verkorters, IP-adressen of domeinen die op andere lijken, worden door een persoon gecontroleerd voordat ze live gaan. Daarom staat deze code tot die tijd uit. Print hem nog niet. Vragen: {email}",
-          "editLink": "Link bewerken",
-          "changeType": "Type wijzigen",
           "shortLinkEncodedInThe": "Korte link (in de QR-code gecodeerd)",
           "opens": "Opent",
           "editDesignInPlayground": "Ontwerp bewerken in Playground",

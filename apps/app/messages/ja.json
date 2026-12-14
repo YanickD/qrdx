@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "NFCリンクをコピーしました"
           }
         },
-        "page": {
-          "allCodes": "すべてのコード"
-        },
         "import": {
           "page": {
             "allCodes": "すべてのコード",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, one {{names}は、このコードがホスト型ページを開いていたときの設定として保存されています。ウェブサイトのリンクでは読み込まれません。「タイプを変更」で元に戻すと、再び有効になります。} other {{names}は、このコードがホスト型ページを開いていたときの設定として保存されています。ウェブサイトのリンクでは読み込まれません。「タイプを変更」で元に戻すと、再び有効になります。}}"
         },
         "landingPagePanel": {
-          "hostedPage": "ホスト型ページ",
           "thePageThisCodeOpened": "このコードで開いていたページは削除されたため、スキャンすると「見つかりません」と表示されます。タイプ変更で、ウェブサイトのリンクまたは新しいページに切り替えてください。",
           "scansOpenTitle": "スキャンすると「{title}」（{label}）が開きます。",
           "scansOpenYourPage": "スキャンするとページ（{label}）が開きます。"
@@ -6447,14 +6443,7 @@
           "starts": "開始",
           "ends": "終了"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "アクセスとスケジュール"
-        },
         "overviewTab": {
-          "scans": "スキャン",
-          "viewAnalytics": "アナリティクスを見る",
-          "options": "オプション",
-          "total": "合計",
           "last7Days": "過去7日間",
           "lastScan": "最終スキャン"
         },
@@ -6820,8 +6809,6 @@
         },
         "codeOverview": {
           "heldNote": "安全確認の待機中です。新規アカウントによる、URL短縮サービス、IPアドレス、紛らわしいドメインなど一部の種類のアドレスへのリンクは、公開前に担当者が確認します。そのため、確認が完了するまでこのコードは無効です。まだ印刷しないでください。お問い合わせ: {email}",
-          "editLink": "リンクを編集",
-          "changeType": "タイプを変更",
           "shortLinkEncodedInThe": "短縮リンク(QRコードにエンコード)",
           "opens": "開く先",
           "editDesignInPlayground": "Playgroundでデザインを編集",

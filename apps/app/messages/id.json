@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "Tautan NFC disalin"
           }
         },
-        "page": {
-          "allCodes": "Semua kode"
-        },
         "import": {
           "page": {
             "allCodes": "Semua kode",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, other {{names} tersimpan dari saat kode ini membuka halaman yang di-hosting. Tautan situs web tidak memuatnya. Pengaturan ini berfungsi lagi jika Anda beralih kembali dengan Ubah jenis.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Halaman yang di-hosting",
           "thePageThisCodeOpened": "Halaman yang dibuka oleh kode ini telah dihapus, sehingga pemindaian menampilkan \"tidak ditemukan\". Gunakan Ubah jenis untuk mengarahkannya ke tautan situs web atau halaman baru.",
           "scansOpenTitle": "Pemindaian membuka “{title}” ({label}).",
           "scansOpenYourPage": "Pemindaian membuka halaman Anda ({label})."
@@ -6447,14 +6443,7 @@
           "starts": "Mulai",
           "ends": "Berakhir"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Akses & jadwal"
-        },
         "overviewTab": {
-          "scans": "Pemindaian",
-          "viewAnalytics": "Lihat analitik",
-          "options": "Opsi",
-          "total": "Total",
           "last7Days": "7 hari terakhir",
           "lastScan": "Pemindaian terakhir"
         },
@@ -6820,8 +6809,6 @@
         },
         "codeOverview": {
           "heldNote": "Menunggu pemeriksaan keamanan. Tautan dari akun baru ke beberapa jenis alamat, seperti pemendek URL, alamat IP, atau domain yang menyerupai domain lain, diperiksa oleh seseorang sebelum aktif, sehingga kode ini nonaktif sampai saat itu. Jangan dicetak dulu. Pertanyaan: {email}",
-          "editLink": "Edit tautan",
-          "changeType": "Ubah tipe",
           "shortLinkEncodedInThe": "Tautan pendek (dikodekan dalam kode QR)",
           "opens": "Membuka",
           "editDesignInPlayground": "Edit desain di Playground",

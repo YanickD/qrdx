@@ -6063,9 +6063,6 @@
             "nfcLinkCopied": "NFC 링크를 복사했어요"
           }
         },
-        "page": {
-          "allCodes": "모든 코드"
-        },
         "import": {
           "page": {
             "allCodes": "모든 코드",
@@ -6392,7 +6389,6 @@
           "savedFromPage": "{count, plural, one {{names}은(는) 이 코드가 호스팅 페이지를 열었을 때 저장된 설정이에요. 웹사이트 링크에서는 불러오지 않아요. 유형 변경으로 다시 전환하면 다시 작동해요.} other {{names}은(는) 이 코드가 호스팅 페이지를 열었을 때 저장된 설정이에요. 웹사이트 링크에서는 불러오지 않아요. 유형 변경으로 다시 전환하면 다시 작동해요.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "호스팅 페이지",
           "thePageThisCodeOpened": "이 코드가 열던 페이지가 삭제되어 스캔하면 \"찾을 수 없음\"이 표시돼요. 유형 변경을 사용해 웹사이트 링크나 새 페이지로 연결하세요.",
           "scansOpenTitle": "스캔하면 “{title}”({label})이 열려요.",
           "scansOpenYourPage": "스캔하면 내 페이지({label})가 열려요."
@@ -6447,14 +6443,7 @@
           "starts": "시작",
           "ends": "종료"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "접근 및 일정"
-        },
         "overviewTab": {
-          "scans": "스캔",
-          "viewAnalytics": "분석 보기",
-          "options": "옵션",
-          "total": "합계",
           "last7Days": "최근 7일",
           "lastScan": "마지막 스캔"
         },
@@ -6820,8 +6809,6 @@
         },
         "codeOverview": {
           "heldNote": "안전 점검 대기 중입니다. 신규 계정에서 URL 단축 서비스, IP 주소, 비슷하게 만든 도메인 같은 일부 유형의 주소로 연결되는 링크는 공개되기 전에 담당자가 확인합니다. 그때까지 이 코드는 꺼져 있습니다. 아직 인쇄하지 마세요. 문의: {email}",
-          "editLink": "링크 수정",
-          "changeType": "유형 변경",
           "shortLinkEncodedInThe": "짧은 링크(QR 코드에 인코딩됨)",
           "opens": "연결 대상",
           "editDesignInPlayground": "Playground에서 디자인 편집",
