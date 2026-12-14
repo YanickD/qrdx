@@ -80,7 +80,8 @@ export function TwoStepPrompt({ passkeys }: { passkeys: boolean }) {
       }}
       open={state === "open"}
     >
-      <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-md">
+      {/* Reduced motion: it appears in place (the kit's dialog zooms in). */}
+      <DialogContent className="gap-0 overflow-hidden p-0 motion-reduce:animate-none sm:max-w-md">
         <div className="qc-panel border-0 border-b">
           <HairlineFigure className="mx-auto h-36 w-44" figure="AuthorizedApp" />
         </div>

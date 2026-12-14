@@ -157,7 +157,7 @@ export function CodeOptionChips({
       >
         <SheetContent
           className={cn(
-            "gap-0 overflow-y-auto",
+            "gap-0 overflow-y-auto motion-reduce:animate-none",
             wide ? "w-full sm:max-w-xl" : "max-h-[90svh]",
           )}
           side={wide ? "right" : "bottom"}
