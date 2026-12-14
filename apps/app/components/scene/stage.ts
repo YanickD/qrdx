@@ -141,7 +141,6 @@ export function createStage(
   // Many small parts draw as one mesh per material
   const parts = hero ? mergeByMaterial(built) : built;
   scene.add(parts);
-  (window as unknown as { __qrScene: THREE.Scene }).__qrScene = scene; // DEBUG-REMOVE
   const onTurn = parts.userData.onTurn as
     | ((t: number, layers?: Record<string, THREE.Object3D>) => void)
     | undefined;
