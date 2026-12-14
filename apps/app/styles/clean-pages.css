@@ -1977,11 +1977,12 @@
 .qx-clean .qs-dock > * {
   pointer-events: auto;
 }
+/* One height in both states, so the dock (and the faced frame above it) doesn't move when "Scan it now" appears */
 .qx-clean .qs-hint {
   display: flex;
   align-items: center;
   gap: 16px;
-  min-height: 32px;
+  height: 34px;
   padding: 0 12px;
   border: 1px solid var(--hc-line);
   background: var(--hc-bg);
@@ -2140,6 +2141,7 @@
   }
   .qx-clean .qs-hint {
     width: 100%;
+    height: 40px;
     justify-content: center;
     padding: 10px 16px 2px;
     border: 0;

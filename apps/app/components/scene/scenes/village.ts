@@ -445,7 +445,7 @@ function garden(place: Place, centre: Cell, top: number) {
     const d = strip.z1 - strip.z0;
     const x = (strip.x0 + strip.x1) / 2;
     const z = (strip.z0 + strip.z1) / 2;
-    place.group.add(cast(bevelBox(w, height, d, kit.hedge, x, top + height / 2, z, 0.08)));
+    place.group.add(cast(box(w, height, d, kit.hedge, x, top + height / 2, z)));
     place.group.add(
       box(w - 0.18, 0.03, d - 0.18, kit.snowFade, x, top + height + 0.015, z),
     );

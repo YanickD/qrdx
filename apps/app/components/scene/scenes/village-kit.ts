@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { paintTexture } from "./parts";
 
 /**
@@ -340,9 +339,10 @@ export function box(
 const rounded = new Map<string, THREE.BufferGeometry>();
 
 /**
- * A box with softly rounded edges, so they catch the light (house walls,
- * hedges). Only for parts whose top is covered from above (by a roof) or is
- * all one material: a rounded top edge shows a sliver of the sides.
+ * A wall block with softly rounded upright corners, so its edges catch the
+ * light at an angle. Its top is flat and square-edged like a plain box's:
+ * a sloped edge band reads from straight above (a raster sliver along the
+ * wall, measured on the faced page), so only the upright corners round.
  */
 export function bevelBox(
   w: number,
@@ -354,10 +354,32 @@ export function bevelBox(
   z = 0,
   radius = 0.035,
 ): THREE.Mesh {
-  const key = [w, h, d, radius].map((n) => n.toFixed(3)).join(":");
+  const r = Math.min(radius, w / 2 - 0.001, d / 2 - 0.001);
+  const key = [w, h, d, r].map((n) => n.toFixed(3)).join(":");
   let geometry = rounded.get(key);
   if (!geometry) {
-    geometry = new RoundedBoxGeometry(w, h, d, 1, radius);
+    const shape = new THREE.Shape();
+    const hw = w / 2;
+    const hd = d / 2;
+    shape.moveTo(-hw + r, -hd);
+    shape.lineTo(hw - r, -hd);
+    shape.absarc(hw - r, -hd + r, r, -Math.PI / 2, 0, false);
+    shape.lineTo(hw, hd - r);
+    shape.absarc(hw - r, hd - r, r, 0, Math.PI / 2, false);
+    shape.lineTo(-hw + r, hd);
+    shape.absarc(-hw + r, hd - r, r, Math.PI / 2, Math.PI, false);
+    shape.lineTo(-hw, -hd + r);
+    shape.absarc(-hw + r, -hd + r, r, Math.PI, Math.PI * 1.5, false);
+    const extruded = new THREE.ExtrudeGeometry(shape, {
+      depth: h,
+      bevelEnabled: false,
+      curveSegments: 3,
+    });
+    // Shape in x/z, extruded up: from y = -h/2 to h/2
+    extruded.rotateX(-Math.PI / 2);
+    extruded.translate(0, -h / 2, 0);
+    extruded.computeVertexNormals();
+    geometry = extruded;
     rounded.set(key, geometry);
   }
   const mesh = new THREE.Mesh(geometry, material);
