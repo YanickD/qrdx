@@ -37,7 +37,7 @@ function check(name: string, ok: boolean, detail = "") {
 
 async function codeFromLog(email: string, since: number): Promise<string> {
   const pattern = new RegExp(
-    `sign-in code for ${email.replace(/[.+]/g, "\\$&")}: (\\d{6})`,
+    `sign-in code for ${email.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}: (\\d{6})`,
   );
   for (let i = 0; i < 80; i++) {
     // `since` is a size in bytes, and the log has multi-byte characters.
