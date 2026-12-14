@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
@@ -104,6 +105,7 @@ export function createStage(
   const flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
   let eye: THREE.Camera = camera;
 
+  const skyColor = new THREE.Color(definition.hemisphere.sky);
   const hemisphere = new THREE.HemisphereLight(
     definition.hemisphere.sky,
     definition.hemisphere.bounce,
@@ -173,6 +175,7 @@ export function createStage(
   let composer: EffectComposer | null = null;
   let bloom: UnrealBloomPass | null = null;
   let renderPass: RenderPass | null = null;
+  let ao: GTAOPass | null = null;
   if (hero) {
     const target = new THREE.WebGLRenderTarget(1, 1, {
       type: THREE.HalfFloatType,
@@ -187,6 +190,16 @@ export function createStage(
       hero.bloom.threshold,
     );
     composer.addPass(renderPass);
+    if (hero.ao) {
+      ao = new GTAOPass(scene, camera, 1, 1, undefined, {
+        radius: hero.ao.radius,
+        distanceExponent: 1.6,
+        thickness: 1.2,
+        scale: 1,
+        samples: 12,
+      });
+      composer.addPass(ao);
+    }
     composer.addPass(bloom);
     composer.addPass(new OutputPass());
   }
@@ -269,11 +282,18 @@ export function createStage(
     if (renderPass) {
       renderPass.camera = eye;
     }
+    if (ao && hero?.ao) {
+      // Gone well before the view turns orthographic (the pass stays on the
+      // perspective camera)
+      ao.blendIntensity = hero.ao.intensity * (1 - smooth(0.25, 0.65, t));
+      ao.enabled = ao.blendIntensity > 0.01;
+    }
 
     // The sun climbs overhead, so no shadow falls on a light module
     const elevation = lerp(definition.sun.elevation, 90, t) * DEG;
     sun.color.copy(sunColor).lerp(white, t);
     if (hero) {
+      hemisphere.color.copy(skyColor).lerp(white, t);
       sun.intensity = lerp(hero.light.sunAngled, hero.light.sunFaced, t);
       hemisphere.intensity = lerp(hero.light.skyAngled, hero.light.skyFaced, t);
     } else {

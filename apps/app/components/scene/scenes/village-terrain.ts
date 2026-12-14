@@ -24,12 +24,18 @@ export interface Terrain {
   flatTops: number[];
   /** The height of the ground at a world point */
   heightAt: (x: number, z: number) => number;
+  levels: number;
   /** Highest and lowest ground under a rectangle */
   maxIn: (rect: Rect) => number;
   minIn: (rect: Rect) => number;
   object: THREE.Group;
   /** The base's radius (the round plinth the hill stands on) */
   radius: number;
+  /** How far terrace `k`'s wall is from the summit at `angle` */
+  radiusAt: (k: number, angle: number) => number;
+  /** Height of one terrace */
+  step: number;
+  summit: { x: number; z: number };
   /** The summit terrace's height */
   top: number;
 }
@@ -310,7 +316,11 @@ export function createTerrain({
     heightAt,
     maxIn: (rect) => sampleIn(rect, Math.max),
     minIn: (rect) => sampleIn(rect, Math.min),
+    levels,
     radius,
+    radiusAt,
+    step,
+    summit,
     top: levels * step,
   };
 }

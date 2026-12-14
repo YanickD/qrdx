@@ -218,7 +218,7 @@ export function createVillageKit(rand: () => number): VillageKit {
     ].map((color) => standard(color, { roughness: 0.95 })),
     rock: standard(0x8e_8a_86, { flatShading: true }),
     shutters: [standard(0x2e_4b_3b), standard(0x7c_2f_2b), standard(0x2c_4a_6e)],
-    slates: [0x2e_33_3c, 0x42_2a_2a, 0x21_36_31, 0x26_28_30, 0x34_2c_3c].map(slate),
+    slates: [0x2b_32_3e, 0x33_39_45, 0x41_2b_2b, 0x22_35_33, 0x27_29_31, 0x2f_36_44].map(slate),
     snow: standard(0xf6_f7_fa, { roughness: 0.92 }),
     snowFade: standard(0xf6_f7_fa, { roughness: 0.92, transparent: true }),
     stone,

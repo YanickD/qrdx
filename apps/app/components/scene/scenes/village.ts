@@ -256,11 +256,19 @@ function house(place: Place, block: Block) {
   place.group.add(home);
 }
 
-/** A small pine on one dark module, on a mat of needles (dark from above). */
+/**
+ * A small pine on one dark module, on a mat of needles (dark from above).
+ * Where the module straddles two terraces a pine would stand on a stone
+ * column, so a cottage takes its place.
+ */
 function pineOn(place: Place, cell: Cell) {
   const { kit, rand, size, terrain } = place;
   const rect = rectOf(cell.x, cell.y, 1, 1, size);
   const base = terrain.minIn(rect);
+  if (terrain.maxIn(rect) - base > 0.01) {
+    house(place, { x: cell.x, y: cell.y, w: 1, h: 1 });
+    return;
+  }
   const top = terrain.maxIn(rect) + 0.05;
   footing(place, rect, base - 0.05, top);
   const tree = pine(kit, 0.47, 1.05 + rand() * 0.35, rand, kit.snowFade);
@@ -549,6 +557,82 @@ function tower(place: Place, cell: Cell): THREE.Vector3 {
   return new THREE.Vector3(group.position.x, floor + tip + 0.35, group.position.z);
 }
 
+/**
+ * Stone stairs up the terrace walls in the quiet zone (snow on every
+ * tread, so from above they are white like the rest of it), with a lamp at
+ * the top of each flight.
+ */
+function stairs(place: Place, flats: Rect[]) {
+  const { kit, rand, size, terrain } = place;
+  const inner = size / 2 + 0.7;
+  const outer = size / 2 + QUIET_ZONE - 0.6;
+  const inQuiet = (x: number, z: number) => {
+    const m = Math.max(Math.abs(x), Math.abs(z));
+    return m > inner && m < outer;
+  };
+  const clearOfFlats = (x: number, z: number) =>
+    flats.every(
+      (r) => x < r.x0 - 0.6 || x > r.x1 + 0.6 || z < r.z0 - 0.6 || z > r.z1 + 0.6,
+    );
+  const flights = 7;
+  const used: number[] = [];
+  for (let n = 0; n < flights * 6 && used.length < flights; n++) {
+    const angle = rand() * Math.PI * 2;
+    if (used.some((a) => Math.abs(Math.atan2(Math.sin(a - angle), Math.cos(a - angle))) < 0.5)) {
+      continue;
+    }
+    let placed = false;
+    for (let k = 1; k <= terrain.levels; k++) {
+      const r = terrain.radiusAt(k, angle);
+      const ux = Math.cos(angle);
+      const uz = Math.sin(angle);
+      const wx = terrain.summit.x + ux * r;
+      const wz = terrain.summit.z + uz * r;
+      const steps = 4;
+      const depth = 0.26;
+      const run = steps * depth;
+      // The flight's four corners must all be in the quiet zone
+      const corners = [
+        [0, -0.45],
+        [0, 0.45],
+        [run, -0.45],
+        [run, 0.45],
+      ].map(([a, b]) => [wx + ux * a - uz * b, wz + uz * a + ux * b]);
+      if (!corners.every(([x, z]) => inQuiet(x, z) && clearOfFlats(x, z))) {
+        continue;
+      }
+      const lower = (k - 1) * terrain.step;
+      const rise = terrain.step / steps;
+      const flight = new THREE.Group();
+      flight.position.set(wx, lower, wz);
+      flight.rotation.y = -angle;
+      for (let i = 0; i < steps; i++) {
+        const h = rise * (steps - i);
+        const geometry = new THREE.BoxGeometry(depth, h, 0.9);
+        worldUVs(geometry, { w: depth, h, d: 0.9 }, { u: 0.5, v: 0.5 });
+        const tread = new THREE.Mesh(geometry, [
+          kit.stone,
+          kit.stone,
+          kit.snow,
+          kit.stone,
+          kit.stone,
+          kit.stone,
+        ]);
+        tread.position.set(depth * (i + 0.5), h / 2, 0);
+        flight.add(cast(tread));
+      }
+      place.group.add(flight);
+      // A lamp at the top, beside the flight
+      const side = rand() < 0.5 ? -0.62 : 0.62;
+      lanternOn(place, wx - ux * 0.35 - uz * side, wz - uz * 0.35 + ux * side);
+      placed = true;
+    }
+    if (placed) {
+      used.push(angle);
+    }
+  }
+}
+
 /** Pines, rocks and a frozen pond on the meadow, past the quiet zone. */
 function meadow(place: Place, half: number, extraRand: () => number) {
   const { kit, terrain } = place;
@@ -641,16 +725,17 @@ export const village: SceneDefinition = {
   id: "village",
   limits: { maxW: 3, maxH: 2 },
   angled: { yaw: 40, pitch: 27, fov: 20, zoom: 1, targetY: 0 },
-  sun: { azimuth: -58, elevation: 26, color: 0xff_e2_c2, intensity: 2.4 },
-  hemisphere: { sky: 0xe9_ee_f8, bounce: 0xff_f4_e6, intensity: 0.75 },
-  sky: { top: 0xee_e8_e1, horizon: 0xfa_f8_f5 },
+  sun: { azimuth: -58, elevation: 22, color: 0xff_c8_94, intensity: 1.7 },
+  hemisphere: { sky: 0xbe_cf_ec, bounce: 0xff_ef_dc, intensity: 0.5 },
+  sky: { top: 0xe6_df_d6, horizon: 0xf4_f0_ea },
   ground: 0xf6_f7_fa,
   snow: 0,
   hero: {
-    environment: 0.38,
+    ao: { intensity: 0.85, radius: 0.7 },
+    environment: 0.3,
     exposure: 1,
-    light: { sunAngled: 1.55, sunFaced: 0.6, skyAngled: 0.3, skyFaced: 0.3 },
-    bloom: { strength: 0.5, radius: 0.32, threshold: 1.5 },
+    light: { sunAngled: 2.1, sunFaced: 0.6, skyAngled: 0.42, skyFaced: 0.3 },
+    bloom: { strength: 0.55, radius: 0.35, threshold: 2 },
     snowfall: 520,
   },
   build({ dark, rand, size, motion = false }) {
@@ -743,6 +828,7 @@ export const village: SceneDefinition = {
         lanternOn(place, wx, wz);
       }
     }
+    stairs(place, flats);
     meadow(place, half, createRandom(41));
 
     if (motion && place.smoke.length > 0) {
@@ -782,11 +868,11 @@ export const village: SceneDefinition = {
         const twinkle =
           0.9 + 0.07 * Math.sin(time * (1.3 + i * 0.4) + phases[i]) +
           0.03 * Math.sin(time * 5.1 + i * 2.3);
-        material.emissiveIntensity = 5 * glow * twinkle;
+        material.emissiveIntensity = 7 * glow * twinkle;
       });
       const breath = 0.92 + 0.08 * Math.sin(time * 0.9);
-      bellGlow.emissiveIntensity = 2.2 * glow * breath;
-      kit.belfry.emissiveIntensity = 2.4 * glow * breath;
+      bellGlow.emissiveIntensity = 3 * glow * breath;
+      kit.belfry.emissiveIntensity = 3.4 * glow * breath;
       for (const lamp of lamps3d) {
         lamp.intensity = (lamp.userData.glow as number) * glow;
       }

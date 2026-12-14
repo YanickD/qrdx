@@ -45,6 +45,8 @@ export interface SceneDefinition {
    * `userData.onTurn(t)`, `userData.onFrame(time)` and `userData.effects`.
    */
   hero?: {
+    /** Screen-space ambient occlusion at an angle (gone before it faces you) */
+    ao?: { intensity: number; radius: number };
     bloom: { radius: number; strength: number; threshold: number };
     /** Environment (image-based) light, as a share of full */
     environment: number;
