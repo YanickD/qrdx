@@ -1,0 +1,507 @@
+import * as THREE from "three";
+import { paintTexture } from "./parts";
+
+/**
+ * The Hill village's materials and parts (scenes/village.ts). Every part
+ * keeps to one rule: seen from straight above, the top of anything on a dark
+ * module is dark (slate, dark stone, pine needles) and the top of anything
+ * on a light module is white (snow, a snow cap). Walls, windows, shutters,
+ * doors and lamps are upright, so they turn edge-on and vanish when the
+ * scene faces you. Roof snow and the glow fade as it turns (village.ts).
+ */
+
+const rgb = (hex: number) => `#${hex.toString(16).padStart(6, "0")}`;
+
+/** Slate shingles: rows of tiles in a light grey, tinted by the material. */
+function shingleTexture(rand: () => number): THREE.CanvasTexture {
+  return paintTexture(256, 256, (context) => {
+    context.fillStyle = "#9a9a9a";
+    context.fillRect(0, 0, 256, 256);
+    const rows = 8;
+    const rowH = 256 / rows;
+    for (let r = 0; r < rows; r++) {
+      const offset = r % 2 === 0 ? 0 : 16;
+      for (let x = -32 + offset; x < 256; x += 32) {
+        const shade = 205 + Math.round(rand() * 50);
+        context.fillStyle = `rgb(${shade},${shade},${shade})`;
+        context.fillRect(x + 1, r * rowH + 1, 30, rowH - 3);
+        // A soft lower edge on each tile
+        context.fillStyle = "rgba(0,0,0,0.12)";
+        context.fillRect(x + 1, r * rowH + rowH - 6, 30, 4);
+      }
+    }
+  });
+}
+
+/** Dry-stone courses in warm greys (terrace walls, house footings). */
+function stoneTexture(rand: () => number): THREE.CanvasTexture {
+  return paintTexture(256, 256, (context) => {
+    context.fillStyle = "#8d857c";
+    context.fillRect(0, 0, 256, 256);
+    let y = 0;
+    while (y < 256) {
+      const h = 18 + Math.round(rand() * 16);
+      let x = -Math.round(rand() * 30);
+      while (x < 256) {
+        const w = 26 + Math.round(rand() * 34);
+        const tone = 170 + Math.round(rand() * 45);
+        const warm = Math.round(rand() * 10);
+        context.fillStyle = `rgb(${tone + warm},${tone + Math.round(warm / 2)},${tone - 6})`;
+        const r = 5;
+        context.beginPath();
+        context.roundRect(x + 2, y + 2, w - 4, h - 4, r);
+        context.fill();
+        x += w;
+      }
+      y += h;
+    }
+  });
+}
+
+/**
+ * A terrace wall: dry-stone courses with snow along the top (the texture
+ * spans the wall's height, top at v = 1).
+ */
+function terraceTexture(rand: () => number): THREE.CanvasTexture {
+  return paintTexture(256, 128, (context) => {
+    context.fillStyle = "#7d756c";
+    context.fillRect(0, 0, 256, 128);
+    let y = 10;
+    while (y < 128) {
+      const h = 14 + Math.round(rand() * 10);
+      let x = -Math.round(rand() * 30);
+      while (x < 256) {
+        const w = 20 + Math.round(rand() * 30);
+        const tone = 150 + Math.round(rand() * 55);
+        const warm = Math.round(rand() * 12);
+        context.fillStyle = `rgb(${tone + warm},${tone + Math.round(warm / 2)},${tone - 8})`;
+        context.beginPath();
+        context.roundRect(x + 1.5, y + 1.5, w - 3, h - 3, 4);
+        context.fill();
+        x += w;
+      }
+      y += h;
+    }
+    // Snow along the top, with a soft uneven edge
+    context.fillStyle = "#f6f7fa";
+    context.beginPath();
+    context.moveTo(0, 0);
+    for (let x = 0; x <= 256; x += 8) {
+      context.lineTo(x, 12 + Math.sin(x / 9) * 2 + rand() * 3);
+    }
+    context.lineTo(256, 0);
+    context.fill();
+  });
+}
+
+/** Layers of earth and stone, for the cut side of the base. */
+function strataTexture(rand: () => number): THREE.CanvasTexture {
+  const texture = paintTexture(512, 256, (context) => {
+    const bands: [number, string][] = [
+      [0.1, "#f4f5f8"],
+      [0.05, "#e4e5ea"],
+      [0.14, "#6b5646"],
+      [0.12, "#8a6f58"],
+      [0.08, "#a4876b"],
+      [0.16, "#7c6655"],
+      [0.12, "#957c66"],
+      [0.23, "#6f5b4b"],
+    ];
+    let y = 0;
+    for (const [share, colour] of bands) {
+      const h = share * 256;
+      context.fillStyle = colour;
+      // Gently wavy layer tops
+      context.beginPath();
+      context.moveTo(0, y);
+      for (let x = 0; x <= 512; x += 32) {
+        context.lineTo(x, y + Math.sin(x / 40 + y) * 2.5);
+      }
+      context.lineTo(512, 256);
+      context.lineTo(0, 256);
+      context.fill();
+      y += h;
+    }
+    // Pebbles in the lower layers
+    for (let i = 0; i < 170; i++) {
+      const px = rand() * 512;
+      const py = 50 + rand() * 200;
+      const tone = 120 + Math.round(rand() * 70);
+      context.fillStyle = `rgb(${tone},${tone - 8},${tone - 18})`;
+      context.beginPath();
+      context.ellipse(px, py, 2 + rand() * 5, 1.5 + rand() * 3, 0, 0, Math.PI * 2);
+      context.fill();
+    }
+  });
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  return texture;
+}
+
+export interface VillageKit {
+  bed: THREE.Material;
+  bell: THREE.MeshStandardMaterial;
+  /** The belfry's warm inside, the summit's glow */
+  belfry: THREE.MeshStandardMaterial;
+  doors: THREE.Material[];
+  footing: THREE.Material[];
+  frame: THREE.Material;
+  glass: THREE.Material;
+  hedge: THREE.Material;
+  ink: THREE.Material;
+  iron: THREE.Material;
+  /** Lit windows and lamps: a few, so they twinkle out of step */
+  lights: THREE.MeshStandardMaterial[];
+  needles: THREE.Material;
+  plasters: THREE.Material[];
+  rock: THREE.Material;
+  shutters: THREE.Material[];
+  slates: THREE.Material[];
+  snow: THREE.Material;
+  /** Snow that melts as the scene faces you (village.ts fades it) */
+  snowFade: THREE.MeshStandardMaterial;
+  stone: THREE.MeshStandardMaterial;
+  strata: THREE.Material;
+  /** Terrace walls: stone with a snowy top edge */
+  terraceStone: THREE.Material;
+  timber: THREE.Material;
+  trim: THREE.Material;
+  trunk: THREE.Material;
+}
+
+export function createVillageKit(rand: () => number): VillageKit {
+  const shingles = shingleTexture(rand);
+  const stoneMap = stoneTexture(rand);
+  const standard = (
+    color: number,
+    extra: THREE.MeshStandardMaterialParameters = {},
+  ) => new THREE.MeshStandardMaterial({ color, roughness: 0.9, ...extra });
+  const slate = (color: number) =>
+    standard(color, { map: shingles, roughness: 0.72 });
+  const stone = standard(0xff_ff_ff, { map: stoneMap, roughness: 0.95 });
+  const bed = standard(0x26_28_2d, { roughness: 1 });
+  return {
+    bed,
+    bell: new THREE.MeshStandardMaterial({
+      color: 0xd9_a6_4e,
+      metalness: 0.7,
+      roughness: 0.32,
+      emissive: 0xff_a8_48,
+      emissiveIntensity: 1.4,
+    }),
+    belfry: new THREE.MeshStandardMaterial({
+      color: 0xff_e2_ae,
+      emissive: 0xff_b8_5e,
+      emissiveIntensity: 1.6,
+      roughness: 0.6,
+    }),
+    doors: [standard(0x5a_3a_28), standard(0x2f_45_5c), standard(0x6b_2a_26)],
+    // A footing's top is dark (it shows in the seams from above); its sides are stone
+    footing: [stone, stone, bed, bed, stone, stone],
+    frame: standard(0xf3_ef_e8),
+    glass: standard(0x2c_35_42, { roughness: 0.22 }),
+    hedge: standard(0x1d_36_29, { flatShading: true }),
+    ink: standard(0x1b_1d_22, { roughness: 0.55 }),
+    iron: standard(0x23_25_29, { roughness: 0.5, metalness: 0.4 }),
+    lights: [0, 1, 2, 3].map(
+      () =>
+        new THREE.MeshStandardMaterial({
+          color: 0xff_e4_b5,
+          emissive: 0xff_ae_4f,
+          emissiveIntensity: 2.6,
+          roughness: 0.5,
+        }),
+    ),
+    needles: standard(0x1c_38_2a, { flatShading: true, roughness: 0.85 }),
+    plasters: [
+      0xf3_ef_e7, 0xef_e3_cc, 0xee_d6_a0, 0xe6_b9_a4, 0xcf_d9_c3, 0xc8_d5_e0,
+      0xe9_e2_d6, 0xf1_c9_8a,
+    ].map((color) => standard(color, { roughness: 0.95 })),
+    rock: standard(0x8e_8a_86, { flatShading: true }),
+    shutters: [standard(0x2e_4b_3b), standard(0x7c_2f_2b), standard(0x2c_4a_6e)],
+    slates: [0x2e_33_3c, 0x42_2a_2a, 0x21_36_31, 0x26_28_30, 0x34_2c_3c].map(slate),
+    snow: standard(0xf6_f7_fa, { roughness: 0.92 }),
+    snowFade: standard(0xf6_f7_fa, { roughness: 0.92, transparent: true }),
+    stone,
+    strata: standard(0xff_ff_ff, { map: strataTexture(rand), roughness: 1 }),
+    terraceStone: standard(0xff_ff_ff, {
+      map: (() => {
+        const map = terraceTexture(rand);
+        map.wrapT = THREE.ClampToEdgeWrapping;
+        map.flipY = true;
+        return map;
+      })(),
+      roughness: 0.95,
+    }),
+    timber: standard(0x5c_46_36),
+    trim: standard(0xe7_e1_d6),
+    trunk: standard(0x4b_37_29),
+  };
+}
+
+export const hex = rgb;
+
+/** A box mesh centred at (x, y, z). */
+export function box(
+  w: number,
+  h: number,
+  d: number,
+  material: THREE.Material | THREE.Material[],
+  x = 0,
+  y = 0,
+  z = 0,
+): THREE.Mesh {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+  mesh.position.set(x, y, z);
+  return mesh;
+}
+
+/**
+ * Per-face planar UVs on a non-indexed geometry, in world units ÷ `scale`:
+ * across each face along the level line, up each face along the slope (the
+ * shingle rows run along the eaves).
+ */
+function slopeUVs(geometry: THREE.BufferGeometry, scale: number) {
+  const position = geometry.attributes.position;
+  const uv: number[] = [];
+  const a = new THREE.Vector3();
+  const b = new THREE.Vector3();
+  const c = new THREE.Vector3();
+  const n = new THREE.Vector3();
+  const t = new THREE.Vector3();
+  const s = new THREE.Vector3();
+  const up = new THREE.Vector3(0, 1, 0);
+  for (let i = 0; i < position.count; i += 3) {
+    a.fromBufferAttribute(position, i);
+    b.fromBufferAttribute(position, i + 1);
+    c.fromBufferAttribute(position, i + 2);
+    n.subVectors(c, b).cross(t.subVectors(a, b)).normalize();
+    t.crossVectors(up, n);
+    if (t.lengthSq() < 1e-6) {
+      t.set(1, 0, 0);
+    }
+    t.normalize();
+    s.crossVectors(n, t).normalize();
+    for (const p of [a, b, c]) {
+      uv.push(p.dot(t) / scale, p.dot(s) / scale);
+    }
+  }
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+}
+
+function fromTriangles(
+  triangles: number[][],
+  groups?: { count: number; material: number }[],
+): THREE.BufferGeometry {
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(triangles.flat(), 3),
+  );
+  if (groups) {
+    let start = 0;
+    for (const group of groups) {
+      geometry.addGroup(start, group.count, group.material);
+      start += group.count;
+    }
+  }
+  geometry.computeVertexNormals();
+  slopeUVs(geometry, 0.5);
+  return geometry;
+}
+
+/**
+ * A gable roof over `width` × `depth`, ridge along x, eaves at y = 0.
+ * Group 0: the two slopes; group 1: the gable ends.
+ */
+export function gableRoof(
+  width: number,
+  depth: number,
+  rise: number,
+): THREE.BufferGeometry {
+  const w = width / 2;
+  const d = depth / 2;
+  const fl = [-w, 0, d];
+  const fr = [w, 0, d];
+  const bl = [-w, 0, -d];
+  const br = [w, 0, -d];
+  const rl = [-w, rise, 0];
+  const rr = [w, rise, 0];
+  const slopes = [fl, fr, rr, fl, rr, rl, br, bl, rl, br, rl, rr];
+  const ends = [bl, fl, rl, fr, br, rr];
+  return fromTriangles(
+    [...slopes, ...ends],
+    [
+      { count: slopes.length, material: 0 },
+      { count: ends.length, material: 1 },
+    ],
+  );
+}
+
+/**
+ * A hipped roof over `width` × `depth` (width ≥ depth), eaves at y = 0: a
+ * ridge along x, or a point when the footprint is square.
+ */
+export function hipRoof(
+  width: number,
+  depth: number,
+  rise: number,
+): THREE.BufferGeometry {
+  const w = width / 2;
+  const d = depth / 2;
+  const ridge = Math.max(0, w - d);
+  const fl = [-w, 0, d];
+  const fr = [w, 0, d];
+  const bl = [-w, 0, -d];
+  const br = [w, 0, -d];
+  const rl = [-ridge, rise, 0];
+  const rr = [ridge, rise, 0];
+  const triangles = [
+    fl, fr, rr, fl, rr, rl,
+    br, bl, rl, br, rl, rr,
+    bl, fl, rl,
+    fr, br, rr,
+  ];
+  return fromTriangles(triangles);
+}
+
+/**
+ * A roof running round a square courtyard: eaves on the outer square
+ * (half side `outer`) and the inner one (`inner`), ridge on the square
+ * between, `rise` above the eaves.
+ */
+export function ringRoof(
+  outer: number,
+  inner: number,
+  rise: number,
+): THREE.BufferGeometry {
+  const r = (outer + inner) / 2;
+  const triangles: number[][] = [];
+  const corners = [
+    [1, 1],
+    [-1, 1],
+    [-1, -1],
+    [1, -1],
+  ];
+  for (let i = 0; i < 4; i++) {
+    const [ax, az] = corners[i];
+    const [bx, bz] = corners[(i + 1) % 4];
+    const o1 = [ax * outer, 0, az * outer];
+    const o2 = [bx * outer, 0, bz * outer];
+    const r1 = [ax * r, rise, az * r];
+    const r2 = [bx * r, rise, bz * r];
+    const i1 = [ax * inner, 0, az * inner];
+    const i2 = [bx * inner, 0, bz * inner];
+    // Outer slope faces out, inner slope faces the courtyard
+    triangles.push(o1, r1, o2, o2, r1, r2);
+    triangles.push(i1, i2, r1, i2, r2, r1);
+  }
+  return fromTriangles(triangles);
+}
+
+/** A pine: a trunk and three tiers, with snow on the tiers if `snow` is set. */
+export function pine(
+  kit: VillageKit,
+  radius: number,
+  height: number,
+  rand: () => number,
+  snow: THREE.Material | null,
+): THREE.Group {
+  const group = new THREE.Group();
+  const trunk = new THREE.Mesh(
+    new THREE.CylinderGeometry(radius * 0.09, radius * 0.12, height * 0.22, 6),
+    kit.trunk,
+  );
+  trunk.position.y = height * 0.11;
+  group.add(trunk);
+  const tiers = 3;
+  for (let i = 0; i < tiers; i++) {
+    const share = 1 - i * 0.26;
+    const r = radius * share;
+    const h = height * (0.46 - i * 0.04);
+    const y = height * (0.16 + i * 0.24);
+    const cone = new THREE.Mesh(
+      new THREE.ConeGeometry(r, h, 9, 1),
+      kit.needles,
+    );
+    cone.position.y = y + h / 2;
+    cone.rotation.y = rand() * Math.PI;
+    cone.castShadow = true;
+    cone.receiveShadow = true;
+    group.add(cone);
+    if (snow) {
+      const cap = new THREE.Mesh(
+        new THREE.ConeGeometry(r * 0.62, h * 0.6, 9, 1),
+        snow,
+      );
+      cap.position.y = y + h - h * 0.3 + 0.012;
+      cap.rotation.y = cone.rotation.y;
+      group.add(cap);
+    }
+  }
+  return group;
+}
+
+/**
+ * A lantern on a slim post: an iron frame, a warm glass and a cap of snow
+ * on top (the only part seen from above, so it reads as snow).
+ */
+export function lantern(
+  kit: VillageKit,
+  light: THREE.Material,
+  height = 0.5,
+): THREE.Group {
+  const group = new THREE.Group();
+  const post = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.018, 0.026, height, 6),
+    kit.iron,
+  );
+  post.position.y = height / 2;
+  const glass = box(0.09, 0.11, 0.09, light, 0, height + 0.055, 0);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.07, 4), kit.iron);
+  roof.rotation.y = Math.PI / 4;
+  roof.position.y = height + 0.145;
+  const cap = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.07, 8), kit.snow);
+  cap.position.y = height + 0.17;
+  group.add(post, glass, roof, cap);
+  return group;
+}
+
+/**
+ * A wall panel `width` × `height`, `depth` thick, with `count` round-headed
+ * openings (a belfry side). Centred on x, standing on y = 0, centred on z.
+ */
+export function archPanel(
+  width: number,
+  height: number,
+  depth: number,
+  count: number,
+): THREE.BufferGeometry {
+  const shape = new THREE.Shape();
+  shape.moveTo(-width / 2, 0);
+  shape.lineTo(width / 2, 0);
+  shape.lineTo(width / 2, height);
+  shape.lineTo(-width / 2, height);
+  shape.closePath();
+  const pier = 0.16;
+  const opening = (width - pier * (count + 1)) / count;
+  const radius = opening / 2;
+  const sill = height * 0.14;
+  const spring = height - 0.12 - radius;
+  for (let i = 0; i < count; i++) {
+    const x0 = -width / 2 + pier + i * (opening + pier);
+    const hole = new THREE.Path();
+    hole.moveTo(x0, sill);
+    hole.lineTo(x0 + opening, sill);
+    hole.lineTo(x0 + opening, spring);
+    hole.absarc(x0 + radius, spring, radius, 0, Math.PI, false);
+    hole.lineTo(x0, sill);
+    shape.holes.push(hole);
+  }
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth,
+    bevelEnabled: false,
+    curveSegments: 10,
+  });
+  geometry.translate(0, 0, -depth / 2);
+  return geometry;
+}

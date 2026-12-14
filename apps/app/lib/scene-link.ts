@@ -9,15 +9,10 @@
 import type { SceneId } from "@/components/scene/scenes";
 
 /** The scenes in the picker's order (components/scene/scenes/index.ts). */
-export const SCENE_IDS = [
-  "rooftops",
-  "towers",
-  "books",
-  "gifts",
-] as const satisfies readonly SceneId[];
+export const SCENE_IDS = ["village"] as const satisfies readonly SceneId[];
 
 /** The scene a page opens on without one in its hash. */
-export const DEFAULT_SCENE: SceneId = "rooftops";
+export const DEFAULT_SCENE: SceneId = "village";
 
 /** Longest link a scene takes, in characters, so the code stays readable as a scene. */
 export const SCENE_LINK_MAX = 300;
@@ -72,7 +67,7 @@ export function parseSceneLink(input: string): SceneLinkResult {
 }
 
 /**
- * The share link's hash: `#scene=rooftops&link=https%3A%2F%2F…`. Without a
+ * The share link's hash: `#scene=village&link=https%3A%2F%2F…`. Without a
  * link (the page's example), the scene alone.
  */
 export function encodeSceneHash({

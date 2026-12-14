@@ -6,6 +6,8 @@ export interface BuildContext {
   blocks: Block[];
   /** The code's modules, row by row, `true` for dark (no quiet zone) */
   dark: readonly (readonly boolean[])[];
+  /** False for reduced motion (and in tests): no smoke or other movement */
+  motion?: boolean;
   rand: () => number;
   /** Modules across the symbol, without the quiet zone */
   size: number;
@@ -29,13 +31,29 @@ export interface SceneDefinition {
   };
   /** Light at an angle, as a share of the faced light (dusk to day) */
   angledLight?: number;
-  /** The bed under the parts, exactly on the dark modules (see stage.ts) */
-  bed: number;
+  /** The bed under the parts, exactly on the dark modules (older scenes) */
+  bed?: number;
   build: (context: BuildContext) => Object3D;
   /** The ground's colour (the light modules) */
   ground: number;
   /** A subtle repeating texture on the ground (light values only) */
   groundMap?: () => import("three").Texture;
+  /**
+   * A hero scene: one object on its own base, drawn with environment light,
+   * bloom on its lights and gentle falling snow (stage.ts). Its build sets
+   * `userData.framePoints` (what an angled view keeps in frame),
+   * `userData.onTurn(t)`, `userData.onFrame(time)` and `userData.effects`.
+   */
+  hero?: {
+    bloom: { radius: number; strength: number; threshold: number };
+    /** Environment (image-based) light, as a share of full */
+    environment: number;
+    exposure: number;
+    /** Sun and sky intensities at an angle and faced */
+    light: { skyAngled: number; skyFaced: number; sunAngled: number; sunFaced: number };
+    /** Falling flakes at an angle (0 for none) */
+    snowfall: number;
+  };
   /** Hemisphere light: sky and bounce colours, intensity */
   hemisphere: { bounce: number; intensity: number; sky: number };
   id: string;
