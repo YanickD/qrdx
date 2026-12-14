@@ -205,6 +205,7 @@
           "scanEmails": "Een e-mail bij elke scanmijlpaal, plus een wekelijks overzicht",
           "linkControls": "Wachtwoorden, start- en einddatums en scanlimieten",
           "aiArt": "{aiArt, plural, one {# AI-afbeelding} other {# AI-afbeeldingen}} per maand",
+          "readyArt": "{readyArt, plural, one {# kant-en-klaar ontwerp} other {# kant-en-klare ontwerpen}} per maand uit de AI-kunstgalerie",
           "unlimited": "Onbeperkt dynamische codes, gehoste pagina’s en scangeschiedenis"
         },
         "business": {
@@ -1464,6 +1465,105 @@
       "label": "Een voorbeeldchat: de assistent stuurt een prompt, roept de tool {tool} van QRdx aan en toont de QR-code die hij terugkrijgt."
     }
   },
+  "qrScenes": {
+    "metaTitle": "3D QR-codescènes",
+    "metaDescription": "Plak een link, kies een kleine 3D-scène en draai hem naar je toe: de onderdelen vormen samen een werkende QR-code voor je link. Gratis, zonder account en er wordt niets opgeslagen.",
+    "crumb": "QR-codescènes",
+    "title": "3D QR-codescènes",
+    "intro1": "Plak een link en kies een kleine 3D-scène. Schuin bekeken is het een scène; draai hem naar je toe en de onderdelen vormen samen een werkende QR-code voor je link.",
+    "intro2": "Deel hem of download de afbeelding om te posten. Het is gratis, je hebt geen account nodig en niets wat je typt wordt opgeslagen.",
+    "toolLabel": "QR-codescène-maker",
+    "howTitle": "Zo werkt het",
+    "howSub": "De scène wordt opgebouwd uit je code, dus de code is er de hele tijd: je ziet hem pas als de scène naar je toe is gedraaid.",
+    "steps": {
+      "linkTitle": "Plak een link",
+      "linkText": "Elke weblink die begint met https:// of http://, tot {max, number} tekens. Hij komt precies zo in de code als je hem typt: geen korte link, geen omleiding.",
+      "sceneTitle": "Kies een scène",
+      "sceneText": "Elk onderdeel van de scène staat op een reeks donkere vierkantjes van de code, en de grond zijn de lichte. Muren, ramen, paginaranden en linten zitten aan de zijkanten.",
+      "turnTitle": "Draai hem naar je toe",
+      "turnText": "Klik of tik op de scène, druk op Spatie of sleep erover. Van voren gezien verdwijnen de zijkanten en vormen de bovenkanten van de onderdelen de code, zodat een telefooncamera hem kan lezen.",
+      "shareTitle": "Deel of download hem",
+      "shareText": "De deellink bewaart je link achter de # in het adres, een deel dat browsers nooit naar een server sturen, dus het blijft in de browser. Er wordt niets opgeslagen en je hebt geen account nodig."
+    },
+    "facts": {
+      "static": "Een gewone statische QR-code voor je link, precies zoals getypt",
+      "stored": "Er wordt niets opgeslagen en je hebt geen account nodig",
+      "hash": "De deellink bewaart je link achter de #, dus het blijft in de browser"
+    },
+    "faqTitle": "Veelgestelde vragen over QR-codescènes",
+    "faq": {
+      "scanQuestion": "Kan de code in de scène echt gescand worden?",
+      "scanAnswer": "Ja, zodra de scène naar je toe is gedraaid. De bovenkanten van de onderdelen zijn precies de donkere vierkantjes van de code, dus een telefooncamera kan hem lezen van het scherm of van een afbeelding die je downloadde terwijl de scène naar je toe was gedraaid. Schuin bekeken is het een scène, geen code.",
+      "privateQuestion": "Wordt mijn link opgeslagen of ergens naartoe gestuurd?",
+      "privateAnswer": "Nee. De scène wordt in je browser getekend en je link wordt niet naar QRdx gestuurd of opgeslagen. De deellink bevat hem achter de # in het adres, een deel dat browsers nooit naar een server sturen.",
+      "codeQuestion": "Wat zit er in de code?",
+      "codeAnswer": "Je link precies zoals je hem typte: geen korte link, geen omleiding en geen tracking. Het is een statische QR-code, dus hij blijft werken zolang de link werkt, en de scans worden niet geteld.",
+      "changeQuestion": "Kan ik de link later wijzigen?",
+      "changeAnswer": "Nee. De link zit in de code zelf, dus een nieuwe link betekent een nieuwe scène. Wil je veranderen waar een code naartoe verwijst nadat je hem hebt gedeeld, gebruik dan een dynamische QR-code, waarvoor je een QRdx-account nodig hebt.",
+      "downloadQuestion": "Wat kan ik downloaden?",
+      "downloadAnswer": "De scène zoals die op het scherm staat, als PNG van {size, number} × {size, number} pixels, en de gewone code voor dezelfde link als PNG of SVG. Draai de scène naar je toe voordat je de afbeelding downloadt, als je wilt dat die te scannen is.",
+      "linksQuestion": "Welke links kan ik gebruiken?",
+      "linksAnswer": "Weblinks die beginnen met https:// of http://, tot {max, number} tekens. Een langere link geeft een dichtere code met kleinere onderdelen, die als scène moeilijker te lezen is.",
+      "webglQuestion": "Waarom zie ik de scène niet?",
+      "webglAnswer": "De scènes worden getekend met WebGL, dat sommige browsers en apparaten uitzetten. Zonder WebGL toont de pagina je gewone code en een stilstaand beeld van de scène die voor {host} is getekend."
+    },
+    "scenes": {
+      "rooftops": {
+        "name": "Daken",
+        "line": "Een dorp onder de sneeuw; de leistenen daken vormen de code."
+      },
+      "towers": {
+        "name": "Torens",
+        "line": "Een huizenblok in de avond; de torendaken vormen de code."
+      },
+      "books": {
+        "name": "Boeken",
+        "line": "Stapels boeken op een leestafel; de kaften vormen de code."
+      },
+      "gifts": {
+        "name": "Cadeaus",
+        "line": "Ingepakte dozen op wit papier; de deksels vormen de code."
+      }
+    },
+    "tool": {
+      "linkLabel": "Je link",
+      "linkPlaceholder": "https://",
+      "linkHint": "Een weblink die begint met https:// of http://, tot {max, number} tekens.",
+      "draw": "Maak de scène",
+      "example": "Hier zie je een voorbeeld voor {host}. Plak je link om je eigen scène te maken.",
+      "errors": {
+        "empty": "Plak of typ eerst een link.",
+        "notALink": "Dat is geen volledige weblink. Schrijf hem helemaal uit, beginnend met https://",
+        "notHttp": "Alleen weblinks (https:// of http://) kunnen in een scène.",
+        "tooLong": "Die link is te lang voor een scène. Gebruik een link van maximaal {max, number} tekens."
+      },
+      "sceneLegend": "Scène",
+      "canvasLabel": "Scène {scene}. Draai hem naar je toe",
+      "loading": "Scène wordt getekend",
+      "stateAngle": "Schuin",
+      "stateTurning": "Draait",
+      "stateFacing": "Naar je toe: scan hem",
+      "turn": "Draai naar je toe",
+      "turnBack": "Draai terug",
+      "turnHint": "Klik of tik op de scène, druk op spatie of sleep eroverheen.",
+      "shareLegend": "Delen",
+      "copyLink": "Link kopiëren",
+      "copied": "Gekopieerd",
+      "copyFailed": "De link kopiëren is niet gelukt. Kopieer hem in plaats daarvan uit de adresbalk.",
+      "share": "Delen",
+      "shareTitle": "Een QR-codescène",
+      "shareFailed": "Delen kon niet worden geopend. Kopieer in plaats daarvan de link.",
+      "downloadLegend": "Downloaden",
+      "downloadPicture": "Afbeelding",
+      "downloadPictureNote": "Wat je nu ziet, {size, number} × {size, number} pixels",
+      "downloadCodePng": "Gewone code als PNG",
+      "downloadCodeSvg": "Gewone code als SVG",
+      "downloadFailed": "Het downloaden is mislukt. Probeer het opnieuw.",
+      "fallbackNote": "Deze browser kan geen 3D-scènes tekenen (WebGL staat uit of ontbreekt), dus hier zie je je gewone code en een afbeelding van de scène.",
+      "fallbackCode": "Je gewone code",
+      "fallbackExample": "Voorbeeld: deze scène voor {host}"
+    }
+  },
   "ai": {
     "metaTitle": "AI QR-codegenerator: ontwerp QR-codes met een prompt",
     "metaDescription": "Beschrijf een QR-code en de AI van QRdx ontwerpt hem, herstelt hem tot de scanscore Great is en vraagt toestemming voordat hij iets in je editor wijzigt. Gratis accounts krijgen {count, number} AI-verzoeken per maand.",
@@ -1538,7 +1638,8 @@
       "featured": "Uitgelicht",
       "all": "Alle",
       "someStyles": "{shown, number} van {total, number} stijlen.",
-      "allStyles": "{total, number} stijlen."
+      "allStyles": "{total, number} stijlen.",
+      "aboutStyle": "Over de stijl {name}"
     },
     "aiArtResult": {
       "yourQrArtWillAppear": "Je QR-kunst verschijnt hier",
@@ -1791,7 +1892,46 @@
           "3xl": "Poster"
         },
         "finishedSize": "Eindformaat {width} × {height}",
-        "finishedSizeOnPage": "Eindformaat {width} × {height} (pagina {pageWidth} × {pageHeight})"
+        "finishedSizeOnPage": "Eindformaat {width} × {height} (pagina {pageWidth} × {pageHeight})",
+        "threeD": {
+          "tile": "3D",
+          "hint": "Een 3D-afbeelding van de code, of een model om te printen op een 3D-printer.",
+          "kind": "Maak",
+          "picture": "3D-afbeelding",
+          "print": "3D-printmodel",
+          "pictureHint": "De code als verhoogde blokken, voor slides, sites en posts. De bovenkant van de blokken draagt de code, dus hij blijft scanbaar.",
+          "eyesRedrawn": "In 3D worden de ogen getekend als afgeronde vierkanten, zodat de code scant. Je ontwerp verandert niet.",
+          "printHint": "Een basisplaat met verhoogde modules, op maat in millimeters. De modules zijn vierkant en de ruimte van het logo blijft vrij.",
+          "raised": "Verhoogd",
+          "raiseDark": "Donkere modules",
+          "raiseLight": "Lichte modules",
+          "blockHeight": "Blokhoogte",
+          "heights": {
+            "low": "Laag",
+            "medium": "Gemiddeld",
+            "high": "Hoog"
+          },
+          "view": "Weergave",
+          "viewFront": "Voorkant",
+          "viewCorner": "Hoek",
+          "file": "Bestand",
+          "basePlate": "Basisplaat",
+          "moduleSize": "Modules {module} mm · scant vanaf ongeveer {distance} cm",
+          "moduleHeight": "Modulehoogte",
+          "base": "Basis",
+          "stl": "STL · één onderdeel",
+          "threeMf": "3MF · twee kleuren",
+          "stlHint": "Eén massief onderdeel: de plaat en de modules zijn samengevoegd.",
+          "oneColor": "Een print in één kleur scant niet: wissel van filament bij {base} mm, waar de modules beginnen, of download de 3MF.",
+          "threeMfHint": "De plaat en de modules als twee onderdelen in de kleuren van de code, voor printers met meer dan één filament.",
+          "widthRange": "Voer een breedte in tussen {min} en {max} mm",
+          "cantEncode": "Voeg inhoud toe om een model te maken.",
+          "previewFailed": "De voorvertoning kon niet worden getekend.",
+          "previewPicture": "3D-afbeelding van de QR-code",
+          "previewPrint": "Het 3D-printmodel, van voren gezien",
+          "pictureFormat": "3D-afbeelding · {file}",
+          "totalHeight": "Hoogte"
+        }
       },
       "editButton": {
         "edit": "Bewerken",
@@ -2147,6 +2287,45 @@
         "couldntPrepareThePrintSize": "Kon de afbeelding op printformaat niet voorbereiden",
         "nowAnImageQrCode": "Nu een Image QR-code",
         "couldntTurnThisImageInto": "Kon van deze afbeelding geen Image QR-code maken"
+      },
+      "artPrint": {
+        "printPng": "Print-PNG",
+        "printPngDetail": "{size, number, ::group-off} px, {cm, number, ::precision-integer} cm",
+        "printPack": "Printpakket",
+        "printPackDetail": "ZIP, 5 bestanden",
+        "downloadPrintPng": "Print-PNG downloaden",
+        "downloadPrintPack": "Printpakket downloaden",
+        "description": "AI-art is een afbeelding: de PNG, een kopie op printformaat of het printpakket met een PDF en de gewone code als SVG. Wil je de art zelf als SVG, PDF of EPS, gebruik dan Use as Image QR.",
+        "printNote": "{cm, number, ::precision-integer} cm breed bij 300 dpi. De code wordt op dat formaat weer scherp gemaakt en gecontroleerd op scanbaarheid voordat je hem krijgt. Gemaakt in je browser, in een paar seconden.",
+        "packNote": "Daarbij: dezelfde afbeelding als PDF-pagina, een JPG van {web, number, ::group-off} px voor het web, de gewone code als SVG en een README.",
+        "didntPass": "De kopie op printformaat kwam niet door de scancontrole",
+        "downloadDelivered": "Download in plaats daarvan de afbeelding van {width, number, ::group-off} px.",
+        "couldntPrepare": "De printbestanden konden niet worden voorbereid",
+        "step": {
+          "locate": "De code zoeken…",
+          "resample": "De art vergroten…",
+          "correct": "De code scherper maken…",
+          "check": "Controleren of hij scant…",
+          "encode": "De PNG schrijven…",
+          "pack": "De bestanden inpakken…"
+        },
+        "view": "Bekijken",
+        "art": "Art",
+        "plainCode": "Gewone code",
+        "plainCodeAlt": "De gewone QR-code in dit kunstwerk, met de inhoud {text}",
+        "readme": {
+          "title": "{brand} printpakket voor AI-art",
+          "inside": "Dit zit erin:",
+          "png": "{file}: het kunstwerk, {size, number, ::group-off} × {size, number, ::group-off} px bij 300 dpi, {cm, number, ::precision-integer} cm ({inches, number, ::.#} inch) breed in print. De code is op dit formaat weer scherp gemaakt en gecontroleerd op scanbaarheid.",
+          "pdf": "{file}: dezelfde afbeelding op een pagina van {cm, number, ::precision-integer} × {cm, number, ::precision-integer} cm, voor een drukkerij.",
+          "jpg": "{file}: een kopie van {size, number, ::group-off} px voor websites en social posts.",
+          "svg": "{file}: de gewone QR-code die in het kunstwerk zit, als vectorafbeelding, voor als je de code los nodig hebt.",
+          "self": "{file}: deze notitie.",
+          "distance": "Op {cm, number, ::precision-integer} cm breed gedrukt lezen telefoons de code vanaf ongeveer {metres, number, ::.#} m ({feet, number, ::precision-integer} ft) afstand. Kleiner gedrukt moeten ze dichterbij zijn.",
+          "larger": "Wil je hem groter printen, schaal dan de PNG of de PDF op in je print- of opmaakprogramma. De code blijft scherp en scant van verder weg, maar het beeld wordt zachter, omdat het wordt vergroot vanaf een afbeelding van {source, number, ::group-off} px: op {largerCm, number, ::precision-integer} cm breed print het met {largerDpi, number} dpi, prima voor een poster die je van een paar stappen afstand bekijkt.",
+          "opens": "De code opent: {text}",
+          "madeWith": "Gemaakt met {brand}."
+        }
       },
       "aiArtPanel": {
         "style": "Stijl",
@@ -7121,6 +7300,12 @@
           "uploadASmallerOneIn": "Upload een kleinere in het ontwerp van de code.",
           "yourLogoWasTooLarge": "Je logo was te groot om met de code van de pagina op te slaan."
         },
+        "readyArtCard": {
+          "title": "Kant-en-klare AI-kunst",
+          "description": "Deze code heeft een ontwerp uit de kant-en-klare galerij. Het bestand hier heeft geen Preview-label, dus het scant.",
+          "download": "PNG downloaden ({size, number} px)",
+          "designPage": "Ontwerppagina"
+        },
         "nfcCard": {
           "nfcBusinessCard": "NFC-visitekaartje",
           "putThisCardOnAn": "Zet deze kaart op een NFC-kaart of -sticker. Een tik opent hem en wordt apart van scans geteld.",
@@ -10287,6 +10472,7 @@
       "hostedPage": "Gehoste pagina’s staan in je account, dus je kunt ze na het printen nog aanpassen.",
       "aiArt": "AI-art werkt met een gratis account, dat maandelijks afbeeldingen bevat.",
       "aiChat": "De AI-ontwerper heeft een gratis account nodig. Gratis accounts krijgen {count, number} verzoeken per maand.",
+      "claimArt": "Om een kant-en-klaar ontwerp te claimen heb je een gratis account nodig, met {count, plural, one {# ontwerp} other {# ontwerpen}}.",
       "uploadFrame": "Je eigen kaders uploaden vereist een gratis account.",
       "publishFrame": "Een kader delen met de community vereist een gratis account.",
       "communityAction": "Voor het liken, op een bladwijzer zetten, kopiëren en publiceren van community-ontwerpen heb je een gratis account nodig.",
@@ -10829,6 +11015,12 @@
       "description": "Een gratis MCP server voor QR-codes in je eigen stijl, Wi-Fi, vCard en meer.",
       "footer": "Gratis · Open source · Geen account of API-sleutel"
     },
+    "qrScenes": {
+      "label": "QR-scènes",
+      "title": "Een 3D-scène die verandert in je QR-code",
+      "description": "Plak een link, kies een scène en draai hem naar je toe: de onderdelen vormen samen een werkende QR-code.",
+      "footer": "Gratis · Geen account · Niets opgeslagen"
+    },
     "playground": {
       "label": "Ontwerper",
       "title": "Ontwerp je eigen QR-code",
@@ -10838,6 +11030,521 @@
       "scanReport": "Scanrapport",
       "scansOverTimePlacesAndDevices": "Scans in de tijd, locaties en apparaten",
       "madeWithQrdx": "Gemaakt met QRdx"
+    }
+  },
+  "readyArt": {
+    "metaTitle": "Kant-en-klare AI-art QR-codes",
+    "metaDescription": "Kant-en-klare AI-art QR-codes, stuk voor stuk gecontroleerd op scanbaarheid en geschilderd over hun eigen korte link. Claim er een en het is een dynamische QR-code in je workspace, die niemand anders heeft.",
+    "crumbAi": "AI",
+    "crumbArt": "AI-art",
+    "crumbGallery": "Kant-en-klaar",
+    "title": "Kant-en-klare AI-art codes",
+    "titleRest": "Af en gecontroleerd op scanbaarheid.",
+    "lede": "Elk ontwerp is geschilderd over zijn eigen korte link. Claim er een en die link wordt een dynamische QR-code in je workspace, die je naar believen kunt laten verwijzen. Niemand anders heeft deze code.",
+    "allowance": "Gratis bevat {free, plural, one {# ontwerp} other {# ontwerpen}}. Pro bevat er {pro, number} per maand en Business {business, number} per maand.",
+    "fromStudio": "Of kies een af ontwerp uit de <link>kant-en-klare galerij</link>.",
+    "search": "Ontwerpen zoeken",
+    "searchLabel": "Zoek in de kant-en-klare ontwerpen",
+    "category": "Categorie",
+    "allCategories": "Alle categorieën",
+    "style": "Stijl",
+    "allStyles": "Alle stijlen",
+    "use": "Gebruik",
+    "anyUse": "Elk gebruik",
+    "color": "Kleur",
+    "anyColor": "Elke kleur",
+    "show": "Toon",
+    "clear": "Wissen",
+    "results": "{count, plural, one {# ontwerp} other {# ontwerpen}}",
+    "empty": "Geen ontwerpen voor deze filters.",
+    "emptyAll": "Er zijn hier nog geen kant-en-klare ontwerpen.",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "pageOf": "Pagina {page, number} van {pages, number}",
+    "ownTitle": "Zelf een maken?",
+    "ownText": "Maak in de studio AI-art over je eigen link. Elke afbeelding gebruikt een van je maandelijkse AI-art-afbeeldingen.",
+    "ownButton": "Open de AI-kunststudio",
+    "useCases": {
+      "menu": "Menukaarten",
+      "poster": "Posters",
+      "flyer": "Flyers",
+      "business-card": "Visitekaartjes",
+      "packaging": "Verpakkingen",
+      "event": "Evenementen",
+      "wedding": "Bruiloften",
+      "shop": "Winkels",
+      "social": "Socialmediaposts",
+      "travel": "Reizen"
+    },
+    "colors": {
+      "red": "Rood",
+      "orange": "Oranje",
+      "yellow": "Geel",
+      "green": "Groen",
+      "teal": "Blauwgroen",
+      "blue": "Blauw",
+      "purple": "Paars",
+      "pink": "Roze",
+      "brown": "Bruin",
+      "black": "Zwart",
+      "white": "Wit",
+      "grey": "Grijs"
+    },
+    "item": {
+      "metaTitle": "{title}: kant-en-klare AI-art QR-code",
+      "metaDescription": "{description} Een kant-en-klare AI-art QR-code in de stijl {style}, gecontroleerd op scanbaarheid. Claim hem als dynamische QR-code.",
+      "available": "Beschikbaar",
+      "taken": "Vergeven",
+      "styleLabel": "Stijl",
+      "categoryLabel": "Categorie",
+      "linkLabel": "Korte link",
+      "scanLabel": "Scancheck",
+      "scanValue": "{score, number} van 100, {grade, select, great {Uitstekend} ok {Prima} other {Riskant}}",
+      "scanHow": "Alleen bewaard nadat het op drie manieren is gescand: de eigen controle van de artwork-pipeline, zbar en de scanscore waarop een telefooncamera wordt beoordeeld.",
+      "codeAlt": "De gewone QR-code onder de afbeelding, voor {link}, met een voorbeeldlabel over één hoek",
+      "previewTag": "Voorbeeld",
+      "previewNote": "Het voorbeeldlabel zorgt ervoor dat de afbeeldingen hier niet te scannen zijn totdat het ontwerp is geclaimd. Het bestand dat je krijgt, heeft geen label.",
+      "artAlt": "{description} Er is een werkende QR-code in de afbeelding verwerkt.",
+      "getTitle": "Wat je krijgt",
+      "get": {
+        "codeTitle": "Een dynamische QR-code",
+        "code": "Een dynamische QR-code met deze korte link, in de workspace die je kiest. Hij telt mee voor je dynamische QR-codes.",
+        "editTitle": "Jij bepaalt de link",
+        "filesTitle": "Het artwork-bestand",
+        "onceTitle": "Uniek in zijn soort",
+        "edit": "Laat hem naar elke bestemming verwijzen en pas hem aan wanneer je wilt. Je scans worden geteld zoals bij elke code.",
+        "files": "De afbeelding als PNG van {size, number} px zonder voorbeeldlabel, en de code in je dashboard bij de rest.",
+        "once": "Niemand anders krijgt hem: het ontwerp verdwijnt uit de galerij zodra je het claimt en de link wordt nooit aan iemand anders gegeven."
+      },
+      "claim": "Claim dit ontwerp",
+      "signInToClaim": "Log in om te claimen",
+      "left": "Nog {remaining, number} van {limit, number} over{per, select, month { deze maand} other {}}",
+      "usedFree": "Je hebt {limit, plural, one {het ontwerp} other {de # ontwerpen}} geclaimd die Gratis bevat.",
+      "usedMonth": "Je hebt deze maand alle {limit, number} geclaimd. Meer vanaf {date}.",
+      "seePlans": "Bekijk abonnementen",
+      "takenTitle": "Iemand heeft dit ontwerp geclaimd",
+      "takenText": "Het staat niet meer in de galerij en de link is van hen. Maak er een in dezelfde stijl, {style}: daarvoor gebruik je een van je maandelijkse AI-afbeeldingen.",
+      "makeLike": "Maak een vergelijkbare",
+      "yoursTitle": "Dit ontwerp is van jou",
+      "yoursText": "Het is een dynamische QR-code in {workspace}.",
+      "openCode": "Open de code",
+      "download": "Download de afbeelding (PNG)",
+      "relatedTitle": "Meer zoals dit",
+      "relatedSub": "Andere ontwerpen in dezelfde stijl en categorie.",
+      "dialog": {
+        "title": "Dit ontwerp claimen",
+        "intro": "De korte link wordt een dynamische QR-code in je workspace.",
+        "workspace": "Workspace",
+        "destination": "Waar de code naartoe gaat (optioneel)",
+        "destinationHint": "Je kunt dit later wijzigen. Zolang je niets instelt, opent de code de pagina van dit ontwerp.",
+        "confirm": "Claim het",
+        "claiming": "Claimen…",
+        "cancel": "Annuleren",
+        "viewer": "Met je rol in deze workspace kun je geen codes maken.",
+        "allowanceLeft": "{remaining, number} van {limit, number} over in {workspace}{per, select, month { deze maand} other {}}.",
+        "allowanceUsed": "{workspace} heeft geen kant-en-klare ontwerpen meer over{per, select, month { deze maand} other {}}.",
+        "done": "Geclaimd. Het is nu een dynamische QR-code in {workspace}."
+      },
+      "errors": {
+        "taken": "Iemand anders heeft dit ontwerp net geclaimd.",
+        "allowance": "De kant-en-klare ontwerpen van je abonnement zijn voorlopig op.",
+        "codeLimit": "Deze workspace heeft geen ruimte meer voor nog een dynamische QR-code. Archiveer er een of upgrade.",
+        "destination": "Controleer de link: het moet een volledig webadres zijn.",
+        "forbidden": "Met je rol in deze workspace kun je geen codes maken.",
+        "generic": "Dit ontwerp claimen is niet gelukt. Probeer het opnieuw."
+      }
+    }
+  },
+  "aiArtStyles": {
+    "metaTitle": "{name} QR-code: AI-kunst die scant",
+    "metaDescription": "Een QR-code geschilderd door AI in de stijl {name} en gecontroleerd op scanbaarheid voordat je hem downloadt. Gratis accounts krijgen {free, number} afbeeldingen per maand.",
+    "categoryMetaTitle": "{name} QR-codekunst: {count, number} AI-stijlen",
+    "categoryMetaDescription": "{count, number} AI-kunststijlen voor QR-codes in {name}, elk met een preview die scant. Kies er een en QRdx schildert je link erin.",
+    "crumb": "AI-QR-kunst",
+    "title": "{name} QR-code",
+    "more": "Open de studio met deze stijl al gekozen en voeg je link toe. QRdx decodeert elke afbeelding voordat je hem krijgt, en een afbeelding die niet scant wordt nooit geleverd of meegeteld.",
+    "make": "Maak er een in deze stijl",
+    "allStyles": "Alle {count, number} stijlen",
+    "facts": {
+      "free": "Gratis accounts krijgen {count, number} afbeeldingen per maand",
+      "checked": "Elke afbeelding gedecodeerd voordat je hem downloadt"
+    },
+    "previewName": "{name} QR-codekunst",
+    "previewAlt": "Een QR-code geschilderd in de stijl {name}",
+    "previewCaption": "Deze preview scant: hij opent {link}.",
+    "howTitle": "Maak je {name} QR-code",
+    "steps": {
+      "open": {
+        "title": "Open de studio",
+        "text": "De knop hierboven opent de AI-kunststudio met {name} gekozen en de beschrijving al ingevuld."
+      },
+      "link": {
+        "title": "Voeg je link toe",
+        "text": "Typ de link of tekst die de code opent. Pas de beschrijving aan als je een andere sfeer wilt."
+      },
+      "download": {
+        "title": "Download hem",
+        "text": "QRdx schildert de code en decodeert elke afbeelding. Test de afbeelding die je kiest met een telefooncamera voordat je hem print."
+      }
+    },
+    "relatedTitle": "Meer {category}-stijlen",
+    "relatedSub": "Elke stijl heeft een pagina zoals deze, met een preview die scant.",
+    "seeCategory": "Alle {category}-stijlen",
+    "categoryTitle": "{name} QR-codekunst",
+    "categoryTitleRest": "{count, plural, one {# AI-stijl} other {# AI-stijlen}}",
+    "categoryStyles": "{name}-stijlen",
+    "openStudio": "Open de AI-kunststudio",
+    "otherCategories": "Meer categorieën",
+    "otherCategoriesSub": "Elke categorie AI-kunststijlen, met het aantal stijlen erbij.",
+    "og": {
+      "label": "AI-QR-kunststijl",
+      "categoryLabel": "AI-QR-kunststijlen",
+      "footer": "Gecheckt op scanbaarheid"
+    },
+    "categories": {
+      "nature": {
+        "name": "Natuur",
+        "description": "Landschappen, bloemen en water, van koraalriffen en weiden tot bergmeren en noorderlicht. Ze passen bij tuincentra, outdoormerken, boerderijwinkels en alles wat voor lente of zomer wordt gedrukt."
+      },
+      "animals": {
+        "name": "Dieren",
+        "description": "Huisdieren en wilde dieren, van katten en puppy’s tot vossen, tijgers en pinguïns. Ze passen bij dierenwinkels, dierenartsen, dierentuinen, natuurorganisaties en kinderfeestjes."
+      },
+      "places": {
+        "name": "Plaatsen",
+        "description": "Dorpen en steden die mensen meteen herkennen, zoals een Grieks eilanddorp, de daken van Parijs, Venetië en een steegje in Tokio bij nacht. Ze passen bij restaurants, hotels, rondleidingen en reisbureaus."
+      },
+      "architecture": {
+        "name": "Architectuur",
+        "description": "Gebouwen als onderwerp: vuurtorens, tempels, bogen, bibliotheken, villa’s en ruw beton. Ze passen bij hotels, musea, architecten, vastgoed en elke plek waar het gebouw het verhaal is."
+      },
+      "painting": {
+        "name": "Schilderkunst",
+        "description": "Taferelen met de hand geschilderd in olieverf, gouache, aquarel, pastel of inkt, en in de stijl van oudere schilderscholen. Ze passen bij galerieën, tekenlessen, wijngaarden en gedrukte uitnodigingen."
+      },
+      "illustration": {
+        "name": "Illustratie",
+        "description": "Getekende en gemodelleerde werelden: sprookjesboektaferelen, pixelart, platte vectoren, low poly, klei en stickers. Ze passen bij games, apps, kindermerken en speelse verpakkingen."
+      },
+      "photo": {
+        "name": "Fotografie",
+        "description": "Foto’s met een zichtbare techniek, zoals dronebeelden, tilt-shift, infrarood, lange sluitertijden, filmkorrel en zonneprints. Ze passen bij reizen, fotografie en nachtelijke evenementen."
+      },
+      "craft": {
+        "name": "Ambacht & textuur",
+        "description": "Handgemaakte texturen: glas-in-lood, mozaïek, garen, quilts, borduurwerk, papier, hout en marmer. Ze passen bij makers, ambachtsbeurzen, woonaccessoires en cadeauwinkels."
+      },
+      "pattern": {
+        "name": "Abstract & patroon",
+        "description": "Platte patronen en abstracte oppervlakken, van kleurvlakken en Bauhaus-vormen tot textielprints, holografische folie en gegoten verf. Ze passen bij designstudio’s, modelabels en verpakkingen."
+      },
+      "retro": {
+        "name": "Retro & grafisch",
+        "description": "Looks uit vervlogen decennia: diners uit de jaren 50, swirls uit de jaren 70, synthwave uit de jaren 80, vaporwave uit de jaren 90 en Y2K-chroom, met popart en blauwdrukken. Ze passen bij bars, muziekavonden, vintagewinkels en streetwear."
+      },
+      "food": {
+        "name": "Eten & drinken",
+        "description": "Eten en drinken zoals het er op tafel uitziet, van fruit en brood tot ramen, sushi, taco’s, koffie en matcha. Ze passen bij menukaarten, tafelaanzetters, afhaaltassen en voedseletiketten."
+      },
+      "culture": {
+        "name": "Wereldtradities",
+        "description": "Ambachten en patronen van over de hele wereld, zoals Talavera-aardewerk, zellige- en azulejotegels, wax print, shibori en batik. Ze passen bij restaurants, stof- en tegelwinkels en festivals."
+      },
+      "seasonal": {
+        "name": "Seizoenen",
+        "description": "Feestdagen en seizoenen, van kerst, Chinees nieuwjaar, Diwali en ramadan tot Halloween, Pasen en Holi. Gebruik ze voor kaarten, uitnodigingen, feestmenu’s en seizoensacties."
+      },
+      "fantasy": {
+        "name": "Fantasy & sciencefiction",
+        "description": "Plekken die niet bestaan: verzonken steden, zwevende eilanden, drakengrotten, toverdrankwinkels en buitenaardse planeten. Ze passen bij games, boeken, escape rooms en themafeesten."
+      }
+    },
+    "styles": {
+      "coral-reef": "Turquoise water, koraal en tropische vissen, met zonnestralen die door de zee naar beneden vallen. Het past bij de flyer van een duikwinkel, een aquariumticket of de menukaart van een strandtent.",
+      "sunflowers": "Hoge gele zonnebloemen tegen een diepblauwe zomerlucht, in scherpe details. Het werkt op het bord van een boerderijkraam, een poster voor een zomermarkt of een zaadzakje.",
+      "autumn-forest": "Rode en gouden bladeren boven een kronkelend pad, met zachte mist en zonnestralen. Gebruik het op een poster voor een herfstevenement, een wandelroutebord of de seizoensmenukaart van een café.",
+      "desert-dunes": "Glooiende zandduinen bij zonsondergang, van bovenaf gezien, met lange schaduwen en rimpelend zand. Het past bij reisflyers, woestijntochten en verpakkingen in warme tinten.",
+      "maple-leaves": "Een bladerdak van rode en oranje esdoornbladeren, van achteren verlicht door de herfstzon. Het past bij een theewinkel, de menukaart van een Japans restaurant of een herfstuitnodiging.",
+      "lavender-fields": "Rijen paarse lavendel in het gouden uur, met één boom aan de horizon. Het werkt op etiketten van zeep en kaarsen, een bloemistenkaartje of een uitnodiging voor een zomerbruiloft.",
+      "tulip-fields": "Stroken rode, roze, gele en witte tulpen onder een lentelucht, met in de verte een windmolen. Gebruik het voor een tuincentrum, een bloemenshow of een poster voor een lentesale.",
+      "wildflower-meadow": "Klaprozen, madeliefjes en lavendel in een dichte wei, met bijen en een zachte vervaging. Het past bij honingpotten, zaadzakjes en etiketten van een bloemist. De zachte pastelkleuren hebben weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon hem traag leest.",
+      "zen-garden": "Een koivijver, kersenbloesem, stenen lantaarns en mos in rustig ochtendlicht. Het werkt voor een spa, een yogastudio, een theehuis of een Japans restaurant.",
+      "lotus-pond": "Roze lotusbloemen en ronde bladeren op een stille vijver in ochtendmist. Het past bij een spa, een meditatieles of een wellnesslabel. De mist maakt het contrast zachter, dus verhoog de QR-zichtbaarheid als een telefoon hem traag leest.",
+      "succulents": "Rozetten van vetplanten in saliegroen, stoffig roze en lila, van bovenaf gezien. Het past bij de labels van een plantenwinkel, de menukaart van een tuincafé of pastelkleurige verpakkingen.",
+      "mountain-lake": "Een helder bergmeer met besneeuwde toppen en dennen die in het gouden uur in het water weerspiegelen. Gebruik het voor een hotel, een skischool, een outdoorwinkel of een bord langs een wandelroute.",
+      "northern-lights": "Groen en paars noorderlicht boven een bevroren meer en een besneeuwd bos in de nacht. Het werkt op een reisposter, een ticket voor een wintertocht of een flyer voor een avondevenement.",
+      "cozy-cats": "Twee donzige katten opgekruld op een gebreide deken bij een zonnig raam. Het past bij een kattencafé, een dierenwinkel, de herinneringskaart van een dierenarts of een adoptieflyer van een asiel.",
+      "puppies": "Een mand vol golden retriever-puppy’s in een lentetuin. Het werkt voor een hondentrimsalon, een etiket voor hondenvoer, een dierenkliniek of een poster voor een puppycursus.",
+      "red-fox": "Een rode vos in een besneeuwde wei in het gouden uur, met zijn wintervacht van achteren verlicht. Het past bij een wildpark, een outdoormerk of een winterse wenskaart.",
+      "parrots": "Scharlaken ara’s en papegaaien tussen tropische bladeren, in levendig rood, blauw en geel. Gebruik het voor een dierentuin, de menukaart van een tropische bar of een poster voor een zomerfestival.",
+      "hummingbirds": "Glinsterende kolibries rond rode en oranje tropische bloemen. Het past bij een tuinwinkel, de borden van een natuurgebied of een bloemistenkaartje.",
+      "highland-cow": "Een harige rode Schotse hooglander in paarse heide op een heuvel vol mist. Het werkt voor een boerderijwinkel, een etiket van een Schots product, de menukaart van een pub of een bed and breakfast op het platteland.",
+      "koi-pond": "Oranje, witte en zwarte koi tussen waterlelieblaadjes, van bovenaf gezien. Het past bij een sushibar, een Japanse tuin, een vijverleverancier of een rustige restaurantmenukaart.",
+      "peacock-feathers": "Een close-up van pauwenveren in blauwgroen, smaragd en goud. Het past bij een juwelier, de etiketten van een boetiek, een avonduitnodiging of luxe verpakkingen.",
+      "panda": "Een reuzenpanda die bamboe eet in een mistig groen bos. Het werkt voor een dierentuin, een Chinees restaurant, een kinderevenement of een goed doel voor wilde dieren.",
+      "snowy-owl": "Een witte sneeuwuil op een bevroren tak, met sneeuw die in het bos valt. Gebruik het op een winterkaart of in de etalage van een boekwinkel. Wit op wit heeft weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon hem traag leest.",
+      "hedgehog": "Een klein egeltje tussen herfstbladeren en paddenstoelen, in warm licht. Het past bij een kinderwinkel, een boswandeling, een herfstmarkt of een etiket voor briefpapier.",
+      "flamingos": "Een groep roze flamingo’s die door een turquoise lagune waadt. Het werkt voor een strandtent, een uitnodiging voor een zomerfeest, een cocktailmenu of labels van zwemkleding.",
+      "honeybees": "Bijen op gouden honingraat vol druipende honing, in warm amberkleurig licht. Het past bij honingpotten, de kraam van een imker, een bakkerij of een boerderijwinkel.",
+      "tiger": "Een Bengaalse tijger die rust tussen groene junglebladeren, met oranje en zwarte strepen in gespikkeld zonlicht. Gebruik het voor een dierentuin, een sportteam, een goed doel voor wilde dieren of opvallende verpakkingen.",
+      "penguins": "Een kolonie pinguïns op blauwe ijsbergen in helder poollicht. Het past bij een aquarium, een winteropruiming, een kinderevenement of het etiket van een koude drank.",
+      "mediterranean-town": "Witte huizen met blauwe koepels op een klif boven de zee, met bougainvillea in felle zon. Het werkt voor een Grieks restaurant, een reisbureau of een zomermenu.",
+      "paris-rooftops": "Zinken daken en schoorstenen onder een roze zonsopgang, met smeedijzeren balkons. Past bij een Franse bakkerij of een café, een boekwinkel of een reisposter.",
+      "alpine-village": "Een besneeuwd bergdorp in de schemering, met oplichtende ramen tussen de dennen. Past bij een skiresort, de boekingskaart van een chalet, een kerstmarkt of een winterkaart.",
+      "marrakech-souk": "Een Marokkaanse markt met koperen lantaarns, tapijten, kegels kruiden en manden in warm licht. Gebruik het voor een Marokkaans restaurant, een tapijt- of kruidenwinkel of een reisflyer.",
+      "cliffside-village": "Kleurrijke huizen boven een kleine haven, met vissersboten op een turquoise zee. Past bij een Italiaans restaurant, een kusthotel of een zomerse reisposter.",
+      "lisbon-tram": "Een gele tram die een kasseienstraat opklimt, langs betegelde gevels en terracotta daken. Werkt voor een Portugees café, een stadstour, een reisgids of een souvenirwinkel.",
+      "aerial-farmland": "Lappendekenvelden in zachte groen- en goudtinten, heggen en een kronkelende rivier, vanuit een drone gezien. Past bij een boerderij of een voedseletiket. De zachte kleuren hebben weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon de code traag leest.",
+      "havana-street": "Pastelkleurige koloniale gevels, houten luiken en een klassieke cabriolet in warm Caribisch licht. Past bij een Cubaanse bar, een salsa-avond, een muziekzaal of een reisflyer.",
+      "venice-canals": "Een rustig kanaal met gondels, pastelkleurige paleizen en kleine bruggen, weerspiegeld in groen water. Werkt voor een Italiaans restaurant, een trouwuitnodiging of een reisposter.",
+      "tokyo-alley": "Een smal steegje in Tokio bij nacht, met papieren lantaarns, kleine winkelpuien en natte keien. Past bij een ramenbar, de menukaart van een izakaya of een poster voor een nachtmarkt.",
+      "city-skyline": "Wolkenkrabbers in het blauwe uur, met verlichte ramen die weerspiegelen in een rivier. Past bij een kantoor, een bord van een makelaar, een congresbadge of een stadstour.",
+      "neon-city": "Een regenachtige stadsstraat van de toekomst bij nacht, vol neonreclames en weerspiegelingen. Werkt voor een gamingevent, een bar, een techmeetup of een clubflyer.",
+      "lighthouse": "Een rood-witte vuurtoren op een groene landtong boven een diepblauwe zee. Past bij een café aan zee, een zeilclub, een kusthotel of een havenrondvaart.",
+      "painted-townhouses": "Een zonnige straat met herenhuizen in roze, mintgroen, geel en hemelsblauw. Werkt voor een makelaar, een buurtgids, een verfwinkel of een straatfeest.",
+      "onion-domes": "Gestreepte en gedraaide uienkoepels in rood, groen, blauw en goud tegen een winterlucht. Past bij een Oost-Europees restaurant, een winterfair of een reisposter.",
+      "pagoda-temple": "Een rode houten pagode tussen herfstesdoorns, met stenen lantaarns en een bemost pad. Past bij een Japans restaurant, een theewinkel, een reisgids of een tempelbezoek.",
+      "moorish-arches": "Bewerkte hoefijzerbogen, gekleurde tegels en een spiegelende vijver in warm gouden licht. Werkt voor een Spaans of Marokkaans restaurant, een hotel of een tour.",
+      "grand-library": "Hoge houten boekenkasten, rolladders en koperen lampen onder een gewelfd plafond. Past bij een boekwinkel, een bibliotheekevenement, een school, een leesclub of de achterkant van een boek.",
+      "modern-villa": "Een villa met glazen wanden, een infinity pool, witte stenen terrassen en olijfbomen. Past bij een vakantieverhuur, een architect, een woningadvertentie of een hotel.",
+      "classical-columns": "Witmarmeren zuilen van een antieke tempel tegen een diepblauwe lucht. Werkt voor een museum, een advocatenkantoor, een universiteit of een Grieks restaurant.",
+      "brutalist": "Een betonnen gebouw met zich herhalende balkons, diepe schaduwen en een ruwe textuur. Past bij een lezing over architectuur, een designstudio, een galerie of een monochroom merk.",
+      "gothic-cathedral": "De voorgevel van een gotische kathedraal in donkere steen, met twee torenspitsen, een roosvenster en spitsbogige portalen tegen een bleke lucht. Past bij een kerk, een koorconcert, een erfgoedtour of een historisch museum.",
+      "oil-painting": "Een vuurtoren aan een rotskust bij zonsondergang in dikke olieverf, met zichtbare penseelstreken. Past bij een galerie, een schilderles, een lijstenmaker of een restaurant aan de kust.",
+      "fauvist": "Een havenstad geschilderd in felle, onnatuurlijke roze, groene en oranje tinten, met losse penseelvoering. Werkt voor een kunstbeurs, een galerieposter of kleurrijke verpakkingen.",
+      "gouache-hills": "Glooiende heuvels, cipressen en een kronkelende weg in vlakke gouache: verzadigd groen, oker en blauw. Past bij een wijngaard, een Italiaanse delicatessenzaak, een reisposter of een boekomslag.",
+      "ukiyo-e": "Een enorme golf met in de verte een berg, als Japanse houtsnede in blauw en crème. Past bij een sushibar, een surfshop, een Japans café of een drukkerij.",
+      "botanical-watercolor": "Wilde bloemen en bladeren in zachte aquarel op getextureerd papier. Werkt voor een trouwuitnodiging, een bloemist of etiketten voor thee en zeep. De lichte wassing heeft weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon de code traag leest.",
+      "soft-pastel": "Een zonnebloemenveld getekend in zachte krijtpastels, met korrelige streken op getint papier. Past bij een kinderboek, een tekenles of een wenskaart. De zachte tinten verlagen het contrast, dus verhoog de QR-zichtbaarheid als een telefoon de code traag leest.",
+      "impressionist": "Een waterlelievijver en een kleine houten brug in zachte, gebroken penseelstreken en pastelkleurig groen en roze. Past bij een tuin, een galerie, een bruiloft of een koffiekaart.",
+      "persian-miniature": "Een ommuurde tuin met cipressen, fonteinen en bloesem, geschilderd met bladgoud en juweelkleuren. Past bij een Perzisch restaurant, een tapijtwinkel, een museum of een rijk versierde uitnodiging.",
+      "bird-and-flower": "Magnoliatakken en zangvogels in fijne inktlijnen en zachte kleuren op zijde. Werkt voor een theehuis, een Chinees restaurant, een galerie of een elegante uitnodiging.",
+      "cubist-still-life": "Een gitaar, een fruitschaal en een fles, opgebroken in overlappende vlakken in oker, blauw en bruin. Past bij een muziekzaal, een galerie, een wijnbar of een kunstacademie.",
+      "dutch-still-life": "Een vol boeket tulpen, rozen en pioenen op een stenen richel, in de donkere, warme tinten van oude olieverfschilderijen. Past bij een bloemist, een wijnlabel, een museum of een officieel diner.",
+      "seaside-sketch": "Een haven met zeilboten, snel buiten geschilderd in frisse blauwe en witte tinten. Werkt voor een strandcafé, een zeilschool, een zomerfestival of een tekenles.",
+      "ink-wash": "Mistige bergen en dennen in zwarte inkt op rijstpapier, met zachte grijze verlopen. Past bij een theewinkel, een kalligrafieles, een spa of een zwart-wit merk.",
+      "graffiti-wall": "Een bakstenen muur vol met een gespoten muurschildering van bellen, pijlen, sterren en druipers in magenta, limoen en elektrisch blauw. Werkt voor een skateshop, een straatfestival, een jongerencentrum of een muziekavond.",
+      "brush-flourishes": "Zwierige zwarte penseelstreken, krullen en inktspatten op crèmekleurig rijstpapier, als kalligrafie zonder letters. Past bij een kalligrafieles, een theehuis, een designstudio of een zwart-wit merk.",
+      "storybook": "Een vossenfamilie in een gezellig hol, geschilderd als een kinderboek in warm lamplicht. Werkt voor een boekwinkel, een kinderdagverblijf, een kinderfeestje of een poster voor voorleesuurtjes.",
+      "voxel-island": "Een klein zwevend eiland gebouwd van blokjes, met bomen, een waterval en een piepklein huisje. Past bij een gamestudio, een gamenacht, een programmeerles voor kinderen of een speelgoedwinkel.",
+      "retro-poster": "Bergen en een rivier als een oude reisposter: egale kleuren met een zeefdruktextuur. Past bij een nationaal park, een outdoorwinkel, een brouwerij of een reisbureau.",
+      "anime-sky": "Een stadje op een heuvel onder een enorme zomerlucht met torenhoge wolken, getekend als anime-achtergrond. Werkt voor een stripwinkel, een animeclub, een zomerevenement of een jongerenfestival.",
+      "kawaii-sweets": "Taartjes, mochi en macarons met vrolijke gezichtjes in pastelroze en mint. Past bij een dessertwinkel, een bubbelthee-bar, een kinderfeestje of schattige verpakkingen. De pastelkleuren hebben weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon de code traag leest.",
+      "pixel-art": "Een kasteel, watervallen en een bos in 16-bit-videogamepixels met een heldere kleurenpalet. Past bij een gamestudio, een speelhal, een retro-gamenacht of een tech-meetup.",
+      "paper-collage": "Een tropisch tafereel in gelaagd knippapier, met gescheurde randen, een zon en golven in felle egale kleuren. Past bij een knutselwinkel, een kinderworkshop, een zomermenu of een festivalflyer.",
+      "isometric-city": "Een miniatuurstadsblok in isometrisch 3D, met kleine auto’s, bomen en winkels in pastelkleuren. Werkt voor een startup, een stadsgids, een app of een makelaarsbord.",
+      "flat-vector": "Glooiende heuvels, een kronkelende weg en een klein stadje in strakke, vlakke vormen en zachte verlopen. Past bij een app, een website, de flyer van een startup of een modern merk.",
+      "low-poly": "Bergen, dennen en een meer in gefacetteerd low-poly 3D met zacht pastelkleurig licht. Past bij een techmerk, een outdoor-app, een game of een moderne poster.",
+      "cottage-garden": "Een rieten huisje met een houten hekje, klimrozen en een bloementuin in aquarel en inkt. Werkt voor een tuincentrum, een theesalon, een B&B of een bruiloft.",
+      "sticker-sheet": "Glanzende, uitgesneden stickers van planten, koffiekopjes, sterren en wolken met witte randen. Past bij een kantoorboekhandel, een café, een laptopsticker of een kindermerk.",
+      "treasure-map": "Een oude schatkaart op verweerd perkament, met eilanden, een windroos en zeeslangen. Past bij een escaperoom, een museumroute, een speurtocht of een piratenfeestje.",
+      "clay-diorama": "Een piepklein handgemaakt kleidorpje met boten en een vuurtoren, verlicht als een stop-motionset. Werkt voor een speelgoedwinkel, een animatiestudio, een kinderevenement of speelse verpakkingen.",
+      "comic-book": "Een stadsstraat in de schemering, getekend als een stripvak, met dikke zwarte inkt, egale kleuren, rasterstippen en snelheidslijnen. Past bij een stripwinkel, een conventie, een spelletjesavond of een kinderevenement.",
+      "toy-bricks": "Een havenstadje gebouwd van glanzende plastic speelgoedblokjes, met rode daken, bomen en boten in primaire kleuren. Past bij een speelgoedwinkel, een kinderfeestje, een makersclub of een gezinsdagje uit.",
+      "isometric-garden": "Een kleine ommuurde tuin op een zwevend blok grond in isometrisch 3D, met een kas, een lelievijver en fruitbomen. Werkt voor een tuincentrum, een plantenwinkel, een tuinapp of een boerenmarkt.",
+      "line-art": "Bladeren en bloemen in een vaas, getekend als één doorlopende zwarte lijn op warmwit papier. Past bij een bloemist, een kantoorboekenmerk, een trouwkaart of een rustig, minimalistisch winkelbord.",
+      "hot-air-balloons": "Kleurrijke luchtballonnen boven een vallei met rotsformaties bij zonsopgang. Past bij een reisbureau, een festival, een uitnodiging voor een feest of een rondreisboeking.",
+      "aerial-beach": "Turkooizen golven die op wit zand rollen, gezien vanuit een drone, met een paar parasols. Werkt voor een strandclub, een surfschool, een hotel of een verpakking van zonnebrandcrème.",
+      "tilt-shift": "Een kustplaats met haven, gefotografeerd alsof het een miniatuurmodel is. Past bij een stadstour, een speelgoedwinkel, een toeristenbureau of een reisgids.",
+      "infrared": "Een meer met bomen met roze en witte bladeren en diepblauwgroen water, als een infraroodfoto. Past bij een fotogalerie of een muziekrelease. De bleke bladeren verlagen het contrast, dus verhoog de QR-zichtbaarheid als een telefoon de code traag leest.",
+      "light-trails": "Rode en witte lichtstrepen van verkeer die in de schemering langs een bergweg kronkelen. Werkt voor een autodealer, een taxi- of bezorgbedrijf, een nachtrace of een roadtripgids.",
+      "film-35mm": "Pastelkleurige strandhuisjes op een boulevard aan zee, gefotografeerd op warme 35mm-film met zachte korrel. Past bij een fotolab, een vintagewinkel of een albumhoes. De vervaagde kleuren hebben weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon de code traag leest.",
+      "milky-way": "De Melkweg boogt over een woestijn met rotsformaties, met duizenden sterren aan een donkere hemel. Past bij een planetarium, een sterrenkijktocht, een camping of een avondevenement.",
+      "dew-drops": "Dauwdruppels op een spinnenweb en gras bij zonsopgang, met fonkelend licht en een zachte groene waas. Werkt voor huidverzorging, een tuinwinkel, een spa of een ecologisch merk.",
+      "cyanotype": "Varens en wilde bloemen als pruisischblauwe zonneprint op papier met textuur. Past bij een botanische tuin, een drukworkshop, een kantoorboekhandel of een blauwwit merk.",
+      "neon-signs": "Gloeiende neonbuizen in de vorm van een palmboom, een flamingo, een hart en een maan op een donkere bakstenen muur. Past bij een bar, een nachtclub, een nachtrestaurant of een zomerfeest.",
+      "minimal-black-white": "Eén witte aronskelk tegen een diepzwarte achtergrond, in scherp zwart-wit studiolicht. Werkt voor een galerie, een bloemist, een fotograaf, een modelabel of een elegant evenement.",
+      "stained-glass": "Een kathedraalraam met bloemen en vogels in gloeiende edelsteenkleuren en donkere loodlijnen. Past bij een kerk, een concert, een glasstudio of een museum.",
+      "yarn-balls": "Een mand met bollen garen in koraal, mosterdgeel, groenblauw en roze, met houten breinaalden. Werkt voor een garenwinkel, een breiclub, een hobbybeurs of een patronenboekje.",
+      "mosaic": "Dolfijnen en golven in kleine stenen tegeltjes van terracotta en blauw, als een oude Romeinse vloer. Past bij een museum, een tegelwinkel, een mediterraan restaurant of een zwembad.",
+      "blown-glass": "Geblazen glazen vazen en schalen in amber, kobalt en smaragdgroen op een zonnige vensterbank. Past bij een glasstudio, een galeriewinkel, een cadeauwinkel of een woonlabel.",
+      "patchwork-quilt": "Een handgemaakte patchworkquilt van bloemen- en gingangstoffen met zichtbare steken. Werkt voor een stoffenwinkel, een quiltgroep, een landelijke kermis of labels voor woonartikelen.",
+      "embroidery": "Een bloemenkrans met de hand geborduurd in gekleurd zijden garen op linnen. Past bij een kleermaker, een hobbywinkel, een trouwkaart of kledinglabels.",
+      "papercut": "Een bos met herten in gelaagd papier, met zachte schaduwen tussen de lagen in groenblauw en oranje. Past bij een papierwinkel, een kinderboek, een natuurcentrum of een wenskaart.",
+      "knitted-wool": "Een dikke gebreide deken in karamel en crème, met grote kabelsteken. Werkt voor een wolwinkel, een winterkledinglabel of een gezellig café. De lichte tinten hebben weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon de code traag leest.",
+      "felted-wool": "Een met naald gevilte weide met schapen, paddenstoelen en bloemen, alles zacht en pluizig. Past bij een hobbywinkel, een kindermerk, een boerderijwinkel of een handgemaakt cadeaulabel.",
+      "wood-inlay": "Bloemen en geometrische randen ingelegd in gepolijst eiken, walnoot en esdoorn. Past bij een timmerman, een meubelwinkel, een gitaarbouwer of een wijnkist.",
+      "macrame": "Een crèmekleurige macramé wandhanger met knopen, franjes en houten kralen tegen een beige muur. Werkt voor een yogastudio of een woonlabel. Crème op beige heeft weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon de code traag leest.",
+      "origami": "Gevouwen papieren kraanvogels, bloemen en bootjes in pastelpapier op een witte tafel. Past bij een kantoorboekhandelmerk, een kinderworkshop of een bruiloftstafel. Pastel op wit heeft weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon de code traag leest.",
+      "marble": "Gepolijst wit marmer met aders van goud en grijs. Past bij een juwelier, een salon, een hotel, een cosmeticalabel of een trouwkaart. Wit marmer heeft weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon de code traag leest.",
+      "paper-quilling": "Bloemen, bladeren en ranken van strak opgerolde papierspiralen in koraal, groenblauw en mosterdgeel, rechtopstaand op wit karton. Past bij een hobbywinkel, een kantoorboekhandelmerk, een kinderworkshop of een cadeaulabel.",
+      "marble-sculpture": "Een uitgehouwen reliëf in wit marmer van acanthusbladeren, rozen en vloeiende draperieën, met diepe gebeitelde schaduwen. Past bij een museum, een steenhouwer, een klassiek concert of een groot hotel.",
+      "color-blocks": "Overlappende blokken in verzadigd rood, kobalt, oranje en roze, vlak en modern. Werkt voor een ontwerpstudio, een tentoonstellingsposter, een modelabel of opvallende verpakkingen.",
+      "tropical-print": "Monstera- en palmbladeren met roze hibiscus, als een gedurfde vlakke textielprint. Past bij een strandtent, een zwemkledinglabel, een zomermenu of een feestuitnodiging.",
+      "lemon-print": "Gele citroenen en groene bladeren, herhaald op een felblauwe achtergrond. Past bij een limonadekraam, een Italiaanse delicatessenwinkel, een zomermenu of een label voor keukentextiel.",
+      "bauhaus": "Cirkels, halve cirkels en vierkanten in primair rood, geel en blauw op crème. Werkt voor een designschool, een galerie, een architectenbureau of een moderne poster.",
+      "memphis": "Krabbels, driehoeken, stippen en confettivormen in pastelkleuren en felle kleuren. Past bij een feest, een kindermerk, een creatief bureau of verpakkingen in jaren 80-stijl.",
+      "holographic": "Een iriserend foliedoppervlak met wisselende regenboogpastels en een gekreukelde textuur. Past bij een beautymerk, een muziekrelease, een clubavond of verpakkingen in Y2K-stijl. De lichte pastels hebben weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon de code traag leest.",
+      "geode": "Een doorgesneden agaatgeode met banden van lavendel, blauw en crème rond fonkelende kristallen. Werkt voor een kristalwinkel, een juwelier, een museumwinkel of een wellnessmerk.",
+      "kaleidoscope": "Glasfragmenten in edelsteenkleuren, bloemen en scherven, gerangschikt in een symmetrisch patroon. Past bij een muziekfestival, een galerie, een yogastudio of een kleurrijk label.",
+      "fluid-art": "Wervelende cellen in groenblauw, goud, wit en koraal in glanzende gegoten acrylverf. Past bij een kunststudio, een cosmeticalabel, een café of een modern merk.",
+      "toile": "Pastorale taferelen met bomen, huisjes en vogels in fijne blauwe lijnen op crème, als Franse toile-stof. Werkt voor een bruiloft, een bakkerij, een winkel voor woonartikelen of een klassiek label.",
+      "mandala": "Een symmetrische mandala van gelaagde bloemblaadjes en stippenwerk, geschilderd in turquoise, koraal, saffraan en indigo op warm crème. Past bij een yogastudio, een meditatieles, een kruidenwinkel of een festivalkraam.",
+      "ink-doodles": "Een dicht patroon van spiralen, vissenschubben, bloemblaadjes, ruitjes en gevlochten banden, met de hand getekend in zwarte inkt op wit papier. Werkt voor een schetsboekmerk, een tekenles, een kleurboek of een boekhandel.",
+      "synthwave": "Een zonsondergang uit de jaren 80 met een gestreepte zon boven een neonraster en silhouetten van palmbomen, in magenta en cyaan. Past bij een retro gamingavond, een club, een muziekrelease of een speelhal.",
+      "pop-art": "Een kersensundae met dikke zwarte contouren, stripboek-rasterpunten en felle primaire kleuren. Werkt voor een ijssalon, een diner, een stripwinkel of een feestflyer.",
+      "vaporwave": "Een marmeren buste, een geblokte vloer en palmbomen onder een pastelroze en blauwgroene lucht. Past bij een muziekrelease, een streetwearlabel, een clubavond of een designzine.",
+      "groovy-70s": "Golvende bloemen en kolkende regenbogen in oranje, mosterdgeel, bruin en roze. Past bij een vintagewinkel, een platenzaak, een feest in de stijl van de jaren 70 of een muziekfestival.",
+      "retro-pool": "Een zwembad in mid-century stijl met turquoise water, roze ligbedden, palmbomen en een gestreepte parasol. Werkt voor een motel, een zwembadfeest, een zomermenu of een zwemkledingmerk.",
+      "vintage-circus": "Rood-crème gestreepte tenten, vlaggenlijnen, draaimolenpaarden en lichtjes in warme, ouderwetse kleuren. Past bij een kermis, een kinderfeestje, een popcornkraam of een theaterposter.",
+      "fifties-diner": "Een diner uit de jaren 1950 met rode zitjes, een geblokte vloer, chromen barkrukken en een jukebox. Past bij een burgertent, een milkshakemenu, een rock--and-rollavond of een retrocafé.",
+      "y2k": "Bolle chromen vormen, doorzichtig plastic en vlinders in babyblauw en zilver. Werkt voor een modelabel, een muziekrelease of een feestuitnodiging. Lichtblauw en zilver hebben weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon hem traag leest.",
+      "glitch-art": "Een pastelkleurige zonsondergang, doorbroken door RGB-verschuivingen, gesorteerde pixels en scanlijnen. Past bij een techevent, een elektronische muziekavond, een gamestudio of een digitaal bureau.",
+      "blueprint": "Een vintage zeilboot getekend in fijne witte lijnen op een cyaanblauw raster. Past bij een ingenieur, een architect, een makerspace, een zeilclub of een bouwmarkt.",
+      "botanical-engraving": "Plantenexemplaren gegraveerd in fijne gearceerde lijnen, met de hand ingekleurd op verouderd papier. Werkt voor een apotheek, een kruidenthee-label, een tuincentrum of een boekhandel.",
+      "art-deco": "Gouden zonnestralen, getrapte bogen, waaiers en chevrons ingelegd op zwart en smaragdgroen lakwerk, in art-decostijl uit de jaren 1920. Past bij een cocktailbar, een theater, een jazzavond of een bruiloft.",
+      "art-nouveau": "Irissen, lelies en kronkelende ranken in een sierlijke boogvormige lijst, in zachte saliegroen-, oker- en crèmetinten met een antieke drukwerktextuur. Werkt voor een bloemist, een theehuis, een parfumlabel of een boekhandel.",
+      "tattoo-flash": "Een oldschool tattoo-flashvel met rozen, zwaluwen, een anker, een panter en een heilig hart in dikke contouren en vlakke kleuren. Past bij een tattoostudio, een barbier, een platenzaak of een motorevenement.",
+      "retro-futurism": "Een toekomststad uit de jaren 1960 met koepelhuizen, een monorail, vliegende-schotelauto’s en raket­torens in blauwgroen, crème en oranje. Werkt voor een wetenschapsmuseum, een retrodiner, een sciencefictionconventie of een vintagewinkel.",
+      "strawberries": "Een schaal rijpe rode aardbeien met groene blaadjes op wit linnen. Past bij een fruitkwekerij, een jamlabel, een dessertmenu of een zomerse marktkraam.",
+      "vineyard": "Rijen druivenstokken in Toscane tijdens het gouden uur, met cipressen en glooiende heuvels. Werkt voor een wijnhuis, een wijnetiket, een proeverij of een Italiaans restaurant.",
+      "fruit-market": "Een marktkraam vol sinaasappels, citroenen, druiven en meloenen. Past bij een groenteboer, een sapbar, een boerenmarkt of een flyer van een maaltijdbezorger.",
+      "macarons": "Rijen pastelkleurige macarons in roze, pistache, lavendel en citroen op een marmeren toonbank. Past bij een patisserie, een dessertmenu of een bruiloftsgeschenkje. De pastelkleuren hebben weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon hem traag leest.",
+      "ramen": "Een dampende kom ramen met een zachtgekookt ei, chashu, lente-ui en nori, van bovenaf gezien. Werkt voor een ramenbar, het menu van een noedelzaak of een foodtruck.",
+      "latte-art": "Een cafétafel van bovenaf, met latte-art, croissants en koffiebonen op donker hout. Past bij een tafelaufsteller van een koffiebar, een stempelkaart, de verpakking van een koffiebrander of een ontbijtmenu.",
+      "sushi": "Een sushischotel van bovenaf met zalm, tonijn en rolletjes op leisteen, met eetstokjes. Past bij het menu van een sushirestaurant, een bezorgtas of een afhaaldoosje.",
+      "citrus-slices": "Plakjes sinaasappel, citroen, limoen en grapefruit op een diepblauwgroen bord. Werkt voor een sapbar, een cocktailmenu, een frisdranketiket of een zomermarkt.",
+      "breakfast-bowl": "Yoghurt met blauwe bessen, aardbeien, granola en munt, van bovenaf gezien. Past bij een brunchcafé, een natuurvoedingswinkel, een granolalabel of de snackbar van een sportschool.",
+      "matcha": "Een kom felgroene matcha met een bamboe theeklopper en zoetigheden op linnen. Past bij een theewinkel, een Japans café, een matchalabel of een rustig brunchmenu.",
+      "bakery-bread": "Desembroden en stokbroden met gouden korsten en een laagje meel op linnen. Werkt voor een bakkerij, een broodzak, een kraam op de boerenmarkt of het menu van een delicatessenzaak.",
+      "street-tacos": "Taco’s met radijsjes, koriander, limoen en salsa op een felgekleurde betegelde tafel. Past bij een taqueria, een foodtruck, het menu van een Mexicaans restaurant of een streetfoodfestival.",
+      "spice-market": "Kommen en hoopjes kurkuma, paprikapoeder, saffraan en kardemom op een marktkraam, van bovenaf gezien. Past bij een Indiaas restaurant, een kruidenwinkel of een kookworkshop.",
+      "dim-sum": "Bamboe stoommandjes met dumplings, broodjes en shumai, met theekopjes en opstijgende stoom. Past bij een dimsumrestaurant, een Chinees afhaalrestaurant, een theehuis of een foodfestival.",
+      "talavera": "Glanzend wit aardewerk met gewaagde bloemen in kobaltblauw, geel en groen, zoals Mexicaanse Talavera. Past bij een Mexicaans restaurant, een aardewerkwinkel, een tegelverkoper of een marktkraam.",
+      "papel-picado": "Rijen kleurrijke papieren vlaggetjes met bloemenmotieven, uitgeknipt en gespannen over een zonnige binnenplaats. Werkt voor een fiesta, een Mexicaans restaurant, een Dia de los Muertos-evenement of een feestuitnodiging.",
+      "zellige": "Glanzende handgemaakte tegels in smaragdgroen, kobaltblauw en wit die achtpuntige sterren vormen, zoals Marokkaanse zellige. Past bij een tegelwinkel, een Marokkaans restaurant, een hammam of een pension.",
+      "azulejo": "Handbeschilderde blauwwitte tegels met sierlijke bloemen, zoals Portugese azulejos. Past bij een Portugees café, een tegelwinkel, een visrestaurant of een reisgids.",
+      "wax-print": "Gewaagde cirkels, bladeren en vormen in oranje, blauwgroen, geel en zwart, zoals West-Afrikaanse wax print-stof. Werkt voor een modelabel, een stoffenwinkel, een festival of een restaurant.",
+      "truck-art": "Felle bloemen, pauwen en geometrische randen in glanzend rood, groen, geel en blauw, zoals Zuid-Aziatische truck art. Past bij een straatfoodkraam, een chaiwinkel, een festival of een kleurrijk merk.",
+      "iznik": "Ottomaanse tegels met tulpen, anjers en bladeren in turquoise, kobaltblauw en tomaatrood op wit. Past bij een Turks restaurant, een keramiekwinkel, een museum of een cultuurhistorische rondleiding.",
+      "blue-white-porcelain": "Lotusranken en wolken in kobaltblauw geschilderd op glanzend wit porselein. Werkt voor een Chinees restaurant, een theehuis, een antiekwinkel of een museum.",
+      "shibori": "Met indigo geverfd katoen met gevouwen en afgebonden patronen in diepblauw en wit, zoals Japanse shibori. Past bij een textielatelier, een kledinglabel, een Japanse winkel of een verfworkshop.",
+      "batik": "Bloemen en vogels in wasreserve-techniek in indigo, bruin en crème met fijne craquelélijntjes, zoals Indonesische batik. Past bij een stoffenwinkel, een Indonesisch restaurant, een modelabel of een ambachtsmarkt.",
+      "christmas-ornaments": "Glazen kerstballen, dennentakken, rode besjes en gouden lichtjes in een zachte waas. Werkt voor een kerstkaart, een feestmenu, een cadeaulabel of een decemberuitverkoop.",
+      "winter-cabin": "Een besneeuwde blokhut bij nacht met warme lichtjes, kerstbomen en vallende sneeuw. Past bij een kerstuitnodiging, een skihut, een wintermarkt of een vakantieverhuur.",
+      "halloween": "Gloeiende pompoenlantaarns in een pompoenveld onder een volle maan, spookachtig maar schattig. Past bij een Halloweenfeest, een spookhuis, een verkleedwinkel of een oktobermenu.",
+      "spring-blossom": "Kersenbomen in volle bloei langs een gracht, met bloemblaadjes die door zacht roze licht dwarrelen. Werkt voor een lentefestival, een bloemist of een bruiloft. De zachte roze tinten hebben weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon de code traag leest.",
+      "diwali": "Honderden gloeiende olielampjes, rangoli-patronen en goudsbloemslingers op een binnenplaats bij nacht. Past bij een Diwalikaart, een doos snoep, een festivalmenu of een viering in de buurt.",
+      "lunar-new-year": "Rode papieren lantaarns en pruimenbloesems met gouden accenten in warm feestelijk licht. Past bij een Chinees nieuwjaarskaart, een rode envelop, het feestmenu van een restaurant of een optocht.",
+      "valentines": "Rode en roze rozen, bloemblaadjes en hartvormige chocolaatjes op crèmekleurige zijde. Werkt voor een valentijnskaart, een bloemist, een doos chocola of een diner voor twee.",
+      "easter-eggs": "Pastelkleurig beschilderde eieren in een nest met tulpen en madeliefjes in zacht ochtendlicht. Past bij een paaseierenjacht, een bakkerij of een lenteuitverkoop. De pastelkleuren hebben weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon de code traag leest.",
+      "holi": "Wolken roze, gele, groene en blauwe kleurpoeder die uiteenspatten tegen een witte muur. Past bij een Holifeest, een lentefestival, een dansevenement of een kleurrijk merk.",
+      "summer-beach": "Gestreepte parasols, een surfplank en schelpen aan helder turquoise water op een zonnige dag. Werkt voor een strandtent, een ijskraam, een surfschool of een zomeruitverkoop.",
+      "harvest-table": "Pompoenen, appels, tarwe, kaarsen en herfstbladeren op linnen in warm gouden licht. Past bij een Thanksgivingdiner, een oogstfeest, een boerderijwinkel of een herfstmenu.",
+      "mid-autumn": "Gloeiende papieren lantaarns, maankoeken en osmanthusbloemen onder een volle maan. Past bij een kaart voor het Midherfstfestival, een doos maankoeken, een bakkerij of een lantaarnwandeling.",
+      "ramadan-lanterns": "Sierlijke koperen lantaarns die gloeien naast een maansikkel, dadels en zachte stof. Werkt voor een iftaruitnodiging, een Eidkaart, het Ramadanmenu van een restaurant of een doos dadels.",
+      "hanukkah": "Een gloeiende menora met blauwe en witte kaarsen, zilveren tolletjes en gouden munten. Past bij een Chanoekakaart, een feestuitnodiging, een cadeaulabel of een feestdagenuitverkoop.",
+      "new-year-fireworks": "Gouden vuurwerk dat om middernacht boven een stadsskyline uiteenspat, weerspiegeld in een rivier. Past bij een oudejaarsfeest, een aftelevenement, een bar of een wenskaart.",
+      "winter-frost": "IJskristallen en sneeuwvlokken op een raam in ijzig blauw en wit. Werkt voor een winteruitverkoop, een schaatsbaan of een kerstkaart. Lichtblauw op wit heeft weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon de code traag leest.",
+      "sunken-city": "Marmeren zuilen van een verzonken stad tussen koraal en vissen, met zonnestralen vanaf het oppervlak. Past bij een aquarium, een fantasyboek, een duikwinkel of een themafeest.",
+      "floating-islands": "Zwevende eilanden met watervallen, groene hellingen en oude ruïnes in een heldere lucht. Werkt voor een game, een fantasyboek, een pretpark of een gamingevenement.",
+      "sky-castle": "Een wit kasteel met hoge torenspitsen op een wolk boven een gouden zonsondergang. Past bij een fantasyroman, een kinderfeestje, een bruiloft of een gamelancering.",
+      "dragon-lair": "Een slapende draak op een hoop gouden munten in een enorme grot, verlicht door gloeiende kristallen. Past bij een bordspelwinkel, een fantasyboek, een tafelspelclub of een spelletjesavond.",
+      "crystal-cave": "Een enorme grot vol reusachtige violette en blauwe kristallen met lichtstralen. Werkt goed voor een kristalwinkel, een fantasygame, een goochelshow of een nachtclub.",
+      "glowing-mushrooms": "Een betoverd bos vol gloeiende paddenstoelen, vuurvliegjes en mos in de schemering. Past bij een fantasyboek, een festival, een voorleesmoment voor kinderen of een escaperoom.",
+      "steampunk": "Een machinekamer met messing tandwielen, koperen leidingen en meters in warm lamplicht. Past bij een horlogemaker, een makerspace, een steampunkconventie of een ambachtelijke brouwerij.",
+      "space-nebula": "Een kleurrijke nevel met sterren en een planeet met ringen in de diepe ruimte. Werkt goed voor een planetarium, een wetenschapsbeurs, een sciencefictionboek of een tech-lancering.",
+      "ice-palace": "Een glinsterend ijspaleis met bevroren torens en ijspegels in bleekblauw licht en dwarrelende sneeuw. Past bij een winterfeest of een schaatsshow. De bleke blauwtinten hebben weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon de code traag leest.",
+      "alien-planet": "Een vreemde planeet met koraalachtige planten, twee manen en een pastelkleurige lucht. Past bij een sciencefictionboek, een game, een wetenschapsmuseum of een feest met een ruimtethema.",
+      "potion-shop": "De winkel van een tovenaar met planken vol gloeiende toverdrankflesjes, gedroogde kruiden, kaarsen en oude boeken. Werkt goed voor een cocktailbar, een escaperoom, een boekwinkel of een halloweenfeest.",
+      "fairy-village": "Paddenstoelhuisjes met ronde deuren, lantaarns en bloemen in een bemoste tuin. Past bij een kinderfeestje, een speelgoedwinkel, een tuincentrum of een kinderboek.",
+      "surreal-dreamscape": "Een trap naar roze wolken, een eenzame deuropening op een stille zee en een enorme bleke maan. Past bij een galerie, een muziekrelease of een poëzieavond. Pasteltinten hebben weinig contrast, dus verhoog de QR-zichtbaarheid als een telefoon de code traag leest."
+    }
+  },
+  "mockups": {
+    "seeItOn": "Bekijk op…",
+    "title": "Zie het in het echt",
+    "description": "Je code op echte voorwerpen, op de grootte waarop elk ervan wordt gedrukt. Download ze allemaal als PNG.",
+    "sceneOf": "{index, number} van {count, number}",
+    "previous": "Vorige scène",
+    "next": "Volgende scène",
+    "preparing": "Je code wordt geplaatst…",
+    "couldntMake": "Je code kon niet in de scène worden geplaatst. Probeer het opnieuw.",
+    "printedAtCm": "{width, number} cm breed gedrukt",
+    "printedAtIn": "{width, number} inch breed gedrukt",
+    "scansFrom": {
+      "cm": "scant vanaf ongeveer {distance, number} cm",
+      "m": "scant vanaf ongeveer {distance, number} m",
+      "in": "scant vanaf ongeveer {distance, number} inch",
+      "ft": "scant vanaf ongeveer {distance, number} ft"
+    },
+    "tooDense": "Op dit formaat is elke stip {module, number} mm, kleiner dan de {min, number} mm die telefoons nodig hebben. Kort de inhoud in of druk de code groter af.",
+    "downloadSize": "PNG, {width, number, ::group-off} × {height, number, ::group-off} px",
+    "download": "PNG downloaden",
+    "downloaded": "Mockup gedownload",
+    "subjects": {
+      "tableTent": {
+        "name": "Tafelaanzetter",
+        "alt": "Een gevouwen tafelaanzetter op een cafétafel met je QR-code op de voorkant"
+      },
+      "menu": {
+        "name": "Menukaart",
+        "alt": "Een menukaart op een leistenen restauranttafel met je QR-code onderaan"
+      },
+      "poster": {
+        "name": "Poster",
+        "alt": "Een ingelijste A2-poster aan een muur met je QR-code erop"
+      },
+      "flyer": {
+        "name": "Flyer",
+        "alt": "Een A5-flyer vastgeprikt op een prikbord van kurk met je QR-code erop"
+      },
+      "businessCard": {
+        "name": "Visitekaartje",
+        "alt": "Een visitekaartje met je QR-code erop"
+      },
+      "productLabel": {
+        "name": "Productlabel",
+        "alt": "Een kraft productdoos met je QR-code op een vierkant label op de voorkant"
+      },
+      "shippingBox": {
+        "name": "Verzenddoos",
+        "alt": "Een kartonnen verzenddoos met je QR-code op het label bovenop"
+      },
+      "tee": {
+        "name": "T-shirt",
+        "alt": "Een grijs t-shirt dat plat ligt, met je QR-code op de borst gedrukt"
+      },
+      "toteBag": {
+        "name": "Draagtas",
+        "alt": "Een canvas draagtas die aan een muur hangt, met je QR-code op de voorkant gedrukt"
+      },
+      "laptopSticker": {
+        "name": "Laptopsticker",
+        "alt": "Een gesloten laptop met je QR-code op een vierkante sticker op het deksel"
+      },
+      "shopWindow": {
+        "name": "Winkelruit",
+        "alt": "Een winkelruit met je QR-code op een raamsticker op het glas"
+      },
+      "sidewalkSign": {
+        "name": "Stoepbord",
+        "alt": "Een houten stoepbord voor een café met je QR-code op de poster"
+      },
+      "eventTicket": {
+        "name": "Evenementticket",
+        "alt": "Een papieren evenementticket met je QR-code op het controlestrookje gedrukt"
+      },
+      "weddingInvitation": {
+        "name": "Trouwkaart",
+        "alt": "Een crèmekleurige trouwkaart op een linnen tafelkleed, met je QR-code erop gedrukt"
+      },
+      "nameBadge": {
+        "name": "Naambadge",
+        "alt": "Een naambadge aan een lanyard met je QR-code op de kaart gedrukt"
+      },
+      "coaster": {
+        "name": "Bierviltje",
+        "alt": "Een bierviltje op een bar met je QR-code erop gedrukt"
+      },
+      "wifiCard": {
+        "name": "Wi-Fi-kaart",
+        "alt": "Een klein kaartje in een houten houder op een cafébalie, met je QR-code erop gedrukt"
+      },
+      "postcard": {
+        "name": "Ansichtkaart",
+        "alt": "Een ansichtkaart op een bureau met je QR-code erop gedrukt"
+      }
     }
   }
 }
