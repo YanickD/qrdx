@@ -1940,6 +1940,13 @@
 .qx-clean .qs-title a {
   pointer-events: auto;
 }
+/* While the code faces you nothing else competes with it: the title steps aside (it stays in the page) */
+.qx-clean .qs-title {
+  transition: opacity var(--t-state, 200ms) ease;
+}
+.qx-clean .qs-stage[data-turn-phase="facing"] .qs-title {
+  opacity: 0;
+}
 .qx-clean .qs-title .qx-crumbs {
   margin-bottom: 12px;
 }
