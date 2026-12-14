@@ -84,9 +84,6 @@
   font-family: var(--hc-sans);
   font-size: 14px;
 }
-.qa-frame[data-rail="on"] {
-  --app-sidebar-width: var(--qa-rail);
-}
 @media (max-width: 1179px) {
   .qa-frame {
     --app-sidebar-width: var(--qa-rail);
@@ -425,7 +422,7 @@
   background: var(--hc-blue);
 }
 
-/* Collapse: the column's last row. */
+/* The column's last row (the admin panel's Back to the app). */
 .qa-coll {
   flex: none;
   border-top: 1px solid var(--hc-line);

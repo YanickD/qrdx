@@ -1,19 +1,27 @@
 import { database as db, landingPage, qrCode } from "@repo/database";
 import { and, eq } from "drizzle-orm";
+import { ExportSquare as ExternalLink } from "iconsax-reactjs";
+import { displayUrl } from "@/app/(app)/dashboard/codes/_components/format";
 import {
   requireDashboardScope,
   scopeWhere,
 } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
-import { PageSection } from "@/components/app-shell/page-section";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { pageTypeName } from "@/lib/landing/page-type-name";
 
 /**
- * For codes that open a hosted page (kind 'page'): which page it is. Editing
- * and viewing it are the page head's (CodeHeader: Edit page, and the link
- * it opens).
+ * For codes that open a hosted page (kind 'page'): the form's "Opens"
+ * field, read-only: the page's link (↗ views it) and which page it is.
+ * Editing it is the page head's Edit page.
  */
-export async function LandingPagePanel({ codeId }: { codeId: string }) {
+export async function LandingPagePanel({
+  codeId,
+  viewHref,
+}: {
+  codeId: string;
+  /** The page as people see it after a scan */
+  viewHref: string | null;
+}) {
   const t = await getAppTranslations("app.dashboard.codes.landingPagePanel");
   const scope = await requireDashboardScope();
   const [row] = await db
@@ -29,24 +37,31 @@ export async function LandingPagePanel({ codeId }: { codeId: string }) {
     .limit(1);
   if (row?.kind !== "page") return null;
 
-  if (!row.pageId) {
+  if (!(row.pageId && viewHref)) {
     return (
-      <PageSection
-        description={t("thePageThisCodeOpened")}
-        title={t("hostedPage")}
-      />
+      <p className="text-muted-foreground text-sm">
+        {t("thePageThisCodeOpened")}
+      </p>
     );
   }
 
   const label = await pageTypeName(row.type, await getAppLocale());
   return (
-    <PageSection
-      description={
-        row.title
+    <div className="space-y-1">
+      <a
+        className="qc-code-dest inline-flex max-w-full items-center gap-1.5 text-sm"
+        href={viewHref}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <span className="truncate">{displayUrl(viewHref)}</span>
+        <ExternalLink aria-hidden className="size-3.5 shrink-0" />
+      </a>
+      <p className="text-muted-foreground text-sm">
+        {row.title
           ? t("scansOpenTitle", { title: row.title, label })
-          : t("scansOpenYourPage", { label })
-      }
-      title={t("hostedPage")}
-    />
+          : t("scansOpenYourPage", { label })}
+      </p>
+    </div>
   );
 }

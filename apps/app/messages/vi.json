@@ -205,6 +205,7 @@
           "scanEmails": "Email gửi tại mỗi mốc lượt quét, kèm bản tóm tắt hằng tuần",
           "linkControls": "Mật khẩu, ngày bắt đầu và kết thúc, cùng giới hạn lượt quét",
           "aiArt": "{aiArt, plural, other {# hình ảnh AI art}} mỗi tháng",
+          "readyArt": "{readyArt, plural, other {# thiết kế làm sẵn}} mỗi tháng từ thư viện nghệ thuật AI",
           "unlimited": "Không giới hạn mã QR động, trang được lưu trữ và lịch sử lượt quét"
         },
         "business": {
@@ -1464,6 +1465,105 @@
       "label": "Một cuộc trò chuyện mẫu: trợ lý gửi một lời nhắc, gọi công cụ {tool} của QRdx và hiển thị mã QR nhận được."
     }
   },
+  "qrScenes": {
+    "metaTitle": "Cảnh mã QR 3D",
+    "metaDescription": "Dán một liên kết, chọn một cảnh 3D nhỏ rồi xoay cảnh về phía bạn: các phần của cảnh sẽ xếp thẳng hàng thành mã QR hoạt động được cho liên kết của bạn. Miễn phí, không cần tài khoản và không lưu trữ gì cả.",
+    "crumb": "Cảnh mã QR",
+    "title": "Cảnh mã QR 3D",
+    "intro1": "Dán một liên kết và chọn một cảnh 3D nhỏ. Nhìn nghiêng thì đó là một cảnh; xoay về phía bạn, các phần của cảnh sẽ xếp thẳng hàng thành mã QR hoạt động được cho liên kết của bạn.",
+    "intro2": "Hãy chia sẻ, hoặc tải ảnh về để đăng. Dịch vụ miễn phí, không cần tài khoản và những gì bạn nhập đều không được lưu trữ.",
+    "toolLabel": "Trình tạo cảnh mã QR",
+    "howTitle": "Cách hoạt động",
+    "howSub": "Cảnh được dựng từ mã của bạn nên mã luôn có sẵn trong đó: bạn chỉ nhìn thấy mã khi cảnh hướng thẳng về phía bạn.",
+    "steps": {
+      "linkTitle": "Dán liên kết",
+      "linkText": "Bất kỳ liên kết web nào bắt đầu bằng https:// hoặc http://, tối đa {max, number} ký tự. Liên kết được đưa vào mã đúng như bạn nhập: không rút gọn, không chuyển hướng.",
+      "sceneTitle": "Chọn một cảnh",
+      "sceneText": "Mỗi phần của cảnh nằm trên một dãy ô tối của mã, còn nền là các ô sáng. Tường, cửa sổ, mép trang và dải ruy băng nằm ở các mặt bên.",
+      "turnTitle": "Xoay về phía bạn",
+      "turnText": "Nhấp hoặc chạm vào cảnh, nhấn phím Space, hoặc kéo ngang qua cảnh. Khi nhìn thẳng, các mặt bên biến mất và phần đỉnh của các bộ phận chính là mã, nên camera điện thoại có thể đọc được.",
+      "shareTitle": "Chia sẻ hoặc tải về",
+      "shareText": "Liên kết chia sẻ giữ liên kết của bạn sau dấu # trong địa chỉ, phần mà trình duyệt không bao giờ gửi đến máy chủ, nên nó chỉ nằm trong trình duyệt. Không có gì được lưu trữ và không cần tài khoản."
+    },
+    "facts": {
+      "static": "Một mã QR tĩnh đơn giản cho liên kết của bạn, đúng như bạn nhập",
+      "stored": "Không lưu trữ gì cả và không cần tài khoản",
+      "hash": "Liên kết chia sẻ giữ liên kết của bạn sau dấu #, nên nó chỉ nằm trong trình duyệt"
+    },
+    "faqTitle": "Câu hỏi thường gặp về cảnh mã QR",
+    "faq": {
+      "scanQuestion": "Mã trong cảnh có thật sự quét được không?",
+      "scanAnswer": "Có, khi cảnh hướng thẳng về phía bạn. Phần đỉnh của các bộ phận chính là các ô tối của mã, nên camera điện thoại có thể đọc từ màn hình hoặc từ ảnh bạn tải về khi cảnh đang hướng về phía bạn. Nhìn nghiêng thì đó chỉ là một cảnh, không phải mã.",
+      "privateQuestion": "Liên kết của tôi có được lưu hoặc gửi đi đâu không?",
+      "privateAnswer": "Không. Cảnh được vẽ ngay trong trình duyệt của bạn, và liên kết không được gửi đến QRdx hay lưu lại. Liên kết chia sẻ mang nó sau dấu # trong địa chỉ, phần mà trình duyệt không bao giờ gửi đến máy chủ.",
+      "codeQuestion": "Mã chứa những gì?",
+      "codeAnswer": "Liên kết của bạn đúng như bạn nhập: không rút gọn, không chuyển hướng và không theo dõi. Đây là mã QR tĩnh nên vẫn dùng được chừng nào liên kết còn hoạt động, và các lượt quét không được đếm.",
+      "changeQuestion": "Tôi có thể đổi liên kết sau không?",
+      "changeAnswer": "Không. Liên kết nằm ngay trong mã, nên liên kết mới nghĩa là một cảnh mới. Để đổi nơi mã trỏ tới sau khi đã chia sẻ, hãy dùng mã QR động, loại này cần có tài khoản QRdx.",
+      "downloadQuestion": "Tôi có thể tải về gì?",
+      "downloadAnswer": "Cảnh như đang hiển thị trên màn hình, dưới dạng PNG {size, number} × {size, number} pixel, cùng mã thường cho cùng liên kết đó dưới dạng PNG hoặc SVG. Hãy xoay cảnh về phía bạn trước khi tải ảnh xuống nếu muốn quét được.",
+      "linksQuestion": "Tôi dùng được liên kết nào?",
+      "linksAnswer": "Liên kết web bắt đầu bằng https:// hoặc http://, tối đa {max, number} ký tự. Liên kết càng dài thì mã càng dày với các phần nhỏ hơn, nên càng khó đọc khi ở dạng cảnh.",
+      "webglQuestion": "Sao tôi không thấy cảnh?",
+      "webglAnswer": "Các cảnh được vẽ bằng WebGL, một số trình duyệt và thiết bị có tắt tính năng này. Khi không có WebGL, trang sẽ hiển thị mã thường của bạn và một ảnh tĩnh của cảnh được vẽ cho {host}."
+    },
+    "scenes": {
+      "rooftops": {
+        "name": "Mái nhà",
+        "line": "Một ngôi làng dưới tuyết; những mái ngói đá phiến chính là mã."
+      },
+      "towers": {
+        "name": "Tòa tháp",
+        "line": "Một khu phố vào buổi tối; những mái tháp chính là mã."
+      },
+      "books": {
+        "name": "Sách",
+        "line": "Những chồng sách trên bàn đọc; các bìa sách chính là mã."
+      },
+      "gifts": {
+        "name": "Quà tặng",
+        "line": "Những hộp quà được gói trên nền giấy trắng; các nắp hộp chính là mã."
+      }
+    },
+    "tool": {
+      "linkLabel": "Liên kết của bạn",
+      "linkPlaceholder": "https://",
+      "linkHint": "Liên kết web bắt đầu bằng https:// hoặc http://, tối đa {max, number} ký tự.",
+      "draw": "Tạo cảnh",
+      "example": "Đang hiển thị ví dụ cho {host}. Dán liên kết của bạn để tạo cảnh riêng.",
+      "errors": {
+        "empty": "Hãy dán hoặc nhập liên kết trước.",
+        "notALink": "Đây không phải là liên kết web đầy đủ. Hãy viết đầy đủ, bắt đầu bằng https://",
+        "notHttp": "Chỉ có thể đưa liên kết web (https:// hoặc http://) vào cảnh.",
+        "tooLong": "Liên kết này quá dài để tạo cảnh. Hãy dùng liên kết tối đa {max, number} ký tự."
+      },
+      "sceneLegend": "Cảnh",
+      "canvasLabel": "Cảnh {scene}. Xoay về phía bạn",
+      "loading": "Đang vẽ cảnh",
+      "stateAngle": "Đang nghiêng",
+      "stateTurning": "Đang xoay",
+      "stateFacing": "Đã hướng về bạn: hãy quét",
+      "turn": "Xoay về phía bạn",
+      "turnBack": "Xoay lại",
+      "turnHint": "Nhấp hoặc chạm vào cảnh, nhấn Space, hoặc kéo ngang qua cảnh.",
+      "shareLegend": "Chia sẻ",
+      "copyLink": "Sao chép liên kết",
+      "copied": "Đã sao chép",
+      "copyFailed": "Không thể sao chép liên kết. Bạn hãy sao chép từ thanh địa chỉ.",
+      "share": "Chia sẻ",
+      "shareTitle": "Một cảnh mã QR",
+      "shareFailed": "Không mở được chức năng chia sẻ. Bạn hãy sao chép liên kết.",
+      "downloadLegend": "Tải xuống",
+      "downloadPicture": "Hình ảnh",
+      "downloadPictureNote": "Những gì bạn đang thấy, {size, number} × {size, number} pixel",
+      "downloadCodePng": "Mã thuần PNG",
+      "downloadCodeSvg": "Mã thuần SVG",
+      "downloadFailed": "Tải xuống không thành công. Bạn hãy thử lại.",
+      "fallbackNote": "Trình duyệt này không thể vẽ cảnh 3D (WebGL đang tắt hoặc không có), vì vậy đây là mã thuần của bạn và một hình ảnh của cảnh.",
+      "fallbackCode": "Mã thuần của bạn",
+      "fallbackExample": "Ví dụ: cảnh này được vẽ cho {host}"
+    }
+  },
   "ai": {
     "metaTitle": "Trình tạo mã QR bằng AI: Thiết kế mã QR từ một câu lệnh",
     "metaDescription": "Hãy mô tả mã QR, AI của QRdx sẽ thiết kế, chỉnh sửa cho đến khi điểm quét đạt mức Tuyệt vời và hỏi ý bạn trước khi thay đổi trình chỉnh sửa. Tài khoản Miễn phí có {count, number} yêu cầu AI mỗi tháng.",
@@ -1538,7 +1638,8 @@
       "featured": "Nổi bật",
       "all": "Tất cả",
       "someStyles": "{shown, number} trên {total, number} phong cách.",
-      "allStyles": "{total, number} phong cách."
+      "allStyles": "{total, number} phong cách.",
+      "aboutStyle": "Về phong cách {name}"
     },
     "aiArtResult": {
       "yourQrArtWillAppear": "Tác phẩm QR của bạn sẽ hiện ở đây",
@@ -1791,7 +1892,46 @@
           "3xl": "Áp phích"
         },
         "finishedSize": "Kích thước hoàn thiện {width} × {height}",
-        "finishedSizeOnPage": "Kích thước hoàn thiện {width} × {height} (trang {pageWidth} × {pageHeight})"
+        "finishedSizeOnPage": "Kích thước hoàn thiện {width} × {height} (trang {pageWidth} × {pageHeight})",
+        "threeD": {
+          "tile": "3D",
+          "hint": "Hình 3D của mã, hoặc mô hình để in bằng máy in 3D.",
+          "kind": "Tạo",
+          "picture": "Hình 3D",
+          "print": "Mô hình in 3D",
+          "pictureHint": "Mã dưới dạng các khối nổi, dùng cho bài thuyết trình, trang web và bài đăng. Mặt trên của các khối mang mã, nên mã vẫn quét được.",
+          "eyesRedrawn": "Ở chế độ 3D, các mắt được vẽ thành hình vuông bo tròn để mã quét được. Thiết kế của bạn không thay đổi.",
+          "printHint": "Một tấm đế với các ô nổi lên, có kích thước tính bằng milimét. Các ô có dạng vuông và vùng đặt logo được để trống.",
+          "raised": "Phần nổi",
+          "raiseDark": "Ô tối",
+          "raiseLight": "Ô sáng",
+          "blockHeight": "Chiều cao khối",
+          "heights": {
+            "low": "Thấp",
+            "medium": "Vừa",
+            "high": "Cao"
+          },
+          "view": "Góc nhìn",
+          "viewFront": "Chính diện",
+          "viewCorner": "Góc chéo",
+          "file": "Tệp",
+          "basePlate": "Tấm đế",
+          "moduleSize": "Ô {module} mm · quét được từ khoảng {distance} cm",
+          "moduleHeight": "Chiều cao ô",
+          "base": "Đế",
+          "stl": "STL · một phần",
+          "threeMf": "3MF · hai màu",
+          "stlHint": "Một phần liền khối: tấm đế và các ô được hợp nhất.",
+          "oneColor": "Bản in một màu sẽ không quét được: hãy đổi sợi nhựa ở mức {base} mm, nơi các ô bắt đầu, hoặc tải xuống tệp 3MF.",
+          "threeMfHint": "Tấm đế và các ô là hai phần theo màu của mã, dành cho máy in có nhiều hơn một sợi nhựa.",
+          "widthRange": "Nhập chiều rộng từ {min} đến {max} mm",
+          "cantEncode": "Hãy thêm nội dung để tạo mô hình.",
+          "previewFailed": "Không thể vẽ bản xem trước.",
+          "previewPicture": "Ảnh 3D của mã QR",
+          "previewPrint": "Mô hình in 3D, nhìn từ phía trước",
+          "pictureFormat": "Ảnh 3D · {file}",
+          "totalHeight": "Chiều cao"
+        }
       },
       "editButton": {
         "edit": "Chỉnh sửa",
@@ -2147,6 +2287,45 @@
         "couldntPrepareThePrintSize": "Không thể chuẩn bị ảnh kích thước in",
         "nowAnImageQrCode": "Đã thành mã Image QR",
         "couldntTurnThisImageInto": "Không thể chuyển ảnh này thành mã Image QR"
+      },
+      "artPrint": {
+        "printPng": "In PNG",
+        "printPngDetail": "{size, number, ::group-off} px, {cm, number, ::precision-integer} cm",
+        "printPack": "Gói in",
+        "printPackDetail": "ZIP, 5 tệp",
+        "downloadPrintPng": "Tải PNG để in",
+        "downloadPrintPack": "Tải gói in",
+        "description": "Ảnh nghệ thuật AI là một hình ảnh: bạn có thể lấy PNG, bản sao cỡ in hoặc gói in kèm PDF và mã thuần dạng SVG. Nếu muốn tác phẩm ở dạng SVG, PDF hoặc EPS, hãy dùng Use as Image QR.",
+        "printNote": "Rộng {cm, number, ::precision-integer} cm ở 300 dpi. Mã được làm nét lại ở kích thước này và được kiểm tra khả năng quét trước khi bạn nhận. Tạo ngay trong trình duyệt của bạn, chỉ mất vài giây.",
+        "packNote": "Kèm theo: cùng hình ảnh đó dưới dạng một trang PDF, một tệp JPG {web, number, ::group-off} px cho web, mã thuần dạng SVG và một tệp README.",
+        "didntPass": "Bản sao cỡ in không vượt qua bước kiểm tra quét",
+        "downloadDelivered": "Hãy tải ảnh {width, number, ::group-off} px thay thế.",
+        "couldntPrepare": "Không thể chuẩn bị các tệp in",
+        "step": {
+          "locate": "Đang tìm mã…",
+          "resample": "Đang phóng to hình…",
+          "correct": "Đang làm nét mã…",
+          "check": "Đang kiểm tra khả năng quét…",
+          "encode": "Đang ghi PNG…",
+          "pack": "Đang đóng gói tệp…"
+        },
+        "view": "Xem",
+        "art": "Hình",
+        "plainCode": "Mã thuần",
+        "plainCodeAlt": "Mã QR thuần mà tác phẩm này mang theo, mã hóa {text}",
+        "readme": {
+          "title": "Gói in ảnh nghệ thuật AI {brand}",
+          "inside": "Bên trong có:",
+          "png": "{file}: tác phẩm, {size, number, ::group-off} × {size, number, ::group-off} px ở 300 dpi, rộng {cm, number, ::precision-integer} cm ({inches, number, ::.#} in) khi in. Mã của tác phẩm đã được làm nét lại ở kích thước này và được kiểm tra khả năng quét.",
+          "pdf": "{file}: cùng hình ảnh đó trên trang {cm, number, ::precision-integer} × {cm, number, ::precision-integer} cm, dành cho tiệm in.",
+          "jpg": "{file}: bản sao {size, number, ::group-off} px dùng cho website và bài đăng mạng xã hội.",
+          "svg": "{file}: mã QR thuần mà tác phẩm chứa bên trong, dưới dạng đồ họa vector, dùng khi bạn cần riêng mã.",
+          "self": "{file}: ghi chú này.",
+          "distance": "Khi in rộng {cm, number, ::precision-integer} cm, điện thoại đọc được mã từ khoảng {metres, number, ::.#} m ({feet, number, ::precision-integer} ft). Nếu in nhỏ hơn, điện thoại cần đứng gần hơn.",
+          "larger": "Để in lớn hơn, hãy phóng to tệp PNG hoặc PDF trong ứng dụng in ấn hoặc dàn trang của bạn. Mã vẫn sắc nét và quét được từ xa hơn, nhưng hình ảnh sẽ mềm hơn vì được phóng to từ ảnh {source, number, ::group-off} px: khi rộng {largerCm, number, ::precision-integer} cm, ảnh in ở {largerDpi, number} dpi, vẫn ổn cho áp phích xem từ cách vài bước chân.",
+          "opens": "Mã mở ra: {text}",
+          "madeWith": "Được tạo bằng {brand}."
+        }
       },
       "aiArtPanel": {
         "style": "Phong cách",
@@ -5891,9 +6070,6 @@
             "nfcLinkCopied": "Đã sao chép liên kết NFC"
           }
         },
-        "page": {
-          "allCodes": "Tất cả mã"
-        },
         "import": {
           "page": {
             "allCodes": "Tất cả mã",
@@ -6220,7 +6396,6 @@
           "savedFromPage": "{count, plural, other {{names} được giữ lại từ khi mã này mở một trang được lưu trữ. Liên kết trang web không tải đến. Sẽ dùng lại được nếu bạn chuyển lại bằng Change type.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Trang được lưu trữ",
           "thePageThisCodeOpened": "Trang mà mã này từng mở đã bị xóa, nên các lượt quét sẽ hiện \"không tìm thấy\". Hãy dùng Change type để trỏ mã tới một liên kết trang web hoặc một trang mới.",
           "scansOpenTitle": "Lượt quét mở “{title}” ({label}).",
           "scansOpenYourPage": "Lượt quét mở trang của bạn ({label})."
@@ -6275,16 +6450,10 @@
           "starts": "Bắt đầu",
           "ends": "Kết thúc"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Truy cập & lịch trình"
-        },
         "overviewTab": {
-          "scans": "Lượt quét",
-          "viewAnalytics": "Xem phân tích",
-          "options": "Tùy chọn",
-          "total": "Tổng",
           "last7Days": "7 ngày qua",
-          "lastScan": "Lượt quét gần nhất"
+          "lastScan": "Lượt quét gần nhất",
+          "scansCount": "{count, plural, one {{value} lượt quét} other {{value} lượt quét}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Theo dõi chuyển đổi",
@@ -6648,8 +6817,6 @@
         },
         "codeOverview": {
           "heldNote": "Đang chờ kiểm tra an toàn. Liên kết từ các tài khoản mới đến một số loại địa chỉ, chẳng hạn như trình rút gọn URL, địa chỉ IP hoặc tên miền giả mạo, sẽ được một người kiểm tra trước khi hoạt động, nên mã này sẽ tắt cho đến lúc đó. Bạn chưa nên in mã này. Mọi thắc mắc: {email}",
-          "editLink": "Sửa liên kết",
-          "changeType": "Đổi loại",
           "shortLinkEncodedInThe": "Liên kết ngắn (được mã hóa trong mã QR)",
           "opens": "Mở ra",
           "editDesignInPlayground": "Sửa thiết kế trong Playground",
@@ -6659,7 +6826,33 @@
           "frozenChoose": "Chọn mã cần giữ lại",
           "howItWorks": "Cách hoạt động",
           "editPage": "Sửa trang",
-          "openPage": "Mở trang"
+          "openPage": "Mở trang",
+          "codes": "Mã QR",
+          "breadcrumb": "Đường dẫn điều hướng",
+          "copyLink": "Sao chép liên kết",
+          "couldntCopy": "Không thể sao chép liên kết ngắn",
+          "scansViewAnalytics": "{scans}: xem phân tích",
+          "qrCode": "Mã QR"
+        },
+        "codeForm": {
+          "destinationUrl": "URL đích",
+          "opens": "Mở ra",
+          "title": "Tiêu đề",
+          "titlePlaceholder": "Standee bàn, menu mùa xuân",
+          "notes": "Ghi chú",
+          "notesPlaceholder": "In ở đâu, ai yêu cầu, cần đổi gì tiếp theo",
+          "options": "Tùy chọn",
+          "unsavedChanges": "Thay đổi chưa lưu",
+          "discard": "Hủy bỏ",
+          "save": "Lưu",
+          "viewOnly": "Bạn chỉ có quyền xem nên không thể thay đổi mã này.",
+          "notesNotSaved": "Không lưu được ghi chú: {reason}",
+          "noConnection": "không kết nối được với QRdx.",
+          "createdBy": "Tạo bởi {name} · {date}",
+          "created": "Tạo ngày {date}",
+          "foldersFailed": "Không thể tải các thư mục.",
+          "tagsFailed": "Không thể tải các thẻ.",
+          "domainsFailed": "Không thể tải các tên miền tùy chỉnh nên hiện chưa thể thay đổi liên kết ngắn."
         },
         "codeQr": {
           "gifWouldNotScan": "GIF chỉ chứa được 256 màu, mà thiết kế này cần nhiều hơn: nếu giảm xuống 256 màu, mã sẽ không quét được nữa. Hãy tải PNG thay thế.",
@@ -7127,6 +7320,12 @@
           "createPage": "Tạo trang",
           "uploadASmallerOneIn": "Hãy tải lên logo nhỏ hơn trong phần thiết kế của mã.",
           "yourLogoWasTooLarge": "Logo của bạn quá lớn để lưu cùng mã của trang."
+        },
+        "readyArtCard": {
+          "title": "Tranh AI dựng sẵn",
+          "description": "Mã này mang một thiết kế từ thư viện dựng sẵn. Tệp ở đây không có thẻ Preview nên quét được.",
+          "download": "Tải PNG ({size, number} px)",
+          "designPage": "Trang thiết kế"
         },
         "nfcCard": {
           "nfcBusinessCard": "Danh thiếp NFC",
@@ -9071,8 +9270,6 @@
       },
       "appSidebar": {
         "backToLabel": "Quay lại {label}",
-        "expandSidebar": "Mở rộng thanh bên",
-        "collapseSidebar": "Thu gọn thanh bên",
         "upgrade": "Nâng cấp",
         "upgradeToPro": "Nâng cấp lên Pro",
         "codesUsed": "{used}/{limit} mã QR động"
@@ -9161,6 +9358,15 @@
         "docs": "Tài liệu",
         "help": "Trung tâm trợ giúp",
         "support": "Liên hệ hỗ trợ"
+      },
+      "twoStepPrompt": {
+        "title": "Bật xác minh hai bước",
+        "body": "Sau khi đăng nhập, QRdx sẽ yêu cầu thêm một bước thứ hai, nên chỉ có quyền truy cập email thôi là chưa đủ để vào tài khoản và các mã của bạn.",
+        "methods": "Dùng khóa truy cập (vân tay, khuôn mặt hoặc khóa màn hình của bạn) hoặc mã từ ứng dụng xác thực.",
+        "methodsApp": "Dùng mã từ ứng dụng xác thực trên điện thoại của bạn.",
+        "backupCodes": "Bạn sẽ nhận được mã dự phòng cho những lúc không có điện thoại hoặc khóa truy cập bên mình.",
+        "notNow": "Để sau",
+        "setUp": "Thiết lập xác minh 2 bước"
       }
     },
     "workspaces": {
@@ -10304,6 +10510,7 @@
       "hostedPage": "Các trang được lưu trữ nằm trong tài khoản của bạn, nên bạn có thể chỉnh sửa sau khi in.",
       "aiArt": "Ảnh nghệ thuật AI chạy trên tài khoản miễn phí, đi kèm số ảnh mỗi tháng.",
       "aiChat": "Trình thiết kế AI cần một tài khoản miễn phí. Tài khoản miễn phí có {count, number} yêu cầu mỗi tháng.",
+      "claimArt": "Để nhận một thiết kế có sẵn, bạn cần có tài khoản miễn phí, bao gồm {count, plural, other {# thiết kế}}.",
       "uploadFrame": "Tải lên khung của riêng bạn cần một tài khoản miễn phí.",
       "publishFrame": "Chia sẻ khung với cộng đồng cần một tài khoản miễn phí.",
       "communityAction": "Thích, đánh dấu trang, sao chép và đăng các thiết kế của cộng đồng cần một tài khoản miễn phí.",
@@ -10846,6 +11053,12 @@
       "description": "Máy chủ MCP miễn phí để tạo mã QR có kiểu dáng, Wi-Fi, vCard và hơn thế nữa.",
       "footer": "Miễn phí · Mã nguồn mở · Không cần tài khoản hay khóa API"
     },
+    "qrScenes": {
+      "label": "Cảnh QR",
+      "title": "Một cảnh 3D biến thành mã QR của bạn",
+      "description": "Dán một liên kết, chọn một cảnh rồi xoay về phía bạn: các phần của cảnh sẽ khớp lại thành một mã QR dùng được.",
+      "footer": "Miễn phí · Không cần tài khoản · Không lưu trữ gì"
+    },
     "playground": {
       "label": "Thiết kế",
       "title": "Thiết kế mã QR tùy chỉnh",
@@ -10855,6 +11068,521 @@
       "scanReport": "Báo cáo lượt quét",
       "scansOverTimePlacesAndDevices": "Lượt quét theo thời gian, vị trí và thiết bị",
       "madeWithQrdx": "Tạo bằng QRdx"
+    }
+  },
+  "readyArt": {
+    "metaTitle": "Mã QR nghệ thuật AI làm sẵn",
+    "metaDescription": "Các mã QR nghệ thuật AI hoàn chỉnh, đều đã được kiểm tra khả năng quét và vẽ trên liên kết ngắn riêng. Nhận một mã và nó sẽ trở thành mã QR động trong không gian làm việc của bạn, không ai khác có mã này.",
+    "crumbAi": "AI",
+    "crumbArt": "Nghệ thuật AI",
+    "crumbGallery": "Làm sẵn",
+    "title": "Mã nghệ thuật AI làm sẵn",
+    "titleRest": "Hoàn chỉnh và đã kiểm tra khả năng quét.",
+    "lede": "Mỗi thiết kế được vẽ trên một liên kết ngắn riêng. Nhận một mã và liên kết đó sẽ trở thành mã QR động trong không gian làm việc của bạn, bạn có thể trỏ đến bất kỳ đâu tùy ý. Không ai khác có mã này.",
+    "allowance": "Gói Miễn phí gồm {free, plural, other {# thiết kế}}. Pro gồm {pro, number} mỗi tháng và Business gồm {business, number} mỗi tháng.",
+    "fromStudio": "Hoặc chọn một thiết kế hoàn chỉnh từ <link>thư viện làm sẵn</link>.",
+    "search": "Tìm thiết kế",
+    "searchLabel": "Tìm trong các thiết kế làm sẵn",
+    "category": "Danh mục",
+    "allCategories": "Tất cả danh mục",
+    "style": "Phong cách",
+    "allStyles": "Mọi phong cách",
+    "use": "Mục đích",
+    "anyUse": "Mọi mục đích",
+    "color": "Màu sắc",
+    "anyColor": "Mọi màu sắc",
+    "show": "Hiển thị",
+    "clear": "Xóa",
+    "results": "{count, plural, other {# thiết kế}}",
+    "empty": "Không có thiết kế nào khớp với bộ lọc này.",
+    "emptyAll": "Chưa có thiết kế làm sẵn nào ở đây.",
+    "previous": "Trước",
+    "next": "Sau",
+    "pageOf": "Trang {page, number} trên {pages, number}",
+    "ownTitle": "Muốn có mã của riêng bạn?",
+    "ownText": "Tạo nghệ thuật AI trên liên kết của riêng bạn trong studio. Mỗi hình ảnh dùng một trong số hình ảnh nghệ thuật AI hằng tháng của bạn.",
+    "ownButton": "Mở studio nghệ thuật AI",
+    "useCases": {
+      "menu": "Thực đơn",
+      "poster": "Áp phích",
+      "flyer": "Tờ rơi",
+      "business-card": "Danh thiếp",
+      "packaging": "Bao bì",
+      "event": "Sự kiện",
+      "wedding": "Đám cưới",
+      "shop": "Cửa hàng",
+      "social": "Bài đăng MXH",
+      "travel": "Du lịch"
+    },
+    "colors": {
+      "red": "Đỏ",
+      "orange": "Cam",
+      "yellow": "Vàng",
+      "green": "Xanh lá",
+      "teal": "Xanh ngọc",
+      "blue": "Xanh dương",
+      "purple": "Tím",
+      "pink": "Hồng",
+      "brown": "Nâu",
+      "black": "Đen",
+      "white": "Trắng",
+      "grey": "Xám"
+    },
+    "item": {
+      "metaTitle": "{title}: mã QR nghệ thuật AI làm sẵn",
+      "metaDescription": "{description} Một mã QR nghệ thuật AI hoàn chỉnh theo phong cách {style}, đã được kiểm tra để quét được. Hãy nhận nó dưới dạng mã QR động.",
+      "available": "Còn trống",
+      "taken": "Đã có chủ",
+      "styleLabel": "Phong cách",
+      "categoryLabel": "Danh mục",
+      "linkLabel": "Liên kết ngắn",
+      "scanLabel": "Kiểm tra quét",
+      "scanValue": "{score, number}/100, {grade, select, great {Rất tốt} ok {Ổn} other {Rủi ro}}",
+      "scanHow": "Chỉ được giữ lại sau khi quét được bằng ba cách: bước kiểm tra của chính quy trình tạo ảnh, zbar và điểm quét dùng để chấm camera điện thoại.",
+      "codeAlt": "Mã QR thuần bên dưới ảnh, cho {link}, với thẻ Xem trước ở một góc",
+      "previewTag": "Xem trước",
+      "previewNote": "Thẻ Xem trước khiến các hình ảnh ở đây không quét được cho đến khi thiết kế được nhận. Tệp bạn nhận được không có thẻ này.",
+      "artAlt": "{description} Một mã QR hoạt động được lồng vào trong ảnh.",
+      "getTitle": "Bạn nhận được",
+      "get": {
+        "codeTitle": "Một mã QR động",
+        "code": "Một mã QR động với liên kết ngắn này, trong không gian làm việc bạn chọn. Mã này được tính vào số mã QR động của bạn.",
+        "editTitle": "Bạn toàn quyền đổi",
+        "filesTitle": "Tệp ảnh nghệ thuật",
+        "onceTitle": "Độc nhất vô nhị",
+        "edit": "Trỏ đến bất cứ đâu và thay đổi khi bạn muốn; các lượt quét được đếm như với mọi mã khác.",
+        "files": "Ảnh nghệ thuật dạng PNG {size, number} px không có thẻ Xem trước, và mã nằm trong bảng điều khiển của bạn cùng với các mã còn lại.",
+        "once": "Không ai khác có được nó: thiết kế sẽ rời khỏi thư viện khi bạn nhận, và liên kết của nó không bao giờ được trao cho người khác."
+      },
+      "claim": "Nhận thiết kế này",
+      "signInToClaim": "Đăng nhập để nhận",
+      "left": "Còn {remaining, number}/{limit, number}{per, select, month { trong tháng này} other {}}",
+      "usedFree": "Bạn đã nhận {limit, plural, other {# thiết kế}} có trong gói Miễn phí.",
+      "usedMonth": "Bạn đã nhận hết {limit, number} trong tháng này. Có thêm vào {date}.",
+      "seePlans": "Xem các gói",
+      "takenTitle": "Đã có người nhận thiết kế này",
+      "takenText": "Thiết kế không còn trong thư viện và liên kết của nó thuộc về họ. Hãy tạo một thiết kế giống vậy theo phong cách {style}: việc này sẽ dùng một ảnh nghệ thuật AI trong số lượng hằng tháng của bạn.",
+      "makeLike": "Tạo một mã giống vậy",
+      "yoursTitle": "Thiết kế này là của bạn",
+      "yoursText": "Đây là một mã QR động trong {workspace}.",
+      "openCode": "Mở mã",
+      "download": "Tải ảnh nghệ thuật (PNG)",
+      "relatedTitle": "Thêm mẫu tương tự",
+      "relatedSub": "Các thiết kế khác cùng phong cách và danh mục.",
+      "dialog": {
+        "title": "Nhận thiết kế này",
+        "intro": "Liên kết ngắn của thiết kế sẽ trở thành mã QR động trong không gian làm việc của bạn.",
+        "workspace": "Không gian làm việc",
+        "destination": "Mã dẫn đến đâu (không bắt buộc)",
+        "destinationHint": "Bạn có thể đổi sau. Cho đến khi bạn đặt, mã sẽ mở trang của thiết kế này.",
+        "confirm": "Nhận ngay",
+        "claiming": "Đang nhận…",
+        "cancel": "Hủy",
+        "viewer": "Vai trò của bạn trong không gian làm việc này không thể tạo mã.",
+        "allowanceLeft": "Còn {remaining, number} trong {limit, number} ở {workspace}{per, select, month { trong tháng này} other {}}.",
+        "allowanceUsed": "{workspace} đã hết thiết kế làm sẵn{per, select, month { trong tháng này} other {}}.",
+        "done": "Đã nhận. Giờ đây đây là mã QR động trong {workspace}."
+      },
+      "errors": {
+        "taken": "Vừa có người khác nhận thiết kế này cách đây ít phút.",
+        "allowance": "Các thiết kế làm sẵn trong gói của bạn đã dùng hết tạm thời.",
+        "codeLimit": "Không gian làm việc này không còn chỗ cho thêm mã QR động. Hãy lưu trữ một mã hoặc nâng cấp gói.",
+        "destination": "Hãy kiểm tra lại liên kết: cần là một địa chỉ web đầy đủ.",
+        "forbidden": "Vai trò của bạn trong không gian làm việc này không thể tạo mã.",
+        "generic": "Không thể nhận thiết kế này. Vui lòng thử lại."
+      }
+    }
+  },
+  "aiArtStyles": {
+    "metaTitle": "Mã QR {name}: Nghệ thuật AI quét được",
+    "metaDescription": "Mã QR được AI vẽ theo phong cách {name} và được kiểm tra khả năng quét trước khi bạn tải xuống. Tài khoản Miễn phí nhận {free, number} hình ảnh mỗi tháng.",
+    "categoryMetaTitle": "Nghệ thuật mã QR {name}: {count, number} phong cách AI",
+    "categoryMetaDescription": "{count, number} phong cách nghệ thuật AI cho mã QR thuộc nhóm {name}, mỗi phong cách có bản xem trước quét được. Chọn một phong cách và QRdx sẽ vẽ liên kết của bạn theo phong cách đó.",
+    "crumb": "Nghệ thuật QR AI",
+    "title": "Mã QR {name}",
+    "more": "Mở studio với phong cách này đã được chọn và thêm liên kết của bạn. QRdx giải mã mọi hình ảnh trước khi bạn nhận được, và hình nào không quét được sẽ không bao giờ được giao hoặc tính vào hạn mức.",
+    "make": "Tạo một mã theo phong cách này",
+    "allStyles": "Tất cả {count, number} phong cách",
+    "facts": {
+      "free": "Tài khoản Miễn phí nhận {count, number} hình ảnh mỗi tháng",
+      "checked": "Mọi hình ảnh đều được giải mã trước khi bạn tải xuống"
+    },
+    "previewName": "Nghệ thuật mã QR {name}",
+    "previewAlt": "Mã QR được vẽ theo phong cách {name}",
+    "previewCaption": "Bản xem trước này quét được: mở {link}.",
+    "howTitle": "Tạo mã QR {name} của bạn",
+    "steps": {
+      "open": {
+        "title": "Mở studio",
+        "text": "Nút phía trên sẽ mở studio nghệ thuật AI với {name} đã được chọn và phần mô tả đã được điền sẵn."
+      },
+      "link": {
+        "title": "Thêm liên kết",
+        "text": "Nhập liên kết hoặc văn bản mà mã sẽ mở ra. Hãy đổi phần mô tả nếu bạn muốn một khung cảnh khác."
+      },
+      "download": {
+        "title": "Tải xuống",
+        "text": "QRdx vẽ mã và giải mã từng hình ảnh. Hãy thử hình bạn chọn bằng camera điện thoại trước khi in."
+      }
+    },
+    "relatedTitle": "Thêm phong cách {category}",
+    "relatedSub": "Mỗi phong cách đều có một trang như thế này, kèm bản xem trước quét được.",
+    "seeCategory": "Tất cả phong cách {category}",
+    "categoryTitle": "Nghệ thuật mã QR {name}",
+    "categoryTitleRest": "{count, plural, one {# phong cách AI} other {# phong cách AI}}",
+    "categoryStyles": "Phong cách {name}",
+    "openStudio": "Mở studio nghệ thuật AI",
+    "otherCategories": "Thêm danh mục",
+    "otherCategoriesSub": "Mọi danh mục phong cách nghệ thuật AI, kèm số lượng phong cách của từng danh mục.",
+    "og": {
+      "label": "Phong cách QR AI",
+      "categoryLabel": "Các phong cách QR AI",
+      "footer": "Đã kiểm tra khả năng quét"
+    },
+    "categories": {
+      "nature": {
+        "name": "Thiên nhiên",
+        "description": "Phong cảnh, hoa và nước, từ rạn san hô và đồng cỏ đến hồ trên núi và cực quang. Phù hợp với cửa hàng cây cảnh, thương hiệu đồ ngoài trời, cửa hàng nông sản và mọi ấn phẩm dành cho mùa xuân hoặc mùa hè."
+      },
+      "animals": {
+        "name": "Động vật",
+        "description": "Thú cưng và động vật hoang dã, từ mèo và chó con đến cáo, hổ và chim cánh cụt. Phù hợp với cửa hàng thú cưng, phòng khám thú y, sở thú, tổ chức từ thiện về thiên nhiên và các sự kiện dành cho trẻ em."
+      },
+      "places": {
+        "name": "Địa điểm",
+        "description": "Những thị trấn và thành phố nhìn là nhận ra, như ngôi làng trên đảo Hy Lạp, những mái nhà Paris, Venice và một con hẻm ở Tokyo về đêm. Phù hợp với nhà hàng, khách sạn, tour du lịch và đại lý lữ hành."
+      },
+      "architecture": {
+        "name": "Kiến trúc",
+        "description": "Công trình là chủ thể chính: hải đăng, đền, cổng vòm, thư viện, biệt thự và bê tông thô. Phù hợp với khách sạn, bảo tàng, kiến trúc sư, bất động sản và mọi nơi mà công trình chính là câu chuyện."
+      },
+      "painting": {
+        "name": "Hội họa",
+        "description": "Những cảnh vẽ tay bằng sơn dầu, gouache, màu nước, phấn màu hoặc mực, cùng phong cách của các trường phái hội họa xưa. Phù hợp với phòng tranh, lớp học mỹ thuật, hầm rượu vang và thiệp mời in."
+      },
+      "illustration": {
+        "name": "Minh họa",
+        "description": "Những thế giới được vẽ và dựng hình: cảnh truyện tranh, pixel art, vector phẳng, low poly, đất sét và hình dán. Phù hợp với trò chơi, ứng dụng, thương hiệu dành cho trẻ em và bao bì vui nhộn."
+      },
+      "photo": {
+        "name": "Nhiếp ảnh",
+        "description": "Những bức ảnh có kỹ thuật nhìn thấy rõ, như góc nhìn từ drone, tilt-shift, hồng ngoại, phơi sáng dài, hạt phim và ảnh in nắng. Phù hợp với du lịch, nhiếp ảnh và các sự kiện ban đêm."
+      },
+      "craft": {
+        "name": "Thủ công & chất liệu",
+        "description": "Chất liệu làm bằng tay: kính màu, khảm, len sợi, chăn chần bông, thêu, giấy, gỗ và đá cẩm thạch. Phù hợp với người làm đồ thủ công, hội chợ thủ công, đồ gia dụng và cửa hàng quà tặng."
+      },
+      "pattern": {
+        "name": "Trừu tượng & họa tiết",
+        "description": "Họa tiết phẳng và bề mặt trừu tượng, từ các khối màu và hình khối Bauhaus đến họa tiết dệt, lá hologram và sơn đổ. Phù hợp với studio thiết kế, nhãn thời trang và bao bì."
+      },
+      "retro": {
+        "name": "Retro & đồ họa",
+        "description": "Phong cách của những thập niên trước: quán ăn thập niên 50, họa tiết xoáy thập niên 70, synthwave thập niên 80, vaporwave thập niên 90 và chrome Y2K, cùng pop art và bản thiết kế blueprint. Phù hợp với quán bar, đêm nhạc, cửa hàng đồ cổ điển và thời trang đường phố."
+      },
+      "food": {
+        "name": "Ẩm thực",
+        "description": "Đồ ăn thức uống như khi bày trên bàn, từ trái cây và bánh mì đến ramen, sushi, taco, cà phê và matcha. Phù hợp với thực đơn, standee để bàn, túi mang đi và nhãn thực phẩm."
+      },
+      "culture": {
+        "name": "Truyền thống thế giới",
+        "description": "Đồ thủ công và họa tiết từ khắp nơi trên thế giới, như gốm Talavera, gạch zellige và azulejo, vải wax print, shibori và batik. Phù hợp với nhà hàng, cửa hàng vải và gạch ốp lát, cùng các lễ hội."
+      },
+      "seasonal": {
+        "name": "Theo mùa",
+        "description": "Các ngày lễ và mùa trong năm, từ Giáng sinh, Tết Nguyên đán, Diwali và Ramadan đến Halloween, Lễ Phục sinh và Holi. Hãy dùng cho thiệp, thư mời, thực đơn lễ hội và các đợt giảm giá theo mùa."
+      },
+      "fantasy": {
+        "name": "Giả tưởng & khoa học viễn tưởng",
+        "description": "Những nơi không có thật: thành phố chìm dưới biển, đảo lơ lửng, hang rồng, tiệm thuốc thần và hành tinh ngoài hành tinh. Phong cách này hợp với trò chơi, sách, phòng thoát hiểm và tiệc theo chủ đề."
+      }
+    },
+    "styles": {
+      "coral-reef": "Nước biển xanh ngọc, san hô và cá nhiệt đới, với những tia nắng chiếu xuống qua mặt biển. Phong cách này hợp với tờ rơi của cửa hàng lặn, vé thủy cung hoặc thực đơn quán bar bãi biển.",
+      "sunflowers": "Những bông hướng dương vàng cao vút trên nền trời hè xanh thẫm, với chi tiết sắc nét. Phong cách này hợp với biển hiệu quầy nông sản, áp phích chợ mùa hè hoặc gói hạt giống.",
+      "autumn-forest": "Lá đỏ và vàng phủ lên con đường quanh co, với sương mù nhẹ và những tia nắng. Hãy dùng cho áp phích sự kiện mùa thu, biển chỉ dẫn lối đi bộ hoặc thực đơn theo mùa của quán cà phê.",
+      "desert-dunes": "Những cồn cát nhấp nhô lúc hoàng hôn, nhìn từ trên cao, với bóng đổ dài và mặt cát gợn sóng. Phong cách này hợp với tờ rơi du lịch, tour sa mạc và bao bì tông màu ấm.",
+      "maple-leaves": "Tán lá phong đỏ và cam được nắng thu chiếu sáng từ phía sau. Phong cách này hợp với tiệm trà, thực đơn nhà hàng Nhật hoặc thiệp mời mùa thu.",
+      "lavender-fields": "Những luống oải hương tím vào giờ vàng, với một cái cây ở phía chân trời. Phong cách này hợp với nhãn xà phòng và nến, thiệp của tiệm hoa hoặc thiệp mời đám cưới mùa hè.",
+      "tulip-fields": "Những dải hoa tulip đỏ, hồng, vàng và trắng dưới bầu trời xuân, với một cối xay gió ở phía xa. Hãy dùng cho cửa hàng cây cảnh, triển lãm hoa hoặc áp phích giảm giá mùa xuân.",
+      "wildflower-meadow": "Hoa anh túc, hoa cúc và oải hương trong đồng cỏ dày đặc, với những chú ong và nền mờ nhẹ. Phong cách này hợp với hũ mật ong, gói hạt giống và nhãn của tiệm hoa. Các tông pastel nhẹ có độ tương phản thấp, nên hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "zen-garden": "Ao cá koi, hoa anh đào, đèn lồng đá và rêu trong ánh sáng buổi sáng êm dịu. Phong cách này hợp với spa, phòng tập yoga, quán trà hoặc nhà hàng Nhật.",
+      "lotus-pond": "Hoa sen hồng và lá tròn trên mặt ao tĩnh lặng trong sương sớm. Phong cách này hợp với spa, lớp thiền hoặc nhãn sản phẩm chăm sóc sức khỏe. Sương làm giảm độ tương phản, nên hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "succulents": "Những cụm sen đá màu xanh xô thơm, hồng phấn và tím oải hương, nhìn từ trên cao. Phong cách này hợp với thẻ của cửa hàng cây, thực đơn quán cà phê sân vườn hoặc bao bì tông pastel.",
+      "mountain-lake": "Một hồ nước trong vắt trên núi cao, với đỉnh núi tuyết và hàng thông in bóng trên mặt hồ vào giờ vàng. Hãy dùng cho khách sạn, trường dạy trượt tuyết, cửa hàng đồ dã ngoại hoặc biển chỉ dẫn đường mòn.",
+      "northern-lights": "Cực quang xanh lục và tím trên hồ băng và khu rừng tuyết vào ban đêm. Phong cách này hợp với áp phích du lịch, vé tour mùa đông hoặc tờ rơi sự kiện ban đêm.",
+      "cozy-cats": "Hai chú mèo lông xù cuộn tròn trên tấm chăn đan bên cửa sổ đầy nắng. Phong cách này hợp với quán cà phê mèo, cửa hàng thú cưng, thẻ nhắc lịch của phòng khám thú y hoặc tờ rơi nhận nuôi của trạm cứu hộ.",
+      "puppies": "Một giỏ chó con golden retriever trong khu vườn mùa xuân. Phong cách này hợp với tiệm cắt tỉa lông chó, nhãn thức ăn thú cưng, phòng khám thú y hoặc áp phích lớp huấn luyện chó con.",
+      "red-fox": "Một chú cáo đỏ trên đồng cỏ phủ tuyết vào giờ vàng, bộ lông mùa đông được chiếu sáng từ phía sau. Phong cách này hợp với công viên động vật hoang dã, thương hiệu đồ dã ngoại hoặc thiệp chúc mùa đông.",
+      "parrots": "Vẹt đuôi dài đỏ và các loài vẹt giữa tán lá nhiệt đới, với màu đỏ, xanh và vàng rực rỡ. Hãy dùng cho sở thú, thực đơn quán bar nhiệt đới hoặc áp phích lễ hội mùa hè.",
+      "hummingbirds": "Những chú chim ruồi lấp lánh quanh các bông hoa nhiệt đới màu đỏ và cam. Phong cách này hợp với cửa hàng làm vườn, biển chỉ dẫn của khu bảo tồn thiên nhiên hoặc thiệp của tiệm hoa.",
+      "highland-cow": "Một chú bò cao nguyên lông xù màu nâu đỏ giữa hoa thạch nam tím trên ngọn đồi mờ sương. Phong cách này hợp với cửa hàng nông sản, nhãn sản phẩm Scotland, thực đơn quán rượu hoặc nhà nghỉ B&B miền quê.",
+      "koi-pond": "Cá koi màu cam, trắng và đen giữa những lá súng, nhìn từ trên cao. Phong cách này hợp với quán sushi, vườn Nhật, nhà cung cấp đồ hồ cá hoặc thực đơn nhà hàng yên tĩnh.",
+      "peacock-feathers": "Cận cảnh lông chim công màu xanh mòng két, xanh lục bảo và vàng kim. Phong cách này hợp với tiệm kim hoàn, nhãn của cửa hàng thời trang, thiệp mời buổi tối hoặc bao bì cao cấp.",
+      "panda": "Một chú gấu trúc khổng lồ đang ăn tre trong khu rừng xanh mờ sương. Phong cách này hợp với sở thú, nhà hàng Trung Hoa, sự kiện cho trẻ em hoặc tổ chức từ thiện bảo vệ động vật hoang dã.",
+      "snowy-owl": "Một chú cú tuyết trắng trên cành cây phủ sương giá, với tuyết rơi trong rừng. Hãy dùng cho thiệp mùa đông hoặc kệ trưng bày của hiệu sách. Trắng trên nền trắng có độ tương phản thấp, nên hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "hedgehog": "Một chú nhím nhỏ giữa lá thu và nấm, trong ánh sáng ấm áp. Phong cách này hợp với cửa hàng đồ trẻ em, buổi đi bộ trong rừng, hội chợ mùa thu hoặc nhãn văn phòng phẩm.",
+      "flamingos": "Một đàn hồng hạc màu hồng lội trong đầm nước xanh ngọc. Phong cách này hợp với quán bar bãi biển, thiệp mời tiệc mùa hè, thực đơn cocktail hoặc thẻ đồ bơi.",
+      "honeybees": "Những chú ong trên tổ ong vàng óng nhỏ giọt mật, trong ánh sáng hổ phách ấm áp. Phong cách này hợp với hũ mật ong, gian hàng của người nuôi ong, tiệm bánh hoặc cửa hàng nông sản.",
+      "tiger": "Một chú hổ Bengal nghỉ ngơi giữa tán lá rừng rậm xanh, bộ vằn cam và đen dưới nắng xuyên qua kẽ lá. Hãy dùng cho sở thú, đội thể thao, tổ chức từ thiện bảo vệ động vật hoang dã hoặc bao bì nổi bật.",
+      "penguins": "Một đàn chim cánh cụt trên những tảng băng trôi xanh trong ánh sáng vùng cực trong trẻo. Phong cách này hợp với thủy cung, đợt giảm giá mùa đông, sự kiện cho trẻ em hoặc nhãn đồ uống lạnh.",
+      "mediterranean-town": "Những ngôi nhà trắng với mái vòm xanh trên vách đá cao nhìn ra biển, với hoa giấy dưới nắng rực rỡ. Phong cách này hợp với nhà hàng Hy Lạp, công ty du lịch hoặc thực đơn mùa hè.",
+      "paris-rooftops": "Những mái nhà kẽm và ống khói dưới bình minh hồng, cùng các ban công sắt. Phù hợp với tiệm bánh hoặc quán cà phê kiểu Pháp, hiệu sách hay áp phích du lịch.",
+      "alpine-village": "Một ngôi làng trên núi tuyết lúc chiều tà, ánh đèn cửa sổ le lói giữa rừng thông. Phù hợp với khu trượt tuyết, thẻ đặt phòng của nhà gỗ, chợ Giáng sinh hoặc thực đơn mùa đông.",
+      "marrakech-souk": "Khu chợ Ma-rốc với đèn lồng đồng thau, thảm, các nón gia vị và giỏ đan trong ánh sáng ấm áp. Dùng cho nhà hàng Ma-rốc, cửa hàng thảm hoặc gia vị, hay tờ rơi du lịch.",
+      "cliffside-village": "Những ngôi nhà nhiều màu xếp chồng phía trên một bến cảng nhỏ, với thuyền đánh cá trên mặt biển xanh ngọc. Phù hợp với nhà hàng Ý, khách sạn ven biển hoặc áp phích du lịch mùa hè.",
+      "lisbon-tram": "Một chiếc tàu điện màu vàng leo lên con phố lát đá, đi qua những mặt tiền ốp gạch men và mái ngói đất nung. Hợp với quán cà phê Bồ Đào Nha, tour tham quan thành phố, sách hướng dẫn du lịch hoặc cửa hàng lưu niệm.",
+      "aerial-farmland": "Những thửa ruộng ghép như tấm vải patchwork với sắc xanh lá và vàng dịu, hàng rào cây và một dòng sông uốn lượn, nhìn từ drone. Phù hợp với nông trại hoặc nhãn thực phẩm. Màu sắc nhẹ có độ tương phản thấp, vì vậy hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "havana-street": "Những mặt tiền thuộc địa màu pastel, cửa chớp gỗ và một chiếc xe mui trần cổ trong ánh sáng ấm áp vùng Caribe. Phù hợp với quán bar Cuba, đêm salsa, địa điểm biểu diễn âm nhạc hoặc tờ rơi du lịch.",
+      "venice-canals": "Một con kênh yên tĩnh với thuyền gondola, những cung điện màu pastel và các cây cầu nhỏ, phản chiếu trên mặt nước xanh lục. Hợp với nhà hàng Ý, thiệp mời cưới hoặc áp phích du lịch.",
+      "tokyo-alley": "Một con hẻm hẹp ở Tokyo về đêm, với đèn lồng giấy, các cửa tiệm nhỏ và mặt đường đá ướt. Phù hợp với quán ramen, thực đơn quán izakaya hoặc áp phích chợ đêm.",
+      "city-skyline": "Những tòa nhà chọc trời vào giờ xanh, cửa sổ sáng đèn phản chiếu trên mặt sông. Phù hợp với văn phòng, biển bất động sản, thẻ hội nghị hoặc tour tham quan thành phố.",
+      "neon-city": "Một con phố thành phố tương lai về đêm trong mưa, tràn ngập biển hiệu neon và những ánh phản chiếu. Hợp với sự kiện game, quán bar, buổi gặp gỡ công nghệ hoặc tờ rơi câu lạc bộ.",
+      "lighthouse": "Một ngọn hải đăng đỏ trắng trên mũi đất xanh, phía trên biển xanh thẳm. Phù hợp với quán cà phê ven biển, câu lạc bộ thuyền buồm, khách sạn ven biển hoặc tour tham quan bến cảng.",
+      "painted-townhouses": "Một con phố đầy nắng với những ngôi nhà phố sơn màu hồng, xanh bạc hà, vàng và xanh da trời. Hợp với đại lý bất động sản, sách hướng dẫn khu phố, cửa hàng sơn hoặc hội chợ đường phố.",
+      "onion-domes": "Những mái vòm củ hành sọc và xoắn màu đỏ, xanh lá, xanh dương và vàng kim trên nền trời mùa đông. Phù hợp với nhà hàng Đông Âu, hội chợ mùa đông hoặc áp phích du lịch.",
+      "pagoda-temple": "Một ngôi chùa gỗ màu đỏ giữa những cây phong mùa thu, với đèn lồng đá và con đường phủ rêu. Phù hợp với nhà hàng Nhật, tiệm trà, sách hướng dẫn du lịch hoặc chuyến thăm chùa.",
+      "moorish-arches": "Những vòm cuốn hình móng ngựa chạm khắc, gạch men nhiều màu và một hồ nước phản chiếu trong ánh vàng ấm áp. Hợp với nhà hàng Tây Ban Nha hoặc Ma-rốc, khách sạn hay tour du lịch.",
+      "grand-library": "Những giá sách gỗ cao, thang trượt và đèn đồng thau dưới trần nhà hình vòm. Phù hợp với hiệu sách, sự kiện thư viện, trường học, câu lạc bộ đọc sách hoặc bìa sau của một cuốn sách.",
+      "modern-villa": "Một biệt thự tường kính với hồ bơi vô cực, các sân thượng đá trắng và cây ô liu. Phù hợp với nhà cho thuê nghỉ dưỡng, kiến trúc sư, tin đăng bất động sản hoặc khách sạn.",
+      "classical-columns": "Những cột đá cẩm thạch trắng của một ngôi đền cổ trên nền trời xanh thẳm. Hợp với bảo tàng, công ty luật, trường đại học hoặc nhà hàng Hy Lạp.",
+      "brutalist": "Một tòa nhà bê tông với các ban công lặp lại, bóng đổ sâu và bề mặt thô mộc. Phù hợp với buổi nói chuyện về kiến trúc, studio thiết kế, phòng trưng bày hoặc thương hiệu đơn sắc.",
+      "gothic-cathedral": "Mặt tiền một nhà thờ lớn kiểu gothic bằng đá sẫm màu, với hai tháp nhọn, cửa sổ hoa hồng và các lối vào vòm nhọn trên nền trời nhạt. Phù hợp với nhà thờ, buổi hòa nhạc hợp xướng, tour di sản hoặc bảo tàng lịch sử.",
+      "oil-painting": "Một ngọn hải đăng trên bờ biển đá lúc hoàng hôn, vẽ bằng sơn dầu dày với nét cọ còn hiện rõ. Phù hợp với phòng trưng bày, lớp học vẽ, cửa hàng đóng khung tranh hoặc nhà hàng ven biển.",
+      "fauvist": "Một thị trấn cảng được vẽ bằng những mảng hồng, xanh lá và cam táo bạo, phi tự nhiên, với nét cọ phóng khoáng. Hợp với hội chợ nghệ thuật, áp phích phòng trưng bày hoặc bao bì nhiều màu sắc.",
+      "gouache-hills": "Những ngọn đồi thoai thoải, hàng cây bách và con đường quanh co bằng màu bột gouache phẳng: xanh lá đậm, vàng nâu và xanh dương. Phù hợp với xưởng rượu vang, cửa hàng thực phẩm Ý, áp phích du lịch hoặc bìa sách.",
+      "ukiyo-e": "Một con sóng lớn với ngọn núi xa xa, theo phong cách tranh khắc gỗ Nhật Bản màu xanh và kem. Phù hợp với quán sushi, cửa hàng đồ lướt sóng, quán cà phê Nhật hoặc tiệm in.",
+      "botanical-watercolor": "Hoa dại và lá cây bằng màu nước nhẹ nhàng trên giấy có vân. Hợp với thiệp mời cưới, tiệm hoa, hoặc nhãn trà và xà phòng. Lớp màu nhạt có độ tương phản thấp, vì vậy hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "soft-pastel": "Một cánh đồng hướng dương vẽ bằng phấn màu pastel mềm, với nét vẽ lấm tấm trên giấy nền màu. Phù hợp với sách thiếu nhi, lớp học vẽ hoặc thiệp chúc mừng. Tông màu dịu làm giảm độ tương phản, vì vậy hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "impressionist": "Một ao hoa súng và cây cầu gỗ nhỏ với những nét cọ mềm, rời rạc cùng sắc xanh lá và hồng pastel. Phù hợp với khu vườn, phòng trưng bày, đám cưới hoặc thực đơn quán cà phê.",
+      "persian-miniature": "Một khu vườn có tường bao với cây bách, đài phun nước và hoa nở, vẽ bằng vàng lá và những màu ngọc quý. Phù hợp với nhà hàng Ba Tư, cửa hàng thảm, bảo tàng hoặc thiệp mời trang trí cầu kỳ.",
+      "bird-and-flower": "Những cành mộc lan và chim hót vẽ bằng nét mực mảnh và màu dịu trên lụa. Hợp với quán trà, nhà hàng Trung Hoa, phòng trưng bày hoặc thiệp mời thanh lịch.",
+      "cubist-still-life": "Một cây đàn guitar, một bát trái cây và một chiếc chai được chia thành các mảng chồng lên nhau với màu vàng đất, xanh dương và nâu. Phù hợp với địa điểm âm nhạc, phòng tranh, quầy rượu vang hoặc trường mỹ thuật.",
+      "dutch-still-life": "Một bó hoa đầy đặn gồm tulip, hoa hồng và mẫu đơn đặt trên bệ đá, mang gam màu tối ấm của tranh sơn dầu cổ. Hợp với tiệm hoa, nhãn rượu vang, bảo tàng hoặc bữa tối trang trọng.",
+      "seaside-sketch": "Một bến cảng với những chiếc thuyền buồm được vẽ nhanh ngoài trời, với sắc xanh dương và trắng tươi mát. Thích hợp cho quán cà phê ven biển, trường dạy chèo thuyền buồm, lễ hội mùa hè hoặc lớp học mỹ thuật.",
+      "ink-wash": "Núi non mờ sương và những cây thông bằng mực đen trên giấy gạo, với các sắc xám chuyển nhẹ nhàng. Hợp với tiệm trà, lớp thư pháp, spa hoặc thương hiệu đen trắng.",
+      "graffiti-wall": "Một bức tường gạch phủ đầy tranh tường vẽ bằng sơn xịt với bong bóng, mũi tên, ngôi sao và vệt sơn chảy, màu hồng cánh sen, xanh chanh và xanh điện. Thích hợp cho cửa hàng ván trượt, lễ hội đường phố, trung tâm thanh thiếu niên hoặc đêm nhạc.",
+      "brush-flourishes": "Những nét cọ đen uốn lượn, các vòng xoắn và vệt mực bắn trên giấy gạo màu kem, giống như thư pháp không có chữ. Hợp với lớp thư pháp, quán trà, studio thiết kế hoặc thương hiệu đen trắng.",
+      "storybook": "Một gia đình cáo trong hang ấm cúng, được vẽ như sách thiếu nhi dưới ánh đèn ấm áp. Thích hợp cho hiệu sách, nhà trẻ, tiệc thiếu nhi hoặc áp phích giờ kể chuyện.",
+      "voxel-island": "Một hòn đảo nhỏ lơ lửng được xây từ các khối lập phương, có cây cối, thác nước và một ngôi nhà nhỏ xíu. Phù hợp với studio game, đêm chơi game, lớp lập trình cho trẻ em hoặc cửa hàng đồ chơi.",
+      "retro-poster": "Núi và sông theo phong cách áp phích du lịch xưa: màu phẳng với kết cấu in lụa. Hợp với vườn quốc gia, cửa hàng đồ dã ngoại, nhà máy bia hoặc công ty du lịch.",
+      "anime-sky": "Một thị trấn trên sườn đồi dưới bầu trời mùa hè rộng lớn với những đám mây cuồn cuộn, được vẽ như tranh nền anime. Thích hợp cho cửa hàng truyện tranh, câu lạc bộ anime, sự kiện mùa hè hoặc lễ hội giới trẻ.",
+      "kawaii-sweets": "Bánh ngọt, mochi và macaron với gương mặt vui vẻ, màu hồng pastel và xanh bạc hà. Hợp với tiệm tráng miệng, quán trà sữa, tiệc thiếu nhi hoặc bao bì dễ thương. Màu pastel có độ tương phản thấp, nên hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "pixel-art": "Một lâu đài, thác nước và khu rừng bằng pixel trò chơi điện tử 16-bit với bảng màu tươi sáng. Phù hợp với studio game, tiệm game điện tử, đêm chơi game cổ điển hoặc buổi gặp gỡ công nghệ.",
+      "paper-collage": "Một khung cảnh nhiệt đới bằng giấy cắt nhiều lớp, với mép giấy xé, mặt trời và sóng biển trong những màu phẳng đậm. Hợp với cửa hàng thủ công, buổi workshop cho trẻ em, thực đơn mùa hè hoặc tờ rơi lễ hội.",
+      "isometric-city": "Một khu phố thu nhỏ theo kiểu 3D đẳng cự, với những chiếc xe nhỏ xíu, cây cối và cửa hàng màu pastel. Thích hợp cho startup, cẩm nang thành phố, ứng dụng hoặc biển bán bất động sản.",
+      "flat-vector": "Những ngọn đồi trập trùng, con đường uốn lượn và một thị trấn nhỏ với các hình khối phẳng gọn gàng và màu chuyển mượt mà. Phù hợp với ứng dụng, website, tờ rơi của startup hoặc thương hiệu hiện đại.",
+      "low-poly": "Núi, thông và hồ nước theo phong cách 3D low poly nhiều mặt phẳng với ánh sáng pastel dịu nhẹ. Hợp với thương hiệu công nghệ, ứng dụng ngoài trời, trò chơi hoặc áp phích hiện đại.",
+      "cottage-garden": "Một ngôi nhà tranh với hàng rào gỗ, hoa hồng leo và vườn hoa, vẽ bằng màu nước và mực. Thích hợp cho cửa hàng cây cảnh và vườn, phòng trà, nhà nghỉ B&B hoặc đám cưới.",
+      "sticker-sheet": "Những miếng sticker bóng cắt theo hình với cây cối, tách cà phê, ngôi sao và đám mây có viền trắng. Phù hợp với cửa hàng văn phòng phẩm, quán cà phê, sticker dán laptop hoặc thương hiệu dành cho trẻ em.",
+      "treasure-map": "Một tấm bản đồ kho báu cũ trên giấy da đã ngả màu, với các hòn đảo, la bàn hoa hồng và thủy quái. Hợp với phòng trò chơi thoát hiểm, lộ trình bảo tàng, trò săn tìm đồ vật hoặc tiệc cướp biển.",
+      "clay-diorama": "Một ngôi làng đất sét nhỏ xíu làm thủ công với những chiếc thuyền và ngọn hải đăng, được chiếu sáng như phim trường stop-motion. Thích hợp cho cửa hàng đồ chơi, studio hoạt hình, sự kiện thiếu nhi hoặc bao bì vui nhộn.",
+      "comic-book": "Một con phố thành phố lúc hoàng hôn được vẽ như một khung truyện tranh, với nét mực đen đậm, màu phẳng, chấm bán sắc và đường tốc độ. Phù hợp với cửa hàng truyện tranh, hội chợ, đêm chơi game hoặc sự kiện thiếu nhi.",
+      "toy-bricks": "Một thị trấn cảng nhỏ được xếp từ những khối đồ chơi nhựa bóng, với mái nhà đỏ, cây cối và thuyền trong các màu cơ bản. Hợp với cửa hàng đồ chơi, tiệc thiếu nhi, câu lạc bộ maker hoặc ngày đi chơi cùng gia đình.",
+      "isometric-garden": "Một khu vườn nhỏ có tường bao trên khối đất lơ lửng theo kiểu 3D đẳng cự, với nhà kính, ao súng và cây ăn quả. Thích hợp cho cửa hàng cây cảnh và vườn, cửa hàng cây, ứng dụng làm vườn hoặc chợ nông sản.",
+      "line-art": "Lá và hoa trong bình được vẽ bằng một nét đen liên tục trên giấy trắng ấm. Hợp với tiệm hoa, thương hiệu văn phòng phẩm, thiệp cưới hoặc biển hiệu cửa hàng tối giản, nhẹ nhàng.",
+      "hot-air-balloons": "Những quả khinh khí cầu đầy màu sắc bay trên thung lũng đá lúc bình minh. Hợp với công ty du lịch, lễ hội, thiệp mời tiệc mừng hoặc đặt tour.",
+      "aerial-beach": "Những con sóng xanh ngọc lam vỗ vào bãi cát trắng, nhìn từ trên cao bằng drone, với vài chiếc dù che nắng. Phù hợp với câu lạc bộ bãi biển, trường dạy lướt sóng, khách sạn hoặc bao bì kem chống nắng.",
+      "tilt-shift": "Một thị trấn ven biển và bến cảng được chụp sao cho trông như một mô hình thu nhỏ. Phù hợp với tour tham quan thành phố, cửa hàng đồ chơi, văn phòng du lịch hoặc sách hướng dẫn du lịch.",
+      "infrared": "Một hồ nước với những hàng cây có tán lá hồng và trắng cùng làn nước xanh mòng két đậm, như một bức ảnh hồng ngoại. Hợp với phòng trưng bày ảnh hoặc đợt phát hành âm nhạc. Lá cây nhạt màu làm giảm độ tương phản, nên hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "light-trails": "Những vệt đèn đỏ và trắng của dòng xe uốn lượn trên con đường núi lúc hoàng hôn. Thích hợp cho đại lý xe hơi, hãng taxi hoặc giao hàng, cuộc đua đêm hoặc cẩm nang phượt đường dài.",
+      "film-35mm": "Những chòi bãi biển màu pastel trên lối đi ván ven biển, chụp bằng phim 35mm ấm màu với hạt phim mịn. Phù hợp với tiệm rửa ảnh, cửa hàng đồ cổ điển hoặc bìa album. Màu sắc phai nhạt có độ tương phản thấp, nên hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "milky-way": "Dải Ngân Hà vắt ngang trên sa mạc đầy những khối đá, cùng hàng nghìn ngôi sao trên bầu trời tối. Phù hợp với cung thiên văn, tour ngắm sao, khu cắm trại hoặc sự kiện ban đêm.",
+      "dew-drops": "Những giọt sương trên mạng nhện và ngọn cỏ lúc bình minh, với ánh sáng lấp lánh và nền xanh lá mờ dịu. Hiệu quả với chăm sóc da, cửa hàng làm vườn, spa hoặc thương hiệu thân thiện với môi trường.",
+      "cyanotype": "Dương xỉ và hoa dại dưới dạng bản in nắng màu xanh Phổ trên giấy có vân. Phù hợp với vườn bách thảo, xưởng in, cửa hàng văn phòng phẩm hoặc thương hiệu mang tông xanh và trắng.",
+      "neon-signs": "Những ống đèn neon phát sáng uốn thành hình cây cọ, chim hồng hạc, trái tim và mặt trăng trên bức tường gạch tối. Phù hợp với quán bar, hộp đêm, quán ăn khuya hoặc tiệc mùa hè.",
+      "minimal-black-white": "Một bông hoa rum trắng duy nhất trên nền đen sâu, với ánh sáng studio đen trắng sắc nét. Hiệu quả với phòng tranh, tiệm hoa, nhiếp ảnh gia, thương hiệu thời trang hoặc sự kiện thanh lịch.",
+      "stained-glass": "Ô cửa sổ nhà thờ lớn với hoa và chim, màu ngọc rực rỡ và những đường chì sẫm. Phù hợp với nhà thờ, buổi hòa nhạc, xưởng thủy tinh hoặc bảo tàng.",
+      "yarn-balls": "Một giỏ cuộn len màu san hô, vàng mù tạt, xanh mòng két và hồng, cùng kim đan bằng gỗ. Hiệu quả với cửa hàng len, câu lạc bộ đan len, hội chợ thủ công hoặc sách mẫu đan.",
+      "mosaic": "Cá heo và sóng biển bằng những viên đá nhỏ màu đất nung và xanh lam, như một nền gạch La Mã cổ đại. Phù hợp với bảo tàng, cửa hàng gạch, nhà hàng Địa Trung Hải hoặc hồ bơi.",
+      "blown-glass": "Những chiếc bình và bát thủy tinh thổi màu hổ phách, xanh coban và xanh ngọc lục bảo trên bệ cửa sổ đầy nắng. Phù hợp với xưởng thủy tinh, cửa hàng phòng tranh, cửa hàng quà tặng hoặc thương hiệu trang trí nhà cửa.",
+      "patchwork-quilt": "Một tấm chăn ghép vải làm thủ công từ vải hoa và vải kẻ caro, với đường khâu lộ rõ. Hiệu quả với cửa hàng vải, nhóm làm chăn ghép, hội chợ miền quê hoặc thẻ đồ gia dụng.",
+      "embroidery": "Một vòng hoa được thêu tay bằng chỉ lụa nhiều màu trên vải lanh. Phù hợp với tiệm may, cửa hàng thủ công, thiệp cưới hoặc nhãn quần áo.",
+      "papercut": "Một khu rừng có hươu bằng giấy nhiều lớp, với bóng đổ mềm giữa các lớp trong tông xanh mòng két và cam. Phù hợp với cửa hàng giấy, sách thiếu nhi, trung tâm thiên nhiên hoặc thiệp chúc mừng.",
+      "knitted-wool": "Một tấm chăn đan dày màu caramel và kem, với những mũi bện lớn. Hiệu quả với cửa hàng len, thương hiệu quần áo mùa đông hoặc quán cà phê ấm cúng. Tông màu nhạt có độ tương phản thấp, nên hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "felted-wool": "Một đồng cỏ được làm bằng len chọc với cừu, nấm và hoa, tất cả đều mềm mại và xù xù. Phù hợp với cửa hàng thủ công, thương hiệu dành cho trẻ em, cửa hàng nông trại hoặc thẻ quà tặng handmade.",
+      "wood-inlay": "Hoa và đường viền hình học khảm trên gỗ sồi, óc chó và phong đã đánh bóng. Phù hợp với thợ mộc, cửa hàng nội thất, người làm đàn guitar hoặc hộp rượu vang.",
+      "macrame": "Một tấm treo tường macramé màu kem với các nút thắt, tua rua và hạt gỗ trên nền tường màu be. Hiệu quả với phòng yoga hoặc thương hiệu trang trí nhà cửa. Màu kem trên nền be có độ tương phản thấp, nên hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "origami": "Hạc giấy, hoa và thuyền gấp từ giấy màu pastel trên bàn trắng. Phù hợp với thương hiệu văn phòng phẩm, xưởng thủ công cho trẻ em hoặc bàn tiệc cưới. Màu pastel trên nền trắng có độ tương phản thấp, nên hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "marble": "Đá cẩm thạch trắng đã đánh bóng với các vân vàng và xám. Phù hợp với tiệm kim hoàn, salon, khách sạn, thương hiệu mỹ phẩm hoặc thiệp cưới. Đá cẩm thạch trắng có độ tương phản thấp, nên hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "paper-quilling": "Hoa, lá và dây leo làm từ những cuộn giấy cuộn chặt màu san hô, xanh mòng két và vàng mù tạt, đặt trên tấm bìa trắng. Phù hợp với cửa hàng thủ công, thương hiệu văn phòng phẩm, xưởng thủ công cho trẻ em hoặc thẻ quà tặng.",
+      "marble-sculpture": "Một bức phù điêu đá cẩm thạch trắng chạm khắc lá ô rô, hoa hồng và nếp vải buông mềm, với những mảng bóng đổ sâu do đục đẽo. Phù hợp với bảo tàng, thợ đá, buổi hòa nhạc cổ điển hoặc khách sạn sang trọng.",
+      "color-blocks": "Những khối màu chồng lên nhau gồm đỏ, xanh coban, cam và hồng đậm sắc, phẳng và hiện đại. Hiệu quả với studio thiết kế, áp phích triển lãm, thẻ thời trang hoặc bao bì nổi bật.",
+      "tropical-print": "Lá monstera và lá cọ cùng hoa dâm bụt hồng, như một họa tiết vải phẳng đậm nét. Phù hợp với quán bar bãi biển, thương hiệu đồ bơi, thực đơn mùa hè hoặc thiệp mời tiệc.",
+      "lemon-print": "Những quả chanh vàng và lá xanh lặp lại trên nền xanh lam tươi sáng. Phù hợp với quầy nước chanh, tiệm đồ ăn Ý, thực đơn mùa hè hoặc nhãn đồ vải nhà bếp.",
+      "bauhaus": "Hình tròn, bán nguyệt và hình vuông trong các màu cơ bản đỏ, vàng và xanh lam trên nền kem. Hiệu quả với trường thiết kế, phòng tranh, công ty kiến trúc hoặc áp phích hiện đại.",
+      "memphis": "Những nét ngoằn ngoèo, hình tam giác, chấm tròn và hình confetti với màu pastel và màu đậm. Phù hợp với tiệc tùng, thương hiệu dành cho trẻ em, công ty sáng tạo hoặc bao bì chủ đề thập niên 80.",
+      "holographic": "Một bề mặt giấy bạc óng ánh với các màu pastel cầu vồng thay đổi và kết cấu nhăn. Phù hợp với thương hiệu làm đẹp, đợt phát hành âm nhạc, đêm câu lạc bộ hoặc bao bì phong cách Y2K. Các màu pastel nhạt có độ tương phản thấp, nên hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "geode": "Một khối đá mã não geode cắt lát với các dải màu oải hương, xanh lam và kem quanh những tinh thể lấp lánh. Hiệu quả với cửa hàng tinh thể, tiệm kim hoàn, cửa hàng bảo tàng hoặc thương hiệu chăm sóc sức khỏe.",
+      "kaleidoscope": "Những mảnh thủy tinh màu ngọc, hoa và mảnh vỡ được sắp xếp thành họa tiết đối xứng. Phù hợp với lễ hội âm nhạc, phòng tranh, phòng yoga hoặc nhãn hàng nhiều màu sắc.",
+      "fluid-art": "Những xoáy màu xanh mòng két, vàng kim, trắng và san hô trong lớp acrylic rót bóng loáng. Phù hợp với studio nghệ thuật, thương hiệu mỹ phẩm, quán cà phê hoặc thương hiệu hiện đại.",
+      "toile": "Cảnh đồng quê với cây cối, nhà tranh và chim bằng những nét xanh mảnh trên nền kem, như vải toile của Pháp. Hiệu quả với đám cưới, tiệm bánh, cửa hàng đồ gia dụng hoặc nhãn hàng cổ điển.",
+      "mandala": "Một mandala đối xứng với các lớp cánh hoa và họa tiết chấm, vẽ bằng màu xanh ngọc, san hô, nghệ tây và chàm trên nền kem ấm. Phù hợp cho phòng tập yoga, lớp thiền, cửa hàng gia vị hoặc gian hàng lễ hội.",
+      "ink-doodles": "Một họa tiết dày đặc gồm hình xoắn ốc, vảy cá, cánh hoa, ô caro và các dải đan, vẽ tay bằng mực đen trên giấy trắng. Phù hợp cho thương hiệu sổ phác thảo, lớp mỹ thuật, sách tô màu hoặc hiệu sách.",
+      "synthwave": "Hoàng hôn thập niên 80 với mặt trời sọc trên lưới neon và bóng cọ, bằng màu hồng tím và xanh lơ. Phù hợp cho đêm chơi game cổ điển, câu lạc bộ, đợt phát hành nhạc hoặc khu trò chơi điện tử.",
+      "pop-art": "Một ly kem sundae anh đào với đường viền đen đậm, chấm bán sắc kiểu truyện tranh và các màu cơ bản tươi sáng. Phù hợp cho tiệm kem, quán ăn kiểu Mỹ, cửa hàng truyện tranh hoặc tờ rơi tiệc.",
+      "vaporwave": "Một tượng bán thân bằng đá cẩm thạch, sàn caro và những hàng cọ dưới bầu trời hồng pastel và xanh mòng két. Hợp với đợt phát hành nhạc, thương hiệu streetwear, đêm câu lạc bộ hoặc tạp chí thiết kế tự xuất bản.",
+      "groovy-70s": "Những bông hoa uốn lượn và cầu vồng xoáy tròn bằng màu cam, vàng mù tạt, nâu và hồng. Phù hợp cho cửa hàng đồ cổ điển, cửa hàng đĩa nhạc, tiệc thập niên 70 hoặc lễ hội âm nhạc.",
+      "retro-pool": "Một hồ bơi phong cách giữa thế kỷ với nước xanh ngọc, ghế dài màu hồng, cọ và dù sọc. Phù hợp cho nhà nghỉ ven đường, tiệc bể bơi, thực đơn mùa hè hoặc thương hiệu đồ bơi.",
+      "vintage-circus": "Những chiếc lều sọc đỏ và kem, cờ dây, ngựa xoay và đèn trong tông màu ấm, cổ điển. Hợp với hội chợ, tiệc thiếu nhi, xe bán bỏng ngô hoặc áp phích nhà hát.",
+      "fifties-diner": "Một quán ăn thập niên 1950 với ghế đỏ, sàn caro, ghế đẩu mạ crôm và máy hát tự động. Phù hợp cho quán burger, thực đơn sữa lắc, đêm rock and roll hoặc quán cà phê hoài cổ.",
+      "y2k": "Những hình khối crôm bồng bềnh, nhựa trong suốt và bướm bằng màu xanh baby và bạc. Phù hợp cho thương hiệu thời trang, đợt phát hành nhạc hoặc thiệp mời tiệc. Xanh nhạt và bạc có độ tương phản thấp, vì vậy hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "glitch-art": "Một hoàng hôn pastel bị phá vỡ bởi các vệt tách RGB, điểm ảnh bị sắp xếp và đường quét. Hợp với sự kiện công nghệ, đêm nhạc điện tử, studio game hoặc công ty quảng cáo kỹ thuật số.",
+      "blueprint": "Một chiếc thuyền buồm cổ điển được vẽ bằng nét trắng mảnh trên nền lưới xanh lơ. Phù hợp cho kỹ sư, kiến trúc sư, không gian sáng tạo, câu lạc bộ thuyền buồm hoặc cửa hàng vật tư.",
+      "botanical-engraving": "Các mẫu thực vật được khắc bằng những nét đan chéo mảnh, tô màu thủ công trên giấy ngả màu cũ. Phù hợp cho hiệu thuốc thảo dược, nhãn trà thảo mộc, trung tâm vườn hoặc hiệu sách.",
+      "art-deco": "Những tia mặt trời vàng, vòm bậc thang, hình quạt và chữ V lồng nhau khảm trên nền sơn mài đen và xanh ngọc lục bảo, theo phong cách art deco thập niên 1920. Phù hợp cho quầy bar cocktail, nhà hát, đêm nhạc jazz hoặc đám cưới.",
+      "art-nouveau": "Hoa diên vĩ, hoa loa kèn và dây leo uốn lượn trong khung vòm trang trí cầu kỳ, với các tông xanh xô thơm nhạt, vàng nâu và kem cùng chất liệu in cổ. Phù hợp cho tiệm hoa, phòng trà, nhãn nước hoa hoặc hiệu sách.",
+      "tattoo-flash": "Một tờ mẫu xăm kiểu old school gồm hoa hồng, chim én, mỏ neo, báo đen và trái tim thiêng với nét viền đậm và màu phẳng. Phù hợp cho tiệm xăm, tiệm cắt tóc nam, cửa hàng đĩa nhạc hoặc sự kiện của dân mô tô.",
+      "retro-futurism": "Một thành phố tương lai thập niên 1960 với nhà mái vòm, tàu một ray, xe đĩa bay và tháp tên lửa bằng màu xanh mòng két, kem và cam. Phù hợp cho bảo tàng khoa học, quán ăn hoài cổ, hội nghị khoa học viễn tưởng hoặc cửa hàng đồ cổ điển.",
+      "strawberries": "Một bát dâu tây đỏ chín mọng với lá xanh trên nền vải lanh trắng. Phù hợp cho trang trại trái cây, nhãn mứt, thực đơn tráng miệng hoặc gian hàng chợ mùa hè.",
+      "vineyard": "Những hàng nho ở Tuscany vào giờ vàng, với cây bách và những ngọn đồi thoai thoải. Phù hợp cho nhà máy rượu vang, nhãn rượu vang, sự kiện thử rượu hoặc nhà hàng Ý.",
+      "fruit-market": "Một gian hàng chợ chất đầy cam, chanh vàng, nho và dưa. Hợp với cửa hàng tạp hóa, quầy nước ép, chợ nông sản hoặc tờ rơi giao đồ ăn.",
+      "macarons": "Những hàng bánh macaron pastel màu hồng, hạt dẻ cười, oải hương và chanh vàng trên quầy đá cẩm thạch. Phù hợp cho tiệm bánh Pháp, thực đơn tráng miệng hoặc quà cưới. Các màu pastel có độ tương phản thấp, vì vậy hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "ramen": "Một bát ramen nghi ngút khói với trứng lòng đào, chashu, hành lá và rong biển nori, nhìn từ trên xuống. Phù hợp cho quán ramen, thực đơn của tiệm mì hoặc xe bán đồ ăn.",
+      "latte-art": "Một bàn quán cà phê nhìn từ trên xuống, với latte art, bánh sừng bò và hạt cà phê trên nền gỗ tối màu. Hợp với bảng đặt trên bàn của quán cà phê, thẻ tích điểm, túi cà phê rang xay hoặc thực đơn bữa sáng.",
+      "sushi": "Một khay sushi nhìn từ trên xuống gồm cá hồi, cá ngừ và sushi cuộn trên đá đen, kèm đôi đũa. Phù hợp cho thực đơn nhà hàng sushi, túi giao hàng hoặc hộp mang đi.",
+      "citrus-slices": "Những lát cam, chanh vàng, chanh xanh và bưởi trên chiếc đĩa xanh mòng két đậm. Phù hợp cho quầy nước ép, thực đơn cocktail, nhãn nước giải khát hoặc chợ mùa hè.",
+      "breakfast-bowl": "Sữa chua với việt quất, dâu tây, granola và bạc hà, nhìn từ trên xuống. Hợp với quán brunch, cửa hàng thực phẩm lành mạnh, nhãn granola hoặc quầy đồ ăn nhẹ của phòng tập.",
+      "matcha": "Một bát matcha xanh tươi với chổi tre và bánh ngọt trên nền vải lanh. Phù hợp cho tiệm trà, quán cà phê Nhật, nhãn matcha hoặc thực đơn brunch thư thái.",
+      "bakery-bread": "Những ổ bánh mì men chua và bánh baguette với lớp vỏ vàng giòn và chút bột mì rắc trên nền vải lanh. Phù hợp cho tiệm bánh mì, túi đựng bánh, gian hàng chợ nông sản hoặc thực đơn tiệm đồ nguội.",
+      "street-tacos": "Bánh taco với củ cải, ngò, chanh xanh và sốt salsa trên chiếc bàn lát gạch tươi sáng. Hợp với quán taco, xe bán đồ ăn, thực đơn nhà hàng Mexico hoặc lễ hội ẩm thực đường phố.",
+      "spice-market": "Những bát và đống nghệ, ớt bột paprika, nghệ tây và bạch đậu khấu tại một gian hàng chợ, nhìn từ trên xuống. Phù hợp cho nhà hàng Ấn Độ, cửa hàng gia vị hoặc lớp nấu ăn.",
+      "dim-sum": "Những xửng tre đựng há cảo, bánh bao và shumai cùng tách trà và làn hơi nước bốc lên. Phù hợp cho nhà hàng dim sum, quán đồ ăn mang đi kiểu Trung, quán trà hoặc lễ hội ẩm thực.",
+      "talavera": "Đồ gốm trắng bóng được vẽ những bông hoa đậm nét bằng màu xanh cobalt, vàng và xanh lá, theo phong cách Talavera của Mexico. Hợp với nhà hàng Mexico, cửa hàng gốm, nơi bán gạch ốp hoặc một gian hàng ở chợ.",
+      "papel-picado": "Từng hàng cờ giấy cắt nhiều màu với họa tiết hoa khoét rỗng, giăng ngang một sân trong đầy nắng. Phù hợp cho lễ hội fiesta, nhà hàng Mexico, sự kiện Ngày của người chết hoặc thiệp mời tiệc.",
+      "zellige": "Những viên gạch thủ công bóng màu ngọc lục bảo, xanh cobalt và trắng xếp thành các ngôi sao tám cánh, theo phong cách zellige của Maroc. Hợp với cửa hàng gạch ốp, nhà hàng Maroc, nhà tắm hammam hoặc nhà nghỉ.",
+      "azulejo": "Những viên gạch men xanh trắng vẽ tay với hoa lá cầu kỳ, theo phong cách azulejo của Bồ Đào Nha. Hợp với quán cà phê Bồ Đào Nha, cửa hàng gạch ốp, nhà hàng hải sản hoặc sách hướng dẫn du lịch.",
+      "wax-print": "Những vòng tròn, chiếc lá và hình khối đậm nét với màu cam, xanh mòng két, vàng và đen, theo phong cách vải in sáp Tây Phi. Phù hợp cho thương hiệu thời trang, cửa hàng vải, lễ hội hoặc nhà hàng.",
+      "truck-art": "Hoa lá rực rỡ, chim công và viền hình học với màu đỏ, xanh lá, vàng và xanh dương bóng, theo phong cách tranh vẽ trên xe tải ở Nam Á. Hợp với quán ăn đường phố, quán chai, lễ hội hoặc thương hiệu nhiều màu sắc.",
+      "iznik": "Gạch men Ottoman với hoa tulip, hoa cẩm chướng và lá màu xanh ngọc, xanh cobalt và đỏ cà chua trên nền trắng. Hợp với nhà hàng Thổ Nhĩ Kỳ, cửa hàng gốm sứ, bảo tàng hoặc tour di sản.",
+      "blue-white-porcelain": "Họa tiết hoa sen cuộn và mây vẽ bằng màu xanh cobalt trên nền sứ trắng bóng. Phù hợp cho nhà hàng Trung Hoa, quán trà, cửa hàng đồ cổ hoặc bảo tàng.",
+      "shibori": "Vải cotton nhuộm chàm với các họa tiết gấp và buộc màu xanh đậm và trắng, theo phong cách shibori của Nhật Bản. Hợp với xưởng dệt, thương hiệu quần áo, cửa hàng Nhật hoặc xưởng nhuộm.",
+      "batik": "Hoa và chim tạo bằng kỹ thuật cản sáp với màu chàm, nâu và kem cùng những đường nứt mảnh, theo phong cách batik của Indonesia. Hợp với cửa hàng vải, nhà hàng Indonesia, thương hiệu thời trang hoặc hội chợ thủ công.",
+      "christmas-ornaments": "Những quả cầu thủy tinh, cành thông, quả mọng đỏ và dây đèn vàng lấp lánh mờ ảo nhẹ nhàng. Phù hợp cho thiệp Giáng sinh, thực đơn ngày lễ, nhãn quà tặng hoặc đợt giảm giá tháng 12.",
+      "winter-cabin": "Một căn nhà gỗ phủ tuyết về đêm với ánh đèn ấm áp, cây thông Noel và tuyết rơi. Hợp với thiệp mời Giáng sinh, nhà nghỉ trượt tuyết, chợ mùa đông hoặc nhà cho thuê dịp lễ.",
+      "halloween": "Những chiếc đèn bí ngô phát sáng trong vườn bí dưới trăng tròn, vừa rùng rợn vừa dễ thương. Phù hợp cho tiệc Halloween, nhà ma, cửa hàng hóa trang hoặc thực đơn tháng 10.",
+      "spring-blossom": "Những hàng anh đào nở rộ ven kênh, cánh hoa bay lả tả trong ánh sáng hồng dịu. Phù hợp cho lễ hội mùa xuân, cửa hàng hoa hoặc đám cưới. Các sắc hồng nhạt có độ tương phản thấp, nên hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "diwali": "Hàng trăm ngọn đèn dầu lung linh, họa tiết rangoli và vòng hoa vạn thọ trong sân vào ban đêm. Hợp với thiệp Diwali, hộp kẹo ngọt, thực đơn lễ hội hoặc buổi lễ mừng của cộng đồng.",
+      "lunar-new-year": "Đèn lồng giấy đỏ và hoa mai với điểm nhấn vàng ánh kim trong ánh sáng lễ hội ấm áp. Hợp với thiệp Tết Nguyên đán, bao lì xì, thực đơn lễ hội của nhà hàng hoặc đoàn diễu hành.",
+      "valentines": "Hoa hồng đỏ và hồng, cánh hoa và sô cô la hình trái tim trên nền lụa màu kem. Phù hợp cho thiệp Valentine, cửa hàng hoa, hộp sô cô la hoặc bữa tối cho hai người.",
+      "easter-eggs": "Những quả trứng sơn màu pastel trong chiếc tổ cùng hoa tulip và hoa cúc dại dưới ánh sáng buổi sáng dịu nhẹ. Hợp với trò săn trứng Phục sinh, tiệm bánh hoặc đợt giảm giá mùa xuân. Các màu pastel có độ tương phản thấp, nên hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "holi": "Những đám mây bột màu hồng, vàng, xanh lá và xanh dương tung bay trên nền tường trắng. Hợp với tiệc Holi, lễ hội mùa xuân, sự kiện khiêu vũ hoặc thương hiệu nhiều màu sắc.",
+      "summer-beach": "Những chiếc dù sọc, một tấm ván lướt sóng và vỏ sò bên làn nước xanh ngọc trong vắt trong một ngày nắng. Phù hợp cho quầy bar bên bãi biển, xe kem, trường dạy lướt sóng hoặc đợt giảm giá mùa hè.",
+      "harvest-table": "Bí ngô, táo, lúa mì, nến và lá mùa thu trên nền vải lanh trong ánh sáng vàng ấm áp. Hợp với bữa tối Lễ Tạ ơn, lễ hội mùa gặt, cửa hàng nông trại hoặc thực đơn mùa thu.",
+      "mid-autumn": "Những chiếc đèn lồng giấy lung linh, bánh trung thu và hoa mộc tê dưới vầng trăng tròn. Hợp với thiệp Tết Trung thu, hộp bánh trung thu, tiệm bánh hoặc buổi rước đèn.",
+      "ramadan-lanterns": "Những chiếc đèn lồng đồng chạm trổ tinh xảo tỏa sáng bên trăng lưỡi liềm, chà là và lớp vải mềm. Phù hợp cho thiệp mời iftar, thiệp Eid, thực đơn Ramadan của nhà hàng hoặc hộp chà là.",
+      "hanukkah": "Một chân đèn menorah lung linh với nến xanh và trắng, con quay dreidel bạc và những đồng xu vàng. Hợp với thiệp Hanukkah, thiệp mời tiệc, nhãn quà tặng hoặc đợt giảm giá dịp lễ.",
+      "new-year-fireworks": "Pháo hoa vàng rực nổ trên đường chân trời thành phố lúc nửa đêm, phản chiếu xuống dòng sông. Hợp với tiệc đêm giao thừa, sự kiện đếm ngược, quán bar hoặc thiệp chúc mừng.",
+      "winter-frost": "Những tinh thể băng giá và bông tuyết trên ô cửa sổ với sắc xanh băng và trắng. Phù hợp cho đợt giảm giá mùa đông, sân trượt băng hoặc thiệp ngày lễ. Xanh nhạt trên nền trắng có độ tương phản thấp, nên hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "sunken-city": "Những cột đá cẩm thạch của một thành phố chìm giữa san hô và cá, với những tia nắng chiếu xuống từ mặt nước. Hợp với thủy cung, sách giả tưởng, cửa hàng đồ lặn hoặc tiệc theo chủ đề.",
+      "floating-islands": "Những hòn đảo lơ lửng với thác nước, sườn đồi xanh và tàn tích cổ trên bầu trời trong sáng. Phù hợp cho trò chơi, sách giả tưởng, công viên giải trí hoặc sự kiện game.",
+      "sky-castle": "Một tòa lâu đài trắng với những ngọn tháp cao trên đám mây, phía trên hoàng hôn vàng rực. Hợp với tiểu thuyết giả tưởng, tiệc thiếu nhi, đám cưới hoặc buổi ra mắt trò chơi.",
+      "dragon-lair": "Một chú rồng đang ngủ trên đống tiền vàng trong hang động rộng lớn được chiếu sáng bởi những viên pha lê phát sáng. Phù hợp với cửa hàng board game, sách giả tưởng, câu lạc bộ game bàn hoặc đêm chơi game.",
+      "crystal-cave": "Hang động rộng lớn với những tinh thể khổng lồ màu tím và xanh lam cùng các luồng ánh sáng. Phù hợp với cửa hàng pha lê, game giả tưởng, buổi biểu diễn ảo thuật hoặc câu lạc bộ đêm.",
+      "glowing-mushrooms": "Khu rừng huyền diệu với nấm phát sáng, đom đóm và rêu lúc chập choạng tối. Phù hợp với sách giả tưởng, lễ hội, giờ kể chuyện cho trẻ em hoặc phòng trốn thoát.",
+      "steampunk": "Phòng máy với bánh răng đồng thau, ống đồng và đồng hồ đo dưới ánh đèn ấm áp. Phù hợp với thợ đồng hồ, không gian sáng tạo, hội nghị steampunk hoặc nhà sản xuất bia thủ công.",
+      "space-nebula": "Tinh vân đầy màu sắc với các vì sao và một hành tinh có vành đai giữa không gian sâu thẳm. Phù hợp với cung thiên văn, hội chợ khoa học, sách khoa học viễn tưởng hoặc buổi ra mắt công nghệ.",
+      "ice-palace": "Cung điện băng lấp lánh với những tòa tháp đóng băng và nhũ băng trong ánh sáng xanh nhạt cùng tuyết rơi nhẹ. Phù hợp với tiệc mùa đông hoặc buổi trình diễn trượt băng. Các tông xanh nhạt có độ tương phản thấp, nên hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm.",
+      "alien-planet": "Một hành tinh kỳ lạ với những loài cây giống san hô, hai mặt trăng và bầu trời màu pastel. Phù hợp với sách khoa học viễn tưởng, game, bảo tàng khoa học hoặc tiệc chủ đề không gian.",
+      "potion-shop": "Cửa hàng của phù thủy với các kệ đầy lọ thuốc phát sáng, thảo mộc khô, nến và sách cũ. Phù hợp với quầy bar cocktail, phòng trốn thoát, hiệu sách hoặc tiệc Halloween.",
+      "fairy-village": "Những ngôi nhà nấm có cửa tròn, đèn lồng và hoa trong khu vườn phủ rêu. Phù hợp với tiệc thiếu nhi, cửa hàng đồ chơi, trung tâm cây cảnh hoặc sách thiếu nhi.",
+      "surreal-dreamscape": "Cầu thang dẫn vào những đám mây hồng, một ô cửa đơn độc trên mặt biển lặng và vầng trăng nhạt khổng lồ. Phù hợp với phòng tranh, buổi ra mắt âm nhạc hoặc đêm thơ. Các tông pastel có độ tương phản thấp, nên hãy tăng độ hiển thị của mã QR nếu điện thoại đọc chậm."
+    }
+  },
+  "mockups": {
+    "seeItOn": "Xem trên…",
+    "title": "Xem thực tế",
+    "description": "Mã của bạn trên các vật dụng thật, với đúng kích thước in của từng loại. Bạn có thể tải xuống bất kỳ mẫu nào dưới dạng PNG.",
+    "sceneOf": "{index, number} trên {count, number}",
+    "previous": "Cảnh trước",
+    "next": "Cảnh tiếp",
+    "preparing": "Đang đặt mã của bạn…",
+    "couldntMake": "Không thể đặt mã của bạn vào cảnh này. Vui lòng thử lại.",
+    "printedAtCm": "In rộng {width, number} cm",
+    "printedAtIn": "In rộng {width, number} inch",
+    "scansFrom": {
+      "cm": "quét được từ khoảng {distance, number} cm",
+      "m": "quét được từ khoảng {distance, number} m",
+      "in": "quét được từ khoảng {distance, number} inch",
+      "ft": "quét được từ khoảng {distance, number} ft"
+    },
+    "tooDense": "Ở kích thước này, mỗi chấm là {module, number} mm, nhỏ hơn mức {min, number} mm mà điện thoại cần. Hãy rút ngắn nội dung hoặc in lớn hơn.",
+    "downloadSize": "PNG, {width, number, ::group-off} × {height, number, ::group-off} px",
+    "download": "Tải xuống PNG",
+    "downloaded": "Đã tải xuống mẫu",
+    "subjects": {
+      "tableTent": {
+        "name": "Standee bàn",
+        "alt": "Một standee gấp trên bàn quán cà phê, với mã QR của bạn được in ở mặt trước"
+      },
+      "menu": {
+        "name": "Thực đơn",
+        "alt": "Một tấm thực đơn trên bàn nhà hàng mặt đá đen, với mã QR của bạn được in ở gần phía dưới"
+      },
+      "poster": {
+        "name": "Áp phích",
+        "alt": "Một áp phích A2 có khung treo trên tường, với mã QR của bạn được in trên đó"
+      },
+      "flyer": {
+        "name": "Tờ rơi",
+        "alt": "Một tờ rơi A5 được ghim trên bảng gỗ mềm, với mã QR của bạn được in trên đó"
+      },
+      "businessCard": {
+        "name": "Danh thiếp",
+        "alt": "Một tấm danh thiếp với mã QR của bạn được in trên đó"
+      },
+      "productLabel": {
+        "name": "Nhãn sản phẩm",
+        "alt": "Một hộp sản phẩm bằng giấy kraft, với mã QR của bạn trên nhãn vuông ở mặt trước"
+      },
+      "shippingBox": {
+        "name": "Hộp vận chuyển",
+        "alt": "Một chiếc hộp giấy carton vận chuyển có mã QR của bạn trên nhãn ở mặt trên"
+      },
+      "tee": {
+        "name": "Áo phông",
+        "alt": "Một chiếc áo phông màu xám được đặt phẳng, có mã QR của bạn in trước ngực"
+      },
+      "toteBag": {
+        "name": "Túi tote",
+        "alt": "Một chiếc túi tote bằng vải canvas treo trên tường, có mã QR của bạn in ở mặt trước"
+      },
+      "laptopSticker": {
+        "name": "Hình dán laptop",
+        "alt": "Một chiếc laptop đang đóng, có mã QR của bạn trên miếng dán vuông ở nắp máy"
+      },
+      "shopWindow": {
+        "name": "Cửa kính cửa hàng",
+        "alt": "Một cửa kính cửa hàng có mã QR của bạn trên miếng decal dán trên kính"
+      },
+      "sidewalkSign": {
+        "name": "Biển hiệu vỉa hè",
+        "alt": "Một biển hiệu vỉa hè bằng gỗ trước quán cà phê, có mã QR của bạn trên tấm áp phích"
+      },
+      "eventTicket": {
+        "name": "Vé sự kiện",
+        "alt": "Một tấm vé sự kiện bằng giấy có mã QR của bạn in trên phần cuống vé"
+      },
+      "weddingInvitation": {
+        "name": "Thiệp cưới",
+        "alt": "Một tấm thiệp cưới màu kem đặt trên khăn trải bàn bằng vải lanh, có mã QR của bạn in trên đó"
+      },
+      "nameBadge": {
+        "name": "Thẻ tên",
+        "alt": "Một thẻ tên đeo trên dây đeo, có mã QR của bạn in trên thẻ"
+      },
+      "coaster": {
+        "name": "Lót ly",
+        "alt": "Một chiếc lót ly đặt trên quầy bar, có mã QR của bạn in trên đó"
+      },
+      "wifiCard": {
+        "name": "Thẻ Wi-Fi",
+        "alt": "Một tấm thẻ nhỏ trong giá đỡ bằng gỗ trên quầy quán cà phê, có mã QR của bạn in trên đó"
+      },
+      "postcard": {
+        "name": "Bưu thiếp",
+        "alt": "Một tấm bưu thiếp trên bàn làm việc, có mã QR của bạn in trên đó"
+      }
     }
   }
 }

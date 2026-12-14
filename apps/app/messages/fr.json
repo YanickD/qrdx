@@ -205,6 +205,7 @@
           "scanEmails": "Un e-mail à chaque palier de scans atteint, plus un récapitulatif hebdomadaire",
           "linkControls": "Mots de passe, dates de début et de fin, et limites de scans",
           "aiArt": "{aiArt, plural, one {# image d’art IA} other {# images d’art IA}} par mois",
+          "readyArt": "{readyArt, plural, one {# design prêt à l’emploi} other {# designs prêts à l’emploi}} par mois depuis la galerie d’art IA",
           "unlimited": "QR codes dynamiques, pages hébergées et historique des scans illimités"
         },
         "business": {
@@ -1464,6 +1465,105 @@
       "label": "Exemple de conversation : l’assistant envoie une requête, appelle l’outil {tool} de QRdx et affiche le QR code obtenu."
     }
   },
+  "qrScenes": {
+    "metaTitle": "Scènes QR code en 3D",
+    "metaDescription": "Collez un lien, choisissez une petite scène 3D et tournez-la face à vous : ses éléments s’alignent en un QR code fonctionnel pour votre lien. Gratuit, sans compte, et rien n’est stocké.",
+    "crumb": "Scènes QR code",
+    "title": "Scènes QR code en 3D",
+    "intro1": "Collez un lien et choisissez une petite scène 3D. En biais, c’est une scène ; tournez-la face à vous et ses éléments s’alignent en un QR code fonctionnel pour votre lien.",
+    "intro2": "Partagez-la, ou téléchargez l’image pour la publier. C’est gratuit, sans compte, et rien de ce que vous saisissez n’est stocké.",
+    "toolLabel": "Créateur de scènes QR code",
+    "howTitle": "Comment ça marche",
+    "howSub": "La scène est construite à partir de votre code, donc le code est présent depuis le début : vous ne le voyez que lorsque la scène est face à vous.",
+    "steps": {
+      "linkTitle": "Collez un lien",
+      "linkText": "Tout lien web commençant par https:// ou http://, jusqu’à {max, number} caractères. Il est placé dans le code exactement tel que vous l’avez saisi : ni lien court, ni redirection.",
+      "sceneTitle": "Choisissez une scène",
+      "sceneText": "Chaque élément de la scène repose sur une suite de carrés sombres du code, et le sol correspond aux carrés clairs. Les murs, les fenêtres, les tranches des pages et les rubans se trouvent sur les côtés.",
+      "turnTitle": "Tournez-la face à vous",
+      "turnText": "Cliquez ou touchez la scène, appuyez sur Espace, ou faites glisser dessus. Vue de face, les côtés disparaissent et le dessus des éléments forme le code : un appareil photo de téléphone peut alors le lire.",
+      "shareTitle": "Partagez ou téléchargez",
+      "shareText": "Le lien de partage conserve votre lien après le # dans l’adresse, une partie que les navigateurs n’envoient jamais à un serveur : il reste donc dans le navigateur. Rien n’est stocké, et il n’y a pas de compte."
+    },
+    "facts": {
+      "static": "Un simple QR code statique pour votre lien, exactement tel que saisi",
+      "stored": "Rien n’est stocké, et il n’y a pas de compte",
+      "hash": "Le lien de partage conserve votre lien après le #, il reste donc dans le navigateur"
+    },
+    "faqTitle": "FAQ sur les scènes QR code",
+    "faq": {
+      "scanQuestion": "Le code de la scène est-il vraiment scannable ?",
+      "scanAnswer": "Oui, une fois la scène face à vous. Le dessus des éléments correspond exactement aux carrés sombres du code : un appareil photo de téléphone peut donc le lire à l’écran ou sur une image téléchargée lorsque la scène était face à vous. En biais, c’est une scène, pas un code.",
+      "privateQuestion": "Mon lien est-il stocké ou envoyé quelque part ?",
+      "privateAnswer": "Non. La scène est dessinée dans votre navigateur, et votre lien n’est ni envoyé à QRdx ni enregistré. Le lien de partage le transporte après le # dans l’adresse, une partie que les navigateurs n’envoient jamais à un serveur.",
+      "codeQuestion": "Que contient le code ?",
+      "codeAnswer": "Votre lien exactement tel que vous l’avez saisi : ni lien court, ni redirection, ni suivi. C’est un QR code statique : il fonctionne tant que le lien fonctionne, et ses scans ne sont pas comptés.",
+      "changeQuestion": "Puis-je changer le lien plus tard ?",
+      "changeAnswer": "Non. Le lien est dans le code lui-même : un nouveau lien nécessite donc une nouvelle scène. Pour modifier la destination d’un code après l’avoir partagé, utilisez un QR code dynamique, qui nécessite un compte QRdx.",
+      "downloadQuestion": "Que puis-je télécharger ?",
+      "downloadAnswer": "La scène telle qu’elle apparaît à l’écran, en PNG de {size, number} × {size, number} pixels, et le code simple du même lien en PNG ou en SVG. Tournez la scène face à vous avant de télécharger l’image si elle doit être scannée.",
+      "linksQuestion": "Quels liens puis-je utiliser ?",
+      "linksAnswer": "Les liens web qui commencent par https:// ou http://, jusqu’à {max, number} caractères. Un lien plus long donne un code plus dense, avec des éléments plus petits, plus difficile à lire en tant que scène.",
+      "webglQuestion": "Pourquoi la scène ne s’affiche-t-elle pas ?",
+      "webglAnswer": "Les scènes sont dessinées avec WebGL, que certains navigateurs et appareils désactivent. Sans lui, la page affiche votre code simple et une image fixe de la scène dessinée pour {host}."
+    },
+    "scenes": {
+      "rooftops": {
+        "name": "Toits",
+        "line": "Un village sous la neige ; les toits d’ardoise forment le code."
+      },
+      "towers": {
+        "name": "Tours",
+        "line": "Un quartier de ville le soir ; les toits des tours forment le code."
+      },
+      "books": {
+        "name": "Livres",
+        "line": "Des piles de livres sur une table de lecture ; les couvertures forment le code."
+      },
+      "gifts": {
+        "name": "Cadeaux",
+        "line": "Des boîtes emballées sur du papier blanc ; les couvercles forment le code."
+      }
+    },
+    "tool": {
+      "linkLabel": "Votre lien",
+      "linkPlaceholder": "https://",
+      "linkHint": "Un lien web commençant par https:// ou http://, jusqu’à {max, number} caractères.",
+      "draw": "Créer la scène",
+      "example": "Exemple affiché pour {host}. Collez votre lien pour créer la vôtre.",
+      "errors": {
+        "empty": "Collez ou saisissez d’abord un lien.",
+        "notALink": "Ce n’est pas un lien web complet. Écrivez-le en entier, en commençant par https://",
+        "notHttp": "Seuls les liens web (https:// ou http://) peuvent figurer dans une scène.",
+        "tooLong": "Ce lien est trop long pour une scène. Utilisez-en un de {max, number} caractères maximum."
+      },
+      "sceneLegend": "Scène",
+      "canvasLabel": "Scène {scene}. Tournez-la face à vous",
+      "loading": "Dessin de la scène",
+      "stateAngle": "En biais",
+      "stateTurning": "Rotation",
+      "stateFacing": "Face à vous : scannez-le",
+      "turn": "Tourner face à moi",
+      "turnBack": "Revenir",
+      "turnHint": "Cliquez ou touchez la scène, appuyez sur Espace, ou faites glisser votre doigt ou le curseur dessus.",
+      "shareLegend": "Partager",
+      "copyLink": "Copier le lien",
+      "copied": "Copié",
+      "copyFailed": "Impossible de copier le lien. Copiez-le plutôt depuis la barre d’adresse.",
+      "share": "Partager",
+      "shareTitle": "Une scène de QR code",
+      "shareFailed": "Le partage ne s’est pas ouvert. Copiez plutôt le lien.",
+      "downloadLegend": "Télécharger",
+      "downloadPicture": "Image",
+      "downloadPictureNote": "Ce que vous voyez maintenant, {size, number} × {size, number} pixels",
+      "downloadCodePng": "QR code simple en PNG",
+      "downloadCodeSvg": "QR code simple en SVG",
+      "downloadFailed": "Le téléchargement a échoué. Réessayez.",
+      "fallbackNote": "Ce navigateur ne peut pas afficher les scènes 3D (WebGL est désactivé ou absent). Voici donc votre QR code simple et une image de la scène.",
+      "fallbackCode": "Votre QR code simple",
+      "fallbackExample": "Exemple : cette scène dessinée pour {host}"
+    }
+  },
   "ai": {
     "metaTitle": "Générateur de QR code IA : créez des QR codes à partir d’un prompt",
     "metaDescription": "Décrivez un QR code et l’IA de QRdx le conçoit, le corrige jusqu’à ce que le score de scan soit Excellent, puis vous demande avant de modifier votre éditeur. Les comptes gratuits disposent de {count, number} requêtes d’IA par mois.",
@@ -1538,7 +1638,8 @@
       "featured": "À la une",
       "all": "Tous",
       "someStyles": "{shown, number} styles sur {total, number}.",
-      "allStyles": "{total, number} styles."
+      "allStyles": "{total, number} styles.",
+      "aboutStyle": "À propos du style {name}"
     },
     "aiArtResult": {
       "yourQrArtWillAppear": "Votre QR art apparaîtra ici",
@@ -1791,7 +1892,46 @@
           "3xl": "Affiche"
         },
         "finishedSize": "Taille finale : {width} × {height}",
-        "finishedSizeOnPage": "Taille finale : {width} × {height} (page {pageWidth} × {pageHeight})"
+        "finishedSizeOnPage": "Taille finale : {width} × {height} (page {pageWidth} × {pageHeight})",
+        "threeD": {
+          "tile": "3D",
+          "hint": "Une image 3D du code, ou un modèle à imprimer sur une imprimante 3D.",
+          "kind": "Créer",
+          "picture": "Image 3D",
+          "print": "Modèle d’impression 3D",
+          "pictureHint": "Le code sous forme de blocs en relief, pour les présentations, les sites et les publications. Le dessus des blocs porte le code, il reste donc scannable.",
+          "eyesRedrawn": "En 3D, les yeux sont dessinés en carrés arrondis pour que le code soit scannable. Votre design ne change pas.",
+          "printHint": "Une plaque de base avec les modules en relief, dimensionnée en millimètres. Les modules sont carrés et la zone du logo est laissée dégagée.",
+          "raised": "Relief",
+          "raiseDark": "Modules sombres",
+          "raiseLight": "Modules clairs",
+          "blockHeight": "Hauteur des blocs",
+          "heights": {
+            "low": "Basse",
+            "medium": "Moyenne",
+            "high": "Haute"
+          },
+          "view": "Vue",
+          "viewFront": "Face",
+          "viewCorner": "Angle",
+          "file": "Fichier",
+          "basePlate": "Plaque de base",
+          "moduleSize": "Modules de {module} mm · scan à partir d’environ {distance} cm",
+          "moduleHeight": "Hauteur des modules",
+          "base": "Base",
+          "stl": "STL · une pièce",
+          "threeMf": "3MF · deux couleurs",
+          "stlHint": "Une seule pièce pleine : la plaque et les modules fusionnés.",
+          "oneColor": "Une impression d’une seule couleur ne se scanne pas : changez de filament à {base} mm, là où les modules commencent, ou téléchargez le 3MF.",
+          "threeMfHint": "La plaque et les modules en deux pièces aux couleurs du code, pour les imprimantes à plusieurs filaments.",
+          "widthRange": "Saisissez une largeur comprise entre {min} et {max} mm",
+          "cantEncode": "Ajoutez du contenu pour créer un modèle.",
+          "previewFailed": "L’aperçu n’a pas pu être généré.",
+          "previewPicture": "Image 3D du QR code",
+          "previewPrint": "Le modèle 3D à imprimer, vu de face",
+          "pictureFormat": "Image 3D · {file}",
+          "totalHeight": "Hauteur"
+        }
       },
       "editButton": {
         "edit": "Modifier",
@@ -2147,6 +2287,45 @@
         "couldntPrepareThePrintSize": "Impossible de préparer l’image au format d’impression",
         "nowAnImageQrCode": "C’est maintenant un Image QR",
         "couldntTurnThisImageInto": "Impossible de transformer cette image en Image QR"
+      },
+      "artPrint": {
+        "printPng": "PNG pour impression",
+        "printPngDetail": "{size, number, ::group-off} px, {cm, number, ::precision-integer} cm",
+        "printPack": "Pack d’impression",
+        "printPackDetail": "ZIP, 5 fichiers",
+        "downloadPrintPng": "Télécharger le PNG d’impression",
+        "downloadPrintPack": "Télécharger le pack d’impression",
+        "description": "L’art IA est une image : le PNG, une copie à la taille d’impression, ou le pack d’impression avec un PDF et le code simple en SVG. Pour l’art lui-même en SVG, PDF ou EPS, utilisez Use as Image QR.",
+        "printNote": "{cm, number, ::precision-integer} cm de large à 300 dpi. Le code est rendu de nouveau net à cette taille et son scan est vérifié avant que vous le receviez. Réalisé dans votre navigateur, en quelques secondes.",
+        "packNote": "Avec lui : la même image en page PDF, un JPG de {web, number, ::group-off} px pour le web, le code simple en SVG et un fichier README.",
+        "didntPass": "La copie à la taille d’impression n’a pas réussi la vérification du scan",
+        "downloadDelivered": "Téléchargez plutôt l’image de {width, number, ::group-off} px.",
+        "couldntPrepare": "Impossible de préparer les fichiers d’impression",
+        "step": {
+          "locate": "Repérage du code…",
+          "resample": "Agrandissement de l’art…",
+          "correct": "Affinage du code…",
+          "check": "Vérification du scan…",
+          "encode": "Écriture du PNG…",
+          "pack": "Assemblage des fichiers…"
+        },
+        "view": "Vue",
+        "art": "Art",
+        "plainCode": "Code simple",
+        "plainCodeAlt": "Le QR code simple que contient cette illustration, encodant {text}",
+        "readme": {
+          "title": "Pack d’impression d’art IA {brand}",
+          "inside": "Contenu :",
+          "png": "{file} : l’illustration, {size, number, ::group-off} × {size, number, ::group-off} px à 300 dpi, soit {cm, number, ::precision-integer} cm ({inches, number, ::.#} po) de large à l’impression. Son code a été rendu de nouveau net à cette taille et son scan a été vérifié.",
+          "pdf": "{file} : la même image sur une page de {cm, number, ::precision-integer} × {cm, number, ::precision-integer} cm, pour un imprimeur.",
+          "jpg": "{file} : une copie de {size, number, ::group-off} px pour les sites web et les publications sur les réseaux sociaux.",
+          "svg": "{file} : le QR code simple que contient l’illustration, en vectoriel, pour quand vous avez besoin du code seul.",
+          "self": "{file} : cette note.",
+          "distance": "Imprimé sur {cm, number, ::precision-integer} cm de large, le code est lisible par les téléphones à environ {metres, number, ::.#} m ({feet, number, ::precision-integer} ft). Imprimé plus petit, il faut s’en approcher davantage.",
+          "larger": "Pour l’imprimer plus grand, agrandissez le PNG ou le PDF dans votre application d’impression ou de mise en page. Le code reste net et se scanne de plus loin, mais l’image devient moins nette, car elle est agrandie à partir d’une image de {source, number, ::group-off} px : à {largerCm, number, ::precision-integer} cm de large, elle s’imprime à {largerDpi, number} dpi, ce qui convient pour une affiche vue à quelques pas.",
+          "opens": "Le code ouvre : {text}",
+          "madeWith": "Créé avec {brand}."
+        }
       },
       "aiArtPanel": {
         "style": "Style",
@@ -5891,9 +6070,6 @@
             "nfcLinkCopied": "Lien NFC copié"
           }
         },
-        "page": {
-          "allCodes": "Tous les codes"
-        },
         "import": {
           "page": {
             "allCodes": "Tous les codes",
@@ -6220,7 +6396,6 @@
           "savedFromPage": "{count, plural, one {{names} est conservé depuis l’époque où ce code ouvrait une page hébergée. Les liens de site web ne le chargent pas. Il fonctionne de nouveau si vous revenez en arrière avec Changer le type.} other {{names} sont conservés depuis l’époque où ce code ouvrait une page hébergée. Les liens de site web ne les chargent pas. Ils fonctionnent de nouveau si vous revenez en arrière avec Changer le type.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Page hébergée",
           "thePageThisCodeOpened": "La page ouverte par ce code a été supprimée : les scans affichent donc « introuvable ». Utilisez Changer de type pour le rediriger vers un lien de site web ou une nouvelle page.",
           "scansOpenTitle": "Les scans ouvrent «\\u00a0{title}\\u00a0» ({label}).",
           "scansOpenYourPage": "Les scans ouvrent votre page ({label})."
@@ -6275,16 +6450,10 @@
           "starts": "Début",
           "ends": "Fin"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Accès et planning"
-        },
         "overviewTab": {
-          "scans": "Scans",
-          "viewAnalytics": "Voir les analyses",
-          "options": "Options",
-          "total": "Total",
           "last7Days": "7 derniers jours",
-          "lastScan": "Dernier scan"
+          "lastScan": "Dernier scan",
+          "scansCount": "{count, plural, one {{value} scan} other {{value} scans}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Suivi des conversions",
@@ -6648,8 +6817,6 @@
         },
         "codeOverview": {
           "heldNote": "En attente de vérification de sécurité. Les liens des nouveaux comptes vers certains types d’adresses, comme les raccourcisseurs d’URL, les adresses IP ou les domaines trompeurs, sont vérifiés par une personne avant leur mise en ligne. Ce code est donc désactivé d’ici là. Ne l’imprimez pas encore. Des questions ? {email}",
-          "editLink": "Modifier le lien",
-          "changeType": "Changer de type",
           "shortLinkEncodedInThe": "Lien court (encodé dans le QR code)",
           "opens": "Ouvre",
           "editDesignInPlayground": "Modifier le design dans Playground",
@@ -6659,7 +6826,33 @@
           "frozenChoose": "Choisir les codes à garder",
           "howItWorks": "Comment ça marche",
           "editPage": "Modifier la page",
-          "openPage": "Ouvrir la page"
+          "openPage": "Ouvrir la page",
+          "codes": "Codes",
+          "breadcrumb": "Fil d’Ariane",
+          "copyLink": "Copier le lien",
+          "couldntCopy": "Impossible de copier le lien court",
+          "scansViewAnalytics": "{scans} : voir les statistiques",
+          "qrCode": "QR code"
+        },
+        "codeForm": {
+          "destinationUrl": "URL de destination",
+          "opens": "S’ouvre sur",
+          "title": "Titre",
+          "titlePlaceholder": "Chevalet de table, menu de printemps",
+          "notes": "Notes",
+          "notesPlaceholder": "Où il est imprimé, qui l’a demandé, ce qu’il faudra modifier ensuite",
+          "options": "Options",
+          "unsavedChanges": "Modifications non enregistrées",
+          "discard": "Annuler",
+          "save": "Enregistrer",
+          "viewOnly": "Vous avez un accès en lecture seule : ce code ne peut pas être modifié.",
+          "notesNotSaved": "Notes non enregistrées : {reason}",
+          "noConnection": "QRdx est injoignable.",
+          "createdBy": "Créé par {name} · {date}",
+          "created": "Créé le {date}",
+          "foldersFailed": "Impossible de charger les dossiers.",
+          "tagsFailed": "Impossible de charger les tags.",
+          "domainsFailed": "Impossible de charger les domaines personnalisés : le lien court ne peut pas être modifié pour le moment."
         },
         "codeQr": {
           "gifWouldNotScan": "Un GIF contient 256 couleurs et ce design en demande davantage : réduit à 256, il ne serait plus scannable. Téléchargez plutôt un PNG.",
@@ -7127,6 +7320,12 @@
           "createPage": "Créer la page",
           "uploadASmallerOneIn": "Importez-en un plus petit dans le design du code.",
           "yourLogoWasTooLarge": "Votre logo était trop volumineux pour être enregistré avec le code de la page."
+        },
+        "readyArtCard": {
+          "title": "Art IA prêt à l’emploi",
+          "description": "Ce code reprend un design de la galerie prête à l’emploi. Le fichier ici ne porte pas de mention Preview, donc il se scanne.",
+          "download": "Télécharger le PNG ({size, number} px)",
+          "designPage": "Page du design"
         },
         "nfcCard": {
           "nfcBusinessCard": "Carte de visite NFC",
@@ -9071,8 +9270,6 @@
       },
       "appSidebar": {
         "backToLabel": "Retour à {label}",
-        "expandSidebar": "Développer la barre latérale",
-        "collapseSidebar": "Réduire la barre latérale",
         "upgrade": "Passer à Pro",
         "upgradeToPro": "Passer à Pro",
         "codesUsed": "{used} codes dynamiques sur {limit}"
@@ -9161,6 +9358,15 @@
         "docs": "Docs",
         "help": "Centre d’aide",
         "support": "Contacter le support"
+      },
+      "twoStepPrompt": {
+        "title": "Activez la validation en deux étapes",
+        "body": "Après votre connexion, QRdx demande aussi une seconde étape : l’accès à votre e-mail ne suffit donc pas pour entrer dans votre compte et accéder à vos codes.",
+        "methods": "Utilisez une clé d’accès (empreinte digitale, visage ou verrouillage d’écran) ou un code issu d’une application d’authentification.",
+        "methodsApp": "Utilisez un code issu d’une application d’authentification sur votre téléphone.",
+        "backupCodes": "Vous recevez des codes de secours pour le jour où votre téléphone ou votre clé d’accès n’est pas avec vous.",
+        "notNow": "Plus tard",
+        "setUp": "Configurer la double étape"
       }
     },
     "workspaces": {
@@ -10304,6 +10510,7 @@
       "hostedPage": "Les pages hébergées vivent dans votre compte, vous pouvez donc les modifier après l’impression.",
       "aiArt": "L’art IA fonctionne avec un compte gratuit, qui inclut des images chaque mois.",
       "aiChat": "Le concepteur IA nécessite un compte gratuit. Les comptes gratuits disposent de {count, number} requêtes par mois.",
+      "claimArt": "Pour récupérer un design prêt à l’emploi, il faut un compte gratuit, qui inclut {count, plural, one {# design} other {# designs}}.",
       "uploadFrame": "Importer vos propres cadres nécessite un compte gratuit.",
       "publishFrame": "Partager un cadre avec la communauté nécessite un compte gratuit.",
       "communityAction": "Aimer, ajouter en favori, copier et publier des designs de la communauté nécessite un compte gratuit.",
@@ -10846,6 +11053,12 @@
       "description": "Un serveur MCP gratuit pour des QR codes stylisés, Wi-Fi, vCard et plus encore.",
       "footer": "Gratuit · Open source · Sans compte ni clé API"
     },
+    "qrScenes": {
+      "label": "Scènes QR",
+      "title": "Une scène 3D qui se transforme en votre QR code",
+      "description": "Collez un lien, choisissez une scène et tournez-la face à vous : ses éléments s’alignent pour former un QR code fonctionnel.",
+      "footer": "Gratuit · Sans compte · Rien n’est stocké"
+    },
     "playground": {
       "label": "Éditeur",
       "title": "Créez un QR code personnalisé",
@@ -10855,6 +11068,521 @@
       "scanReport": "Rapport de scans",
       "scansOverTimePlacesAndDevices": "Scans par période, lieu et appareil",
       "madeWithQrdx": "Créé avec QRdx"
+    }
+  },
+  "readyArt": {
+    "metaTitle": "QR codes artistiques IA prêts à l’emploi",
+    "metaDescription": "Des QR codes artistiques IA finalisés, chacun vérifié pour être scannable et dessiné sur son propre lien court. Réclamez-en un et il devient un QR code dynamique dans votre espace de travail, et personne d’autre ne l’a.",
+    "crumbAi": "IA",
+    "crumbArt": "Art IA",
+    "crumbGallery": "Prêts à l’emploi",
+    "title": "Codes d’art IA prêts à l’emploi",
+    "titleRest": "Finalisés et vérifiés pour le scan.",
+    "lede": "Chaque design est dessiné sur son propre lien court. Réclamez-en un et ce lien devient un QR code dynamique dans votre espace de travail, que vous dirigez où vous voulez. Personne d’autre n’a ce code.",
+    "allowance": "Gratuit inclut {free, plural, one {# design} other {# designs}}. Pro en inclut {pro, number} par mois et Business {business, number} par mois.",
+    "fromStudio": "Ou choisissez un design finalisé dans la <link>galerie de designs prêts à l’emploi</link>.",
+    "search": "Rechercher un design",
+    "searchLabel": "Rechercher parmi les designs prêts à l’emploi",
+    "category": "Catégorie",
+    "allCategories": "Toutes les catégories",
+    "style": "Style",
+    "allStyles": "Tous les styles",
+    "use": "Usage",
+    "anyUse": "Tout usage",
+    "color": "Couleur",
+    "anyColor": "Toute couleur",
+    "show": "Afficher",
+    "clear": "Effacer",
+    "results": "{count, plural, one {# design} other {# designs}}",
+    "empty": "Aucun design ne correspond à ces filtres.",
+    "emptyAll": "Il n’y a pas encore de designs prêts à l’emploi ici.",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {page, number} sur {pages, number}",
+    "ownTitle": "Envie d’avoir le vôtre ?",
+    "ownText": "Créez un art IA sur votre propre lien dans le studio. Chaque image utilise l’une de vos images d’art IA mensuelles.",
+    "ownButton": "Ouvrir le studio d’art IA",
+    "useCases": {
+      "menu": "Menus",
+      "poster": "Affiches",
+      "flyer": "Flyers",
+      "business-card": "Cartes de visite",
+      "packaging": "Emballages",
+      "event": "Événements",
+      "wedding": "Mariages",
+      "shop": "Boutiques",
+      "social": "Posts sociaux",
+      "travel": "Voyage"
+    },
+    "colors": {
+      "red": "Rouge",
+      "orange": "Orange",
+      "yellow": "Jaune",
+      "green": "Vert",
+      "teal": "Sarcelle",
+      "blue": "Bleu",
+      "purple": "Violet",
+      "pink": "Rose",
+      "brown": "Marron",
+      "black": "Noir",
+      "white": "Blanc",
+      "grey": "Gris"
+    },
+    "item": {
+      "metaTitle": "{title} : QR code d’art IA prêt à l’emploi",
+      "metaDescription": "{description} Un QR code d’art IA terminé, dans le style {style}, vérifié pour le scan. Réclamez-le en tant que QR code dynamique.",
+      "available": "Disponible",
+      "taken": "Pris",
+      "styleLabel": "Style",
+      "categoryLabel": "Catégorie",
+      "linkLabel": "Lien court",
+      "scanLabel": "Test de scan",
+      "scanValue": "{score, number} sur 100, {grade, select, great {Excellent} ok {Correct} other {Risqué}}",
+      "scanHow": "Conservé uniquement après avoir été scanné de trois façons : la vérification propre au pipeline d’art, zbar, et le score de scan sur lequel est évaluée la caméra d’un téléphone.",
+      "codeAlt": "Le QR code simple sous l’illustration, pour {link}, avec une étiquette Aperçu sur un coin",
+      "previewTag": "Aperçu",
+      "previewNote": "L’étiquette Aperçu empêche les images affichées ici d’être scannées tant que le design n’est pas réclamé. Le fichier que vous recevez n’a pas d’étiquette.",
+      "artAlt": "{description} Un QR code fonctionnel est intégré à l’image.",
+      "getTitle": "Ce que vous obtenez",
+      "get": {
+        "codeTitle": "Un QR code dynamique",
+        "code": "Un QR code dynamique avec ce lien court, dans l’espace de travail de votre choix. Il compte dans vos QR codes dynamiques.",
+        "editTitle": "À vous de le diriger",
+        "filesTitle": "Le fichier de l’image",
+        "onceTitle": "Unique en son genre",
+        "edit": "Dirigez-le où vous voulez et modifiez-le quand vous voulez ; ses scans sont comptés comme ceux de n’importe quel code.",
+        "files": "L’image en PNG de {size, number} px sans l’étiquette Aperçu, et le code dans votre tableau de bord avec les autres.",
+        "once": "Personne d’autre ne l’aura : le design quitte la galerie dès que vous le réclamez, et son lien n’est jamais attribué à quelqu’un d’autre."
+      },
+      "claim": "Réclamer ce design",
+      "signInToClaim": "Connectez-vous pour réclamer",
+      "left": "{remaining, number} sur {limit, number} restant{remaining, plural, one {} other {s}}{per, select, month { ce mois-ci} other {}}",
+      "usedFree": "Vous avez réclamé {limit, plural, one {le design inclus} other {les # designs inclus}} dans l’offre Gratuit.",
+      "usedMonth": "Vous avez réclamé les {limit, number} ce mois-ci. Plus le {date}.",
+      "seePlans": "Voir les offres",
+      "takenTitle": "Quelqu’un a réclamé ce design",
+      "takenText": "Il n’est plus dans la galerie et son lien appartient à cette personne. Créez-en un similaire dans le style {style} : cela utilise l’une de vos images d’art IA mensuelles.",
+      "makeLike": "Créer un design similaire",
+      "yoursTitle": "Ce design est à vous",
+      "yoursText": "C’est un QR code dynamique dans {workspace}.",
+      "openCode": "Ouvrir le code",
+      "download": "Télécharger l’image (PNG)",
+      "relatedTitle": "Dans le même style",
+      "relatedSub": "D’autres designs du même style et de la même catégorie.",
+      "dialog": {
+        "title": "Récupérer ce design",
+        "intro": "Son lien court devient un QR code dynamique dans votre espace de travail.",
+        "workspace": "Espace de travail",
+        "destination": "Destination du code (facultatif)",
+        "destinationHint": "Vous pourrez la modifier plus tard. Tant que vous ne l’avez pas définie, le code ouvre la page de ce design.",
+        "confirm": "Récupérer",
+        "claiming": "Récupération…",
+        "cancel": "Annuler",
+        "viewer": "Votre rôle dans cet espace de travail ne permet pas de créer des codes.",
+        "allowanceLeft": "{remaining, number} sur {limit, number} restants dans {workspace}{per, select, month { ce mois-ci} other {}}.",
+        "allowanceUsed": "{workspace} n’a plus de designs prêts à l’emploi{per, select, month { ce mois-ci} other {}}.",
+        "done": "C’est fait. Il s’agit désormais d’un QR code dynamique dans {workspace}."
+      },
+      "errors": {
+        "taken": "Quelqu’un d’autre vient de récupérer ce design.",
+        "allowance": "Les designs prêts à l’emploi de votre offre sont épuisés pour le moment.",
+        "codeLimit": "Cet espace de travail n’a plus de place pour un autre QR code dynamique. Archivez-en un ou passez à une offre supérieure.",
+        "destination": "Vérifiez le lien : il doit être une adresse web complète.",
+        "forbidden": "Votre rôle dans cet espace de travail ne permet pas de créer des codes.",
+        "generic": "Impossible de récupérer ce design. Veuillez réessayer."
+      }
+    }
+  },
+  "aiArtStyles": {
+    "metaTitle": "QR code {name} : un art IA qui se scanne",
+    "metaDescription": "Un QR code peint par l’IA dans le style {name}, vérifié pour se scanner avant que vous ne le téléchargiez. Les comptes gratuits disposent de {free, number} images par mois.",
+    "categoryMetaTitle": "Art de QR code {name} : {count, number} styles IA",
+    "categoryMetaDescription": "{count, number} styles d’art IA pour QR codes dans la catégorie {name}, chacun avec un aperçu qui se scanne. Choisissez-en un et QRdx y peint votre lien.",
+    "crumb": "Art QR par IA",
+    "title": "QR code {name}",
+    "more": "Ouvrez le studio avec ce style sélectionné et ajoutez votre lien. QRdx décode chaque image avant que vous ne la receviez, et une image qui ne se scanne pas n’est jamais livrée ni comptée.",
+    "make": "Créer un QR code dans ce style",
+    "allStyles": "Les {count, number} styles",
+    "facts": {
+      "free": "Les comptes gratuits disposent de {count, number} images par mois",
+      "checked": "Chaque image est décodée avant son téléchargement"
+    },
+    "previewName": "Art de QR code {name}",
+    "previewAlt": "Un QR code peint dans le style {name}",
+    "previewCaption": "Cet aperçu se scanne : il ouvre {link}.",
+    "howTitle": "Créez votre QR code {name}",
+    "steps": {
+      "open": {
+        "title": "Ouvrez le studio",
+        "text": "Le bouton ci-dessus ouvre le studio d’art IA avec {name} sélectionné et sa description déjà remplie."
+      },
+      "link": {
+        "title": "Ajoutez votre lien",
+        "text": "Saisissez le lien ou le texte que le code ouvre. Modifiez la description si vous souhaitez une autre scène."
+      },
+      "download": {
+        "title": "Téléchargez-le",
+        "text": "QRdx peint le code et décode chaque image. Testez celle que vous choisissez avec l’appareil photo d’un téléphone avant de l’imprimer."
+      }
+    },
+    "relatedTitle": "Autres styles {category}",
+    "relatedSub": "Chacun a une page comme celle-ci, avec un aperçu qui se scanne.",
+    "seeCategory": "Tous les styles {category}",
+    "categoryTitle": "Art de QR code {name}",
+    "categoryTitleRest": "{count, plural, one {# style IA} other {# styles IA}}",
+    "categoryStyles": "Styles {name}",
+    "openStudio": "Ouvrir le studio d’art IA",
+    "otherCategories": "Autres catégories",
+    "otherCategoriesSub": "Toutes les catégories de styles d’art IA, avec le nombre de styles de chacune.",
+    "og": {
+      "label": "Style d’art QR IA",
+      "categoryLabel": "Styles d’art QR IA",
+      "footer": "Scan vérifié"
+    },
+    "categories": {
+      "nature": {
+        "name": "Nature",
+        "description": "Paysages, fleurs et eau, des récifs coralliens et prairies aux lacs de montagne et aux aurores boréales. Ils conviennent aux jardineries, aux marques de plein air, aux boutiques de producteurs et à tout support imprimé pour le printemps ou l’été."
+      },
+      "animals": {
+        "name": "Animaux",
+        "description": "Animaux de compagnie et faune sauvage, des chats et chiots aux renards, tigres et manchots. Ils conviennent aux animaleries, aux vétérinaires, aux zoos, aux associations de protection de la nature et aux événements pour enfants."
+      },
+      "places": {
+        "name": "Lieux",
+        "description": "Villages et villes que l’on reconnaît au premier regard, comme un village de l’île grecque, les toits de Paris, Venise et une ruelle de Tokyo la nuit. Ils conviennent aux restaurants, aux hôtels, aux visites guidées et aux agences de voyages."
+      },
+      "architecture": {
+        "name": "Architecture",
+        "description": "Des bâtiments comme sujet : phares, temples, arches, bibliothèques, villas et béton brut. Ils conviennent aux hôtels, aux musées, aux architectes, à l’immobilier et à tout lieu dont le bâtiment fait l’histoire."
+      },
+      "painting": {
+        "name": "Peinture",
+        "description": "Scènes peintes à la main à l’huile, à la gouache, à l’aquarelle, au pastel ou à l’encre, et dans le style des écoles de peinture anciennes. Ils conviennent aux galeries, aux cours d’art, aux domaines viticoles et aux invitations imprimées."
+      },
+      "illustration": {
+        "name": "Illustration",
+        "description": "Mondes dessinés et modélisés : scènes de livre d’images, pixel art, vectoriel plat, low poly, argile et autocollants. Ils conviennent aux jeux, aux applications, aux marques pour enfants et aux emballages ludiques."
+      },
+      "photo": {
+        "name": "Photographie",
+        "description": "Photographies avec une technique visible, comme les vues de drone, le tilt-shift, l’infrarouge, les poses longues, le grain argentique et les cyanotypes. Ils conviennent au voyage, à la photographie et aux événements nocturnes."
+      },
+      "craft": {
+        "name": "Artisanat et textures",
+        "description": "Textures faites main : vitrail, mosaïque, laine, patchwork, broderie, papier, bois et marbre. Ils conviennent aux créateurs, aux salons d’artisanat, aux articles de maison et aux boutiques de cadeaux."
+      },
+      "pattern": {
+        "name": "Abstrait et motifs",
+        "description": "Motifs plats et surfaces abstraites, des aplats de couleur et formes Bauhaus aux imprimés textiles, feuilles holographiques et peinture coulée. Ils conviennent aux studios de design, aux étiquettes de mode et aux emballages."
+      },
+      "retro": {
+        "name": "Rétro et graphisme",
+        "description": "Des looks des décennies passées : diners des années 50, spirales des années 70, synthwave des années 80, vaporwave des années 90 et chrome Y2K, avec pop art et plans bleus. Ils conviennent aux bars, aux soirées musicales, aux boutiques vintage et au streetwear."
+      },
+      "food": {
+        "name": "Food et boissons",
+        "description": "Nourriture et boissons telles qu’elles apparaissent sur la table, des fruits et du pain aux ramen, sushis, tacos, cafés et matcha. Ils conviennent aux menus, aux chevalets de table, aux sacs à emporter et aux étiquettes alimentaires."
+      },
+      "culture": {
+        "name": "Traditions du monde",
+        "description": "Savoir-faire et motifs du monde entier, comme la poterie de Talavera, le zellige et les carreaux d’azulejo, le wax, le shibori et le batik. Ils conviennent aux restaurants, aux magasins de tissus et de carrelage, et aux festivals."
+      },
+      "seasonal": {
+        "name": "Saisons",
+        "description": "Fêtes et saisons, de Noël, du Nouvel An lunaire, de Diwali et du ramadan à Halloween, Pâques et Holi. Utilisez-les pour des cartes, des invitations, des menus de fête et des soldes saisonnières."
+      },
+      "fantasy": {
+        "name": "Fantasy et science-fiction",
+        "description": "Des lieux qui n’existent pas : cités englouties, îles flottantes, antres de dragons, boutiques de potions et planètes extraterrestres. Ils conviennent aux jeux, aux livres, aux escape games et aux fêtes à thème."
+      }
+    },
+    "styles": {
+      "coral-reef": "Eau turquoise, corail et poissons tropicaux, avec des rayons de soleil qui descendent à travers la mer. Il convient au flyer d’un club de plongée, à un billet d’aquarium ou à la carte d’un bar de plage.",
+      "sunflowers": "De grands tournesols jaunes sur un ciel d’été bleu profond, avec des détails nets. Il fonctionne sur le panneau d’un stand de ferme, une affiche de marché d’été ou un sachet de graines.",
+      "autumn-forest": "Des feuilles rouges et dorées au-dessus d’un chemin sinueux, avec une brume légère et des rayons de soleil. Utilisez-le pour une affiche d’événement d’automne, un panneau de sentier ou la carte de saison d’un café.",
+      "desert-dunes": "Des dunes de sable ondulantes au coucher du soleil, vues d’en haut, avec de longues ombres et un sable rippé. Il convient aux flyers de voyage, aux excursions dans le désert et aux emballages aux tons chauds.",
+      "maple-leaves": "Une canopée de feuilles d’érable rouges et orange éclairées à contre-jour par le soleil d’automne. Il convient à un salon de thé, à la carte d’un restaurant japonais ou à une invitation d’automne.",
+      "lavender-fields": "Des rangées de lavande violette à l’heure dorée, avec un arbre à l’horizon. Il fonctionne sur des étiquettes de savons et de bougies, une carte de fleuriste ou une invitation de mariage d’été.",
+      "tulip-fields": "Des bandes de tulipes rouges, roses, jaunes et blanches sous un ciel de printemps, avec un moulin à vent au loin. Utilisez-le pour une jardinerie, un salon des fleurs ou une affiche de soldes de printemps.",
+      "wildflower-meadow": "Coquelicots, marguerites et lavande dans une prairie dense, avec des abeilles et un flou doux. Il convient aux pots de miel, aux sachets de graines et aux étiquettes de fleuriste. Les pastels doux sont peu contrastés : augmentez la visibilité du QR si un téléphone tarde à le lire.",
+      "zen-garden": "Un bassin de koïs, des cerisiers en fleurs, des lanternes de pierre et de la mousse dans la lumière calme du matin. Il convient à un spa, un studio de yoga, un salon de thé ou un restaurant japonais.",
+      "lotus-pond": "Des fleurs de lotus roses et des feuilles rondes sur un étang immobile dans la brume du matin. Il convient à un spa, un cours de méditation ou une étiquette bien-être. La brume adoucit le contraste : augmentez la visibilité du QR si un téléphone tarde à le lire.",
+      "succulents": "Des rosettes de plantes grasses vert sauge, rose poudré et lilas, vues d’en haut. Il convient aux étiquettes d’une boutique de plantes, à la carte d’un café-jardin ou à un emballage pastel.",
+      "mountain-lake": "Un lac alpin limpide dans lequel se reflètent des sommets enneigés et des pins à l’heure dorée. Utilisez-le pour un hôtel, une école de ski, un magasin de plein air ou un panneau de sentier de randonnée.",
+      "northern-lights": "Une aurore verte et violette au-dessus d’un lac gelé et d’une forêt enneigée, de nuit. Il fonctionne sur une affiche de voyage, un billet d’excursion hivernale ou un flyer d’événement nocturne.",
+      "cozy-cats": "Deux chats duveteux blottis sur un plaid tricoté près d’une fenêtre ensoleillée. Il convient à un café à chats, une animalerie, une carte de rappel de vétérinaire ou un flyer d’adoption de refuge.",
+      "puppies": "Un panier de chiots golden retriever dans un jardin au printemps. Il fonctionne pour un toiletteur canin, une étiquette de nourriture pour animaux, une clinique vétérinaire ou une affiche de cours pour chiots.",
+      "red-fox": "Un renard roux dans une prairie enneigée à l’heure dorée, son pelage d’hiver éclairé à contre-jour. Il convient à un parc animalier, une marque de plein air ou une carte de vœux d’hiver.",
+      "parrots": "Des aras rouges et des perroquets parmi des feuilles tropicales, en rouge, bleu et jaune éclatants. Utilisez-le pour un zoo, la carte d’un bar tropical ou une affiche de festival d’été.",
+      "hummingbirds": "Des colibris chatoyants autour de fleurs tropicales rouges et orange. Il convient à une jardinerie, aux panneaux d’une réserve naturelle ou à la carte d’un fleuriste.",
+      "highland-cow": "Une vache highland roux et hirsute dans la bruyère violette sur une colline brumeuse. Elle fonctionne pour une ferme-boutique, une étiquette de produit écossais, la carte d’un pub ou une chambre d’hôtes à la campagne.",
+      "koi-pond": "Des koïs orange, blancs et noirs parmi des nénuphars, vus d’en haut. Il convient à un bar à sushis, un jardin japonais, un fournisseur de bassins ou la carte d’un restaurant paisible.",
+      "peacock-feathers": "Un gros plan de plumes de paon dans des tons bleu canard, émeraude et or. Il convient à un bijoutier, aux étiquettes d’une boutique, à une invitation de soirée ou à un emballage de luxe.",
+      "panda": "Un panda géant qui mange du bambou dans une forêt verte et brumeuse. Il fonctionne pour un zoo, un restaurant chinois, un événement pour enfants ou une association de protection de la faune.",
+      "snowy-owl": "Une chouette harfang blanche sur une branche givrée, avec de la neige qui tombe dans la forêt. Utilisez-le sur une carte d’hiver ou une vitrine de librairie. Le blanc sur blanc est peu contrasté : augmentez la visibilité du QR si un téléphone tarde à le lire.",
+      "hedgehog": "Un minuscule hérisson parmi des feuilles d’automne et des champignons, dans une lumière chaude. Il convient à une boutique pour enfants, une balade en forêt, une foire d’automne ou une étiquette de papeterie.",
+      "flamingos": "Une troupe de flamants roses qui pataugent dans un lagon turquoise. Il fonctionne pour un bar de plage, une invitation à une fête d’été, une carte de cocktails ou des étiquettes de maillots de bain.",
+      "honeybees": "Des abeilles sur des rayons de miel dorés dégoulinants de miel, dans une lumière ambrée et chaude. Il convient aux pots de miel, au stand d’un apiculteur, à une boulangerie ou à une ferme-boutique.",
+      "tiger": "Un tigre du Bengale qui se repose dans le feuillage vert de la jungle, ses rayures orange et noires sous un soleil tamisé. Utilisez-le pour un zoo, une équipe sportive, une association de protection de la faune ou un emballage audacieux.",
+      "penguins": "Une colonie de manchots sur des icebergs bleus dans une lumière polaire nette. Il convient à un aquarium, des soldes d’hiver, un événement pour enfants ou l’étiquette d’une boisson fraîche.",
+      "mediterranean-town": "Des maisons blanches aux dômes bleus sur une falaise au-dessus de la mer, avec des bougainvillées en plein soleil. Il fonctionne pour un restaurant grec, une agence de voyages ou une carte d’été.",
+      "paris-rooftops": "Toits de zinc et cheminées sous un lever de soleil rose, avec des balcons en fer forgé. Idéal pour une boulangerie ou un café à la française, une librairie ou une affiche de voyage.",
+      "alpine-village": "Un village de montagne enneigé au crépuscule, ses fenêtres illuminées parmi les sapins. Il convient à une station de ski, à la carte de réservation d’un chalet, à un marché de Noël ou à un menu d’hiver.",
+      "marrakech-souk": "Un marché marocain avec des lanternes en laiton, des tapis, des cônes d’épices et des paniers sous une lumière chaude. À utiliser pour un restaurant marocain, une boutique de tapis ou d’épices, ou un flyer de voyage.",
+      "cliffside-village": "Des maisons colorées étagées au-dessus d’un petit port, avec des bateaux de pêche sur une mer turquoise. Il convient à un restaurant italien, à un hôtel en bord de mer ou à une affiche de voyage estivale.",
+      "lisbon-tram": "Un tramway jaune gravit une rue pavée, entre des façades d’azulejos et des toits en terre cuite. Il fonctionne pour un café portugais, une visite de la ville, un guide de voyage ou une boutique de souvenirs.",
+      "aerial-farmland": "Des champs en patchwork aux verts et aux ors doux, des haies et une rivière sinueuse, vus d’un drone. Il convient à une ferme ou à une étiquette alimentaire. Les couleurs douces sont peu contrastées : augmentez la visibilité du QR si un téléphone tarde à le lire.",
+      "havana-street": "Des façades coloniales pastel, des volets en bois et une décapotable ancienne sous une chaude lumière des Caraïbes. Il convient à un bar cubain, à une soirée salsa, à une salle de concert ou à un flyer de voyage.",
+      "venice-canals": "Un canal paisible avec des gondoles, des palais pastel et de petits ponts, reflétés dans une eau verte. Il fonctionne pour un restaurant italien, un faire-part de mariage ou une affiche de voyage.",
+      "tokyo-alley": "Une étroite ruelle de Tokyo la nuit, avec des lanternes en papier, de petites devantures et des pavés mouillés. Il convient à un bar à ramen, au menu d’un izakaya ou à l’affiche d’un marché nocturne.",
+      "city-skyline": "Des gratte-ciel à l’heure bleue, dont les fenêtres illuminées se reflètent dans un fleuve. Il convient à un bureau, à un panneau immobilier, à un badge de conférence ou à une visite de la ville.",
+      "neon-city": "Une rue pluvieuse d’une ville du futur la nuit, pleine d’enseignes au néon et de reflets. Il fonctionne pour un événement gaming, un bar, un meetup tech ou un flyer de club.",
+      "lighthouse": "Un phare rouge et blanc sur un promontoire verdoyant au-dessus d’une mer bleu profond. Il convient à un café en bord de mer, à un club de voile, à un hôtel côtier ou à une visite du port.",
+      "painted-townhouses": "Une rue ensoleillée de maisons de ville peintes en rose, menthe, jaune et bleu ciel. Il fonctionne pour un agent immobilier, un guide de quartier, un magasin de peinture ou une fête de rue.",
+      "onion-domes": "Des bulbes d’église rayés et en spirale, rouges, verts, bleus et dorés, sur un ciel d’hiver. Il convient à un restaurant d’Europe de l’Est, à un marché d’hiver ou à une affiche de voyage.",
+      "pagoda-temple": "Une pagode en bois rouge parmi des érables d’automne, avec des lanternes de pierre et un chemin moussu. Il convient à un restaurant japonais, à un salon de thé, à un guide de voyage ou à une visite de temple.",
+      "moorish-arches": "Des arcs en fer à cheval sculptés, des carreaux colorés et un bassin réfléchissant sous une chaude lumière dorée. Il fonctionne pour un restaurant espagnol ou marocain, un hôtel ou une visite guidée.",
+      "grand-library": "De hautes bibliothèques en bois, des échelles coulissantes et des lampes en laiton sous un plafond voûté. Il convient à une librairie, à un événement en bibliothèque, à une école, à un club de lecture ou à la quatrième de couverture d’un livre.",
+      "modern-villa": "Une villa aux murs de verre avec une piscine à débordement, des terrasses en pierre blanche et des oliviers. Il convient à une location de vacances, à un architecte, à une annonce immobilière ou à un hôtel.",
+      "classical-columns": "Les colonnes de marbre blanc d’un temple antique sur un ciel bleu profond. Il fonctionne pour un musée, un cabinet d’avocats, une université ou un restaurant grec.",
+      "brutalist": "Un bâtiment en béton aux balcons répétitifs, aux ombres profondes et à la texture brute. Il convient à une conférence d’architecture, à un studio de design, à une galerie ou à une marque monochrome.",
+      "gothic-cathedral": "La façade d’une cathédrale gothique en pierre sombre, avec deux flèches, une rosace et des portails en ogive sur un ciel pâle. Il convient à une église, à un concert de chorale, à une visite du patrimoine ou à un musée d’histoire.",
+      "oil-painting": "Un phare sur une côte rocheuse au coucher du soleil, en peinture à l’huile épaisse, avec des coups de pinceau visibles. Il convient à une galerie, à un cours d’art, à un encadreur ou à un restaurant en bord de mer.",
+      "fauvist": "Une ville portuaire peinte dans des roses, des verts et des oranges audacieux et irréalistes, à la touche libre. Il fonctionne pour une foire d’art, une affiche de galerie ou un emballage coloré.",
+      "gouache-hills": "Des collines vallonnées, des cyprès et une route sinueuse en gouache en aplats : verts saturés, ocre et bleu. Il convient à un domaine viticole, à une épicerie fine italienne, à une affiche de voyage ou à une couverture de livre.",
+      "ukiyo-e": "Une grande vague avec une montagne au loin, en estampe japonaise sur bois, bleu et crème. Il convient à un bar à sushis, à un surf shop, à un café japonais ou à un imprimeur.",
+      "botanical-watercolor": "Des fleurs sauvages et des feuilles à l’aquarelle douce sur papier texturé. Il fonctionne pour un faire-part de mariage, un fleuriste, ou des étiquettes de thé et de savon. Le lavis pâle est peu contrasté : augmentez la visibilité du QR si un téléphone tarde à le lire.",
+      "soft-pastel": "Un champ de tournesols dessiné aux pastels tendres, avec des traits granuleux sur papier teinté. Il convient à un livre pour enfants, à un cours d’art ou à une carte de vœux. Les tons doux réduisent le contraste : augmentez la visibilité du QR si un téléphone tarde à le lire.",
+      "impressionist": "Un bassin de nénuphars et un petit pont de bois en touches douces et fragmentées, dans des verts et des roses pastel. Il convient à un jardin, à une galerie, à un mariage ou à un menu de café.",
+      "persian-miniature": "Un jardin clos avec des cyprès, des fontaines et des fleurs, peint à la feuille d’or et dans des couleurs de pierres précieuses. Il convient à un restaurant persan, à un magasin de tapis, à un musée ou à une invitation raffinée.",
+      "bird-and-flower": "Des branches de magnolia et des oiseaux chanteurs en fins traits d’encre et couleurs douces sur soie. Il fonctionne pour un salon de thé, un restaurant chinois, une galerie ou une invitation élégante.",
+      "cubist-still-life": "Une guitare, une corbeille de fruits et une bouteille brisées en plans qui se chevauchent, en ocre, bleu et brun. Convient à une salle de concert, une galerie, un bar à vin ou une école d’art.",
+      "dutch-still-life": "Un généreux bouquet de tulipes, de roses et de pivoines sur un rebord de pierre, dans les tons sombres et chauds des vieilles peintures à l’huile. Convient à un fleuriste, une étiquette de vin, un musée ou un dîner de gala.",
+      "seaside-sketch": "Un port avec des voiliers, peint rapidement en plein air, dans des bleus et des blancs frais. Convient à un café en bord de mer, une école de voile, un festival d’été ou un cours d’art.",
+      "ink-wash": "Des montagnes brumeuses et des pins à l’encre noire sur du papier de riz, avec de doux dégradés de gris. Convient à un salon de thé, un cours de calligraphie, un spa ou une marque en noir et blanc.",
+      "graffiti-wall": "Un mur de briques couvert d’une fresque à la bombe de bulles, de flèches, d’étoiles et de coulures en magenta, vert citron et bleu électrique. Convient à un magasin de skate, un festival de rue, une maison de jeunes ou une soirée musicale.",
+      "brush-flourishes": "De larges coups de pinceau noirs, des boucles et des éclaboussures d’encre sur du papier de riz crème, comme une calligraphie sans lettres. Convient à un cours de calligraphie, un salon de thé, un studio de design ou une marque en noir et blanc.",
+      "storybook": "Une famille de renards dans un terrier douillet, peinte comme un livre pour enfants à la chaude lueur d’une lampe. Convient à une librairie, une crèche, une fête d’enfants ou une affiche d’heure du conte.",
+      "voxel-island": "Une petite île flottante construite en cubes, avec des arbres, une cascade et une minuscule maison. Convient à un studio de jeux vidéo, une soirée jeux, un cours de programmation pour enfants ou un magasin de jouets.",
+      "retro-poster": "Des montagnes et une rivière façon vieille affiche de voyage : aplats de couleurs avec une texture de sérigraphie. Convient à un parc national, un magasin de plein air, une brasserie ou une agence de voyages.",
+      "anime-sky": "Une ville à flanc de colline sous un immense ciel d’été aux nuages imposants, dessinée comme un décor d’anime. Convient à une boutique de BD, un club d’anime, un événement d’été ou un festival jeunesse.",
+      "kawaii-sweets": "Des gâteaux, des mochis et des macarons aux visages joyeux dans des tons pastel de rose et de menthe. Convient à une boutique de desserts, un bar à bubble tea, une fête d’enfants ou un emballage mignon. Les pastels ont peu de contraste : augmentez la visibilité du QR si un téléphone tarde à le lire.",
+      "pixel-art": "Un château, des cascades et une forêt en pixels de jeu vidéo 16 bits, avec une palette éclatante. Convient à un studio de jeux vidéo, une salle d’arcade, une soirée jeux rétro ou un meetup tech.",
+      "paper-collage": "Une scène tropicale en papier découpé en couches, avec des bords déchirés, un soleil et des vagues en aplats de couleurs vives. Convient à une boutique de loisirs créatifs, un atelier pour enfants, un menu d’été ou un flyer de festival.",
+      "isometric-city": "Un pâté de maisons miniature en 3D isométrique, avec de minuscules voitures, des arbres et des boutiques aux couleurs pastel. Convient à une startup, un guide de ville, une application ou un panneau immobilier.",
+      "flat-vector": "Des collines ondulantes, une route sinueuse et une petite ville en formes plates et nettes, avec des dégradés doux. Convient à une application, un site web, le flyer d’une startup ou une marque moderne.",
+      "low-poly": "Des montagnes, des pins et un lac en 3D low poly à facettes, sous une douce lumière pastel. Convient à une marque tech, une application de plein air, un jeu ou une affiche moderne.",
+      "cottage-garden": "Une chaumière au toit de chaume avec une barrière de bois, des rosiers grimpants et un jardin fleuri, à l’aquarelle et à l’encre. Convient à une jardinerie, un salon de thé, une chambre d’hôtes ou un mariage.",
+      "sticker-sheet": "Des stickers brillants détourés de plantes, de tasses de café, d’étoiles et de nuages, avec des bordures blanches. Convient à une papeterie, un café, un sticker pour ordinateur portable ou une marque pour enfants.",
+      "treasure-map": "Une vieille carte au trésor sur du parchemin vieilli, avec des îles, une rose des vents et des serpents de mer. Convient à un escape game, un parcours de musée, une chasse au trésor ou une fête de pirates.",
+      "clay-diorama": "Un minuscule village en argile fait main avec des bateaux et un phare, éclairé comme un décor de stop-motion. Convient à un magasin de jouets, un studio d’animation, un événement pour enfants ou un emballage ludique.",
+      "comic-book": "Une rue de ville au crépuscule dessinée comme une case de bande dessinée, avec de gras traits d’encre noire, des aplats de couleurs, des points de trame et des lignes de vitesse. Convient à une boutique de BD, une convention, une soirée jeux ou un événement pour enfants.",
+      "toy-bricks": "Une petite ville portuaire construite en briques de jouet en plastique brillant, avec des toits rouges, des arbres et des bateaux en couleurs primaires. Convient à un magasin de jouets, une fête d’enfants, un club de makers ou une sortie en famille.",
+      "isometric-garden": "Un minuscule jardin clos sur un bloc de terre flottant en 3D isométrique, avec une serre, un bassin de nénuphars et des arbres fruitiers. Convient à une jardinerie, une boutique de plantes, une application de jardinage ou un marché de producteurs.",
+      "line-art": "Des feuilles et des fleurs dans un vase, dessinées d’un seul trait noir continu sur du papier blanc chaud. Convient à un fleuriste, une marque de papeterie, un faire-part de mariage ou une enseigne calme et minimaliste.",
+      "hot-air-balloons": "Des montgolfières colorées au-dessus d’une vallée de formations rocheuses au lever du soleil. Convient à une agence de voyages, un festival, une invitation à une fête ou une réservation de visite.",
+      "aerial-beach": "Des vagues turquoise qui roulent sur du sable blanc, vues par un drone, avec quelques parasols. Convient à un club de plage, une école de surf, un hôtel ou un emballage de crème solaire.",
+      "tilt-shift": "Une ville côtière et son port photographiés pour ressembler à une maquette miniature. Convient à une visite de ville, un magasin de jouets, un office de tourisme ou un guide de voyage.",
+      "infrared": "Un lac entouré d’arbres au feuillage rose et blanc et aux eaux d’un bleu-vert profond, comme une photo infrarouge. Convient à une galerie photo ou à une sortie musicale. Les feuilles pâles réduisent le contraste : augmentez la visibilité du QR si un téléphone tarde à le lire.",
+      "light-trails": "Des traînées rouges et blanches de circulation serpentant le long d’une route de montagne au crépuscule. Convient à un concessionnaire automobile, une entreprise de taxis ou de livraison, une course de nuit ou un guide de road trip.",
+      "film-35mm": "Des cabines de plage pastel sur une promenade en bord de mer, photographiées sur pellicule 35 mm chaude au grain doux. Convient à un labo photo, une boutique vintage ou une pochette d’album. Les couleurs délavées ont peu de contraste : augmentez la visibilité du QR si un téléphone tarde à le lire.",
+      "milky-way": "La Voie lactée qui s’arque au-dessus d’un désert de formations rocheuses, avec des milliers d’étoiles dans un ciel sombre. Convient à un planétarium, une sortie d’observation des étoiles, un camping ou un événement nocturne.",
+      "dew-drops": "Des gouttes de rosée sur une toile d’araignée et de l’herbe au lever du soleil, avec une lumière scintillante et un doux flou vert. Idéal pour un soin de la peau, une jardinerie, un spa ou une marque écoresponsable.",
+      "cyanotype": "Des fougères et des fleurs sauvages en cyanotype bleu de Prusse sur papier texturé. Convient à un jardin botanique, un atelier d’impression, une papeterie ou une marque bleu et blanc.",
+      "neon-signs": "Des tubes de néon lumineux en forme de palmier, de flamant rose, de cœur et de lune sur un mur de briques sombre. Convient à un bar, une boîte de nuit, un diner ouvert tard ou une fête d’été.",
+      "minimal-black-white": "Un seul arum blanc sur un fond noir profond, dans une lumière de studio nette en noir et blanc. Idéal pour une galerie, un fleuriste, un photographe, une marque de mode ou un événement élégant.",
+      "stained-glass": "Un vitrail de cathédrale aux fleurs et aux oiseaux, dans des tons de pierres précieuses lumineux et des lignes de plomb sombres. Convient à une église, un concert, un atelier de verrerie ou un musée.",
+      "yarn-balls": "Un panier de pelotes de laine corail, moutarde, bleu canard et rose avec des aiguilles en bois. Idéal pour une boutique de laine, un club de tricot, un salon d’artisanat ou un livret de modèles.",
+      "mosaic": "Des dauphins et des vagues en petites tesselles de pierre terre cuite et bleues, comme un sol romain antique. Convient à un musée, un magasin de carrelage, un restaurant méditerranéen ou une piscine.",
+      "blown-glass": "Des vases et des bols en verre soufflé ambre, cobalt et émeraude sur un rebord de fenêtre ensoleillé. Convient à un atelier de verrerie, une boutique de galerie, une boutique de cadeaux ou une marque de décoration d’intérieur.",
+      "patchwork-quilt": "Un quilt en patchwork fait main de tissus à fleurs et vichy, aux coutures visibles. Idéal pour un magasin de tissus, un groupe de patchwork, une foire rurale ou des étiquettes d’articles pour la maison.",
+      "embroidery": "Une couronne de fleurs brodée à la main en fil de soie coloré sur du lin. Convient à un tailleur, une boutique de loisirs créatifs, un faire-part de mariage ou des étiquettes de vêtements.",
+      "papercut": "Une forêt avec des cerfs en papier découpé en couches, avec de douces ombres entre les couches en bleu canard et orange. Convient à une papeterie, un livre pour enfants, un centre nature ou une carte de vœux.",
+      "knitted-wool": "Un plaid en grosse maille tricotée caramel et crème, aux grosses torsades. Idéal pour une boutique de laine, une marque de vêtements d’hiver ou un café cosy. Les tons clairs sont peu contrastés : augmentez la visibilité du QR si un téléphone met du temps à le lire.",
+      "felted-wool": "Une prairie en laine feutrée à l’aiguille avec des moutons, des champignons et des fleurs, toute douce et duveteuse. Convient à une boutique de loisirs créatifs, une marque pour enfants, une boutique de ferme ou une étiquette de cadeau fait main.",
+      "wood-inlay": "Des fleurs et des bordures géométriques incrustées dans du chêne, du noyer et de l’érable polis. Convient à un menuisier, un magasin de meubles, un luthier de guitares ou une caisse à vin.",
+      "macrame": "Une suspension murale en macramé crème avec des nœuds, des franges et des perles en bois sur un mur beige. Idéal pour un studio de yoga ou une marque de décoration d’intérieur. Le crème sur beige est peu contrasté : augmentez la visibilité du QR si un téléphone met du temps à le lire.",
+      "origami": "Des grues, des fleurs et des bateaux en papier plié pastel sur une table blanche. Convient à une marque de papeterie, un atelier pour enfants ou une table de mariage. Les pastels sur blanc sont peu contrastés : augmentez la visibilité du QR si un téléphone met du temps à le lire.",
+      "marble": "Du marbre blanc poli avec des veines dorées et grises. Convient à un bijoutier, un salon, un hôtel, une marque de cosmétiques ou un faire-part de mariage. Le marbre blanc est peu contrasté : augmentez la visibilité du QR si un téléphone met du temps à le lire.",
+      "paper-quilling": "Des fleurs, des feuilles et des vignes faites de spirales de papier étroitement enroulées en corail, bleu canard et moutarde, dressées sur du carton blanc. Convient à une boutique de loisirs créatifs, une marque de papeterie, un atelier pour enfants ou une étiquette de cadeau.",
+      "marble-sculpture": "Un relief en marbre blanc sculpté de feuilles d’acanthe, de roses et de drapés fluides, avec de profondes ombres ciselées. Convient à un musée, un tailleur de pierre, un concert classique ou un grand hôtel.",
+      "color-blocks": "Des blocs superposés de rouge, bleu cobalt, orange et rose saturés, plats et modernes. Idéal pour un studio de design, une affiche d’exposition, une étiquette de mode ou un emballage audacieux.",
+      "tropical-print": "Des feuilles de monstera et de palmier avec des hibiscus roses, en imprimé textile plat et audacieux. Convient à un bar de plage, une marque de maillots de bain, un menu d’été ou une invitation à une fête.",
+      "lemon-print": "Des citrons jaunes et des feuilles vertes répétés sur un fond bleu vif. Convient à un stand de limonade, une épicerie fine italienne, un menu d’été ou une étiquette de textile de cuisine.",
+      "bauhaus": "Des cercles, des demi-cercles et des carrés en rouge, jaune et bleu primaires sur fond crème. Idéal pour une école de design, une galerie, un cabinet d’architecture ou une affiche moderne.",
+      "memphis": "Des gribouillis, des triangles, des points et des confettis aux couleurs pastel et vives. Convient à une fête, une marque pour enfants, une agence créative ou un emballage sur le thème des années 80.",
+      "holographic": "Une surface en feuille irisée aux pastels arc-en-ciel changeants et à la texture froissée. Convient à une marque de beauté, une sortie musicale, une soirée en club ou un emballage de style Y2K. Les pastels clairs sont peu contrastés : augmentez la visibilité du QR si un téléphone met du temps à le lire.",
+      "geode": "Une géode d’agate tranchée avec des bandes de lavande, de bleu et de crème autour de cristaux scintillants. Idéal pour une boutique de cristaux, un bijoutier, une boutique de musée ou une marque de bien-être.",
+      "kaleidoscope": "Des fragments de verre aux tons de pierres précieuses, des fleurs et des éclats disposés en motif symétrique. Convient à un festival de musique, une galerie, un studio de yoga ou une étiquette colorée.",
+      "fluid-art": "Des cellules tourbillonnantes de bleu canard, d’or, de blanc et de corail dans de l’acrylique coulé brillant. Convient à un atelier d’art, une marque de cosmétiques, un café ou une marque moderne.",
+      "toile": "Des scènes pastorales d’arbres, de chaumières et d’oiseaux en fines lignes bleues sur fond crème, comme une toile de Jouy française. Idéal pour un mariage, une boulangerie, un magasin d’articles pour la maison ou une étiquette classique.",
+      "mandala": "Un mandala symétrique de pétales superposés et de motifs en pointillés, peint en turquoise, corail, safran et indigo sur un fond crème chaleureux. Il convient à un studio de yoga, un cours de méditation, une épicerie fine d’épices ou un stand de festival.",
+      "ink-doodles": "Un motif dense de spirales, d’écailles de poisson, de pétales, de damiers et de bandes tissées, dessiné à la main à l’encre noire sur papier blanc. Il convient à une marque de carnets de croquis, un cours d’art, un livre de coloriage ou une librairie.",
+      "synthwave": "Un coucher de soleil des années 80 avec un soleil rayé au-dessus d’une grille néon et de silhouettes de palmiers, en magenta et cyan. Il convient à une soirée de jeux rétro, un club, une sortie musicale ou une salle d’arcade.",
+      "pop-art": "Une coupe glacée à la cerise aux contours noirs épais, avec des points de trame façon bande dessinée et des couleurs primaires vives. Il convient à un glacier, un diner, une boutique de BD ou un flyer de fête.",
+      "vaporwave": "Un buste en marbre, un sol en damier et des palmiers sous un ciel rose pastel et turquoise. Il convient à une sortie musicale, une marque de streetwear, une soirée en club ou un fanzine de design.",
+      "groovy-70s": "Des fleurs ondulées et des arcs-en-ciel tourbillonnants en orange, moutarde, marron et rose. Il convient à une boutique vintage, un disquaire, une fête années 70 ou un festival de musique.",
+      "retro-pool": "Une piscine des années 1950-1960 à l’eau turquoise, avec des transats roses, des palmiers et un parasol rayé. Elle convient à un motel, une pool party, une carte d’été ou une marque de maillots de bain.",
+      "vintage-circus": "Des tentes rayées rouge et crème, des guirlandes de fanions, des chevaux de manège et des lumières aux couleurs chaudes et désuètes. Il convient à une fête foraine, une fête d’enfants, un stand de pop-corn ou une affiche de théâtre.",
+      "fifties-diner": "Un diner des années 1950 avec des banquettes rouges, un sol en damier, des tabourets chromés et un juke-box. Il convient à un burger bar, une carte de milk-shakes, une soirée rock and roll ou un café rétro.",
+      "y2k": "Des formes chromées rebondies, du plastique transparent et des papillons en bleu layette et argent. Il convient à une marque de mode, une sortie musicale ou une invitation de fête. Le bleu pâle et l’argent offrent peu de contraste : augmentez la visibilité du QR si un téléphone tarde à le lire.",
+      "glitch-art": "Un coucher de soleil pastel morcelé par des décalages RVB, des pixels triés et des lignes de balayage. Il convient à un événement tech, une soirée de musique électronique, un studio de jeux ou une agence digitale.",
+      "blueprint": "Un voilier ancien tracé en fines lignes blanches sur une grille bleu cyan. Il convient à un ingénieur, un architecte, un atelier de fabrication, un club de voile ou une quincaillerie.",
+      "botanical-engraving": "Des spécimens de plantes gravés en fines hachures croisées, colorés à la main sur du papier vieilli. Il convient à une apothicairerie, une étiquette de tisane, un jardinerie ou une librairie.",
+      "art-deco": "Des soleils levants dorés, des arches en gradins, des éventails et des chevrons incrustés sur une laque noire et émeraude, dans le style art déco des années 1920. Il convient à un bar à cocktails, un théâtre, une soirée jazz ou un mariage.",
+      "art-nouveau": "Des iris, des lys et des vignes sinueuses dans un cadre en arc orné, en sauge doux, ocre et crème, avec une texture d’estampe ancienne. Il convient à un fleuriste, un salon de thé, une étiquette de parfum ou une librairie.",
+      "tattoo-flash": "Une planche de flash de tatouage old school avec des roses, des hirondelles, une ancre, une panthère et un sacré-cœur, aux contours épais et en aplats de couleur. Elle convient à un salon de tatouage, un barbier, un disquaire ou un rassemblement de motards.",
+      "retro-futurism": "Une ville du futur des années 1960 avec des maisons en dôme, un monorail, des voitures soucoupes volantes et des tours-fusées en bleu sarcelle, crème et orange. Il convient à un musée des sciences, un diner rétro, une convention de science-fiction ou une boutique vintage.",
+      "strawberries": "Un bol de fraises rouges bien mûres aux feuilles vertes, posé sur du lin blanc. Il convient à une ferme de fruits, une étiquette de confiture, une carte de desserts ou un stand de marché d’été.",
+      "vineyard": "Des rangées de vignes en Toscane à l’heure dorée, avec des cyprès et des collines vallonnées. Il convient à un domaine viticole, une étiquette de vin, une dégustation ou un restaurant italien.",
+      "fruit-market": "Un étal de marché couvert d’oranges, de citrons, de raisins et de melons. Il convient à un primeur, un bar à jus, un marché de producteurs ou un flyer de livraison de repas.",
+      "macarons": "Des rangées de macarons pastel rose, pistache, lavande et citron sur un comptoir en marbre. Il convient à une pâtisserie, une carte de desserts ou un cadeau d’invités de mariage. Les tons pastel offrent peu de contraste : augmentez la visibilité du QR si un téléphone tarde à le lire.",
+      "ramen": "Un bol de ramen fumant avec un œuf mollet, du chashu, des oignons nouveaux et du nori, vu du dessus. Il convient à un bar à ramen, la carte d’un restaurant de nouilles ou un food truck.",
+      "latte-art": "Une table de café vue du dessus, avec un latte art, des croissants et des grains de café sur du bois sombre. Il convient à un chevalet de table de coffee shop, une carte de fidélité, un sachet de torréfacteur ou une carte de petit-déjeuner.",
+      "sushi": "Un plateau de sushis vu du dessus, avec saumon, thon et makis sur de l’ardoise, accompagné de baguettes. Il convient à la carte d’un restaurant de sushis, un sac de livraison ou une boîte à emporter.",
+      "citrus-slices": "Des tranches d’orange, de citron, de citron vert et de pamplemousse sur une assiette bleu sarcelle profond. Il convient à un bar à jus, une carte de cocktails, une étiquette de boisson sans alcool ou un marché d’été.",
+      "breakfast-bowl": "Du yaourt avec des myrtilles, des fraises, du granola et de la menthe, vu du dessus. Il convient à un café brunch, un magasin d’alimentation santé, une étiquette de granola ou le snack-bar d’une salle de sport.",
+      "matcha": "Un bol de matcha vert éclatant avec un fouet en bambou et des douceurs sur du lin. Il convient à un salon de thé, un café japonais, une étiquette de matcha ou une carte de brunch paisible.",
+      "bakery-bread": "Des pains au levain et des baguettes à la croûte dorée, saupoudrés de farine, sur du lin. Il convient à une boulangerie, un sac à pain, un stand de marché de producteurs ou la carte d’une épicerie fine.",
+      "street-tacos": "Des tacos avec des radis, de la coriandre, du citron vert et de la salsa sur une table en carreaux lumineux. Il convient à une taqueria, un food truck, la carte d’un restaurant mexicain ou un festival de street food.",
+      "spice-market": "Des bols et des monticules de curcuma, de paprika, de safran et de cardamome sur un étal de marché, vus du dessus. Il convient à un restaurant indien, une boutique d’épices ou un cours de cuisine.",
+      "dim-sum": "Paniers vapeur en bambou remplis de raviolis, de brioches et de shumai, avec des tasses de thé et de la vapeur qui s’élève. Convient à un restaurant de dim sum, un traiteur chinois, un salon de thé ou un festival gastronomique.",
+      "talavera": "Poterie blanche brillante peinte de fleurs audacieuses en bleu cobalt, jaune et vert, façon Talavera mexicaine. Convient à un restaurant mexicain, une boutique de poterie, un vendeur de carreaux ou un stand de marché.",
+      "papel-picado": "Des rangées de banderoles en papier découpé colorées, aux motifs floraux ajourés, suspendues dans une cour ensoleillée. Convient à une fiesta, un restaurant mexicain, un événement pour le jour des morts ou une invitation de fête.",
+      "zellige": "Carreaux brillants faits main en émeraude, bleu cobalt et blanc formant des étoiles à huit branches, façon zellige marocain. Convient à une boutique de carreaux, un restaurant marocain, un hammam ou une maison d’hôtes.",
+      "azulejo": "Carreaux bleus et blancs peints à la main, ornés de fleurs, façon azulejos portugais. Convient à un café portugais, une boutique de carreaux, un restaurant de fruits de mer ou un guide de voyage.",
+      "wax-print": "Cercles, feuilles et formes audacieuses en orange, bleu-vert, jaune et noir, façon tissu wax d’Afrique de l’Ouest. Convient à une marque de mode, un magasin de tissus, un festival ou un restaurant.",
+      "truck-art": "Fleurs vives, paons et bordures géométriques en rouge, vert, jaune et bleu brillants, façon art des camions d’Asie du Sud. Convient à un stand de street food, un comptoir à chai, un festival ou une marque colorée.",
+      "iznik": "Carreaux ottomans ornés de tulipes, d’œillets et de feuilles en turquoise, bleu cobalt et rouge tomate sur fond blanc. Convient à un restaurant turc, une boutique de céramique, un musée ou une visite patrimoniale.",
+      "blue-white-porcelain": "Rinceaux de lotus et nuages peints en bleu cobalt sur de la porcelaine blanche brillante. Convient à un restaurant chinois, un salon de thé, une boutique d’antiquités ou un musée.",
+      "shibori": "Coton teint à l’indigo avec des motifs pliés et ligaturés en bleu profond et blanc, façon shibori japonais. Convient à un atelier textile, une marque de vêtements, une boutique japonaise ou un atelier de teinture.",
+      "batik": "Fleurs et oiseaux réalisés à la cire réserve en indigo, brun et crème, avec de fines craquelures, façon batik indonésien. Convient à un magasin de tissus, un restaurant indonésien, une marque de mode ou un salon d’artisanat.",
+      "christmas-ornaments": "Boules de verre, branches de pin, baies rouges et guirlandes lumineuses dorées dans un flou doux. Convient à une carte de Noël, un menu de fêtes, une étiquette cadeau ou des soldes de décembre.",
+      "winter-cabin": "Un chalet en rondins enneigé la nuit, avec des lumières chaleureuses, des sapins de Noël et de la neige qui tombe. Convient à une invitation de Noël, un chalet de ski, un marché d’hiver ou une location de vacances.",
+      "halloween": "Des citrouilles d’Halloween lumineuses dans un champ de citrouilles sous la pleine lune, effrayantes mais mignonnes. Convient à une fête d’Halloween, une maison hantée, une boutique de déguisements ou un menu d’octobre.",
+      "spring-blossom": "Cerisiers en pleine floraison le long d’un canal, avec des pétales qui flottent dans une douce lumière rose. Convient à un festival de printemps, un fleuriste ou un mariage. Les roses doux manquent de contraste : augmentez la visibilité du QR code si un téléphone met du temps à le lire.",
+      "diwali": "Des centaines de lampes à huile allumées, des rangoli et des guirlandes de soucis dans une cour la nuit. Convient à une carte de Diwali, une boîte de douceurs, un menu de fête ou une célébration communautaire.",
+      "lunar-new-year": "Lanternes en papier rouge et fleurs de prunier avec des touches dorées dans une chaude lumière festive. Convient à une carte du Nouvel An lunaire, une enveloppe rouge, le menu de fête d’un restaurant ou un défilé.",
+      "valentines": "Roses rouges et roses, pétales et chocolats en forme de cœur sur de la soie crème. Convient à une carte de Saint-Valentin, un fleuriste, une boîte de chocolats ou un dîner en tête-à-tête.",
+      "easter-eggs": "Œufs peints en pastel dans un nid, avec des tulipes et des marguerites dans la douce lumière du matin. Convient à une chasse aux œufs de Pâques, une boulangerie ou des soldes de printemps. Les pastels manquent de contraste : augmentez la visibilité du QR code si un téléphone met du temps à le lire.",
+      "holi": "Des nuages de poudre colorée rose, jaune, verte et bleue qui éclatent contre un mur blanc. Convient à une fête de Holi, un festival de printemps, un événement de danse ou une marque colorée.",
+      "summer-beach": "Parasols rayés, planche de surf et coquillages au bord d’une eau turquoise limpide, par une journée ensoleillée. Convient à un bar de plage, un stand de glaces, une école de surf ou des soldes d’été.",
+      "harvest-table": "Citrouilles, pommes, blé, bougies et feuilles d’automne sur du lin, dans une chaude lumière dorée. Convient à un dîner de Thanksgiving, une fête des récoltes, une boutique de ferme ou un menu d’automne.",
+      "mid-autumn": "Lanternes en papier lumineuses, gâteaux de lune et fleurs d’osmanthus sous la pleine lune. Convient à une carte de la fête de la Mi-automne, une boîte de gâteaux de lune, une boulangerie ou une promenade aux lanternes.",
+      "ramadan-lanterns": "Lanternes en laiton ornées, allumées près d’un croissant de lune, de dattes et de tissus doux. Convient à une invitation d’iftar, une carte de l’Aïd, le menu de Ramadan d’un restaurant ou une boîte de dattes.",
+      "hanukkah": "Une ménorah lumineuse avec des bougies bleues et blanches, des toupies argentées et des pièces d’or. Convient à une carte de Hanouka, une invitation de fête, une étiquette cadeau ou des soldes de fêtes.",
+      "new-year-fireworks": "Feux d’artifice dorés qui éclatent au-dessus d’une ville à minuit, reflétés dans un fleuve. Convient à une soirée du Nouvel An, un événement de compte à rebours, un bar ou une carte de vœux.",
+      "winter-frost": "Cristaux de givre et flocons de neige sur une vitre, en bleu glacé et blanc. Convient à des soldes d’hiver, une patinoire ou une carte de fêtes. Le bleu pâle sur blanc manque de contraste : augmentez la visibilité du QR code si un téléphone met du temps à le lire.",
+      "sunken-city": "Colonnes de marbre d’une cité engloutie parmi les coraux et les poissons, avec des rayons de soleil venus de la surface. Convient à un aquarium, un livre de fantasy, un club de plongée ou une fête à thème.",
+      "floating-islands": "Îles flottantes avec cascades, pentes verdoyantes et ruines antiques dans un ciel lumineux. Convient à un jeu, un livre de fantasy, un parc d’attractions ou un événement de jeu vidéo.",
+      "sky-castle": "Un château blanc aux hautes flèches sur un nuage, au-dessus d’un coucher de soleil doré. Convient à un roman de fantasy, une fête d’enfants, un mariage ou le lancement d’un jeu.",
+      "dragon-lair": "Un dragon endormi sur un tas de pièces d’or dans une vaste caverne éclairée par des cristaux lumineux. Il convient à une boutique de jeux de société, à un livre de fantasy, à un club de jeux de plateau ou à une soirée jeux.",
+      "crystal-cave": "Une vaste caverne de cristaux géants violets et bleus traversée de faisceaux de lumière. Elle convient à une boutique de cristaux, à un jeu de fantasy, à un spectacle de magie ou à une boîte de nuit.",
+      "glowing-mushrooms": "Une forêt enchantée de champignons lumineux, de lucioles et de mousse au crépuscule. Elle convient à un livre de fantasy, à un festival, à une heure du conte pour enfants ou à un escape game.",
+      "steampunk": "Une salle des machines faite d’engrenages en laiton, de tuyaux en cuivre et de manomètres sous la lumière chaude d’une lampe. Elle convient à un horloger, à un atelier de fabrication, à une convention steampunk ou à une brasserie artisanale.",
+      "space-nebula": "Une nébuleuse colorée avec des étoiles et une planète à anneaux dans l’espace profond. Elle convient à un planétarium, à une fête de la science, à un livre de science-fiction ou à un lancement de produit tech.",
+      "ice-palace": "Un palais de glace scintillant, avec des tours gelées et des stalactites de glace, baigné d’une lumière bleu pâle sous une neige légère. Il convient à une fête d’hiver ou à un spectacle de patinage. Les bleus pâles sont peu contrastés : augmentez la visibilité du QR si un téléphone met du temps à le lire.",
+      "alien-planet": "Une planète étrange avec des plantes semblables à du corail, deux lunes et un ciel pastel. Elle convient à un livre de science-fiction, à un jeu, à un musée des sciences ou à une fête sur le thème de l’espace.",
+      "potion-shop": "La boutique d’un magicien, avec des étagères de fioles de potion lumineuses, des herbes séchées, des bougies et de vieux livres. Elle convient à un bar à cocktails, à un escape game, à une librairie ou à une fête d’Halloween.",
+      "fairy-village": "Des maisons en forme de champignon avec des portes rondes, des lanternes et des fleurs dans un jardin couvert de mousse. Elle convient à une fête d’enfants, à un magasin de jouets, à une jardinerie ou à un livre pour enfants.",
+      "surreal-dreamscape": "Un escalier qui monte vers des nuages roses, une porte isolée sur une mer immobile et une immense lune pâle. Il convient à une galerie, à une sortie de musique ou à une soirée poésie. Les pastels sont peu contrastés : augmentez la visibilité du QR si un téléphone met du temps à le lire."
+    }
+  },
+  "mockups": {
+    "seeItOn": "Voir sur…",
+    "title": "Voir en situation",
+    "description": "Votre code sur de vrais supports, à la taille à laquelle chacun l’imprime. Téléchargez-les tous en PNG.",
+    "sceneOf": "{index, number} sur {count, number}",
+    "previous": "Scène précédente",
+    "next": "Scène suivante",
+    "preparing": "Placement de votre code…",
+    "couldntMake": "Impossible de placer votre code dans la scène. Réessayez.",
+    "printedAtCm": "Imprimé sur {width, number} cm de large",
+    "printedAtIn": "Imprimé sur {width, number} po de large",
+    "scansFrom": {
+      "cm": "se scanne à partir d’environ {distance, number} cm",
+      "m": "se scanne à partir d’environ {distance, number} m",
+      "in": "se scanne à partir d’environ {distance, number} po",
+      "ft": "se scanne à partir d’environ {distance, number} pi"
+    },
+    "tooDense": "À cette taille, chaque point mesure {module, number} mm, soit moins que les {min, number} mm requis par les téléphones. Raccourcissez le contenu ou imprimez-le plus grand.",
+    "downloadSize": "PNG, {width, number, ::group-off} × {height, number, ::group-off} px",
+    "download": "Télécharger le PNG",
+    "downloaded": "Maquette téléchargée",
+    "subjects": {
+      "tableTent": {
+        "name": "Chevalet de table",
+        "alt": "Un chevalet de table plié sur une table de café, avec votre QR code imprimé sur sa face avant"
+      },
+      "menu": {
+        "name": "Menu",
+        "alt": "Une carte de menu sur une table de restaurant en ardoise, avec votre QR code imprimé en bas"
+      },
+      "poster": {
+        "name": "Affiche",
+        "alt": "Une affiche A2 encadrée sur un mur, avec votre QR code imprimé dessus"
+      },
+      "flyer": {
+        "name": "Flyer",
+        "alt": "Un flyer A5 épinglé sur un panneau en liège, avec votre QR code imprimé dessus"
+      },
+      "businessCard": {
+        "name": "Carte de visite",
+        "alt": "Une carte de visite avec votre QR code imprimé dessus"
+      },
+      "productLabel": {
+        "name": "Étiquette produit",
+        "alt": "Une boîte produit en kraft avec votre QR code sur une étiquette carrée à l’avant"
+      },
+      "shippingBox": {
+        "name": "Carton d’expédition",
+        "alt": "Un carton d’expédition avec votre QR code sur l’étiquette collée sur le dessus"
+      },
+      "tee": {
+        "name": "T-shirt",
+        "alt": "Un t-shirt gris posé à plat avec votre QR code imprimé sur la poitrine"
+      },
+      "toteBag": {
+        "name": "Tote bag",
+        "alt": "Un tote bag en toile accroché à un mur, avec votre QR code imprimé sur le devant"
+      },
+      "laptopSticker": {
+        "name": "Sticker d’ordinateur",
+        "alt": "Un ordinateur portable fermé avec votre QR code sur un sticker carré collé sur le capot"
+      },
+      "shopWindow": {
+        "name": "Vitrine",
+        "alt": "Une vitrine de magasin avec votre QR code sur un autocollant apposé sur la vitre"
+      },
+      "sidewalkSign": {
+        "name": "Panneau trottoir",
+        "alt": "Un panneau trottoir en bois devant un café, avec votre QR code sur l’affiche"
+      },
+      "eventTicket": {
+        "name": "Billet d’événement",
+        "alt": "Un billet d’événement en papier avec votre QR code imprimé sur le talon"
+      },
+      "weddingInvitation": {
+        "name": "Faire-part de mariage",
+        "alt": "Un faire-part de mariage crème posé sur une nappe en lin, avec votre QR code imprimé dessus"
+      },
+      "nameBadge": {
+        "name": "Badge nominatif",
+        "alt": "Un badge nominatif sur un tour de cou, avec votre QR code imprimé sur la carte"
+      },
+      "coaster": {
+        "name": "Sous-verre",
+        "alt": "Un sous-verre posé sur un comptoir de bar, avec votre QR code imprimé dessus"
+      },
+      "wifiCard": {
+        "name": "Carte Wi-Fi",
+        "alt": "Une petite carte dans un support en bois sur un comptoir de café, avec votre QR code imprimé dessus"
+      },
+      "postcard": {
+        "name": "Carte postale",
+        "alt": "Une carte postale posée sur un bureau, avec votre QR code imprimé dessus"
+      }
     }
   }
 }

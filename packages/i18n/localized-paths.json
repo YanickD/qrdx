@@ -6,6 +6,8 @@
     "/mcp",
     "/ai",
     "/ai/art",
+    "/ai/art/gallery",
+    "/ai/art/gallery/[slug]",
     "/ai/art/styles/[style]",
     "/ai/art/styles/category/[category]",
     "/playground"

@@ -31,6 +31,7 @@ import { emailIntl } from "@/lib/i18n/email";
 import { signInPath } from "@/lib/safe-redirect";
 import { scanGeo } from "@/lib/scans";
 import { isStorageConfigured } from "@/lib/storage/r2";
+import { TWO_STEP_SETUP_PARAM } from "@/lib/two-step-prompt";
 import { SettingsHeader } from "../components/settings-header";
 import { AccountToc } from "./_components/account-toc";
 import { CommunityProfileSection } from "./_components/community-profile-section";
@@ -232,7 +233,12 @@ export default async function AccountPage({
               userId={userId}
             />
 
-            <TwoFactorSection email={session.user.email} userId={userId} />
+            <TwoFactorSection
+              email={session.user.email}
+              // The two-step prompt's Set up (lib/two-step-prompt.ts).
+              startSetup={first(params[TWO_STEP_SETUP_PARAM]) === "two-step"}
+              userId={userId}
+            />
 
             <SessionsSection sessions={sessions} />
 

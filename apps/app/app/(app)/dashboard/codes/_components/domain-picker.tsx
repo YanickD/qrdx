@@ -53,6 +53,7 @@ export function DomainPicker({
   value,
   onChange,
   disabled,
+  id = "code-domain",
 }: {
   options: DomainOptions | null;
   /** The code's domain before editing */
@@ -61,6 +62,8 @@ export function DomainPicker({
   value: string | null;
   onChange: (domainId: string | null) => void;
   disabled?: boolean;
+  /** The select's id (the code page's form and the builder can be open together) */
+  id?: string;
 }) {
   const t = useTranslations("app.dashboard.codes.domainPicker");
   const inWorkspace = useWorkspaceHref();
@@ -75,13 +78,13 @@ export function DomainPicker({
 
   return (
     <div className="space-y-1.5">
-      <Label htmlFor="code-domain">{t("shortLinkDomain")}</Label>
+      <Label htmlFor={id}>{t("shortLinkDomain")}</Label>
       <Select
         disabled={disabled}
         onValueChange={(next) => onChange(next === DEFAULT_VALUE ? null : next)}
         value={value ?? DEFAULT_VALUE}
       >
-        <SelectTrigger className="w-full" id="code-domain">
+        <SelectTrigger className="w-full" id={id}>
           <SelectValue />
         </SelectTrigger>
         {/* Above the code builder's dialog (z-[99]), which shows this picker */}

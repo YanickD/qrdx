@@ -482,9 +482,21 @@ async function turnOnTwoFactor(email: string) {
     await clickInDialog("Continue");
   }
   await waitFor(() => Boolean(document.querySelector('[role="dialog"] code')));
+  // The skeleton's sample key ([skullet-loading]) can still be there as the
+  // real one reveals: only a visible key outside it counts.
+  await waitFor(() =>
+    Boolean(
+      [...document.querySelectorAll('[role="dialog"] code')].find(
+        (el) => !el.closest("[skullet-loading]") && window.__e2e.visible(el),
+      ),
+    ),
+  );
   const secret = (
     (await evaluate(
-      () => document.querySelector('[role="dialog"] code')?.textContent ?? "",
+      () =>
+        [...document.querySelectorAll('[role="dialog"] code')].find(
+          (el) => !el.closest("[skullet-loading]") && window.__e2e.visible(el),
+        )?.textContent ?? "",
     )) as string
   ).replace(/\s+/g, "");
   await fill("Code from your authenticator app", totp(secret));
@@ -501,7 +513,11 @@ async function turnOnTwoFactor(email: string) {
     if (box) window.__e2e.click(box);
   });
   await clickInDialog("Done");
-  await waitFor(() => !document.querySelector('[role="dialog"]'));
+  // The passkey spotlight beside Add passkey is a popover (data-spotlight),
+  // not a dialog to wait out (components/app-shell/open-dialogs.ts).
+  await waitFor(
+    () => !document.querySelector('[role="dialog"]:not([data-spotlight])'),
+  );
   return { secret, codes };
 }
 
@@ -673,7 +689,8 @@ try {
   );
   check(
     "…offers their own workspace",
-    /Open .+/.test(screen) && !(await appShellShown()),
+    // The kit sets button labels in capitals, and innerText reads them so.
+    /open .+/i.test(screen) && !(await appShellShown()),
   );
   check(
     "…and shows nothing of the workspace (no app shell, no members)",

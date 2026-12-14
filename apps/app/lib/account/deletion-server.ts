@@ -53,6 +53,7 @@ import {
 import { planForSubscriptionProduct } from "@/lib/plans";
 import { isBillingConfigured, polar } from "@/lib/polar";
 import { PLAN_NAMES } from "@/lib/pricing";
+import { forgetReadyArtClaimer } from "@/lib/ready-art/forget-claimer";
 import { logError } from "@/lib/shared";
 import { deleteObject, isStorageConfigured } from "@/lib/storage/r2";
 import { getMyActiveSubscription } from "@/lib/subscription";
@@ -420,7 +421,8 @@ export async function executeAccountDeletion({
   // 5b. Your own workspace, when nobody else is in it. Not through the
   //     plugin, which never deletes an own workspace; its rows go with the
   //     user row below.
-  if (await ownWorkspaceAlone(userId)) {
+  const ownWorkspaceGoes = await ownWorkspaceAlone(userId);
+  if (ownWorkspaceGoes) {
     await db
       .delete(organization)
       .where(eq(organization.id, ownWorkspaceId(userId)));
@@ -455,6 +457,9 @@ export async function executeAccountDeletion({
   // 6c. Affiliate payouts stay for the books, without the PayPal address
   //     (the affiliate and user ids are set to null with the user row).
   await anonymiseAffiliatePayouts(userId);
+
+  // 6d. Claimed ready-made designs stay claimed, without the account.
+  await forgetReadyArtClaimer(userId, { ownWorkspaceGoes });
 
   // 7. The account. Sessions, linked accounts, memberships, codes (their
   //    short links then show "not found"), pages, scans, tokens and the rest

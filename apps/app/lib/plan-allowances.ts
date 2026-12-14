@@ -1,10 +1,11 @@
-// Each plan's REST API requests a day, AI art images a month, file storage,
-// largest upload, form responses a month, custom domains and Pro's team
-// size. lib/plans.ts reads them (`apiRequestsPerDay`, `aiArtPerMonth`,
-// `storageBytes`, `maxFileBytes`, `formResponsesPerMonth`, `customDomains`,
-// `teamMembers`); they live in this light, client-safe module so copy can
-// quote them too: the `{facts.*}` tokens in MDX (lib/product-facts.ts), the
-// way lib/scan-history.ts gives copy each plan's scan history.
+// Each plan's REST API requests a day, AI art images a month, ready-made
+// art designs, file storage, largest upload, form responses a month, custom
+// domains and Pro's team size. lib/plans.ts reads them (`apiRequestsPerDay`,
+// `aiArtPerMonth`, `storageBytes`, `maxFileBytes`, `formResponsesPerMonth`,
+// `customDomains`, `teamMembers`); they live in this light, client-safe
+// module so copy can quote them too: the `{facts.*}` tokens in MDX
+// (lib/product-facts.ts), the way lib/scan-history.ts gives copy each plan's
+// scan history.
 
 import type { Plan } from "./pricing";
 
@@ -20,6 +21,20 @@ export const AI_ART_PER_MONTH: Readonly<Record<Plan, number>> = {
   free: 3,
   pro: 30,
   business: 150,
+};
+
+/**
+ * Ready-made AI art designs a workspace can claim from the gallery
+ * (lib/ready-art): Free 1 in total (per person, ever), Pro and Business a
+ * calendar month (UTC, like AI_ART_PER_MONTH) per workspace. A claimed
+ * design never goes back to the gallery, so these never refill on their own.
+ */
+export const READY_ART_ALLOWANCE: Readonly<
+  Record<Plan, { count: number; per: "total" | "month" }>
+> = {
+  free: { count: 1, per: "total" },
+  pro: { count: 5, per: "month" },
+  business: { count: 20, per: "month" },
 };
 
 const MB = 1024 * 1024;

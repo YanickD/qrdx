@@ -85,6 +85,7 @@ import {
   FORM_RESPONSES_PER_MONTH,
   MAX_FILE_BYTES,
   PRO_TEAM_MEMBERS,
+  READY_ART_ALLOWANCE,
 } from "./plan-allowances";
 import {
   formatPrice,
@@ -260,6 +261,13 @@ export const PRODUCT_FACTS = {
   freeAiArtPerMonth: AI_ART_PER_MONTH.free,
   proAiArtPerMonth: AI_ART_PER_MONTH.pro,
   businessAiArtPerMonth: AI_ART_PER_MONTH.business,
+  /**
+   * Ready-made art designs (lib/plan-allowances.ts): Free "1" in total,
+   * Pro "5" and Business "20" a month.
+   */
+  freeReadyArt: READY_ART_ALLOWANCE.free.count,
+  proReadyArtPerMonth: READY_ART_ALLOWANCE.pro.count,
+  businessReadyArtPerMonth: READY_ART_ALLOWANCE.business.count,
   /** File storage per workspace (lib/plan-allowances.ts): "50 MB", "5 GB", "50 GB". */
   freeStorage: formatSize(FILE_STORAGE_BYTES.free),
   proStorage: formatSize(FILE_STORAGE_BYTES.pro),

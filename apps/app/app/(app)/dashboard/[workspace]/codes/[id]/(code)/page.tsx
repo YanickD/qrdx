@@ -1,15 +1,17 @@
-import { Button } from "@repo/design-system/components/ui/button";
-import { ArrowLeft } from "iconsax-reactjs";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCodeMarketing } from "@/actions/code-marketing";
 import { CodeOptionPlansProvider } from "@/app/(app)/dashboard/codes/_components/code-options";
 import { CodeHeader } from "@/app/(app)/dashboard/codes/_components/code-overview";
+import { formatNumber } from "@/app/(app)/dashboard/codes/_components/format";
+import { ReadyArtCard } from "@/app/(app)/dashboard/codes/_components/ready-art-card";
 import { codeOptionPlansFor } from "@/app/(app)/dashboard/codes/_lib/code-option-plans";
-import { resolveCodeTab } from "@/app/(app)/dashboard/codes/_lib/code-tabs";
 import {
-  getCode,
+  codeTabHref,
+  resolveCodeTab,
+} from "@/app/(app)/dashboard/codes/_lib/code-tabs";
+import {
+  getCodeItem,
   requireDashboardScope,
 } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import {
@@ -24,7 +26,7 @@ import { ViewOnly } from "@/components/workspaces/view-only";
 import { getCheckoutOpen } from "@/lib/checkout-availability";
 import { HttpError } from "@/lib/error-response";
 import { isAnalyticsLocked } from "@/lib/freeze/server";
-import { getAppTranslations } from "@/lib/i18n/app-locale";
+import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { logError } from "@/lib/log-error";
 import { can } from "@/lib/permissions";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
@@ -40,8 +42,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * One dynamic code: Overview (the code, scans at a glance, options),
- * Analytics and Settings, each its own URL (see _lib/code-tabs.ts).
+ * One dynamic code: Overview (its edit form, with the code beside it),
+ * Analytics and Settings (precise location and history), each its own URL
+ * (see _lib/code-tabs.ts).
  */
 export default async function CodeDetailPage({
   params,
@@ -50,19 +53,20 @@ export default async function CodeDetailPage({
   params: Promise<{ workspace: string; id: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const t = await getAppTranslations("app.dashboard.codes.page");
+  const t = await getAppTranslations("app.dashboard.codes.overviewTab");
   const scope = await requireDashboardScope();
   const [{ workspace: slug, id }, query] = await Promise.all([
     params,
     searchParams,
   ]);
 
-  const [loaded, plan] = await Promise.all([
-    getCode(scope, id).catch((error: unknown) => {
+  const [loaded, plan, locale] = await Promise.all([
+    getCodeItem(scope, id).catch((error: unknown) => {
       if (error instanceof HttpError && error.status === 404) notFound();
       throw error;
     }),
     getPlanForScope(scope),
+    getAppLocale(),
   ]);
   // A row left frozen on a paid workspace heals where it matters (an edit,
   // a scan, the webhook); the page never shows it as frozen meanwhile.
@@ -104,22 +108,31 @@ export default async function CodeDetailPage({
   return (
     <CodeOptionPlansProvider plans={plans}>
       <div className="space-y-6">
-        <div className="space-y-4">
-          <Button asChild className="-ms-2" size="sm" variant="ghost">
-            <Link href={workspaceHref(slug, "/codes")}>
-              <ArrowLeft className="rtl:-scale-x-100" />
-              {t("allCodes")}
-            </Link>
-          </Button>
-          <CodeHeader code={code} hostedPage={hostedPage} />
+        <div className="space-y-5">
+          <CodeHeader
+            analyticsHref={codeTabHref(slug, code.id, "analytics")}
+            code={code}
+            hostedPage={hostedPage}
+            scans={t("scansCount", {
+              count: code.scanCount,
+              value: formatNumber(code.scanCount, locale),
+            })}
+          />
           <CodeTabsNav codeId={code.id} current={tab} slug={slug} />
         </div>
 
         {tab === "overview" && (
+          <ReadyArtCard
+            codeId={code.id}
+            organizationId={scope.organizationId}
+          />
+        )}
+        {tab === "overview" && (
           <OverviewTab
             code={code}
             marketing={getCodeMarketing(code.id)}
-            plans={plans}
+            scope={scope}
+            viewHref={hostedPage?.viewHref ?? null}
           />
         )}
         {tab === "analytics" &&
@@ -133,16 +146,12 @@ export default async function CodeDetailPage({
             />
           ))}
         {tab === "settings" && (
-          // Shared by the routing, UTM and pixels panels (streams in).
+          // Precise location and history (the options are chips on the form).
           <ViewOnly
             notice="You have view-only access, so this code's settings can't be changed."
             readOnly={readOnly}
           >
-            <SettingsTab
-              code={code}
-              marketing={getCodeMarketing(code.id)}
-              plans={plans}
-            />
+            <SettingsTab code={code} marketing={getCodeMarketing(code.id)} />
           </ViewOnly>
         )}
       </div>

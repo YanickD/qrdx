@@ -29,6 +29,55 @@ function shown(object: THREE.Object3D | null): boolean {
   return true;
 }
 
+/**
+ * The objects a ray cast straight down can hit, grouped by the module their
+ * bounding box covers. A downward ray inside a module can only hit objects
+ * whose box covers that module, so casting at that module's group finds the
+ * same hits as casting at the whole scene, much faster.
+ */
+function objectsByModule(
+  group: THREE.Object3D,
+  size: number,
+): THREE.Object3D[][][] {
+  const cells: THREE.Object3D[][][] = Array.from({ length: size }, () =>
+    Array.from({ length: size }, () => []),
+  );
+  const box = new THREE.Box3();
+  const clamp = (value: number) =>
+    Math.min(size - 1, Math.max(0, Math.floor(value + size / 2)));
+  group.traverse((object) => {
+    if (
+      object === group ||
+      object.type === "Group" ||
+      object.type === "Object3D"
+    ) {
+      return;
+    }
+    // Only this object's own geometry: its children get their own entries.
+    box.makeEmpty();
+    const geometry = (object as THREE.Mesh).geometry;
+    if (geometry) {
+      geometry.computeBoundingBox();
+      if (geometry.boundingBox) {
+        box.copy(geometry.boundingBox).applyMatrix4(object.matrixWorld);
+      }
+    }
+    if (box.isEmpty()) {
+      box.set(
+        new THREE.Vector3(-size, -Infinity, -size),
+        new THREE.Vector3(size, Infinity, size),
+      );
+    }
+    const eps = 1e-6;
+    for (let y = clamp(box.min.z - eps); y <= clamp(box.max.z + eps); y++) {
+      for (let x = clamp(box.min.x - eps); x <= clamp(box.max.x + eps); x++) {
+        cells[y][x].push(object);
+      }
+    }
+  });
+  return cells;
+}
+
 const LINKS = [
   "https://qrdx.dev",
   "https://qrdx.dev/scan?ref=card&utm_source=social&utm_medium=share&lang=en",
@@ -49,6 +98,7 @@ describe("each scene seen from straight above, as it faces you", () => {
         group.updateMatrixWorld(true);
         const raycaster = new THREE.Raycaster();
         const down = new THREE.Vector3(0, -1, 0);
+        const cells = objectsByModule(group, size);
         const problems: string[] = [];
         for (let y = 0; y < size; y++) {
           for (let x = 0; x < size; x++) {
@@ -59,7 +109,7 @@ describe("each scene seen from straight above, as it faces you", () => {
                   down,
                 );
                 const hit = raycaster
-                  .intersectObject(group, true)
+                  .intersectObjects(cells[y][x], false)
                   .find((h) => shown(h.object));
                 const mesh = hit?.object as THREE.Mesh | undefined;
                 const material = mesh

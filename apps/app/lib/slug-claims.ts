@@ -3,6 +3,7 @@ import "server-only";
 import { database as db, linkPathAlias, qrCode } from "@repo/database";
 import { and, eq, inArray, or, type SQL } from "drizzle-orm";
 import { noteMissingAliases } from "@/lib/path-alias-missing";
+import { reservedDesignSlugs } from "@/lib/ready-art/reserved-slugs";
 import {
   generateSlug,
   SHARED_SLUG_SCOPE,
@@ -47,9 +48,11 @@ function claimedWhere(slugs: string[], domainId: string | null): SQL {
 
 /**
  * Which of `slugs` are taken for a code on `domainId` (null = the shared
- * namespace). On a custom domain that includes back-halves whose hosted-page
- * path is another code's path alias (aliasBlockedSlugs), unless `aliases`
- * is false.
+ * namespace). In the shared namespace that includes the short links of
+ * ready-made art designs (lib/ready-art/reserved-slugs.ts), claimed or not,
+ * except for the code that claimed one (`exceptCodeId`). On a custom domain
+ * it includes back-halves whose hosted-page path is another code's path alias
+ * (aliasBlockedSlugs), unless `aliases` is false.
  */
 export async function findTakenSlugs(
   slugs: string[],
@@ -68,6 +71,11 @@ export async function findTakenSlugs(
       .where(claimedWhere(unique.slice(i, i + 500), domainId));
     for (const row of rows) {
       if (row.id !== exceptCodeId) taken.add(row.slug);
+    }
+  }
+  if (!domainId) {
+    for (const slug of await reservedDesignSlugs(unique, { exceptCodeId })) {
+      taken.add(slug);
     }
   }
   if (domainId && aliases) {
@@ -156,10 +164,17 @@ export async function releaseDomainSlugs(domainId: string): Promise<number> {
     .select({ id: qrCode.id, slug: qrCode.slug })
     .from(qrCode)
     .where(eq(qrCode.slugScope, domainId));
+  // A ready-made art design's short link stays its own (reserved-slugs.ts).
+  const reserved = await reservedDesignSlugs(rows.map((row) => row.slug));
   let renamed = 0;
   for (const row of rows) {
     const where = and(eq(qrCode.id, row.id), eq(qrCode.slugScope, domainId));
-    if (!slugProblem(row.slug, { onCustomDomain: false })) {
+    if (
+      !(
+        reserved.has(row.slug) ||
+        slugProblem(row.slug, { onCustomDomain: false })
+      )
+    ) {
       try {
         await db
           .update(qrCode)
@@ -171,11 +186,13 @@ export async function releaseDomainSlugs(domainId: string): Promise<number> {
       }
     }
     for (let attempt = 0; ; attempt++) {
+      const slug = generateSlug();
+      if ((await reservedDesignSlugs([slug])).has(slug)) continue;
       try {
         await db
           .update(qrCode)
           .set({
-            slug: generateSlug(),
+            slug,
             slugScope: SHARED_SLUG_SCOPE,
             domainId: null,
           })
