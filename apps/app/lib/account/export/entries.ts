@@ -285,6 +285,17 @@ export function exportEntries(userId: string): ExportEntry[] {
     },
     {
       kind: "json",
+      path: "blog-comments.json",
+      title: "Blog comments",
+      description:
+        "Comments and replies you wrote on the QRdx blog (deleted ones without their text), and the comments you reported.",
+      load: async () => ({
+        comments: await whenCommunityExists(q.blogComments),
+        reports: await whenCommunityExists(q.blogCommentReports),
+      }),
+    },
+    {
+      kind: "json",
       path: "folders.json",
       title: "Folders",
       description: "Folders you created for codes.",

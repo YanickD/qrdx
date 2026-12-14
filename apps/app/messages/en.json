@@ -6216,6 +6216,13 @@
           "turnedOn": "Notes from the team are on",
           "turnedOff": "Notes from the team are off"
         },
+        "blogReplies": {
+          "title": "Replies on the blog",
+          "description": "An email when someone replies to your comment on the QRdx blog, or in a thread you started. At most one an hour for each thread.",
+          "label": "Email me replies to my blog comments",
+          "turnedOn": "Reply emails are on",
+          "turnedOff": "Reply emails are off"
+        },
         "page": {
           "emailIsntSetUpOn": "Email isn't set up on this server (RESEND_API_KEY and EMAIL_FROM), so email alerts and digests are saved but not sent. Slack and Discord alerts still work. <link>Setup guide</link>",
           "chooseWhatQrdxTellsYou": "Choose what QRdx tells you about: by email, or in Slack and Discord.",
@@ -10549,6 +10556,14 @@
       "moneyBack": "If {plan} isn't right for you, reply within {days, number} days of your payment and we'll refund it in full. You don't need to give a reason.",
       "reply": "And reply with anything else too: a question, something that's missing, or what you use QRdx for. A person reads every reply.",
       "reason": "You're getting this because you just started a QRdx {plan} plan."
+    },
+    "blogReply": {
+      "subject": "{name} replied to your comment",
+      "preview": "{name} replied on “{post}”",
+      "heading": "New reply to your comment",
+      "intro": "{name} replied to your comment on “{post}”:",
+      "button": "Read the reply",
+      "why": "You get this because you commented on the QRdx blog."
     }
   },
   "codeActions": {
