@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { paintTexture } from "./parts";
 
 /**
@@ -94,6 +95,35 @@ function terraceTexture(rand: () => number): THREE.CanvasTexture {
   });
 }
 
+/**
+ * Dressed stone: regular courses of squared blocks with fine joints, for the
+ * farmsteads' platforms (tiles in world units).
+ */
+function ashlarTexture(rand: () => number): THREE.CanvasTexture {
+  return paintTexture(256, 256, (context) => {
+    context.fillStyle = "#6f6860";
+    context.fillRect(0, 0, 256, 256);
+    const course = 32;
+    for (let row = 0; row < 256 / course; row++) {
+      const y = row * course;
+      let x = row % 2 === 0 ? 0 : -28;
+      while (x < 256) {
+        const w = 44 + Math.round(rand() * 26);
+        const tone = 178 + Math.round(rand() * 34);
+        const warm = 4 + Math.round(rand() * 8);
+        context.fillStyle = `rgb(${tone + warm},${tone + Math.round(warm / 2)},${tone - 6})`;
+        context.fillRect(x + 1.5, y + 1.5, w - 3, course - 3);
+        // A lighter top edge and a soft shadow at the foot of each block
+        context.fillStyle = "rgba(255,255,255,0.16)";
+        context.fillRect(x + 1.5, y + 1.5, w - 3, 2);
+        context.fillStyle = "rgba(0,0,0,0.1)";
+        context.fillRect(x + 1.5, y + course - 5, w - 3, 3);
+        x += w;
+      }
+    }
+  });
+}
+
 /** Layers of earth and stone, for the cut side of the base. */
 function strataTexture(rand: () => number): THREE.CanvasTexture {
   const texture = paintTexture(512, 256, (context) => {
@@ -137,25 +167,41 @@ function strataTexture(rand: () => number): THREE.CanvasTexture {
   return texture;
 }
 
+/** A dark top's colour at an angle and when the scene faces you. */
+export interface DarkTop {
+  angled: THREE.Color;
+  faced: THREE.Color;
+  material: THREE.MeshStandardMaterial;
+}
+
 export interface VillageKit {
-  bed: THREE.Material;
+  /** Dressed stone (the farmsteads' platforms) */
+  ashlar: THREE.Material;
+  bed: THREE.MeshStandardMaterial;
   bell: THREE.MeshStandardMaterial;
   /** The belfry's warm inside, the summit's glow */
   belfry: THREE.MeshStandardMaterial;
+  /**
+   * Every material that is the top of a dark module, with the one deep
+   * slate family it turns to as the scene faces you (village.ts)
+   */
+  darkTops: DarkTop[];
   doors: THREE.Material[];
   footing: THREE.Material[];
   frame: THREE.Material;
   glass: THREE.Material;
-  hedge: THREE.Material;
-  ink: THREE.Material;
+  hedge: THREE.MeshStandardMaterial;
+  ink: THREE.MeshStandardMaterial;
   iron: THREE.Material;
-  /** Lit windows and lamps: a few, so they twinkle out of step */
+  /** Lamp glass: bright enough to bloom; a few, so they twinkle out of step */
+  lamps: THREE.MeshStandardMaterial[];
+  /** Lit windows: warm, below the bloom (hundreds of halos would haze the roofs) */
   lights: THREE.MeshStandardMaterial[];
-  needles: THREE.Material;
+  needles: THREE.MeshStandardMaterial;
   plasters: THREE.Material[];
   rock: THREE.Material;
   shutters: THREE.Material[];
-  slates: THREE.Material[];
+  slates: THREE.MeshStandardMaterial[];
   snow: THREE.Material;
   /** Snow that melts as the scene faces you (village.ts fades it) */
   snowFade: THREE.MeshStandardMaterial;
@@ -179,8 +225,35 @@ export function createVillageKit(rand: () => number): VillageKit {
     standard(color, { map: shingles, roughness: 0.72 });
   const stone = standard(0xff_ff_ff, { map: stoneMap, roughness: 0.95 });
   const bed = standard(0x26_28_2d, { roughness: 1 });
+  const ashlarMap = ashlarTexture(rand);
+  // Slate roofs in cool blue-greys; from above, as the scene faces you,
+  // they and every other dark top settle into one deep slate family
+  const slates = [
+    0x3a_48_5e, 0x42_50_66, 0x34_42_57, 0x48_55_6a, 0x31_3e_54, 0x3d_4b_62,
+  ].map(slate);
+  const facedSlates = [
+    0x2a_30_3a, 0x2c_32_3c, 0x28_2e_38, 0x2d_33_3d, 0x29_2f_39, 0x2b_31_3b,
+  ];
+  const hedge = standard(0x1d_36_29, { flatShading: true });
+  const needles = standard(0x1c_38_2a, { flatShading: true, roughness: 0.85 });
+  const ink = standard(0x1b_1d_22, { roughness: 0.55 });
+  const plainFaced = 0x23_27_2f;
+  const darkTops: DarkTop[] = [
+    ...slates.map((material, i) => ({
+      material,
+      angled: material.color.clone(),
+      faced: new THREE.Color(facedSlates[i]),
+    })),
+    ...[hedge, needles, ink, bed].map((material) => ({
+      material,
+      angled: material.color.clone(),
+      faced: new THREE.Color(plainFaced),
+    })),
+  ];
   return {
+    ashlar: standard(0xff_ff_ff, { map: ashlarMap, roughness: 0.92 }),
     bed,
+    darkTops,
     bell: new THREE.MeshStandardMaterial({
       color: 0xd9_a6_4e,
       metalness: 0.7,
@@ -199,9 +272,18 @@ export function createVillageKit(rand: () => number): VillageKit {
     footing: [stone, stone, bed, bed, stone, stone],
     frame: standard(0xf3_ef_e8),
     glass: standard(0x2c_35_42, { roughness: 0.22 }),
-    hedge: standard(0x1d_36_29, { flatShading: true }),
-    ink: standard(0x1b_1d_22, { roughness: 0.55 }),
+    hedge,
+    ink,
     iron: standard(0x23_25_29, { roughness: 0.5, metalness: 0.4 }),
+    lamps: [0, 1, 2].map(
+      () =>
+        new THREE.MeshStandardMaterial({
+          color: 0xff_e8_c0,
+          emissive: 0xff_b2_58,
+          emissiveIntensity: 9,
+          roughness: 0.5,
+        }),
+    ),
     lights: [0, 1, 2, 3].map(
       () =>
         new THREE.MeshStandardMaterial({
@@ -211,14 +293,14 @@ export function createVillageKit(rand: () => number): VillageKit {
           roughness: 0.5,
         }),
     ),
-    needles: standard(0x1c_38_2a, { flatShading: true, roughness: 0.85 }),
+    needles,
     plasters: [
       0xf3_ef_e7, 0xef_e3_cc, 0xee_d6_a0, 0xe6_b9_a4, 0xcf_d9_c3, 0xc8_d5_e0,
       0xe9_e2_d6, 0xf1_c9_8a,
     ].map((color) => standard(color, { roughness: 0.95 })),
     rock: standard(0x8e_8a_86, { flatShading: true }),
     shutters: [standard(0x2e_4b_3b), standard(0x7c_2f_2b), standard(0x2c_4a_6e)],
-    slates: [0x2b_32_3e, 0x33_39_45, 0x41_2b_2b, 0x22_35_33, 0x27_29_31, 0x2f_36_44].map(slate),
+    slates,
     snow: standard(0xf6_f7_fa, { roughness: 0.92 }),
     snowFade: standard(0xf6_f7_fa, { roughness: 0.92, transparent: true }),
     stone,
@@ -251,6 +333,34 @@ export function box(
   z = 0,
 ): THREE.Mesh {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+  mesh.position.set(x, y, z);
+  return mesh;
+}
+
+const rounded = new Map<string, THREE.BufferGeometry>();
+
+/**
+ * A box with softly rounded edges, so they catch the light (house walls,
+ * hedges). Only for parts whose top is covered from above (by a roof) or is
+ * all one material: a rounded top edge shows a sliver of the sides.
+ */
+export function bevelBox(
+  w: number,
+  h: number,
+  d: number,
+  material: THREE.Material,
+  x = 0,
+  y = 0,
+  z = 0,
+  radius = 0.035,
+): THREE.Mesh {
+  const key = [w, h, d, radius].map((n) => n.toFixed(3)).join(":");
+  let geometry = rounded.get(key);
+  if (!geometry) {
+    geometry = new RoundedBoxGeometry(w, h, d, 1, radius);
+    rounded.set(key, geometry);
+  }
+  const mesh = new THREE.Mesh(geometry, material);
   mesh.position.set(x, y, z);
   return mesh;
 }

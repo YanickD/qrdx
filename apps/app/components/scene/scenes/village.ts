@@ -13,6 +13,7 @@ import { footprint, isDark, worldUVs } from "./parts";
 import type { SceneDefinition } from "./types";
 import {
   archPanel,
+  bevelBox,
   box,
   createVillageKit,
   gableRoof,
@@ -39,6 +40,11 @@ interface Place {
   dark: readonly (readonly boolean[])[];
   group: THREE.Group;
   kit: VillageKit;
+  /**
+   * What melts into the snow as the scene faces you (village.ts onTurn):
+   * every lamp, and everything on the meadow past the quiet zone
+   */
+  melt: THREE.Group;
   rand: () => number;
   size: number;
   /** Chimney tops, for the smoke */
@@ -168,7 +174,7 @@ function house(place: Place, block: Block) {
   home.position.set(cx, 0, cz);
   const bodyW = w - INSET * 2;
   const bodyD = d - INSET * 2;
-  home.add(cast(box(bodyW, wall, bodyD, plaster, 0, floor + wall / 2, 0)));
+  home.add(cast(bevelBox(bodyW, wall, bodyD, plaster, 0, floor + wall / 2, 0)));
   if (storeys === 2) {
     home.add(box(bodyW + 0.012, 0.035, bodyD + 0.012, kit.timber, 0, floor + wall * 0.52, 0));
   }
@@ -210,8 +216,8 @@ function house(place: Place, block: Block) {
     const height = ridgeAt + 0.32;
     const chimney = new THREE.Group();
     chimney.add(
-      cast(box(0.16, height, 0.16, kit.stone, 0, height / 2, 0)),
-      cast(box(0.21, 0.045, 0.21, kit.ink, 0, height + 0.02, 0)),
+      cast(bevelBox(0.16, height, 0.16, kit.stone, 0, height / 2, 0, 0.02)),
+      cast(box(0.21, 0.045, 0.21, kit.bed, 0, height + 0.02, 0)),
     );
     chimney.add(box(0.2, 0.025, 0.2, kit.snowFade, 0, height + 0.055, 0));
     const cxLocal = along ? slide : side;
@@ -278,9 +284,9 @@ function pineOn(place: Place, cell: Cell) {
 
 function lanternOn(place: Place, x: number, z: number) {
   const { kit, rand, terrain } = place;
-  const lamp = lantern(kit, kit.lights[Math.floor(rand() * 4)], 0.42);
+  const lamp = lantern(kit, kit.lamps[Math.floor(rand() * kit.lamps.length)], 0.42);
   lamp.position.set(x, terrain.heightAt(x, z), z);
-  place.group.add(lamp);
+  place.melt.add(lamp);
 }
 
 /**
@@ -324,13 +330,13 @@ function courtyard(place: Place, origin: Cell, variant: number, top: number) {
       const gap = 0.56;
       const piece = (long - gap) / 2;
       range.add(
-        cast(box(piece, wall, thick, plaster, -(gap + piece) / 2, wall / 2, mid)),
-        cast(box(piece, wall, thick, plaster, (gap + piece) / 2, wall / 2, mid)),
+        cast(bevelBox(piece, wall, thick, plaster, -(gap + piece) / 2, wall / 2, mid)),
+        cast(bevelBox(piece, wall, thick, plaster, (gap + piece) / 2, wall / 2, mid)),
         cast(box(gap + 0.02, wall - 0.42, thick, plaster, 0, 0.42 + (wall - 0.42) / 2, mid)),
         box(gap + 0.06, 0.04, thick + 0.02, kit.timber, 0, 0.42, mid),
       );
     } else {
-      range.add(cast(box(long, wall, thick, plaster, 0, wall / 2, mid)));
+      range.add(cast(bevelBox(long, wall, thick, plaster, 0, wall / 2, mid)));
     }
     farm.add(range);
     // Windows on the outer and inner faces, one per module
@@ -378,7 +384,7 @@ function courtyard(place: Place, origin: Cell, variant: number, top: number) {
   footing(place, keepRect, top - 0.02, floor);
   const keepWall = variant === 2 ? 1.35 : 0.95 + rand() * 0.2;
   const keepPlaster = kit.plasters[(variant + 3) % kit.plasters.length];
-  farm.add(cast(box(3 - INSET * 2 - 0.04, keepWall, 3 - INSET * 2 - 0.04, keepPlaster, 0, keepWall / 2, 0)));
+  farm.add(cast(bevelBox(3 - INSET * 2 - 0.04, keepWall, 3 - INSET * 2 - 0.04, keepPlaster, 0, keepWall / 2, 0, 0.05)));
   for (let s = 0; s < 4; s++) {
     const pivot = new THREE.Group();
     pivot.rotation.y = (s * Math.PI) / 2;
@@ -439,7 +445,7 @@ function garden(place: Place, centre: Cell, top: number) {
     const d = strip.z1 - strip.z0;
     const x = (strip.x0 + strip.x1) / 2;
     const z = (strip.z0 + strip.z1) / 2;
-    place.group.add(cast(box(w, height, d, kit.hedge, x, top + height / 2, z)));
+    place.group.add(cast(bevelBox(w, height, d, kit.hedge, x, top + height / 2, z, 0.08)));
     place.group.add(
       box(w - 0.18, 0.03, d - 0.18, kit.snowFade, x, top + height + 0.015, z),
     );
@@ -483,7 +489,7 @@ function tower(place: Place, cell: Cell): THREE.Vector3 {
   group.position.set((rect.x0 + rect.x1) / 2, floor, (rect.z0 + rect.z1) / 2);
   const shaft = 1.6;
   const height = 2.5;
-  group.add(cast(box(shaft, height, shaft, kit.plasters[1], 0, height / 2, 0)));
+  group.add(cast(bevelBox(shaft, height, shaft, kit.plasters[1], 0, height / 2, 0, 0.04)));
   for (const [sx, sz] of [
     [1, 1],
     [1, -1],
@@ -633,8 +639,175 @@ function stairs(place: Place, flats: Rect[]) {
   }
 }
 
+/**
+ * A little life on the front of the meadow, past the quiet zone (it melts
+ * away with the forest as the scene faces you): a fence along the edge, a
+ * sledge track with its sledge, a woodpile. Returns points the forest keeps
+ * clear of.
+ */
+function meadowLife(
+  place: Place,
+  half: number,
+  rand: () => number,
+): { r: number; x: number; z: number }[] {
+  const { kit, terrain } = place;
+  const keepOut: { r: number; x: number; z: number }[] = [];
+  const edge = terrain.radius;
+  const deg = Math.PI / 180;
+  const at = (angle: number, r: number) => ({
+    x: Math.cos(angle * deg) * r,
+    z: Math.sin(angle * deg) * r,
+  });
+  const clearOfCode = (x: number, z: number) =>
+    Math.max(Math.abs(x), Math.abs(z)) > half + 1;
+
+  // A split-rail fence along the meadow's front edge
+  const wood = kit.timber;
+  const fenceR = edge - 1.05;
+  const from = 68;
+  const to = 118;
+  const posts: { x: number; z: number }[] = [];
+  for (let a = from; a <= to; a += (0.8 / fenceR) / deg) {
+    const p = at(a, fenceR);
+    if (clearOfCode(p.x, p.z)) {
+      posts.push(p);
+    }
+  }
+  posts.forEach((p, i) => {
+    const post = bevelBox(0.07, 0.56, 0.07, wood, p.x, 0.28, p.z, 0.015);
+    post.rotation.y = rand() * 0.2;
+    place.melt.add(cast(post));
+    place.melt.add(box(0.1, 0.04, 0.1, kit.snow, p.x, 0.58, p.z));
+    keepOut.push({ ...p, r: 0.5 });
+    const next = posts[i + 1];
+    if (!next) {
+      return;
+    }
+    const length = Math.hypot(next.x - p.x, next.z - p.z);
+    const angle = Math.atan2(next.z - p.z, next.x - p.x);
+    for (const [y, snowy] of [
+      [0.22, false],
+      [0.44, true],
+    ] as const) {
+      const rail = box(length, 0.04, 0.035, wood, (p.x + next.x) / 2, y, (p.z + next.z) / 2);
+      rail.rotation.y = -angle;
+      place.melt.add(cast(rail));
+      if (snowy) {
+        const cap = box(length, 0.025, 0.05, kit.snow, (p.x + next.x) / 2, y + 0.03, (p.z + next.z) / 2);
+        cap.rotation.y = -angle;
+        place.melt.add(cap);
+      }
+    }
+  });
+
+  // A sledge track from the edge towards the hill, and the sledge at its end
+  const trodden = new THREE.MeshStandardMaterial({
+    color: 0xdd_e3_ec,
+    roughness: 1,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+  });
+  const track: { x: number; z: number }[] = [];
+  for (let i = 0; i <= 40; i++) {
+    const s = i / 40;
+    const angle = 27 + 10 * s + 3 * Math.sin(s * Math.PI * 1.5);
+    const r = edge - 0.7 - s * (edge - half - 3.4);
+    const p = at(angle, r);
+    if (!clearOfCode(p.x, p.z)) {
+      break;
+    }
+    track.push(p);
+  }
+  for (const offset of [-0.17, 0.17]) {
+    const positions: number[] = [];
+    for (let i = 0; i < track.length - 1; i++) {
+      const a = track[i];
+      const b = track[i + 1];
+      const dx = b.x - a.x;
+      const dz = b.z - a.z;
+      const len = Math.hypot(dx, dz) || 1;
+      const nx = -dz / len;
+      const nz = dx / len;
+      const w = 0.04;
+      const ax = a.x + nx * offset;
+      const az = a.z + nz * offset;
+      const bx = b.x + nx * offset;
+      const bz = b.z + nz * offset;
+      positions.push(
+        ax - nx * w, 0.006, az - nz * w,
+        ax + nx * w, 0.006, az + nz * w,
+        bx + nx * w, 0.006, bz + nz * w,
+        ax - nx * w, 0.006, az - nz * w,
+        bx + nx * w, 0.006, bz + nz * w,
+        bx - nx * w, 0.006, bz - nz * w,
+      );
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    geometry.computeVertexNormals();
+    const ribbon = new THREE.Mesh(geometry, trodden);
+    ribbon.receiveShadow = true;
+    place.melt.add(ribbon);
+  }
+  for (const p of track) {
+    keepOut.push({ ...p, r: 0.6 });
+  }
+  const end = track.at(-1);
+  const before = track.at(-4);
+  if (end && before) {
+    const sledge = new THREE.Group();
+    const red = new THREE.MeshStandardMaterial({ color: 0x8c_2f_27, roughness: 0.7 });
+    for (const side of [-0.15, 0.15]) {
+      sledge.add(cast(box(0.72, 0.04, 0.035, kit.iron, 0, 0.03, side)));
+      const curl = box(0.14, 0.035, 0.035, kit.iron, 0.4, 0.08, side);
+      curl.rotation.z = 0.9;
+      sledge.add(cast(curl));
+      sledge.add(cast(box(0.035, 0.1, 0.035, red, -0.22, 0.09, side)));
+      sledge.add(cast(box(0.035, 0.1, 0.035, red, 0.2, 0.09, side)));
+    }
+    for (const x of [-0.24, -0.08, 0.08, 0.24]) {
+      sledge.add(cast(box(0.1, 0.025, 0.4, red, x, 0.15, 0)));
+    }
+    sledge.add(box(0.5, 0.02, 0.36, kit.snow, 0, 0.17, 0));
+    sledge.position.set(end.x, 0, end.z);
+    sledge.rotation.y = -Math.atan2(before.z - end.z, before.x - end.x);
+    place.melt.add(sledge);
+  }
+
+  // A woodpile under a little snow, by the fence's far end
+  const pile = at(to + 6, edge - 2.6);
+  if (clearOfCode(pile.x, pile.z)) {
+    const bark = kit.trunk;
+    const grain = new THREE.MeshStandardMaterial({ color: 0xc8_a2_78, roughness: 0.9 });
+    const logs = new THREE.Group();
+    const rows = [4, 3, 2];
+    rows.forEach((count, row) => {
+      for (let i = 0; i < count; i++) {
+        const log = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.075, 0.075, 0.7, 10),
+          [bark, grain, grain],
+        );
+        log.rotation.x = Math.PI / 2;
+        log.position.set((i - (count - 1) / 2) * 0.16, 0.075 + row * 0.135, 0);
+        logs.add(cast(log));
+      }
+    });
+    logs.add(box(0.36, 0.05, 0.72, kit.snow, 0, 0.42, 0));
+    logs.position.set(pile.x, 0, pile.z);
+    logs.rotation.y = -((to + 6) * deg) + rand() * 0.3;
+    place.melt.add(logs);
+    keepOut.push({ ...pile, r: 1.1 });
+  }
+  return keepOut;
+}
+
 /** Pines, rocks and a frozen pond on the meadow, past the quiet zone. */
-function meadow(place: Place, half: number, extraRand: () => number) {
+function meadow(
+  place: Place,
+  half: number,
+  extraRand: () => number,
+  keepOut: readonly { r: number; x: number; z: number }[] = [],
+) {
   const { kit, terrain } = place;
   const rand = extraRand;
   const limit = terrain.radius - 1.1;
@@ -665,10 +838,13 @@ function meadow(place: Place, half: number, extraRand: () => number) {
     if (trees.some((t) => Math.hypot(t.x - x, t.z - z) < (t.r + tr) * 0.92)) {
       continue;
     }
+    if (keepOut.some((k) => Math.hypot(k.x - x, k.z - z) < k.r + tr)) {
+      continue;
+    }
     trees.push({ x, z, r: tr });
     const tree = pine(kit, tr, tr * (2.3 + rand() * 0.9), rand, kit.snow);
     tree.position.set(x, terrain.heightAt(x, z), z);
-    place.group.add(cast(tree));
+    place.melt.add(cast(tree));
   }
   for (let i = 0; i < 26; i++) {
     const angle = rand() * Math.PI * 2;
@@ -678,7 +854,11 @@ function meadow(place: Place, half: number, extraRand: () => number) {
     if (Math.hypot(x, z) > limit || !outside(x, z, 0.9)) {
       continue;
     }
-    if (trees.some((t) => Math.hypot(t.x - x, t.z - z) < t.r + 0.5)) {
+    if (
+      trees.some((t) => Math.hypot(t.x - x, t.z - z) < t.r + 0.5) ||
+      keepOut.some((k) => Math.hypot(k.x - x, k.z - z) < k.r + 0.3) ||
+      Math.hypot((x - pond.x) / 1.35, z - pond.z) < pond.r + 0.5
+    ) {
       continue;
     }
     const size = 0.18 + rand() * 0.32;
@@ -687,11 +867,11 @@ function meadow(place: Place, half: number, extraRand: () => number) {
     rock.rotation.set(rand(), rand() * 3, rand());
     const y = terrain.heightAt(x, z);
     rock.position.set(x, y + size * 0.25, z);
-    place.group.add(cast(rock));
+    place.melt.add(cast(rock));
     const cap = new THREE.Mesh(new THREE.SphereGeometry(size * 0.85, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), kit.snow);
     cap.scale.set(1.15, 0.45, 1);
     cap.position.set(x, y + size * 0.55, z);
-    place.group.add(cap);
+    place.melt.add(cap);
   }
   const ice = new THREE.Mesh(
     new THREE.CircleGeometry(pond.r, 48),
@@ -705,12 +885,12 @@ function meadow(place: Place, half: number, extraRand: () => number) {
   ice.scale.set(1.35, 1, 1);
   ice.position.set(pond.x, 0.012, pond.z);
   ice.receiveShadow = true;
-  place.group.add(ice);
+  place.melt.add(ice);
   const bank = new THREE.Mesh(new THREE.TorusGeometry(pond.r, 0.09, 6, 48), kit.snow);
   bank.rotation.x = Math.PI / 2;
   bank.scale.set(1.35, 1, 0.6);
   bank.position.set(pond.x, 0.01, pond.z);
-  place.group.add(bank);
+  place.melt.add(bank);
 }
 
 /**
@@ -725,7 +905,7 @@ export const village: SceneDefinition = {
   id: "village",
   limits: { maxW: 3, maxH: 2 },
   angled: { yaw: 40, pitch: 27, fov: 20, zoom: 1, targetY: 0 },
-  sun: { azimuth: -58, elevation: 22, color: 0xff_c8_94, intensity: 1.7 },
+  sun: { azimuth: -58, elevation: 22, color: 0xff_dc_b8, intensity: 1.7 },
   hemisphere: { sky: 0xbe_cf_ec, bounce: 0xff_ef_dc, intensity: 0.5 },
   sky: { top: 0xef_e9_e2, horizon: 0xfb_f9_f6 },
   ground: 0xf6_f7_fa,
@@ -734,8 +914,8 @@ export const village: SceneDefinition = {
     ao: { intensity: 0.85, radius: 0.7 },
     environment: 0.3,
     exposure: 1,
-    light: { sunAngled: 2.1, sunFaced: 0.88, skyAngled: 0.42, skyFaced: 0.32 },
-    bloom: { strength: 0.55, radius: 0.35, threshold: 2 },
+    light: { sunAngled: 2.1, sunFaced: 1.02, skyAngled: 0.42, skyFaced: 0.36 },
+    bloom: { strength: 0.75, radius: 0.2, threshold: 2 },
     snowfall: 520,
   },
   build({ dark, rand, size, motion = false }) {
@@ -778,7 +958,19 @@ export const village: SceneDefinition = {
     ];
     const terrain = createTerrain({ flats, half, kit, rand, size, summit });
     group.add(terrain.object);
-    const place: Place = { dark, group, kit, rand, size, smoke: [], terrain };
+    const melt = new THREE.Group();
+    melt.userData.layer = "melt";
+    group.add(melt);
+    const place: Place = {
+      dark,
+      group,
+      kit,
+      melt,
+      rand,
+      size,
+      smoke: [],
+      terrain,
+    };
 
     finders.forEach((f, i) => courtyard(place, f, i, terrain.flatTops[i]));
     alignments.forEach((a, i) =>
@@ -829,7 +1021,8 @@ export const village: SceneDefinition = {
       }
     }
     stairs(place, flats);
-    meadow(place, half, createRandom(41));
+    const life = meadowLife(place, half, createRandom(43));
+    meadow(place, half, createRandom(41), life);
 
     if (motion && place.smoke.length > 0) {
       const smoke = createSmoke(place.smoke);
@@ -866,9 +1059,15 @@ export const village: SceneDefinition = {
     const apply = (time: number) => {
       lights.forEach((material, i) => {
         const twinkle =
-          0.9 + 0.07 * Math.sin(time * (1.3 + i * 0.4) + phases[i]) +
-          0.03 * Math.sin(time * 5.1 + i * 2.3);
-        material.emissiveIntensity = 7 * glow * twinkle;
+          0.92 + 0.06 * Math.sin(time * (1.3 + i * 0.4) + phases[i]) +
+          0.02 * Math.sin(time * 5.1 + i * 2.3);
+        material.emissiveIntensity = 3.4 * glow * twinkle;
+      });
+      kit.lamps.forEach((material, i) => {
+        const twinkle =
+          0.88 + 0.08 * Math.sin(time * (1.1 + i * 0.5) + i * 2.1) +
+          0.04 * Math.sin(time * 6.3 + i * 1.7);
+        material.emissiveIntensity = 9 * glow * twinkle;
       });
       const breath = 0.92 + 0.08 * Math.sin(time * 0.9);
       bellGlow.emissiveIntensity = 3 * glow * breath;
@@ -877,12 +1076,33 @@ export const village: SceneDefinition = {
         lamp.intensity = (lamp.userData.glow as number) * glow;
       }
     };
-    group.userData.onTurn = (t: number) => {
+    const plinthScale = terrain.radius / (terrain.radius + 0.56) - 0.002;
+    group.userData.onTurn = (
+      t: number,
+      layers?: Record<string, THREE.Object3D>,
+    ) => {
       const left = 1 - smooth(0.3, 0.78, t);
       kit.snowFade.opacity = left;
       kit.snowFade.visible = left > 0.01;
       glow = 1 - 0.7 * smooth(0.35, 0.95, t);
       apply(0);
+      // Lamps, forest, rocks, pond and the meadow's things sink into the
+      // snow, so the faced code has a clean white margin
+      const sink = smooth(0.25, 0.85, t);
+      const drawn = layers?.melt ?? melt;
+      drawn.position.y = -4 * sink;
+      drawn.visible = sink < 0.999;
+      // Every dark top settles into one deep slate
+      const settle = smooth(0.4, 0.95, t);
+      for (const top of kit.darkTops) {
+        top.material.color.copy(top.angled).lerp(top.faced, settle);
+      }
+      // The plinth tucks in under the meadow and its shadow fades
+      const tuck = 1 + (plinthScale - 1) * smooth(0.3, 0.9, t);
+      terrain.plinth.scale.set(tuck, 1, tuck);
+      terrain.line.scale.set(tuck, 1, tuck);
+      (terrain.shadow.material as THREE.MeshBasicMaterial).opacity =
+        1 - smooth(0.3, 0.9, t);
     };
     group.userData.onFrame = (time: number) => apply(time);
     return group;

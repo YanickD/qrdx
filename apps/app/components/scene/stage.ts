@@ -141,7 +141,13 @@ export function createStage(
   // Many small parts draw as one mesh per material
   const parts = hero ? mergeByMaterial(built) : built;
   scene.add(parts);
-  const onTurn = parts.userData.onTurn as ((t: number) => void) | undefined;
+  const onTurn = parts.userData.onTurn as
+    | ((t: number, layers?: Record<string, THREE.Object3D>) => void)
+    | undefined;
+  /** The scene's layers as drawn (merged), for it to move as it turns */
+  const layers = parts.userData.layers as
+    | Record<string, THREE.Object3D>
+    | undefined;
   const onFrame = parts.userData.onFrame as
     | ((time: number) => void)
     | undefined;
@@ -202,6 +208,11 @@ export function createStage(
       });
       composer.addPass(ao);
     }
+    // A tight glow round each light: the widest blur levels, summed over a
+    // few hundred windows, would lay a warm haze over the whole scene
+    bloom.compositeMaterial.uniforms.bloomFactors.value = [
+      1, 0.55, 0.22, 0.06, 0.015,
+    ];
     composer.addPass(bloom);
     composer.addPass(new OutputPass());
   }
@@ -324,7 +335,7 @@ export function createStage(
       Math.sin(elevation) * 120,
       Math.cos(elevation) * Math.cos(azimuth) * 120,
     );
-    onTurn?.(t);
+    onTurn?.(t, layers);
     // Snow and smoke clear away and the glow settles as it faces you
     const left = 1 - smooth(0.15, 0.7, t);
     for (const effect of effects) {

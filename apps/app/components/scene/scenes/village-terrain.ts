@@ -25,12 +25,18 @@ export interface Terrain {
   /** The height of the ground at a world point */
   heightAt: (x: number, z: number) => number;
   levels: number;
+  /** The dark plinth's blue line (it tucks in with the plinth) */
+  line: THREE.Mesh;
   /** Highest and lowest ground under a rectangle */
   maxIn: (rect: Rect) => number;
   minIn: (rect: Rect) => number;
   object: THREE.Group;
+  /** The dark plinth under the base (it tucks in as the scene faces you) */
+  plinth: THREE.Mesh;
   /** The base's radius (the round plinth the hill stands on) */
   radius: number;
+  /** The soft shadow under the base (it fades as the scene faces you) */
+  shadow: THREE.Mesh;
   /** How far terrace `k`'s wall is from the summit at `angle` */
   radiusAt: (k: number, angle: number) => number;
   /** Height of one terrace */
@@ -263,6 +269,8 @@ export function createTerrain({
   plinth.position.y = -depth - plinthHeight / 2;
   plinth.receiveShadow = true;
   plinth.userData.offCode = true;
+  // Drawn on its own: it narrows to tuck in under the meadow when faced
+  plinth.userData.keep = true;
   group.add(plinth);
   const line = new THREE.Mesh(
     new THREE.CylinderGeometry(radius + 0.56, radius + 0.56, 0.045, 192, 1, true),
@@ -270,6 +278,7 @@ export function createTerrain({
   );
   line.position.y = -depth - 0.12;
   line.userData.upright = true;
+  line.userData.keep = true;
   group.add(line);
   const shadow = new THREE.Mesh(
     new THREE.PlaneGeometry(radius * 2.9, radius * 2.9),
@@ -293,14 +302,15 @@ export function createTerrain({
     const bottom = Math.max(0, sampleIn(rect, Math.min) - 0.05);
     const height = top - bottom;
     const geometry = new THREE.BoxGeometry(w, height, d);
-    worldUVs(geometry, { w, h: height, d }, { u: 0.5, v: 0.5 });
+    worldUVs(geometry, { w, h: height, d }, { u: 0.7, v: 0.7 });
+    // Dressed stone, coursed like the terrace walls
     const block = new THREE.Mesh(geometry, [
-      kit.stone,
-      kit.stone,
+      kit.ashlar,
+      kit.ashlar,
       kit.snow,
       kit.snow,
-      kit.stone,
-      kit.stone,
+      kit.ashlar,
+      kit.ashlar,
     ]);
     block.position.set(
       (rect.x0 + rect.x1) / 2,
@@ -325,8 +335,11 @@ export function createTerrain({
     maxIn: (rect) => sampleIn(rect, Math.max),
     minIn: (rect) => sampleIn(rect, Math.min),
     levels,
+    line,
+    plinth,
     radius,
     radiusAt,
+    shadow,
     step,
     summit,
     top: levels * step,

@@ -5,9 +5,10 @@ import * as THREE from "three";
  * setting, so a village of a few thousand small parts draws in a few dozen
  * calls. Each part's world transform is baked into the merged geometry.
  * Meshes with `userData.keep` (moving or separately animated parts), and
- * points and lights, stay as they are. The scene builder's own group (with
- * every part separate) is what the top-view test casts rays at; this is for
- * drawing only.
+ * points and lights, stay as they are. A group with `userData.layer` (a name)
+ * is merged on its own, so it can still move as one: the result lists those
+ * groups in `userData.layers`. The scene builder's own group (with every part
+ * separate) is what the top-view test casts rays at; this is for drawing only.
  */
 export function mergeByMaterial(root: THREE.Object3D): THREE.Group {
   root.updateMatrixWorld(true);
@@ -24,6 +25,7 @@ export function mergeByMaterial(root: THREE.Object3D): THREE.Group {
     }
   >();
   const kept: THREE.Object3D[] = [];
+  const layers: THREE.Object3D[] = [];
   const position = new THREE.Vector3();
   const normal = new THREE.Vector3();
   const normalMatrix = new THREE.Matrix3();
@@ -33,6 +35,10 @@ export function mergeByMaterial(root: THREE.Object3D): THREE.Group {
       return;
     }
     if (hasKeptAncestor(object, root)) {
+      return;
+    }
+    if (object.userData.layer) {
+      layers.push(object);
       return;
     }
     if (object.userData.keep || !(object instanceof THREE.Mesh)) {
@@ -133,6 +139,15 @@ export function mergeByMaterial(root: THREE.Object3D): THREE.Group {
     mesh.renderOrder = bucket.order;
     merged.add(mesh);
   }
+  const named: Record<string, THREE.Object3D> = {};
+  for (const layer of layers) {
+    // Merged in the world's frame, so it sits at rest where it was built
+    const flat = mergeByMaterial(layer);
+    flat.userData.layer = layer.userData.layer;
+    named[layer.userData.layer as string] = flat;
+    merged.add(flat);
+  }
+  merged.userData.layers = named;
   for (const object of kept) {
     // Keep each kept part where it was in the world
     object.updateMatrixWorld(true);
@@ -149,7 +164,7 @@ function hasKeptAncestor(
   root: THREE.Object3D,
 ): boolean {
   for (let o = object.parent; o && o !== root; o = o.parent) {
-    if (o.userData.keep) {
+    if (o.userData.keep || o.userData.layer) {
       return true;
     }
   }

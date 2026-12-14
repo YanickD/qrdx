@@ -117,6 +117,9 @@ describe("each scene seen from straight above, as it faces you", () => {
         const down = new THREE.Vector3(0, -1, 0);
         const cells = objectsByModule(group, size);
         const problems: string[] = [];
+        /** The dark tops' lightness, and any that aren't a cool slate */
+        const darkTops: number[] = [];
+        const warm = new Set<string>();
         for (let y = 0; y < size; y++) {
           for (let x = 0; x < size; x++) {
             for (const sy of SAMPLES) {
@@ -141,6 +144,14 @@ describe("each scene seen from straight above, as it faces you", () => {
                       `light top ${value.toFixed(2)} on dark (${x},${y})`,
                     );
                   }
+                  if (value !== null && material) {
+                    darkTops.push(value);
+                    const { r, b } = (material as THREE.MeshStandardMaterial)
+                      .color;
+                    if (b < r) {
+                      warm.add(`#${(material as THREE.MeshStandardMaterial).color.getHexString()}`);
+                    }
+                  }
                 } else if (value !== null && value < 0.75) {
                   problems.push(
                     `part ${value.toFixed(2)} on light (${x},${y})`,
@@ -151,6 +162,11 @@ describe("each scene seen from straight above, as it faces you", () => {
           }
         }
         expect(problems).toEqual([]);
+        // One deep slate family from above: cool, and close in tone
+        expect([...warm]).toEqual([]);
+        expect(Math.max(...darkTops) - Math.min(...darkTops)).toBeLessThan(
+          0.06,
+        );
       });
     }
   }

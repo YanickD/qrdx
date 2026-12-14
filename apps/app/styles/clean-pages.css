@@ -2160,9 +2160,11 @@
   .qx-clean .qs-actions > * {
     flex: 1;
   }
+  /* Clear of a corner button (48 px at 16 px from the edge) on either side */
   .qx-clean .qs-message {
     width: 100%;
-    padding: 0 16px max(12px, env(safe-area-inset-bottom));
+    padding: 0 68px max(12px, env(safe-area-inset-bottom));
+    text-wrap: balance;
   }
 }
 .qx-clean .qx-scenes-about {
