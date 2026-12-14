@@ -220,6 +220,8 @@ export function createTerrain({
     const wall = new THREE.Mesh(terraceWall(points, y - step - 0.02, y), kit.terraceStone);
     wall.castShadow = true;
     wall.receiveShadow = true;
+    // Upright: a ray straight down never meets it (tests skip it)
+    wall.userData.upright = true;
     group.add(wall);
   }
 
@@ -241,6 +243,7 @@ export function createTerrain({
   }
   side.position.y = -depth / 2;
   side.receiveShadow = true;
+  side.userData.upright = true;
   group.add(side);
   const rim = new THREE.Mesh(
     new THREE.TorusGeometry(radius - 0.02, 0.12, 8, 192),
@@ -249,6 +252,8 @@ export function createTerrain({
   rim.rotation.x = Math.PI / 2;
   rim.scale.set(1, 1, 0.7);
   rim.position.y = -0.02;
+  // On the base's edge, past the code and its quiet zone (tests skip it)
+  rim.userData.offCode = true;
   group.add(rim);
   const plinthHeight = 0.55;
   const plinth = new THREE.Mesh(
@@ -257,12 +262,14 @@ export function createTerrain({
   );
   plinth.position.y = -depth - plinthHeight / 2;
   plinth.receiveShadow = true;
+  plinth.userData.offCode = true;
   group.add(plinth);
   const line = new THREE.Mesh(
     new THREE.CylinderGeometry(radius + 0.56, radius + 0.56, 0.045, 192, 1, true),
     new THREE.MeshStandardMaterial({ color: 0x15_5d_fc, roughness: 0.5 }),
   );
   line.position.y = -depth - 0.12;
+  line.userData.upright = true;
   group.add(line);
   const shadow = new THREE.Mesh(
     new THREE.PlaneGeometry(radius * 2.9, radius * 2.9),
@@ -276,6 +283,7 @@ export function createTerrain({
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = -depth - plinthHeight - 0.01;
   shadow.renderOrder = -1;
+  shadow.userData.offCode = true;
   group.add(shadow);
 
   function addPlatform(rect: Rect, ground: number): number {

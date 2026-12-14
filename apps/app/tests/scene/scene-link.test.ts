@@ -149,13 +149,14 @@ describe("parseSceneLink", () => {
 describe("the scenes' ids", () => {
   it("are the scenes, in the picker's order", () => {
     expect([...SCENE_IDS]).toEqual(Object.keys(SCENES));
-    expect([...SCENE_IDS]).toEqual(["rooftops", "towers", "books", "gifts"]);
+    expect([...SCENE_IDS]).toEqual(["village"]);
     expect(isSceneId(DEFAULT_SCENE)).toBe(true);
     for (const id of SCENE_IDS) expect(SCENES[id].id).toBe(id);
   });
 
   it("refuse anything else", () => {
-    for (const value of ["", "garden", "Rooftops", "toString", null, 1]) {
+    // The first round's scenes are gone; their share links open the village
+    for (const value of ["", "rooftops", "Village", "toString", null, 1]) {
       expect(isSceneId(value), String(value)).toBe(false);
     }
   });
@@ -164,9 +165,9 @@ describe("the scenes' ids", () => {
 describe("the share link's hash", () => {
   it("carries the scene and the link, escaped", () => {
     expect(
-      encodeSceneHash({ link: "https://qrdx.dev/a?b=1&c=2", scene: "towers" }),
-    ).toBe("#scene=towers&link=https%3A%2F%2Fqrdx.dev%2Fa%3Fb%3D1%26c%3D2");
-    expect(encodeSceneHash({ scene: "gifts" })).toBe("#scene=gifts");
+      encodeSceneHash({ link: "https://qrdx.dev/a?b=1&c=2", scene: "village" }),
+    ).toBe("#scene=village&link=https%3A%2F%2Fqrdx.dev%2Fa%3Fb%3D1%26c%3D2");
+    expect(encodeSceneHash({ scene: "village" })).toBe("#scene=village");
   });
 
   it("comes back as it went in", () => {
@@ -209,8 +210,8 @@ describe("the share link's hash", () => {
       "/relative",
       linkOf(SCENE_LINK_MAX + 1),
     ]) {
-      const hash = `#${new URLSearchParams({ scene: "books", link })}`;
-      expect(decodeSceneHash(hash), link).toEqual({ scene: "books" });
+      const hash = `#${new URLSearchParams({ scene: "village", link })}`;
+      expect(decodeSceneHash(hash), link).toEqual({ scene: "village" });
     }
   });
 

@@ -20,13 +20,26 @@ function lightness(material: THREE.Material): number {
   return 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
 }
 
-function shown(object: THREE.Object3D | null): boolean {
-  for (let o = object; o; o = o.parent) {
+/** Drawn at all: the object and its parents visible, and the material too. */
+function shown(hit: THREE.Intersection): boolean {
+  for (let o: THREE.Object3D | null = hit.object; o; o = o.parent) {
     if (!o.visible) {
       return false;
     }
   }
-  return true;
+  const material = materialOf(hit);
+  // Faded parts (snow that melts as the scene faces you) count as gone
+  return (
+    !material ||
+    (material.visible && !(material.transparent && material.opacity < 0.5))
+  );
+}
+
+function materialOf(hit: THREE.Intersection): THREE.Material | undefined {
+  const mesh = hit.object as THREE.Mesh;
+  return Array.isArray(mesh.material)
+    ? mesh.material[hit.face?.materialIndex ?? 0]
+    : mesh.material;
 }
 
 /**
@@ -49,7 +62,11 @@ function objectsByModule(
     if (
       object === group ||
       object.type === "Group" ||
-      object.type === "Object3D"
+      object.type === "Object3D" ||
+      // Upright walls: a ray straight down never meets them; the base's
+      // rim and plinth lie wholly outside the code and its quiet zone
+      object.userData.upright ||
+      object.userData.offCode
     ) {
       return;
     }
@@ -110,13 +127,8 @@ describe("each scene seen from straight above, as it faces you", () => {
                 );
                 const hit = raycaster
                   .intersectObjects(cells[y][x], false)
-                  .find((h) => shown(h.object));
-                const mesh = hit?.object as THREE.Mesh | undefined;
-                const material = mesh
-                  ? Array.isArray(mesh.material)
-                    ? mesh.material[hit?.face?.materialIndex ?? 0]
-                    : mesh.material
-                  : undefined;
+                  .find(shown);
+                const material = hit ? materialOf(hit) : undefined;
                 const value = material ? lightness(material) : null;
                 const centre = sx === 0.5 && sy === 0.5;
                 if (dark[y][x]) {
