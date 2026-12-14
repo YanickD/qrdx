@@ -17,17 +17,25 @@ import { useEffect, useState } from "react";
 import { noteTwoStepPrompt } from "@/actions/two-step-prompt";
 import { TWO_STEP_SETUP_HREF } from "@/lib/two-step-prompt";
 import { TWO_FACTOR_SETTINGS_PATH } from "@/lib/workspace-two-factor";
-import { anotherDialogOpen, useDialogOpen } from "./open-dialogs";
+import { anotherDialogOpen } from "./open-dialogs";
 
-/** A moment after the page settles, so it never lands mid-click. */
+/** How long the page has to be calm first, so it never lands mid-click. */
 const DELAY_MS = 1200;
+const CHECK_MS = 400;
+
+/** The cookie banner (@repo/analytics) is on screen, waiting for an answer. */
+function consentBannerShowing(): boolean {
+  const title = document.getElementById("cookie-banner-title");
+  return title !== null && title.getClientRects().length > 0;
+}
 
 /**
  * "Turn on two-step verification": one dialog, on a page of the app, for
  * someone whose account has no second step (the server decides who:
  * TwoStepPromptGate, lib/two-step-prompt.ts). It waits while any other
  * dialog is open (the setup guide's panel, a limit, Get Pro, the code
- * builder) and never opens over one, nor on Profile & security itself.
+ * builder) or the cookie banner waits for an answer, and never opens over
+ * them, nor on Profile & security itself.
  * Set up opens the two-step card there, which starts its own setup (Confirm
  * it's you first). Not now, Escape and the close button put it away for 30
  * days; it's never shown twice in a day.
@@ -36,19 +44,25 @@ export function TwoStepPrompt({ passkeys }: { passkeys: boolean }) {
   const t = useTranslations("app.shell.twoStepPrompt");
   const pathname = usePathname();
   const router = useRouter();
-  const otherDialog = useDialogOpen();
   const [state, setState] = useState<"waiting" | "open" | "done">("waiting");
   const onSetupPage = pathname?.startsWith(TWO_FACTOR_SETTINGS_PATH) ?? false;
 
   useEffect(() => {
-    if (state !== "waiting" || onSetupPage || otherDialog) return;
-    const timer = setTimeout(() => {
-      if (anotherDialogOpen()) return;
+    if (state !== "waiting" || onSetupPage) return;
+    let calm = 0;
+    const timer = setInterval(() => {
+      if (document.hidden || anotherDialogOpen() || consentBannerShowing()) {
+        calm = 0;
+        return;
+      }
+      calm += CHECK_MS;
+      if (calm < DELAY_MS) return;
+      clearInterval(timer);
       setState("open");
       void noteTwoStepPrompt("shown");
-    }, DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [state, onSetupPage, otherDialog]);
+    }, CHECK_MS);
+    return () => clearInterval(timer);
+  }, [state, onSetupPage]);
 
   const notNow = () => {
     setState("done");

@@ -647,6 +647,15 @@
 .qc-chip:active {
   transform: scale(0.97);
 }
+/* Beside the form the column is narrow at any screen: a section there (NFC) keeps its button under its words. */
+.qc-cp-side .qa-sec-h {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.qc-cp-side .qa-sec-h > :last-child > a {
+  width: 100%;
+}
 /* The code's week and last scan, beside the form: label left, figure right, a faint line between. */
 .qc-facts > div {
   display: flex;

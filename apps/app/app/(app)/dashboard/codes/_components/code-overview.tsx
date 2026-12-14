@@ -250,7 +250,7 @@ export function CodeOverview({
 
   return (
     <div className="qc-cp grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_280px]">
-      <aside className="min-w-0 space-y-3 lg:col-start-2 lg:row-start-1">
+      <aside className="qc-cp-side min-w-0 space-y-3 lg:col-start-2 lg:row-start-1">
         <section aria-labelledby="code-qr-title" className="qc-panel">
           <div className="flex h-11 items-center justify-between gap-2 border-b ps-4 pe-1.5">
             <h2 className="text-sm font-medium" id="code-qr-title">
