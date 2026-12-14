@@ -1,6 +1,6 @@
 // The blog's routes (app/api/blog/*) on in-memory tables: off without the
 // blog, writes from this origin only and as JSON, sign-in and a usable name
-// before writing, posts checked against the site's list (fetched with the
+// before writing, posts checked against the site's feed (fetched with the
 // zone key, kept, and fetched again for an unknown slug), reads that never
 // carry an email or a user id, views counted once and never for bots, and
 // the reply email: who gets it, who's skipped, one an hour per thread, and
@@ -192,9 +192,19 @@ beforeEach(() => {
       url: String(url),
       key: new Headers(init?.headers).get("x-qrdx-site-key"),
     });
-    return new Response(JSON.stringify({ posts: state.posts }), {
-      status: state.postsStatus,
-    });
+    // The site's feed, as apps/site's /blog/rss.xml writes it.
+    const items = state.posts
+      .map(
+        (post) =>
+          `<item><title>${post.title.replace(/&/g, "&amp;")}</title><link>https://qrdx.dev/blog/${post.slug}</link><pubDate>${new Date(post.date).toUTCString()}</pubDate></item>`,
+      )
+      .join("");
+    return new Response(
+      `<rss version="2.0"><channel>${items}</channel></rss>`,
+      {
+        status: state.postsStatus,
+      },
+    );
   });
 });
 
@@ -260,7 +270,7 @@ describe("comments", () => {
     );
     expect(missing.status).toBe(404);
     expect(state.fetches[0]).toEqual({
-      url: "http://site.test/blog/posts.json",
+      url: "http://site.test/blog/rss.xml",
       key: "zone-key-zone-key-zone-key-zone-key",
     });
     expect((await post("hi")).status).toBe(201);

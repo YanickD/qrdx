@@ -5,9 +5,9 @@ import { env } from "@/env";
 import { HttpError } from "@/lib/http-error";
 import { siteServes } from "@/lib/site-zone-on";
 
-// The blog's posts live in the marketing site (SITE_ORIGIN), not here: it
-// lists the published ones at /blog/posts.json (slug, title, date). Comments
-// and views are only taken for a post on that list. The list is kept for 10
+// The blog's posts live in the marketing site (SITE_ORIGIN), not here; its
+// feed, /blog/rss.xml, lists every published post (link, title, date).
+// Comments and views are only taken for a post in the feed. The list is kept for 10
 // minutes per instance; a slug it doesn't have fetches it again (at most once
 // a minute), so a post published a minute ago works.
 
@@ -17,7 +17,7 @@ export interface BlogPost {
   date: string;
 }
 
-export const POSTS_PATH = "/blog/posts.json";
+export const POSTS_PATH = "/blog/rss.xml";
 
 const FRESH_MS = 10 * 60_000;
 const REFETCH_GAP_MS = 60_000;
@@ -36,19 +36,34 @@ export const blogUnavailable = () =>
     "Comments are unavailable right now. Try again in a few minutes.",
   );
 
-function parsePosts(body: unknown): Map<string, BlogPost> {
+const XML_ENTITIES: Record<string, string> = {
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&apos;": "'",
+  "&amp;": "&",
+};
+const decodeXml = (text: string) =>
+  text.replace(
+    /&(?:lt|gt|quot|apos|amp);/g,
+    (entity) => XML_ENTITIES[entity] ?? entity,
+  );
+
+/** The feed's posts, by the slug in each item's link (/blog/<slug>). */
+export function parsePosts(xml: string): Map<string, BlogPost> {
   const posts = new Map<string, BlogPost>();
-  const items = (body as { posts?: unknown })?.posts;
-  if (!Array.isArray(items)) throw new Error("posts.json has no posts");
-  for (const item of items) {
-    const { slug, title, date } = (item ?? {}) as Record<string, unknown>;
-    if (typeof slug !== "string" || !SLUG.test(slug)) continue;
+  for (const [, item = ""] of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const link = item.match(/<link>([^<]+)<\/link>/)?.[1] ?? "";
+    const slug = link.match(/\/blog\/([^/?#]+)\/?$/)?.[1];
+    if (!(slug && SLUG.test(slug))) continue;
+    const title = item.match(/<title>([\s\S]*?)<\/title>/)?.[1];
     posts.set(slug, {
       slug,
-      title: typeof title === "string" ? title.slice(0, 300) : slug,
-      date: typeof date === "string" ? date : "",
+      title: title ? decodeXml(title).slice(0, 300) : slug,
+      date: item.match(/<pubDate>([^<]+)<\/pubDate>/)?.[1] ?? "",
     });
   }
+  if (posts.size === 0) throw new Error("the blog's feed lists no posts");
   return posts;
 }
 
@@ -60,14 +75,14 @@ async function fetchPosts(
   const response = await fetchImpl(new URL(POSTS_PATH, origin), {
     headers: {
       [SITE_KEY_HEADER]: env.SITE_ZONE_KEY,
-      accept: "application/json",
+      accept: "application/rss+xml",
     },
     redirect: "error",
     cache: "no-store",
     signal: AbortSignal.timeout(5000),
   });
-  if (!response.ok) throw new Error(`posts.json answered ${response.status}`);
-  return parsePosts(await response.json());
+  if (!response.ok) throw new Error(`the feed answered ${response.status}`);
+  return parsePosts(await response.text());
 }
 
 /**
