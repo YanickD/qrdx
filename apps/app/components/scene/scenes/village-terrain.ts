@@ -3,13 +3,14 @@ import { worldUVs } from "./parts";
 import type { VillageKit } from "./village-kit";
 
 /**
- * The Hill village's ground: a hill of terraces under snow on a round base.
- * Each terrace is a flat snowy top with an upright dry-stone wall, so from
- * straight above every terrace is the same plain white (the walls have no
- * width) and only the parts on it make the code. Terrace edges are smooth,
- * wandering curves round the summit, so at an angle nothing lines up with
- * the code's grid. The courtyards and the garden sit on square stone
- * stone platforms of their own, at the hill's level where they stand.
+ * The Hill village's ground: a soft, round hill of snowy terraces. Each
+ * terrace is a flat top that falls to the one below in a bank of snow,
+ * held at its foot by a low upright stone lip; from straight above it is
+ * all snow, so only the parts on it make the code. The terraces follow a
+ * bell: broad and gentle at the foot, closer and rounder near the summit,
+ * their edges smooth wandering curves, so at an angle nothing lines up
+ * with the code's grid. The courtyards and the garden sit on snowy
+ * platforms of their own, at the hill's level where they stand.
  */
 
 export interface Rect {
@@ -43,6 +44,9 @@ export interface Terrain {
 const SAMPLES = 192;
 /** How far a platform stands above the highest ground under it. */
 const PLATFORM_RAISE = 0.12;
+/** How far out a terrace's snow bank runs, and the stone lip at its foot. */
+const BANK = 0.62;
+const LIP = 0.16;
 
 export function createTerrain({
   flats,
@@ -104,14 +108,15 @@ export function createTerrain({
     (_, i) => (i / SAMPLES) * Math.PI * 2,
   );
   const outer = angles.map(toFoot);
-  // A cone that rounds off at the top: terraces close together up the
-  // slopes, so the village climbs
-  const shareOf = (k: number) => ((k - 1) / Math.max(1, levels - 1)) ** 0.92;
+  // A bell: terrace k's edge is where a gaussian hill reaches k steps, so
+  // the terraces are broad and gentle at the foot and the summit is round
+  const shareOf = (k: number) =>
+    1 - Math.sqrt(Math.log(levels / k) / Math.log(levels));
   const radii: number[][] = [];
   for (let k = 1; k <= levels; k++) {
     const share = shareOf(k);
     const phases = [rand(), rand(), rand(), rand()].map((p) => p * Math.PI * 2);
-    const amplitude = 0.9 * (1 - share * 0.6);
+    const amplitude = 0.8 * (1 - share * 0.7);
     radii.push(
       angles.map((angle, i) => {
         const base = outer[i] + (topRadius - outer[i]) * share;
@@ -173,18 +178,35 @@ export function createTerrain({
       return best;
     });
     for (let k = flatLevels[f] + 1; k <= levels; k++) {
-      radii[k - 1] = radii[k - 1].map((r, i) => Math.min(r, soft[i]));
+      radii[k - 1] = radii[k - 1].map((r, i) => Math.min(r, soft[i] - BANK));
     }
   });
-  // Terraces nest, each at least a little inside the one below
+  // Terraces nest, each with room for its bank inside the one below
   for (let k = 2; k <= levels; k++) {
     radii[k - 1] = radii[k - 1].map((r, i) =>
-      Math.max(0.4, Math.min(r, radii[k - 2][i] - 0.55)),
+      Math.max(0.4, Math.min(r, radii[k - 2][i] - BANK - 0.4)),
     );
   }
 
   const platforms: { rect: Rect; top: number }[] = [];
-  const terraceHeight = (x: number, z: number) => levelAt(x, z) * step;
+  /** The ground: flat on a terrace, rounding down its bank to the lip. */
+  const terraceHeight = (x: number, z: number) => {
+    const dx = x - summit.x;
+    const dz = z - summit.z;
+    const angle = Math.atan2(dz, dx);
+    const distance = Math.hypot(dx, dz);
+    for (let k = levels; k >= 1; k--) {
+      const r = radiusAt(k, angle);
+      if (distance < r) {
+        return k * step;
+      }
+      if (distance < r + BANK) {
+        const fall = (1 - Math.cos(((distance - r) / BANK) * Math.PI)) / 2;
+        return k * step - fall * (step - LIP);
+      }
+    }
+    return 0;
+  };
   const heightAt = (x: number, z: number) => {
     for (const platform of platforms) {
       const { rect } = platform;
@@ -231,15 +253,30 @@ export function createTerrain({
     cap.position.y = y;
     cap.receiveShadow = true;
     group.add(cap);
-    const wall = new THREE.Mesh(
-      terraceWall(points, y - step - 0.02, y),
-      kit.terraceStone,
+    // The bank: snow falling from the terrace's edge to the lip below
+    const bank = new THREE.Mesh(
+      snowBank(points, summit, y, step - LIP),
+      kit.snowGround,
     );
-    wall.castShadow = true;
-    wall.receiveShadow = true;
-    // Upright: a ray straight down never meets it (tests skip it)
-    wall.userData.upright = true;
-    group.add(wall);
+    bank.castShadow = true;
+    bank.receiveShadow = true;
+    group.add(bank);
+    // The lip: a low course of stone at the bank's foot (upright, so a ray
+    // straight down never meets it; the tests skip it)
+    const foot = points.map((p) => {
+      const dx = p.x - summit.x;
+      const dz = p.y - summit.z;
+      const d = Math.hypot(dx, dz) || 1;
+      return new THREE.Vector2(p.x + (dx / d) * BANK, p.y + (dz / d) * BANK);
+    });
+    const lip = new THREE.Mesh(
+      terraceWall(foot, y - step - 0.02, y - step + LIP),
+      kit.stone,
+    );
+    lip.castShadow = true;
+    lip.receiveShadow = true;
+    lip.userData.upright = true;
+    group.add(lip);
   }
 
   const radius = foot;
@@ -252,14 +289,14 @@ export function createTerrain({
     const height = top - bottom;
     const geometry = new THREE.BoxGeometry(w, height, d);
     worldUVs(geometry, { w, h: height, d }, { u: 0.7, v: 0.7 });
-    // Dressed stone, coursed like the terrace walls
+    // Banked snow all round, the top snow too
     const block = new THREE.Mesh(geometry, [
-      kit.ashlar,
-      kit.ashlar,
+      kit.snowSide,
+      kit.snowSide,
       kit.snow,
       kit.snow,
-      kit.ashlar,
-      kit.ashlar,
+      kit.snowSide,
+      kit.snowSide,
     ]);
     block.position.set(
       (rect.x0 + rect.x1) / 2,
@@ -318,6 +355,55 @@ function entry(
     far = Math.min(far, Math.max(a, b));
   }
   return near <= far ? near : Number.POSITIVE_INFINITY;
+}
+
+/**
+ * A terrace's bank: a band from the terrace's edge (`points`, at `top`)
+ * out by BANK from the summit and down by `drop`, in a few rings so it
+ * rounds over at the crest and eases out at the foot.
+ */
+function snowBank(
+  points: THREE.Vector2[],
+  summit: { x: number; z: number },
+  top: number,
+  drop: number,
+): THREE.BufferGeometry {
+  const rings = 5;
+  const count = points.length;
+  const positions: number[] = [];
+  const uvs: number[] = [];
+  const index: number[] = [];
+  for (let j = 0; j <= rings; j++) {
+    const t = j / rings;
+    const fall = (1 - Math.cos(t * Math.PI)) / 2;
+    for (let i = 0; i <= count; i++) {
+      const p = points[i % count];
+      const dx = p.x - summit.x;
+      const dz = p.y - summit.z;
+      const d = Math.hypot(dx, dz) || 1;
+      const x = p.x + (dx / d) * BANK * t;
+      const z = p.y + (dz / d) * BANK * t;
+      positions.push(x, top - fall * drop, z);
+      // World units, like the terrace caps, so the drifts run on
+      uvs.push(x, -z);
+    }
+  }
+  for (let j = 0; j < rings; j++) {
+    for (let i = 0; i < count; i++) {
+      const a = j * (count + 1) + i;
+      const b = a + count + 1;
+      index.push(a, b, a + 1, a + 1, b, b + 1);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  return geometry;
 }
 
 /** An upright wall along a closed curve, from `bottom` to `top`, facing out. */

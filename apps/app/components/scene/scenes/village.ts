@@ -67,13 +67,23 @@ const rectOf = (x: number, y: number, w: number, h: number, size: number) => ({
 });
 
 /** A stone footing over exactly the rectangle; its top is dark. */
-function footing(place: Place, rect: Rect, bottom: number, top: number) {
+function footing(
+  place: Place,
+  rect: Rect,
+  bottom: number,
+  top: number,
+  sides?: THREE.Material,
+) {
   const w = rect.x1 - rect.x0;
   const d = rect.z1 - rect.z0;
   const h = top - bottom;
   const geometry = new THREE.BoxGeometry(w, h, d);
   worldUVs(geometry, { w, h, d }, { u: 0.5, v: 0.5 });
-  const mesh = new THREE.Mesh(geometry, place.kit.footing);
+  const { bed } = place.kit;
+  const mesh = new THREE.Mesh(
+    geometry,
+    sides ? [sides, sides, bed, bed, sides, sides] : place.kit.footing,
+  );
   mesh.position.set(
     (rect.x0 + rect.x1) / 2,
     bottom + h / 2,
@@ -180,7 +190,11 @@ function house(place: Place, block: Block) {
   const rect = rectOf(block.x, block.y, block.w, block.h, size);
   const base = terrain.minIn(rect);
   const floor = terrain.maxIn(rect) + 0.1;
-  footing(place, rect, base - 0.05, floor);
+  const plaster = kit.plasters[Math.floor(rand() * kit.plasters.length)];
+  // On a slope the house runs down to the ground: its lower storey is the
+  // house's own plaster, windowed on the downhill side (as hill towns build)
+  const lower = floor - base;
+  footing(place, rect, base - 0.05, floor, lower > 0.3 ? plaster : undefined);
   // A ledge of snow round the house's foot, under the eaves (hidden from
   // above, kept clear of the seam between two houses)
   for (const [lx, lz, lw, ld] of [
@@ -192,12 +206,12 @@ function house(place: Place, block: Block) {
     place.group.add(box(lw, 0.03, ld, kit.snow, lx, floor + 0.015, lz));
   }
   const cells = block.w * block.h;
-  const storeys = cells >= 2 && rand() < 0.3 ? 2 : 1;
+  const storeys =
+    cells >= 4 ? (rand() < 0.65 ? 2 : 1) : cells >= 2 && rand() < 0.3 ? 2 : 1;
   const wall =
     storeys === 2
       ? 1.02 + rand() * 0.18
       : (cells === 1 ? 0.46 : 0.55) + rand() * 0.22;
-  const plaster = kit.plasters[Math.floor(rand() * kit.plasters.length)];
   const slate = kit.slates[Math.floor(rand() * kit.slates.length)];
   const home = new THREE.Group();
   home.position.set(cx, 0, cz);
@@ -223,8 +237,9 @@ function house(place: Place, block: Block) {
   const length = (along ? w : d) - EAVE * 2;
   const span = (along ? d : w) - EAVE * 2;
   const square = w === d;
-  const hipped = square || rand() < 0.25;
-  const rise = Math.min(0.98, span * (0.46 + rand() * 0.22));
+  const hipped = (square && rand() < 0.6) || rand() < 0.12;
+  // Steep roofs, as snow country builds them
+  const rise = Math.min(1.55, span * (0.64 + rand() * 0.2));
   const roofs = new THREE.Group();
   roofs.position.y = floor + wall;
   if (!along) {
@@ -245,6 +260,52 @@ function house(place: Place, block: Block) {
   );
   snow.position.y = rise * (1 - share) + 0.014;
   roofs.add(snow);
+  // Dormers on the longer gabled roofs: a little gabled window on the
+  // slope, lit; its roof is slate like the house's (dark from above)
+  if (!hipped && length >= 1.7) {
+    const slopeY = (z: number) => rise * (1 - (2 * Math.abs(z)) / span);
+    const count = Math.max(1, Math.floor(length / 1.05));
+    for (const sideSign of [1, -1]) {
+      if (sideSign === -1 && rand() < 0.4) {
+        continue;
+      }
+      for (let k = 0; k < count; k++) {
+        const xd = (k - (count - 1) / 2) * (length / count);
+        const zf = (span / 2) * 0.52;
+        const depth = Math.min(0.42, span * 0.24);
+        const y0 = slopeY(zf);
+        const dormer = new THREE.Group();
+        dormer.add(
+          cast(box(0.36, 0.32, depth, plaster, 0, y0 + 0.1, -depth / 2)),
+        );
+        dormer.add(
+          box(
+            0.17,
+            0.17,
+            0.02,
+            kit.lights[Math.floor(rand() * 4)],
+            0,
+            y0 + 0.12,
+            0.012,
+          ),
+        );
+        dormer.add(box(0.21, 0.025, 0.04, kit.trim, 0, y0 + 0.02, 0.02));
+        const cap = new THREE.Mesh(gableRoof(depth + 0.06, 0.46, 0.2), [
+          slate,
+          plaster,
+        ]);
+        cap.rotation.y = Math.PI / 2;
+        cap.position.set(0, y0 + 0.26, -depth / 2 + 0.03);
+        dormer.add(cast(cap));
+        dormer.position.set(xd, 0, sideSign * zf);
+        if (sideSign === -1) {
+          dormer.rotation.y = Math.PI;
+          dormer.position.x = xd;
+        }
+        roofs.add(dormer);
+      }
+    }
+  }
   home.add(roofs);
 
   // A chimney on one slope, with a dark cap (seen from above)
@@ -301,6 +362,23 @@ function house(place: Place, block: Block) {
       rows: storeys,
       wall,
     });
+    // The lower storey's windows, where the ground falls away on this side
+    const ground = terrain.heightAt(
+      cx + tx * (w / 2 + 0.3),
+      cz + tz * (d / 2 + 0.3),
+    );
+    const drop = floor - ground;
+    if (drop > 0.55) {
+      windows(place, home, {
+        angle: side.angle,
+        count: side.count,
+        door: false,
+        floorY: ground + 0.04,
+        out: side.out + INSET,
+        rows: 1,
+        wall: drop - 0.1,
+      });
+    }
   }
   place.group.add(home);
 }
@@ -313,12 +391,12 @@ function house(place: Place, block: Block) {
  */
 function grove(place: Place, block: Block, bauble?: THREE.Material) {
   const { kit, rand, size, terrain } = place;
-  const rect = rectOf(block.x, block.y, block.w, block.h, size);
-  const base = terrain.minIn(rect);
-  const top = terrain.maxIn(rect) + 0.05;
-  footing(place, rect, base - 0.05, top);
   for (let j = 0; j < block.h; j++) {
     for (let i = 0; i < block.w; i++) {
+      // Each module on its own footing, so the grove follows the ground
+      const cell = rectOf(block.x + i, block.y + j, 1, 1, size);
+      const top = terrain.maxIn(cell) + 0.05;
+      footing(place, cell, terrain.minIn(cell) - 0.05, top);
       const x = block.x + i + 0.5 - size / 2;
       const z = block.y + j + 0.5 - size / 2;
       if (bauble) {
@@ -514,6 +592,22 @@ function courtyard(place: Place, origin: Cell, variant: number, top: number) {
   );
   snow.position.y = wall + 0.5 * (1 - share) + 0.014;
   farm.add(snow);
+
+  // Snow drifted into the yard's corners and against the walls (the yard
+  // is the light ring, so the drifts are light too)
+  for (const [dx, dz, r] of [
+    [2, 2, 0.42],
+    [-2, 2, 0.38],
+    [2, -2, 0.4],
+    [-2, -2, 0.44],
+    [0.9, 2.05, 0.3],
+    [-2.05, -0.8, 0.32],
+  ]) {
+    const drift = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8), kit.snow);
+    drift.scale.set(1.2, 0.34, 1);
+    drift.position.set(dx, 0, dz);
+    farm.add(drift);
+  }
 
   // The keep in the middle (3 × 3)
   const keepRect = rectOf(origin.x + 2, origin.y + 2, 3, 3, size);
@@ -852,16 +946,9 @@ const GLOW: Record<LightId, { lamps: number; windows: number }> = {
 };
 
 /**
- * Hill village: a small snowy hill with a village climbing it in terraces,
- * a bell tower on top. From straight above, the slate roofs, dark footings,
- * pines and hedges are the code's dark modules, and the snow on the
- * terraces and yards is the light ones. The finder eyes are walled
- * farmsteads round snowy yards, the alignment pattern is a hedged garden
- * with a well, and the timing lines are lanes of small pines and lamps.
- */
-/**
- * Hill village: a steep snowy mount town on a square tile, terraces
- * climbing to a bell tower whose belfry glows. From straight above, the
+ * Hill village: a soft, round hill town in a snowy pine wood on a square
+ * tile, terraces of snow banked one above the next, climbing to a bell
+ * tower whose belfry glows. From straight above, the
  * roofs, dark footings, pines and hedges are the code's dark modules and
  * the snow is the light ones; the finder eyes are walled farmsteads, the
  * alignment pattern a hedged garden, the timing lines lanes of small pines.
@@ -869,7 +956,7 @@ const GLOW: Record<LightId, { lamps: number; windows: number }> = {
  */
 export const village: SceneDefinition = {
   id: "village",
-  limits: { maxW: 3, maxH: 3 },
+  limits: { maxW: 4, maxH: 3 },
   angled: { yaw: 45, pitch: 29, fov: 22, zoom: 1, targetY: 0 },
   sun: { azimuth: -58, elevation: 22, color: 0xff_dc_b8, intensity: 1.7 },
   hemisphere: { sky: 0xbe_cf_ec, bounce: 0xff_ef_dc, intensity: 0.5 },
@@ -932,19 +1019,23 @@ export const village: SceneDefinition = {
       ...finders.map((f) => rectOf(f.x - 1, f.y - 1, 9, 9, size)),
       ...alignments.map((a) => rectOf(a.x - 2, a.y - 2, 5, 5, size)),
     ];
-    // A steep, compact mount: its foot just past the code's edge, terraces
-    // close together all the way up
+    // A soft, round hill: its banks' feet just inside the code's edge, its
+    // terraces broad at the foot and closer near the round summit
     const terrain = createTerrain({
       flats,
       kit,
       rand,
       summit,
       shape: {
-        exponent: 3.2,
-        foot: size / 2 + 0.45,
-        levels: Math.min(24, Math.max(8, Math.round(size / 2.3))),
-        step: 0.85,
-        topRadius: 2.2,
+        exponent: 2,
+        foot: size / 2 - 0.75,
+        levels: Math.min(15, Math.max(6, Math.round(size / 3.4))),
+        // About a quarter of the code's width tall, whatever its size
+        step: Math.max(
+          0.8,
+          (size * 0.26) / Math.min(15, Math.max(6, Math.round(size / 3.4))),
+        ),
+        topRadius: 2.4,
       },
     });
     group.add(terrain.object);
@@ -965,7 +1056,13 @@ export const village: SceneDefinition = {
     );
     const blocks = partitionDark(free, village.limits, rand);
     for (const block of blocks) {
-      if (block.w * block.h === 1 && rand() < 0.42) {
+      // A snowy pine wood with fewer, bigger houses in it: single modules
+      // and most pairs are groves; houses take three modules or more
+      const cells = block.w * block.h;
+      const rect = rectOf(block.x, block.y, block.w, block.h, size);
+      // A house across a steep fall would stand as a tower: pines instead
+      const steep = terrain.maxIn(rect) - terrain.minIn(rect) > 1.1;
+      if (cells === 1 || steep || (cells === 2 && rand() < 0.7)) {
         grove(place, block);
       } else {
         house(place, block);
@@ -1090,7 +1187,7 @@ export const village: SceneDefinition = {
       kit.bulbs.forEach((material, i) => {
         const blink = 0.75 + 0.25 * Math.sin(time * (1.6 + i * 0.35) + i * 1.9);
         material.emissiveIntensity =
-          (glow.lamps / 2.2) * blink * (0.55 + 0.45 * fade);
+          (glow.lamps / 6) * blink * (0.55 + 0.45 * fade);
       });
       const breath = 0.92 + 0.08 * Math.sin(time * 0.9);
       kit.bell.emissiveIntensity = (glow.lamps / 4) * fade * breath;

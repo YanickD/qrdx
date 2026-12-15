@@ -319,6 +319,8 @@ export interface VillageKit {
   /** Snow on the ground: drifts and sparkle; one for the tile (uv 0–1), one in world units (the terraces) */
   snowTile: (half: number) => THREE.MeshStandardMaterial;
   snowGround: THREE.MeshStandardMaterial;
+  /** Banked snow on upright sides (platforms, footings) */
+  snowSide: THREE.Material;
   /** Pale enamel lamp caps (the colourful dots on light modules from above) */
   caps: THREE.MeshStandardMaterial[];
   /** Lamp glass: bright enough to bloom; a few, so they twinkle out of step */
@@ -440,6 +442,7 @@ export function createVillageKit(rand: () => number): VillageKit {
       sheenRoughness: 0.35,
     }),
     snowGround: standard(0xff_ff_ff, { map: snowMap, roughness: 0.88 }),
+    snowSide,
     snowTile: (half: number) => {
       const map = snowMap.clone();
       map.repeat.set((half * 2) / SNOW_PERIOD, (half * 2) / SNOW_PERIOD);
