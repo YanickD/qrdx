@@ -4,9 +4,19 @@
 import { describe, expect, it } from "vitest";
 import { SCENES } from "@/components/scene/scenes";
 import {
+  COMBINATION_COUNT,
+  defaultChoice,
+  HERO_CHOICES,
+  HERO_IDS,
+  LIGHT_IDS,
+  SKY_IDS,
+} from "@/components/scene/catalog";
+import {
   DEFAULT_SCENE,
   decodeSceneHash,
+  decodeSceneQuery,
   encodeSceneHash,
+  encodeSceneQuery,
   isSceneId,
   parseSceneLink,
   SCENE_IDS,
@@ -147,9 +157,9 @@ describe("parseSceneLink", () => {
 });
 
 describe("the scenes' ids", () => {
-  it("are the scenes, in the picker's order", () => {
+  it("are the hero scenes, in the picker's order", () => {
     expect([...SCENE_IDS]).toEqual(Object.keys(SCENES));
-    expect([...SCENE_IDS]).toEqual(["village"]);
+    expect([...SCENE_IDS]).toEqual(["village", "cake"]);
     expect(isSceneId(DEFAULT_SCENE)).toBe(true);
     for (const id of SCENE_IDS) expect(SCENES[id].id).toBe(id);
   });
@@ -163,42 +173,41 @@ describe("the scenes' ids", () => {
 });
 
 describe("the share link's hash", () => {
-  it("carries the scene and the link, escaped", () => {
-    expect(
-      encodeSceneHash({ link: "https://qrdx.dev/a?b=1&c=2", scene: "village" }),
-    ).toBe("#scene=village&link=https%3A%2F%2Fqrdx.dev%2Fa%3Fb%3D1%26c%3D2");
-    expect(encodeSceneHash({ scene: "village" })).toBe("#scene=village");
+  it("carries the link alone, escaped", () => {
+    expect(encodeSceneHash({ link: "https://qrdx.dev/a?b=1&c=2" })).toBe(
+      "#link=https%3A%2F%2Fqrdx.dev%2Fa%3Fb%3D1%26c%3D2",
+    );
+    expect(encodeSceneHash({})).toBe("");
   });
 
   it("comes back as it went in", () => {
-    for (const scene of SCENE_IDS) {
-      for (const link of [
-        "https://qrdx.dev",
-        "http://example.com/menu?table=4&lang=en#top",
-        "HTTPS://EXAMPLE.COM/a+b%20c",
-        "https://bücher.example/straße?q=🎁",
-        linkOf(SCENE_LINK_MAX),
-      ]) {
-        const hash = encodeSceneHash({ link, scene });
-        expect(hash.startsWith("#")).toBe(true);
-        expect(decodeSceneHash(hash), hash).toEqual({ link, scene });
-        // With or without its #.
-        expect(decodeSceneHash(hash.slice(1))).toEqual({ link, scene });
-      }
+    for (const link of [
+      "https://qrdx.dev",
+      "http://example.com/menu?table=4&lang=en#top",
+      "HTTPS://EXAMPLE.COM/a+b%20c",
+      "https://bücher.example/straße?q=🎁",
+      linkOf(SCENE_LINK_MAX),
+    ]) {
+      const hash = encodeSceneHash({ link });
+      expect(decodeSceneHash(hash), hash).toEqual({ link });
+      expect(decodeSceneHash(hash.slice(1))).toEqual({ link });
     }
+  });
+
+  it("still reads a scene from an older share link's hash", () => {
+    expect(decodeSceneHash("#scene=cake&link=https%3A%2F%2Fqrdx.dev")).toEqual({
+      scene: "cake",
+      link: "https://qrdx.dev",
+    });
+    expect(decodeSceneHash("#scene=rooftops&link=https%3A%2F%2Fqrdx.dev")).toEqual({
+      link: "https://qrdx.dev",
+    });
   });
 
   it("reads nothing from an empty or foreign hash", () => {
     for (const hash of ["", "#", "#top", "#a=1&b=2", "#link=&scene="]) {
       expect(decodeSceneHash(hash), hash).toEqual({});
     }
-  });
-
-  it("drops a scene that isn't one", () => {
-    expect(
-      decodeSceneHash("#scene=garden&link=https%3A%2F%2Fqrdx.dev"),
-    ).toEqual({ link: "https://qrdx.dev" });
-    expect(decodeSceneHash("#scene=__proto__")).toEqual({});
   });
 
   it("drops a link that a scene wouldn't take", () => {
@@ -210,8 +219,7 @@ describe("the share link's hash", () => {
       "/relative",
       linkOf(SCENE_LINK_MAX + 1),
     ]) {
-      const hash = `#${new URLSearchParams({ scene: "village", link })}`;
-      expect(decodeSceneHash(hash), link).toEqual({ scene: "village" });
+      expect(decodeSceneHash(`#${new URLSearchParams({ link })}`), link).toEqual({});
     }
   });
 
@@ -219,5 +227,39 @@ describe("the share link's hash", () => {
     expect(decodeSceneHash("#link=%20https%3A%2F%2Fqrdx.dev%20")).toEqual({
       link: "https://qrdx.dev",
     });
+  });
+});
+
+describe("the combination in the query", () => {
+  it("is readable and comes back as it went in, for every combination", () => {
+    let count = 0;
+    for (const scene of HERO_IDS) {
+      for (const colour of HERO_CHOICES[scene].colours) {
+        for (const frame of HERO_CHOICES[scene].frames) {
+          for (const light of LIGHT_IDS) {
+            for (const sky of SKY_IDS) {
+              const choice = { scene, colour, frame, light, sky };
+              const query = encodeSceneQuery(choice);
+              expect(decodeSceneQuery(query)).toEqual(choice);
+              count++;
+            }
+          }
+        }
+      }
+    }
+    expect(count).toBe(COMBINATION_COUNT);
+    expect(
+      encodeSceneQuery({ scene: "cake", colour: "berry", light: "night", frame: "ribbon", sky: "petals" }),
+    ).toBe("?scene=cake&colour=berry&light=night&frame=ribbon&sky=petals");
+  });
+
+  it("falls back to the defaults, value by value", () => {
+    expect(decodeSceneQuery("")).toEqual(defaultChoice());
+    expect(decodeSceneQuery("?scene=cake&colour=moss&light=dusk&frame=wall&sky=hail")).toEqual(defaultChoice("cake"));
+    expect(decodeSceneQuery("scene=rooftops&light=night")).toEqual({ ...defaultChoice(), light: "night" });
+  });
+
+  it("counts its combinations from the lists", () => {
+    expect(COMBINATION_COUNT).toBe(HERO_IDS.length * 6 * 3 * 3 * 5);
   });
 });

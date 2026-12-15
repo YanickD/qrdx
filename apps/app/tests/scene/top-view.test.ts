@@ -3,7 +3,9 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
+import { HERO_CHOICES, HERO_IDS, LIGHT_IDS } from "@/components/scene/catalog";
 import { SCENES } from "@/components/scene/scenes";
+import { QUIET } from "@/components/scene/scenes/tile";
 
 // The scenes paint textures on canvases; in node a blank canvas will do,
 // since this test only casts rays at the geometry.
@@ -103,71 +105,116 @@ const LINKS = [
 // the stage's dark bed fills them)
 const SAMPLES = [0.25, 0.5, 0.75];
 
-describe("each scene seen from straight above, as it faces you", () => {
-  for (const [id, scene] of Object.entries(SCENES)) {
-    for (const link of LINKS) {
-      it(`${id}: dark tops on every dark module, nothing dark on a light one (${link.length} chars)`, () => {
-        const { dark, size } = getSceneMatrix(link);
-        const rand = createRandom(seedFrom(`${id}:${link}`));
-        const blocks = partitionDark(dark, scene.limits, rand);
-        const group = scene.build({ blocks, dark, rand, size });
-        group.userData.onTurn?.(1);
-        group.updateMatrixWorld(true);
-        const raycaster = new THREE.Raycaster();
-        const down = new THREE.Vector3(0, -1, 0);
-        const cells = objectsByModule(group, size);
-        const problems: string[] = [];
-        /** The dark tops' lightness, and any that aren't a cool slate */
-        const darkTops: number[] = [];
-        const warm = new Set<string>();
-        for (let y = 0; y < size; y++) {
-          for (let x = 0; x < size; x++) {
-            for (const sy of SAMPLES) {
-              for (const sx of SAMPLES) {
-                raycaster.set(
-                  new THREE.Vector3(x - size / 2 + sx, 100, y - size / 2 + sy),
-                  down,
-                );
-                const hit = raycaster
-                  .intersectObjects(cells[y][x], false)
-                  .find(shown);
-                const material = hit ? materialOf(hit) : undefined;
-                const value = material ? lightness(material) : null;
-                const centre = sx === 0.5 && sy === 0.5;
-                if (dark[y][x]) {
-                  // The module's middle must be a part, and dark
-                  if (centre && value === null) {
+/**
+ * The margin kept between the lightest dark top and the darkest light top
+ * (base colours' sRGB lightness, 0–1), in every combination.
+ */
+const CONTRAST_MARGIN = 0.45;
+
+interface Hit {
+  dark: boolean;
+  material: THREE.Material | undefined;
+  where: string;
+}
+
+describe("every combination seen from straight above, as it faces you", () => {
+  for (const id of HERO_IDS) {
+    const scene = SCENES[id];
+    const { colours, frames } = HERO_CHOICES[id];
+    for (const frame of frames) {
+      for (const link of LINKS) {
+        it(`${id}, frame ${frame}: every colour and light keeps dark tops on dark modules and light ones elsewhere (${link.length} chars)`, () => {
+          const { dark, size } = getSceneMatrix(link);
+          const rand = createRandom(seedFrom(`${id}:${link}`));
+          const blocks = partitionDark(dark, scene.limits, rand);
+          // The geometry depends on the frame only; colour and light are
+          // applied in place, so one build and one set of rays serves them all
+          const group = scene.build({
+            blocks,
+            dark,
+            rand,
+            size,
+            choice: { colour: colours[0], frame, light: "day" },
+          });
+          group.userData.onTurn?.(1);
+          group.updateMatrixWorld(true);
+          const raycaster = new THREE.Raycaster();
+          const down = new THREE.Vector3(0, -1, 0);
+          const cells = objectsByModule(group, size);
+          const hits: Hit[] = [];
+          const problems: string[] = [];
+          for (let y = 0; y < size; y++) {
+            for (let x = 0; x < size; x++) {
+              for (const sy of SAMPLES) {
+                for (const sx of SAMPLES) {
+                  raycaster.set(
+                    new THREE.Vector3(x - size / 2 + sx, 100, y - size / 2 + sy),
+                    down,
+                  );
+                  const hit = raycaster
+                    .intersectObjects(cells[y][x], false)
+                    .find(shown);
+                  if (dark[y][x] && sx === 0.5 && sy === 0.5 && !hit) {
                     problems.push(`no part on dark (${x},${y})`);
                   }
-                  if (value !== null && value > 0.32) {
-                    problems.push(
-                      `light top ${value.toFixed(2)} on dark (${x},${y})`,
-                    );
-                  }
-                  if (value !== null && material) {
-                    darkTops.push(value);
-                    const { r, b } = (material as THREE.MeshStandardMaterial)
-                      .color;
-                    if (b < r) {
-                      warm.add(`#${(material as THREE.MeshStandardMaterial).color.getHexString()}`);
-                    }
-                  }
-                } else if (value !== null && value < 0.75) {
-                  problems.push(
-                    `part ${value.toFixed(2)} on light (${x},${y})`,
-                  );
+                  hits.push({
+                    dark: dark[y][x],
+                    material: hit ? materialOf(hit) : undefined,
+                    where: `(${x},${y})`,
+                  });
                 }
               }
             }
           }
-        }
-        expect(problems).toEqual([]);
-        // One deep slate family from above: cool, and close in tone
-        expect([...warm]).toEqual([]);
-        expect(Math.max(...darkTops) - Math.min(...darkTops)).toBeLessThan(
-          0.06,
-        );
-      });
+          // The quiet zone stays light: the frame sits outside it
+          const quiet: THREE.Object3D[] = [];
+          group.traverse((o) => {
+            if (o !== group && (o as THREE.Mesh).isMesh && !o.userData.upright && !o.userData.offCode) {
+              quiet.push(o);
+            }
+          });
+          for (let i = -QUIET; i < size + QUIET; i += 1) {
+            for (const [x, y] of [
+              [i, -QUIET + 0.5],
+              [i, size + QUIET - 0.5],
+              [-QUIET + 0.5, i],
+              [size + QUIET - 0.5, i],
+            ]) {
+              raycaster.set(new THREE.Vector3(x + 0.5 - size / 2, 100, y - size / 2), down);
+              const hit = raycaster.intersectObjects(quiet, false).find(shown);
+              const material = hit ? materialOf(hit) : undefined;
+              if (material && lightness(material) < 0.75) {
+                problems.push(`dark ${lightness(material).toFixed(2)} in the quiet zone (${x},${y})`);
+              }
+            }
+          }
+          expect(problems).toEqual([]);
+          for (const colour of colours) {
+            for (const light of LIGHT_IDS) {
+              group.userData.applyOptions?.({ colour, light });
+              group.userData.onTurn?.(1);
+              let darkest = 1;
+              let lightest = 0;
+              const wrong: string[] = [];
+              for (const hit of hits) {
+                if (!hit.material) {
+                  continue;
+                }
+                const value = lightness(hit.material);
+                if (hit.dark) {
+                  lightest = Math.max(lightest, value);
+                  if (value > 0.32) wrong.push(`light top ${value.toFixed(2)} on dark ${hit.where}`);
+                } else {
+                  darkest = Math.min(darkest, value);
+                  if (value < 0.75) wrong.push(`part ${value.toFixed(2)} on light ${hit.where}`);
+                }
+              }
+              expect(wrong.slice(0, 5), `${colour} ${light}`).toEqual([]);
+              expect(darkest - lightest, `${colour} ${light} margin`).toBeGreaterThanOrEqual(CONTRAST_MARGIN);
+            }
+          }
+        });
+      }
     }
   }
 });
