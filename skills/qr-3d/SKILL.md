@@ -30,22 +30,31 @@ QRdx makes two 3D things from a code:
    ```
 
    Use plain colors with strong contrast. For a print, don't spend time on dot and eye shapes or a logo: the model doesn't carry them (see What the model holds).
-4. **Give the person the `playground_url`** from the answer. It opens that design in the QRdx editor. Without the MCP server, send them to https://qrdx.dev/playground to type the content there.
+4. **Give the person the `playground_url`** from the answer, together with the link or text the code holds. The URL opens the editor with that **style**; it doesn't carry the content, so the editor shows a sample code and keeps **Download** switched off until they type their link into **Website address** (or pick another type under **Change**). Without the MCP server, send them to https://qrdx.dev/playground to do both there.
 5. **Walk them through the download** (next two sections).
 6. **For a print, give the numbers**: the width, the module size it gives, and how far it scans from (Sizing).
 
 ## The 3D print model, in the editor
 
-1. Open **Download**.
-2. Under **More formats**, pick **3D**, then **3D print model**.
-3. Set the code's width in millimeters, the **Module height**, the **Base**, and which modules are **Raised** (dark or light). Under the width, the dialog shows the module size and how far the code scans from.
-4. Pick **STL · one part** or **3MF · two colors**, and download.
+These are the labels of the editor's **Download QR code** dialog, checked on qrdx.dev.
+
+1. With the content typed in, click **Download** (top right). The dialog opens on the **Image file** tab.
+2. In the **Format** list, under **More formats**, pick **3D**.
+3. Under **Make**, pick **3D print model**.
+4. Choose what is **Raised**: **Dark modules** or **Light modules**.
+5. Set the **Code width** in mm. Next to it the dialog shows the module size and the distance, such as `Modules 1 mm · scans from about 25 cm`.
+6. Set the **Module height** and the **Base**.
+7. Under **File**, pick **STL · one part** or **3MF · two colors**, then click the download button. The file is named like `qr-code-3d-33mm.stl`.
+
+The left side of the dialog shows the model from the front with its format, width and height.
 
 ## The 3D picture, in the editor
 
-1. Open **Download**, then **More formats**, then **3D**, then **3D picture**.
-2. Choose the **Block height** (Low, Medium or High) and the **View** (Front or Corner).
-3. Download the PNG or SVG.
+1. Click **Download**, and under **More formats** pick **3D**.
+2. Under **Make**, pick **3D picture**.
+3. Choose what is **Raised**, the **Block height** (**Low**, **Medium** or **High**) and the **View** (**Front** or **Corner**).
+4. Under **File**, pick **PNG** or **SVG**, and for a PNG the **Width** (1024, 2048 or 4096 px). **Base plate** adds or removes the plate under the blocks.
+5. Click the download button. The file is named `qr-code-3d.png`.
 
 In the 3D picture the corner eyes are drawn as rounded squares so that the code scans; the design itself doesn't change. The picture is not a print file.
 
@@ -82,7 +91,7 @@ Use a dark filament for the modules and a light one for the plate. With the ligh
 ## Pitfalls
 
 - **Don't claim you made the file.** You designed the code; the person downloads the model.
-- **The editor link leaves out a logo** the design had. That doesn't matter for a print, which has no logo. For a 3D picture with a logo, the person adds it again under the editor's Logo tab.
+- **The editor link carries the style only.** The person types the content, and a logo the design had is left out too. That doesn't matter for a print, which has no logo. For a 3D picture with a logo, the person adds it again under the editor's Logo tab.
 - **A keychain-sized code is at the limit.** At 20 mm wide, a 33-module code has 0.6 mm modules, under what a 0.4 mm nozzle draws cleanly. Say so, and suggest a larger piece or a finer nozzle.
 - **This skill covers the 3D picture and the print model only.** It has no steps for 3D scenes.
 

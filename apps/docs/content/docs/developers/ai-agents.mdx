@@ -13,6 +13,7 @@ By the end of this page you will know which of the three ways to give an agent Q
 | Create or change dynamic codes, read scans | [REST API](#3-call-the-rest-api-for-a-user) | API key, or OAuth access token |
 | Paint a QR code into AI artwork | [AI art API](/docs/developers/ai-art-api): `POST /v1/art` or the MCP tool `generate_ai_art` | API key; uses the workspace's monthly AI art images |
 | Read the QRdx docs | [Markdown and llms.txt](#4-read-qrdx-as-markdown) | None |
+| Follow a tested recipe for a whole job, such as barcodes, a brand style or print files | [Agent Skills](#5-teach-an-agent-with-skills) | Depends on the skill |
 
 ## 1. Connect the MCP server
 
@@ -193,6 +194,33 @@ Revoke the key in **Settings → API keys & apps** when the agent no longer need
 ```bash title="Terminal"
 curl -H "Accept: text/markdown" https://qrdx.dev/docs/developers/api/get-code
 ```
+
+## 5. Teach an agent with skills
+
+A skill is a folder with a `SKILL.md` that an agent loads when a task needs it: when to use it, the steps, the exact commands and tool calls, and what goes wrong. QRdx's skills follow the open [Agent Skills](https://agentskills.io/) format and live in the repository's [`skills/`](https://github.com/qrdxinc/qrdx/tree/main/skills) folder. The examples that need no key were run against the live MCP server, image APIs and CLI.
+
+| Skill | What the agent learns to do | Needs |
+| --- | --- | --- |
+| [`generate-qr`](https://github.com/qrdxinc/qrdx/tree/main/skills/generate-qr) | Make styled QR codes with the [CLI](/docs/developers/cli), on your machine | Node.js 22 |
+| [`bulk-qr`](https://github.com/qrdxinc/qrdx/tree/main/skills/bulk-qr) | One code per row of a CSV, with names, skipped rows and a zip | Node.js 22 |
+| [`qr-for-print`](https://github.com/qrdxinc/qrdx/tree/main/skills/qr-for-print) | Pick the size for the scanning distance and the file a printer wants | Node.js 22 |
+| [`barcodes`](https://github.com/qrdxinc/qrdx/tree/main/skills/barcodes) | Draw EAN, UPC, ISBN, Code 128, GS1-128, Data Matrix and the other [barcode formats](/docs/developers/barcode-api#formats), with check digits verified | The MCP server or the barcode image API; no key |
+| [`qr-brand-kit`](https://github.com/qrdxinc/qrdx/tree/main/skills/qr-brand-kit) | Turn brand colors and a logo into one reusable style that scans | The MCP server; no key |
+| [`qr-scan-check`](https://github.com/qrdxinc/qrdx/tree/main/skills/qr-scan-check) | Score a design, explain why a code fails, fix it, and read a PNG back | The MCP server; Node.js 22 to read a file |
+| [`dynamic-qr`](https://github.com/qrdxinc/qrdx/tree/main/skills/dynamic-qr) | Create dynamic codes, change where one goes, read its scans | The MCP server with you signed in, or an [API key](/docs/developers/api-keys) |
+| [`ai-qr-art`](https://github.com/qrdxinc/qrdx/tree/main/skills/ai-qr-art) | Paint a code into AI artwork with the [AI art API](/docs/developers/ai-art-api) | An API key; each image uses one of the workspace's AI art images |
+| [`qr-3d`](https://github.com/qrdxinc/qrdx/tree/main/skills/qr-3d) | Design a code for a [3D print](/docs/features/3d-printing) or a 3D picture and guide you through the editor's download | The MCP server; you download the file in the editor |
+
+Install them one of two ways:
+
+```bash title="Terminal"
+# One skill, with the skills CLI (it asks which of your agents to add it to)
+npx skills add qrdxinc/qrdx --skill barcodes
+```
+
+Or install the QRdx plugin, which carries every skill together with the MCP server: `/plugin marketplace add qrdxinc/qrdx` then `/plugin install qrdx@qrdx` in Claude Code, and the matching commands for Copilot CLI, Codex and Gemini CLI in the [skills README](https://github.com/qrdxinc/qrdx/tree/main/skills#install). On claude.ai, upload a skill's zip from the same folder as a custom skill.
+
+The MCP server itself doesn't serve skills or prompts: an agent that only has the connector gets the tools, and the skills come from the plugin or the folder.
 
 ## Limits
 

@@ -86,7 +86,7 @@ The CLI writes the code alone, with no bleed and no crop marks. That is what a d
 
 When the code itself is the whole print (a sticker, a table card), a print-ready PDF with bleed, crop marks and CMYK comes from the QRdx editor, not from the CLI or the MCP server:
 
-1. Open https://qrdx.dev/playground and make the design (or open the `playground_url` that the `design_qr` tool returns).
+1. Open https://qrdx.dev/playground and make the design, or open the `playground_url` that the `design_qr` tool returns: it brings the style, and the person types the content.
 2. Open **Download**, then the **Print-ready** tab.
 3. Under **Scanned from about**, pick the distance; set the **Code width**. The dialog suggests a minimum width for that distance.
 4. Set **Bleed** to 3 mm if the background runs to the edge, and turn on **Crop marks (PDF)**.

@@ -51,14 +51,14 @@ The main route uses two tools of the QRdx MCP server (connected by the QRdx plug
    - `fellBack: true`: three repairs weren't enough and the code is plain black on white. Go back to step 2 with darker dots.
    - `qrdxStyle`: **this is the brand kit.** Keep it.
 6. **Reuse the kit.** Pass the saved `qrdxStyle` as `style` to `design_qr` for each new code, or to `generate_qr_code` (as `style`, with the new `data`) for quick codes and public image URLs, or to `create_dynamic_code` for a dynamic code. Give the user the JSON too, so they can keep it with their brand files.
-7. **Show it.** Give the image, the score, the colors as assigned, anything QRdx changed, and the `playground_url`, which opens the design in the QRdx editor for more changes.
+7. **Show it.** Give the image, the score, the colors as assigned, anything QRdx changed, and the `playground_url`, which opens the style in the QRdx editor for more changes. The link carries the style, not the content: the person types their link there.
 
 ## The logo
 
 - **A quick icon or a known brand mark:** set `logo` to `wifi`, `location`, `phone`, `email`, `link`, `file`, `calendar`, `whatsapp` or `instagram`, or to a brand's slug from Simple Icons (`spotify`, `paypal`). Add `:black` or `:white` for those colors. QRdx draws it in the center.
 - **The company's own logo file:** `design_qr` takes it as `logo_file_id`, a file the person uploaded to their QRdx workspace. That needs the person signed in to QRdx on the connection, or an API key on it. Without either, use the CLI route below with the logo's public URL, or give the `playground_url` and tell the person to add the logo under the editor's Logo tab.
 - Use `"level": "H"` with any logo. The logo hides modules, and H lets a scanner rebuild the most.
-- The `playground_url` doesn't carry the logo (`playgroundLeftOut` in the answer says so). Tell the user to add it again in the editor.
+- The `playground_url` doesn't carry the logo either (`playgroundLeftOut` in the answer says so). Tell the user to add it again in the editor.
 - Only use a company's logo for that company's own codes.
 
 ## The same kit with the CLI
