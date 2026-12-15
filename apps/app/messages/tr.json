@@ -1478,7 +1478,6 @@
       "linkTitle": "Bağlantı yapıştırın",
       "linkText": "https:// veya http:// ile başlayan herhangi bir web bağlantısı, en fazla {max, number} karakter. Koda yazdığınız şekliyle girer: kısa bağlantı yok, yönlendirme yok.",
       "sceneTitle": "Bir sahne seçin",
-      "sceneText": "Sahnenin her parçası kodun koyu karelerinden oluşan bir dizinin üzerinde durur, zemin ise açık karelerdir. Duvarlar, pencereler, sayfa kenarları ve kurdeleler yan yüzlerdedir.",
       "turnTitle": "Size doğru çevirin",
       "turnText": "Sahneye tıklayın ya da dokunun, Boşluk tuşuna basın veya üzerinde sürükleyin. Düz karşıdan bakıldığında yan yüzler kaybolur ve parçaların üst yüzleri kod olur; böylece telefon kamerası okuyabilir.",
       "shareTitle": "Paylaşın veya indirin",

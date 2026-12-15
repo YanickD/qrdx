@@ -1478,7 +1478,6 @@
       "linkTitle": "Pega un enlace",
       "linkText": "Cualquier enlace web que empiece por https:// o http://, de hasta {max, number} caracteres. Entra en el código exactamente como lo escribiste: sin enlace corto ni redirección.",
       "sceneTitle": "Elige una escena",
-      "sceneText": "Cada pieza de la escena se apoya en una serie de cuadrados oscuros del código, y el suelo son los claros. Los muros, las ventanas, los bordes de las páginas y las cintas están en los laterales.",
       "turnTitle": "Gírala hacia ti",
       "turnText": "Haz clic o toca la escena, pulsa la barra espaciadora o arrastra sobre ella. Vista de frente, los laterales desaparecen y la parte superior de las piezas es el código, así que la cámara de un móvil puede leerlo.",
       "shareTitle": "Compártela o descárgala",

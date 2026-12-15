@@ -1478,7 +1478,6 @@
       "linkTitle": "Wklej link",
       "linkText": "Dowolny link internetowy zaczynający się od https:// lub http://, do {max, number} znaków. Trafia do kodu dokładnie tak, jak go wpiszesz: bez skróconego linku i bez przekierowania.",
       "sceneTitle": "Wybierz scenę",
-      "sceneText": "Każdy element sceny stoi na ciągu ciemnych kwadratów kodu, a podłoże to jasne kwadraty. Ściany, okna, krawędzie kartek i wstęgi znajdują się po bokach.",
       "turnTitle": "Obróć ją do siebie",
       "turnText": "Kliknij lub dotknij scenę, naciśnij spację albo przeciągnij po niej. Patrząc na nią wprost, nie zobaczysz boków, a górne ściany elementów tworzą kod, który odczyta aparat telefonu.",
       "shareTitle": "Udostępnij lub pobierz",

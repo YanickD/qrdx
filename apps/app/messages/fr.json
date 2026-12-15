@@ -1478,7 +1478,6 @@
       "linkTitle": "Collez un lien",
       "linkText": "Tout lien web commençant par https:// ou http://, jusqu’à {max, number} caractères. Il est placé dans le code exactement tel que vous l’avez saisi : ni lien court, ni redirection.",
       "sceneTitle": "Choisissez une scène",
-      "sceneText": "Chaque élément de la scène repose sur une suite de carrés sombres du code, et le sol correspond aux carrés clairs. Les murs, les fenêtres, les tranches des pages et les rubans se trouvent sur les côtés.",
       "turnTitle": "Tournez-la face à vous",
       "turnText": "Cliquez ou touchez la scène, appuyez sur Espace, ou faites glisser dessus. Vue de face, les côtés disparaissent et le dessus des éléments forme le code : un appareil photo de téléphone peut alors le lire.",
       "shareTitle": "Partagez ou téléchargez",

@@ -1478,7 +1478,6 @@
       "linkTitle": "Tempel tautan",
       "linkText": "Tautan web apa pun yang diawali https:// atau http://, hingga {max, number} karakter. Tautan masuk ke dalam kode persis seperti yang Anda ketik: tanpa tautan pendek, tanpa pengalihan.",
       "sceneTitle": "Pilih adegan",
-      "sceneText": "Setiap bagian adegan berada di atas deretan kotak gelap pada kode, dan tanahnya adalah kotak-kotak yang terang. Dinding, jendela, tepi halaman, dan pita ada di sisi-sisinya.",
       "turnTitle": "Putar hingga menghadap Anda",
       "turnText": "Klik atau ketuk adegan, tekan Spasi, atau geser melintasinya. Saat dilihat lurus dari depan, sisi-sisinya menghilang dan bagian atas tiap bagian menjadi kodenya, sehingga kamera ponsel dapat membacanya.",
       "shareTitle": "Bagikan atau unduh",

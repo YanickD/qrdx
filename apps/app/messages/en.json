@@ -1867,9 +1867,9 @@
   },
   "qrScenes": {
     "metaTitle": "3D QR Code Scenes",
-    "metaDescription": "Paste a link and get a small 3D winter village on a hill. Turn it to face you and its roofs line up into a working QR code for your link. Free, with no account, and nothing is stored.",
+    "metaDescription": "Paste a link and pick a 3D scene: a snowy hill village, a celebration cake, a dome of flowers or a lighthouse island. Turn it to face you and it lines up into a working QR code for your link. Free, with no account, and nothing is stored.",
     "title": "3D QR code scenes",
-    "intro1": "Paste a link and a small 3D scene is built from its QR code. At an angle it's a snowy village on a hill; turn it to face you and its roofs line up into a working QR code for your link.",
+    "intro1": "Paste a link and a small 3D scene is built from its QR code: a snowy hill village, a celebration cake, a dome of flowers or a lighthouse island. Turn it to face you and its parts line up into a working QR code for your link.",
     "intro2": "Share it, or download the picture to post. It's free, there's no account, and nothing you type is stored.",
     "toolLabel": "QR code scene maker",
     "aboutTitle": "A scene with your code inside",
@@ -1878,8 +1878,8 @@
     "steps": {
       "linkTitle": "Paste a link",
       "linkText": "Any web link that starts with https:// or http://, up to {max, number} characters. It goes into the code exactly as you typed it: no short link, no redirect.",
-      "sceneTitle": "Look at it at an angle",
-      "sceneText": "It's a village on a snowy hill. Each roof, pine and hedge stands on the code's dark squares and the snow is the light ones; walls, windows and lamps are on the sides.",
+      "sceneTitle": "Pick a scene and its look",
+      "sceneText": "Choose one of {scenes, number} scenes and its colours, light, frame and sky: {count, number} combinations. The tops of its parts stand on the code's dark squares and the ground is the light ones; walls, windows and sides are upright.",
       "turnTitle": "Turn it to face you",
       "turnText": "Click or tap the scene, press Space, or drag across it. Seen straight on, the sides vanish and the tops of the parts are the code, so a phone camera can read it.",
       "shareTitle": "Share or download it",

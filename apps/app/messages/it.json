@@ -1478,7 +1478,6 @@
       "linkTitle": "Incolla un link",
       "linkText": "Qualsiasi link web che inizia con https:// o http://, fino a {max, number} caratteri. Entra nel codice esattamente come l’hai scritto: nessun link breve, nessun reindirizzamento.",
       "sceneTitle": "Scegli una scena",
-      "sceneText": "Ogni parte della scena poggia su una serie di quadrati scuri del codice, e il terreno è fatto di quelli chiari. Muri, finestre, bordi delle pagine e nastri sono sui lati.",
       "turnTitle": "Giralo verso di te",
       "turnText": "Clicca o tocca la scena, premi Spazio o trascina sopra di essa. Visti di fronte, i lati scompaiono e le parti superiori degli elementi formano il codice, così la fotocamera di un telefono può leggerlo.",
       "shareTitle": "Condividilo o scaricalo",

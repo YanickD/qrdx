@@ -1478,7 +1478,6 @@
       "linkTitle": "Dán liên kết",
       "linkText": "Bất kỳ liên kết web nào bắt đầu bằng https:// hoặc http://, tối đa {max, number} ký tự. Liên kết được đưa vào mã đúng như bạn nhập: không rút gọn, không chuyển hướng.",
       "sceneTitle": "Chọn một cảnh",
-      "sceneText": "Mỗi phần của cảnh nằm trên một dãy ô tối của mã, còn nền là các ô sáng. Tường, cửa sổ, mép trang và dải ruy băng nằm ở các mặt bên.",
       "turnTitle": "Xoay về phía bạn",
       "turnText": "Nhấp hoặc chạm vào cảnh, nhấn phím Space, hoặc kéo ngang qua cảnh. Khi nhìn thẳng, các mặt bên biến mất và phần đỉnh của các bộ phận chính là mã, nên camera điện thoại có thể đọc được.",
       "shareTitle": "Chia sẻ hoặc tải về",

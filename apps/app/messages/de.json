@@ -1478,7 +1478,6 @@
       "linkTitle": "Link einfügen",
       "linkText": "Jeder Weblink, der mit https:// oder http:// beginnt, bis zu {max, number} Zeichen. Er kommt genau so in den Code, wie du ihn eingibst: kein Kurzlink, keine Weiterleitung.",
       "sceneTitle": "Szene wählen",
-      "sceneText": "Jedes Teil der Szene sitzt auf einer Reihe dunkler Quadrate des Codes, der Boden besteht aus den hellen. Wände, Fenster, Seitenkanten und Bänder liegen an den Seiten.",
       "turnTitle": "Zu dir drehen",
       "turnText": "Klicke oder tippe auf die Szene, drücke die Leertaste oder zieh darüber. Von vorn gesehen verschwinden die Seiten, und die Oberseiten der Teile bilden den Code, sodass eine Handykamera ihn lesen kann.",
       "shareTitle": "Teilen oder herunterladen",

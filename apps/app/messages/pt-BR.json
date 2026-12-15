@@ -1478,7 +1478,6 @@
       "linkTitle": "Cole um link",
       "linkText": "Qualquer link da web que comece com https:// ou http://, com até {max, number} caracteres. Ele entra no código exatamente como você digitou: sem link curto, sem redirecionamento.",
       "sceneTitle": "Escolha uma cena",
-      "sceneText": "Cada parte da cena fica sobre uma sequência de quadrados escuros do código, e o chão são os quadrados claros. Paredes, janelas, bordas de páginas e fitas ficam nas laterais.",
       "turnTitle": "Gire de frente para você",
       "turnText": "Clique ou toque na cena, aperte Espaço ou arraste sobre ela. Vista de frente, as laterais somem e o topo das peças forma o código, para que a câmera de um celular consiga ler.",
       "shareTitle": "Compartilhe ou baixe",

@@ -1478,7 +1478,6 @@
       "linkTitle": "Plak een link",
       "linkText": "Elke weblink die begint met https:// of http://, tot {max, number} tekens. Hij komt precies zo in de code als je hem typt: geen korte link, geen omleiding.",
       "sceneTitle": "Kies een scène",
-      "sceneText": "Elk onderdeel van de scène staat op een reeks donkere vierkantjes van de code, en de grond zijn de lichte. Muren, ramen, paginaranden en linten zitten aan de zijkanten.",
       "turnTitle": "Draai hem naar je toe",
       "turnText": "Klik of tik op de scène, druk op Spatie of sleep erover. Van voren gezien verdwijnen de zijkanten en vormen de bovenkanten van de onderdelen de code, zodat een telefooncamera hem kan lezen.",
       "shareTitle": "Deel of download hem",

@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Band, Faq, Row, SectionHead } from "@/components/clean/parts";
 import { ClientMessages } from "@/components/i18n/client-messages";
+import { COMBINATION_COUNT, HERO_IDS } from "@/components/scene/catalog";
 import { QrScenesTool } from "@/components/scene/qr-scenes-tool";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
@@ -39,7 +40,10 @@ export default async function QrScenesPage() {
   ).toString();
   const steps = {
     link: t("steps.linkText", { max: SCENE_LINK_MAX }),
-    scene: t("steps.sceneText"),
+    scene: t("steps.sceneText", {
+      count: COMBINATION_COUNT,
+      scenes: HERO_IDS.length,
+    }),
     turn: t("steps.turnText"),
     share: t("steps.shareText"),
   } satisfies Record<(typeof STEPS)[number], string>;
