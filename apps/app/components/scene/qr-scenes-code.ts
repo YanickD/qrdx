@@ -8,13 +8,13 @@ export { downloadFile, getQRCodeDataUrl } from "qrdx/core";
 
 /**
  * The plain code for a scene's link: square modules, black on white, with
- * the standard four-module quiet zone, at level M like the scene
+ * the standard four-module quiet zone, at level H like the scene
  * (components/scene/matrix.ts).
  */
 export function plainCodeProps(link: string): QRProps {
   return {
     value: link,
-    level: "M",
+    level: "H",
     margin: 4,
     fgColor: "#000000",
     bgColor: "#ffffff",

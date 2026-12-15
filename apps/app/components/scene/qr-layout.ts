@@ -108,3 +108,75 @@ export function timingCells(
   }
   return cells;
 }
+
+/**
+ * Every module that belongs to a fixed pattern: the finder eyes with their
+ * separators, the timing lines, the alignment patterns, the format areas
+ * and (version 7 and up) the version areas. Decorations never sit on these.
+ */
+export function functionMask(
+  dark: readonly (readonly boolean[])[],
+): boolean[][] {
+  const size = dark.length;
+  const mask = dark.map((row) => row.map(() => false));
+  const mark = (x0: number, y0: number, w: number, h: number) => {
+    for (let y = Math.max(0, y0); y < Math.min(size, y0 + h); y++) {
+      for (let x = Math.max(0, x0); x < Math.min(size, x0 + w); x++) {
+        mask[y][x] = true;
+      }
+    }
+  };
+  // Finder eyes, separators and the format areas beside them
+  mark(0, 0, 9, 9);
+  mark(size - 8, 0, 8, 9);
+  mark(0, size - 8, 9, 8);
+  // Timing lines
+  mark(8, 6, size - 16, 1);
+  mark(6, 8, 1, size - 16);
+  for (const a of alignmentCentres(dark)) {
+    mark(a.x - 2, a.y - 2, 5, 5);
+  }
+  if ((size - 17) / 4 >= 7) {
+    mark(size - 11, 0, 3, 6);
+    mark(0, size - 11, 6, 3);
+  }
+  return mask;
+}
+
+/** How many accents a code may carry: a share of its data modules (see ACCENT_SHARE). */
+export const ACCENT_SHARE = 0.05;
+
+/**
+ * Where the accents go: about ACCENT_SHARE of the data modules, spread out
+ * (no two within 2 modules), never on a fixed pattern. `pick(x, y)` may
+ * refuse a module (a scene with nothing to put it on); `rand` decides.
+ */
+export function accentCells(
+  dark: readonly (readonly boolean[])[],
+  rand: () => number,
+  pick: (x: number, y: number) => boolean = () => true,
+): (Cell & { dark: boolean })[] {
+  const size = dark.length;
+  const mask = functionMask(dark);
+  const data: Cell[] = [];
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      if (!mask[y][x]) data.push({ x, y });
+    }
+  }
+  const budget = Math.floor(data.length * ACCENT_SHARE);
+  // A seeded shuffle, then take spread-out cells until the budget is used
+  for (let i = data.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [data[i], data[j]] = [data[j], data[i]];
+  }
+  const chosen: (Cell & { dark: boolean })[] = [];
+  for (const c of data) {
+    if (chosen.length >= budget) break;
+    if (chosen.some((o) => Math.abs(o.x - c.x) < 2 && Math.abs(o.y - c.y) < 2))
+      continue;
+    if (!pick(c.x, c.y)) continue;
+    chosen.push({ ...c, dark: dark[c.y][c.x] });
+  }
+  return chosen;
+}

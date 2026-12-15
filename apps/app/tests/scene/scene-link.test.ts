@@ -2,7 +2,6 @@
 // takes, and the share link's hash, which carries the link so it never
 // reaches a server.
 import { describe, expect, it } from "vitest";
-import { SCENES } from "@/components/scene/scenes";
 import {
   COMBINATION_COUNT,
   defaultChoice,
@@ -11,6 +10,7 @@ import {
   LIGHT_IDS,
   SKY_IDS,
 } from "@/components/scene/catalog";
+import { SCENES } from "@/components/scene/scenes";
 import {
   DEFAULT_SCENE,
   decodeSceneHash,
@@ -199,7 +199,9 @@ describe("the share link's hash", () => {
       scene: "cake",
       link: "https://qrdx.dev",
     });
-    expect(decodeSceneHash("#scene=rooftops&link=https%3A%2F%2Fqrdx.dev")).toEqual({
+    expect(
+      decodeSceneHash("#scene=rooftops&link=https%3A%2F%2Fqrdx.dev"),
+    ).toEqual({
       link: "https://qrdx.dev",
     });
   });
@@ -219,7 +221,10 @@ describe("the share link's hash", () => {
       "/relative",
       linkOf(SCENE_LINK_MAX + 1),
     ]) {
-      expect(decodeSceneHash(`#${new URLSearchParams({ link })}`), link).toEqual({});
+      expect(
+        decodeSceneHash(`#${new URLSearchParams({ link })}`),
+        link,
+      ).toEqual({});
     }
   });
 
@@ -249,17 +254,64 @@ describe("the combination in the query", () => {
     }
     expect(count).toBe(COMBINATION_COUNT);
     expect(
-      encodeSceneQuery({ scene: "cake", colour: "berry", light: "night", frame: "ribbon", sky: "petals" }),
+      encodeSceneQuery({
+        scene: "cake",
+        colour: "berry",
+        light: "night",
+        frame: "ribbon",
+        sky: "petals",
+      }),
     ).toBe("?scene=cake&colour=berry&light=night&frame=ribbon&sky=petals");
   });
 
   it("falls back to the defaults, value by value", () => {
     expect(decodeSceneQuery("")).toEqual(defaultChoice());
-    expect(decodeSceneQuery("?scene=cake&colour=moss&light=dusk&frame=wall&sky=hail")).toEqual(defaultChoice("cake"));
-    expect(decodeSceneQuery("scene=rooftops&light=night")).toEqual({ ...defaultChoice(), light: "night" });
+    expect(
+      decodeSceneQuery(
+        "?scene=cake&colour=moss&light=dusk&frame=wall&sky=hail",
+      ),
+    ).toEqual(defaultChoice("cake"));
+    expect(decodeSceneQuery("scene=rooftops&light=night")).toEqual({
+      ...defaultChoice(),
+      light: "night",
+    });
   });
 
   it("counts its combinations from the lists", () => {
     expect(COMBINATION_COUNT).toBe(HERO_IDS.length * 6 * 3 * 3 * 5);
+  });
+});
+
+describe("the editor's option names", () => {
+  it("have an English message for every scene, colour, frame, light and sky", async () => {
+    const { default: messages } = await import("@/messages/en.json");
+    const editor = messages.qrScenes.editor as unknown as Record<
+      string,
+      Record<string, unknown>
+    >;
+    const scenes = messages.qrScenes.scenes as unknown as Record<
+      string,
+      unknown
+    >;
+    const missing: string[] = [];
+    for (const scene of HERO_IDS) {
+      if (!scenes[scene]) missing.push(`scenes.${scene}`);
+      const { colours, frames } = HERO_CHOICES[scene];
+      for (const id of colours) {
+        if (!(editor.colours[scene] as Record<string, string>)?.[id])
+          missing.push(`colours.${scene}.${id}`);
+      }
+      for (const id of frames) {
+        if (!(editor.frames[scene] as Record<string, string>)?.[id])
+          missing.push(`frames.${scene}.${id}`);
+      }
+    }
+    for (const id of LIGHT_IDS) {
+      if (!editor.lights[id]) missing.push(`lights.${id}`);
+    }
+    for (const id of SKY_IDS) {
+      if (!editor.skies[id]) missing.push(`skies.${id}`);
+    }
+    expect(missing).toEqual([]);
   });
 });

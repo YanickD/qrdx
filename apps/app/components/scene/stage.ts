@@ -113,7 +113,6 @@ export function createStage(
   const flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
   let eye: THREE.Camera = camera;
 
-  const skyColor = new THREE.Color(definition.hemisphere.sky);
   const hemisphere = new THREE.HemisphereLight(
     definition.hemisphere.sky,
     definition.hemisphere.bounce,
@@ -193,7 +192,11 @@ export function createStage(
     if (!motion || sky === "none") {
       return;
     }
-    skyEffect = createSky(sky, { width: reach * 2.2, height: reach * 1.5, bottom: -1 });
+    skyEffect = createSky(sky, {
+      width: reach * 2.2,
+      height: reach * 1.5,
+      bottom: -1,
+    });
     scene.add(skyEffect.object);
     effects.push(skyEffect);
   };
@@ -231,7 +234,8 @@ export function createStage(
     );
     composer.addPass(renderPass);
     if (hero.ao) {
-      ao = new GTAOPass(scene, camera, 1, 1, undefined, {
+      ao = new GTAOPass(scene, camera, 1, 1);
+      ao.updateGtaoMaterial({
         radius: hero.ao.radius,
         distanceExponent: 1.6,
         thickness: 1.2,
@@ -263,7 +267,10 @@ export function createStage(
     renderer.toneMappingExposure = preset.exposure;
     if (hero) {
       (scene.background as THREE.Texture | null)?.dispose();
-      scene.background = createBackdrop(preset.backdrop.top, preset.backdrop.bottom);
+      scene.background = createBackdrop(
+        preset.backdrop.top,
+        preset.backdrop.bottom,
+      );
     }
     if (bloom) {
       bloom.threshold = preset.bloom.threshold;
@@ -299,12 +306,24 @@ export function createStage(
   };
   // Squeezes a projection into the frame rectangle (clip space)
   const shift = new THREE.Matrix4();
-  const fit = (target: THREE.Camera, place: ReturnType<typeof placeOf>) => {
+  const aim = (target: THREE.Camera, place: ReturnType<typeof placeOf>) => {
     shift.set(
-      place.sx, 0, 0, place.tx,
-      0, place.sy, 0, place.ty,
-      0, 0, 1, 0,
-      0, 0, 0, 1,
+      place.sx,
+      0,
+      0,
+      place.tx,
+      0,
+      place.sy,
+      0,
+      place.ty,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
     );
     target.projectionMatrix.premultiply(shift);
     target.projectionMatrixInverse.copy(target.projectionMatrix).invert();
@@ -347,7 +366,7 @@ export function createStage(
     camera.near = Math.max(0.1, distance - reach * 3);
     camera.far = distance + reach * 4;
     camera.updateProjectionMatrix();
-    fit(camera, place);
+    aim(camera, place);
     if (t >= 0.999) {
       const w = aspect >= 1 ? radius * aspect : radius;
       const h = aspect >= 1 ? radius : radius / aspect;
@@ -357,7 +376,7 @@ export function createStage(
       flat.position.copy(camera.position);
       flat.quaternion.copy(camera.quaternion);
       flat.updateProjectionMatrix();
-      fit(flat, place);
+      aim(flat, place);
       eye = flat;
     } else {
       eye = camera;
@@ -382,7 +401,11 @@ export function createStage(
       hemisphere.color.copy(angledSky).lerp(facedSky, k);
       sun.intensity = lerp(preset.sun.intensity, preset.faced.sun, k);
       hemisphere.intensity = lerp(preset.sky.intensity, preset.faced.sky, k);
-      scene.environmentIntensity = lerp(preset.environment, preset.faced.environment, k);
+      scene.environmentIntensity = lerp(
+        preset.environment,
+        preset.faced.environment,
+        k,
+      );
     } else {
       sun.color.copy(sunColor).lerp(white, t);
       const dim = lerp(definition.angledLight ?? 1, 1, t);
@@ -479,9 +502,11 @@ export function createStage(
     setOptions(options) {
       preset = LIGHT_PRESETS[options.light];
       applyPreset();
-      (parts.userData.applyOptions as
-        | ((o: { colour: string; light: LightId }) => void)
-        | undefined)?.({ colour: options.colour, light: options.light });
+      (
+        parts.userData.applyOptions as
+          | ((o: { colour: string; light: LightId }) => void)
+          | undefined
+      )?.({ colour: options.colour, light: options.light });
       setSky(options.sky);
       scaleEffects(viewport.height * pixelRatio);
       applyTurn();

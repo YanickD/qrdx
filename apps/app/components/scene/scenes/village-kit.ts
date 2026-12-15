@@ -12,23 +12,132 @@ import { paintTexture } from "./parts";
 
 const rgb = (hex: number) => `#${hex.toString(16).padStart(6, "0")}`;
 
-/** Slate shingles: rows of tiles in a light grey, tinted by the material. */
+/**
+ * Slate shingles: rows of tiles tinted by the material, each tile a little
+ * darker than the material's colour with a lighter lower edge (where the
+ * light catches the tile's lip) and a dark gap under it. Never lighter than
+ * the material's own colour, so a roof stays a dark module.
+ */
 function shingleTexture(rand: () => number): THREE.CanvasTexture {
   return paintTexture(256, 256, (context) => {
-    context.fillStyle = "#9a9a9a";
+    context.fillStyle = "#4a4a4a";
     context.fillRect(0, 0, 256, 256);
     const rows = 8;
     const rowH = 256 / rows;
     for (let r = 0; r < rows; r++) {
       const offset = r % 2 === 0 ? 0 : 16;
       for (let x = -32 + offset; x < 256; x += 32) {
-        const shade = 205 + Math.round(rand() * 50);
+        const w = 28 + Math.round(rand() * 3);
+        const shade = 150 + Math.round(rand() * 45);
         context.fillStyle = `rgb(${shade},${shade},${shade})`;
-        context.fillRect(x + 1, r * rowH + 1, 30, rowH - 3);
-        // A soft lower edge on each tile
-        context.fillStyle = "rgba(0,0,0,0.12)";
-        context.fillRect(x + 1, r * rowH + rowH - 6, 30, 4);
+        context.fillRect(x + 1.5, r * rowH + 1, w, rowH - 3);
+        // The tile's lip, lighter (the texture's top is the roof's eave side)
+        context.fillStyle = "rgba(255,255,255,0.85)";
+        context.fillRect(x + 1.5, r * rowH + 1, w, 4);
+        // A worn corner now and then
+        if (rand() < 0.2) {
+          context.fillStyle = "rgba(0,0,0,0.25)";
+          context.fillRect(x + w - 6, r * rowH + rowH - 9, 6, 7);
+        }
       }
+    }
+  });
+}
+
+/**
+ * Snow on the ground: soft wind drifts (bluish hollows, bright crests) and
+ * sparkle, all light values. Seamless, `period` world units across.
+ */
+function snowGroundTexture(rand: () => number): THREE.CanvasTexture {
+  const px = 768;
+  return paintTexture(px, px, (context) => {
+    context.fillStyle = "#eceff6";
+    context.fillRect(0, 0, px, px);
+    // Paint a shape at every wrap, so the texture tiles without a seam
+    const wrapped = (draw: (ox: number, oy: number) => void) => {
+      for (const ox of [-px, 0, px]) {
+        for (const oy of [-px, 0, px]) {
+          draw(ox, oy);
+        }
+      }
+    };
+    for (let i = 0; i < 26; i++) {
+      const x = rand() * px;
+      const y = rand() * px;
+      const rx = 60 + rand() * 130;
+      const ry = 14 + rand() * 26;
+      const a = -0.5 + rand() * 0.35;
+      wrapped((ox, oy) => {
+        context.save();
+        context.translate(x + ox, y + oy);
+        context.rotate(a);
+        // The hollow on the lee side, then the crest
+        const hollow = context.createRadialGradient(
+          0,
+          ry * 0.5,
+          2,
+          0,
+          ry * 0.5,
+          rx,
+        );
+        hollow.addColorStop(0, "rgba(150,166,200,0.16)");
+        hollow.addColorStop(1, "rgba(150,166,200,0)");
+        context.fillStyle = hollow;
+        context.beginPath();
+        context.ellipse(0, ry * 0.5, rx, ry, 0, 0, Math.PI * 2);
+        context.fill();
+        const crest = context.createRadialGradient(
+          0,
+          -ry * 0.3,
+          2,
+          0,
+          -ry * 0.3,
+          rx * 0.8,
+        );
+        crest.addColorStop(0, "rgba(255,255,255,0.75)");
+        crest.addColorStop(1, "rgba(255,255,255,0)");
+        context.fillStyle = crest;
+        context.beginPath();
+        context.ellipse(0, -ry * 0.3, rx * 0.8, ry * 0.55, 0, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      });
+    }
+    // Sparkle: fine white points, some with a tiny cross, a few tinted
+    for (let i = 0; i < 1400; i++) {
+      const x = rand() * px;
+      const y = rand() * px;
+      const tint = rand();
+      context.fillStyle =
+        tint < 0.08
+          ? "rgba(255,236,190,1)"
+          : tint < 0.16
+            ? "rgba(214,232,255,1)"
+            : "rgba(255,255,255,1)";
+      const r = rand() < 0.85 ? 1 : 2;
+      context.fillRect(x, y, r, r);
+      if (r === 2 && rand() < 0.5) {
+        context.fillRect(x - 2, y + 0.5, 6, 1);
+        context.fillRect(x + 0.5, y - 2, 1, 6);
+      }
+    }
+  });
+}
+
+/** Rough plaster for the house walls (tinted by the material). */
+function plasterTexture(rand: () => number): THREE.CanvasTexture {
+  return paintTexture(128, 128, (context) => {
+    context.fillStyle = "#f2f2f2";
+    context.fillRect(0, 0, 128, 128);
+    for (let i = 0; i < 900; i++) {
+      const v = 215 + Math.round(rand() * 40);
+      context.fillStyle = `rgba(${v},${v},${v},0.55)`;
+      context.fillRect(
+        rand() * 128,
+        rand() * 128,
+        1 + rand() * 3,
+        1 + rand() * 2,
+      );
     }
   });
 }
@@ -158,7 +267,15 @@ function strataTexture(rand: () => number): THREE.CanvasTexture {
       const tone = 120 + Math.round(rand() * 70);
       context.fillStyle = `rgb(${tone},${tone - 8},${tone - 18})`;
       context.beginPath();
-      context.ellipse(px, py, 2 + rand() * 5, 1.5 + rand() * 3, 0, 0, Math.PI * 2);
+      context.ellipse(
+        px,
+        py,
+        2 + rand() * 5,
+        1.5 + rand() * 3,
+        0,
+        0,
+        Math.PI * 2,
+      );
       context.fill();
     }
   });
@@ -192,8 +309,16 @@ export interface VillageKit {
   hedge: THREE.MeshStandardMaterial;
   ink: THREE.MeshStandardMaterial;
   iron: THREE.Material;
-  /** Bows and the tile's trim line */
-  ribbon: THREE.MeshStandardMaterial;
+  /** Saturated accents for dark modules (deep) and light ones (bright), in tone with their module */
+  glintsDark: THREE.MeshPhysicalMaterial[];
+  glintsLight: THREE.MeshPhysicalMaterial[];
+  /** Coloured string lights (red, gold, green, blue); they glow and twinkle */
+  bulbs: THREE.MeshStandardMaterial[];
+  /** Bows and the tile's trim line: a satin sheen */
+  ribbon: THREE.MeshPhysicalMaterial;
+  /** Snow on the ground: drifts and sparkle; one for the tile (uv 0–1), one in world units (the terraces) */
+  snowTile: (half: number) => THREE.MeshStandardMaterial;
+  snowGround: THREE.MeshStandardMaterial;
   /** Pale enamel lamp caps (the colourful dots on light modules from above) */
   caps: THREE.MeshStandardMaterial[];
   /** Lamp glass: bright enough to bloom; a few, so they twinkle out of step */
@@ -227,7 +352,21 @@ export function createVillageKit(rand: () => number): VillageKit {
   const slate = (color: number) =>
     standard(color, { map: shingles, roughness: 0.72 });
   const stone = standard(0xff_ff_ff, { map: stoneMap, roughness: 0.95 });
+  const snowMap = snowGroundTexture(rand);
+  /** World units the snow texture spans. */
+  const SNOW_PERIOD = 12;
+  snowMap.repeat.set(1 / SNOW_PERIOD, 1 / SNOW_PERIOD);
+  const plasterMap = plasterTexture(rand);
   const bed = standard(0x26_28_2d, { roughness: 1 });
+  const snowSide = standard(0xf4_f5_f9, { roughness: 0.95 });
+  // Glossy baubles: a soft clear coat, so the top light leaves a gentle sheen
+  const glint = (color: number) =>
+    new THREE.MeshPhysicalMaterial({
+      color,
+      roughness: 0.32,
+      clearcoat: 0.6,
+      clearcoatRoughness: 0.38,
+    });
   const ashlarMap = ashlarTexture(rand);
   // Slate roofs in cool blue-greys; from above, as the scene faces you,
   // they and every other dark top settle into one deep slate family
@@ -271,15 +410,41 @@ export function createVillageKit(rand: () => number): VillageKit {
       roughness: 0.6,
     }),
     doors: [standard(0x5a_3a_28), standard(0x2f_45_5c), standard(0x6b_2a_26)],
-    // A footing's top is dark (it shows in the seams from above); its sides are stone
-    footing: [stone, stone, bed, bed, stone, stone],
+    // A footing's top is dark (it shows in the seams from above); its sides
+    // are banked snow, so houses and pines sit in snow, not on stone plinths
+    footing: [snowSide, snowSide, bed, bed, snowSide, snowSide],
+    glintsDark: [0xb3_20_2c, 0x2a_4f_b0, 0x6a_2a_9a, 0x14_6a_3a].map(glint),
+    glintsLight: [
+      0xf2_c1_4e, 0xf4_a6_c6, 0x9e_e0_c4, 0x9c_cd_f4, 0xc8_b4_f0,
+    ].map(glint),
     frame: standard(0xf3_ef_e8),
     glass: standard(0x2c_35_42, { roughness: 0.22 }),
     hedge,
     ink,
     iron: standard(0x23_25_29, { roughness: 0.5, metalness: 0.4 }),
     caps: [0, 1, 2, 3].map(() => standard(0xf6_e7_c8, { roughness: 0.5 })),
-    ribbon: standard(0xb0_2a_30, { roughness: 0.55 }),
+    bulbs: [0xff_3a_3a, 0xff_c8_40, 0x40_e0_80, 0x4a_8c_ff].map(
+      (color) =>
+        new THREE.MeshStandardMaterial({
+          color: 0xff_ff_ff,
+          emissive: color,
+          emissiveIntensity: 6,
+          roughness: 0.4,
+        }),
+    ),
+    ribbon: new THREE.MeshPhysicalMaterial({
+      color: 0xb0_2a_30,
+      roughness: 0.42,
+      sheen: 1,
+      sheenColor: new THREE.Color(0xff_c8_c8),
+      sheenRoughness: 0.35,
+    }),
+    snowGround: standard(0xff_ff_ff, { map: snowMap, roughness: 0.88 }),
+    snowTile: (half: number) => {
+      const map = snowMap.clone();
+      map.repeat.set((half * 2) / SNOW_PERIOD, (half * 2) / SNOW_PERIOD);
+      return standard(0xff_ff_ff, { map, roughness: 0.88 });
+    },
     lamps: [0, 1, 2].map(
       () =>
         new THREE.MeshStandardMaterial({
@@ -302,9 +467,13 @@ export function createVillageKit(rand: () => number): VillageKit {
     plasters: [
       0xf3_ef_e7, 0xef_e3_cc, 0xee_d6_a0, 0xe6_b9_a4, 0xcf_d9_c3, 0xc8_d5_e0,
       0xe9_e2_d6, 0xf1_c9_8a,
-    ].map((color) => standard(color, { roughness: 0.95 })),
+    ].map((color) => standard(color, { map: plasterMap, roughness: 0.95 })),
     rock: standard(0x8e_8a_86, { flatShading: true }),
-    shutters: [standard(0x2e_4b_3b), standard(0x7c_2f_2b), standard(0x2c_4a_6e)],
+    shutters: [
+      standard(0x2e_4b_3b),
+      standard(0x7c_2f_2b),
+      standard(0x2c_4a_6e),
+    ],
     slates,
     snow: standard(0xf6_f7_fa, { roughness: 0.92 }),
     snowFade: standard(0xf6_f7_fa, { roughness: 0.92, transparent: true }),
@@ -443,7 +612,7 @@ function fromTriangles(
     }
   }
   geometry.computeVertexNormals();
-  slopeUVs(geometry, 0.5);
+  slopeUVs(geometry, 2.3);
   return geometry;
 }
 
@@ -494,10 +663,24 @@ export function hipRoof(
   const rl = [-ridge, rise, 0];
   const rr = [ridge, rise, 0];
   const triangles = [
-    fl, fr, rr, fl, rr, rl,
-    br, bl, rl, br, rl, rr,
-    bl, fl, rl,
-    fr, br, rr,
+    fl,
+    fr,
+    rr,
+    fl,
+    rr,
+    rl,
+    br,
+    bl,
+    rl,
+    br,
+    rl,
+    rr,
+    bl,
+    fl,
+    rl,
+    fr,
+    br,
+    rr,
   ];
   return fromTriangles(triangles);
 }
@@ -600,7 +783,10 @@ export function lantern(
   roof.rotation.y = Math.PI / 4;
   roof.position.y = height + 0.145;
   // The cap is all a camera sees from above: snow, or a pale enamel colour
-  const cap = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.07, 8), capMaterial);
+  const cap = new THREE.Mesh(
+    new THREE.ConeGeometry(0.11, 0.07, 8),
+    capMaterial,
+  );
   cap.position.y = height + 0.17;
   group.add(post, glass, roof, cap);
   return group;

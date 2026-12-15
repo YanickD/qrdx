@@ -30,7 +30,14 @@ import {
   TickCircle,
 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import {
   decodeSceneHash,
   decodeSceneQuery,
@@ -54,7 +61,11 @@ import {
   shuffleChoice,
 } from "./catalog";
 import { SceneFallback } from "./qr-scenes-fallback";
-import { SceneView, type SceneViewHandle, type TurnPhase } from "./qr-scenes-view";
+import {
+  SceneView,
+  type SceneViewHandle,
+  type TurnPhase,
+} from "./qr-scenes-view";
 import type { FrameRect } from "./stage";
 import { SWATCHES } from "./swatches";
 
@@ -68,12 +79,14 @@ const LIGHT_ICONS = { day: Sun1, golden: SunIcon, night: Moon } as const;
 type Tab = "link" | "scene" | "style";
 
 /** A small still of each scene (public/images/qr-scenes), for the Scene cards. */
-export const sceneCardSrc = (scene: HeroId) => `/images/qr-scenes/${scene}-card.webp`;
+export const sceneCardSrc = (scene: HeroId) =>
+  `/images/qr-scenes/${scene}-card.webp`;
 
 function hasWebGL(): boolean {
   try {
     const canvas = document.createElement("canvas");
-    const gl = (canvas.getContext("webgl2") ?? canvas.getContext("webgl")) as WebGLRenderingContext | null;
+    const gl = (canvas.getContext("webgl2") ??
+      canvas.getContext("webgl")) as WebGLRenderingContext | null;
     if (!gl) return false;
     gl.getExtension("WEBGL_lose_context")?.loseContext();
     return true;
@@ -97,41 +110,72 @@ function useMedia(query: string): boolean {
 const loadCode = () => import("./qr-scenes-code");
 
 /** The stage's frames: the whole stage at an angle and facing you, above the hint row, clear of the cookie banner. */
-function framesFor(stage: HTMLElement, hint: HTMLElement | null): { angled: FrameRect; faced: FrameRect } {
+function framesFor(
+  stage: HTMLElement,
+  hint: HTMLElement | null,
+): { angled: FrameRect; faced: FrameRect } {
   const box = stage.getBoundingClientRect();
-  const hintTop = hint ? hint.getBoundingClientRect().top - box.top : box.height;
+  const hintTop = hint
+    ? hint.getBoundingClientRect().top - box.top
+    : box.height;
   // Air round the tile: more at an angle, less when the code faces you
   const short = Math.min(box.width, hintTop);
   const pad = box.width < 640 ? 12 : Math.round(short * 0.1) + 24;
   const facePad = box.width < 640 ? 10 : Math.round(short * 0.04) + 16;
-  const angled = { x: pad, y: pad, width: box.width - pad * 2, height: Math.max(160, hintTop - pad * 1.4) };
+  const angled = {
+    x: pad,
+    y: pad,
+    width: box.width - pad * 2,
+    height: Math.max(160, hintTop - pad * 1.4),
+  };
   const faced = {
     x: facePad,
     y: facePad,
     width: box.width - facePad * 2,
     height: Math.max(160, hintTop - facePad - 8),
   };
-  const banner = document.querySelector("#cookie-banner-title")?.closest("section")?.getBoundingClientRect();
+  const banner = document
+    .querySelector("#cookie-banner-title")
+    ?.closest("section")
+    ?.getBoundingClientRect();
   if (banner && banner.height > 0) {
     const side = Math.min(faced.width, faced.height);
     const left = box.left + faced.x + (faced.width - side) / 2;
     const bottom = faced.y + (faced.height + side) / 2;
     const bannerTop = banner.top - box.top;
-    if (banner.left < left + side && banner.right > left && bannerTop - 10 < bottom) {
-      faced.height = Math.max(160, Math.min(faced.height, bannerTop - 10 - faced.y));
+    if (
+      banner.left < left + side &&
+      banner.right > left &&
+      bannerTop - 10 < bottom
+    ) {
+      faced.height = Math.max(
+        160,
+        Math.min(faced.height, bannerTop - 10 - faced.y),
+      );
     }
   }
   return { angled, faced };
 }
 
 const sameRect = (a: FrameRect | null, b: FrameRect) =>
-  a !== null && ["x", "y", "width", "height"].every((k) => Math.abs(a[k as keyof FrameRect] - b[k as keyof FrameRect]) < 1);
+  a !== null &&
+  ["x", "y", "width", "height"].every(
+    (k) => Math.abs(a[k as keyof FrameRect] - b[k as keyof FrameRect]) < 1,
+  );
 
 export function QrScenesTool({ title }: { title?: ReactNode }) {
   const t = useTranslations("qrScenes.tool");
   const e = useTranslations("qrScenes.editor");
+  // Colour and frame names, keyed by ids from the catalog (a scene test
+  // checks that each one has its English message)
+  const optionName = e as unknown as (key: string) => string;
   const names = useTranslations("qrScenes.scenes");
-  const ids = { input: useId(), message: useId(), hint: useId(), panel: useId() };
+  const ids = {
+    input: useId(),
+    message: useId(),
+    hint: useId(),
+    panel: useId(),
+  };
   const [tab, setTab] = useState<Tab>("link");
   const [input, setInput] = useState("");
   const [link, setLink] = useState<string | null>(null);
@@ -151,7 +195,9 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
   const view = useRef<SceneViewHandle | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
-  const copiedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const copiedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
   const drawnLink = link ?? CANONICAL_ORIGIN;
   const sceneName = names(`${choice.scene}.name`);
   const faced = phase === "facing";
@@ -168,7 +214,13 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
       const fromQuery = decodeSceneQuery(window.location.search);
       const shared = decodeSceneHash(window.location.hash);
       const hasQuery = new URLSearchParams(window.location.search).has("scene");
-      setChoice(hasQuery ? fromQuery : shared.scene ? defaultChoice(shared.scene) : fromQuery);
+      setChoice(
+        hasQuery
+          ? fromQuery
+          : shared.scene
+            ? defaultChoice(shared.scene)
+            : fromQuery,
+      );
       if (shared.link) {
         setLink(shared.link);
         setInput(shared.link);
@@ -186,7 +238,9 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
     if (!ready) return;
     const { pathname } = window.location;
     const next = `${pathname}${encodeSceneQuery(choice)}${encodeSceneHash({ link: link ?? undefined })}`;
-    if (`${pathname}${window.location.search}${window.location.hash}` !== next) {
+    if (
+      `${pathname}${window.location.search}${window.location.hash}` !== next
+    ) {
       window.history.replaceState(null, "", next);
     }
   }, [ready, choice, link]);
@@ -209,6 +263,7 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
     return () => clearTimeout(timer);
   }, [input]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-measures when the stage swaps between the 3D canvas and the plain code
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
@@ -236,7 +291,8 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
       const target = event.target as HTMLElement | null;
       if (target && target !== document.body) return;
       const stage = stageRef.current?.getBoundingClientRect();
-      if (!stage || stage.bottom < 80 || stage.top > window.innerHeight * 0.6) return;
+      if (!stage || stage.bottom < 80 || stage.top > window.innerHeight * 0.6)
+        return;
       event.preventDefault();
       view.current?.toggle();
     };
@@ -253,10 +309,17 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
   }, []);
 
   const onUnavailable = useCallback(() => setWebgl("no"), []);
-  const pick = (next: Partial<SceneChoice>) => setChoice((current) => ({ ...current, ...next }));
-  const pickScene = (scene: HeroId) => setChoice((current) => (current.scene === scene ? current : { ...defaultChoice(scene), light: current.light, sky: current.sky }));
+  const pick = (next: Partial<SceneChoice>) =>
+    setChoice((current) => ({ ...current, ...next }));
+  const pickScene = (scene: HeroId) =>
+    setChoice((current) =>
+      current.scene === scene
+        ? current
+        : { ...defaultChoice(scene), light: current.light, sky: current.sky },
+    );
 
-  const shareUrl = () => `${window.location.origin}${window.location.pathname}${encodeSceneQuery(choice)}${encodeSceneHash({ link: link ?? undefined })}`;
+  const shareUrl = () =>
+    `${window.location.origin}${window.location.pathname}${encodeSceneQuery(choice)}${encodeSceneHash({ link: link ?? undefined })}`;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(shareUrl());
@@ -272,7 +335,11 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
     try {
       await navigator.share({ title: t("shareTitle"), url: shareUrl() });
     } catch (shareError) {
-      if (shareError instanceof DOMException && shareError.name === "AbortError") return;
+      if (
+        shareError instanceof DOMException &&
+        shareError.name === "AbortError"
+      )
+        return;
       toast.error(t("shareFailed"));
     }
   };
@@ -280,13 +347,17 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
     if (busy) return;
     setBusy(kind);
     try {
-      const { downloadFile, getQRCodeDataUrl, plainCodeProps } = await loadCode();
+      const { downloadFile, getQRCodeDataUrl, plainCodeProps } =
+        await loadCode();
       if (kind === "picture") {
         const picture = view.current?.snapshot(SCENE_PICTURE_SIZE);
         if (!picture) throw new Error("The scene isn't drawn yet");
         downloadFile(picture, `qrdx-scene-${choice.scene}.png`);
       } else {
-        const url = await getQRCodeDataUrl(plainCodeProps(drawnLink), kind, { width: CODE_SIZE, height: CODE_SIZE });
+        const url = await getQRCodeDataUrl(plainCodeProps(drawnLink), kind, {
+          width: CODE_SIZE,
+          height: CODE_SIZE,
+        });
         downloadFile(url, `qrdx-scene-code.${kind}`);
       }
       soundEvent("download");
@@ -299,7 +370,13 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
   };
 
   const errorMessage = (reason: SceneLinkError) =>
-    reason === "empty" ? t("errors.empty") : reason === "not-a-link" ? t("errors.notALink") : reason === "not-http" ? t("errors.notHttp") : t("errors.tooLong", { max: SCENE_LINK_MAX });
+    reason === "empty"
+      ? t("errors.empty")
+      : reason === "not-a-link"
+        ? t("errors.notALink")
+        : reason === "not-http"
+          ? t("errors.notHttp")
+          : t("errors.tooLong", { max: SCENE_LINK_MAX });
   const live = webgl === "yes";
   const host = (() => {
     try {
@@ -316,14 +393,22 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
   ];
 
   return (
-    <div className="ph-no-capture qe-editor" data-turn-phase={phase} ref={rootRef}>
+    <div
+      className="ph-no-capture qe-editor"
+      data-turn-phase={phase}
+      ref={rootRef}
+    >
       <div className="qe-top">
         <div className="qe-title">{title}</div>
         <div className="qe-actions">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button className="hc-b sec sm" type="button">
-                {copied ? <TickCircle aria-hidden className="hc-ix" /> : <Share aria-hidden className="hc-ix" />}
+                {copied ? (
+                  <TickCircle aria-hidden className="hc-ix" />
+                ) : (
+                  <Share aria-hidden className="hc-ix" />
+                )}
                 {copied ? t("copied") : t("share")}
                 <ArrowDown2 aria-hidden className="hc-ix qs-caret" />
               </button>
@@ -343,7 +428,11 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
           </DropdownMenu>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button aria-busy={busy !== null || undefined} className="hc-b pri sm" type="button">
+              <button
+                aria-busy={busy !== null || undefined}
+                className="hc-b pri sm"
+                type="button"
+              >
                 <Import aria-hidden className="hc-ix" />
                 {t("downloadLegend")}
                 <ArrowDown2 aria-hidden className="hc-ix qs-caret" />
@@ -352,7 +441,10 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
             <DropdownMenuContent align="end" className="z-[60] w-64">
               {live && (
                 <>
-                  <DropdownMenuItem disabled={busy !== null} onSelect={() => download("picture")}>
+                  <DropdownMenuItem
+                    disabled={busy !== null}
+                    onSelect={() => download("picture")}
+                  >
                     <Gallery aria-hidden />
                     {t("downloadPicture")}
                   </DropdownMenuItem>
@@ -362,11 +454,17 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
                   <DropdownMenuSeparator />
                 </>
               )}
-              <DropdownMenuItem disabled={busy !== null} onSelect={() => download("png")}>
+              <DropdownMenuItem
+                disabled={busy !== null}
+                onSelect={() => download("png")}
+              >
                 <Code1 aria-hidden />
                 {t("downloadCodePng")}
               </DropdownMenuItem>
-              <DropdownMenuItem disabled={busy !== null} onSelect={() => download("svg")}>
+              <DropdownMenuItem
+                disabled={busy !== null}
+                onSelect={() => download("svg")}
+              >
                 <Code1 aria-hidden />
                 {t("downloadCodeSvg")}
               </DropdownMenuItem>
@@ -417,11 +515,25 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
                   type="url"
                   value={input}
                 />
-                <p aria-live="polite" className={cn("qe-note", error && "bad")} id={ids.message}>
-                  {error ? errorMessage(error) : link ? e("scansOpen", { host }) : t("example", { host: CANONICAL_HOST })}
+                <p
+                  aria-live="polite"
+                  className={cn("qe-note", error && "bad")}
+                  id={ids.message}
+                >
+                  {error
+                    ? errorMessage(error)
+                    : link
+                      ? e("scansOpen", { host })
+                      : t("example", { host: CANONICAL_HOST })}
                 </p>
-                <p className="qe-note">{t("linkHint", { max: SCENE_LINK_MAX })}</p>
-                <button className="qe-next" onClick={() => setTab("scene")} type="button">
+                <p className="qe-note">
+                  {t("linkHint", { max: SCENE_LINK_MAX })}
+                </p>
+                <button
+                  className="qe-next"
+                  onClick={() => setTab("scene")}
+                  type="button"
+                >
                   <span>2</span>
                   {e("next.scene")}
                 </button>
@@ -432,14 +544,35 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
                 <p className="qe-step">{e("steps.scene")}</p>
                 <div className="qe-cards">
                   {HERO_IDS.map((id) => (
-                    <button aria-pressed={choice.scene === id} className="qe-card" key={id} onClick={() => pickScene(id)} type="button">
-                      <img alt="" decoding="async" height={240} loading="lazy" src={sceneCardSrc(id)} width={240} />
-                      <span className="qe-card-name">{names(`${id}.name`)}</span>
-                      <span className="qe-card-line">{names(`${id}.line`)}</span>
+                    <button
+                      aria-pressed={choice.scene === id}
+                      className="qe-card"
+                      key={id}
+                      onClick={() => pickScene(id)}
+                      type="button"
+                    >
+                      <img
+                        alt=""
+                        decoding="async"
+                        height={240}
+                        loading="lazy"
+                        src={sceneCardSrc(id)}
+                        width={240}
+                      />
+                      <span className="qe-card-name">
+                        {names(`${id}.name`)}
+                      </span>
+                      <span className="qe-card-line">
+                        {names(`${id}.line`)}
+                      </span>
                     </button>
                   ))}
                 </div>
-                <button className="qe-next" onClick={() => setTab("style")} type="button">
+                <button
+                  className="qe-next"
+                  onClick={() => setTab("style")}
+                  type="button"
+                >
                   <span>3</span>
                   {e("next.style")}
                 </button>
@@ -449,23 +582,38 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
               <section className="qe-section">
                 <div className="qe-row">
                   <p className="qe-step">{e("steps.style")}</p>
-                  <button className="hc-b sec sm" onClick={() => setChoice(shuffleChoice())} type="button">
+                  <button
+                    className="hc-b sec sm"
+                    onClick={() => setChoice(shuffleChoice())}
+                    type="button"
+                  >
                     <Shuffle aria-hidden className="hc-ix" />
                     {e("shuffle")}
                   </button>
                 </div>
-                <p className="qe-note">{e("combinations", { count: COMBINATION_COUNT })}</p>
+                <p className="qe-note">
+                  {e("combinations", { count: COMBINATION_COUNT })}
+                </p>
                 <fieldset className="qe-group">
                   <legend className="qe-heading">{e("colour")}</legend>
                   <div className="qe-swatches">
                     {colours.map((id) => (
-                      <button aria-pressed={choice.colour === id} className="qe-swatch" key={id} onClick={() => pick({ colour: id })} title={e(`colours.${choice.scene}.${id}`)} type="button">
+                      <button
+                        aria-pressed={choice.colour === id}
+                        className="qe-swatch"
+                        key={id}
+                        onClick={() => pick({ colour: id })}
+                        title={optionName(`colours.${choice.scene}.${id}`)}
+                        type="button"
+                      >
                         <span aria-hidden className="qe-dots">
                           {SWATCHES[choice.scene][id].map((c) => (
                             <i key={c} style={{ background: c }} />
                           ))}
                         </span>
-                        <span className="qe-swatch-name">{e(`colours.${choice.scene}.${id}`)}</span>
+                        <span className="qe-swatch-name">
+                          {optionName(`colours.${choice.scene}.${id}`)}
+                        </span>
                       </button>
                     ))}
                   </div>
@@ -476,7 +624,13 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
                     {LIGHT_IDS.map((id) => {
                       const Icon = LIGHT_ICONS[id];
                       return (
-                        <button aria-pressed={choice.light === id} className="qe-segment" key={id} onClick={() => pick({ light: id })} type="button">
+                        <button
+                          aria-pressed={choice.light === id}
+                          className="qe-segment"
+                          key={id}
+                          onClick={() => pick({ light: id })}
+                          type="button"
+                        >
                           <Icon aria-hidden className="hc-ix" />
                           {e(`lights.${id}`)}
                         </button>
@@ -488,8 +642,14 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
                   <legend className="qe-heading">{e("frame")}</legend>
                   <div className="qe-segments">
                     {frames.map((id) => (
-                      <button aria-pressed={choice.frame === id} className="qe-segment" key={id} onClick={() => pick({ frame: id })} type="button">
-                        {e(`frames.${choice.scene}.${id}`)}
+                      <button
+                        aria-pressed={choice.frame === id}
+                        className="qe-segment"
+                        key={id}
+                        onClick={() => pick({ frame: id })}
+                        type="button"
+                      >
+                        {optionName(`frames.${choice.scene}.${id}`)}
                       </button>
                     ))}
                   </div>
@@ -498,8 +658,16 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
                   <legend className="qe-heading">{e("sky")}</legend>
                   <div className="qe-chips">
                     {SKY_IDS.map((id) => (
-                      <button aria-pressed={choice.sky === id} className="qe-chip" key={id} onClick={() => pick({ sky: id })} type="button">
-                        {id === "petals" && <Lovely aria-hidden className="hc-ix" />}
+                      <button
+                        aria-pressed={choice.sky === id}
+                        className="qe-chip"
+                        key={id}
+                        onClick={() => pick({ sky: id })}
+                        type="button"
+                      >
+                        {id === "petals" && (
+                          <Lovely aria-hidden className="hc-ix" />
+                        )}
                         {e(`skies.${id}`)}
                       </button>
                     ))}
@@ -513,10 +681,26 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
         <div className={cn("qe-stage", `light-${choice.light}`)} ref={stageRef}>
           {webgl === "no" ? (
             <div className="absolute inset-0 p-6">
-              <SceneFallback accent={SWATCHES[choice.scene][choice.colour]?.[2] ?? "#155dfc"} link={drawnLink} scene={choice.scene} sceneName={sceneName} />
+              <SceneFallback
+                accent={SWATCHES[choice.scene][choice.colour]?.[2] ?? "#155dfc"}
+                link={drawnLink}
+                scene={choice.scene}
+                sceneName={sceneName}
+              />
             </div>
           ) : live ? (
-            <SceneView choice={choice} faced={facedFrame} frame={frame} handleRef={view} hintId={ids.hint} link={drawnLink} onPhase={setPhase} onUnavailable={onUnavailable} reduced={reduced} sceneName={sceneName} />
+            <SceneView
+              choice={choice}
+              faced={facedFrame}
+              frame={frame}
+              handleRef={view}
+              hintId={ids.hint}
+              link={drawnLink}
+              onPhase={setPhase}
+              onUnavailable={onUnavailable}
+              reduced={reduced}
+              sceneName={sceneName}
+            />
           ) : null}
           {live && (
             <div className="qe-hint" ref={hintRef}>
@@ -532,7 +716,11 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
                   t("hint")
                 )}
               </p>
-              <button className="hc-b sec sm" onClick={() => view.current?.toggle()} type="button">
+              <button
+                className="hc-b sec sm"
+                onClick={() => view.current?.toggle()}
+                type="button"
+              >
                 <RotateLeft aria-hidden className="hc-ix" />
                 {faced ? t("turnBack") : e("seeCode")}
               </button>

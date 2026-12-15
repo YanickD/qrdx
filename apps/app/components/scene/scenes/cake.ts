@@ -1,8 +1,15 @@
 import * as THREE from "three";
 import type { LightId } from "../catalog";
-import { finderOrigins } from "../qr-layout";
+import { accentCells, finderOrigins } from "../qr-layout";
+import { createRandom, seedFrom } from "../random";
+import {
+  clothTexture,
+  frameFlowers,
+  frameMacarons,
+  frameRibbon,
+} from "./cake-frames";
 import { paintTexture } from "./parts";
-import { BAND, bandLoop, createTile, quietHalf, SLAB, tileHalf } from "./tile";
+import { createTile, SLAB, tileHalf } from "./tile";
 import type { SceneDefinition } from "./types";
 
 /**
@@ -14,8 +21,8 @@ import type { SceneDefinition } from "./types";
  */
 
 interface CakePalette {
-  /** Pale sugar accents on light modules (still light from above) */
-  accents: number[];
+  /** Pale sugar pieces on light modules (still light from above) */
+  sugars: number[];
   /** The dark tops: glaze and what sits on it (lightness ≤ 0.3) */
   darks: number[];
   icing: number;
@@ -30,50 +37,52 @@ const PALETTES: Record<string, CakePalette> = {
     icing: 0xfa_f3_ea,
     sides: [0xf7_d6_de, 0xd6_ef_e2, 0xf6_e8_b8, 0xe6_dc_f6],
     ribbon: 0xc0_56_6a,
-    accents: [0xf7_d6_de, 0xf6_e3_b0, 0xcf_ec_dd, 0xd3_e2_f6, 0xff_ff_ff],
+    sugars: [0xf7_d6_de, 0xf6_e3_b0, 0xcf_ec_dd, 0xd3_e2_f6, 0xff_ff_ff],
   },
   chocolate: {
     darks: [0x3b_24_18, 0x2e_1b_12, 0x45_2a_1c, 0x24_14_0e],
     icing: 0xfb_f6_ee,
     sides: [0xf3_e6_d2, 0xee_dc_c4, 0xf6_ee_e2],
     ribbon: 0x9a_6a_2a,
-    accents: [0xf6_e6_c8, 0xff_ff_ff, 0xf0_dc_b8],
+    sugars: [0xf6_e6_c8, 0xff_ff_ff, 0xf0_dc_b8],
   },
   berry: {
     darks: [0x5a_14_24, 0x4a_10_1e, 0x63_1a_2c, 0x3d_10_1c],
     icing: 0xfc_f1_f2,
     sides: [0xf7_d0_da, 0xfa_e0_e6, 0xf4_c4_d0],
     ribbon: 0xb8_2a_4a,
-    accents: [0xfb_dd_e6, 0xff_ff_ff, 0xf7_c6_d4],
+    sugars: [0xfb_dd_e6, 0xff_ff_ff, 0xf7_c6_d4],
   },
   blueberry: {
     darks: [0x1f_25_50, 0x19_1f_44, 0x26_2c_5c, 0x15_1a_38],
     icing: 0xf3_f4_fb,
     sides: [0xdf_dc_f4, 0xd6_e2_f6, 0xe8_e2_f8],
     ribbon: 0x3a_4a_9a,
-    accents: [0xdc_e6_f8, 0xff_ff_ff, 0xe6_dc_f6],
+    sugars: [0xdc_e6_f8, 0xff_ff_ff, 0xe6_dc_f6],
   },
   pistachio: {
     darks: [0x1f_3a_22, 0x1a_33_1e, 0x25_42_26, 0x16_2c_19],
     icing: 0xf7_f8_ee,
     sides: [0xdc_ee_d6, 0xe8_f2_d8, 0xd2_ea_dc],
     ribbon: 0x4a_7a_3a,
-    accents: [0xe2_f2_dc, 0xff_ff_ff, 0xf2_ee_c8],
+    sugars: [0xe2_f2_dc, 0xff_ff_ff, 0xf2_ee_c8],
   },
   noir: {
     darks: [0x1e_1b_1c, 0x26_22_22, 0x18_16_17, 0x2c_26_24],
     icing: 0xf8_f3_e8,
     sides: [0xf3_ee_e2, 0xee_e6_d6, 0xf6_f2_ea],
     ribbon: 0xb0_8a_3a,
-    accents: [0xf2_e2_b4, 0xff_ff_ff, 0xee_dc_a8],
+    sugars: [0xf2_e2_b4, 0xff_ff_ff, 0xee_dc_a8],
   },
 };
 
 /** The candles' glow, by light. */
 const GLOW: Record<LightId, number> = { day: 2.4, golden: 6, night: 13 };
 
-const standard = (color: number, extra: THREE.MeshStandardMaterialParameters = {}) =>
-  new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...extra });
+const standard = (
+  color: number,
+  extra: THREE.MeshStandardMaterialParameters = {},
+) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...extra });
 
 const cast = <T extends THREE.Object3D>(object: T): T => {
   object.traverse((o) => {
@@ -82,6 +91,47 @@ const cast = <T extends THREE.Object3D>(object: T): T => {
   });
   return object;
 };
+
+/**
+ * Poured chocolate: soft ripples and a few swirls, never lighter than the
+ * glaze's own colour (a dark module stays dark).
+ */
+function chocolateTexture(rand: () => number): THREE.CanvasTexture {
+  return paintTexture(256, 256, (context) => {
+    context.fillStyle = "#e4e4e4";
+    context.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 26; i++) {
+      const y = rand() * 256;
+      const amp = 4 + rand() * 8;
+      const tone = 190 + Math.round(rand() * 65);
+      context.strokeStyle = `rgba(${tone},${tone},${tone},0.6)`;
+      context.lineWidth = 2 + rand() * 5;
+      context.beginPath();
+      for (let x = -10; x <= 266; x += 8) {
+        const yy = y + Math.sin(x / (18 + i) + i) * amp;
+        if (x === -10) {
+          context.moveTo(x, yy);
+        } else {
+          context.lineTo(x, yy);
+        }
+      }
+      context.stroke();
+    }
+    for (let i = 0; i < 8; i++) {
+      context.strokeStyle = "rgba(255,255,255,0.5)";
+      context.lineWidth = 2;
+      context.beginPath();
+      context.arc(
+        rand() * 256,
+        rand() * 256,
+        8 + rand() * 18,
+        0,
+        Math.PI * (1 + rand()),
+      );
+      context.stroke();
+    }
+  });
+}
 
 /** A fine woven cloth (light values only; plain under the code). */
 function linenTexture(): THREE.CanvasTexture {
@@ -115,16 +165,53 @@ export const cake: SceneDefinition = {
   },
   build({ dark, rand, size, choice }) {
     const icing = standard(0xfa_f3_ea, { roughness: 0.75 });
-    const cloth = standard(0xf7_f1_e8, { roughness: 0.95 });
-    const sides = [0, 1, 2, 3].map(() => standard(0xf7_d6_de, { roughness: 0.7 }));
-    // Matte enough that the top light doesn't mirror off it as grey
-    const darks = [0, 1, 2, 3, 4].map(() =>
-      standard(0x3b_24_18, { roughness: 0.62, envMapIntensity: 0.35 }),
+    const cloth = standard(0xff_ff_ff, {
+      map: clothTexture(size, rand),
+      roughness: 0.92,
+    });
+    const sides = [0, 1, 2, 3].map(() =>
+      standard(0xf7_d6_de, { roughness: 0.7 }),
     );
-    const accents = [0, 1, 2, 3, 4].map(() => standard(0xf7_d6_de, { roughness: 0.45 }));
-    const ribbon = standard(0xc0_56_6a, { roughness: 0.4 });
+    // Poured chocolate with a soft sheen: a thin clear coat over a matte
+    // base, so the top light leaves a gentle highlight, not a grey mirror
+    const chocolate = chocolateTexture(rand);
+    chocolate.repeat.set(0.5, 0.5);
+    const darks = [0, 1, 2, 3, 4].map(
+      () =>
+        new THREE.MeshPhysicalMaterial({
+          color: 0x3b_24_18,
+          map: chocolate,
+          roughness: 0.58,
+          envMapIntensity: 0.35,
+          clearcoat: 0.3,
+          clearcoatRoughness: 0.45,
+        }),
+    );
+    const sugars = [0, 1, 2, 3, 4].map(() =>
+      standard(0xf7_d6_de, { roughness: 0.45 }),
+    );
+    const ribbon = new THREE.MeshPhysicalMaterial({
+      color: 0xc0_56_6a,
+      roughness: 0.42,
+      sheen: 1,
+      sheenColor: new THREE.Color(0xff_e0_e8),
+      sheenRoughness: 0.3,
+    });
     const gold = standard(0xd6_b0_5a, { metalness: 0.75, roughness: 0.3 });
     const pearl = standard(0xff_fb_f4, { roughness: 0.25 });
+    // Glossy accents: deep berries on dark modules, bright dragées and
+    // pastel macarons on light ones (in tone with their module)
+    const glint = (color: number) =>
+      new THREE.MeshPhysicalMaterial({
+        color,
+        roughness: 0.3,
+        clearcoat: 0.65,
+        clearcoatRoughness: 0.35,
+      });
+    const glintsDark = [0xa0_18_28, 0x28_3c_8a, 0x5a_1a_6a].map(glint);
+    const glintsLight = [0xf2_c1_4e, 0xf4_a6_c6, 0x9e_e0_c4, 0xc8_b4_f0].map(
+      glint,
+    );
     const wax = standard(0xfb_f4_e6, { roughness: 0.5 });
     const flame = new THREE.MeshStandardMaterial({
       color: 0xff_e6_b0,
@@ -211,7 +298,10 @@ export const cake: SceneDefinition = {
     };
 
     // The board and the tiers
-    const board = new THREE.Mesh(new THREE.CylinderGeometry(boardR, boardR, boardH, 96), [gold, icing, gold]);
+    const board = new THREE.Mesh(
+      new THREE.CylinderGeometry(boardR, boardR, boardH, 96),
+      [gold, icing, gold],
+    );
     board.position.set(centre.x, boardH / 2, centre.z);
     group.add(cast(board));
     radii.forEach((r, i) => {
@@ -225,24 +315,48 @@ export const cake: SceneDefinition = {
       // A ribbon round the tier's foot (upright, unseen from above) and
       // piped pearls along its top edge (on the icing; where they cross a
       // dark module the chocolate, 0.22 higher, swallows them)
-      const band = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.02, r + 0.02, heights[i] * 0.16, 96, 1, true), ribbon);
+      const band = new THREE.Mesh(
+        new THREE.CylinderGeometry(
+          r + 0.02,
+          r + 0.02,
+          heights[i] * 0.16,
+          96,
+          1,
+          true,
+        ),
+        ribbon,
+      );
       band.position.set(centre.x, base + heights[i] * 0.12, centre.z);
       band.userData.upright = true;
       group.add(band);
       const count = Math.round((Math.PI * 2 * r) / 0.24);
       for (let k = 0; k < count; k++) {
         const a = (k / count) * Math.PI * 2;
-        const bead = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 6), pearl);
-        bead.position.set(centre.x + Math.cos(a) * (r - 0.09), base + heights[i] + 0.03, centre.z + Math.sin(a) * (r - 0.09));
+        const bead = new THREE.Mesh(
+          new THREE.SphereGeometry(0.075, 8, 6),
+          pearl,
+        );
+        bead.position.set(
+          centre.x + Math.cos(a) * (r - 0.09),
+          base + heights[i] + 0.03,
+          centre.z + Math.sin(a) * (r - 0.09),
+        );
         group.add(bead);
       }
       // Drapes of icing down the side: small swags
       const swags = Math.round((Math.PI * 2 * r) / 1.1);
       for (let k = 0; k < swags; k++) {
         const a = (k / swags) * Math.PI * 2;
-        const swag = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.045, 6, 16, Math.PI), icing);
+        const swag = new THREE.Mesh(
+          new THREE.TorusGeometry(0.42, 0.045, 6, 16, Math.PI),
+          icing,
+        );
         // Flush with the side: nothing overhangs the lower ring
-        swag.position.set(centre.x + Math.cos(a) * (r - 0.035), base + heights[i] * 0.72, centre.z + Math.sin(a) * (r - 0.035));
+        swag.position.set(
+          centre.x + Math.cos(a) * (r - 0.035),
+          base + heights[i] * 0.72,
+          centre.z + Math.sin(a) * (r - 0.035),
+        );
         swag.rotation.set(0, -a + Math.PI / 2, Math.PI);
         swag.userData.upright = true;
         group.add(swag);
@@ -256,29 +370,64 @@ export const cake: SceneDefinition = {
         const count = 1 + Math.floor(rand() * 3);
         for (let k = 0; k < count; k++) {
           for (const dy of [0.07, 0.25]) {
-            const shell = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.35, 0.13, 16), material);
+            const shell = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.33, 0.35, 0.13, 16),
+              material,
+            );
             shell.position.set(px, y + k * 0.36 + dy, pz);
             group.add(cast(shell));
           }
-          group.add(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.06, 16), darks[0]).translateX(px).translateY(y + k * 0.36 + 0.16).translateZ(pz));
+          group.add(
+            new THREE.Mesh(
+              new THREE.CylinderGeometry(0.3, 0.3, 0.06, 16),
+              darks[0],
+            )
+              .translateX(px)
+              .translateY(y + k * 0.36 + 0.16)
+              .translateZ(pz),
+          );
         }
       } else if (pick < 0.58) {
         for (let k = 0; k < 3; k++) {
-          const t = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), darks[(k + 1) % darks.length]);
-          t.position.set(px + (k - 1) * 0.14, y + 0.2, pz + (k % 2) * 0.12 - 0.06);
+          const t = new THREE.Mesh(
+            new THREE.SphereGeometry(0.22, 10, 8),
+            darks[(k + 1) % darks.length],
+          );
+          t.position.set(
+            px + (k - 1) * 0.14,
+            y + 0.2,
+            pz + (k % 2) * 0.12 - 0.06,
+          );
           group.add(cast(t));
         }
-        group.add(cast(new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), material).translateX(px).translateY(y + 0.48).translateZ(pz)));
+        group.add(
+          cast(
+            new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), material)
+              .translateX(px)
+              .translateY(y + 0.48)
+              .translateZ(pz),
+          ),
+        );
       } else if (pick < 0.8) {
         const tall = 0.6 + rand() * 0.9;
-        const bar = new THREE.Mesh(new THREE.BoxGeometry(0.5, tall, 0.14), material);
+        const bar = new THREE.Mesh(
+          new THREE.BoxGeometry(0.5, tall, 0.14),
+          material,
+        );
         bar.position.set(px, y + tall / 2, pz);
         bar.rotation.y = rand() * Math.PI;
         group.add(cast(bar));
       } else {
         for (let k = 0; k < 5; k++) {
-          const berry = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 1), material);
-          berry.position.set(px + (rand() - 0.5) * 0.36, y + 0.15 + (k > 2 ? 0.22 : 0), pz + (rand() - 0.5) * 0.36);
+          const berry = new THREE.Mesh(
+            new THREE.IcosahedronGeometry(0.16, 1),
+            material,
+          );
+          berry.position.set(
+            px + (rand() - 0.5) * 0.36,
+            y + 0.15 + (k > 2 ? 0.22 : 0),
+            pz + (rand() - 0.5) * 0.36,
+          );
           group.add(cast(berry));
         }
       }
@@ -291,7 +440,11 @@ export const cake: SceneDefinition = {
       ...radii.map((r, i) => ({ r, y: tops[i] })),
     ];
     /** A module's square cut to a round about the cake's centre (convex: Sutherland–Hodgman). */
-    const clipSquare = (x0: number, z0: number, r: number): [number, number][] => {
+    const clipSquare = (
+      x0: number,
+      z0: number,
+      r: number,
+    ): [number, number][] => {
       let poly: [number, number][] = [
         [x0, z0],
         [x0 + 1, z0],
@@ -335,6 +488,13 @@ export const cake: SceneDefinition = {
     // Every dark module: a square of chocolate glaze from the surface below
     // to just above the highest one, with something dark on it
     const pieces = [0, 1, 2, 3];
+    const accents = accentCells(
+      dark,
+      createRandom(seedFrom(`cake-accents:${size}`)),
+      (x, y) => !reserved[y][x],
+    );
+    const accentAt = new Map(accents.map((a, i) => [`${a.x},${a.y}`, i]));
+    group.userData.accentCount = accents.length;
     for (let y = 0; y < size; y++) {
       for (let x = 0; x < size; x++) {
         if (!dark[y][x] || reserved[y][x]) {
@@ -346,7 +506,10 @@ export const cake: SceneDefinition = {
         const topY = hi + 0.22;
         const glazeMaterial = darks[(x * 7 + y * 3) % darks.length];
         if (hi - lo < 0.01) {
-          const glaze = new THREE.Mesh(new THREE.BoxGeometry(1, 0.24, 1), glazeMaterial);
+          const glaze = new THREE.Mesh(
+            new THREE.BoxGeometry(1, 0.24, 1),
+            glazeMaterial,
+          );
           glaze.position.set(x0 + 0.5, lo + 0.1, z0 + 0.5);
           group.add(cast(glaze));
         } else {
@@ -358,9 +521,14 @@ export const cake: SceneDefinition = {
             if (polygon.length < 3) {
               continue;
             }
-            const shape = new THREE.Shape(polygon.map(([px, pz]) => new THREE.Vector2(px, -pz)));
+            const shape = new THREE.Shape(
+              polygon.map(([px, pz]) => new THREE.Vector2(px, -pz)),
+            );
             const tile = new THREE.Mesh(
-              new THREE.ExtrudeGeometry(shape, { depth: 0.22, bevelEnabled: false }),
+              new THREE.ExtrudeGeometry(shape, {
+                depth: 0.22,
+                bevelEnabled: false,
+              }),
               glazeMaterial,
             );
             tile.geometry.rotateX(-Math.PI / 2);
@@ -369,6 +537,25 @@ export const cake: SceneDefinition = {
           }
         }
         const onTable = hi < 0.01;
+        const accent = accentAt.get(`${x},${y}`);
+        if (accent !== undefined) {
+          // An accent: one glossy deep berry, about half a module across
+          const berry = new THREE.Mesh(
+            new THREE.SphereGeometry(0.28, 16, 12),
+            glintsDark[accent % glintsDark.length],
+          );
+          berry.position.set(x0 + 0.5, topY + 0.24, z0 + 0.5);
+          berry.userData.accent = true;
+          group.add(cast(berry));
+          const leaf = new THREE.Mesh(
+            new THREE.ConeGeometry(0.1, 0.12, 5),
+            darks[3 % darks.length],
+          );
+          leaf.position.set(x0 + 0.5, topY + 0.55, z0 + 0.5);
+          leaf.userData.accent = true;
+          group.add(leaf);
+          continue;
+        }
         if (onTable) {
           // On the table: taller pieces (stacks, piles, standing bars) so
           // that at an angle they overlap and no grid shows
@@ -381,28 +568,43 @@ export const cake: SceneDefinition = {
         const pz = z0 + 0.5 + (rand() - 0.5) * 0.12;
         if (kind === 0) {
           // A berry
-          const berry = new THREE.Mesh(new THREE.IcosahedronGeometry(0.24, 1), material);
+          const berry = new THREE.Mesh(
+            new THREE.IcosahedronGeometry(0.24, 1),
+            material,
+          );
           berry.position.set(px, topY + 0.2, pz);
           group.add(cast(berry));
         } else if (kind === 1) {
           // A truffle
-          const truffle = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 8), material);
+          const truffle = new THREE.Mesh(
+            new THREE.SphereGeometry(0.3, 12, 8),
+            material,
+          );
           truffle.scale.set(1, 0.85, 1);
           truffle.position.set(px, topY + 0.24, pz);
           group.add(cast(truffle));
         } else if (kind === 2) {
           // A macaron: two shells and a filling, all dark
           for (const dy of [0.08, 0.27]) {
-            const shell = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.35, 0.13, 16), material);
+            const shell = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.33, 0.35, 0.13, 16),
+              material,
+            );
             shell.position.set(px, topY + dy, pz);
             group.add(cast(shell));
           }
-          const fill = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.06, 16), darks[0]);
+          const fill = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.3, 0.3, 0.06, 16),
+            darks[0],
+          );
           fill.position.set(px, topY + 0.175, pz);
           group.add(fill);
         } else {
           // A chocolate curl
-          const curl = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.07, 6, 14, Math.PI * 1.6), material);
+          const curl = new THREE.Mesh(
+            new THREE.TorusGeometry(0.2, 0.07, 6, 14, Math.PI * 1.6),
+            material,
+          );
           curl.rotation.set(Math.PI / 2, 0, rand() * 6);
           curl.position.set(px, topY + 0.08, pz);
           group.add(cast(curl));
@@ -424,24 +626,44 @@ export const cake: SceneDefinition = {
         [ox + 0.5, cz, 1, 5],
         [ox + 6.5, cz, 1, 5],
       ]) {
-        group.add(cast(new THREE.Mesh(new THREE.BoxGeometry(w, 0.62, d), rimMaterial).translateX(x).translateY(0.31).translateZ(z)));
+        group.add(
+          cast(
+            new THREE.Mesh(new THREE.BoxGeometry(w, 0.62, d), rimMaterial)
+              .translateX(x)
+              .translateY(0.31)
+              .translateZ(z),
+          ),
+        );
       }
       const liner = new THREE.Mesh(new THREE.BoxGeometry(5, 0.06, 5), icing);
       liner.position.set(cx, 0.03, cz);
       group.add(liner);
-      group.add(cast(new THREE.Mesh(new THREE.BoxGeometry(3, 0.34, 3), rimMaterial).translateX(cx).translateY(0.17).translateZ(cz)));
+      group.add(
+        cast(
+          new THREE.Mesh(new THREE.BoxGeometry(3, 0.34, 3), rimMaterial)
+            .translateX(cx)
+            .translateY(0.17)
+            .translateZ(cz),
+        ),
+      );
       for (const [dx, dz] of [
         [-0.75, -0.75],
         [0.75, -0.75],
         [-0.75, 0.75],
         [0.75, 0.75],
       ]) {
-        const truffle = new THREE.Mesh(new THREE.SphereGeometry(0.62, 14, 10), darks[(i + 1) % darks.length]);
+        const truffle = new THREE.Mesh(
+          new THREE.SphereGeometry(0.62, 14, 10),
+          darks[(i + 1) % darks.length],
+        );
         truffle.scale.set(1, 0.8, 1);
         truffle.position.set(cx + dx, 0.62, cz + dz);
         group.add(cast(truffle));
       }
-      const crown = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 10), darks[(i + 2) % darks.length]);
+      const crown = new THREE.Mesh(
+        new THREE.SphereGeometry(0.55, 14, 10),
+        darks[(i + 2) % darks.length],
+      );
       crown.position.set(cx, 1.15, cz);
       group.add(cast(crown));
     });
@@ -452,7 +674,14 @@ export const cake: SceneDefinition = {
     const cap = Math.round(size * 0.9);
     for (let y = 8; y < size - 8 && placed.length < cap; y++) {
       for (let x = 8; x < size && placed.length < cap; x++) {
-        if (dark[y][x] || reserved[y][x] || x === 6 || y === 6 || rand() > 0.08) {
+        if (
+          dark[y][x] ||
+          reserved[y][x] ||
+          accentAt.has(`${x},${y}`) ||
+          x === 6 ||
+          y === 6 ||
+          rand() > 0.08
+        ) {
           continue;
         }
         const wx = x - half + 0.5;
@@ -462,18 +691,62 @@ export const cake: SceneDefinition = {
         }
         placed.push({ x: wx, z: wz });
         const h = surfaceAt(wx, wz);
-        const material = accents[Math.floor(rand() * accents.length)];
+        const material = sugars[Math.floor(rand() * sugars.length)];
         if (rand() < 0.5) {
-          const bead = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), pearl);
+          const bead = new THREE.Mesh(
+            new THREE.SphereGeometry(0.13, 10, 8),
+            pearl,
+          );
           bead.position.set(wx, h + 0.12, wz);
           group.add(bead);
         } else {
           for (const dy of [0.06, 0.2]) {
-            const shell = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.21, 0.1, 14), material);
+            const shell = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.2, 0.21, 0.1, 14),
+              material,
+            );
             shell.position.set(wx, h + dy, wz);
             group.add(cast(shell));
           }
         }
+      }
+    }
+
+    // The light accents: a bright glossy dragée or a small pastel macaron
+    for (const [i, a] of accents.entries()) {
+      if (a.dark) {
+        continue;
+      }
+      const wx = a.x - half + 0.5;
+      const wz = a.y - half + 0.5;
+      const h = surfaceAt(wx, wz);
+      const material = glintsLight[i % glintsLight.length];
+      if (i % 3 === 0) {
+        for (const dy of [0.07, 0.25]) {
+          const shell = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.27, 0.29, 0.13, 18),
+            material,
+          );
+          shell.position.set(wx, h + dy, wz);
+          shell.userData.accent = true;
+          group.add(cast(shell));
+        }
+        const fill = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.25, 0.25, 0.06, 18),
+          pearl,
+        );
+        fill.position.set(wx, h + 0.16, wz);
+        fill.userData.accent = true;
+        group.add(fill);
+      } else {
+        const dragee = new THREE.Mesh(
+          new THREE.SphereGeometry(0.27, 16, 12),
+          material,
+        );
+        dragee.scale.set(1, 0.78, 1);
+        dragee.position.set(wx, h + 0.2, wz);
+        dragee.userData.accent = true;
+        group.add(cast(dragee));
       }
     }
 
@@ -485,7 +758,10 @@ export const cake: SceneDefinition = {
       for (let x = 0; x < size; x++) {
         const wx = x - half + 0.5;
         const wz = y - half + 0.5;
-        if (!dark[y][x] && Math.hypot(wx - centre.x, wz - centre.z) < topR - 0.6) {
+        if (
+          !dark[y][x] &&
+          Math.hypot(wx - centre.x, wz - centre.z) < topR - 0.6
+        ) {
           spots.push([wx, wz]);
         }
       }
@@ -498,10 +774,16 @@ export const cake: SceneDefinition = {
     for (const [wx, wz] of spots.slice(0, 5)) {
       const base = surfaceAt(wx, wz);
       const height = 0.9 + rand() * 0.35;
-      const candle = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, height, 10), wax);
+      const candle = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.055, 0.06, height, 10),
+        wax,
+      );
       candle.position.set(wx, base + height / 2, wz);
       group.add(cast(candle));
-      const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.063, height * 0.94, 10, 1, true), accents[0]);
+      const stripe = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.058, 0.063, height * 0.94, 10, 1, true),
+        sugars[0],
+      );
       stripe.position.copy(candle.position);
       stripe.scale.set(1, 1, 1);
       stripe.userData.upright = true;
@@ -512,8 +794,15 @@ export const cake: SceneDefinition = {
       candleTops.push(new THREE.Vector3(wx, base + height + 0.1, wz));
       // Sparks round the flame
       for (let k = 0; k < 5; k++) {
-        const bit = new THREE.Mesh(new THREE.OctahedronGeometry(0.022, 0), spark);
-        bit.position.set(wx + (rand() - 0.5) * 0.3, base + height + 0.12 + rand() * 0.25, wz + (rand() - 0.5) * 0.3);
+        const bit = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.022, 0),
+          spark,
+        );
+        bit.position.set(
+          wx + (rand() - 0.5) * 0.3,
+          base + height + 0.12 + rand() * 0.25,
+          wz + (rand() - 0.5) * 0.3,
+        );
         group.add(bit);
       }
     }
@@ -523,93 +812,23 @@ export const cake: SceneDefinition = {
     group.add(createTile({ floor: cloth, half: tile, side, trim: ribbon }));
     const frame = new THREE.Group();
     const frameId = choice?.frame ?? "macarons";
+    const frameContext = {
+      flame,
+      frame,
+      gold,
+      pastels: sides,
+      pearl,
+      rand,
+      ribbon,
+      size,
+      wax,
+    };
     if (frameId === "ribbon") {
-      // A satin ribbon round the edge with pearls along it, bows at the corners
-      const r = tile - BAND * 0.5;
-      for (let s = 0; s < 4; s++) {
-        const sideGroup = new THREE.Group();
-        sideGroup.rotation.y = (s * Math.PI) / 2;
-        sideGroup.add(cast(new THREE.Mesh(new THREE.BoxGeometry(r * 2 + 0.9, 0.05, 0.9), ribbon).translateY(0.03).translateZ(r)));
-        for (let k = -r; k <= r; k += 0.32) {
-          for (const e of [-0.52, 0.52]) {
-            const bead = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 6), pearl);
-            bead.position.set(k, 0.08, r + e);
-            sideGroup.add(bead);
-          }
-        }
-        frame.add(sideGroup);
-      }
-      for (const [x, z] of [
-        [r, r],
-        [-r, r],
-        [r, -r],
-        [-r, -r],
-      ]) {
-        for (const s of [-1, 1]) {
-          const loop = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.11, 6, 14), ribbon);
-          loop.scale.set(1, 0.6, 1);
-          loop.rotation.set(Math.PI / 2, 0, s * 0.7);
-          loop.position.set(x + s * 0.3, 0.2, z);
-          frame.add(cast(loop));
-        }
-        frame.add(cast(new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), ribbon).translateX(x).translateY(0.2).translateZ(z)));
-      }
+      frameRibbon(frameContext);
     } else if (frameId === "flowers") {
-      // Sugar flowers and leaves scattered in the band
-      const leafMaterial = standard(0x8f_b8_8a, { roughness: 0.6 });
-      for (let i = 0; i < 520; i++) {
-        const x = (rand() * 2 - 1) * (tile - 0.4);
-        const z = (rand() * 2 - 1) * (tile - 0.4);
-        const m = Math.max(Math.abs(x), Math.abs(z));
-        if (m < quietHalf(size) + 0.55 || m > tile - 0.35 || rand() < 0.3) {
-          continue;
-        }
-        const flower = new THREE.Group();
-        const petal = rand() < 0.45 ? ribbon : sides[Math.floor(rand() * sides.length)];
-        for (let k = 0; k < 5; k++) {
-          const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.17, 8, 6), petal);
-          leaf.scale.set(1, 0.35, 0.65);
-          const a = (k / 5) * Math.PI * 2;
-          leaf.position.set(Math.cos(a) * 0.13, 0.06, Math.sin(a) * 0.13);
-          leaf.rotation.y = -a;
-          flower.add(leaf);
-        }
-        flower.add(new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), gold).translateY(0.09));
-        if (rand() < 0.5) {
-          const green = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), leafMaterial);
-          green.scale.set(1.6, 0.25, 0.6);
-          green.position.set(0.24, 0.02, 0.05);
-          green.rotation.y = rand() * 3;
-          flower.add(green);
-        }
-        flower.position.set(x, 0, z);
-        flower.rotation.y = rand() * 6;
-        frame.add(flower);
-      }
+      frameFlowers(frameContext);
     } else {
-      // A ring of macarons with candles at the corners
-      bandLoop(size, 0.98, 0.5).forEach((p, i) => {
-        // Pale and deep shells by turns, so the ring reads from above
-        const material = i % 2 === 0 ? ribbon : sides[i % sides.length];
-        for (const dy of [0.1, 0.36]) {
-          const shell = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.42, 0.19, 18), material);
-          shell.position.set(p.x, dy, p.y);
-          frame.add(cast(shell));
-        }
-        frame.add(new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.08, 18), pearl).translateX(p.x).translateY(0.23).translateZ(p.y));
-      });
-      const r = tile - BAND * 0.5;
-      for (const [x, z] of [
-        [r, r],
-        [-r, r],
-        [r, -r],
-        [-r, -r],
-      ]) {
-        const candle = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.1, 0.8, 12), wax);
-        candle.position.set(x, 0.4, z);
-        frame.add(cast(candle));
-        frame.add(new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.2, 8), flame).translateX(x).translateY(0.92).translateZ(z));
-      }
+      frameMacarons(frameContext);
     }
     group.add(frame);
 
@@ -621,7 +840,10 @@ export const cake: SceneDefinition = {
       [-1, 1],
       [-1, -1],
     ]) {
-      framePoints.push(new THREE.Vector3(sx * tile, 0.6, sz * tile), new THREE.Vector3(sx * tile, -SLAB, sz * tile));
+      framePoints.push(
+        new THREE.Vector3(sx * tile, 0.6, sz * tile),
+        new THREE.Vector3(sx * tile, -SLAB, sz * tile),
+      );
     }
     group.userData.framePoints = framePoints;
     group.userData.radius = tile * Math.SQRT2;
@@ -631,15 +853,26 @@ export const cake: SceneDefinition = {
     let glow = GLOW[(choice?.light as LightId) ?? "day"] ?? GLOW.day;
     let fade = 1;
     const apply = (time: number) => {
-      const flicker = 0.88 + 0.08 * Math.sin(time * 7.3) + 0.04 * Math.sin(time * 13.1);
+      const flicker =
+        0.88 + 0.08 * Math.sin(time * 7.3) + 0.04 * Math.sin(time * 13.1);
       flame.emissiveIntensity = glow * fade * flicker;
-      spark.emissiveIntensity = glow * 1.4 * fade * (0.6 + 0.4 * Math.abs(Math.sin(time * 9)));
+      spark.emissiveIntensity =
+        glow * 1.4 * fade * (0.6 + 0.4 * Math.abs(Math.sin(time * 9)));
     };
-    group.userData.applyOptions = (options: { colour: string; light: LightId }) => {
+    group.userData.applyOptions = (options: {
+      colour: string;
+      light: LightId;
+    }) => {
       const palette = PALETTES[options.colour] ?? PALETTES.mixed;
-      darks.forEach((m, i) => m.color.setHex(palette.darks[i % palette.darks.length]));
-      sides.forEach((m, i) => m.color.setHex(palette.sides[i % palette.sides.length]));
-      accents.forEach((m, i) => m.color.setHex(palette.accents[i % palette.accents.length]));
+      darks.forEach((m, i) => {
+        m.color.setHex(palette.darks[i % palette.darks.length]);
+      });
+      sides.forEach((m, i) => {
+        m.color.setHex(palette.sides[i % palette.sides.length]);
+      });
+      sugars.forEach((m, i) => {
+        m.color.setHex(palette.sugars[i % palette.sugars.length]);
+      });
       icing.color.setHex(palette.icing);
       ribbon.color.setHex(palette.ribbon);
       glow = GLOW[options.light] ?? GLOW.day;

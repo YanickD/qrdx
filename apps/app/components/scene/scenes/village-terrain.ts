@@ -46,10 +46,8 @@ const PLATFORM_RAISE = 0.12;
 
 export function createTerrain({
   flats,
-  half,
   kit,
   rand,
-  size,
   summit,
   shape,
 }: {
@@ -66,11 +64,8 @@ export function createTerrain({
    * the hill's level at its middle, and the terraces above it bend round it
    */
   flats: Rect[];
-  /** Half the code's width with its quiet zone */
-  half: number;
   kit: VillageKit;
   rand: () => number;
-  size: number;
   summit: { x: number; z: number };
 }): Terrain {
   const group = new THREE.Group();
@@ -89,7 +84,8 @@ export function createTerrain({
       const mid = (lo + hi) / 2;
       const px = summit.x * 0.4 + ux * mid;
       const pz = summit.z * 0.4 + uz * mid;
-      const f = Math.abs(px / foot) ** exponent + Math.abs(pz / foot) ** exponent;
+      const f =
+        Math.abs(px / foot) ** exponent + Math.abs(pz / foot) ** exponent;
       if (f > 1) {
         hi = mid;
       } else {
@@ -97,7 +93,10 @@ export function createTerrain({
       }
     }
     // As seen from the summit
-    return Math.hypot(summit.x * 0.4 + ux * lo - summit.x, summit.z * 0.4 + uz * lo - summit.z);
+    return Math.hypot(
+      summit.x * 0.4 + ux * lo - summit.x,
+      summit.z * 0.4 + uz * lo - summit.z,
+    );
   };
 
   const angles = Array.from(
@@ -166,7 +165,10 @@ export function createTerrain({
     const soft = limit.map((_, i) => {
       let best = Number.POSITIVE_INFINITY;
       for (let j = -3; j <= 3; j++) {
-        best = Math.min(best, limit[(i + j + SAMPLES) % SAMPLES] + Math.abs(j) * 0.6);
+        best = Math.min(
+          best,
+          limit[(i + j + SAMPLES) % SAMPLES] + Math.abs(j) * 0.6,
+        );
       }
       return best;
     });
@@ -221,12 +223,18 @@ export function createTerrain({
     const shape = new THREE.Shape(
       points.map((p) => new THREE.Vector2(p.x, -p.y)),
     );
-    const cap = new THREE.Mesh(new THREE.ShapeGeometry(shape, 1), kit.snow);
+    const cap = new THREE.Mesh(
+      new THREE.ShapeGeometry(shape, 1),
+      kit.snowGround,
+    );
     cap.geometry.rotateX(-Math.PI / 2);
     cap.position.y = y;
     cap.receiveShadow = true;
     group.add(cap);
-    const wall = new THREE.Mesh(terraceWall(points, y - step - 0.02, y), kit.terraceStone);
+    const wall = new THREE.Mesh(
+      terraceWall(points, y - step - 0.02, y),
+      kit.terraceStone,
+    );
     wall.castShadow = true;
     wall.receiveShadow = true;
     // Upright: a ray straight down never meets it (tests skip it)

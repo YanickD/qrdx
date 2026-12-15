@@ -1,15 +1,19 @@
 import * as THREE from "three";
+import type { LightId } from "../catalog";
 import { createSmoke, type Effect } from "../effects";
 import { type Block, partitionDark } from "../partition";
 import {
+  accentCells,
   alignmentCentres,
   type Cell,
   finderOrigins,
   timingCells,
 } from "../qr-layout";
-import { createRandom } from "../random";
+import { createRandom, seedFrom } from "../random";
 import { footprint, isDark, worldUVs } from "./parts";
+import { createTile, SLAB, tileHalf } from "./tile";
 import type { SceneDefinition } from "./types";
+import { frameGarland, frameMoat, frameWall } from "./village-frames";
 import {
   archPanel,
   bevelBox,
@@ -23,8 +27,6 @@ import {
   type VillageKit,
 } from "./village-kit";
 import { createTerrain, type Rect, type Terrain } from "./village-terrain";
-import { BAND, bandLoop, createTile, quietHalf, SLAB, tileHalf } from "./tile";
-import type { LightId } from "../catalog";
 
 const smooth = (from: number, to: number, t: number) => {
   const x = Math.min(1, Math.max(0, (t - from) / (to - from)));
@@ -72,7 +74,11 @@ function footing(place: Place, rect: Rect, bottom: number, top: number) {
   const geometry = new THREE.BoxGeometry(w, h, d);
   worldUVs(geometry, { w, h, d }, { u: 0.5, v: 0.5 });
   const mesh = new THREE.Mesh(geometry, place.kit.footing);
-  mesh.position.set((rect.x0 + rect.x1) / 2, bottom + h / 2, (rect.z0 + rect.z1) / 2);
+  mesh.position.set(
+    (rect.x0 + rect.x1) / 2,
+    bottom + h / 2,
+    (rect.z0 + rect.z1) / 2,
+  );
   place.group.add(cast(mesh));
 }
 
@@ -113,15 +119,30 @@ function windows(
       if (isDoor) {
         const height = Math.min(0.36, wall * 0.6);
         bay.add(
-          box(0.22, height, 0.025, kit.doors[Math.floor(rand() * kit.doors.length)], 0, height / 2, 0.012),
+          box(
+            0.22,
+            height,
+            0.025,
+            kit.doors[Math.floor(rand() * kit.doors.length)],
+            0,
+            height / 2,
+            0.012,
+          ),
           box(0.26, 0.03, 0.04, kit.trim, 0, height + 0.015, 0.02),
-          box(0.05, 0.05, 0.03, kit.lights[Math.floor(rand() * 4)], 0, height + 0.08, 0.02),
+          box(
+            0.05,
+            0.05,
+            0.03,
+            kit.lights[Math.floor(rand() * 4)],
+            0,
+            height + 0.08,
+            0.02,
+          ),
         );
         bay.position.set(along, floorY, out);
       } else {
         const lit = rand() < 0.55;
-        const y =
-          rows === 2 ? wall * (row === 0 ? 0.3 : 0.74) : wall * 0.56;
+        const y = rows === 2 ? wall * (row === 0 ? 0.3 : 0.74) : wall * 0.56;
         bay.add(
           box(0.2, 0.24, 0.02, kit.frame, 0, 0, 0.01),
           box(
@@ -173,7 +194,9 @@ function house(place: Place, block: Block) {
   const cells = block.w * block.h;
   const storeys = cells >= 2 && rand() < 0.3 ? 2 : 1;
   const wall =
-    storeys === 2 ? 1.02 + rand() * 0.18 : (cells === 1 ? 0.46 : 0.55) + rand() * 0.22;
+    storeys === 2
+      ? 1.02 + rand() * 0.18
+      : (cells === 1 ? 0.46 : 0.55) + rand() * 0.22;
   const plaster = kit.plasters[Math.floor(rand() * kit.plasters.length)];
   const slate = kit.slates[Math.floor(rand() * kit.slates.length)];
   const home = new THREE.Group();
@@ -182,7 +205,17 @@ function house(place: Place, block: Block) {
   const bodyD = d - INSET * 2;
   home.add(cast(bevelBox(bodyW, wall, bodyD, plaster, 0, floor + wall / 2, 0)));
   if (storeys === 2) {
-    home.add(box(bodyW + 0.012, 0.035, bodyD + 0.012, kit.timber, 0, floor + wall * 0.52, 0));
+    home.add(
+      box(
+        bodyW + 0.012,
+        0.035,
+        bodyD + 0.012,
+        kit.timber,
+        0,
+        floor + wall * 0.52,
+        0,
+      ),
+    );
   }
 
   // The roof: a gable along the longer side, or hipped
@@ -232,7 +265,11 @@ function house(place: Place, block: Block) {
     home.add(chimney);
     if (rand() < 0.55) {
       place.smoke.push(
-        new THREE.Vector3(cx + cxLocal, floor + wall + height + 0.12, cz + czLocal),
+        new THREE.Vector3(
+          cx + cxLocal,
+          floor + wall + height + 0.12,
+          cz + czLocal,
+        ),
       );
     }
   }
@@ -253,7 +290,7 @@ function house(place: Place, block: Block) {
       tx > 0 ? block.x + block.w : tx < 0 ? block.x - 1 : block.x,
       tz > 0 ? block.y + block.h : tz < 0 ? block.y - 1 : block.y,
     );
-    const door = !doorDone && !outside && rand() < 0.55;
+    const door: boolean = !doorDone && !outside && rand() < 0.55;
     doorDone ||= door;
     windows(place, home, {
       angle: side.angle,
@@ -269,23 +306,77 @@ function house(place: Place, block: Block) {
 }
 
 /**
- * A small pine on one dark module, on a mat of needles (dark from above).
- * Where the module straddles two terraces a pine would stand on a stone
- * column, so a cottage takes its place.
+ * A grove on a block of dark modules: a footing whose top is dark, and on
+ * it a cluster of snowy pines of mixed sizes, one to three per module, so
+ * from above the block is all needles and shade. On an accent module a
+ * single pine carries a deep glossy bauble on its tip.
  */
-function pineOn(place: Place, cell: Cell) {
+function grove(place: Place, block: Block, bauble?: THREE.Material) {
   const { kit, rand, size, terrain } = place;
-  const rect = rectOf(cell.x, cell.y, 1, 1, size);
+  const rect = rectOf(block.x, block.y, block.w, block.h, size);
   const base = terrain.minIn(rect);
-  if (terrain.maxIn(rect) - base > 0.01) {
-    house(place, { x: cell.x, y: cell.y, w: 1, h: 1 });
-    return;
-  }
   const top = terrain.maxIn(rect) + 0.05;
   footing(place, rect, base - 0.05, top);
-  const tree = pine(kit, 0.47, 1.05 + rand() * 0.35, rand, kit.snowFade);
-  tree.position.set(cell.x + 0.5 - size / 2, top, cell.y + 0.5 - size / 2);
-  place.group.add(cast(tree));
+  for (let j = 0; j < block.h; j++) {
+    for (let i = 0; i < block.w; i++) {
+      const x = block.x + i + 0.5 - size / 2;
+      const z = block.y + j + 0.5 - size / 2;
+      if (bauble) {
+        const height = 1.1 + rand() * 0.5;
+        const tree = pine(kit, 0.47, height, rand, kit.snowFade);
+        tree.position.set(x, top, z);
+        place.group.add(cast(tree));
+        const ball = new THREE.Mesh(
+          new THREE.SphereGeometry(0.28, 18, 14),
+          bauble,
+        );
+        ball.position.set(x, top + height * 0.97 + 0.2, z);
+        ball.userData.accent = true;
+        place.group.add(cast(ball));
+        continue;
+      }
+      const pick = rand();
+      const spots: [number, number, number][] =
+        pick < 0.3
+          ? [[0, 0, 0.48]]
+          : pick < 0.7
+            ? [
+                [-0.17, -0.15, 0.38],
+                [0.19, 0.17, 0.34],
+              ]
+            : [
+                [-0.2, -0.18, 0.32],
+                [0.22, -0.08, 0.3],
+                [-0.02, 0.22, 0.33],
+              ];
+      for (const [dx, dz, r] of spots) {
+        const radius = r * (0.9 + rand() * 0.2);
+        const height = radius * (2.2 + rand() * 1.8);
+        const tree = pine(kit, radius, height, rand, kit.snowFade);
+        tree.position.set(x + dx, top, z + dz);
+        place.group.add(cast(tree));
+      }
+    }
+  }
+}
+
+/** An accent on a light module: a bright glossy bauble resting on the snow, a gold cap on it. */
+function baubleOn(place: Place, cell: Cell, material: THREE.Material) {
+  const { kit, size, terrain } = place;
+  const x = cell.x + 0.5 - size / 2;
+  const z = cell.y + 0.5 - size / 2;
+  const y = terrain.heightAt(x, z);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), material);
+  ball.position.set(x, y + 0.27, z);
+  ball.userData.accent = true;
+  place.group.add(cast(ball));
+  const cap = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.045, 0.05, 0.05, 10),
+    kit.bell,
+  );
+  cap.position.set(x, y + 0.565, z);
+  cap.userData.accent = true;
+  place.group.add(cap);
 }
 
 /**
@@ -338,7 +429,8 @@ function courtyard(place: Place, origin: Cell, variant: number, top: number) {
   const thick = outer - inner;
   const mid = (outer + inner) / 2;
   // The gate faces the village's middle
-  const gateSide = Math.abs(cx) > Math.abs(cz) ? (cx > 0 ? 3 : 1) : cz > 0 ? 2 : 0;
+  const gateSide =
+    Math.abs(cx) > Math.abs(cz) ? (cx > 0 ? 3 : 1) : cz > 0 ? 2 : 0;
   for (let s = 0; s < 4; s++) {
     const range = new THREE.Group();
     range.rotation.y = (s * Math.PI) / 2;
@@ -348,9 +440,39 @@ function courtyard(place: Place, origin: Cell, variant: number, top: number) {
       const gap = 0.56;
       const piece = (long - gap) / 2;
       range.add(
-        cast(bevelBox(piece, wall, thick, plaster, -(gap + piece) / 2, wall / 2, mid)),
-        cast(bevelBox(piece, wall, thick, plaster, (gap + piece) / 2, wall / 2, mid)),
-        cast(box(gap + 0.02, wall - 0.42, thick, plaster, 0, 0.42 + (wall - 0.42) / 2, mid)),
+        cast(
+          bevelBox(
+            piece,
+            wall,
+            thick,
+            plaster,
+            -(gap + piece) / 2,
+            wall / 2,
+            mid,
+          ),
+        ),
+        cast(
+          bevelBox(
+            piece,
+            wall,
+            thick,
+            plaster,
+            (gap + piece) / 2,
+            wall / 2,
+            mid,
+          ),
+        ),
+        cast(
+          box(
+            gap + 0.02,
+            wall - 0.42,
+            thick,
+            plaster,
+            0,
+            0.42 + (wall - 0.42) / 2,
+            mid,
+          ),
+        ),
         box(gap + 0.06, 0.04, thick + 0.02, kit.timber, 0, 0.42, mid),
       );
     } else {
@@ -387,11 +509,7 @@ function courtyard(place: Place, origin: Cell, variant: number, top: number) {
   farm.add(cast(roof));
   const share = 0.5;
   const snow = new THREE.Mesh(
-    ringRoof(
-      3 + (0.5 - EAVE) * share,
-      3 - (0.5 - EAVE) * share,
-      0.5 * share,
-    ),
+    ringRoof(3 + (0.5 - EAVE) * share, 3 - (0.5 - EAVE) * share, 0.5 * share),
     kit.snowFade,
   );
   snow.position.y = wall + 0.5 * (1 - share) + 0.014;
@@ -402,7 +520,20 @@ function courtyard(place: Place, origin: Cell, variant: number, top: number) {
   footing(place, keepRect, top - 0.02, floor);
   const keepWall = variant === 2 ? 1.35 : 0.95 + rand() * 0.2;
   const keepPlaster = kit.plasters[(variant + 3) % kit.plasters.length];
-  farm.add(cast(bevelBox(3 - INSET * 2 - 0.04, keepWall, 3 - INSET * 2 - 0.04, keepPlaster, 0, keepWall / 2, 0, 0.05)));
+  farm.add(
+    cast(
+      bevelBox(
+        3 - INSET * 2 - 0.04,
+        keepWall,
+        3 - INSET * 2 - 0.04,
+        keepPlaster,
+        0,
+        keepWall / 2,
+        0,
+        0.05,
+      ),
+    ),
+  );
   for (let s = 0; s < 4; s++) {
     const pivot = new THREE.Group();
     pivot.rotation.y = (s * Math.PI) / 2;
@@ -507,20 +638,38 @@ function tower(place: Place, cell: Cell): THREE.Vector3 {
   group.position.set((rect.x0 + rect.x1) / 2, floor, (rect.z0 + rect.z1) / 2);
   const shaft = 1.6;
   const height = 2.5;
-  group.add(cast(bevelBox(shaft, height, shaft, kit.plasters[1], 0, height / 2, 0, 0.04)));
+  group.add(
+    cast(
+      bevelBox(shaft, height, shaft, kit.plasters[1], 0, height / 2, 0, 0.04),
+    ),
+  );
   for (const [sx, sz] of [
     [1, 1],
     [1, -1],
     [-1, 1],
     [-1, -1],
   ]) {
-    group.add(cast(box(0.14, height, 0.14, kit.stone, (sx * shaft) / 2, height / 2, (sz * shaft) / 2)));
+    group.add(
+      cast(
+        box(
+          0.14,
+          height,
+          0.14,
+          kit.stone,
+          (sx * shaft) / 2,
+          height / 2,
+          (sz * shaft) / 2,
+        ),
+      ),
+    );
   }
   for (let s = 0; s < 4; s++) {
     const pivot = new THREE.Group();
     pivot.rotation.y = (s * Math.PI) / 2;
     for (const y of [0.75, 1.65]) {
-      pivot.add(box(0.12, 0.26, 0.03, kit.lights[s % 4], 0, y, shaft / 2 + 0.01));
+      pivot.add(
+        box(0.12, 0.26, 0.03, kit.lights[s % 4], 0, y, shaft / 2 + 0.01),
+      );
       pivot.add(box(0.18, 0.32, 0.02, kit.trim, 0, y, shaft / 2 + 0.002));
     }
     group.add(pivot);
@@ -532,7 +681,10 @@ function tower(place: Place, cell: Cell): THREE.Vector3 {
   const belfry = 0.85;
   const b0 = cornice + 0.13;
   for (let s = 0; s < 4; s++) {
-    const side = new THREE.Mesh(archPanel(1.7, belfry, 0.14, 2), kit.plasters[1]);
+    const side = new THREE.Mesh(
+      archPanel(1.7, belfry, 0.14, 2),
+      kit.plasters[1],
+    );
     side.position.set(0, b0, 0.78);
     const pivot = new THREE.Group();
     pivot.rotation.y = (s * Math.PI) / 2;
@@ -578,7 +730,11 @@ function tower(place: Place, cell: Cell): THREE.Vector3 {
   ball.position.y = tip + 0.12;
   group.add(ball);
   place.group.add(group);
-  return new THREE.Vector3(group.position.x, floor + tip + 0.35, group.position.z);
+  return new THREE.Vector3(
+    group.position.x,
+    floor + tip + 0.35,
+    group.position.z,
+  );
 }
 
 /** One palette: dark tops stay dark (lightness ≤ 0.3), caps stay pale. */
@@ -597,8 +753,12 @@ interface VillagePalette {
 
 const PALETTES: Record<string, VillagePalette> = {
   mixed: {
-    roofs: [0x3a_48_5e, 0x5a_2a_24, 0x23_3f_31, 0x3d_2a_46, 0x2c_33_40, 0x4a_2f_26],
-    walls: [0xf3_ef_e7, 0xee_d6_a0, 0xe6_b9_a4, 0xcf_d9_c3, 0xc8_d5_e0, 0xf1_c9_8a],
+    roofs: [
+      0x3a_48_5e, 0x5a_2a_24, 0x23_3f_31, 0x3d_2a_46, 0x2c_33_40, 0x4a_2f_26,
+    ],
+    walls: [
+      0xf3_ef_e7, 0xee_d6_a0, 0xe6_b9_a4, 0xcf_d9_c3, 0xc8_d5_e0, 0xf1_c9_8a,
+    ],
     window: 0xff_b0_52,
     lamp: 0xff_b2_58,
     caps: [0xf7_d6_de, 0xf6_e3_b0, 0xcf_ec_dd, 0xd3_e2_f6],
@@ -658,6 +818,32 @@ const PALETTES: Record<string, VillagePalette> = {
   },
 };
 
+/**
+ * Each palette's accent colours: deep ones for dark modules (sRGB lightness
+ * ≤ 0.35) and bright ones for light modules (≥ 0.6), so an accent adds
+ * colour without turning its module.
+ */
+const RED = 0xb3_20_2c;
+const BLUE = 0x2a_4f_b0;
+const PURPLE = 0x6a_2a_9a;
+const GREEN = 0x14_6a_3a;
+const GOLD = 0xf2_c1_4e;
+const PINK = 0xf4_a6_c6;
+const MINT = 0x9e_e0_c4;
+const SKY = 0x9c_cd_f4;
+const LAVENDER = 0xc8_b4_f0;
+const GLINTS: Record<string, { dark: number[]; light: number[] }> = {
+  mixed: {
+    dark: [RED, BLUE, PURPLE, GREEN],
+    light: [GOLD, PINK, MINT, SKY, LAVENDER],
+  },
+  slate: { dark: [BLUE, RED], light: [SKY, GOLD] },
+  terracotta: { dark: [RED, PURPLE], light: [GOLD, PINK] },
+  forest: { dark: [RED, GREEN], light: [GOLD, MINT] },
+  midnight: { dark: [BLUE, PURPLE], light: [SKY, LAVENDER] },
+  heather: { dark: [PURPLE, RED], light: [LAVENDER, PINK] },
+};
+
 /** How bright the scene's own lights are, by light (a share of full). */
 const GLOW: Record<LightId, { lamps: number; windows: number }> = {
   day: { windows: 0.9, lamps: 2.2 },
@@ -665,129 +851,6 @@ const GLOW: Record<LightId, { lamps: number; windows: number }> = {
   night: { windows: 7, lamps: 14 },
 };
 
-/**
- * The frame band, past the quiet zone: a low stone wall with a slate coping,
- * snow on it and lamps along it, small pines inside.
- */
-function frameWall(place: Place, frame: THREE.Group) {
-  const { kit, rand, size } = place;
-  const outer = tileHalf(size) - 0.35;
-  const thick = 0.5;
-  const r = outer - thick / 2;
-  for (let s = 0; s < 4; s++) {
-    const side = new THREE.Group();
-    side.rotation.y = (s * Math.PI) / 2;
-    const length = outer * 2;
-    const wall = new THREE.Mesh(new THREE.BoxGeometry(length, 0.5, thick), kit.ashlar);
-    worldUVs(wall.geometry as THREE.BoxGeometry, { w: length, h: 0.5, d: thick }, { u: 0.8, v: 0.8 });
-    wall.position.set(0, 0.25, r);
-    side.add(cast(wall));
-    side.add(cast(box(length + 0.08, 0.08, thick + 0.1, kit.ink, 0, 0.54, r)));
-    // Snow lying along the coping in drifts
-    for (let i = -length / 2 + 0.4; i < length / 2 - 0.4; i += 0.55 + rand() * 0.5) {
-      side.add(box(0.22 + rand() * 0.35, 0.05, thick * 0.7, kit.snow, i, 0.6, r));
-    }
-    frame.add(side);
-  }
-  // Lamps on the corners and along the wall
-  for (const p of bandLoop(size, 3.2, 0.15)) {
-    const lamp = lantern(kit, kit.lamps[Math.floor(rand() * kit.lamps.length)], 0.38, kit.caps[Math.floor(rand() * 4)]);
-    lamp.position.set(p.x * (r / (tileHalf(size) - BAND * 0.15)), 0.58, p.y * (r / (tileHalf(size) - BAND * 0.15)));
-    frame.add(lamp);
-  }
-  // Small pines inside the wall
-  for (const p of bandLoop(size, 1.6, 0.68)) {
-    if (rand() < 0.35) {
-      continue;
-    }
-    const tree = pine(kit, 0.32 + rand() * 0.16, 0.9 + rand() * 0.5, rand, kit.snow);
-    tree.position.set(p.x + (rand() - 0.5) * 0.2, 0, p.y + (rand() - 0.5) * 0.2);
-    frame.add(cast(tree));
-  }
-}
-
-/** A garland of snowy pine all round the edge, strung with small lights, a bow at each corner. */
-function frameGarland(place: Place, frame: THREE.Group) {
-  const { kit, rand, size } = place;
-  // Two staggered rows of tufts make a full rope of pine, wide enough to
-  // read as a border from above
-  const loop = [...bandLoop(size, 0.34, 0.34), ...bandLoop(size, 0.34, 0.62)];
-  loop.forEach((p, i) => {
-    const tuft = new THREE.Mesh(new THREE.IcosahedronGeometry(0.46 + rand() * 0.16, 0), kit.needles);
-    tuft.scale.set(1, 0.62, 1);
-    tuft.rotation.set(rand() * 3, rand() * 3, rand() * 3);
-    tuft.position.set(p.x + (rand() - 0.5) * 0.25, 0.22, p.y + (rand() - 0.5) * 0.25);
-    frame.add(cast(tuft));
-    if (i % 3 === 0) {
-      const flake = new THREE.Mesh(new THREE.IcosahedronGeometry(0.12, 0), kit.snow);
-      flake.scale.set(1.4, 0.45, 1.2);
-      flake.position.set(p.x + (rand() - 0.5) * 0.3, 0.42, p.y + (rand() - 0.5) * 0.3);
-      frame.add(flake);
-    }
-    if (i % 2 === 0) {
-      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 6), kit.lamps[i % kit.lamps.length]);
-      bulb.position.set(p.x + (rand() - 0.5) * 0.45, 0.4 + rand() * 0.08, p.y + (rand() - 0.5) * 0.45);
-      frame.add(bulb);
-    }
-  });
-  const h = tileHalf(size) - BAND * 0.42;
-  for (const [x, z] of [
-    [h, h],
-    [-h, h],
-    [h, -h],
-    [-h, -h],
-    [0, h],
-    [0, -h],
-    [h, 0],
-    [-h, 0],
-  ]) {
-    const bow = new THREE.Group();
-    for (const s of [-1, 1]) {
-      const loopBow = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.09, 6, 12), kit.ribbon);
-      loopBow.scale.set(1, 0.7, 1);
-      loopBow.rotation.y = s * 0.6;
-      loopBow.position.set(s * 0.27, 0, 0);
-      bow.add(loopBow);
-    }
-    bow.add(new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 6), kit.ribbon));
-    bow.position.set(x, 0.72, z);
-    bow.rotation.y = Math.atan2(x, z);
-    frame.add(bow);
-  }
-}
-
-/** A frozen moat round the hill: pale ice in a stone kerb, pines and lamps on its banks. */
-function frameMoat(place: Place, frame: THREE.Group) {
-  const { kit, rand, size } = place;
-  const inner = quietHalf(size) + 0.3;
-  const outer = tileHalf(size) - 0.7;
-  const ice = new THREE.MeshStandardMaterial({ color: 0x9f_c0_dc, roughness: 0.18, metalness: 0.05 });
-  const width = outer - inner;
-  const mid = (outer + inner) / 2;
-  for (let s = 0; s < 4; s++) {
-    const side = new THREE.Group();
-    side.rotation.y = (s * Math.PI) / 2;
-    const length = outer * 2 - width;
-    const sheet = new THREE.Mesh(new THREE.BoxGeometry(length + width, 0.04, width), ice);
-    sheet.position.set(0, 0.0, mid);
-    side.add(sheet);
-    side.add(cast(box(length + width * 2 + 0.2, 0.12, 0.16, kit.ink, 0, 0.06, outer + 0.08)));
-    frame.add(side);
-  }
-  for (const p of bandLoop(size, 1.25, 0.1)) {
-    if (rand() < 0.3) {
-      continue;
-    }
-    const tree = pine(kit, 0.28 + rand() * 0.14, 0.8 + rand() * 0.45, rand, kit.snow);
-    tree.position.set(p.x, 0, p.y);
-    frame.add(cast(tree));
-  }
-  for (const p of bandLoop(size, 2.4, 0.86)) {
-    const lamp = lantern(kit, kit.lamps[Math.floor(rand() * kit.lamps.length)], 0.36, kit.caps[Math.floor(rand() * 4)]);
-    lamp.position.set(p.x, 0, p.y);
-    frame.add(lamp);
-  }
-}
 /**
  * Hill village: a small snowy hill with a village climbing it in terraces,
  * a bell tower on top. From straight above, the slate roofs, dark footings,
@@ -846,6 +909,18 @@ export const village: SceneDefinition = {
     for (const t of timing) {
       reserve(t.x, t.y, 1, 1);
     }
+    // Accents: deep baubles on pines (dark modules), bright ones on the snow
+    // (light modules), within the code's budget, never on a fixed pattern
+    const accents = accentCells(
+      dark,
+      createRandom(seedFrom(`accents:${size}`)),
+      (x, y) => !reserved[y][x],
+    );
+    for (const a of accents) {
+      if (a.dark) {
+        reserve(a.x, a.y, 1, 1);
+      }
+    }
     const summitCell = findSummit(dark, reserved);
     if (summitCell) {
       reserve(summitCell.x, summitCell.y, 2, 2);
@@ -861,10 +936,8 @@ export const village: SceneDefinition = {
     // close together all the way up
     const terrain = createTerrain({
       flats,
-      half: quietHalf(size),
       kit,
       rand,
-      size,
       summit,
       shape: {
         exponent: 3.2,
@@ -877,19 +950,23 @@ export const village: SceneDefinition = {
     group.add(terrain.object);
     const place: Place = { dark, group, kit, rand, size, smoke: [], terrain };
 
-    finders.forEach((f, i) => courtyard(place, f, i, terrain.flatTops[i]));
-    alignments.forEach((a, i) =>
-      garden(place, a, terrain.flatTops[finders.length + i]),
-    );
+    finders.forEach((f, i) => {
+      courtyard(place, f, i, terrain.flatTops[i]);
+    });
+    alignments.forEach((a, i) => {
+      garden(place, a, terrain.flatTops[finders.length + i]);
+    });
     const top = summitCell
       ? tower(place, summitCell)
       : new THREE.Vector3(0, terrain.top, 0);
 
-    const free = dark.map((row, y) => row.map((on, x) => on && !reserved[y][x]));
+    const free = dark.map((row, y) =>
+      row.map((on, x) => on && !reserved[y][x]),
+    );
     const blocks = partitionDark(free, village.limits, rand);
     for (const block of blocks) {
       if (block.w * block.h === 1 && rand() < 0.42) {
-        pineOn(place, block);
+        grove(place, block);
       } else {
         house(place, block);
       }
@@ -897,49 +974,41 @@ export const village: SceneDefinition = {
     // The timing lines: a lane of small pines (the light ones stay plain snow)
     for (const cell of timing) {
       if (cell.dark) {
-        pineOn(place, cell);
+        grove(place, { ...cell, w: 1, h: 1 });
       }
     }
-    // Lamps with pale enamel caps here and there on the lanes (light
-    // modules), away from the finder eyes, the timing and the garden
-    const lamps: { x: number; z: number }[] = [];
-    const capLimit = Math.round(size * 0.9);
-    for (let y = 0; y < size && lamps.length < capLimit; y++) {
-      for (let x = 0; x < size && lamps.length < capLimit; x++) {
-        if (dark[y][x] || reserved[y][x]) {
-          continue;
-        }
-        const nearDark =
-          isDark(dark, x + 1, y) ||
-          isDark(dark, x - 1, y) ||
-          isDark(dark, x, y + 1) ||
-          isDark(dark, x, y - 1);
-        if (!nearDark || rand() > 0.09) {
-          continue;
-        }
-        const wx = x + 0.5 - size / 2;
-        const wz = y + 0.5 - size / 2;
-        if (lamps.some((l) => Math.hypot(l.x - wx, l.z - wz) < 2.6)) {
-          continue;
-        }
-        lamps.push({ x: wx, z: wz });
-        lanternOn(place, wx, wz, true);
+    accents.forEach((a, i) => {
+      if (a.dark) {
+        grove(
+          place,
+          { x: a.x, y: a.y, w: 1, h: 1 },
+          kit.glintsDark[i % kit.glintsDark.length],
+        );
+      } else {
+        baubleOn(place, a, kit.glintsLight[i % kit.glintsLight.length]);
       }
-    }
+    });
+    group.userData.accentCount = accents.length;
 
     // The tile and its frame
     const half = tileHalf(size);
     group.add(
-      createTile({ floor: kit.snow, half, side: kit.ashlar, trim: kit.ribbon }),
+      createTile({
+        floor: kit.snowTile(half),
+        half,
+        side: kit.ashlar,
+        trim: kit.ribbon,
+      }),
     );
     const frame = new THREE.Group();
     const frameId = choice?.frame ?? "wall";
+    const context = { frame, kit, rand, size };
     if (frameId === "garland") {
-      frameGarland(place, frame);
+      frameGarland(context);
     } else if (frameId === "moat") {
-      frameMoat(place, frame);
+      frameMoat(context);
     } else {
-      frameWall(place, frame);
+      frameWall(context);
     }
     group.add(frame);
 
@@ -971,9 +1040,15 @@ export const village: SceneDefinition = {
     let fade = 1;
     const applyColours = (colour: string) => {
       const palette = PALETTES[colour] ?? PALETTES.mixed;
-      kit.slates.forEach((m, i) => m.color.setHex(palette.roofs[i % palette.roofs.length]));
-      kit.plasters.forEach((m, i) => m.color.setHex(palette.walls[i % palette.walls.length]));
-      kit.caps.forEach((m, i) => m.color.setHex(palette.caps[i % palette.caps.length]));
+      kit.slates.forEach((m, i) => {
+        m.color.setHex(palette.roofs[i % palette.roofs.length]);
+      });
+      kit.plasters.forEach((m, i) => {
+        m.color.setHex(palette.walls[i % palette.walls.length]);
+      });
+      kit.caps.forEach((m, i) => {
+        m.color.setHex(palette.caps[i % palette.caps.length]);
+      });
       for (const m of kit.lights) {
         m.emissive.setHex(palette.window);
       }
@@ -983,6 +1058,13 @@ export const village: SceneDefinition = {
       kit.needles.color.setHex(palette.needles);
       kit.hedge.color.setHex(palette.hedge);
       kit.ribbon.color.setHex(palette.ribbon);
+      const glints = GLINTS[colour] ?? GLINTS.mixed;
+      kit.glintsDark.forEach((m, i) => {
+        m.color.setHex(glints.dark[i % glints.dark.length]);
+      });
+      kit.glintsLight.forEach((m, i) => {
+        m.color.setHex(glints.light[i % glints.light.length]);
+      });
     };
     const lamps3d: THREE.PointLight[] = [];
     group.traverse((o) => {
@@ -993,15 +1075,22 @@ export const village: SceneDefinition = {
     const apply = (time: number) => {
       kit.lights.forEach((material, i) => {
         const twinkle =
-          0.92 + 0.06 * Math.sin(time * (1.3 + i * 0.4) + i * 1.7) +
+          0.92 +
+          0.06 * Math.sin(time * (1.3 + i * 0.4) + i * 1.7) +
           0.02 * Math.sin(time * 5.1 + i * 2.3);
         material.emissiveIntensity = glow.windows * fade * twinkle;
       });
       kit.lamps.forEach((material, i) => {
         const twinkle =
-          0.88 + 0.08 * Math.sin(time * (1.1 + i * 0.5) + i * 2.1) +
+          0.88 +
+          0.08 * Math.sin(time * (1.1 + i * 0.5) + i * 2.1) +
           0.04 * Math.sin(time * 6.3 + i * 1.7);
         material.emissiveIntensity = glow.lamps * fade * twinkle;
+      });
+      kit.bulbs.forEach((material, i) => {
+        const blink = 0.75 + 0.25 * Math.sin(time * (1.6 + i * 0.35) + i * 1.9);
+        material.emissiveIntensity =
+          (glow.lamps / 2.2) * blink * (0.55 + 0.45 * fade);
       });
       const breath = 0.92 + 0.08 * Math.sin(time * 0.9);
       kit.bell.emissiveIntensity = (glow.lamps / 4) * fade * breath;
@@ -1010,7 +1099,10 @@ export const village: SceneDefinition = {
         lamp.intensity = (glow.lamps / 2) * fade;
       }
     };
-    group.userData.applyOptions = (options: { colour: string; light: LightId }) => {
+    group.userData.applyOptions = (options: {
+      colour: string;
+      light: LightId;
+    }) => {
       applyColours(options.colour);
       glow = GLOW[options.light] ?? GLOW.golden;
       apply(0);

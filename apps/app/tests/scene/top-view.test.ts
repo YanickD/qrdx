@@ -1,9 +1,10 @@
 import * as THREE from "three";
 import { beforeAll, describe, expect, it } from "vitest";
+import { HERO_CHOICES, HERO_IDS, LIGHT_IDS } from "@/components/scene/catalog";
 import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
+import { ACCENT_SHARE, functionMask } from "@/components/scene/qr-layout";
 import { createRandom, seedFrom } from "@/components/scene/random";
-import { HERO_CHOICES, HERO_IDS, LIGHT_IDS } from "@/components/scene/catalog";
 import { SCENES } from "@/components/scene/scenes";
 import { QUIET } from "@/components/scene/scenes/tile";
 
@@ -20,6 +21,16 @@ function lightness(material: THREE.Material): number {
   const color = (material as THREE.MeshStandardMaterial).color;
   const c = color.clone().convertLinearToSRGB();
   return 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
+}
+
+/** A small coloured accent (a bauble, a berry), held to its own rules. */
+function isAccent(hit: THREE.Intersection): boolean {
+  for (let o: THREE.Object3D | null = hit.object; o; o = o.parent) {
+    if (o.userData.accent) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /** Drawn at all: the object and its parents visible, and the material too. */
@@ -99,7 +110,8 @@ function objectsByModule(
 
 const LINKS = [
   "https://qrdx.dev",
-  "https://qrdx.dev/scan?ref=card&utm_source=social&utm_medium=share&lang=en",
+  // The 105-character link the page checks use
+  "https://qrdx.dev/scan?ref=holiday-card&utm_source=social&utm_medium=share&utm_campaign=winter-026&lang=fr",
 ];
 // Inside each module, away from its edges (parts keep hairline gaps there;
 // the stage's dark bed fills them)
@@ -111,7 +123,15 @@ const SAMPLES = [0.25, 0.5, 0.75];
  */
 const CONTRAST_MARGIN = 0.45;
 
+/**
+ * Accents keep their module's tone, looser than the base: at most this
+ * light on a dark module, at least this light on a light one.
+ */
+const ACCENT_DARK_MAX = 0.4;
+const ACCENT_LIGHT_MIN = 0.55;
+
 interface Hit {
+  accent: boolean;
   dark: boolean;
   material: THREE.Material | undefined;
   where: string;
@@ -143,23 +163,68 @@ describe("every combination seen from straight above, as it faces you", () => {
           const cells = objectsByModule(group, size);
           const hits: Hit[] = [];
           const problems: string[] = [];
+          const fixed = functionMask(dark);
+          // Accents stay off the finder eyes, separators, timing and
+          // alignment patterns, within the budget
+          let dataModules = 0;
+          for (let y = 0; y < size; y++) {
+            for (let x = 0; x < size; x++) {
+              dataModules += fixed[y][x] ? 0 : 1;
+            }
+          }
+          const budget = Math.floor(dataModules * ACCENT_SHARE);
+          const accentCount = group.userData.accentCount ?? 0;
+          if (accentCount > budget) {
+            problems.push(
+              `${accentCount} accents, over the budget of ${budget}`,
+            );
+          }
+          if (accentCount < 1) {
+            problems.push("no accents");
+          }
+          if (process.env.SCENE_ACCENT_LOG) {
+            console.log(
+              `ACCENTS ${id} ${frame} size=${size} data=${dataModules} budget=${budget} placed=${accentCount}`,
+            );
+          }
           for (let y = 0; y < size; y++) {
             for (let x = 0; x < size; x++) {
               for (const sy of SAMPLES) {
                 for (const sx of SAMPLES) {
                   raycaster.set(
-                    new THREE.Vector3(x - size / 2 + sx, 100, y - size / 2 + sy),
+                    new THREE.Vector3(
+                      x - size / 2 + sx,
+                      100,
+                      y - size / 2 + sy,
+                    ),
                     down,
                   );
-                  const hit = raycaster
+                  const all = raycaster
                     .intersectObjects(cells[y][x], false)
-                    .find(shown);
-                  if (dark[y][x] && sx === 0.5 && sy === 0.5 && !hit) {
+                    .filter(shown);
+                  const top = all[0];
+                  // The base is the first surface under any accent
+                  const base = all.find((h) => !isAccent(h));
+                  if (top && isAccent(top)) {
+                    if (fixed[y][x]) {
+                      problems.push(
+                        `an accent on a function pattern (${x},${y})`,
+                      );
+                    }
+                    hits.push({
+                      accent: true,
+                      dark: dark[y][x],
+                      material: materialOf(top),
+                      where: `(${x},${y})`,
+                    });
+                  }
+                  if (dark[y][x] && sx === 0.5 && sy === 0.5 && !base) {
                     problems.push(`no part on dark (${x},${y})`);
                   }
                   hits.push({
+                    accent: false,
                     dark: dark[y][x],
-                    material: hit ? materialOf(hit) : undefined,
+                    material: base ? materialOf(base) : undefined,
                     where: `(${x},${y})`,
                   });
                 }
@@ -169,22 +234,35 @@ describe("every combination seen from straight above, as it faces you", () => {
           // The quiet zone stays light: the frame sits outside it
           const quiet: THREE.Object3D[] = [];
           group.traverse((o) => {
-            if (o !== group && (o as THREE.Mesh).isMesh && !o.userData.upright && !o.userData.offCode) {
+            if (
+              o !== group &&
+              (o as THREE.Mesh).isMesh &&
+              !o.userData.upright &&
+              !o.userData.offCode
+            ) {
               quiet.push(o);
             }
           });
-          for (let i = -QUIET; i < size + QUIET; i += 1) {
-            for (const [x, y] of [
-              [i, -QUIET + 0.5],
-              [i, size + QUIET - 0.5],
-              [-QUIET + 0.5, i],
-              [size + QUIET - 0.5, i],
-            ]) {
-              raycaster.set(new THREE.Vector3(x + 0.5 - size / 2, 100, y - size / 2), down);
-              const hit = raycaster.intersectObjects(quiet, false).find(shown);
-              const material = hit ? materialOf(hit) : undefined;
-              if (material && lightness(material) < 0.75) {
-                problems.push(`dark ${lightness(material).toFixed(2)} in the quiet zone (${x},${y})`);
+          // Just inside the quiet zone's outer edge, and a module further in
+          const edge = size / 2 + QUIET;
+          for (const inset of [0.15, 1]) {
+            for (let i = -edge; i < edge; i += 0.5) {
+              for (const [x, z] of [
+                [i, -edge + inset],
+                [i, edge - inset],
+                [-edge + inset, i],
+                [edge - inset, i],
+              ]) {
+                raycaster.set(new THREE.Vector3(x, 100, z), down);
+                const hit = raycaster
+                  .intersectObjects(quiet, false)
+                  .find(shown);
+                const material = hit ? materialOf(hit) : undefined;
+                if (material && lightness(material) < 0.75) {
+                  problems.push(
+                    `dark ${lightness(material).toFixed(2)} in the quiet zone (${x},${z})`,
+                  );
+                }
               }
             }
           }
@@ -201,16 +279,37 @@ describe("every combination seen from straight above, as it faces you", () => {
                   continue;
                 }
                 const value = lightness(hit.material);
+                if (hit.accent) {
+                  if (hit.dark && value > ACCENT_DARK_MAX) {
+                    wrong.push(
+                      `accent ${value.toFixed(2)} on dark ${hit.where}`,
+                    );
+                  } else if (!hit.dark && value < ACCENT_LIGHT_MIN) {
+                    wrong.push(
+                      `accent ${value.toFixed(2)} on light ${hit.where}`,
+                    );
+                  }
+                  continue;
+                }
                 if (hit.dark) {
                   lightest = Math.max(lightest, value);
-                  if (value > 0.32) wrong.push(`light top ${value.toFixed(2)} on dark ${hit.where}`);
+                  if (value > 0.32)
+                    wrong.push(
+                      `light top ${value.toFixed(2)} on dark ${hit.where}`,
+                    );
                 } else {
                   darkest = Math.min(darkest, value);
-                  if (value < 0.75) wrong.push(`part ${value.toFixed(2)} on light ${hit.where}`);
+                  if (value < 0.75)
+                    wrong.push(
+                      `part ${value.toFixed(2)} on light ${hit.where}`,
+                    );
                 }
               }
               expect(wrong.slice(0, 5), `${colour} ${light}`).toEqual([]);
-              expect(darkest - lightest, `${colour} ${light} margin`).toBeGreaterThanOrEqual(CONTRAST_MARGIN);
+              expect(
+                darkest - lightest,
+                `${colour} ${light} margin`,
+              ).toBeGreaterThanOrEqual(CONTRAST_MARGIN);
             }
           }
         });

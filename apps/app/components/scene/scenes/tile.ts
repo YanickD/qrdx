@@ -7,9 +7,9 @@ import * as THREE from "three";
  */
 
 /** Light floor round the code, in modules (the quiet zone). */
-export const QUIET = 3;
+export const QUIET = 2;
 /** The frame band past the quiet zone, in modules. */
-export const BAND = 2.4;
+export const BAND = 3;
 /** How thick the tile is under its floor. */
 export const SLAB = 0.55;
 
@@ -64,7 +64,10 @@ export function createTile({
   top.position.y = 0.001;
   top.receiveShadow = true;
   group.add(top);
-  const line = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, 0.05, w + 0.02), trim);
+  const line = new THREE.Mesh(
+    new THREE.BoxGeometry(w + 0.02, 0.05, w + 0.02),
+    trim,
+  );
   line.position.y = -SLAB * 0.62;
   line.userData.offCode = true;
   line.userData.upright = true;
@@ -97,7 +100,13 @@ function softShadow(): THREE.CanvasTexture {
       const inset = 18 + i * 1.6;
       context.fillStyle = "rgba(50,40,30,0.018)";
       context.beginPath();
-      context.roundRect(inset - 12, inset - 12, 128 - inset * 2 + 24, 128 - inset * 2 + 24, 22);
+      context.roundRect(
+        inset - 12,
+        inset - 12,
+        128 - inset * 2 + 24,
+        128 - inset * 2 + 24,
+        22,
+      );
       context.fill();
     }
   }
@@ -107,7 +116,11 @@ function softShadow(): THREE.CanvasTexture {
 }
 
 /** Points along the frame band's middle line, every `step`, going round. */
-export function bandLoop(size: number, step: number, inset = 0.5): THREE.Vector2[] {
+export function bandLoop(
+  size: number,
+  step: number,
+  inset = 0.5,
+): THREE.Vector2[] {
   const r = tileHalf(size) - BAND * inset;
   const points: THREE.Vector2[] = [];
   const count = Math.max(4, Math.round((r * 8) / step));
