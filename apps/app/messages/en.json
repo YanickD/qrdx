@@ -4821,6 +4821,7 @@
   },
   "playground": {
     "heading": "Custom QR code designer",
+    "tryScenes": "Try 3D scenes",
     "loading": "Loading Playground...",
     "metaTitle": "Custom QR Code Designer: Logo, Colors, Frames",
     "metaDescription": "Design a custom QR code with your logo, colors, gradients, dot patterns and frames, then download PNG, SVG, PDF or EPS. Free, no signup, no watermark.",
