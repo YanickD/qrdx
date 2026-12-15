@@ -1736,9 +1736,10 @@ export const qrCode = pgTable(
     // callers. NULL = made before the column existed (13 Nov 2026).
     createdVia: text("created_via", { enum: CODE_CREATED_VIA }),
     // Frozen over a Free limit (apps/app/lib/freeze): the code keeps
-    // redirecting, but its destination, design and options can't be
-    // changed and its scans aren't recorded, until the workspace upgrades,
-    // archives down to the limit or keeps this code instead of another.
+    // redirecting and recording every scan, but its destination, design
+    // and options can't be changed and its analytics are locked behind an
+    // upgrade, until the workspace upgrades, archives down to the limit or
+    // keeps this code instead of another.
     // Written only by lib/freeze/server.ts syncFreeze. NULL = not frozen
     // (every older code).
     frozenAt: timestamp("frozen_at"),
