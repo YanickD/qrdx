@@ -311,6 +311,8 @@ describe("exportQueries", () => {
   it("covers every section of the export", () => {
     expect(built.map((query) => query.name).sort()).toEqual(
       [
+        "blogCommentReports",
+        "blogComments",
         "aiUsage",
         "barcodes",
         "brandKits",
@@ -354,13 +356,16 @@ describe("exportQueries", () => {
   it.each(built)("$name is scoped to the user", ({ name, sql, params }) => {
     expect(params).toContain(USER);
     // The user id is compared with the owner column: the user row's own id,
-    // an app's owner, or user_id (directly or in the codes/pages subquery).
+    // an app's owner, a report's reporter, or user_id (directly or in the
+    // codes/pages subquery).
     const column =
       name === "profile"
         ? "id"
         : name === "oauthApps"
           ? "owner_user_id"
-          : "user_id";
+          : name === "blogCommentReports"
+            ? "reporter_user_id"
+            : "user_id";
     const placeholder = `\\$${params.indexOf(USER) + 1}`;
     expect(sql).toMatch(new RegExp(`"${column}" = ${placeholder}(?!\\d)`));
   });

@@ -8,6 +8,7 @@ import {
   pruneExpiredVerifications,
   pruneStaleKnownDevices,
 } from "@/lib/auth/verification-prune";
+import { pruneBlogViews, utcDay } from "@/lib/blog/views";
 import { recordCronCheck, recordCronRun } from "@/lib/cron-runs";
 import {
   nextIntegrationSyncDueAt,
@@ -51,8 +52,9 @@ const noStore = { "Cache-Control": "no-store" };
  * than 30 days and deletes expired Better Auth verification values. The daily
  * call also forgets browsers no account has seen for 400 days, completes
  * support's turn-offs of two-step verification that are due, deletes
- * self-registered OAuth clients nobody ever used, and sends the note before
- * a Pro preview ends (lib/email/pro-preview-ending.tsx).
+ * self-registered OAuth clients nobody ever used, sends the note before
+ * a Pro preview ends (lib/email/pro-preview-ending.tsx), and deletes the
+ * blog's view salts and dedupe rows of past days (lib/blog/views.ts).
  *
  * Callers: .github/workflows/webhook-worker.yml every 5 minutes with
  * ?source=github, and vercel.json once a day. The frequent call first checks
@@ -115,7 +117,20 @@ export async function GET(request: Request) {
   // were never used in a week (lib/oauth-registration.ts): registration is
   // open, so they're cleared once a day, oldest first, for at most 5 s.
   let oauthClientsPruned = 0;
+  // The blog's view salts and dedupe rows of past days (lib/blog/views.ts);
+  // a new day's first view deletes them too, so this is the backstop.
+  let blogViewsPruned: { salts: number; seen: number } | null = null;
   if (trigger === "daily") {
+    try {
+      blogViewsPruned = await pruneBlogViews(utcDay(new Date()));
+    } catch (error) {
+      console.error(
+        JSON.stringify({
+          event: "cron.webhooks.blog_views_prune_failed",
+          error: error instanceof Error ? error.message : String(error),
+        }),
+      );
+    }
     try {
       oauthClientsPruned = await pruneUnusedDynamicClients({
         deadline: Math.min(Date.now() + 5_000, startedAt + 30_000),
@@ -257,6 +272,7 @@ export async function GET(request: Request) {
       verificationsPruned,
       knownDevicesPruned,
       oauthClientsPruned,
+      blogViewsPruned,
       twoFactorResets,
       auditEventsPurged,
       commissionsReleased,

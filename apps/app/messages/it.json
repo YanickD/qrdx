@@ -5792,6 +5792,13 @@
           "turnedOn": "I messaggi dal team sono attivi",
           "turnedOff": "I messaggi dal team sono disattivati"
         },
+        "blogReplies": {
+          "title": "Risposte sul blog",
+          "description": "Un’email quando qualcuno risponde al tuo commento sul blog di QRdx o in una discussione che hai avviato. Al massimo una all’ora per ogni discussione.",
+          "label": "Inviami un’email con le risposte ai miei commenti sul blog",
+          "turnedOn": "Email di risposta attive",
+          "turnedOff": "Email di risposta disattivate"
+        },
         "page": {
           "emailIsntSetUpOn": "L’email non è configurata su questo server (RESEND_API_KEY ed EMAIL_FROM), quindi gli avvisi e i riepiloghi via email vengono salvati ma non inviati. Gli avvisi su Slack e Discord funzionano comunque. <link>Guida alla configurazione</link>",
           "chooseWhatQrdxTellsYou": "Scegli di cosa ti avvisa QRdx: via email, oppure su Slack e Discord.",
@@ -6037,9 +6044,6 @@
             "useWithNfc": "Usa con NFC",
             "nfcLinkCopied": "Link NFC copiato"
           }
-        },
-        "page": {
-          "allCodes": "Tutti i codici"
         },
         "import": {
           "page": {
@@ -6367,7 +6371,6 @@
           "savedFromPage": "{count, plural, one {{names} è salvato da quando questo codice apriva una pagina ospitata. I link a siti web non lo caricano. Torna a funzionare se riattivi il tipo precedente con Cambia tipo.} other {{names} sono salvati da quando questo codice apriva una pagina ospitata. I link a siti web non li caricano. Tornano a funzionare se riattivi il tipo precedente con Cambia tipo.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Pagina ospitata",
           "thePageThisCodeOpened": "La pagina aperta da questo codice è stata eliminata, quindi le scansioni mostrano \"non trovata\". Usa Cambia tipo per indirizzarlo a un link a un sito web o a una nuova pagina.",
           "scansOpenTitle": "Le scansioni aprono “{title}” ({label}).",
           "scansOpenYourPage": "Le scansioni aprono la tua pagina ({label})."
@@ -6422,16 +6425,10 @@
           "starts": "Inizio",
           "ends": "Termina"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Accesso e programmazione"
-        },
         "overviewTab": {
-          "scans": "Scansioni",
-          "viewAnalytics": "Vedi analisi",
-          "options": "Opzioni",
-          "total": "Totale",
           "last7Days": "Ultimi 7 giorni",
-          "lastScan": "Ultima scansione"
+          "lastScan": "Ultima scansione",
+          "scansCount": "{count, plural, one {{value} scansione} other {{value} scansioni}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Tracciamento conversioni",
@@ -6795,8 +6792,6 @@
         },
         "codeOverview": {
           "heldNote": "In attesa di un controllo di sicurezza. I link degli account nuovi verso alcuni tipi di indirizzi, come URL shortener, indirizzi IP o domini che imitano altri domini, vengono controllati da una persona prima di andare online, quindi questo codice resta disattivato fino ad allora. Non stamparlo ancora. Domande: {email}",
-          "editLink": "Modifica link",
-          "changeType": "Cambia tipo",
           "shortLinkEncodedInThe": "Link breve (codificato nel QR code)",
           "opens": "Apre",
           "editDesignInPlayground": "Modifica il design nel Playground",
@@ -6806,7 +6801,33 @@
           "frozenChoose": "Scegli quali codici tenere",
           "howItWorks": "Come funziona",
           "editPage": "Modifica pagina",
-          "openPage": "Apri pagina"
+          "openPage": "Apri pagina",
+          "codes": "Codici",
+          "breadcrumb": "Percorso",
+          "copyLink": "Copia link",
+          "couldntCopy": "Impossibile copiare il link breve",
+          "scansViewAnalytics": "{scans}: vedi le statistiche",
+          "qrCode": "QR code"
+        },
+        "codeForm": {
+          "destinationUrl": "URL di destinazione",
+          "opens": "Apre",
+          "title": "Titolo",
+          "titlePlaceholder": "Segnatavolo, menù primaverile",
+          "notes": "Note",
+          "notesPlaceholder": "Dove è stampato, chi lo ha richiesto, cosa modificare la prossima volta",
+          "options": "Opzioni",
+          "unsavedChanges": "Modifiche non salvate",
+          "discard": "Annulla",
+          "save": "Salva",
+          "viewOnly": "Hai accesso in sola lettura, quindi questo codice non può essere modificato.",
+          "notesNotSaved": "Le note non sono state salvate: {reason}",
+          "noConnection": "impossibile raggiungere QRdx.",
+          "createdBy": "Creato da {name} · {date}",
+          "created": "Creato il {date}",
+          "foldersFailed": "Impossibile caricare le cartelle.",
+          "tagsFailed": "Impossibile caricare i tag.",
+          "domainsFailed": "Impossibile caricare i domini personalizzati, quindi al momento il link breve non può essere modificato."
         },
         "codeQr": {
           "gifWouldNotScan": "Una GIF contiene 256 colori e questo design ne richiede di più: ridotto a 256, non sarebbe più possibile eseguirne la scansione. Scarica invece un PNG.",
@@ -9312,6 +9333,15 @@
         "docs": "Documenti",
         "help": "Centro assistenza",
         "support": "Contatta il supporto"
+      },
+      "twoStepPrompt": {
+        "title": "Attiva la verifica in due passaggi",
+        "body": "Dopo l’accesso, QRdx richiede anche un secondo passaggio, così l’accesso alla tua email da solo non basta per entrare nel tuo account e nei tuoi codici.",
+        "methods": "Usa una passkey (la tua impronta, il volto o il blocco schermo) oppure un codice da un’app di autenticazione.",
+        "methodsApp": "Usa un codice da un’app di autenticazione sul tuo telefono.",
+        "backupCodes": "Ricevi dei codici di backup per il giorno in cui non hai con te il telefono o la passkey.",
+        "notNow": "Non ora",
+        "setUp": "Attiva i due passaggi"
       }
     },
     "workspaces": {
@@ -10129,6 +10159,14 @@
       "moneyBack": "Se {plan} non fa per te, rispondi entro {days, number} giorni dal pagamento e ti rimborsiamo per intero. Non serve indicare un motivo.",
       "reply": "E rispondi pure per qualsiasi altra cosa: una domanda, qualcosa che manca o per cosa usi QRdx. Ogni risposta viene letta da una persona.",
       "reason": "Ricevi questa email perché hai appena attivato un piano QRdx {plan}."
+    },
+    "blogReply": {
+      "subject": "{name} ha risposto al tuo commento",
+      "preview": "{name} ha risposto su “{post}”",
+      "heading": "Nuova risposta al tuo commento",
+      "intro": "{name} ha risposto al tuo commento su “{post}”:",
+      "button": "Leggi la risposta",
+      "why": "Ricevi questa email perché hai commentato sul blog di QRdx."
     }
   },
   "codeActions": {

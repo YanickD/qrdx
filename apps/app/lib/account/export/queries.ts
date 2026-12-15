@@ -4,6 +4,8 @@ import {
   account,
   aiUsage,
   barcode,
+  blogComment,
+  blogCommentReport,
   brandKit,
   communityItem,
   communityLike,
@@ -443,6 +445,35 @@ export function exportQueries(userId: string) {
       .from(communitySave)
       .where(eq(communitySave.userId, userId))
       .orderBy(asc(communitySave.createdAt)),
+
+    // Blog comments and the reports the person made, read only when the
+    // tables exist (lib/account/export/entries.ts).
+    blogComments: db
+      .select({
+        id: blogComment.id,
+        post: blogComment.postSlug,
+        parentId: blogComment.parentId,
+        replyToId: blogComment.replyToId,
+        text: blogComment.body,
+        status: blogComment.status,
+        createdAt: blogComment.createdAt,
+        editedAt: blogComment.editedAt,
+        deletedAt: blogComment.deletedAt,
+      })
+      .from(blogComment)
+      .where(eq(blogComment.userId, userId))
+      .orderBy(asc(blogComment.createdAt)),
+
+    blogCommentReports: db
+      .select({
+        commentId: blogCommentReport.commentId,
+        reason: blogCommentReport.reason,
+        details: blogCommentReport.details,
+        createdAt: blogCommentReport.createdAt,
+      })
+      .from(blogCommentReport)
+      .where(eq(blogCommentReport.reporterUserId, userId))
+      .orderBy(asc(blogCommentReport.createdAt)),
 
     folders: db
       .select({

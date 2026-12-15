@@ -5792,6 +5792,13 @@
           "turnedOn": "팀의 메모를 받아요",
           "turnedOff": "팀의 메모를 받지 않아요"
         },
+        "blogReplies": {
+          "title": "블로그 답글",
+          "description": "누군가 QRdx 블로그에서 내 댓글에 답글을 남기거나 내가 시작한 스레드에 답글을 남기면 이메일로 알려드려요. 스레드마다 한 시간에 최대 한 번만 보내요.",
+          "label": "내 블로그 댓글의 답글을 이메일로 받기",
+          "turnedOn": "답글 이메일을 켰어요",
+          "turnedOff": "답글 이메일을 껐어요"
+        },
         "page": {
           "emailIsntSetUpOn": "이 서버에 이메일이 설정되어 있지 않아(RESEND_API_KEY 및 EMAIL_FROM) 이메일 알림과 요약은 저장만 되고 발송되지 않습니다. Slack과 Discord 알림은 계속 작동합니다. <link>설정 가이드</link>",
           "chooseWhatQrdxTellsYou": "QRdx가 알려드릴 내용을 선택하세요. 이메일 또는 Slack과 Discord로 받을 수 있어요.",
@@ -6037,9 +6044,6 @@
             "useWithNfc": "NFC로 사용",
             "nfcLinkCopied": "NFC 링크를 복사했어요"
           }
-        },
-        "page": {
-          "allCodes": "모든 코드"
         },
         "import": {
           "page": {
@@ -6367,7 +6371,6 @@
           "savedFromPage": "{count, plural, one {{names}은(는) 이 코드가 호스팅 페이지를 열었을 때 저장된 설정이에요. 웹사이트 링크에서는 불러오지 않아요. 유형 변경으로 다시 전환하면 다시 작동해요.} other {{names}은(는) 이 코드가 호스팅 페이지를 열었을 때 저장된 설정이에요. 웹사이트 링크에서는 불러오지 않아요. 유형 변경으로 다시 전환하면 다시 작동해요.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "호스팅 페이지",
           "thePageThisCodeOpened": "이 코드가 열던 페이지가 삭제되어 스캔하면 \"찾을 수 없음\"이 표시돼요. 유형 변경을 사용해 웹사이트 링크나 새 페이지로 연결하세요.",
           "scansOpenTitle": "스캔하면 “{title}”({label})이 열려요.",
           "scansOpenYourPage": "스캔하면 내 페이지({label})가 열려요."
@@ -6422,16 +6425,10 @@
           "starts": "시작",
           "ends": "종료"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "접근 및 일정"
-        },
         "overviewTab": {
-          "scans": "스캔",
-          "viewAnalytics": "분석 보기",
-          "options": "옵션",
-          "total": "합계",
           "last7Days": "최근 7일",
-          "lastScan": "마지막 스캔"
+          "lastScan": "마지막 스캔",
+          "scansCount": "{count, plural, one {스캔 {value}회} other {스캔 {value}회}}"
         },
         "pixelsPanel": {
           "conversionTracking": "전환 추적",
@@ -6795,8 +6792,6 @@
         },
         "codeOverview": {
           "heldNote": "안전 점검 대기 중입니다. 신규 계정에서 URL 단축 서비스, IP 주소, 비슷하게 만든 도메인 같은 일부 유형의 주소로 연결되는 링크는 공개되기 전에 담당자가 확인합니다. 그때까지 이 코드는 꺼져 있습니다. 아직 인쇄하지 마세요. 문의: {email}",
-          "editLink": "링크 수정",
-          "changeType": "유형 변경",
           "shortLinkEncodedInThe": "짧은 링크(QR 코드에 인코딩됨)",
           "opens": "연결 대상",
           "editDesignInPlayground": "Playground에서 디자인 편집",
@@ -6806,7 +6801,33 @@
           "frozenChoose": "유지할 코드 선택",
           "howItWorks": "작동 방식",
           "editPage": "페이지 편집",
-          "openPage": "페이지 열기"
+          "openPage": "페이지 열기",
+          "codes": "코드",
+          "breadcrumb": "이동 경로",
+          "copyLink": "링크 복사",
+          "couldntCopy": "짧은 링크를 복사하지 못했어요",
+          "scansViewAnalytics": "{scans}: 분석 보기",
+          "qrCode": "QR 코드"
+        },
+        "codeForm": {
+          "destinationUrl": "대상 URL",
+          "opens": "열기 방식",
+          "title": "제목",
+          "titlePlaceholder": "테이블 텐트, 봄 메뉴",
+          "notes": "메모",
+          "notesPlaceholder": "인쇄된 위치, 요청한 사람, 다음에 바꿀 내용",
+          "options": "옵션",
+          "unsavedChanges": "저장되지 않은 변경 사항",
+          "discard": "취소",
+          "save": "저장",
+          "viewOnly": "보기 전용 권한이라 이 코드를 변경할 수 없어요.",
+          "notesNotSaved": "메모를 저장하지 못했어요: {reason}",
+          "noConnection": "QRdx에 연결할 수 없어요.",
+          "createdBy": "{name} 생성 · {date}",
+          "created": "{date} 생성",
+          "foldersFailed": "폴더를 불러오지 못했어요.",
+          "tagsFailed": "태그를 불러오지 못했어요.",
+          "domainsFailed": "사용자 지정 도메인을 불러오지 못해 지금은 짧은 링크를 변경할 수 없어요."
         },
         "codeQr": {
           "gifWouldNotScan": "GIF는 256가지 색상만 담을 수 있는데, 이 디자인은 더 많은 색상이 필요해요. 256색으로 줄이면 더 이상 스캔되지 않아요. 대신 PNG로 다운로드하세요.",
@@ -9312,6 +9333,15 @@
         "docs": "문서",
         "help": "도움말 센터",
         "support": "지원팀에 문의"
+      },
+      "twoStepPrompt": {
+        "title": "2단계 인증 켜기",
+        "body": "로그인한 후 QRdx가 두 번째 단계도 요청하므로, 이메일 접근만으로는 계정과 코드에 들어올 수 없어요.",
+        "methods": "패스키(지문, 얼굴 또는 화면 잠금)나 인증 앱의 코드를 사용하세요.",
+        "methodsApp": "휴대폰의 인증 앱에서 받은 코드를 사용하세요.",
+        "backupCodes": "휴대폰이나 패스키가 곁에 없는 날을 위해 백업 코드를 받아요.",
+        "notNow": "나중에 할게요",
+        "setUp": "2단계 인증 설정"
       }
     },
     "workspaces": {
@@ -10129,6 +10159,14 @@
       "moneyBack": "{plan}이(가) 맞지 않는다면 결제일로부터 {days, number}일 이내에 답장해 주세요. 전액 환불해 드려요. 이유는 말씀하지 않으셔도 돼요.",
       "reply": "다른 내용도 편하게 답장해 주세요. 궁금한 점, 부족한 기능, QRdx를 어떻게 쓰고 계신지 모두 좋아요. 모든 답장은 사람이 직접 읽어요.",
       "reason": "QRdx {plan} 플랜을 막 시작해서 이 이메일을 받으셨어요."
+    },
+    "blogReply": {
+      "subject": "{name}님이 회원님의 댓글에 답글을 남겼어요",
+      "preview": "{name}님이 “{post}”에 답글을 남겼어요",
+      "heading": "내 댓글에 새 답글이 달렸어요",
+      "intro": "{name}님이 “{post}”에 남긴 회원님의 댓글에 답글을 남겼어요:",
+      "button": "답글 보기",
+      "why": "QRdx 블로그에 댓글을 남기셔서 이 이메일을 받으셨어요."
     }
   },
   "codeActions": {

@@ -613,6 +613,37 @@ async function testCodes(page: Page) {
     await waitText(page, "example.com/e2e-b");
   });
 
+  // The code's own page is its edit form: change the title there, Save, and
+  // it's still there after a reload; then put it back for "organize".
+  await step(area, "edit the title on the code's page", async () => {
+    const id = code.id.split("?")[0] ?? code.id;
+    const renamed = `${title} (renamed)`;
+    const saveOnPage = async (value: string) => {
+      await open(page, ws(`/codes/${encodeURIComponent(id)}`));
+      await until(page, `(value) => __e2e.byLabel("title")?.value === value`, {
+        args: [value === renamed ? title : renamed],
+        what: "the code's title in its form",
+      });
+      await fill(page, { label: "title" }, value);
+      await click(page, { role: "button", name: "save", exact: true });
+      await until(
+        page,
+        `() => !__e2e.byRole("button", "discard", { exact: true })`,
+        {
+          timeout: 60_000,
+          what: "the form to save",
+        },
+      );
+    };
+    await saveOnPage(renamed);
+    await open(page, ws(`/codes/${encodeURIComponent(id)}`));
+    await until(page, `(value) => __e2e.byLabel("title")?.value === value`, {
+      args: [renamed],
+      what: "the saved title after a reload",
+    });
+    await saveOnPage(title);
+  });
+
   await step(area, "short link follows the new destination", async () => {
     const res = await http(code.shortPath, { signedIn: false });
     return check(
@@ -1603,6 +1634,21 @@ async function testWebhooks(page: Page) {
 // ── Workspace URLs ──────────────────────────────────────────────────────────
 
 /**
+ * "Turn on two-step verification" (components/app-shell/two-step-prompt.tsx)
+ * opens once in a while for an account without it, over whatever page is
+ * open. It's answered once, up front, with Not now (which puts it away for
+ * 30 days), so it never covers a later step.
+ */
+async function putAwayTwoStepPrompt(page: Page) {
+  await open(page, ws());
+  const dismissed = await ev<boolean>(
+    page,
+    `async () => { for (let i = 0; i < 25; i++) { const dialog = __e2e.byRole("dialog", "turn on two-step verification"); const button = dialog && __e2e.byRole("button", "not now", { exact: true, root: dialog }); if (button) { __e2e.click(button); return true; } await new Promise((r) => setTimeout(r, 200)); } return false; }`,
+  ).catch(() => false);
+  if (dismissed) console.log("Two-step prompt put away (Not now)");
+}
+
+/**
  * Opens /dashboard and reads the slug of the workspace it sends the account
  * to (/dashboard/<slug>), so every other check can build its URLs.
  */
@@ -1799,6 +1845,7 @@ async function main() {
     return 1;
   }
   console.log(`Workspace ${ws()}`);
+  await putAwayTwoStepPrompt(page);
 
   const suites: [string, (page: Page) => Promise<void>][] = [
     ["workspace", testWorkspace],

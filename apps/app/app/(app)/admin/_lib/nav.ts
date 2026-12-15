@@ -11,6 +11,7 @@ import {
   type Icon,
   Element3 as LayoutDashboard,
   Sms as Mail,
+  Messages2 as MessagesSquare,
   ColorSwatch as Palette,
   MoneySend as Payouts,
   Electricity as Plug,
@@ -89,6 +90,13 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
   { href: "/admin/health", label: "Health", icon: HeartPulse, zone: "core" },
   // Personal notes to users, sent through this app's signed endpoints.
   { href: "/admin/email", label: "Email", icon: Mail, zone: "console" },
+  // Moderation of the blog's comments (the blog is the marketing site's).
+  {
+    href: "/admin/blog-comments",
+    label: "Blog comments",
+    icon: MessagesSquare,
+    zone: "console",
+  },
 ];
 
 export interface AdminNavLink extends AdminNavItem {

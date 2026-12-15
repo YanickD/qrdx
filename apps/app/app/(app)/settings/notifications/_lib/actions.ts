@@ -7,6 +7,7 @@ import {
   currentSession,
   requireRecentConfirmation,
 } from "@/lib/account/confirmation-server";
+import { setBlogReplyEmails } from "@/lib/blog/reply-settings";
 import { setTeamNotes } from "@/lib/email/team-notes";
 import { HttpError } from "@/lib/error-response";
 import {
@@ -202,6 +203,18 @@ export async function testNotificationWebhook(input: {
   if (!parsed.success) return await invalid(parsed.error);
   return run("test", testLimiter, async (userId) => {
     await sendTestChatMessage(userId, parsed.data.id);
+    return null;
+  });
+}
+
+/** Emails about replies to the person's blog comments: on or off. */
+export async function setBlogReplyPreference(input: {
+  on: boolean;
+}): Promise<NotificationActionResult> {
+  const parsed = teamNotesSchema.safeParse(input);
+  if (!parsed.success) return await invalid(parsed.error);
+  return run("blog-replies", mutationLimiter, async (userId) => {
+    await setBlogReplyEmails(userId, parsed.data.on);
     return null;
   });
 }

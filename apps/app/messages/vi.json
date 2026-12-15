@@ -5792,6 +5792,13 @@
           "turnedOn": "Đã bật thư từ đội ngũ",
           "turnedOff": "Đã tắt thư từ đội ngũ"
         },
+        "blogReplies": {
+          "title": "Phản hồi trên blog",
+          "description": "Một email khi có người phản hồi bình luận của bạn trên blog QRdx, hoặc trong chuỗi thảo luận do bạn bắt đầu. Tối đa một email mỗi giờ cho mỗi chuỗi thảo luận.",
+          "label": "Gửi email cho tôi khi có phản hồi bình luận blog của tôi",
+          "turnedOn": "Đã bật email phản hồi",
+          "turnedOff": "Đã tắt email phản hồi"
+        },
         "page": {
           "emailIsntSetUpOn": "Email chưa được thiết lập trên máy chủ này (RESEND_API_KEY và EMAIL_FROM), nên cảnh báo và bản tóm tắt qua email được lưu nhưng không được gửi. Cảnh báo qua Slack và Discord vẫn hoạt động. <link>Hướng dẫn thiết lập</link>",
           "chooseWhatQrdxTellsYou": "Chọn những gì QRdx sẽ thông báo cho bạn: qua email, hoặc trong Slack và Discord.",
@@ -6037,9 +6044,6 @@
             "useWithNfc": "Dùng với NFC",
             "nfcLinkCopied": "Đã sao chép liên kết NFC"
           }
-        },
-        "page": {
-          "allCodes": "Tất cả mã"
         },
         "import": {
           "page": {
@@ -6367,7 +6371,6 @@
           "savedFromPage": "{count, plural, other {{names} được giữ lại từ khi mã này mở một trang được lưu trữ. Liên kết trang web không tải đến. Sẽ dùng lại được nếu bạn chuyển lại bằng Change type.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Trang được lưu trữ",
           "thePageThisCodeOpened": "Trang mà mã này từng mở đã bị xóa, nên các lượt quét sẽ hiện \"không tìm thấy\". Hãy dùng Change type để trỏ mã tới một liên kết trang web hoặc một trang mới.",
           "scansOpenTitle": "Lượt quét mở “{title}” ({label}).",
           "scansOpenYourPage": "Lượt quét mở trang của bạn ({label})."
@@ -6422,16 +6425,10 @@
           "starts": "Bắt đầu",
           "ends": "Kết thúc"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Truy cập & lịch trình"
-        },
         "overviewTab": {
-          "scans": "Lượt quét",
-          "viewAnalytics": "Xem phân tích",
-          "options": "Tùy chọn",
-          "total": "Tổng",
           "last7Days": "7 ngày qua",
-          "lastScan": "Lượt quét gần nhất"
+          "lastScan": "Lượt quét gần nhất",
+          "scansCount": "{count, plural, one {{value} lượt quét} other {{value} lượt quét}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Theo dõi chuyển đổi",
@@ -6795,8 +6792,6 @@
         },
         "codeOverview": {
           "heldNote": "Đang chờ kiểm tra an toàn. Liên kết từ các tài khoản mới đến một số loại địa chỉ, chẳng hạn như trình rút gọn URL, địa chỉ IP hoặc tên miền giả mạo, sẽ được một người kiểm tra trước khi hoạt động, nên mã này sẽ tắt cho đến lúc đó. Bạn chưa nên in mã này. Mọi thắc mắc: {email}",
-          "editLink": "Sửa liên kết",
-          "changeType": "Đổi loại",
           "shortLinkEncodedInThe": "Liên kết ngắn (được mã hóa trong mã QR)",
           "opens": "Mở ra",
           "editDesignInPlayground": "Sửa thiết kế trong Playground",
@@ -6806,7 +6801,33 @@
           "frozenChoose": "Chọn mã cần giữ lại",
           "howItWorks": "Cách hoạt động",
           "editPage": "Sửa trang",
-          "openPage": "Mở trang"
+          "openPage": "Mở trang",
+          "codes": "Mã QR",
+          "breadcrumb": "Đường dẫn điều hướng",
+          "copyLink": "Sao chép liên kết",
+          "couldntCopy": "Không thể sao chép liên kết ngắn",
+          "scansViewAnalytics": "{scans}: xem phân tích",
+          "qrCode": "Mã QR"
+        },
+        "codeForm": {
+          "destinationUrl": "URL đích",
+          "opens": "Mở ra",
+          "title": "Tiêu đề",
+          "titlePlaceholder": "Standee bàn, menu mùa xuân",
+          "notes": "Ghi chú",
+          "notesPlaceholder": "In ở đâu, ai yêu cầu, cần đổi gì tiếp theo",
+          "options": "Tùy chọn",
+          "unsavedChanges": "Thay đổi chưa lưu",
+          "discard": "Hủy bỏ",
+          "save": "Lưu",
+          "viewOnly": "Bạn chỉ có quyền xem nên không thể thay đổi mã này.",
+          "notesNotSaved": "Không lưu được ghi chú: {reason}",
+          "noConnection": "không kết nối được với QRdx.",
+          "createdBy": "Tạo bởi {name} · {date}",
+          "created": "Tạo ngày {date}",
+          "foldersFailed": "Không thể tải các thư mục.",
+          "tagsFailed": "Không thể tải các thẻ.",
+          "domainsFailed": "Không thể tải các tên miền tùy chỉnh nên hiện chưa thể thay đổi liên kết ngắn."
         },
         "codeQr": {
           "gifWouldNotScan": "GIF chỉ chứa được 256 màu, mà thiết kế này cần nhiều hơn: nếu giảm xuống 256 màu, mã sẽ không quét được nữa. Hãy tải PNG thay thế.",
@@ -9312,6 +9333,15 @@
         "docs": "Tài liệu",
         "help": "Trung tâm trợ giúp",
         "support": "Liên hệ hỗ trợ"
+      },
+      "twoStepPrompt": {
+        "title": "Bật xác minh hai bước",
+        "body": "Sau khi đăng nhập, QRdx sẽ yêu cầu thêm một bước thứ hai, nên chỉ có quyền truy cập email thôi là chưa đủ để vào tài khoản và các mã của bạn.",
+        "methods": "Dùng khóa truy cập (vân tay, khuôn mặt hoặc khóa màn hình của bạn) hoặc mã từ ứng dụng xác thực.",
+        "methodsApp": "Dùng mã từ ứng dụng xác thực trên điện thoại của bạn.",
+        "backupCodes": "Bạn sẽ nhận được mã dự phòng cho những lúc không có điện thoại hoặc khóa truy cập bên mình.",
+        "notNow": "Để sau",
+        "setUp": "Thiết lập xác minh 2 bước"
       }
     },
     "workspaces": {
@@ -10129,6 +10159,14 @@
       "moneyBack": "Nếu {plan} không phù hợp với bạn, hãy trả lời email này trong vòng {days, number} ngày kể từ khi thanh toán và chúng tôi sẽ hoàn lại toàn bộ số tiền. Bạn không cần nêu lý do.",
       "reply": "Bạn cũng có thể trả lời để chia sẻ bất cứ điều gì khác: một câu hỏi, một thứ còn thiếu, hoặc bạn dùng QRdx để làm gì. Mỗi phản hồi đều có người đọc.",
       "reason": "Bạn nhận được email này vì bạn vừa bắt đầu dùng gói QRdx {plan}."
+    },
+    "blogReply": {
+      "subject": "{name} đã trả lời bình luận của bạn",
+      "preview": "{name} đã trả lời trong “{post}”",
+      "heading": "Có phản hồi mới cho bình luận của bạn",
+      "intro": "{name} đã trả lời bình luận của bạn trong “{post}”:",
+      "button": "Đọc phản hồi",
+      "why": "Bạn nhận được email này vì đã bình luận trên blog QRdx."
     }
   },
   "codeActions": {

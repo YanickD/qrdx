@@ -5792,6 +5792,13 @@
           "turnedOn": "チームからのお知らせをオンにしました",
           "turnedOff": "チームからのお知らせをオフにしました"
         },
+        "blogReplies": {
+          "title": "ブログへの返信",
+          "description": "QRdxブログのあなたのコメントや、あなたが始めたスレッドに誰かが返信したときにメールをお送りします。スレッドごとに1時間に1通までです。",
+          "label": "ブログのコメントへの返信をメールで受け取る",
+          "turnedOn": "返信メールをオンにしました",
+          "turnedOff": "返信メールをオフにしました"
+        },
         "page": {
           "emailIsntSetUpOn": "このサーバーではメールが設定されていない（RESEND_API_KEY と EMAIL_FROM）ため、メールのアラートとダイジェストは保存されますが送信されません。SlackとDiscordのアラートは引き続き利用できます。<link>セットアップガイド</link>",
           "chooseWhatQrdxTellsYou": "QRdxからの通知内容を、メール、SlackまたはDiscordで選択できます。",
@@ -6037,9 +6044,6 @@
             "useWithNfc": "NFCで使う",
             "nfcLinkCopied": "NFCリンクをコピーしました"
           }
-        },
-        "page": {
-          "allCodes": "すべてのコード"
         },
         "import": {
           "page": {
@@ -6367,7 +6371,6 @@
           "savedFromPage": "{count, plural, one {{names}は、このコードがホスト型ページを開いていたときの設定として保存されています。ウェブサイトのリンクでは読み込まれません。「タイプを変更」で元に戻すと、再び有効になります。} other {{names}は、このコードがホスト型ページを開いていたときの設定として保存されています。ウェブサイトのリンクでは読み込まれません。「タイプを変更」で元に戻すと、再び有効になります。}}"
         },
         "landingPagePanel": {
-          "hostedPage": "ホスト型ページ",
           "thePageThisCodeOpened": "このコードで開いていたページは削除されたため、スキャンすると「見つかりません」と表示されます。タイプ変更で、ウェブサイトのリンクまたは新しいページに切り替えてください。",
           "scansOpenTitle": "スキャンすると「{title}」（{label}）が開きます。",
           "scansOpenYourPage": "スキャンするとページ（{label}）が開きます。"
@@ -6422,16 +6425,10 @@
           "starts": "開始",
           "ends": "終了"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "アクセスとスケジュール"
-        },
         "overviewTab": {
-          "scans": "スキャン",
-          "viewAnalytics": "アナリティクスを見る",
-          "options": "オプション",
-          "total": "合計",
           "last7Days": "過去7日間",
-          "lastScan": "最終スキャン"
+          "lastScan": "最終スキャン",
+          "scansCount": "{count, plural, one {{value}回のスキャン} other {{value}回のスキャン}}"
         },
         "pixelsPanel": {
           "conversionTracking": "コンバージョントラッキング",
@@ -6795,8 +6792,6 @@
         },
         "codeOverview": {
           "heldNote": "安全確認の待機中です。新規アカウントによる、URL短縮サービス、IPアドレス、紛らわしいドメインなど一部の種類のアドレスへのリンクは、公開前に担当者が確認します。そのため、確認が完了するまでこのコードは無効です。まだ印刷しないでください。お問い合わせ: {email}",
-          "editLink": "リンクを編集",
-          "changeType": "タイプを変更",
           "shortLinkEncodedInThe": "短縮リンク(QRコードにエンコード)",
           "opens": "開く先",
           "editDesignInPlayground": "Playgroundでデザインを編集",
@@ -6806,7 +6801,33 @@
           "frozenChoose": "残すコードを選択",
           "howItWorks": "仕組み",
           "editPage": "ページを編集",
-          "openPage": "ページを開く"
+          "openPage": "ページを開く",
+          "codes": "コード",
+          "breadcrumb": "パンくずリスト",
+          "copyLink": "リンクをコピー",
+          "couldntCopy": "短縮リンクをコピーできませんでした",
+          "scansViewAnalytics": "{scans}：分析を表示",
+          "qrCode": "QRコード"
+        },
+        "codeForm": {
+          "destinationUrl": "遷移先URL",
+          "opens": "開く先",
+          "title": "タイトル",
+          "titlePlaceholder": "テーブルプレート、春のメニュー",
+          "notes": "メモ",
+          "notesPlaceholder": "印刷した場所、依頼した人、次に変更すること",
+          "options": "オプション",
+          "unsavedChanges": "未保存の変更",
+          "discard": "破棄",
+          "save": "保存",
+          "viewOnly": "閲覧のみのアクセス権のため、このコードは変更できません。",
+          "notesNotSaved": "メモを保存できませんでした：{reason}",
+          "noConnection": "QRdxに接続できませんでした。",
+          "createdBy": "作成者：{name}・{date}",
+          "created": "作成日：{date}",
+          "foldersFailed": "フォルダを読み込めませんでした。",
+          "tagsFailed": "タグを読み込めませんでした。",
+          "domainsFailed": "カスタムドメインを読み込めなかったため、現在は短縮リンクを変更できません。"
         },
         "codeQr": {
           "gifWouldNotScan": "GIFで使える色は256色までですが、このデザインにはそれ以上の色が必要です。256色に減らすとスキャンできなくなります。代わりにPNGをダウンロードしてください。",
@@ -9312,6 +9333,15 @@
         "docs": "ドキュメント",
         "help": "ヘルプセンター",
         "support": "サポートに連絡"
+      },
+      "twoStepPrompt": {
+        "title": "2段階認証をオンにする",
+        "body": "サインイン後にQRdxは2つ目のステップも求めるため、メールにアクセスできるだけではアカウントやコードにアクセスできません。",
+        "methods": "パスキー（指紋、顔、画面ロック）または認証アプリのコードを使用します。",
+        "methodsApp": "スマートフォンの認証アプリのコードを使用します。",
+        "backupCodes": "スマートフォンやパスキーが手元にないときのために、バックアップコードを受け取れます。",
+        "notNow": "後で",
+        "setUp": "2段階認証を設定"
       }
     },
     "workspaces": {
@@ -10129,6 +10159,14 @@
       "moneyBack": "{plan}が合わない場合は、お支払いから {days, number} 日以内にご返信ください。全額を返金いたします。理由をお伝えいただく必要はありません。",
       "reply": "ほかにも、質問や足りない機能、QRdxの使い道など、何でもご返信ください。返信はすべて人が読んでいます。",
       "reason": "このメールは、QRdxの{plan}プランを開始されたためお送りしています。"
+    },
+    "blogReply": {
+      "subject": "{name}さんがあなたのコメントに返信しました",
+      "preview": "{name}さんが「{post}」に返信しました",
+      "heading": "コメントに新しい返信があります",
+      "intro": "{name}さんが「{post}」のあなたのコメントに返信しました：",
+      "button": "返信を読む",
+      "why": "QRdxのブログにコメントされたため、このメールをお送りしています。"
     }
   },
   "codeActions": {

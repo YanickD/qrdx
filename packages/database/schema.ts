@@ -45,6 +45,18 @@ export interface UserSettings {
    * app only (apps/app/actions/spotlights.ts).
    */
   spotlightsSeen?: string[];
+  /**
+   * Emails when someone replies to the person's blog comments
+   * (apps/app/lib/blog/reply-email.tsx). On unless false: the link in each
+   * email or Settings > Notifications turns it off.
+   */
+  blogReplyEmails?: boolean;
+  /**
+   * The prompt to turn on two-step verification (apps/app/lib/two-step-
+   * prompt.ts): when it last showed and the "Not now" that puts it away
+   * (ISO times). Written by the app only (apps/app/actions/two-step-prompt.ts).
+   */
+  twoStepPrompt?: { shownAt?: string; snoozedUntil?: string };
 }
 
 export const page = pgTable("page", {
@@ -908,6 +920,118 @@ export const communityCollectionEntry = pgTable(
     ),
   ]
 );
+
+// ─── Blog comments and views ────────────────────────────────────────────────
+// The marketing site's blog (qrdx.dev/blog) keeps its comments and view
+// counts here; posts are named by their slug. Only new tables: code that
+// reads them treats a missing table as "off" (isMissingSchemaError in
+// apps/app/lib/community/tables.ts).
+
+/**
+ * Comments and replies, one level deep: a reply's parent_id is its thread's
+ * top comment, and reply_to_id the comment it answers (a reply to a reply
+ * names who it answers). status: "published" | "held" (three people
+ * reported it; hidden until a moderator looks) | "hidden" (a moderator;
+ * reversible) | "removed" (a moderator deleted it; body erased) | "deleted"
+ * (its author deleted it; body erased).
+ */
+export const blogComment = pgTable(
+  "blog_comment",
+  {
+    id: text("id").primaryKey(),
+    postSlug: text("post_slug").notNull(),
+    parentId: text("parent_id").references((): AnyPgColumn => blogComment.id, {
+      onDelete: "cascade",
+    }),
+    replyToId: text("reply_to_id").references(
+      (): AnyPgColumn => blogComment.id,
+      { onDelete: "set null" }
+    ),
+    // Null once the account is deleted (its comments are erased first)
+    userId: text("user_id").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    body: text("body").notNull(),
+    status: text("status").notNull().default("published"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+    editedAt: timestamp("edited_at"),
+    deletedAt: timestamp("deleted_at"),
+    moderatedAt: timestamp("moderated_at"),
+  },
+  (table) => [
+    index("blog_comment_post_status_created_idx").on(
+      table.postSlug,
+      table.status,
+      table.createdAt
+    ),
+    index("blog_comment_parent_id_idx").on(table.parentId),
+    index("blog_comment_user_id_idx").on(table.userId),
+    index("blog_comment_status_created_idx").on(table.status, table.createdAt),
+  ]
+);
+
+/** Reports of a comment, one per person. status: "open" | "actioned" | "dismissed". */
+export const blogCommentReport = pgTable(
+  "blog_comment_report",
+  {
+    id: text("id").primaryKey(),
+    commentId: text("comment_id")
+      .notNull()
+      .references(() => blogComment.id, { onDelete: "cascade" }),
+    reporterUserId: text("reporter_user_id").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    reason: text("reason").notNull(),
+    details: text("details"),
+    status: text("status").notNull().default("open"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("blog_comment_report_once_unique").on(
+      table.commentId,
+      table.reporterUserId
+    ),
+    index("blog_comment_report_status_created_idx").on(
+      table.status,
+      table.createdAt
+    ),
+  ]
+);
+
+/** Views per post per UTC day (days since 1970-01-01, as community_use.day). */
+export const blogPostViewDay = pgTable(
+  "blog_post_view_day",
+  {
+    postSlug: text("post_slug").notNull(),
+    day: integer("day").notNull(),
+    views: integer("views").notNull().default(0),
+  },
+  (table) => [primaryKey({ columns: [table.postSlug, table.day] })]
+);
+
+/**
+ * Today's view dedupe: one row per visitor hash and post. Rows of earlier
+ * days are deleted (the daily cron, and whenever a new day's salt is made).
+ */
+export const blogViewSeen = pgTable(
+  "blog_view_seen",
+  {
+    day: integer("day").notNull(),
+    postSlug: text("post_slug").notNull(),
+    visitorHash: text("visitor_hash").notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.day, table.postSlug, table.visitorHash] }),
+  ]
+);
+
+/** One random salt per UTC day for the view hash, deleted once the day ends. */
+export const blogViewSalt = pgTable("blog_view_salt", {
+  day: integer("day").primaryKey(),
+  salt: text("salt").notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
 
 // OAuth apps. Apps without an owner (owner_user_id null) were added by the
 // QRdx team, straight in the database, and count as first-party. Apps that

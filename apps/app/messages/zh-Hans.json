@@ -5792,6 +5792,13 @@
           "turnedOn": "已开启团队来信",
           "turnedOff": "已关闭团队来信"
         },
+        "blogReplies": {
+          "title": "博客回复",
+          "description": "当有人回复您在 QRdx 博客上的评论，或回复您发起的讨论串时，向您发送一封邮件。每个讨论串每小时最多一封。",
+          "label": "通过邮件通知我博客评论的回复",
+          "turnedOn": "回复邮件通知已开启",
+          "turnedOff": "回复邮件通知已关闭"
+        },
         "page": {
           "emailIsntSetUpOn": "此服务器尚未设置电子邮件（RESEND_API_KEY 和 EMAIL_FROM），因此邮件提醒和摘要只会保存，不会发送。Slack 和 Discord 提醒仍可使用。<link>设置指南</link>",
           "chooseWhatQrdxTellsYou": "选择 QRdx 通知你的内容：通过电子邮件，或在 Slack 和 Discord 中接收。",
@@ -6037,9 +6044,6 @@
             "useWithNfc": "用于 NFC",
             "nfcLinkCopied": "已复制 NFC 链接"
           }
-        },
-        "page": {
-          "allCodes": "全部二维码"
         },
         "import": {
           "page": {
@@ -6367,7 +6371,6 @@
           "savedFromPage": "{count, plural, one {{names} 是此二维码打开托管页面时保存下来的设置，网站链接不会加载。如果通过“更改类型”切换回去，将重新生效。} other {{names} 是此二维码打开托管页面时保存下来的设置，网站链接不会加载。如果通过“更改类型”切换回去，将重新生效。}}"
         },
         "landingPagePanel": {
-          "hostedPage": "托管页面",
           "thePageThisCodeOpened": "此二维码原本打开的页面已被删除，因此扫描后会显示“未找到”。请使用“更改类型”，将其指向网站链接或新页面。",
           "scansOpenTitle": "扫描将打开“{title}”（{label}）。",
           "scansOpenYourPage": "扫描将打开你的页面（{label}）。"
@@ -6422,16 +6425,10 @@
           "starts": "开始",
           "ends": "结束"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "访问与时间安排"
-        },
         "overviewTab": {
-          "scans": "扫描",
-          "viewAnalytics": "查看分析",
-          "options": "选项",
-          "total": "总计",
           "last7Days": "最近 7 天",
-          "lastScan": "最近一次扫描"
+          "lastScan": "最近一次扫描",
+          "scansCount": "{count, plural, one {{value} 次扫描} other {{value} 次扫描}}"
         },
         "pixelsPanel": {
           "conversionTracking": "转化追踪",
@@ -6795,8 +6792,6 @@
         },
         "codeOverview": {
           "heldNote": "等待安全检查。新账户中指向某些类型地址（如短链接服务、IP 地址或仿冒域名）的链接，在上线前会由专人检查，因此在此之前该二维码处于停用状态。请暂时不要打印。如有疑问：{email}",
-          "editLink": "编辑链接",
-          "changeType": "更改类型",
           "shortLinkEncodedInThe": "短链接（编码在二维码中）",
           "opens": "打开",
           "editDesignInPlayground": "在 Playground 中编辑设计",
@@ -6806,7 +6801,33 @@
           "frozenChoose": "选择要保留的二维码",
           "howItWorks": "工作原理",
           "editPage": "编辑页面",
-          "openPage": "打开页面"
+          "openPage": "打开页面",
+          "codes": "二维码",
+          "breadcrumb": "导航路径",
+          "copyLink": "复制链接",
+          "couldntCopy": "无法复制短链接",
+          "scansViewAnalytics": "{scans}：查看分析",
+          "qrCode": "二维码"
+        },
+        "codeForm": {
+          "destinationUrl": "目标网址",
+          "opens": "打开",
+          "title": "标题",
+          "titlePlaceholder": "桌牌，春季菜单",
+          "notes": "备注",
+          "notesPlaceholder": "印在哪里、谁提出的需求、接下来要改什么",
+          "options": "选项",
+          "unsavedChanges": "更改尚未保存",
+          "discard": "放弃",
+          "save": "保存",
+          "viewOnly": "你只有查看权限，因此无法更改此二维码。",
+          "notesNotSaved": "备注未能保存：{reason}",
+          "noConnection": "无法连接到 QRdx。",
+          "createdBy": "由 {name} 创建 · {date}",
+          "created": "创建于 {date}",
+          "foldersFailed": "无法加载文件夹。",
+          "tagsFailed": "无法加载标签。",
+          "domainsFailed": "无法加载自定义域名，因此目前无法更改短链接。"
         },
         "codeQr": {
           "gifWouldNotScan": "GIF 仅支持 256 种颜色，而此设计需要更多颜色：缩减到 256 色后将无法扫描。请改为下载 PNG。",
@@ -9312,6 +9333,15 @@
         "docs": "文档",
         "help": "帮助中心",
         "support": "联系支持"
+      },
+      "twoStepPrompt": {
+        "title": "开启两步验证",
+        "body": "登录后，QRdx 还会要求进行第二步验证，因此仅凭邮箱访问权限无法进入你的账户和其中的二维码。",
+        "methods": "可使用通行密钥（指纹、面部或屏幕锁）或验证器应用中的验证码。",
+        "methodsApp": "使用手机上验证器应用中的验证码。",
+        "backupCodes": "你会获得备用码，以备手机或通行密钥不在身边时使用。",
+        "notNow": "暂不设置",
+        "setUp": "设置两步验证"
       }
     },
     "workspaces": {
@@ -10129,6 +10159,14 @@
       "moneyBack": "如果 {plan} 不适合你，请在付款后 {days, number} 天内回复这封邮件，我们会全额退款，无需说明原因。",
       "reply": "其他任何事也欢迎回复：一个问题、缺少的功能，或者你用 QRdx 做什么。每一封回复都有真人阅读。",
       "reason": "你收到这封邮件，是因为你刚刚开通了 QRdx {plan} 套餐。"
+    },
+    "blogReply": {
+      "subject": "{name} 回复了你的评论",
+      "preview": "{name} 在“{post}”中回复了你",
+      "heading": "你的评论有了新回复",
+      "intro": "{name} 回复了你在“{post}”下的评论：",
+      "button": "查看回复",
+      "why": "你收到这封邮件，是因为你在 QRdx 博客上发表过评论。"
     }
   },
   "codeActions": {

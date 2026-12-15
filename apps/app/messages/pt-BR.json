@@ -5792,6 +5792,13 @@
           "turnedOn": "Recados da equipe ativados",
           "turnedOff": "Recados da equipe desativados"
         },
+        "blogReplies": {
+          "title": "Respostas no blog",
+          "description": "Um e-mail quando alguém responde ao seu comentário no blog da QRdx ou em uma conversa que você iniciou. No máximo um por hora para cada conversa.",
+          "label": "Receber por e-mail as respostas aos meus comentários no blog",
+          "turnedOn": "E-mails de resposta ativados",
+          "turnedOff": "E-mails de resposta desativados"
+        },
         "page": {
           "emailIsntSetUpOn": "O e-mail não está configurado neste servidor (RESEND_API_KEY e EMAIL_FROM), então os alertas e resumos por e-mail são salvos, mas não enviados. Os alertas do Slack e do Discord continuam funcionando. <link>Guia de configuração</link>",
           "chooseWhatQrdxTellsYou": "Escolha o que o QRdx avisa para você: por e-mail, no Slack e no Discord.",
@@ -6037,9 +6044,6 @@
             "useWithNfc": "Usar com NFC",
             "nfcLinkCopied": "Link NFC copiado"
           }
-        },
-        "page": {
-          "allCodes": "Todos os códigos"
         },
         "import": {
           "page": {
@@ -6367,7 +6371,6 @@
           "savedFromPage": "{count, plural, one {{names} está salvo de quando este código abria uma página hospedada. Links de site não carregam isso. Volta a funcionar se você voltar com Alterar tipo.} other {{names} estão salvos de quando este código abria uma página hospedada. Links de site não carregam isso. Voltam a funcionar se você voltar com Alterar tipo.}}"
         },
         "landingPagePanel": {
-          "hostedPage": "Página hospedada",
           "thePageThisCodeOpened": "A página que este código abria foi excluída, então as leituras mostram \"não encontrada\". Use Alterar tipo para apontá-lo para um link de site ou uma nova página.",
           "scansOpenTitle": "Leituras abrem “{title}” ({label}).",
           "scansOpenYourPage": "Leituras abrem sua página ({label})."
@@ -6422,16 +6425,10 @@
           "starts": "Início",
           "ends": "Termina"
         },
-        "lifecyclePanel": {
-          "accessSchedule": "Acesso e agendamento"
-        },
         "overviewTab": {
-          "scans": "Leituras",
-          "viewAnalytics": "Ver análises",
-          "options": "Opções",
-          "total": "Total",
           "last7Days": "Últimos 7 dias",
-          "lastScan": "Última leitura"
+          "lastScan": "Última leitura",
+          "scansCount": "{count, plural, one {{value} leitura} other {{value} leituras}}"
         },
         "pixelsPanel": {
           "conversionTracking": "Rastreamento de conversões",
@@ -6795,8 +6792,6 @@
         },
         "codeOverview": {
           "heldNote": "Aguardando verificação de segurança. Links de contas novas para alguns tipos de endereço, como encurtadores de URL, endereços IP ou domínios parecidos com outros, são verificados por uma pessoa antes de entrar no ar, então este código fica desativado até lá. Não o imprima ainda. Dúvidas: {email}",
-          "editLink": "Editar link",
-          "changeType": "Alterar tipo",
           "shortLinkEncodedInThe": "Link curto (codificado no QR code)",
           "opens": "Abre",
           "editDesignInPlayground": "Editar design no Playground",
@@ -6806,7 +6801,33 @@
           "frozenChoose": "Escolher quais códigos manter",
           "howItWorks": "Como funciona",
           "editPage": "Editar página",
-          "openPage": "Abrir página"
+          "openPage": "Abrir página",
+          "codes": "Códigos",
+          "breadcrumb": "Trilha de navegação",
+          "copyLink": "Copiar link",
+          "couldntCopy": "Não foi possível copiar o link curto",
+          "scansViewAnalytics": "{scans}: ver análises",
+          "qrCode": "QR code"
+        },
+        "codeForm": {
+          "destinationUrl": "URL de destino",
+          "opens": "Abre",
+          "title": "Título",
+          "titlePlaceholder": "Display de mesa, cardápio de primavera",
+          "notes": "Notas",
+          "notesPlaceholder": "Onde foi impresso, quem pediu, o que mudar depois",
+          "options": "Opções",
+          "unsavedChanges": "Alterações não salvas",
+          "discard": "Descartar",
+          "save": "Salvar",
+          "viewOnly": "Você tem acesso somente para visualização, então este código não pode ser alterado.",
+          "notesNotSaved": "As notas não foram salvas: {reason}",
+          "noConnection": "não foi possível conectar ao QRdx.",
+          "createdBy": "Criado por {name} · {date}",
+          "created": "Criado em {date}",
+          "foldersFailed": "Não foi possível carregar as pastas.",
+          "tagsFailed": "Não foi possível carregar as tags.",
+          "domainsFailed": "Não foi possível carregar os domínios personalizados, então o link curto não pode ser alterado agora."
         },
         "codeQr": {
           "gifWouldNotScan": "Um GIF comporta 256 cores, e este design precisa de mais: reduzido a 256, ele não seria mais lido. Baixe um PNG.",
@@ -9312,6 +9333,15 @@
         "docs": "Docs",
         "help": "Central de ajuda",
         "support": "Falar com o suporte"
+      },
+      "twoStepPrompt": {
+        "title": "Ative a verificação em duas etapas",
+        "body": "Depois de entrar, o QRdx também pede uma segunda etapa, então ter acesso ao seu e-mail não basta para entrar na sua conta e nos seus códigos.",
+        "methods": "Use uma passkey (sua digital, rosto ou bloqueio de tela) ou um código de um app autenticador.",
+        "methodsApp": "Use um código de um app autenticador no seu celular.",
+        "backupCodes": "Você recebe códigos de backup para o dia em que seu celular ou sua passkey não estiver com você.",
+        "notNow": "Agora não",
+        "setUp": "Configurar verificação"
       }
     },
     "workspaces": {
@@ -10129,6 +10159,14 @@
       "moneyBack": "Se o {plan} não for o ideal para você, responda em até {days, number} dias após o pagamento e faremos o reembolso total. Você não precisa dar nenhum motivo.",
       "reply": "E responda também com qualquer outra coisa: uma dúvida, algo que está faltando ou para que você usa o QRdx. Uma pessoa lê todas as respostas.",
       "reason": "Você está recebendo este e-mail porque acabou de começar um plano {plan} do QRdx."
+    },
+    "blogReply": {
+      "subject": "{name} respondeu ao seu comentário",
+      "preview": "{name} respondeu em “{post}”",
+      "heading": "Nova resposta ao seu comentário",
+      "intro": "{name} respondeu ao seu comentário em “{post}”:",
+      "button": "Ler a resposta",
+      "why": "Você recebe este e-mail porque comentou no blog do QRdx."
     }
   },
   "codeActions": {
