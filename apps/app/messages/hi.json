@@ -3256,7 +3256,6 @@
       "contentControls": {
         "startFromAStyle": "स्टाइल से शुरू करें",
         "browseAllLength": "सभी {length, number} देखें",
-        "fineTuneColorsDotsAnd": "रंग, डॉट और लोगो को ठीक से सेट करें",
         "applyTheLabelStyle": "{label} स्टाइल लगाएं"
       },
       "customFrameFields": {
@@ -4002,14 +4001,7 @@
       "art": "आर्ट",
       "style": "स्टाइल",
       "export": "एक्सपोर्ट",
-      "panes": "आपके कोड के हिस्से",
-      "downloadYourCode": "अपना कोड डाउनलोड करें",
-      "steps": {
-        "content": "स्टेप 1 · कोड क्या खोलता है",
-        "customisations": "स्टेप 2 · यह कैसा दिखेगा",
-        "art": "स्टेप 2 · कोड में एक तस्वीर",
-        "ai": "स्टेप 2 · लुक बताएं और AI डिज़ाइन बनाए"
-      }
+      "panes": "आपके कोड के हिस्से"
     },
     "qrPreviewPanel": {
       "sample": "सैंपल",

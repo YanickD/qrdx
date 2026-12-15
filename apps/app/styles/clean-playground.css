@@ -138,16 +138,6 @@
   }
 }
 
-/* =================== the next step: a quiet number =================== */
-
-/* "2 Fine-tune colors, dots and logo", "3 Download your code": the step's number in a hairline square. */
-.qx-play .qp-next-n {
-  border: 1px solid var(--hc-line2);
-  background: transparent;
-  color: var(--hc-ink);
-  font-weight: 500;
-}
-
 /* =================== phones: the controls' sheet on a hairline, no shadow =================== */
 
 .qx-play .qp-sheet {
