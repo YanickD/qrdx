@@ -29,6 +29,7 @@ import { useAvailability } from "@/components/availability-provider";
 import { useGithubStars } from "@/components/github-stars";
 import { LocaleLink, useLocalizeHref } from "@/components/i18n/locale-link";
 import { LocaleSwitcher } from "@/components/i18n/locale-switcher";
+import { NavNewTag } from "@/components/nav-new-tag";
 import {
   FOOTER_COLUMNS,
   FOOTER_LEGAL,
@@ -235,10 +236,14 @@ export function FooterSection() {
                     <li key={link.href}>
                       <LocaleLink
                         href={link.href}
-                        className={LINK}
+                        className={cn(
+                          LINK,
+                          link.newUntil && "inline-flex items-center gap-2",
+                        )}
                         prefetch={false}
                       >
                         {text(link)}
+                        <NavNewTag newUntil={link.newUntil} />
                       </LocaleLink>
                     </li>
                   ))}

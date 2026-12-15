@@ -39,6 +39,10 @@
         "description": "A scannable code painted into artwork",
         "short": "Codes painted into art"
       },
+      "qrScenes": {
+        "description": "3D scenes that turn into working QR codes",
+        "short": "Scenes that turn into codes"
+      },
       "barcode": {
         "description": "EAN, UPC, Code 128 and more",
         "short": "EAN, UPC, Code 128"
@@ -273,6 +277,7 @@
       "playground": "QR code generator",
       "dynamicCodes": "Dynamic QR codes",
       "aiArt": "AI QR art",
+      "qrScenes": "3D QR scenes",
       "aiThemes": "AI themes",
       "barcode": "Barcodes",
       "bulk": "Bulk generator",

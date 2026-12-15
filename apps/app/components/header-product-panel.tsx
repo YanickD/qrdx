@@ -7,6 +7,7 @@ import { useFormatter } from "next-intl";
 import { QRCode } from "qrdx";
 import type { QRProps } from "qrdx/types";
 import { useEffect, useState } from "react";
+import { NavNewTag } from "@/components/nav-new-tag";
 import {
   SHOWCASE_ACCENT as ACCENT,
   SHOWCASE_INK as INK,
@@ -238,6 +239,26 @@ function ArtArt() {
   );
 }
 
+// ── 3D QR scenes: a still of a scene at an angle ───────────────────────────
+
+/** One of /qr-scenes' example stills (public/images/qr-scenes). */
+const SCENE_STILL = "/images/qr-scenes/towers-example.webp";
+
+function ScenesArt() {
+  return (
+    <span className="block h-[128px] w-[168px] overflow-hidden rounded-[10px] border border-[var(--paper-border)] bg-[var(--paper)]">
+      <img
+        alt=""
+        src={SCENE_STILL}
+        width={1200}
+        height={1200}
+        decoding="async"
+        className="size-full scale-[1.2] object-cover"
+      />
+    </span>
+  );
+}
+
 // ── Barcodes: a real EAN-13, encoded here ──────────────────────────────────
 
 const EAN_L = [
@@ -386,6 +407,7 @@ const ARTS = {
   barcodes: BarcodeArt,
   bulk: BulkArt,
   community: CommunityArt,
+  scenes: ScenesArt,
 } as const;
 
 /** A card's name and promise; the link stretches over the whole card. */
@@ -400,6 +422,7 @@ function CardText({ link, pathname }: { link: HeaderLink; pathname: string }) {
       <span className="flex items-center gap-2 text-sm font-medium leading-5 text-foreground">
         <Icon aria-hidden className="size-4 text-foreground/70" />
         {link.name}
+        <NavNewTag className="ms-1" newUntil={link.newUntil} />
       </span>
       <span className="text-[13px] leading-[18px] text-muted-foreground text-pretty">
         {link.description}
@@ -409,10 +432,21 @@ function CardText({ link, pathname }: { link: HeaderLink; pathname: string }) {
 }
 
 /** The cards with a tall picture; the rest sit in a shorter row under them. */
-const TALL = new Set<HeaderLink["art"]>(["generator", "dynamic", "art"]);
+const TALL = new Set<HeaderLink["art"]>([
+  "generator",
+  "dynamic",
+  "art",
+  "scenes",
+]);
 
-/** Up to three equal columns, so a row stays even when a card is hidden. */
-const COLUMNS = ["grid-cols-1", "grid-cols-1", "grid-cols-2", "grid-cols-3"];
+/** Up to four equal columns, so a row stays even when a card is hidden. */
+const COLUMNS = [
+  "grid-cols-1",
+  "grid-cols-1",
+  "grid-cols-2",
+  "grid-cols-3",
+  "grid-cols-4",
+];
 
 export default function ProductPanel({
   cards,
