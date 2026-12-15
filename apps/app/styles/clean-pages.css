@@ -1919,70 +1919,288 @@
   }
 }
 
-/* ---------- /qr-scenes: the scene on a stage under the header, one floating bar, a hint line ---------- */
-/* The stage's backdrop matches the 3D view's (components/scene/scenes/village.ts sky, as drawn after tone
-   mapping), so nothing shows a seam while the scene loads or without WebGL. */
-.qx-clean .qs-stage {
-  height: calc(100svh - var(--qs-top, 65px));
-  min-height: 600px;
-  max-height: 1040px;
-  border-bottom: 1px solid var(--hc-line);
-  background: linear-gradient(#e8e2da, #f3f0eb);
-}
-.qx-clean .qs-title {
-  position: absolute;
-  top: 28px;
-  /* on the page's column, as the rows below are */
-  inset-inline-start: max(var(--hc-px), calc((100% - var(--hc-fw)) / 2 + var(--hc-px)));
-  max-width: 360px;
-  pointer-events: none;
-}
-.qx-clean .qs-title a {
-  pointer-events: auto;
-}
-/* While the code faces you nothing else competes with it: the title steps aside (it stays in the page) */
-.qx-clean .qs-title {
-  transition: opacity var(--t-state, 200ms) ease;
-}
-.qx-clean .qs-stage[data-turn-phase="facing"] .qs-title {
-  opacity: 0;
-}
-.qx-clean .qs-title .qx-crumbs {
-  margin-bottom: 12px;
-}
-.qx-clean .qs-title h1 {
-  font: 500 30px / 36px var(--hc-disp);
-  letter-spacing: -0.6px;
-  color: var(--hc-ink);
-  text-wrap: balance;
-}
-.qx-clean .qs-title p {
-  margin-top: 8px;
-  font-size: 14.5px;
-  line-height: 22px;
-  color: var(--hc-mute);
-  text-wrap: pretty;
-}
-.qx-clean .qs-dock {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 18px;
+/* ---------- /qr-scenes: an editor like the playground's (a top bar, a panel of tabs, the 3D stage) ---------- */
+.qx-clean .qe-editor {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 0 16px;
-  pointer-events: none;
+  height: calc(100svh - var(--qe-top, 105px));
+  min-height: 640px;
+  max-height: 1040px;
+  border-bottom: 1px solid var(--hc-line);
 }
-.qx-clean .qs-dock > * {
-  pointer-events: auto;
-}
-/* One height in both states, so the dock (and the faced frame above it) doesn't move when "Scan it now" appears */
-.qx-clean .qs-hint {
+.qx-clean .qe-top {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
+  height: 56px;
+  padding: 0 16px 0 var(--hc-px);
+  border-bottom: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+}
+.qx-clean .qe-title h1 {
+  font: 500 17px / 1.2 var(--hc-disp);
+  letter-spacing: -0.2px;
+  color: var(--hc-ink);
+}
+.qx-clean .qe-actions {
+  display: flex;
+  gap: 8px;
+}
+.qx-clean .qe-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 400px minmax(0, 1fr);
+  min-height: 0;
+}
+.qx-clean .qe-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-inline-end: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+}
+.qx-clean .qe-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--hc-line);
+}
+.qx-clean .qe-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+  color: var(--hc-mute);
+  transition: color var(--t-colour) ease, border-color var(--t-colour) ease;
+}
+.qx-clean .qe-tab:hover {
+  color: var(--hc-ink);
+}
+.qx-clean .qe-tab[aria-selected="true"] {
+  border-bottom-color: var(--hc-blue);
+  background: var(--hc-bg2);
+  color: var(--hc-ink);
+}
+.qx-clean .qe-tab:focus-visible,
+.qx-clean .qe-card:focus-visible,
+.qx-clean .qe-swatch:focus-visible,
+.qx-clean .qe-segment:focus-visible,
+.qx-clean .qe-chip:focus-visible,
+.qx-clean .qe-next:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: -2px;
+}
+.qx-clean .qe-pane {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.qx-clean .qe-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+.qx-clean .qe-step {
+  font-size: 12.5px;
+  color: var(--hc-dim);
+}
+.qx-clean .qe-heading {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--hc-ink);
+}
+.qx-clean .qe-field {
+  width: 100%;
+}
+.qx-clean .qe-note {
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--hc-mute);
+}
+.qx-clean .qe-note.bad {
+  color: var(--hc-bad);
+}
+.qx-clean .qe-next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--hc-line2);
+  font-size: 14px;
+  color: var(--hc-ink);
+  text-align: start;
+}
+.qx-clean .qe-next:hover {
+  border-color: var(--hc-ink2);
+}
+.qx-clean .qe-next span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--hc-line2);
+  font: 400 11px / 1 var(--hc-mono);
+}
+.qx-clean .qe-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.qx-clean .qe-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.qx-clean .qe-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--hc-line2);
+  text-align: start;
+}
+.qx-clean .qe-card:hover,
+.qx-clean .qe-swatch:hover,
+.qx-clean .qe-chip:hover {
+  border-color: var(--hc-ink2);
+}
+.qx-clean .qe-card[aria-pressed="true"],
+.qx-clean .qe-swatch[aria-pressed="true"] {
+  border-color: var(--hc-blue);
+  box-shadow: inset 0 0 0 1px var(--hc-blue);
+}
+.qx-clean .qe-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--hc-bg2);
+}
+.qx-clean .qe-card-name {
+  font-size: 14px;
+  color: var(--hc-ink);
+}
+.qx-clean .qe-card-line {
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--hc-mute);
+}
+.qx-clean .qe-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+}
+.qx-clean .qe-group legend {
+  margin-bottom: 8px;
+}
+.qx-clean .qe-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.qx-clean .qe-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--hc-line2);
+  text-align: start;
+}
+.qx-clean .qe-dots {
+  display: flex;
+}
+.qx-clean .qe-dots i {
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgb(0 0 0 / 0.08);
+}
+.qx-clean .qe-swatch-name {
+  font-size: 12.5px;
+  color: var(--hc-ink2);
+}
+.qx-clean .qe-segments {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+.qx-clean .qe-segment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  margin-inline-start: -1px;
+  padding: 0 6px;
+  border: 1px solid var(--hc-line2);
+  font-size: 13px;
+  color: var(--hc-ink2);
+}
+.qx-clean .qe-segment[aria-pressed="true"],
+.qx-clean .qe-chip[aria-pressed="true"] {
+  z-index: 1;
+  border-color: var(--hc-blue);
+  background: var(--hc-blue-t);
+  color: var(--hc-ink);
+}
+.qx-clean .qe-segment .hc-ix,
+.qx-clean .qe-chip .hc-ix {
+  width: 15px;
+  height: 15px;
+}
+.qx-clean .qe-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.qx-clean .qe-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--hc-line2);
+  font-size: 13px;
+  color: var(--hc-ink2);
+}
+/* The stage's backdrop matches the 3D view's by light (components/scene/lights.ts), so nothing shows a seam while it loads */
+.qx-clean .qe-stage {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#eeebe6, #faf8f5);
+}
+.qx-clean .qe-stage.light-golden {
+  background: linear-gradient(#efe4d8, #faf4ee);
+}
+.qx-clean .qe-stage.light-night {
+  background: linear-gradient(#182032, #2b354e);
+}
+.qx-clean .qe-hint {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 12px;
+  pointer-events: none;
+}
+.qx-clean .qe-hint > * {
+  pointer-events: auto;
+}
+.qx-clean .qe-hint p {
+  display: flex;
+  align-items: center;
+  height: 36px;
   padding: 0 12px;
   border: 1px solid var(--hc-line);
   background: var(--hc-bg);
@@ -1996,186 +2214,58 @@
   font-weight: 500;
   color: var(--hc-ink);
 }
-.qx-clean .qs-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  font: 400 11.5px / 1 var(--hc-mono);
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+.qx-clean .qs-scan .hc-ix {
+  width: 16px;
+  height: 16px;
   color: var(--hc-blue);
-}
-.qx-clean .qs-link .hc-ix {
-  width: 14px;
-  height: 14px;
-}
-.qx-clean .qs-link:hover {
-  color: var(--hc-blue-h);
-}
-.qx-clean .qs-link:focus-visible {
-  outline: 2px solid var(--hc-blue);
-  outline-offset: 2px;
-}
-.qx-clean .qs-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: min(100%, 552px);
-  padding: 7px;
-  border: 1px solid var(--hc-line2);
-  background: var(--hc-bg);
-}
-.qx-clean .qs-form {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  gap: 8px;
-}
-.qx-clean .qs-field {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  gap: 3px;
-  min-width: 0;
-  height: 36px;
-  padding: 0 10px;
-  border: 1px solid var(--hc-line2);
-  cursor: text;
-  transition: border-color var(--t-colour) ease;
-}
-.qx-clean .qs-field:hover {
-  border-color: var(--hc-ink2);
-}
-.qx-clean .qs-field:focus-within {
-  border-color: var(--hc-blue);
-}
-.qx-clean .qs-label {
-  font: 400 9.5px / 1 var(--hc-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--hc-dim);
-}
-.qx-clean .qs-field input {
-  width: 100%;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  font: 400 14px / 17px var(--hc-sans);
-  color: var(--hc-ink);
-}
-.qx-clean .qs-field input::placeholder {
-  color: var(--hc-dim);
-}
-.qx-clean .qs-actions {
-  display: flex;
-  gap: 8px;
 }
 .qx-clean .qs-caret {
   width: 12px;
   height: 12px;
   margin-inline-start: -4px;
 }
-.qx-clean .qs-scenes {
-  display: flex;
-  gap: 6px;
-}
-.qx-clean .qs-chip {
-  display: inline-flex;
-  align-items: center;
-  height: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--hc-line2);
-  font-size: 13.5px;
-  color: var(--hc-ink2);
-  cursor: pointer;
-}
-.qx-clean .qs-chip:has(:checked) {
-  border-color: var(--hc-blue);
-  color: var(--hc-ink);
-}
-.qx-clean .qs-chip:has(:focus-visible) {
-  outline: 2px solid var(--hc-blue);
-  outline-offset: 2px;
-}
-.qx-clean .qs-message {
-  min-height: 18px;
-  font-size: 12.5px;
-  line-height: 18px;
-  color: var(--hc-mute);
-  text-align: center;
-}
-.qx-clean .qs-message.bad {
-  color: var(--hc-bad);
-}
-/* Phones: the title over the scene, the code facing you at the top, the bar a bottom sheet */
-@media (max-width: 639px) {
-  .qx-clean .qs-stage {
-    min-height: 640px;
+/* Phones and narrow windows: the stage on top, the panel under it */
+@media (max-width: 899px) {
+  .qx-clean .qe-editor {
+    height: auto;
+    min-height: 0;
+    max-height: none;
   }
-  .qx-clean .qs-title {
-    position: relative;
-    top: 0;
-    max-width: none;
-    padding: 14px 16px 0;
-    inset-inline-start: 0;
+  .qx-clean .qe-top {
+    height: 52px;
+    padding: 0 12px;
   }
-  .qx-clean .qs-title .qx-crumbs,
-  .qx-clean .qs-title p {
-    display: none;
+  .qx-clean .qe-body {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .qx-clean .qs-title h1 {
-    font-size: 21px;
-    line-height: 26px;
-    letter-spacing: -0.3px;
+  .qx-clean .qe-stage {
+    order: -1;
+    height: min(108vw, 64svh);
+    border-bottom: 1px solid var(--hc-line);
   }
-  .qx-clean .qs-dock {
-    bottom: 0;
-    gap: 0;
-    padding: 0;
-    border-top: 1px solid var(--hc-line2);
-    background: var(--hc-bg);
+  .qx-clean .qe-panel {
+    border-inline-end: 0;
   }
-  .qx-clean .qs-hint {
-    width: 100%;
-    height: 40px;
-    justify-content: center;
-    padding: 10px 16px 2px;
-    border: 0;
+  .qx-clean .qe-hint {
+    bottom: 10px;
   }
-  .qx-clean .qs-bar {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    padding: 10px 16px;
-    border: 0;
-  }
-  .qx-clean .qs-field {
-    height: 44px;
-  }
-  .qx-clean .qs-make {
-    height: 44px;
-  }
-  .qx-clean .qs-actions > * {
-    flex: 1;
-  }
-  /* Clear of a corner button (48 px at 16 px from the edge) on either side */
-  .qx-clean .qs-message {
-    width: 100%;
-    padding: 0 68px max(12px, env(safe-area-inset-bottom));
-    text-wrap: balance;
+  .qx-clean .qe-hint p {
+    font-size: 12.5px;
   }
 }
-.qx-clean .qx-scenes-about {
-  padding: 0 var(--hc-px) 40px;
+/* Without WebGL: the plain code (in a flat frame of the frame's colour) and the example still, on the stage */
+.qx-clean .qs-fallback-frame {
+  display: block;
+  height: calc(100% - 26px);
+  aspect-ratio: 1;
+  padding: 10px;
+  border: 10px solid var(--hc-blue);
+  background: #fff;
 }
-.qx-clean .qx-scenes-about .qx-lede2 {
-  margin-top: 0;
+.qx-clean .qs-fallback-frame img {
+  height: 100%;
+  border: 0;
 }
-/* Without WebGL: the plain code and the example still, on the stage */
 .qx-clean .qs-fallback {
   display: flex;
   flex-direction: column;

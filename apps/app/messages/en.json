@@ -1928,7 +1928,39 @@
       },
       "village": {
         "name": "Hill village",
-        "line": "A snowy village climbing a hill; the roofs are the code."
+        "line": "A snowy mount town climbing to its bell tower; the roofs are the code."
+      },
+      "cake": {
+        "name": "Celebration cake",
+        "line": "A tiered cake on a laid table; the chocolates and berries are the code."
+      }
+    },
+    "editor": {
+      "tabsLabel": "Scene settings",
+      "tabs": { "link": "Link", "scene": "Scene", "style": "Style" },
+      "steps": {
+        "link": "Step 1 · What the code opens",
+        "scene": "Step 2 · Pick a scene",
+        "style": "Step 3 · Make it yours"
+      },
+      "next": { "scene": "Pick a scene", "style": "Colour, light and frame" },
+      "scansOpen": "Scans open {host}",
+      "shuffle": "Shuffle",
+      "combinations": "{count, number} combinations",
+      "seeCode": "See the code",
+      "colour": "Colour",
+      "light": "Light",
+      "frame": "Frame",
+      "sky": "In the air",
+      "lights": { "day": "Day", "golden": "Golden hour", "night": "Night" },
+      "skies": { "none": "Nothing", "snow": "Snow", "petals": "Petals", "leaves": "Leaves", "fireflies": "Fireflies" },
+      "colours": {
+        "village": { "mixed": "Mixed", "slate": "Slate", "terracotta": "Terracotta", "forest": "Forest", "midnight": "Midnight", "heather": "Heather" },
+        "cake": { "mixed": "Mixed", "chocolate": "Chocolate", "berry": "Berry", "blueberry": "Blueberry", "pistachio": "Pistachio", "noir": "Noir" }
+      },
+      "frames": {
+        "village": { "wall": "Stone wall", "garland": "Pine garland", "moat": "Frozen moat" },
+        "cake": { "macarons": "Macarons", "ribbon": "Ribbon and pearls", "flowers": "Sugar flowers" }
       }
     },
     "tool": {

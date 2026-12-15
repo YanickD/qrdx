@@ -6,7 +6,6 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import {
   Band,
-  Crumbs,
   Faq,
   Row,
   SectionHead,
@@ -34,7 +33,7 @@ const FACTS = ["static", "stored", "hash"] as const;
 const STEPS = ["link", "scene", "turn", "share"] as const;
 
 /** The client components' catalog parts (components/scene/qr-scenes-*.tsx). */
-const TOOL_MESSAGES = ["qrScenes.tool", "qrScenes.scenes"];
+const TOOL_MESSAGES = ["qrScenes.tool", "qrScenes.scenes", "qrScenes.editor"];
 
 export default async function QrScenesPage() {
   const locale = await requireLocale();
@@ -91,20 +90,10 @@ export default async function QrScenesPage() {
           ],
         }}
       />
-      {/* The stage: the scene full-bleed under the header, the bar on it */}
+      {/* The editor: the panel and the 3D stage under the header */}
       <section aria-label={t("toolLabel")} data-qr-scenes-tool="">
         <ClientMessages namespaces={TOOL_MESSAGES}>
-          <QrScenesTool>
-            <Crumbs
-              crumbs={[
-                { name: common("home"), path: "/" },
-                { name: common("tools"), path: "/tools" },
-                { name: t("crumb"), path: "/qr-scenes" },
-              ]}
-            />
-            <h1>{t("title")}</h1>
-            <p>{t("stageLede")}</p>
-          </QrScenesTool>
+          <QrScenesTool title={<h1>{t("title")}</h1>} />
         </ClientMessages>
       </section>
 

@@ -9,7 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
-import type { SceneId } from "./scenes";
+import type { SceneChoice } from "./catalog";
 import type { FrameRect, Stage } from "./stage";
 
 // The /qr-scenes page's 3D view (qr-scenes-tool.tsx): one canvas filling
@@ -166,6 +166,7 @@ function createTurnControl(report: {
 type TurnControl = ReturnType<typeof createTurnControl>;
 
 export function SceneView({
+  choice,
   faced,
   frame,
   handleRef,
@@ -174,9 +175,10 @@ export function SceneView({
   onPhase,
   onUnavailable,
   reduced,
-  scene,
   sceneName,
 }: {
+  /** The scene, colour, frame, light and sky (scene and frame rebuild; the rest apply in place) */
+  choice: SceneChoice;
   /** Where the code goes when it faces you (clear of the cookie banner too) */
   faced: FrameRect | null;
   /** Where on the canvas the scene sits, clear of the controls (CSS px) */
@@ -189,7 +191,6 @@ export function SceneView({
   /** WebGL failed after all, or the scene didn't load: show the still fallback. */
   onUnavailable: () => void;
   reduced: boolean;
-  scene: SceneId;
   sceneName: string;
 }) {
   const t = useTranslations("qrScenes.tool");
@@ -213,6 +214,10 @@ export function SceneView({
   );
   const unavailableRef = useRef(onUnavailable);
   const frameRef = useRef({ frame, faced });
+  const choiceRef = useRef(choice);
+  useEffect(() => {
+    choiceRef.current = choice;
+  }, [choice]);
   const drag = useRef<{
     from: number;
     id: number;
@@ -250,8 +255,9 @@ export function SceneView({
         if (cancelled) return;
         try {
           stage = createStage(canvas, {
+            choice: choiceRef.current,
             link,
-            scene: SCENES[scene],
+            scene: SCENES[choiceRef.current.scene],
             motion: !reduced,
           });
         } catch (error) {
@@ -275,7 +281,17 @@ export function SceneView({
       stageRef.current = null;
       stage?.dispose();
     };
-  }, [control, link, scene, reduced]);
+  }, [control, link, choice.scene, choice.frame, reduced]);
+
+  // Colour, light and sky change the scene in place
+  useEffect(() => {
+    stageRef.current?.setOptions({
+      colour: choice.colour,
+      light: choice.light,
+      sky: choice.sky,
+    });
+    control.redraw();
+  }, [control, choice.colour, choice.light, choice.sky]);
 
   // Draw only while the canvas is on screen and the tab is visible.
   useEffect(() => {

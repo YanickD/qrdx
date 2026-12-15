@@ -867,8 +867,8 @@ export const village: SceneDefinition = {
       shape: {
         exponent: 3.2,
         foot: size / 2 + 0.45,
-        levels: Math.min(26, Math.max(9, Math.round(size / 2.05))),
-        step: 1.05,
+        levels: Math.min(24, Math.max(8, Math.round(size / 2.3))),
+        step: 0.85,
         topRadius: 2.2,
       },
     });

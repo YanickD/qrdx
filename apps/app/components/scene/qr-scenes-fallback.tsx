@@ -16,10 +16,13 @@ export const sceneExampleSrc = (scene: SceneId) =>
  * one above the other on phones.
  */
 export function SceneFallback({
+  accent,
   link,
   scene,
   sceneName,
 }: {
+  /** The frame's colour: the plain code is drawn inside a flat frame of it */
+  accent: string;
   link: string;
   scene: SceneId;
   sceneName: string;
@@ -55,6 +58,7 @@ export function SceneFallback({
       <div className="qs-fallback-pair">
         <figure>
           {code ? (
+            <span className="qs-fallback-frame" style={{ borderColor: accent }}>
             <img
               alt={t("fallbackCode")}
               data-plain-code=""
@@ -62,6 +66,7 @@ export function SceneFallback({
               src={code}
               width={1024}
             />
+            </span>
           ) : (
             <div aria-hidden className="qs-fallback-blank" />
           )}
