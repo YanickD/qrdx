@@ -5,7 +5,9 @@ import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import { createSnowfall, type Effect } from "./effects";
+import type { LightId, SkyId } from "./catalog";
+import { createSky, createSnowfall, type Effect } from "./effects";
+import { LIGHT_PRESETS } from "./lights";
 import { getSceneMatrix, QUIET_ZONE } from "./matrix";
 import { mergeByMaterial } from "./merge";
 import { partitionDark } from "./partition";
@@ -44,6 +46,8 @@ export interface Stage {
   setFrame: (frame: FrameRect | null, faced?: FrameRect | null) => void;
   /** 0 = at an angle, 1 = facing the viewer (the readable code) */
   setTurn: (turn: number) => void;
+  /** Colour, light and sky: no rebuild (a new frame or scene builds a new stage) */
+  setOptions: (options: { colour: string; light: LightId; sky: SkyId }) => void;
   /**
    * Draws the current view once at `width` × `height` pixels, filling the
    * picture, and returns it as a PNG data URL (for downloads); the canvas
@@ -53,6 +57,8 @@ export interface Stage {
 }
 
 export interface StageOptions {
+  /** The scene's colour, frame, light and sky (catalog.ts); hero scenes only */
+  choice?: { colour: string; frame: string; light: LightId; sky: SkyId };
   link: string;
   /** False for reduced motion: no falling snow, smoke or twinkle */
   motion?: boolean;
@@ -68,7 +74,7 @@ const smooth = (from: number, to: number, t: number) => {
 
 export function createStage(
   canvas: HTMLCanvasElement,
-  { link, motion = true, scene: definition }: StageOptions,
+  { choice, link, motion = true, scene: definition }: StageOptions,
 ): Stage {
   const matrix = getSceneMatrix(link);
   const rand = createRandom(seedFrom(`${definition.id}:${link}`));
@@ -132,6 +138,11 @@ export function createStage(
     }
   }
   const built = definition.build({
+    choice: choice && {
+      colour: choice.colour,
+      frame: choice.frame,
+      light: choice.light,
+    },
     blocks,
     dark: matrix.dark,
     motion,
@@ -168,7 +179,28 @@ export function createStage(
     far: 260,
   });
 
-  const snowCount = motion ? (hero?.snowfall ?? definition.snow) : 0;
+  // The air: a hero scene's sky (snow, petals, leaves, fireflies), swapped
+  // by setOptions; an older scene's own snow
+  let skyEffect: Effect | null = null;
+  const setSky = (sky: SkyId) => {
+    if (skyEffect) {
+      scene.remove(skyEffect.object);
+      skyEffect.object.geometry.dispose();
+      (skyEffect.object.material as THREE.Material).dispose();
+      effects.splice(effects.indexOf(skyEffect), 1);
+      skyEffect = null;
+    }
+    if (!motion || sky === "none") {
+      return;
+    }
+    skyEffect = createSky(sky, { width: reach * 2.2, height: reach * 1.5, bottom: -1 });
+    scene.add(skyEffect.object);
+    effects.push(skyEffect);
+  };
+  if (hero && choice) {
+    setSky(choice.sky);
+  }
+  const snowCount = motion && !hero ? definition.snow : 0;
   if (snowCount > 0) {
     const fall = createSnowfall({
       count: snowCount,
@@ -217,6 +249,27 @@ export function createStage(
     composer.addPass(new OutputPass());
   }
 
+  let preset = LIGHT_PRESETS[choice?.light ?? "golden"];
+  const angledSun = new THREE.Color();
+  const facedSun = new THREE.Color();
+  const angledSky = new THREE.Color();
+  const facedSky = new THREE.Color();
+  const applyPreset = () => {
+    angledSun.setHex(preset.sun.color);
+    facedSun.setHex(preset.faced.sunColor);
+    angledSky.setHex(preset.sky.color);
+    facedSky.setHex(preset.faced.skyColor);
+    hemisphere.groundColor.setHex(preset.sky.ground);
+    renderer.toneMappingExposure = preset.exposure;
+    if (hero) {
+      (scene.background as THREE.Texture | null)?.dispose();
+      scene.background = createBackdrop(preset.backdrop.top, preset.backdrop.bottom);
+    }
+    if (bloom) {
+      bloom.threshold = preset.bloom.threshold;
+      bloom.radius = preset.bloom.radius;
+    }
+  };
   const sunColor = new THREE.Color(definition.sun.color);
   const white = new THREE.Color(0xff_ff_ff);
   let turn = 0;
@@ -258,6 +311,11 @@ export function createStage(
   };
 
   const angledView = angledFit(definition, framePoints);
+  /** Facing you, the view shows the whole tile with its frame */
+  const faceRadius = (parts.userData.faceRadius as number | undefined) ?? half;
+  if (hero) {
+    applyPreset();
+  }
 
   const applyTurn = () => {
     const t = turn;
@@ -273,7 +331,7 @@ export function createStage(
     const angledRadius = hero
       ? angledView.radius(aspect) * (aspect < 0.9 ? 0.86 : 1)
       : half * angled.zoom;
-    const radius = lerp(angledRadius, half, t);
+    const radius = lerp(angledRadius, faceRadius, t);
     const pitch = lerp(angled.pitch, 90, t);
     const yaw = lerp(angled.yaw, 0, t);
     const tanV = Math.tan((fov / 2) * DEG);
@@ -315,13 +373,18 @@ export function createStage(
     }
 
     // The sun climbs overhead, so no shadow falls on a light module
-    const elevation = lerp(definition.sun.elevation, 90, t) * DEG;
-    sun.color.copy(sunColor).lerp(white, t);
+    const elevation =
+      lerp(hero ? preset.sun.elevation : definition.sun.elevation, 90, t) * DEG;
     if (hero) {
-      hemisphere.color.copy(skyColor).lerp(white, t);
-      sun.intensity = lerp(hero.light.sunAngled, hero.light.sunFaced, t);
-      hemisphere.intensity = lerp(hero.light.skyAngled, hero.light.skyFaced, t);
+      // The mood eases into a top light bright enough to read the code
+      const k = smooth(0.2, 0.95, t);
+      sun.color.copy(angledSun).lerp(facedSun, k);
+      hemisphere.color.copy(angledSky).lerp(facedSky, k);
+      sun.intensity = lerp(preset.sun.intensity, preset.faced.sun, k);
+      hemisphere.intensity = lerp(preset.sky.intensity, preset.faced.sky, k);
+      scene.environmentIntensity = lerp(preset.environment, preset.faced.environment, k);
     } else {
+      sun.color.copy(sunColor).lerp(white, t);
       const dim = lerp(definition.angledLight ?? 1, 1, t);
       hemisphere.intensity =
         (definition.hemisphere.intensity +
@@ -329,7 +392,7 @@ export function createStage(
         dim;
       sun.intensity = definition.sun.intensity * dim;
     }
-    const azimuth = definition.sun.azimuth * DEG;
+    const azimuth = (hero ? preset.sun.azimuth : definition.sun.azimuth) * DEG;
     sun.position.set(
       Math.cos(elevation) * Math.sin(azimuth) * 120,
       Math.sin(elevation) * 120,
@@ -342,7 +405,7 @@ export function createStage(
       effect.setOpacity(left);
     }
     if (bloom && hero) {
-      bloom.strength = hero.bloom.strength * (1 - smooth(0.45, 0.9, t));
+      bloom.strength = preset.bloom.strength * (1 - smooth(0.45, 0.9, t));
       bloom.enabled = bloom.strength > 0.001;
     }
   };
@@ -412,6 +475,16 @@ export function createStage(
       applyTurn();
       draw();
       return url;
+    },
+    setOptions(options) {
+      preset = LIGHT_PRESETS[options.light];
+      applyPreset();
+      (parts.userData.applyOptions as
+        | ((o: { colour: string; light: LightId }) => void)
+        | undefined)?.({ colour: options.colour, light: options.light });
+      setSky(options.sky);
+      scaleEffects(viewport.height * pixelRatio);
+      applyTurn();
     },
     setFrame(next, faced) {
       const usable = (rect?: FrameRect | null) =>

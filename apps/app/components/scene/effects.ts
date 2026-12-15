@@ -202,3 +202,137 @@ export function createSmoke(
     },
   };
 }
+
+/** What can be in the air (components/scene/catalog.ts SKY_IDS, less "none"). */
+const SKY_KINDS = {
+  snow: { count: 520, size: 0.16, fall: [0.35, 0.8], sway: 0.35, colors: [0xff_ff_ff], shape: "dot", glow: false },
+  petals: { count: 240, size: 0.24, fall: [0.2, 0.45], sway: 0.7, colors: [0xf7_c6_d4, 0xfb_dd_e6, 0xf2_a9_c0], shape: "petal", glow: false },
+  leaves: { count: 200, size: 0.26, fall: [0.25, 0.5], sway: 0.8, colors: [0xd9_8a_3a, 0xc2_5a_2a, 0xe6_b4_4a, 0x8f_9a_3a], shape: "leaf", glow: false },
+  fireflies: { count: 110, size: 0.15, fall: [0, 0], sway: 0.9, colors: [0xf6_f2_8a, 0xe8_f6_9a], shape: "dot", glow: true },
+} as const;
+
+export type SkyKind = keyof typeof SKY_KINDS;
+
+function spriteFor(shape: "dot" | "petal" | "leaf"): THREE.CanvasTexture {
+  if (shape === "dot") {
+    return softDot();
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = 64;
+  canvas.height = 64;
+  const context = canvas.getContext("2d");
+  if (context) {
+    context.fillStyle = "#fff";
+    context.beginPath();
+    if (shape === "petal") {
+      context.ellipse(32, 32, 13, 24, 0, 0, Math.PI * 2);
+    } else {
+      context.moveTo(32, 4);
+      context.quadraticCurveTo(58, 30, 32, 60);
+      context.quadraticCurveTo(6, 30, 32, 4);
+    }
+    context.fill();
+  }
+  return new THREE.CanvasTexture(canvas);
+}
+
+/**
+ * Things in the air: snow, petals, leaves (they fall and tumble) or
+ * fireflies (they wander and pulse), in a box `width` wide and `height`
+ * tall. Sizes are world units.
+ */
+export function createSky(
+  kind: SkyKind,
+  { width, height, bottom = 0 }: { bottom?: number; height: number; width: number },
+): Effect {
+  const spec = SKY_KINDS[kind];
+  const rand = createRandom(31);
+  const seeds = new Float32Array(spec.count * 4);
+  const colours = new Float32Array(spec.count * 3);
+  const colour = new THREE.Color();
+  for (let i = 0; i < spec.count; i++) {
+    seeds[i * 4] = (rand() - 0.5) * width;
+    seeds[i * 4 + 1] = rand() * height;
+    seeds[i * 4 + 2] = (rand() - 0.5) * width;
+    seeds[i * 4 + 3] = rand();
+    colour.setHex(spec.colors[Math.floor(rand() * spec.colors.length)]);
+    colours.set([colour.r, colour.g, colour.b], i * 3);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(spec.count * 3), 3));
+  geometry.setAttribute("seed", new THREE.BufferAttribute(seeds, 4));
+  geometry.setAttribute("tint", new THREE.BufferAttribute(colours, 3));
+  const material = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: spec.glow ? THREE.AdditiveBlending : THREE.NormalBlending,
+    uniforms: {
+      uTime: { value: 0 },
+      uOpacity: { value: 1 },
+      uHeight: { value: height },
+      uBottom: { value: bottom },
+      uSize: { value: spec.size },
+      uScale: { value: 1 },
+      uFall: { value: new THREE.Vector2(spec.fall[0], spec.fall[1]) },
+      uSway: { value: spec.sway },
+      uGlow: { value: spec.glow ? 1 : 0 },
+      uMap: { value: spriteFor(spec.shape) },
+    },
+    vertexShader: /* glsl */ `
+      attribute vec4 seed;
+      attribute vec3 tint;
+      uniform float uTime, uHeight, uBottom, uSize, uScale, uSway, uGlow;
+      uniform vec2 uFall;
+      varying float vFade;
+      varying float vSpin;
+      varying vec3 vTint;
+      void main() {
+        float speed = mix(uFall.x, uFall.y, seed.w);
+        float y = mod(seed.y - uTime * speed, uHeight);
+        float wander = uGlow * 0.6;
+        vec3 p = vec3(
+          seed.x + sin(uTime * 0.5 + seed.w * 40.0) * uSway + sin(uTime * 0.23 + seed.w * 9.0) * wander,
+          uBottom + y + sin(uTime * 0.31 + seed.w * 17.0) * wander,
+          seed.z + cos(uTime * 0.37 + seed.w * 23.0) * uSway
+        );
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mv;
+        float perspective = projectionMatrix[3][3] == 1.0 ? 1.0 : 1.0 / -mv.z;
+        float pulse = uGlow > 0.5 ? 0.55 + 0.45 * sin(uTime * 2.1 + seed.w * 30.0) : 1.0;
+        gl_PointSize = uSize * (0.6 + seed.w * 0.6) * projectionMatrix[1][1] * perspective * uScale;
+        vFade = smoothstep(0.0, 0.08, y / uHeight) * (1.0 - smoothstep(0.85, 1.0, y / uHeight)) * pulse;
+        vSpin = uTime * (0.6 + seed.w) + seed.w * 6.28;
+        vTint = tint;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform sampler2D uMap;
+      uniform float uOpacity, uGlow;
+      varying float vFade;
+      varying float vSpin;
+      varying vec3 vTint;
+      void main() {
+        vec2 c = gl_PointCoord - 0.5;
+        float s = sin(vSpin), k = cos(vSpin);
+        vec2 r = vec2(k * c.x - s * c.y, s * c.x + k * c.y) + 0.5;
+        float a = texture2D(uMap, r).a * uOpacity * vFade * 0.9;
+        if (a < 0.01) discard;
+        gl_FragColor = vec4(vTint * (1.0 + uGlow * 1.5), a);
+      }
+    `,
+  });
+  const object = new THREE.Points(geometry, material);
+  object.frustumCulled = false;
+  object.userData.keep = true;
+  object.userData.effect = true;
+  return {
+    object,
+    setOpacity(opacity) {
+      material.uniforms.uOpacity.value = opacity;
+      object.visible = opacity > 0.01;
+    },
+    update(time) {
+      material.uniforms.uTime.value = time;
+    },
+  };
+}

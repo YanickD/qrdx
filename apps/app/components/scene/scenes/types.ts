@@ -6,6 +6,8 @@ export interface BuildContext {
   blocks: Block[];
   /** The code's modules, row by row, `true` for dark (no quiet zone) */
   dark: readonly (readonly boolean[])[];
+  /** The options that need a rebuild (the frame) and the first colour and light */
+  choice?: { colour: string; frame: string; light: import("../catalog").LightId };
   /** False for reduced motion (and in tests): no smoke or other movement */
   motion?: boolean;
   rand: () => number;

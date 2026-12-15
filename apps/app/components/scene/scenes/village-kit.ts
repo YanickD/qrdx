@@ -192,12 +192,16 @@ export interface VillageKit {
   hedge: THREE.MeshStandardMaterial;
   ink: THREE.MeshStandardMaterial;
   iron: THREE.Material;
+  /** Bows and the tile's trim line */
+  ribbon: THREE.MeshStandardMaterial;
+  /** Pale enamel lamp caps (the colourful dots on light modules from above) */
+  caps: THREE.MeshStandardMaterial[];
   /** Lamp glass: bright enough to bloom; a few, so they twinkle out of step */
   lamps: THREE.MeshStandardMaterial[];
   /** Lit windows: warm, below the bloom (hundreds of halos would haze the roofs) */
   lights: THREE.MeshStandardMaterial[];
   needles: THREE.MeshStandardMaterial;
-  plasters: THREE.Material[];
+  plasters: THREE.MeshStandardMaterial[];
   rock: THREE.Material;
   shutters: THREE.Material[];
   slates: THREE.MeshStandardMaterial[];
@@ -274,6 +278,8 @@ export function createVillageKit(rand: () => number): VillageKit {
     hedge,
     ink,
     iron: standard(0x23_25_29, { roughness: 0.5, metalness: 0.4 }),
+    caps: [0, 1, 2, 3].map(() => standard(0xf6_e7_c8, { roughness: 0.5 })),
+    ribbon: standard(0xb0_2a_30, { roughness: 0.55 }),
     lamps: [0, 1, 2].map(
       () =>
         new THREE.MeshStandardMaterial({
@@ -581,6 +587,7 @@ export function lantern(
   kit: VillageKit,
   light: THREE.Material,
   height = 0.5,
+  capMaterial: THREE.Material = kit.snow,
 ): THREE.Group {
   const group = new THREE.Group();
   const post = new THREE.Mesh(
@@ -592,7 +599,8 @@ export function lantern(
   const roof = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.07, 4), kit.iron);
   roof.rotation.y = Math.PI / 4;
   roof.position.y = height + 0.145;
-  const cap = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.07, 8), kit.snow);
+  // The cap is all a camera sees from above: snow, or a pale enamel colour
+  const cap = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.07, 8), capMaterial);
   cap.position.y = height + 0.17;
   group.add(post, glass, roof, cap);
   return group;

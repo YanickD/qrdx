@@ -1,0 +1,105 @@
+// The /qr-scenes options as data (pure: no DOM, no three.js), so the page,
+// its share links and the tests read one list. Each scene has its own
+// palettes and frames; the light and the sky are shared.
+
+/** The hero scenes, in the picker's order. */
+export const HERO_IDS = ["village", "cake"] as const;
+export type HeroId = (typeof HERO_IDS)[number];
+
+/** Light: the scene's mood at an angle; it eases to a readable top light as it faces you. */
+export const LIGHT_IDS = ["day", "golden", "night"] as const;
+export type LightId = (typeof LIGHT_IDS)[number];
+
+/** Gentle things in the air at an angle; thinned to nothing as it faces you. */
+export const SKY_IDS = ["none", "snow", "petals", "leaves", "fireflies"] as const;
+export type SkyId = (typeof SKY_IDS)[number];
+
+/** Each scene's palettes (the first is "mixed") and frames, by id. */
+export const HERO_CHOICES = {
+  village: {
+    colours: ["mixed", "slate", "terracotta", "forest", "midnight", "heather"],
+    frames: ["wall", "garland", "moat"],
+    defaults: { colour: "mixed", frame: "wall", light: "golden", sky: "snow" },
+  },
+  cake: {
+    colours: ["mixed", "chocolate", "berry", "blueberry", "pistachio", "noir"],
+    frames: ["macarons", "ribbon", "flowers"],
+    defaults: { colour: "mixed", frame: "macarons", light: "day", sky: "none" },
+  },
+} as const satisfies Record<
+  HeroId,
+  {
+    colours: readonly string[];
+    defaults: { colour: string; frame: string; light: LightId; sky: SkyId };
+    frames: readonly string[];
+  }
+>;
+
+export interface SceneChoice {
+  colour: string;
+  frame: string;
+  light: LightId;
+  scene: HeroId;
+  sky: SkyId;
+}
+
+/** The scene a page opens on. */
+export const DEFAULT_HERO: HeroId = "village";
+
+/** A scene's default choice. */
+export function defaultChoice(scene: HeroId = DEFAULT_HERO): SceneChoice {
+  return { scene, ...HERO_CHOICES[scene].defaults };
+}
+
+/** Every combination the editor offers (scenes × their palettes × frames × lights × skies). */
+export const COMBINATION_COUNT = HERO_IDS.reduce(
+  (total, id) =>
+    total +
+    HERO_CHOICES[id].colours.length *
+      HERO_CHOICES[id].frames.length *
+      LIGHT_IDS.length *
+      SKY_IDS.length,
+  0,
+);
+
+export const isHeroId = (value: unknown): value is HeroId =>
+  (HERO_IDS as readonly unknown[]).includes(value);
+
+/**
+ * A choice from loose values (a share link's query): unknown or missing
+ * values fall back to the scene's defaults, one by one.
+ */
+export function resolveChoice(values: {
+  colour?: string | null;
+  frame?: string | null;
+  light?: string | null;
+  scene?: string | null;
+  sky?: string | null;
+}): SceneChoice {
+  const scene = isHeroId(values.scene) ? values.scene : DEFAULT_HERO;
+  const base = defaultChoice(scene);
+  const { colours, frames } = HERO_CHOICES[scene];
+  const pick = <T extends string>(list: readonly T[], value: unknown, fallback: T) =>
+    (list as readonly unknown[]).includes(value) ? (value as T) : fallback;
+  return {
+    scene,
+    colour: pick(colours as readonly string[], values.colour, base.colour),
+    frame: pick(frames as readonly string[], values.frame, base.frame),
+    light: pick(LIGHT_IDS, values.light, base.light),
+    sky: pick(SKY_IDS, values.sky, base.sky),
+  };
+}
+
+/** A random combination (the editor's Shuffle), from `rand` in [0, 1). */
+export function shuffleChoice(rand: () => number = Math.random): SceneChoice {
+  const one = <T>(list: readonly T[]) => list[Math.floor(rand() * list.length)] as T;
+  const scene = one(HERO_IDS);
+  const { colours, frames } = HERO_CHOICES[scene];
+  return {
+    scene,
+    colour: one(colours as readonly string[]),
+    frame: one(frames as readonly string[]),
+    light: one(LIGHT_IDS),
+    sky: one(SKY_IDS),
+  };
+}

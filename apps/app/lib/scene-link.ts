@@ -2,17 +2,25 @@
 // components/scene/qr-scenes-tool.tsx). Pure: no DOM, no three.js.
 //
 // The scene is a plain static code for the link exactly as typed (trimmed):
-// never normalised, shortened or sent anywhere. A share link carries it in
-// the URL hash (#scene=…&link=…), which browsers never send to a server, so
-// it reaches no server log; nothing is stored.
+// never normalised, shortened or sent anywhere. A share link carries the
+// combination in readable query parameters (?scene=cake&colour=berry&…) and
+// the link in the URL hash (#link=…), which browsers never send to a server,
+// so the link reaches no server log; nothing is stored.
 
-import type { SceneId } from "@/components/scene/scenes";
+import {
+  DEFAULT_HERO,
+  type HeroId,
+  HERO_IDS,
+  isHeroId,
+  resolveChoice,
+  type SceneChoice,
+} from "@/components/scene/catalog";
 
-/** The scenes in the picker's order (components/scene/scenes/index.ts). */
-export const SCENE_IDS = ["village"] as const satisfies readonly SceneId[];
+/** The scenes in the picker's order (components/scene/catalog.ts). */
+export const SCENE_IDS = HERO_IDS;
 
-/** The scene a page opens on without one in its hash. */
-export const DEFAULT_SCENE: SceneId = "village";
+/** The scene a page opens on without one in its address. */
+export const DEFAULT_SCENE: HeroId = DEFAULT_HERO;
 
 /** Longest link a scene takes, in characters, so the code stays readable as a scene. */
 export const SCENE_LINK_MAX = 300;
@@ -31,8 +39,8 @@ export type SceneLinkResult =
   | { ok: false; reason: SceneLinkError };
 
 /** Whether `value` is one of the scenes' ids. */
-export function isSceneId(value: unknown): value is SceneId {
-  return (SCENE_IDS as readonly unknown[]).includes(value);
+export function isSceneId(value: unknown): value is HeroId {
+  return isHeroId(value);
 }
 
 /**
@@ -66,32 +74,23 @@ export function parseSceneLink(input: string): SceneLinkResult {
   return { ok: true, link };
 }
 
-/**
- * The share link's hash: `#scene=village&link=https%3A%2F%2F…`. Without a
- * link (the page's example), the scene alone.
- */
-export function encodeSceneHash({
-  link,
-  scene,
-}: {
-  link?: string;
-  scene: SceneId;
-}): string {
-  const params = new URLSearchParams({ scene });
-  if (link) params.set("link", link);
-  return `#${params.toString()}`;
+/** The share link's hash: `#link=https%3A%2F%2F…`; none without a link (the page's example). */
+export function encodeSceneHash({ link }: { link?: string }): string {
+  return link ? `#${new URLSearchParams({ link }).toString()}` : "";
 }
 
 /**
- * Reads a share link's hash (with or without its `#`). Only valid values
- * come back: a link that passes parseSceneLink, and one of the scenes' ids.
+ * Reads a share link's hash (with or without its `#`). Only a link that
+ * passes parseSceneLink comes back. Links shared before the options moved to
+ * the query carried the scene here too (`#scene=…&link=…`): a scene that is
+ * still one of ours is read as well.
  */
 export function decodeSceneHash(hash: string): {
   link?: string;
-  scene?: SceneId;
+  scene?: HeroId;
 } {
   const params = new URLSearchParams(hash.replace(/^#/, ""));
-  const result: { link?: string; scene?: SceneId } = {};
+  const result: { link?: string; scene?: HeroId } = {};
   const scene = params.get("scene");
   if (isSceneId(scene)) result.scene = scene;
   const typed = params.get("link");
@@ -100,4 +99,28 @@ export function decodeSceneHash(hash: string): {
     if (parsed.ok) result.link = parsed.link;
   }
   return result;
+}
+
+/** The query naming a combination: `?scene=cake&colour=berry&light=night&frame=ribbon&sky=petals`. */
+export function encodeSceneQuery(choice: SceneChoice): string {
+  const params = new URLSearchParams({
+    scene: choice.scene,
+    colour: choice.colour,
+    light: choice.light,
+    frame: choice.frame,
+    sky: choice.sky,
+  });
+  return `?${params.toString()}`;
+}
+
+/** A combination from a query (with or without its `?`); unknown values fall back to defaults. */
+export function decodeSceneQuery(search: string): SceneChoice {
+  const params = new URLSearchParams(search.replace(/^\?/, ""));
+  return resolveChoice({
+    scene: params.get("scene"),
+    colour: params.get("colour"),
+    light: params.get("light"),
+    frame: params.get("frame"),
+    sky: params.get("sky"),
+  });
 }

@@ -25,18 +25,12 @@ export interface Terrain {
   /** The height of the ground at a world point */
   heightAt: (x: number, z: number) => number;
   levels: number;
-  /** The dark plinth's blue line (it tucks in with the plinth) */
-  line: THREE.Mesh;
   /** Highest and lowest ground under a rectangle */
   maxIn: (rect: Rect) => number;
   minIn: (rect: Rect) => number;
   object: THREE.Group;
-  /** The dark plinth under the base (it tucks in as the scene faces you) */
-  plinth: THREE.Mesh;
-  /** The base's radius (the round plinth the hill stands on) */
+  /** The hill's foot (its widest terrace) */
   radius: number;
-  /** The soft shadow under the base (it fades as the scene faces you) */
-  shadow: THREE.Mesh;
   /** How far terrace `k`'s wall is from the summit at `angle` */
   radiusAt: (k: number, angle: number) => number;
   /** Height of one terrace */
@@ -57,7 +51,16 @@ export function createTerrain({
   rand,
   size,
   summit,
+  shape,
 }: {
+  /** The hill: its terraces, their height, its foot and how square the foot is */
+  shape: {
+    exponent: number;
+    foot: number;
+    levels: number;
+    step: number;
+    topRadius: number;
+  };
   /**
    * Squares that must be flat (the courtyards, the garden): each sits at
    * the hill's level at its middle, and the terraces above it bend round it
@@ -71,12 +74,12 @@ export function createTerrain({
   summit: { x: number; z: number };
 }): Terrain {
   const group = new THREE.Group();
-  const levels = Math.min(20, Math.max(8, Math.round(size / 2.5)));
-  const step = 0.95;
-  const topRadius = 2.5;
+  const levels = shape.levels;
+  const step = shape.step;
+  const topRadius = shape.topRadius;
   // The hill's foot: a rounded blob a little past the code's sides
-  const foot = half * 1.08;
-  const exponent = 2.6;
+  const foot = shape.foot;
+  const exponent = shape.exponent;
   const toFoot = (angle: number) => {
     const ux = Math.cos(angle);
     const uz = Math.sin(angle);
@@ -231,69 +234,7 @@ export function createTerrain({
     group.add(wall);
   }
 
-  // The base: a round of snowy meadow, its cut side showing the earth, on
-  // a dark plinth with one blue line
-  const radius = Math.max(half * Math.SQRT2 + 2.2, foot * 1.18 + 1.5);
-  const meadow = new THREE.Mesh(new THREE.CircleGeometry(radius, 160), kit.snow);
-  meadow.rotation.x = -Math.PI / 2;
-  meadow.receiveShadow = true;
-  group.add(meadow);
-  const depth = 1.4;
-  const side = new THREE.Mesh(
-    new THREE.CylinderGeometry(radius, radius, depth, 192, 1, true),
-    kit.strata,
-  );
-  const strataMap = (kit.strata as THREE.MeshStandardMaterial).map;
-  if (strataMap) {
-    strataMap.repeat.set(Math.round((Math.PI * 2 * radius) / 9), 1);
-  }
-  side.position.y = -depth / 2;
-  side.receiveShadow = true;
-  side.userData.upright = true;
-  group.add(side);
-  const rim = new THREE.Mesh(
-    new THREE.TorusGeometry(radius - 0.02, 0.12, 8, 192),
-    kit.snow,
-  );
-  rim.rotation.x = Math.PI / 2;
-  rim.scale.set(1, 1, 0.7);
-  rim.position.y = -0.02;
-  // On the base's edge, past the code and its quiet zone (tests skip it)
-  rim.userData.offCode = true;
-  group.add(rim);
-  const plinthHeight = 0.55;
-  const plinth = new THREE.Mesh(
-    new THREE.CylinderGeometry(radius + 0.55, radius + 0.55, plinthHeight, 192),
-    kit.ink,
-  );
-  plinth.position.y = -depth - plinthHeight / 2;
-  plinth.receiveShadow = true;
-  plinth.userData.offCode = true;
-  // Drawn on its own: it narrows to tuck in under the meadow when faced
-  plinth.userData.keep = true;
-  group.add(plinth);
-  const line = new THREE.Mesh(
-    new THREE.CylinderGeometry(radius + 0.56, radius + 0.56, 0.045, 192, 1, true),
-    new THREE.MeshStandardMaterial({ color: 0x15_5d_fc, roughness: 0.5 }),
-  );
-  line.position.y = -depth - 0.12;
-  line.userData.upright = true;
-  line.userData.keep = true;
-  group.add(line);
-  const shadow = new THREE.Mesh(
-    new THREE.PlaneGeometry(radius * 2.9, radius * 2.9),
-    new THREE.MeshBasicMaterial({
-      map: contactShadow(),
-      transparent: true,
-      depthWrite: false,
-      toneMapped: false,
-    }),
-  );
-  shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = -depth - plinthHeight - 0.01;
-  shadow.renderOrder = -1;
-  shadow.userData.offCode = true;
-  group.add(shadow);
+  const radius = foot;
 
   function addPlatform(rect: Rect, ground: number): number {
     const top = ground + PLATFORM_RAISE;
@@ -335,11 +276,8 @@ export function createTerrain({
     maxIn: (rect) => sampleIn(rect, Math.max),
     minIn: (rect) => sampleIn(rect, Math.min),
     levels,
-    line,
-    plinth,
     radius,
     radiusAt,
-    shadow,
     step,
     summit,
     top: levels * step,
@@ -422,23 +360,4 @@ function terraceWall(
   geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   geometry.setIndex(index);
   return geometry;
-}
-
-/** A soft round shadow under the base. */
-function contactShadow(): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = 256;
-  canvas.height = 256;
-  const context = canvas.getContext("2d");
-  if (context) {
-    const gradient = context.createRadialGradient(128, 128, 60, 128, 128, 128);
-    gradient.addColorStop(0, "rgba(60,48,36,0.28)");
-    gradient.addColorStop(0.5, "rgba(60,48,36,0.1)");
-    gradient.addColorStop(1, "rgba(60,48,36,0)");
-    context.fillStyle = gradient;
-    context.fillRect(0, 0, 256, 256);
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
 }
