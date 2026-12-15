@@ -1,7 +1,11 @@
 import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
+import { cn } from "@repo/design-system/lib/utils";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GALLERY_FRAME } from "@/components/community/browse-geometry";
+import {
+  BROWSE_TOOLBAR,
+  GALLERY_FRAME,
+} from "@/components/community/browse-geometry";
 import { BrowseLayout } from "@/components/community/browse-layout";
 import {
   GALLERY_GRID,
@@ -188,14 +192,16 @@ export default async function CommunityAllPage({
           </ol>
         )}
         {art && artMatches.length > 0 && (
-          <section aria-labelledby="ready-art-matches" className="pt-8">
-            <div className="flex items-baseline justify-between gap-3 pb-4">
-              <h3
-                className="text-base font-semibold tracking-tight"
-                id="ready-art-matches"
-              >
-                Ready-made AI art
-              </h3>
+          <section aria-labelledby="ready-art-matches">
+            {/* A toolbar's row, as the list's own heading is, with a
+                hairline over it when item results come before it */}
+            <div
+              className={cn(
+                BROWSE_TOOLBAR,
+                cards.length > 0 && "border-t border-[var(--hc-line)]",
+              )}
+            >
+              <h2 id="ready-art-matches">Ready-made AI art</h2>
               {art.total > artMatches.length && (
                 <Link
                   className="text-sm underline underline-offset-2"
