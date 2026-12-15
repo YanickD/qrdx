@@ -1468,7 +1468,6 @@
   "qrScenes": {
     "metaTitle": "Scènes QR code en 3D",
     "metaDescription": "Collez un lien, choisissez une petite scène 3D et tournez-la face à vous : ses éléments s’alignent en un QR code fonctionnel pour votre lien. Gratuit, sans compte, et rien n’est stocké.",
-    "crumb": "Scènes QR code",
     "title": "Scènes QR code en 3D",
     "intro1": "Collez un lien et choisissez une petite scène 3D. En biais, c’est une scène ; tournez-la face à vous et ses éléments s’alignent en un QR code fonctionnel pour votre lien.",
     "intro2": "Partagez-la, ou téléchargez l’image pour la publier. C’est gratuit, sans compte, et rien de ce que vous saisissez n’est stocké.",
@@ -1507,24 +1506,6 @@
       "webglQuestion": "Pourquoi la scène ne s’affiche-t-elle pas ?",
       "webglAnswer": "Les scènes sont dessinées avec WebGL, que certains navigateurs et appareils désactivent. Sans lui, la page affiche votre code simple et une image fixe de la scène dessinée pour {host}."
     },
-    "scenes": {
-      "rooftops": {
-        "name": "Toits",
-        "line": "Un village sous la neige ; les toits d’ardoise forment le code."
-      },
-      "towers": {
-        "name": "Tours",
-        "line": "Un quartier de ville le soir ; les toits des tours forment le code."
-      },
-      "books": {
-        "name": "Livres",
-        "line": "Des piles de livres sur une table de lecture ; les couvertures forment le code."
-      },
-      "gifts": {
-        "name": "Cadeaux",
-        "line": "Des boîtes emballées sur du papier blanc ; les couvercles forment le code."
-      }
-    },
     "tool": {
       "linkLabel": "Votre lien",
       "linkPlaceholder": "https://",
@@ -1537,16 +1518,10 @@
         "notHttp": "Seuls les liens web (https:// ou http://) peuvent figurer dans une scène.",
         "tooLong": "Ce lien est trop long pour une scène. Utilisez-en un de {max, number} caractères maximum."
       },
-      "sceneLegend": "Scène",
       "canvasLabel": "Scène {scene}. Tournez-la face à vous",
       "loading": "Dessin de la scène",
-      "stateAngle": "En biais",
-      "stateTurning": "Rotation",
-      "stateFacing": "Face à vous : scannez-le",
       "turn": "Tourner face à moi",
       "turnBack": "Revenir",
-      "turnHint": "Cliquez ou touchez la scène, appuyez sur Espace, ou faites glisser votre doigt ou le curseur dessus.",
-      "shareLegend": "Partager",
       "copyLink": "Copier le lien",
       "copied": "Copié",
       "copyFailed": "Impossible de copier le lien. Copiez-le plutôt depuis la barre d’adresse.",

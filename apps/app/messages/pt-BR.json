@@ -1468,7 +1468,6 @@
   "qrScenes": {
     "metaTitle": "Cenas de QR code em 3D",
     "metaDescription": "Cole um link, escolha uma pequena cena 3D e gire-a de frente para você: as peças se alinham e formam um QR code funcional para o seu link. Grátis, sem conta e sem nada armazenado.",
-    "crumb": "Cenas de QR code",
     "title": "Cenas de QR code em 3D",
     "intro1": "Cole um link e escolha uma pequena cena 3D. De lado, é uma cena; gire-a de frente para você e as peças se alinham e formam um QR code funcional para o seu link.",
     "intro2": "Compartilhe ou baixe a imagem para postar. É grátis, não precisa de conta e nada do que você digita é armazenado.",
@@ -1507,24 +1506,6 @@
       "webglQuestion": "Por que não vejo a cena?",
       "webglAnswer": "As cenas são desenhadas com WebGL, que alguns navegadores e dispositivos desativam. Sem ele, a página mostra seu QR code simples e uma imagem estática da cena feita para {host}."
     },
-    "scenes": {
-      "rooftops": {
-        "name": "Telhados",
-        "line": "Uma vila sob a neve; os telhados de ardósia são o código."
-      },
-      "towers": {
-        "name": "Torres",
-        "line": "Um quarteirão da cidade ao anoitecer; os topos das torres são o código."
-      },
-      "books": {
-        "name": "Livros",
-        "line": "Pilhas de livros numa mesa de leitura; as capas são o código."
-      },
-      "gifts": {
-        "name": "Presentes",
-        "line": "Caixas embrulhadas sobre papel branco; as tampas são o código."
-      }
-    },
     "tool": {
       "linkLabel": "Seu link",
       "linkPlaceholder": "https://",
@@ -1537,16 +1518,10 @@
         "notHttp": "Só links da web (https:// ou http://) podem entrar numa cena.",
         "tooLong": "Esse link é longo demais para uma cena. Use um com até {max, number} caracteres."
       },
-      "sceneLegend": "Cena",
       "canvasLabel": "Cena {scene}. Vire de frente para você",
       "loading": "Desenhando a cena",
-      "stateAngle": "De lado",
-      "stateTurning": "Girando",
-      "stateFacing": "De frente: faça a leitura",
       "turn": "Virar de frente",
       "turnBack": "Virar de volta",
-      "turnHint": "Clique ou toque na cena, pressione Espaço ou arraste sobre ela.",
-      "shareLegend": "Compartilhar",
       "copyLink": "Copiar link",
       "copied": "Copiado",
       "copyFailed": "Não foi possível copiar o link. Copie pela barra de endereço.",

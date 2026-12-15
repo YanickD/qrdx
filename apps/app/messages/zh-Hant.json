@@ -1468,7 +1468,6 @@
   "qrScenes": {
     "metaTitle": "3D QR 碼場景",
     "metaDescription": "貼上連結，選一個小型 3D 場景，再把它轉到正面：場景的各個部分會對齊成一個可掃描的 QR 碼，指向你的連結。免費使用，不需帳號，也不會儲存任何內容。",
-    "crumb": "QR 碼場景",
     "title": "3D QR 碼場景",
     "intro1": "貼上連結，選一個小型 3D 場景。從斜角看是一個場景；把它轉到正面，各個部分就會對齊成一個可用的 QR 碼，指向你的連結。",
     "intro2": "你可以分享它，或下載圖片來發布。免費使用，不需帳號，你輸入的內容也不會被儲存。",
@@ -1507,24 +1506,6 @@
       "webglQuestion": "為什麼我看不到場景？",
       "webglAnswer": "場景是用 WebGL 繪製的，部分瀏覽器和裝置會將它關閉。沒有 WebGL 時，頁面會顯示你的單純 QR 碼，以及為 {host} 繪製的場景靜態圖片。"
     },
-    "scenes": {
-      "rooftops": {
-        "name": "屋頂",
-        "line": "雪中的村莊，石板屋頂就是 QR 碼。"
-      },
-      "towers": {
-        "name": "高塔",
-        "line": "傍晚的城市街區，塔樓屋頂就是 QR 碼。"
-      },
-      "books": {
-        "name": "書本",
-        "line": "閱讀桌上堆疊的書本，書封就是 QR 碼。"
-      },
-      "gifts": {
-        "name": "禮物",
-        "line": "白紙上包裝好的禮盒，盒蓋就是 QR 碼。"
-      }
-    },
     "tool": {
       "linkLabel": "你的連結",
       "linkPlaceholder": "https://",
@@ -1537,16 +1518,10 @@
         "notHttp": "場景只能使用網頁連結（https:// 或 http://）。",
         "tooLong": "這個連結太長，無法製作場景。請使用最多 {max, number} 個字元的連結。"
       },
-      "sceneLegend": "場景",
       "canvasLabel": "{scene}場景。請轉到正對你的角度",
       "loading": "正在繪製場景",
-      "stateAngle": "斜角",
-      "stateTurning": "轉動中",
-      "stateFacing": "已正對你：請掃描",
       "turn": "轉到正對你",
       "turnBack": "轉回去",
-      "turnHint": "點按場景、按下空白鍵，或在場景上拖曳。",
-      "shareLegend": "分享",
       "copyLink": "複製連結",
       "copied": "已複製",
       "copyFailed": "無法複製連結，請改從網址列複製。",

@@ -1468,7 +1468,6 @@
   "qrScenes": {
     "metaTitle": "3D 二维码场景",
     "metaDescription": "粘贴链接，选一个小型 3D 场景并转到正对你的角度：场景中的各个部分会对齐成一个可用的二维码，指向你的链接。免费，无需账号，也不会存储任何内容。",
-    "crumb": "二维码场景",
     "title": "3D 二维码场景",
     "intro1": "粘贴链接，选一个小型 3D 场景。从斜角看，它是一个场景；转到正对你的角度，各个部分就会对齐成一个可用的二维码，指向你的链接。",
     "intro2": "可以分享，也可以下载图片用于发布。免费，无需账号，你输入的内容也不会被存储。",
@@ -1507,24 +1506,6 @@
       "webglQuestion": "为什么看不到场景？",
       "webglAnswer": "场景使用 WebGL 绘制，而部分浏览器和设备会关闭 WebGL。关闭时，页面会显示你的普通二维码，以及为 {host} 绘制的场景静态图片。"
     },
-    "scenes": {
-      "rooftops": {
-        "name": "屋顶",
-        "line": "雪中的村庄，石板屋顶就是二维码。"
-      },
-      "towers": {
-        "name": "高楼",
-        "line": "傍晚的城市街区，楼顶就是二维码。"
-      },
-      "books": {
-        "name": "书本",
-        "line": "阅读桌上成堆的书，书封就是二维码。"
-      },
-      "gifts": {
-        "name": "礼物",
-        "line": "白纸上包好的礼盒，盒盖就是二维码。"
-      }
-    },
     "tool": {
       "linkLabel": "你的链接",
       "linkPlaceholder": "https://",
@@ -1537,16 +1518,10 @@
         "notHttp": "场景中只能使用网页链接（https:// 或 http://）。",
         "tooLong": "该链接太长，无法用于场景。请使用最多 {max, number} 个字符的链接。"
       },
-      "sceneLegend": "场景",
       "canvasLabel": "{scene}场景。将它转到正对你的角度",
       "loading": "正在绘制场景",
-      "stateAngle": "倾斜角度",
-      "stateTurning": "转动中",
-      "stateFacing": "已正对你：可以扫描",
       "turn": "转到正对我",
       "turnBack": "转回去",
-      "turnHint": "点击或轻触场景，按空格键，或在场景上拖动。",
-      "shareLegend": "分享",
       "copyLink": "复制链接",
       "copied": "已复制",
       "copyFailed": "无法复制链接。请改从地址栏复制。",

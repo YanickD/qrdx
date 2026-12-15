@@ -1468,7 +1468,6 @@
   "qrScenes": {
     "metaTitle": "Babak Kod QR 3D",
     "metaDescription": "Tampal pautan, pilih babak 3D kecil dan pusingkan menghadap anda: bahagian-bahagiannya tersusun menjadi kod QR yang berfungsi untuk pautan anda. Percuma, tanpa akaun dan tiada apa-apa disimpan.",
-    "crumb": "Babak kod QR",
     "title": "Babak kod QR 3D",
     "intro1": "Tampal pautan dan pilih babak 3D kecil. Dari sudut condong, ia sebuah babak; pusingkan menghadap anda dan bahagian-bahagiannya tersusun menjadi kod QR yang berfungsi untuk pautan anda.",
     "intro2": "Kongsikannya, atau muat turun gambar untuk disiarkan. Ia percuma, tanpa akaun dan tiada apa yang anda taip disimpan.",
@@ -1507,24 +1506,6 @@
       "webglQuestion": "Mengapa saya tidak nampak babak itu?",
       "webglAnswer": "Babak dilukis menggunakan WebGL, yang dimatikan pada sesetengah pelayar dan peranti. Tanpanya, halaman ini memaparkan kod biasa anda dan gambar pegun babak yang dilukis untuk {host}."
     },
-    "scenes": {
-      "rooftops": {
-        "name": "Bumbung",
-        "line": "Sebuah kampung di bawah salji; bumbung batu sabak itulah kodnya."
-      },
-      "towers": {
-        "name": "Menara",
-        "line": "Sebuah blok bandar pada waktu petang; bumbung menara itulah kodnya."
-      },
-      "books": {
-        "name": "Buku",
-        "line": "Timbunan buku di atas meja bacaan; kulit bukunya ialah kodnya."
-      },
-      "gifts": {
-        "name": "Hadiah",
-        "line": "Kotak berbalut di atas kertas putih; penutupnya ialah kodnya."
-      }
-    },
     "tool": {
       "linkLabel": "Pautan anda",
       "linkPlaceholder": "https://",
@@ -1537,16 +1518,10 @@
         "notHttp": "Hanya pautan web (https:// atau http://) boleh dimasukkan ke dalam babak.",
         "tooLong": "Pautan itu terlalu panjang untuk babak. Gunakan pautan sehingga {max, number} aksara."
       },
-      "sceneLegend": "Babak",
       "canvasLabel": "Babak {scene}. Putarkan menghadap anda",
       "loading": "Melukis babak",
-      "stateAngle": "Pada sudut",
-      "stateTurning": "Memutar",
-      "stateFacing": "Menghadap anda: imbas",
       "turn": "Putar menghadap anda",
       "turnBack": "Putar semula",
-      "turnHint": "Klik atau ketik pada babak itu, tekan Space, atau seret merentasinya.",
-      "shareLegend": "Kongsi",
       "copyLink": "Salin pautan",
       "copied": "Disalin",
       "copyFailed": "Pautan tidak dapat disalin. Salin daripada bar alamat sebaliknya.",

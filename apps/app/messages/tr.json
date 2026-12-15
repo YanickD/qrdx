@@ -1468,7 +1468,6 @@
   "qrScenes": {
     "metaTitle": "3D QR Kod Sahneleri",
     "metaDescription": "Bir bağlantı yapıştırın, küçük bir 3D sahne seçin ve size dönük hâle getirin: parçaları hizalanarak bağlantınız için çalışan bir QR kod oluşturur. Ücretsiz, hesapsız ve hiçbir şey saklanmaz.",
-    "crumb": "QR kod sahneleri",
     "title": "3D QR kod sahneleri",
     "intro1": "Bir bağlantı yapıştırın ve küçük bir 3D sahne seçin. Açılı bakıldığında bir sahnedir; size doğru çevirdiğinizde parçaları hizalanarak bağlantınız için çalışan bir QR kod oluşturur.",
     "intro2": "Paylaşın ya da paylaşmak için görseli indirin. Ücretsizdir, hesap gerektirmez ve yazdığınız hiçbir şey saklanmaz.",
@@ -1507,24 +1506,6 @@
       "webglQuestion": "Sahneyi neden göremiyorum?",
       "webglAnswer": "Sahneler, bazı tarayıcı ve cihazlarda kapalı olan WebGL ile çizilir. WebGL olmadan sayfada sade kodunuz ve {host} için çizilmiş sahnenin sabit bir resmi görünür."
     },
-    "scenes": {
-      "rooftops": {
-        "name": "Çatılar",
-        "line": "Karla kaplı bir köy; kod, kayrak çatılardır."
-      },
-      "towers": {
-        "name": "Kuleler",
-        "line": "Akşam vakti bir şehir bloğu; kod, kulelerin çatılarıdır."
-      },
-      "books": {
-        "name": "Kitaplar",
-        "line": "Okuma masasında kitap yığınları; kod, kapaklardır."
-      },
-      "gifts": {
-        "name": "Hediyeler",
-        "line": "Beyaz kâğıt üzerinde sarılı kutular; kod, kapaklardır."
-      }
-    },
     "tool": {
       "linkLabel": "Bağlantınız",
       "linkPlaceholder": "https://",
@@ -1537,16 +1518,10 @@
         "notHttp": "Sahneye yalnızca web bağlantıları (https:// veya http://) eklenebilir.",
         "tooLong": "Bu bağlantı bir sahne için çok uzun. En çok {max, number} karakterlik bir bağlantı kullanın."
       },
-      "sceneLegend": "Sahne",
       "canvasLabel": "{scene} sahnesi. Size dönük hâle getirin",
       "loading": "Sahne çiziliyor",
-      "stateAngle": "Açılı duruyor",
-      "stateTurning": "Dönüyor",
-      "stateFacing": "Size dönük: tarayın",
       "turn": "Bana doğru çevir",
       "turnBack": "Geri çevir",
-      "turnHint": "Sahneye tıklayın veya dokunun, Boşluk tuşuna basın ya da üzerinde sürükleyin.",
-      "shareLegend": "Paylaş",
       "copyLink": "Bağlantıyı kopyala",
       "copied": "Kopyalandı",
       "copyFailed": "Bağlantı kopyalanamadı. Bunun yerine adres çubuğundan kopyalayın.",

@@ -1468,7 +1468,6 @@
   "qrScenes": {
     "metaTitle": "3D-QR-Code-Szenen",
     "metaDescription": "Füge einen Link ein, wähle eine kleine 3D-Szene und dreh sie zu dir: Ihre Teile ergeben zusammen einen funktionierenden QR-Code für deinen Link. Kostenlos, ohne Konto, und nichts wird gespeichert.",
-    "crumb": "QR-Code-Szenen",
     "title": "3D-QR-Code-Szenen",
     "intro1": "Füge einen Link ein und wähle eine kleine 3D-Szene. Schräg betrachtet ist es eine Szene; dreh sie zu dir, und ihre Teile ergeben einen funktionierenden QR-Code für deinen Link.",
     "intro2": "Teile sie oder lade das Bild zum Posten herunter. Es ist kostenlos, du brauchst kein Konto, und nichts, was du eingibst, wird gespeichert.",
@@ -1507,24 +1506,6 @@
       "webglQuestion": "Warum sehe ich die Szene nicht?",
       "webglAnswer": "Die Szenen werden mit WebGL gezeichnet, das manche Browser und Geräte deaktivieren. Ohne WebGL zeigt die Seite deinen einfachen Code und ein Standbild der Szene, gezeichnet für {host}."
     },
-    "scenes": {
-      "rooftops": {
-        "name": "Dächer",
-        "line": "Ein Dorf unter Schnee; die Schieferdächer sind der Code."
-      },
-      "towers": {
-        "name": "Türme",
-        "line": "Ein Stadtviertel am Abend; die Turmdächer sind der Code."
-      },
-      "books": {
-        "name": "Bücher",
-        "line": "Bücherstapel auf einem Lesetisch; die Einbände sind der Code."
-      },
-      "gifts": {
-        "name": "Geschenke",
-        "line": "Verpackte Schachteln auf weißem Papier; die Deckel sind der Code."
-      }
-    },
     "tool": {
       "linkLabel": "Dein Link",
       "linkPlaceholder": "https://",
@@ -1537,16 +1518,10 @@
         "notHttp": "In eine Szene passen nur Weblinks (https:// oder http://).",
         "tooLong": "Dieser Link ist zu lang für eine Szene. Nimm einen mit bis zu {max, number} Zeichen."
       },
-      "sceneLegend": "Szene",
       "canvasLabel": "Szene {scene}. Dreh sie zu dir",
       "loading": "Szene wird gezeichnet",
-      "stateAngle": "Schräg",
-      "stateTurning": "Dreht sich",
-      "stateFacing": "Dir zugewandt: scannen",
       "turn": "Zu dir drehen",
       "turnBack": "Zurückdrehen",
-      "turnHint": "Klick oder tippe auf die Szene, drücke die Leertaste oder zieh darüber.",
-      "shareLegend": "Teilen",
       "copyLink": "Link kopieren",
       "copied": "Kopiert",
       "copyFailed": "Der Link konnte nicht kopiert werden. Kopiere ihn stattdessen aus der Adressleiste.",

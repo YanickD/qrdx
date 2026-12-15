@@ -3,9 +3,13 @@ import type { HeroId } from "./catalog";
 /**
  * Three display colours per palette for the editor's swatches (a dark top,
  * a light floor, an accent), and a frame colour for the no-WebGL fallback.
- * The scenes' own palettes live in scenes/village.ts and scenes/cake.ts.
+ * The scenes' own palettes live in scenes/village.ts, scenes/cake.ts,
+ * scenes/flowers.ts and scenes/lighthouse.ts.
  */
-export const SWATCHES: Record<HeroId, Record<string, [string, string, string]>> = {
+export const SWATCHES: Record<
+  HeroId,
+  Record<string, [string, string, string]>
+> = {
   village: {
     mixed: ["#3a485e", "#f3efe7", "#b02a30"],
     slate: ["#34425e", "#f3efe7", "#2c4a6e"],
@@ -21,5 +25,21 @@ export const SWATCHES: Record<HeroId, Record<string, [string, string, string]>> 
     blueberry: ["#1f2550", "#dfdcf4", "#3a4a9a"],
     pistachio: ["#1f3a22", "#dceed6", "#4a7a3a"],
     noir: ["#1e1b1c", "#f3eee2", "#b08a3a"],
+  },
+  flowers: {
+    mixed: ["#7a102a", "#fbf4ee", "#4a1a5e"],
+    rose: ["#8a102c", "#fdf2f2", "#f8dce4"],
+    lilac: ["#4a1a5e", "#f8f4fd", "#e8e4f8"],
+    sunset: ["#8a2a12", "#fff6ea", "#fde6d0"],
+    meadow: ["#1e4a2a", "#fafbf0", "#1e3a6a"],
+    ink: ["#1e202e", "#faf8f4", "#e0deda"],
+  },
+  lighthouse: {
+    mixed: ["#c02830", "#f6eedc", "#1e3a6a"],
+    classic: ["#b82028", "#f6eedc", "#3a1a1a"],
+    navy: ["#1e346a", "#f3f0e6", "#22305a"],
+    sage: ["#3a5a40", "#f4f0e0", "#22302a"],
+    sunset: ["#d05a20", "#faeed8", "#8a3a1a"],
+    noir: ["#222224", "#f2f0ea", "#1a1a1c"],
   },
 };

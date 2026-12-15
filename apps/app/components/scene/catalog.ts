@@ -3,7 +3,7 @@
 // palettes and frames; the light and the sky are shared.
 
 /** The hero scenes, in the picker's order. */
-export const HERO_IDS = ["village", "cake"] as const;
+export const HERO_IDS = ["village", "cake", "flowers", "lighthouse"] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
 /** Light: the scene's mood at an angle; it eases to a readable top light as it faces you. */
@@ -33,6 +33,26 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "mixed",
       frame: "macarons",
+      light: "night",
+      sky: "none",
+    },
+  },
+  flowers: {
+    colours: ["mixed", "rose", "lilac", "sunset", "meadow", "ink"],
+    frames: ["petals", "trellis", "hedge"],
+    defaults: {
+      colour: "mixed",
+      frame: "petals",
+      light: "night",
+      sky: "petals",
+    },
+  },
+  lighthouse: {
+    colours: ["mixed", "classic", "navy", "sage", "sunset", "noir"],
+    frames: ["sea", "sandbar", "jetty"],
+    defaults: {
+      colour: "mixed",
+      frame: "sea",
       light: "night",
       sky: "none",
     },

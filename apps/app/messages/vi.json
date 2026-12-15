@@ -1468,7 +1468,6 @@
   "qrScenes": {
     "metaTitle": "Cảnh mã QR 3D",
     "metaDescription": "Dán một liên kết, chọn một cảnh 3D nhỏ rồi xoay cảnh về phía bạn: các phần của cảnh sẽ xếp thẳng hàng thành mã QR hoạt động được cho liên kết của bạn. Miễn phí, không cần tài khoản và không lưu trữ gì cả.",
-    "crumb": "Cảnh mã QR",
     "title": "Cảnh mã QR 3D",
     "intro1": "Dán một liên kết và chọn một cảnh 3D nhỏ. Nhìn nghiêng thì đó là một cảnh; xoay về phía bạn, các phần của cảnh sẽ xếp thẳng hàng thành mã QR hoạt động được cho liên kết của bạn.",
     "intro2": "Hãy chia sẻ, hoặc tải ảnh về để đăng. Dịch vụ miễn phí, không cần tài khoản và những gì bạn nhập đều không được lưu trữ.",
@@ -1507,24 +1506,6 @@
       "webglQuestion": "Sao tôi không thấy cảnh?",
       "webglAnswer": "Các cảnh được vẽ bằng WebGL, một số trình duyệt và thiết bị có tắt tính năng này. Khi không có WebGL, trang sẽ hiển thị mã thường của bạn và một ảnh tĩnh của cảnh được vẽ cho {host}."
     },
-    "scenes": {
-      "rooftops": {
-        "name": "Mái nhà",
-        "line": "Một ngôi làng dưới tuyết; những mái ngói đá phiến chính là mã."
-      },
-      "towers": {
-        "name": "Tòa tháp",
-        "line": "Một khu phố vào buổi tối; những mái tháp chính là mã."
-      },
-      "books": {
-        "name": "Sách",
-        "line": "Những chồng sách trên bàn đọc; các bìa sách chính là mã."
-      },
-      "gifts": {
-        "name": "Quà tặng",
-        "line": "Những hộp quà được gói trên nền giấy trắng; các nắp hộp chính là mã."
-      }
-    },
     "tool": {
       "linkLabel": "Liên kết của bạn",
       "linkPlaceholder": "https://",
@@ -1537,16 +1518,10 @@
         "notHttp": "Chỉ có thể đưa liên kết web (https:// hoặc http://) vào cảnh.",
         "tooLong": "Liên kết này quá dài để tạo cảnh. Hãy dùng liên kết tối đa {max, number} ký tự."
       },
-      "sceneLegend": "Cảnh",
       "canvasLabel": "Cảnh {scene}. Xoay về phía bạn",
       "loading": "Đang vẽ cảnh",
-      "stateAngle": "Đang nghiêng",
-      "stateTurning": "Đang xoay",
-      "stateFacing": "Đã hướng về bạn: hãy quét",
       "turn": "Xoay về phía bạn",
       "turnBack": "Xoay lại",
-      "turnHint": "Nhấp hoặc chạm vào cảnh, nhấn Space, hoặc kéo ngang qua cảnh.",
-      "shareLegend": "Chia sẻ",
       "copyLink": "Sao chép liên kết",
       "copied": "Đã sao chép",
       "copyFailed": "Không thể sao chép liên kết. Bạn hãy sao chép từ thanh địa chỉ.",

@@ -1,7 +1,12 @@
 import { cake } from "./cake";
+import { flowers } from "./flowers";
+import { lighthouse } from "./lighthouse";
 import type { SceneDefinition } from "./types";
 import { village } from "./village";
 
-export const SCENES = { village, cake } satisfies Record<string, SceneDefinition>;
+export const SCENES = { village, cake, flowers, lighthouse } satisfies Record<
+  string,
+  SceneDefinition
+>;
 
 export type SceneId = keyof typeof SCENES;

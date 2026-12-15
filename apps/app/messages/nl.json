@@ -1468,7 +1468,6 @@
   "qrScenes": {
     "metaTitle": "3D QR-codescènes",
     "metaDescription": "Plak een link, kies een kleine 3D-scène en draai hem naar je toe: de onderdelen vormen samen een werkende QR-code voor je link. Gratis, zonder account en er wordt niets opgeslagen.",
-    "crumb": "QR-codescènes",
     "title": "3D QR-codescènes",
     "intro1": "Plak een link en kies een kleine 3D-scène. Schuin bekeken is het een scène; draai hem naar je toe en de onderdelen vormen samen een werkende QR-code voor je link.",
     "intro2": "Deel hem of download de afbeelding om te posten. Het is gratis, je hebt geen account nodig en niets wat je typt wordt opgeslagen.",
@@ -1507,24 +1506,6 @@
       "webglQuestion": "Waarom zie ik de scène niet?",
       "webglAnswer": "De scènes worden getekend met WebGL, dat sommige browsers en apparaten uitzetten. Zonder WebGL toont de pagina je gewone code en een stilstaand beeld van de scène die voor {host} is getekend."
     },
-    "scenes": {
-      "rooftops": {
-        "name": "Daken",
-        "line": "Een dorp onder de sneeuw; de leistenen daken vormen de code."
-      },
-      "towers": {
-        "name": "Torens",
-        "line": "Een huizenblok in de avond; de torendaken vormen de code."
-      },
-      "books": {
-        "name": "Boeken",
-        "line": "Stapels boeken op een leestafel; de kaften vormen de code."
-      },
-      "gifts": {
-        "name": "Cadeaus",
-        "line": "Ingepakte dozen op wit papier; de deksels vormen de code."
-      }
-    },
     "tool": {
       "linkLabel": "Je link",
       "linkPlaceholder": "https://",
@@ -1537,16 +1518,10 @@
         "notHttp": "Alleen weblinks (https:// of http://) kunnen in een scène.",
         "tooLong": "Die link is te lang voor een scène. Gebruik een link van maximaal {max, number} tekens."
       },
-      "sceneLegend": "Scène",
       "canvasLabel": "Scène {scene}. Draai hem naar je toe",
       "loading": "Scène wordt getekend",
-      "stateAngle": "Schuin",
-      "stateTurning": "Draait",
-      "stateFacing": "Naar je toe: scan hem",
       "turn": "Draai naar je toe",
       "turnBack": "Draai terug",
-      "turnHint": "Klik of tik op de scène, druk op spatie of sleep eroverheen.",
-      "shareLegend": "Delen",
       "copyLink": "Link kopiëren",
       "copied": "Gekopieerd",
       "copyFailed": "De link kopiëren is niet gelukt. Kopieer hem in plaats daarvan uit de adresbalk.",

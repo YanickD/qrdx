@@ -159,7 +159,12 @@ describe("parseSceneLink", () => {
 describe("the scenes' ids", () => {
   it("are the hero scenes, in the picker's order", () => {
     expect([...SCENE_IDS]).toEqual(Object.keys(SCENES));
-    expect([...SCENE_IDS]).toEqual(["village", "cake"]);
+    expect([...SCENE_IDS]).toEqual([
+      "village",
+      "cake",
+      "flowers",
+      "lighthouse",
+    ]);
     expect(isSceneId(DEFAULT_SCENE)).toBe(true);
     for (const id of SCENE_IDS) expect(SCENES[id].id).toBe(id);
   });

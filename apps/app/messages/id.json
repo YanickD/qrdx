@@ -1468,7 +1468,6 @@
   "qrScenes": {
     "metaTitle": "Adegan Kode QR 3D",
     "metaDescription": "Tempel tautan, pilih adegan 3D kecil, lalu putar hingga menghadap Anda: bagian-bagiannya akan sejajar menjadi kode QR yang berfungsi untuk tautan Anda. Gratis, tanpa akun, dan tidak ada yang disimpan.",
-    "crumb": "Adegan kode QR",
     "title": "Adegan kode QR 3D",
     "intro1": "Tempel tautan dan pilih adegan 3D kecil. Dilihat dari samping, ini hanya sebuah adegan; putar hingga menghadap Anda dan bagian-bagiannya akan sejajar menjadi kode QR yang berfungsi untuk tautan Anda.",
     "intro2": "Bagikan, atau unduh gambarnya untuk diposting. Gratis, tanpa akun, dan tidak ada yang Anda ketik yang disimpan.",
@@ -1507,24 +1506,6 @@
       "webglQuestion": "Mengapa adegan tidak terlihat?",
       "webglAnswer": "Adegan digambar dengan WebGL, yang dinonaktifkan di sebagian browser dan perangkat. Tanpa WebGL, halaman menampilkan kode polos Anda dan gambar diam dari adegan yang dibuat untuk {host}."
     },
-    "scenes": {
-      "rooftops": {
-        "name": "Atap rumah",
-        "line": "Sebuah desa di bawah salju; atap-atap sirapnya adalah kodenya."
-      },
-      "towers": {
-        "name": "Menara",
-        "line": "Sebuah blok kota di malam hari; atap menaranya adalah kodenya."
-      },
-      "books": {
-        "name": "Buku",
-        "line": "Tumpukan buku di meja baca; sampulnya adalah kodenya."
-      },
-      "gifts": {
-        "name": "Hadiah",
-        "line": "Kotak terbungkus di atas kertas putih; tutupnya adalah kodenya."
-      }
-    },
     "tool": {
       "linkLabel": "Tautan Anda",
       "linkPlaceholder": "https://",
@@ -1537,16 +1518,10 @@
         "notHttp": "Hanya tautan web (https:// atau http://) yang bisa dimasukkan ke adegan.",
         "tooLong": "Tautan itu terlalu panjang untuk adegan. Gunakan tautan hingga {max, number} karakter."
       },
-      "sceneLegend": "Adegan",
       "canvasLabel": "Adegan {scene}. Putar hingga menghadap Anda",
       "loading": "Menggambar adegan",
-      "stateAngle": "Dari samping",
-      "stateTurning": "Memutar",
-      "stateFacing": "Menghadap Anda: pindai",
       "turn": "Hadapkan ke Anda",
       "turnBack": "Putar kembali",
-      "turnHint": "Klik atau ketuk adegan, tekan Spasi, atau seret melintasinya.",
-      "shareLegend": "Bagikan",
       "copyLink": "Salin tautan",
       "copied": "Tersalin",
       "copyFailed": "Tautan tidak dapat disalin. Salin dari bilah alamat.",
