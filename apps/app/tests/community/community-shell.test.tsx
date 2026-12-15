@@ -60,7 +60,12 @@ const { HEADINGS, TABS, viewOf, visibleTabs } = await import(
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
-const ALL_PUBLISHED = { collections: true, templates: true, kits: true };
+const ALL_PUBLISHED = {
+  collections: true,
+  templates: true,
+  kits: true,
+  aiArt: true,
+};
 
 let container: HTMLDivElement;
 let root: Root;
@@ -151,6 +156,7 @@ const activeTab = () =>
 const VIEWS: { segments: string[]; tab: string }[] = [
   { segments: ["(overview)"], tab: "Overview" },
   { segments: ["all"], tab: "All" },
+  { segments: ["ai-art"], tab: "AI art" },
   { segments: ["frames", "(gallery)"], tab: "Frames" },
   { segments: ["themes", "(gallery)"], tab: "Themes" },
   { segments: ["collections", "(gallery)"], tab: "Collections" },
@@ -170,6 +176,7 @@ describe("the tab set", () => {
       collections: true,
       templates: false,
       kits: false,
+      aiArt: false,
     });
     expect(tabs.map((tab) => tab.label)).toEqual([
       "Overview",
@@ -180,10 +187,27 @@ describe("the tab set", () => {
     ]);
   });
 
+  it("shows AI art beside All while there are ready-made designs", () => {
+    const tabs = visibleTabs({
+      collections: false,
+      templates: false,
+      kits: false,
+      aiArt: true,
+    });
+    expect(tabs.map((tab) => [tab.label, tab.href])).toEqual([
+      ["Overview", "/community"],
+      ["All", "/community/all"],
+      ["AI art", "/community/ai-art"],
+      ["Frames", "/community/frames"],
+      ["Themes", "/community/themes"],
+    ]);
+  });
+
   it("maps each route below /community to its view, and the rest to none", () => {
     expect(viewOf([])).toBe("home");
     expect(viewOf(["(overview)"])).toBe("home");
     expect(viewOf(["all"])).toBe("all");
+    expect(viewOf(["ai-art"])).toBe("ai-art");
     expect(viewOf(["frames", "(gallery)"])).toBe("frames");
     expect(viewOf(["templates", "(gallery)"])).toBe("templates");
     // An item, a profile, the wall, the new collection form, no such type.
@@ -208,7 +232,12 @@ describe("the shared frame", () => {
   });
 
   it("decides the tabs from what's published, not from the view", () => {
-    const published = { collections: true, templates: false, kits: false };
+    const published = {
+      collections: true,
+      templates: false,
+      kits: false,
+      aiArt: false,
+    };
     const rows = VIEWS.map(({ segments }) => {
       route.segments = segments;
       render(published);
@@ -231,6 +260,11 @@ describe("the shared frame", () => {
     render();
     expect(container.querySelector("h1")?.textContent).toBe(
       HEADINGS.home.title,
+    );
+    route.segments = ["ai-art"];
+    render();
+    expect(container.querySelector("h1")?.textContent).toBe(
+      "Ready-made AI art",
     );
   });
 
@@ -285,9 +319,10 @@ describe("choosing a tab", () => {
     expect(loading()).toBe(en.community.more.loading);
     // The underline slides over from Overview.
     expect(slides()).toHaveLength(1);
-    // From Overview's box (first) to Frames' (third): two tabs to the left.
+    // From Overview's box (first) to Frames' (fourth, after All and AI
+    // art): three tabs to the left.
     const [keyframes] = slides()[0] as [Keyframe[]];
-    expect(keyframes[0]).toEqual({ transform: "translateX(-160px) scaleX(1)" });
+    expect(keyframes[0]).toEqual({ transform: "translateX(-240px) scaleX(1)" });
     expect(keyframes[1]).toEqual({ transform: "none" });
 
     // The route arrives: the view shows, the placeholder goes.

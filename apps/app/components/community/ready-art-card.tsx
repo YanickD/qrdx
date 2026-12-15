@@ -63,7 +63,7 @@ export function ReadyArtCard({
           {picture && (
             // The art stands on the stage as a print would, and lifts off it
             // when the card is hovered, like a frame.
-            <div className="absolute inset-0 grid place-items-center">
+            <div className="absolute inset-0 flex items-center justify-center">
               <div
                 className={cn("aspect-square h-[84%]", stage.frame)}
                 data-ready-art=""

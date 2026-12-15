@@ -111,7 +111,7 @@ function KindPicture({
 /** A square picture standing on the stage, lifting when hovered. */
 function Standing({ children }: { children: ReactNode }) {
   return (
-    <div className="absolute inset-0 grid place-items-center">
+    <div className="absolute inset-0 flex items-center justify-center">
       <div className={cn("aspect-square h-[80%]", stage.frame)}>{children}</div>
     </div>
   );

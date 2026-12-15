@@ -19,6 +19,30 @@ const item = (overrides: Partial<SitemapItem>): SitemapItem => ({
 });
 
 describe("communitySitemapEntries", () => {
+  it("lists the AI art tab first while it has designs, dated by the newest", () => {
+    const entries = communitySitemapEntries({
+      items: [item({ type: "theme", slug: "sunset" })],
+      officialFrameSlugs: [],
+      aiArt: { lastModified: "2026-12-13T16:58:32.958Z" },
+    });
+    expect(entries[0]).toEqual({
+      path: "/community/ai-art",
+      lastModified: "2026-12-13T16:58:32.958Z",
+    });
+    const without = communitySitemapEntries({
+      items: [item({ type: "theme", slug: "sunset" })],
+      officialFrameSlugs: [],
+      aiArt: null,
+    });
+    expect(without.map((entry) => entry.path)).not.toContain(
+      "/community/ai-art",
+    );
+    // The designs' own pages are in the ready-made gallery's sitemap.
+    expect(entries.some((entry) => entry.path.startsWith("/ai/art"))).toBe(
+      false,
+    );
+  });
+
   it("lists each item page, then each profile, with real dates", () => {
     const entries = communitySitemapEntries({
       items: [
