@@ -4,21 +4,41 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import type { LightId, SkyId } from "./catalog";
+import { BACKDROP_LOOKS } from "./backdrops";
+import type { BackdropId, LightId, SkyId } from "./catalog";
 import { createSky, createSnowfall, type Effect } from "./effects";
 import { LIGHT_PRESETS } from "./lights";
 import { getSceneMatrix, QUIET_ZONE } from "./matrix";
 import { mergeByMaterial } from "./merge";
 import { partitionDark } from "./partition";
 import { createRandom, seedFrom } from "./random";
+import { QUIET } from "./scenes/tile";
 import type { SceneDefinition } from "./scenes/types";
+
+// One stage per canvas for the canvas's whole life: the renderer, its
+// camera and the post chain stay; a scene (built from the link, the scene
+// and its frame) is content that swaps in with a short cross-fade, and the
+// colour, light, sky and backdrop change in place with a shorter one. Built
+// scenes are cached (a few at a time, the rest disposed), so switching back
+// is instant.
 
 const DEG = Math.PI / 180;
 /** The faced view's field of view just before it turns orthographic. */
 const FACED_FOV = 1.2;
 /** The most device pixels per CSS pixel the stage draws (cost vs crispness). */
 const MAX_PIXEL_RATIO = 2;
+/** A new scene or frame cross-fades in over this long (ms). */
+const SWAP_FADE_MS = 300;
+/** A new colour, light, sky or backdrop cross-fades over this long (ms). */
+const OPTION_FADE_MS = 250;
+/**
+ * Built scenes kept for switching back (the one on screen included): one
+ * per hero scene, so after the others are prebuilt every scene switch is
+ * instant. Scenes not yet drawn hold no GPU memory (only their shaders).
+ */
+const CACHE_SIZE = 5;
 
 /** A rectangle on the canvas, in CSS pixels from its top-left corner. */
 export interface FrameRect {
@@ -28,42 +48,269 @@ export interface FrameRect {
   y: number;
 }
 
+/** What a scene's look is made of: the frame needs a build, the rest applies in place. */
+export interface StageChoice {
+  backdrop: BackdropId;
+  colour: string;
+  frame: string;
+  light: LightId;
+  sky: SkyId;
+}
+
+/** A scene to show: its definition, the link its code holds, and its look. */
+export interface StageContent {
+  choice?: StageChoice;
+  link: string;
+  scene: SceneDefinition;
+}
+
+/** The faced code and its quiet zone as pixels, for the scan score. */
+export interface CodePixels {
+  data: Uint8ClampedArray;
+  /** What was drawn: the scene, its frame, colour and light, and the link */
+  drawn: {
+    colour: string;
+    frame: string;
+    light: LightId;
+    link: string;
+    scene: string;
+  };
+  height: number;
+  /** Modules across the code (no quiet zone) */
+  modules: number;
+  /** Light modules round the code in the picture */
+  quiet: number;
+  width: number;
+}
+
 export interface Stage {
   /** True when frames change over time (snow, smoke, twinkle): keep drawing */
   readonly animated: boolean;
   /** Parts drawn, one per block (for checks) */
   readonly blockCount: number;
+  /** True while a change cross-fades or a scene is being built: keep drawing */
+  readonly busy: boolean;
+  /**
+   * The faced view of the code and its quiet zone, `width` px across, drawn
+   * off the page's view (the canvas shows what it showed); null before a
+   * scene is shown.
+   */
+  codePixels: (width: number) => CodePixels | null;
   dispose: () => void;
+  /** Draws at exactly `width` × `height` pixels from now on (a recording), whatever the canvas's size on the page */
+  fixSize: (width: number, height: number) => void;
+  /** GPU memory in use and what's cached (for checks) */
+  info: () => {
+    cached: number;
+    geometries: number;
+    programs: number;
+    textures: number;
+  };
+  /** Builds a scene into the cache in idle time, so switching to it is quick */
+  prebuild: (content: StageContent) => void;
   /** Draws a frame; `time` in seconds moves the snow and lights */
   render: (time: number) => void;
   resize: () => void;
   /**
    * Where on the canvas the scene sits (the rest is backdrop): the page
-   * keeps it clear of the control bar. `faced` is where the code goes when
-   * it faces you (clear of the cookie banner too); the view eases from one
-   * to the other as it turns. Null for the whole canvas.
+   * keeps it clear of its controls. `faced` is where the code goes when it
+   * faces you; the view eases from one to the other as it turns. Null for
+   * the whole canvas.
    */
   setFrame: (frame: FrameRect | null, faced?: FrameRect | null) => void;
+  /** Colour, light, sky and backdrop: in place, with a short cross-fade */
+  setOptions: (options: Omit<StageChoice, "frame">) => void;
   /** 0 = at an angle, 1 = facing the viewer (the readable code) */
   setTurn: (turn: number) => void;
-  /** Colour, light and sky: no rebuild (a new frame or scene builds a new stage) */
-  setOptions: (options: { colour: string; light: LightId; sky: SkyId }) => void;
+  /**
+   * Shows another scene, frame or link: built off the page's view (the old
+   * one stays on screen meanwhile), then cross-faded in, keeping the turn.
+   * Resolves true once it's shown, false if a later call replaced it.
+   */
+  show: (content: StageContent) => Promise<boolean>;
   /**
    * Draws the current view once at `width` × `height` pixels, filling the
    * picture, and returns it as a PNG data URL (for downloads); the canvas
-   * keeps its size.
+   * keeps its size. `turn` draws it at that turn (0 at an angle, 1 facing
+   * you) instead of the current one.
    */
-  snapshot: (width: number, height: number, time?: number) => string;
+  snapshot: (
+    width: number,
+    height: number,
+    time?: number,
+    turn?: number,
+  ) => string;
 }
 
-export interface StageOptions {
-  /** The scene's colour, frame, light and sky (catalog.ts); hero scenes only */
-  choice?: { colour: string; frame: string; light: LightId; sky: SkyId };
-  link: string;
-  /** False for reduced motion: no falling snow, smoke or twinkle */
+export interface StageOptions extends StageContent {
+  /** False for reduced motion: no falling snow, smoke, twinkle or blur */
   motion?: boolean;
-  scene: SceneDefinition;
 }
+
+/** A soft 9-tap blur, `uAmount` texels wide (0 draws the frame as it is). */
+const SWING_BLUR = {
+  uniforms: {
+    tDiffuse: { value: null },
+    uAmount: { value: 0 },
+    uTexel: { value: new THREE.Vector2(1 / 1024, 1 / 1024) },
+  },
+  vertexShader: /* glsl */ `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: /* glsl */ `
+    uniform sampler2D tDiffuse;
+    uniform float uAmount;
+    uniform vec2 uTexel;
+    varying vec2 vUv;
+    void main() {
+      vec2 d = uTexel * uAmount;
+      vec4 sum = texture2D(tDiffuse, vUv) * 0.2;
+      sum += texture2D(tDiffuse, vUv + vec2(d.x, 0.0)) * 0.1;
+      sum += texture2D(tDiffuse, vUv - vec2(d.x, 0.0)) * 0.1;
+      sum += texture2D(tDiffuse, vUv + vec2(0.0, d.y)) * 0.1;
+      sum += texture2D(tDiffuse, vUv - vec2(0.0, d.y)) * 0.1;
+      sum += texture2D(tDiffuse, vUv + d) * 0.1;
+      sum += texture2D(tDiffuse, vUv - d) * 0.1;
+      sum += texture2D(tDiffuse, vUv + vec2(d.x, -d.y)) * 0.1;
+      sum += texture2D(tDiffuse, vUv + vec2(-d.x, d.y)) * 0.1;
+      gl_FragColor = sum;
+    }
+  `,
+};
+
+/**
+ * The last pass, on display colours: the cross-fade from the frame before a
+ * change (`tOld`, `uMix` of it), and half a step of noise so the backdrop's
+ * gradients never band.
+ */
+const FINISH = {
+  uniforms: {
+    tDiffuse: { value: null },
+    tOld: { value: null as THREE.Texture | null },
+    uMix: { value: 0 },
+  },
+  vertexShader: /* glsl */ `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: /* glsl */ `
+    uniform sampler2D tDiffuse;
+    uniform sampler2D tOld;
+    uniform float uMix;
+    varying vec2 vUv;
+    float hash(vec2 p) {
+      return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+    }
+    void main() {
+      vec4 colour = texture2D(tDiffuse, vUv);
+      if (uMix > 0.0) {
+        colour.rgb = mix(colour.rgb, texture2D(tOld, vUv).rgb, uMix);
+      }
+      colour.rgb += (hash(gl_FragCoord.xy) - 0.5) / 255.0;
+      gl_FragColor = vec4(colour.rgb, 1.0);
+    }
+  `,
+};
+
+/**
+ * The studio wall, drawn first and behind everything: a radial gradient
+ * centred behind the hero, a soft band of light at the horizon, and for the
+ * darker backdrops fine stars and a few large out-of-focus lights.
+ */
+const STUDIO_VERTEX = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = vec4(position.xy, 0.0, 1.0);
+  }
+`;
+const STUDIO_FRAGMENT = /* glsl */ `
+  uniform vec3 uInner;
+  uniform vec3 uOuter;
+  uniform vec3 uGlow;
+  uniform vec2 uCentre;
+  uniform float uAspect;
+  uniform float uSpread;
+  uniform float uHorizon;
+  uniform float uNight;
+  varying vec2 vUv;
+  float hash(vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+  }
+  float disc(vec2 p, vec2 c, float r) {
+    return 1.0 - smoothstep(r * 0.55, r, length(p - c));
+  }
+  void main() {
+    vec2 p = vec2(vUv.x * uAspect, vUv.y);
+    vec2 c = vec2(uCentre.x * uAspect, uCentre.y);
+    float r = length(p - c) / uSpread;
+    vec3 colour = mix(uInner, uOuter, smoothstep(0.0, 1.0, r));
+    // The horizon's glow, a wide soft band behind the tile
+    float band = exp(-pow((vUv.y - uHorizon) / 0.16, 2.0));
+    colour += uGlow * band;
+    if (uNight > 0.0) {
+      float sky = smoothstep(uHorizon + 0.02, uHorizon + 0.2, vUv.y);
+      // Fine stars on a grid of cells, one in a few dozen lit
+      vec2 grid = p * 150.0;
+      vec2 cell = floor(grid);
+      float lit = step(0.982, hash(cell));
+      float star = lit * (1.0 - smoothstep(0.05, 0.16, length(fract(grid) - 0.5)));
+      colour += vec3(0.86, 0.9, 1.0) * star * (0.25 + 0.5 * hash(cell + 3.1)) * sky * uNight;
+      // A few far-off lights, large and soft, as if out of focus
+      vec3 warm = vec3(1.0, 0.72, 0.42);
+      vec3 cool = vec3(0.55, 0.68, 1.0);
+      float h = uHorizon;
+      vec3 bokeh = warm * disc(p, vec2(0.12 * uAspect, h + 0.06), 0.05) * 0.08;
+      bokeh += cool * disc(p, vec2(0.24 * uAspect, h + 0.15), 0.08) * 0.05;
+      bokeh += warm * disc(p, vec2(0.83 * uAspect, h + 0.09), 0.06) * 0.07;
+      bokeh += cool * disc(p, vec2(0.92 * uAspect, h + 0.24), 0.1) * 0.04;
+      bokeh += warm * disc(p, vec2(0.68 * uAspect, h + 0.3), 0.045) * 0.05;
+      bokeh += cool * disc(p, vec2(0.05 * uAspect, h + 0.3), 0.07) * 0.04;
+      colour += bokeh * uNight * smoothstep(uHorizon - 0.05, uHorizon + 0.05, vUv.y);
+    }
+    gl_FragColor = vec4(colour, 1.0);
+  }
+`;
+
+/**
+ * The floor under the tile: a faint disc of the floor's colour that fades
+ * into the wall, a wide soft contact shadow round the tile's footprint, and
+ * on the darker backdrops a little light spilling out from under it.
+ */
+const FLOOR_VERTEX = /* glsl */ `
+  varying vec2 vXZ;
+  void main() {
+    vec4 world = modelMatrix * vec4(position, 1.0);
+    vXZ = world.xz;
+    gl_Position = projectionMatrix * viewMatrix * world;
+  }
+`;
+const FLOOR_FRAGMENT = /* glsl */ `
+  uniform vec3 uFloor;
+  uniform vec3 uGlow;
+  uniform float uHalf;
+  uniform float uShadow;
+  uniform float uFaced;
+  varying vec2 vXZ;
+  void main() {
+    float r = length(vXZ) / (uHalf * 3.4);
+    float floorAlpha = 0.6 * (1.0 - smoothstep(0.2, 1.0, r)) * (1.0 - 0.6 * uFaced);
+    vec2 q = abs(vXZ) - vec2(uHalf);
+    float edge = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0);
+    float shadow = uShadow * (1.0 - smoothstep(-uHalf * 0.08, uHalf * 0.5, edge)) * (1.0 - 0.5 * uFaced);
+    float glow = (1.0 - smoothstep(0.0, uHalf * 0.7, edge)) * step(0.0, edge);
+    float alpha = clamp(max(floorAlpha, shadow), 0.0, 1.0);
+    vec3 colour = uFloor * (1.0 - 0.8 * shadow / max(alpha, 0.001)) + uGlow * glow * 0.6;
+    gl_FragColor = vec4(colour, alpha);
+  }
+`;
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
@@ -71,69 +318,56 @@ const smooth = (from: number, to: number, t: number) => {
   const x = clamp01((t - from) / (to - from));
   return x * x * (3 - 2 * x);
 };
+const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
-export function createStage(
-  canvas: HTMLCanvasElement,
-  { choice, link, motion = true, scene: definition }: StageOptions,
-): Stage {
+/** A scene built for the stage: its parts and what the view needs to frame it. */
+interface Content {
+  angledView: ReturnType<typeof angledFit>;
+  applyOptions?: (options: { colour: string; light: LightId }) => void;
+  blocks: number;
+  definition: SceneDefinition;
+  /** The scene's own effects (smoke, an older scene's snow) */
+  effects: Effect[];
+  /** The tile's half width with its frame, facing you */
+  faceRadius: number;
+  /** The tile's underside */
+  floorY: number;
+  /** The frame it was built with ("" for a scene's own) */
+  frame: string;
+  framePoints: THREE.Vector3[];
+  group: THREE.Group;
+  /** The code's half width with the stage's quiet zone (older scenes' framing) */
+  half: number;
+  /** Light modules round the code on its tile (a hero's quiet zone) */
+  quiet: number;
+  key: string;
+  layers?: Record<string, THREE.Object3D>;
+  link: string;
+  onFrame?: (time: number) => void;
+  onTurn?: (t: number, layers?: Record<string, THREE.Object3D>) => void;
+  /** What an angled view keeps in frame, from the middle */
+  reach: number;
+  /** Modules across the code */
+  size: number;
+}
+
+const contentKey = ({ choice, link, scene }: StageContent, motion: boolean) =>
+  `${scene.id}\u0000${choice?.frame ?? ""}\u0000${motion ? 1 : 0}\u0000${link}`;
+
+function buildContent(
+  { choice, link, scene: definition }: StageContent,
+  motion: boolean,
+): Content {
   const matrix = getSceneMatrix(link);
   const rand = createRandom(seedFrom(`${definition.id}:${link}`));
   const blocks = partitionDark(matrix.dark, definition.limits, rand);
   const half = matrix.size / 2 + QUIET_ZONE;
   const hero = definition.hero;
-
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: !hero,
-    alpha: false,
-    preserveDrawingBuffer: true,
-    powerPreference: "high-performance",
-  });
-  let pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
-  renderer.setPixelRatio(pixelRatio);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.toneMappingExposure = hero?.exposure ?? 1;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
-
-  const scene = new THREE.Scene();
-  // A light, warm backdrop: a gentle gradient, top of the frame to the foot
-  scene.background = createBackdrop(definition.sky.top, definition.sky.horizon);
-  let pmrem: THREE.PMREMGenerator | null = null;
-  if (hero && hero.environment > 0) {
-    pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = hero.environment;
-  }
-
-  const camera = new THREE.PerspectiveCamera(definition.angled.fov, 1, 0.1, 10);
-  // Fully faced, the view is truly orthographic: upright faces (walls, lit
-  // windows) have no width at all, even at the frame's edge
-  const flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
-  let eye: THREE.Camera = camera;
-
-  const hemisphere = new THREE.HemisphereLight(
-    definition.hemisphere.sky,
-    definition.hemisphere.bounce,
-    definition.hemisphere.intensity,
-  );
-  scene.add(hemisphere);
-  const sun = new THREE.DirectionalLight(
-    definition.sun.color,
-    definition.sun.intensity,
-  );
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.radius = 3;
-  sun.shadow.bias = -0.0004;
-  sun.shadow.normalBias = 0.025;
-  scene.add(sun, sun.target);
-
+  const group = new THREE.Group();
   if (!hero) {
-    scene.add(createGround(definition.ground, half));
+    group.add(createGround(definition.ground, half));
     if (definition.bed !== undefined) {
-      scene.add(createBed(matrix.dark, definition.bed));
+      group.add(createBed(matrix.dark, definition.bed));
     }
   }
   const built = definition.build({
@@ -150,59 +384,16 @@ export function createStage(
   });
   // Many small parts draw as one mesh per material
   const parts = hero ? mergeByMaterial(built) : built;
-  scene.add(parts);
-  const onTurn = parts.userData.onTurn as
-    | ((t: number, layers?: Record<string, THREE.Object3D>) => void)
-    | undefined;
-  /** The scene's layers as drawn (merged), for it to move as it turns */
-  const layers = parts.userData.layers as
-    | Record<string, THREE.Object3D>
-    | undefined;
-  const onFrame = parts.userData.onFrame as
-    | ((time: number) => void)
-    | undefined;
-  const effects: Effect[] = [...((parts.userData.effects as Effect[]) ?? [])];
-
-  // What an angled view keeps in frame
+  group.add(parts);
+  const effects: Effect[] = [
+    ...((parts.userData.effects as Effect[] | undefined) ?? []),
+  ];
   const reach =
     (parts.userData.radius as number | undefined) ?? half * Math.SQRT2;
+  const bounds = new THREE.Box3().setFromObject(parts);
   const framePoints: THREE.Vector3[] =
     (parts.userData.framePoints as THREE.Vector3[] | undefined) ??
-    boxCorners(new THREE.Box3().setFromObject(parts));
-  Object.assign(sun.shadow.camera, {
-    left: -reach * 1.05,
-    right: reach * 1.05,
-    top: reach * 1.05,
-    bottom: -reach * 1.05,
-    near: 1,
-    far: 260,
-  });
-
-  // The air: a hero scene's sky (snow, petals, leaves, fireflies), swapped
-  // by setOptions; an older scene's own snow
-  let skyEffect: Effect | null = null;
-  const setSky = (sky: SkyId) => {
-    if (skyEffect) {
-      scene.remove(skyEffect.object);
-      skyEffect.object.geometry.dispose();
-      (skyEffect.object.material as THREE.Material).dispose();
-      effects.splice(effects.indexOf(skyEffect), 1);
-      skyEffect = null;
-    }
-    if (!motion || sky === "none") {
-      return;
-    }
-    skyEffect = createSky(sky, {
-      width: reach * 2.2,
-      height: reach * 1.5,
-      bottom: -1,
-    });
-    scene.add(skyEffect.object);
-    effects.push(skyEffect);
-  };
-  if (hero && choice) {
-    setSky(choice.sky);
-  }
+    boxCorners(bounds);
   const snowCount = motion && !hero ? definition.snow : 0;
   if (snowCount > 0) {
     const fall = createSnowfall({
@@ -211,49 +402,193 @@ export function createStage(
       height: reach * 1.4,
       bottom: -2,
     });
-    scene.add(fall.object);
+    group.add(fall.object);
     effects.push(fall);
   }
+  return {
+    angledView: angledFit(definition, framePoints),
+    applyOptions: parts.userData.applyOptions as Content["applyOptions"],
+    blocks: blocks.length,
+    definition,
+    effects,
+    faceRadius: (parts.userData.faceRadius as number | undefined) ?? half,
+    floorY: Number.isFinite(bounds.min.y) ? bounds.min.y : 0,
+    frame: choice?.frame ?? "",
+    framePoints,
+    group,
+    half,
+    key: contentKey({ choice, link, scene: definition }, motion),
+    layers: parts.userData.layers as Content["layers"],
+    link,
+    onFrame: parts.userData.onFrame as Content["onFrame"],
+    quiet: hero ? QUIET : QUIET_ZONE,
+    onTurn: parts.userData.onTurn as Content["onTurn"],
+    reach,
+    size: matrix.size,
+  };
+}
 
-  let composer: EffectComposer | null = null;
-  let bloom: UnrealBloomPass | null = null;
-  let renderPass: RenderPass | null = null;
-  let ao: GTAOPass | null = null;
-  if (hero) {
-    const target = new THREE.WebGLRenderTarget(1, 1, {
-      type: THREE.HalfFloatType,
-      samples: 4,
-    });
-    composer = new EffectComposer(renderer, target);
-    renderPass = new RenderPass(scene, camera);
-    bloom = new UnrealBloomPass(
-      new THREE.Vector2(1, 1),
-      hero.bloom.strength,
-      hero.bloom.radius,
-      hero.bloom.threshold,
-    );
-    composer.addPass(renderPass);
-    if (hero.ao) {
-      ao = new GTAOPass(scene, camera, 1, 1);
-      ao.updateGtaoMaterial({
-        radius: hero.ao.radius,
-        distanceExponent: 1.6,
-        thickness: 1.2,
-        scale: 1,
-        samples: 12,
-      });
-      composer.addPass(ao);
+function disposeObject(root: THREE.Object3D) {
+  root.traverse((object) => {
+    if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
+      object.geometry.dispose();
+      const materials = Array.isArray(object.material)
+        ? object.material
+        : [object.material];
+      for (const material of materials) {
+        for (const value of Object.values(material)) {
+          if (value instanceof THREE.Texture) {
+            value.dispose();
+          }
+        }
+        material.dispose();
+      }
     }
-    // A tight glow round each light: the widest blur levels, summed over a
-    // few hundred windows, would lay a warm haze over the whole scene
-    bloom.compositeMaterial.uniforms.bloomFactors.value = [
-      1, 0.55, 0.22, 0.06, 0.015,
-    ];
-    composer.addPass(bloom);
-    composer.addPass(new OutputPass());
-  }
+  });
+}
 
-  let preset = LIGHT_PRESETS[choice?.light ?? "night"];
+/** Resolves when the page is idle (or soon, where it can't tell). */
+function whenIdle(): Promise<void> {
+  return new Promise((resolve) => {
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(() => resolve(), { timeout: 120 });
+    } else {
+      setTimeout(resolve, 16);
+    }
+  });
+}
+
+let stageCount = 0;
+
+export function createStage(
+  canvas: HTMLCanvasElement,
+  { choice: firstChoice, link, motion = true, scene: definition }: StageOptions,
+): Stage {
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: false,
+    alpha: false,
+    preserveDrawingBuffer: true,
+    powerPreference: "high-performance",
+  });
+  // Which stage drew the canvas (a check reads it: an option change keeps it)
+  stageCount += 1;
+  canvas.dataset.stage = String(stageCount);
+  let pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
+  renderer.setPixelRatio(pixelRatio);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(definition.angled.fov, 1, 0.1, 10);
+  // Fully faced, the view is truly orthographic: upright faces (walls, lit
+  // windows) have no width at all, even at the frame's edge
+  const flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+  let eye: THREE.Camera = camera;
+
+  const hemisphere = new THREE.HemisphereLight(0xff_ff_ff, 0xff_ff_ff, 1);
+  scene.add(hemisphere);
+  const sun = new THREE.DirectionalLight(0xff_ff_ff, 1);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.radius = 3;
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 0.025;
+  scene.add(sun, sun.target);
+
+  // The studio: its wall in a scene of its own, drawn first; its floor
+  // under the tile, in the scene, so the tile stands on it
+  const studio = new THREE.Scene();
+  const studioUniforms = {
+    uInner: { value: new THREE.Color() },
+    uOuter: { value: new THREE.Color() },
+    uGlow: { value: new THREE.Color() },
+    uCentre: { value: new THREE.Vector2(0.5, 0.55) },
+    uAspect: { value: 1 },
+    uSpread: { value: 0.8 },
+    uHorizon: { value: 0.45 },
+    uNight: { value: 0 },
+  };
+  const wall = new THREE.Mesh(
+    new THREE.PlaneGeometry(2, 2),
+    new THREE.ShaderMaterial({
+      uniforms: studioUniforms,
+      vertexShader: STUDIO_VERTEX,
+      fragmentShader: STUDIO_FRAGMENT,
+      depthTest: false,
+      depthWrite: false,
+    }),
+  );
+  wall.frustumCulled = false;
+  studio.add(wall);
+  const studioCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const floorUniforms = {
+    uFloor: { value: new THREE.Color() },
+    uGlow: { value: new THREE.Color() },
+    uHalf: { value: 1 },
+    uShadow: { value: 0.25 },
+    uFaced: { value: 0 },
+  };
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1),
+    new THREE.ShaderMaterial({
+      uniforms: floorUniforms,
+      vertexShader: FLOOR_VERTEX,
+      fragmentShader: FLOOR_FRAGMENT,
+      transparent: true,
+      depthWrite: false,
+    }),
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.renderOrder = -1;
+  scene.add(floor);
+
+  const target = new THREE.WebGLRenderTarget(1, 1, {
+    type: THREE.HalfFloatType,
+    samples: 4,
+  });
+  const composer = new EffectComposer(renderer, target);
+  composer.addPass(new RenderPass(studio, studioCamera));
+  const renderPass = new RenderPass(scene, camera);
+  renderPass.clear = false;
+  composer.addPass(renderPass);
+  const ao = new GTAOPass(scene, camera, 1, 1);
+  ao.enabled = false;
+  composer.addPass(ao);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.5, 0.2, 2);
+  // A tight glow round each light: the widest blur levels, summed over a
+  // few hundred windows, would lay a warm haze over the whole scene
+  bloom.compositeMaterial.uniforms.bloomFactors.value = [
+    1, 0.55, 0.22, 0.06, 0.015,
+  ];
+  composer.addPass(bloom);
+  // A soft blur in the middle of a turn (none at rest; off with reduced
+  // motion), so the swing reads as motion and lands crisp
+  let blur: ShaderPass | null = null;
+  if (motion) {
+    blur = new ShaderPass(SWING_BLUR);
+    blur.enabled = false;
+    composer.addPass(blur);
+  }
+  composer.addPass(new OutputPass());
+  const finish = new ShaderPass(FINISH);
+  composer.addPass(finish);
+
+  let current: Content | null = null;
+  const cache = new Map<string, Content>();
+  let options: Omit<StageChoice, "frame"> = {
+    backdrop: firstChoice?.backdrop ?? "paper",
+    colour: firstChoice?.colour ?? "mixed",
+    light: firstChoice?.light ?? "day",
+    sky: firstChoice?.sky ?? "none",
+  };
+  let preset = LIGHT_PRESETS[options.light];
   const angledSun = new THREE.Color();
   const facedSun = new THREE.Color();
   const angledSky = new THREE.Color();
@@ -266,24 +601,35 @@ export function createStage(
     hemisphere.groundColor.setHex(preset.sky.ground);
     renderer.toneMappingExposure = preset.exposure;
     sun.shadow.radius = preset.shadowSoftness;
-    if (hero) {
-      (scene.background as THREE.Texture | null)?.dispose();
-      scene.background = createBackdrop(
-        preset.backdrop.top,
-        preset.backdrop.bottom,
-      );
-    }
-    if (bloom) {
-      bloom.threshold = preset.bloom.threshold;
-      bloom.radius = preset.bloom.radius;
-    }
+    bloom.threshold = preset.bloom.threshold;
+    bloom.radius = preset.bloom.radius;
   };
-  const sunColor = new THREE.Color(definition.sun.color);
-  const white = new THREE.Color(0xff_ff_ff);
+  const applyBackdrop = () => {
+    const look = BACKDROP_LOOKS[options.backdrop];
+    studioUniforms.uInner.value.setHex(look.inner);
+    studioUniforms.uOuter.value.setHex(look.outer);
+    studioUniforms.uGlow.value.setHex(look.glow);
+    studioUniforms.uNight.value = look.night;
+    floorUniforms.uFloor.value.setHex(look.floor);
+    floorUniforms.uGlow.value.setHex(look.glow);
+    floorUniforms.uShadow.value = look.shadow;
+  };
+
   let turn = 0;
   let frame: FrameRect | null = null;
   let facedFrame: FrameRect | null = null;
   let viewport = { width: 1, height: 1 };
+  let disposed = false;
+  /** The latest show() call: an earlier one that's still building gives way */
+  let wanted = 0;
+  let building = 0;
+  const prebuilds: StageContent[] = [];
+  let prebuilding = false;
+  /** The frame before a change, fading out over the new one */
+  let fade: { duration: number; start: number; texture: THREE.Texture } | null =
+    null;
+  let drawnOnce = false;
+
   /** The scene's place on the drawing (fractions), and its aspect */
   const placeOf = () => {
     const { width, height } = viewport;
@@ -330,28 +676,53 @@ export function createStage(
     target.projectionMatrixInverse.copy(target.projectionMatrix).invert();
   };
 
-  const angledView = angledFit(definition, framePoints);
-  /** Facing you, the view shows the whole tile with its frame */
-  const faceRadius = (parts.userData.faceRadius as number | undefined) ?? half;
-  if (hero) {
-    applyPreset();
-  }
+  // The air: snow, petals, leaves or fireflies, sized to the scene on screen
+  let skyEffect: Effect | null = null;
+  const setSky = (sky: SkyId) => {
+    if (skyEffect) {
+      scene.remove(skyEffect.object);
+      skyEffect.object.geometry.dispose();
+      (skyEffect.object.material as THREE.Material).dispose();
+      skyEffect = null;
+    }
+    if (!(motion && current) || sky === "none") {
+      return;
+    }
+    skyEffect = createSky(sky, {
+      width: current.reach * 2.2,
+      height: current.reach * 1.5,
+      bottom: -1,
+    });
+    scene.add(skyEffect.object);
+  };
+  const effects = (): Effect[] =>
+    current
+      ? skyEffect
+        ? [...current.effects, skyEffect]
+        : current.effects
+      : [];
 
   const applyTurn = () => {
+    if (!current) return;
+    const content = current;
+    const { definition: shown, angledView, faceRadius, reach } = content;
+    const hero = shown.hero;
     const t = turn;
     const place = placeOf();
     const { aspect } = place;
-    const { angled } = definition;
+    const { angled } = shown;
     // The perspective flattens late, so the scene keeps its depth while it turns
     const fov = Math.exp(
       lerp(Math.log(angled.fov), Math.log(FACED_FOV), t ** 1.6),
     );
     // On a tall, narrow frame (a phone) the base may run off the sides a
-    // little, so the village itself is larger
+    // little, so the scene itself is larger
     const angledRadius = hero
       ? angledView.radius(aspect) * (aspect < 0.9 ? 0.86 : 1)
-      : half * angled.zoom;
-    const radius = lerp(angledRadius, faceRadius, t);
+      : content.half * angled.zoom;
+    // The swing pulls back a little mid-turn, then settles
+    const radius =
+      lerp(angledRadius, faceRadius, t) * (1 + 0.07 * Math.sin(Math.PI * t));
     const pitch = lerp(angled.pitch, 90, t);
     const yaw = lerp(angled.yaw, 0, t);
     const tanV = Math.tan((fov / 2) * DEG);
@@ -360,10 +731,10 @@ export function createStage(
     camera.aspect = aspect;
     camera.rotation.set(-pitch * DEG, yaw * DEG, 0, "YXZ");
     const view = new THREE.Vector3(0, 0, -1).applyEuler(camera.rotation);
-    const target = hero
+    const aimAt = hero
       ? angledView.target.clone().lerp(new THREE.Vector3(0, 0, 0), t)
       : new THREE.Vector3(0, lerp(angled.targetY, 0, t), 0);
-    camera.position.copy(target).addScaledVector(view, -distance);
+    camera.position.copy(aimAt).addScaledVector(view, -distance);
     camera.near = Math.max(0.1, distance - reach * 3);
     camera.far = distance + reach * 4;
     camera.updateProjectionMatrix();
@@ -382,19 +753,39 @@ export function createStage(
     } else {
       eye = camera;
     }
-    if (renderPass) {
-      renderPass.camera = eye;
+    renderPass.camera = eye;
+    // The studio's light sits behind the scene, a little above its middle
+    studioUniforms.uCentre.value.set(
+      (place.tx + 1) / 2,
+      (place.ty + 1) / 2 + 0.06 * place.sy * (1 - t),
+    );
+    studioUniforms.uAspect.value =
+      viewport.width / Math.max(1, viewport.height);
+    studioUniforms.uSpread.value =
+      0.62 * Math.max(place.sy, (place.sx * viewport.width) / viewport.height);
+    studioUniforms.uHorizon.value = (place.ty + 1) / 2 - 0.02 * place.sy;
+    floorUniforms.uFaced.value = t;
+    if (blur) {
+      const amount = Math.sin(Math.PI * t);
+      blur.uniforms.uAmount.value = amount * 2.2;
+      blur.uniforms.uTexel.value.set(
+        1 / Math.max(1, viewport.width * pixelRatio),
+        1 / Math.max(1, viewport.height * pixelRatio),
+      );
+      blur.enabled = amount > 0.02;
     }
-    if (ao && hero?.ao) {
+    if (hero?.ao) {
       // Gone well before the view turns orthographic (the pass stays on the
       // perspective camera)
       ao.blendIntensity = hero.ao.intensity * (1 - smooth(0.25, 0.65, t));
       ao.enabled = ao.blendIntensity > 0.01;
+    } else {
+      ao.enabled = false;
     }
 
     // The sun climbs overhead, so no shadow falls on a light module
     const elevation =
-      lerp(hero ? preset.sun.elevation : definition.sun.elevation, 90, t) * DEG;
+      lerp(hero ? preset.sun.elevation : shown.sun.elevation, 90, t) * DEG;
     if (hero) {
       // The mood eases into a top light bright enough to read the code
       const k = smooth(0.2, 0.95, t);
@@ -408,35 +799,38 @@ export function createStage(
         k,
       );
     } else {
-      sun.color.copy(sunColor).lerp(white, t);
-      const dim = lerp(definition.angledLight ?? 1, 1, t);
+      sun.color.setHex(shown.sun.color).lerp(new THREE.Color(0xff_ff_ff), t);
+      const dim = lerp(shown.angledLight ?? 1, 1, t);
+      hemisphere.color.setHex(shown.hemisphere.sky);
+      hemisphere.groundColor.setHex(shown.hemisphere.bounce);
       hemisphere.intensity =
-        (definition.hemisphere.intensity +
-          definition.sun.intensity * (1 - Math.sin(elevation)) * 0.8) *
+        (shown.hemisphere.intensity +
+          shown.sun.intensity * (1 - Math.sin(elevation)) * 0.8) *
         dim;
-      sun.intensity = definition.sun.intensity * dim;
+      sun.intensity = shown.sun.intensity * dim;
+      scene.environmentIntensity = 0;
     }
-    const azimuth = (hero ? preset.sun.azimuth : definition.sun.azimuth) * DEG;
+    const azimuth = (hero ? preset.sun.azimuth : shown.sun.azimuth) * DEG;
     sun.position.set(
       Math.cos(elevation) * Math.sin(azimuth) * 120,
       Math.sin(elevation) * 120,
       Math.cos(elevation) * Math.cos(azimuth) * 120,
     );
-    onTurn?.(t, layers);
+    content.onTurn?.(t, content.layers);
     // Snow and smoke clear away and the glow settles as it faces you
     const left = 1 - smooth(0.15, 0.7, t);
-    for (const effect of effects) {
+    for (const effect of effects()) {
       effect.setOpacity(left);
     }
-    if (bloom && hero) {
-      bloom.strength = preset.bloom.strength * (1 - smooth(0.45, 0.9, t));
-      bloom.enabled = bloom.strength > 0.001;
-    }
+    bloom.strength = hero
+      ? preset.bloom.strength * (1 - smooth(0.45, 0.9, t))
+      : 0;
+    bloom.enabled = bloom.strength > 0.001;
   };
 
   /** Point sprites are sized in world units: half the drawing's height in pixels */
   const scaleEffects = (pixels: number) => {
-    for (const effect of effects) {
+    for (const effect of effects()) {
       const material = effect.object.material as THREE.ShaderMaterial;
       material.uniforms.uScale.value = pixels / 2;
     }
@@ -446,17 +840,61 @@ export function createStage(
     viewport = { width, height };
     renderer.setPixelRatio(ratio);
     renderer.setSize(width, height, false);
-    composer?.setPixelRatio(ratio);
-    composer?.setSize(width, height);
+    composer.setPixelRatio(ratio);
+    composer.setSize(width, height);
     scaleEffects(height * ratio);
   };
 
-  const draw = () => {
-    if (composer) {
-      composer.render();
-    } else {
-      renderer.render(scene, eye);
+  const endFade = () => {
+    if (!fade) return;
+    fade.texture.dispose();
+    fade = null;
+    finish.uniforms.tOld.value = null;
+    finish.uniforms.uMix.value = 0;
+  };
+  /** Keeps the frame on screen now, to fade from it to whatever is drawn next */
+  const beginFade = (duration: number) => {
+    // Nothing drawn yet, or the view is moving (a turn): change at once
+    if (!(drawnOnce && current) || (turn > 0.001 && turn < 0.999)) {
+      endFade();
+      return;
     }
+    const copy = document.createElement("canvas");
+    copy.width = canvas.width;
+    copy.height = canvas.height;
+    const context = copy.getContext("2d");
+    if (!context) return;
+    context.drawImage(canvas, 0, 0);
+    endFade();
+    const texture = new THREE.CanvasTexture(copy);
+    texture.colorSpace = THREE.NoColorSpace;
+    texture.generateMipmaps = false;
+    texture.minFilter = THREE.LinearFilter;
+    fade = { duration, start: performance.now(), texture };
+    finish.uniforms.tOld.value = texture;
+    finish.uniforms.uMix.value = 1;
+  };
+
+  const draw = () => {
+    if (!current) return;
+    if (fade) {
+      const k = (performance.now() - fade.start) / fade.duration;
+      if (k >= 1) {
+        endFade();
+      } else {
+        finish.uniforms.uMix.value = 1 - easeOut(clamp01(k));
+      }
+    }
+    composer.render();
+    drawnOnce = true;
+  };
+
+  /** Draws one frame for a picture: no cross-fade in it */
+  const drawStill = () => {
+    const mix = finish.uniforms.uMix.value;
+    finish.uniforms.uMix.value = 0;
+    composer.render();
+    finish.uniforms.uMix.value = mix;
   };
 
   const resize = () => {
@@ -468,49 +906,257 @@ export function createStage(
     );
     applyTurn();
   };
-  resize();
 
   const tick = (time: number) => {
     if (motion) {
-      onFrame?.(time);
+      current?.onFrame?.(time);
     }
-    for (const effect of effects) {
+    for (const effect of effects()) {
       effect.update(time);
     }
   };
 
+  /** Puts `content` on the stage in place of the current scene, keeping the turn. */
+  const swapTo = (content: Content) => {
+    if (current === content) return;
+    beginFade(SWAP_FADE_MS);
+    if (current) {
+      scene.remove(current.group);
+    }
+    current = content;
+    scene.add(content.group);
+    const hero = content.definition.hero;
+    if (hero?.ao) {
+      ao.updateGtaoMaterial({
+        radius: hero.ao.radius,
+        distanceExponent: 1.6,
+        thickness: 1.2,
+        scale: 1,
+        samples: 12,
+      });
+    }
+    Object.assign(sun.shadow.camera, {
+      left: -content.reach * 1.05,
+      right: content.reach * 1.05,
+      top: content.reach * 1.05,
+      bottom: -content.reach * 1.05,
+      near: 1,
+      far: 260,
+    });
+    sun.shadow.camera.updateProjectionMatrix();
+    // The floor just under the tile, wide enough to fade out before its edge
+    floor.position.y = content.floorY - 0.02;
+    floor.scale.setScalar(content.faceRadius * 8);
+    floorUniforms.uHalf.value = content.faceRadius;
+    content.applyOptions?.({ colour: options.colour, light: options.light });
+    setSky(options.sky);
+    scaleEffects(viewport.height * pixelRatio);
+    applyTurn();
+    evict();
+  };
+
+  /** Keeps the cache to CACHE_SIZE scenes, the one on screen always among them. */
+  const evict = () => {
+    while (cache.size > CACHE_SIZE) {
+      const oldest = [...cache.values()].find((entry) => entry !== current);
+      if (!oldest) break;
+      cache.delete(oldest.key);
+      disposeObject(oldest.group);
+    }
+  };
+
+  const touch = (content: Content) => {
+    // Most recently used last
+    cache.delete(content.key);
+    cache.set(content.key, content);
+  };
+
+  /** Shader programs for `content` compiled ahead, so its first frame doesn't stall */
+  const compile = async (content: Content) => {
+    try {
+      await renderer.compileAsync(content.group, camera, scene);
+    } catch {
+      // Compiled on first draw instead
+    }
+  };
+
+  const runPrebuilds = async () => {
+    if (prebuilding) return;
+    prebuilding = true;
+    while (prebuilds.length > 0 && !disposed) {
+      await whenIdle();
+      if (disposed || building > 0) {
+        continue;
+      }
+      const next = prebuilds.shift();
+      if (!next) break;
+      const key = contentKey(next, motion);
+      if (cache.has(key)) continue;
+      const content = buildContent(next, motion);
+      cache.set(key, content);
+      await compile(content);
+      evict();
+    }
+    prebuilding = false;
+  };
+
+  applyPreset();
+  applyBackdrop();
+  {
+    const first = buildContent(
+      { choice: firstChoice, link, scene: definition },
+      motion,
+    );
+    cache.set(first.key, first);
+    swapTo(first);
+  }
+  resize();
+
   return {
-    animated: motion && (effects.length > 0 || onFrame !== undefined),
-    blockCount: blocks.length,
-    snapshot(width, height, time = 0) {
+    get animated() {
+      return (
+        fade !== null ||
+        building > 0 ||
+        (motion && (effects().length > 0 || current?.onFrame !== undefined))
+      );
+    },
+    get blockCount() {
+      return current?.blocks ?? 0;
+    },
+    get busy() {
+      return fade !== null || building > 0;
+    },
+    snapshot(width, height, time = 0, at?: number) {
       const previous = { ...viewport };
       const previousFrame = frame;
       const previousFaced = facedFrame;
+      const previousTurn = turn;
       frame = null;
       facedFrame = null;
+      if (at !== undefined) {
+        turn = clamp01(at);
+      }
       setSize(width, height, 1);
       applyTurn();
       tick(time);
-      draw();
+      drawStill();
       const url = canvas.toDataURL("image/png");
       frame = previousFrame;
       facedFrame = previousFaced;
+      turn = previousTurn;
       setSize(previous.width, previous.height, pixelRatio);
       applyTurn();
       draw();
       return url;
     },
-    setOptions(options) {
+    codePixels(width) {
+      if (!current) return null;
+      const content = current;
+      const crop = Math.max(1, Math.round(width));
+      // Facing you the view spans the tile's face; the code and its quiet
+      // zone (the light floor inside the frame) are the middle of it
+      const codeHalf = content.size / 2 + content.quiet;
+      const total = Math.ceil((crop * content.faceRadius) / codeHalf);
+      const previous = { ...viewport };
+      const previousFrame = frame;
+      const previousFaced = facedFrame;
+      const previousTurn = turn;
+      frame = null;
+      facedFrame = null;
+      turn = 1;
+      setSize(total, total, 1);
+      applyTurn();
+      drawStill();
+      const out = document.createElement("canvas");
+      out.width = crop;
+      out.height = crop;
+      const context = out.getContext("2d", { willReadFrequently: true });
+      const span = (total * codeHalf) / content.faceRadius;
+      const offset = (total - span) / 2;
+      context?.drawImage(canvas, offset, offset, span, span, 0, 0, crop, crop);
+      const image = context?.getImageData(0, 0, crop, crop);
+      frame = previousFrame;
+      facedFrame = previousFaced;
+      turn = previousTurn;
+      setSize(previous.width, previous.height, pixelRatio);
+      applyTurn();
+      draw();
+      if (!image) return null;
+      return {
+        data: image.data,
+        drawn: {
+          colour: options.colour,
+          frame: content.frame,
+          light: options.light,
+          link: content.link,
+          scene: content.definition.id,
+        },
+        width: crop,
+        height: crop,
+        modules: content.size,
+        quiet: content.quiet,
+      };
+    },
+    setOptions(next) {
+      const changed =
+        next.colour !== options.colour ||
+        next.light !== options.light ||
+        next.sky !== options.sky ||
+        next.backdrop !== options.backdrop;
+      if (!changed) return;
+      beginFade(OPTION_FADE_MS);
+      options = { ...next };
       preset = LIGHT_PRESETS[options.light];
       applyPreset();
-      (
-        parts.userData.applyOptions as
-          | ((o: { colour: string; light: LightId }) => void)
-          | undefined
-      )?.({ colour: options.colour, light: options.light });
+      applyBackdrop();
+      current?.applyOptions?.({
+        colour: options.colour,
+        light: options.light,
+      });
       setSky(options.sky);
       scaleEffects(viewport.height * pixelRatio);
       applyTurn();
+    },
+    async show(next) {
+      wanted += 1;
+      const id = wanted;
+      const key = contentKey(next, motion);
+      const cached = cache.get(key);
+      if (cached) {
+        touch(cached);
+        swapTo(cached);
+        return true;
+      }
+      building += 1;
+      try {
+        // The old scene stays on screen; the new one builds when the page is idle
+        await whenIdle();
+        if (disposed || id !== wanted) return false;
+        const content = buildContent(next, motion);
+        cache.set(key, content);
+        await compile(content);
+        if (disposed) return false;
+        if (id !== wanted) {
+          evict();
+          return false;
+        }
+        swapTo(content);
+        return true;
+      } finally {
+        building -= 1;
+      }
+    },
+    prebuild(next) {
+      prebuilds.push(next);
+      runPrebuilds();
+    },
+    info() {
+      return {
+        cached: cache.size,
+        geometries: renderer.info.memory.geometries,
+        textures: renderer.info.memory.textures,
+        programs: renderer.info.programs?.length ?? 0,
+      };
     },
     setFrame(next, faced) {
       const usable = (rect?: FrameRect | null) =>
@@ -522,6 +1168,13 @@ export function createStage(
     },
     setTurn(next) {
       turn = clamp01(next);
+      if (fade && turn > 0.001 && turn < 0.999) {
+        endFade();
+      }
+      applyTurn();
+    },
+    fixSize(width, height) {
+      setSize(width, height, 1);
       applyTurn();
     },
     render(time) {
@@ -530,26 +1183,20 @@ export function createStage(
     },
     resize,
     dispose() {
-      scene.traverse((object) => {
-        if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
-          object.geometry.dispose();
-          const materials = Array.isArray(object.material)
-            ? object.material
-            : [object.material];
-          for (const material of materials) {
-            for (const value of Object.values(material)) {
-              if (value instanceof THREE.Texture) {
-                value.dispose();
-              }
-            }
-            material.dispose();
-          }
-        }
-      });
-      (scene.background as THREE.Texture | null)?.dispose();
+      disposed = true;
+      endFade();
+      setSky("none");
+      for (const content of cache.values()) {
+        disposeObject(content.group);
+      }
+      cache.clear();
+      current = null;
+      disposeObject(studio);
+      disposeObject(floor);
       scene.environment?.dispose();
-      pmrem?.dispose();
-      composer?.dispose();
+      pmrem.dispose();
+      composer.dispose();
+      target.dispose();
       renderer.dispose();
     },
   };
@@ -607,24 +1254,6 @@ function angledFit(definition: SceneDefinition, points: THREE.Vector3[]) {
       return distance * Math.min(tanV, tanH) * 1.04;
     },
   };
-}
-
-/** A vertical gradient behind the scene, top of the frame to the bottom. */
-function createBackdrop(top: number, bottom: number): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = 4;
-  canvas.height = 256;
-  const context = canvas.getContext("2d");
-  if (context) {
-    const gradient = context.createLinearGradient(0, 0, 0, 256);
-    gradient.addColorStop(0, `#${new THREE.Color(top).getHexString()}`);
-    gradient.addColorStop(1, `#${new THREE.Color(bottom).getHexString()}`);
-    context.fillStyle = gradient;
-    context.fillRect(0, 0, 4, 256);
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
 }
 
 /** The light ground under an older scene (no base of its own). */

@@ -1,4 +1,4 @@
-// The /qr-scenes page's link rules (app/[lang]/(home)/qr-scenes,
+// The 3D scenes page's link rules (app/[lang]/(stage)/playground/scenes,
 // components/scene/qr-scenes-tool.tsx). Pure: no DOM, no three.js.
 //
 // The scene is a plain static code for the link exactly as typed (trimmed):
@@ -101,7 +101,7 @@ export function decodeSceneHash(hash: string): {
   return result;
 }
 
-/** The query naming a combination: `?scene=cake&colour=berry&light=night&frame=ribbon&sky=petals`. */
+/** The query naming a combination: `?scene=cake&colour=berry&light=night&frame=ribbon&sky=petals&backdrop=night`. */
 export function encodeSceneQuery(choice: SceneChoice): string {
   const params = new URLSearchParams({
     scene: choice.scene,
@@ -109,6 +109,7 @@ export function encodeSceneQuery(choice: SceneChoice): string {
     light: choice.light,
     frame: choice.frame,
     sky: choice.sky,
+    backdrop: choice.backdrop,
   });
   return `?${params.toString()}`;
 }
@@ -122,5 +123,6 @@ export function decodeSceneQuery(search: string): SceneChoice {
     light: params.get("light"),
     frame: params.get("frame"),
     sky: params.get("sky"),
+    backdrop: params.get("backdrop"),
   });
 }

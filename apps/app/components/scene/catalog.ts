@@ -1,9 +1,15 @@
-// The /qr-scenes options as data (pure: no DOM, no three.js), so the page,
+// The 3D scenes' options as data (pure: no DOM, no three.js), so the page,
 // its share links and the tests read one list. Each scene has its own
 // palettes and frames; the light and the sky are shared.
 
 /** The hero scenes, in the picker's order. */
-export const HERO_IDS = ["village", "cake", "flowers", "lighthouse"] as const;
+export const HERO_IDS = [
+  "flowers",
+  "tree",
+  "village",
+  "cake",
+  "lighthouse",
+] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
 /** Light: the scene's mood at an angle; it eases to a readable top light as it faces you. */
@@ -20,12 +26,39 @@ export const SKY_IDS = [
 ] as const;
 export type SkyId = (typeof SKY_IDS)[number];
 
+/**
+ * The studio behind the scene (stage.ts drawBackdrop): a soft radial
+ * gradient, lighter behind the hero, and a faint floor fading into it. It
+ * never reaches the framed square, so it can't change what scans.
+ */
+export const BACKDROP_IDS = [
+  "paper",
+  "mist",
+  "blush",
+  "sage",
+  "dusk",
+  "night",
+] as const;
+export type BackdropId = (typeof BACKDROP_IDS)[number];
+
+/** The backdrop each light suggests when it's picked (the backdrop can still be changed after). */
+export const LIGHT_BACKDROPS: Record<LightId, BackdropId> = {
+  day: "paper",
+  golden: "blush",
+  night: "night",
+};
+
 /** Each scene's palettes (the first is "mixed") and frames, by id. */
 export const HERO_CHOICES = {
+  tree: {
+    colours: ["mixed", "alpine", "frost", "holly", "gilded", "midnight"],
+    frames: ["knit", "birch", "lanterns"],
+    defaults: { colour: "mixed", frame: "knit", light: "day", sky: "snow" },
+  },
   village: {
     colours: ["mixed", "slate", "terracotta", "forest", "midnight", "heather"],
     frames: ["wall", "garland", "moat"],
-    defaults: { colour: "mixed", frame: "wall", light: "night", sky: "snow" },
+    defaults: { colour: "mixed", frame: "wall", light: "day", sky: "snow" },
   },
   cake: {
     colours: ["mixed", "chocolate", "berry", "blueberry", "pistachio", "noir"],
@@ -33,7 +66,7 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "mixed",
       frame: "macarons",
-      light: "night",
+      light: "day",
       sky: "none",
     },
   },
@@ -43,7 +76,7 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "mixed",
       frame: "petals",
-      light: "night",
+      light: "day",
       sky: "petals",
     },
   },
@@ -53,7 +86,7 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "mixed",
       frame: "sea",
-      light: "night",
+      light: "day",
       sky: "none",
     },
   },
@@ -67,6 +100,7 @@ export const HERO_CHOICES = {
 >;
 
 export interface SceneChoice {
+  backdrop: BackdropId;
   colour: string;
   frame: string;
   light: LightId;
@@ -75,21 +109,23 @@ export interface SceneChoice {
 }
 
 /** The scene a page opens on. */
-export const DEFAULT_HERO: HeroId = "village";
+export const DEFAULT_HERO: HeroId = "flowers";
 
 /** A scene's default choice. */
 export function defaultChoice(scene: HeroId = DEFAULT_HERO): SceneChoice {
-  return { scene, ...HERO_CHOICES[scene].defaults };
+  const defaults = HERO_CHOICES[scene].defaults;
+  return { scene, ...defaults, backdrop: LIGHT_BACKDROPS[defaults.light] };
 }
 
-/** Every combination the editor offers (scenes × their palettes × frames × lights × skies). */
+/** Every combination the editor offers (scenes × their palettes × frames × lights × skies × backdrops). */
 export const COMBINATION_COUNT = HERO_IDS.reduce(
   (total, id) =>
     total +
     HERO_CHOICES[id].colours.length *
       HERO_CHOICES[id].frames.length *
       LIGHT_IDS.length *
-      SKY_IDS.length,
+      SKY_IDS.length *
+      BACKDROP_IDS.length,
   0,
 );
 
@@ -101,6 +137,7 @@ export const isHeroId = (value: unknown): value is HeroId =>
  * values fall back to the scene's defaults, one by one.
  */
 export function resolveChoice(values: {
+  backdrop?: string | null;
   colour?: string | null;
   frame?: string | null;
   light?: string | null;
@@ -115,12 +152,15 @@ export function resolveChoice(values: {
     value: unknown,
     fallback: T,
   ) => ((list as readonly unknown[]).includes(value) ? (value as T) : fallback);
+  const light = pick(LIGHT_IDS, values.light, base.light);
   return {
     scene,
     colour: pick(colours as readonly string[], values.colour, base.colour),
     frame: pick(frames as readonly string[], values.frame, base.frame),
-    light: pick(LIGHT_IDS, values.light, base.light),
+    light,
     sky: pick(SKY_IDS, values.sky, base.sky),
+    // An older link without one: the backdrop its light suggests
+    backdrop: pick(BACKDROP_IDS, values.backdrop, LIGHT_BACKDROPS[light]),
   };
 }
 
@@ -136,5 +176,6 @@ export function shuffleChoice(rand: () => number = Math.random): SceneChoice {
     frame: one(frames as readonly string[]),
     light: one(LIGHT_IDS),
     sky: one(SKY_IDS),
+    backdrop: one(BACKDROP_IDS),
   };
 }

@@ -162,7 +162,6 @@ export const lighthouse: SceneDefinition = {
   angled: { yaw: 45, pitch: 28, fov: 22, zoom: 1, targetY: 0 },
   sun: { azimuth: -50, elevation: 40, color: 0xff_f4_e6, intensity: 2.2 },
   hemisphere: { sky: 0xd4_e6_f6, bounce: 0xf6_ee_dc, intensity: 0.5 },
-  sky: { top: 0xe6_ee_f2, horizon: 0xf6_f8_f8 },
   ground: 0xe2_f1_f0,
   snow: 0,
   hero: {

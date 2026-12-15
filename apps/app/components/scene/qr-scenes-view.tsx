@@ -9,16 +9,19 @@ import {
   useRef,
   useState,
 } from "react";
-import type { SceneChoice } from "./catalog";
-import type { FrameRect, Stage } from "./stage";
+import { defaultChoice, HERO_IDS, type SceneChoice } from "./catalog";
+import type { CodePixels, FrameRect, Stage } from "./stage";
 
-// The /qr-scenes page's 3D view (qr-scenes-tool.tsx): one canvas filling
-// the stage, one scene at a time (stage.ts), and the turn between the scene
-// at an angle (0) and the code facing you (1). three.js and the scene load
-// here only, through dynamic imports, so no other page's bundle carries them.
+// The 3D scenes' view (qr-scenes-tool.tsx, qr-scenes-embed.tsx): one canvas
+// filling the stage and one stage on it for as long as it's on the page
+// (stage.ts): a new scene, frame or link swaps in with a cross-fade, and the
+// colour, light, sky and backdrop change in place, so nothing reloads. The
+// turn runs between the scene at an angle (0) and the code facing you (1).
+// three.js and the scenes load here only, through dynamic imports, so no
+// other page's bundle carries them.
 
 /** A full turn, in seconds, on a cubic in-out ease. */
-const TURN_SECONDS = 1.2;
+const TURN_SECONDS = 1.1;
 /** The shortest tween, for a nudge that's nearly there. */
 const MIN_TURN_SECONDS = 0.3;
 /** Pointer travel (px) before a press counts as a drag, not a click. */
@@ -27,6 +30,13 @@ const DRAG_SLOP = 6;
 const WHEEL_SPAN = 800;
 /** After the wheel stops (ms), the scene settles at the nearer end. */
 const WHEEL_SETTLE_MS = 350;
+
+/** The look that applies in place, carried to the other scenes as they're built. */
+const pickLook = ({ backdrop, light, sky }: SceneChoice) => ({
+  backdrop,
+  light,
+  sky,
+});
 
 const ease = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
@@ -37,8 +47,17 @@ const phaseOf = (turn: number): TurnPhase =>
   turn <= 0.001 ? "angle" : turn >= 0.999 ? "facing" : "turning";
 
 export interface SceneViewHandle {
-  /** The current view as a PNG data URL, `size` px square; null before the scene is drawn. */
-  snapshot: (size: number) => string | null;
+  /** The faced code and its quiet zone as pixels (the scan score); null before the scene is drawn */
+  codePixels: (width: number) => CodePixels | null;
+  /** GPU memory in use and the scenes cached (for checks); null before the scene is drawn */
+  info: () => ReturnType<Stage["info"]> | null;
+  /**
+   * The view as a PNG data URL, `size` px square, at the current turn or at
+   * `turn` (0 at an angle, 1 facing you); null before the scene is drawn.
+   */
+  snapshot: (size: number, turn?: number) => string | null;
+  /** The canvas the scene is drawn on (for recording the turn), or null. */
+  stage: () => import("./stage").Stage | null;
   /** Turns the scene to face you, or back. */
   toggle: () => void;
 }
@@ -81,8 +100,9 @@ function createTurnControl(report: {
     }
     stage.render(now / 1000);
     // Snow, smoke and the glow settle as the scene faces you (stage.ts):
-    // no frames to draw then.
-    const moving = tween !== null || (stage.animated && turn < 0.98);
+    // no frames to draw then, unless a change is still fading in.
+    const moving =
+      tween !== null || stage.busy || (stage.animated && turn < 0.98);
     if (moving) request();
   };
   const request = () => {
@@ -123,6 +143,7 @@ function createTurnControl(report: {
       stage = next;
       if (stage) {
         stage.setTurn(turn);
+        apply();
         request();
       }
     },
@@ -133,11 +154,6 @@ function createTurnControl(report: {
     },
     setReduced(next: boolean) {
       reduced = next;
-    },
-    /** Back to the scene at an angle, with no tween (a new link or scene). */
-    reset() {
-      report.heading(false);
-      jump(0);
     },
     toggle() {
       const facing = tween ? tween.to === 1 : turn >= 0.5;
@@ -173,7 +189,9 @@ export function SceneView({
   hintId,
   link,
   onPhase,
+  onShown,
   onUnavailable,
+  prebuild = false,
   reduced,
   sceneName,
 }: {
@@ -188,8 +206,12 @@ export function SceneView({
   hintId: string;
   link: string;
   onPhase: (phase: TurnPhase) => void;
+  /** A scene, frame or link is on the stage (the first one, then each change) */
+  onShown?: () => void;
   /** WebGL failed after all, or the scene didn't load: show the still fallback. */
   onUnavailable: () => void;
+  /** Builds the other scenes for this link in idle time, so switching to one is quick */
+  prebuild?: boolean;
   reduced: boolean;
   sceneName: string;
 }) {
@@ -199,10 +221,15 @@ export function SceneView({
   const [drawn, setDrawn] = useState(false);
   const [phase, setPhase] = useState<TurnPhase>("angle");
   const [facing, setFacing] = useState(false);
-  const report = useRef({ onPhase });
+  const report = useRef({ onPhase, onShown });
   useEffect(() => {
-    report.current = { onPhase };
-  }, [onPhase]);
+    report.current = { onPhase, onShown };
+  }, [onPhase, onShown]);
+  const scenesRef = useRef<typeof import("./scenes")["SCENES"] | null>(null);
+  const linkRef = useRef(link);
+  useEffect(() => {
+    linkRef.current = link;
+  }, [link]);
   const [control] = useState<TurnControl>(() =>
     createTurnControl({
       phase: (next) => {
@@ -242,22 +269,37 @@ export function SceneView({
     control.redraw();
   }, [control, frame, faced]);
 
-  // One stage per link, scene and motion setting, on the same canvas.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a new scene or frame needs a new stage (the choice itself is read from a ref)
+  /** Builds the other scenes for the link on screen, one at a time when idle */
+  const prebuildOthers = (stage: Stage) => {
+    const scenes = scenesRef.current;
+    if (!(prebuild && scenes)) return;
+    for (const id of HERO_IDS) {
+      if (id === choiceRef.current.scene) continue;
+      stage.prebuild({
+        scene: scenes[id],
+        link: linkRef.current,
+        choice: { ...defaultChoice(id), ...pickLook(choiceRef.current) },
+      });
+    }
+  };
+
+  // One stage for the canvas's whole life on the page; only reduced motion
+  // (which changes the post chain) makes a new one. Scenes, frames and
+  // links swap in on it (below).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the first scene and link are read from refs; later ones go to stage.show
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     let cancelled = false;
     let stage: Stage | null = null;
-    setDrawn(false);
-    control.reset();
     Promise.all([import("./stage"), import("./scenes")]).then(
       ([{ createStage }, { SCENES }]) => {
         if (cancelled) return;
+        scenesRef.current = SCENES;
         try {
           stage = createStage(canvas, {
             choice: choiceRef.current,
-            link,
+            link: linkRef.current,
             scene: SCENES[choiceRef.current.scene],
             motion: !reduced,
           });
@@ -270,6 +312,8 @@ export function SceneView({
         stageRef.current = stage;
         control.attach(stage);
         setDrawn(true);
+        report.current.onShown?.();
+        prebuildOthers(stage);
       },
       (error: unknown) => {
         console.error("qr-scenes: the scene didn't load", error);
@@ -282,17 +326,40 @@ export function SceneView({
       stageRef.current = null;
       stage?.dispose();
     };
-  }, [control, link, choice.scene, choice.frame, reduced]);
+  }, [control, reduced]);
 
-  // Colour, light and sky change the scene in place
+  // A new scene, frame or link: built while the old one stays on screen,
+  // then cross-faded in, keeping the turn
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the look is read from a ref (it applies in place below)
+  useEffect(() => {
+    const stage = stageRef.current;
+    const scenes = scenesRef.current;
+    if (!(stage && scenes)) return;
+    let cancelled = false;
+    stage
+      .show({ scene: scenes[choice.scene], link, choice: choiceRef.current })
+      .then((shown) => {
+        control.redraw();
+        if (cancelled || !shown) return;
+        report.current.onShown?.();
+        prebuildOthers(stage);
+      });
+    control.redraw();
+    return () => {
+      cancelled = true;
+    };
+  }, [control, link, choice.scene, choice.frame]);
+
+  // Colour, light, sky and backdrop change the scene in place
   useEffect(() => {
     stageRef.current?.setOptions({
+      backdrop: choice.backdrop,
       colour: choice.colour,
       light: choice.light,
       sky: choice.sky,
     });
     control.redraw();
-  }, [control, choice.colour, choice.light, choice.sky]);
+  }, [control, choice.colour, choice.light, choice.sky, choice.backdrop]);
 
   // Draw only while the canvas is on screen and the tab is visible.
   useEffect(() => {
@@ -348,9 +415,16 @@ export function SceneView({
 
   useEffect(() => {
     handleRef.current = {
-      snapshot: (size) =>
-        stageRef.current?.snapshot(size, size, performance.now() / 1000) ??
-        null,
+      codePixels: (width) => stageRef.current?.codePixels(width) ?? null,
+      info: () => stageRef.current?.info() ?? null,
+      snapshot: (size, turn) =>
+        stageRef.current?.snapshot(
+          size,
+          size,
+          performance.now() / 1000,
+          turn,
+        ) ?? null,
+      stage: () => stageRef.current,
       toggle: () => {
         if (stageRef.current) control.toggle();
       },
@@ -431,6 +505,7 @@ export function SceneView({
       {!drawn && (
         <p
           aria-hidden
+          data-scene-loading=""
           className="pointer-events-none absolute inset-0 grid place-items-center text-[13.5px] text-[var(--hc-dim)]"
         >
           {t("loading")}

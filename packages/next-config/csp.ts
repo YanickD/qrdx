@@ -127,6 +127,8 @@ export interface AppCspOptions {
   nonce?: string;
   /** The OAuth consent page: never framed; its form redirects to the app */
   oauth?: boolean;
+  /** The 3D scenes' embed (/playground/scenes/embed): the one page any site may frame */
+  embed?: boolean;
 }
 
 function originOf(value: string | undefined | null): string | null {
@@ -169,7 +171,7 @@ export function cspOptionsFromEnv(
 /** The policy's directives (see the file comment for the reasoning). */
 export function appCspDirectives(
   options: CspOptions,
-  { nonce, oauth = false }: AppCspOptions = {}
+  { nonce, oauth = false, embed = false }: AppCspOptions = {}
 ): Directives {
   const { dev = false, preview = false, storageOrigins = [] } = options;
   const umamiScript = originOf(options.umamiScriptUrl) ?? SOURCES.umamiScript;
@@ -246,7 +248,11 @@ export function appCspDirectives(
           "http://127.0.0.1:*",
         ]
       : ["'self'"],
-    "frame-ancestors": oauth ? ["'none'"] : ["'self'", SOURCES.posthogApp],
+    "frame-ancestors": oauth
+      ? ["'none'"]
+      : embed
+        ? ["*"]
+        : ["'self'", SOURCES.posthogApp],
   };
   if (options.https) directives["upgrade-insecure-requests"] = [];
   if (options.reportUri) {

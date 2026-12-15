@@ -986,7 +986,6 @@ export const village: SceneDefinition = {
   angled: { yaw: 45, pitch: 29, fov: 22, zoom: 1, targetY: 0 },
   sun: { azimuth: -58, elevation: 22, color: 0xff_dc_b8, intensity: 1.7 },
   hemisphere: { sky: 0xbe_cf_ec, bounce: 0xff_ef_dc, intensity: 0.5 },
-  sky: { top: 0xef_e9_e2, horizon: 0xfb_f9_f6 },
   ground: 0xf6_f7_fa,
   snow: 0,
   hero: {

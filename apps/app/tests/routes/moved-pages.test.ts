@@ -67,6 +67,29 @@ describe("next.config.ts redirects for moved pages", () => {
     });
   });
 
+  it("sends the 3D scenes' old addresses under the playground with a 308", () => {
+    expect(firstRule("qrdx.dev", "/qr-scenes")).toMatchObject({
+      destination: "/playground/scenes",
+      permanent: true,
+    });
+    expect(firstRule("qrdx.dev", "/qr-scenes/embed")).toMatchObject({
+      destination: "/playground/scenes/embed",
+      permanent: true,
+    });
+    const translated = firstRule("qrdx.dev", "/es/qr-scenes");
+    expect(translated).toMatchObject({
+      destination: "/:locale/playground/scenes",
+      permanent: true,
+    });
+    for (const path of ["/pt-br/qr-scenes", "/zh-hans/qr-scenes"]) {
+      expect(firstRule("qrdx.dev", path)?.destination, path).toBe(
+        "/:locale/playground/scenes",
+      );
+    }
+    // Not a language: left alone (a 404, or a custom domain's short link)
+    expect(firstRule("qrdx.dev", "/xx/qr-scenes")).toBeUndefined();
+  });
+
   it.each(MOVED_PAGES)("serves $source on QRdx's own hosts only", (page) => {
     const rule = rules.find((r) => r.source === page.source);
     const host = rule?.has?.find((condition) => condition.type === "host");

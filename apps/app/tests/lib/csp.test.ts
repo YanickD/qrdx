@@ -164,6 +164,15 @@ describe("app policy (nonce routes)", () => {
     expect(withNonce).toEqual(prerendered);
   });
 
+  it("lets any site frame the 3D scenes' embed, and nothing else changes", () => {
+    const embed = appCspDirectives(PROD, { embed: true });
+    const app = appCspDirectives(PROD);
+    expect(embed["frame-ancestors"]).toEqual(["*"]);
+    const { "frame-ancestors": _a, ...embedRest } = embed;
+    const { "frame-ancestors": _b, ...appRest } = app;
+    expect(embedRest).toEqual(appRest);
+  });
+
   it("never lets the OAuth consent screen be framed, and lets it redirect to the app", () => {
     const policy = appCsp(PROD, { nonce: "abc", oauth: true });
     expect(directive(policy, "frame-ancestors")).toEqual(["'none'"]);
@@ -341,8 +350,29 @@ describe("next.config.ts headers", () => {
     expect(valueFor("/:path*", "Strict-Transport-Security")).toBe(
       "max-age=63072000",
     );
-    expect(valueFor("/:path((?!p/|q/|api/).*)", "X-Frame-Options")).toBe(
-      "SAMEORIGIN",
+    expect(
+      valueFor(
+        "/:path((?!p/|q/|api/|playground/scenes/embed$).*)",
+        "X-Frame-Options",
+      ),
+    ).toBe("SAMEORIGIN");
+    // The one page any site may frame: no X-Frame-Options rule covers it
+    const covering = /^\/(?!p\/|q\/|api\/|playground\/scenes\/embed$).*$/;
+    expect(covering.test("/playground/scenes/embed")).toBe(false);
+    expect(covering.test("/playground/scenes")).toBe(true);
+    expect(covering.test("/playground")).toBe(true);
+    expect(covering.test("/playground/scenes/embedded")).toBe(true);
+    // Its own policy, after the prerendered pages' rule so it wins: any
+    // site may frame it, everything else as the app's
+    const embedPolicy = valueFor(
+      "/playground/scenes/embed",
+      "Content-Security-Policy",
+    );
+    expect(embedPolicy).toContain("frame-ancestors *");
+    expect(embedPolicy).toContain("object-src 'none'");
+    const order = rules.map((rule) => rule.source);
+    expect(order.lastIndexOf("/playground/scenes/embed")).toBeGreaterThan(
+      order.indexOf(prerenderedPagesSource()),
     );
     expect(valueFor("/oauth/:path*", "X-Frame-Options")).toBe("DENY");
   });

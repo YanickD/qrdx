@@ -1867,47 +1867,13 @@
   },
   "qrScenes": {
     "metaTitle": "3D QR Code Scenes",
-    "metaDescription": "Paste a link and pick a 3D scene: a snowy hill village, a celebration cake, a dome of flowers or a lighthouse island. Turn it to face you and it lines up into a working QR code for your link. Free, with no account, and nothing is stored.",
+    "metaDescription": "Paste a link and pick a 3D scene: a dome of flowers, a snowy winter tree, a hill village, a celebration cake or a lighthouse island. Turn it to face you and it lines up into a working QR code for your link. Free, with no account, and nothing is stored.",
     "title": "3D QR code scenes",
-    "intro1": "Paste a link and a small 3D scene is built from its QR code: a snowy hill village, a celebration cake, a dome of flowers or a lighthouse island. Turn it to face you and its parts line up into a working QR code for your link.",
-    "intro2": "Share it, or download the picture to post. It's free, there's no account, and nothing you type is stored.",
-    "toolLabel": "QR code scene maker",
-    "aboutTitle": "A scene with your code inside",
-    "howTitle": "How it works",
-    "howSub": "The scene is built from your code, so the code is there all along: you only see it once the scene faces you.",
-    "steps": {
-      "linkTitle": "Paste a link",
-      "linkText": "Any web link that starts with https:// or http://, up to {max, number} characters. It goes into the code exactly as you typed it: no short link, no redirect.",
-      "sceneTitle": "Pick a scene and its look",
-      "sceneText": "Choose one of {scenes, number} scenes and its colours, light, frame and sky: {count, number} combinations. The tops of its parts stand on the code's dark squares and the ground is the light ones; walls, windows and sides are upright.",
-      "turnTitle": "Turn it to face you",
-      "turnText": "Click or tap the scene, press Space, or drag across it. Seen straight on, the sides vanish and the tops of the parts are the code, so a phone camera can read it.",
-      "shareTitle": "Share or download it",
-      "shareText": "The share link keeps your link after the # in the address, a part browsers never send to a server, so it stays in the browser. Nothing is stored, and there's no account."
-    },
-    "facts": {
-      "static": "A plain static code for your link, exactly as typed",
-      "stored": "Nothing is stored, and there's no account",
-      "hash": "The share link keeps your link after the #, so it stays in the browser"
-    },
-    "faqTitle": "QR code scenes FAQ",
-    "faq": {
-      "scanQuestion": "Does the code in the scene really scan?",
-      "scanAnswer": "Yes, once the scene faces you. The tops of its parts are exactly the code's dark squares, so a phone camera can read it from the screen or from a picture you downloaded while it faced you. At an angle it's a scene, not a code.",
-      "privateQuestion": "Is my link stored or sent anywhere?",
-      "privateAnswer": "No. The scene is drawn in your browser, and your link isn't sent to QRdx or saved. The share link carries it after the # in the address, a part browsers never send to a server.",
-      "codeQuestion": "What does the code hold?",
-      "codeAnswer": "Your link exactly as you typed it: no short link, no redirect and no tracking. It's a static code, so it keeps working as long as the link does, and its scans aren't counted.",
-      "changeQuestion": "Can I change the link later?",
-      "changeAnswer": "No. The link is in the code itself, so a new link means a new scene. To change where a code points after you've shared it, use a dynamic QR code, which needs a QRdx account.",
-      "downloadQuestion": "What can I download?",
-      "downloadAnswer": "The scene as it is on screen, as a {size, number} × {size, number} pixel PNG, and the plain code for the same link as a PNG or an SVG. Turn the scene to face you before you download the picture if it should scan.",
-      "linksQuestion": "Which links can I use?",
-      "linksAnswer": "Web links that start with https:// or http://, up to {max, number} characters. A longer link makes a denser code with smaller parts, which is harder to read as a scene.",
-      "webglQuestion": "Why can't I see the scene?",
-      "webglAnswer": "The scenes are drawn with WebGL, which some browsers and devices turn off. Without it, the page shows your plain code and a still picture of the scene drawn for {host}."
-    },
     "scenes": {
+      "tree": {
+        "name": "Winter tree",
+        "line": "A snow-laden evergreen on a knitted skirt, a glowing snowflake on top; the green boughs are the code."
+      },
       "village": {
         "name": "Hill village",
         "line": "A snowy hill town in a pine wood, up to its bell tower; the roofs and pines are the code."
@@ -1927,22 +1893,26 @@
     },
     "editor": {
       "tabsLabel": "Scene settings",
-      "tabs": { "link": "Link", "scene": "Scene", "style": "Style" },
-      "steps": {
-        "link": "Step 1 · What the code opens",
-        "scene": "Step 2 · Pick a scene",
-        "style": "Step 3 · Make it yours"
+      "tabs": {
+        "link": "Link",
+        "scene": "Scene",
+        "style": "Style"
       },
-      "next": { "scene": "Pick a scene", "style": "Colour, light and frame" },
       "scansOpen": "Scans open {host}",
       "shuffle": "Shuffle",
       "combinations": "{count, number} combinations",
       "seeCode": "See the code",
+      "backToEditor": "QR code editor",
       "colour": "Colour",
       "light": "Light",
       "frame": "Frame",
       "sky": "In the air",
-      "lights": { "day": "Day", "golden": "Golden hour", "night": "Night" },
+      "backdrop": "Backdrop",
+      "lights": {
+        "day": "Day",
+        "golden": "Golden hour",
+        "night": "Night"
+      },
       "skies": {
         "none": "Nothing",
         "snow": "Snow",
@@ -1950,7 +1920,23 @@
         "leaves": "Leaves",
         "fireflies": "Fireflies"
       },
+      "backdrops": {
+        "paper": "Paper",
+        "mist": "Mist",
+        "blush": "Blush",
+        "sage": "Sage",
+        "dusk": "Dusk",
+        "night": "Night"
+      },
       "colours": {
+        "tree": {
+          "mixed": "Mixed",
+          "alpine": "Alpine",
+          "frost": "Frost",
+          "holly": "Holly",
+          "gilded": "Gilded",
+          "midnight": "Midnight"
+        },
         "village": {
           "mixed": "Mixed",
           "slate": "Slate",
@@ -1985,6 +1971,11 @@
         }
       },
       "frames": {
+        "tree": {
+          "knit": "Knitted border",
+          "birch": "Birch logs",
+          "lanterns": "Lantern ledge"
+        },
         "village": {
           "wall": "Stone wall",
           "garland": "Pine garland",
@@ -2007,11 +1998,35 @@
         }
       }
     },
+    "share": {
+      "title": "Share or download",
+      "intro": "Everything here is made in your browser from the scene on the screen.",
+      "link": "Link to this scene",
+      "linkNote": "Opens this scene with your link for anyone you send it to",
+      "faced": "Picture, facing you",
+      "facedNote": "PNG, {size, number} × {size, number} px. It scans.",
+      "larger": "{size, number} px",
+      "angled": "Picture, at an angle",
+      "angledNote": "PNG, {size, number} × {size, number} px. For posts; it doesn't scan.",
+      "video": "Video of the turn",
+      "videoNote": "{format}, {size, number} × {size, number} px, about {seconds, number} seconds",
+      "recording": "Recording the turn…",
+      "videoFailed": "The video couldn't be recorded in this browser.",
+      "code": "The plain code",
+      "codeNote": "Your link as a plain QR code: PNG {size, number} px, or SVG",
+      "embed": "Embed on your site",
+      "embedNote": "An iframe of this scene that turns to its code when it's clicked",
+      "copyCode": "Copy code",
+      "codeCopied": "Code copied",
+      "fileSize": "About {size}",
+      "embedTitle": "A 3D scene that turns into a QR code",
+      "madeWith": "Made with QRdx",
+      "download": "Download"
+    },
     "tool": {
       "linkLabel": "Your link",
       "linkPlaceholder": "https://",
       "linkHint": "A web link starting with https:// or http://, up to {max, number} characters.",
-      "draw": "Make the scene",
       "example": "Showing an example for {host}. Paste your link to make your own.",
       "errors": {
         "empty": "Paste or type a link first.",
@@ -2033,11 +2048,6 @@
       "shareDevice": "Share with an app",
       "shareTitle": "A QR code scene",
       "shareFailed": "Sharing didn't open. Copy the link instead.",
-      "downloadLegend": "Download",
-      "downloadPicture": "Picture",
-      "downloadPictureNote": "What you see now, {size, number} × {size, number} pixels",
-      "downloadCodePng": "Plain code PNG",
-      "downloadCodeSvg": "Plain code SVG",
       "downloadFailed": "The download didn't work. Try again.",
       "fallbackNote": "This browser can't draw 3D scenes (WebGL is off or missing), so here's your plain code and a picture of the scene.",
       "fallbackCode": "Your plain code",

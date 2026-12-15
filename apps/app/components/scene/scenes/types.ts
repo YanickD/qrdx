@@ -71,8 +71,6 @@ export interface SceneDefinition {
   hemisphere: { bounce: number; intensity: number; sky: number };
   id: string;
   limits: BlockLimits;
-  /** The sky behind the scene, top of the frame to the horizon */
-  sky: { horizon: number; top: number };
   /** How many flakes fall at an angle (0 for none) */
   snow: number;
   /** The low sun at an angle; it climbs overhead as the scene faces you */

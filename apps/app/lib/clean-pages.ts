@@ -15,7 +15,6 @@ export const CLEAN_PATHS = [
   "/community",
   "/legal",
   "/mcp",
-  "/qr-scenes",
   "/report-abuse",
   "/scan",
   "/success",

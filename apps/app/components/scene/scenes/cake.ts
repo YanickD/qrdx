@@ -199,7 +199,6 @@ export const cake: SceneDefinition = {
   angled: { yaw: 45, pitch: 28, fov: 22, zoom: 1, targetY: 0 },
   sun: { azimuth: -50, elevation: 40, color: 0xff_f4_e6, intensity: 2.2 },
   hemisphere: { sky: 0xdc_e6_f6, bounce: 0xff_f4_e8, intensity: 0.5 },
-  sky: { top: 0xee_eb_e6, horizon: 0xfa_f8_f5 },
   ground: 0xfa_f3_ea,
   snow: 0,
   hero: {

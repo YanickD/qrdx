@@ -10,6 +10,14 @@ export const SWATCHES: Record<
   HeroId,
   Record<string, [string, string, string]>
 > = {
+  tree: {
+    mixed: ["#1c3a28", "#f6f8fb", "#b43a36"],
+    alpine: ["#1a3626", "#f8fafc", "#6a5a48"],
+    frost: ["#16343c", "#eef6fb", "#5a7a9a"],
+    holly: ["#1c3822", "#fafaf6", "#a8242a"],
+    gilded: ["#223a26", "#fbf5e8", "#b88a3a"],
+    midnight: ["#141e30", "#f0f2f8", "#2a304a"],
+  },
   village: {
     mixed: ["#3a485e", "#f3efe7", "#b02a30"],
     slate: ["#34425e", "#f3efe7", "#2c4a6e"],

@@ -3,10 +3,10 @@ import type * as THREE from "three";
 /**
  * Lets materials be lit as if flat as a scene faces you: their normals ease
  * to straight up by `flatness.value` (0 at an angle, 1 faced). From straight
- * above a curved or sloped light part then reads as the same light as its
- * flat surroundings, and a curved dark part as the same dark, with no
- * shaded rims or highlights across the modules. The stage bakes parts into
- * world space (merge.ts), so "up" in the geometry is up in the world.
+ * above a curved, tilted or sloped part then reads as one even tone with its
+ * flat surroundings, with no shaded rims or highlights across the modules.
+ * The normal is eased in view space after the model's (and an instance's)
+ * own turn, so it works for merged, rotated and instanced parts alike.
  */
 export function flattenAsItFaces(
   materials: readonly THREE.Material[],
@@ -19,8 +19,8 @@ export function flattenAsItFaces(
       shader.uniforms.uFlatness = flatness;
       shader.vertexShader =
         `uniform float uFlatness;\n${shader.vertexShader}`.replace(
-          "#include <beginnormal_vertex>",
-          "#include <beginnormal_vertex>\n\tobjectNormal = normalize(mix(objectNormal, vec3(0.0, 1.0, 0.0), uFlatness));",
+          "#include <defaultnormal_vertex>",
+          "#include <defaultnormal_vertex>\n\ttransformedNormal = normalize(mix(transformedNormal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), uFlatness));",
         );
     };
     material.customProgramCacheKey = () => "flatten-as-it-faces";

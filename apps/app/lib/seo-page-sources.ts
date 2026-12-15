@@ -18,6 +18,6 @@ export const PAGE_SOURCES: Readonly<Record<string, readonly string[]>> = {
     "app/[lang]/(home)/mcp/content.ts",
   ],
   "/scan": ["app/[lang]/(home)/scan/page.tsx"],
-  "/qr-scenes": ["app/[lang]/(home)/qr-scenes/page.tsx"],
+  "/playground/scenes": ["app/[lang]/(stage)/playground/scenes/page.tsx"],
   "/report-abuse": ["app/(app)/(home)/report-abuse/page.tsx"],
 };

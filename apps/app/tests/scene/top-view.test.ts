@@ -79,7 +79,10 @@ function objectsByModule(
       // Upright walls: a ray straight down never meets them; the base's
       // rim and plinth lie wholly outside the code and its quiet zone
       object.userData.upright ||
-      object.userData.offCode
+      object.userData.offCode ||
+      // Instanced cards (the flower dome's petals and leaves) are checked
+      // card by card below; the beds under them carry each module's tone
+      object.userData.decor
     ) {
       return;
     }
@@ -178,6 +181,67 @@ describe("every combination seen from straight above, as it faces you", () => {
               overhangs.push(`(${x0 + size / 2},${z0 + size / 2})`);
             }
           });
+          // Instanced cards, one by one, each inside its module's square: on
+          // a dark module's top (dark cards), a light module's top (light
+          // cards), or under a module's top surface, out of sight (under)
+          const cards: THREE.InstancedMesh[] = [];
+          group.traverse((o) => {
+            if (
+              o.userData.decor &&
+              (o as THREE.InstancedMesh).isInstancedMesh
+            ) {
+              cards.push(o as THREE.InstancedMesh);
+            }
+          });
+          const matrix = new THREE.Matrix4();
+          const point = new THREE.Vector3();
+          /** The highest corner of the cards under each module's top */
+          const underTops = new Map<string, number>();
+          for (const mesh of cards) {
+            const role = (mesh.userData.cardRole as string) ?? "dark";
+            for (let i = 0; i < mesh.count; i++) {
+              mesh.getMatrixAt(i, matrix);
+              point.setFromMatrixPosition(matrix);
+              const mx = Math.floor(point.x + size / 2);
+              const mz = Math.floor(point.z + size / 2);
+              if (role === "dark" && !dark[mz]?.[mx]) {
+                overhangs.push(`dark card on light (${mx},${mz})`);
+                continue;
+              }
+              if (role === "light" && dark[mz]?.[mx]) {
+                overhangs.push(`light card on dark (${mx},${mz})`);
+                continue;
+              }
+              let highest = Number.NEGATIVE_INFINITY;
+              for (const [u, v] of [
+                [-0.5, 0],
+                [0.5, 0],
+                [-0.5, 1],
+                [0.5, 1],
+              ]) {
+                point.set(u, v, 0).applyMatrix4(matrix);
+                highest = Math.max(highest, point.y);
+                const x = point.x + size / 2;
+                const z = point.z + size / 2;
+                if (
+                  x < mx - 0.005 ||
+                  x > mx + 1.005 ||
+                  z < mz - 0.005 ||
+                  z > mz + 1.005
+                ) {
+                  overhangs.push(`card past (${mx},${mz})`);
+                  break;
+                }
+              }
+              if (role === "under") {
+                const key = `${mx},${mz}`;
+                underTops.set(
+                  key,
+                  Math.max(underTops.get(key) ?? highest, highest),
+                );
+              }
+            }
+          }
           expect(
             overhangs.slice(0, 5),
             "decorations past their module",
@@ -187,6 +251,23 @@ describe("every combination seen from straight above, as it faces you", () => {
           const cells = objectsByModule(group, size);
           const hits: Hit[] = [];
           const problems: string[] = [];
+          // The cards under a module stay under its top surface
+          for (const [key, highest] of underTops) {
+            const [ux, uz] = key.split(",").map(Number) as [number, number];
+            raycaster.set(
+              new THREE.Vector3(ux - size / 2 + 0.5, 100, uz - size / 2 + 0.5),
+              down,
+            );
+            const base = raycaster
+              .intersectObjects(cells[uz]?.[ux] ?? [], false)
+              .filter(shown)
+              .find((h) => !isAccent(h));
+            if (!base) {
+              problems.push(`cards under nothing (${ux},${uz})`);
+            } else if (highest > base.point.y + 0.002) {
+              problems.push(`card above its module's top (${ux},${uz})`);
+            }
+          }
           const fixed = functionMask(dark);
           // Accents stay off the finder eyes, separators, timing and
           // alignment patterns, within the budget
@@ -262,7 +343,8 @@ describe("every combination seen from straight above, as it faces you", () => {
               o !== group &&
               (o as THREE.Mesh).isMesh &&
               !o.userData.upright &&
-              !o.userData.offCode
+              !o.userData.offCode &&
+              !o.userData.decor
             ) {
               quiet.push(o);
             }
@@ -295,6 +377,24 @@ describe("every combination seen from straight above, as it faces you", () => {
             for (const light of LIGHT_IDS) {
               group.userData.applyOptions?.({ colour, light });
               group.userData.onTurn?.(1);
+              // Instanced cards' own tones: dark on dark tops, light on
+              // light tops (the ones under a top are never seen from above)
+              const tone = new THREE.Color();
+              for (const mesh of cards) {
+                const role = (mesh.userData.cardRole as string) ?? "dark";
+                const colours = mesh.instanceColor;
+                if (!colours || role === "under") continue;
+                for (let i = 0; i < mesh.count; i++) {
+                  tone.fromArray(colours.array, i * 3).convertLinearToSRGB();
+                  const value =
+                    0.299 * tone.r + 0.587 * tone.g + 0.114 * tone.b;
+                  if (role === "dark" ? value > 0.32 : value < 0.75) {
+                    throw new Error(
+                      `${colour} ${light}: ${role} card ${i} lightness ${value.toFixed(2)}`,
+                    );
+                  }
+                }
+              }
               let darkest = 1;
               let lightest = 0;
               const wrong: string[] = [];

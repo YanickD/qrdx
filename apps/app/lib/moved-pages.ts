@@ -19,4 +19,30 @@ export const MOVED_PAGES: readonly MovedPage[] = [
     destination: "/customers/flam",
     permanent: true,
   },
+  // The 3D scenes moved under the playground (owner, 16 Dec 2026), in every
+  // language, and their embed with them. Next keeps the query (the scene
+  // and its look); the browser keeps the #link, which never reaches a server.
+  {
+    source: "/qr-scenes",
+    destination: "/playground/scenes",
+    permanent: true,
+  },
+  {
+    source: "/qr-scenes/embed",
+    destination: "/playground/scenes/embed",
+    permanent: true,
+  },
+];
+
+/**
+ * Translated pages that moved: each language's old URL (/es/qr-scenes) to
+ * the same language's new one (/es/playground/scenes), query kept, as a 308
+ * on QRdx's own hosts (next.config.ts puts the languages in front).
+ */
+export const MOVED_TRANSLATED_PAGES: readonly MovedPage[] = [
+  {
+    source: "/qr-scenes",
+    destination: "/playground/scenes",
+    permanent: true,
+  },
 ];

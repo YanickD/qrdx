@@ -152,8 +152,8 @@ function entries(docs: Entry[]): Entry[] {
       priority: 0.8,
     },
     {
-      url: url("/qr-scenes"),
-      lastModified: pageDate("/qr-scenes"),
+      url: url("/playground/scenes"),
+      lastModified: pageDate("/playground/scenes"),
       changeFrequency: "monthly",
       priority: 0.6,
     },

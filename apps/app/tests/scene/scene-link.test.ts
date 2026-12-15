@@ -3,6 +3,7 @@
 // reaches a server.
 import { describe, expect, it } from "vitest";
 import {
+  BACKDROP_IDS,
   COMBINATION_COUNT,
   defaultChoice,
   HERO_CHOICES,
@@ -160,9 +161,10 @@ describe("the scenes' ids", () => {
   it("are the hero scenes, in the picker's order", () => {
     expect([...SCENE_IDS]).toEqual(Object.keys(SCENES));
     expect([...SCENE_IDS]).toEqual([
+      "flowers",
+      "tree",
       "village",
       "cake",
-      "flowers",
       "lighthouse",
     ]);
     expect(isSceneId(DEFAULT_SCENE)).toBe(true);
@@ -248,10 +250,12 @@ describe("the combination in the query", () => {
         for (const frame of HERO_CHOICES[scene].frames) {
           for (const light of LIGHT_IDS) {
             for (const sky of SKY_IDS) {
-              const choice = { scene, colour, frame, light, sky };
-              const query = encodeSceneQuery(choice);
-              expect(decodeSceneQuery(query)).toEqual(choice);
-              count++;
+              for (const backdrop of BACKDROP_IDS) {
+                const choice = { scene, colour, frame, light, sky, backdrop };
+                const query = encodeSceneQuery(choice);
+                expect(decodeSceneQuery(query)).toEqual(choice);
+                count++;
+              }
             }
           }
         }
@@ -265,8 +269,11 @@ describe("the combination in the query", () => {
         light: "night",
         frame: "ribbon",
         sky: "petals",
+        backdrop: "night",
       }),
-    ).toBe("?scene=cake&colour=berry&light=night&frame=ribbon&sky=petals");
+    ).toBe(
+      "?scene=cake&colour=berry&light=night&frame=ribbon&sky=petals&backdrop=night",
+    );
   });
 
   it("falls back to the defaults, value by value", () => {
@@ -279,11 +286,16 @@ describe("the combination in the query", () => {
     expect(decodeSceneQuery("scene=rooftops&light=night")).toEqual({
       ...defaultChoice(),
       light: "night",
+      // An older link has no backdrop: the one its light suggests
+      backdrop: "night",
     });
+    expect(
+      decodeSceneQuery("?scene=cake&light=night&backdrop=sage").backdrop,
+    ).toBe("sage");
   });
 
   it("counts its combinations from the lists", () => {
-    expect(COMBINATION_COUNT).toBe(HERO_IDS.length * 6 * 3 * 3 * 5);
+    expect(COMBINATION_COUNT).toBe(HERO_IDS.length * 6 * 3 * 3 * 5 * 6);
   });
 });
 
@@ -316,6 +328,9 @@ describe("the editor's option names", () => {
     }
     for (const id of SKY_IDS) {
       if (!editor.skies[id]) missing.push(`skies.${id}`);
+    }
+    for (const id of BACKDROP_IDS) {
+      if (!editor.backdrops[id]) missing.push(`backdrops.${id}`);
     }
     expect(missing).toEqual([]);
   });
