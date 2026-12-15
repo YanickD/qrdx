@@ -137,7 +137,7 @@ export const flowers: SceneDefinition = {
     // planted border at its corners to about half the code's width
     // A rounded-square dome: its foot follows the code's edge all round
     // (a squircle), so no side rises as a cliff; it swells to its crown
-    const height = size * 0.44;
+    const height = size * 0.7;
     const border = 0.6;
     const reachOut = half + 0.6;
     const domeAt = (x: number, z: number) => {
@@ -249,6 +249,34 @@ export const flowers: SceneDefinition = {
       "under",
       leafShadow,
     );
+    const blooms = new THREE.MeshStandardMaterial({
+      map: cardTexture("bloom"),
+      alphaTest: 0.5,
+      side: THREE.DoubleSide,
+      roughness: 0.6,
+    });
+    const heads = new THREE.MeshStandardMaterial({
+      map: cardTexture("cluster"),
+      alphaTest: 0.5,
+      side: THREE.DoubleSide,
+      roughness: 0.7,
+    });
+    lushCards(blooms, tidy);
+    lushCards(heads, tidy);
+    const underBlooms = new Cards(
+      blooms,
+      modules * 4 + 400,
+      "under",
+      cardDepth(blooms.map, tidy),
+      1,
+    );
+    const underHeads = new Cards(
+      heads,
+      modules + 400,
+      "under",
+      cardDepth(heads.map, tidy),
+      1,
+    );
     const underPetals = new Cards(
       petals,
       modules * 14 + 400,
@@ -303,6 +331,12 @@ export const flowers: SceneDefinition = {
         }
       }
     };
+    /**
+     * The code's own blossoms and leaves at an angle: shrunk and sunk under
+     * the skin, out of sight, so the dome reads as a natural bed of flowers;
+     * they rise into place as it faces you, and the code assembles
+     */
+    const sunk = () => ({ scale: 0.3, push: new THREE.Vector3(0, -0.9, 0) });
     const inside = (i: number, j: number) =>
       i >= 0 && j >= 0 && i < size && j < size;
 
@@ -397,7 +431,7 @@ export const flowers: SceneDefinition = {
         // angle, hiding its grid, and sink into it as it faces you (tidy,
         // they're under the skin, out of sight from above)
         const hidden = lowCorner - 0.04;
-        const leafCount = isDark ? 4 : 2;
+        const leafCount = 4;
         for (let k = 0; k < leafCount; k++) {
           const a = rand() * Math.PI * 2;
           const leafSize = 0.26 + rand() * 0.06;
@@ -421,35 +455,74 @@ export const flowers: SceneDefinition = {
             0.75 + rand() * 0.25,
             hidden,
             {
-              scale: 2.5 + rand() * 0.6,
+              scale: 3 + rand() * 1,
               push: new THREE.Vector3(
-                Math.sin(a) * 0.15,
-                surface - foot + 0.02,
-                Math.cos(a) * 0.15,
+                Math.sin(a) * 0.3,
+                surface - foot - 0.05,
+                Math.cos(a) * 0.3,
               ),
-              droop: -0.3,
+              droop: -0.2,
             },
           );
         }
-        const garnishBlooms = rand() < (isDark ? 0.55 : 0.75) ? 1 : 0;
-        for (let k = 0; k < garnishBlooms; k++) {
-          const lift = hidden - 0.24;
-          blossom(
-            underPetals,
+        // Whole blossoms and round heads of florets, big and many, at
+        // random over the module and spilling past it, each facing out from
+        // the dome's surface where it sits
+        const blooms = 3;
+        for (let k = 0; k < blooms + 1; k++) {
+          const head = k === blooms;
+          if (head && rand() < 0.4) continue;
+          const tidySize = 0.2;
+          const tidyFoot = new THREE.Vector3(mx, hidden - tidySize - 0.02, mz);
+          const spot = new THREE.Vector3(
+            mx + (rand() - 0.5) * 0.9,
+            0,
+            mz + (rand() - 0.5) * 0.9,
+          );
+          spot.y = skinAt(spot.x, spot.z);
+          const reachBy = 0.3;
+          const normal = new THREE.Vector3(
+            -(
+              skinAt(spot.x + reachBy, spot.z) -
+              skinAt(spot.x - reachBy, spot.z)
+            ) /
+              (2 * reachBy),
+            1,
+            -(
+              skinAt(spot.x, spot.z + reachBy) -
+              skinAt(spot.x, spot.z - reachBy)
+            ) /
+              (2 * reachBy),
+          ).normalize();
+          const elevation = Math.asin(normal.y) + (rand() - 0.5) * 0.5;
+          const yaw = Math.atan2(normal.x, normal.z) + (rand() - 0.5) * 0.9;
+          const scale = (head ? 7 : 5.5) + rand() * 2.5;
+          const lushSize = tidySize * scale;
+          // The card's own "up", to centre the blossom on its spot
+          const up = new THREE.Vector3(
+            -Math.sin(elevation) * Math.sin(yaw),
+            Math.cos(elevation),
+            -Math.sin(elevation) * Math.cos(yaw),
+          );
+          const lushFoot = spot
+            .clone()
+            .addScaledVector(normal, 0.05 + rand() * 0.1)
+            .addScaledVector(up, -0.5 * lushSize);
+          const colour = head
+            ? pickOf(rand() < 0.5 ? tint.pale : tint.deep)
+            : rand() < (isDark ? 0.65 : 0.35)
+              ? pickOf(tint.deep)
+              : pickOf(tint.pale);
+          (head ? underHeads : underBlooms).add(
             x0,
             z0,
-            { x: mx, z: mz, lift, r: 0.2 },
-            rand() < 0.5 ? pickOf(tint.deep) : pickOf(tint.pale),
-            0.85,
-            {
-              scale: 2.3 + rand() * 0.5,
-              push: new THREE.Vector3(
-                (rand() - 0.5) * 0.4,
-                surface - lift + 0.12 + rand() * 0.12,
-                (rand() - 0.5) * 0.4,
-              ),
-            },
+            tidyFoot,
+            new THREE.Euler(-elevation, yaw, 0, "YXZ"),
+            tidySize,
+            colour,
+            0.85 + rand() * 0.15,
             hidden,
+            { scale, push: lushFoot.sub(tidyFoot) },
           );
         }
 
@@ -479,6 +552,7 @@ export const flowers: SceneDefinition = {
           },
           isDark ? pickOf(tint.deep) : pickOf(tint.pale),
           isDark ? 0.8 : 0.93,
+          sunk(),
         );
         if (isDark) {
           for (let k = 0; k < 5; k++) {
@@ -492,14 +566,7 @@ export const flowers: SceneDefinition = {
               pickOf(tint.leaves),
               0.75 + rand() * 0.25,
               Number.POSITIVE_INFINITY,
-              {
-                scale: 1.9,
-                push: new THREE.Vector3(
-                  Math.sin(a) * 0.2,
-                  0.02,
-                  Math.cos(a) * 0.2,
-                ),
-              },
+              sunk(),
             );
           }
         } else {
@@ -517,6 +584,7 @@ export const flowers: SceneDefinition = {
               },
               pickOf(tint.pale),
               0.93,
+              sunk(),
             );
           }
         }
@@ -542,6 +610,8 @@ export const flowers: SceneDefinition = {
       lightPetals,
       underLeaves,
       underPetals,
+      underBlooms,
+      underHeads,
     ];
     for (const cards of cardSets) {
       cards.finish();
@@ -653,6 +723,15 @@ export const flowers: SceneDefinition = {
         topper.rotation.y = time * 0.25;
       }
     };
+    // The pale skin is leaf green at an angle (the whole dome one leafy
+    // body) and turns pale as it faces you
+    const skinAngled = new THREE.Color();
+    const skinFaced = new THREE.Color();
+    let skinTurn = 0;
+    const applySkin = () => {
+      paleBed.color.copy(skinAngled).lerp(skinFaced, skinTurn);
+      paleBed.emissive.copy(skinFaced);
+    };
     // The cards' tone comes from the palette through their instance colours
     const recolour = (p: FlowerPalette) => {
       const colour = new THREE.Color();
@@ -661,8 +740,15 @@ export const flowers: SceneDefinition = {
         [darkPetals, p.deep, 0.75],
         [darkLeaves, p.leaves, 0.75],
         [lightPetals, p.pale, 0.93],
-        [underLeaves, p.leaves, 0.7],
+        // Livelier greens for the leaves only seen at an angle
+        [
+          underLeaves,
+          p.leaves.map((c) => new THREE.Color(c).multiplyScalar(1.8).getHex()),
+          0.7,
+        ],
         [underPetals, [...p.deep, ...p.pale], 0.72],
+        [underBlooms, [...p.deep, ...p.pale, ...p.pale], 0.85],
+        [underHeads, [...p.pale, ...p.deep], 0.88],
       ] as const) {
         for (let i = 0; i < cards.count; i++) {
           colour
@@ -674,8 +760,9 @@ export const flowers: SceneDefinition = {
           cards.mesh.instanceColor.needsUpdate = true;
         }
       }
-      paleBed.color.setHex(p.pale[0] as number);
-      paleBed.emissive.setHex(p.pale[0] as number);
+      skinAngled.setHex(p.leaves[0] as number);
+      skinFaced.setHex(p.pale[0] as number);
+      applySkin();
       bed.color.setHex(p.leaves[0]);
       stone.color.setHex(p.stone);
       deepFrame.forEach((m, i) => {
@@ -713,6 +800,9 @@ export const flowers: SceneDefinition = {
       // The cards tidy into their modules over the middle of the turn
       const g = Math.min(1, Math.max(0, (t - 0.3) / 0.55));
       tidy.value = g * g * (3 - 2 * g);
+      const k = Math.min(1, Math.max(0, (t - 0.45) / 0.45));
+      skinTurn = k * k * (3 - 2 * k);
+      applySkin();
       // Facing you, the baubles go matte: with the light and the eye both
       // straight above, a gloss would put a white spot on a dark module.
       // And the pale parts glow a touch, so they stay light in any light

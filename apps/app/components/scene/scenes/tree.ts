@@ -95,6 +95,9 @@ const PALETTES: Record<string, TreePalette> = {
   },
 };
 
+/** The baubles among the boughs at an angle: deep red, gold, ice blue, plum, silver. */
+const BAUBLES = [0xc0_1e_2a, 0xe2_b0_3a, 0x5a_9a_d8, 0x8a_2a_7a, 0xdc_de_e6];
+
 /** The lights', the lanterns' and the snowflake's glow, by light. */
 const GLOW: Record<LightId, number> = { day: 1.6, golden: 4, night: 9 };
 
@@ -148,7 +151,9 @@ export const tree: SceneDefinition = {
     // Six tiers, each a drooping skirt wider than the one above; seen from
     // above, every module is the top of the highest tier over it
     const tiers = 6;
-    const reach = half * 1.46;
+    // The lowest tier just covers the code's sides; its corners (the
+    // finder eyes) stay low, as wreaths on the skirt
+    const reach = half * 1.2;
     const height = size * 1.0;
     const border = 0.6;
     const treeAt = (x: number, z: number) => {
@@ -188,7 +193,7 @@ export const tree: SceneDefinition = {
     });
     snowCards.emissive.setHex(0xff_ff_ff);
     snowCards.emissiveIntensity = 0;
-    const core = standard(0x10_22_16, { roughness: 1 });
+    const core = standard(0x1a_3a_24, { roughness: 1 });
     const iron = standard(0x1e_1e_22, { roughness: 0.5, metalness: 0.4 });
     const tile = tileHalf(size);
     const floor = standard(0xf8_f5_ef, { roughness: 0.92 });
@@ -273,19 +278,33 @@ export const tree: SceneDefinition = {
       "under",
       needleShadow,
     );
+    const baubleMap = cardTexture("bauble");
+    const baubleMaterial = new THREE.MeshStandardMaterial({
+      map: baubleMap,
+      alphaTest: 0.5,
+      side: THREE.DoubleSide,
+      roughness: 0.35,
+      metalness: 0.1,
+    });
+    lushCards(baubleMaterial, tidy);
+    const baubleCards = new Cards(
+      baubleMaterial,
+      modules + 200,
+      "under",
+      cardDepth(baubleMap, tidy),
+      1,
+    );
     const underSnow = new Cards(
       snowCards,
       modules * 6 + 400,
       "under",
       snowShadow,
     );
-    /** Out from the trunk at (x, z), for a bough to reach along */
-    const outward = (x: number, z: number, by: number, down: number) => {
-      const r = Math.hypot(x, z) || 1;
-      return new THREE.Vector3((x / r) * by, -down, (z / r) * by);
-    };
     const pickOf = (list: number[]) =>
       list[Math.floor(rand() * list.length)] as number;
+    /** The boughs' greens at an angle: livelier than the code's dark tips (never seen from above) */
+    const boughGreens = (p: TreePalette) =>
+      p.needles.map((c) => new THREE.Color(c).multiplyScalar(1.7).getHex());
 
     // The finder eyes: a wreath round a lantern; the lantern stands on the
     // eye's dark 3 × 3 middle
@@ -375,7 +394,7 @@ export const tree: SceneDefinition = {
               snowy ? 0.95 : 0.7 + rand() * 0.3,
               bedY - 0.01,
               {
-                scale: snowy ? 1.4 : 1.9,
+                scale: snowy ? 1.6 : 2.3,
                 push: new THREE.Vector3(dx * 0.35, -0.12, dz * 0.35),
                 droop: snowy ? 0 : 0.45,
               },
@@ -417,7 +436,7 @@ export const tree: SceneDefinition = {
             },
           );
         }
-        if (!isDark) {
+        for (let k = 0; k < (isDark ? 0 : 3); k++) {
           const a = rand() * Math.PI * 2;
           const clump = 0.24;
           const foot = hidden - clump - 0.02;
@@ -431,8 +450,39 @@ export const tree: SceneDefinition = {
             0.96,
             hidden,
             {
-              scale: 2.2,
-              push: new THREE.Vector3(0, top - foot + 0.02, 0),
+              scale: 2.6 + rand() * 0.8,
+              push: new THREE.Vector3(
+                (rand() - 0.5) * 0.5,
+                top - foot + 0.08 + rand() * 0.1,
+                (rand() - 0.5) * 0.5,
+              ),
+            },
+          );
+        }
+
+        // Now and then a bauble among the boughs, a round card turned to
+        // the angled view so it reads as a ball (sunk as it faces you)
+        if (rand() < 0.16) {
+          const size = 0.2;
+          const foot = hidden - size - 0.02;
+          baubleCards.add(
+            x0,
+            z0,
+            new THREE.Vector3(mx, foot, mz),
+            new THREE.Euler(0, (tree.angled.yaw * Math.PI) / 180, 0, "YXZ"),
+            size,
+            pickOf(BAUBLES),
+            0.9 + rand() * 0.1,
+            hidden,
+            {
+              scale: 2.4 + rand() * 0.8,
+              push: new THREE.Vector3(
+                (rand() - 0.5) * 0.4,
+                top - foot - 0.1,
+                (rand() - 0.5) * 0.4,
+              ),
+              // Tilted back to face the angled view's eye
+              droop: (-tree.angled.pitch * Math.PI) / 180,
             },
           );
         }
@@ -467,7 +517,9 @@ export const tree: SceneDefinition = {
               pickOf(palette.needles),
               0.75 + rand() * 0.25,
               Number.POSITIVE_INFINITY,
-              { scale: 2, push: outward(mx, mz, 0.35, 0.15), droop: -0.3 },
+              // Sunk at an angle, under the garnish's livelier boughs; they
+              // rise into the code as it faces you
+              { scale: 0.3, push: new THREE.Vector3(0, -0.9, 0) },
             );
           }
         } else {
@@ -488,13 +540,21 @@ export const tree: SceneDefinition = {
               pickOf(palette.snow),
               0.95 + rand() * 0.05,
               Number.POSITIVE_INFINITY,
-              { scale: 1.6, push: outward(mx, mz, 0.2, 0.02) },
+              // Sunk at an angle: the snow there is the garnish's, placed
+              // at random; these rise into the code as it faces you
+              { scale: 0.3, push: new THREE.Vector3(0, -0.9, 0) },
             );
           }
         }
       }
     }
-    const cardSets = [darkNeedles, lightSnow, underNeedles, underSnow];
+    const cardSets = [
+      darkNeedles,
+      lightSnow,
+      underNeedles,
+      underSnow,
+      baubleCards,
+    ];
     for (const cards of cardSets) {
       cards.finish();
       group.add(cards.mesh);
@@ -714,6 +774,18 @@ export const tree: SceneDefinition = {
         snowflake.rotation.y = time * 0.3;
       }
     };
+    // The snow beds are needle green at an angle (the tiers one green
+    // body, snow only where the garnish lies) and turn white as it faces you
+    const bedAngled = new THREE.Color();
+    const bedFaced = new THREE.Color();
+    let bedTurn = 0;
+    const darkAngled = new THREE.Color();
+    const darkFaced = new THREE.Color();
+    const applyBed = () => {
+      snowBed.color.copy(bedAngled).lerp(bedFaced, bedTurn);
+      snowBed.emissive.copy(bedFaced);
+      bed.color.copy(darkAngled).lerp(darkFaced, bedTurn);
+    };
     // The cards' tone comes from the palette through their instance colours
     const recolour = (p: TreePalette) => {
       const colour = new THREE.Color();
@@ -721,7 +793,7 @@ export const tree: SceneDefinition = {
       for (const [cards, list, from] of [
         [darkNeedles, p.needles, 0.75],
         [lightSnow, p.snow, 0.95],
-        [underNeedles, p.needles, 0.7],
+        [underNeedles, boughGreens(p), 0.7],
         [underSnow, p.snow, 0.95],
       ] as const) {
         for (let i = 0; i < cards.count; i++) {
@@ -734,9 +806,11 @@ export const tree: SceneDefinition = {
           cards.mesh.instanceColor.needsUpdate = true;
         }
       }
-      bed.color.setHex(p.needles[0] as number);
-      snowBed.color.setHex(p.snow[0] as number);
-      snowBed.emissive.setHex(p.snow[0] as number);
+      darkAngled.setHex(boughGreens(p)[0] as number);
+      darkFaced.setHex(p.needles[0] as number);
+      bedAngled.setHex(boughGreens(p)[0] as number);
+      bedFaced.setHex(p.snow[0] as number);
+      applyBed();
       skirt.color.setHex(p.skirt[0]);
       cream.color.setHex(p.skirt[0]);
       frameColour.color.setHex(p.frame);
@@ -765,6 +839,9 @@ export const tree: SceneDefinition = {
       // The sprigs tidy into their modules over the middle of the turn
       const g = Math.min(1, Math.max(0, (t - 0.3) / 0.55));
       tidy.value = g * g * (3 - 2 * g);
+      const k = Math.min(1, Math.max(0, (t - 0.45) / 0.45));
+      bedTurn = k * k * (3 - 2 * k);
+      applyBed();
       // Facing you, the baubles go matte: with the light and the eye both
       // straight above, a gloss would put a white spot on a dark module.
       // And the pale parts glow a touch, so they stay light in any light

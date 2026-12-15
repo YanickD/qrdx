@@ -99,6 +99,8 @@ export class Cards {
     capacity: number,
     role: CardRole,
     depth?: THREE.Material,
+    /** Width over height of the card's picture (a petal or leaf is narrow, a whole blossom round) */
+    private readonly aspect = 0.62,
   ) {
     const geometry = new THREE.PlaneGeometry(1, 1);
     // The card's foot at its origin, so it stands up from where it's put
@@ -142,7 +144,7 @@ export class Cards {
     }
     tmp.position.copy(position);
     tmp.rotation.copy(rotation);
-    tmp.scale.set(size * 0.62, size, 1);
+    tmp.scale.set(size * this.aspect, size, 1);
     tmp.updateMatrix();
     // Its four corners, seen from above, must lie in the module's square
     for (const [u, v] of [
@@ -168,7 +170,7 @@ export class Cards {
     if (lush.push) lushPose.position.add(lush.push);
     lushPose.rotation.copy(rotation);
     if (lush.droop) lushPose.rotation.x += lush.droop;
-    lushPose.scale.set(size * 0.62 * lush.scale, size * lush.scale, 1);
+    lushPose.scale.set(size * this.aspect * lush.scale, size * lush.scale, 1);
     lushPose.updateMatrix();
     const e = lushPose.matrix.elements;
     for (let column = 0; column < 4; column++) {
@@ -198,7 +200,7 @@ export class Cards {
 
 /** A card's shape, white with soft shading, its outline in the alpha. */
 export function cardTexture(
-  kind: "petal" | "leaf" | "needle" | "snow",
+  kind: "petal" | "leaf" | "needle" | "snow" | "bloom" | "cluster" | "bauble",
   pale = false,
 ): THREE.CanvasTexture {
   const texture = paintTexture(64, 64, (context) => {
@@ -239,6 +241,74 @@ export function cardTexture(
         context.arc(x, y, r, 0, Math.PI * 2);
       }
       context.fill();
+      return;
+    }
+    if (kind === "bauble") {
+      // A glossy ball, lit from the upper left, with a small cap on top
+      const ball = context.createRadialGradient(24, 28, 2, 32, 36, 24);
+      ball.addColorStop(0, "#ffffff");
+      ball.addColorStop(0.25, "#e8e8e8");
+      ball.addColorStop(1, "#6a6a6a");
+      context.fillStyle = ball;
+      context.beginPath();
+      context.arc(32, 36, 24, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = "#d8d0b8";
+      context.fillRect(28, 8, 8, 6);
+      return;
+    }
+    if (kind === "bloom") {
+      // A whole open blossom seen from its face: six rounded petals, each
+      // lighter at its tip, round a darker heart
+      for (let k = 0; k < 6; k++) {
+        const a = (k / 6) * Math.PI * 2;
+        context.save();
+        context.translate(32, 32);
+        context.rotate(a);
+        const petal = context.createLinearGradient(0, 0, 0, -30);
+        petal.addColorStop(0, "#c8c8c8");
+        petal.addColorStop(1, "#ffffff");
+        context.fillStyle = petal;
+        context.beginPath();
+        context.ellipse(0, -16, 9.5, 15, 0, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      }
+      context.fillStyle = "#8a8a8a";
+      context.beginPath();
+      context.arc(32, 32, 6, 0, Math.PI * 2);
+      context.fill();
+      return;
+    }
+    if (kind === "cluster") {
+      // A round head of small four-petal florets, packed close
+      let seed = 3;
+      const random = () => {
+        seed = (seed * 16_807) % 2_147_483_647;
+        return seed / 2_147_483_647;
+      };
+      for (let k = 0; k < 26; k++) {
+        const a = random() * Math.PI * 2;
+        const d = Math.sqrt(random()) * 22;
+        const x = 32 + Math.cos(a) * d;
+        const y = 32 + Math.sin(a) * d;
+        const tone = Math.round(200 + 55 * (1 - d / 22));
+        context.fillStyle = `rgb(${tone},${tone},${tone})`;
+        for (let p = 0; p < 4; p++) {
+          const b = (p / 4) * Math.PI * 2 + a;
+          context.beginPath();
+          context.ellipse(
+            x + Math.cos(b) * 3.2,
+            y + Math.sin(b) * 3.2,
+            3.4,
+            2.4,
+            b,
+            0,
+            Math.PI * 2,
+          );
+          context.fill();
+        }
+      }
       return;
     }
     if (kind === "petal") {
