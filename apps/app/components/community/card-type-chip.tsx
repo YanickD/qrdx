@@ -7,10 +7,13 @@ import {
   TooltipTrigger,
 } from "@repo/design-system/components/ui/tooltip";
 import { cn } from "@repo/design-system/lib/utils";
-import { Box, Brush2, Folder2, Scan } from "iconsax-reactjs";
+import { Box, Brush2, Folder2, MagicStar, Scan } from "iconsax-reactjs";
 import Link from "next/link";
 import type { CommunityItemType } from "@/lib/community/types";
 import { TYPE_CHIP } from "./card-layout";
+
+/** What a card's mark can stand for: an item type, or a ready-made design. */
+export type CardMarkType = CommunityItemType | "ready-art";
 
 /** Each type's mark on a card's stage. */
 const TYPE_ICONS = {
@@ -20,7 +23,9 @@ const TYPE_ICONS = {
   "page-template": Phone,
   kit: Box,
   collection: Folder2,
-} as const satisfies Record<CommunityItemType, unknown>;
+  // A ready-made AI art design (./ready-art-card.tsx)
+  "ready-art": MagicStar,
+} as const satisfies Record<CardMarkType, unknown>;
 
 /**
  * A card's type as a mark on its stage, with its name in a tooltip ("Frame",
@@ -34,7 +39,7 @@ export function CardTypeChip({
   href,
   className,
 }: {
-  type: CommunityItemType;
+  type: CardMarkType;
   label: string;
   href: string;
   className?: string;

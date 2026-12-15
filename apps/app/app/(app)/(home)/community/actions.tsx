@@ -3,6 +3,10 @@
 import type { ReactNode } from "react";
 import { homeRow } from "@/components/community/home-rows";
 import { cardKey, ItemCard } from "@/components/community/item-card";
+import {
+  ReadyArtCard,
+  readyArtKey,
+} from "@/components/community/ready-art-card";
 import type { InfinitePage } from "@/components/infinite/infinite-list";
 import { ShowcaseWall } from "@/components/showcase/showcase-wall";
 import { type CommunityHome, getCommunityHome } from "@/lib/community/home";
@@ -10,6 +14,7 @@ import {
   type HomeSectionId,
   SECTION_ORDER,
 } from "@/lib/community/home-sections";
+import { communityReadyArt } from "@/lib/community/ready-art";
 import { findWallChunk } from "@/lib/landing/showcase-wall";
 import { MAX_PAGE, pageSlice } from "@/lib/paging";
 import {
@@ -17,6 +22,7 @@ import {
   galleryPerPage,
   parseGalleryQuery,
 } from "./[type]/gallery";
+import { artFilters, parseArtQuery } from "./ai-art/browse";
 
 // What the community pages load as someone scrolls. Public and read-only:
 // the same queries the pages run (cached), never a write.
@@ -25,7 +31,8 @@ import {
 // rows (components/community/deferred-community.tsx).
 //
 // A gallery (/community/frames and the others): its next page of cards
-// (components/infinite/infinite-list.tsx), with the same filters.
+// (components/infinite/infinite-list.tsx), with the same filters. The AI
+// art tab (/community/ai-art): its next page of ready-made designs.
 
 /**
  * One page of a gallery's cards, for its filters as the page's URL has them
@@ -55,6 +62,30 @@ export async function loadCommunityGalleryPage(
       node: <ItemCard card={card} />,
     })),
     nextPage: slice.nextPage,
+  };
+}
+
+/**
+ * One page of the AI art tab's designs, for its category and search as the
+ * page's URL has them (`params`). Out-of-range pages come back empty.
+ */
+export async function loadCommunityReadyArtPage(
+  params: Record<string, string>,
+  page: number,
+): Promise<InfinitePage> {
+  if (!(Number.isInteger(page) && page > 1 && page <= MAX_PAGE)) {
+    return { items: [], nextPage: null };
+  }
+  const query = parseArtQuery(
+    params && typeof params === "object" ? params : {},
+  );
+  const list = await communityReadyArt(artFilters(query, page));
+  return {
+    items: list.designs.map((design) => ({
+      key: readyArtKey(design),
+      node: <ReadyArtCard design={design} />,
+    })),
+    nextPage: list.designs.length > 0 && page < list.pages ? page + 1 : null,
   };
 }
 

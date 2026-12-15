@@ -18,6 +18,7 @@ import { Archive, Heart } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { PageSkeleton } from "@/components/clean/skeleton";
 import { TOP_TITLES } from "@/lib/community/home-sections";
+import { KIND_ORDER, KINDS } from "@/lib/community/kinds";
 import { TYPE_LABELS } from "@/lib/community/types";
 import { GALLERY_FRAME } from "./browse-geometry";
 import { BrowseLayout } from "./browse-layout";
@@ -33,6 +34,7 @@ import {
   CARD_FRAME,
   CARD_LINE,
   CARD_TEXT,
+  KIND_CELL,
   MAKER_CARD,
   RAIL,
   RAIL_CARD,
@@ -214,14 +216,47 @@ export function SampleRow({
   );
 }
 
+/** The overview's "Kinds of code" strip (./kinds-strip.tsx) as it lays out. */
+function SampleKinds() {
+  return (
+    <RowSection
+      sub="Everything QRdx makes, from AI art to barcodes. Browse what's shared, or make your own."
+      title="Kinds of code"
+    >
+      <div className="relative">
+        <ol className={RAIL}>
+          {KIND_ORDER.map((kind) => (
+            <li className={KIND_CELL} key={kind}>
+              <article className={CARD_FRAME}>
+                <div className={CARD_ART} />
+                <div className={CARD_TEXT}>
+                  <div>
+                    <span className="min-w-0 text-sm font-medium">
+                      {KINDS[kind].label}
+                    </span>
+                  </div>
+                  <span className="text-muted-foreground text-xs">
+                    {KINDS[kind].noun.many}
+                  </span>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </RowSection>
+  );
+}
+
 /** "Loading" for screen readers, in a view's skeleton. */
 function useLoadingLabel() {
   return useTranslations("community.more")("loading");
 }
 
 /**
- * The overview while it loads: its first rows as they usually come
- * (lib/community/home-sections.ts, SECTION_ORDER), two ranked, then cards.
+ * The overview while it loads: the "Kinds of code" strip, then its first
+ * rows as they usually come (lib/community/home-sections.ts, SECTION_ORDER),
+ * two ranked, then cards.
  */
 export function OverviewSkeleton() {
   const label = useLoadingLabel();
@@ -242,6 +277,7 @@ export function OverviewSkeleton() {
   ] as const;
   return (
     <PageSkeleton label={label}>
+      <SampleKinds />
       {rows.map((row) => (
         <RowSection
           href={row.href}
@@ -308,12 +344,22 @@ const SAMPLE_TAGS: [string, number][] = [
   ["rounded", 1],
 ];
 
+/** The AI art tab's categories, with typical counts. */
+const SAMPLE_ART_CATEGORIES: [string, number][] = [
+  ["Nature", 28],
+  ["Animals", 24],
+  ["Places", 22],
+  ["Painting", 20],
+  ["Illustration", 26],
+  ["Food & drink", 18],
+];
+
 /** Cards in a gallery's skeleton: two full rows on a wide screen. */
 const GALLERY_CARDS = 6;
 
 /**
  * A gallery while it loads (frames, themes, collections, page templates,
- * kits, or "All"): its frame (./browse-layout.tsx) with the sidebar, the
+ * kits, AI art, or "All"): its frame (./browse-layout.tsx) with the sidebar, the
  * toolbar and the grid, as the gallery's page draws them.
  */
 export function GallerySkeleton({ view }: { view: CommunityTab }) {
@@ -322,6 +368,39 @@ export function GallerySkeleton({ view }: { view: CommunityTab }) {
   const cards = Array.from({ length: GALLERY_CARDS }, (_, index) =>
     sampleAt(index),
   );
+  // AI art (app/(app)/(home)/community/ai-art/page.tsx): "All designs",
+  // the categories, a heading for a toolbar, "How it works", the cards.
+  if (view === "ai-art") {
+    return (
+      <PageSkeleton className={GALLERY_FRAME} label={label}>
+        <BrowseLayout
+          aside={
+            <HowToPublish label="How it works" title="Claim a design">
+              {null}
+            </HowToPublish>
+          }
+          sheetTitle="AI art"
+          sidebar={
+            <SampleSidebar
+              filters={["All designs"]}
+              sections={[{ title: "Categories", rows: SAMPLE_ART_CATEGORIES }]}
+            />
+          }
+          toolbar={
+            <h2 className="text-lg font-semibold tracking-tight">
+              Newest first
+            </h2>
+          }
+        >
+          <div className={GALLERY_GRID}>
+            {cards.map((item, index) => (
+              <SampleCard item={item} key={index} />
+            ))}
+          </div>
+        </BrowseLayout>
+      </PageSkeleton>
+    );
+  }
   // "All" (app/(app)/(home)/community/all/page.tsx): its sorts, periods and
   // sources, a heading for a toolbar, and the cards in a list.
   if (!type) {

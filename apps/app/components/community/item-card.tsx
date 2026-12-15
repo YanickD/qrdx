@@ -172,8 +172,11 @@ const TYPE_KEYS = {
   collection: "typeCollection",
 } as const;
 
-/** What a card shows on its stage, by its type. */
-function CardPicture({
+/**
+ * What a card shows on its stage, by its type (also the overview's "Kinds
+ * of code" strip, ./kinds-strip.tsx).
+ */
+export function CardPicture({
   card,
   eager,
 }: {

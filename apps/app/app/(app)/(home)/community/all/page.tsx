@@ -10,9 +10,15 @@ import {
 } from "@/components/community/browse-sidebar";
 import { CommunityContent } from "@/components/community/community-content";
 import { cardKey, ItemCard } from "@/components/community/item-card";
+import {
+  ReadyArtCard,
+  readyArtKey,
+} from "@/components/community/ready-art-card";
 import { readsDatabaseWhileRendering } from "@/lib/build-without-database";
 import type { RankPeriod } from "@/lib/community/home-sections";
+import { searchReadyArt } from "@/lib/community/ready-art";
 import { createMetadata } from "@/lib/metadata";
+import { artHref } from "../ai-art/browse";
 import {
   type AllFrom,
   type AllQuery,
@@ -82,6 +88,9 @@ function headingOf(query: AllQuery): string {
 /** Cards whose designs are in the HTML: the first row. */
 const EAGER_CARDS = 3;
 
+/** Ready-made designs a search shows before "See all". */
+const ART_MATCHES = 6;
+
 export default async function CommunityAllPage({
   searchParams,
 }: {
@@ -89,7 +98,16 @@ export default async function CommunityAllPage({
 }) {
   await readsDatabaseWhileRendering();
   const query = parseAllQuery(await searchParams);
-  const cards = await allCards(query);
+  // A search also finds ready-made AI art (QRdx's, so not under "Members").
+  // The rankings and "Newest" leave it out: a design has no bookmarks or
+  // uses, and the newest list is members' and QRdx's published items.
+  const [cards, art] = await Promise.all([
+    allCards(query),
+    query.q && query.from !== "community"
+      ? searchReadyArt(query.q)
+      : Promise.resolve(null),
+  ]);
+  const artMatches = art?.designs.slice(0, ART_MATCHES) ?? [];
   const ranked = isRanking(query);
   const link = (next: Partial<AllQuery>) => allHref(query, next);
 
@@ -160,7 +178,7 @@ export default async function CommunityAllPage({
           </h2>
         }
       >
-        {cards.length > 0 ? (
+        {cards.length > 0 && (
           <ol className={GALLERY_GRID}>
             {cards.map((card, index) => (
               <li key={cardKey(card)}>
@@ -168,7 +186,35 @@ export default async function CommunityAllPage({
               </li>
             ))}
           </ol>
-        ) : (
+        )}
+        {art && artMatches.length > 0 && (
+          <section aria-labelledby="ready-art-matches" className="pt-8">
+            <div className="flex items-baseline justify-between gap-3 pb-4">
+              <h3
+                className="text-base font-semibold tracking-tight"
+                id="ready-art-matches"
+              >
+                Ready-made AI art
+              </h3>
+              {art.total > artMatches.length && (
+                <Link
+                  className="text-sm underline underline-offset-2"
+                  href={artHref({ category: null, q: query.q })}
+                >
+                  See all {art.total}
+                </Link>
+              )}
+            </div>
+            <ol className={GALLERY_GRID}>
+              {artMatches.map((design) => (
+                <li key={readyArtKey(design)}>
+                  <ReadyArtCard design={design} />
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+        {cards.length === 0 && artMatches.length === 0 && (
           <Empty query={query} />
         )}
       </BrowseLayout>

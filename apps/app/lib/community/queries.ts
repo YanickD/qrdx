@@ -430,6 +430,43 @@ export async function listItems(
   }, []);
 }
 
+/** How many visible items of one type, official or not, the database holds. */
+export interface VisibleCount {
+  type: string;
+  official: boolean;
+  count: number;
+}
+
+/**
+ * Visible items by type and by whether they're official, counted in the
+ * database (the overview's "Kinds of code" strip). Collections and kits a
+ * list would leave out (listable) are counted too: count those from their
+ * lists instead.
+ */
+export async function visibleItemCounts(): Promise<VisibleCount[]> {
+  return guardedRead(async () => {
+    const rows = await db
+      .select({
+        type: communityItem.type,
+        official: communityItem.isOfficial,
+        n: count(),
+      })
+      .from(communityItem)
+      .innerJoin(
+        communityProfile,
+        eq(communityProfile.id, communityItem.profileId),
+      )
+      .leftJoin(userTable, eq(userTable.id, communityProfile.userId))
+      .where(visible())
+      .groupBy(communityItem.type, communityItem.isOfficial);
+    return rows.map((row) => ({
+      type: row.type,
+      official: row.official,
+      count: Number(row.n),
+    }));
+  }, []);
+}
+
 /**
  * Frames: the database's, plus the official catalogue frames it doesn't
  * hold (same slugs), so @qrdx's frames always show.

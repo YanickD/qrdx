@@ -62,6 +62,8 @@ export function withoutShown<T extends { card: CommunityItemCard }>(
 export type HomeSectionId =
   | "top"
   | "trending"
+  // The ready-made AI art designs (lib/community/ready-art.ts)
+  | "art"
   | "picks"
   | "fresh"
   | "official"
@@ -77,6 +79,7 @@ export const SECTION_MIN: Record<HomeSectionId, number> = {
   top: 3,
   // Trending repeats what Top shows, minus Top's items: a short row isn't one
   trending: 4,
+  art: 1,
   picks: 1,
   fresh: 1,
   official: 1,
@@ -92,6 +95,7 @@ export const SECTION_MIN: Record<HomeSectionId, number> = {
  */
 export const SECTION_PRIORITY: HomeSectionId[] = [
   "top",
+  "art",
   "fresh",
   "official",
   "templates",
@@ -106,6 +110,7 @@ export const SECTION_PRIORITY: HomeSectionId[] = [
 export const SECTION_ORDER: HomeSectionId[] = [
   "top",
   "trending",
+  "art",
   "picks",
   "fresh",
   "official",
@@ -115,8 +120,11 @@ export const SECTION_ORDER: HomeSectionId[] = [
   "makers",
 ];
 
-/** The most rows the overview draws. */
-export const MAX_SECTIONS = 7;
+/**
+ * The most rows the overview draws: 8 since the AI art row came (16 Dec
+ * 2026), so it took no other row's place.
+ */
+export const MAX_SECTIONS = 8;
 
 /**
  * The rows to draw, in drawing order: those with enough items, at most
