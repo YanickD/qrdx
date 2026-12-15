@@ -182,7 +182,7 @@ export function frameWall({ frame, kit, rand, size }: FrameContext) {
   }
   // Pillars: at the corners and every few modules along each side, each
   // with a cap, snow and a lamp
-  const pillarAt = (x: number, z: number) => {
+  const pillarAt = (x: number, z: number, lit: boolean) => {
     const pillar = new THREE.Group();
     const geometry = new THREE.BoxGeometry(1.4, height + 0.42, 1.4);
     worldUVs(
@@ -197,20 +197,26 @@ export function frameWall({ frame, kit, rand, size }: FrameContext) {
     );
     pillar.add(cast(box(1.58, 0.14, 1.58, kit.ink, 0, height + 0.49, 0)));
     pillar.add(box(1.4, 0.1, 1.4, kit.snow, 0, height + 0.6, 0));
-    const lamp = lantern(
-      kit,
-      kit.lamps[Math.floor(rand() * kit.lamps.length)],
-      0.5,
-      kit.snow,
-    );
-    lamp.scale.setScalar(1.5);
-    lamp.position.y = height + 0.62;
-    pillar.add(lamp);
+    if (lit) {
+      const lamp = lantern(
+        kit,
+        kit.lamps[Math.floor(rand() * kit.lamps.length)],
+        0.5,
+        kit.snow,
+      );
+      lamp.scale.setScalar(1.25);
+      lamp.position.y = height + 0.62;
+      pillar.add(lamp);
+    }
     pillar.position.set(x, 0, z);
     frame.add(pillar);
   };
+  // Lamps on the corner pillars only, so at an angle they don't crowd
+  // the mound's silhouette
   for (const p of squareLoop(r, 7)) {
-    pillarAt(p.x, p.y);
+    const corner =
+      Math.abs(Math.abs(p.x) - r) < 0.01 && Math.abs(Math.abs(p.y) - r) < 0.01;
+    pillarAt(p.x, p.y, corner);
   }
   // Wreaths on the coping, between the pillars
   for (const p of squareLoop(r, 7, 0.5)) {

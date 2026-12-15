@@ -79,10 +79,10 @@ function footing(
   const h = top - bottom;
   const geometry = new THREE.BoxGeometry(w, h, d);
   worldUVs(geometry, { w, h, d }, { u: 0.5, v: 0.5 });
-  const { bed } = place.kit;
+  const { ground } = place.kit;
   const mesh = new THREE.Mesh(
     geometry,
-    sides ? [sides, sides, bed, bed, sides, sides] : place.kit.footing,
+    sides ? [sides, sides, ground, ground, sides, sides] : place.kit.footing,
   );
   mesh.position.set(
     (rect.x0 + rect.x1) / 2,
@@ -191,10 +191,10 @@ function house(place: Place, block: Block) {
   const base = terrain.minIn(rect);
   const floor = terrain.maxIn(rect) + 0.1;
   const plaster = kit.plasters[Math.floor(rand() * kit.plasters.length)];
-  // On a slope the house runs down to the ground: its lower storey is the
-  // house's own plaster, windowed on the downhill side (as hill towns build)
-  const lower = floor - base;
-  footing(place, rect, base - 0.05, floor, lower > 0.3 ? plaster : undefined);
+  // A short plinth in the house's plaster; its top, round the walls, is
+  // snow at an angle and needles when faced (houses stand only on level
+  // ground: across a fall the block is a grove)
+  footing(place, rect, base - 0.05, floor, plaster);
   // A ledge of snow round the house's foot, under the eaves (hidden from
   // above, kept clear of the seam between two houses)
   for (const [lx, lz, lw, ld] of [
@@ -383,6 +383,61 @@ function house(place: Place, block: Block) {
   place.group.add(home);
 }
 
+/** How far the ground mat lies above the highest ground near each point. */
+const MAT_LIFT = 0.04;
+
+/** The highest ground within `reach` of a point, lifted to the mat. */
+function groundAt(terrain: Terrain, x: number, z: number, reach: number) {
+  let top = Number.NEGATIVE_INFINITY;
+  for (const dx of [-reach, 0, reach]) {
+    for (const dz of [-reach, 0, reach]) {
+      top = Math.max(top, terrain.heightAt(x + dx, z + dz));
+    }
+  }
+  return top + MAT_LIFT;
+}
+
+/**
+ * A mat over exactly one module's square, draped on the ground: each
+ * vertex sits just above the highest ground within one grid step of it, so
+ * no ground (snow) pokes through anywhere inside the square. It takes the
+ * ground material: snow at an angle, dark needles when the code faces you.
+ */
+function groundMat(place: Place, rect: Rect) {
+  const { kit, terrain } = place;
+  const n = 6;
+  const step = (rect.x1 - rect.x0) / n;
+  const positions: number[] = [];
+  const uvs: number[] = [];
+  const index: number[] = [];
+  for (let j = 0; j <= n; j++) {
+    for (let i = 0; i <= n; i++) {
+      const x = rect.x0 + i * step;
+      const z = rect.z0 + j * step;
+      positions.push(x, groundAt(terrain, x, z, step), z);
+      uvs.push(x, -z);
+    }
+  }
+  for (let j = 0; j < n; j++) {
+    for (let i = 0; i < n; i++) {
+      const a = j * (n + 1) + i;
+      const b = a + n + 1;
+      index.push(a, b, a + 1, a + 1, b, b + 1);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  const mesh = new THREE.Mesh(geometry, kit.ground);
+  mesh.receiveShadow = true;
+  place.group.add(mesh);
+}
+
 /**
  * A grove on a block of dark modules: a footing whose top is dark, and on
  * it a cluster of snowy pines of mixed sizes, one to three per module, so
@@ -393,15 +448,15 @@ function grove(place: Place, block: Block, bauble?: THREE.Material) {
   const { kit, rand, size, terrain } = place;
   for (let j = 0; j < block.h; j++) {
     for (let i = 0; i < block.w; i++) {
-      // Each module on its own footing, so the grove follows the ground;
-      // on a slope its sides are a thicket of needles, not a white block
+      // No footing: the pines stand in the snow on the slope, on a mat
+      // that drapes the ground (snow at an angle, needles when faced)
       const cell = rectOf(block.x + i, block.y + j, 1, 1, size);
-      const top = terrain.maxIn(cell) + 0.05;
-      footing(place, cell, terrain.minIn(cell) - 0.05, top, kit.hedge);
+      groundMat(place, cell);
       const x = block.x + i + 0.5 - size / 2;
       const z = block.y + j + 0.5 - size / 2;
       if (bauble) {
         const height = 1.1 + rand() * 0.5;
+        const top = groundAt(terrain, x, z, 0.3);
         const tree = pine(kit, 0.47, height, rand, kit.snowFade);
         tree.position.set(x, top, z);
         place.group.add(cast(tree));
@@ -432,7 +487,11 @@ function grove(place: Place, block: Block, bauble?: THREE.Material) {
         const radius = r * (0.9 + rand() * 0.2);
         const height = radius * (2.2 + rand() * 1.8);
         const tree = pine(kit, radius, height, rand, kit.snowFade);
-        tree.position.set(x + dx, top, z + dz);
+        tree.position.set(
+          x + dx,
+          groundAt(terrain, x + dx, z + dz, radius * 0.6),
+          z + dz,
+        );
         place.group.add(cast(tree));
       }
     }
@@ -1020,22 +1079,23 @@ export const village: SceneDefinition = {
       ...finders.map((f) => rectOf(f.x - 1, f.y - 1, 9, 9, size)),
       ...alignments.map((a) => rectOf(a.x - 2, a.y - 2, 5, 5, size)),
     ];
-    // A soft, round hill: its banks' feet just inside the code's edge, its
-    // terraces broad at the foot and closer near the round summit
-    const hillLevels = Math.min(12, Math.max(5, Math.round(size / 4.2)));
+    // A tall, soft, round mound: its banks' feet just inside the code's
+    // edge, its terraces broad at the foot and closer near the round summit
+    // A little over a third of the code's width tall: one tall, soft mound
+    // crowned by the bell tower, climbing in soft terraces of about a
+    // module's height each
+    const hillHeight = size * 0.36;
     const terrain = createTerrain({
       flats,
       kit,
       rand,
+      size,
       summit,
       shape: {
         exponent: 2,
         foot: size / 2 - 0.75,
-        levels: hillLevels,
-        // About a sixth of the code's width tall, whatever its size: gentle
-        // enough that a module rarely spans more than one bank
-        step: Math.max(0.7, (size * 0.17) / hillLevels),
-        topRadius: 2.6,
+        height: hillHeight,
+        ledges: Math.max(6, Math.round(hillHeight / 1.1)),
       },
     });
     group.add(terrain.object);
@@ -1061,7 +1121,7 @@ export const village: SceneDefinition = {
       const cells = block.w * block.h;
       const rect = rectOf(block.x, block.y, block.w, block.h, size);
       // A house across a steep fall would stand as a tower: pines instead
-      const steep = terrain.maxIn(rect) - terrain.minIn(rect) > 1.1;
+      const steep = terrain.maxIn(rect) - terrain.minIn(rect) > 0.35;
       if (cells === 1 || steep || (cells === 2 && rand() < 0.7)) {
         grove(place, block);
       } else {
@@ -1208,7 +1268,13 @@ export const village: SceneDefinition = {
       colour: choice?.colour ?? "mixed",
       light: (choice?.light as LightId) ?? "night",
     });
+    const snowColour = new THREE.Color(0xff_ff_ff);
+    const needleColour = new THREE.Color(0x1f_2b_25);
     group.userData.onTurn = (t: number) => {
+      // The snow under the pines and houses becomes needles (dark) by the
+      // time the code can be read (the clips decode from turn ~0.94)
+      kit.ground.color.copy(snowColour).lerp(needleColour, smooth(0.3, 0.8, t));
+      terrain.setFlatness(smooth(0.5, 0.92, t));
       const left = 1 - smooth(0.3, 0.78, t);
       kit.snowFade.opacity = left;
       kit.snowFade.visible = left > 0.01;

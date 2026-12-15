@@ -168,42 +168,6 @@ function stoneTexture(rand: () => number): THREE.CanvasTexture {
 }
 
 /**
- * A terrace wall: dry-stone courses with snow along the top (the texture
- * spans the wall's height, top at v = 1).
- */
-function terraceTexture(rand: () => number): THREE.CanvasTexture {
-  return paintTexture(256, 128, (context) => {
-    context.fillStyle = "#7d756c";
-    context.fillRect(0, 0, 256, 128);
-    let y = 10;
-    while (y < 128) {
-      const h = 14 + Math.round(rand() * 10);
-      let x = -Math.round(rand() * 30);
-      while (x < 256) {
-        const w = 20 + Math.round(rand() * 30);
-        const tone = 150 + Math.round(rand() * 55);
-        const warm = Math.round(rand() * 12);
-        context.fillStyle = `rgb(${tone + warm},${tone + Math.round(warm / 2)},${tone - 8})`;
-        context.beginPath();
-        context.roundRect(x + 1.5, y + 1.5, w - 3, h - 3, 4);
-        context.fill();
-        x += w;
-      }
-      y += h;
-    }
-    // Snow along the top, with a soft uneven edge
-    context.fillStyle = "#f6f7fa";
-    context.beginPath();
-    context.moveTo(0, 0);
-    for (let x = 0; x <= 256; x += 8) {
-      context.lineTo(x, 12 + Math.sin(x / 9) * 2 + rand() * 3);
-    }
-    context.lineTo(256, 0);
-    context.fill();
-  });
-}
-
-/**
  * Dressed stone: regular courses of squared blocks with fine joints, for the
  * farmsteads' platforms (tiles in world units).
  */
@@ -321,6 +285,12 @@ export interface VillageKit {
   snowGround: THREE.MeshStandardMaterial;
   /** Banked snow on upright sides (platforms, footings) */
   snowSide: THREE.Material;
+  /**
+   * The ground under the pines and the houses: snow at an angle, turning to
+   * a mat of dark needles as the scene faces you (village.ts eases it), so
+   * from straight above every such module is dark
+   */
+  ground: THREE.MeshStandardMaterial;
   /** Pale enamel lamp caps (the colourful dots on light modules from above) */
   caps: THREE.MeshStandardMaterial[];
   /** Lamp glass: bright enough to bloom; a few, so they twinkle out of step */
@@ -337,8 +307,6 @@ export interface VillageKit {
   snowFade: THREE.MeshStandardMaterial;
   stone: THREE.MeshStandardMaterial;
   strata: THREE.Material;
-  /** Terrace walls: stone with a snowy top edge */
-  terraceStone: THREE.Material;
   timber: THREE.Material;
   trim: THREE.Material;
   trunk: THREE.Material;
@@ -443,9 +411,12 @@ export function createVillageKit(rand: () => number): VillageKit {
     }),
     snowGround: standard(0xff_ff_ff, { map: snowMap, roughness: 0.88 }),
     snowSide,
+    ground: standard(0xff_ff_ff, { map: snowMap, roughness: 0.88 }),
     snowTile: (half: number) => {
       const map = snowMap.clone();
       map.repeat.set((half * 2) / SNOW_PERIOD, (half * 2) / SNOW_PERIOD);
+      // In step with the mound's snow (world units from the middle)
+      map.offset.set(-half / SNOW_PERIOD, -half / SNOW_PERIOD);
       return standard(0xff_ff_ff, { map, roughness: 0.88 });
     },
     lamps: [0, 1, 2].map(
@@ -482,15 +453,6 @@ export function createVillageKit(rand: () => number): VillageKit {
     snowFade: standard(0xf6_f7_fa, { roughness: 0.92, transparent: true }),
     stone,
     strata: standard(0xff_ff_ff, { map: strataTexture(rand), roughness: 1 }),
-    terraceStone: standard(0xff_ff_ff, {
-      map: (() => {
-        const map = terraceTexture(rand);
-        map.wrapT = THREE.ClampToEdgeWrapping;
-        map.flipY = true;
-        return map;
-      })(),
-      roughness: 0.95,
-    }),
     timber: standard(0x5c_46_36),
     trim: standard(0xe7_e1_d6),
     trunk: standard(0x4b_37_29),

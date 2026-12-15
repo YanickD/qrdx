@@ -3,14 +3,13 @@ import { worldUVs } from "./parts";
 import type { VillageKit } from "./village-kit";
 
 /**
- * The Hill village's ground: a soft, round hill of snowy terraces. Each
- * terrace is a flat top that falls to the one below in a bank of snow,
- * held at its foot by a low upright stone lip; from straight above it is
- * all snow, so only the parts on it make the code. The terraces follow a
- * bell: broad and gentle at the foot, closer and rounder near the summit,
- * their edges smooth wandering curves, so at an angle nothing lines up
- * with the code's grid. The courtyards and the garden sit on snowy
- * platforms of their own, at the hill's level where they stand.
+ * The Hill village's ground: one tall, soft mound of snow, crowned at the
+ * summit (the bell tower stands there). It is a single smooth surface: a
+ * cosine bell from the summit to a wandering round foot just inside the
+ * code, stepped into soft terraces (each a level ledge, then a rounded bank
+ * of snow down to the next), with no walls or lips. From straight above it
+ * is all snow, so only the parts on it make the code. The courtyards and
+ * the garden sit on snowy platforms, the mound eased level round each.
  */
 
 export interface Rect {
@@ -21,64 +20,66 @@ export interface Rect {
 }
 
 export interface Terrain {
-  /** The top of each flat square (in the order given), a stone platform */
+  /** The top of each flat square (in the order given), a snowy platform */
   flatTops: number[];
-  /** The height of the ground at a world point */
+  /** The height of the ground at a world point (exactly the drawn surface) */
   heightAt: (x: number, z: number) => number;
-  levels: number;
   /** Highest and lowest ground under a rectangle */
   maxIn: (rect: Rect) => number;
   minIn: (rect: Rect) => number;
   object: THREE.Group;
-  /** The hill's foot (its widest terrace) */
-  radius: number;
-  /** How far terrace `k`'s wall is from the summit at `angle` */
-  radiusAt: (k: number, angle: number) => number;
-  /** Height of one terrace */
-  step: number;
+  /**
+   * The ground's surface, to be lit flat as the code faces you (village.ts
+   * sets `flatness` from 0 to 1 as it turns): from straight above a slope
+   * must read as the same white as level snow
+   */
+  setFlatness: (flatness: number) => void;
   summit: { x: number; z: number };
-  /** The summit terrace's height */
+  /** The summit's height */
   top: number;
 }
 
 const SAMPLES = 192;
-/** How far a platform stands above the highest ground under it. */
+/** How far a platform stands above the ground under it. */
 const PLATFORM_RAISE = 0.12;
-/** How far out a terrace's snow bank runs, and the stone lip at its foot. */
-const BANK = 0.62;
-const LIP = 0.16;
+/** Grid cells per world unit: the surface is drawn and measured on this grid. */
+const GRID = 4;
+/** How far the mound eases level round a flat square. */
+const EASE = 2.4;
 
 export function createTerrain({
   flats,
   kit,
   rand,
+  size,
   summit,
   shape,
 }: {
-  /** The hill: its terraces, their height, its foot and how square the foot is */
   shape: {
     exponent: number;
+    /** The foot: a rounded blob this far from the code's middle */
     foot: number;
-    levels: number;
-    step: number;
-    topRadius: number;
+    /** The summit's height above the tile */
+    height: number;
+    /** How many soft terraces it climbs in */
+    ledges: number;
   };
   /**
-   * Squares that must be flat (the courtyards, the garden): each sits at
-   * the hill's level at its middle, and the terraces above it bend round it
+   * Squares that must be level (the courtyards, the garden): each sits at
+   * the mound's height at its middle, the mound easing level round it
    */
   flats: Rect[];
   kit: VillageKit;
   rand: () => number;
+  /** The code's width in modules (the surface covers it) */
+  size: number;
   summit: { x: number; z: number };
 }): Terrain {
   const group = new THREE.Group();
-  const levels = shape.levels;
-  const step = shape.step;
-  const topRadius = shape.topRadius;
-  // The hill's foot: a rounded blob a little past the code's sides
-  const foot = shape.foot;
-  const exponent = shape.exponent;
+  const { exponent, foot, height, ledges } = shape;
+
+  // Distance from the summit to the foot, by direction, with a gentle
+  // wander so no edge lines up with the code's grid
   const toFoot = (angle: number) => {
     const ux = Math.cos(angle);
     const uz = Math.sin(angle);
@@ -96,117 +97,147 @@ export function createTerrain({
         lo = mid;
       }
     }
-    // As seen from the summit
     return Math.hypot(
       summit.x * 0.4 + ux * lo - summit.x,
       summit.z * 0.4 + uz * lo - summit.z,
     );
   };
-
-  const angles = Array.from(
-    { length: SAMPLES },
-    (_, i) => (i / SAMPLES) * Math.PI * 2,
-  );
-  const outer = angles.map(toFoot);
-  // A bell: terrace k's edge is where a gaussian hill reaches k steps, so
-  // the terraces are broad and gentle at the foot and the summit is round
-  const shareOf = (k: number) =>
-    1 - Math.sqrt(Math.log(levels / k) / Math.log(levels));
-  const radii: number[][] = [];
-  for (let k = 1; k <= levels; k++) {
-    const share = shareOf(k);
-    const phases = [rand(), rand(), rand(), rand()].map((p) => p * Math.PI * 2);
-    const amplitude = 0.8 * (1 - share * 0.7);
-    radii.push(
-      angles.map((angle, i) => {
-        const base = outer[i] + (topRadius - outer[i]) * share;
-        const wobble =
-          0.45 * Math.sin(2 * angle + phases[0]) +
-          0.3 * Math.sin(3 * angle + phases[1]) +
-          0.16 * Math.sin(5 * angle + phases[2]) +
-          0.09 * Math.sin(7 * angle + phases[3]);
-        return k === levels
-          ? Math.max(topRadius, topRadius + 0.3 * wobble)
-          : base + amplitude * wobble;
-      }),
-    );
-  }
-
-  const radiusAt = (k: number, angle: number) => {
-    const row = radii[k - 1];
+  const phases = [rand(), rand(), rand()].map((p) => p * Math.PI * 2);
+  const reach = Array.from({ length: SAMPLES }, (_, i) => {
+    const angle = (i / SAMPLES) * Math.PI * 2;
+    const wander =
+      1 +
+      0.035 * Math.sin(2 * angle + phases[0]) +
+      0.025 * Math.sin(3 * angle + phases[1]) +
+      0.015 * Math.sin(5 * angle + phases[2]);
+    return toFoot(angle) * Math.min(1, wander);
+  });
+  const reachAt = (angle: number) => {
     const f = ((((angle / (Math.PI * 2)) % 1) + 1) % 1) * SAMPLES;
     const i = Math.floor(f) % SAMPLES;
-    const j = (i + 1) % SAMPLES;
     const t = f - Math.floor(f);
-    return row[i] * (1 - t) + row[j] * t;
-  };
-  const levelAt = (x: number, z: number) => {
-    const dx = x - summit.x;
-    const dz = z - summit.z;
-    const angle = Math.atan2(dz, dx);
-    const distance = Math.hypot(dx, dz);
-    for (let k = levels; k >= 1; k--) {
-      if (distance < radiusAt(k, angle)) {
-        return k;
-      }
-    }
-    return 0;
+    return reach[i] * (1 - t) + reach[(i + 1) % SAMPLES] * t;
   };
 
-  // Each flat square keeps the level at its middle; the terraces above it
-  // bend round it (a soft notch, so the curve stays smooth)
-  const flatLevels = flats.map((rect) =>
-    levelAt((rect.x0 + rect.x1) / 2, (rect.z0 + rect.z1) / 2),
-  );
-  flats.forEach((rect, f) => {
-    const limit = angles.map((angle) =>
-      entry(summit, angle, {
-        x0: rect.x0 - 0.45,
-        x1: rect.x1 + 0.45,
-        z0: rect.z0 - 0.45,
-        z1: rect.z1 + 0.45,
-      }),
-    );
-    const soft = limit.map((_, i) => {
-      let best = Number.POSITIVE_INFINITY;
-      for (let j = -3; j <= 3; j++) {
-        best = Math.min(
-          best,
-          limit[(i + j + SAMPLES) % SAMPLES] + Math.abs(j) * 0.6,
-        );
-      }
-      return best;
-    });
-    for (let k = flatLevels[f] + 1; k <= levels; k++) {
-      radii[k - 1] = radii[k - 1].map((r, i) => Math.min(r, soft[i] - BANK));
+  /** The mound's height before the flats: a cosine bell in soft terraces. */
+  const mound = (x: number, z: number) => {
+    const dx = x - summit.x;
+    const dz = z - summit.z;
+    const u = Math.hypot(dx, dz) / reachAt(Math.atan2(dz, dx));
+    if (u >= 1) {
+      return 0;
     }
-  });
-  // Terraces nest, each with room for its bank inside the one below
-  for (let k = 2; k <= levels; k++) {
-    radii[k - 1] = radii[k - 1].map((r, i) =>
-      Math.max(0.4, Math.min(r, radii[k - 2][i] - BANK - 0.4)),
-    );
+    const bell = (1 + Math.cos(Math.PI * u)) / 2;
+    // Terraces: level for the first part of each step, then a rounded bank
+    // of snow up to the next
+    const q = bell * ledges;
+    const whole = Math.floor(q);
+    const part = q - whole;
+    const t = Math.min(1, Math.max(0, (part - 0.38) / 0.62));
+    const bank = t * t * (3 - 2 * t);
+    return (height * (whole + bank)) / ledges;
+  };
+
+  // Each flat square keeps the mound's height at its middle; round it the
+  // mound eases level
+  const flatHeights = flats.map((rect) =>
+    mound((rect.x0 + rect.x1) / 2, (rect.z0 + rect.z1) / 2),
+  );
+  const shaped = (x: number, z: number) => {
+    let h = mound(x, z);
+    flats.forEach((rect, f) => {
+      const dx = Math.max(rect.x0 - x, 0, x - rect.x1);
+      const dz = Math.max(rect.z0 - z, 0, z - rect.z1);
+      const d = Math.hypot(dx, dz);
+      if (d < EASE) {
+        const s = d / EASE;
+        const w = 1 - s * s * (3 - 2 * s);
+        h += (flatHeights[f] - h) * w;
+      }
+    });
+    return Math.max(0, h);
+  };
+
+  // The surface on a grid over the code; heightAt reads the same grid and
+  // triangles, so what stands on the ground stands on what is drawn
+  const half = size / 2;
+  const n = Math.ceil(half * 2 * GRID);
+  const cell = (half * 2) / n;
+  const heights = new Float32Array((n + 1) * (n + 1));
+  for (let j = 0; j <= n; j++) {
+    for (let i = 0; i <= n; i++) {
+      heights[j * (n + 1) + i] = shaped(-half + i * cell, -half + j * cell);
+    }
+  }
+  // Drawn in square pieces (the stage merges them into one draw; the
+  // top-view test casts rays at the few pieces over each module). The
+  // ground casts no shadow: with the light overhead its own shadow map drew
+  // grey bands along the slopes across the light modules
+  const CHUNK = 16;
+  for (let cj = 0; cj < n; cj += CHUNK) {
+    for (let ci = 0; ci < n; ci += CHUNK) {
+      const ni = Math.min(CHUNK, n - ci);
+      const nj = Math.min(CHUNK, n - cj);
+      const positions: number[] = [];
+      const uvs: number[] = [];
+      for (let j = 0; j <= nj; j++) {
+        for (let i = 0; i <= ni; i++) {
+          const x = -half + (ci + i) * cell;
+          const z = -half + (cj + j) * cell;
+          // Level with the tile where the mound has run out: a hair under
+          // it, so the tile's own snow draws there without flicker
+          const h = heights[(cj + j) * (n + 1) + ci + i];
+          positions.push(x, h > 0.003 ? h : -0.02, z);
+          uvs.push(x, -z);
+        }
+      }
+      const index: number[] = [];
+      for (let j = 0; j < nj; j++) {
+        for (let i = 0; i < ni; i++) {
+          const a = j * (ni + 1) + i;
+          const b = a + ni + 1;
+          index.push(a, b, a + 1, a + 1, b, b + 1);
+        }
+      }
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute(
+        "position",
+        new THREE.Float32BufferAttribute(positions, 3),
+      );
+      geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+      geometry.setIndex(index);
+      geometry.computeVertexNormals();
+      const piece = new THREE.Mesh(geometry, kit.snowGround);
+      piece.castShadow = false;
+      piece.receiveShadow = true;
+      group.add(piece);
+    }
   }
 
-  const platforms: { rect: Rect; top: number }[] = [];
-  /** The ground: flat on a terrace, rounding down its bank to the lip. */
-  const terraceHeight = (x: number, z: number) => {
-    const dx = x - summit.x;
-    const dz = z - summit.z;
-    const angle = Math.atan2(dz, dx);
-    const distance = Math.hypot(dx, dz);
-    for (let k = levels; k >= 1; k--) {
-      const r = radiusAt(k, angle);
-      if (distance < r) {
-        return k * step;
-      }
-      if (distance < r + BANK) {
-        const fall = (1 - Math.cos(((distance - r) / BANK) * Math.PI)) / 2;
-        return k * step - fall * (step - LIP);
-      }
+  /** The drawn surface's height: the grid's triangles, as indexed above. */
+  const surfaceAt = (x: number, z: number) => {
+    const fx = (x + half) / cell;
+    const fz = (z + half) / cell;
+    if (fx < 0 || fz < 0 || fx >= n || fz >= n) {
+      return 0;
     }
-    return 0;
+    const i = Math.floor(fx);
+    const j = Math.floor(fz);
+    const u = fx - i;
+    const v = fz - j;
+    const at = (di: number, dj: number) => heights[(j + dj) * (n + 1) + i + di];
+    // Triangles (a, b, a+1) and (a+1, b, b+1): split along u + v = 1
+    if (u + v <= 1) {
+      return at(0, 0) + (at(1, 0) - at(0, 0)) * u + (at(0, 1) - at(0, 0)) * v;
+    }
+    return (
+      at(1, 1) +
+      (at(0, 1) - at(1, 1)) * (1 - u) +
+      (at(1, 0) - at(1, 1)) * (1 - v)
+    );
   };
+
+  const platforms: { rect: Rect; top: number }[] = [];
   const heightAt = (x: number, z: number) => {
     for (const platform of platforms) {
       const { rect } = platform;
@@ -214,12 +245,12 @@ export function createTerrain({
         return platform.top;
       }
     }
-    return terraceHeight(x, z);
+    return surfaceAt(x, z);
   };
   const sampleIn = (rect: Rect, pick: (a: number, b: number) => number) => {
     let value = Number.NaN;
-    const nx = Math.max(2, Math.ceil((rect.x1 - rect.x0) / 0.2));
-    const nz = Math.max(2, Math.ceil((rect.z1 - rect.z0) / 0.2));
+    const nx = Math.max(2, Math.ceil((rect.x1 - rect.x0) / (cell / 2)));
+    const nz = Math.max(2, Math.ceil((rect.z1 - rect.z0) / (cell / 2)));
     for (let i = 0; i <= nx; i++) {
       for (let j = 0; j <= nz; j++) {
         const h = heightAt(
@@ -232,68 +263,17 @@ export function createTerrain({
     return value;
   };
 
-  // The terraces: a snowy top and a stone wall each
-  for (let k = 1; k <= levels; k++) {
-    const points = angles.map((angle, i) => {
-      const r = radii[k - 1][i];
-      return new THREE.Vector2(
-        summit.x + Math.cos(angle) * r,
-        summit.z + Math.sin(angle) * r,
-      );
-    });
-    const y = k * step;
-    const shape = new THREE.Shape(
-      points.map((p) => new THREE.Vector2(p.x, -p.y)),
-    );
-    const cap = new THREE.Mesh(
-      new THREE.ShapeGeometry(shape, 1),
-      kit.snowGround,
-    );
-    cap.geometry.rotateX(-Math.PI / 2);
-    cap.position.y = y;
-    cap.receiveShadow = true;
-    group.add(cap);
-    // The bank: snow falling from the terrace's edge to the lip below
-    const bank = new THREE.Mesh(
-      snowBank(points, summit, y, step - LIP),
-      kit.snowGround,
-    );
-    // No shadows to or from a bank: with the light overhead (the code
-    // facing you) the soft shadow map drew grey rings round the hill along
-    // the banks' feet, across the light modules
-    bank.castShadow = false;
-    bank.receiveShadow = false;
-    group.add(bank);
-    // The lip: a low course of stone at the bank's foot (upright, so a ray
-    // straight down never meets it; the tests skip it)
-    const foot = points.map((p) => {
-      const dx = p.x - summit.x;
-      const dz = p.y - summit.z;
-      const d = Math.hypot(dx, dz) || 1;
-      return new THREE.Vector2(p.x + (dx / d) * BANK, p.y + (dz / d) * BANK);
-    });
-    const lip = new THREE.Mesh(
-      terraceWall(foot, y - step - 0.02, y - step + LIP),
-      kit.stone,
-    );
-    lip.castShadow = true;
-    lip.receiveShadow = true;
-    lip.userData.upright = true;
-    group.add(lip);
-  }
-
-  const radius = foot;
-
-  function addPlatform(rect: Rect, ground: number): number {
+  function addPlatform(rect: Rect): number {
+    const ground = sampleIn(rect, Math.max);
     const top = ground + PLATFORM_RAISE;
     const w = rect.x1 - rect.x0;
     const d = rect.z1 - rect.z0;
     const bottom = Math.max(0, sampleIn(rect, Math.min) - 0.05);
-    const height = top - bottom;
-    const geometry = new THREE.BoxGeometry(w, height, d);
-    worldUVs(geometry, { w, h: height, d }, { u: 0.7, v: 0.7 });
+    const tall = top - bottom;
+    const box = new THREE.BoxGeometry(w, tall, d);
+    worldUVs(box, { w, h: tall, d }, { u: 0.7, v: 0.7 });
     // Banked snow all round, the top snow too
-    const block = new THREE.Mesh(geometry, [
+    const block = new THREE.Mesh(box, [
       kit.snowSide,
       kit.snowSide,
       kit.snow,
@@ -303,7 +283,7 @@ export function createTerrain({
     ]);
     block.position.set(
       (rect.x0 + rect.x1) / 2,
-      bottom + height / 2,
+      bottom + tall / 2,
       (rect.z0 + rect.z1) / 2,
     );
     block.castShadow = true;
@@ -312,10 +292,19 @@ export function createTerrain({
     platforms.push({ rect, top });
     return top;
   }
+  const flatTops = flats.map((rect) => addPlatform(rect));
 
-  const flatTops = flats.map((rect, f) =>
-    addPlatform(rect, Math.max(flatLevels[f] * step, sampleIn(rect, Math.max))),
-  );
+  // Lit flat as it faces you: the surface's normals ease to straight up
+  const flatness = { value: 0 };
+  kit.snowGround.onBeforeCompile = (shader) => {
+    shader.uniforms.uFlatness = flatness;
+    shader.vertexShader =
+      `uniform float uFlatness;\n${shader.vertexShader}`.replace(
+        "#include <beginnormal_vertex>",
+        "#include <beginnormal_vertex>\n\tobjectNormal = normalize(mix(objectNormal, vec3(0.0, 1.0, 0.0), uFlatness));",
+      );
+  };
+  kit.snowGround.customProgramCacheKey = () => "village-ground-flatness";
 
   return {
     flatTops,
@@ -323,149 +312,10 @@ export function createTerrain({
     heightAt,
     maxIn: (rect) => sampleIn(rect, Math.max),
     minIn: (rect) => sampleIn(rect, Math.min),
-    levels,
-    radius,
-    radiusAt,
-    step,
+    setFlatness: (value) => {
+      flatness.value = value;
+    },
     summit,
-    top: levels * step,
+    top: height,
   };
-}
-
-/** How far along a ray from `from` at `angle` it enters `rect` (∞ if never). */
-function entry(
-  from: { x: number; z: number },
-  angle: number,
-  rect: Rect,
-): number {
-  const dx = Math.cos(angle);
-  const dz = Math.sin(angle);
-  let near = 0;
-  let far = Number.POSITIVE_INFINITY;
-  for (const [o, d, lo, hi] of [
-    [from.x, dx, rect.x0, rect.x1],
-    [from.z, dz, rect.z0, rect.z1],
-  ]) {
-    if (Math.abs(d) < 1e-9) {
-      if (o < lo || o > hi) {
-        return Number.POSITIVE_INFINITY;
-      }
-      continue;
-    }
-    const a = (lo - o) / d;
-    const b = (hi - o) / d;
-    near = Math.max(near, Math.min(a, b));
-    far = Math.min(far, Math.max(a, b));
-  }
-  return near <= far ? near : Number.POSITIVE_INFINITY;
-}
-
-/**
- * A terrace's bank: a band from the terrace's edge (`points`, at `top`)
- * out by BANK from the summit and down by `drop`, in a few rings so it
- * rounds over at the crest and eases out at the foot.
- */
-function snowBank(
-  points: THREE.Vector2[],
-  summit: { x: number; z: number },
-  top: number,
-  drop: number,
-): THREE.BufferGeometry {
-  const rings = 5;
-  const count = points.length;
-  const positions: number[] = [];
-  const uvs: number[] = [];
-  const index: number[] = [];
-  for (let j = 0; j <= rings; j++) {
-    const t = j / rings;
-    const fall = (1 - Math.cos(t * Math.PI)) / 2;
-    for (let i = 0; i <= count; i++) {
-      const p = points[i % count];
-      const dx = p.x - summit.x;
-      const dz = p.y - summit.z;
-      const d = Math.hypot(dx, dz) || 1;
-      const x = p.x + (dx / d) * BANK * t;
-      const z = p.y + (dz / d) * BANK * t;
-      positions.push(x, top - fall * drop, z);
-      // World units, like the terrace caps, so the drifts run on
-      uvs.push(x, -z);
-    }
-  }
-  for (let j = 0; j < rings; j++) {
-    for (let i = 0; i < count; i++) {
-      const a = j * (count + 1) + i;
-      const b = a + count + 1;
-      index.push(a, b, a + 1, a + 1, b, b + 1);
-    }
-  }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(positions, 3),
-  );
-  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-  geometry.setIndex(index);
-  geometry.computeVertexNormals();
-  // Lit almost like the flat snow: from straight above, a bank must not
-  // read as a grey ring across the light modules (its shape still shows at
-  // an angle through its shadows and silhouette)
-  const normal = geometry.attributes.normal;
-  for (let i = 0; i < normal.count; i++) {
-    const x = normal.getX(i) * 0.25;
-    const y = normal.getY(i) * 0.25 + 0.75;
-    const z = normal.getZ(i) * 0.25;
-    const length = Math.hypot(x, y, z) || 1;
-    normal.setXYZ(i, x / length, y / length, z / length);
-  }
-  return geometry;
-}
-
-/** An upright wall along a closed curve, from `bottom` to `top`, facing out. */
-function terraceWall(
-  points: THREE.Vector2[],
-  bottom: number,
-  top: number,
-): THREE.BufferGeometry {
-  const count = points.length;
-  const positions: number[] = [];
-  const normals: number[] = [];
-  const uvs: number[] = [];
-  const index: number[] = [];
-  let along = 0;
-  for (let i = 0; i <= count; i++) {
-    const p = points[i % count];
-    const prev = points[(i - 1 + count) % count];
-    const next = points[(i + 1) % count];
-    if (i > 0) {
-      along += p.distanceTo(prev);
-    }
-    // Outward: the tangent turned a quarter (the curve runs anticlockwise
-    // seen from above, x to z)
-    const tx = next.x - prev.x;
-    const tz = next.y - prev.y;
-    const length = Math.hypot(tx, tz) || 1;
-    const nx = tz / length;
-    const nz = -tx / length;
-    for (const y of [bottom, top]) {
-      positions.push(p.x, y, p.y);
-      normals.push(nx, 0, nz);
-      uvs.push(along / 1.6, y === top ? 1 : 0);
-    }
-  }
-  for (let i = 0; i < count; i++) {
-    const b0 = i * 2;
-    const t0 = b0 + 1;
-    const b1 = b0 + 2;
-    const t1 = b0 + 3;
-    index.push(b0, t0, t1, b0, t1, b1);
-  }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(positions, 3),
-  );
-  geometry.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
-  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-  geometry.setIndex(index);
-  return geometry;
 }
