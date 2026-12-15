@@ -393,10 +393,11 @@ function grove(place: Place, block: Block, bauble?: THREE.Material) {
   const { kit, rand, size, terrain } = place;
   for (let j = 0; j < block.h; j++) {
     for (let i = 0; i < block.w; i++) {
-      // Each module on its own footing, so the grove follows the ground
+      // Each module on its own footing, so the grove follows the ground;
+      // on a slope its sides are a thicket of needles, not a white block
       const cell = rectOf(block.x + i, block.y + j, 1, 1, size);
       const top = terrain.maxIn(cell) + 0.05;
-      footing(place, cell, terrain.minIn(cell) - 0.05, top);
+      footing(place, cell, terrain.minIn(cell) - 0.05, top, kit.hedge);
       const x = block.x + i + 0.5 - size / 2;
       const z = block.y + j + 0.5 - size / 2;
       if (bauble) {
@@ -1021,6 +1022,7 @@ export const village: SceneDefinition = {
     ];
     // A soft, round hill: its banks' feet just inside the code's edge, its
     // terraces broad at the foot and closer near the round summit
+    const hillLevels = Math.min(12, Math.max(5, Math.round(size / 4.2)));
     const terrain = createTerrain({
       flats,
       kit,
@@ -1029,13 +1031,11 @@ export const village: SceneDefinition = {
       shape: {
         exponent: 2,
         foot: size / 2 - 0.75,
-        levels: Math.min(15, Math.max(6, Math.round(size / 3.4))),
-        // About a quarter of the code's width tall, whatever its size
-        step: Math.max(
-          0.8,
-          (size * 0.26) / Math.min(15, Math.max(6, Math.round(size / 3.4))),
-        ),
-        topRadius: 2.4,
+        levels: hillLevels,
+        // About a sixth of the code's width tall, whatever its size: gentle
+        // enough that a module rarely spans more than one bank
+        step: Math.max(0.7, (size * 0.17) / hillLevels),
+        topRadius: 2.6,
       },
     });
     group.add(terrain.object);
@@ -1133,7 +1133,7 @@ export const village: SceneDefinition = {
     group.userData.heightAt = terrain.heightAt;
 
     // Options that change no geometry: colour and light, applied in place
-    let glow = GLOW[(choice?.light as LightId) ?? "golden"] ?? GLOW.golden;
+    let glow = GLOW[(choice?.light as LightId) ?? "night"] ?? GLOW.night;
     let fade = 1;
     const applyColours = (colour: string) => {
       const palette = PALETTES[colour] ?? PALETTES.mixed;
@@ -1201,12 +1201,12 @@ export const village: SceneDefinition = {
       light: LightId;
     }) => {
       applyColours(options.colour);
-      glow = GLOW[options.light] ?? GLOW.golden;
+      glow = GLOW[options.light] ?? GLOW.night;
       apply(0);
     };
     group.userData.applyOptions({
       colour: choice?.colour ?? "mixed",
-      light: (choice?.light as LightId) ?? "golden",
+      light: (choice?.light as LightId) ?? "night",
     });
     group.userData.onTurn = (t: number) => {
       const left = 1 - smooth(0.3, 0.78, t);

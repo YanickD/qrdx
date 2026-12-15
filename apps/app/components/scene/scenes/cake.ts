@@ -135,6 +135,48 @@ function chocolateTexture(rand: () => number): THREE.CanvasTexture {
   });
 }
 
+/**
+ * Fondant: smooth sugar paste with a soft satin play of light and a few
+ * faint smoothing marks (tinted by the material; light values only).
+ */
+function fondantTexture(rand: () => number): THREE.CanvasTexture {
+  return paintTexture(256, 256, (context) => {
+    context.fillStyle = "#f4f4f4";
+    context.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 60; i++) {
+      const x = rand() * 256;
+      const y = rand() * 256;
+      const r = 20 + rand() * 60;
+      const glow = context.createRadialGradient(x, y, 0, x, y, r);
+      const light = rand() < 0.5;
+      glow.addColorStop(
+        0,
+        light ? "rgba(255,255,255,0.45)" : "rgba(200,200,200,0.12)",
+      );
+      glow.addColorStop(1, "rgba(255,255,255,0)");
+      context.fillStyle = glow;
+      context.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    // Faint smoothing marks
+    context.strokeStyle = "rgba(255,255,255,0.35)";
+    for (let i = 0; i < 10; i++) {
+      context.lineWidth = 1 + rand() * 2;
+      context.beginPath();
+      const y = rand() * 256;
+      context.moveTo(0, y);
+      context.bezierCurveTo(
+        80,
+        y + (rand() - 0.5) * 20,
+        170,
+        y + (rand() - 0.5) * 20,
+        256,
+        y,
+      );
+      context.stroke();
+    }
+  });
+}
+
 /** A fine woven cloth (light values only; plain under the code). */
 function linenTexture(): THREE.CanvasTexture {
   return paintTexture(64, 64, (context) => {
@@ -166,13 +208,19 @@ export const cake: SceneDefinition = {
     snowfall: 0,
   },
   build({ dark, rand, size, choice }) {
-    const icing = standard(0xfa_f3_ea, { roughness: 0.75 });
+    const fondant = fondantTexture(rand);
+    const icingMap = fondant.clone();
+    icingMap.repeat.set(3, 3);
+    // The icing on top: smooth, a hair of satin (it is the light modules)
+    const icing = standard(0xff_fa_f2, { map: icingMap, roughness: 0.6 });
+    const sideMap = fondant.clone();
+    sideMap.repeat.set(6, 1);
     const cloth = standard(0xff_ff_ff, {
       map: clothTexture(size, rand),
       roughness: 0.92,
     });
     const sides = [0, 1, 2, 3].map(() =>
-      standard(0xf7_d6_de, { roughness: 0.7 }),
+      standard(0xf7_d6_de, { map: sideMap, roughness: 0.55 }),
     );
     // Poured chocolate with a soft sheen: a thin clear coat over a matte
     // base, so the top light leaves a gentle highlight, not a grey mirror
@@ -877,7 +925,7 @@ export const cake: SceneDefinition = {
     group.userData.faceRadius = tile;
     group.userData.heightAt = surfaceAt;
 
-    let glow = GLOW[(choice?.light as LightId) ?? "day"] ?? GLOW.day;
+    let glow = GLOW[(choice?.light as LightId) ?? "night"] ?? GLOW.night;
     let fade = 1;
     const apply = (time: number) => {
       const flicker =
@@ -902,12 +950,12 @@ export const cake: SceneDefinition = {
       });
       icing.color.setHex(palette.icing);
       ribbon.color.setHex(palette.ribbon);
-      glow = GLOW[options.light] ?? GLOW.day;
+      glow = GLOW[options.light] ?? GLOW.night;
       apply(0);
     };
     group.userData.applyOptions({
       colour: choice?.colour ?? "mixed",
-      light: (choice?.light as LightId) ?? "day",
+      light: (choice?.light as LightId) ?? "night",
     });
     group.userData.onTurn = (t: number) => {
       fade = 1 - 0.6 * Math.min(1, Math.max(0, (t - 0.35) / 0.6));

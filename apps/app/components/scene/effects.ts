@@ -205,10 +205,42 @@ export function createSmoke(
 
 /** What can be in the air (components/scene/catalog.ts SKY_IDS, less "none"). */
 const SKY_KINDS = {
-  snow: { count: 520, size: 0.16, fall: [0.35, 0.8], sway: 0.35, colors: [0xff_ff_ff], shape: "dot", glow: false },
-  petals: { count: 240, size: 0.24, fall: [0.2, 0.45], sway: 0.7, colors: [0xf7_c6_d4, 0xfb_dd_e6, 0xf2_a9_c0], shape: "petal", glow: false },
-  leaves: { count: 200, size: 0.26, fall: [0.25, 0.5], sway: 0.8, colors: [0xd9_8a_3a, 0xc2_5a_2a, 0xe6_b4_4a, 0x8f_9a_3a], shape: "leaf", glow: false },
-  fireflies: { count: 110, size: 0.15, fall: [0, 0], sway: 0.9, colors: [0xf6_f2_8a, 0xe8_f6_9a], shape: "dot", glow: true },
+  snow: {
+    count: 520,
+    size: 0.2,
+    fall: [0.35, 0.8],
+    sway: 0.35,
+    colors: [0xff_ff_ff],
+    shape: "dot",
+    glow: false,
+  },
+  petals: {
+    count: 240,
+    size: 0.3,
+    fall: [0.2, 0.45],
+    sway: 0.7,
+    colors: [0xf7_c6_d4, 0xfb_dd_e6, 0xf2_a9_c0],
+    shape: "petal",
+    glow: false,
+  },
+  leaves: {
+    count: 200,
+    size: 0.32,
+    fall: [0.25, 0.5],
+    sway: 0.8,
+    colors: [0xd9_8a_3a, 0xc2_5a_2a, 0xe6_b4_4a, 0x8f_9a_3a],
+    shape: "leaf",
+    glow: false,
+  },
+  fireflies: {
+    count: 110,
+    size: 0.2,
+    fall: [0, 0],
+    sway: 0.9,
+    colors: [0xf6_f2_8a, 0xe8_f6_9a],
+    shape: "dot",
+    glow: true,
+  },
 } as const;
 
 export type SkyKind = keyof typeof SKY_KINDS;
@@ -243,7 +275,11 @@ function spriteFor(shape: "dot" | "petal" | "leaf"): THREE.CanvasTexture {
  */
 export function createSky(
   kind: SkyKind,
-  { width, height, bottom = 0 }: { bottom?: number; height: number; width: number },
+  {
+    width,
+    height,
+    bottom = 0,
+  }: { bottom?: number; height: number; width: number },
 ): Effect {
   const spec = SKY_KINDS[kind];
   const rand = createRandom(31);
@@ -259,7 +295,10 @@ export function createSky(
     colours.set([colour.r, colour.g, colour.b], i * 3);
   }
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(spec.count * 3), 3));
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(new Float32Array(spec.count * 3), 3),
+  );
   geometry.setAttribute("seed", new THREE.BufferAttribute(seeds, 4));
   geometry.setAttribute("tint", new THREE.BufferAttribute(colours, 3));
   const material = new THREE.ShaderMaterial({
@@ -285,6 +324,7 @@ export function createSky(
       uniform vec2 uFall;
       varying float vFade;
       varying float vSpin;
+      varying float vBokeh;
       varying vec3 vTint;
       void main() {
         float speed = mix(uFall.x, uFall.y, seed.w);
@@ -299,7 +339,9 @@ export function createSky(
         gl_Position = projectionMatrix * mv;
         float perspective = projectionMatrix[3][3] == 1.0 ? 1.0 : 1.0 / -mv.z;
         float pulse = uGlow > 0.5 ? 0.55 + 0.45 * sin(uTime * 2.1 + seed.w * 30.0) : 1.0;
-        gl_PointSize = uSize * (0.6 + seed.w * 0.6) * projectionMatrix[1][1] * perspective * uScale;
+        // One in seven is out of focus: a big, faint, soft disc (bokeh)
+        vBokeh = step(0.86, fract(seed.w * 7.31));
+        gl_PointSize = uSize * (0.6 + seed.w * 0.6) * mix(1.0, 4.2, vBokeh) * projectionMatrix[1][1] * perspective * uScale;
         vFade = smoothstep(0.0, 0.08, y / uHeight) * (1.0 - smoothstep(0.85, 1.0, y / uHeight)) * pulse;
         vSpin = uTime * (0.6 + seed.w) + seed.w * 6.28;
         vTint = tint;
@@ -310,12 +352,17 @@ export function createSky(
       uniform float uOpacity, uGlow;
       varying float vFade;
       varying float vSpin;
+      varying float vBokeh;
       varying vec3 vTint;
       void main() {
         vec2 c = gl_PointCoord - 0.5;
         float s = sin(vSpin), k = cos(vSpin);
         vec2 r = vec2(k * c.x - s * c.y, s * c.x + k * c.y) + 0.5;
-        float a = texture2D(uMap, r).a * uOpacity * vFade * 0.9;
+        float sharp = texture2D(uMap, r).a;
+        // Bokeh: a soft disc with a slightly brighter rim, whatever the shape
+        float d = length(c) * 2.0;
+        float disc = (1.0 - smoothstep(0.62, 1.0, d)) * (0.7 + 0.3 * smoothstep(0.35, 0.85, d));
+        float a = mix(sharp, disc * 0.28, vBokeh) * uOpacity * vFade * 0.9;
         if (a < 0.01) discard;
         gl_FragColor = vec4(vTint * (1.0 + uGlow * 1.5), a);
       }

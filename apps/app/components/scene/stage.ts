@@ -253,7 +253,7 @@ export function createStage(
     composer.addPass(new OutputPass());
   }
 
-  let preset = LIGHT_PRESETS[choice?.light ?? "golden"];
+  let preset = LIGHT_PRESETS[choice?.light ?? "night"];
   const angledSun = new THREE.Color();
   const facedSun = new THREE.Color();
   const angledSky = new THREE.Color();
@@ -265,6 +265,7 @@ export function createStage(
     facedSky.setHex(preset.faced.skyColor);
     hemisphere.groundColor.setHex(preset.sky.ground);
     renderer.toneMappingExposure = preset.exposure;
+    sun.shadow.radius = preset.shadowSoftness;
     if (hero) {
       (scene.background as THREE.Texture | null)?.dispose();
       scene.background = createBackdrop(
