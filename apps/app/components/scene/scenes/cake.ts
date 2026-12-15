@@ -498,20 +498,22 @@ export const cake: SceneDefinition = {
           group.add(d);
         }
       }
-      // Drapes of icing down the side: small swags, flush with it
+      // Drapes of icing down the side: piped swags lying on the face (a
+      // round swag poked a hairline past the rim, a light arc across the
+      // dark modules below it from straight above)
       const swags = Math.round((Math.PI * 2 * r) / 1.1);
       for (let k = 0; k < swags; k++) {
         const a = (k / swags) * Math.PI * 2;
         const swag = new THREE.Mesh(
-          new THREE.TorusGeometry(0.42, 0.045, 6, 16, Math.PI),
+          new THREE.RingGeometry(0.36, 0.44, 18, 1, Math.PI, Math.PI),
           icing,
         );
         swag.position.set(
-          centre.x + Math.cos(a) * (r - 0.035),
-          floor + heights[i] * 0.66,
-          centre.z + Math.sin(a) * (r - 0.035),
+          centre.x + Math.cos(a) * (r + 0.006),
+          floor + heights[i] * 0.74,
+          centre.z + Math.sin(a) * (r + 0.006),
         );
-        swag.rotation.set(0, -a + Math.PI / 2, Math.PI);
+        swag.rotation.y = Math.PI / 2 - a;
         swag.userData.upright = true;
         group.add(swag);
       }
