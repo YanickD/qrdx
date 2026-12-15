@@ -13,11 +13,13 @@ import { createTile, SLAB, tileHalf } from "./tile";
 import type { SceneDefinition } from "./types";
 
 /**
- * Celebration cake: a tall tiered cake on a gold board, on a tablecloth
- * laid out as the code. From straight above, every dark module is a square
- * of chocolate glaze with a berry, a truffle or a macaron on it (all dark),
- * and the icing and the cloth are the light ones. The finder eyes are three
- * chocolate boxes on the table; sparkler candles on top are the glow.
+ * Celebration cake: a tall tiered cake on a damask tablecloth. Its bottom
+ * tier is a square under the whole code; round tiers climb from it to
+ * sparkler candles on top. From straight above, every dark module is a
+ * thin square of chocolate glaze (some with a berry, a truffle, a shard or
+ * a curl on it, all dark) and the icing is the light ones. The finder eyes
+ * are three chocolate boxes perched on the bottom tier's corners; the rims
+ * carry pearls over light modules and drips of glaze under dark ones.
  */
 
 interface CakePalette {
@@ -239,8 +241,9 @@ export const cake: SceneDefinition = {
       }
     }
 
-    // The cake stands where the largest round fits clear of the three
-    // finder eyes (so the boxes stand on the table) and inside the code
+    // The bottom tier is a square cake under the whole code; the three
+    // finder eyes are chocolate boxes perched on its corners. The round
+    // tiers above stand where the largest round fits clear of the boxes.
     const finderBoxes = finders.map((f) => ({
       x0: f.x - half - 0.45,
       x1: f.x + 8 - half + 0.45,
@@ -251,7 +254,7 @@ export const cake: SceneDefinition = {
     let bottom = 3.2;
     for (let cx = -half / 2; cx <= half / 2; cx += 0.5) {
       for (let cz = -half / 2; cz <= half / 2; cz += 0.5) {
-        let r = half - Math.max(Math.abs(cx), Math.abs(cz)) - 0.5;
+        let r = half - Math.max(Math.abs(cx), Math.abs(cz)) - 0.6;
         for (const b of finderBoxes) {
           const dx = Math.max(b.x0 - cx, 0, cx - b.x1);
           const dz = Math.max(b.z0 - cz, 0, cz - b.z1);
@@ -263,17 +266,15 @@ export const cake: SceneDefinition = {
         }
       }
     }
-    const tiers = bottom > 10 ? 5 : 4;
-    const shares = [1, 0.77, 0.56, 0.36, 0.2].slice(0, tiers);
+    const shares = [1, 0.74, 0.5, 0.3].slice(0, bottom > 9 ? 4 : 3);
     const radii = shares.map((k) => bottom * k);
-    // Tall: the cake is the hero, its tiers taller than they are deep
-    const tierHeight = Math.min(6.5, Math.max(2.1, bottom * 0.52));
-    const heights = radii.map((_, i) => tierHeight * 0.92 ** i);
-    const boardR = bottom + 0.35;
-    const boardH = 0.3;
+    // Tall: the cake is the hero
+    const baseHeight = Math.min(5.5, Math.max(2.2, size * 0.1));
+    const heights = radii.map((_, i) => baseHeight * 0.9 ** (i + 1));
+    const base = baseHeight;
     const tops: number[] = [];
     radii.forEach((_, i) => {
-      tops.push((i === 0 ? boardH : tops[i - 1]) + heights[i]);
+      tops.push((i === 0 ? base : tops[i - 1]) + heights[i]);
     });
     const surfaceAt = (x: number, z: number) => {
       const r = Math.hypot(x - centre.x, z - centre.z);
@@ -282,68 +283,174 @@ export const cake: SceneDefinition = {
           return tops[i];
         }
       }
-      return r < boardR ? boardH : 0;
+      return Math.abs(x) <= half && Math.abs(z) <= half ? base : 0;
     };
     const maxIn = (x0: number, z0: number) => {
       let m = 0;
       let lo = Number.POSITIVE_INFINITY;
       for (let i = 0; i <= 4; i++) {
         for (let j = 0; j <= 4; j++) {
-          const h = surfaceAt(x0 + i / 4, z0 + j / 4);
+          const h = surfaceAt(
+            Math.min(half - 1e-3, Math.max(-half + 1e-3, x0 + i / 4)),
+            Math.min(half - 1e-3, Math.max(-half + 1e-3, z0 + j / 4)),
+          );
           m = Math.max(m, h);
           lo = Math.min(lo, h);
         }
       }
       return { hi: m, lo };
     };
+    const isDarkAt = (x: number, z: number) => {
+      const mx = Math.floor(x + half);
+      const mz = Math.floor(z + half);
+      return dark[mz]?.[mx] === true;
+    };
+    /** Light all round a point (a bead there touches no dark module). */
+    const clearAt = (x: number, z: number, margin: number) =>
+      !(
+        isDarkAt(x - margin, z - margin) ||
+        isDarkAt(x + margin, z - margin) ||
+        isDarkAt(x - margin, z + margin) ||
+        isDarkAt(x + margin, z + margin)
+      );
+    /**
+     * A drip of chocolate down a tier's side: a flat shape on the face, a
+     * hair out from it (upright: nothing of it shows from straight above).
+     */
+    const drip = (material: THREE.Material, width: number, length: number) => {
+      const shape = new THREE.Shape();
+      shape.moveTo(-width / 2, 0);
+      shape.lineTo(width / 2, 0);
+      shape.lineTo(width / 2, -length * 0.55);
+      shape.absarc(0, -length * 0.55, width / 2, 0, Math.PI, true);
+      shape.lineTo(-width / 2, 0);
+      const mesh = new THREE.Mesh(new THREE.ShapeGeometry(shape, 8), material);
+      mesh.userData.upright = true;
+      return mesh;
+    };
 
-    // The board and the tiers
-    const board = new THREE.Mesh(
-      new THREE.CylinderGeometry(boardR, boardR, boardH, 96),
-      [gold, icing, gold],
-    );
-    board.position.set(centre.x, boardH / 2, centre.z);
-    group.add(cast(board));
+    // The bottom tier: a square of fondant under the whole code, a ribbon
+    // round its foot; pearls along its rim over light modules and drips of
+    // chocolate down its sides under dark ones (all flush)
+    const square = new THREE.Mesh(new THREE.BoxGeometry(size, base, size), [
+      sides[0],
+      sides[0],
+      icing,
+      icing,
+      sides[0],
+      sides[0],
+    ]);
+    square.position.y = base / 2;
+    group.add(cast(square));
+    for (let s = 0; s < 4; s++) {
+      const face = new THREE.Group();
+      face.rotation.y = (s * Math.PI) / 2;
+      const band = new THREE.Mesh(
+        new THREE.PlaneGeometry(size, base * 0.14),
+        ribbon,
+      );
+      band.position.set(0, base * 0.1, half + 0.004);
+      band.userData.upright = true;
+      face.add(band);
+      group.add(face);
+    }
+    for (let i = 0; i < size; i++) {
+      // Along each edge: module i of the top row, the right column, the
+      // bottom row and the left column, and where its outer edge lies
+      for (const [mx, my, ox, oz, angle] of [
+        [i, 0, i - half + 0.5, -half, Math.PI],
+        [size - 1, i, half, i - half + 0.5, Math.PI / 2],
+        [i, size - 1, i - half + 0.5, half, 0],
+        [0, i, -half, i - half + 0.5, -Math.PI / 2],
+      ] as const) {
+        if (reserved[my][mx]) {
+          continue;
+        }
+        const nx = Math.round(Math.sin(angle));
+        const nz = Math.round(Math.cos(angle));
+        if (dark[my][mx]) {
+          const d = drip(
+            darks[(mx * 7 + my * 3) % darks.length],
+            0.62,
+            0.35 + rand() * 0.55,
+          );
+          d.position.set(ox + nx * 0.004, base + 0.12, oz + nz * 0.004);
+          d.rotation.y = angle;
+          group.add(d);
+        } else {
+          for (const t of [-0.3, 0, 0.3]) {
+            const bx = ox - nx * 0.12 + (nz !== 0 ? t : 0);
+            const bz = oz - nz * 0.12 + (nx !== 0 ? t : 0);
+            if (!clearAt(bx, bz, 0.1)) {
+              continue;
+            }
+            const bead = new THREE.Mesh(
+              new THREE.SphereGeometry(0.075, 8, 6),
+              pearl,
+            );
+            bead.position.set(bx, base + 0.03, bz);
+            group.add(bead);
+          }
+        }
+      }
+    }
+
+    // The round tiers
     radii.forEach((r, i) => {
-      const base = i === 0 ? boardH : tops[i - 1];
+      const floor = i === 0 ? base : tops[i - 1];
       const tier = new THREE.Mesh(
         new THREE.CylinderGeometry(r, r, heights[i], 96),
-        [sides[i % sides.length], icing, icing],
+        [sides[(i + 1) % sides.length], icing, icing],
       );
-      tier.position.set(centre.x, base + heights[i] / 2, centre.z);
+      tier.position.set(centre.x, floor + heights[i] / 2, centre.z);
       group.add(cast(tier));
-      // A ribbon round the tier's foot (upright, unseen from above) and
-      // piped pearls along its top edge (on the icing; where they cross a
-      // dark module the chocolate, 0.22 higher, swallows them)
+      // A ribbon round the tier's foot (upright, unseen from above)
       const band = new THREE.Mesh(
         new THREE.CylinderGeometry(
-          r + 0.02,
-          r + 0.02,
-          heights[i] * 0.16,
+          r + 0.004,
+          r + 0.004,
+          heights[i] * 0.14,
           96,
           1,
           true,
         ),
         ribbon,
       );
-      band.position.set(centre.x, base + heights[i] * 0.12, centre.z);
+      band.position.set(centre.x, floor + heights[i] * 0.1, centre.z);
       band.userData.upright = true;
       group.add(band);
+      // Round the rim: pearls where the icing is light, drips where the
+      // module under the rim is dark (the glaze runs over the edge)
       const count = Math.round((Math.PI * 2 * r) / 0.24);
       for (let k = 0; k < count; k++) {
         const a = (k / count) * Math.PI * 2;
-        const bead = new THREE.Mesh(
-          new THREE.SphereGeometry(0.075, 8, 6),
-          pearl,
-        );
-        bead.position.set(
-          centre.x + Math.cos(a) * (r - 0.09),
-          base + heights[i] + 0.03,
-          centre.z + Math.sin(a) * (r - 0.09),
-        );
-        group.add(bead);
+        const bx = centre.x + Math.cos(a) * (r - 0.1);
+        const bz = centre.z + Math.sin(a) * (r - 0.1);
+        if (clearAt(bx, bz, 0.1)) {
+          const bead = new THREE.Mesh(
+            new THREE.SphereGeometry(0.075, 8, 6),
+            pearl,
+          );
+          bead.position.set(bx, tops[i] + 0.03, bz);
+          group.add(bead);
+        } else if (
+          k % 3 === 0 &&
+          isDarkAt(
+            centre.x + Math.cos(a) * (r - 0.05),
+            centre.z + Math.sin(a) * (r - 0.05),
+          )
+        ) {
+          const d = drip(darks[k % darks.length], 0.5, 0.3 + rand() * 0.6);
+          d.position.set(
+            centre.x + Math.cos(a) * (r + 0.006),
+            tops[i] + 0.12,
+            centre.z + Math.sin(a) * (r + 0.006),
+          );
+          d.rotation.y = Math.PI / 2 - a;
+          group.add(d);
+        }
       }
-      // Drapes of icing down the side: small swags
+      // Drapes of icing down the side: small swags, flush with it
       const swags = Math.round((Math.PI * 2 * r) / 1.1);
       for (let k = 0; k < swags; k++) {
         const a = (k / swags) * Math.PI * 2;
@@ -351,10 +458,9 @@ export const cake: SceneDefinition = {
           new THREE.TorusGeometry(0.42, 0.045, 6, 16, Math.PI),
           icing,
         );
-        // Flush with the side: nothing overhangs the lower ring
         swag.position.set(
           centre.x + Math.cos(a) * (r - 0.035),
-          base + heights[i] * 0.72,
+          floor + heights[i] * 0.66,
           centre.z + Math.sin(a) * (r - 0.035),
         );
         swag.rotation.set(0, -a + Math.PI / 2, Math.PI);
@@ -363,80 +469,9 @@ export const cake: SceneDefinition = {
       }
     });
 
-    const dessert = (px: number, pz: number, y: number) => {
-      const pick = rand();
-      const material = darks[Math.floor(rand() * darks.length)];
-      if (pick < 0.32) {
-        const count = 1 + Math.floor(rand() * 3);
-        for (let k = 0; k < count; k++) {
-          for (const dy of [0.07, 0.25]) {
-            const shell = new THREE.Mesh(
-              new THREE.CylinderGeometry(0.33, 0.35, 0.13, 16),
-              material,
-            );
-            shell.position.set(px, y + k * 0.36 + dy, pz);
-            group.add(cast(shell));
-          }
-          group.add(
-            new THREE.Mesh(
-              new THREE.CylinderGeometry(0.3, 0.3, 0.06, 16),
-              darks[0],
-            )
-              .translateX(px)
-              .translateY(y + k * 0.36 + 0.16)
-              .translateZ(pz),
-          );
-        }
-      } else if (pick < 0.58) {
-        for (let k = 0; k < 3; k++) {
-          const t = new THREE.Mesh(
-            new THREE.SphereGeometry(0.22, 10, 8),
-            darks[(k + 1) % darks.length],
-          );
-          t.position.set(
-            px + (k - 1) * 0.14,
-            y + 0.2,
-            pz + (k % 2) * 0.12 - 0.06,
-          );
-          group.add(cast(t));
-        }
-        group.add(
-          cast(
-            new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), material)
-              .translateX(px)
-              .translateY(y + 0.48)
-              .translateZ(pz),
-          ),
-        );
-      } else if (pick < 0.8) {
-        const tall = 0.6 + rand() * 0.9;
-        const bar = new THREE.Mesh(
-          new THREE.BoxGeometry(0.5, tall, 0.14),
-          material,
-        );
-        bar.position.set(px, y + tall / 2, pz);
-        bar.rotation.y = rand() * Math.PI;
-        group.add(cast(bar));
-      } else {
-        for (let k = 0; k < 5; k++) {
-          const berry = new THREE.Mesh(
-            new THREE.IcosahedronGeometry(0.16, 1),
-            material,
-          );
-          berry.position.set(
-            px + (rand() - 0.5) * 0.36,
-            y + 0.15 + (k > 2 ? 0.22 : 0),
-            pz + (rand() - 0.5) * 0.36,
-          );
-          group.add(cast(berry));
-        }
-      }
-    };
-
-    // The surfaces as discs (largest first): the table, the board, each tier
+    // The surfaces (largest first): the square tier, then each round one
     const levels = [
-      { r: Number.POSITIVE_INFINITY, y: 0 },
-      { r: boardR, y: boardH },
+      { r: Number.POSITIVE_INFINITY, y: base },
       ...radii.map((r, i) => ({ r, y: tops[i] })),
     ];
     /** A module's square cut to a round about the cake's centre (convex: Sutherland–Hodgman). */
@@ -503,14 +538,15 @@ export const cake: SceneDefinition = {
         const x0 = x - half;
         const z0 = y - half;
         const { hi, lo } = maxIn(x0, z0);
-        const topY = hi + 0.22;
+        // A thin pour of glaze
+        const topY = hi + 0.1;
         const glazeMaterial = darks[(x * 7 + y * 3) % darks.length];
         if (hi - lo < 0.01) {
           const glaze = new THREE.Mesh(
-            new THREE.BoxGeometry(1, 0.24, 1),
+            new THREE.BoxGeometry(1, 0.12, 1),
             glazeMaterial,
           );
-          glaze.position.set(x0 + 0.5, lo + 0.1, z0 + 0.5);
+          glaze.position.set(x0 + 0.5, lo + 0.05, z0 + 0.5);
           group.add(cast(glaze));
         } else {
           // Across a tier's edge: a tile on each surface the module
@@ -526,7 +562,7 @@ export const cake: SceneDefinition = {
             );
             const tile = new THREE.Mesh(
               new THREE.ExtrudeGeometry(shape, {
-                depth: 0.22,
+                depth: 0.12,
                 bevelEnabled: false,
               }),
               glazeMaterial,
@@ -536,7 +572,6 @@ export const cake: SceneDefinition = {
             group.add(cast(tile));
           }
         }
-        const onTable = hi < 0.01;
         const accent = accentAt.get(`${x},${y}`);
         if (accent !== undefined) {
           // An accent: one glossy deep berry, about half a module across
@@ -556,10 +591,9 @@ export const cake: SceneDefinition = {
           group.add(leaf);
           continue;
         }
-        if (onTable) {
-          // On the table: taller pieces (stacks, piles, standing bars) so
-          // that at an angle they overlap and no grid shows
-          dessert(x0 + 0.5, z0 + 0.5, topY);
+        // About half the glaze is plain and glossy; the rest carries a
+        // small dark piece, turned at random
+        if (rand() < 0.5) {
           continue;
         }
         const kind = pieces[Math.floor(rand() * pieces.length)];
@@ -577,28 +611,21 @@ export const cake: SceneDefinition = {
         } else if (kind === 1) {
           // A truffle
           const truffle = new THREE.Mesh(
-            new THREE.SphereGeometry(0.3, 12, 8),
+            new THREE.SphereGeometry(0.26, 14, 10),
             material,
           );
-          truffle.scale.set(1, 0.85, 1);
-          truffle.position.set(px, topY + 0.24, pz);
+          truffle.scale.set(1, 0.8, 1);
+          truffle.position.set(px, topY + 0.18, pz);
           group.add(cast(truffle));
         } else if (kind === 2) {
-          // A macaron: two shells and a filling, all dark
-          for (const dy of [0.08, 0.27]) {
-            const shell = new THREE.Mesh(
-              new THREE.CylinderGeometry(0.33, 0.35, 0.13, 16),
-              material,
-            );
-            shell.position.set(px, topY + dy, pz);
-            group.add(cast(shell));
-          }
-          const fill = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.3, 0.3, 0.06, 16),
-            darks[0],
+          // A shard of chocolate, lying almost flat, turned at random
+          const shard = new THREE.Mesh(
+            new THREE.BoxGeometry(0.56, 0.05, 0.34),
+            material,
           );
-          fill.position.set(px, topY + 0.175, pz);
-          group.add(fill);
+          shard.rotation.set((rand() - 0.5) * 0.3, rand() * Math.PI, 0.12);
+          shard.position.set(px, topY + 0.06, pz);
+          group.add(cast(shard));
         } else {
           // A chocolate curl
           const curl = new THREE.Mesh(
@@ -612,8 +639,8 @@ export const cake: SceneDefinition = {
       }
     }
 
-    // The finder eyes: chocolate boxes on the table (a dark rim, a cream
-    // liner, a dark stack of truffles in the middle)
+    // The finder eyes: chocolate boxes perched on the bottom tier's corners
+    // (a dark rim, a cream liner, a dark stack of truffles in the middle)
     finders.forEach((f, i) => {
       const ox = f.x - half;
       const oz = f.y - half;
@@ -630,19 +657,19 @@ export const cake: SceneDefinition = {
           cast(
             new THREE.Mesh(new THREE.BoxGeometry(w, 0.62, d), rimMaterial)
               .translateX(x)
-              .translateY(0.31)
+              .translateY(base + 0.31)
               .translateZ(z),
           ),
         );
       }
       const liner = new THREE.Mesh(new THREE.BoxGeometry(5, 0.06, 5), icing);
-      liner.position.set(cx, 0.03, cz);
+      liner.position.set(cx, base + 0.03, cz);
       group.add(liner);
       group.add(
         cast(
           new THREE.Mesh(new THREE.BoxGeometry(3, 0.34, 3), rimMaterial)
             .translateX(cx)
-            .translateY(0.17)
+            .translateY(base + 0.17)
             .translateZ(cz),
         ),
       );
@@ -657,14 +684,14 @@ export const cake: SceneDefinition = {
           darks[(i + 1) % darks.length],
         );
         truffle.scale.set(1, 0.8, 1);
-        truffle.position.set(cx + dx, 0.62, cz + dz);
+        truffle.position.set(cx + dx, base + 0.62, cz + dz);
         group.add(cast(truffle));
       }
       const crown = new THREE.Mesh(
         new THREE.SphereGeometry(0.55, 14, 10),
         darks[(i + 2) % darks.length],
       );
-      crown.position.set(cx, 1.15, cz);
+      crown.position.set(cx, base + 1.15, cz);
       group.add(cast(crown));
     });
 
