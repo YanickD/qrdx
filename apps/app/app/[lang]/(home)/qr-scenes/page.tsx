@@ -4,12 +4,7 @@ import { localizeHref } from "@repo/i18n/paths";
 import { TickCircle } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import {
-  Band,
-  Faq,
-  Row,
-  SectionHead,
-} from "@/components/clean/parts";
+import { Band, Faq, Row, SectionHead } from "@/components/clean/parts";
 import { ClientMessages } from "@/components/i18n/client-messages";
 import { QrScenesTool } from "@/components/scene/qr-scenes-tool";
 import { localizedMetadata } from "@/lib/i18n/metadata";
@@ -37,10 +32,7 @@ const TOOL_MESSAGES = ["qrScenes.tool", "qrScenes.scenes", "qrScenes.editor"];
 
 export default async function QrScenesPage() {
   const locale = await requireLocale();
-  const [t, common] = await Promise.all([
-    getTranslations({ locale, namespace: "qrScenes" }),
-    getTranslations({ locale, namespace: "common" }),
-  ]);
+  const t = await getTranslations({ locale, namespace: "qrScenes" });
   const pageUrl = new URL(
     localizeHref("/qr-scenes", locale),
     baseUrl,

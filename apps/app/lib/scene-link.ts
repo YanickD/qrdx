@@ -9,8 +9,8 @@
 
 import {
   DEFAULT_HERO,
-  type HeroId,
   HERO_IDS,
+  type HeroId,
   isHeroId,
   resolveChoice,
   type SceneChoice,

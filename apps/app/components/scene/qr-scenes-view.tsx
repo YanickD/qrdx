@@ -243,6 +243,7 @@ export function SceneView({
   }, [control, frame, faced]);
 
   // One stage per link, scene and motion setting, on the same canvas.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new scene or frame needs a new stage (the choice itself is read from a ref)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;

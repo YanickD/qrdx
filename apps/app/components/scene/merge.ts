@@ -131,7 +131,10 @@ export function mergeByMaterial(root: THREE.Object3D): THREE.Group {
       "normal",
       new THREE.Float32BufferAttribute(bucket.normals, 3),
     );
-    geometry.setAttribute("uv", new THREE.Float32BufferAttribute(bucket.uvs, 2));
+    geometry.setAttribute(
+      "uv",
+      new THREE.Float32BufferAttribute(bucket.uvs, 2),
+    );
     geometry.computeBoundingSphere();
     const mesh = new THREE.Mesh(geometry, bucket.material);
     mesh.castShadow = bucket.cast;

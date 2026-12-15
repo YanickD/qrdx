@@ -59,13 +59,13 @@ export function SceneFallback({
         <figure>
           {code ? (
             <span className="qs-fallback-frame" style={{ borderColor: accent }}>
-            <img
-              alt={t("fallbackCode")}
-              data-plain-code=""
-              height={1024}
-              src={code}
-              width={1024}
-            />
+              <img
+                alt={t("fallbackCode")}
+                data-plain-code=""
+                height={1024}
+                src={code}
+                width={1024}
+              />
             </span>
           ) : (
             <div aria-hidden className="qs-fallback-blank" />
@@ -80,7 +80,9 @@ export function SceneFallback({
             src={sceneExampleSrc(scene)}
             width={1200}
           />
-          <figcaption>{t("fallbackExample", { host: CANONICAL_HOST })}</figcaption>
+          <figcaption>
+            {t("fallbackExample", { host: CANONICAL_HOST })}
+          </figcaption>
         </figure>
       </div>
       <p>{t("fallbackNote")}</p>
