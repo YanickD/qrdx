@@ -10,6 +10,7 @@ import {
   timingCells,
 } from "../qr-layout";
 import { createRandom, seedFrom } from "../random";
+import { drapedMat, groundAt } from "./ground";
 import { footprint, isDark, worldUVs } from "./parts";
 import { createTile, SLAB, tileHalf } from "./tile";
 import type { SceneDefinition } from "./types";
@@ -383,59 +384,19 @@ function house(place: Place, block: Block) {
   place.group.add(home);
 }
 
-/** How far the ground mat lies above the highest ground near each point. */
-const MAT_LIFT = 0.04;
-
 /** The highest ground within `reach` of a point, lifted to the mat. */
-function groundAt(terrain: Terrain, x: number, z: number, reach: number) {
-  let top = Number.NEGATIVE_INFINITY;
-  for (const dx of [-reach, 0, reach]) {
-    for (const dz of [-reach, 0, reach]) {
-      top = Math.max(top, terrain.heightAt(x + dx, z + dz));
-    }
-  }
-  return top + MAT_LIFT;
-}
+const groundUnder = (terrain: Terrain, x: number, z: number, reach: number) =>
+  groundAt(terrain.heightAt, x, z, reach);
 
 /**
- * A mat over exactly one module's square, draped on the ground: each
- * vertex sits just above the highest ground within one grid step of it, so
- * no ground (snow) pokes through anywhere inside the square. It takes the
- * ground material: snow at an angle, dark needles when the code faces you.
+ * A mat over exactly one module's square, draped on the ground. It takes
+ * the ground material: snow at an angle, dark needles when the code faces
+ * you.
  */
 function groundMat(place: Place, rect: Rect) {
-  const { kit, terrain } = place;
-  const n = 6;
-  const step = (rect.x1 - rect.x0) / n;
-  const positions: number[] = [];
-  const uvs: number[] = [];
-  const index: number[] = [];
-  for (let j = 0; j <= n; j++) {
-    for (let i = 0; i <= n; i++) {
-      const x = rect.x0 + i * step;
-      const z = rect.z0 + j * step;
-      positions.push(x, groundAt(terrain, x, z, step), z);
-      uvs.push(x, -z);
-    }
-  }
-  for (let j = 0; j < n; j++) {
-    for (let i = 0; i < n; i++) {
-      const a = j * (n + 1) + i;
-      const b = a + n + 1;
-      index.push(a, b, a + 1, a + 1, b, b + 1);
-    }
-  }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(positions, 3),
+  place.group.add(
+    drapedMat(place.terrain.heightAt, rect.x0, rect.z0, place.kit.ground),
   );
-  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-  geometry.setIndex(index);
-  geometry.computeVertexNormals();
-  const mesh = new THREE.Mesh(geometry, kit.ground);
-  mesh.receiveShadow = true;
-  place.group.add(mesh);
 }
 
 /**
@@ -456,9 +417,10 @@ function grove(place: Place, block: Block, bauble?: THREE.Material) {
       const z = block.y + j + 0.5 - size / 2;
       if (bauble) {
         const height = 1.1 + rand() * 0.5;
-        const top = groundAt(terrain, x, z, 0.3);
+        const top = groundUnder(terrain, x, z, 0.3);
         const tree = pine(kit, 0.47, height, rand, kit.snowFade);
         tree.position.set(x, top, z);
+        tree.userData.cell = [x - 0.5, z - 0.5];
         place.group.add(cast(tree));
         const ball = new THREE.Mesh(
           new THREE.SphereGeometry(0.28, 18, 14),
@@ -469,29 +431,31 @@ function grove(place: Place, block: Block, bauble?: THREE.Material) {
         place.group.add(cast(ball));
         continue;
       }
+      // Each pine inside its own module (no branch over a neighbour)
       const pick = rand();
       const spots: [number, number, number][] =
         pick < 0.3
-          ? [[0, 0, 0.48]]
+          ? [[0, 0, 0.47]]
           : pick < 0.7
             ? [
-                [-0.17, -0.15, 0.38],
-                [0.19, 0.17, 0.34],
+                [-0.14, -0.12, 0.3],
+                [0.14, 0.12, 0.3],
               ]
             : [
-                [-0.2, -0.18, 0.32],
-                [0.22, -0.08, 0.3],
-                [-0.02, 0.22, 0.33],
+                [-0.17, -0.12, 0.26],
+                [0.18, -0.08, 0.26],
+                [0, 0.2, 0.27],
               ];
       for (const [dx, dz, r] of spots) {
-        const radius = r * (0.9 + rand() * 0.2);
+        const radius = r * (0.92 + rand() * 0.08);
         const height = radius * (2.2 + rand() * 1.8);
         const tree = pine(kit, radius, height, rand, kit.snowFade);
         tree.position.set(
           x + dx,
-          groundAt(terrain, x + dx, z + dz, radius * 0.6),
+          groundUnder(terrain, x + dx, z + dz, radius * 0.6),
           z + dz,
         );
+        tree.userData.cell = [x - 0.5, z - 0.5];
         place.group.add(cast(tree));
       }
     }
@@ -782,14 +746,16 @@ function garden(place: Place, centre: Cell, top: number) {
  * The bell tower on the summit (2 × 2 dark modules): a plastered shaft with
  * stone corners, an open belfry where a bell glows, and a slate spire.
  */
-function tower(place: Place, cell: Cell): THREE.Vector3 {
+function tower(place: Place, cell: Cell, span: 1 | 2 = 2): THREE.Vector3 {
   const { kit, size, terrain } = place;
-  const rect = rectOf(cell.x, cell.y, 2, 2, size);
+  const rect = rectOf(cell.x, cell.y, span, span, size);
   const base = terrain.minIn(rect);
   const floor = terrain.maxIn(rect) + 0.12;
   footing(place, rect, base - 0.05, floor);
   const group = new THREE.Group();
   group.position.set((rect.x0 + rect.x1) / 2, floor, (rect.z0 + rect.z1) / 2);
+  // On a single module it is a slender tower: half as wide, as tall
+  group.scale.set(span / 2, 1, span / 2);
   const shaft = 1.6;
   const height = 2.5;
   group.add(
@@ -1068,26 +1034,88 @@ export const village: SceneDefinition = {
         reserve(a.x, a.y, 1, 1);
       }
     }
-    const summitCell = findSummit(dark, reserved);
+    // The bell tower crowns the hill at the code's middle: on the 2 x 2 of
+    // dark modules nearest the middle if that's close, else on the single
+    // dark module nearest it (a slender tower)
+    const pair = findSummit(dark, reserved);
+    const near = (c: Cell, span: number) =>
+      Math.hypot(c.x + span / 2 - size / 2, c.y + span / 2 - size / 2);
+    let crownSpan: 1 | 2 = 2;
+    let summitCell: Cell | null = pair && near(pair, 2) <= 2 ? pair : null;
+    if (!summitCell) {
+      let best = Number.POSITIVE_INFINITY;
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          if (dark[y][x] && !reserved[y][x] && near({ x, y }, 1) < best) {
+            best = near({ x, y }, 1);
+            summitCell = { x, y };
+            crownSpan = 1;
+          }
+        }
+      }
+    }
     if (summitCell) {
-      reserve(summitCell.x, summitCell.y, 2, 2);
+      reserve(summitCell.x, summitCell.y, crownSpan, crownSpan);
     }
     const summit = summitCell
-      ? { x: summitCell.x + 1 - size / 2, z: summitCell.y + 1 - size / 2 }
+      ? {
+          x: summitCell.x + crownSpan / 2 - size / 2,
+          z: summitCell.y + crownSpan / 2 - size / 2,
+        }
       : { x: 0, z: 0 };
+    // A few houses on small level shelves up the slopes: blocks of two or
+    // more dark modules part-way up, spread apart; the hill eases level
+    // under each
+    const free = dark.map((row, y) =>
+      row.map((on, x) => on && !reserved[y][x]),
+    );
+    const blocks = partitionDark(free, village.limits, rand);
+    const shelfHouses: Block[] = [];
+    const reach = size / 2 - 0.75;
+    for (const block of blocks) {
+      if (shelfHouses.length >= Math.max(3, Math.round(size / 7))) {
+        break;
+      }
+      const cx = block.x + block.w / 2 - size / 2;
+      const cz = block.y + block.h / 2 - size / 2;
+      const d = Math.hypot(cx - summit.x, cz - summit.z) / reach;
+      const apart = shelfHouses.every(
+        (h) => Math.hypot(h.x - block.x, h.y - block.y) > size / 5,
+      );
+      if (
+        block.w * block.h >= 2 &&
+        d > 0.25 &&
+        d < 0.75 &&
+        apart &&
+        rand() < 0.5
+      ) {
+        shelfHouses.push(block);
+      }
+    }
     const flats = [
       ...finders.map((f) => rectOf(f.x - 1, f.y - 1, 9, 9, size)),
       ...alignments.map((a) => rectOf(a.x - 2, a.y - 2, 5, 5, size)),
+      ...shelfHouses.map((h) => {
+        const r = rectOf(h.x, h.y, h.w, h.h, size);
+        return {
+          x0: r.x0 - 0.3,
+          x1: r.x1 + 0.3,
+          z0: r.z0 - 0.3,
+          z1: r.z1 + 0.3,
+        };
+      }),
     ];
-    // A tall, soft, round mound: its banks' feet just inside the code's
-    // edge, its terraces broad at the foot and closer near the round summit
-    // A little over a third of the code's width tall: one tall, soft mound
-    // crowned by the bell tower, climbing in soft terraces of about a
-    // module's height each
-    const hillHeight = size * 0.36;
+    // One steep, soft, snowy sugarloaf, about two-thirds of the code's
+    // width tall, its summit at the middle under the bell tower, climbing
+    // in soft snow terraces
+    const hillHeight = size * 0.65;
     const terrain = createTerrain({
       flats,
-      kit,
+      materials: {
+        ground: kit.snowGround,
+        platformSide: kit.snowSide,
+        platformTop: kit.snow,
+      },
       rand,
       size,
       summit,
@@ -1095,7 +1123,7 @@ export const village: SceneDefinition = {
         exponent: 2,
         foot: size / 2 - 0.75,
         height: hillHeight,
-        ledges: Math.max(6, Math.round(hillHeight / 1.1)),
+        ledges: Math.max(8, Math.round(hillHeight / 1.6)),
       },
     });
     group.add(terrain.object);
@@ -1108,14 +1136,15 @@ export const village: SceneDefinition = {
       garden(place, a, terrain.flatTops[finders.length + i]);
     });
     const top = summitCell
-      ? tower(place, summitCell)
+      ? tower(place, summitCell, crownSpan)
       : new THREE.Vector3(0, terrain.top, 0);
 
-    const free = dark.map((row, y) =>
-      row.map((on, x) => on && !reserved[y][x]),
-    );
-    const blocks = partitionDark(free, village.limits, rand);
+    const shelved = new Set(shelfHouses);
     for (const block of blocks) {
+      if (shelved.has(block)) {
+        house(place, block);
+        continue;
+      }
       // A snowy pine wood with fewer, bigger houses in it: single modules
       // and most pairs are groves; houses take three modules or more
       const cells = block.w * block.h;
@@ -1287,10 +1316,10 @@ export const village: SceneDefinition = {
 };
 
 /**
- * Where the bell tower stands: the 2 × 2 run of dark, unclaimed modules
- * nearest the code's middle (a little above it reads best at an angle).
+ * Where the summit's tower stands: the 2 × 2 run of dark, unclaimed
+ * modules nearest the code's middle.
  */
-function findSummit(
+export function findSummit(
   dark: readonly (readonly boolean[])[],
   reserved: readonly (readonly boolean[])[],
 ): Cell | null {
@@ -1302,7 +1331,7 @@ function findSummit(
     for (let x = 0; x < size - 1; x++) {
       if (ok(x, y) && ok(x + 1, y) && ok(x, y + 1) && ok(x + 1, y + 1)) {
         const dx = x + 1 - size / 2;
-        const dy = y + 1 - size / 2 + size * 0.05;
+        const dy = y + 1 - size / 2;
         const score = Math.hypot(dx, dy);
         if (score < bestScore) {
           bestScore = score;

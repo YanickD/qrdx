@@ -158,6 +158,30 @@ describe("every combination seen from straight above, as it faces you", () => {
           });
           group.userData.onTurn?.(1);
           group.updateMatrixWorld(true);
+          // Every decoration placed on a module stays inside that module's
+          // square (nothing overhangs a neighbour of the other tone)
+          const overhangs: string[] = [];
+          const bounds = new THREE.Box3();
+          group.traverse((o) => {
+            const cell = o.userData.cell as [number, number] | undefined;
+            if (!cell) {
+              return;
+            }
+            bounds.setFromObject(o, true);
+            const [x0, z0] = cell;
+            if (
+              bounds.min.x < x0 - 0.005 ||
+              bounds.max.x > x0 + 1.005 ||
+              bounds.min.z < z0 - 0.005 ||
+              bounds.max.z > z0 + 1.005
+            ) {
+              overhangs.push(`(${x0 + size / 2},${z0 + size / 2})`);
+            }
+          });
+          expect(
+            overhangs.slice(0, 5),
+            "decorations past their module",
+          ).toEqual([]);
           const raycaster = new THREE.Raycaster();
           const down = new THREE.Vector3(0, -1, 0);
           const cells = objectsByModule(group, size);
@@ -312,7 +336,8 @@ describe("every combination seen from straight above, as it faces you", () => {
               ).toBeGreaterThanOrEqual(CONTRAST_MARGIN);
             }
           }
-        });
+          // Four scenes' long-link builds and rays: slow on a loaded machine
+        }, 120_000);
       }
     }
   }

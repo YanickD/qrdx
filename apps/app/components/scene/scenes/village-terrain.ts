@@ -1,10 +1,10 @@
 import * as THREE from "three";
 import { flattenAsItFaces } from "../flatten";
+import { drawHeightfield } from "./ground";
 import { worldUVs } from "./parts";
-import type { VillageKit } from "./village-kit";
 
 /**
- * The Hill village's ground: one tall, soft mound of snow, crowned at the
+ * A mound's ground (the Hill village's hill, the Lighthouse island): one tall, soft mound, crowned at the
  * summit (the bell tower stands there). It is a single smooth surface: a
  * cosine bell from the summit to a wandering round foot just inside the
  * code, stepped into soft terraces (each a level ledge, then a rounded bank
@@ -43,14 +43,12 @@ export interface Terrain {
 const SAMPLES = 192;
 /** How far a platform stands above the ground under it. */
 const PLATFORM_RAISE = 0.12;
-/** Grid cells per world unit: the surface is drawn and measured on this grid. */
-const GRID = 4;
 /** How far the mound eases level round a flat square. */
 const EASE = 2.4;
 
 export function createTerrain({
   flats,
-  kit,
+  materials,
   rand,
   size,
   summit,
@@ -64,20 +62,27 @@ export function createTerrain({
     height: number;
     /** How many soft terraces it climbs in */
     ledges: number;
+    /** A low shelf over the whole foot (a beach), so its first ledge isn't at sea level */
+    shelf?: number;
   };
   /**
    * Squares that must be level (the courtyards, the garden): each sits at
    * the mound's height at its middle, the mound easing level round it
    */
   flats: Rect[];
-  kit: VillageKit;
+  /** The ground, and the platforms' sides and tops */
+  materials: {
+    ground: THREE.Material;
+    platformSide: THREE.Material;
+    platformTop: THREE.Material;
+  };
   rand: () => number;
   /** The code's width in modules (the surface covers it) */
   size: number;
   summit: { x: number; z: number };
 }): Terrain {
   const group = new THREE.Group();
-  const { exponent, foot, height, ledges } = shape;
+  const { exponent, foot, height, ledges, shelf = 0 } = shape;
 
   // Distance from the summit to the foot, by direction, with a gentle
   // wander so no edge lines up with the code's grid
@@ -136,7 +141,7 @@ export function createTerrain({
     const part = q - whole;
     const t = Math.min(1, Math.max(0, (part - 0.38) / 0.62));
     const bank = t * t * (3 - 2 * t);
-    return (height * (whole + bank)) / ledges;
+    return shelf + (height * (whole + bank)) / ledges;
   };
 
   // Each flat square keeps the mound's height at its middle; round it the
@@ -161,82 +166,13 @@ export function createTerrain({
 
   // The surface on a grid over the code; heightAt reads the same grid and
   // triangles, so what stands on the ground stands on what is drawn
-  const half = size / 2;
-  const n = Math.ceil(half * 2 * GRID);
-  const cell = (half * 2) / n;
-  const heights = new Float32Array((n + 1) * (n + 1));
-  for (let j = 0; j <= n; j++) {
-    for (let i = 0; i <= n; i++) {
-      heights[j * (n + 1) + i] = shaped(-half + i * cell, -half + j * cell);
-    }
-  }
-  // Drawn in square pieces (the stage merges them into one draw; the
-  // top-view test casts rays at the few pieces over each module). The
-  // ground casts no shadow: with the light overhead its own shadow map drew
-  // grey bands along the slopes across the light modules
-  const CHUNK = 16;
-  for (let cj = 0; cj < n; cj += CHUNK) {
-    for (let ci = 0; ci < n; ci += CHUNK) {
-      const ni = Math.min(CHUNK, n - ci);
-      const nj = Math.min(CHUNK, n - cj);
-      const positions: number[] = [];
-      const uvs: number[] = [];
-      for (let j = 0; j <= nj; j++) {
-        for (let i = 0; i <= ni; i++) {
-          const x = -half + (ci + i) * cell;
-          const z = -half + (cj + j) * cell;
-          // Level with the tile where the mound has run out: a hair under
-          // it, so the tile's own snow draws there without flicker
-          const h = heights[(cj + j) * (n + 1) + ci + i];
-          positions.push(x, h > 0.003 ? h : -0.02, z);
-          uvs.push(x, -z);
-        }
-      }
-      const index: number[] = [];
-      for (let j = 0; j < nj; j++) {
-        for (let i = 0; i < ni; i++) {
-          const a = j * (ni + 1) + i;
-          const b = a + ni + 1;
-          index.push(a, b, a + 1, a + 1, b, b + 1);
-        }
-      }
-      const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute(
-        "position",
-        new THREE.Float32BufferAttribute(positions, 3),
-      );
-      geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-      geometry.setIndex(index);
-      geometry.computeVertexNormals();
-      const piece = new THREE.Mesh(geometry, kit.snowGround);
-      piece.castShadow = false;
-      piece.receiveShadow = true;
-      group.add(piece);
-    }
-  }
-
-  /** The drawn surface's height: the grid's triangles, as indexed above. */
-  const surfaceAt = (x: number, z: number) => {
-    const fx = (x + half) / cell;
-    const fz = (z + half) / cell;
-    if (fx < 0 || fz < 0 || fx >= n || fz >= n) {
-      return 0;
-    }
-    const i = Math.floor(fx);
-    const j = Math.floor(fz);
-    const u = fx - i;
-    const v = fz - j;
-    const at = (di: number, dj: number) => heights[(j + dj) * (n + 1) + i + di];
-    // Triangles (a, b, a+1) and (a+1, b, b+1): split along u + v = 1
-    if (u + v <= 1) {
-      return at(0, 0) + (at(1, 0) - at(0, 0)) * u + (at(0, 1) - at(0, 0)) * v;
-    }
-    return (
-      at(1, 1) +
-      (at(0, 1) - at(1, 1)) * (1 - u) +
-      (at(1, 0) - at(1, 1)) * (1 - v)
-    );
-  };
+  const ground = drawHeightfield({
+    half: size / 2,
+    material: materials.ground,
+    shape: shaped,
+  });
+  group.add(ground.object);
+  const { cell, surfaceAt } = ground;
 
   const platforms: { rect: Rect; top: number }[] = [];
   const heightAt = (x: number, z: number) => {
@@ -275,12 +211,12 @@ export function createTerrain({
     worldUVs(box, { w, h: tall, d }, { u: 0.7, v: 0.7 });
     // Banked snow all round, the top snow too
     const block = new THREE.Mesh(box, [
-      kit.snowSide,
-      kit.snowSide,
-      kit.snow,
-      kit.snow,
-      kit.snowSide,
-      kit.snowSide,
+      materials.platformSide,
+      materials.platformSide,
+      materials.platformTop,
+      materials.platformTop,
+      materials.platformSide,
+      materials.platformSide,
     ]);
     block.position.set(
       (rect.x0 + rect.x1) / 2,
@@ -297,7 +233,7 @@ export function createTerrain({
 
   // Lit flat as it faces you: the surface's normals ease to straight up
   const flatness = { value: 0 };
-  flattenAsItFaces([kit.snowGround], flatness);
+  flattenAsItFaces([materials.ground], flatness);
 
   return {
     flatTops,

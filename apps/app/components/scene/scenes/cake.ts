@@ -10,6 +10,7 @@ import {
   frameRibbon,
 } from "./cake-frames";
 import { darkPiece, lightPiece } from "./cake-pieces";
+import { largestRound } from "./ground";
 import { paintTexture } from "./parts";
 import { createTile, SLAB, tileHalf } from "./tile";
 import type { SceneDefinition } from "./types";
@@ -294,28 +295,7 @@ export const cake: SceneDefinition = {
     // The bottom tier is a square cake under the whole code; the three
     // finder eyes are chocolate boxes perched on its corners. The round
     // tiers above stand where the largest round fits clear of the boxes.
-    const finderBoxes = finders.map((f) => ({
-      x0: f.x - half - 0.45,
-      x1: f.x + 8 - half + 0.45,
-      z0: f.y - half - 0.45,
-      z1: f.y + 8 - half + 0.45,
-    }));
-    let centre = { x: 0, z: 0 };
-    let bottom = 3.2;
-    for (let cx = -half / 2; cx <= half / 2; cx += 0.5) {
-      for (let cz = -half / 2; cz <= half / 2; cz += 0.5) {
-        let r = half - Math.max(Math.abs(cx), Math.abs(cz)) - 0.6;
-        for (const b of finderBoxes) {
-          const dx = Math.max(b.x0 - cx, 0, cx - b.x1);
-          const dz = Math.max(b.z0 - cz, 0, cz - b.z1);
-          r = Math.min(r, Math.hypot(dx, dz));
-        }
-        if (r > bottom + 0.01) {
-          bottom = r;
-          centre = { x: cx, z: cz };
-        }
-      }
-    }
+    const { centre, radius: bottom } = largestRound(size, finders);
     const shares = [1, 0.74, 0.5, 0.3].slice(0, bottom > 9 ? 4 : 3);
     const radii = shares.map((k) => bottom * k);
     // Tall: the cake is the hero
@@ -668,6 +648,7 @@ export const cake: SceneDefinition = {
         if (Math.abs(surfaceAt(mx, mz) - hi) < 0.01) {
           const piece = darkPiece(pieceKit, rand, mx, mz, topY - 0.02);
           if (piece) {
+            piece.userData.cell = [x0, z0];
             group.add(piece);
           }
         }
@@ -782,6 +763,7 @@ export const cake: SceneDefinition = {
           hi,
         );
         if (piece) {
+          piece.userData.cell = [x - half, y - half];
           group.add(piece);
         }
       }
