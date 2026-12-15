@@ -238,12 +238,13 @@ export function FooterSection() {
                         href={link.href}
                         className={cn(
                           LINK,
-                          link.newUntil && "inline-flex items-center gap-2",
+                          link.newUntil &&
+                            "inline-flex flex-wrap items-center gap-x-1.5 whitespace-nowrap",
                         )}
                         prefetch={false}
                       >
                         {text(link)}
-                        <NavNewTag newUntil={link.newUntil} />
+                        <NavNewTag newUntil={link.newUntil} plain />
                       </LocaleLink>
                     </li>
                   ))}
