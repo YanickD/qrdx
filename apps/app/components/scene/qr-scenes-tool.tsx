@@ -403,13 +403,19 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
         <div className="qe-actions">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button className="hc-b sec sm" type="button">
+              <button
+                aria-label={copied ? t("copied") : t("share")}
+                className="hc-b sec sm"
+                type="button"
+              >
                 {copied ? (
                   <TickCircle aria-hidden className="hc-ix" />
                 ) : (
                   <Share aria-hidden className="hc-ix" />
                 )}
-                {copied ? t("copied") : t("share")}
+                <span className="qe-label">
+                  {copied ? t("copied") : t("share")}
+                </span>
                 <ArrowDown2 aria-hidden className="hc-ix qs-caret" />
               </button>
             </DropdownMenuTrigger>
@@ -430,11 +436,12 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
             <DropdownMenuTrigger asChild>
               <button
                 aria-busy={busy !== null || undefined}
+                aria-label={t("downloadLegend")}
                 className="hc-b pri sm"
                 type="button"
               >
                 <Import aria-hidden className="hc-ix" />
-                {t("downloadLegend")}
+                <span className="qe-label">{t("downloadLegend")}</span>
                 <ArrowDown2 aria-hidden className="hc-ix qs-caret" />
               </button>
             </DropdownMenuTrigger>
@@ -678,7 +685,13 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
           </div>
         </aside>
 
-        <div className={cn("qe-stage", `light-${choice.light}`)} ref={stageRef}>
+        {/* The season's character stands in this canvas's corner, as on the
+            playground's (components/seasonal/playground-layer.tsx) */}
+        <div
+          className={cn("qe-stage", `light-${choice.light}`)}
+          data-season-canvas=""
+          ref={stageRef}
+        >
           {webgl === "no" ? (
             <div className="absolute inset-0 p-6">
               <SceneFallback
@@ -702,6 +715,24 @@ export function QrScenesTool({ title }: { title?: ReactNode }) {
               sceneName={sceneName}
             />
           ) : null}
+          {/* What the scene draws, kept clear of the season's character
+              (the code's quiet zone above all, once it faces you) */}
+          {live && (faced ? facedFrame : frame) && (
+            <div
+              aria-hidden
+              className="pointer-events-none absolute"
+              data-season-keep-clear=""
+              style={(() => {
+                const rect = (faced ? facedFrame : frame) as FrameRect;
+                return {
+                  left: rect.x,
+                  top: rect.y,
+                  width: rect.width,
+                  height: rect.height,
+                };
+              })()}
+            />
+          )}
           {live && (
             <div className="qe-hint" ref={hintRef}>
               <p aria-live="polite" id={ids.hint}>

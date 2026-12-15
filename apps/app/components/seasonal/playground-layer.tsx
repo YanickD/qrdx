@@ -389,9 +389,12 @@ function SeasonChips({
 function CanvasLayers({
   canvas,
   season,
+  chips = true,
 }: {
   canvas: HTMLElement;
   season: CanvasSeason;
+  /** The season's preset chips (the playground's; other editors go without) */
+  chips?: boolean;
 }) {
   const back = useLayerIn(
     canvas,
@@ -498,7 +501,7 @@ function CanvasLayers({
         )}
       {createPortal(
         <>
-          <SeasonChips season={season} chipsRef={chipsRef} />
+          {chips && <SeasonChips season={season} chipsRef={chipsRef} />}
           {season === "halloween" && (
             <>
               <SpiderWeb className="absolute top-0 inset-e-0 size-11 -scale-x-100 text-foreground/15 rtl:scale-x-100" />
@@ -541,11 +544,21 @@ function CanvasLayers({
   );
 }
 
-function SeasonCanvas({ season }: { season: CanvasSeason }) {
+function SeasonCanvas({
+  season,
+  chips = true,
+  within = "main",
+}: {
+  season: CanvasSeason;
+  chips?: boolean;
+  /** Where the canvas is looked for: the playground's main, or a page's body */
+  within?: "main" | "body";
+}) {
   const [canvas, setCanvas] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
-    const main = document.querySelector("main");
+    const main =
+      within === "main" ? document.querySelector("main") : document.body;
     if (!main) return;
     // The editor swaps panels (desktop/mobile, tabs); follow the live canvas.
     let frame = 0;
@@ -567,10 +580,10 @@ function SeasonCanvas({ season }: { season: CanvasSeason }) {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [within]);
 
   if (!canvas) return null;
-  return <CanvasLayers canvas={canvas} season={season} />;
+  return <CanvasLayers canvas={canvas} chips={chips} season={season} />;
 }
 
 const isCanvasSeason = (season: Season | null): season is CanvasSeason =>
@@ -590,4 +603,17 @@ export function SeasonalPlayground() {
       <SeasonCanvas season={season} />
     </>
   );
+}
+
+/**
+ * Another editor on a public page (the 3D scenes): the playground's
+ * treatment of its canvas (marked `data-season-canvas`), a character
+ * standing in its corner clear of what it shows, without the preset chips.
+ * The page's own hanging and standing pieces and its snow give way to it
+ * (components/seasonal/season-characters.tsx).
+ */
+export function SeasonalEditorCanvas() {
+  const season = useActiveSeason();
+  if (!isCanvasSeason(season)) return null;
+  return <SeasonCanvas chips={false} season={season} within="body" />;
 }
