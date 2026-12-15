@@ -179,7 +179,8 @@ export const cake: SceneDefinition = {
     const tiers = bottom > 10 ? 5 : 4;
     const shares = [1, 0.77, 0.56, 0.36, 0.2].slice(0, tiers);
     const radii = shares.map((k) => bottom * k);
-    const tierHeight = Math.min(4, Math.max(1.4, bottom * 0.3));
+    // Tall: the cake is the hero, its tiers taller than they are deep
+    const tierHeight = Math.min(6.5, Math.max(2.1, bottom * 0.52));
     const heights = radii.map((_, i) => tierHeight * 0.92 ** i);
     const boardR = bottom + 0.35;
     const boardH = 0.3;
@@ -560,13 +561,13 @@ export const cake: SceneDefinition = {
         const x = (rand() * 2 - 1) * (tile - 0.4);
         const z = (rand() * 2 - 1) * (tile - 0.4);
         const m = Math.max(Math.abs(x), Math.abs(z));
-        if (m < quietHalf(size) + 0.55 || m > tile - 0.35 || rand() < 0.55) {
+        if (m < quietHalf(size) + 0.55 || m > tile - 0.35 || rand() < 0.3) {
           continue;
         }
         const flower = new THREE.Group();
-        const petal = accents[Math.floor(rand() * accents.length)];
+        const petal = rand() < 0.45 ? ribbon : sides[Math.floor(rand() * sides.length)];
         for (let k = 0; k < 5; k++) {
-          const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 6), petal);
+          const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.17, 8, 6), petal);
           leaf.scale.set(1, 0.35, 0.65);
           const a = (k / 5) * Math.PI * 2;
           leaf.position.set(Math.cos(a) * 0.13, 0.06, Math.sin(a) * 0.13);
@@ -587,14 +588,15 @@ export const cake: SceneDefinition = {
       }
     } else {
       // A ring of macarons with candles at the corners
-      bandLoop(size, 0.78, 0.5).forEach((p, i) => {
-        const material = accents[i % accents.length];
-        for (const dy of [0.09, 0.31]) {
-          const shell = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.32, 0.16, 16), material);
+      bandLoop(size, 0.98, 0.5).forEach((p, i) => {
+        // Pale and deep shells by turns, so the ring reads from above
+        const material = i % 2 === 0 ? ribbon : sides[i % sides.length];
+        for (const dy of [0.1, 0.36]) {
+          const shell = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.42, 0.19, 18), material);
           shell.position.set(p.x, dy, p.y);
           frame.add(cast(shell));
         }
-        frame.add(new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.07, 16), pearl).translateX(p.x).translateY(0.2).translateZ(p.y));
+        frame.add(new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.08, 18), pearl).translateX(p.x).translateY(0.23).translateZ(p.y));
       });
       const r = tile - BAND * 0.5;
       for (const [x, z] of [

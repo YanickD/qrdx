@@ -709,9 +709,11 @@ function frameWall(place: Place, frame: THREE.Group) {
 /** A garland of snowy pine all round the edge, strung with small lights, a bow at each corner. */
 function frameGarland(place: Place, frame: THREE.Group) {
   const { kit, rand, size } = place;
-  const loop = bandLoop(size, 0.3, 0.42);
+  // Two staggered rows of tufts make a full rope of pine, wide enough to
+  // read as a border from above
+  const loop = [...bandLoop(size, 0.34, 0.34), ...bandLoop(size, 0.34, 0.62)];
   loop.forEach((p, i) => {
-    const tuft = new THREE.Mesh(new THREE.IcosahedronGeometry(0.34 + rand() * 0.12, 0), kit.needles);
+    const tuft = new THREE.Mesh(new THREE.IcosahedronGeometry(0.46 + rand() * 0.16, 0), kit.needles);
     tuft.scale.set(1, 0.62, 1);
     tuft.rotation.set(rand() * 3, rand() * 3, rand() * 3);
     tuft.position.set(p.x + (rand() - 0.5) * 0.25, 0.22, p.y + (rand() - 0.5) * 0.25);
@@ -741,14 +743,14 @@ function frameGarland(place: Place, frame: THREE.Group) {
   ]) {
     const bow = new THREE.Group();
     for (const s of [-1, 1]) {
-      const loopBow = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.06, 6, 12), kit.ribbon);
+      const loopBow = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.09, 6, 12), kit.ribbon);
       loopBow.scale.set(1, 0.7, 1);
       loopBow.rotation.y = s * 0.6;
-      loopBow.position.set(s * 0.17, 0, 0);
+      loopBow.position.set(s * 0.27, 0, 0);
       bow.add(loopBow);
     }
-    bow.add(new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), kit.ribbon));
-    bow.position.set(x, 0.58, z);
+    bow.add(new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 6), kit.ribbon));
+    bow.position.set(x, 0.72, z);
     bow.rotation.y = Math.atan2(x, z);
     frame.add(bow);
   }
@@ -759,7 +761,7 @@ function frameMoat(place: Place, frame: THREE.Group) {
   const { kit, rand, size } = place;
   const inner = quietHalf(size) + 0.3;
   const outer = tileHalf(size) - 0.7;
-  const ice = new THREE.MeshStandardMaterial({ color: 0xcf_e0_ee, roughness: 0.15, metalness: 0.05 });
+  const ice = new THREE.MeshStandardMaterial({ color: 0x9f_c0_dc, roughness: 0.18, metalness: 0.05 });
   const width = outer - inner;
   const mid = (outer + inner) / 2;
   for (let s = 0; s < 4; s++) {
