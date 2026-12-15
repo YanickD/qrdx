@@ -258,8 +258,11 @@ export function createTerrain({
       snowBank(points, summit, y, step - LIP),
       kit.snowGround,
     );
-    bank.castShadow = true;
-    bank.receiveShadow = true;
+    // No shadows to or from a bank: with the light overhead (the code
+    // facing you) the soft shadow map drew grey rings round the hill along
+    // the banks' feet, across the light modules
+    bank.castShadow = false;
+    bank.receiveShadow = false;
     group.add(bank);
     // The lip: a low course of stone at the bank's foot (upright, so a ray
     // straight down never meets it; the tests skip it)
@@ -403,6 +406,17 @@ function snowBank(
   geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   geometry.setIndex(index);
   geometry.computeVertexNormals();
+  // Lit almost like the flat snow: from straight above, a bank must not
+  // read as a grey ring across the light modules (its shape still shows at
+  // an angle through its shadows and silhouette)
+  const normal = geometry.attributes.normal;
+  for (let i = 0; i < normal.count; i++) {
+    const x = normal.getX(i) * 0.25;
+    const y = normal.getY(i) * 0.25 + 0.75;
+    const z = normal.getZ(i) * 0.25;
+    const length = Math.hypot(x, y, z) || 1;
+    normal.setXYZ(i, x / length, y / length, z / length);
+  }
   return geometry;
 }
 
