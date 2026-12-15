@@ -394,14 +394,35 @@ async function rejectCookies(page: Page) {
   });
 }
 
-/** /sign-in → email → code. Returns once the code was entered. */
+/**
+ * /sign-in → email → code. Returns once the code was entered. An account
+ * with a passkey is asked for it after the email: this goes through "Try
+ * another way" to the code instead (the prompt held meanwhile, then left as
+ * the caller had it), as two-factor.e2e.ts does.
+ */
 async function emailCodeStep(page: Page, email: string, next = "/dashboard") {
   await page.goto(`${BASE_URL}/sign-in?next=${encodeURIComponent(next)}`);
   await waitForText(page, "Pick up where you left off");
   await rejectCookies(page);
   const since = logSize();
   await fill(page, "Email address", email);
+  if (authenticator) await setPresence(page, authenticator.id, false);
   await clickButton(page, "Continue");
+  const step = (await page.waitFor(() =>
+    window.__e2e.byLabel("Sign-in code")
+      ? "code"
+      : window.__e2e.byRole("button", "Try another way")
+        ? "passkey"
+        : "",
+  )) as string;
+  if (step === "passkey") {
+    await clickButton(page, "Try another way");
+    await waitForText(page, "Choose how to sign in");
+    await clickButton(page, "Email me a code");
+  }
+  if (authenticator) {
+    await setPresence(page, authenticator.id, !authenticator.held);
+  }
   const [, code] = await waitForLogLine(
     new RegExp(`sign-in code for ${escapeRegExp(email)}: (\\d{6})`),
     since,
@@ -620,6 +641,7 @@ async function addAuthenticator(
       },
     },
   )) as { authenticatorId: string };
+  authenticator = { id: authenticatorId, held: false };
   return authenticatorId;
 }
 
@@ -647,18 +669,31 @@ async function swapAuthenticator(
   return next;
 }
 
-/** The authenticator waits for a touch that never comes (presence off). */
-async function holdPrompt(page: Page, authenticatorId: string, held: boolean) {
+/**
+ * The virtual authenticator in use, and whether the test holds its prompt
+ * (emailCodeStep holds it while it goes past the passkey asked for after
+ * the email, then puts it back).
+ */
+let authenticator: { id: string; held: boolean } | null = null;
+
+async function setPresence(page: Page, authenticatorId: string, on: boolean) {
   await page.cdp.send("WebAuthn.setAutomaticPresenceSimulation", {
     authenticatorId,
-    enabled: !held,
+    enabled: on,
   });
+}
+
+/** The authenticator waits for a touch that never comes (presence off). */
+async function holdPrompt(page: Page, authenticatorId: string, held: boolean) {
+  await setPresence(page, authenticatorId, !held);
+  authenticator = { id: authenticatorId, held };
 }
 
 async function removeAuthenticator(page: Page, authenticatorId: string) {
   await page.cdp.send("WebAuthn.removeVirtualAuthenticator", {
     authenticatorId,
   });
+  authenticator = null;
 }
 
 // ─── The run ────────────────────────────────────────────────────────────────
@@ -781,6 +816,8 @@ async function appFlow(page: Page) {
   // confirming for 10 minutes (packages/auth/new-sign-in.ts), so that ends
   // early here ("10 minutes later").
   await leaveSignedIn(page);
+  // The passkey asked for after the email is passed over ("Try another way")
+  // for the code, so the second step comes after it.
   await emailCodeStep(page, APP_EMAIL);
   // The passkey answers the second step on its own.
   await landedOn(page, "/dashboard");
