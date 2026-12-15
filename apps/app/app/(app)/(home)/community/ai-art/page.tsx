@@ -92,6 +92,11 @@ export default async function CommunityAiArtPage({ searchParams }: Props) {
 
   const sidebar = (
     <>
+      {query.q && (
+        <SidebarLink active={false} href={link({ q: null })} strong>
+          Clear the search
+        </SidebarLink>
+      )}
       <SidebarLink
         active={!query.category}
         count={facets.total}
