@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import type { LightId } from "../catalog";
+import { flattenAsItFaces } from "../flatten";
 import { accentCells, finderOrigins } from "../qr-layout";
 import { createRandom, seedFrom } from "../random";
 import {
@@ -8,6 +9,7 @@ import {
   frameMacarons,
   frameRibbon,
 } from "./cake-frames";
+import { darkPiece, lightPiece } from "./cake-pieces";
 import { paintTexture } from "./parts";
 import { createTile, SLAB, tileHalf } from "./tile";
 import type { SceneDefinition } from "./types";
@@ -516,6 +518,17 @@ export const cake: SceneDefinition = {
         swag.rotation.y = Math.PI / 2 - a;
         swag.userData.upright = true;
         group.add(swag);
+        // A piped pearl where two swags meet
+        const join = a + Math.PI / swags;
+        const dot = new THREE.Mesh(new THREE.CircleGeometry(0.075, 12), pearl);
+        dot.position.set(
+          centre.x + Math.cos(join) * (r + 0.008),
+          floor + heights[i] * 0.74 + 0.02,
+          centre.z + Math.sin(join) * (r + 0.008),
+        );
+        dot.rotation.y = Math.PI / 2 - join;
+        dot.userData.upright = true;
+        group.add(dot);
       }
     });
 
@@ -572,7 +585,14 @@ export const cake: SceneDefinition = {
 
     // Every dark module: a square of chocolate glaze from the surface below
     // to just above the highest one, with something dark on it
-    const pieces = [0, 1, 2, 3];
+    const pieceKit = { darks, icing, pearl, sugars };
+    // The decorations' rims and highlights flatten out as the code faces
+    // you, so each module reads as one tone from straight above
+    const flatness = { value: 0 };
+    flattenAsItFaces(
+      [icing, pearl, ...sugars, ...darks, ...glintsDark, ...glintsLight],
+      flatness,
+    );
     const accents = accentCells(
       dark,
       createRandom(seedFrom(`cake-accents:${size}`)),
@@ -641,50 +661,15 @@ export const cake: SceneDefinition = {
           group.add(leaf);
           continue;
         }
-        // About half the glaze is plain and glossy; the rest carries a
-        // small dark piece, turned at random
-        if (rand() < 0.5) {
-          continue;
-        }
-        const kind = pieces[Math.floor(rand() * pieces.length)];
-        const material = darks[Math.floor(rand() * darks.length)];
-        const px = x0 + 0.5 + (rand() - 0.5) * 0.12;
-        const pz = z0 + 0.5 + (rand() - 0.5) * 0.12;
-        if (kind === 0) {
-          // A berry
-          const berry = new THREE.Mesh(
-            new THREE.IcosahedronGeometry(0.24, 1),
-            material,
-          );
-          berry.position.set(px, topY + 0.2, pz);
-          group.add(cast(berry));
-        } else if (kind === 1) {
-          // A truffle
-          const truffle = new THREE.Mesh(
-            new THREE.SphereGeometry(0.26, 14, 10),
-            material,
-          );
-          truffle.scale.set(1, 0.8, 1);
-          truffle.position.set(px, topY + 0.18, pz);
-          group.add(cast(truffle));
-        } else if (kind === 2) {
-          // A shard of chocolate, lying almost flat, turned at random
-          const shard = new THREE.Mesh(
-            new THREE.BoxGeometry(0.56, 0.05, 0.34),
-            material,
-          );
-          shard.rotation.set((rand() - 0.5) * 0.3, rand() * Math.PI, 0.12);
-          shard.position.set(px, topY + 0.06, pz);
-          group.add(cast(shard));
-        } else {
-          // A chocolate curl
-          const curl = new THREE.Mesh(
-            new THREE.TorusGeometry(0.2, 0.07, 6, 14, Math.PI * 1.6),
-            material,
-          );
-          curl.rotation.set(Math.PI / 2, 0, rand() * 6);
-          curl.position.set(px, topY + 0.08, pz);
-          group.add(cast(curl));
+        // A decoration of its own height (piles, stacks, shards, pyramids,
+        // rosettes), where the module's middle is on the surface it tops
+        const mx = x0 + 0.5;
+        const mz = z0 + 0.5;
+        if (Math.abs(surfaceAt(mx, mz) - hi) < 0.01) {
+          const piece = darkPiece(pieceKit, rand, mx, mz, topY - 0.02);
+          if (piece) {
+            group.add(piece);
+          }
         }
       }
     }
@@ -745,46 +730,59 @@ export const cake: SceneDefinition = {
       group.add(cast(crown));
     });
 
-    // Sugar accents on some light modules (pearls and pale macarons), away
-    // from the finder eyes and the timing lines
-    const placed: { x: number; z: number }[] = [];
-    const cap = Math.round(size * 0.9);
-    for (let y = 8; y < size - 8 && placed.length < cap; y++) {
-      for (let x = 8; x < size && placed.length < cap; x++) {
+    // Where the sparkler candles go: light modules on the top tier, nearest
+    // its middle
+    const topR = radii.at(-1) ?? 1;
+    const candleSpots: [number, number][] = [];
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const wx = x - half + 0.5;
+        const wz = y - half + 0.5;
+        if (
+          !dark[y][x] &&
+          Math.hypot(wx - centre.x, wz - centre.z) < topR - 0.6
+        ) {
+          candleSpots.push([wx, wz]);
+        }
+      }
+    }
+    candleSpots.sort(
+      (a, b) =>
+        Math.hypot(a[0] - centre.x, a[1] - centre.z) -
+        Math.hypot(b[0] - centre.x, b[1] - centre.z),
+    );
+    candleSpots.splice(5);
+    const candleCells = new Set(
+      candleSpots.map(
+        ([wx, wz]) => `${Math.floor(wx + half)},${Math.floor(wz + half)}`,
+      ),
+    );
+
+    // The light modules' decorations: cream rosettes, meringue kisses,
+    // pearl clusters and piped swirls, each on its own module's icing
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
         if (
           dark[y][x] ||
           reserved[y][x] ||
           accentAt.has(`${x},${y}`) ||
-          x === 6 ||
-          y === 6 ||
-          rand() > 0.08
+          candleCells.has(`${x},${y}`)
         ) {
           continue;
         }
-        const wx = x - half + 0.5;
-        const wz = y - half + 0.5;
-        if (placed.some((p) => Math.hypot(p.x - wx, p.z - wz) < 2.2)) {
+        const { hi, lo } = maxIn(x - half, y - half);
+        if (hi - lo > 0.01) {
           continue;
         }
-        placed.push({ x: wx, z: wz });
-        const h = surfaceAt(wx, wz);
-        const material = sugars[Math.floor(rand() * sugars.length)];
-        if (rand() < 0.5) {
-          const bead = new THREE.Mesh(
-            new THREE.SphereGeometry(0.13, 10, 8),
-            pearl,
-          );
-          bead.position.set(wx, h + 0.12, wz);
-          group.add(bead);
-        } else {
-          for (const dy of [0.06, 0.2]) {
-            const shell = new THREE.Mesh(
-              new THREE.CylinderGeometry(0.2, 0.21, 0.1, 14),
-              material,
-            );
-            shell.position.set(wx, h + dy, wz);
-            group.add(cast(shell));
-          }
+        const piece = lightPiece(
+          pieceKit,
+          rand,
+          x - half + 0.5,
+          y - half + 0.5,
+          hi,
+        );
+        if (piece) {
+          group.add(piece);
         }
       }
     }
@@ -829,26 +827,7 @@ export const cake: SceneDefinition = {
 
     // Sparkler candles on the top tier, on light modules near the middle
     const candleTops: THREE.Vector3[] = [];
-    const topR = radii.at(-1) ?? 1;
-    const spots: [number, number][] = [];
-    for (let y = 0; y < size; y++) {
-      for (let x = 0; x < size; x++) {
-        const wx = x - half + 0.5;
-        const wz = y - half + 0.5;
-        if (
-          !dark[y][x] &&
-          Math.hypot(wx - centre.x, wz - centre.z) < topR - 0.6
-        ) {
-          spots.push([wx, wz]);
-        }
-      }
-    }
-    spots.sort(
-      (a, b) =>
-        Math.hypot(a[0] - centre.x, a[1] - centre.z) -
-        Math.hypot(b[0] - centre.x, b[1] - centre.z),
-    );
-    for (const [wx, wz] of spots.slice(0, 5)) {
+    for (const [wx, wz] of candleSpots) {
       const base = surfaceAt(wx, wz);
       const height = 0.9 + rand() * 0.35;
       const candle = new THREE.Mesh(
@@ -960,6 +939,8 @@ export const cake: SceneDefinition = {
       light: (choice?.light as LightId) ?? "night",
     });
     group.userData.onTurn = (t: number) => {
+      const k = Math.min(1, Math.max(0, (t - 0.5) / 0.42));
+      flatness.value = k * k * (3 - 2 * k);
       fade = 1 - 0.6 * Math.min(1, Math.max(0, (t - 0.35) / 0.6));
       apply(0);
     };

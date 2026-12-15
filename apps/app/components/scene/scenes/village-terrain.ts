@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { flattenAsItFaces } from "../flatten";
 import { worldUVs } from "./parts";
 import type { VillageKit } from "./village-kit";
 
@@ -296,15 +297,7 @@ export function createTerrain({
 
   // Lit flat as it faces you: the surface's normals ease to straight up
   const flatness = { value: 0 };
-  kit.snowGround.onBeforeCompile = (shader) => {
-    shader.uniforms.uFlatness = flatness;
-    shader.vertexShader =
-      `uniform float uFlatness;\n${shader.vertexShader}`.replace(
-        "#include <beginnormal_vertex>",
-        "#include <beginnormal_vertex>\n\tobjectNormal = normalize(mix(objectNormal, vec3(0.0, 1.0, 0.0), uFlatness));",
-      );
-  };
-  kit.snowGround.customProgramCacheKey = () => "village-ground-flatness";
+  flattenAsItFaces([kit.snowGround], flatness);
 
   return {
     flatTops,
