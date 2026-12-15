@@ -5,7 +5,7 @@
 // pages (../actions.tsx) parse the same query; the tests check it.
 
 import { AI_ART_CATEGORIES } from "@/components/sections/ai-art/preset-meta";
-import { COMMUNITY_ART_HREF } from "@/lib/community/kinds";
+import { COMMUNITY_ART_HREF } from "@/lib/community/types";
 import { parsePage } from "@/lib/paging";
 import {
   READY_ART_QUERY_MAX,

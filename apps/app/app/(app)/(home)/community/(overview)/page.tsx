@@ -3,16 +3,14 @@ import { getTranslations } from "next-intl/server";
 import { CommunityContent } from "@/components/community/community-content";
 import { DeferredRow } from "@/components/community/deferred-community";
 import { homeRow } from "@/components/community/home-rows";
-import { KindsStrip } from "@/components/community/kinds-strip";
 import { RowSection } from "@/components/community/row-section";
 import { readsDatabaseWhileRendering } from "@/lib/build-without-database";
 import { getCommunityHome, homeSizes } from "@/lib/community/home";
 import { pickSections } from "@/lib/community/home-sections";
 import { createMetadata } from "@/lib/metadata";
 
-// The overview: the "Kinds of code" strip, then its rows. Its header, tabs
-// and licence line are the shared community frame (../layout.tsx); its
-// loading placeholder is ./loading.tsx.
+// The overview's rows. Its header, tabs and licence line are the shared
+// community frame (../layout.tsx); its loading placeholder is ./loading.tsx.
 
 export const metadata: Metadata = createMetadata({
   title: "Community QR Code Frames & Themes",
@@ -50,8 +48,6 @@ export default async function CommunityPage() {
 
   return (
     <CommunityContent>
-      {/* Every kind of code QRdx makes, and where to browse or make it */}
-      <KindsStrip home={home} />
       {sections.map((id, index) => {
         const row = homeRow(id, home);
         return (

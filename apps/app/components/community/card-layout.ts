@@ -30,13 +30,6 @@ export const RAIL_CARD =
 export const RAIL_RANKED =
   "box-content w-[calc(80%-3rem)] shrink-0 snap-start sm:w-[calc(50%-3rem)] md:w-[calc(37%-4rem)] lg:w-[calc(29%-4rem)] xl:w-[calc(27%-4.5rem)]";
 
-/**
- * A cell of the overview's "Kinds of code" strip (./kinds-strip.tsx): about
- * two and a half across a phone; on a wide screen they share one row.
- */
-export const KIND_CELL =
-  "w-[42%] shrink-0 snap-start sm:w-[28%] md:w-[21%] lg:w-0 lg:min-w-0 lg:flex-1";
-
 /** A maker's box in their row. */
 export const RAIL_MAKER =
   "w-[46%] shrink-0 snap-start sm:w-[30%] md:w-[23%] lg:w-[17.5%] xl:w-[15.5%]";

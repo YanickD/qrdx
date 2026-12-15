@@ -106,6 +106,14 @@ export const SECTION_PRIORITY: HomeSectionId[] = [
   "collections",
 ];
 
+/**
+ * The AI art row (the newest ready-made designs, components/community/
+ * home-rows.tsx). Off since the owner's verdict on 16 Dec 2026: the designs
+ * have their tab and a block on "All". Setting it to true brings the row
+ * back, with its read and the eighth row it takes (MAX_SECTIONS).
+ */
+export const ART_ROW = false;
+
 /** The order the rows are drawn in, top to bottom. */
 export const SECTION_ORDER: HomeSectionId[] = [
   "top",
@@ -121,10 +129,10 @@ export const SECTION_ORDER: HomeSectionId[] = [
 ];
 
 /**
- * The most rows the overview draws: 8 since the AI art row came (16 Dec
- * 2026), so it took no other row's place.
+ * The most rows the overview draws; one more with the AI art row, so it
+ * takes no other row's place.
  */
-export const MAX_SECTIONS = 8;
+export const MAX_SECTIONS = ART_ROW ? 8 : 7;
 
 /**
  * The rows to draw, in drawing order: those with enough items, at most
@@ -135,7 +143,9 @@ export function pickSections(
   max = MAX_SECTIONS,
 ): HomeSectionId[] {
   const kept = new Set(
-    SECTION_PRIORITY.filter((id) => sizes[id] >= SECTION_MIN[id]).slice(0, max),
+    SECTION_PRIORITY.filter(
+      (id) => (ART_ROW || id !== "art") && sizes[id] >= SECTION_MIN[id],
+    ).slice(0, max),
   );
   return SECTION_ORDER.filter((id) => kept.has(id));
 }

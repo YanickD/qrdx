@@ -4,8 +4,7 @@
 // sitemap of their own that robots.txt names. Pure: lib/community/queries.ts
 // reads the items.
 import { OFFICIAL_HANDLE, profilePath } from "./handles";
-import { COMMUNITY_ART_HREF } from "./kinds";
-import { type CommunityItemType, itemPath } from "./types";
+import { COMMUNITY_ART_HREF, type CommunityItemType, itemPath } from "./types";
 
 /**
  * Item types whose pages search engines don't index yet (owner decision,

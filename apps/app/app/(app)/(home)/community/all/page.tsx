@@ -20,8 +20,14 @@ import {
 } from "@/components/community/ready-art-card";
 import { readsDatabaseWhileRendering } from "@/lib/build-without-database";
 import type { RankPeriod } from "@/lib/community/home-sections";
-import { searchReadyArt } from "@/lib/community/ready-art";
+import {
+  communityReadyArtFacets,
+  newestReadyArt,
+  searchReadyArt,
+} from "@/lib/community/ready-art";
+import { COMMUNITY_ART_HREF } from "@/lib/community/types";
 import { createMetadata } from "@/lib/metadata";
+import type { ReadyArtView } from "@/lib/ready-art/shared";
 import { artHref } from "../ai-art/browse";
 import {
   type AllFrom,
@@ -31,6 +37,8 @@ import {
   allHref,
   isRanking,
   parseAllQuery,
+  readyArtBlockOf,
+  splitAroundArt,
 } from "./browse";
 
 export const metadata: Metadata = createMetadata({
@@ -92,8 +100,28 @@ function headingOf(query: AllQuery): string {
 /** Cards whose designs are in the HTML: the first row. */
 const EAGER_CARDS = 3;
 
-/** Ready-made designs a search shows before "See all". */
-const ART_MATCHES = 6;
+/** Ready-made designs the AI art block shows before "See all": two rows. */
+const ART_BLOCK = 6;
+
+/**
+ * The ready-made AI art block's designs (lib/community/ready-art.ts) and
+ * how many there are in all (readyArtBlockOf says which).
+ */
+async function readyArtBlock(
+  query: AllQuery,
+): Promise<{ designs: ReadyArtView[]; total: number } | null> {
+  const kind = readyArtBlockOf(query);
+  if (!kind) return null;
+  if (kind === "matches" && query.q) {
+    const found = await searchReadyArt(query.q);
+    return { designs: found.designs.slice(0, ART_BLOCK), total: found.total };
+  }
+  const [designs, facets] = await Promise.all([
+    newestReadyArt(ART_BLOCK),
+    communityReadyArtFacets(),
+  ]);
+  return { designs, total: facets.total };
+}
 
 export default async function CommunityAllPage({
   searchParams,
@@ -102,16 +130,13 @@ export default async function CommunityAllPage({
 }) {
   await readsDatabaseWhileRendering();
   const query = parseAllQuery(await searchParams);
-  // A search also finds ready-made AI art (QRdx's, so not under "Members").
-  // The rankings and "Newest" leave it out: a design has no bookmarks or
-  // uses, and the newest list is members' and QRdx's published items.
   const [cards, art] = await Promise.all([
     allCards(query),
-    query.q && query.from !== "community"
-      ? searchReadyArt(query.q)
-      : Promise.resolve(null),
+    readyArtBlock(query),
   ]);
-  const artMatches = art?.designs.slice(0, ART_MATCHES) ?? [];
+  const showArt = Boolean(art && art.designs.length > 0);
+  // The list, cut after its first rows for the AI art block.
+  const { head, tail } = splitAroundArt(cards, showArt);
   const ranked = isRanking(query);
   const link = (next: Partial<AllQuery>) => allHref(query, next);
 
@@ -182,49 +207,86 @@ export default async function CommunityAllPage({
           </h2>
         }
       >
-        {cards.length > 0 && (
+        {head.length > 0 && (
           <ol className={GALLERY_GRID}>
-            {cards.map((card, index) => (
+            {head.map((card, index) => (
               <li key={cardKey(card)}>
                 <ItemCard card={card} eager={index < EAGER_CARDS} />
               </li>
             ))}
           </ol>
         )}
-        {art && artMatches.length > 0 && (
-          <section aria-labelledby="ready-art-matches">
-            {/* A toolbar's row, as the list's own heading is, with a
-                hairline over it when item results come before it */}
-            <div
-              className={cn(
-                BROWSE_TOOLBAR,
-                cards.length > 0 && "border-t border-[var(--hc-line)]",
-              )}
-            >
-              <h2 id="ready-art-matches">Ready-made AI art</h2>
-              {art.total > artMatches.length && (
-                <Link
-                  className="text-sm underline underline-offset-2"
-                  href={artHref({ category: null, q: query.q })}
-                >
-                  See all {art.total}
-                </Link>
-              )}
-            </div>
-            <ol className={GALLERY_GRID}>
-              {artMatches.map((design) => (
-                <li key={readyArtKey(design)}>
-                  <ReadyArtCard design={design} />
-                </li>
-              ))}
-            </ol>
-          </section>
+        {cards.length === 0 && !(query.q && showArt) && <Empty query={query} />}
+        {art && showArt && (
+          <ReadyArtBlock
+            designs={art.designs}
+            divided={cards.length > 0}
+            href={
+              query.q
+                ? artHref({ category: null, q: query.q })
+                : COMMUNITY_ART_HREF
+            }
+            total={art.total}
+          />
         )}
-        {cards.length === 0 && artMatches.length === 0 && (
-          <Empty query={query} />
+        {tail.length > 0 && (
+          // The same list, carried on after the block
+          <ol
+            className={cn(GALLERY_GRID, "border-t border-[var(--hc-line)]")}
+            start={head.length + 1}
+          >
+            {tail.map((card) => (
+              <li key={cardKey(card)}>
+                <ItemCard card={card} />
+              </li>
+            ))}
+          </ol>
         )}
       </BrowseLayout>
     </CommunityContent>
+  );
+}
+
+/**
+ * Ready-made AI art on "All": a toolbar's row, as the list's own heading
+ * is, with "See all" to the AI art tab (with the search, when there is
+ * one), then the designs' cards.
+ */
+function ReadyArtBlock({
+  designs,
+  total,
+  href,
+  divided,
+}: {
+  designs: ReadyArtView[];
+  total: number;
+  href: string;
+  /** Results come before it: a hairline over it */
+  divided: boolean;
+}) {
+  return (
+    <section aria-labelledby="ready-art-block">
+      <div
+        className={cn(
+          BROWSE_TOOLBAR,
+          divided && "border-t border-[var(--hc-line)]",
+        )}
+      >
+        <h2 id="ready-art-block">Ready-made AI art</h2>
+        {total > designs.length && (
+          <Link className="text-sm underline underline-offset-2" href={href}>
+            See all {total}
+          </Link>
+        )}
+      </div>
+      <ol className={GALLERY_GRID}>
+        {designs.map((design) => (
+          <li key={readyArtKey(design)}>
+            <ReadyArtCard design={design} />
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 

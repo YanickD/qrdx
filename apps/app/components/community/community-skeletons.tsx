@@ -18,7 +18,6 @@ import { Archive, Heart } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { PageSkeleton } from "@/components/clean/skeleton";
 import { TOP_TITLES } from "@/lib/community/home-sections";
-import { KIND_ORDER, KINDS } from "@/lib/community/kinds";
 import { TYPE_LABELS } from "@/lib/community/types";
 import { GALLERY_FRAME } from "./browse-geometry";
 import { BrowseLayout } from "./browse-layout";
@@ -34,7 +33,6 @@ import {
   CARD_FRAME,
   CARD_LINE,
   CARD_TEXT,
-  KIND_CELL,
   MAKER_CARD,
   RAIL,
   RAIL_CARD,
@@ -216,47 +214,14 @@ export function SampleRow({
   );
 }
 
-/** The overview's "Kinds of code" strip (./kinds-strip.tsx) as it lays out. */
-function SampleKinds() {
-  return (
-    <RowSection
-      sub="Everything QRdx makes, from AI art to barcodes. Browse what's shared, or make your own."
-      title="Kinds of code"
-    >
-      <div className="relative">
-        <ol className={RAIL}>
-          {KIND_ORDER.map((kind) => (
-            <li className={KIND_CELL} key={kind}>
-              <article className={CARD_FRAME}>
-                <div className={CARD_ART} />
-                <div className={CARD_TEXT}>
-                  <div>
-                    <span className="min-w-0 text-sm font-medium">
-                      {KINDS[kind].label}
-                    </span>
-                  </div>
-                  <span className="text-muted-foreground text-xs">
-                    {KINDS[kind].noun.many}
-                  </span>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </RowSection>
-  );
-}
-
 /** "Loading" for screen readers, in a view's skeleton. */
 function useLoadingLabel() {
   return useTranslations("community.more")("loading");
 }
 
 /**
- * The overview while it loads: the "Kinds of code" strip, then its first
- * rows as they usually come (lib/community/home-sections.ts, SECTION_ORDER),
- * two ranked, then cards.
+ * The overview while it loads: its first rows as they usually come
+ * (lib/community/home-sections.ts, SECTION_ORDER), two ranked, then cards.
  */
 export function OverviewSkeleton() {
   const label = useLoadingLabel();
@@ -277,7 +242,6 @@ export function OverviewSkeleton() {
   ] as const;
   return (
     <PageSkeleton label={label}>
-      <SampleKinds />
       {rows.map((row) => (
         <RowSection
           href={row.href}

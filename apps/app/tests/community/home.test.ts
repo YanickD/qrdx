@@ -32,7 +32,7 @@ const lists = vi.hoisted(() => ({
   fresh: [] as unknown[],
   makers: [] as unknown[],
   art: [] as unknown[],
-  counts: [] as unknown[],
+  artReads: 0,
 }));
 
 vi.mock("@/lib/community/queries", () => ({
@@ -47,35 +47,30 @@ vi.mock("@/lib/community/queries", () => ({
   listFrames: async () => [],
   legacyThemeCards: async () => [],
   topMakers: async () => lists.makers,
-  visibleItemCounts: async () => lists.counts,
 }));
 vi.mock("@/lib/community/ready-art", () => ({
-  newestReadyArt: async (limit: number) => lists.art.slice(0, limit),
-  communityReadyArtFacets: async () => ({
-    categories: {},
-    total: lists.art.length,
-  }),
+  newestReadyArt: async (limit: number) => {
+    lists.artReads += 1;
+    return lists.art.slice(0, limit);
+  },
 }));
 vi.mock("@/lib/community/store", () => ({
   COMMUNITY_TAG: "community-items",
   communityState: async () => ({ tables: true, themes: "items" }),
 }));
 
-import { OFFICIAL_FRAME_COUNT } from "qrdx";
 import {
   allHref,
+  BEFORE_ART,
   isRanking,
   parseAllQuery,
+  readyArtBlockOf,
+  splitAroundArt,
 } from "@/app/(app)/(home)/community/all/browse";
 import { homeRow } from "@/components/community/home-rows";
-import { BARCODE_FORMATS } from "@/lib/barcode/formats";
+import { freshRow, getCommunityHome, homeSizes } from "@/lib/community/home";
 import {
-  freshRow,
-  getCommunityHome,
-  homeSizes,
-  kindCounts,
-} from "@/lib/community/home";
-import {
+  ART_ROW,
   MAX_SECTIONS,
   periodStart,
   pickSections,
@@ -85,7 +80,6 @@ import {
   withoutShown,
 } from "@/lib/community/home-sections";
 import type { CommunityItemCard, RankedCard } from "@/lib/community/types";
-import { SCENE_IDS } from "@/lib/scene-link";
 
 const DAY = 86_400_000;
 
@@ -218,7 +212,6 @@ describe("pickSections", () => {
     expect(shown).toEqual([
       "top",
       "trending",
-      "art",
       "fresh",
       "official",
       "themes",
@@ -246,14 +239,13 @@ describe("pickSections", () => {
     expect(pickSections({ ...sizes, top: 3 })).toContain("top");
   });
 
-  it("draws AI art while there's a design, and takes no other row's place", () => {
-    expect(pickSections({ ...sizes, art: 0 })).not.toContain("art");
-    // Its own slot: the other rows are the ones the overview drew before
-    // it came (seven at most).
-    expect(pickSections(sizes).filter((id) => id !== "art")).toEqual(
-      pickSections({ ...sizes, art: 0 }, MAX_SECTIONS - 1),
+  it("leaves the AI art row out while it's switched off (owner, 16 Dec)", () => {
+    expect(ART_ROW).toBe(false);
+    expect(MAX_SECTIONS).toBe(7);
+    expect(pickSections({ ...sizes, art: 10 })).not.toContain("art");
+    expect(pickSections({ ...sizes, art: 10 })).toEqual(
+      pickSections({ ...sizes, art: 0 }),
     );
-    expect(pickSections({ ...sizes, art: 1 })).toContain("art");
   });
 });
 
@@ -292,7 +284,7 @@ describe("the overview", () => {
     lists.fresh = [];
     lists.makers = [];
     lists.art = [];
-    lists.counts = [];
+    lists.artReads = 0;
   });
 
   it("titles Top for the period it really ranks", async () => {
@@ -323,20 +315,23 @@ describe("the overview", () => {
     ]);
   });
 
-  it("rows the newest ready-made designs as AI art, leading to its tab", async () => {
+  it("reads no designs while the AI art row is off, and keeps the row ready", async () => {
     lists.art = Array.from({ length: 14 }, (_, index) => ({
       id: `ra_${index}`,
       slug: `s${index}`,
     }));
     const home = await getCommunityHome();
-    expect(home.art).toHaveLength(10);
-    expect(homeSizes(home).art).toBe(10);
-    expect(pickSections(homeSizes(home))).toContain("art");
-    const row = homeRow("art", home);
+    expect(lists.artReads).toBe(0);
+    expect(home.art).toEqual([]);
+    expect(homeSizes(home).art).toBe(0);
+    // Switched back on (ART_ROW), the row leads to the AI art tab.
+    const row = homeRow("art", {
+      ...home,
+      art: lists.art.slice(0, 10) as typeof home.art,
+    });
     expect(row.title).toBe("AI art");
     expect(row.href).toBe("/community/ai-art");
     expect(row.count).toBe(10);
-    expect(home.kinds.counts["ai-art"]).toBe(14);
   });
 
   it("draws no Top row when nothing was saved", async () => {
@@ -389,46 +384,35 @@ describe("/community/all's query", () => {
   });
 });
 
-describe("kindCounts", () => {
-  it("counts each kind from the database, the lists and code", () => {
-    const counts = kindCounts({
-      items: [
-        { type: "frame", official: true, count: 900 },
-        { type: "frame", official: false, count: 12 },
-        { type: "theme", official: true, count: 30 },
-        { type: "theme", official: false, count: 41 },
-        { type: "page-template", official: false, count: 5 },
-        // Counted from their lists instead
-        { type: "collection", official: false, count: 9 },
-        { type: "kit", official: false, count: 4 },
-      ],
-      themesLegacy: false,
-      collections: 7,
-      kits: 3,
-      art: 279,
-    });
-    expect(counts).toEqual({
-      "ai-art": 279,
-      scenes: SCENE_IDS.length,
-      themes: 71,
-      // The engine's official frames, once, and members' frames
-      frames: OFFICIAL_FRAME_COUNT + 12,
-      templates: 5,
-      kits: 3,
-      collections: 7,
-      barcodes: BARCODE_FORMATS.length,
-    });
+describe("/community/all's AI art block", () => {
+  const query = (params: Record<string, string>) => parseAllQuery(params);
+
+  it("shows the newest designs, or a search's matches, but not for members or picks", () => {
+    expect(readyArtBlockOf(query({}))).toBe("newest");
+    expect(readyArtBlockOf(query({ sort: "trending", period: "week" }))).toBe(
+      "newest",
+    );
+    expect(readyArtBlockOf(query({ from: "official" }))).toBe("newest");
+    expect(readyArtBlockOf(query({ q: "tulip" }))).toBe("matches");
+    expect(readyArtBlockOf(query({ from: "community" }))).toBeNull();
+    expect(
+      readyArtBlockOf(query({ q: "tulip", from: "community" })),
+    ).toBeNull();
+    expect(readyArtBlockOf(query({ from: "picks" }))).toBeNull();
   });
 
-  it("can't count themes still read from the old table", () => {
-    const counts = kindCounts({
-      items: [],
-      themesLegacy: true,
-      collections: 0,
-      kits: 0,
-      art: 0,
+  it("comes after the list's first two rows, and keeps the rankings whole", () => {
+    const list = Array.from({ length: 10 }, (_, index) => index + 1);
+    const { head, tail } = splitAroundArt(list, true);
+    expect(head).toEqual(list.slice(0, BEFORE_ART));
+    expect(tail).toEqual(list.slice(BEFORE_ART));
+    // Every item once, in order: the block takes no place in the ranking.
+    expect([...head, ...tail]).toEqual(list);
+    expect(BEFORE_ART % 2 === 0 && BEFORE_ART % 3 === 0).toBe(true);
+    expect(splitAroundArt(list.slice(0, 4), true)).toEqual({
+      head: [1, 2, 3, 4],
+      tail: [],
     });
-    expect(counts.themes).toBeNull();
-    expect(counts.frames).toBe(OFFICIAL_FRAME_COUNT);
+    expect(splitAroundArt(list, false)).toEqual({ head: list, tail: [] });
   });
 });

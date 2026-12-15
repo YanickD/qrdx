@@ -20,7 +20,6 @@ import { GALLERY_GRID } from "@/components/community/browse-sidebar";
 import {
   CARD_ART,
   CARD_FRAME,
-  KIND_CELL,
   MAKER_CARD,
   RAIL,
   RAIL_CARD,
@@ -33,7 +32,6 @@ import {
   SampleRow,
   ViewSkeleton,
 } from "@/components/community/community-skeletons";
-import { KIND_ORDER } from "@/lib/community/kinds";
 import en from "@/messages/en.json";
 
 /** The server's markup for `node`, in a detached element to query. */
@@ -129,20 +127,17 @@ describe("a gallery's skeleton", () => {
 });
 
 describe("the overview's skeleton", () => {
-  it("is the kinds strip, then the overview's first rows, ranked rows first, on the rows' rails", () => {
+  it("is the overview's first rows, ranked rows first, on the rows' rails", () => {
     const root = render(<OverviewSkeleton />);
     expect(spoken(root)).toEqual([en.community.more.loading]);
     const sample = sampleOf(root);
     // Each row is the page's own row (RowSection), a row of the clean frame.
     expect(all(sample, "section.hc-row h2").map((h) => h.textContent)).toEqual([
-      "Kinds of code",
       "Top today",
       "Trending this week",
       "Staff picks",
     ]);
-    // The strip's cells, one per kind, as the strip lays them out.
-    expect(withClass(sample, KIND_CELL)).toHaveLength(KIND_ORDER.length);
-    expect(withClass(sample, RAIL)).toHaveLength(4);
+    expect(withClass(sample, RAIL)).toHaveLength(3);
     expect(
       all(sample, "li").filter((li) => li.className.startsWith(RAIL_RANKED)),
     ).toHaveLength(12);

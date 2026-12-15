@@ -5,8 +5,11 @@
 // rest in the browser.
 
 import { COPY } from "@/app/(app)/(home)/community/[type]/copy";
-import { COMMUNITY_ART_HREF } from "@/lib/community/kinds";
-import { type CommunityItemType, typeFromSegment } from "@/lib/community/types";
+import {
+  COMMUNITY_ART_HREF,
+  type CommunityItemType,
+  typeFromSegment,
+} from "@/lib/community/types";
 
 export type CommunityTab =
   | "home"

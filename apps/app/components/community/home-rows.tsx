@@ -7,7 +7,7 @@ import { Verify } from "iconsax-reactjs";
 import type { ReactNode } from "react";
 import type { CommunityHome } from "@/lib/community/home";
 import { type HomeSectionId, TOP_TITLES } from "@/lib/community/home-sections";
-import { COMMUNITY_ART_HREF } from "@/lib/community/kinds";
+import { COMMUNITY_ART_HREF } from "@/lib/community/types";
 import { ItemRowCards, RankedRowCards } from "./item-card";
 import { MakerRowCards } from "./maker-card";
 import { ReadyArtRowCards } from "./ready-art-card";
