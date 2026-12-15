@@ -61,12 +61,14 @@ vi.mock("@/lib/community/store", () => ({
   communityState: async () => ({ tables: true, themes: "items" }),
 }));
 
+import { OFFICIAL_FRAME_COUNT } from "qrdx";
 import {
   allHref,
   isRanking,
   parseAllQuery,
 } from "@/app/(app)/(home)/community/all/browse";
 import { homeRow } from "@/components/community/home-rows";
+import { BARCODE_FORMATS } from "@/lib/barcode/formats";
 import {
   freshRow,
   getCommunityHome,
@@ -83,9 +85,7 @@ import {
   withoutShown,
 } from "@/lib/community/home-sections";
 import type { CommunityItemCard, RankedCard } from "@/lib/community/types";
-import { BARCODE_FORMATS } from "@/lib/barcode/formats";
 import { SCENE_IDS } from "@/lib/scene-link";
-import { OFFICIAL_FRAME_COUNT } from "qrdx";
 
 const DAY = 86_400_000;
 

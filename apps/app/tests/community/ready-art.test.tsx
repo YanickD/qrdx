@@ -69,7 +69,8 @@ vi.mock("@/lib/ready-art/server", async () => {
       q?: string;
       page?: number;
     }) => {
-      if (store.failing) throw new Error('relation "ready_art_design" does not exist');
+      if (store.failing)
+        throw new Error('relation "ready_art_design" does not exist');
       const all = matching(filters);
       const page = filters.page ?? 1;
       return {
@@ -83,16 +84,21 @@ vi.mock("@/lib/ready-art/server", async () => {
       };
     },
     readyArtFacets: async () => {
-      if (store.failing) throw new Error('relation "ready_art_design" does not exist');
+      if (store.failing)
+        throw new Error('relation "ready_art_design" does not exist');
       const categories = new Map<string, number>();
       for (const design of store.designs) {
-        categories.set(design.category, (categories.get(design.category) ?? 0) + 1);
+        categories.set(
+          design.category,
+          (categories.get(design.category) ?? 0) + 1,
+        );
       }
       return { categories, styles: new Map(), total: store.designs.length };
     },
   };
 });
 
+import { loadCommunityReadyArtPage } from "@/app/(app)/(home)/community/actions";
 import {
   artCanonical,
   artFilters,
@@ -100,7 +106,6 @@ import {
   artListParams,
   parseArtQuery,
 } from "@/app/(app)/(home)/community/ai-art/browse";
-import { loadCommunityReadyArtPage } from "@/app/(app)/(home)/community/actions";
 import {
   ReadyArtCard,
   readyArtKey,
@@ -137,8 +142,9 @@ function design(index: number): ReadyArtView {
       display: { url: `/ready-art/${id}/display`, width: 1024, height: 1024 },
       thumb: { url: `/ready-art/${id}/thumb`, width: 384, height: 384 },
     },
-    createdAt: new Date(Date.UTC(2026, 11, 13, 12, 0, 0) - index * 1000)
-      .toISOString(),
+    createdAt: new Date(
+      Date.UTC(2026, 11, 13, 12, 0, 0) - index * 1000,
+    ).toISOString(),
   };
 }
 

@@ -3,10 +3,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { logError } from "@/lib/log-error";
 import { readyArtImagesServed } from "@/lib/ready-art/images";
-import {
-  listReadyArt,
-  readyArtFacets,
-} from "@/lib/ready-art/server";
+import { listReadyArt, readyArtFacets } from "@/lib/ready-art/server";
 import {
   READY_ART_QUERY_MAX,
   type ReadyArtFilters,

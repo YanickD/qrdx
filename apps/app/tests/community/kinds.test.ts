@@ -9,8 +9,8 @@ import { describe, expect, it } from "vitest";
 import {
   COMMUNITY_ART_HREF,
   KIND_ORDER,
-  type KindCounts,
   KINDS,
+  type KindCounts,
   kindCountLabel,
   visibleKinds,
 } from "@/lib/community/kinds";
@@ -29,7 +29,9 @@ const all: KindCounts = {
 
 describe("the kinds", () => {
   it("lead to the community's tabs, the scene maker and the barcode generator", () => {
-    expect(KIND_ORDER.map((kind) => [KINDS[kind].label, KINDS[kind].href])).toEqual([
+    expect(
+      KIND_ORDER.map((kind) => [KINDS[kind].label, KINDS[kind].href]),
+    ).toEqual([
       ["AI art", COMMUNITY_ART_HREF],
       ["3D scenes", "/qr-scenes"],
       ["Styled codes", "/community/themes"],
