@@ -4,6 +4,13 @@ import type { LightId } from "./catalog";
  * The three lights, shared by every scene (colours as hex numbers). At an
  * angle each sets the mood; as the scene faces you it eases to `faced`, a
  * top light bright enough to read the code that keeps the mood's tint.
+ *
+ * Every `faced` light is as bright as Day's: its sun and its sky each carry
+ * Day's luminance (colour × intensity, see `facedLuminance`), and the
+ * environment is Day's. A tint takes light away (a moonlit blue at the same
+ * intensity is a quarter dimmer), and a pale floor that comes out much under
+ * paper white reads as dark beside white paper at small sizes: a scanner
+ * then loses the quiet zone. `tests/scene/lights.test.ts` holds this.
  */
 export interface LightPreset {
   bloom: { radius: number; strength: number; threshold: number };
@@ -46,10 +53,11 @@ export const LIGHT_PRESETS: Record<LightId, LightPreset> = {
     exposure: 1,
     shadowSoftness: 4,
     bloom: { strength: 0.75, radius: 0.2, threshold: 2 },
+    // Day's brightness with a warm tint (the tint alone dimmed it by 7 %)
     faced: {
-      sun: 1.02,
+      sun: 1.1,
       sunColor: 0xff_f6_ea,
-      sky: 0.36,
+      sky: 0.38,
       skyColor: 0xff_fa_f2,
       environment: 0.3,
     },
@@ -61,13 +69,39 @@ export const LIGHT_PRESETS: Record<LightId, LightPreset> = {
     exposure: 1,
     shadowSoftness: 4,
     bloom: { strength: 1, radius: 0.32, threshold: 1.5 },
-    // Moonlight from straight above: cool, and bright enough to read
+    // Moonlight from straight above: cool, and as bright as Day's top
+    // light (at 0.98 and 0.4 with a deeper blue it was a quarter dimmer,
+    // and every scene's pale floor came out near 200 of 255)
     faced: {
-      sun: 0.98,
-      sunColor: 0xdd_e6_ff,
-      sky: 0.4,
-      skyColor: 0xc9_d6_ff,
-      environment: 0.22,
+      sun: 1.22,
+      sunColor: 0xe6_ec_ff,
+      sky: 0.49,
+      skyColor: 0xd6_e0_ff,
+      environment: 0.3,
     },
   },
 };
+
+const linear = (channel: number) => {
+  const c = channel / 255;
+  return c <= 0.040_45 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+};
+
+/** A colour's luminance (Rec. 709, linear), 1 for white. */
+export const luminance = (hex: number) =>
+  0.2126 * linear((hex >> 16) & 0xff) +
+  0.7152 * linear((hex >> 8) & 0xff) +
+  0.0722 * linear(hex & 0xff);
+
+/**
+ * How bright a light's `faced` top light is on a surface facing up: its
+ * sun's and its sky's luminance, and its environment.
+ */
+export function facedLuminance(light: LightId) {
+  const { faced } = LIGHT_PRESETS[light];
+  return {
+    environment: faced.environment,
+    sky: faced.sky * luminance(faced.skyColor),
+    sun: faced.sun * luminance(faced.sunColor),
+  };
+}

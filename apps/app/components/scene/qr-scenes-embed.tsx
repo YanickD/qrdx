@@ -61,10 +61,12 @@ export function SceneEmbed() {
     return () => observer.disconnect();
   }, []);
 
-  // Space turns it when the frame has focus
+  // Space turns it when the frame has focus. The canvas turns itself on
+  // Space and Enter when the focus is on it (and marks the event handled):
+  // turning it here as well would turn it straight back
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== " " || event.repeat) return;
+      if (event.key !== " " || event.repeat || event.defaultPrevented) return;
       event.preventDefault();
       view.current?.toggle();
     };

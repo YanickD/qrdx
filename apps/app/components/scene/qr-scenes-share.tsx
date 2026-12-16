@@ -24,7 +24,12 @@ import { type RefObject, useEffect, useState } from "react";
 import { SCENE_PICTURE_SIZE } from "@/lib/scene-link";
 import { soundEvent } from "@/lib/sound/emit";
 import type { SceneChoice } from "./catalog";
-import { videoFormat } from "./qr-scenes-record";
+import {
+  TURN_VIDEO,
+  TURN_VIDEO_SECONDS,
+  type VideoFormat,
+  videoFormat,
+} from "./qr-scenes-record";
 import type { SceneViewHandle } from "./qr-scenes-view";
 
 // The page's one Share sheet: every way to take the scene away, each with a
@@ -32,13 +37,8 @@ import type { SceneViewHandle } from "./qr-scenes-view";
 
 const LARGE = SCENE_PICTURE_SIZE * 2;
 const CODE_SIZE = 1024;
-const VIDEO_SIZE = 1080;
-const VIDEO_SECONDS = 4;
 
 const loadCode = () => import("./qr-scenes-code");
-
-/** Whether the sheet offers the video (see `format` below). */
-const VIDEO_READY = false;
 
 /** A data URL's size in bytes, as "about 1.2 MB" text. */
 function bytesOf(url: string | null): number | null {
@@ -82,11 +82,22 @@ export function ShareSheet({
   const [code, setCode] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [codeCopied, setCodeCopied] = useState(false);
-  // The video of the turn is off until its recording works: on 16 Dec it
-  // gave a one-frame file in Chrome (the turn's frames weren't captured),
-  // and the sheet never offers what doesn't work
-  const format =
-    VIDEO_READY && typeof window !== "undefined" ? videoFormat() : null;
+  // The video of the turn, only where this browser can encode it (asked
+  // once the sheet opens; null hides the row)
+  const [format, setFormat] = useState<VideoFormat | null>(null);
+  const [recorded, setRecorded] = useState(0);
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    videoFormat()
+      .then((found) => {
+        if (!cancelled) setFormat(found);
+      })
+      .catch(() => setFormat(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [open]);
 
   // The previews are the real pictures, made when the sheet opens
   useEffect(() => {
@@ -156,16 +167,16 @@ export function ShareSheet({
   const video = () =>
     save("video", async () => {
       const { recordTurn } = await import("./qr-scenes-record");
+      setRecorded(0);
       const { blob, format: used } = await recordTurn({
         choice,
         link: drawnLink,
-        seconds: VIDEO_SECONDS,
-        size: VIDEO_SIZE,
+        onProgress: (done) => setRecorded(Math.round(done * 100)),
       });
-      return {
-        url: URL.createObjectURL(blob),
-        name: name("turn", used.extension),
-      };
+      const url = URL.createObjectURL(blob);
+      // The download has started by then; the clip's memory goes back
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      return { url, name: name("turn", used.extension) };
     });
   const copyEmbed = async () => {
     if (!embedCode) return;
@@ -183,12 +194,16 @@ export function ShareSheet({
     return bytes ? s("fileSize", { size: readable(bytes) }) : "";
   };
 
-  const row = "flex items-center gap-3 border-t py-3 first:border-t-0";
+  // On a phone a row's buttons go under its text, in line with it (past the
+  // 3.5 rem thumbnail and the gap); side by side from the sm width up
+  const row =
+    "flex flex-wrap items-center gap-x-3 gap-y-2 border-t py-3 first:border-t-0 sm:flex-nowrap";
   const thumb =
     "bg-muted grid size-14 shrink-0 place-items-center overflow-hidden border object-cover [&>svg]:size-5";
   const what = "min-w-0 flex-1 space-y-0.5";
   const note = "text-muted-foreground block text-xs leading-snug";
-  const actions = "flex shrink-0 flex-wrap justify-end gap-1.5";
+  const actions =
+    "flex w-full shrink-0 flex-wrap gap-1.5 ps-[4.25rem] sm:w-auto sm:justify-end sm:ps-0";
 
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
@@ -299,11 +314,11 @@ export function ShareSheet({
                 <p className="text-sm font-medium">{s("video")}</p>
                 <span className={note}>
                   {busy === "video"
-                    ? s("recording")
+                    ? `${s("recording")} ${recorded} %`
                     : s("videoNote", {
                         format: format.label,
-                        size: VIDEO_SIZE,
-                        seconds: VIDEO_SECONDS,
+                        size: TURN_VIDEO.size,
+                        seconds: Math.round(TURN_VIDEO_SECONDS),
                       })}
                 </span>
               </div>
@@ -351,7 +366,7 @@ export function ShareSheet({
             </div>
           </li>
           {embedCode && (
-            <li className={cn(row, "flex-wrap")}>
+            <li className={cn(row, "sm:flex-wrap")}>
               <span aria-hidden className={thumb}>
                 <Code1 />
               </span>

@@ -34,6 +34,18 @@ const SWAP_FADE_MS = 300;
 /** A new colour, light, sky or backdrop cross-fades over this long (ms). */
 const OPTION_FADE_MS = 250;
 /**
+ * Facing you, the finished picture's pale tones are this much brighter
+ * (display colours, after tone mapping, eased in over the end of the turn;
+ * the dark tones stay as they are). A pale floor under the top light lands
+ * near 225 to 230 of 255, because the tone curve's shoulder holds it there
+ * however bright the light; that is the very edge of what a scanner still
+ * takes for the paper beside it at small sizes (measured: a faced picture
+ * 2 % darker lost its quiet zone at 160 px). The lift puts it clear of that
+ * edge. Lifting the whole picture instead also lifts the dark modules, and
+ * that cost the scene with the palest dark ones (the cake) its small sizes.
+ */
+export const FACED_LIFT = 0.05;
+/**
  * Built scenes kept for switching back (the one on screen included): one
  * per hero scene, so after the others are prebuilt every scene switch is
  * instant. Scenes not yet drawn hold no GPU memory (only their shaders).
@@ -183,14 +195,15 @@ const SWING_BLUR = {
 };
 
 /**
- * The last pass, on display colours: the cross-fade from the frame before a
- * change (`tOld`, `uMix` of it), and half a step of noise so the backdrop's
- * gradients never band.
+ * The last pass, on display colours: the faced picture's lift (`uLift`, see
+ * FACED_LIFT), the cross-fade from the frame before a change (`tOld`, `uMix`
+ * of it), and half a step of noise so the backdrop's gradients never band.
  */
 const FINISH = {
   uniforms: {
     tDiffuse: { value: null },
     tOld: { value: null as THREE.Texture | null },
+    uLift: { value: 0 },
     uMix: { value: 0 },
   },
   vertexShader: /* glsl */ `
@@ -204,12 +217,15 @@ const FINISH = {
     uniform sampler2D tDiffuse;
     uniform sampler2D tOld;
     uniform float uMix;
+    uniform float uLift;
     varying vec2 vUv;
     float hash(vec2 p) {
       return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
     }
     void main() {
       vec4 colour = texture2D(tDiffuse, vUv);
+      vec3 pale = smoothstep(vec3(0.3), vec3(0.75), colour.rgb);
+      colour.rgb = min(colour.rgb * (1.0 + uLift * pale), vec3(1.0));
       if (uMix > 0.0) {
         colour.rgb = mix(colour.rgb, texture2D(tOld, vUv).rgb, uMix);
       }
@@ -772,6 +788,7 @@ export function createStage(
       0.62 * Math.max(place.sy, (place.sx * viewport.width) / viewport.height);
     studioUniforms.uHorizon.value = (place.ty + 1) / 2 - 0.02 * place.sy;
     floorUniforms.uFaced.value = t;
+    finish.uniforms.uLift.value = FACED_LIFT * smooth(0.6, 1, t);
     if (blur) {
       const amount = Math.sin(Math.PI * t);
       blur.uniforms.uAmount.value = amount * 2.2;

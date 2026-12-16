@@ -124,4 +124,32 @@ describe("the scenes' scan score", () => {
     );
     expect(result.grade).toBe("great");
   }, 60_000);
+  it("needs the pale floor near paper white: a long link on a dim floor scores under its plain code", async () => {
+    // What went wrong at Night (16 Dec 2026): the engine sets the picture on
+    // white paper, and a floor near 200 of 255 beside it reads as dark at
+    // 160 px, so the quiet zone is lost. The tones are the ones measured in
+    // the faced renders, before and after the top light was brought up to
+    // Day's (lights.ts) and the faced picture lifted (stage.ts FACED_LIFT).
+    const link =
+      "https://qrdx.dev/scan?ref=holiday-card&utm_source=social&utm_medium=share&utm_campaign=winter-026&lang=fr";
+    const score = async (pixels: CodePixels) =>
+      (await getScanScoreFromPixels(sceneScoreProps(pixels, link), pixels))
+        .score;
+    const bar = await score(draw(link, [0, 0, 0], [255, 255, 255]));
+    const dark: [number, number, number] = [0x18, 0x30, 0x20];
+    // Night before: the tree's floor (200, 201, 210)
+    expect(await score(draw(link, dark, [200, 201, 210]))).toBeLessThan(bar);
+    // Night now: the village's floor, the bluest (224, 231, 249), the
+    // cake's (237, 233, 232) and the tree's (241, 240, 246)
+    for (const floor of [
+      [224, 231, 249],
+      [237, 233, 232],
+      [241, 240, 246],
+    ] as [number, number, number][]) {
+      expect(
+        await score(draw(link, dark, floor)),
+        floor.join(" "),
+      ).toBeGreaterThanOrEqual(bar);
+    }
+  });
 });
