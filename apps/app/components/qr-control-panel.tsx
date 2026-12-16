@@ -10,14 +10,12 @@ import {
 import { Brush2, Edit2, MagicStar } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import type * as React from "react";
-import { useDownloadDialogStore } from "@/components/editor/action-bar/download-dialog-store";
 import { AnimatedBot } from "@/components/editor/ai/animated-bot";
 import { ChatInterface } from "@/components/editor/ai/chat-interface";
 import { ShineText } from "@/components/editor/ai/shine-border";
 import { ArtPanel } from "@/components/editor/art/art-panel";
 import { ContentControls } from "@/components/editor/control-sections/content-controls";
 import { DesignControls } from "@/components/editor/control-sections/design-controls";
-import { NextStep } from "@/components/editor/next-step";
 import QrPresetSelect from "@/components/editor/qr-preset-select";
 import { useSavedThemes } from "@/components/editor/use-saved-themes";
 import { useAIQRGenerationCore } from "@/lib/hooks/use-ai-qr-generation-core";
@@ -25,7 +23,6 @@ import {
   type ControlTab,
   useControlsTabFromUrl,
 } from "@/lib/hooks/use-controls-tab-from-url";
-import { useQREditorStore } from "@/store/editor-store";
 import { usePlaygroundFocusStore } from "@/store/playground-focus-store";
 import type { QRStyle } from "@/types/theme";
 
@@ -62,28 +59,13 @@ function GenerateTrigger({ thinking }: { thinking: boolean }) {
   );
 }
 
-/** Step 3, under the Design and Art tabs on wide screens (phones have the bottom bar). */
-function DownloadStep() {
-  const t = useTranslations("editor.qrControlPanel");
-  const hasContent = useQREditorStore((state) => state.value.trim() !== "");
-  const setOpen = useDownloadDialogStore((state) => state.setOpen);
-  return (
-    <NextStep
-      className="hidden md:block"
-      disabled={!hasContent}
-      label={t("downloadYourCode")}
-      onClick={() => setOpen(true)}
-      step={3}
-    />
-  );
-}
-
 /**
- * The editor's left panel, read as steps: Content (what it opens) → Design
- * (how it looks; Art puts a picture in the code and Generate, only where
- * this deployment has AI, designs from a description) → Download. The old
- * "Settings" tab URL opens Design at the Logo section, and a link's
- * ?section= at its section.
+ * The editor's left panel: Content (what it opens), Design (how it looks),
+ * Art (a picture in the code) and Generate (only where this deployment has
+ * AI: designs from a description). No step labels or numbered next-step
+ * cards (owner, 16 Dec 2026): the tabs say where you are, and Download is in
+ * the top bar (the bottom bar on phones). The old "Settings" tab URL opens
+ * Design at the Logo section, and a link's ?section= at its section.
  */
 const ThemeControlPanel = ({ styles, onChange }: ThemeControlPanelProps) => {
   const t = useTranslations("editor.qrControlPanel");
@@ -139,15 +121,10 @@ const ThemeControlPanel = ({ styles, onChange }: ThemeControlPanelProps) => {
           {aiAvailable && <GenerateTrigger thinking={isGenerating} />}
         </TabsList>
       </div>
-      {/* Where this tab sits in the work, in plain words. */}
-      <p className="qp-step text-muted-foreground shrink-0 px-4 pt-2.5 text-xs">
-        {t(`steps.${view}`)}
-      </p>
-
       {panelContent(
         "content",
         <ScrollArea className={scrollAreaClass}>
-          <ContentControls onNext={() => changeTab("customisations")} />
+          <ContentControls />
         </ScrollArea>,
       )}
 
@@ -165,7 +142,6 @@ const ThemeControlPanel = ({ styles, onChange }: ThemeControlPanelProps) => {
             />
           </div>
           <DesignControls focus={focus} onChange={onChange} styles={styles} />
-          <DownloadStep />
         </ScrollArea>,
       )}
 
@@ -173,7 +149,6 @@ const ThemeControlPanel = ({ styles, onChange }: ThemeControlPanelProps) => {
         "art",
         <ScrollArea className={scrollAreaClass}>
           <ArtPanel onChange={onChange} styles={styles} />
-          <DownloadStep />
         </ScrollArea>,
       )}
 

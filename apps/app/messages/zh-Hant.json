@@ -3256,7 +3256,6 @@
       "contentControls": {
         "startFromAStyle": "從樣式開始",
         "browseAllLength": "瀏覽全部 {length, number} 個",
-        "fineTuneColorsDotsAnd": "微調顏色、圖點與標誌",
         "applyTheLabelStyle": "套用「{label}」樣式"
       },
       "customFrameFields": {
@@ -4002,14 +4001,7 @@
       "art": "藝術",
       "style": "樣式",
       "export": "匯出",
-      "panes": "QR 碼的各個部分",
-      "downloadYourCode": "下載你的 QR 碼",
-      "steps": {
-        "content": "步驟 1 · QR 碼開啟的內容",
-        "customisations": "步驟 2 · 外觀樣式",
-        "art": "步驟 2 · QR 碼中的圖片",
-        "ai": "步驟 2 · 描述外觀，由 AI 設計"
-      }
+      "panes": "QR 碼的各個部分"
     },
     "qrPreviewPanel": {
       "sample": "範例",

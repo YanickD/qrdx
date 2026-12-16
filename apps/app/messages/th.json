@@ -3256,7 +3256,6 @@
       "contentControls": {
         "startFromAStyle": "เริ่มจากสไตล์ที่มี",
         "browseAllLength": "ดูทั้งหมด {length, number}",
-        "fineTuneColorsDotsAnd": "ปรับสี จุด และโลโก้ได้ละเอียด",
         "applyTheLabelStyle": "ใช้สไตล์ {label}"
       },
       "customFrameFields": {
@@ -4002,14 +4001,7 @@
       "art": "ภาพศิลป์",
       "style": "สไตล์",
       "export": "ส่งออก",
-      "panes": "ส่วนต่าง ๆ ของโค้ด",
-      "downloadYourCode": "ดาวน์โหลดโค้ดของคุณ",
-      "steps": {
-        "content": "ขั้นที่ 1 · สิ่งที่โค้ดจะเปิด",
-        "customisations": "ขั้นที่ 2 · หน้าตาของโค้ด",
-        "art": "ขั้นที่ 2 · ภาพในโค้ด",
-        "ai": "ขั้นที่ 2 · อธิบายลุคที่ต้องการ แล้ว AI จะออกแบบให้"
-      }
+      "panes": "ส่วนต่าง ๆ ของโค้ด"
     },
     "qrPreviewPanel": {
       "sample": "ตัวอย่าง",

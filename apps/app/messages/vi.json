@@ -3256,7 +3256,6 @@
       "contentControls": {
         "startFromAStyle": "Bắt đầu từ một kiểu",
         "browseAllLength": "Xem tất cả {length, number}",
-        "fineTuneColorsDotsAnd": "Tinh chỉnh màu, chấm và logo",
         "applyTheLabelStyle": "Áp dụng kiểu {label}"
       },
       "customFrameFields": {
@@ -4002,14 +4001,7 @@
       "art": "Nghệ thuật",
       "style": "Kiểu dáng",
       "export": "Xuất",
-      "panes": "Các phần của mã",
-      "downloadYourCode": "Tải mã của bạn",
-      "steps": {
-        "content": "Bước 1 · Mã mở ra nội dung gì",
-        "customisations": "Bước 2 · Mã trông như thế nào",
-        "art": "Bước 2 · Một bức ảnh trong mã",
-        "ai": "Bước 2 · Mô tả giao diện và AI sẽ thiết kế"
-      }
+      "panes": "Các phần của mã"
     },
     "qrPreviewPanel": {
       "sample": "Mẫu",

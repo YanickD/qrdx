@@ -3656,7 +3656,6 @@
       "contentControls": {
         "startFromAStyle": "Start from a style",
         "browseAllLength": "Browse all {length, number}",
-        "fineTuneColorsDotsAnd": "Fine-tune colors, dots and logo",
         "applyTheLabelStyle": "Apply the {label} style"
       },
       "customFrameFields": {
@@ -4402,14 +4401,7 @@
       "art": "Art",
       "style": "Style",
       "export": "Export",
-      "panes": "Parts of your code",
-      "downloadYourCode": "Download your code",
-      "steps": {
-        "content": "Step 1 · What the code opens",
-        "customisations": "Step 2 · How it looks",
-        "art": "Step 2 · A picture in the code",
-        "ai": "Step 2 · Describe a look and AI designs it"
-      }
+      "panes": "Parts of your code"
     },
     "qrPreviewPanel": {
       "sample": "Sample",

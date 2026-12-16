@@ -3256,7 +3256,6 @@
       "contentControls": {
         "startFromAStyle": "Начать со стиля",
         "browseAllLength": "Показать все: {length, number}",
-        "fineTuneColorsDotsAnd": "Настройте цвета, точки и логотип",
         "applyTheLabelStyle": "Применить стиль «{label}»"
       },
       "customFrameFields": {
@@ -4002,14 +4001,7 @@
       "art": "Арт",
       "style": "Стиль",
       "export": "Экспорт",
-      "panes": "Части вашего кода",
-      "downloadYourCode": "Скачать код",
-      "steps": {
-        "content": "Шаг 1 · Что открывает код",
-        "customisations": "Шаг 2 · Как он выглядит",
-        "art": "Шаг 2 · Картинка в коде",
-        "ai": "Шаг 2 · Опишите внешний вид, и ИИ создаст дизайн"
-      }
+      "panes": "Части вашего кода"
     },
     "qrPreviewPanel": {
       "sample": "Пример",
