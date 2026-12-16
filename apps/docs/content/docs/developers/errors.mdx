@@ -113,7 +113,7 @@ These two endpoints send the same body plus the OAuth fields they have always se
 
 ## OAuth endpoints
 
-The OAuth endpoints under `https://qrdx.dev/api/oauth` (authorize, token, revoke, userinfo) follow the OAuth 2.0 standard instead: `{ "error", "error_description" }`, with `error` one of `invalid_request`, `invalid_client`, `invalid_grant`, `unsupported_grant_type`, `invalid_token` or `access_denied`. Getting `invalid_grant` on a refresh means the refresh token was already used (each refresh returns a new one), expired after 30 days, or the user revoked your app: send the user through authorization again. See [REST API and OAuth](/docs/developers/rest-api#get-an-access-token).
+The OAuth endpoints under `https://qrdx.dev/api/oauth` (authorize, token, revoke, userinfo) follow the OAuth 2.0 standard instead: `{ "error", "error_description" }`, with `error` a standard OAuth value: most often `invalid_request`, `invalid_client`, `invalid_grant`, `invalid_scope`, `unsupported_grant_type`, `invalid_token` or `access_denied`, and also `unsupported_response_type`, `invalid_target`, `insufficient_scope`, `temporarily_unavailable` (too many requests, `429`) or `server_error`. Treat a value you don't handle as a failure. Getting `invalid_grant` on a refresh means the refresh token was already used (each refresh returns a new one), expired after 30 days, or the user revoked your app: send the user through authorization again. See [REST API and OAuth](/docs/developers/rest-api#get-an-access-token).
 
 ## Unknown endpoints
 

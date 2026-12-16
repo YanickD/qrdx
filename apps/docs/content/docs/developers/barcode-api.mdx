@@ -107,9 +107,9 @@ In JSON, `text` is a boolean and `scale`, `height`, `quietZone` and `rotate` are
 | `format` | required | The barcode type; see [Formats](#formats). Case and dashes don't matter: `EAN-13` works too |
 | `data` | required | The number or text to encode, up to 1,000 characters (less for most linear formats) |
 | `type` | `svg` | `svg`, `png`, `jpg`, `webp`, `avif`, `bmp`, `pdf` or `eps` |
-| `scale` | `4` | Pixels per module in PNG, JPG, WebP, AVIF and BMP, `1` to `10` (`2` to `10` for USPS Intelligent Mail and DotCode) |
+| `scale` | `4` | Pixels per module in PNG, JPG, WebP, AVIF and BMP, `1` to `10` (`2` to `10` for USPS Intelligent Mail and DotCode, `4` to `10` for MaxiCode) |
 | `height` | depends on the format | Bar height of linear barcodes in millimeters at the vector size, `5` to `60` (23 for EAN-13). USPS Intelligent Mail is always 3.96 mm, the height USPS sets |
-| `quietZone` | the format's minimum | Blank margin in modules: each side of linear barcodes (`0` to `20`), all round 2D codes (`0` to `10`) |
+| `quietZone` | depends on the format | Blank margin in modules: each side of linear barcodes (`0` to `20`), all round 2D codes (`0` to `10`). The default is the format's minimum, or more than it for UPC-A, ITF-14, the GS1 DataBar formats, Data Matrix, Aztec and MaxiCode |
 | `text` | `true` | Print the digits or text under linear barcodes |
 | `fg` | `000000` | Bars and text, as hex |
 | `bg` | `ffffff` | Background, as hex |

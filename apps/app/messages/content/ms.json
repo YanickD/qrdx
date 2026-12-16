@@ -4036,5 +4036,11 @@
     "text": "QRdx menyahkod setiap imej pada pelayan. Jika versi daripada model tidak dapat diimbas, QRdx menguatkan mata sudut, sempadan dan modulnya hanya setakat yang perlu, dan melukisnya semula sebagai Image QR hanya sebagai jalan terakhir. Imej yang gagal tidak dihantar dan tidak dikenakan bayaran.",
     "status": "machine",
     "context": "aiArt.steps.2.description"
+  },
+  "d07e7288a367": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "GPT Image 2 daripada OpenAI, melalui Vercel AI Gateway, dengan 189 pratetap gaya. QRdx melukis kod QR hitam putih biasa pada pelayan, model itu melukisnya semula sebagai babak pilihan anda, dan semakan imbasan QRdx sendiri memastikan hasilnya boleh dinyahkod, dengan hanya memperkuat kod setakat yang perlu. Dalam mod babak dan foto, gambar didahulukan (satu yang dihasilkan daripada penerangan anda, atau foto anda) dan kod dilukis di bahagian tengahnya dengan cara yang sama.",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
   }
 }

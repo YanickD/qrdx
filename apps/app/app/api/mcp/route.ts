@@ -12,6 +12,7 @@ import {
   readBodyBytes,
 } from "@/lib/request-guards";
 import { sendsApiKey, signInGate } from "./auth";
+import { withSentMessages } from "./sent-arguments";
 import {
   MCP_INSTRUCTIONS,
   MCP_KEYLESS_INSTRUCTIONS,
@@ -152,7 +153,8 @@ async function handler(req: Request): Promise<Response> {
     const refused = await signInGate(req, body);
     if (refused) return withCors(refused);
     const mcpHandler = sendsApiKey(req) ? keyedHandler : keylessHandler;
-    return withCors(await mcpHandler(req));
+    // The body as sent stays at hand for the tools (./sent-arguments.ts).
+    return withCors(await withSentMessages(body, () => mcpHandler(req)));
   } catch (error) {
     return withCors(handleError(error, { route: "/api/mcp" }));
   }
