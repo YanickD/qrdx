@@ -125,7 +125,7 @@ You don't need a database or any environment variables to work on the React libr
 | `plugins/chrome`, `plugins/figma`, `plugins/raycast`, `plugins/canva` | The Chrome extension, Figma plugin, Raycast extension and Canva app |
 | `plugins/google-workspace` | The Google Workspace add-on for Docs, Sheets and Slides (Apps Script; its README has the tests and the deploy steps) |
 | `plugins/adobe-express` | The Adobe Express add-on (its README has the local setup, the tests and the marketplace steps) |
-| `skills/` | Agent skills, such as `generate-qr` |
+| `skills/` | Agent skills, such as `generate-qr`, `barcodes` and `dynamic-qr` |
 | `sdks/` | SDKs for other languages, outside the bun workspaces, and the conformance corpus the engine writes for them (`sdks/conformance`); `sdks/README.md` has the rules |
 
 ### Raycast extension
