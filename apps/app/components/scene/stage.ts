@@ -428,6 +428,7 @@ function buildContent(
   };
 }
 
+/** Frees an object's geometry, materials and textures, a shader's own uniforms' textures included. */
 function disposeObject(root: THREE.Object3D) {
   root.traverse((object) => {
     if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
@@ -439,6 +440,13 @@ function disposeObject(root: THREE.Object3D) {
         for (const value of Object.values(material)) {
           if (value instanceof THREE.Texture) {
             value.dispose();
+          }
+        }
+        if (material instanceof THREE.ShaderMaterial) {
+          for (const uniform of Object.values(material.uniforms)) {
+            if (uniform.value instanceof THREE.Texture) {
+              uniform.value.dispose();
+            }
           }
         }
         material.dispose();
@@ -681,8 +689,7 @@ export function createStage(
   const setSky = (sky: SkyId) => {
     if (skyEffect) {
       scene.remove(skyEffect.object);
-      skyEffect.object.geometry.dispose();
-      (skyEffect.object.material as THREE.Material).dispose();
+      disposeObject(skyEffect.object);
       skyEffect = null;
     }
     if (!(motion && current) || sky === "none") {

@@ -811,7 +811,7 @@ export const flowers: SceneDefinition = {
         glossy.roughness = 0.24 + 0.76 * flatness.value;
       }
       for (const lightPart of [palePetals, paleBed]) {
-        lightPart.emissiveIntensity = 0.2 * flatness.value;
+        lightPart.emissiveIntensity = 0.38 * flatness.value;
       }
       // The lights and the topper settle away over the last part of the turn
       away = Math.min(1, Math.max(0, (t - 0.55) / 0.35));

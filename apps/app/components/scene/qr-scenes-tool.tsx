@@ -156,7 +156,8 @@ function framesFor(stage: HTMLElement): {
   const box = stage.getBoundingClientRect();
   const phone = box.width < 640;
   const top = phone ? 40 : 56;
-  const bottom = Math.max(top + 120, box.height - (phone ? 48 : 64));
+  // On phones the panel's sheet overlaps the stage's foot by 12 px
+  const bottom = Math.max(top + 120, box.height - 64);
   const side = phone ? 12 : 32;
   const rect = {
     x: side,
@@ -866,7 +867,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
             {live && (
               <SceneScorePill
                 choice={choice}
-                className="absolute bottom-3 left-1/2 z-[6] -translate-x-1/2 md:bottom-4"
+                className="absolute bottom-6 left-1/2 z-[6] -translate-x-1/2 md:bottom-4"
                 link={drawnLink}
                 shown={shown}
                 view={view}
