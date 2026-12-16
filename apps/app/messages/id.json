@@ -3256,7 +3256,6 @@
       "contentControls": {
         "startFromAStyle": "Mulai dari sebuah gaya",
         "browseAllLength": "Jelajahi semua {length, number}",
-        "fineTuneColorsDotsAnd": "Atur warna, titik, dan logo",
         "applyTheLabelStyle": "Terapkan gaya {label}"
       },
       "customFrameFields": {
@@ -4002,14 +4001,7 @@
       "art": "Seni",
       "style": "Gaya",
       "export": "Ekspor",
-      "panes": "Bagian kode Anda",
-      "downloadYourCode": "Unduh kode Anda",
-      "steps": {
-        "content": "Langkah 1 · Apa yang dibuka kode",
-        "customisations": "Langkah 2 · Tampilannya",
-        "art": "Langkah 2 · Gambar di dalam kode",
-        "ai": "Langkah 2 · Deskripsikan tampilan, AI yang mendesainnya"
-      }
+      "panes": "Bagian kode Anda"
     },
     "qrPreviewPanel": {
       "sample": "Contoh",

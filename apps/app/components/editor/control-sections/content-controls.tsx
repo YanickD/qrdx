@@ -82,7 +82,6 @@ import {
 } from "@/components/editor/content-forms";
 import { ExampleForm } from "@/components/editor/content-forms/example-form";
 import { ContentTypeSelector } from "@/components/editor/content-type-selector";
-import { NextStep } from "@/components/editor/next-step";
 import { ThemeGallery } from "@/components/editor/theme-gallery";
 import { seasonalPresetsFirst } from "@/components/seasonal/preset-order";
 import { soundEvent } from "@/lib/sound/emit";
@@ -270,11 +269,9 @@ function QuickStyles() {
 
 /**
  * The Content tab: what the code opens (type, form and, for a website, the
- * Static/Dynamic choice), then a quick look to start from and a hand-off to
- * the Design tab.
+ * Static/Dynamic choice), then a quick look to start from.
  */
-export function ContentControls({ onNext }: { onNext?: () => void }) {
-  const t = useTranslations("editor.controlSections.contentControls");
+export function ContentControls() {
   const contentType = useQREditorStore((state) => state.contentType);
   const Form = FORMS[contentType];
 
@@ -290,13 +287,6 @@ export function ContentControls({ onNext }: { onNext?: () => void }) {
           <QuickStyles />
         </div>
       </div>
-      {onNext && (
-        <NextStep
-          label={t("fineTuneColorsDotsAnd")}
-          onClick={onNext}
-          step={2}
-        />
-      )}
     </div>
   );
 }

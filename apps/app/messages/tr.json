@@ -3256,7 +3256,6 @@
       "contentControls": {
         "startFromAStyle": "Bir stille başlayın",
         "browseAllLength": "Tümüne göz atın ({length, number})",
-        "fineTuneColorsDotsAnd": "Renkleri, noktaları ve logoyu ayarlayın",
         "applyTheLabelStyle": "{label} stilini uygula"
       },
       "customFrameFields": {
@@ -4002,14 +4001,7 @@
       "art": "Sanat",
       "style": "Stil",
       "export": "Dışa aktar",
-      "panes": "Kodunuzun bölümleri",
-      "downloadYourCode": "Kodunuzu indirin",
-      "steps": {
-        "content": "Adım 1 · Kodun neyi açacağı",
-        "customisations": "Adım 2 · Nasıl görüneceği",
-        "art": "Adım 2 · Koda bir görsel ekleyin",
-        "ai": "Adım 2 · Bir görünüm tarif edin, yapay zekâ tasarlasın"
-      }
+      "panes": "Kodunuzun bölümleri"
     },
     "qrPreviewPanel": {
       "sample": "Örnek",

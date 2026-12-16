@@ -3256,7 +3256,6 @@
       "contentControls": {
         "startFromAStyle": "ابدأ من نمط جاهز",
         "browseAllLength": "تصفح الكل ({length, number})",
-        "fineTuneColorsDotsAnd": "اضبط الألوان والنقاط والشعار بدقة",
         "applyTheLabelStyle": "تطبيق نمط {label}"
       },
       "customFrameFields": {
@@ -4002,14 +4001,7 @@
       "art": "الفن",
       "style": "النمط",
       "export": "تصدير",
-      "panes": "أجزاء الرمز",
-      "downloadYourCode": "تنزيل الرمز",
-      "steps": {
-        "content": "الخطوة 1 · ما يفتحه الرمز",
-        "customisations": "الخطوة 2 · مظهر الرمز",
-        "art": "الخطوة 2 · صورة داخل الرمز",
-        "ai": "الخطوة 2 · صِف مظهرًا ويصممه الذكاء الاصطناعي"
-      }
+      "panes": "أجزاء الرمز"
     },
     "qrPreviewPanel": {
       "sample": "عينة",

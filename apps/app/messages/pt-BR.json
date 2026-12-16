@@ -3256,7 +3256,6 @@
       "contentControls": {
         "startFromAStyle": "Comece por um estilo",
         "browseAllLength": "Ver todos ({length, number})",
-        "fineTuneColorsDotsAnd": "Ajuste cores, pontos e logo",
         "applyTheLabelStyle": "Aplicar o estilo {label}"
       },
       "customFrameFields": {
@@ -4002,14 +4001,7 @@
       "art": "Arte",
       "style": "Estilo",
       "export": "Exportar",
-      "panes": "Partes do seu código",
-      "downloadYourCode": "Baixe seu código",
-      "steps": {
-        "content": "Passo 1 · O que o código abre",
-        "customisations": "Passo 2 · Como ele fica",
-        "art": "Passo 2 · Uma imagem no código",
-        "ai": "Passo 2 · Descreva um visual e a IA cria"
-      }
+      "panes": "Partes do seu código"
     },
     "qrPreviewPanel": {
       "sample": "Exemplo",

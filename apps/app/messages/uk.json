@@ -3256,7 +3256,6 @@
       "contentControls": {
         "startFromAStyle": "Почніть зі стилю",
         "browseAllLength": "Переглянути всі: {length, number}",
-        "fineTuneColorsDotsAnd": "Налаштуйте кольори, крапки й логотип",
         "applyTheLabelStyle": "Застосувати стиль «{label}»"
       },
       "customFrameFields": {
@@ -4002,14 +4001,7 @@
       "art": "Арт",
       "style": "Стиль",
       "export": "Експорт",
-      "panes": "Частини вашого коду",
-      "downloadYourCode": "Завантажити код",
-      "steps": {
-        "content": "Крок 1 · Що відкриває код",
-        "customisations": "Крок 2 · Як він виглядає",
-        "art": "Крок 2 · Зображення в коді",
-        "ai": "Крок 2 · Опишіть вигляд, і ШІ створить дизайн"
-      }
+      "panes": "Частини вашого коду"
     },
     "qrPreviewPanel": {
       "sample": "Зразок",
