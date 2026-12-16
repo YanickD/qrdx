@@ -34,13 +34,15 @@ const SWAP_FADE_MS = 300;
 /** A new colour, light, sky or backdrop cross-fades over this long (ms). */
 const OPTION_FADE_MS = 250;
 /**
- * Facing you, the finished picture is this much brighter (display colours,
- * after tone mapping, eased in over the end of the turn). A pale floor under
- * the top light lands near 225 to 230 of 255, because the tone curve's
- * shoulder holds it there however bright the light; that is the very edge
- * of what a scanner still takes for the paper beside it at small sizes
- * (measured: a faced picture 2 % darker lost its quiet zone at 160 px). The
- * lift puts it clear of that edge without lifting the dark modules much.
+ * Facing you, the finished picture's pale tones are this much brighter
+ * (display colours, after tone mapping, eased in over the end of the turn;
+ * the dark tones stay as they are). A pale floor under the top light lands
+ * near 225 to 230 of 255, because the tone curve's shoulder holds it there
+ * however bright the light; that is the very edge of what a scanner still
+ * takes for the paper beside it at small sizes (measured: a faced picture
+ * 2 % darker lost its quiet zone at 160 px). The lift puts it clear of that
+ * edge. Lifting the whole picture instead also lifts the dark modules, and
+ * that cost the scene with the palest dark ones (the cake) its small sizes.
  */
 export const FACED_LIFT = 0.05;
 /**
@@ -222,7 +224,8 @@ const FINISH = {
     }
     void main() {
       vec4 colour = texture2D(tDiffuse, vUv);
-      colour.rgb = min(colour.rgb * (1.0 + uLift), vec3(1.0));
+      vec3 pale = smoothstep(vec3(0.3), vec3(0.75), colour.rgb);
+      colour.rgb = min(colour.rgb * (1.0 + uLift * pale), vec3(1.0));
       if (uMix > 0.0) {
         colour.rgb = mix(colour.rgb, texture2D(tOld, vUv).rgb, uMix);
       }
