@@ -17,6 +17,8 @@ const corner = new THREE.Vector3();
 export interface LushPose {
   /** Extra droop about the card's own width, in radians */
   droop?: number;
+  /** The whole pose at an angle, in place of the other fields (a bough on a tree, far from its module) */
+  matrix?: THREE.Matrix4;
   /** Where it moves to at an angle (world units) */
   push?: THREE.Vector3;
   /** Its size at an angle, as a multiple of its tidy size */
@@ -28,7 +30,24 @@ export interface LushPose {
  * to its tidy pose (the instance matrix) by `tidy.value` (0 at an angle, 1
  * facing you). Apply after flattenAsItFaces (this keeps its edit).
  */
-export function lushCards(material: THREE.Material, tidy: { value: number }) {
+export function lushCards(
+  material: THREE.Material,
+  tidy: { value: number },
+  /**
+   * Foliage light at an angle: `lift` brightens the cards' own (scan-safe,
+   * dark) tones there, and `puff` turns their normals towards the outside
+   * of the plant they sit on (out from its upright axis, `up` of the way
+   * up), lit the same from both sides, so thousands of flat cards shade as
+   * one soft body. Both ease away as the cards tidy.
+   */
+  foliage?: {
+    /** The lift left when tidy (1 for none) */
+    faced?: number;
+    lift: { value: number };
+    puff: number;
+    up: number;
+  },
+) {
   const previous = material.onBeforeCompile;
   const previousKey = material.customProgramCacheKey.bind(material);
   material.onBeforeCompile = (shader, renderer) => {
@@ -47,7 +66,10 @@ export function lushCards(material: THREE.Material, tidy: { value: number }) {
       )
       .replace(
         "#include <defaultnormal_vertex>",
-        instanced(THREE.ShaderChunk.defaultnormal_vertex),
+        instanced(THREE.ShaderChunk.defaultnormal_vertex) +
+          (foliage
+            ? `\n#ifdef USE_INSTANCING\n\tvec3 puffNormal = normalize(normalMatrix * normalize(vec3(cardMatrix[3].x, ${foliage.up.toFixed(3)} * length(cardMatrix[3].xz) + 0.001, cardMatrix[3].z)));\n\ttransformedNormal = normalize(mix(normalize(transformedNormal), puffNormal, ${foliage.puff.toFixed(3)} * (1.0 - uTidy)));\n#endif`
+            : ""),
       )
       .replace(
         "#include <project_vertex>",
@@ -57,8 +79,28 @@ export function lushCards(material: THREE.Material, tidy: { value: number }) {
         "#include <worldpos_vertex>",
         instanced(THREE.ShaderChunk.worldpos_vertex),
       );
+    if (foliage) {
+      shader.uniforms.uLift = foliage.lift;
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          "#include <common>",
+          "#include <common>\nuniform float uLift;\nuniform float uTidy;",
+        )
+        .replace(
+          "#include <color_fragment>",
+          `#include <color_fragment>\n\tdiffuseColor.rgb *= mix(uLift, ${(foliage.faced ?? 1).toFixed(3)}, uTidy);`,
+        )
+        .replace(
+          "#include <normal_fragment_begin>",
+          THREE.ShaderChunk.normal_fragment_begin.replace(
+            "gl_FrontFacing ? 1.0 : - 1.0",
+            "1.0",
+          ),
+        );
+    }
   };
-  material.customProgramCacheKey = () => `${previousKey()}|lush-cards`;
+  material.customProgramCacheKey = () =>
+    `${previousKey()}|lush-cards${foliage ? `|foliage-${foliage.puff}-${foliage.up}-${foliage.faced ?? 1}` : ""}`;
 }
 
 /** The shadow-casting twin of a card material: its alpha cut-out, the same two poses. */
@@ -93,6 +135,7 @@ export class Cards {
   /** Cards not placed because they would have reached past their module */
   dropped = 0;
   private readonly colour = new THREE.Color();
+  private readonly depth: number;
   private readonly lush: THREE.InstancedBufferAttribute[];
   constructor(
     material: THREE.Material,
@@ -101,10 +144,18 @@ export class Cards {
     depth?: THREE.Material,
     /** Width over height of the card's picture (a petal or leaf is narrow, a whole blossom round) */
     private readonly aspect = 0.62,
+    /**
+     * The card's own shape in place of a flat square: from (-0.5, 0) to
+     * (0.5, 1) like it, bent only along z, so lying flat it covers the same
+     * ground (a bough card curls and folds a little)
+     */
+    shape?: THREE.BufferGeometry,
   ) {
-    const geometry = new THREE.PlaneGeometry(1, 1);
+    // A shaped card lies almost flat when tidy (its bend is for the angle)
+    this.depth = shape ? 0.04 : 1;
+    const geometry = shape ?? new THREE.PlaneGeometry(1, 1);
     // The card's foot at its origin, so it stands up from where it's put
-    geometry.translate(0, 0.5, 0);
+    if (!shape) geometry.translate(0, 0.5, 0);
     // The lush pose's matrix, a column per attribute
     this.lush = ["lushA", "lushB", "lushC", "lushD"].map((name) => {
       const attribute = new THREE.InstancedBufferAttribute(
@@ -144,7 +195,7 @@ export class Cards {
     }
     tmp.position.copy(position);
     tmp.rotation.copy(rotation);
-    tmp.scale.set(size * this.aspect, size, 1);
+    tmp.scale.set(size * this.aspect, size, this.depth);
     tmp.updateMatrix();
     // Its four corners, seen from above, must lie in the module's square
     for (const [u, v] of [
@@ -172,7 +223,7 @@ export class Cards {
     if (lush.droop) lushPose.rotation.x += lush.droop;
     lushPose.scale.set(size * this.aspect * lush.scale, size * lush.scale, 1);
     lushPose.updateMatrix();
-    const e = lushPose.matrix.elements;
+    const e = (lush.matrix ?? lushPose.matrix).elements;
     for (let column = 0; column < 4; column++) {
       (this.lush[column] as THREE.InstancedBufferAttribute).setXYZW(
         this.count,
@@ -200,9 +251,20 @@ export class Cards {
 
 /** A card's shape, white with soft shading, its outline in the alpha. */
 export function cardTexture(
-  kind: "petal" | "leaf" | "needle" | "snow" | "bloom" | "cluster" | "bauble",
+  kind:
+    | "petal"
+    | "leaf"
+    | "needle"
+    | "snow"
+    | "bloom"
+    | "cluster"
+    | "bauble"
+    | "bough",
   pale = false,
 ): THREE.CanvasTexture {
+  if (kind === "bough") {
+    return boughTexture();
+  }
   const texture = paintTexture(64, 64, (context) => {
     context.clearRect(0, 0, 64, 64);
     const shade = context.createLinearGradient(0, 64, 0, 0);
@@ -335,4 +397,115 @@ export function cardTexture(
   texture.wrapS = THREE.ClampToEdgeWrapping;
   texture.wrapT = THREE.ClampToEdgeWrapping;
   return texture;
+}
+
+/**
+ * A fir bough, painted: a stem with side twigs, every one dense with
+ * needles in many greys (the card's colour tints them), darker towards its
+ * foot and between the needles, lighter at the tips. Its outline is in the
+ * alpha; a solid darker body under the needles keeps it whole when small.
+ */
+function boughTexture(): THREE.CanvasTexture {
+  const S = 256;
+  const texture = paintTexture(S, S, (context) => {
+    context.clearRect(0, 0, S, S);
+    let seed = 11;
+    const random = () => {
+      seed = (seed * 16_807) % 2_147_483_647;
+      return seed / 2_147_483_647;
+    };
+    context.lineCap = "round";
+    // The twigs: the stem, then pairs of side twigs, shorter towards the
+    // tip, each a spike of its own so the card's edge is jagged
+    const twigs: { x0: number; y0: number; x1: number; y1: number }[] = [
+      { x0: 128, y0: 254, x1: 128, y1: 12 },
+    ];
+    for (let i = 0; i < 9; i++) {
+      const y = 240 - i * 25;
+      const reach = 116 - i * 10.5;
+      for (const side of [-1, 1]) {
+        const lean = 0.8 + random() * 0.28;
+        const long = reach * (0.86 + random() * 0.2);
+        twigs.push({
+          x0: 128,
+          y0: y,
+          x1: 128 + side * long * Math.sin(lean),
+          y1: y - long * Math.cos(lean),
+        });
+      }
+    }
+    // Each twig's body under its needles: a dark tapering spike
+    context.fillStyle = "#666666";
+    for (const [index, t] of twigs.entries()) {
+      const dx = t.x1 - t.x0;
+      const dy = t.y1 - t.y0;
+      const length = Math.hypot(dx, dy);
+      const wide = index === 0 ? 13 : 9;
+      const nx = (-dy / length) * wide;
+      const ny = (dx / length) * wide;
+      context.beginPath();
+      context.moveTo(t.x0 + nx, t.y0 + ny);
+      context.lineTo(t.x1, t.y1);
+      context.lineTo(t.x0 - nx, t.y0 - ny);
+      context.fill();
+    }
+    // Needles, two passes: a darker under layer, then lighter ones over it;
+    // lighter towards each twig's tip and up the bough
+    for (const pass of [0, 1]) {
+      for (const [index, t] of twigs.entries()) {
+        const dx = t.x1 - t.x0;
+        const dy = t.y1 - t.y0;
+        const length = Math.hypot(dx, dy);
+        const along = Math.atan2(dy, dx);
+        const count = Math.round(length / (pass === 0 ? 3 : 4.2));
+        for (let k = 0; k <= count; k++) {
+          const f = k / count;
+          const x = t.x0 + dx * f;
+          const y = t.y0 + dy * f;
+          for (const side of [-1, 1]) {
+            const angle = along + side * (0.5 + random() * 0.45);
+            const needle =
+              (index === 0 ? 15 : 13) * (0.7 + random() * 0.6) * (1 - 0.45 * f);
+            const height = 1 - y / S;
+            const tone = Math.round(
+              (pass === 0 ? 100 : 140) +
+                height * 50 +
+                f * 40 +
+                random() * (pass === 0 ? 30 : 33),
+            );
+            context.strokeStyle = `rgb(${tone},${tone},${tone})`;
+            context.lineWidth = pass === 0 ? 4.2 : 2.6;
+            context.beginPath();
+            context.moveTo(x, y);
+            context.lineTo(
+              x + Math.cos(angle) * needle,
+              y + Math.sin(angle) * needle,
+            );
+            context.stroke();
+          }
+        }
+      }
+    }
+  });
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.anisotropy = 8;
+  return texture;
+}
+
+/**
+ * A bough card's shape: its length curls down towards the tip and its two
+ * halves fold back from the stem, moved along z only (see Cards).
+ */
+export function boughShape(curl = 0.16, fold = 0.1): THREE.BufferGeometry {
+  const geometry = new THREE.PlaneGeometry(1, 1, 2, 4);
+  geometry.translate(0, 0.5, 0);
+  const position = geometry.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i);
+    const y = position.getY(i);
+    position.setZ(i, -curl * y * y - fold * Math.abs(x) * 2);
+  }
+  geometry.computeVertexNormals();
+  return geometry;
 }
