@@ -194,12 +194,16 @@ export function ShareSheet({
     return bytes ? s("fileSize", { size: readable(bytes) }) : "";
   };
 
-  const row = "flex items-center gap-3 border-t py-3 first:border-t-0";
+  // On a phone a row's buttons go under its text, in line with it (past the
+  // 3.5 rem thumbnail and the gap); side by side from the sm width up
+  const row =
+    "flex flex-wrap items-center gap-x-3 gap-y-2 border-t py-3 first:border-t-0 sm:flex-nowrap";
   const thumb =
     "bg-muted grid size-14 shrink-0 place-items-center overflow-hidden border object-cover [&>svg]:size-5";
   const what = "min-w-0 flex-1 space-y-0.5";
   const note = "text-muted-foreground block text-xs leading-snug";
-  const actions = "flex shrink-0 flex-wrap justify-end gap-1.5";
+  const actions =
+    "flex w-full shrink-0 flex-wrap gap-1.5 ps-[4.25rem] sm:w-auto sm:justify-end sm:ps-0";
 
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
@@ -362,7 +366,7 @@ export function ShareSheet({
             </div>
           </li>
           {embedCode && (
-            <li className={cn(row, "flex-wrap")}>
+            <li className={cn(row, "sm:flex-wrap")}>
               <span aria-hidden className={thumb}>
                 <Code1 />
               </span>
