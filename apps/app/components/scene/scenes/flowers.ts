@@ -1,29 +1,28 @@
 import * as THREE from "three";
 import type { LightId } from "../catalog";
 import { flattenAsItFaces } from "../flatten";
-import { accentCells } from "../qr-layout";
+import { accentCells, finderOrigins } from "../qr-layout";
 import { createRandom, seedFrom } from "../random";
-import { Cards, cardDepth, cardTexture, lushCards } from "./cards";
+import { Cards, cardDepth, lushCards } from "./cards";
 import { frameHedge, framePetals, frameTrellis } from "./flowers-frames";
 import { paintTexture } from "./parts";
 import { createTile, SLAB, tileHalf } from "./tile";
 import type { SceneDefinition } from "./types";
 
 /**
- * Flower dome: one big, full, soft dome of blossoms and leaves over the
- * whole code, rising from a low planted border at its corners, made of tens
- * of thousands of small cards (instanced petals and leaves, each with its
- * own tilt and tone), a string of small warm lights spiralling it and a
- * glowing bloom on top, on a light patterned floor in a bold frame.
+ * Flower dome: a full round dome of big blossoms in colour groups (roses,
+ * daisies, five-petal blossoms, heads of small florets), leaves between
+ * them, heaped in a wide stone urn with ivy over its rim, butterflies over
+ * it, a watering can, a straw skep and a stack of clay pots beside it, on a
+ * light patterned floor in a bold frame, a clipped box square round a
+ * topiary ball in a planter at each finder eye.
  *
- * Every module is planted. From straight above, a dark module is deep
- * blossoms and dark leaves over a dark leaf bed exactly its square, and a
- * light module pale blossoms over a pale bed exactly its square, each at
- * its own height on the dome; leaves fill each column's sides below its
- * bed, round a dense dark core, so at an angle it reads as one lush canopy
- * of two kinds of flower. Every card stays inside its module's square, and
- * the cards under a bed stay under it (the build drops any that wouldn't;
- * the top-view test checks each one).
+ * At an angle the dome is free of the code. Every deep-coloured blossom and
+ * dark leaf has a second pose, lying flat inside one dark module, and flies
+ * there as the scene turns to face you; the pale blossoms and the spare
+ * leaves shrink away under the dark modules' beds, the urn sinks, and a
+ * dark leaf bed exactly on each dark module fades in under the cards. The
+ * light modules are the pale floor.
  */
 
 interface FlowerPalette {
@@ -76,13 +75,362 @@ const PALETTES: Record<string, FlowerPalette> = {
   },
 };
 
-/** The lights' and the topper's glow, by light. */
-const GLOW: Record<LightId, number> = { day: 1.6, golden: 4, night: 9 };
+/** How much brighter the deep blossoms and the leaves are at an angle than facing you. */
+const LIFT = 2.5;
+/** Facing you, the cards' own tones are lifted and held between these (linear). */
+const FACED_LIFT = 2.2;
+const FACED_RANGE: [number, number] = [0.07, 0.17];
+/** The warm fill beside the sun at an angle, by light. */
+const WARMTH: Record<LightId, number> = { day: 0.6, golden: 0.3, night: 0 };
+/** How much the pale berries glow at an angle, by light (lamps among the flowers at night). */
+const GLOW: Record<LightId, number> = { day: 0, golden: 0.5, night: 2.2 };
+/** How glossy the berries are, by light. */
+const GLOSS: Record<LightId, number> = { day: 1, golden: 1, night: 0.15 };
+/** Blossom pictures in the blossom texture, side by side. */
+const BLOSSOMS = 4;
+/** Leaf pictures in the leaf texture. */
+const LEAVES = 2;
+/** The props beside the urn, as a multiple of their modelled size. */
+const PROP = 1.25;
+const ANGLED = { yaw: 45, pitch: 30, fov: 22, zoom: 1, targetY: 0 };
 
 const standard = (
   color: number,
   extra: THREE.MeshStandardMaterialParameters = {},
 ) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, ...extra });
+
+const smooth = (from: number, to: number, t: number) => {
+  const f = Math.min(1, Math.max(0, (t - from) / (to - from)));
+  return f * f * (3 - 2 * f);
+};
+
+const seeded = (start: number) => {
+  let seed = start;
+  return () => {
+    seed = (seed * 16_807) % 2_147_483_647;
+    return seed / 2_147_483_647;
+  };
+};
+
+/**
+ * Four blossoms, painted, seen from their faces: a five-petal blossom with
+ * stamens, a rose of overlapping petals, a daisy of thin rays, and a round
+ * head of small four-petal florets. Greys (the card's colour tints them),
+ * every petal lighter at its edge over a dark crease; outline in the alpha.
+ */
+function blossomTexture(): THREE.CanvasTexture {
+  const S = 256;
+  const texture = paintTexture(S * BLOSSOMS, S, (context) => {
+    context.clearRect(0, 0, S * BLOSSOMS, S);
+    const grey = (tone: number, alpha = 1) => {
+      const v = Math.round(Math.min(255, Math.max(0, tone)));
+      return `rgba(${v},${v},${v},${alpha})`;
+    };
+    const at = (picture: number, draw: (random: () => number) => void) => {
+      context.save();
+      context.translate(picture * S + S / 2, S / 2);
+      draw(seeded(7 + picture * 31));
+      context.restore();
+    };
+    /** A petal from the middle out to `long`, `wide` across, lighter to its tip */
+    const petal = (
+      angle: number,
+      from: number,
+      long: number,
+      wide: number,
+      tone: number,
+      notch = 0,
+    ) => {
+      context.save();
+      context.rotate(angle);
+      // The crease it lies over
+      context.fillStyle = grey(118);
+      context.beginPath();
+      context.moveTo(0, -from + 4);
+      context.bezierCurveTo(
+        wide + 4,
+        -long * 0.45,
+        wide + 3,
+        -long - 1,
+        0,
+        -long - 3,
+      );
+      context.bezierCurveTo(
+        -wide - 3,
+        -long - 1,
+        -wide - 4,
+        -long * 0.45,
+        0,
+        -from + 4,
+      );
+      context.fill();
+      const shade = context.createLinearGradient(0, -from, 0, -long);
+      shade.addColorStop(0, grey(tone - 80));
+      shade.addColorStop(0.45, grey(tone - 22));
+      shade.addColorStop(1, grey(tone));
+      context.fillStyle = shade;
+      context.beginPath();
+      context.moveTo(0, -from);
+      context.bezierCurveTo(
+        wide,
+        -long * 0.4,
+        wide,
+        -long,
+        notch ? 6 : 0,
+        -long,
+      );
+      if (notch) context.lineTo(0, -long + notch);
+      context.bezierCurveTo(-wide, -long, -wide, -long * 0.4, 0, -from);
+      context.fill();
+      // A vein up its middle and a light rim on one side
+      context.strokeStyle = grey(tone - 70, 0.35);
+      context.lineWidth = 2;
+      context.beginPath();
+      context.moveTo(0, -from - 4);
+      context.lineTo(0, -long * 0.72);
+      context.stroke();
+      context.strokeStyle = grey(255, 0.75);
+      context.lineWidth = 3;
+      context.beginPath();
+      context.moveTo(wide * 0.7, -long * 0.62);
+      context.quadraticCurveTo(wide * 0.62, -long * 0.94, 4, -long + 2);
+      context.stroke();
+      context.restore();
+    };
+    // A five-petal blossom with a ring of stamens
+    at(0, (random) => {
+      for (let k = 0; k < 5; k++) {
+        petal((k / 5) * Math.PI * 2 + 0.2, 8, 120, 62, 232 + random() * 20, 12);
+      }
+      context.fillStyle = grey(96);
+      context.beginPath();
+      context.arc(0, 0, 20, 0, Math.PI * 2);
+      context.fill();
+      for (let k = 0; k < 16; k++) {
+        const a = (k / 16) * Math.PI * 2 + random() * 0.2;
+        const r = 30 + random() * 18;
+        context.strokeStyle = grey(120);
+        context.lineWidth = 2;
+        context.beginPath();
+        context.moveTo(Math.cos(a) * 12, Math.sin(a) * 12);
+        context.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        context.stroke();
+        context.fillStyle = grey(255);
+        context.beginPath();
+        context.arc(Math.cos(a) * r, Math.sin(a) * r, 4.2, 0, Math.PI * 2);
+        context.fill();
+      }
+    });
+    // A rose: rings of overlapping petals, tighter and darker to its heart
+    at(1, (random) => {
+      const rings = [
+        { r: 122, count: 7, wide: 66 },
+        { r: 96, count: 6, wide: 56 },
+        { r: 70, count: 5, wide: 46 },
+        { r: 46, count: 4, wide: 34 },
+        { r: 26, count: 3, wide: 22 },
+      ];
+      for (const [i, ring] of rings.entries()) {
+        const turn = random() * Math.PI;
+        for (let k = 0; k < ring.count; k++) {
+          petal(
+            turn + (k / ring.count) * Math.PI * 2,
+            ring.r * 0.2,
+            ring.r,
+            ring.wide,
+            246 - i * 9 + random() * 10,
+          );
+        }
+      }
+      context.fillStyle = grey(84);
+      context.beginPath();
+      context.arc(0, 0, 7, 0, Math.PI * 2);
+      context.fill();
+    });
+    // A daisy: two rings of thin rays round a seeded eye
+    at(2, (random) => {
+      for (const [long, count, tone] of [
+        [122, 17, 226],
+        [96, 13, 250],
+      ] as const) {
+        const turn = random();
+        for (let k = 0; k < count; k++) {
+          petal(
+            turn + (k / count) * Math.PI * 2,
+            18,
+            long * (0.92 + random() * 0.08),
+            19,
+            tone + random() * 12 - 6,
+          );
+        }
+      }
+      context.fillStyle = grey(104);
+      context.beginPath();
+      context.arc(0, 0, 30, 0, Math.PI * 2);
+      context.fill();
+      for (let k = 0; k < 46; k++) {
+        const a = k * 2.4;
+        const r = Math.sqrt(k / 46) * 26;
+        context.fillStyle = grey(k % 3 === 0 ? 190 : 140);
+        context.beginPath();
+        context.arc(Math.cos(a) * r, Math.sin(a) * r, 2.6, 0, Math.PI * 2);
+        context.fill();
+      }
+    });
+    // A round head of four-petal florets, the middle ones on top
+    at(3, (random) => {
+      const florets = Array.from({ length: 30 }, (_, k) => {
+        const a = k * 2.4 + random() * 0.5;
+        const d = Math.sqrt((k + 0.5) / 30) * 92;
+        return {
+          x: Math.cos(a) * d,
+          y: Math.sin(a) * d,
+          d,
+          turn: random() * 1.5,
+        };
+      }).sort((p, q) => q.d - p.d);
+      for (const floret of florets) {
+        context.save();
+        context.translate(floret.x, floret.y);
+        context.rotate(floret.turn);
+        const tone = 252 - floret.d * 0.55;
+        context.fillStyle = grey(112);
+        context.beginPath();
+        context.arc(0, 0, 30, 0, Math.PI * 2);
+        context.fill();
+        for (let p = 0; p < 4; p++) {
+          context.save();
+          context.rotate((p / 4) * Math.PI * 2);
+          const shade = context.createLinearGradient(0, 0, 0, -30);
+          shade.addColorStop(0, grey(tone - 80));
+          shade.addColorStop(1, grey(tone));
+          context.fillStyle = shade;
+          context.beginPath();
+          context.ellipse(0, -15, 13, 16, 0, 0, Math.PI * 2);
+          context.fill();
+          context.restore();
+        }
+        context.fillStyle = grey(90);
+        context.beginPath();
+        context.arc(0, 0, 4, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      }
+    });
+  });
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.anisotropy = 8;
+  return texture;
+}
+
+/** Two leaves, painted: a broad veined leaf, lit on one half, and a sprig of three. */
+function leafTexture(): THREE.CanvasTexture {
+  const S = 128;
+  const texture = paintTexture(S * LEAVES, S, (context) => {
+    context.clearRect(0, 0, S * LEAVES, S);
+    const leaf = (long: number, wide: number) => {
+      for (const [side, tone] of [
+        [-1, "#8e8e8e"],
+        [1, "#e2e2e2"],
+      ] as const) {
+        context.fillStyle = tone;
+        context.beginPath();
+        context.moveTo(0, 0);
+        context.bezierCurveTo(
+          side * wide,
+          -long * 0.25,
+          side * wide * 0.8,
+          -long * 0.8,
+          0,
+          -long,
+        );
+        context.closePath();
+        context.fill();
+      }
+      context.strokeStyle = "rgba(40,40,40,0.75)";
+      context.lineWidth = 2.4;
+      context.beginPath();
+      context.moveTo(0, 0);
+      context.lineTo(0, -long);
+      context.stroke();
+      context.lineWidth = 1.4;
+      context.strokeStyle = "rgba(40,40,40,0.45)";
+      for (let k = 1; k < 6; k++) {
+        const y = (-long * k) / 6.4;
+        const reach = wide * 0.72 * Math.sin((k / 6.4) * Math.PI) ** 0.6;
+        for (const side of [-1, 1]) {
+          context.beginPath();
+          context.moveTo(0, y);
+          context.lineTo(side * reach, y - long * 0.12);
+          context.stroke();
+        }
+      }
+    };
+    context.save();
+    context.translate(S / 2, S - 2);
+    leaf(S - 6, 52);
+    context.restore();
+    context.save();
+    context.translate(S + S / 2, S - 2);
+    context.strokeStyle = "#6a6a6a";
+    context.lineWidth = 4;
+    context.beginPath();
+    context.moveTo(0, 0);
+    context.lineTo(0, -60);
+    context.stroke();
+    for (const turn of [-0.85, 0.85, 0]) {
+      context.save();
+      context.translate(0, turn === 0 ? -52 : -34);
+      context.rotate(turn);
+      leaf(turn === 0 ? 70 : 62, 30);
+      context.restore();
+    }
+    context.restore();
+  });
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.anisotropy = 8;
+  return texture;
+}
+
+/** A butterfly's two wings, open, white with dark tips and veins (tinted by the material). */
+function wingTexture(): THREE.CanvasTexture {
+  const texture = paintTexture(128, 96, (context) => {
+    context.clearRect(0, 0, 128, 96);
+    for (const side of [-1, 1]) {
+      context.save();
+      context.translate(64, 50);
+      context.scale(side, 1);
+      context.fillStyle = "#ffffff";
+      context.beginPath();
+      context.moveTo(2, -6);
+      context.bezierCurveTo(20, -52, 62, -50, 58, -14);
+      context.bezierCurveTo(56, -2, 30, 2, 2, 2);
+      context.bezierCurveTo(30, 6, 46, 22, 36, 36);
+      context.bezierCurveTo(24, 46, 6, 30, 2, 6);
+      context.fill();
+      context.fillStyle = "rgba(30,30,30,0.85)";
+      context.beginPath();
+      context.moveTo(40, -44);
+      context.bezierCurveTo(62, -46, 62, -22, 57, -10);
+      context.bezierCurveTo(54, -26, 50, -36, 40, -44);
+      context.fill();
+      context.fillStyle = "rgba(30,30,30,0.6)";
+      context.beginPath();
+      context.arc(26, 26, 5, 0, Math.PI * 2);
+      context.fill();
+      context.restore();
+    }
+    context.fillStyle = "#2a2a2a";
+    context.beginPath();
+    context.ellipse(64, 50, 3, 20, 0, 0, Math.PI * 2);
+    context.fill();
+  });
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  return texture;
+}
 
 /** The floor: cream with a faint lattice of small diamonds (light values only). */
 function floorTexture(): THREE.CanvasTexture {
@@ -113,10 +461,62 @@ function floorTexture(): THREE.CanvasTexture {
   });
 }
 
+/** Carved stone for the urn: pale, with flutes down it. */
+function flutedTexture(): THREE.CanvasTexture {
+  const texture = paintTexture(64, 64, (context) => {
+    const flute = context.createLinearGradient(0, 0, 64, 0);
+    flute.addColorStop(0, "#d2cabd");
+    flute.addColorStop(0.5, "#ffffff");
+    flute.addColorStop(1, "#d2cabd");
+    context.fillStyle = flute;
+    context.fillRect(0, 0, 64, 64);
+  });
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  return texture;
+}
+
+/** Coiled straw, for the skep. */
+function strawTexture(): THREE.CanvasTexture {
+  const texture = paintTexture(64, 64, (context) => {
+    context.fillStyle = "#d9b05c";
+    context.fillRect(0, 0, 64, 64);
+    for (let i = -64; i < 128; i += 5) {
+      context.strokeStyle =
+        i % 10 === 0 ? "rgba(120,80,20,0.45)" : "rgba(255,236,170,0.5)";
+      context.lineWidth = 1.6;
+      context.beginPath();
+      context.moveTo(i, 0);
+      context.lineTo(i + 22, 64);
+      context.stroke();
+    }
+  });
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  return texture;
+}
+
+/** A soft dark round, for the shade under the dome. */
+function shadeTexture(): THREE.CanvasTexture {
+  const texture = paintTexture(128, 128, (context) => {
+    context.clearRect(0, 0, 128, 128);
+    const shade = context.createRadialGradient(64, 64, 4, 64, 64, 64);
+    shade.addColorStop(0, "rgba(46,44,40,0.55)");
+    shade.addColorStop(0.5, "rgba(46,44,40,0.3)");
+    shade.addColorStop(0.85, "rgba(46,44,40,0.08)");
+    shade.addColorStop(1, "rgba(46,44,40,0)");
+    context.fillStyle = shade;
+    context.fillRect(0, 0, 128, 128);
+  });
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  return texture;
+}
+
 export const flowers: SceneDefinition = {
   id: "flowers",
   limits: { maxW: 1, maxH: 1 },
-  angled: { yaw: 45, pitch: 30, fov: 22, zoom: 1, targetY: 0 },
+  angled: ANGLED,
   sun: { azimuth: -50, elevation: 42, color: 0xff_f4_e6, intensity: 2.2 },
   hemisphere: { sky: 0xdc_e6_f6, bounce: 0xff_f4_e8, intensity: 0.6 },
   ground: 0xf7_f4_ee,
@@ -130,488 +530,578 @@ export const flowers: SceneDefinition = {
   },
   build({ dark, rand, size, choice, motion = false }) {
     const half = size / 2;
+    const tile = tileHalf(size);
+    // Everything about the dome scales with the tile (1 for a 25-module code)
+    const u = (tile * 2) / 35;
     const group = new THREE.Group();
     const flatness = { value: 0 };
+    const tidy = { value: 0 };
+    const pick = <T>(list: readonly T[]) =>
+      list[Math.floor(rand() * list.length)] as T;
 
-    // The dome: a full, round canopy over the whole code, rising from a low
-    // planted border at its corners to about half the code's width
-    // A rounded-square dome: its foot follows the code's edge all round
-    // (a squircle), so no side rises as a cliff; it swells to its crown
-    const height = size * 0.7;
-    const border = 0.6;
-    const reachOut = half + 0.6;
-    const domeAt = (x: number, z: number) => {
-      const d = (Math.abs(x) ** 4 + Math.abs(z) ** 4) ** 0.25 / reachOut;
-      return border + (d >= 1 ? 0 : (height - border) * (1 - d * d) ** 1.1);
-    };
-
-    const petals = new THREE.MeshStandardMaterial({
-      map: cardTexture("petal"),
-      alphaTest: 0.5,
-      side: THREE.DoubleSide,
-      roughness: 0.6,
+    // ---- Materials
+    const blossomMap = blossomTexture();
+    const leafMap = leafTexture();
+    const card = (map: THREE.Texture, roughness: number) =>
+      new THREE.MeshStandardMaterial({
+        map,
+        alphaTest: 0.5,
+        side: THREE.DoubleSide,
+        roughness,
+      });
+    // Deep blossoms (they become the code's dark), pale ones (they shrink
+    // away) and leaves
+    const deepBlooms = card(blossomMap, 0.6);
+    const paleBlooms = card(blossomMap, 0.55);
+    const leaves = card(leafMap, 0.7);
+    const bed = standard(0x1e_3a_26, {
+      roughness: 0.95,
+      transparent: true,
+      opacity: 0,
     });
-    // Pale petals, shaded lighter, so a light module stays light from above
-    const palePetals = new THREE.MeshStandardMaterial({
-      map: cardTexture("petal", true),
-      alphaTest: 0.5,
-      side: THREE.DoubleSide,
-      roughness: 0.55,
-    });
-    const leaves = new THREE.MeshStandardMaterial({
-      map: cardTexture("leaf"),
-      alphaTest: 0.5,
-      side: THREE.DoubleSide,
-      roughness: 0.7,
-    });
-    const bed = standard(0x1e_3a_26, { roughness: 0.9 });
-    const paleBed = standard(0xf6_f0_e8, {
-      roughness: 0.85,
-      emissive: 0xf6_f0_e8,
-      emissiveIntensity: 0,
-    });
-    palePetals.emissive.setHex(0xff_ff_ff);
-    palePetals.emissiveIntensity = 0;
-    // The dense heart of the dome, seen only between the columns at an angle
+    const eyeBed = standard(0x1e_3a_26, { roughness: 0.95 });
+    const hedge = standard(0x1e_3a_26, { roughness: 0.9, flatShading: true });
+    const planter = standard(0x5a_1a_24, { roughness: 0.9 });
+    const rose = standard(0x8a_14_30, { roughness: 0.6 });
     const core = standard(0x14_2a_1a, { roughness: 1 });
     const floorMap = floorTexture();
-    const tile = tileHalf(size);
     floorMap.repeat.set(tile / 2, tile / 2);
     const floor = standard(0xff_ff_ff, { map: floorMap, roughness: 0.92 });
     const stone = standard(0xe4_dd_d2, { roughness: 0.85 });
+    const fluted = flutedTexture();
+    fluted.repeat.set(26, 1);
+    const urnStone = standard(0xf2_ec_e2, {
+      roughness: 0.8,
+      map: fluted,
+      side: THREE.DoubleSide,
+    });
     const gold = standard(0xd6_b0_5a, { metalness: 0.7, roughness: 0.3 });
-    const glint = (color: number) =>
+    const glossy = (color: number) =>
       new THREE.MeshPhysicalMaterial({
         color,
-        roughness: 0.25,
-        clearcoat: 0.9,
-        clearcoatRoughness: 0.15,
+        roughness: 0.22,
+        clearcoat: 1,
+        clearcoatRoughness: 0.1,
+        envMapIntensity: 1.5,
       });
-    const glintsDark = [0xa0_10_24, 0x2a_2a_8a, 0x6a_14_6a].map(glint);
-    const glintsLight = [0xf6_d2_5a, 0xf8_b0_d0, 0xa8_e0_f6, 0xff_ff_ff].map(
-      glint,
+    const SLOTS = 4;
+    const berriesDark = Array.from({ length: SLOTS }, () => glossy(0xa0_10_24));
+    const berriesLight = Array.from({ length: SLOTS }, () =>
+      glossy(0xf6_d2_5a),
     );
-    const bulb = new THREE.MeshStandardMaterial({
-      color: 0xff_f2_c8,
-      emissive: 0xff_c8_70,
-      emissiveIntensity: 3,
-      transparent: true,
-    });
-    const glowPetal = new THREE.MeshStandardMaterial({
-      color: 0xff_f0_e0,
-      emissive: 0xff_b8_90,
-      emissiveIntensity: 2,
-      map: petals.map,
-      alphaTest: 0.5,
-      side: THREE.DoubleSide,
-      transparent: true,
-    });
+    const glossies = [...berriesDark, ...berriesLight];
     flattenAsItFaces(
       [
-        petals,
-        palePetals,
+        deepBlooms,
         leaves,
         bed,
-        paleBed,
-        core,
+        eyeBed,
+        hedge,
+        planter,
+        rose,
         floor,
-        ...glintsDark,
-        ...glintsLight,
+        ...glossies,
       ],
       flatness,
     );
-
-    // At an angle the cards take their lush pose, bigger and spilling over
-    // their neighbours; as it faces you they tidy into their modules
-    const tidy = { value: 0 };
-    for (const material of [petals, palePetals, leaves]) {
-      lushCards(material, tidy);
-    }
-    const petalShadow = cardDepth(petals.map, tidy);
-    const leafShadow = cardDepth(leaves.map, tidy);
-    const modules = size * size;
-    const darkPetals = new Cards(
-      petals,
-      modules * 16 + 400,
-      "dark",
-      petalShadow,
-    );
-    const darkLeaves = new Cards(leaves, modules * 6 + 400, "dark", leafShadow);
-    const lightPetals = new Cards(
-      palePetals,
-      modules * 40 + 400,
-      "light",
-      petalShadow,
-    );
-    const underLeaves = new Cards(
-      leaves,
-      modules * 10 + 400,
-      "under",
-      leafShadow,
-    );
-    const blooms = new THREE.MeshStandardMaterial({
-      map: cardTexture("bloom"),
-      alphaTest: 0.5,
-      side: THREE.DoubleSide,
-      roughness: 0.6,
+    const lift = { value: LIFT };
+    lushCards(deepBlooms, tidy, {
+      atlas: BLOSSOMS,
+      lift,
+      faced: FACED_LIFT,
+      facedRange: FACED_RANGE,
+      calm: 0.3,
+      puff: 0.5,
+      tips: 0.25,
+      up: 0.9,
     });
-    const heads = new THREE.MeshStandardMaterial({
-      map: cardTexture("cluster"),
-      alphaTest: 0.5,
-      side: THREE.DoubleSide,
-      roughness: 0.7,
+    lushCards(paleBlooms, tidy, {
+      atlas: BLOSSOMS,
+      lift: { value: 1.3 },
+      puff: 0.5,
+      up: 0.9,
     });
-    lushCards(blooms, tidy);
-    lushCards(heads, tidy);
-    const underBlooms = new Cards(
-      blooms,
-      modules * 4 + 400,
-      "under",
-      cardDepth(blooms.map, tidy),
-      1,
-    );
-    const underHeads = new Cards(
-      heads,
-      modules + 400,
-      "under",
-      cardDepth(heads.map, tidy),
-      1,
-    );
-    const underPetals = new Cards(
-      petals,
-      modules * 14 + 400,
-      "under",
-      petalShadow,
-    );
-    const palette = () => PALETTES[choice?.colour ?? "mixed"] ?? PALETTES.mixed;
+    lushCards(leaves, tidy, {
+      atlas: LEAVES,
+      lift,
+      faced: FACED_LIFT,
+      facedRange: FACED_RANGE,
+      calm: 0.3,
+      puff: 0.6,
+      up: 0.9,
+    });
+    const bloomShadow = cardDepth(blossomMap, tidy, BLOSSOMS);
+    const leafShadow = cardDepth(leafMap, tidy, LEAVES);
 
-    // Accents: glossy berries on dark modules, bright baubles on light ones
-    const accents = accentCells(
-      dark,
-      createRandom(seedFrom(`flower-accents:${size}`)),
-    );
-    const accentAt = new Map(accents.map((a, i) => [`${a.x},${a.y}`, i]));
-    group.userData.accentCount = accents.length;
-
-    const tint = palette();
-    const pickOf = (list: number[]) =>
-      list[Math.floor(rand() * list.length)] as number;
-    /** A blossom: rings of petals round a centre, cupped, opening up */
-    const blossom = (
-      cards: Cards,
-      x0: number,
-      z0: number,
-      at: { lift: number; r: number; x: number; z: number },
-      colour: number,
-      shadeFrom: number,
-      lush: { push: THREE.Vector3; scale: number } = {
-        scale: 1.7,
-        push: new THREE.Vector3(0, 0.12, 0),
-      },
-      ceiling = Number.POSITIVE_INFINITY,
-    ) => {
-      const rings = at.r > 0.3 ? 3 : 2;
-      const turn = rand() * Math.PI;
-      for (let ring = 0; ring < rings; ring++) {
-        const count = 6 - ring;
-        const spread = at.r * (1 - ring * 0.28);
-        for (let k = 0; k < count; k++) {
-          const a = turn + (k / count) * Math.PI * 2 + ring * 0.5;
-          cards.add(
-            x0,
-            z0,
-            new THREE.Vector3(at.x, at.lift + ring * 0.05, at.z),
-            new THREE.Euler(-(1.05 - ring * 0.28), a, 0, "YXZ"),
-            spread,
-            colour,
-            shadeFrom + rand() * (1 - shadeFrom),
-            ceiling,
-            lush,
-          );
-        }
+    // ---- The dome's form: a full round heap over the urn's rim, a little
+    // lumpy, spilling below the rim all round
+    // High enough on its urn that the urn shows under the blossoms
+    const rimY = 9.3 * u;
+    const reach = 10.4 * u;
+    const rise = 10.6 * u;
+    const lumps = Array.from({ length: 5 }, () => [
+      rand() * Math.PI * 2,
+      rand() * Math.PI * 2,
+    ]);
+    /** The point on the dome at `azimuth`, `a` up from the rim (radians; under 0 hangs below it) */
+    const domePoint = (azimuth: number, a: number, out = 0) => {
+      let lump = 1;
+      for (const [k, p] of lumps.entries()) {
+        lump +=
+          0.028 *
+          Math.sin((k + 2) * azimuth + (p[0] as number)) *
+          Math.cos((k + 1) * a * 2 + (p[1] as number));
       }
+      const r = (reach * Math.cos(a) ** 0.82 + out) * lump;
+      const y =
+        rimY +
+        (a >= 0 ? rise * Math.sin(a) : reach * 0.95 * Math.sin(a)) * lump;
+      return new THREE.Vector3(Math.cos(azimuth) * r, y, Math.sin(azimuth) * r);
     };
-    /**
-     * The code's own blossoms and leaves at an angle: shrunk and sunk under
-     * the skin, out of sight, so the dome reads as a natural bed of flowers;
-     * they rise into place as it faces you, and the code assembles
-     */
-    const sunk = () => ({ scale: 0.3, push: new THREE.Vector3(0, -0.9, 0) });
-    const inside = (i: number, j: number) =>
-      i >= 0 && j >= 0 && i < size && j < size;
-
-    // The dome's skin: one smooth surface over the code, a quad per module
-    // whose corners sit on the dome, so neighbours meet with no step. From
-    // above each quad is exactly its module's square, dark or pale
-    const skin = { dark: [] as number[], pale: [] as number[] };
-    const skinAt = (x: number, z: number) => domeAt(x, z) - 0.12;
-    const quad = (list: number[], x0: number, z0: number) => {
-      const a = [x0, skinAt(x0, z0), z0];
-      const b = [x0, skinAt(x0, z0 + 1), z0 + 1];
-      const c = [x0 + 1, skinAt(x0 + 1, z0 + 1), z0 + 1];
-      const d = [x0 + 1, skinAt(x0 + 1, z0), z0];
-      list.push(...a, ...b, ...c, ...a, ...c, ...d);
+    const domeNormal = (azimuth: number, a: number) => {
+      const up = Math.sin(Math.max(a, -0.2)) * (reach / rise) + 0.12;
+      const flat = Math.cos(a);
+      return new THREE.Vector3(
+        Math.cos(azimuth) * flat,
+        up,
+        Math.sin(azimuth) * flat,
+      ).normalize();
+    };
+    const across = new THREE.Vector3();
+    const upward = new THREE.Vector3();
+    const worldUp = new THREE.Vector3(0, 1, 0);
+    /** A card `size` across, its middle at `middle`, facing along `normal`, turned `spin` in its plane */
+    const facing = (
+      middle: THREE.Vector3,
+      normal: THREE.Vector3,
+      spin: number,
+      size: number,
+      aspect = 1,
+    ) => {
+      across.crossVectors(worldUp, normal);
+      if (across.lengthSq() < 0.0001) across.set(1, 0, 0);
+      across.normalize();
+      upward.crossVectors(normal, across).normalize();
+      across.applyAxisAngle(normal, spin);
+      upward.applyAxisAngle(normal, spin);
+      return new THREE.Matrix4()
+        .makeBasis(
+          across.clone().multiplyScalar(size * aspect),
+          upward.clone().multiplyScalar(size),
+          normal.clone().multiplyScalar(size),
+        )
+        .setPosition(middle.clone().addScaledVector(upward, -size / 2));
     };
 
+    // ---- The code's modules
+    const eyes = finderOrigins(size);
+    const inEye = (x: number, y: number) =>
+      eyes.some((e) => x >= e.x && x < e.x + 7 && y >= e.y && y < e.y + 7);
+    const inEyeMiddle = (x: number, y: number) =>
+      eyes.some(
+        (e) => x >= e.x + 2 && x <= e.x + 4 && y >= e.y + 2 && y <= e.y + 4,
+      );
+    const cells: { x: number; y: number }[] = [];
+    const hedgeCells: { x: number; y: number }[] = [];
+    const bedGeometry = new THREE.PlaneGeometry(1, 1);
+    bedGeometry.rotateX(-Math.PI / 2);
     for (let y = 0; y < size; y++) {
       for (let x = 0; x < size; x++) {
-        const x0 = x - half;
-        const z0 = y - half;
-        const mx = x0 + 0.5;
-        const mz = z0 + 0.5;
-        const isDark = Boolean(dark[y]?.[x]);
-        const accent = accentAt.get(`${x},${y}`);
-        const surface = skinAt(mx, mz);
-        quad(isDark ? skin.dark : skin.pale, x0, z0);
-
-        // Round the code's edge the dome stands a little proud of the floor:
-        // a dark heart under it, and a hedge of leaves and blossoms down
-        // each outer face, out of sight from above
-        const lowCorner = Math.min(
-          skinAt(x0, z0),
-          skinAt(x0 + 1, z0),
-          skinAt(x0, z0 + 1),
-          skinAt(x0 + 1, z0 + 1),
-        );
-        const outer = (
-          [
-            [-1, 0],
-            [1, 0],
-            [0, -1],
-            [0, 1],
-          ] as const
-        ).filter(([dx, dz]) => !inside(x + dx, y + dz));
-        if (outer.length > 0) {
-          const columnHeight = Math.max(0.05, lowCorner - 0.02);
-          const column = new THREE.Mesh(
-            new THREE.BoxGeometry(0.96, columnHeight, 0.96),
-            core,
-          );
-          column.position.set(mx, columnHeight / 2, mz);
-          group.add(column);
-        }
-        for (const [dx, dz] of outer) {
-          const facing = Math.atan2(dx, dz);
-          const count = 3 + Math.round(lowCorner * 4);
-          for (let k = 0; k < count; k++) {
-            const flower = rand() < 0.35;
-            const cardSize = flower ? 0.26 + rand() * 0.1 : 0.3 + rand() * 0.12;
-            const along = (rand() - 0.5) * 0.62;
-            const out = 0.39 + rand() * 0.04;
-            (flower ? underPetals : underLeaves).add(
-              x0,
-              z0,
-              new THREE.Vector3(
-                mx + (dx !== 0 ? dx * out : along),
-                Math.max(0.02, lowCorner - 0.03 - cardSize - rand() * 0.3),
-                mz + (dz !== 0 ? dz * out : along),
-              ),
-              new THREE.Euler(
-                0.05 + rand() * 0.2,
-                facing + (rand() - 0.5) * 0.5,
-                (rand() - 0.5) * 0.6,
-                "YXZ",
-              ),
-              cardSize,
-              flower
-                ? pickOf(rand() < 0.5 ? tint.deep : tint.pale)
-                : pickOf(tint.leaves),
-              0.72 + rand() * 0.28,
-              lowCorner - 0.01,
-              {
-                scale: 1.6,
-                push: new THREE.Vector3(dx * 0.3, -0.05, dz * 0.3),
-                droop: 0.3,
-              },
-            );
-          }
-        }
-
-        // The garnish: big leaves and blossoms that crowd the dome at an
-        // angle, hiding its grid, and sink into it as it faces you (tidy,
-        // they're under the skin, out of sight from above)
-        const hidden = lowCorner - 0.04;
-        const leafCount = 4;
-        for (let k = 0; k < leafCount; k++) {
-          const a = rand() * Math.PI * 2;
-          const leafSize = 0.26 + rand() * 0.06;
-          const foot = hidden - leafSize - 0.02;
-          underLeaves.add(
-            x0,
-            z0,
-            new THREE.Vector3(
-              mx + Math.sin(a) * 0.12,
-              foot,
-              mz + Math.cos(a) * 0.12,
-            ),
-            new THREE.Euler(
-              -(0.5 + rand() * 0.5),
-              a,
-              (rand() - 0.5) * 0.4,
-              "YXZ",
-            ),
-            leafSize,
-            pickOf(tint.leaves),
-            0.75 + rand() * 0.25,
-            hidden,
-            {
-              scale: 3 + rand() * 1,
-              push: new THREE.Vector3(
-                Math.sin(a) * 0.3,
-                surface - foot - 0.05,
-                Math.cos(a) * 0.3,
-              ),
-              droop: -0.2,
-            },
-          );
-        }
-        // Whole blossoms and round heads of florets, big and many, at
-        // random over the module and spilling past it, each facing out from
-        // the dome's surface where it sits
-        const blooms = 3;
-        for (let k = 0; k < blooms + 1; k++) {
-          const head = k === blooms;
-          if (head && rand() < 0.4) continue;
-          const tidySize = 0.2;
-          const tidyFoot = new THREE.Vector3(mx, hidden - tidySize - 0.02, mz);
-          const spot = new THREE.Vector3(
-            mx + (rand() - 0.5) * 0.9,
-            0,
-            mz + (rand() - 0.5) * 0.9,
-          );
-          spot.y = skinAt(spot.x, spot.z);
-          const reachBy = 0.3;
-          const normal = new THREE.Vector3(
-            -(
-              skinAt(spot.x + reachBy, spot.z) -
-              skinAt(spot.x - reachBy, spot.z)
-            ) /
-              (2 * reachBy),
-            1,
-            -(
-              skinAt(spot.x, spot.z + reachBy) -
-              skinAt(spot.x, spot.z - reachBy)
-            ) /
-              (2 * reachBy),
-          ).normalize();
-          const elevation = Math.asin(normal.y) + (rand() - 0.5) * 0.5;
-          const yaw = Math.atan2(normal.x, normal.z) + (rand() - 0.5) * 0.9;
-          const scale = (head ? 7 : 5.5) + rand() * 2.5;
-          const lushSize = tidySize * scale;
-          // The card's own "up", to centre the blossom on its spot
-          const up = new THREE.Vector3(
-            -Math.sin(elevation) * Math.sin(yaw),
-            Math.cos(elevation),
-            -Math.sin(elevation) * Math.cos(yaw),
-          );
-          const lushFoot = spot
-            .clone()
-            .addScaledVector(normal, 0.05 + rand() * 0.1)
-            .addScaledVector(up, -0.5 * lushSize);
-          const colour = head
-            ? pickOf(rand() < 0.5 ? tint.pale : tint.deep)
-            : rand() < (isDark ? 0.65 : 0.35)
-              ? pickOf(tint.deep)
-              : pickOf(tint.pale);
-          (head ? underHeads : underBlooms).add(
-            x0,
-            z0,
-            tidyFoot,
-            new THREE.Euler(-elevation, yaw, 0, "YXZ"),
-            tidySize,
-            colour,
-            0.85 + rand() * 0.15,
-            hidden,
-            { scale, push: lushFoot.sub(tidyFoot) },
-          );
-        }
-
-        if (accent !== undefined) {
-          const ball = new THREE.Mesh(
-            new THREE.SphereGeometry(0.27, 16, 12),
-            isDark
-              ? glintsDark[accent % glintsDark.length]
-              : glintsLight[accent % glintsLight.length],
-          );
-          ball.position.set(mx, surface + 0.22, mz);
-          ball.userData.accent = true;
-          group.add(ball);
-          continue;
-        }
-        // A big cupped blossom on a short stem: deep on a dark module, pale
-        // on a light one, leaves (or pale buds) round it
-        blossom(
-          isDark ? darkPetals : lightPetals,
-          x0,
-          z0,
-          {
-            x: mx + (rand() - 0.5) * 0.05,
-            z: mz + (rand() - 0.5) * 0.05,
-            lift: surface + 0.1 + rand() * 0.08,
-            r: 0.46,
-          },
-          isDark ? pickOf(tint.deep) : pickOf(tint.pale),
-          isDark ? 0.8 : 0.93,
-          sunk(),
-        );
-        if (isDark) {
-          for (let k = 0; k < 5; k++) {
-            const a = (k / 5) * Math.PI * 2 + rand() * 0.5;
-            darkLeaves.add(
-              x0,
-              z0,
-              new THREE.Vector3(mx, surface + 0.02, mz),
-              new THREE.Euler(-1.05 - rand() * 0.25, a, 0, "YXZ"),
-              0.44 + rand() * 0.04,
-              pickOf(tint.leaves),
-              0.75 + rand() * 0.25,
-              Number.POSITIVE_INFINITY,
-              sunk(),
-            );
-          }
-        } else {
-          for (let k = 0; k < 2; k++) {
-            const a = rand() * Math.PI * 2;
-            blossom(
-              lightPetals,
-              x0,
-              z0,
-              {
-                x: mx + Math.cos(a) * 0.27,
-                z: mz + Math.sin(a) * 0.27,
-                lift: surface + 0.04,
-                r: 0.15,
-              },
-              pickOf(tint.pale),
-              0.93,
-              sunk(),
-            );
-          }
-        }
+        if (!dark[y]?.[x]) continue;
+        const eye = inEye(x, y);
+        const plate = new THREE.Mesh(bedGeometry, eye ? eyeBed : bed);
+        plate.position.set(x - half + 0.5, 0.02, y - half + 0.5);
+        plate.receiveShadow = true;
+        group.add(plate);
+        if (!eye) cells.push({ x, y });
+        else if (!inEyeMiddle(x, y)) hedgeCells.push({ x, y });
       }
     }
-    for (const [list, material] of [
-      [skin.dark, bed],
-      [skin.pale, paleBed],
-    ] as const) {
-      const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute(
-        "position",
-        new THREE.Float32BufferAttribute(list, 3),
-      );
-      geometry.computeVertexNormals();
-      const mesh = new THREE.Mesh(geometry, material);
-      mesh.receiveShadow = true;
-      group.add(mesh);
+
+    // ---- The blossoms: in colour groups, one kind of flower to a group
+    interface Spot {
+      /** Index into the palette's deep or pale colours */
+      colour: number;
+      deep: boolean;
+      matrix: THREE.Matrix4;
+      picture: number;
+      shade: number;
     }
+    const bloomCount = Math.max(1500, Math.round(cells.length / 0.4));
+    // Smaller blossoms when a long link needs more of them
+    const bloomSize = 2.3 * u * Math.sqrt(1500 / bloomCount) ** 0.8;
+    const groups = Array.from({ length: 22 }, (_, i) => {
+      const sinA = -0.1 + (1.1 * (i + 0.5)) / 22;
+      return {
+        at: domePoint(i * 2.399_96 + 0.7, Math.asin(Math.min(1, sinA))),
+        // Two deep groups to each pale one
+        deep: i % 2 === 0,
+        colour: Math.floor(i / 2) * 2 + (i % 2) * 3,
+        picture: (i * 3 + Math.floor(i / 4)) % BLOSSOMS,
+      };
+    });
+    const spots: Spot[] = [];
+    const low = Math.sin(-0.1);
+    for (let i = 0; i < bloomCount; i++) {
+      const sinA = low + ((1 - low) * (i + 0.5)) / bloomCount;
+      const a = Math.asin(sinA) + (rand() - 0.5) * 0.06;
+      const azimuth = i * 2.399_96 + (rand() - 0.5) * 0.2;
+      const middle = domePoint(azimuth, a, (rand() - 0.3) * 0.7 * u);
+      let nearest = groups[0] as (typeof groups)[number];
+      let best = Number.POSITIVE_INFINITY;
+      for (const one of groups) {
+        const d = one.at.distanceTo(middle) * (0.86 + rand() * 0.28);
+        if (d < best) {
+          best = d;
+          nearest = one;
+        }
+      }
+      const normal = domeNormal(azimuth, a);
+      normal
+        .add(
+          new THREE.Vector3(
+            rand() - 0.5,
+            rand() - 0.5,
+            rand() - 0.5,
+          ).multiplyScalar(0.5),
+        )
+        .normalize();
+      // Lit on top, shaded towards the rim and under it
+      const height = smooth(-0.3, 0.9, sinA);
+      spots.push({
+        matrix: facing(
+          middle,
+          normal,
+          rand() * Math.PI * 2,
+          bloomSize * (0.82 + rand() * 0.4),
+        ),
+        deep: nearest.deep,
+        colour: nearest.colour + (rand() < 0.12 ? 1 : 0),
+        picture: nearest.picture,
+        shade: (0.62 + 0.38 * height) * (0.84 + 0.16 * rand()),
+      });
+    }
+    const deepSpots = spots.filter((s) => s.deep);
+    const paleSpots = spots.filter((s) => !s.deep);
+    // Shuffled, so the blossoms of neighbouring modules come from all over the dome
+    for (let i = deepSpots.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [deepSpots[i], deepSpots[j]] = [
+        deepSpots[j] as Spot,
+        deepSpots[i] as Spot,
+      ];
+    }
+
+    // Leaves between and just under the blossoms
+    const leafCount = Math.max(1100, cells.length * 2 + 200);
+    const leafSize = 3.1 * u * Math.sqrt(1100 / leafCount) ** 0.6;
+    interface LeafSpot {
+      matrix: THREE.Matrix4;
+      shade: number;
+      tone: number;
+    }
+    const leafSpots: LeafSpot[] = [];
+    for (let i = 0; i < leafCount; i++) {
+      const sinA = low + ((1 - low) * (i + 0.5)) / leafCount;
+      const a = Math.asin(sinA);
+      const azimuth = i * 2.399_96 * 1.7 + rand();
+      const normal = domeNormal(azimuth, a);
+      // Lying back along the dome, their tips out between the blossoms
+      const lean = new THREE.Vector3(
+        rand() - 0.5,
+        rand() - 0.2,
+        rand() - 0.5,
+      ).multiplyScalar(1.1);
+      normal.add(lean).normalize();
+      leafSpots.push({
+        matrix: facing(
+          domePoint(azimuth, a, -0.35 * u + rand() * 0.5 * u),
+          normal,
+          rand() * Math.PI * 2,
+          leafSize * (0.8 + rand() * 0.4),
+          0.66,
+        ),
+        shade: (0.5 + 0.5 * smooth(-0.3, 0.9, sinA)) * (0.75 + 0.25 * rand()),
+        tone: Math.floor(rand() * 8),
+      });
+    }
+
+    const flying = Math.min(cells.length, deepSpots.length);
+    const moduleBlooms = new Cards(
+      deepBlooms,
+      cells.length + 8,
+      "dark",
+      bloomShadow,
+      1,
+    );
+    const spareBlooms = new Cards(
+      deepBlooms,
+      deepSpots.length + 8,
+      "under",
+      bloomShadow,
+      1,
+    );
+    const paleCards = new Cards(
+      paleBlooms,
+      paleSpots.length + 400,
+      "under",
+      bloomShadow,
+      1,
+    );
+    const moduleLeaves = new Cards(
+      leaves,
+      cells.length * 2 + hedgeCells.length * 4 + 8,
+      "dark",
+      leafShadow,
+      0.66,
+    );
+    const spareLeaves = new Cards(
+      leaves,
+      leafCount + 400,
+      "under",
+      leafShadow,
+      0.66,
+    );
+    /** What each card is tinted from, to recolour by palette */
+    const tints = new Map<
+      Cards,
+      { colour: number; from: "deep" | "leaves" | "pale"; shade: number }[]
+    >([
+      [moduleBlooms, []],
+      [spareBlooms, []],
+      [paleCards, []],
+      [moduleLeaves, []],
+      [spareLeaves, []],
+    ]);
+    const flat = new THREE.Vector3();
+    /** A card lying flat in a module, reaching from one side to the other */
+    const layFlat = (
+      cards: Cards,
+      cell: { x: number; y: number },
+      quarter: number,
+      layer: number,
+      matrix: THREE.Matrix4,
+      variant: number,
+      tint: { colour: number; from: "deep" | "leaves" | "pale"; shade: number },
+      across = 0.98,
+    ) => {
+      const a = (quarter * Math.PI) / 2;
+      flat.set(
+        cell.x - half + 0.5 + Math.sin(a) * across * 0.5,
+        0.035 + layer * 0.012,
+        cell.y - half + 0.5 + Math.cos(a) * across * 0.5,
+      );
+      const before = cards.count;
+      cards.add(
+        cell.x - half,
+        cell.y - half,
+        flat,
+        new THREE.Euler(-Math.PI / 2, a, 0, "YXZ"),
+        across,
+        0x80_20_30,
+        tint.shade,
+        Number.POSITIVE_INFINITY,
+        { scale: 1, matrix, variant },
+      );
+      if (cards.count > before) tints.get(cards)?.push(tint);
+    };
+    /** A card that shrinks to nothing under a dark module's bed */
+    const tuckAway = (
+      cards: Cards,
+      matrix: THREE.Matrix4,
+      variant: number,
+      tint: { colour: number; from: "deep" | "leaves" | "pale"; shade: number },
+    ) => {
+      const cell = pick(cells);
+      if (!cell) return;
+      const before = cards.count;
+      cards.add(
+        cell.x - half,
+        cell.y - half,
+        new THREE.Vector3(cell.x - half + 0.5, 0.008, cell.y - half + 0.5),
+        new THREE.Euler(-Math.PI / 2, 0, 0, "YXZ"),
+        0.001,
+        0x80_20_30,
+        tint.shade,
+        0.019,
+        { scale: 1, matrix, variant },
+      );
+      if (cards.count > before) tints.get(cards)?.push(tint);
+    };
+    let nextLeaf = 0;
+    for (const [i, cell] of cells.entries()) {
+      const turn = Math.floor(rand() * 4);
+      // Two leaves under each blossom, at right angles
+      for (let k = 0; k < 2; k++) {
+        const leaf = leafSpots[nextLeaf] as LeafSpot;
+        nextLeaf += 1;
+        layFlat(moduleLeaves, cell, turn + k * 2 + 1, k, leaf.matrix, k, {
+          from: "leaves",
+          colour: leaf.tone,
+          shade: leaf.shade,
+        });
+      }
+      const spot = deepSpots[i];
+      if (spot && i < flying) {
+        layFlat(moduleBlooms, cell, turn, 3, spot.matrix, spot.picture, {
+          from: "deep",
+          colour: spot.colour,
+          shade: spot.shade,
+        });
+      }
+    }
+    for (let i = flying; i < deepSpots.length; i++) {
+      const spot = deepSpots[i] as Spot;
+      tuckAway(spareBlooms, spot.matrix, spot.picture, {
+        from: "deep",
+        colour: spot.colour,
+        shade: spot.shade,
+      });
+    }
+    for (const spot of paleSpots) {
+      tuckAway(paleCards, spot.matrix, spot.picture, {
+        from: "pale",
+        colour: spot.colour,
+        shade: 0.9 + 0.1 * spot.shade,
+      });
+    }
+    for (; nextLeaf < leafSpots.length; nextLeaf++) {
+      const leaf = leafSpots[nextLeaf] as LeafSpot;
+      tuckAway(spareLeaves, leaf.matrix, nextLeaf % LEAVES, {
+        from: "leaves",
+        colour: leaf.tone,
+        shade: leaf.shade,
+      });
+    }
+
+    // Ivy over the urn's rim, and petals fallen on the floor round it
+    for (let strand = 0; strand < 11; strand++) {
+      const azimuth = (strand / 11) * Math.PI * 2 + rand() * 0.4;
+      const long = 6 + Math.floor(rand() * 6);
+      for (let k = 0; k < long; k++) {
+        const out = new THREE.Vector3(
+          Math.cos(azimuth + (rand() - 0.5) * 0.5),
+          -0.5 - rand() * 0.6,
+          Math.sin(azimuth + (rand() - 0.5) * 0.5),
+        ).normalize();
+        tuckAway(
+          spareLeaves,
+          facing(
+            new THREE.Vector3(
+              Math.cos(azimuth) * (8.9 * u - k * 0.22 * u),
+              rimY - 0.2 * u - k * 0.62 * u,
+              Math.sin(azimuth) * (8.9 * u - k * 0.22 * u),
+            ),
+            out,
+            rand() * 6,
+            (1.8 - k * 0.08) * u,
+            0.66,
+          ),
+          1,
+          { from: "leaves", colour: strand + k, shade: 0.7 + rand() * 0.3 },
+        );
+      }
+    }
+    for (let i = 0; i < 90; i++) {
+      const azimuth = rand() * Math.PI * 2;
+      const r = (6 + rand() * 9.5) * u;
+      tuckAway(
+        paleCards,
+        facing(
+          new THREE.Vector3(
+            Math.cos(azimuth) * r,
+            0.05 + rand() * 0.03,
+            Math.sin(azimuth) * r,
+          ),
+          new THREE.Vector3(
+            (rand() - 0.5) * 0.3,
+            1,
+            (rand() - 0.5) * 0.3,
+          ).normalize(),
+          rand() * 6,
+          (0.5 + rand() * 0.5) * u,
+        ),
+        i % BLOSSOMS,
+        { from: i % 3 === 0 ? "deep" : "pale", colour: i, shade: 0.95 },
+      );
+    }
+
+    // ---- The finder eyes: a clipped box square round a topiary ball in a planter
+    for (const cell of hedgeCells) {
+      const mx = cell.x - half + 0.5;
+      const mz = cell.y - half + 0.5;
+      const turn = Math.floor(rand() * 4);
+      for (let k = 0; k < 4; k++) {
+        const normal = new THREE.Vector3(
+          (rand() - 0.5) * 1.6,
+          0.5 + rand(),
+          (rand() - 0.5) * 1.6,
+        ).normalize();
+        layFlat(
+          moduleLeaves,
+          cell,
+          turn + k,
+          k,
+          facing(
+            new THREE.Vector3(
+              mx + (rand() - 0.5) * 0.7,
+              0.35 + rand() * 0.75,
+              mz + (rand() - 0.5) * 0.7,
+            ),
+            normal,
+            rand() * 6,
+            1.25 + rand() * 0.5,
+            0.66,
+          ),
+          k % LEAVES,
+          {
+            from: "leaves",
+            colour: Math.floor(rand() * 8),
+            shade: 0.6 + 0.4 * rand(),
+          },
+        );
+      }
+    }
+    for (const eye of eyes) {
+      const pot = new THREE.Group();
+      const box = new THREE.Mesh(
+        new THREE.BoxGeometry(2.96, 1.1, 2.96),
+        planter,
+      );
+      box.position.y = 0.55;
+      const lip = new THREE.Mesh(new THREE.BoxGeometry(3, 0.22, 3), planter);
+      lip.position.y = 1.16;
+      const ball = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.32, 2),
+        hedge,
+      );
+      ball.position.y = 2.35;
+      pot.add(box, lip, ball);
+      for (let k = 0; k < 9; k++) {
+        const a = k * 2.4;
+        const up = 0.15 + ((k * 0.37) % 0.8);
+        const bud = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), rose);
+        bud.position.set(
+          Math.cos(a) * 1.28 * Math.cos(up),
+          2.35 + 1.28 * Math.sin(up),
+          Math.sin(a) * 1.28 * Math.cos(up),
+        );
+        pot.add(bud);
+      }
+      pot.position.set(eye.x + 3.5 - half, 0.02, eye.y + 3.5 - half);
+      pot.traverse((o) => {
+        o.castShadow = true;
+        o.receiveShadow = true;
+      });
+      group.add(pot);
+    }
+
     const cardSets = [
-      darkPetals,
-      darkLeaves,
-      lightPetals,
-      underLeaves,
-      underPetals,
-      underBlooms,
-      underHeads,
+      moduleLeaves,
+      spareLeaves,
+      moduleBlooms,
+      spareBlooms,
+      paleCards,
     ];
     for (const cards of cardSets) {
       cards.finish();
@@ -622,57 +1112,340 @@ export const flowers: SceneDefinition = {
       0,
     );
 
-    // A string of small warm lights spiralling down the dome, and a glowing
-    // bloom on top (they fade as the code faces you)
-    const lights = new THREE.Group();
-    const turns = 3.2;
-    const steps = Math.round(size * 5);
-    for (let i = 0; i <= steps; i++) {
-      const f = i / steps;
-      const a = f * turns * Math.PI * 2;
-      const r = half * (0.1 + 0.85 * f);
-      const x = Math.cos(a) * r;
-      const z = Math.sin(a) * r;
-      const b = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), bulb);
-      b.position.set(x, domeAt(x, z) + 0.3, z);
-      lights.add(b);
-    }
-    lights.userData.keep = true;
-    group.add(lights);
-    const topper = new THREE.Group();
-    for (let ring = 0; ring < 3; ring++) {
-      const count = 7 - ring;
-      for (let k = 0; k < count; k++) {
-        const card = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), glowPetal);
-        card.geometry.translate(0, 0.5, 0);
-        const a = (k / count) * Math.PI * 2 + ring * 0.4;
-        card.rotation.set(-(1.1 - ring * 0.3), a, 0, "YXZ");
-        card.scale.set(0.9 - ring * 0.2, 1.4 - ring * 0.3, 1);
-        topper.add(card);
-      }
-    }
-    topper.position.set(0, height + 0.6, 0);
-    topper.userData.keep = true;
-    group.add(topper);
-
-    // The tile: light patterned floor, and the frame
-    group.add(
-      createTile({
-        floor,
-        half: tile,
-        side: stone,
-        trim: gold,
-      }),
+    // ---- The urn, the dome's dark heart and its shade (gone as it faces you)
+    const urn = new THREE.Mesh(
+      new THREE.LatheGeometry(
+        (
+          [
+            [0, 0],
+            [3.5, 0],
+            [3.7, 0.3],
+            [2.9, 0.7],
+            [2.0, 1.1],
+            [1.8, 1.7],
+            [2.6, 2.3],
+            [5.0, 3.0],
+            [7.2, 3.8],
+            [8.2, 4.5],
+            [8.5, 4.95],
+            [8.0, 5.0],
+            [7.4, 4.6],
+          ] as const
+        ).map(([r, y]) => new THREE.Vector2(r * 1.02 * u, y * 1.9 * u)),
+        56,
+      ),
+      urnStone,
     );
+    urn.castShadow = true;
+    urn.receiveShadow = true;
+    urn.userData.keep = true;
+    group.add(urn);
+    // Its upper half only: the urn shows under the blossoms
+    const heart = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 28, 12, 0, Math.PI * 2, 0, Math.PI * 0.56),
+      core,
+    );
+    heart.scale.set(reach * 0.88, rise * 0.9, reach * 0.88);
+    heart.position.y = rimY;
+    heart.userData.keep = true;
+    group.add(heart);
+    const shadeTone = new THREE.MeshBasicMaterial({
+      map: shadeTexture(),
+      transparent: true,
+      depthWrite: false,
+    });
+    const shade = new THREE.Mesh(
+      new THREE.PlaneGeometry(reach * 2.7, reach * 2.7),
+      shadeTone,
+    );
+    shade.rotation.x = -Math.PI / 2;
+    shade.position.y = 0.016;
+    shade.userData.keep = true;
+    shade.userData.decor = true;
+    group.add(shade);
+    const warm = new THREE.DirectionalLight(0xff_c8_90, 0);
+    warm.position.set(-60, 52, 78);
+    group.add(warm);
+
+    // ---- Glossy berries on the dome; as it faces you some settle on single
+    // modules of their own tone, the rest shrink away
+    const accents = accentCells(
+      dark,
+      createRandom(seedFrom(`flower-accents:${size}`)),
+      (x, y) => !inEye(x, y),
+    );
+    group.userData.accentCount = accents.length;
+    const hung = Math.max(accents.length, 26);
+    const berryShape = new THREE.SphereGeometry(1, 22, 16);
+    interface Berry {
+      at: THREE.Vector3;
+      home?: THREE.Vector3;
+      object: THREE.Mesh;
+      radius: number;
+    }
+    const berries: Berry[] = [];
+    for (let i = 0; i < hung; i++) {
+      const accent = accents[i];
+      const isDark = accent ? accent.dark : rand() < 0.5;
+      const radius = (hung > 40 ? 0.42 : 0.52) * u * (0.85 + rand() * 0.3);
+      const object = new THREE.Mesh(
+        berryShape,
+        (isDark ? berriesDark : berriesLight)[i % SLOTS],
+      );
+      object.castShadow = true;
+      object.userData.keep = true;
+      if (accent) object.userData.accent = true;
+      group.add(object);
+      berries.push({
+        at: domePoint(
+          i * 2.399_96 * 2.3 + 1,
+          Math.asin(low + ((1 - low) * (i + 0.5)) / hung),
+          0.75 * u,
+        ),
+        object,
+        radius,
+        home: accent
+          ? new THREE.Vector3(accent.x - half + 0.5, 0.5, accent.y - half + 0.5)
+          : undefined,
+      });
+    }
+
+    // ---- Butterflies over the dome (they leave as it faces you)
+    const wingMap = wingTexture();
+    const butterflies: { body: THREE.Group; wings: THREE.Mesh[] }[] = [];
+    const wingTones = [0xff_c2_30, 0xff_8a_a8, 0x7a_b8_ff, 0xff_ff_ff];
+    const flock = new THREE.Group();
+    flock.userData.keep = true;
+    for (let i = 0; i < 5; i++) {
+      const body = new THREE.Group();
+      const tone = new THREE.MeshStandardMaterial({
+        map: wingMap,
+        color: wingTones[i % wingTones.length],
+        alphaTest: 0.5,
+        side: THREE.DoubleSide,
+        roughness: 0.6,
+      });
+      const wings: THREE.Mesh[] = [];
+      for (const side of [-1, 1]) {
+        const shape = new THREE.PlaneGeometry(0.5, 0.75);
+        // Half the picture each, hinged at the body
+        shape.translate(side * 0.25, 0, 0);
+        const uv = shape.attributes.uv as THREE.BufferAttribute;
+        for (let k = 0; k < uv.count; k++) {
+          uv.setX(k, side < 0 ? uv.getX(k) * 0.5 : 0.5 + uv.getX(k) * 0.5);
+        }
+        const wing = new THREE.Mesh(shape, tone);
+        wing.rotation.y = side * 0.6;
+        wing.castShadow = true;
+        wings.push(wing);
+        body.add(wing);
+      }
+      const azimuth = Math.PI / 4 + (i - 2) * 0.62 + (rand() - 0.5) * 0.3;
+      const a = 0.25 + rand() * 0.9;
+      body.position.copy(domePoint(azimuth, a, (1.6 + rand() * 2.2) * u));
+      body.rotation.set(-0.9 + rand() * 0.5, rand() * 6, 0, "YXZ");
+      body.scale.setScalar((3 + rand() * 1) * u);
+      flock.add(body);
+      butterflies.push({ body, wings });
+    }
+    group.add(flock);
+
+    // ---- Beside the urn: a watering can, a straw skep, clay pots and a trowel
+    const foot = new THREE.Group();
+    foot.userData.keep = true;
+    const props: THREE.Group[] = [];
+    const front = Math.PI / 2 - (ANGLED.yaw * Math.PI) / 180;
+    const prop = (angle: number, distance: number, turn: number) => {
+      const one = new THREE.Group();
+      one.position.set(
+        Math.cos(front + angle) * distance * u,
+        0.03,
+        Math.sin(front + angle) * distance * u,
+      );
+      // Side on to the view, then its own turn
+      one.rotation.y = -(front + angle + Math.PI / 2) + turn;
+      one.scale.setScalar(u * PROP);
+      props.push(one);
+      foot.add(one);
+      return one;
+    };
+    const part = (
+      to: THREE.Group,
+      geometry: THREE.BufferGeometry,
+      material: THREE.Material,
+      x: number,
+      y: number,
+      z: number,
+    ) => {
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.position.set(x, y, z);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      to.add(mesh);
+      return mesh;
+    };
+    const enamel = standard(0x7f_a8_96, { roughness: 0.35, metalness: 0.2 });
+    const clay = standard(0xc8_6e_48, { roughness: 0.85 });
+    const soil = standard(0x3a_2a_20, { roughness: 1 });
+    const strawMap = strawTexture();
+    strawMap.repeat.set(10, 1);
+    const straw = standard(0xff_ff_ff, { roughness: 0.9, map: strawMap });
+    const steel = standard(0xc8_cc_d0, { roughness: 0.3, metalness: 0.8 });
+    const handleWood = standard(0xa8_74_44, { roughness: 0.7 });
+    {
+      // The watering can, front left
+      const can = prop(-0.5, 12.6, 0.3);
+      part(
+        can,
+        new THREE.CylinderGeometry(1.25, 1.4, 2.5, 24),
+        enamel,
+        0,
+        1.25,
+        0,
+      );
+      part(
+        can,
+        new THREE.TorusGeometry(1.25, 0.09, 8, 28),
+        enamel,
+        0,
+        2.5,
+        0,
+      ).rotation.x = Math.PI / 2;
+      const spout = part(
+        can,
+        new THREE.CylinderGeometry(0.16, 0.3, 2.9, 12),
+        enamel,
+        2.1,
+        1.9,
+        0,
+      );
+      spout.rotation.z = -0.95;
+      const rose2 = part(
+        can,
+        new THREE.CylinderGeometry(0.5, 0.2, 0.4, 14),
+        enamel,
+        3.35,
+        2.78,
+        0,
+      );
+      rose2.rotation.z = -0.95;
+      const handle = part(
+        can,
+        new THREE.TorusGeometry(1.0, 0.11, 8, 20, Math.PI),
+        enamel,
+        -1.25,
+        1.5,
+        0,
+      );
+      handle.rotation.z = Math.PI / 2;
+      const arch = part(
+        can,
+        new THREE.TorusGeometry(1.0, 0.1, 8, 20, Math.PI),
+        enamel,
+        0,
+        2.5,
+        0,
+      );
+      arch.rotation.y = Math.PI / 2;
+    }
+    {
+      // The skep: coils of straw, smaller towards its crown, on a board
+      const skep = prop(0.55, 12.8, 0);
+      part(
+        skep,
+        new THREE.CylinderGeometry(2.3, 2.3, 0.2, 24),
+        handleWood,
+        0,
+        0.1,
+        0,
+      );
+      for (let k = 0; k < 8; k++) {
+        const f = k / 7;
+        const r = 1.85 * Math.cos(f * 1.32) ** 0.7;
+        const coil = part(
+          skep,
+          new THREE.TorusGeometry(r, 0.27, 10, 30),
+          straw,
+          0,
+          0.46 + k * 0.42,
+          0,
+        );
+        coil.rotation.x = Math.PI / 2;
+      }
+      part(skep, new THREE.SphereGeometry(0.42, 12, 10), straw, 0, 3.75, 0);
+      // Its doorway
+      const door = part(
+        skep,
+        new THREE.SphereGeometry(0.34, 10, 8),
+        soil,
+        0,
+        0.55,
+        1.95,
+      );
+      door.scale.set(1.2, 1, 0.4);
+    }
+    {
+      // Clay pots, one inside another, one on its side, and a trowel
+      const pots = prop(0.02, 13.6, 0.2);
+      const potShape = new THREE.CylinderGeometry(0.95, 0.62, 1.4, 20, 1, true);
+      const rimShape = new THREE.CylinderGeometry(1.05, 1.0, 0.3, 20, 1, true);
+      const stand = (x: number, y: number, z: number, scale: number) => {
+        const pot = new THREE.Group();
+        const wall = part(pot, potShape, clay, 0, 0.7, 0);
+        (wall.material as THREE.Material).side = THREE.DoubleSide;
+        part(pot, rimShape, clay, 0, 1.4, 0);
+        part(
+          pot,
+          new THREE.CircleGeometry(0.9, 20),
+          soil,
+          0,
+          1.3,
+          0,
+        ).rotation.x = -Math.PI / 2;
+        pot.position.set(x, y, z);
+        pot.scale.setScalar(scale);
+        pots.add(pot);
+        return pot;
+      };
+      stand(-0.9, 0, 0, 1);
+      stand(-0.9, 0.55, 0, 0.92);
+      const fallen = stand(1.5, 0.82, 0.4, 0.8);
+      fallen.rotation.z = -1.45;
+      const blade = part(
+        pots,
+        new THREE.BoxGeometry(0.5, 0.06, 1.3),
+        steel,
+        0.6,
+        0.05,
+        2.0,
+      );
+      blade.rotation.y = 0.5;
+      const grip = part(
+        pots,
+        new THREE.CylinderGeometry(0.12, 0.14, 1.2, 8),
+        handleWood,
+        0.02,
+        0.14,
+        1.0,
+      );
+      grip.rotation.set(Math.PI / 2, 0, -0.5, "YXZ");
+      grip.rotation.y = 0.5;
+    }
+    group.add(foot);
+
+    // ---- The tile and its frame
+    group.add(createTile({ floor, half: tile, side: stone, trim: gold }));
     const frame = new THREE.Group();
     const frameId = choice?.frame ?? "petals";
-    const deepFrame = tint.deep.map((c) => standard(c, { roughness: 0.6 }));
-    const paleFrame = tint.pale.map((c) => standard(c, { roughness: 0.6 }));
+    const first =
+      PALETTES[choice?.colour ?? "mixed"] ?? (PALETTES.mixed as FlowerPalette);
+    const deepFrame = first.deep.map((c) => standard(c, { roughness: 0.6 }));
+    const paleFrame = first.pale.map((c) => standard(c, { roughness: 0.6 }));
     const frameContext = {
       deep: deepFrame,
       frame,
       gold,
-      leafGreen: standard(tint.leaves[0], {
+      leafGreen: standard(first.leaves[0] as number, {
         roughness: 0.7,
         flatShading: true,
       }),
@@ -691,7 +1464,7 @@ export const flowers: SceneDefinition = {
     group.add(frame);
 
     const framePoints: THREE.Vector3[] = [
-      new THREE.Vector3(0, height + 2.2, 0),
+      new THREE.Vector3(0, rimY + rise + 2.6 * u, 0),
     ];
     for (const [sx, sz] of [
       [1, 1],
@@ -707,117 +1480,126 @@ export const flowers: SceneDefinition = {
     group.userData.framePoints = framePoints;
     group.userData.radius = tile * Math.SQRT2;
     group.userData.faceRadius = tile;
-    group.userData.heightAt = domeAt;
 
-    let glow = GLOW[(choice?.light as LightId) ?? "day"] ?? GLOW.day;
-    let away = 0;
+    // ---- Light, colour and the turn
+    let light: LightId = (choice?.light as LightId) ?? "day";
+    let settle = 0;
     const apply = (time: number) => {
-      const breath = 0.85 + 0.15 * Math.sin(time * 2.1);
-      bulb.emissiveIntensity = glow * breath;
-      bulb.opacity = 1 - away;
-      glowPetal.emissiveIntensity = glow * 0.8 * breath;
-      glowPetal.opacity = 1 - away;
-      lights.visible = away < 0.99;
-      topper.visible = away < 0.99;
-      if (motion) {
-        topper.rotation.y = time * 0.25;
+      warm.intensity = (WARMTH[light] ?? 0) * (1 - smooth(0.1, 0.7, settle));
+      if (motion && settle < 0.001) {
+        for (const [i, butterfly] of butterflies.entries()) {
+          const beat = 0.75 + 0.6 * Math.sin(time * 9 + i * 1.7);
+          (butterfly.wings[0] as THREE.Mesh).rotation.y = -beat;
+          (butterfly.wings[1] as THREE.Mesh).rotation.y = beat;
+        }
       }
     };
-    // The pale skin is leaf green at an angle (the whole dome one leafy
-    // body) and turns pale as it faces you
-    const skinAngled = new THREE.Color();
-    const skinFaced = new THREE.Color();
-    let skinTurn = 0;
-    const applySkin = () => {
-      paleBed.color.copy(skinAngled).lerp(skinFaced, skinTurn);
-      paleBed.emissive.copy(skinFaced);
+    const place = () => {
+      const e = settle;
+      for (const berry of berries) {
+        const { object, at, home, radius } = berry;
+        if (home) {
+          object.position.lerpVectors(at, home, e);
+          object.position.y += Math.sin(Math.PI * e) * 2.5 * u;
+          object.scale.setScalar(radius + (0.42 - radius) * e);
+          if (e > 0.999) object.position.y = 0.05 + 0.42;
+        } else {
+          object.position.copy(at);
+          object.scale.setScalar(Math.max(0.0001, radius * (1 - e)));
+          object.visible = e < 0.99;
+        }
+      }
+      const stay = 1 - e;
+      for (const one of props) {
+        one.scale.setScalar(Math.max(0.0001, u * PROP * stay));
+      }
+      foot.visible = e < 0.99;
+      flock.scale.setScalar(Math.max(0.0001, 1 - smooth(0, 0.5, e)));
+      flock.visible = e < 0.5;
+      shadeTone.opacity = 1 - smooth(0, 0.5, e);
+      shade.visible = e < 0.5;
+      const left = 1 - smooth(0, 0.6, e);
+      urn.scale.set(1, Math.max(0.0001, left), 1);
+      urn.visible = left > 0.01;
+      heart.scale
+        .set(reach * 0.88, rise * 0.9, reach * 0.88)
+        .multiplyScalar(Math.max(0.0001, left));
+      heart.visible = left > 0.01;
     };
-    // The cards' tone comes from the palette through their instance colours
+    const colour = new THREE.Color();
     const recolour = (p: FlowerPalette) => {
-      const colour = new THREE.Color();
-      const reRoll = createRandom(seedFrom(`flower-tones:${size}`));
-      for (const [cards, list, from] of [
-        [darkPetals, p.deep, 0.75],
-        [darkLeaves, p.leaves, 0.75],
-        [lightPetals, p.pale, 0.93],
-        // Livelier greens for the leaves only seen at an angle
-        [
-          underLeaves,
-          p.leaves.map((c) => new THREE.Color(c).multiplyScalar(1.8).getHex()),
-          0.7,
-        ],
-        [underPetals, [...p.deep, ...p.pale], 0.72],
-        [underBlooms, [...p.deep, ...p.pale, ...p.pale], 0.85],
-        [underHeads, [...p.pale, ...p.deep], 0.88],
-      ] as const) {
-        for (let i = 0; i < cards.count; i++) {
+      for (const [cards, list] of tints) {
+        for (const [i, tint] of list.entries()) {
+          const from = p[tint.from];
           colour
-            .setHex(list[Math.floor(reRoll() * list.length)] as number)
-            .multiplyScalar(from + reRoll() * (1 - from));
+            .setHex(from[tint.colour % from.length] as number)
+            .multiplyScalar(tint.shade);
           cards.mesh.setColorAt(i, colour);
         }
         if (cards.mesh.instanceColor) {
           cards.mesh.instanceColor.needsUpdate = true;
         }
       }
-      skinAngled.setHex(p.leaves[0] as number);
-      skinFaced.setHex(p.pale[0] as number);
-      applySkin();
-      bed.color.setHex(p.leaves[0]);
+      bed.color.setHex(p.leaves[0] as number);
+      eyeBed.color.setHex(p.leaves[0] as number);
+      hedge.color.setHex(p.leaves[1 % p.leaves.length] as number);
+      core.color.setHex(p.leaves[0] as number).multiplyScalar(0.8);
+      rose.color.setHex(p.deep[0] as number);
       stone.color.setHex(p.stone);
+      // The planters: the first deep colour, deepened until it's a dark module's tone
+      planter.color.setHex(p.deep[0] as number);
+      for (let i = 0; i < 40; i++) {
+        colour.copy(planter.color).convertLinearToSRGB();
+        if (0.299 * colour.r + 0.587 * colour.g + 0.114 * colour.b <= 0.17)
+          break;
+        planter.color.multiplyScalar(0.93);
+      }
       deepFrame.forEach((m, i) => {
-        m.color.setHex(p.deep[i % p.deep.length]);
+        m.color.setHex(p.deep[i % p.deep.length] as number);
       });
       paleFrame.forEach((m, i) => {
-        m.color.setHex(p.pale[i % p.pale.length]);
+        m.color.setHex(p.pale[i % p.pale.length] as number);
       });
-      // The lightest a dark card can be (shades only darken it)
-      let lightest = 0;
-      for (const c of [...p.deep, ...p.leaves]) {
-        colour.setHex(c).convertLinearToSRGB();
-        lightest = Math.max(
-          lightest,
-          0.299 * colour.r + 0.587 * colour.g + 0.114 * colour.b,
-        );
+      for (let i = 0; i < SLOTS; i++) {
+        // Berries: a deep colour as it is, and a pale one warmed to a pearl
+        berriesDark[i]?.color.setHex(p.deep[i % p.deep.length] as number);
+        berriesLight[i]?.color.setHex(p.pale[i % p.pale.length] as number);
       }
-      group.userData.decorLightness = lightest;
     };
     group.userData.applyOptions = (options: {
       colour: string;
       light: LightId;
     }) => {
-      recolour(PALETTES[options.colour] ?? PALETTES.mixed);
-      glow = GLOW[options.light] ?? GLOW.day;
+      recolour(PALETTES[options.colour] ?? (PALETTES.mixed as FlowerPalette));
+      light = options.light;
       apply(0);
     };
+    group.userData.onTurn = (t: number) => {
+      flatness.value = smooth(0.5, 0.92, t);
+      // The blossoms leave the dome for their modules over the middle of the turn
+      tidy.value = smooth(0.1, 0.9, t);
+      settle = smooth(0.12, 0.9, t);
+      bed.opacity = smooth(0.5, 0.86, t);
+      // Facing you, the berries go matte: with the light and the eye both
+      // straight above, a gloss would put a white spot on a dark module
+      for (const material of glossies) {
+        material.clearcoat = (GLOSS[light] ?? 1) * (1 - flatness.value);
+        material.roughness = 0.22 + 0.78 * flatness.value;
+        material.envMapIntensity = 1.5 * (1 - flatness.value);
+      }
+      for (const material of berriesLight) {
+        material.emissive.setHex(0xff_c8_70);
+        material.emissiveIntensity = (GLOW[light] ?? 0) * (1 - flatness.value);
+      }
+      place();
+      apply(0);
+    };
+    group.userData.onFrame = (time: number) => apply(time);
     group.userData.applyOptions({
       colour: choice?.colour ?? "mixed",
       light: (choice?.light as LightId) ?? "day",
     });
-    group.userData.onTurn = (t: number) => {
-      const f = Math.min(1, Math.max(0, (t - 0.5) / 0.42));
-      flatness.value = f * f * (3 - 2 * f);
-      // The cards tidy into their modules over the middle of the turn
-      const g = Math.min(1, Math.max(0, (t - 0.3) / 0.55));
-      tidy.value = g * g * (3 - 2 * g);
-      const k = Math.min(1, Math.max(0, (t - 0.45) / 0.45));
-      skinTurn = k * k * (3 - 2 * k);
-      applySkin();
-      // Facing you, the baubles go matte: with the light and the eye both
-      // straight above, a gloss would put a white spot on a dark module.
-      // And the pale parts glow a touch, so they stay light in any light
-      for (const glossy of [...glintsDark, ...glintsLight]) {
-        glossy.clearcoat = 0.9 * (1 - flatness.value);
-        glossy.roughness = 0.24 + 0.76 * flatness.value;
-      }
-      for (const lightPart of [palePetals, paleBed]) {
-        lightPart.emissiveIntensity = 0.38 * flatness.value;
-      }
-      // The lights and the topper settle away over the last part of the turn
-      away = Math.min(1, Math.max(0, (t - 0.55) / 0.35));
-      apply(0);
-    };
-    group.userData.onFrame = (time: number) => apply(time);
+    group.userData.onTurn(0);
     return group;
   },
 };
