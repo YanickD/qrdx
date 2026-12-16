@@ -1897,6 +1897,10 @@
       "pizza": {
         "name": "Pizza",
         "line": "A pizza propped on its wooden peel, one slice lifted on strings of cheese; the pepperoni, olives and basil are the code."
+      },
+      "diwali": {
+        "name": "Diwali lamps",
+        "line": "A tall brass lamp ringed by rows of clay lamps on a rangoli; the lamps, petals and marigolds are the code."
       }
     },
     "editor": {
@@ -1992,6 +1996,14 @@
           "funghi": "Mushroom",
           "olive": "Olive",
           "noir": "Noir"
+        },
+        "diwali": {
+          "mixed": "Mixed",
+          "kumkum": "Kumkum red",
+          "peacock": "Peacock",
+          "marigold": "Marigold",
+          "jewel": "Jewel",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2029,6 +2041,11 @@
           "gingham": "Checked cloth",
           "tomatoes": "Tomatoes and basil",
           "board": "Wooden board"
+        },
+        "diwali": {
+          "garland": "Marigold garland",
+          "lamps": "Row of lamps",
+          "rangoli": "Rangoli border"
         }
       }
     },

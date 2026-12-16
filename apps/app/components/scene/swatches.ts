@@ -66,4 +66,12 @@ export const SWATCHES: Record<
     olive: ["#1c1826", "#f8f6fb", "#6a4a8a"],
     noir: ["#1e1b1c", "#f8f4ec", "#c8281e"],
   },
+  diwali: {
+    mixed: ["#7a1048", "#fff8ee", "#e8a020"],
+    kumkum: ["#7a1030", "#fff5f0", "#d8283a"],
+    peacock: ["#103a5a", "#f3fbf8", "#1a8a8a"],
+    marigold: ["#7a3208", "#fff8e6", "#f08a1c"],
+    jewel: ["#4a146a", "#f9f5fd", "#7a3ac8"],
+    noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
+  },
 };
