@@ -547,16 +547,11 @@ export function createPieceKit<P extends KitPalette>(
    * the props (`spots`: angle from the front, distance and radius in u).
    * `place(x, z, across)` puts one; `across` is its room, at most `most`.
    */
-  const strew = (
-    count: number,
-    inner: number,
-    spots: readonly (readonly [number, number, number])[],
-    most: number,
-    place: (x: number, z: number, across: number) => void,
-  ) => {
-    const reach = quietHalf(size) - 0.7;
-    const free = (x: number, z: number) =>
-      Math.max(Math.abs(x), Math.abs(z)) < reach &&
+  /** Is a floor point free: inside the quiet zone's edge, outside `inner`, clear of the eyes and the props? */
+  const clearOf =
+    (inner: number, spots: readonly (readonly [number, number, number])[]) =>
+    (x: number, z: number) =>
+      Math.max(Math.abs(x), Math.abs(z)) < quietHalf(size) - 0.7 &&
       Math.hypot(x, z) > inner &&
       !spots.some(
         ([angle, far, radius]) =>
@@ -573,15 +568,29 @@ export function createPieceKit<P extends KitPalette>(
           z > e.y - half - 0.7 &&
           z < e.y - half + 7.7,
       );
-    const area =
-      (reach * 2) ** 2 -
-      Math.PI * inner * inner -
-      3 * 8.4 * 8.4 -
-      spots.reduce((sum, spot) => sum + Math.PI * (spot[2] * u) ** 2, 0);
-    const across = Math.min(
-      most,
-      Math.sqrt((Math.max(area, 40) * 0.8) / Math.max(1, count)),
+  /** The floor's free area for `clearOf(inner, spots)`, roughly (world units, squared). */
+  const clearArea = (
+    inner: number,
+    spots: readonly (readonly [number, number, number])[],
+  ) =>
+    Math.max(
+      40,
+      ((quietHalf(size) - 0.7) * 2) ** 2 -
+        Math.PI * inner * inner -
+        3 * 8.4 * 8.4 -
+        spots.reduce((sum, spot) => sum + Math.PI * (spot[2] * u) ** 2, 0),
     );
+  const strew = (
+    count: number,
+    inner: number,
+    spots: readonly (readonly [number, number, number])[],
+    most: number,
+    place: (x: number, z: number, across: number) => void,
+  ) => {
+    const reach = quietHalf(size) - 0.7;
+    const free = clearOf(inner, spots);
+    const area = clearArea(inner, spots);
+    const across = Math.min(most, Math.sqrt((area * 0.8) / Math.max(1, count)));
     for (let x = -reach; x < reach; x += across) {
       for (let z = -reach; z < reach; z += across) {
         const px = x + (0.5 + (rand() - 0.5) * 0.5) * across;
@@ -880,6 +889,8 @@ export function createPieceKit<P extends KitPalette>(
     body,
     borderCells,
     cells,
+    clearArea,
+    clearOf,
     darkSpots,
     eyeDark,
     eyes,

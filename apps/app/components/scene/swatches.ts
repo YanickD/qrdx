@@ -58,4 +58,12 @@ export const SWATCHES: Record<
     indigo: ["#1c2458", "#f6f8fd", "#5e3a10"],
     noir: ["#1e1c1a", "#faf6ee", "#d6b05a"],
   },
+  pizza: {
+    mixed: ["#6a1410", "#fffaf2", "#2e6b22"],
+    pepperoni: ["#6a1410", "#fff6f0", "#c8281e"],
+    verde: ["#24481a", "#f8fbee", "#6a9a2a"],
+    funghi: ["#4a3018", "#fbf6ea", "#b5793f"],
+    olive: ["#1c1826", "#f8f6fb", "#6a4a8a"],
+    noir: ["#1e1b1c", "#f8f4ec", "#c8281e"],
+  },
 };

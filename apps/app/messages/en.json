@@ -1893,6 +1893,10 @@
       "samosa": {
         "name": "Samosa plate",
         "line": "A brass plate heaped with samosas, with chutney and a tumbler of chai; the samosas and marigolds are the code."
+      },
+      "pizza": {
+        "name": "Pizza",
+        "line": "A pizza propped on its wooden peel, one slice lifted on strings of cheese; the pepperoni, olives and basil are the code."
       }
     },
     "editor": {
@@ -1980,6 +1984,14 @@
           "tamarind": "Tamarind",
           "indigo": "Indigo",
           "noir": "Noir"
+        },
+        "pizza": {
+          "mixed": "Mixed",
+          "pepperoni": "Pepperoni",
+          "verde": "Basil",
+          "funghi": "Mushroom",
+          "olive": "Olive",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2012,6 +2024,11 @@
           "marigolds": "Marigold garland",
           "blockprint": "Block print",
           "leaf": "Banana leaf"
+        },
+        "pizza": {
+          "gingham": "Checked cloth",
+          "tomatoes": "Tomatoes and basil",
+          "board": "Wooden board"
         }
       }
     },
