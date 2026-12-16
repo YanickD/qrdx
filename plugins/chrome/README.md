@@ -14,7 +14,7 @@ A Manifest V3 extension that shows a styled QR code for the current tab, any lin
 
 **Microsoft Edge and Opera:** QRdx isn't in their own stores yet. Open the same [Chrome Web Store listing](https://chromewebstore.google.com/detail/bpepiomjdoicpmbihlohodghdglkhicc): Edge shows **Add to Chrome** and Opera shows **Add to Opera**.
 
-**Firefox:** not on addons.mozilla.org yet. Load it from source (below); Firefox keeps a temporary add-on until it restarts.
+**Firefox:** get it from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/qrdx-qr-code-for-this-page/) (Firefox 140 or later, desktop). Click **Add to Firefox**, then pin QRdx from the Extensions button. It's free and needs no account.
 
 **Safari on a Mac:** not on the Mac App Store yet. Build [`plugins/safari`](../safari/README.md) until the Mac App Store listing is live (macOS 13 and Safari 17 or later; building needs Xcode 27). Without an Apple Developer signature, Safari shows the build only while Settings > Developer > "Allow unsigned extensions" is on.
 

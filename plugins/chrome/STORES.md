@@ -121,6 +121,8 @@ Sources: [Publishing guidelines](https://help.opera.com/en/extensions/publishing
 
 ## Firefox Add-ons (AMO)
 
+Listing: https://addons.mozilla.org/en-US/firefox/addon/qrdx-qr-code-for-this-page/ (live, version 0.0.4 on 16 December 2026; add-on 3164336, slug `qrdx-qr-code-for-this-page`).
+
 Packages: `qrdx-firefox-<version>.zip` (built from `dist-firefox/`) and `qrdx-firefox-source-<version>.zip` (the source package AMO asks for, since the JavaScript is bundled and minified). Add-on id `extension@qrdx.dev`, Firefox 140 or later, desktop only.
 
 | Field | Requirement | QRdx |
