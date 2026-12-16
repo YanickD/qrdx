@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import type { LightId } from "../catalog";
 import { flattenAsItFaces } from "../flatten";
-import { accentCells, finderOrigins } from "../qr-layout";
+import { accentCells, finderOrigins, functionMask } from "../qr-layout";
 import { createRandom, seedFrom } from "../random";
 import {
   clothTexture,
@@ -43,7 +43,9 @@ interface CakePalette {
 
 const PALETTES: Record<string, CakePalette> = {
   mixed: {
-    darks: [0x3b_24_18, 0x5a_14_24, 0x1f_25_50, 0x1f_3a_22, 0x2a_16_12],
+    darks: [
+      0x3b_24_18, 0x6a_14_28, 0x22_2a_6a, 0x1f_48_26, 0x4a_1c_5c, 0x2a_16_12,
+    ],
     icing: 0xfa_f3_ea,
     sides: [0xf7_d6_de, 0xd6_ef_e2, 0xf6_e8_b8, 0xe6_dc_f6],
     ribbon: 0xc0_56_6a,
@@ -160,8 +162,10 @@ function linenTexture(): THREE.CanvasTexture {
 /** How much brighter the dark pieces are at an angle than facing you. */
 const LIFT = 2.3;
 /** Facing you, the pieces' own tones are lifted and held between these (linear). */
-const FACED_LIFT = 1.3;
-const FACED_RANGE: [number, number] = [0.03, 0.085];
+const FACED_LIFT = 4.2;
+const FACED_RANGE: [number, number] = [0.07, 0.17];
+/** A candle's flame down on the code: a small warm dot in a corner of a dark module. */
+const FLAME_FACED = 0.14;
 /** The warm fill beside the sun at an angle, by light. */
 const WARMTH: Record<LightId, number> = { day: 0.6, golden: 0.3, night: 0 };
 /** How glossy the dragées are, by light. */
@@ -372,8 +376,8 @@ function haloTexture(): THREE.CanvasTexture {
 }
 
 /** A piece's card: a low dome over its round picture, moved along z only (see Cards). */
-function domeShape(): THREE.BufferGeometry {
-  const geometry = new THREE.PlaneGeometry(1, 1, 8, 8);
+function domeShape(segments: number): THREE.BufferGeometry {
+  const geometry = new THREE.PlaneGeometry(1, 1, segments, segments);
   geometry.translate(0, 0.5, 0);
   const position = geometry.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < position.count; i++) {
@@ -626,15 +630,6 @@ export const cake: SceneDefinition = {
       );
       stick.position.x = x;
       stick.position.z = z;
-      const light = add(
-        new THREE.SphereGeometry(0.2 * u, 8, 8),
-        flame,
-        crown + tall + 0.3 * u,
-      );
-      light.position.x = x;
-      light.position.z = z;
-      light.scale.y = 1.8;
-      light.castShadow = false;
       candleSpots.push(x, crown + tall + 0.34 * u, z);
     }
     const pointScale = 1 / Math.tan((ANGLED.fov / 2) * (Math.PI / 180));
@@ -879,8 +874,12 @@ export const cake: SceneDefinition = {
             tier.r + 0.06 * u,
             tier.foot + 0.95 * u + (row + 0.5) * pitch * 0.86,
             pitch * (deep ? 0.66 : 0.5),
-            deep ? TRUFFLE : BLUEBERRY,
-            deep ? row : column,
+            deep
+              ? ([TRUFFLE, RASPBERRY, BLUEBERRY, TRUFFLE, BLUEBERRY, ROSETTE][
+                  (row * 2 + column) % 6
+                ] as number)
+              : BLUEBERRY,
+            deep ? row * 2 + column : column,
           );
         }
       }
@@ -894,13 +893,17 @@ export const cake: SceneDefinition = {
       ];
     }
 
+    // Fewer facets a piece when a long link needs thousands of them
+    const facets =
+      cells.length + darkSpots.length + paleSpots.length > 2400 ? 3 : 4;
     const modulePieces = new Cards(
       darkPieces,
       cells.length + borderCells.length + 8,
       "dark",
       pieceShadow,
       1,
-      domeShape(),
+      // A shape of its own each: the cards' poses are attributes on it
+      domeShape(facets),
     );
     const sparePieces = new Cards(
       darkPieces,
@@ -908,7 +911,8 @@ export const cake: SceneDefinition = {
       "under",
       pieceShadow,
       1,
-      domeShape(),
+      // A shape of its own each: the cards' poses are attributes on it
+      domeShape(facets),
     );
     const paleCards = new Cards(
       palePieces,
@@ -916,7 +920,8 @@ export const cake: SceneDefinition = {
       "under",
       pieceShadow,
       1,
-      domeShape(),
+      // A shape of its own each: the cards' poses are attributes on it
+      domeShape(facets),
     );
     /** What each card is tinted from, to recolour by palette */
     const tints = new Map<
@@ -933,9 +938,9 @@ export const cake: SceneDefinition = {
       const quarter = Math.floor(rand() * 4);
       const a = (quarter * Math.PI) / 2;
       flat.set(
-        cell.x - half + 0.5 + Math.sin(a) * 0.49,
+        cell.x - half + 0.5 + Math.sin(a) * 0.45,
         0.04,
-        cell.y - half + 0.5 + Math.cos(a) * 0.49,
+        cell.y - half + 0.5 + Math.cos(a) * 0.45,
       );
       const before = modulePieces.count;
       modulePieces.add(
@@ -943,7 +948,7 @@ export const cake: SceneDefinition = {
         cell.y - half,
         flat,
         new THREE.Euler(-Math.PI / 2, a, 0, "YXZ"),
-        0.98,
+        0.9,
         0x3b_24_18,
         spot.shade,
         Number.POSITIVE_INFINITY,
@@ -1059,8 +1064,77 @@ export const cake: SceneDefinition = {
       (x, y) => !inEye(x, y),
     );
     group.userData.accentCount = accents.length;
+    // ---- The candles' flames: alight on the cake; as it faces you each
+    // comes down to a small warm dot in a corner of a dark module, in a ring
+    // round the middle of the code (never on a fixed pattern or under a
+    // dragée). The top-view test checks each is inside a dark module.
+    const flames = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(1, 10, 8),
+      flame,
+      candleSpots.length / 3,
+    );
+    flames.frustumCulled = false;
+    flames.userData.keep = true;
+    flames.userData.decor = true;
+    flames.userData.cardRole = "dark";
+    group.add(flames);
+    const fixed = functionMask(dark);
+    const taken = new Set(accents.map((a) => `${a.x},${a.y}`));
+    const flameCells = cells.filter(
+      (c) => !(fixed[c.y]?.[c.x] || taken.has(`${c.x},${c.y}`)),
+    );
+    const flameSpots: THREE.Vector3[] = [];
+    const flameHomes: (THREE.Vector3 | undefined)[] = [];
+    for (let i = 0; i < flames.count; i++) {
+      flameSpots.push(new THREE.Vector3().fromArray(candleSpots, i * 3));
+      const a = (i / flames.count) * Math.PI * 2 + 0.3;
+      const tx = half - 0.5 + Math.cos(a) * size * 0.17;
+      const ty = half - 0.5 + Math.sin(a) * size * 0.17;
+      let best: { x: number; y: number } | undefined;
+      let near = Number.POSITIVE_INFINITY;
+      for (const c of flameCells) {
+        const d = Math.hypot(c.x - tx, c.y - ty);
+        if (d < near && !taken.has(`${c.x},${c.y}`)) {
+          near = d;
+          best = c;
+        }
+      }
+      if (best) {
+        taken.add(`${best.x},${best.y}`);
+        flameHomes.push(
+          new THREE.Vector3(
+            best.x - half + 0.5 + (i % 2 === 0 ? -0.3 : 0.3),
+            0.2,
+            best.y - half + 0.5 + (i % 4 < 2 ? -0.3 : 0.3),
+          ),
+        );
+      } else {
+        flameHomes.push(undefined);
+      }
+    }
+    const flameAt = new THREE.Vector3();
+    const flameMatrix = new THREE.Matrix4();
+    const flameSize = new THREE.Vector3();
+    const upright = new THREE.Quaternion();
+    /** The flames on their candles (0) or down on their modules (1) */
+    const placeFlames = (e: number) => {
+      for (const [i, spot] of flameSpots.entries()) {
+        const home = flameHomes[i];
+        if (home) {
+          flameAt.lerpVectors(spot, home, e);
+          flameAt.y += Math.sin(Math.PI * e) * 2.2 * u;
+          const wide = 0.2 * u + (FLAME_FACED - 0.2 * u) * e;
+          flameSize.set(wide, 0.36 * u + (FLAME_FACED - 0.36 * u) * e, wide);
+        } else {
+          flameAt.copy(spot);
+          flameSize.setScalar(Math.max(0.000_01, 0.2 * u * (1 - e)));
+        }
+        flames.setMatrixAt(i, flameMatrix.compose(flameAt, upright, flameSize));
+      }
+      flames.instanceMatrix.needsUpdate = true;
+    };
     const hung = Math.max(accents.length, 22);
-    const beadShape = new THREE.SphereGeometry(1, 20, 14);
+    const beadShape = new THREE.SphereGeometry(1, 14, 9);
     interface Bead {
       at: THREE.Vector3;
       home?: THREE.Vector3;
@@ -1359,7 +1433,9 @@ export const cake: SceneDefinition = {
         ? 0.88 + 0.08 * Math.sin(time * 7.3) + 0.04 * Math.sin(time * 13.1)
         : 1;
       const left = 1 - smooth(0, 0.5, settle);
-      flame.emissiveIntensity = (GLOW[light] ?? GLOW.day) * flicker * left;
+      // Down on their modules the flames keep a steady glow, under the bloom
+      flame.emissiveIntensity =
+        (GLOW[light] ?? GLOW.day) * flicker * (1 - settle) + 1.5 * settle;
       halo.opacity = (light === "day" ? 0.45 : 0.34) * flicker * left;
       warm.intensity = (WARMTH[light] ?? 0) * (1 - smooth(0.1, 0.7, settle));
     };
@@ -1382,6 +1458,7 @@ export const cake: SceneDefinition = {
         one.scale.setScalar(Math.max(0.0001, u * PROP * (1 - e)));
       }
       foot.visible = e < 0.99;
+      placeFlames(e);
       // The cake sinks into the cloth as its pieces leave it
       const left = 1 - smooth(0.05, 0.62, e);
       body.scale.set(1, Math.max(0.0001, left), 1);

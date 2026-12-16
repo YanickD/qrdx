@@ -39,30 +39,32 @@ function macaron(
   r: number,
   shell: THREE.Material,
   filling: THREE.Material,
+  /** Sides round (fewer when a long link's band holds hundreds of them) */
+  sides = 14,
 ): THREE.Group {
   const group = new THREE.Group();
   const lower = new THREE.Mesh(
-    new THREE.CylinderGeometry(r, r * 0.92, r * 0.42, 24),
+    new THREE.CylinderGeometry(r, r * 0.92, r * 0.42, sides),
     shell,
   );
   lower.position.y = r * 0.21;
   group.add(lower);
   // The "foot": a ruffled ring just above the lower shell
   const foot = new THREE.Mesh(
-    new THREE.TorusGeometry(r * 0.94, r * 0.07, 5, 24),
+    new THREE.TorusGeometry(r * 0.94, r * 0.07, 4, sides),
     shell,
   );
   foot.rotation.x = Math.PI / 2;
   foot.position.y = r * 0.44;
   group.add(foot);
   const fill = new THREE.Mesh(
-    new THREE.CylinderGeometry(r * 0.9, r * 0.9, r * 0.2, 24),
+    new THREE.CylinderGeometry(r * 0.9, r * 0.9, r * 0.2, sides, 1, true),
     filling,
   );
   fill.position.y = r * 0.55;
   group.add(fill);
   const upper = new THREE.Mesh(
-    new THREE.SphereGeometry(r, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.SphereGeometry(r, sides, 5, 0, Math.PI * 2, 0, Math.PI / 2),
     shell,
   );
   upper.scale.set(1, 0.42, 1);
@@ -118,6 +120,7 @@ export function frameMacarons(ctx: CakeFrameContext) {
         0.46 + rand() * 0.04,
         pastels[(i + row * 2) % pastels.length],
         pearl,
+        size > 33 ? 10 : 14,
       );
       m.position.set(p.x, 0, p.y);
       m.rotation.y = rand() * Math.PI;
@@ -359,6 +362,67 @@ export function clothTexture(
         context.stroke();
         context.restore();
       }
+    }
+    // A lace doily under the cake, as wide as the code: scalloped rings with
+    // eyelets and loops of petals between them, in pale rose and gilt (light
+    // values only: it lies on the light modules)
+    {
+      const R = (size / 2) * unit * 0.97;
+      context.save();
+      context.translate(px / 2, px / 2);
+      const rose = "rgba(222,150,142,0.5)";
+      const gilt = "rgba(200,156,84,0.55)";
+      for (const [k, f] of [1, 0.74, 0.48, 0.24].entries()) {
+        const r = R * f;
+        // A soft band, then its two fine edges
+        context.strokeStyle = "rgba(244,200,192,0.42)";
+        context.lineWidth = unit * 0.5;
+        context.beginPath();
+        context.arc(0, 0, r - unit * 0.3, 0, Math.PI * 2);
+        context.stroke();
+        context.strokeStyle = k % 2 === 0 ? gilt : rose;
+        context.lineWidth = 3;
+        context.beginPath();
+        context.arc(0, 0, r - unit * 0.58, 0, Math.PI * 2);
+        context.stroke();
+        // Scallops along its outer edge, an eyelet in each
+        const scallops = Math.max(
+          8,
+          Math.round((r * 2 * Math.PI) / (unit * 1.5)),
+        );
+        for (let i = 0; i < scallops; i++) {
+          const a = (i / scallops) * Math.PI * 2;
+          const cx = Math.cos(a) * r;
+          const cy = Math.sin(a) * r;
+          context.strokeStyle = k % 2 === 0 ? rose : gilt;
+          context.beginPath();
+          context.arc(cx, cy, unit * 0.62, a - Math.PI / 2, a + Math.PI / 2);
+          context.stroke();
+          context.beginPath();
+          context.arc(cx, cy, unit * 0.17, 0, Math.PI * 2);
+          context.stroke();
+        }
+        // Loops of petals reaching in towards the next ring
+        const petals = Math.max(6, Math.round(scallops / 2));
+        for (let i = 0; i < petals; i++) {
+          context.save();
+          context.rotate(((i + 0.5) / petals) * Math.PI * 2);
+          context.strokeStyle = rose;
+          context.beginPath();
+          context.ellipse(
+            0,
+            r - unit * 1.6,
+            unit * 0.5,
+            unit * 0.95,
+            0,
+            0,
+            Math.PI * 2,
+          );
+          context.stroke();
+          context.restore();
+        }
+      }
+      context.restore();
     }
     // Lace round the quiet zone: a scalloped edge with eyelets, all white
     const q = quietHalf(size);
