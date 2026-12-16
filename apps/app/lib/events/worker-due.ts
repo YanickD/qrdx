@@ -2,10 +2,11 @@ import "server-only";
 
 import { redis } from "@repo/rate-limit";
 
-// When is the webhook worker (/api/cron/webhooks) next needed? GitHub Actions
-// calls it every few minutes with ?source=github. Those calls check this
-// Upstash marker first and return without touching Postgres while nothing is
-// due, so Neon can scale to zero between real work.
+// When is the webhook worker (/api/cron/webhooks) next needed? Its frequent
+// callers (an Upstash QStash schedule with the header X-QRdx-Cron: frequent
+// every 5 minutes, and GitHub Actions with ?source=github as a backup) check
+// this Upstash marker first and return without touching Postgres while
+// nothing is due, so Neon can scale to zero between real work.
 //
 // The marker is one sorted set, scored by epoch ms:
 // - "m:<minute>": work scheduled for that minute (a delivery retry, a scan

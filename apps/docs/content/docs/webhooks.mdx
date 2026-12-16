@@ -263,15 +263,15 @@ You subscribed with a browser session. Confirm it's you in QRdx and retry within
 
 ## Self-hosting
 
-Deliveries are sent right away; retries and scan batches whose minute has ended are sent by a scheduled job. QRdx runs it every 5 minutes from a GitHub Actions workflow, which works on Vercel's free Hobby plan, and `apps/app/vercel.json` also runs it in full once a day. GitHub can start scheduled runs late, so expect retries within a few minutes rather than to the minute.
+Deliveries are sent right away; retries and scan batches whose minute has ended are sent by a scheduled job. On qrdx.dev an Upstash QStash schedule calls it every 5 minutes, and `apps/app/vercel.json` also runs it in full once a day. A GitHub Actions workflow calls it too, as a backup only: GitHub can start scheduled runs hours late or skip them, so on its own it can leave retries waiting for most of a day.
 
-To do the same, copy `.github/workflows/webhook-worker.yml`, add your `CRON_SECRET` as an Actions secret and your job URL as the `WEBHOOK_WORKER_URL` variable. Or call the job from any scheduler with the `CRON_SECRET` you set in the environment:
+To do the same, call the job every 1 to 5 minutes from a scheduler that keeps time, with the `CRON_SECRET` you set in the environment:
 
 ```bash title="crontab (every 1 to 5 minutes)"
 curl -H "Authorization: Bearer $CRON_SECRET" https://your-host/api/cron/webhooks
 ```
 
-With `?source=github` added to the URL, the job first checks a small marker in Upstash Redis and returns `{"skipped": true}` without querying the database when nothing is due, so a database that scales to zero can stay asleep (without Upstash, it always runs the full job). Keep one call a day without it: that run always does the full job and repairs the marker. The other scheduled jobs are listed under [Self-hosting](/docs/self-hosting#scheduled-jobs).
+With `?source=github` added to the URL, or the header `X-QRdx-Cron: frequent` from a scheduler that can't keep a query string, the job first checks a small marker in Upstash Redis and returns `{"skipped": true}` without querying the database when nothing is due, so a database that scales to zero can stay asleep (without Upstash, it always runs the full job). Keep one call a day without either: that run always does the full job and repairs the marker. `.github/workflows/webhook-worker.yml` makes a backup caller: copy it, add your `CRON_SECRET` as an Actions secret and your job URL as the `WEBHOOK_WORKER_URL` variable. The other scheduled jobs are listed under [Self-hosting](/docs/self-hosting#scheduled-jobs).
 
 ## Related
 
