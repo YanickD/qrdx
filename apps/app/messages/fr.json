@@ -3256,7 +3256,6 @@
       "contentControls": {
         "startFromAStyle": "Partir d’un style",
         "browseAllLength": "Tout parcourir ({length, number})",
-        "fineTuneColorsDotsAnd": "Ajustez les couleurs, les points et le logo",
         "applyTheLabelStyle": "Appliquer le style {label}"
       },
       "customFrameFields": {
@@ -4002,14 +4001,7 @@
       "art": "Art",
       "style": "Style",
       "export": "Exporter",
-      "panes": "Parties de votre code",
-      "downloadYourCode": "Télécharger votre code",
-      "steps": {
-        "content": "Étape 1 · Ce que le code ouvre",
-        "customisations": "Étape 2 · Son apparence",
-        "art": "Étape 2 · Une image dans le code",
-        "ai": "Étape 2 · Décrivez un style, l’IA le conçoit"
-      }
+      "panes": "Parties de votre code"
     },
     "qrPreviewPanel": {
       "sample": "Exemple",

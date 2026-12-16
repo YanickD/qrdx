@@ -3256,7 +3256,6 @@
       "contentControls": {
         "startFromAStyle": "Begin met een stijl",
         "browseAllLength": "Bekijk alle {length, number}",
-        "fineTuneColorsDotsAnd": "Stem kleuren, punten en logo af",
         "applyTheLabelStyle": "Pas de stijl {label} toe"
       },
       "customFrameFields": {
@@ -4002,14 +4001,7 @@
       "art": "Art",
       "style": "Stijl",
       "export": "Exporteren",
-      "panes": "Onderdelen van je code",
-      "downloadYourCode": "Download je code",
-      "steps": {
-        "content": "Stap 1 · Wat de code opent",
-        "customisations": "Stap 2 · Hoe het eruitziet",
-        "art": "Stap 2 · Een afbeelding in de code",
-        "ai": "Stap 2 · Beschrijf een look en AI ontwerpt hem"
-      }
+      "panes": "Onderdelen van je code"
     },
     "qrPreviewPanel": {
       "sample": "Voorbeeld",

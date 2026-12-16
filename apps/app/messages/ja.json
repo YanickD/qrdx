@@ -3256,7 +3256,6 @@
       "contentControls": {
         "startFromAStyle": "スタイルから始める",
         "browseAllLength": "{length, number}件をすべて見る",
-        "fineTuneColorsDotsAnd": "色、ドット、ロゴを細かく調整",
         "applyTheLabelStyle": "{label}のスタイルを適用"
       },
       "customFrameFields": {
@@ -4002,14 +4001,7 @@
       "art": "アート",
       "style": "スタイル",
       "export": "エクスポート",
-      "panes": "コードの各パーツ",
-      "downloadYourCode": "コードをダウンロード",
-      "steps": {
-        "content": "ステップ1 · コードで開く内容",
-        "customisations": "ステップ2 · 見た目の設定",
-        "art": "ステップ2 · コードに画像を入れる",
-        "ai": "ステップ2 · 見た目を説明するとAIがデザインします"
-      }
+      "panes": "コードの各パーツ"
     },
     "qrPreviewPanel": {
       "sample": "サンプル",

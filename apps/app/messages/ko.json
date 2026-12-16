@@ -3256,7 +3256,6 @@
       "contentControls": {
         "startFromAStyle": "스타일로 시작하기",
         "browseAllLength": "전체 {length, number}개 보기",
-        "fineTuneColorsDotsAnd": "색상, 점, 로고를 세밀하게 조정해요",
         "applyTheLabelStyle": "{label} 스타일 적용"
       },
       "customFrameFields": {
@@ -4002,14 +4001,7 @@
       "art": "아트",
       "style": "스타일",
       "export": "내보내기",
-      "panes": "코드 구성 요소",
-      "downloadYourCode": "코드 다운로드하기",
-      "steps": {
-        "content": "1단계 · 코드가 여는 내용",
-        "customisations": "2단계 · 코드의 모양",
-        "art": "2단계 · 코드 속 이미지",
-        "ai": "2단계 · 원하는 모양을 설명하면 AI가 디자인해요"
-      }
+      "panes": "코드 구성 요소"
     },
     "qrPreviewPanel": {
       "sample": "샘플",
