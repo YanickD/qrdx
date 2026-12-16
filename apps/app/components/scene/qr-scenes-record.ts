@@ -1,62 +1,131 @@
-// A short video of a scene's turn, recorded in the browser (MediaRecorder on
-// a canvas of its own), for the share sheet. Only where the browser can
-// record a canvas; the sheet hides the option otherwise.
+// A short video of a scene's turn (at an angle, facing you, and back), made
+// in the browser for the share sheet. Every frame is drawn at its own time
+// on a canvas of its own and handed to the browser's H.264 encoder
+// (WebCodecs), then written to an MP4 (mp4-muxer): the clip has exactly
+// `fps × seconds` frames however fast the device draws. (The first version
+// recorded the canvas live with MediaRecorder and gave a one-frame file:
+// a canvas off the page isn't composited, so the recorder saw no new
+// frames.) Where the browser has no H.264 encoder the sheet hides the option.
 import type { SceneChoice } from "./catalog";
 
-/** The formats tried, best first. */
-const FORMATS = [
-  { type: "video/mp4;codecs=avc1", extension: "mp4", label: "MP4" },
-  { type: "video/mp4", extension: "mp4", label: "MP4" },
-  { type: "video/webm;codecs=vp9", extension: "webm", label: "WebM" },
-  { type: "video/webm", extension: "webm", label: "WebM" },
-] as const;
+/** The clip: 720 px square at 30 frames a second. */
+export const TURN_VIDEO = {
+  fps: 30,
+  size: 720,
+  /** A moment at an angle, the swing, the code held, the swing back, a moment */
+  hold: { angled: 0.5, faced: 1.3, tail: 0.4 },
+  swing: 1.1,
+  bitrate: 4_500_000,
+} as const;
 
-export type VideoFormat = (typeof FORMATS)[number];
+/** The clip's length in seconds. */
+export const TURN_VIDEO_SECONDS =
+  TURN_VIDEO.hold.angled +
+  TURN_VIDEO.swing +
+  TURN_VIDEO.hold.faced +
+  TURN_VIDEO.swing +
+  TURN_VIDEO.hold.tail;
 
-/** The format this browser records a canvas in, or null if it can't. */
-export function videoFormat(): VideoFormat | null {
+/** The clip's frame count. */
+export const TURN_VIDEO_FRAMES = Math.round(
+  TURN_VIDEO_SECONDS * TURN_VIDEO.fps,
+);
+
+export interface VideoFormat {
+  /** The encoder's codec string */
+  codec: string;
+  extension: "mp4";
+  label: "MP4";
+  type: "video/mp4";
+}
+
+/** H.264 profiles tried, best first (High, Main, Baseline; level 3.1 covers 720 px at 30). */
+const CODECS = ["avc1.64001f", "avc1.4d001f", "avc1.42001f"] as const;
+
+const encoderConfig = (codec: string, size: number): VideoEncoderConfig => ({
+  codec,
+  width: size,
+  height: size,
+  bitrate: TURN_VIDEO.bitrate,
+  framerate: TURN_VIDEO.fps,
+  avc: { format: "avc" },
+});
+
+/** The format this browser can encode the clip in, or null if it can't. */
+export async function videoFormat(
+  size: number = TURN_VIDEO.size,
+): Promise<VideoFormat | null> {
   if (
-    typeof MediaRecorder === "undefined" ||
-    typeof HTMLCanvasElement.prototype.captureStream !== "function"
+    typeof VideoEncoder === "undefined" ||
+    typeof VideoFrame === "undefined"
   ) {
     return null;
   }
-  return FORMATS.find((f) => MediaRecorder.isTypeSupported(f.type)) ?? null;
+  for (const codec of CODECS) {
+    try {
+      const { supported } = await VideoEncoder.isConfigSupported(
+        encoderConfig(codec, size),
+      );
+      if (supported) {
+        return { codec, extension: "mp4", label: "MP4", type: "video/mp4" };
+      }
+    } catch {
+      // Not this profile
+    }
+  }
+  return null;
 }
 
 const ease = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-
-/** The turn over the clip: a moment at an angle, the swing, then the code held. */
-const turnAt = (seconds: number, total: number) => {
-  const start = total * 0.2;
-  const swing = 1.1;
-  return ease(Math.min(1, Math.max(0, (seconds - start) / swing)));
-};
+const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 
 /**
- * Records `seconds` of the scene turning to face you, `size` px square, on a
- * canvas of its own (the page's canvas is left alone).
+ * The turn at `seconds` into the clip: 0 at an angle, eased to 1 (facing
+ * you), held, and eased back to 0, so the clip loops.
+ */
+export function turnAt(seconds: number): number {
+  const { hold, swing } = TURN_VIDEO;
+  const there = clamp01((seconds - hold.angled) / swing);
+  const back = clamp01((seconds - hold.angled - swing - hold.faced) / swing);
+  return ease(there) - ease(back);
+}
+
+/** A task's worth of pause, so the page stays responsive between frames. */
+const breathe = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+/**
+ * Makes the clip of the scene turning to face you and back, `size` px
+ * square, on a canvas of its own (the page's canvas is left alone).
+ * `onProgress` hears 0 to 1 as frames are drawn.
  */
 export async function recordTurn({
   choice,
   link,
-  seconds = 4,
-  size = 1080,
+  onProgress,
+  size = TURN_VIDEO.size,
 }: {
   choice: SceneChoice;
   link: string;
-  seconds?: number;
+  onProgress?: (done: number) => void;
   size?: number;
-}): Promise<{ blob: Blob; format: VideoFormat }> {
-  const format = videoFormat();
+}): Promise<{
+  blob: Blob;
+  format: VideoFormat;
+  frames: number;
+  seconds: number;
+}> {
+  const format = await videoFormat(size);
   if (!format) {
-    throw new Error("This browser can't record a canvas");
+    throw new Error("This browser can't encode a video");
   }
-  const [{ createStage }, { SCENES }] = await Promise.all([
-    import("./stage"),
-    import("./scenes"),
-  ]);
+  const [{ createStage }, { SCENES }, { ArrayBufferTarget, Muxer }] =
+    await Promise.all([
+      import("./stage"),
+      import("./scenes"),
+      import("mp4-muxer"),
+    ]);
+  const { fps } = TURN_VIDEO;
   const canvas = document.createElement("canvas");
   // Laid out (a stage measures its canvas) but out of sight
   Object.assign(canvas.style, {
@@ -73,40 +142,55 @@ export async function recordTurn({
     motion: true,
     scene: SCENES[choice.scene],
   });
-  stage.fixSize(size, size);
-  stage.setTurn(0);
-  stage.render(0);
-  const stream = canvas.captureStream(30);
-  const recorder = new MediaRecorder(stream, {
-    mimeType: format.type,
-    videoBitsPerSecond: 8_000_000,
+  const muxer = new Muxer({
+    target: new ArrayBufferTarget(),
+    video: { codec: "avc", width: size, height: size, frameRate: fps },
+    fastStart: "in-memory",
   });
-  const chunks: Blob[] = [];
-  recorder.ondataavailable = (event) => {
-    if (event.data.size > 0) chunks.push(event.data);
-  };
-  const stopped = new Promise<void>((resolve) => {
-    recorder.onstop = () => resolve();
+  let failure: unknown = null;
+  const encoder = new VideoEncoder({
+    output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+    error: (error) => {
+      failure = error;
+    },
   });
-  recorder.start(250);
-  const begin = performance.now();
-  await new Promise<void>((resolve) => {
-    const frame = (now: number) => {
-      const elapsed = (now - begin) / 1000;
-      stage.setTurn(turnAt(elapsed, seconds));
-      stage.render(elapsed);
-      if (elapsed < seconds) {
-        requestAnimationFrame(frame);
-      } else {
-        resolve();
+  try {
+    stage.fixSize(size, size);
+    encoder.configure(encoderConfig(format.codec, size));
+    const frameMicros = 1_000_000 / fps;
+    for (let index = 0; index < TURN_VIDEO_FRAMES; index++) {
+      if (failure) throw failure;
+      const seconds = index / fps;
+      stage.setTurn(turnAt(seconds));
+      stage.render(seconds);
+      const frame = new VideoFrame(canvas, {
+        timestamp: Math.round(index * frameMicros),
+        duration: Math.round(frameMicros),
+      });
+      // A key frame each second, so the clip seeks and loops cleanly
+      encoder.encode(frame, { keyFrame: index % fps === 0 });
+      frame.close();
+      onProgress?.((index + 1) / TURN_VIDEO_FRAMES);
+      // Wait for the encoder when it falls behind, and let the page breathe
+      while (encoder.encodeQueueSize > 4 && !failure) {
+        await breathe();
       }
+      if (index % 4 === 3) {
+        await breathe();
+      }
+    }
+    await encoder.flush();
+    if (failure) throw failure;
+    muxer.finalize();
+    return {
+      blob: new Blob([muxer.target.buffer], { type: format.type }),
+      format,
+      frames: TURN_VIDEO_FRAMES,
+      seconds: TURN_VIDEO_SECONDS,
     };
-    requestAnimationFrame(frame);
-  });
-  recorder.stop();
-  await stopped;
-  for (const track of stream.getTracks()) track.stop();
-  stage.dispose();
-  canvas.remove();
-  return { blob: new Blob(chunks, { type: format.type }), format };
+  } finally {
+    if (encoder.state !== "closed") encoder.close();
+    stage.dispose();
+    canvas.remove();
+  }
 }
