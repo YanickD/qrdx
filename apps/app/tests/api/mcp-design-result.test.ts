@@ -94,7 +94,9 @@ describe("design_qr's definition", () => {
   // change the hash only when that is meant.
   it("is byte for byte what the tool directories reviewed", async () => {
     const answer = (await post(message("tools/list", {}))) as Answer;
-    const tool = answer.result.tools?.find((entry) => entry.name === "design_qr");
+    const tool = answer.result.tools?.find(
+      (entry) => entry.name === "design_qr",
+    );
     expect(tool).toBeDefined();
     expect(
       createHash("sha256").update(JSON.stringify(tool)).digest("hex"),

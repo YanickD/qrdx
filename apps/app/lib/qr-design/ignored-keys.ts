@@ -159,8 +159,7 @@ export function ignoredKeysNote(ignored: readonly IgnoredKey[]): string {
   const list = ignored
     .map(({ key, use }) => (use ? `${key} (use ${use})` : key))
     .join(", ");
-  const more =
-    ignored.length >= MAX_IGNORED_KEYS ? " and possibly more" : "";
+  const more = ignored.length >= MAX_IGNORED_KEYS ? " and possibly more" : "";
   return ignored.length === 1
     ? `Ignored: ${list}. It isn't an option of this tool, so it changed nothing; list_options lists the accepted ones.`
     : `Ignored: ${list}${more}. They aren't options of this tool, so they changed nothing; list_options lists the accepted ones.`;

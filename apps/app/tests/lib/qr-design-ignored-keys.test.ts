@@ -91,7 +91,8 @@ describe("ignoredKeys", () => {
     );
     expect(ignoredKeys(many, {})).toHaveLength(MAX_IGNORED_KEYS);
     const [odd] = ignoredKeys({ [`a\n\u0000b ${"x".repeat(200)}`]: 1 }, {});
-    expect(odd?.key).not.toMatch(/[\n\u0000]/);
+    expect(odd?.key.includes("\n")).toBe(false);
+    expect(odd?.key.includes("\u0000")).toBe(false);
     expect(odd?.key.length).toBeLessThan(60);
   });
 });
