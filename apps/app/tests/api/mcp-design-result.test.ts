@@ -243,9 +243,8 @@ describe("design_qr's playground_url", () => {
     const params = parsePlaygroundParams(link.search, link.hash);
     expect(params.type).toBe("url");
     expect(params.url).toBe("https://example.com/menu?table=4");
-    expect(
-      decodeStyleParam(params.style as string)?.styles.fgColor?.toLowerCase(),
-    ).toBe("#14532d");
+    const linked = decodeStyleParam(params.style as string)?.styles.fgColor;
+    expect(String(linked).toLowerCase()).toBe("#14532d");
     expect(made?.playgroundLeftOut).toEqual([]);
     expect(summary).toContain("Open it in the playground: ");
   });
