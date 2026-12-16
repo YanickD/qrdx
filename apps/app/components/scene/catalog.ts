@@ -9,6 +9,7 @@ export const HERO_IDS = [
   "village",
   "cake",
   "lighthouse",
+  "samosa",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -86,6 +87,16 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "mixed",
       frame: "sea",
+      light: "day",
+      sky: "none",
+    },
+  },
+  samosa: {
+    colours: ["mixed", "brass", "chutney", "tamarind", "indigo", "noir"],
+    frames: ["marigolds", "blockprint", "leaf"],
+    defaults: {
+      colour: "mixed",
+      frame: "marigolds",
       light: "day",
       sky: "none",
     },

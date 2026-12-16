@@ -1889,6 +1889,10 @@
       "lighthouse": {
         "name": "Lighthouse island",
         "line": "A rocky island rising to a striped lighthouse; the pines, rocks and roofs are the code."
+      },
+      "samosa": {
+        "name": "Samosa plate",
+        "line": "A brass plate heaped with samosas, with chutney and a tumbler of chai; the samosas and marigolds are the code."
       }
     },
     "editor": {
@@ -1968,6 +1972,14 @@
           "sage": "Sage",
           "sunset": "Sunset",
           "noir": "Noir"
+        },
+        "samosa": {
+          "mixed": "Mixed",
+          "brass": "Brass",
+          "chutney": "Mint chutney",
+          "tamarind": "Tamarind",
+          "indigo": "Indigo",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -1995,6 +2007,11 @@
           "sea": "Sea and boats",
           "sandbar": "Sandbar",
           "jetty": "Rope jetty"
+        },
+        "samosa": {
+          "marigolds": "Marigold garland",
+          "blockprint": "Block print",
+          "leaf": "Banana leaf"
         }
       }
     },
