@@ -4907,7 +4907,9 @@
       "typePage": "Page",
       "typeKit": "Kit",
       "typeCollection": "Collection",
-      "typeCollectionCount": "Collection · {count, number}"
+      "typeCollectionCount": "Collection · {count, number}",
+      "typeReadyArt": "Ready-made AI art",
+      "readyMade": "Ready-made"
     },
     "itemPreviews": {
       "onATableTent": "On a table tent",
