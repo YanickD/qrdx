@@ -40,8 +40,8 @@ interface TreePalette {
 
 const PALETTES: Record<string, TreePalette> = {
   mixed: {
-    needles: [0x12_3a_24, 0x18_4a_2c, 0x1f_5a_36, 0x26_6a_3e],
-    lift: 2.15,
+    needles: [0x12_3a_24, 0x18_4a_2c, 0x1f_5c_34, 0x2c_6a_30],
+    lift: 2.45,
     baubles: {
       dark: [0xc8_1e_2a, 0x24_56_c8, 0x7a_2a_a0, 0x0c_7f_86, 0xc2_18_6a],
       light: [0xe8_b0_30, 0xf0_96_2a, 0xe4_e6_ec],
@@ -255,6 +255,37 @@ function motifTexture(): THREE.CanvasTexture {
   return texture;
 }
 
+/** A round glow with four thin rays, for the topper. */
+function glintTexture(): THREE.CanvasTexture {
+  const texture = paintTexture(128, 128, (context) => {
+    const glow = context.createRadialGradient(64, 64, 0, 64, 64, 64);
+    glow.addColorStop(0, "rgba(255,255,255,0.95)");
+    glow.addColorStop(0.2, "rgba(255,255,255,0.5)");
+    glow.addColorStop(0.55, "rgba(255,255,255,0.12)");
+    glow.addColorStop(1, "rgba(255,255,255,0)");
+    context.fillStyle = glow;
+    context.fillRect(0, 0, 128, 128);
+    for (const turn of [0, Math.PI / 2, Math.PI / 4, -Math.PI / 4]) {
+      const long = turn === 0 || turn === Math.PI / 2 ? 62 : 36;
+      context.save();
+      context.translate(64, 64);
+      context.rotate(turn);
+      const ray = context.createLinearGradient(-long, 0, long, 0);
+      ray.addColorStop(0, "rgba(255,255,255,0)");
+      ray.addColorStop(0.5, "rgba(255,255,255,0.85)");
+      ray.addColorStop(1, "rgba(255,255,255,0)");
+      context.fillStyle = ray;
+      context.beginPath();
+      context.ellipse(0, 0, long, 2.2, 0, 0, Math.PI * 2);
+      context.fill();
+      context.restore();
+    }
+  });
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  return texture;
+}
+
 /** A soft round glow, for the halos. */
 function haloTexture(): THREE.CanvasTexture {
   const texture = paintTexture(64, 64, (context) => {
@@ -397,12 +428,31 @@ export const tree: SceneDefinition = {
     const bulbHalo = halo(1.5 * u, 0xff_d8_78);
     const lanternHalo = halo(6 * u, 0xff_c8_70);
     const flakeHalo = halo(9 * u, 0xff_d0_60);
+    flakeHalo.map = glintTexture();
     flattenAsItFaces(
-      [boughs, bed, eyeBed, iron, roofTone, berry, floor, rug, yarn, motif, ...glossies],
+      [
+        boughs,
+        bed,
+        eyeBed,
+        iron,
+        roofTone,
+        berry,
+        floor,
+        rug,
+        yarn,
+        motif,
+        ...glossies,
+      ],
       flatness,
     );
-    lushCards(boughs, tidy, { lift, faced: 1.85, puff: 0.55, up: 0.7 });
-    const boughShadow = cardDepth(boughMap, tidy);
+    lushCards(boughs, tidy, {
+      atlas: 2,
+      lift,
+      faced: 1.85,
+      puff: 0.55,
+      up: 0.7,
+    });
+    const boughShadow = cardDepth(boughMap, tidy, 2);
     // A dusting of snow on the boughs' tips (it melts away as the tree comes apart)
     const snowMap = cardTexture("snow", true);
     const snow = new THREE.MeshStandardMaterial({
@@ -534,7 +584,8 @@ export const tree: SceneDefinition = {
             droop < 1.1 &&
             rand() < 0.36 * (1 - 0.5 * (k / (TIERS - 1)))
           ) {
-            const size = (0.38 + rand() * 0.34) * u;
+            const size =
+              (0.38 + rand() * 0.34) * u * (1 - 0.35 * (k / (TIERS - 1)));
             // Lying on the bough, a little above it, part of the way along
             const lie = boughPose(
               foot,
@@ -546,9 +597,7 @@ export const tree: SceneDefinition = {
             );
             lie.setPosition(
               foot.x + Math.cos(azimuth) * c * length * (0.35 + rand() * 0.55),
-              foot.y -
-                Math.sin(droop) * length * 0.5 +
-                0.14 * u,
+              foot.y - Math.sin(droop) * length * 0.5 + 0.14 * u,
               foot.z + Math.sin(azimuth) * c * length * (0.35 + rand() * 0.55),
             );
             snowPoses.push(lie);
@@ -679,7 +728,7 @@ export const tree: SceneDefinition = {
         0x18_4a_2c,
         pose.shade,
         Number.POSITIVE_INFINITY,
-        { scale: 1, matrix: pose.matrix },
+        { scale: 1, matrix: pose.matrix, variant: rand() < 0.45 ? 1 : 0 },
       );
       if (cards.count > before) {
         tones.get(cards)?.push({ shade: pose.shade, tone: pose.tone });
@@ -707,7 +756,7 @@ export const tree: SceneDefinition = {
         0x18_4a_2c,
         pose.shade,
         0.019,
-        { scale: 1, matrix: pose.matrix },
+        { scale: 1, matrix: pose.matrix, variant: rand() < 0.45 ? 1 : 0 },
       );
       if (looseCards.count > before) {
         tones.get(looseCards)?.push({ shade: pose.shade, tone: pose.tone });
@@ -812,6 +861,26 @@ export const tree: SceneDefinition = {
       const knob = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), iron);
       knob.position.y = 4.15;
       lantern.add(foot, roofBase, roof, knob);
+      // The roof's four ridges, apex to corner: an iron cross from above
+      for (const [sx, sz] of [
+        [1, 1],
+        [1, -1],
+        [-1, 1],
+        [-1, -1],
+      ] as const) {
+        const corner = new THREE.Vector3(sx * 1.36, 2.88, sz * 1.36);
+        const apex = new THREE.Vector3(0, 4.07, 0);
+        const ridge = new THREE.Mesh(
+          new THREE.BoxGeometry(0.13, corner.distanceTo(apex), 0.13),
+          iron,
+        );
+        ridge.position.copy(corner).add(apex).multiplyScalar(0.5);
+        ridge.quaternion.setFromUnitVectors(
+          new THREE.Vector3(0, 1, 0),
+          apex.clone().sub(corner).normalize(),
+        );
+        lantern.add(ridge);
+      }
       for (const [sx, sz] of [
         [1, 1],
         [1, -1],
@@ -917,7 +986,10 @@ export const tree: SceneDefinition = {
     for (let i = 0; i < hung; i++) {
       const accent = accents[i];
       // Spread over the lower seven tiers, more on the wider ones
-      const k = Math.min(TIERS - 2, Math.floor((i / hung) ** 1.35 * (TIERS - 1)));
+      const k = Math.min(
+        TIERS - 2,
+        Math.floor((i / hung) ** 1.35 * (TIERS - 1)),
+      );
       // Most of them on the side the angled view sees
       const front = Math.PI / 2 - (ANGLED.yaw * Math.PI) / 180;
       const radius = ballRadius * (0.85 + rand() * 0.3) * (1 - 0.03 * k);
@@ -964,11 +1036,7 @@ export const tree: SceneDefinition = {
         object,
         radius,
         home: accent
-          ? new THREE.Vector3(
-              accent.x - half + 0.5,
-              0.5,
-              accent.y - half + 0.5,
-            )
+          ? new THREE.Vector3(accent.x - half + 0.5, 0.5, accent.y - half + 0.5)
           : undefined,
       });
     }
@@ -1054,7 +1122,10 @@ export const tree: SceneDefinition = {
       spoke.rotation.z = (a * Math.PI) / 3;
       snowflake.add(spoke);
     }
-    const hub = new THREE.Mesh(new THREE.SphereGeometry(0.42 * u, 12, 10), flake);
+    const hub = new THREE.Mesh(
+      new THREE.SphereGeometry(0.42 * u, 12, 10),
+      flake,
+    );
     snowflake.add(hub);
     snowflake.rotation.y = (ANGLED.yaw * Math.PI) / 180;
     const stem = new THREE.Mesh(
@@ -1146,7 +1217,10 @@ export const tree: SceneDefinition = {
         ][Math.floor(t / 2)] as [number, number];
         if (Math.abs(x) > middle - 1.8 && Math.abs(z) > middle - 1.8) continue;
         const small = new THREE.Group();
-        const box = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.7, 0.56), iron);
+        const box = new THREE.Mesh(
+          new THREE.BoxGeometry(0.56, 0.7, 0.56),
+          iron,
+        );
         box.position.y = 0.67;
         const glass = new THREE.Mesh(
           new THREE.BoxGeometry(0.46, 0.5, 0.46),
@@ -1258,7 +1332,7 @@ export const tree: SceneDefinition = {
             0x18_4a_2c,
             0.6 + rand() * 0.4,
             Number.POSITIVE_INFINITY,
-            { scale: 1, matrix },
+            { scale: 1, matrix, variant: i % 2 },
           );
         }
       }
@@ -1351,7 +1425,9 @@ export const tree: SceneDefinition = {
     const recolour = (p: TreePalette) => {
       for (const [cards, list] of tones) {
         for (const [i, tone] of list.entries()) {
-          colour.setHex(p.needles[tone.tone] as number).multiplyScalar(tone.shade);
+          colour
+            .setHex(p.needles[tone.tone] as number)
+            .multiplyScalar(tone.shade);
           cards.mesh.setColorAt(i, colour);
         }
         if (cards.mesh.instanceColor) {
@@ -1379,7 +1455,8 @@ export const tree: SceneDefinition = {
       roofTone.color.setHex(p.frame);
       for (let i = 0; i < 40; i++) {
         colour.copy(roofTone.color).convertLinearToSRGB();
-        if (0.299 * colour.r + 0.587 * colour.g + 0.114 * colour.b <= 0.24) break;
+        if (0.299 * colour.r + 0.587 * colour.g + 0.114 * colour.b <= 0.24)
+          break;
         roofTone.color.multiplyScalar(0.93);
       }
       for (let i = 0; i < SLOTS; i++) {

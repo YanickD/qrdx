@@ -23,6 +23,8 @@ export interface LushPose {
   push?: THREE.Vector3;
   /** Its size at an angle, as a multiple of its tidy size */
   scale: number;
+  /** Which picture of an atlas texture it shows (0 by default) */
+  variant?: number;
 }
 
 /**
@@ -41,6 +43,8 @@ export function lushCards(
    * one soft body. Both ease away as the cards tidy.
    */
   foliage?: {
+    /** The texture holds this many pictures side by side; each card shows the one its `variant` names */
+    atlas?: number;
     /** The lift left when tidy (1 for none) */
     faced?: number;
     lift: { value: number };
@@ -58,7 +62,7 @@ export function lushCards(
     shader.vertexShader = shader.vertexShader
       .replace(
         "#include <common>",
-        "#include <common>\nattribute vec4 lushA;\nattribute vec4 lushB;\nattribute vec4 lushC;\nattribute vec4 lushD;\nuniform float uTidy;",
+        "#include <common>\nattribute vec4 lushA;\nattribute vec4 lushB;\nattribute vec4 lushC;\nattribute vec4 lushD;\nattribute float variant;\nuniform float uTidy;",
       )
       .replace(
         "void main() {",
@@ -74,6 +78,12 @@ export function lushCards(
       .replace(
         "#include <project_vertex>",
         instanced(THREE.ShaderChunk.project_vertex),
+      )
+      .replace(
+        "#include <uv_vertex>",
+        foliage?.atlas
+          ? `#include <uv_vertex>\n#ifdef USE_MAP\n\tvMapUv.x = (vMapUv.x + variant) / ${foliage.atlas.toFixed(1)};\n#endif`
+          : "#include <uv_vertex>",
       )
       .replace(
         "#include <worldpos_vertex>",
@@ -100,20 +110,26 @@ export function lushCards(
     }
   };
   material.customProgramCacheKey = () =>
-    `${previousKey()}|lush-cards${foliage ? `|foliage-${foliage.puff}-${foliage.up}-${foliage.faced ?? 1}` : ""}`;
+    `${previousKey()}|lush-cards${foliage ? `|foliage-${foliage.puff}-${foliage.up}-${foliage.faced ?? 1}-${foliage.atlas ?? 1}` : ""}`;
 }
 
 /** The shadow-casting twin of a card material: its alpha cut-out, the same two poses. */
 export function cardDepth(
   map: THREE.Texture | null,
   tidy: { value: number },
+  /** Pictures side by side in `map` (see lushCards) */
+  atlas?: number,
 ): THREE.MeshDepthMaterial {
   const depth = new THREE.MeshDepthMaterial({
     depthPacking: THREE.RGBADepthPacking,
     map,
     alphaTest: 0.5,
   });
-  lushCards(depth, tidy);
+  if (atlas) {
+    lushCards(depth, tidy, { atlas, lift: { value: 1 }, puff: 0, up: 0 });
+  } else {
+    lushCards(depth, tidy);
+  }
   return depth;
 }
 
@@ -137,6 +153,7 @@ export class Cards {
   private readonly colour = new THREE.Color();
   private readonly depth: number;
   private readonly lush: THREE.InstancedBufferAttribute[];
+  private readonly variant: THREE.InstancedBufferAttribute;
   constructor(
     material: THREE.Material,
     capacity: number,
@@ -165,6 +182,11 @@ export class Cards {
       geometry.setAttribute(name, attribute);
       return attribute;
     });
+    this.variant = new THREE.InstancedBufferAttribute(
+      new Float32Array(capacity),
+      1,
+    );
+    geometry.setAttribute("variant", this.variant);
     this.mesh = new THREE.InstancedMesh(geometry, material, capacity);
     this.mesh.castShadow = true;
     this.mesh.receiveShadow = true;
@@ -233,6 +255,7 @@ export class Cards {
         e[column * 4 + 3] as number,
       );
     }
+    this.variant.setX(this.count, lush.variant ?? 0);
     this.colour.setHex(colour).multiplyScalar(shade);
     this.mesh.setColorAt(this.count, this.colour);
     this.count += 1;
@@ -244,6 +267,7 @@ export class Cards {
       this.mesh.instanceColor.needsUpdate = true;
     }
     for (const attribute of this.lush) attribute.needsUpdate = true;
+    this.variant.needsUpdate = true;
     this.mesh.computeBoundingBox();
     this.mesh.computeBoundingSphere();
   }
@@ -407,84 +431,96 @@ export function cardTexture(
  */
 function boughTexture(): THREE.CanvasTexture {
   const S = 256;
-  const texture = paintTexture(S, S, (context) => {
-    context.clearRect(0, 0, S, S);
-    let seed = 11;
-    const random = () => {
-      seed = (seed * 16_807) % 2_147_483_647;
-      return seed / 2_147_483_647;
-    };
-    context.lineCap = "round";
-    // The twigs: the stem, then pairs of side twigs, shorter towards the
-    // tip, each a spike of its own so the card's edge is jagged
-    const twigs: { x0: number; y0: number; x1: number; y1: number }[] = [
-      { x0: 128, y0: 254, x1: 128, y1: 12 },
-    ];
-    for (let i = 0; i < 9; i++) {
-      const y = 240 - i * 25;
-      const reach = 116 - i * 10.5;
-      for (const side of [-1, 1]) {
-        const lean = 0.8 + random() * 0.28;
-        const long = reach * (0.86 + random() * 0.2);
-        twigs.push({
-          x0: 128,
-          y0: y,
-          x1: 128 + side * long * Math.sin(lean),
-          y1: y - long * Math.cos(lean),
-        });
+  const texture = paintTexture(S * 2, S, (context) => {
+    context.clearRect(0, 0, S * 2, S);
+    for (const picture of [0, 1]) {
+      context.save();
+      context.translate(picture * S, 0);
+      // The second picture: a shorter, broader spray
+      const pairs = picture === 0 ? 9 : 6;
+      const gap = picture === 0 ? 25 : 34;
+      const splay = picture === 0 ? 0.8 : 1.02;
+      let seed = picture === 0 ? 11 : 29;
+      const random = () => {
+        seed = (seed * 16_807) % 2_147_483_647;
+        return seed / 2_147_483_647;
+      };
+      context.lineCap = "round";
+      // The twigs: the stem, then pairs of side twigs, shorter towards the
+      // tip, each a spike of its own so the card's edge is jagged
+      const twigs: { x0: number; y0: number; x1: number; y1: number }[] = [
+        { x0: 128, y0: 254, x1: 128, y1: 12 },
+      ];
+      for (let i = 0; i < pairs; i++) {
+        const y = 240 - i * gap;
+        const reach =
+          (picture === 0 ? 116 : 124) - i * (picture === 0 ? 10.5 : 15);
+        for (const side of [-1, 1]) {
+          const lean = splay + random() * 0.28;
+          const long = reach * (0.86 + random() * 0.2);
+          twigs.push({
+            x0: 128,
+            y0: y,
+            x1: 128 + side * long * Math.sin(lean),
+            y1: y - long * Math.cos(lean),
+          });
+        }
       }
-    }
-    // Each twig's body under its needles: a dark tapering spike
-    context.fillStyle = "#666666";
-    for (const [index, t] of twigs.entries()) {
-      const dx = t.x1 - t.x0;
-      const dy = t.y1 - t.y0;
-      const length = Math.hypot(dx, dy);
-      const wide = index === 0 ? 13 : 9;
-      const nx = (-dy / length) * wide;
-      const ny = (dx / length) * wide;
-      context.beginPath();
-      context.moveTo(t.x0 + nx, t.y0 + ny);
-      context.lineTo(t.x1, t.y1);
-      context.lineTo(t.x0 - nx, t.y0 - ny);
-      context.fill();
-    }
-    // Needles, two passes: a darker under layer, then lighter ones over it;
-    // lighter towards each twig's tip and up the bough
-    for (const pass of [0, 1]) {
+      // Each twig's body under its needles: a dark tapering spike
+      context.fillStyle = "#666666";
       for (const [index, t] of twigs.entries()) {
         const dx = t.x1 - t.x0;
         const dy = t.y1 - t.y0;
         const length = Math.hypot(dx, dy);
-        const along = Math.atan2(dy, dx);
-        const count = Math.round(length / (pass === 0 ? 3 : 4.2));
-        for (let k = 0; k <= count; k++) {
-          const f = k / count;
-          const x = t.x0 + dx * f;
-          const y = t.y0 + dy * f;
-          for (const side of [-1, 1]) {
-            const angle = along + side * (0.5 + random() * 0.45);
-            const needle =
-              (index === 0 ? 15 : 13) * (0.7 + random() * 0.6) * (1 - 0.45 * f);
-            const height = 1 - y / S;
-            const tone = Math.round(
-              (pass === 0 ? 100 : 140) +
-                height * 50 +
-                f * 40 +
-                random() * (pass === 0 ? 30 : 33),
-            );
-            context.strokeStyle = `rgb(${tone},${tone},${tone})`;
-            context.lineWidth = pass === 0 ? 4.2 : 2.6;
-            context.beginPath();
-            context.moveTo(x, y);
-            context.lineTo(
-              x + Math.cos(angle) * needle,
-              y + Math.sin(angle) * needle,
-            );
-            context.stroke();
+        const wide = index === 0 ? 13 : 9;
+        const nx = (-dy / length) * wide;
+        const ny = (dx / length) * wide;
+        context.beginPath();
+        context.moveTo(t.x0 + nx, t.y0 + ny);
+        context.lineTo(t.x1, t.y1);
+        context.lineTo(t.x0 - nx, t.y0 - ny);
+        context.fill();
+      }
+      // Needles, two passes: a darker under layer, then lighter ones over it;
+      // lighter towards each twig's tip and up the bough
+      for (const pass of [0, 1]) {
+        for (const [index, t] of twigs.entries()) {
+          const dx = t.x1 - t.x0;
+          const dy = t.y1 - t.y0;
+          const length = Math.hypot(dx, dy);
+          const along = Math.atan2(dy, dx);
+          const count = Math.round(length / (pass === 0 ? 3 : 4.2));
+          for (let k = 0; k <= count; k++) {
+            const f = k / count;
+            const x = t.x0 + dx * f;
+            const y = t.y0 + dy * f;
+            for (const side of [-1, 1]) {
+              const angle = along + side * (0.5 + random() * 0.45);
+              const needle =
+                (index === 0 ? 15 : 13) *
+                (0.7 + random() * 0.6) *
+                (1 - 0.45 * f);
+              const height = 1 - y / S;
+              const tone = Math.round(
+                (pass === 0 ? 100 : 140) +
+                  height * 50 +
+                  f * 40 +
+                  random() * (pass === 0 ? 30 : 33),
+              );
+              context.strokeStyle = `rgb(${tone},${tone},${tone})`;
+              context.lineWidth = pass === 0 ? 4.2 : 2.6;
+              context.beginPath();
+              context.moveTo(x, y);
+              context.lineTo(
+                x + Math.cos(angle) * needle,
+                y + Math.sin(angle) * needle,
+              );
+              context.stroke();
+            }
           }
         }
       }
+      context.restore();
     }
   });
   texture.wrapS = THREE.ClampToEdgeWrapping;
