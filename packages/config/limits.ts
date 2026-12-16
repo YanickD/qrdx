@@ -37,8 +37,9 @@ export const MAX_TAGS_PER_THEME = 5;
  * opens a Polar checkout that takes a card, charges nothing that day and
  * charges Pro's price when the trial ends unless it's cancelled first
  * (apps/app/actions/checkout.ts). Someone who never had a subscription or
- * a trial gets one. The no-card Pro previews started before 13 Dec ran for
- * the same number of days (apps/app/lib/pro-preview.ts).
+ * a trial gets one. The no-card Pro preview, started where a dynamic-code
+ * limit stops someone, runs for the same number of days
+ * (apps/app/lib/pro-preview.ts).
  */
 export const PRO_PREVIEW_DAYS = 14;
 

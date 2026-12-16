@@ -348,7 +348,10 @@ describe("starting it", () => {
 
   it("refuses a second start, running or over", async () => {
     atTheWall();
-    await preview.startProPreview("u_new", { source: "limit_dialog", now: NOW });
+    await preview.startProPreview("u_new", {
+      source: "limit_dialog",
+      now: NOW,
+    });
     const again = await preview.startProPreview("u_new", {
       source: "limit_dialog",
       now: new Date(NOW.getTime() + DAY),
@@ -478,23 +481,30 @@ describe("POST /api/pro-preview", () => {
   });
 
   it.each([
-    ["had a subscription", "NOT_ELIGIBLE", () => seedSubscription("u_new", "canceled")],
+    [
+      "had a subscription",
+      "NOT_ELIGIBLE",
+      () => seedSubscription("u_new", "canceled"),
+    ],
     [
       "had a preview",
       "ALREADY_USED",
       () => seedPreview("u_new", new Date(Date.now() - DAY)),
     ],
-  ] as const)("not eligible (%s), at the wall: 409 %s", async (_name, code, setup) => {
-    state.userId = "u_new";
-    atTheWall();
-    setup();
-    const before = fakeDb.rows("proPreview").length;
-    const response = await post({ source: "limit_dialog" });
-    expect(response.status).toBe(409);
-    expect(await response.json()).toMatchObject({ ok: false, code });
-    expect(fakeDb.rows("proPreview")).toHaveLength(before);
-    expect(state.tracked).toEqual([]);
-  });
+  ] as const)(
+    "not eligible (%s), at the wall: 409 %s",
+    async (_name, code, setup) => {
+      state.userId = "u_new";
+      atTheWall();
+      setup();
+      const before = fakeDb.rows("proPreview").length;
+      const response = await post({ source: "limit_dialog" });
+      expect(response.status).toBe(409);
+      expect(await response.json()).toMatchObject({ ok: false, code });
+      expect(fakeDb.rows("proPreview")).toHaveLength(before);
+      expect(state.tracked).toEqual([]);
+    },
+  );
 
   it("where Pro isn't sold: 503 and nothing starts", async () => {
     state.userId = "u_new";
@@ -522,7 +532,10 @@ describe("POST /api/pro-preview", () => {
       { origin: "https://evil.example", "sec-fetch-site": "cross-site" },
     );
     expect(response.status).toBe(403);
-    expect(await response.json()).toMatchObject({ ok: false, code: "FORBIDDEN" });
+    expect(await response.json()).toMatchObject({
+      ok: false,
+      code: "FORBIDDEN",
+    });
     nothingWritten();
     // Refused before anything about the person was read.
     expect(state.limiterKeys).toEqual([]);

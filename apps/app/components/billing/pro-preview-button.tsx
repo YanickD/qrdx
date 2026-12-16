@@ -17,13 +17,13 @@ import {
   useSubscription,
 } from "@/lib/hooks/use-subscription";
 import { type BillingInterval, formatPrice, PRICING } from "@/lib/pricing";
-import type { ProOffer } from "./pro-preview-offer";
 import {
   proPreviewErrorKey,
   requestProPreview,
   trialErrorKey,
 } from "@/lib/pro-preview-client";
 import { startCheckout } from "@/lib/widget-routes/client";
+import type { ProOffer } from "./pro-preview-offer";
 
 /** Refusals that mean the page offered a trial it shouldn't have. */
 const STALE_OFFER = new Set<string>([

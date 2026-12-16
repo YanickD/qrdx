@@ -23,9 +23,8 @@ import {
 } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { useGateCheckout } from "@/components/billing/checkout-buttons";
 import { ProPreviewButton } from "@/components/billing/pro-preview-button";
-import { offersProPreview } from "@/components/billing/pro-preview-offer";
+import { useWallPreviewOffer } from "@/components/billing/wall-preview";
 import {
   currentBuilderRequest,
   openPlaygroundBuilder,
@@ -36,7 +35,6 @@ import { InfoHint } from "@/components/help/info-hint";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { markProgrammaticQrContent } from "@/lib/analytics/react";
 import { usePostLoginAction } from "@/lib/hooks/use-post-login-action";
-import { useSubscription } from "@/lib/hooks/use-subscription";
 import { INVITE_BONUS_CODES } from "@/lib/invites/terms";
 import {
   createDynamicCode,
@@ -364,34 +362,14 @@ export function DynamicLimitCard({
 
 /**
  * The playground's limit card, offering the no-card Pro preview itself
- * (this is the wall: the server just refused one more dynamic code) by the
- * Get Pro dialog's rule for who (components/get-pro-dialog.tsx): the
- * dialog would show checkout, the person may start one, and their plan is
- * the one behind the gate, read again from GET /api/subscription when the
- * card appears, as the dialog does. Dynamic codes aren't an AI allowance,
- * so a preview lifts them. POST /api/pro-preview checks again that a
- * workspace they pay for is at its limit.
+ * (this is the wall: the server just refused one more dynamic code), to
+ * whoever useWallPreviewOffer says may have it
+ * (components/billing/wall-preview.tsx).
  */
 export function PlaygroundLimitCard(
   props: Omit<ComponentProps<typeof DynamicLimitCard>, "preview">,
 ) {
-  const shellCanUpgrade = useGetProDialogStore(
-    (state) => state.shellCanUpgrade,
-  );
-  const { buttons, canLift } = useGateCheckout({
-    open: true,
-    plan: "pro",
-    payer: "workspace",
-    shellCanUpgrade,
-  });
-  const { subscriptionStatus } = useSubscription();
-  const preview =
-    buttons &&
-    offersProPreview({
-      preview: subscriptionStatus?.proPreview,
-      canLift,
-      plan: "pro",
-    });
+  const preview = useWallPreviewOffer();
   return <DynamicLimitCard {...props} preview={preview} />;
 }
 

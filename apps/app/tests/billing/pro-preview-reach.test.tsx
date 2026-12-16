@@ -2,15 +2,18 @@
 // "Try Pro free" where Free users already are: Home's "Your code is live"
 // card (home_card) and, without the extra dialog, the playground's
 // dynamic-code limit card (inline_limit), each by the same rule as the
-// other places (components/billing/pro-preview-offer.ts); what the button
-// does since 13 Dec 2026: Pro's free trial through Polar's checkout, by the
-// call the upgrade buttons make (startCheckout, POST
-// /api/subscription/checkout with trial: true), never POST
-// /api/pro-preview; what it records: pro_preview_offer_shown when it
-// renders, once per page view (trackOncePerPageview), and
-// pro_preview_clicked on press, before the request; and its note, which
-// states every term of the trial. Rendered with the English catalog;
-// analytics, checkout and the subscription read are fakes.
+// other places (components/billing/pro-preview-offer.ts). What the button
+// does depends on where it is. Everywhere but the wall (since 13 Dec 2026):
+// Pro's free trial through Polar's checkout, by the call the upgrade
+// buttons make (startCheckout, POST /api/subscription/checkout with
+// trial: true), never POST /api/pro-preview. At the wall, the playground's
+// limit card among it (since 17 Dec 2026): the free, no-card Pro preview,
+// by POST /api/pro-preview, never a checkout. What it records:
+// pro_preview_offer_shown when it renders, once per page view
+// (trackOncePerPageview), and pro_preview_clicked on press, before the
+// request, each with which offer it was; and its note, which states every
+// term of what it starts. Rendered with the English catalog; analytics,
+// checkout, the preview route and the subscription read are fakes.
 import { PRO_PREVIEW_DAYS, PRO_TRIAL_REMINDER_DAYS } from "@repo/config";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NextIntlClientProvider } from "next-intl";
@@ -35,6 +38,9 @@ const state = vi.hoisted(() => ({
   visited: [] as string[],
   /** Every fetch the page made */
   fetched: [] as string[],
+  /** What POST /api/pro-preview answers, and what it was sent */
+  previewAnswer: { status: 201, body: {} as Record<string, unknown> },
+  previewBodies: [] as unknown[],
 }));
 const analytics = vi.hoisted(() => ({
   track: vi.fn((event: string) => {
@@ -48,7 +54,10 @@ const request = vi.hoisted(() => ({
     return state.answer;
   }),
 }));
-const toasts = vi.hoisted(() => ({ error: [] as string[] }));
+const toasts = vi.hoisted(() => ({
+  error: [] as string[],
+  success: [] as string[],
+}));
 
 vi.mock("@repo/analytics", () => analytics);
 vi.mock("next/navigation", () => ({
@@ -59,7 +68,9 @@ vi.mock("next/navigation", () => ({
 vi.mock("@repo/design-system", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@repo/design-system")>()),
   toast: Object.assign(vi.fn(), {
-    success: vi.fn(),
+    success: vi.fn((message: string) => {
+      toasts.success.push(message);
+    }),
     error: vi.fn((message: string) => {
       toasts.error.push(message);
     }),
@@ -102,6 +113,10 @@ const { ProPreviewButton } = await import(
 const { PlaygroundLimitCard } = await import(
   "@/components/editor/dynamic-link-toggle"
 );
+const { WallPreviewOffer } = await import("@/components/billing/wall-preview");
+const { BuilderFormBanner } = await import(
+  "@/components/code-builder/form-banner"
+);
 
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -109,6 +124,7 @@ const { PlaygroundLimitCard } = await import(
 
 const OFFER = `Try Pro free for ${PRO_PREVIEW_DAYS} days`;
 const NOTE = `A card is needed. After the trial, Pro is $5 a month unless you cancel in Manage billing before it ends, and you get a reminder email ${PRO_TRIAL_REMINDER_DAYS} days before.`;
+const PREVIEW_NOTE = "No card needed, and nothing is charged when it ends.";
 const realLocation = window.location;
 const realFetch = globalThis.fetch;
 
@@ -150,6 +166,12 @@ beforeEach(() => {
   state.visited = [];
   state.fetched = [];
   toasts.error = [];
+  toasts.success = [];
+  state.previewAnswer = {
+    status: 201,
+    body: { ok: true, endsAt: "2026-12-31T10:00:00.000Z" },
+  };
+  state.previewBodies = [];
   analytics.track.mockClear();
   analytics.trackOncePerPageview.mockClear();
   request.startCheckout.mockClear();
@@ -162,11 +184,21 @@ beforeEach(() => {
       },
     },
   });
-  // Nothing on the page may reach POST /api/pro-preview (or anything else).
-  globalThis.fetch = vi.fn(async (input: RequestInfo | URL) => {
-    state.fetched.push(String(input));
-    return new Response("{}", { status: 503 });
-  }) as typeof fetch;
+  // Only the no-card preview may reach POST /api/pro-preview; nothing on
+  // the page reaches anything else.
+  globalThis.fetch = vi.fn(
+    async (input: RequestInfo | URL, init?: RequestInit) => {
+      state.fetched.push(String(input));
+      if (String(input) === "/api/pro-preview") {
+        state.calls.push("preview-request");
+        state.previewBodies.push(JSON.parse(String(init?.body)));
+        return new Response(JSON.stringify(state.previewAnswer.body), {
+          status: state.previewAnswer.status,
+        });
+      }
+      return new Response("{}", { status: 503 });
+    },
+  ) as typeof fetch;
   window.localStorage.clear();
   container = document.createElement("div");
   document.body.append(container);
@@ -197,12 +229,20 @@ function expectTrialCheckout(source: string, interval = "month") {
   );
 }
 
+/** Pressed, it asked POST /api/pro-preview from `source`, and no checkout. */
+function expectPreviewStarted(source: string) {
+  expect(state.fetched).toEqual(["/api/pro-preview"]);
+  expect(state.previewBodies).toEqual([{ source }]);
+  expect(request.startCheckout).not.toHaveBeenCalled();
+  expect(state.visited).toEqual([]);
+}
+
 describe("the preview button's events", () => {
   it("records the offer when it renders, once per page view, by its source", async () => {
     await render(<ProPreviewButton source="plan_usage" />);
     expect(analytics.trackOncePerPageview).toHaveBeenCalledWith(
       "pro_preview_offer_shown",
-      { source: "plan_usage" },
+      { source: "plan_usage", offer: "trial" },
     );
     // Through trackOncePerPageview, never track() itself: that is what
     // keeps it to once per page view (tests/lib/analytics.test.ts).
@@ -218,6 +258,7 @@ describe("the preview button's events", () => {
     await act(async () => offerButton()?.click());
     expect(analytics.track).toHaveBeenCalledWith("pro_preview_clicked", {
       source: "get_pro_dialog",
+      offer: "trial",
     });
     expectTrialCheckout("get_pro_dialog");
     expect(state.calls.slice(0, 2)).toEqual([
@@ -286,6 +327,89 @@ describe("the preview button's events", () => {
   });
 });
 
+describe("the button at the wall (the no-card preview)", () => {
+  it("says no card and how it ends, never the trial's terms", async () => {
+    await render(<ProPreviewButton offer="preview" source="limit_dialog" />);
+    expect(container.textContent).toContain(PREVIEW_NOTE);
+    expect(container.textContent).toContain(
+      "codes over Free's limit are frozen until you upgrade or choose which to keep",
+    );
+    expect(container.textContent).toContain(
+      "AI art and AI chat stay at Free's allowance during the preview.",
+    );
+    expect(container.textContent).not.toContain("A card is needed");
+    expect(container.textContent).not.toContain("$5");
+    expect(analytics.trackOncePerPageview).toHaveBeenCalledWith(
+      "pro_preview_offer_shown",
+      { source: "limit_dialog", offer: "preview" },
+    );
+  });
+
+  it("pressed: asks POST /api/pro-preview, never checkout, and says until when", async () => {
+    const started = vi.fn();
+    await render(
+      <ProPreviewButton
+        offer="preview"
+        onStarted={started}
+        source="limit_dialog"
+      />,
+    );
+    await act(async () => offerButton()?.click());
+    expect(analytics.track).toHaveBeenCalledWith("pro_preview_clicked", {
+      source: "limit_dialog",
+      offer: "preview",
+    });
+    expect(state.calls.slice(0, 2)).toEqual([
+      "track:pro_preview_clicked",
+      "preview-request",
+    ]);
+    expectPreviewStarted("limit_dialog");
+    expect(toasts.success).toEqual([
+      "Your Pro preview is on until December 31, 2026.",
+    ]);
+    expect(started).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ["NOT_AT_LIMIT", 409, en.nav.proPreview.preview.errors.notAtLimit],
+    ["ALREADY_USED", 409, en.nav.proPreview.preview.errors.alreadyUsed],
+    ["NOT_ELIGIBLE", 409, en.nav.proPreview.preview.errors.notEligible],
+    ["SIGN_IN", 401, en.nav.proPreview.preview.errors.signIn],
+    ["RATE_LIMITED", 429, en.nav.proPreview.preview.errors.rateLimited],
+    ["UNAVAILABLE", 503, en.nav.proPreview.preview.errors.unavailable],
+  ] as const)(
+    "the server refuses (%s): says so, starts nothing",
+    async (code, status, words) => {
+      state.previewAnswer = {
+        status,
+        body: { ok: false, code, error: "The server's English." },
+      };
+      const started = vi.fn();
+      await render(
+        <ProPreviewButton
+          offer="preview"
+          onStarted={started}
+          source="limit_dialog"
+        />,
+      );
+      await act(async () => offerButton()?.click());
+      expect(toasts.error).toEqual([words]);
+      expect(toasts.success).toEqual([]);
+      expect(started).not.toHaveBeenCalled();
+      expect(request.startCheckout).not.toHaveBeenCalled();
+      expect(state.visited).toEqual([]);
+    },
+  );
+
+  it("an answer that isn't one (a proxy's page): didn't start", async () => {
+    state.previewAnswer = { status: 502, body: {} };
+    await render(<ProPreviewButton offer="preview" source="limit_dialog" />);
+    await act(async () => offerButton()?.click());
+    expect(toasts.error).toEqual([en.nav.proPreview.preview.errors.failed]);
+    expect(toasts.success).toEqual([]);
+  });
+});
+
 describe('Home\'s "Your code is live" card', () => {
   const card = (limits: Partial<ShellLimits>) =>
     render(
@@ -327,7 +451,7 @@ describe('Home\'s "Your code is live" card', () => {
     expect(container.textContent).toContain("choose which to keep");
     expect(analytics.trackOncePerPageview).toHaveBeenCalledWith(
       "pro_preview_offer_shown",
-      { source: "home_card" },
+      { source: "home_card", offer: "trial" },
     );
     await act(async () => offerButton()?.click());
     expectTrialCheckout("home_card");
@@ -365,17 +489,19 @@ describe("the playground's dynamic-code limit card", () => {
       />,
     );
 
-  it("offers the trial itself, under the buttons, as inline_limit", async () => {
+  it("offers the no-card preview itself, under the buttons, as inline_limit", async () => {
     const started = vi.fn();
     await limitCard(started);
     expect(buttons()).toEqual(["Upgrade to Pro", "Manage codes", OFFER]);
+    expect(container.textContent).toContain(PREVIEW_NOTE);
+    expect(container.textContent).not.toContain("A card is needed");
     expect(analytics.trackOncePerPageview).toHaveBeenCalledWith(
       "pro_preview_offer_shown",
-      { source: "inline_limit" },
+      { source: "inline_limit", offer: "preview" },
     );
     await act(async () => offerButton()?.click());
-    expectTrialCheckout("inline_limit");
-    // Leaving for checkout: the toggle clears its message.
+    expectPreviewStarted("inline_limit");
+    // The limit no longer applies: the toggle clears its message.
     expect(started).toHaveBeenCalledTimes(1);
   });
 
@@ -407,5 +533,61 @@ describe("the playground's dynamic-code limit card", () => {
       expect(buttons(), name).toEqual(["Upgrade to Pro", "Manage codes"]);
     }
     expect(analytics.trackOncePerPageview).not.toHaveBeenCalled();
+  });
+});
+
+describe("the code builder's banner when the code cap stops a save", () => {
+  const LIMIT = {
+    code: "LIMIT_REACHED",
+    message: "Your plan includes 10 active dynamic QR codes.",
+  };
+  const banner = ({
+    error = LIMIT,
+    unlimitedCodesPlan = "pro" as "pro" | "business" | null,
+    onStarted = () => {},
+  } = {}) =>
+    render(
+      <BuilderFormBanner
+        error={error}
+        onUpgrade={() => {}}
+        unlimitedCodesPlan={unlimitedCodesPlan}
+        wallOffer={<WallPreviewOffer onStarted={onStarted} />}
+      />,
+    );
+
+  it("offers the no-card preview under the upgrade, and clears on start", async () => {
+    const started = vi.fn();
+    await banner({ onStarted: started });
+    expect(buttons()).toEqual(["Upgrade to Pro", OFFER]);
+    expect(container.textContent).toContain(PREVIEW_NOTE);
+    expect(analytics.trackOncePerPageview).toHaveBeenCalledWith(
+      "pro_preview_offer_shown",
+      { source: "inline_limit", offer: "preview" },
+    );
+    await act(async () => offerButton()?.click());
+    expectPreviewStarted("inline_limit");
+    expect(started).toHaveBeenCalledTimes(1);
+  });
+
+  it("not for another error, a plan gate, or a cap only Business lifts", async () => {
+    await banner({ error: { code: "PLAN_REQUIRED", message: "Needs Pro." } });
+    expect(buttons()).toEqual(["Upgrade"]);
+    await banner({ error: { code: "UNKNOWN_ERROR", message: "Try again." } });
+    expect(buttons()).toEqual([]);
+    await banner({ unlimitedCodesPlan: "business" });
+    expect(buttons()).toEqual(["Upgrade to Business"]);
+    await banner({ unlimitedCodesPlan: null });
+    expect(buttons()).toEqual(["Upgrade"]);
+    expect(analytics.trackOncePerPageview).not.toHaveBeenCalled();
+  });
+
+  it("not for someone who can't have it", async () => {
+    state.proPreview = { eligible: false, endsAt: null };
+    await banner();
+    expect(buttons()).toEqual(["Upgrade to Pro"]);
+    state.proPreview = { eligible: true, endsAt: null };
+    state.gate = { ...state.gate, canLift: false };
+    await banner();
+    expect(buttons()).toEqual(["Upgrade to Pro"]);
   });
 });
