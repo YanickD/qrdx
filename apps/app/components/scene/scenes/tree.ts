@@ -101,9 +101,11 @@ const PALETTES: Record<string, TreePalette> = {
 };
 
 /** The lights', the lanterns' and the snowflake's glow, by light. */
-const GLOW: Record<LightId, number> = { day: 2.2, golden: 4.5, night: 9 };
+const GLOW: Record<LightId, number> = { day: 2.2, golden: 3, night: 3.6 };
+/** How glossy the baubles are, by light (a moon's glint on one blooms into a white blot). */
+const GLOSS: Record<LightId, number> = { day: 1, golden: 1, night: 0.3 };
 /** How strong the soft halos round them are, by light. */
-const HALO: Record<LightId, number> = { day: 0.5, golden: 0.75, night: 1 };
+const HALO: Record<LightId, number> = { day: 0.5, golden: 0.45, night: 0.3 };
 
 const TIERS = 8;
 /** The angled view (also read below, to turn the snowflake to it). */
@@ -310,6 +312,7 @@ export const tree: SceneDefinition = {
     });
     const eyeBed = standard(0x12_30_20, { roughness: 0.95 });
     const iron = standard(0x18_22_1e, { roughness: 0.55, metalness: 0.15 });
+    const roofTone = standard(0x6a_18_1c, { roughness: 0.6 });
     const berry = standard(0x9a_16_22, { roughness: 0.7 });
     const floorMap = floorTexture();
     floorMap.repeat.set(tile, tile);
@@ -335,7 +338,7 @@ export const tree: SceneDefinition = {
     const glossy = (color: number, flat = false) =>
       new THREE.MeshPhysicalMaterial({
         color,
-        roughness: 0.16,
+        roughness: 0.2,
         metalness: 0.25,
         clearcoat: 1,
         clearcoatRoughness: 0.06,
@@ -394,10 +397,10 @@ export const tree: SceneDefinition = {
     const lanternHalo = halo(6 * u, 0xff_c8_70);
     const flakeHalo = halo(9 * u, 0xff_d0_60);
     flattenAsItFaces(
-      [boughs, bed, eyeBed, iron, berry, floor, rug, yarn, motif, ...glossies],
+      [boughs, bed, eyeBed, iron, roofTone, berry, floor, rug, yarn, motif, ...glossies],
       flatness,
     );
-    lushCards(boughs, tidy, { lift, faced: 1.55, puff: 0.55, up: 0.7 });
+    lushCards(boughs, tidy, { lift, faced: 1.85, puff: 0.55, up: 0.7 });
     const boughShadow = cardDepth(boughMap, tidy);
 
     // ---- The tree's form: tiers of boughs, wider towards the foot
@@ -424,7 +427,7 @@ export const tree: SceneDefinition = {
         0.06 * Math.sin(3 * angle + p[0]) +
         0.045 * Math.sin(5 * angle + p[1]) +
         0.03 * Math.sin(9 * angle + p[2]);
-      return reach * (1 - k / (TIERS + 0.4)) ** 0.9 * wobble;
+      return reach * (1 - k / (TIERS + 0.4)) ** 0.74 * wobble;
     };
 
     const along = new THREE.Vector3();
@@ -493,7 +496,7 @@ export const tree: SceneDefinition = {
           const s = 1 - 0.7 * rand() ** 1.5;
           const edge = tierReach(k, angle) * limb.far;
           const length =
-            (1.55 + rand() * 0.9) * u * (1 - 0.3 * (k / (TIERS - 1)));
+            (1.25 + rand() * 0.8) * u * (1 - 0.28 * (k / (TIERS - 1)));
           const droop = 0.18 + 1.02 * s * s + (rand() - 0.5) * 0.3;
           const azimuth = angle + (rand() - 0.5) * 0.8;
           // The card's middle sits on the tier's drooping surface
@@ -522,7 +525,7 @@ export const tree: SceneDefinition = {
               length,
               length * ASPECT,
             ),
-            shade: (0.5 + 0.5 * open) * (0.84 + 0.16 * rand()),
+            shade: (0.4 + 0.6 * open) * (0.7 + 0.3 * rand()),
             tone: Math.min(3, Math.floor(0.5 + open * 2.2 + rand() * 1.5)),
           });
         }
@@ -576,7 +579,7 @@ export const tree: SceneDefinition = {
     // ---- The bough cards: on the tree at an angle, on their modules facing you
     const perModule = cells.length > 700 ? 3 : 4;
     const onModules = cells.length * perModule;
-    const loose = Math.max(600, 6600 - onModules);
+    const loose = Math.max(600, 9600 - onModules);
     const poses = treePoses(onModules + loose);
     // Shuffled, so the cards of one module come from all over the tree
     for (let i = poses.length - 1; i > 0; i--) {
@@ -737,10 +740,13 @@ export const tree: SceneDefinition = {
       foot.position.y = 0.15;
       const roofBase = new THREE.Mesh(
         new THREE.BoxGeometry(2.9, 0.22, 2.9),
-        iron,
+        roofTone,
       );
       roofBase.position.y = 2.75;
-      const roof = new THREE.Mesh(new THREE.ConeGeometry(1.95, 1.2, 4), iron);
+      const roof = new THREE.Mesh(
+        new THREE.ConeGeometry(1.95, 1.2, 4),
+        roofTone,
+      );
       roof.rotation.y = Math.PI / 4;
       roof.position.y = 3.45;
       const knob = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), iron);
@@ -830,7 +836,7 @@ export const tree: SceneDefinition = {
     );
     group.userData.accentCount = accents.length;
     const hung = Math.max(accents.length, 44);
-    const ballRadius = (hung > 50 ? 0.62 : 0.78) * u;
+    const ballRadius = (hung > 50 ? 0.56 : 0.7) * u;
     const sphere = new THREE.SphereGeometry(1, 28, 20);
     const facet = new THREE.IcosahedronGeometry(1, 1);
     const capShape = new THREE.CylinderGeometry(0.2, 0.24, 0.26, 10);
@@ -852,17 +858,22 @@ export const tree: SceneDefinition = {
       const k = Math.min(TIERS - 2, Math.floor((i / hung) ** 1.35 * (TIERS - 1)));
       // Most of them on the side the angled view sees
       const front = Math.PI / 2 - (ANGLED.yaw * Math.PI) / 180;
-      const angle =
-        rand() < 0.72
-          ? front + (rand() + rand() - 1) * 1.75
-          : i * golden * 3 + rand() * 0.5;
       const radius = ballRadius * (0.85 + rand() * 0.3) * (1 - 0.03 * k);
-      const r = tierReach(k, angle) * 1.0 + 0.45 * u;
-      const at = new THREE.Vector3(
-        Math.cos(angle) * r,
-        tierY(k) - radius * 0.7 - rand() * 0.3 * u,
-        Math.sin(angle) * r,
-      );
+      const at = new THREE.Vector3();
+      // Kept apart: a few tries each for a place clear of the others
+      for (let attempt = 0; attempt < 14; attempt++) {
+        const angle =
+          rand() < 0.72
+            ? front + (rand() + rand() - 1) * 1.75
+            : i * golden * 3 + rand() * 6.3;
+        const r = tierReach(k, angle) * 1.0 + 0.45 * u;
+        at.set(
+          Math.cos(angle) * r,
+          tierY(k) - radius * 0.7 - rand() * 0.3 * u,
+          Math.sin(angle) * r,
+        );
+        if (baubles.every((other) => other.at.distanceTo(at) > 2.5 * u)) break;
+      }
       const isDark = accent ? accent.dark : rand() < 0.62;
       const slot = Math.floor(rand() * SLOTS);
       const kind = rand();
@@ -922,7 +933,7 @@ export const tree: SceneDefinition = {
         const y = strandTop - (strandTop - strandFoot) * f - swag * step * 0.6;
         const k = (y - baseY) / step;
         const r =
-          reach * (1 - Math.max(0, k) / (TIERS + 0.4)) ** 0.9 * 1.01 +
+          reach * (1 - Math.max(0, k) / (TIERS + 0.4)) ** 0.74 * 1.01 +
           (0.25 - swag * 0.2) * u;
         points.push(
           new THREE.Vector3(Math.cos(angle) * r, y, Math.sin(angle) * r),
@@ -1306,6 +1317,13 @@ export const tree: SceneDefinition = {
       yarn.color.setHex(p.skirt);
       frameColour.color.setHex(p.frame);
       motif.color.setHex(p.frame);
+      // The lanterns' roofs: the frame's colour, deepened until it's a dark module's tone
+      roofTone.color.setHex(p.frame);
+      for (let i = 0; i < 40; i++) {
+        colour.copy(roofTone.color).convertLinearToSRGB();
+        if (0.299 * colour.r + 0.587 * colour.g + 0.114 * colour.b <= 0.24) break;
+        roofTone.color.multiplyScalar(0.93);
+      }
       for (let i = 0; i < SLOTS; i++) {
         const deep = p.baubles.dark[i % p.baubles.dark.length] as number;
         const pale = p.baubles.light[i % p.baubles.light.length] as number;
@@ -1332,8 +1350,8 @@ export const tree: SceneDefinition = {
       // Facing you, the baubles go matte: with the light and the eye both
       // straight above, a gloss would put a white spot on a dark module
       for (const material of glossies) {
-        material.clearcoat = 1 - flatness.value;
-        material.roughness = 0.16 + 0.84 * flatness.value;
+        material.clearcoat = (GLOSS[light] ?? 1) * (1 - flatness.value);
+        material.roughness = 0.2 + 0.8 * flatness.value;
         material.metalness = 0.25 * (1 - flatness.value);
         material.envMapIntensity = 1.7 * (1 - flatness.value);
       }
