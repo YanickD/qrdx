@@ -2,10 +2,7 @@ import { HairlineFigure } from "@repo/design-system/components/hairline/hairline
 import { cn } from "@repo/design-system/lib/utils";
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  BROWSE_TOOLBAR,
-  GALLERY_FRAME,
-} from "@/components/community/browse-geometry";
+import { GALLERY_FRAME } from "@/components/community/browse-geometry";
 import { BrowseLayout } from "@/components/community/browse-layout";
 import {
   GALLERY_GRID,
@@ -15,9 +12,9 @@ import {
 import { CommunityContent } from "@/components/community/community-content";
 import { cardKey, ItemCard } from "@/components/community/item-card";
 import {
-  ReadyArtCard,
-  readyArtKey,
-} from "@/components/community/ready-art-card";
+  ART_BLOCK,
+  ReadyArtBlock,
+} from "@/components/community/ready-art-block";
 import { readsDatabaseWhileRendering } from "@/lib/build-without-database";
 import type { RankPeriod } from "@/lib/community/home-sections";
 import {
@@ -99,9 +96,6 @@ function headingOf(query: AllQuery): string {
 
 /** Cards whose designs are in the HTML: the first row. */
 const EAGER_CARDS = 3;
-
-/** Ready-made designs the AI art block shows before "See all": two rows. */
-const ART_BLOCK = 6;
 
 /**
  * The ready-made AI art block's designs (lib/community/ready-art.ts) and
@@ -244,49 +238,6 @@ export default async function CommunityAllPage({
         )}
       </BrowseLayout>
     </CommunityContent>
-  );
-}
-
-/**
- * Ready-made AI art on "All": a toolbar's row, as the list's own heading
- * is, with "See all" to the AI art tab (with the search, when there is
- * one), then the designs' cards.
- */
-function ReadyArtBlock({
-  designs,
-  total,
-  href,
-  divided,
-}: {
-  designs: ReadyArtView[];
-  total: number;
-  href: string;
-  /** Results come before it: a hairline over it */
-  divided: boolean;
-}) {
-  return (
-    <section aria-labelledby="ready-art-block">
-      <div
-        className={cn(
-          BROWSE_TOOLBAR,
-          divided && "border-t border-[var(--hc-line)]",
-        )}
-      >
-        <h2 id="ready-art-block">Ready-made AI art</h2>
-        {total > designs.length && (
-          <Link className="text-sm underline underline-offset-2" href={href}>
-            See all {total}
-          </Link>
-        )}
-      </div>
-      <ol className={GALLERY_GRID}>
-        {designs.map((design) => (
-          <li key={readyArtKey(design)}>
-            <ReadyArtCard design={design} />
-          </li>
-        ))}
-      </ol>
-    </section>
   );
 }
 

@@ -107,6 +107,11 @@ import {
   parseArtQuery,
 } from "@/app/(app)/(home)/community/ai-art/browse";
 import {
+  ART_BLOCK,
+  ART_BLOCK_PHONE,
+  ReadyArtBlock,
+} from "@/components/community/ready-art-block";
+import {
   ReadyArtCard,
   readyArtKey,
 } from "@/components/community/ready-art-card";
@@ -317,5 +322,45 @@ describe("a ready-made design's card", () => {
       <ReadyArtCard design={{ ...design(7), images: null }} />,
     );
     expect(retired).not.toContain("<img");
+  });
+});
+
+describe("the AI art block on All", () => {
+  const designs = Array.from({ length: 6 }, (_, index) => design(index));
+  const block = (total: number, count = 6) =>
+    renderIntl(
+      <ReadyArtBlock
+        designs={designs.slice(0, count)}
+        divided={false}
+        href="/community/ai-art"
+        total={total}
+      />,
+    );
+  const items = (html: string) => html.match(/<li[^>]*>/g) ?? [];
+
+  it("shows six designs, the last three hidden on phones (owner, 16 Dec)", () => {
+    const html = block(279);
+    expect(ART_BLOCK).toBe(6);
+    expect(ART_BLOCK_PHONE).toBe(3);
+    const lis = items(html);
+    expect(lis).toHaveLength(6);
+    expect(lis.filter((li) => li.includes("max-sm:hidden"))).toHaveLength(3);
+    expect(lis.slice(0, 3).some((li) => li.includes("max-sm:hidden"))).toBe(
+      false,
+    );
+    expect(html).toContain(">Ready-made AI art<");
+  });
+
+  it("offers See all whenever a screen shows fewer than there are", () => {
+    // More than six: on every screen.
+    expect(block(279)).toMatch(
+      /<a class="text-sm underline underline-offset-2" href="\/community\/ai-art">See all (<!-- -->)?279<\/a>/,
+    );
+    // Five, all shown wide: only on phones, which show three.
+    const five = block(5, 5);
+    expect(five).toContain("See all");
+    expect(five).toContain("sm:hidden");
+    // Three or fewer: never.
+    expect(block(3, 3)).not.toContain("See all");
   });
 });
