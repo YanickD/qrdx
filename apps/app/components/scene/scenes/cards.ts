@@ -47,8 +47,18 @@ export function lushCards(
     atlas?: number;
     /** The lift left when tidy (1 for none) */
     faced?: number;
+    /**
+     * Facing you, each card's own tone is lifted by `faced` and then held
+     * between these two brightnesses (linear), so the shaded cards come up
+     * and the lit ones stay a dark module's dark
+     */
+    facedRange?: [number, number];
+    /** Facing you, how far the picture's lights and darks even out (0 to 1): a calm top reads at small sizes */
+    calm?: number;
     lift: { value: number };
     puff: number;
+    /** How much brighter the picture's lit parts are at an angle (0 for none): small lit leaves over dark creases */
+    tips?: number;
     up: number;
   },
 ) {
@@ -98,7 +108,19 @@ export function lushCards(
         )
         .replace(
           "#include <color_fragment>",
-          `#include <color_fragment>\n\tdiffuseColor.rgb *= mix(uLift, ${(foliage.faced ?? 1).toFixed(3)}, uTidy);`,
+          `#include <color_fragment>\n\tfloat facedLift = ${(foliage.faced ?? 1).toFixed(3)};${
+            foliage.facedRange
+              ? `\n#ifdef USE_COLOR\n\tfloat cardTone = max(0.0001, dot(vColor.rgb, vec3(0.2126, 0.7152, 0.0722)));\n\tfacedLift = clamp(cardTone * facedLift, ${foliage.facedRange[0].toFixed(4)}, ${foliage.facedRange[1].toFixed(4)}) / cardTone;\n#endif`
+              : ""
+          }\n\tdiffuseColor.rgb *= mix(uLift, facedLift, uTidy);${
+            foliage.calm
+              ? `\n#ifdef USE_MAP\n\tdiffuseColor.rgb *= mix(1.0, 0.5 / max(sampledDiffuseColor.g, 0.08), ${foliage.calm.toFixed(3)} * uTidy);\n#endif`
+              : ""
+          }${
+            foliage.tips
+              ? `\n#ifdef USE_MAP\n\tdiffuseColor.rgb *= 1.0 + ${foliage.tips.toFixed(3)} * smoothstep(0.4, 0.8, sampledDiffuseColor.g) * (1.0 - uTidy);\n#endif`
+              : ""
+          }`,
         )
         .replace(
           "#include <normal_fragment_begin>",
@@ -110,7 +132,7 @@ export function lushCards(
     }
   };
   material.customProgramCacheKey = () =>
-    `${previousKey()}|lush-cards${foliage ? `|foliage-${foliage.puff}-${foliage.up}-${foliage.faced ?? 1}-${foliage.atlas ?? 1}` : ""}`;
+    `${previousKey()}|lush-cards${foliage ? `|foliage-${foliage.puff}-${foliage.up}-${foliage.faced ?? 1}-${foliage.atlas ?? 1}-${foliage.tips ?? 0}-${foliage.facedRange?.join("-") ?? ""}-${foliage.calm ?? 0}` : ""}`;
 }
 
 /** The shadow-casting twin of a card material: its alpha cut-out, the same two poses. */
@@ -423,103 +445,136 @@ export function cardTexture(
   return texture;
 }
 
+/** How many bough pictures the bough texture holds, side by side. */
+export const BOUGH_PICTURES = 4;
+
 /**
- * A fir bough, painted: a stem with side twigs, every one dense with
- * needles in many greys (the card's colour tints them), darker towards its
- * foot and between the needles, lighter at the tips. Its outline is in the
- * alpha; a solid darker body under the needles keeps it whole when small.
+ * Fir boughs, painted: BOUGH_PICTURES sprays side by side, each a stem with
+ * pointed leaflets both sides and smaller spikes on those, so the card's
+ * edge is jagged. Every leaflet has a lit half and a shaded half over a
+ * dark crease (the card's colour tints them), big enough to stay crisp
+ * when a card is forty pixels long. The outline is in the alpha.
  */
 function boughTexture(): THREE.CanvasTexture {
   const S = 256;
-  const texture = paintTexture(S * 2, S, (context) => {
-    context.clearRect(0, 0, S * 2, S);
-    for (const picture of [0, 1]) {
+  const texture = paintTexture(S * BOUGH_PICTURES, S, (context) => {
+    context.clearRect(0, 0, S * BOUGH_PICTURES, S);
+    const grey = (tone: number) => {
+      const v = Math.round(Math.min(255, Math.max(0, tone)));
+      return `rgb(${v},${v},${v})`;
+    };
+    // The sprays: long and narrow, short and broad, a lopsided one, a fan
+    const sprays = [
+      { pairs: 5, gap: 42, splay: 0.86, reach: 116, taper: 15, seed: 11 },
+      { pairs: 4, gap: 50, splay: 1.04, reach: 124, taper: 21, seed: 29 },
+      { pairs: 5, gap: 40, splay: 0.72, reach: 108, taper: 13, seed: 47 },
+      { pairs: 3, gap: 62, splay: 1.16, reach: 122, taper: 26, seed: 83 },
+    ];
+    for (const [picture, spray] of sprays.entries()) {
       context.save();
       context.translate(picture * S, 0);
-      // The second picture: a shorter, broader spray
-      const pairs = picture === 0 ? 9 : 6;
-      const gap = picture === 0 ? 25 : 34;
-      const splay = picture === 0 ? 0.8 : 1.02;
-      let seed = picture === 0 ? 11 : 29;
+      // Kept inside its own square of the atlas
+      context.beginPath();
+      context.rect(1, 0, S - 2, S);
+      context.clip();
+      let seed = spray.seed;
       const random = () => {
         seed = (seed * 16_807) % 2_147_483_647;
         return seed / 2_147_483_647;
       };
-      context.lineCap = "round";
-      // The twigs: the stem, then pairs of side twigs, shorter towards the
-      // tip, each a spike of its own so the card's edge is jagged
-      const twigs: { x0: number; y0: number; x1: number; y1: number }[] = [
-        { x0: 128, y0: 254, x1: 128, y1: 12 },
-      ];
-      for (let i = 0; i < pairs; i++) {
-        const y = 240 - i * gap;
-        const reach =
-          (picture === 0 ? 116 : 124) - i * (picture === 0 ? 10.5 : 15);
-        for (const side of [-1, 1]) {
-          const lean = splay + random() * 0.28;
-          const long = reach * (0.86 + random() * 0.2);
-          twigs.push({
-            x0: 128,
-            y0: y,
-            x1: 128 + side * long * Math.sin(lean),
-            y1: y - long * Math.cos(lean),
-          });
-        }
-      }
-      // Each twig's body under its needles: a dark tapering spike
-      context.fillStyle = "#666666";
-      for (const [index, t] of twigs.entries()) {
-        const dx = t.x1 - t.x0;
-        const dy = t.y1 - t.y0;
-        const length = Math.hypot(dx, dy);
-        const wide = index === 0 ? 13 : 9;
-        const nx = (-dy / length) * wide;
-        const ny = (dx / length) * wide;
+      /** A pointed leaflet from (x, y) towards `angle`, lit on one half */
+      const leaflet = (
+        x: number,
+        y: number,
+        angle: number,
+        long: number,
+        wide: number,
+        tone: number,
+      ) => {
+        context.save();
+        context.translate(x, y);
+        context.rotate(angle);
+        // The crease it lies over
+        context.fillStyle = grey(52);
         context.beginPath();
-        context.moveTo(t.x0 + nx, t.y0 + ny);
-        context.lineTo(t.x1, t.y1);
-        context.lineTo(t.x0 - nx, t.y0 - ny);
+        context.moveTo(-4, 0);
+        context.quadraticCurveTo(long * 0.4, wide + 5, long + 3, 0);
+        context.quadraticCurveTo(long * 0.4, -wide - 5, -4, 0);
         context.fill();
-      }
-      // Needles, two passes: a darker under layer, then lighter ones over it;
-      // lighter towards each twig's tip and up the bough
-      for (const pass of [0, 1]) {
-        for (const [index, t] of twigs.entries()) {
-          const dx = t.x1 - t.x0;
-          const dy = t.y1 - t.y0;
-          const length = Math.hypot(dx, dy);
-          const along = Math.atan2(dy, dx);
-          const count = Math.round(length / (pass === 0 ? 3 : 4.2));
-          for (let k = 0; k <= count; k++) {
-            const f = k / count;
-            const x = t.x0 + dx * f;
-            const y = t.y0 + dy * f;
-            for (const side of [-1, 1]) {
-              const angle = along + side * (0.5 + random() * 0.45);
-              const needle =
-                (index === 0 ? 15 : 13) *
-                (0.7 + random() * 0.6) *
-                (1 - 0.45 * f);
-              const height = 1 - y / S;
-              const tone = Math.round(
-                (pass === 0 ? 100 : 140) +
-                  height * 50 +
-                  f * 40 +
-                  random() * (pass === 0 ? 30 : 33),
-              );
-              context.strokeStyle = `rgb(${tone},${tone},${tone})`;
-              context.lineWidth = pass === 0 ? 4.2 : 2.6;
-              context.beginPath();
-              context.moveTo(x, y);
-              context.lineTo(
-                x + Math.cos(angle) * needle,
-                y + Math.sin(angle) * needle,
-              );
-              context.stroke();
-            }
+        // Its shaded half, then its lit half
+        context.fillStyle = grey(tone - 62);
+        context.beginPath();
+        context.moveTo(0, 0);
+        context.quadraticCurveTo(long * 0.4, wide, long, 0);
+        context.closePath();
+        context.fill();
+        context.fillStyle = grey(tone);
+        context.beginPath();
+        context.moveTo(0, 0);
+        context.quadraticCurveTo(long * 0.4, -wide, long, 0);
+        context.closePath();
+        context.fill();
+        // A bright rim along the lit edge, towards the tip
+        context.strokeStyle = grey(tone + 40);
+        context.lineWidth = 3;
+        context.beginPath();
+        context.moveTo(long * 0.35, -wide * 0.47);
+        context.quadraticCurveTo(long * 0.7, -wide * 0.36, long, 0);
+        context.stroke();
+        context.restore();
+      };
+      /** A side twig: a leaflet with smaller spikes down both its sides */
+      const twig = (
+        x: number,
+        y: number,
+        angle: number,
+        long: number,
+        tone: number,
+      ) => {
+        const spikes = Math.max(1, Math.round(long / 34));
+        for (let k = 0; k < spikes; k++) {
+          const f = (k + 0.6) / (spikes + 0.4);
+          const px = x + Math.cos(angle) * long * f;
+          const py = y + Math.sin(angle) * long * f;
+          for (const side of [-1, 1]) {
+            leaflet(
+              px,
+              py,
+              angle + side * (0.62 + random() * 0.3),
+              long * (0.56 - 0.22 * f) * (0.8 + random() * 0.4),
+              10,
+              tone - 26 + random() * 30 + (side < 0 ? 14 : 0),
+            );
           }
         }
+        leaflet(x, y, angle, long, 15, tone);
+      };
+      // From the foot up, so each pair lies over the one below it
+      for (let i = 0; i < spray.pairs; i++) {
+        const y = 244 - i * spray.gap;
+        const height = i / (spray.pairs - 1);
+        for (const side of [-1, 1]) {
+          const lean = spray.splay + (random() - 0.5) * 0.3;
+          const long =
+            (spray.reach - i * spray.taper) * (0.84 + random() * 0.24);
+          twig(
+            128,
+            y + random() * 6,
+            -Math.PI / 2 + side * lean,
+            long,
+            178 + height * 56 + random() * 20,
+          );
+        }
       }
+      // The stem, then the tip's own spray
+      context.strokeStyle = grey(70);
+      context.lineWidth = 7;
+      context.lineCap = "round";
+      context.beginPath();
+      context.moveTo(128, 255);
+      context.lineTo(128, 60);
+      context.stroke();
+      twig(128, 244 - (spray.pairs - 1) * spray.gap - 6, -Math.PI / 2, 60, 240);
       context.restore();
     }
   });
