@@ -286,7 +286,7 @@ type GenerateInput = z.output<typeof generateInput>;
 
 const FLAT_KEYS = Object.keys(flatOptional) as (keyof typeof flatOptional)[];
 
-/** The editor link for a render: its style only, never a logo or content, like design_qr's. */
+/** The editor link for a render: its style only, never a logo or content (design_qr's also carries a web address). */
 function editorLink(style: ThemeStyles): string | null {
   const { showLogo: _logo, ...withoutLogo } = style;
   return playgroundLink(withoutLogo).url;

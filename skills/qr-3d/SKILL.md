@@ -30,7 +30,7 @@ QRdx makes two 3D things from a code:
    ```
 
    Use plain colors with strong contrast. For a print, don't spend time on dot and eye shapes or a logo: the model doesn't carry them (see What the model holds).
-4. **Give the person the `playground_url`** from the answer, together with the link or text the code holds. The URL opens the editor with that **style**; it doesn't carry the content, so the editor shows a sample code and keeps **Download** switched off until they type their link into **Website address** (or pick another type under **Change**). Without the MCP server, send them to https://qrdx.dev/playground to do both there.
+4. **Give the person the `playground_url`** from the answer, together with the link or text the code holds. The URL opens the editor with that **style**. When the content is a web address, the link can carry it too and the editor opens with it filled in. For any other content, or when `playgroundLeftOut` in the answer lists `content`, or when the editor opens on a sample code, the link didn't bring it: **Download** stays switched off until they type their link into **Website address** (or pick another type under **Change**). Without the MCP server, send them to https://qrdx.dev/playground to do both there.
 5. **Walk them through the download** (next two sections).
 6. **For a print, give the numbers**: the width, the module size it gives, and how far it scans from (Sizing).
 
@@ -91,7 +91,7 @@ Use a dark filament for the modules and a light one for the plate. With the ligh
 ## Pitfalls
 
 - **Don't claim you made the file.** You designed the code; the person downloads the model.
-- **The editor link carries the style only.** The person types the content, and a logo the design had is left out too. That doesn't matter for a print, which has no logo. For a 3D picture with a logo, the person adds it again under the editor's Logo tab.
+- **The editor link carries the style, and at most a web address.** Any other content is typed by the person (`playgroundLeftOut` in the answer lists `content`), and a logo the design had is left out too. That doesn't matter for a print, which has no logo. For a 3D picture with a logo, the person adds it again under the editor's Logo tab.
 - **A keychain-sized code is at the limit.** At 20 mm wide, a 33-module code has 0.6 mm modules, under what a 0.4 mm nozzle draws cleanly. Say so, and suggest a larger piece or a finer nozzle.
 - **This skill covers the 3D picture and the print model only.** It has no steps for 3D scenes.
 
