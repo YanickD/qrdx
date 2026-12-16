@@ -79,7 +79,7 @@ const PALETTES: Record<string, FlowerPalette> = {
 const LIFT = 2.5;
 /** Facing you, the cards' own tones are lifted and held between these (linear). */
 const FACED_LIFT = 2.2;
-const FACED_RANGE: [number, number] = [0.07, 0.17];
+const FACED_RANGE: [number, number] = [0.065, 0.15];
 /** The warm fill beside the sun at an angle, by light. */
 const WARMTH: Record<LightId, number> = { day: 0.6, golden: 0.3, night: 0 };
 /** How much the pale berries glow at an angle, by light (lamps among the flowers at night). */
@@ -143,8 +143,8 @@ function blossomTexture(): THREE.CanvasTexture {
     ) => {
       context.save();
       context.rotate(angle);
-      // The crease it lies over
-      context.fillStyle = grey(118);
+      // The soft shade it lies over (no hard outline)
+      context.fillStyle = grey(176);
       context.beginPath();
       context.moveTo(0, -from + 4);
       context.bezierCurveTo(
@@ -183,7 +183,7 @@ function blossomTexture(): THREE.CanvasTexture {
       context.bezierCurveTo(-wide, -long, -wide, -long * 0.4, 0, -from);
       context.fill();
       // A vein up its middle and a light rim on one side
-      context.strokeStyle = grey(tone - 70, 0.35);
+      context.strokeStyle = grey(tone - 60, 0.2);
       context.lineWidth = 2;
       context.beginPath();
       context.moveTo(0, -from - 4);
@@ -264,7 +264,7 @@ function blossomTexture(): THREE.CanvasTexture {
           );
         }
       }
-      context.fillStyle = grey(104);
+      context.fillStyle = grey(156);
       context.beginPath();
       context.arc(0, 0, 30, 0, Math.PI * 2);
       context.fill();
@@ -294,7 +294,7 @@ function blossomTexture(): THREE.CanvasTexture {
         context.translate(floret.x, floret.y);
         context.rotate(floret.turn);
         const tone = 252 - floret.d * 0.55;
-        context.fillStyle = grey(112);
+        context.fillStyle = grey(168);
         context.beginPath();
         context.arc(0, 0, 30, 0, Math.PI * 2);
         context.fill();
@@ -348,14 +348,14 @@ function leafTexture(): THREE.CanvasTexture {
         context.closePath();
         context.fill();
       }
-      context.strokeStyle = "rgba(40,40,40,0.75)";
-      context.lineWidth = 2.4;
+      context.strokeStyle = "rgba(70,70,70,0.5)";
+      context.lineWidth = 2.2;
       context.beginPath();
       context.moveTo(0, 0);
       context.lineTo(0, -long);
       context.stroke();
       context.lineWidth = 1.4;
-      context.strokeStyle = "rgba(40,40,40,0.45)";
+      context.strokeStyle = "rgba(70,70,70,0.25)";
       for (let k = 1; k < 6; k++) {
         const y = (-long * k) / 6.4;
         const reach = wide * 0.72 * Math.sin((k / 6.4) * Math.PI) ** 0.6;
@@ -648,7 +648,7 @@ export const flowers: SceneDefinition = {
       let lump = 1;
       for (const [k, p] of lumps.entries()) {
         lump +=
-          0.028 *
+          0.05 *
           Math.sin((k + 2) * azimuth + (p[0] as number)) *
           Math.cos((k + 1) * a * 2 + (p[1] as number));
       }
@@ -746,7 +746,12 @@ export const flowers: SceneDefinition = {
       const sinA = low + ((1 - low) * (i + 0.5)) / bloomCount;
       const a = Math.asin(sinA) + (rand() - 0.5) * 0.06;
       const azimuth = i * 2.399_96 + (rand() - 0.5) * 0.2;
-      const middle = domePoint(azimuth, a, (rand() - 0.3) * 0.7 * u);
+      // One in ten stands proud of the heap
+      const middle = domePoint(
+        azimuth,
+        a,
+        rand() < 0.1 ? (0.7 + rand() * 0.9) * u : (rand() - 0.3) * 0.7 * u,
+      );
       let nearest = groups[0] as (typeof groups)[number];
       let best = Number.POSITIVE_INFINITY;
       for (const one of groups) {
@@ -773,7 +778,8 @@ export const flowers: SceneDefinition = {
           middle,
           normal,
           rand() * Math.PI * 2,
-          bloomSize * (0.82 + rand() * 0.4),
+          // Many small ones, a few big
+          bloomSize * (0.6 + rand() ** 1.7 * 1.05),
         ),
         deep: nearest.deep,
         colour: nearest.colour + (rand() < 0.12 ? 1 : 0),
@@ -824,6 +830,70 @@ export const flowers: SceneDefinition = {
         shade: (0.5 + 0.5 * smooth(-0.3, 0.9, sinA)) * (0.75 + 0.25 * rand()),
         tone: Math.floor(rand() * 8),
       });
+    }
+
+    /** A leaf from `foot` out along `along`, twisted about its own length */
+    const sprig = (
+      foot: THREE.Vector3,
+      along: THREE.Vector3,
+      size: number,
+      shade: number,
+    ) => {
+      const y = along.clone().normalize();
+      const x = new THREE.Vector3().crossVectors(y, worldUp);
+      if (x.lengthSq() < 0.0001) x.set(1, 0, 0);
+      x.normalize().applyAxisAngle(y, (rand() - 0.5) * 2.4);
+      const z = new THREE.Vector3().crossVectors(x, y).normalize();
+      leafSpots.push({
+        matrix: new THREE.Matrix4()
+          .makeBasis(
+            x.multiplyScalar(size * 0.66),
+            y.multiplyScalar(size),
+            z.multiplyScalar(size),
+          )
+          .setPosition(foot),
+        shade,
+        tone: Math.floor(rand() * 8),
+      });
+    };
+    // Leaves that reach out past the blossoms, all over the heap
+    for (let i = 0; i < 90; i++) {
+      const azimuth = rand() * Math.PI * 2;
+      const a = Math.asin(-0.08 + rand() * 0.98);
+      const along = domeNormal(azimuth, a).add(
+        new THREE.Vector3(
+          rand() - 0.5,
+          rand() - 0.65,
+          rand() - 0.5,
+        ).multiplyScalar(0.7),
+      );
+      sprig(
+        domePoint(azimuth, a, -0.5 * u),
+        along,
+        leafSize * (0.78 + rand() * 0.5),
+        0.75 + 0.25 * rand(),
+      );
+    }
+    // Stems of ivy trailing down from under the heap, over the urn
+    for (let trail = 0; trail < 13; trail++) {
+      const azimuth = trail * 2.399_96 + rand();
+      const at = domePoint(azimuth, -0.14, 0.1 * u);
+      const out = new THREE.Vector3(Math.cos(azimuth), 0, Math.sin(azimuth));
+      const sideways = new THREE.Vector3(-out.z, 0, out.x);
+      const leaves = 5 + Math.floor(rand() * 6);
+      let sway = (rand() - 0.5) * 0.6;
+      for (let k = 0; k < leaves; k++) {
+        const along = sideways
+          .clone()
+          .multiplyScalar(k % 2 === 0 ? 0.9 : -0.9)
+          .addScaledVector(out, 0.45)
+          .add(new THREE.Vector3(0, -0.55, 0));
+        sprig(at, along, leafSize * (0.62 - k * 0.03), 0.62 + 0.2 * rand());
+        sway += (rand() - 0.5) * 0.5;
+        at.addScaledVector(sideways, sway * 0.4 * u)
+          .addScaledVector(out, (0.12 - k * 0.05) * u)
+          .add(new THREE.Vector3(0, -0.72 * u, 0));
+      }
     }
 
     const flying = Math.min(cells.length, deepSpots.length);
@@ -1117,12 +1187,15 @@ export const flowers: SceneDefinition = {
       new THREE.LatheGeometry(
         (
           [
-            [0, 0],
-            [3.5, 0],
-            [3.7, 0.3],
-            [2.9, 0.7],
-            [2.0, 1.1],
-            [1.8, 1.7],
+            [0, 0.3],
+            [4.5, 0.3],
+            [4.6, 0.42],
+            [4.5, 0.54],
+            [3.9, 0.6],
+            [3.7, 0.74],
+            [2.9, 0.9],
+            [2.0, 1.25],
+            [1.8, 1.75],
             [2.6, 2.3],
             [5.0, 3.0],
             [7.2, 3.8],
@@ -1139,6 +1212,21 @@ export const flowers: SceneDefinition = {
     urn.castShadow = true;
     urn.receiveShadow = true;
     urn.userData.keep = true;
+    // It stands on a square plinth with a chamfered step
+    for (const [wide, tall, y] of [
+      [10.4, 0.36, 0.18],
+      [9.4, 0.26, 0.47],
+    ] as const) {
+      const slab = new THREE.Mesh(
+        new THREE.BoxGeometry(wide * u, tall * u, wide * u),
+        urnStone,
+      );
+      slab.position.y = y * u;
+      slab.rotation.y = Math.PI / 4 - (ANGLED.yaw * Math.PI) / 180;
+      slab.castShadow = true;
+      slab.receiveShadow = true;
+      urn.add(slab);
+    }
     group.add(urn);
     // Its upper half only: the urn shows under the blossoms
     const heart = new THREE.Mesh(
@@ -1162,6 +1250,12 @@ export const flowers: SceneDefinition = {
     shade.position.y = 0.016;
     shade.userData.keep = true;
     shade.userData.decor = true;
+    // A closer, darker shadow where the plinth stands
+    const contact = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), shadeTone);
+    contact.scale.setScalar(reach * 1.5);
+    contact.position.z = 0.002;
+    contact.userData.decor = true;
+    shade.add(contact);
     group.add(shade);
     const warm = new THREE.DirectionalLight(0xff_c8_90, 0);
     warm.position.set(-60, 52, 78);
