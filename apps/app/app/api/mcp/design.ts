@@ -22,7 +22,11 @@ import { OFFICIAL_FRAME_RESOLVER } from "@/lib/community/catalog";
 import { presetLogoIcon } from "@/lib/community/public-style";
 import { HttpError } from "@/lib/error-response";
 import { baseUrl } from "@/lib/metadata";
-import { playgroundHref, withHandoffRef } from "@/lib/playground-links";
+import {
+  parseLinkUrl,
+  playgroundHref,
+  withHandoffRef,
+} from "@/lib/playground-links";
 import { encodeStyleParam, type OmittedPart } from "@/lib/playground-style";
 import { readLogoDataUrl } from "@/lib/qr-api/logo";
 import {
@@ -38,6 +42,12 @@ import {
   mcpContentInputSchema,
   validateDesignContent,
 } from "@/lib/qr-design/content";
+import {
+  type IgnoredKey,
+  ignoredKeys,
+  ignoredKeysNote,
+  type KeyHints,
+} from "@/lib/qr-design/ignored-keys";
 import { logoIconDataUrl } from "@/lib/qr-design/logo";
 import { isQuickLogoIcon, LOGO_ICON_PATTERN } from "@/lib/qr-design/logo-icon";
 import {
@@ -245,6 +255,98 @@ export const designQrInputSchema = z.object({
 export type DesignQrInput = z.output<typeof designQrInputSchema>;
 type StyleInput = NonNullable<DesignQrInput["style"]>;
 
+// ── Options a call sent that design_qr doesn't have ──
+// The input schema drops them, so a style under another name (`eyes`, the
+// heading list_options uses, or the image API's `fg`) changed nothing. The
+// result names them (`ignored`), with the option meant where that's clear.
+// The schema itself stays as it is: the tool's definition doesn't change.
+
+const STYLE_KEYS = Object.keys(styleInputSchema.shape);
+const TOP_KEYS = Object.keys(designQrInputSchema.shape);
+
+/** Other names for a style option: list_options' headings, the image API's, common ones. */
+const STYLE_ALIASES: Record<string, string> = {
+  ...Object.fromEntries(
+    [
+      ["cornerEyePattern", "eyes eye eyePattern eyeShape eyeStyle cornerEye"],
+      [
+        "cornerEyeDotPattern",
+        "eyeCentres eyeCentre eyeCenters eyeCenter eyeCenterPattern eyeCentrePattern eyeDot eyeDotPattern cornerEyeDot dot",
+      ],
+      [
+        "bodyPattern",
+        "bodyPatterns body pattern dotPattern dotShape bodyShape",
+      ],
+      ["fgColor", "fg foreground foregroundColor color dotsColor"],
+      ["bgColor", "bg background backgroundColor"],
+      ["logo", "logoIcon logos icon brand"],
+      ["level", "levels errorCorrection errorCorrectionLevel ecc ecLevel"],
+      ["frame", "frames"],
+      ["frame.text", "frameText"],
+      ["frame.style", "frameStyle"],
+      ["margin", "quietZone padding"],
+      ["gradients", "gradient"],
+    ].flatMap(([option, names]) =>
+      (names as string)
+        .split(" ")
+        .map((name) => [name, `style.${option}`] as const),
+    ),
+  ),
+  size: "size",
+  logoFileId: "logo_file_id",
+  logo_file_id: "logo_file_id",
+  preset: "preset",
+  communityItem: "community_item",
+  community_item: "community_item",
+};
+
+const DESIGN_KEY_HINTS: KeyHints = {
+  accepted: {
+    "": TOP_KEYS,
+    style: STYLE_KEYS,
+    "style.frame": [
+      ...Object.keys(designFrameSchema.shape),
+      ...Object.keys(customFrameInputSchema.shape),
+    ],
+  },
+  aliases: {
+    "": {
+      // A style option beside `style` instead of in it
+      ...STYLE_ALIASES,
+      ...Object.fromEntries(STYLE_KEYS.map((key) => [key, `style.${key}`])),
+      data: "content",
+      url: "content",
+      value: "content",
+      text: "content",
+      link: "content",
+      item: "community_item",
+      communityItem: "community_item",
+      theme: "preset",
+      logoFileId: "logo_file_id",
+      includeSvg: "include_svg",
+      svg: "include_svg",
+    },
+    style: STYLE_ALIASES,
+    "style.frame": {
+      label: "style.frame.text",
+      frameText: "style.frame.text",
+      title: "style.frame.text",
+      type: "style.frame.style",
+      name: "style.frame.style",
+      id: "style.frame.style",
+      frame: "style.frame.style",
+    },
+  },
+};
+
+/** What `sent` (a call's arguments as the client wrote them) holds that design_qr dropped. */
+export function ignoredDesignKeys(
+  sent: unknown,
+  input: DesignQrInput,
+): IgnoredKey[] {
+  return sent === undefined ? [] : ignoredKeys(sent, input, DESIGN_KEY_HINTS);
+}
+
 /** The requested style with defaults filled in (no base). */
 export function styleFromInput(style: DesignQrInput["style"]): DesignStyle {
   const fg = style?.fgColor ?? CLASSIC_STYLE.fgColor;
@@ -345,10 +447,15 @@ export type DesignQrResult =
         attempts: { score: number; grade: string; by: string }[];
         preset?: string;
         communityItem?: string;
-        /** Opens the design in the QRdx playground (no logo, no content) */
+        /**
+         * Opens the design in the QRdx playground: its style, and its web
+         * address when the content is one (never a logo, never other content)
+         */
         playgroundUrl: string | null;
-        /** What the playground link leaves out */
-        playgroundLeftOut: OmittedPart[];
+        /** What the playground link leaves out ("content": the person types it there) */
+        playgroundLeftOut: PlaygroundLeftOut[];
+        /** Options the call sent that design_qr doesn't have, so they changed nothing */
+        ignored: IgnoredKey[];
         notes: string[];
       };
       svg?: string;
@@ -373,39 +480,83 @@ const failure = (error: unknown): DesignFailure | null => {
   return null;
 };
 
-/** The playground link for a design: its style only, at most 4096 characters. */
+/** What a playground link can leave out: parts of the style, or the content. */
+export type PlaygroundLeftOut = OmittedPart | "content";
+
+/**
+ * The playground link for a design: its style (at most 4096 characters),
+ * and the content when it's a web address. That is the one kind of content
+ * a playground link carries (lib/playground-links.ts): it goes after the
+ * `#`, which no server sees, and the editor opens with it filled in, as the
+ * chat bots' editor links do (lib/chat-bots/qr-reply.ts). Any other content
+ * (`data` that isn't an http(s) address, or none given) is left out, and
+ * `leftOut` says so with "content": the person types it in the editor.
+ */
 export function playgroundLink(
   styles: ThemeStyles,
   preset?: string,
-): { url: string | null; leftOut: OmittedPart[] } {
+  data?: string,
+): { url: string | null; leftOut: PlaygroundLeftOut[] } {
   const encoded = encodeStyleParam(styles, {
     ...(preset ? { preset } : {}),
     officialFrames: OFFICIAL_FRAME_RESOLVER,
   });
   if (!encoded) return { url: null, leftOut: [] };
+  const address = parseLinkUrl(data);
   // Tagged ref=mcp, so a visit (and a sign-up) from it counts for the MCP
   // server (lib/analytics/handoff-tags.ts).
   const href = withHandoffRef(
     playgroundHref({
       style: encoded.value,
       ...(preset ? { preset } : {}),
+      ...(address ? { url: address } : {}),
     }),
     MCP_REF,
   );
   return {
     url: new URL(href, baseUrl).toString(),
-    leftOut: encoded.omitted,
+    leftOut: [
+      ...encoded.omitted,
+      ...(data !== undefined && !address ? (["content"] as const) : []),
+    ],
   };
 }
 
 export interface DesignContext {
   /** The credential's workspace (API key or sign-in), for logo_file_id; null without one */
   scope: () => Promise<ActiveScope | null>;
+  /**
+   * The call's arguments as the client sent them, before the input schema
+   * dropped what it doesn't have: the result names those (`ignored`).
+   */
+  sent?: unknown;
 }
+
+/** `message` with what the call sent that was ignored, which may be why it failed. */
+const withIgnoredNote = (
+  result: DesignFailure,
+  ignored: IgnoredKey[],
+): DesignFailure =>
+  ignored.length > 0
+    ? {
+        ...result,
+        message: `${result.message.replace(/[.\s]+$/, "")}. ${ignoredKeysNote(ignored)}`,
+      }
+    : result;
 
 export async function designQr(
   input: DesignQrInput,
   context: DesignContext = { scope: async () => null },
+): Promise<DesignQrResult> {
+  const ignored = ignoredDesignKeys(context.sent, input);
+  const result = await design(input, context, ignored);
+  return result.ok ? result : withIgnoredNote(result, ignored);
+}
+
+async function design(
+  input: DesignQrInput,
+  context: DesignContext,
+  ignored: IgnoredKey[],
 ): Promise<DesignQrResult> {
   // Payment keys app directories don't allow tools to ask for (./payment-keys.ts).
   const refused = refusedPaymentKey(input.content);
@@ -591,11 +742,20 @@ export async function designQr(
       );
     }
 
-    const link = playgroundLink(withoutLogo, preset || undefined);
+    // The link opens the editor on this design: a web address goes with it
+    // (the one content a playground link carries); anything else is typed
+    // there, and playgroundLeftOut says so.
+    const link = playgroundLink(
+      withoutLogo,
+      preset || undefined,
+      content.content.type === "url" ? content.value : "",
+    );
+    const carriesContent = !link.leftOut.includes("content");
     // Links never carry a logo (owner decision: styles only).
     if (drawnLogo && !link.leftOut.includes("logo")) link.leftOut.push("logo");
     const great = result.grade === "great";
     const summary = [
+      ignoredKeysNote(ignored),
       `Scan score ${result.score}/100 (${result.grade})${
         result.repairs > 0
           ? ` after ${result.repairs} repair${result.repairs === 1 ? "" : "s"}${result.fellBack ? " and a fallback to a classic code" : ""}`
@@ -610,7 +770,11 @@ export async function designQr(
         ? `Changed to get there: ${result.changes.join("; ")}.`
         : "No changes were needed.",
       `Content: ${describeContent(content.content)} (${new TextEncoder().encode(content.value).length} bytes).`,
-      link.url ? `Open it in the playground: ${link.url}` : "",
+      link.url
+        ? carriesContent
+          ? `Open it in the playground: ${link.url}`
+          : `Open its style in the playground (the link carries the look, not the content: type that in there): ${link.url}`
+        : "",
     ]
       .filter(Boolean)
       .join(" ");
@@ -646,6 +810,7 @@ export async function designQr(
         ...(communityItem ? { communityItem } : {}),
         playgroundUrl: link.url,
         playgroundLeftOut: link.leftOut,
+        ignored,
         notes,
       },
       ...(input.include_svg
