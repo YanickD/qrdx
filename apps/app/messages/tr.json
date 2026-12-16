@@ -248,10 +248,12 @@
       },
       "preview": {
         "note": "Kart gerekmez ve süre bittiğinde hiçbir ücret alınmaz.",
+        "whenItEnds": "Önizleme sona erdiğinde Ücretsiz plana geçersiniz ve kodlarınız yönlendirmeye devam eder; {freezeFromDate} tarihinden itibaren Ücretsiz planın sınırını aşan kodlar, yükseltme yapana ya da hangilerini tutacağınızı seçene kadar dondurulmuş olur: tarama kaydetmeye devam ederler, ancak bu taramaları görmek için yükseltme gerekir. Önizleme sırasında yapay zekâ ile sanat ve yapay zekâ sohbeti Ücretsiz planın kotasında kalır.",
         "started": "Pro denemeniz {date} tarihine kadar açık.",
         "errors": {
           "alreadyUsed": "Pro denemenizi zaten kullandınız.",
           "notEligible": "Pro denemesi, daha önce aboneliği olmamış hesaplar içindir.",
+          "notAtLimit": "Pro önizlemesi, ödeme yaptığınız bir çalışma alanı dinamik QR kod sınırına ulaştığında başlar. Hiçbiri ulaşmadığı için hiçbir şey başlatılmadı.",
           "unavailable": "Pro denemesi şu anda burada kullanılamıyor.",
           "signIn": "Pro denemesini başlatmak için giriş yapın.",
           "rateLimited": "Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.",

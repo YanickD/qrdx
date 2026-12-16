@@ -248,10 +248,12 @@
       },
       "preview": {
         "note": "Non serve la carta e non viene addebitato nulla alla fine.",
+        "whenItEnds": "Quando l’anteprima termina passi a Gratuito e i tuoi codici continuano a reindirizzare; da {freezeFromDate}, i codici oltre il limite del piano Gratuito vengono congelati finché non fai l’upgrade o scegli quali tenere: continuano a registrare le scansioni, ma per vederle serve un upgrade. Durante l’anteprima, l’arte AI e la chat AI restano alla quota del piano Gratuito.",
         "started": "La tua anteprima Pro è attiva fino al {date}.",
         "errors": {
           "alreadyUsed": "Hai già usato la tua anteprima Pro.",
           "notEligible": "L’anteprima Pro è riservata agli account che non hanno mai avuto un abbonamento.",
+          "notAtLimit": "L’anteprima Pro inizia quando un workspace a pagamento ha raggiunto il limite di QR code dinamici. Nessuno lo ha raggiunto, quindi non è stato avviato nulla.",
           "unavailable": "In questo momento l’anteprima Pro non è disponibile qui.",
           "signIn": "Accedi per iniziare un’anteprima Pro.",
           "rateLimited": "Troppi tentativi. Riprova tra qualche minuto.",

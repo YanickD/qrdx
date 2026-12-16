@@ -248,10 +248,12 @@
       },
       "preview": {
         "note": "Não precisa de cartão, e nada é cobrado quando termina.",
+        "whenItEnds": "Quando a prévia terminar, você passa para o plano Grátis e seus QR codes continuam redirecionando; a partir de {freezeFromDate}, os códigos acima do limite do Grátis ficam congelados até você fazer upgrade ou escolher quais manter: eles continuam registrando leituras, e ver essas leituras exige upgrade. A arte com IA e o chat com IA ficam na cota do Grátis durante a prévia.",
         "started": "Seu teste do Pro está ativo até {date}.",
         "errors": {
           "alreadyUsed": "Você já usou seu teste do Pro.",
           "notEligible": "O teste do Pro é para contas que nunca tiveram uma assinatura.",
+          "notAtLimit": "A prévia do Pro começa quando um espaço de trabalho pelo qual você paga atinge o limite de QR codes dinâmicos. Nenhum atingiu, então nada foi iniciado.",
           "unavailable": "O teste do Pro não está disponível aqui no momento.",
           "signIn": "Entre na sua conta para iniciar um teste do Pro.",
           "rateLimited": "Muitas tentativas. Tente de novo em alguns minutos.",

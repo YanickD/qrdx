@@ -599,6 +599,10 @@
     "source": "53e0a15308f4",
     "status": "machine"
   },
+  "nav.proPreview.preview.whenItEnds": {
+    "source": "f548a7a7fd95",
+    "status": "machine"
+  },
   "nav.proPreview.preview.started": {
     "source": "4befaaf844e0",
     "status": "machine"
@@ -609,6 +613,10 @@
   },
   "nav.proPreview.preview.errors.notEligible": {
     "source": "3d19b07d4762",
+    "status": "machine"
+  },
+  "nav.proPreview.preview.errors.notAtLimit": {
+    "source": "c7a943415e4c",
     "status": "machine"
   },
   "nav.proPreview.preview.errors.unavailable": {
@@ -10431,10 +10439,6 @@
     "source": "e30f56862ff7",
     "status": "machine"
   },
-  "editor.controlSections.contentControls.fineTuneColorsDotsAnd": {
-    "source": "cde5b0f0ec33",
-    "status": "machine"
-  },
   "editor.controlSections.contentControls.applyTheLabelStyle": {
     "source": "7b558ef2d4c6",
     "status": "machine"
@@ -12765,26 +12769,6 @@
   },
   "editor.qrControlPanel.panes": {
     "source": "c9b0f1410245",
-    "status": "machine"
-  },
-  "editor.qrControlPanel.downloadYourCode": {
-    "source": "d19c9b292274",
-    "status": "machine"
-  },
-  "editor.qrControlPanel.steps.content": {
-    "source": "c714470f47ae",
-    "status": "machine"
-  },
-  "editor.qrControlPanel.steps.customisations": {
-    "source": "e0b61f0844b5",
-    "status": "machine"
-  },
-  "editor.qrControlPanel.steps.art": {
-    "source": "9188179a5b4f",
-    "status": "machine"
-  },
-  "editor.qrControlPanel.steps.ai": {
-    "source": "3b3784aa0514",
     "status": "machine"
   },
   "editor.qrPreviewPanel.sample": {

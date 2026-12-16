@@ -248,10 +248,12 @@
       },
       "preview": {
         "note": "No necesitas tarjeta y no se cobra nada cuando termina.",
+        "whenItEnds": "Cuando termine la vista previa pasarás al plan Gratis y tus códigos seguirán redirigiendo; a partir del {freezeFromDate}, los códigos que superen el límite del plan Gratis quedarán congelados hasta que mejores el plan o elijas cuáles conservar: seguirán registrando escaneos, y para verlos necesitas mejorar el plan. El arte con IA y el chat con IA se mantienen en el cupo del plan Gratis durante la vista previa.",
         "started": "Tu prueba de Pro está activa hasta el {date}.",
         "errors": {
           "alreadyUsed": "Ya usaste tu prueba de Pro.",
           "notEligible": "La prueba de Pro es para cuentas que nunca han tenido una suscripción.",
+          "notAtLimit": "La vista previa de Pro empieza cuando un espacio de trabajo por el que pagas alcanza su límite de códigos QR dinámicos. Ninguno lo ha alcanzado, así que no se inició nada.",
           "unavailable": "La prueba de Pro no está disponible aquí en este momento.",
           "signIn": "Inicia sesión para empezar una prueba de Pro.",
           "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",

@@ -248,10 +248,12 @@
       },
       "preview": {
         "note": "Tanpa kartu, dan tidak ada biaya saat masa percobaan berakhir.",
+        "whenItEnds": "Saat pratinjau berakhir, Anda beralih ke Gratis dan kode Anda tetap dialihkan; mulai {freezeFromDate}, kode yang melebihi batas paket Gratis dibekukan sampai Anda meningkatkan paket atau memilih kode mana yang dipertahankan: kode tersebut tetap merekam pemindaian, dan untuk melihat pemindaian itu Anda perlu meningkatkan paket. Seni AI dan obrolan AI tetap pada jatah paket Gratis selama pratinjau.",
         "started": "Pratinjau Pro Anda aktif hingga {date}.",
         "errors": {
           "alreadyUsed": "Anda sudah memakai pratinjau Pro.",
           "notEligible": "Pratinjau Pro hanya untuk akun yang belum pernah berlangganan.",
+          "notAtLimit": "Pratinjau Pro dimulai saat ruang kerja yang Anda bayar telah mencapai batas kode QR dinamisnya. Belum ada yang mencapainya, jadi tidak ada yang dimulai.",
           "unavailable": "Pratinjau Pro belum tersedia di sini saat ini.",
           "signIn": "Masuk untuk memulai pratinjau Pro.",
           "rateLimited": "Terlalu banyak percobaan. Coba lagi dalam beberapa menit.",
