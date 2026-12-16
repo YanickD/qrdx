@@ -37,6 +37,9 @@ const VIDEO_SECONDS = 4;
 
 const loadCode = () => import("./qr-scenes-code");
 
+/** Whether the sheet offers the video (see `format` below). */
+const VIDEO_READY = false;
+
 /** A data URL's size in bytes, as "about 1.2 MB" text. */
 function bytesOf(url: string | null): number | null {
   if (!url) return null;
@@ -79,7 +82,11 @@ export function ShareSheet({
   const [code, setCode] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [codeCopied, setCodeCopied] = useState(false);
-  const format = typeof window === "undefined" ? null : videoFormat();
+  // The video of the turn is off until its recording works: on 16 Dec it
+  // gave a one-frame file in Chrome (the turn's frames weren't captured),
+  // and the sheet never offers what doesn't work
+  const format =
+    VIDEO_READY && typeof window !== "undefined" ? videoFormat() : null;
 
   // The previews are the real pictures, made when the sheet opens
   useEffect(() => {
