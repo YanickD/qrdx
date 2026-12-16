@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { LightId } from "../catalog";
 import { flattenAsItFaces } from "../flatten";
 import { accentCells, finderOrigins } from "../qr-layout";
@@ -393,7 +394,7 @@ export const tree: SceneDefinition = {
         depthWrite: false,
         sizeAttenuation: true,
       });
-    const bulbHalo = halo(1.25 * u, 0xff_d8_78);
+    const bulbHalo = halo(1.5 * u, 0xff_d8_78);
     const lanternHalo = halo(6 * u, 0xff_c8_70);
     const flakeHalo = halo(9 * u, 0xff_d0_60);
     flattenAsItFaces(
@@ -402,6 +403,16 @@ export const tree: SceneDefinition = {
     );
     lushCards(boughs, tidy, { lift, faced: 1.85, puff: 0.55, up: 0.7 });
     const boughShadow = cardDepth(boughMap, tidy);
+    // A dusting of snow on the boughs' tips (it melts away as the tree comes apart)
+    const snowMap = cardTexture("snow", true);
+    const snow = new THREE.MeshStandardMaterial({
+      map: snowMap,
+      alphaTest: 0.5,
+      side: THREE.DoubleSide,
+      roughness: 0.95,
+      color: 0xe9_f0_f7,
+    });
+    lushCards(snow, tidy, { lift: { value: 1 }, puff: 0.5, up: 1 });
 
     // ---- The tree's form: tiers of boughs, wider towards the foot
     const baseY = 3.1 * u;
@@ -462,6 +473,8 @@ export const tree: SceneDefinition = {
       shade: number;
       tone: number;
     }
+    /** Where snow lies: on boughs in the open, near their tips */
+    const snowPoses: THREE.Matrix4[] = [];
     const ASPECT = 0.86;
     /** The poses of `count` bough cards on the tree */
     const treePoses = (count: number): Pose[] => {
@@ -516,6 +529,30 @@ export const tree: SceneDefinition = {
           // at its tip; under that tier it's in deep shade
           const above = k + 1 < TIERS ? tierReach(k + 1, angle) : 0;
           const open = smooth(above * 0.9, edge, r);
+          if (
+            open > 0.5 &&
+            droop < 1.1 &&
+            rand() < 0.36 * (1 - 0.5 * (k / (TIERS - 1)))
+          ) {
+            const size = (0.38 + rand() * 0.34) * u;
+            // Lying on the bough, a little above it, part of the way along
+            const lie = boughPose(
+              foot,
+              azimuth,
+              droop * 0.8,
+              0,
+              size,
+              size * 1.25,
+            );
+            lie.setPosition(
+              foot.x + Math.cos(azimuth) * c * length * (0.35 + rand() * 0.55),
+              foot.y -
+                Math.sin(droop) * length * 0.5 +
+                0.14 * u,
+              foot.z + Math.sin(azimuth) * c * length * (0.35 + rand() * 0.55),
+            );
+            snowPoses.push(lie);
+          }
           poses.push({
             matrix: boughPose(
               foot,
@@ -677,6 +714,29 @@ export const tree: SceneDefinition = {
       }
     }
 
+    const snowCards = new Cards(
+      snow,
+      snowPoses.length + 8,
+      "under",
+      cardDepth(snowMap, tidy),
+      1,
+    );
+    for (const matrix of snowPoses) {
+      if (cells.length === 0) break;
+      const cell = pick(cells);
+      snowCards.add(
+        cell.x - half,
+        cell.y - half,
+        new THREE.Vector3(cell.x - half + 0.5, 0.008, cell.y - half + 0.5),
+        new THREE.Euler(-Math.PI / 2, 0, 0, "YXZ"),
+        0.001,
+        0xff_ff_ff,
+        0.94 + rand() * 0.06,
+        0.019,
+        { scale: 1, matrix },
+      );
+    }
+
     // ---- The finder eyes: a square wreath round a lantern
     for (const cell of wreathCells) {
       const mx = cell.x - half + 0.5;
@@ -720,7 +780,7 @@ export const tree: SceneDefinition = {
         }
       }
     }
-    const cardSets = [moduleCards, looseCards, wreathCards];
+    const cardSets = [moduleCards, looseCards, wreathCards, snowCards];
     for (const cards of cardSets) {
       cards.finish();
       group.add(cards.mesh);
@@ -843,6 +903,8 @@ export const tree: SceneDefinition = {
     capShape.translate(0, 1.06, 0);
     const loopShape = new THREE.TorusGeometry(0.12, 0.035, 6, 12);
     loopShape.translate(0, 1.26, 0);
+    // The cap and its loop, one shape (one draw for each bauble's top)
+    const topShape = mergeGeometries([capShape, loopShape]) ?? capShape;
     interface Bauble {
       at: THREE.Vector3;
       cap: THREE.Object3D;
@@ -888,11 +950,7 @@ export const tree: SceneDefinition = {
         ball.scale.set(0.82, 1.2, 0.82);
       }
       ball.castShadow = true;
-      const cap = new THREE.Group();
-      cap.add(
-        new THREE.Mesh(capShape, capGold),
-        new THREE.Mesh(loopShape, capGold),
-      );
+      const cap = new THREE.Mesh(topShape, capGold);
       if (ball.scale.y > 1) cap.position.y = 0.2;
       object.add(ball, cap);
       object.userData.keep = true;
