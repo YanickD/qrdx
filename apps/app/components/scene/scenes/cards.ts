@@ -56,6 +56,8 @@ export function lushCards(
     /** Facing you, how far the picture's lights and darks even out (0 to 1): a calm top reads at small sizes */
     calm?: number;
     lift: { value: number };
+    /** At an angle, how far each card's colour is drawn towards grey (0 to 1): weathered stone whose deep colours show only as it faces you */
+    muted?: number;
     puff: number;
     /** How much brighter the picture's lit parts are at an angle (0 for none): small lit leaves over dark creases */
     tips?: number;
@@ -113,6 +115,10 @@ export function lushCards(
               ? `\n#ifdef USE_COLOR\n\tfloat cardTone = max(0.0001, dot(vColor.rgb, vec3(0.2126, 0.7152, 0.0722)));\n\tfacedLift = clamp(cardTone * facedLift, ${foliage.facedRange[0].toFixed(4)}, ${foliage.facedRange[1].toFixed(4)}) / cardTone;\n#endif`
               : ""
           }\n\tdiffuseColor.rgb *= mix(uLift, facedLift, uTidy);${
+            foliage.muted
+              ? `\n\tdiffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722))) * vec3(1.06, 1.0, 0.9), ${foliage.muted.toFixed(3)} * (1.0 - uTidy));`
+              : ""
+          }${
             foliage.calm
               ? `\n#ifdef USE_MAP\n\tdiffuseColor.rgb *= mix(1.0, 0.5 / max(sampledDiffuseColor.g, 0.08), ${foliage.calm.toFixed(3)} * uTidy);\n#endif`
               : ""
@@ -132,7 +138,7 @@ export function lushCards(
     }
   };
   material.customProgramCacheKey = () =>
-    `${previousKey()}|lush-cards${foliage ? `|foliage-${foliage.puff}-${foliage.up}-${foliage.faced ?? 1}-${foliage.atlas ?? 1}-${foliage.tips ?? 0}-${foliage.facedRange?.join("-") ?? ""}-${foliage.calm ?? 0}` : ""}`;
+    `${previousKey()}|lush-cards${foliage ? `|foliage-${foliage.puff}-${foliage.up}-${foliage.faced ?? 1}-${foliage.atlas ?? 1}-${foliage.tips ?? 0}-${foliage.facedRange?.join("-") ?? ""}-${foliage.calm ?? 0}-${foliage.muted ?? 0}` : ""}`;
 }
 
 /** The shadow-casting twin of a card material: its alpha cut-out, the same two poses. */

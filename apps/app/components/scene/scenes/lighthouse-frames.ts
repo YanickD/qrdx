@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { paintTexture } from "./parts";
 import { BAND, quietHalf, tileHalf } from "./tile";
 import { squareLoop } from "./village-frames";
 import { box, type VillageKit } from "./village-kit";
@@ -88,24 +89,143 @@ function buoy(a: THREE.Material, b: THREE.Material): THREE.Group {
   return cast(group);
 }
 
-/** A ring of deeper sea round the shallows, boats and buoys on it. */
+/** A rope's twist: slanted strands in light and shade (it tiles). */
+function ropeTexture(): THREE.CanvasTexture {
+  return paintTexture(32, 32, (context) => {
+    context.fillStyle = "#e2d2a4";
+    context.fillRect(0, 0, 32, 32);
+    context.lineCap = "butt";
+    for (let k = -2; k < 4; k++) {
+      context.strokeStyle = "rgba(110,80,40,0.75)";
+      context.lineWidth = 5;
+      context.beginPath();
+      context.moveTo(-4, k * 16 - 4);
+      context.lineTo(36, k * 16 + 36);
+      context.stroke();
+      context.strokeStyle = "rgba(255,250,232,0.6)";
+      context.lineWidth = 2.5;
+      context.beginPath();
+      context.moveTo(-4, k * 16 + 4);
+      context.lineTo(36, k * 16 + 44);
+      context.stroke();
+    }
+  });
+}
+
+/** Rows of scalloped waves, white on clear, for the band of sea (it tiles along its length). */
+function waveTexture(): THREE.CanvasTexture {
+  return paintTexture(128, 128, (context) => {
+    context.clearRect(0, 0, 128, 128);
+    context.strokeStyle = "#ffffff";
+    context.lineCap = "round";
+    for (const [y, shift, width] of [
+      [44, 0, 7],
+      [84, 32, 7],
+      [124, 0, 7],
+    ] as const) {
+      context.lineWidth = width;
+      for (let x = -64; x < 192; x += 64) {
+        context.beginPath();
+        context.arc(x + shift + 32, y, 27, Math.PI * 1.12, Math.PI * 1.88);
+        context.stroke();
+      }
+    }
+  });
+}
+
+/**
+ * A band of sea between two thick ropes, rows of white waves on it, a
+ * life-ring over each corner and a few small boats.
+ */
 export function frameSea(ctx: IslandFrameContext) {
   const { frame, rand, size, stripes } = ctx;
   const tile = tileHalf(size);
   const inner = quietHalf(size) + 0.15;
-  const sea = new THREE.MeshPhysicalMaterial({
-    color: 0x4a_8a_b4,
-    roughness: 0.25,
-    clearcoat: 0.5,
-    clearcoatRoughness: 0.2,
-    envMapIntensity: 0.4,
+  // Matte: facing you, with the light straight above, a gloss would wash the band out
+  const sea = new THREE.MeshStandardMaterial({
+    color: 0x2c_6c_a0,
+    roughness: 1,
+    envMapIntensity: 0.2,
+  });
+  const waves = new THREE.MeshStandardMaterial({
+    color: 0xff_ff_ff,
+    map: waveTexture(),
+    alphaTest: 0.5,
+    roughness: 0.7,
+  });
+  const rope = new THREE.MeshStandardMaterial({
+    color: 0xff_ff_ff,
+    map: ropeTexture(),
+    roughness: 0.95,
   });
   const width = tile - inner;
+  const middle = (inner + tile) / 2;
+  const lane = width - 1.5;
   for (let s = 0; s < 4; s++) {
     const side = new THREE.Group();
     side.rotation.y = (s * Math.PI) / 2;
     side.add(box(tile * 2, 0.04, width, sea, 0, 0.02, inner + width / 2));
-    frame.add(side);
+    // The waves, in rows along the band
+    const run = middle * 2 - 2.4;
+    const row = new THREE.PlaneGeometry(run, lane);
+    const uv = row.attributes.uv as THREE.BufferAttribute;
+    const repeats = Math.max(1, Math.round(run / lane));
+    for (let i = 0; i < uv.count; i++) {
+      uv.setX(i, uv.getX(i) * repeats);
+    }
+    const crest = new THREE.Mesh(row, waves);
+    crest.rotation.x = -Math.PI / 2;
+    crest.position.set(0, 0.046, middle);
+    side.add(crest);
+    // The two ropes
+    for (const [at, thick] of [
+      [inner + 0.34, 0.27],
+      [tile - 0.38, 0.31],
+    ] as const) {
+      const long = at * 2;
+      const strand = new THREE.CylinderGeometry(
+        thick,
+        thick,
+        long,
+        10,
+        1,
+        true,
+      );
+      const twist = strand.attributes.uv as THREE.BufferAttribute;
+      for (let i = 0; i < twist.count; i++) {
+        twist.setXY(i, twist.getX(i) * 3, twist.getY(i) * (long / 0.7));
+      }
+      strand.rotateZ(Math.PI / 2);
+      const line = new THREE.Mesh(strand, rope);
+      line.position.set(0, thick * 0.8, at);
+      side.add(line);
+      const knot = new THREE.Mesh(
+        new THREE.SphereGeometry(thick * 1.3, 10, 8),
+        rope,
+      );
+      knot.position.set(at, thick * 0.8, at);
+      side.add(knot);
+    }
+    frame.add(cast(side));
+  }
+  // A life-ring over each corner, in the lighthouse's two colours
+  for (const [sx, sz] of [
+    [1, 1],
+    [1, -1],
+    [-1, 1],
+    [-1, -1],
+  ] as const) {
+    const ring = new THREE.Group();
+    for (let k = 0; k < 8; k++) {
+      const arc = new THREE.Mesh(
+        new THREE.TorusGeometry(0.92, 0.36, 10, 8, Math.PI / 4),
+        stripes[(k + 1) % 2],
+      );
+      arc.rotation.set(-Math.PI / 2, 0, (k * Math.PI) / 4 + Math.PI / 8);
+      ring.add(arc);
+    }
+    ring.position.set(sx * middle, 0.4, sz * middle);
+    frame.add(cast(ring));
   }
   const hulls = [0xc0_28_30, 0x1e_34_6a, 0xf4_f0_e8, 0x2a_5a_3a].map(
     (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.6 }),
@@ -119,35 +239,31 @@ export function frameSea(ctx: IslandFrameContext) {
     color: 0x7a_5a_3a,
     roughness: 0.8,
   });
-  const r = (inner + tile) / 2;
-  squareLoop(r, Math.max(4, size / 5)).forEach((p, i) => {
+  squareLoop(middle, Math.max(6, size / 3)).forEach((p, i) => {
     const corner =
-      Math.abs(Math.abs(p.x) - r) < 0.01 && Math.abs(Math.abs(p.y) - r) < 0.01;
+      Math.abs(Math.abs(p.x) - middle) < 2 &&
+      Math.abs(Math.abs(p.y) - middle) < 2;
     if (corner) {
-      const b = buoy(stripes[1], stripes[0]);
-      b.position.set(p.x, 0.04, p.y);
-      frame.add(b);
       return;
     }
     const b = boat(hulls[i % hulls.length], sail, wood);
-    b.position.set(
-      p.x + (rand() - 0.5) * 0.4,
-      0.04,
-      p.y + (rand() - 0.5) * 0.3,
-    );
+    b.position.set(p.x + (rand() - 0.5) * 0.4, 0.04, p.y);
     b.rotation.y =
       Math.atan2(p.x, p.y) + (rand() < 0.5 ? 0 : Math.PI) + Math.PI / 2;
     frame.add(b);
   });
-  for (const p of squareLoop(r, 2.6, 0.5)) {
-    if (rand() < 0.5) {
+  // Small buoys bobbing between the ropes
+  for (const p of squareLoop(middle, 3.4, 0.5)) {
+    if (
+      rand() < 0.45 &&
+      !(
+        Math.abs(Math.abs(p.x) - middle) < 2 &&
+        Math.abs(Math.abs(p.y) - middle) < 2
+      )
+    ) {
       const b = buoy(stripes[1], stripes[0]);
-      b.scale.setScalar(0.7);
-      b.position.set(
-        p.x + (rand() - 0.5) * 0.6,
-        0.04,
-        p.y + (rand() - 0.5) * 0.6,
-      );
+      b.scale.setScalar(0.8);
+      b.position.set(p.x, 0.04, p.y);
       frame.add(b);
     }
   }

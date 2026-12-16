@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import type { LightId } from "../catalog";
 import { flattenAsItFaces } from "../flatten";
-import { accentCells, finderOrigins } from "../qr-layout";
+import { accentCells, finderOrigins, functionMask } from "../qr-layout";
 import { createRandom, seedFrom } from "../random";
 import { Cards, cardDepth, lushCards } from "./cards";
 import { frameJetty, frameSandbar, frameSea } from "./lighthouse-frames";
@@ -34,6 +34,8 @@ interface IslandPalette {
   sand: number;
   /** The lighthouse's two stripes, and its cap (dark) */
   stripes: [number, number];
+  /** The thrift's greens facing you, as a share of their own tone (1 by default) */
+  tufts?: number;
   cap: number;
   /** Cottage walls (seen at an angle) */
   walls: number[];
@@ -44,7 +46,7 @@ const PALETTES: Record<string, IslandPalette> = {
     stripes: [0xf6_f4_ee, 0xc0_28_30],
     cap: 0x2a_22_24,
     roofs: [0x8a_22_20, 0x1e_3a_6a, 0x2a_4a_30, 0x3a_2c_40],
-    rocks: [0x2e_2c_2a, 0x3a_34_30, 0x26_2a_2e],
+    rocks: [0x2a_38_48, 0x1c_3c_3a, 0x32_30_2e, 0x20_2c_46, 0x24_40_34],
     sand: 0xf6_ee_dc,
     walls: [0xf6_f4_ee, 0xe8_f0_f4, 0xf6_e8_d0, 0xd8_e8_e0],
   },
@@ -52,7 +54,7 @@ const PALETTES: Record<string, IslandPalette> = {
     stripes: [0xf6_f4_ee, 0xb8_20_28],
     cap: 0x3a_1a_1a,
     roofs: [0x8a_22_20, 0x7a_1c_1c, 0x6a_20_20],
-    rocks: [0x2e_2c_2a, 0x36_30_2c],
+    rocks: [0x2e_2c_2a, 0x36_30_2c, 0x26_2e_36],
     sand: 0xf6_ee_dc,
     walls: [0xf6_f4_ee, 0xf2_ee_e6],
   },
@@ -60,7 +62,7 @@ const PALETTES: Record<string, IslandPalette> = {
     stripes: [0xf6_f4_ee, 0x1e_34_6a],
     cap: 0x1a_22_3a,
     roofs: [0x1e_3a_6a, 0x22_30_58, 0x2a_3a_5a],
-    rocks: [0x26_2a_32, 0x2e_32_3a],
+    rocks: [0x24_2c_3c, 0x2e_32_3a, 0x1e_34_44],
     sand: 0xf3_f0_e6,
     walls: [0xf6_f4_ee, 0xe6_ee_f6],
   },
@@ -68,7 +70,7 @@ const PALETTES: Record<string, IslandPalette> = {
     stripes: [0xf4_f2_ea, 0x3a_5a_40],
     cap: 0x22_30_26,
     roofs: [0x2a_4a_30, 0x34_50_3a, 0x22_3a_2a],
-    rocks: [0x2a_2e_2a, 0x34_36_30],
+    rocks: [0x26_30_2a, 0x34_36_30, 0x1e_3a_30],
     sand: 0xf4_f0_e0,
     walls: [0xf4_f2_ea, 0xe6_ee_dc],
   },
@@ -76,7 +78,7 @@ const PALETTES: Record<string, IslandPalette> = {
     stripes: [0xfb_f0_e0, 0xd0_5a_20],
     cap: 0x3a_22_18,
     roofs: [0x8a_3a_1a, 0x7a_2a_1a, 0x6a_30_1e],
-    rocks: [0x34_2c_26, 0x3a_30_2a],
+    rocks: [0x34_2c_26, 0x3a_30_2a, 0x40_28_22],
     sand: 0xfa_ee_d8,
     walls: [0xfb_f0_e0, 0xf6_e2_cc],
   },
@@ -84,7 +86,9 @@ const PALETTES: Record<string, IslandPalette> = {
     stripes: [0xf2_f0_ec, 0x22_22_24],
     cap: 0x1a_1a_1c,
     roofs: [0x22_22_26, 0x2a_2a_2e, 0x1e_20_24],
-    rocks: [0x24_24_26, 0x2c_2c_2e],
+    rocks: [0x24_24_26, 0x1c_1c_1e, 0x20_20_24],
+    // Deeper tufts: bright green ones on this palette's black squares cost the small-size read
+    tufts: 0.45,
     sand: 0xf2_f0_ea,
     walls: [0xf2_f0_ec, 0xe6_e6_e4],
   },
@@ -126,20 +130,55 @@ function sandTexture(rand: () => number): THREE.CanvasTexture {
   });
 }
 
-/** Pale shallows with foam lines (the tile; light values only). */
+/**
+ * Pale shallows (the tile; light values only): rows of scalloped waves in a
+ * faint sea-green, each with a brighter crest, and flecks of foam.
+ */
 function shallowsTexture(rand: () => number): THREE.CanvasTexture {
   return paintTexture(256, 256, (context) => {
-    context.fillStyle = "#e2f1f0";
+    context.fillStyle = "#e4f2f0";
     context.fillRect(0, 0, 256, 256);
-    context.strokeStyle = "rgba(255,255,255,0.75)";
-    for (let i = 0; i < 26; i++) {
-      context.lineWidth = 1 + rand() * 2.5;
-      const y = rand() * 256;
-      context.beginPath();
-      for (let x = -10; x <= 266; x += 12) {
-        context.lineTo(x, y + Math.sin(x / (14 + i) + i) * 4);
+    const wide = 64;
+    const tall = 32;
+    for (let row = -1; row * tall < 256 + tall; row++) {
+      for (let col = -1; col * wide < 256 + wide; col++) {
+        const x = col * wide + (row % 2 === 0 ? 0 : wide / 2);
+        const y = row * tall;
+        for (const [r, style, width] of [
+          [wide * 0.5, "rgba(96,176,186,0.4)", 2.4],
+          [wide * 0.34, "rgba(120,190,196,0.26)", 1.6],
+          [wide * 0.18, "rgba(120,190,196,0.2)", 1.4],
+        ] as const) {
+          context.strokeStyle = style;
+          context.lineWidth = width;
+          context.beginPath();
+          context.arc(x, y + tall, r, Math.PI * 1.08, Math.PI * 1.92);
+          context.stroke();
+        }
+        context.strokeStyle = "rgba(255,255,255,0.9)";
+        context.lineWidth = 1.6;
+        context.beginPath();
+        context.arc(
+          x,
+          y + tall + 3,
+          wide * 0.5,
+          Math.PI * 1.15,
+          Math.PI * 1.85,
+        );
+        context.stroke();
       }
-      context.stroke();
+    }
+    for (let i = 0; i < 70; i++) {
+      context.fillStyle = "rgba(255,255,255,0.7)";
+      context.beginPath();
+      context.arc(
+        rand() * 256,
+        rand() * 256,
+        0.8 + rand() * 1.6,
+        0,
+        Math.PI * 2,
+      );
+      context.fill();
     }
   });
 }
@@ -147,8 +186,10 @@ function shallowsTexture(rand: () => number): THREE.CanvasTexture {
 /** How much brighter the rocks and tufts are at an angle than facing you. */
 const LIFT = 7;
 /** Facing you, the pieces' own tones are lifted and held between these (linear). */
-const FACED_LIFT = 2.4;
-const FACED_RANGE: [number, number] = [0.045, 0.11];
+const FACED_LIFT = 4.6;
+const FACED_RANGE: [number, number] = [0.04, 0.135];
+/** The lamp's ring across the code facing you, in modules (half of it). */
+const LAMP_FACED = 0.92;
 /** The warm fill beside the sun at an angle, by light. */
 const WARMTH: Record<LightId, number> = { day: 0.5, golden: 0.3, night: 0 };
 /** How glossy the buoys are, by light. */
@@ -204,7 +245,7 @@ function pieceTexture(): THREE.CanvasTexture {
     ) => {
       const rim = Array.from({ length: corners }, (_, k) => {
         const a = (k / corners) * Math.PI * 2 + random() * 0.3;
-        const r = 50 + random() * 9;
+        const r = 36 + random() * 23;
         return [Math.cos(a) * r, Math.sin(a) * r * flat] as const;
       });
       for (const [k, from] of rim.entries()) {
@@ -220,14 +261,14 @@ function pieceTexture(): THREE.CanvasTexture {
         context.lineTo(to[0], to[1]);
         context.closePath();
         context.fill();
-        context.strokeStyle = grey(84, 0.7);
-        context.lineWidth = 1.6;
+        context.strokeStyle = grey(110, 0.4);
+        context.lineWidth = 1.4;
         context.stroke();
       }
     };
-    at(BOULDER, () => rock(9, -10, -12, 1));
+    at(BOULDER, () => rock(7, -10, -12, 1));
     at(SLAB_ROCK, () => {
-      rock(7, 6, 4, 0.92);
+      rock(5, 6, 4, 0.86);
       context.strokeStyle = grey(70, 0.8);
       context.lineWidth = 2.2;
       for (let k = 0; k < 3; k++) {
@@ -304,16 +345,111 @@ function pieceTexture(): THREE.CanvasTexture {
 
 /** A piece's card: a low dome over its round picture, moved along z only (see Cards). */
 function domeShape(): THREE.BufferGeometry {
-  const geometry = new THREE.PlaneGeometry(1, 1, 8, 8);
+  const geometry = new THREE.PlaneGeometry(1, 1, 4, 4);
   geometry.translate(0, 0.5, 0);
   const position = geometry.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < position.count; i++) {
     const x = position.getX(i);
     const y = position.getY(i) - 0.5;
-    position.setZ(i, 0.5 * Math.sqrt(Math.max(0, 1 - (x * x + y * y) * 4)));
+    position.setZ(i, 0.2 * Math.sqrt(Math.max(0, 1 - (x * x + y * y) * 4)));
   }
   geometry.computeVertexNormals();
   return geometry;
+}
+
+/** Smooth value noise in two dimensions (0 to 1), from a seeded lattice. */
+function valueNoise(random: () => number) {
+  const N = 64;
+  const lattice = Float32Array.from({ length: N * N }, () => random());
+  const at = (x: number, y: number) =>
+    lattice[(((y % N) + N) % N) * N + (((x % N) + N) % N)] as number;
+  return (x: number, y: number) => {
+    const x0 = Math.floor(x);
+    const y0 = Math.floor(y);
+    const fx = x - x0;
+    const fy = y - y0;
+    const sx = fx * fx * (3 - 2 * fx);
+    const sy = fy * fy * (3 - 2 * fy);
+    const a = at(x0, y0) + (at(x0 + 1, y0) - at(x0, y0)) * sx;
+    const b = at(x0, y0 + 1) + (at(x0 + 1, y0 + 1) - at(x0, y0 + 1)) * sx;
+    return a + (b - a) * sy;
+  };
+}
+
+/**
+ * The water round the islet, seen from above: deeper blue-green towards the
+ * rock, a band of white surf along its shore and two broken lines of foam
+ * further out. `half` is half the picture's width in the world.
+ */
+function surfTexture(
+  shoreAt: (azimuth: number) => number,
+  half: number,
+  noise: (x: number, y: number) => number,
+): THREE.CanvasTexture {
+  const S = 768;
+  const texture = paintTexture(S, S, (context) => {
+    context.clearRect(0, 0, S, S);
+    const outline = (k: number, wobble: number) => {
+      context.beginPath();
+      for (let i = 0; i <= 180; i++) {
+        const a = (i / 180) * Math.PI * 2;
+        const r =
+          Math.min(half * 0.97, shoreAt(a) * k) *
+          (1 +
+            (noise(Math.cos(a) * 3 + 9 + k * 7, Math.sin(a) * 3 + 9) - 0.5) *
+              wobble);
+        context.lineTo(
+          S / 2 + (Math.cos(a) * r * S) / (half * 2),
+          S / 2 + (Math.sin(a) * r * S) / (half * 2),
+        );
+      }
+      context.closePath();
+    };
+    // Deeper water, layer on layer towards the rock
+    for (let k = 1.26; k >= 1; k -= 0.02) {
+      outline(k, 0.04);
+      context.fillStyle = "rgba(14,104,138,0.11)";
+      context.fill();
+    }
+    // Surf where the sea meets the rock, then foam further out
+    context.lineJoin = "round";
+    context.lineCap = "round";
+    for (const [k, width, alpha, dash] of [
+      [1.015, 15, 0.5, 0],
+      [1.025, 8, 0.95, 0],
+      [1.09, 4, 0.8, 26],
+      [1.17, 3, 0.6, 18],
+    ] as const) {
+      outline(k, 0.07);
+      context.setLineDash(
+        dash ? [dash, dash * 0.7, dash * 0.4, dash * 0.9] : [],
+      );
+      context.strokeStyle = `rgba(255,255,255,${alpha})`;
+      context.lineWidth = width;
+      context.stroke();
+    }
+    context.setLineDash([]);
+  });
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.anisotropy = 8;
+  return texture;
+}
+
+/** A soft beam: bright by the lamp, fading to nothing along its length. */
+function beamTexture(): THREE.CanvasTexture {
+  const texture = paintTexture(8, 128, (context) => {
+    const fade = context.createLinearGradient(0, 0, 0, 128);
+    fade.addColorStop(0, "rgb(255,255,255)");
+    fade.addColorStop(0.25, "rgb(150,150,150)");
+    fade.addColorStop(0.6, "rgb(50,50,50)");
+    fade.addColorStop(1, "rgb(0,0,0)");
+    context.fillStyle = fade;
+    context.fillRect(0, 0, 8, 128);
+  });
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  return texture;
 }
 
 /** A soft round glow, for the lamp's halo. */
@@ -374,7 +510,24 @@ export const lighthouse: SceneDefinition = {
       standard(0x2e_2c_2a, { roughness: 0.9, flatShading: true }),
     );
     // The islet's own stone at an angle (never part of the code)
-    const crag = standard(0x8a_84_7c, { roughness: 0.95, flatShading: true });
+    const crag = standard(0x8a_84_7c, {
+      roughness: 0.95,
+      flatShading: true,
+      vertexColors: true,
+    });
+    const boulders = [0, 1, 2].map(() =>
+      standard(0x8a_84_7c, { roughness: 0.95, flatShading: true }),
+    );
+    const stepStone = standard(0xe2_dc_ce, { roughness: 0.9 });
+    const stepStoneDeep = standard(0xc8_c0_b0, { roughness: 0.9 });
+    const thriftPink = standard(0xee_7c_a6, { roughness: 0.8 });
+    const woodDeep = standard(0x7a_56_36, { roughness: 0.85 });
+    const ember = new THREE.MeshStandardMaterial({
+      color: 0xff_d2_7a,
+      emissive: 0xff_b0_40,
+      emissiveIntensity: 2,
+      roughness: 0.5,
+    });
     const wall = standard(0xf6_f4_ee, { roughness: 0.8 });
     const roof = standard(0x8a_22_20, { roughness: 0.7 });
     const wood = standard(0xa8_7a_4e, { roughness: 0.8 });
@@ -394,6 +547,7 @@ export const lighthouse: SceneDefinition = {
     });
     const beam = new THREE.MeshBasicMaterial({
       color: 0xff_f0_c0,
+      map: beamTexture(),
       transparent: true,
       opacity: 0.08,
       depthWrite: false,
@@ -443,6 +597,7 @@ export const lighthouse: SceneDefinition = {
       faced: FACED_LIFT,
       facedRange: FACED_RANGE,
       calm: 0.25,
+      muted: 0.72,
       puff: 0.35,
       tips: 0.2,
       up: 0.8,
@@ -455,22 +610,71 @@ export const lighthouse: SceneDefinition = {
     });
     const pieceShadow = cardDepth(pieceMap, tidy, PIECES);
 
-    // ---- The islet: a low rocky dome, a ledge of crag round its foot
+    // ---- The islet: a terraced crag (ledges and risers, a low wet shelf at
+    // the waterline), a path of steps up its front to the door, a shelf for
+    // the cottage, grass on its upper ledges, surf round its foot
+    const front = Math.PI / 2 - (ANGLED.yaw * Math.PI) / 180;
     const reach = 11.6 * u;
-    const rise = 4.4 * u;
+    const STEP = 1.05 * u;
+    const LEVELS = 4;
+    const noise = valueNoise(createRandom(seedFrom("islet")));
     const lumps = Array.from({ length: 5 }, () => rand() * Math.PI * 2);
-    /** The point on the islet at `azimuth`, `a` up from its foot (radians) */
-    const isletPoint = (azimuth: number, a: number, out = 0) => {
+    /** How far the rock reaches at `azimuth` */
+    const shoreAt = (azimuth: number) => {
       let lump = 1;
       for (const [k, p] of lumps.entries()) {
-        lump += 0.05 * Math.sin((k + 2) * azimuth + p);
+        lump += 0.06 * Math.sin((k + 2) * azimuth + p);
       }
-      const r = (reach * Math.cos(a) ** 0.8 + out) * lump;
-      return new THREE.Vector3(
-        Math.cos(azimuth) * r,
-        0.4 * u + rise * Math.sin(a) ** 0.85,
-        Math.sin(azimuth) * r,
+      return reach * lump;
+    };
+    const cottageAzimuth = front + 0.95;
+    const cottageX = Math.cos(cottageAzimuth) * 6.5 * u;
+    const cottageZ = Math.sin(cottageAzimuth) * 6.5 * u;
+    /** Which ledge a point is on, as a number of steps up (0 at the sea) */
+    const levelAt = (x: number, z: number) => {
+      const r = Math.hypot(x, z);
+      const rr = r / shoreAt(Math.atan2(z, x));
+      if (rr >= 1) return 0;
+      const base = 1 - rr ** 2.4;
+      const n =
+        noise((x * 0.3) / u + 7, (z * 0.3) / u + 3) -
+        0.5 +
+        (noise((x * 0.8) / u + 31, (z * 0.8) / u + 17) - 0.5) * 0.45;
+      let v = Math.min(LEVELS, base * 4.7 + n * 1.5 * (0.25 + 0.75 * rr));
+      // A shelf for the cottage, three steps up
+      const pad = smooth(
+        3.5 * u,
+        2.5 * u,
+        Math.hypot(x - cottageX, z - cottageZ),
       );
+      v += (3 - v) * pad;
+      return Math.max(0, v);
+    };
+    const top = LEVELS * STEP + 0.12 * u;
+    const stairFrom = 3.3 * u;
+    const stairTo = shoreAt(front) * 0.97;
+    /** How far along the path of steps a point is (0 at the door, 1 at the shore), and how far off its line */
+    const stairAt = (x: number, z: number) => ({
+      along:
+        (x * Math.cos(front) + z * Math.sin(front) - stairFrom) /
+        (stairTo - stairFrom),
+      off: Math.abs(x * Math.sin(front) - z * Math.cos(front)),
+    });
+    const rampAt = (along: number) =>
+      top + (0.3 * u - top) * Math.min(1, Math.max(0, along));
+    const heightAt = (x: number, z: number) => {
+      const v = levelAt(x, z);
+      if (v <= 0) return 0;
+      const level = Math.floor(v);
+      const frac = v - level;
+      let h = 0.12 * u + (level + smooth(0.7, 0.97, frac) + 0.1 * frac) * STEP;
+      // The rock is cut to a ramp under the steps
+      const stair = stairAt(x, z);
+      if (stair.along > -0.05 && stair.along < 1.02) {
+        const cut = smooth(1.7 * u, 1.0 * u, stair.off);
+        h += (rampAt(stair.along) - 0.2 * u - h) * cut;
+      }
+      return Math.max(0, h);
     };
     const body = new THREE.Group();
     body.userData.keep = true;
@@ -493,24 +697,256 @@ export const lighthouse: SceneDefinition = {
       one.position.set(x, y, z);
       return add(one);
     };
-    // Its stone under the boulders, and the sand round its foot
-    const core = new THREE.Mesh(
-      new THREE.SphereGeometry(1, 26, 12, 0, Math.PI * 2, 0, Math.PI / 2),
-      crag,
+    {
+      // The crag itself: flat facets in four rock tones (dark and bluish
+      // low down where it's wet, paler and warmer on the ledges), grass on
+      // the level tops of its upper ledges
+      const GRID = 76;
+      const span = reach * 1.12;
+      const at = (i: number) => -span + (i / GRID) * span * 2;
+      const positions: number[] = [];
+      const colours: number[] = [];
+      const a = new THREE.Vector3();
+      const b = new THREE.Vector3();
+      const c = new THREE.Vector3();
+      const ab = new THREE.Vector3();
+      const ac = new THREE.Vector3();
+      const tones: [number, number, number][] = [
+        [0.5, 0.56, 0.64],
+        [0.74, 0.76, 0.78],
+        [1, 0.98, 0.94],
+        [1.22, 1.16, 1.04],
+      ];
+      const facet = (
+        ax: number,
+        az: number,
+        bx: number,
+        bz: number,
+        cx: number,
+        cz: number,
+      ) => {
+        a.set(ax, heightAt(ax, az), az);
+        b.set(bx, heightAt(bx, bz), bz);
+        c.set(cx, heightAt(cx, cz), cz);
+        if (a.y + b.y + c.y <= 0) return;
+        const up = ab.subVectors(b, a).cross(ac.subVectors(c, a)).normalize().y;
+        const mx = (ax + bx + cx) / 3;
+        const mz = (az + bz + cz) / 3;
+        const my = (a.y + b.y + c.y) / 3;
+        const grain = noise((mx * 1.1) / u + 53, (mz * 1.1) / u + 71);
+        const patch = noise((mx * 0.45) / u + 91, (mz * 0.45) / u + 13);
+        let tone: [number, number, number];
+        if (
+          up > 0.9 &&
+          my > 1.9 * STEP &&
+          patch > 0.3 &&
+          stairAt(mx, mz).off > 1.6 * u
+        ) {
+          // Grass, two greens
+          tone = grain > 0.5 ? [0.42, 0.95, 0.3] : [0.34, 0.78, 0.26];
+        } else if (my < 0.45 * u) {
+          tone = tones[0] as [number, number, number];
+        } else if (up < 0.7) {
+          tone = tones[grain > 0.55 ? 1 : patch > 0.5 ? 0 : 2] as [
+            number,
+            number,
+            number,
+          ];
+        } else {
+          tone = tones[grain > 0.5 ? 3 : 2] as [number, number, number];
+        }
+        const shade = 0.9 + 0.2 * grain;
+        for (const p of [a, b, c]) {
+          positions.push(p.x, p.y, p.z);
+          colours.push(tone[0] * shade, tone[1] * shade, tone[2] * shade);
+        }
+      };
+      for (let j = 0; j < GRID; j++) {
+        for (let i = 0; i < GRID; i++) {
+          const x0 = at(i);
+          const x1 = at(i + 1);
+          const z0 = at(j);
+          const z1 = at(j + 1);
+          // The diagonal by turns, so the facets don't all lean one way
+          if ((i + j) % 2 === 0) {
+            facet(x0, z0, x0, z1, x1, z1);
+            facet(x0, z0, x1, z1, x1, z0);
+          } else {
+            facet(x0, z0, x0, z1, x1, z0);
+            facet(x1, z0, x0, z1, x1, z1);
+          }
+        }
+      }
+      const rock = new THREE.BufferGeometry();
+      rock.setAttribute(
+        "position",
+        new THREE.Float32BufferAttribute(positions, 3),
+      );
+      rock.setAttribute("color", new THREE.Float32BufferAttribute(colours, 3));
+      rock.computeVertexNormals();
+      add(new THREE.Mesh(rock, crag));
+    }
+    // Loose boulders of many sizes: big ones in the surf, smaller ones up on the ledges
+    for (let i = 0; i < 34; i++) {
+      const azimuth = i * 2.399_96 + rand();
+      // Clear of the steps and the sand in front
+      if (
+        Math.abs(
+          Math.atan2(Math.sin(azimuth - front), Math.cos(azimuth - front)),
+        ) < 0.5
+      )
+        continue;
+      const low = i % 3 !== 0;
+      const r =
+        shoreAt(azimuth) * (low ? 0.9 + rand() * 0.2 : 0.45 + rand() * 0.4);
+      const big = (low ? 0.7 + rand() ** 2 * 1.5 : 0.4 + rand() * 0.6) * u;
+      const x = Math.cos(azimuth) * r;
+      const z = Math.sin(azimuth) * r;
+      const boulder = mesh(
+        new THREE.DodecahedronGeometry(big, 0),
+        boulders[i % boulders.length] as THREE.Material,
+        x,
+        heightAt(x, z) + big * 0.25,
+        z,
+      );
+      boulder.scale.set(
+        1 + rand() * 0.5,
+        0.55 + rand() * 0.4,
+        1 + rand() * 0.4,
+      );
+      boulder.rotation.set(rand() * 0.5, rand() * 6, rand() * 0.5);
+    }
+    // The steps: slabs of pale stone from the sand up to the door
+    {
+      const steps = 15;
+      const run = (stairTo - stairFrom) / steps;
+      for (let i = 0; i < steps; i++) {
+        const along = (i + 0.5) / steps;
+        const r = stairFrom + along * (stairTo - stairFrom);
+        const tread = mesh(
+          new THREE.BoxGeometry(
+            run * 1.04,
+            0.5 * u,
+            (1.7 + (i % 2) * 0.16) * u,
+          ),
+          i % 4 === 3 ? stepStoneDeep : stepStone,
+          Math.cos(front) * r,
+          rampAt((i + 0.15) / steps) - 0.25 * u,
+          Math.sin(front) * r,
+        );
+        tread.rotation.y = -front;
+      }
+    }
+    // Sea-thrift in flower on the grass: small pink heads
+    {
+      const heads: THREE.Vector3[] = [];
+      for (let tries = 0; tries < 1400 && heads.length < 150; tries++) {
+        const azimuth = rand() * Math.PI * 2;
+        const r = Math.sqrt(rand()) * reach * 0.82;
+        const x = Math.cos(azimuth) * r;
+        const z = Math.sin(azimuth) * r;
+        const v = levelAt(x, z);
+        if (v < 2 || v - Math.floor(v) > 0.6 || r < 3.6 * u) continue;
+        if (stairAt(x, z).off < 1.6 * u) continue;
+        if (noise((x * 0.45) / u + 91, (z * 0.45) / u + 13) < 0.32) continue;
+        heads.push(new THREE.Vector3(x, heightAt(x, z) + 0.16 * u, z));
+      }
+      const flowers = new THREE.InstancedMesh(
+        new THREE.SphereGeometry(1, 6, 5),
+        thriftPink,
+        heads.length,
+      );
+      const one = new THREE.Object3D();
+      for (const [i, head] of heads.entries()) {
+        one.position.copy(head);
+        one.scale.setScalar((0.11 + rand() * 0.07) * u);
+        one.updateMatrix();
+        flowers.setMatrixAt(i, one.matrix);
+      }
+      flowers.castShadow = true;
+      body.add(flowers);
+    }
+    // The sand in front, where the boat is pulled up
+    {
+      const beach = mesh(
+        new THREE.CylinderGeometry(1, 1.06, 0.3 * u, 40),
+        sand,
+        Math.cos(front) * 12.4 * u,
+        0.15 * u,
+        Math.sin(front) * 12.4 * u,
+      );
+      beach.scale.set(8.4 * u, 1, 3.5 * u);
+      beach.rotation.y = Math.PI / 2 - front;
+    }
+    // A jetty out over the water, on posts, a mooring ring at its end
+    {
+      const jetty = new THREE.Group();
+      const long = 7.4 * u;
+      const deck = 0.75 * u;
+      for (let i = 0; i < 12; i++) {
+        const plank = new THREE.Mesh(
+          new THREE.BoxGeometry(
+            long / 12 - 0.05 * u,
+            0.12 * u,
+            (1.6 + (i % 3) * 0.08) * u,
+          ),
+          i % 2 === 0 ? wood : woodDeep,
+        );
+        plank.position.set((i + 0.5) * (long / 12), deck, 0);
+        jetty.add(plank);
+      }
+      for (const x of [0.12, 0.5, 0.96]) {
+        for (const side of [-1, 1]) {
+          const post = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.13 * u, 0.15 * u, deck + 0.7 * u, 7),
+            woodDeep,
+          );
+          post.position.set(
+            x * long,
+            (deck + 0.7 * u) / 2 - 0.1 * u,
+            side * 0.78 * u,
+          );
+          jetty.add(post);
+        }
+      }
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.42 * u, 0.13 * u, 7, 16),
+        stripes[1],
+      );
+      ring.position.set(long * 0.96, deck + 0.42 * u, 0.95 * u);
+      ring.rotation.y = Math.PI / 2;
+      jetty.add(ring);
+      const jettyAzimuth = front - 0.92;
+      jetty.position.set(
+        Math.cos(jettyAzimuth) * shoreAt(jettyAzimuth) * 0.86,
+        0,
+        Math.sin(jettyAzimuth) * shoreAt(jettyAzimuth) * 0.86,
+      );
+      jetty.rotation.y = -jettyAzimuth;
+      add(jetty);
+    }
+    // Deeper water round the rock and the surf where they meet (a picture
+    // lying on the shallows at an angle; gone before the code faces you)
+    const surf = new THREE.MeshStandardMaterial({
+      map: surfTexture(shoreAt, reach * 1.45, noise),
+      transparent: true,
+      depthWrite: false,
+      roughness: 0.3,
+    });
+    const water = new THREE.Mesh(
+      new THREE.PlaneGeometry(reach * 2.9, reach * 2.9),
+      surf,
     );
-    core.scale.set(reach * 0.93, rise * 1.02, reach * 0.93);
-    core.position.y = 0.3 * u;
-    add(core);
-    mesh(
-      new THREE.CylinderGeometry(reach * 1.16, reach * 1.22, 0.3 * u, 48),
-      sand,
-      0,
-      0.15 * u,
-      0,
-    );
+    water.rotation.x = -Math.PI / 2;
+    water.position.y = 0.03;
+    water.receiveShadow = true;
+    water.userData.keep = true;
+    water.userData.decor = true;
+    water.renderOrder = 1;
+    group.add(water);
 
     // ---- The lighthouse: five bands, a gallery, the lantern and its cap
-    const towerFoot = 0.4 * u + rise * 0.96;
+    const towerFoot = top - 0.1 * u;
     const towerTall = 15.5 * u;
     const bands = 5;
     const radiusAt = (f: number) => (2.75 - 1.0 * f) * u;
@@ -535,7 +971,6 @@ export const lighthouse: SceneDefinition = {
       towerFoot + 0.35 * u,
       0,
     );
-    const front = Math.PI / 2 - (ANGLED.yaw * Math.PI) / 180;
     // Its door and a window up each side the view sees
     for (const [turn, f, w, h] of [
       [0, 0.07, 0.9, 1.7],
@@ -610,16 +1045,19 @@ export const lighthouse: SceneDefinition = {
       galleryY + 4.5 * u,
       0,
     );
-    // The beam: two soft cones from the lamp, turning
+    // The beam: soft cones one inside another from the lamp, fading along
+    // their length, turning
     const sweep = new THREE.Group();
     for (const side of [-1, 1]) {
-      const shaft = new THREE.Mesh(
-        new THREE.ConeGeometry(3.4 * u, 26 * u, 20, 1, true),
-        beam,
-      );
-      shaft.rotation.z = (side * Math.PI) / 2;
-      shaft.position.x = -side * 13 * u;
-      sweep.add(shaft);
+      for (const wide of [1, 0.74, 0.5, 0.3, 0.16]) {
+        const shaft = new THREE.Mesh(
+          new THREE.ConeGeometry(3.6 * u * wide, 27 * u, 20, 1, true),
+          beam,
+        );
+        shaft.rotation.z = (side * Math.PI) / 2;
+        shaft.position.x = -side * 13.5 * u;
+        sweep.add(shaft);
+      }
     }
     sweep.position.y = galleryY + 1.55 * u;
     body.add(sweep);
@@ -665,9 +1103,12 @@ export const lighthouse: SceneDefinition = {
         pane.position.set(x, 1.35, 1.62);
         cottage.add(pane);
       }
-      const spot = isletPoint(front + 0.95, 0.62);
-      cottage.position.set(spot.x, spot.y - 0.5 * u, spot.z);
-      cottage.rotation.y = -(front + 0.95) + Math.PI / 2 + 0.3;
+      cottage.position.set(
+        cottageX,
+        heightAt(cottageX, cottageZ) - 0.08 * u,
+        cottageZ,
+      );
+      cottage.rotation.y = -cottageAzimuth + Math.PI / 2 + 0.3;
       cottage.scale.setScalar(u);
       add(cottage);
     }
@@ -791,44 +1232,66 @@ export const lighthouse: SceneDefinition = {
     const darkSpots: Spot[] = [];
     const paleSpots: Spot[] = [];
     const count = Math.max(520, Math.round(cells.length / 0.8));
-    const pieceSize = 2.5 * u * Math.sqrt(520 / count) ** 0.85;
-    for (let i = 0; i < count; i++) {
-      const sinA = 0.02 + (0.96 * (i + 0.5)) / count;
-      const a = Math.asin(sinA);
-      const azimuth = i * 2.399_96 + (rand() - 0.5) * 0.3;
-      const middle = isletPoint(azimuth, a, (rand() - 0.4) * 0.6 * u);
+    const pieceSize = 2.2 * u * Math.sqrt(520 / count) ** 0.85;
+    for (let i = 0, tries = 0; i < count && tries < count * 40; tries++) {
+      const azimuth = tries * 2.399_96 + (rand() - 0.5) * 0.3;
+      const r = Math.sqrt(0.08 + 0.92 * rand()) * shoreAt(azimuth) * 0.99;
+      const x = Math.cos(azimuth) * r;
+      const z = Math.sin(azimuth) * r;
+      // Clear of the tower, the cottage and the steps
+      if (
+        r < 3.7 * u ||
+        Math.hypot(x - cottageX, z - cottageZ) < 3 * u ||
+        stairAt(x, z).off < 1.3 * u
+      ) {
+        continue;
+      }
+      const y = heightAt(x, z);
+      const e = 0.3 * u;
       const normal = new THREE.Vector3(
-        Math.cos(azimuth) * Math.cos(a) + (rand() - 0.5) * 0.5,
-        Math.sin(a) * 1.6 + 0.35,
-        Math.sin(azimuth) * Math.cos(a) + (rand() - 0.5) * 0.5,
+        heightAt(x - e, z) - heightAt(x + e, z) + (rand() - 0.5) * 0.25 * e,
+        2 * e,
+        heightAt(x, z - e) - heightAt(x, z + e) + (rand() - 0.5) * 0.25 * e,
       ).normalize();
-      // Thrift on the top and the shoulders, bare rock on the steep foot
-      const tuft = sinA > 0.22 && rand() < 0.42;
-      const pale = !tuft && rand() < 0.06;
+      const steep = normal.y < 0.8;
+      const level = levelAt(x, z);
+      // Thrift and grass on the upper ledges, slabs on the lower ones,
+      // angular blocks on the risers
+      const tuft = !steep && level >= 1.9 && rand() < 0.62;
+      const pale = !(tuft || steep) && rand() < 0.07;
       const spot: Spot = {
         matrix: facing(
-          middle,
+          new THREE.Vector3(x, y, z).addScaledVector(normal, 0.06 * u),
           normal,
           rand() * 6,
-          pieceSize * (tuft ? 0.85 : pale ? 0.5 : 0.85 + rand() * 0.5),
+          pieceSize *
+            (tuft
+              ? 0.6 + rand() * 0.5
+              : pale
+                ? 0.45
+                : steep
+                  ? 0.8 + rand() ** 2 * 1.1
+                  : 0.55 + rand() ** 2 * 1.2),
         ),
         picture: tuft
           ? THRIFT
           : pale
             ? SHELL
-            : rand() < 0.6
-              ? BOULDER
-              : SLAB_ROCK,
+            : steep || rand() < 0.5
+              ? SLAB_ROCK
+              : BOULDER,
         from: tuft ? "tufts" : pale ? "sand" : "rocks",
-        colour: Math.floor(rand() * 6),
-        shade: (0.6 + 0.4 * sinA) * (0.8 + 0.2 * rand()),
+        colour: Math.floor(rand() * 12),
+        shade: (0.62 + 0.38 * Math.min(1, y / top)) * (0.8 + 0.2 * rand()),
       };
       (pale ? paleSpots : darkSpots).push(spot);
+      i++;
     }
     // Shells and pale pebbles on the sand round the islet
     for (let i = 0; i < 46; i++) {
-      const azimuth = rand() * Math.PI * 2;
-      const r = reach * (1.02 + rand() * 0.16);
+      // On the sand in front
+      const azimuth = front + (rand() - 0.5) * 1.1;
+      const r = reach * (0.98 + rand() * 0.2);
       paleSpots.push({
         matrix: facing(
           new THREE.Vector3(
@@ -1002,7 +1465,7 @@ export const lighthouse: SceneDefinition = {
     );
     group.userData.accentCount = accents.length;
     const hung = Math.max(accents.length, 14);
-    const buoyShape = new THREE.SphereGeometry(1, 20, 14);
+    const buoyShape = new THREE.SphereGeometry(1, 14, 9);
     interface Buoy {
       at: THREE.Vector3;
       home?: THREE.Vector3;
@@ -1023,17 +1486,84 @@ export const lighthouse: SceneDefinition = {
       if (accent) object.userData.accent = true;
       group.add(object);
       buoys.push({
-        at: isletPoint(
-          i * 2.399_96 * 1.9,
-          0.06 + ((i * 0.37) % 1) * 0.5,
-          0.6 * u,
-        ),
+        at: (() => {
+          const azimuth = i * 2.399_96 * 1.9;
+          const r = shoreAt(azimuth) * (0.5 + ((i * 0.37) % 1) * 0.46);
+          const x = Math.cos(azimuth) * r;
+          const z = Math.sin(azimuth) * r;
+          return new THREE.Vector3(x, heightAt(x, z) + radius * 0.8, z);
+        })(),
         object,
         radius,
         home: accent
           ? new THREE.Vector3(accent.x - half + 0.5, 0.5, accent.y - half + 0.5)
           : undefined,
       });
+    }
+
+    // ---- The lamp: a ring of light round a bright heart, with rays. At an
+    // angle it burns inside the lantern; as the scene faces you it comes
+    // down to lie flat near the middle of the code, on the 3 × 3 modules
+    // nearest the middle that hold no fixed pattern and no buoy. The
+    // top-view test leaves it out (decor): the scan score is its check.
+    const lampTop = new THREE.Group();
+    const rays = new THREE.Group();
+    {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1, 0.1, 6, 28),
+        ember,
+      );
+      ring.rotation.x = Math.PI / 2;
+      const heart = new THREE.Mesh(
+        new THREE.SphereGeometry(0.46, 14, 8),
+        ember,
+      );
+      heart.scale.y = 0.5;
+      lampTop.add(ring, heart);
+      const ray = new THREE.CapsuleGeometry(0.075, 0.42, 3, 6);
+      ray.rotateZ(Math.PI / 2);
+      for (let k = 0; k < 8; k++) {
+        const spoke = new THREE.Mesh(ray, ember);
+        const a = (k / 8) * Math.PI * 2;
+        spoke.position.set(Math.cos(a) * 1.5, 0, Math.sin(a) * 1.5);
+        spoke.rotation.y = -a;
+        rays.add(spoke);
+      }
+      lampTop.add(rays);
+      lampTop.traverse((o) => {
+        o.userData.decor = true;
+      });
+      lampTop.userData.keep = true;
+      group.add(lampTop);
+    }
+    const lampAt = new THREE.Vector3(0, galleryY + 1.55 * u, 0);
+    const lampHome = new THREE.Vector3(0, 0.3, 0);
+    {
+      const fixed = functionMask(dark);
+      const taken = new Set(accents.map((a) => `${a.x},${a.y}`));
+      let best = Number.POSITIVE_INFINITY;
+      const mid = (size - 1) / 2;
+      for (let y = 1; y < size - 1; y++) {
+        for (let x = 1; x < size - 1; x++) {
+          let free = true;
+          let darks = 0;
+          for (let dy = -1; dy <= 1 && free; dy++) {
+            for (let dx = -1; dx <= 1; dx++) {
+              if (fixed[y + dy]?.[x + dx] || taken.has(`${x + dx},${y + dy}`)) {
+                free = false;
+                break;
+              }
+              darks += dark[y + dy]?.[x + dx] ? 1 : 0;
+            }
+          }
+          if (!free) continue;
+          const cost = Math.hypot(x - mid, y - mid) + (9 - darks) * 0.35;
+          if (cost < best) {
+            best = cost;
+            lampHome.set(x - half + 0.5, 0.3, y - half + 0.5);
+          }
+        }
+      }
     }
 
     // ---- On the sand: a rowing boat, a creel, a heap of buoys and rope
@@ -1250,10 +1780,14 @@ export const lighthouse: SceneDefinition = {
       const glow = GLOW[light] ?? GLOW.day;
       const left = 1 - smooth(0, 0.5, settle);
       lampGlass.emissiveIntensity = glow.lamp * left;
+      // Down on the code the lamp keeps a steady glow, under the bloom
+      ember.emissiveIntensity = glow.lamp * 0.5 * (1 - settle) + 0.5 * settle;
       windowGlow.emissiveIntensity = glow.windows * left;
       for (const m of kit.lights) m.emissiveIntensity = glow.windows * left;
       for (const m of kit.lamps) m.emissiveIntensity = glow.lamp * 0.6 * left;
-      beam.opacity = Math.min(0.055, 0.008 + glow.lamp * 0.004) * left;
+      beam.opacity = Math.min(0.05, 0.012 + glow.lamp * 0.003) * left;
+      surf.opacity = left;
+      water.visible = left > 0.01;
       halo.opacity = Math.min(0.6, 0.3 + glow.lamp * 0.02) * left;
       sweep.visible = left > 0.01;
       warm.intensity = (WARMTH[light] ?? 0) * (1 - smooth(0.1, 0.7, settle));
@@ -1285,6 +1819,11 @@ export const lighthouse: SceneDefinition = {
         one.scale.setScalar(Math.max(0.0001, u * PROP * (1 - e)));
       }
       shore.visible = e < 0.99;
+      // The lamp comes down to lie near the middle of the code
+      lampTop.position.lerpVectors(lampAt, lampHome, e);
+      lampTop.position.y += Math.sin(Math.PI * e) * 1.5 * u;
+      lampTop.scale.setScalar(1.05 * u + (LAMP_FACED - 1.05 * u) * e);
+      rays.scale.setScalar(Math.max(0.0001, e));
       flock.scale.setScalar(Math.max(0.0001, 1 - smooth(0, 0.5, e)));
       flock.visible = e < 0.5;
       // The island sinks into the shallows as its rocks leave it
@@ -1305,7 +1844,9 @@ export const lighthouse: SceneDefinition = {
                 : sandTones;
           colour
             .setHex(from[spot.colour % from.length] as number)
-            .multiplyScalar(spot.shade);
+            .multiplyScalar(
+              spot.shade * (spot.from === "tufts" ? (p.tufts ?? 1) : 1),
+            );
           cards.mesh.setColorAt(i, colour);
         }
         if (cards.mesh.instanceColor) {
@@ -1332,7 +1873,12 @@ export const lighthouse: SceneDefinition = {
       bed.color.setHex(p.rocks[0] as number);
       eyeBed.color.setHex(p.rocks[0] as number);
       // The islet's stone: the rocks' colour, lifted (it's never part of the code)
-      crag.color.setHex(p.rocks[0] as number).multiplyScalar(3.2);
+      crag.color.setHex(p.rocks[0] as number).multiplyScalar(3.4);
+      boulders.forEach((m, i) => {
+        m.color
+          .setHex(p.rocks[(i + 1) % p.rocks.length] as number)
+          .multiplyScalar([2.2, 3.4, 4.6][i] as number);
+      });
       sand.color.setHex(p.sand);
       for (let i = 0; i < SLOTS; i++) {
         const deep = buoysDark[i];
