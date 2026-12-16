@@ -53,7 +53,11 @@ Keep the contrast you'd use on paper: a dark filament for the modules and a ligh
 
 ## In code
 
-The same files come from the library. `getQRAsSTL` returns the STL's bytes, `getQRAs3MF` the 3MF's, and in a browser `downloadQRAs3DPrint` saves either one.
+<Callout type="warn" title="Not in the npm package yet">
+  The functions in this section aren't in `qrdx@0.0.69` or any release before it: importing them from that package fails. They come with the release after it. Until then, make the file in the playground.
+</Callout>
+
+From that release on, the same files come from the library. `getQRAsSTL` returns the STL's bytes, `getQRAs3MF` the 3MF's, and in a browser `downloadQRAs3DPrint` saves either one.
 
 ```ts title="lib/print-model.ts"
 import { getQR3DModel, getQRAs3MF, getQRAsSTL, meshToSTL } from "qrdx";

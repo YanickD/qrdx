@@ -203,7 +203,7 @@ export async function refreshQrdxTokens(refreshToken: string) {
 }
 ```
 
-The token endpoint allows 30 requests a minute per IP address.
+The token endpoint is rate limited per IP address, with a much lower limit on wrong client secrets. Over a limit it answers `429` with `error: "temporarily_unavailable"`: wait a minute and try again.
 
 ## 5. Call the API
 

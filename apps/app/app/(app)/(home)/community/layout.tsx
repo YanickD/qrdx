@@ -19,6 +19,7 @@ import {
   COMMUNITY_LICENSE_NAME,
   COMMUNITY_LICENSE_URL,
 } from "@/lib/community/licence";
+import { hasReadyArt } from "@/lib/community/ready-art";
 import { MIN_GATE_SCORE } from "@/lib/community/scan-samples";
 import { logError } from "@/lib/log-error";
 import { playgroundHref } from "@/lib/playground-links";
@@ -69,10 +70,11 @@ export default async function CommunityLayout({
   modal: React.ReactNode;
 }) {
   await readsDatabaseWhileRendering();
-  const [collections, templates, kits, rows] = await Promise.all([
+  const [collections, templates, kits, aiArt, rows] = await Promise.all([
     hasCollections(),
     hasTemplates(),
     hasKits(),
+    hasReadyArt(),
     communityField(),
   ]);
 
@@ -107,8 +109,13 @@ export default async function CommunityLayout({
         field={rows.length > 0 && <HeaderFieldArt rows={rows} />}
         footer={
           <div className="hc-row">
+            {/* Ready-made AI art isn't under CC0 (the terms: designs nobody
+                has claimed stay QRdx's, and a claimed one is the claimer's),
+                so with its tab the line names what is. */}
             <p className="hc-in qx-cm-licence">
-              Everything here is free under{" "}
+              {aiArt
+                ? "Frames, themes, page templates, collections and kits are free under "
+                : "Everything here is free under "}
               <a
                 href={COMMUNITY_LICENSE_URL}
                 rel="noopener noreferrer"
@@ -116,12 +123,14 @@ export default async function CommunityLayout({
               >
                 {COMMUNITY_LICENSE_NAME}
               </a>
-              : use it for anything, no credit needed. New items must scan Great
-              ({MIN_GATE_SCORE}+) to be published.
+              : use {aiArt ? "them" : "it"} for anything, no credit needed. New
+              items must scan Great ({MIN_GATE_SCORE}+) to be published.
+              {aiArt &&
+                " Ready-made AI art isn't under CC0: each design goes to the one workspace that claims it."}
             </p>
           </div>
         }
-        tabs={visibleTabs({ collections, templates, kits })}
+        tabs={visibleTabs({ collections, templates, kits, aiArt })}
       >
         {children}
       </CommunityShell>

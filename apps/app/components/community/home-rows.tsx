@@ -7,8 +7,10 @@ import { Verify } from "iconsax-reactjs";
 import type { ReactNode } from "react";
 import type { CommunityHome } from "@/lib/community/home";
 import { type HomeSectionId, TOP_TITLES } from "@/lib/community/home-sections";
+import { COMMUNITY_ART_HREF } from "@/lib/community/types";
 import { ItemRowCards, RankedRowCards } from "./item-card";
 import { MakerRowCards } from "./maker-card";
+import { ReadyArtRowCards } from "./ready-art-card";
 
 export interface HomeRow {
   title: string;
@@ -63,6 +65,20 @@ export function homeRow(id: HomeSectionId, home: CommunityHome): HomeRow {
         ),
       };
     }
+    case "art":
+      return {
+        title: "AI art",
+        sub: "Ready-made AI art codes, checked to scan. Claim one and it's yours",
+        href: COMMUNITY_ART_HREF,
+        badge: (
+          <Verify aria-label="Verified" className="size-4" variant="Bold" />
+        ),
+        count: home.art.length,
+        kind: "cards",
+        cards: (eager) => (
+          <ReadyArtRowCards designs={home.art} eager={eager} label="AI art" />
+        ),
+      };
     case "picks":
       return cardsRow({
         title: "Staff picks",

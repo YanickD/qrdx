@@ -4036,5 +4036,11 @@
     "text": "يفك QRdx ترميز كل صورة على الخادم. وإذا لم تُمسح النسخة التي أنتجها النموذج، يعزّز QRdx العيون الركنية والإطار والوحدات بالقدر اللازم فقط، ولا يعيد رسمها كرمز Image QR إلا كحل أخير. ولا تُسلَّم أي صورة تفشل في الفحص ولا يُحتسب مقابلها شيء.",
     "status": "machine",
     "context": "aiArt.steps.2.description"
+  },
+  "d07e7288a367": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "نموذج GPT Image 2 من OpenAI، عبر Vercel AI Gateway، مع 189 نمطًا جاهزًا. يرسم QRdx على الخادم رمز QR بسيطًا بالأبيض والأسود، ثم يعيد النموذج رسمه على هيئة مشهدك، ويتأكد فحص المسح الخاص بـ QRdx من أن النتيجة قابلة للقراءة، فيقوّي الرمز بالقدر الذي يحتاجه فقط. في وضعَي المشهد والصورة تأتي الصورة أولًا (صورة مُنشأة من وصفك، أو صورتك أنت) ويُرسم الرمز في وسطها بالطريقة نفسها.",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
   }
 }

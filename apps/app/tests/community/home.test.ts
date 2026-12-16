@@ -31,6 +31,8 @@ const lists = vi.hoisted(() => ({
   trending: [] as unknown[],
   fresh: [] as unknown[],
   makers: [] as unknown[],
+  art: [] as unknown[],
+  artReads: 0,
 }));
 
 vi.mock("@/lib/community/queries", () => ({
@@ -46,6 +48,12 @@ vi.mock("@/lib/community/queries", () => ({
   legacyThemeCards: async () => [],
   topMakers: async () => lists.makers,
 }));
+vi.mock("@/lib/community/ready-art", () => ({
+  newestReadyArt: async (limit: number) => {
+    lists.artReads += 1;
+    return lists.art.slice(0, limit);
+  },
+}));
 vi.mock("@/lib/community/store", () => ({
   COMMUNITY_TAG: "community-items",
   communityState: async () => ({ tables: true, themes: "items" }),
@@ -53,12 +61,16 @@ vi.mock("@/lib/community/store", () => ({
 
 import {
   allHref,
+  BEFORE_ART,
   isRanking,
   parseAllQuery,
+  readyArtBlockOf,
+  splitAroundArt,
 } from "@/app/(app)/(home)/community/all/browse";
 import { homeRow } from "@/components/community/home-rows";
 import { freshRow, getCommunityHome, homeSizes } from "@/lib/community/home";
 import {
+  ART_ROW,
   MAX_SECTIONS,
   periodStart,
   pickSections,
@@ -184,6 +196,7 @@ describe("pickSections", () => {
   const sizes = {
     top: 10,
     trending: 10,
+    art: 10,
     picks: 6,
     fresh: 10,
     official: 10,
@@ -225,6 +238,15 @@ describe("pickSections", () => {
   it("ranks once three items have saves", () => {
     expect(pickSections({ ...sizes, top: 3 })).toContain("top");
   });
+
+  it("leaves the AI art row out while it's switched off (owner, 16 Dec)", () => {
+    expect(ART_ROW).toBe(false);
+    expect(MAX_SECTIONS).toBe(7);
+    expect(pickSections({ ...sizes, art: 10 })).not.toContain("art");
+    expect(pickSections({ ...sizes, art: 10 })).toEqual(
+      pickSections({ ...sizes, art: 0 }),
+    );
+  });
 });
 
 describe("freshRow", () => {
@@ -261,6 +283,8 @@ describe("the overview", () => {
     lists.trending = [];
     lists.fresh = [];
     lists.makers = [];
+    lists.art = [];
+    lists.artReads = 0;
   });
 
   it("titles Top for the period it really ranks", async () => {
@@ -289,6 +313,25 @@ describe("the overview", () => {
       "y4",
       "y5",
     ]);
+  });
+
+  it("reads no designs while the AI art row is off, and keeps the row ready", async () => {
+    lists.art = Array.from({ length: 14 }, (_, index) => ({
+      id: `ra_${index}`,
+      slug: `s${index}`,
+    }));
+    const home = await getCommunityHome();
+    expect(lists.artReads).toBe(0);
+    expect(home.art).toEqual([]);
+    expect(homeSizes(home).art).toBe(0);
+    // Switched back on (ART_ROW), the row leads to the AI art tab.
+    const row = homeRow("art", {
+      ...home,
+      art: lists.art.slice(0, 10) as typeof home.art,
+    });
+    expect(row.title).toBe("AI art");
+    expect(row.href).toBe("/community/ai-art");
+    expect(row.count).toBe(10);
   });
 
   it("draws no Top row when nothing was saved", async () => {
@@ -338,5 +381,38 @@ describe("/community/all's query", () => {
     expect(isRanking(parseAllQuery({}))).toBe(true);
     expect(isRanking(parseAllQuery({ sort: "newest" }))).toBe(false);
     expect(isRanking(parseAllQuery({ q: "menu" }))).toBe(false);
+  });
+});
+
+describe("/community/all's AI art block", () => {
+  const query = (params: Record<string, string>) => parseAllQuery(params);
+
+  it("shows the newest designs, or a search's matches, but not for members or picks", () => {
+    expect(readyArtBlockOf(query({}))).toBe("newest");
+    expect(readyArtBlockOf(query({ sort: "trending", period: "week" }))).toBe(
+      "newest",
+    );
+    expect(readyArtBlockOf(query({ from: "official" }))).toBe("newest");
+    expect(readyArtBlockOf(query({ q: "tulip" }))).toBe("matches");
+    expect(readyArtBlockOf(query({ from: "community" }))).toBeNull();
+    expect(
+      readyArtBlockOf(query({ q: "tulip", from: "community" })),
+    ).toBeNull();
+    expect(readyArtBlockOf(query({ from: "picks" }))).toBeNull();
+  });
+
+  it("comes after the list's first two rows, and keeps the rankings whole", () => {
+    const list = Array.from({ length: 10 }, (_, index) => index + 1);
+    const { head, tail } = splitAroundArt(list, true);
+    expect(head).toEqual(list.slice(0, BEFORE_ART));
+    expect(tail).toEqual(list.slice(BEFORE_ART));
+    // Every item once, in order: the block takes no place in the ranking.
+    expect([...head, ...tail]).toEqual(list);
+    expect(BEFORE_ART % 2 === 0 && BEFORE_ART % 3 === 0).toBe(true);
+    expect(splitAroundArt(list.slice(0, 4), true)).toEqual({
+      head: [1, 2, 3, 4],
+      tail: [],
+    });
+    expect(splitAroundArt(list, false)).toEqual({ head: list, tail: [] });
   });
 });

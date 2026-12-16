@@ -98,7 +98,7 @@ For your own scripts, an [API key](/docs/developers/api-keys) is simpler. When y
 | | |
 | --- | --- |
 | Authorization endpoint | `https://qrdx.dev/api/oauth/authorize` |
-| Token endpoint | `https://qrdx.dev/api/oauth/token` (form-encoded body, 30 requests a minute per IP address) |
+| Token endpoint | `https://qrdx.dev/api/oauth/token` (form-encoded body; rate limited per IP address, and over the limit it answers `429` with `temporarily_unavailable`) |
 | Revocation endpoint | `https://qrdx.dev/api/oauth/revoke` |
 | User info | `https://qrdx.dev/api/oauth/userinfo` (`profile:read`) |
 | Grant types | `authorization_code` with PKCE `S256`, `refresh_token` |

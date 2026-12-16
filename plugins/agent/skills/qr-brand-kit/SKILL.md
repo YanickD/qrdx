@@ -43,7 +43,7 @@ The main route uses two tools of the QRdx MCP server (connected by the QRdx plug
    }
    ```
 
-   The style keys are exactly these: `fgColor`, `bgColor`, `eyeColor`, `dotColor`, `bodyPattern`, `cornerEyePattern`, `cornerEyeDotPattern`, `level`, `margin`, `logo`, `frame`, `gradients`, `finish`. A key the tool doesn't know is dropped without an error, so **compare the `style` in the answer with what you sent** before you show the code.
+   The style keys are exactly these: `fgColor`, `bgColor`, `eyeColor`, `dotColor`, `bodyPattern`, `cornerEyePattern`, `cornerEyeDotPattern`, `level`, `margin`, `logo`, `frame`, `gradients`, `finish`. A key the tool doesn't know is dropped without an error. The answer may name the dropped keys under `ignored` and at the start of its text; whether it does or not, **compare the `style` in the answer with what you sent** before you show the code.
 5. **Read the answer.**
    - `score` and `grade`: 85 or more is `great`, ready to print.
    - `changes`: what QRdx changed to make it scan, such as `Darkened the dots (#F5D0A9 → #655646) for contrast`. If a brand color was changed, tell the user which and why, and offer the fix from step 2 (move that color to the frame).
@@ -51,7 +51,7 @@ The main route uses two tools of the QRdx MCP server (connected by the QRdx plug
    - `fellBack: true`: three repairs weren't enough and the code is plain black on white. Go back to step 2 with darker dots.
    - `qrdxStyle`: **this is the brand kit.** Keep it.
 6. **Reuse the kit.** Pass the saved `qrdxStyle` as `style` to `design_qr` for each new code, or to `generate_qr_code` (as `style`, with the new `data`) for quick codes and public image URLs, or to `create_dynamic_code` for a dynamic code. Give the user the JSON too, so they can keep it with their brand files.
-7. **Show it.** Give the image, the score, the colors as assigned, anything QRdx changed, and the `playground_url`, which opens the style in the QRdx editor for more changes. The link carries the style, not the content: the person types their link there.
+7. **Show it.** Give the image, the score, the colors as assigned, anything QRdx changed, and the `playground_url`, which opens the style in the QRdx editor for more changes. The link carries the style, and a web address when that is the content. If the editor opens on a sample code, or `playgroundLeftOut` lists `content`, the person types their content there.
 
 ## The logo
 

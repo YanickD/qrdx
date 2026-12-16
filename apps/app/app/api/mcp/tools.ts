@@ -105,6 +105,7 @@ import {
   type QrCard,
   registerQrCard,
 } from "./qr-card";
+import { sentArguments } from "./sent-arguments";
 
 export const MCP_SERVER_INFO = { name: "qrdx", version: "1.6.0" };
 
@@ -186,7 +187,11 @@ const designLimiter = createRateLimiter({
 });
 
 /** The request an MCP tool call came in on (headers carry the API key). */
-type ToolContext = { http?: { req?: Request } };
+type ToolContext = {
+  http?: { req?: Request };
+  /** The JSON-RPC request being answered */
+  mcpReq?: { id?: unknown };
+};
 const requestOf = (ctx: ToolContext): Request | null => ctx.http?.req ?? null;
 
 /**
@@ -281,7 +286,7 @@ type GenerateInput = z.output<typeof generateInput>;
 
 const FLAT_KEYS = Object.keys(flatOptional) as (keyof typeof flatOptional)[];
 
-/** The editor link for a render: its style only, never a logo or content, like design_qr's. */
+/** The editor link for a render: its style only, never a logo or content (design_qr's also carries a web address). */
 function editorLink(style: ThemeStyles): string | null {
   const { showLogo: _logo, ...withoutLogo } = style;
   return playgroundLink(withoutLogo).url;
@@ -609,6 +614,9 @@ export function registerQrTools(
       try {
         result = await designQr(input, {
           scope: () => credentialScope(ctx),
+          // What the call sent before the schema dropped unknown options:
+          // the result names them (./design.ts, `ignored`).
+          sent: sentArguments(ctx.mcpReq?.id, "design_qr"),
         });
       } catch (error) {
         const failed = toolError(error);

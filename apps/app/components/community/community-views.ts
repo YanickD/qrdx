@@ -5,11 +5,16 @@
 // rest in the browser.
 
 import { COPY } from "@/app/(app)/(home)/community/[type]/copy";
-import { type CommunityItemType, typeFromSegment } from "@/lib/community/types";
+import {
+  COMMUNITY_ART_HREF,
+  type CommunityItemType,
+  typeFromSegment,
+} from "@/lib/community/types";
 
 export type CommunityTab =
   | "home"
   | "all"
+  | "ai-art"
   | "frames"
   | "themes"
   | "collections"
@@ -26,6 +31,8 @@ export interface TabSpec {
 export const TABS: readonly TabSpec[] = [
   { id: "home", label: "Overview", href: "/community" },
   { id: "all", label: "All", href: "/community/all" },
+  // The ready-made AI art designs (not community items: their own view)
+  { id: "ai-art", label: "AI art", href: COMMUNITY_ART_HREF },
   { id: "frames", label: "Frames", href: "/community/frames" },
   { id: "themes", label: "Themes", href: "/community/themes" },
   { id: "collections", label: "Collections", href: "/community/collections" },
@@ -47,6 +54,8 @@ export interface Published {
   collections: boolean;
   templates: boolean;
   kits: boolean;
+  /** Ready-made AI art designs anyone can claim */
+  aiArt: boolean;
 }
 
 /**
@@ -58,7 +67,8 @@ export function visibleTabs(published: Published): TabSpec[] {
     (tab) =>
       (published.collections || tab.id !== "collections") &&
       (published.templates || tab.id !== "templates") &&
-      (published.kits || tab.id !== "kits"),
+      (published.kits || tab.id !== "kits") &&
+      (published.aiArt || tab.id !== "ai-art"),
   );
 }
 
@@ -76,6 +86,7 @@ export function viewOf(segments: readonly string[]): CommunityTab | null {
   if (parts.length > 1) return null;
   const [segment = ""] = parts;
   if (segment === "all") return "all";
+  if (segment === "ai-art") return "ai-art";
   const type = typeFromSegment(segment);
   return type ? TAB_OF[type] : null;
 }
@@ -88,13 +99,18 @@ const GALLERY_TYPE = {
   templates: "page-template",
   kits: "kit",
 } as const satisfies Record<
-  Exclude<CommunityTab, "home" | "all">,
+  Exclude<CommunityTab, "home" | "all" | "ai-art">,
   CommunityItemType
 >;
 
-/** The item type a gallery tab lists (null for the overview and "All"). */
+/**
+ * The item type a gallery tab lists (null for the overview, "All" and AI
+ * art, whose designs aren't community items).
+ */
 export function typeOfTab(tab: CommunityTab): CommunityItemType | null {
-  return tab === "home" || tab === "all" ? null : GALLERY_TYPE[tab];
+  return tab === "home" || tab === "all" || tab === "ai-art"
+    ? null
+    : GALLERY_TYPE[tab];
 }
 
 /** What the header says on each view. */
@@ -102,6 +118,10 @@ export const HEADINGS: Record<CommunityTab, { title: string; lede: string }> = {
   home: {
     title: "Frames, themes and pages for your QR codes",
     lede: "Made by QRdx and the people who use it. Every one scans, and every one is free to use.",
+  },
+  "ai-art": {
+    title: "Ready-made AI art",
+    lede: "AI art QR codes QRdx made and checked to scan. Claim one and its link becomes a dynamic code in your workspace.",
   },
   all: {
     title: "Everything",

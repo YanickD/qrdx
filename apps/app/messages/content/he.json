@@ -4036,5 +4036,11 @@
     "text": "QRdx מפענח כל תמונה בשרת. אם הגרסה של המודל לא נסרקת, QRdx מחזק את עיני הפינות, המסגרת והמודולים שלה רק במידה הנדרשת, ומציר אותה מחדש כ-Image QR רק כמוצא אחרון. שום תמונה שנכשלת לא נמסרת ולא מחויבת.",
     "status": "machine",
     "context": "aiArt.steps.2.description"
+  },
+  "d07e7288a367": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "GPT Image 2 של OpenAI, דרך Vercel AI Gateway, עם 189 סגנונות מוכנים. QRdx מצייר בשרת קוד QR פשוט בשחור-לבן, המודל מצייר אותו מחדש כסצנה שלך, והבדיקה העצמית של QRdx לסריקה מוודאת שהתוצאה ניתנת לפענוח, ומחזקת את הקוד רק במידה שנדרש. במצבי סצנה ותמונה התמונה באה קודם (תמונה שנוצרה לפי התיאור שלך, או התמונה שלך) והקוד מצויר במרכזה באותו אופן.",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
   }
 }
