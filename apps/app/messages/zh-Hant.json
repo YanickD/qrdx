@@ -245,6 +245,18 @@
         "signIn": "請登入以開始 Pro 試用。",
         "rateLimited": "嘗試次數過多，請幾分鐘後再試。",
         "failed": "結帳頁面未能開啟。請稍後再試一次。"
+      },
+      "preview": {
+        "note": "無須信用卡，結束時也不會扣款。",
+        "started": "你的 Pro 試用期至 {date}。",
+        "errors": {
+          "alreadyUsed": "你已經使用過 Pro 試用。",
+          "notEligible": "Pro 試用僅限從未訂閱過的帳號。",
+          "unavailable": "目前無法在此使用 Pro 試用。",
+          "signIn": "請登入以開始 Pro 試用。",
+          "rateLimited": "嘗試次數過多，請幾分鐘後再試。",
+          "failed": "Pro 試用未能開始，請稍後再試。"
+        }
       }
     },
     "themeToggle": {

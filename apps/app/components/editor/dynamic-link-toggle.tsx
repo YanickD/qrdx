@@ -306,11 +306,13 @@ export function DynamicLimitCard({
    */
   invite?: boolean;
   /**
-   * "Try Pro free" (Pro's free trial) under the buttons, without the extra
-   * dialog (PlaygroundLimitCard says when)
+   * "Try Pro free" under the buttons, without the extra dialog
+   * (PlaygroundLimitCard says when). This card only shows at the
+   * dynamic-code limit, so it's the free, no-card Pro preview
+   * (lib/pro-preview.ts; owner decision, 17 Dec 2026), never the card trial
    */
   preview?: boolean;
-  /** Leaving for the trial's checkout: the message can go */
+  /** After the preview started: the limit no longer applies */
   onPreviewStarted?: () => void;
 }) {
   const t = useTranslations("editor.dynamicLinkToggle");
@@ -333,6 +335,7 @@ export function DynamicLimitCard({
         // At its own width, like the buttons above, with the note under it.
         <ProPreviewButton
           className="items-start pt-1"
+          offer="preview"
           onStarted={onPreviewStarted}
           source="inline_limit"
         />
@@ -360,12 +363,14 @@ export function DynamicLimitCard({
 }
 
 /**
- * The playground's limit card, offering Pro's free trial itself by the Get
- * Pro dialog's rule (components/get-pro-dialog.tsx): the dialog would show
- * checkout, the person may start a trial, and their plan is the one behind
- * the gate, read again from GET /api/subscription when the card appears,
- * as the dialog does. Dynamic codes aren't an AI allowance, so a trial
- * lifts them.
+ * The playground's limit card, offering the no-card Pro preview itself
+ * (this is the wall: the server just refused one more dynamic code) by the
+ * Get Pro dialog's rule for who (components/get-pro-dialog.tsx): the
+ * dialog would show checkout, the person may start one, and their plan is
+ * the one behind the gate, read again from GET /api/subscription when the
+ * card appears, as the dialog does. Dynamic codes aren't an AI allowance,
+ * so a preview lifts them. POST /api/pro-preview checks again that a
+ * workspace they pay for is at its limit.
  */
 export function PlaygroundLimitCard(
   props: Omit<ComponentProps<typeof DynamicLimitCard>, "preview">,

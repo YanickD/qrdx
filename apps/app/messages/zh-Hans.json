@@ -245,6 +245,18 @@
         "signIn": "请登录后开始 Pro 试用。",
         "rateLimited": "尝试次数过多，请几分钟后再试。",
         "failed": "结账页面未能打开。请稍后再试。"
+      },
+      "preview": {
+        "note": "无需绑定银行卡，到期后也不会扣费。",
+        "started": "你的 Pro 试用有效期至 {date}。",
+        "errors": {
+          "alreadyUsed": "你已经使用过 Pro 试用。",
+          "notEligible": "Pro 试用仅限从未订阅过的账户。",
+          "unavailable": "Pro 试用目前在此不可用。",
+          "signIn": "请登录后开始 Pro 试用。",
+          "rateLimited": "尝试次数过多，请几分钟后再试。",
+          "failed": "Pro 试用未能开始，请稍后再试。"
+        }
       }
     },
     "themeToggle": {

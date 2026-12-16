@@ -595,6 +595,38 @@
     "source": "dec99252b4d2",
     "status": "machine"
   },
+  "nav.proPreview.preview.note": {
+    "source": "53e0a15308f4",
+    "status": "machine"
+  },
+  "nav.proPreview.preview.started": {
+    "source": "4befaaf844e0",
+    "status": "machine"
+  },
+  "nav.proPreview.preview.errors.alreadyUsed": {
+    "source": "61c523cc1f04",
+    "status": "machine"
+  },
+  "nav.proPreview.preview.errors.notEligible": {
+    "source": "3d19b07d4762",
+    "status": "machine"
+  },
+  "nav.proPreview.preview.errors.unavailable": {
+    "source": "8462ab5048ca",
+    "status": "machine"
+  },
+  "nav.proPreview.preview.errors.signIn": {
+    "source": "c187ecff4d9e",
+    "status": "machine"
+  },
+  "nav.proPreview.preview.errors.rateLimited": {
+    "source": "52eb86aa5050",
+    "status": "machine"
+  },
+  "nav.proPreview.preview.errors.failed": {
+    "source": "605d1d702db8",
+    "status": "machine"
+  },
   "nav.themeToggle.toggleTheme": {
     "source": "6026719f081a",
     "status": "machine"

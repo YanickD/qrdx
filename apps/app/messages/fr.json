@@ -245,6 +245,18 @@
         "signIn": "Connectez-vous pour démarrer votre essai de Pro.",
         "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
         "failed": "Le paiement ne s’est pas ouvert. Réessayez dans un instant."
+      },
+      "preview": {
+        "note": "Aucune carte requise, et rien n’est débité à la fin.",
+        "started": "Votre aperçu Pro est actif jusqu’au {date}.",
+        "errors": {
+          "alreadyUsed": "Vous avez déjà utilisé votre aperçu Pro.​",
+          "notEligible": "L’aperçu Pro est réservé aux comptes n’ayant jamais eu d’abonnement.",
+          "unavailable": "L’aperçu Pro n’est pas disponible ici pour le moment.",
+          "signIn": "Connectez-vous pour démarrer un aperçu Pro.",
+          "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+          "failed": "L’aperçu Pro n’a pas démarré. Réessayez dans un instant."
+        }
       }
     },
     "themeToggle": {

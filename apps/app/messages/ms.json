@@ -245,6 +245,18 @@
         "signIn": "Log masuk untuk memulakan percubaan Pro anda.",
         "rateLimited": "Terlalu banyak percubaan. Cuba lagi dalam beberapa minit.",
         "failed": "Pembayaran tidak dibuka. Cuba lagi sebentar nanti."
+      },
+      "preview": {
+        "note": "Tidak perlu kad, dan tiada caj dikenakan apabila tamat.",
+        "started": "Pratonton Pro anda aktif sehingga {date}.",
+        "errors": {
+          "alreadyUsed": "Anda sudah menggunakan pratonton Pro anda.",
+          "notEligible": "Pratonton Pro adalah untuk akaun yang belum pernah melanggan.",
+          "unavailable": "Pratonton Pro tidak tersedia di sini buat masa ini.",
+          "signIn": "Log masuk untuk memulakan pratonton Pro.",
+          "rateLimited": "Terlalu banyak percubaan. Cuba lagi dalam beberapa minit.",
+          "failed": "Pratonton Pro tidak dapat dimulakan. Cuba lagi sebentar nanti."
+        }
       }
     },
     "themeToggle": {

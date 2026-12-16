@@ -245,6 +245,18 @@
         "signIn": "Pro denemenizi başlatmak için oturum açın.",
         "rateLimited": "Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.",
         "failed": "Ödeme sayfası açılmadı. Birazdan tekrar deneyin."
+      },
+      "preview": {
+        "note": "Kart gerekmez ve süre bittiğinde hiçbir ücret alınmaz.",
+        "started": "Pro denemeniz {date} tarihine kadar açık.",
+        "errors": {
+          "alreadyUsed": "Pro denemenizi zaten kullandınız.",
+          "notEligible": "Pro denemesi, daha önce aboneliği olmamış hesaplar içindir.",
+          "unavailable": "Pro denemesi şu anda burada kullanılamıyor.",
+          "signIn": "Pro denemesini başlatmak için giriş yapın.",
+          "rateLimited": "Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.",
+          "failed": "Pro denemesi başlamadı. Lütfen biraz sonra tekrar deneyin."
+        }
       }
     },
     "themeToggle": {

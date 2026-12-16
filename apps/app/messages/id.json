@@ -245,6 +245,18 @@
         "signIn": "Masuk untuk memulai uji coba Pro Anda.",
         "rateLimited": "Terlalu banyak percobaan. Coba lagi dalam beberapa menit.",
         "failed": "Checkout tidak terbuka. Coba lagi sebentar lagi."
+      },
+      "preview": {
+        "note": "Tanpa kartu, dan tidak ada biaya saat masa percobaan berakhir.",
+        "started": "Pratinjau Pro Anda aktif hingga {date}.",
+        "errors": {
+          "alreadyUsed": "Anda sudah memakai pratinjau Pro.",
+          "notEligible": "Pratinjau Pro hanya untuk akun yang belum pernah berlangganan.",
+          "unavailable": "Pratinjau Pro belum tersedia di sini saat ini.",
+          "signIn": "Masuk untuk memulai pratinjau Pro.",
+          "rateLimited": "Terlalu banyak percobaan. Coba lagi dalam beberapa menit.",
+          "failed": "Pratinjau Pro gagal dimulai. Coba lagi sebentar lagi."
+        }
       }
     },
     "themeToggle": {

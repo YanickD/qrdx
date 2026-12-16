@@ -245,6 +245,18 @@
         "signIn": "Accedi per avviare la tua prova di Pro.",
         "rateLimited": "Troppi tentativi. Riprova tra qualche minuto.",
         "failed": "Il checkout non si è aperto. Riprova tra un attimo."
+      },
+      "preview": {
+        "note": "Non serve la carta e non viene addebitato nulla alla fine.",
+        "started": "La tua anteprima Pro è attiva fino al {date}.",
+        "errors": {
+          "alreadyUsed": "Hai già usato la tua anteprima Pro.",
+          "notEligible": "L’anteprima Pro è riservata agli account che non hanno mai avuto un abbonamento.",
+          "unavailable": "In questo momento l’anteprima Pro non è disponibile qui.",
+          "signIn": "Accedi per iniziare un’anteprima Pro.",
+          "rateLimited": "Troppi tentativi. Riprova tra qualche minuto.",
+          "failed": "L’anteprima Pro non è partita. Riprova tra un attimo."
+        }
       }
     },
     "themeToggle": {
