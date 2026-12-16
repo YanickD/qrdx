@@ -74,4 +74,12 @@ export const SWATCHES: Record<
     jewel: ["#4a146a", "#f9f5fd", "#7a3ac8"],
     noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
   },
+  backwaters: {
+    mixed: ["#1a4a2a", "#f2fbf6", "#b88a3a"],
+    monsoon: ["#0e4444", "#f1fafb", "#2a8a8a"],
+    paddy: ["#3a520e", "#f8fbea", "#9ab82a"],
+    lotus: ["#80124a", "#fff6f9", "#e05a98"],
+    dusk: ["#2a2466", "#f8f5fd", "#e8903a"],
+    noir: ["#1c201e", "#f8faf4", "#c89a3a"],
+  },
 };

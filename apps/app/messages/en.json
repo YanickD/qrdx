@@ -1901,6 +1901,10 @@
       "diwali": {
         "name": "Diwali lamps",
         "line": "A tall brass lamp ringed by rows of clay lamps on a rangoli; the lamps, petals and marigolds are the code."
+      },
+      "backwaters": {
+        "name": "Kerala backwaters",
+        "line": "A thatched houseboat on green water under coconut palms, with a fishing net on its poles; the lily pads, palm leaves and thatch are the code."
       }
     },
     "editor": {
@@ -2004,6 +2008,14 @@
           "marigold": "Marigold",
           "jewel": "Jewel",
           "noir": "Noir"
+        },
+        "backwaters": {
+          "mixed": "Mixed",
+          "monsoon": "Monsoon",
+          "paddy": "Paddy green",
+          "lotus": "Lotus pink",
+          "dusk": "Dusk",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2046,6 +2058,11 @@
           "garland": "Marigold garland",
           "lamps": "Row of lamps",
           "rangoli": "Rangoli border"
+        },
+        "backwaters": {
+          "coir": "Woven coir",
+          "kasavu": "Cream and gold",
+          "lilies": "Water lilies"
         }
       }
     },
