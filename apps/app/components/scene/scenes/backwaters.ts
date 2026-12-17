@@ -389,7 +389,7 @@ export const backwaters: SceneDefinition = {
       atlas: pieceTexture(),
       pictures: 5,
       shapes: [
-        domeShape(0.1, 4),
+        domeShape(0.1, 3),
         domeShape(0.34, 5),
         reliefShape((x, y) => 0.08 - 0.4 * x * x + 0.1 * y * y, 3),
       ],
@@ -830,24 +830,28 @@ export const backwaters: SceneDefinition = {
     );
 
     // ---- Glossy beads: floats along the boat's rail and its roof's ridge
-    kit.hang((i, radius) => {
-      const ridge = i % 3 === 0;
-      const t = ((i * 0.618) % 1) * 2 - 1;
-      const sideways = i % 2 ? 1 : -1;
-      return (
-        ridge
-          ? v(t * cabin * 0.4, boatTop + 0.1, 0)
-          : v(
-              t * BOAT.long * 0.92,
-              rim + 0.12,
-              sideways *
-                BOAT.beam *
-                Math.sqrt(Math.max(0, 1 - (t * 0.92) ** 2)),
-            )
-      )
-        .applyMatrix4(boat.matrix)
-        .add(v(0, radius, 0));
-    });
+    kit.hang(
+      (i, radius) => {
+        const ridge = i % 3 === 0;
+        const t = ((i * 0.618) % 1) * 2 - 1;
+        const sideways = i % 2 ? 1 : -1;
+        return (
+          ridge
+            ? v(t * cabin * 0.4, boatTop + 0.1, 0)
+            : v(
+                t * BOAT.long * 0.92,
+                rim + 0.12,
+                sideways *
+                  BOAT.beam *
+                  Math.sqrt(Math.max(0, 1 - (t * 0.92) ** 2)),
+              )
+        )
+          .applyMatrix4(boat.matrix)
+          .add(v(0, radius, 0));
+      },
+      22,
+      new THREE.SphereGeometry(1, 10, 8),
+    );
 
     // ---- On the water: a fishing net on its poles, a canoe of coconuts, a kingfisher
     {
