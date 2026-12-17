@@ -37,8 +37,8 @@ import {
   parseApiStyle,
 } from "@/lib/qr-api/style";
 import {
-  contentCatalog,
   describeContent,
+  mcpContentCatalog,
   mcpContentInputSchema,
   validateDesignContent,
 } from "@/lib/qr-design/content";
@@ -78,6 +78,11 @@ import {
 import type { ActiveScope } from "@/lib/scope";
 import type { ThemeStyles } from "@/types/theme";
 import { defaultPresets } from "@/utils/qr-presets";
+import {
+  ENTERPRISE_WIFI_REFUSAL,
+  isEnterpriseWifiPayload,
+  refusedEnterpriseWifi,
+} from "./enterprise-wifi";
 import { refusedPaymentKey } from "./payment-keys";
 
 // The MCP design_qr tool: the same content validation, style vocabulary and
@@ -558,10 +563,16 @@ async function design(
   context: DesignContext,
   ignored: IgnoredKey[],
 ): Promise<DesignQrResult> {
-  // Payment keys app directories don't allow tools to ask for (./payment-keys.ts).
-  const refused = refusedPaymentKey(input.content);
+  // Payment keys and a person's Wi-Fi sign-in, which app directories don't
+  // allow tools to ask for (./payment-keys.ts, ./enterprise-wifi.ts).
+  const refused =
+    refusedPaymentKey(input.content) ?? refusedEnterpriseWifi(input.content);
   if (refused) return { ok: false, message: refused };
   const content = validateDesignContent(input.content);
+  if (content.ok && isEnterpriseWifiPayload(content.value)) {
+    // The same network typed out as text.
+    return { ok: false, message: ENTERPRISE_WIFI_REFUSAL };
+  }
   if (!content.ok) {
     return {
       ok: false,
@@ -861,7 +872,7 @@ function officialFrameOptions() {
 /** Every value design_qr accepts, for the list_options tool. */
 export function designOptions() {
   return {
-    contentTypes: contentCatalog(),
+    contentTypes: mcpContentCatalog(),
     style: {
       colors:
         "#RRGGBB. bgColor (background), fgColor (dots), eyeColor (corner eyes), dotColor (eye centers). Every color needs 4.5:1 contrast with the background to score Great; dark on light scans best.",

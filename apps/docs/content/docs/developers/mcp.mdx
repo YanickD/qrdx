@@ -158,7 +158,7 @@ For the second, it calls `qr_payload_wifi`, which returns `WIFI:T:WPA;S:Office G
 | `update_code_destination` | Points one of your dynamic codes that opens a website at a new URL; the printed code stays the same, and routing rules you set in the dashboard still apply. A code that opens a hosted page is changed in the dashboard. Needs [sign-in](#sign-in) |
 | `get_code_stats` | Scans and unique visitors for one of your dynamic codes over a range your plan shows, with the top countries, devices and operating systems and scans per day. Needs [sign-in](#sign-in) |
 | `list_codes` | Your dynamic codes with their ids, short links, destinations, status and scan counts. Needs [sign-in](#sign-in) |
-| `qr_payload_wifi` | Builds a `WIFI:` network payload with special characters escaped: WPA/WPA2 (and WPA2/WPA3 transition), WPA3-only (`T:SAE`), WEP or open, optionally hidden. WPA2/WPA3-Enterprise networks (`T:WPA2-EAP`, with the EAP method and identity) are read by ZXing-based scanner apps, not by phone camera apps |
+| `qr_payload_wifi` | Builds a `WIFI:` network payload with special characters escaped: WPA/WPA2 (and WPA2/WPA3 transition), WPA3-only (`T:SAE`), WEP or open, optionally hidden. Not for WPA2/WPA3-Enterprise networks: their codes hold one person's own sign-in, so the MCP tools don't make them (the editor at qrdx.dev does) |
 | `qr_payload_vcard` | Builds a vCard 3.0 contact (RFC 2426): name, organization, title, phones, email, website, address and note |
 | `qr_payload_mecard` | Builds a MeCard contact (`MECARD:`), the compact alternative to a vCard: name, reading, nickname, phone, email, website, birthday, address and note |
 | `qr_payload_email` | Builds a `mailto:` link (RFC 6068) with optional cc, bcc, subject and body |
