@@ -245,6 +245,20 @@
         "signIn": "Zaloguj się, aby rozpocząć okres próbny Pro.",
         "rateLimited": "Zbyt wiele prób. Spróbuj ponownie za kilka minut.",
         "failed": "Nie udało się otworzyć płatności. Spróbuj ponownie za chwilę."
+      },
+      "preview": {
+        "note": "Karta nie jest potrzebna, a po zakończeniu nic nie jest pobierane.",
+        "whenItEnds": "Gdy podgląd się skończy, przechodzisz na plan Darmowy, a twoje kody nadal przekierowują. Od {freezeFromDate} kody ponad limit planu Darmowy są zamrożone, dopóki nie przejdziesz na wyższy plan albo nie wybierzesz, które zachować: nadal rejestrują skany, ale ich podgląd wymaga wyższego planu. Podczas podglądu grafika AI i czat AI zostają w limicie planu Darmowy.",
+        "started": "Twój podgląd Pro jest aktywny do {date}.",
+        "errors": {
+          "alreadyUsed": "Podgląd Pro został już przez Ciebie wykorzystany.",
+          "notEligible": "Podgląd Pro jest dla kont, które nie miały subskrypcji.",
+          "notAtLimit": "Podgląd Pro rusza, gdy przestrzeń robocza, za którą płacisz, osiągnie limit dynamicznych kodów QR. Żadna go nie osiągnęła, więc nic nie zostało uruchomione.",
+          "unavailable": "Podgląd Pro nie jest teraz tutaj dostępny.",
+          "signIn": "Zaloguj się, aby rozpocząć podgląd Pro.",
+          "rateLimited": "Zbyt wiele prób. Spróbuj ponownie za kilka minut.",
+          "failed": "Nie udało się rozpocząć podglądu Pro. Spróbuj ponownie za chwilę."
+        }
       }
     },
     "themeToggle": {

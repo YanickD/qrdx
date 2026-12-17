@@ -245,6 +245,20 @@
         "signIn": "請登入以開始 Pro 試用。",
         "rateLimited": "嘗試次數過多，請幾分鐘後再試。",
         "failed": "結帳頁面未能開啟。請稍後再試一次。"
+      },
+      "preview": {
+        "note": "無須信用卡，結束時也不會扣款。",
+        "whenItEnds": "預覽結束後，你會切換為免費版，你的 QR 碼會繼續重新導向；從 {freezeFromDate} 起，超出免費版上限的 QR 碼會被凍結，直到你升級或選擇要保留哪些為止：這些 QR 碼仍會記錄掃描，但要查看這些掃描紀錄需要升級。預覽期間，AI 繪圖與 AI 對話維持免費版的額度。",
+        "started": "你的 Pro 試用期至 {date}。",
+        "errors": {
+          "alreadyUsed": "你已經使用過 Pro 試用。",
+          "notEligible": "Pro 試用僅限從未訂閱過的帳號。",
+          "notAtLimit": "Pro 預覽會在你付費的工作區達到動態 QR 碼上限時開始。目前沒有任何工作區達到上限，因此沒有啟動預覽。",
+          "unavailable": "目前無法在此使用 Pro 試用。",
+          "signIn": "請登入以開始 Pro 試用。",
+          "rateLimited": "嘗試次數過多，請幾分鐘後再試。",
+          "failed": "Pro 試用未能開始，請稍後再試。"
+        }
       }
     },
     "themeToggle": {

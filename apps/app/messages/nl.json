@@ -245,6 +245,20 @@
         "signIn": "Log in om je Pro-proefperiode te starten.",
         "rateLimited": "Te veel pogingen. Probeer het over een paar minuten opnieuw.",
         "failed": "De checkout kon niet worden geopend. Probeer het zo opnieuw."
+      },
+      "preview": {
+        "note": "Geen kaart nodig en er wordt niets afgeschreven als het afloopt.",
+        "whenItEnds": "Als de preview afloopt, ga je over naar Gratis en blijven je codes doorverwijzen. Vanaf {freezeFromDate} worden codes boven de limiet van Gratis bevroren tot je upgradet of kiest welke je houdt: ze blijven scans registreren, en om die scans te zien heb je een upgrade nodig. AI-kunst en AI-chat blijven tijdens de preview binnen het tegoed van Gratis.",
+        "started": "Je Pro-preview loopt tot {date}.",
+        "errors": {
+          "alreadyUsed": "Je hebt je Pro-preview al gebruikt.",
+          "notEligible": "De Pro-preview is voor accounts die nog geen abonnement hebben gehad.",
+          "notAtLimit": "De Pro-preview start zodra een werkruimte waarvoor je betaalt de limiet voor dynamische QR-codes heeft bereikt. Dat is bij geen enkele het geval, dus er is niets gestart.",
+          "unavailable": "De Pro-preview is hier nu niet beschikbaar.",
+          "signIn": "Log in om een Pro-preview te starten.",
+          "rateLimited": "Te veel pogingen. Probeer het over een paar minuten opnieuw.",
+          "failed": "De Pro-preview is niet gestart. Probeer het zo opnieuw."
+        }
       }
     },
     "themeToggle": {

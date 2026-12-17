@@ -336,19 +336,27 @@ export interface AnalyticsEvents {
   };
   /**
    * "Try Pro free" was shown (apps/app/components/billing/pro-preview-button.tsx):
-   * once per page view for each place it appears, named as its checkout
-   * records it (apps/app/lib/checkout-surface.ts). Since 13 Dec 2026 it
-   * starts Pro's free trial, a Polar checkout that takes a card. Against
+   * once per page view for each place it appears, named as its checkout or
+   * its preview records it (apps/app/lib/checkout-surface.ts). `offer` says
+   * which of the two the button starts: "preview", the free, no-card Pro
+   * preview, only where a dynamic-code limit stopped someone (since 17 Dec
+   * 2026); "trial", Pro's free trial, a Polar checkout that takes a card,
+   * everywhere else (since 13 Dec 2026). Events from before 17 Dec 2026
+   * carry no `offer`: a trial from 13 Dec, a preview before that. Against
    * pro_preview_clicked it tells an offer nobody saw from one nobody took.
    */
-  pro_preview_offer_shown: { source: string };
-  /** "Try Pro free" was pressed, before checkout opens: where (as above). */
-  pro_preview_clicked: { source: string };
+  pro_preview_offer_shown: { source: string; offer?: "preview" | "trial" };
+  /**
+   * "Try Pro free" was pressed, before the request or before checkout
+   * opens: where, and which offer (as above).
+   */
+  pro_preview_clicked: { source: string; offer?: "preview" | "trial" };
   /**
    * Server side: someone started a free 14-day Pro preview (no card,
    * apps/app/lib/pro-preview.ts), and the button or page they pressed it on
    * (a name from apps/app/lib/checkout-surface.ts, "unknown" otherwise).
-   * No longer sent: no new preview starts since 13 Dec 2026.
+   * Not sent from 13 to 17 Dec 2026, while no preview started; since then
+   * only from where a dynamic-code limit stopped someone.
    */
   pro_preview_started: { source: string };
   /**

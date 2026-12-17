@@ -1,9 +1,11 @@
-// Where "Try Pro free for 14 days" (Pro's free trial, a card taken through
-// Polar's checkout) shows: only to someone who may start one (no
-// subscription or Pro preview before, lib/pro-preview.ts), at a gate their
-// plan lifts, where Pro is what lifts it, and never for AI allowances (a
-// trial or a preview leaves those at Free's). Covers the rule
-// (components/billing/pro-preview-offer.ts), the limit card, the AI art
+// Where "Try Pro free for 14 days" shows, and which of its two offers it
+// is there (components/billing/pro-preview-offer.ts): only to someone who
+// may start one (no subscription or Pro preview before, lib/pro-preview.ts),
+// at a gate their plan lifts, where Pro is what lifts it, and never for AI
+// allowances (a trial or a preview leaves those at Free's). At the wall (a
+// dynamic-code limit, reached; owner decision, 17 Dec 2026) it is the free,
+// no-card Pro preview; at every other gate, Pro's free trial, a card taken
+// through Polar's checkout. Covers the rule, the limit card, the AI art
 // card's words during a preview, and the email before a running preview
 // ends. Rendered on the server with the real English catalog; nothing is
 // fetched.
@@ -23,7 +25,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-const { offersProPreview } = await import(
+const { isDynamicCodeWall, offersProPreview, proOfferAt } = await import(
   "@/components/billing/pro-preview-offer"
 );
 const { LimitCard } = await import("@/components/limits/limit-card");
@@ -62,11 +64,64 @@ describe("offersProPreview", () => {
   });
 });
 
+describe("isDynamicCodeWall", () => {
+  it.each([
+    ["dynamic codes at the limit", "dynamicCodes", 10, 10, true],
+    ["dynamic codes over it", "dynamicCodes", 14, 10, true],
+    ["dynamic codes at an invite-raised limit", "dynamicCodes", 15, 15, true],
+    [
+      "dynamic codes near it (the card only warns)",
+      "dynamicCodes",
+      9,
+      10,
+      false,
+    ],
+    ["unlimited dynamic codes", "dynamicCodes", 40, null, false],
+    ["dynamic codes not on the plan", "dynamicCodes", 0, 0, false],
+    ["landing pages at their limit", "landingPages", 3, 3, false],
+    ["custom domains at their limit", "customDomains", 1, 1, false],
+    ["AI art at its limit", "aiArt", 5, 5, false],
+  ] as const)("%s", (_name, id, used, limit, expected) => {
+    expect(isDynamicCodeWall({ id, used, limit })).toBe(expected);
+  });
+});
+
+describe("proOfferAt: which Try Pro free", () => {
+  const gate = { preview: eligible, canLift: true, plan: "pro" } as const;
+
+  it("at the wall: the no-card preview", () => {
+    expect(proOfferAt({ ...gate, wall: true })).toBe("preview");
+  });
+
+  it("everywhere else: the card trial", () => {
+    expect(proOfferAt({ ...gate, wall: false })).toBe("trial");
+  });
+
+  it.each([
+    ["not eligible (had one, or a subscription)", { preview: used }],
+    ["unknown (signed out, or not read)", { preview: undefined }],
+    ["someone else's workspace", { canLift: false }],
+    ["a Business gate", { plan: "business" }],
+    ["no plan lifts it", { plan: null }],
+    ["an AI allowance", { ai: true }],
+  ] as const)("neither for %s, at the wall or not", (_name, change) => {
+    for (const wall of [true, false]) {
+      expect(proOfferAt({ ...gate, ...change, wall })).toBeNull();
+    }
+  });
+});
+
 describe("the limit card", () => {
-  const meter = (id: "dynamicCodes" | "aiArt") => ({
+  type CardMeter = "dynamicCodes" | "landingPages" | "aiArt";
+  const LABELS: Record<CardMeter, string> = {
+    dynamicCodes: "Dynamic QR codes",
+    landingPages: "Landing pages",
+    aiArt: "AI art images this month",
+  };
+  const meter = (id: CardMeter, used = 10) => ({
     id,
-    label: id === "aiArt" ? "AI art images this month" : "Dynamic QR codes",
-    used: 10,
+    label: LABELS[id],
+    used,
     limit: 10,
     unit: "count" as const,
   });
@@ -87,11 +142,13 @@ describe("the limit card", () => {
     canUpgrade = true,
     id = "dynamicCodes",
     plan = "pro",
+    used,
   }: {
     proPreview?: { eligible: boolean; endsAt: string | null };
     canUpgrade?: boolean;
-    id?: "dynamicCodes" | "aiArt";
+    id?: CardMeter;
     plan?: "pro" | "business";
+    used?: number;
   }) =>
     renderIntl(
       <QueryClientProvider client={new QueryClient()}>
@@ -108,7 +165,7 @@ describe("the limit card", () => {
         >
           <LimitCard
             copy={copy(plan)}
-            meter={meter(id)}
+            meter={meter(id, used)}
             source="limit_dialog"
             surface="limit_dialog"
           />
@@ -116,8 +173,24 @@ describe("the limit card", () => {
       </QueryClientProvider>,
     );
 
-  it("offers the trial under the upgrade, with its terms", () => {
+  it("at the dynamic-code limit: the no-card preview under the upgrade, with what it is", () => {
     const html = card({ proPreview: eligible });
+    expect(html).toContain("Upgrade to Pro");
+    expect(html).toContain(OFFER);
+    expect(html.indexOf("Upgrade to Pro")).toBeLessThan(html.indexOf(OFFER));
+    // No card, nothing charged; how it ends; AI at Free's allowance.
+    expect(html).toContain("No card needed, and nothing is charged");
+    expect(html).toContain("When the preview ends you move to Free");
+    expect(html).toContain("your codes keep redirecting");
+    expect(html).toContain("frozen until you upgrade or choose which to keep");
+    expect(html).toContain("AI art and AI chat stay at Free&#x27;s allowance");
+    // Never the card trial's terms there.
+    expect(html).not.toContain("A card is needed");
+    expect(html).not.toContain("Manage billing");
+  });
+
+  it("at any other limit Pro lifts: the card trial, with its terms", () => {
+    const html = card({ proPreview: eligible, id: "landingPages" });
     expect(html).toContain("Upgrade to Pro");
     expect(html).toContain(OFFER);
     expect(html.indexOf("Upgrade to Pro")).toBeLessThan(html.indexOf(OFFER));
@@ -128,9 +201,18 @@ describe("the limit card", () => {
     expect(html).not.toMatch(/no card needed/i);
   });
 
+  it("dynamic codes only near the limit: still the card trial", () => {
+    const html = card({ proPreview: eligible, used: 9 });
+    expect(html).toContain(OFFER);
+    expect(html).toContain("A card is needed");
+    expect(html).not.toMatch(/no card needed/i);
+  });
+
   it("leaves it out for anyone not eligible, or when nobody said", () => {
-    expect(card({ proPreview: used })).not.toContain(OFFER);
-    expect(card({})).not.toContain(OFFER);
+    for (const id of ["dynamicCodes", "landingPages"] as const) {
+      expect(card({ proPreview: used, id })).not.toContain(OFFER);
+      expect(card({ id })).not.toContain(OFFER);
+    }
   });
 
   it("leaves it out in a workspace their plan doesn't lift", () => {
@@ -250,5 +332,26 @@ describe("the copy", () => {
     expect(
       en.app.dashboard.settings.usage.page.proPreview.whenItEnds,
     ).toContain("stay at Free's allowance");
+  });
+
+  it("the preview at the wall says what it is and promises nothing else", () => {
+    const { note, whenItEnds, started, errors } = en.nav.proPreview.preview;
+    // No card, nothing charged: no price, no cancelling, no reminder.
+    expect(note).toBe("No card needed, and nothing is charged when it ends.");
+    for (const text of [note, whenItEnds, started]) {
+      expect(text).not.toMatch(/\{price\}|Manage billing|reminder|trial/i);
+    }
+    // How it ends: Free again, codes keep redirecting and recording scans,
+    // the ones over Free's limit frozen until an upgrade or a choice.
+    expect(whenItEnds).toContain("you move to Free");
+    expect(whenItEnds).toContain("codes keep redirecting");
+    expect(whenItEnds).toContain("{freezeFromDate}");
+    expect(whenItEnds).toContain("codes over Free's limit are frozen");
+    expect(whenItEnds).toContain("until you upgrade or choose which to keep");
+    expect(whenItEnds).toContain("keep recording scans");
+    expect(whenItEnds).toContain("stay at Free's allowance");
+    // The days are the button's, from PRO_PREVIEW_DAYS.
+    expect(en.nav.proPreview.start).toContain("{days, number} days");
+    expect(errors.notAtLimit).toContain("dynamic QR code limit");
   });
 });

@@ -2,23 +2,30 @@
 
 import { Button } from "@repo/design-system/components/ui/button";
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import { PLAN_NAMES, type Plan } from "@/lib/pricing";
 import { needsUpgrade } from "./validation";
 
 /**
  * The builder's form error above the footer. When the plan is in the way
  * (LIMIT_REACHED, PLAN_REQUIRED) it offers the upgrade: to the plan with
- * unlimited codes when the code cap is what stopped it.
+ * unlimited codes when the code cap is what stopped it. That is the wall
+ * (the dynamic-code limit, reached), so when Pro is the plan that lifts it,
+ * `wallOffer` shows under the upgrade: the no-card Pro preview for someone
+ * who may have it (components/billing/wall-preview.tsx).
  */
 export function BuilderFormBanner({
   error,
   unlimitedCodesPlan,
   onUpgrade,
+  wallOffer,
 }: {
   error: { code: string; message: string } | null;
   /** The cheapest plan with unlimited codes (null when unknown or none) */
   unlimitedCodesPlan: Plan | null | undefined;
   onUpgrade: (plan: Plan | null) => void;
+  /** Rendered only when the code cap stopped it and Pro lifts it */
+  wallOffer?: ReactNode;
 }) {
   const t = useTranslations("codeBuilder.formBanner");
   if (!error) return null;
@@ -39,6 +46,7 @@ export function BuilderFormBanner({
             : t("upgrade")}
         </Button>
       )}
+      {capPlan === "pro" && wallOffer}
     </div>
   );
 }
