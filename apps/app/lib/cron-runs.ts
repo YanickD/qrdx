@@ -5,7 +5,8 @@ import { redis } from "@repo/rate-limit";
 /**
  * Last run of each cron job, kept in Upstash for the admin health page
  * (/admin/health). A frequent call that found nothing due (the webhook
- * worker's ?source=github check) is a check, not a run, and is kept apart.
+ * worker's frequent check, ?source=github or X-QRdx-Cron: frequent) is a
+ * check, not a run, and is kept apart.
  * Best effort: without Redis nothing is recorded, and a failed write never
  * fails the job.
  */
