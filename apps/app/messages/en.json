@@ -1949,6 +1949,10 @@
       "blossom": {
         "name": "Spring blossom",
         "line": "A cherry tree in full bloom with paper lanterns in its branches, a picnic rug with a basket and tea, and a crate of tulips; the blossoms and petals are the code."
+      },
+      "beach": {
+        "name": "Summer beach",
+        "line": "A coconut palm leaning over a striped parasol, a towel and a bucket, with a sandcastle, a surfboard and a beach ball; the fronds, starfish and shells are the code."
       }
     },
     "editor": {
@@ -2148,6 +2152,14 @@
           "peach": "Peach",
           "leaf": "Leaf",
           "noir": "Noir"
+        },
+        "beach": {
+          "mixed": "Mixed",
+          "lagoon": "Lagoon",
+          "coral": "Coral",
+          "sunset": "Sunset",
+          "palm": "Palm",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2250,6 +2262,11 @@
           "petals": "Petals",
           "gingham": "Gingham",
           "lattice": "Lattice"
+        },
+        "beach": {
+          "waves": "Waves",
+          "towel": "Beach towel",
+          "rope": "Rope"
         }
       }
     },

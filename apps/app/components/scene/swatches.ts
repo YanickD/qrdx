@@ -170,4 +170,12 @@ export const SWATCHES: Record<
     leaf: ["#2c5214", "#f8fbf2", "#4a9a5a"],
     noir: ["#261c20", "#faf7f8", "#3a3436"],
   },
+  beach: {
+    mixed: ["#1c4826", "#fefaee", "#e83a2a"],
+    lagoon: ["#0e4a4a", "#f6fbf8", "#1e9ab0"],
+    coral: ["#8a2a1c", "#fef8f2", "#f06a4a"],
+    sunset: ["#8a3208", "#fef8ee", "#f08a1e"],
+    palm: ["#1c4826", "#fafbee", "#3aa84a"],
+    noir: ["#1e2222", "#faf8f2", "#f2c14e"],
+  },
 };
