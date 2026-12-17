@@ -146,4 +146,12 @@ export const SWATCHES: Record<
     chocolate: ["#4a2c14", "#fbf5ea", "#d8c08a"],
     noir: ["#1e1c1a", "#faf6ee", "#d6d8dc"],
   },
+  maple: {
+    mixed: ["#8a1e10", "#fdf8f0", "#e87a1e"],
+    crimson: ["#7a140c", "#fdf6f2", "#d85a2a"],
+    amber: ["#6b4a00", "#fef9ea", "#f09a1e"],
+    russet: ["#5a2c14", "#fbf6ee", "#c86a2a"],
+    moss: ["#3c4e10", "#fafaee", "#e0a030"],
+    noir: ["#2a201a", "#faf7f0", "#d8a03a"],
+  },
 };

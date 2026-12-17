@@ -1937,6 +1937,10 @@
       "sweets": {
         "name": "Thali of sweets",
         "line": "Three silver thalis of jalebi, barfi, gulab jamun and a pyramid of laddoos; the sweets and rose petals are the code."
+      },
+      "maple": {
+        "name": "Autumn maple",
+        "line": "A maple in red and gold, shedding its leaves over a park bench, a heap of pumpkins and a rake; the leaves are the code."
       }
     },
     "editor": {
@@ -2112,6 +2116,14 @@
           "rose": "Rose",
           "chocolate": "Chocolate",
           "noir": "Noir"
+        },
+        "maple": {
+          "mixed": "Mixed",
+          "crimson": "Crimson",
+          "amber": "Amber",
+          "russet": "Russet",
+          "moss": "Moss",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2199,6 +2211,11 @@
           "zari": "Zari border",
           "silver": "Beaten silver",
           "diamonds": "Barfi diamonds"
+        },
+        "maple": {
+          "leaves": "Fallen leaves",
+          "plaid": "Plaid",
+          "birch": "Birch bark"
         }
       }
     },
