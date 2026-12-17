@@ -19,6 +19,7 @@ export const HERO_IDS = [
   "eid",
   "pongal",
   "onam",
+  "lunar",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -196,6 +197,16 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "mixed",
       frame: "kasavu",
+      light: "day",
+      sky: "petals",
+    },
+  },
+  lunar: {
+    colours: ["mixed", "crimson", "gold", "jade", "plum", "noir"],
+    frames: ["lattice", "lacquer", "blossom"],
+    defaults: {
+      colour: "mixed",
+      frame: "lattice",
       light: "day",
       sky: "petals",
     },

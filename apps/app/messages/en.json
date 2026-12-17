@@ -1929,6 +1929,10 @@
       "onam": {
         "name": "Onam flower carpet",
         "line": "A carpet of flowers in rings round a tall brass lamp, with festival parasols behind; the flowers, leaves and marigolds are the code."
+      },
+      "lunar": {
+        "name": "Lunar New Year",
+        "line": "A blossom tree hung with red lanterns beside firecrackers and gold ingots, on a lattice floor; the blossoms, coins, mandarins and peonies are the code."
       }
     },
     "editor": {
@@ -2088,6 +2092,14 @@
           "leaf": "Leaf green",
           "vadamalli": "Vadamalli purple",
           "noir": "Noir"
+        },
+        "lunar": {
+          "mixed": "Mixed",
+          "crimson": "Crimson",
+          "gold": "Gold",
+          "jade": "Jade",
+          "plum": "Plum",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2165,6 +2177,11 @@
           "kasavu": "Cream and gold",
           "leaf": "Banana leaf",
           "jasmine": "Jasmine strings"
+        },
+        "lunar": {
+          "lattice": "Red and gold fret",
+          "lacquer": "Black lacquer",
+          "blossom": "Blossom"
         }
       }
     },
