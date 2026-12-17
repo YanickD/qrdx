@@ -245,6 +245,20 @@
         "signIn": "Connectez-vous pour démarrer votre essai de Pro.",
         "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
         "failed": "Le paiement ne s’est pas ouvert. Réessayez dans un instant."
+      },
+      "preview": {
+        "note": "Aucune carte requise, et rien n’est débité à la fin.",
+        "whenItEnds": "Lorsque l’aperçu se termine, vous passez au plan Gratuit et vos codes continuent de rediriger ; à partir de {freezeFromDate}, les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver : ils continuent d’enregistrer les scans, mais pour consulter ces scans, il faut passer à un plan supérieur. L’art IA et le chat IA restent au quota du plan Gratuit pendant l’aperçu.",
+        "started": "Votre aperçu Pro est actif jusqu’au {date}.",
+        "errors": {
+          "alreadyUsed": "Vous avez déjà utilisé votre aperçu Pro.​",
+          "notEligible": "L’aperçu Pro est réservé aux comptes n’ayant jamais eu d’abonnement.",
+          "notAtLimit": "L’aperçu Pro démarre lorsqu’un espace de travail que vous payez a atteint sa limite de QR codes dynamiques. Aucun ne l’a atteinte, donc rien n’a été lancé.",
+          "unavailable": "L’aperçu Pro n’est pas disponible ici pour le moment.",
+          "signIn": "Connectez-vous pour démarrer un aperçu Pro.",
+          "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+          "failed": "L’aperçu Pro n’a pas démarré. Réessayez dans un instant."
+        }
       }
     },
     "themeToggle": {

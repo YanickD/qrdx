@@ -245,6 +245,20 @@
         "signIn": "Sign in to start your Pro trial.",
         "rateLimited": "Too many attempts. Try again in a few minutes.",
         "failed": "Checkout didn't open. Try again in a moment."
+      },
+      "preview": {
+        "note": "No card needed, and nothing is charged when it ends.",
+        "whenItEnds": "When the preview ends you move to Free and your codes keep redirecting; from {freezeFromDate}, codes over Free's limit are frozen until you upgrade or choose which to keep: they keep recording scans, and seeing those scans needs an upgrade. AI art and AI chat stay at Free's allowance during the preview.",
+        "started": "Your Pro preview is on until {date}.",
+        "errors": {
+          "alreadyUsed": "You've already used your Pro preview.",
+          "notEligible": "The Pro preview is for accounts that haven't had a subscription.",
+          "notAtLimit": "The Pro preview starts when a workspace you pay for has reached its dynamic QR code limit. None has, so nothing was started.",
+          "unavailable": "The Pro preview isn't available here right now.",
+          "signIn": "Sign in to start a Pro preview.",
+          "rateLimited": "Too many attempts. Try again in a few minutes.",
+          "failed": "The Pro preview didn't start. Try again in a moment."
+        }
       }
     },
     "themeToggle": {

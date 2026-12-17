@@ -205,8 +205,8 @@ export const PRODUCT_FACTS = {
   /** Days a code that left the kept set can't be kept again: "7". */
   keptCooldownDays: KEPT_COOLDOWN_DAYS,
   /**
-   * Days Pro's free trial lasts (@repo/config), and the no-card previews
-   * started before 13 December 2026: "14".
+   * Days Pro's free trial lasts (@repo/config), and the no-card Pro
+   * preview offered at the dynamic-code limit: "14".
    */
   proPreviewDays: PRO_PREVIEW_DAYS,
   /** Days before a Pro trial ends that Polar emails the reminder: "3". */
