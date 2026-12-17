@@ -186,4 +186,12 @@ export const SWATCHES: Record<
     cocoa: ["#5a2c14", "#fcf7f0", "#a84a22"],
     noir: ["#262014", "#faf8f2", "#f2c14e"],
   },
+  lotus: {
+    mixed: ["#80144a", "#f8fbf8", "#7ac4c8"],
+    rose: ["#80144a", "#fdf8fa", "#8ac0d0"],
+    violet: ["#4a1a5e", "#f9f7fd", "#8aa8d8"],
+    gold: ["#6b4a00", "#fdfbf0", "#8ac8b0"],
+    jade: ["#12443a", "#f5fbf7", "#7ac8b8"],
+    noir: ["#241e22", "#f8f8f7", "#9aa8aa"],
+  },
 };

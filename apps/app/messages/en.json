@@ -1957,6 +1957,10 @@
       "sunflower": {
         "name": "Sunflower field",
         "line": "A rise of tall sunflowers with a scarecrow in a straw hat among them, bees overhead, hay bales, a wheelbarrow and a bit of fence; the flower heads, leaves, seeds and bees are the code."
+      },
+      "lotus": {
+        "name": "Lotus pond",
+        "line": "Tall lotus in bloom over a round pond, with lily pads and koi on the water, reeds, a small stone bridge, a stone lantern, a heron and a turtle; the petals, pads and koi are the code."
       }
     },
     "editor": {
@@ -2172,6 +2176,14 @@
           "lemon": "Lemon",
           "cocoa": "Cocoa",
           "noir": "Noir"
+        },
+        "lotus": {
+          "mixed": "Mixed",
+          "rose": "Rose",
+          "violet": "Violet",
+          "gold": "Gold",
+          "jade": "Jade",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2284,6 +2296,11 @@
           "seeds": "Seeds",
           "fence": "Picket fence",
           "burlap": "Burlap"
+        },
+        "lotus": {
+          "pads": "Lily pads",
+          "stone": "Stone",
+          "scales": "Koi scales"
         }
       }
     },
