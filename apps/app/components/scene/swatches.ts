@@ -146,4 +146,12 @@ export const SWATCHES: Record<
     blood: ["#6a1010", "#fff6f2", "#c8241e"],
     noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
   },
+  wedding: {
+    mixed: ["#7a3208", "#fffaf0", "#c81e3a"],
+    rose: ["#8a1030", "#fff6f6", "#e04a78"],
+    marigold: ["#7a3208", "#fff8e6", "#f08a1c"],
+    ivory: ["#5a3e10", "#fffcf4", "#e8c870"],
+    peacock: ["#0e3a5a", "#f4fafc", "#0e7a8a"],
+    noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
+  },
 };

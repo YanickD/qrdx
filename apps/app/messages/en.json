@@ -1937,6 +1937,10 @@
       "halloween": {
         "name": "Halloween pumpkins",
         "line": "A heap of carved pumpkins glowing under a crooked tree, with bats, candles and a cauldron; the bats, small pumpkins, leaves and sweets are the code."
+      },
+      "wedding": {
+        "name": "Wedding mandap",
+        "line": "A canopy of silk on four flower-wound pillars, with curtains of strung flowers, garlands and tall lamps; the marigolds, roses, jasmine and leaves are the code."
       }
     },
     "editor": {
@@ -2112,6 +2116,14 @@
           "moss": "Moss green",
           "blood": "Deep red",
           "noir": "Noir"
+        },
+        "wedding": {
+          "mixed": "Mixed",
+          "rose": "Rose",
+          "marigold": "Marigold",
+          "ivory": "Ivory and gold",
+          "peacock": "Peacock",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2199,6 +2211,11 @@
           "web": "Cobweb",
           "candy": "Orange and black stripes",
           "fence": "Picket fence"
+        },
+        "wedding": {
+          "marigold": "Marigold garland",
+          "zari": "Wine silk and gold",
+          "petals": "Rose petals"
         }
       }
     },
