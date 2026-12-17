@@ -89,9 +89,10 @@ const design = async (args: Record<string, unknown>) => {
 const URL_CONTENT = { type: "url", url: "https://example.com/menu?table=4" };
 
 describe("design_qr's definition", () => {
-  // The definition as it was before this result changed (16 Dec 2026). When
-  // this fails, a tool directory listing in review has to be resubmitted:
-  // change the hash only when that is meant.
+  // The definition since enterprise Wi-Fi left the MCP tools (17 Dec 2026),
+  // after OpenAI's directory rejected 0.1.8 for it. When this fails, a tool
+  // directory listing in review has to be resubmitted: change the hash only
+  // when that is meant.
   it("is byte for byte what the tool directories reviewed", async () => {
     const answer = (await post(message("tools/list", {}))) as Answer;
     const tool = answer.result.tools?.find(
@@ -100,7 +101,7 @@ describe("design_qr's definition", () => {
     expect(tool).toBeDefined();
     expect(
       createHash("sha256").update(JSON.stringify(tool)).digest("hex"),
-    ).toBe("d9f58ba6fc1f9aa952cbe4dcfb61c4ef78fc35d49d93ffce23546ffbbd6c2957");
+    ).toBe("2bfc53b016e141b363895045f0237cf46885a69c2e577d2b5c5935a3599d4f8c");
   });
 });
 
