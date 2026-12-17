@@ -1937,6 +1937,38 @@
       "sweets": {
         "name": "Thali of sweets",
         "line": "Three silver thalis of jalebi, barfi, gulab jamun and a pyramid of laddoos; the sweets and rose petals are the code."
+      },
+      "holi": {
+        "name": "Holi colours",
+        "line": "Brass plates heaped with coloured powder, with puffs of colour above them; the puffs, splashes and flowers are the code."
+      },
+      "eid": {
+        "name": "Eid lanterns",
+        "line": "A tower of brass lanterns under a crescent, with strings of stars between slender posts; the stars, crescents and little lanterns are the code."
+      },
+      "pongal": {
+        "name": "Pongal pot",
+        "line": "A painted clay pot boiling over on a wood fire under tall sugarcane, on a kolam floor; the marigolds, leaves and kolam flowers are the code."
+      },
+      "onam": {
+        "name": "Onam flower carpet",
+        "line": "A carpet of flowers in rings round a tall brass lamp, with festival parasols behind; the flowers, leaves and marigolds are the code."
+      },
+      "lunar": {
+        "name": "Lunar New Year",
+        "line": "A blossom tree hung with red lanterns beside firecrackers and gold ingots, on a lattice floor; the blossoms, coins, mandarins and peonies are the code."
+      },
+      "halloween": {
+        "name": "Halloween pumpkins",
+        "line": "A heap of carved pumpkins glowing under a crooked tree, with bats, candles and a cauldron; the bats, small pumpkins, leaves and sweets are the code."
+      },
+      "wedding": {
+        "name": "Wedding mandap",
+        "line": "A canopy of silk on four flower-wound pillars, with curtains of strung flowers, garlands and tall lamps; the marigolds, roses, jasmine and leaves are the code."
+      },
+      "balloons": {
+        "name": "Birthday balloons",
+        "line": "A great bunch of balloons tied to a heap of wrapped gifts, with a cake and party hats; the confetti, stars, ribbon curls and small balloons are the code."
       }
     },
     "editor": {
@@ -2112,6 +2144,70 @@
           "rose": "Rose",
           "chocolate": "Chocolate",
           "noir": "Noir"
+        },
+        "holi": {
+          "mixed": "Mixed",
+          "gulal": "Gulal pink",
+          "sunshine": "Sunshine",
+          "teal": "Teal",
+          "violet": "Violet",
+          "noir": "Noir"
+        },
+        "eid": {
+          "mixed": "Mixed",
+          "emerald": "Emerald",
+          "sapphire": "Sapphire",
+          "amethyst": "Amethyst",
+          "rose": "Rose gold",
+          "noir": "Noir"
+        },
+        "pongal": {
+          "mixed": "Mixed",
+          "terracotta": "Terracotta",
+          "turmeric": "Turmeric",
+          "leaf": "Leaf green",
+          "kumkum": "Kumkum red",
+          "noir": "Noir"
+        },
+        "onam": {
+          "mixed": "Mixed",
+          "marigold": "Marigold",
+          "chethi": "Chethi red",
+          "leaf": "Leaf green",
+          "vadamalli": "Vadamalli purple",
+          "noir": "Noir"
+        },
+        "lunar": {
+          "mixed": "Mixed",
+          "crimson": "Crimson",
+          "gold": "Gold",
+          "jade": "Jade",
+          "plum": "Plum",
+          "noir": "Noir"
+        },
+        "halloween": {
+          "mixed": "Mixed",
+          "pumpkin": "Pumpkin",
+          "midnight": "Midnight purple",
+          "moss": "Moss green",
+          "blood": "Deep red",
+          "noir": "Noir"
+        },
+        "wedding": {
+          "mixed": "Mixed",
+          "rose": "Rose",
+          "marigold": "Marigold",
+          "ivory": "Ivory and gold",
+          "peacock": "Peacock",
+          "noir": "Noir"
+        },
+        "balloons": {
+          "mixed": "Mixed",
+          "candy": "Candy pink",
+          "ocean": "Ocean blue",
+          "citrus": "Citrus",
+          "grape": "Grape",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2199,6 +2295,46 @@
           "zari": "Zari border",
           "silver": "Beaten silver",
           "diamonds": "Barfi diamonds"
+        },
+        "holi": {
+          "splashes": "Splashes",
+          "thalis": "Plates of colour",
+          "bunting": "Bunting"
+        },
+        "eid": {
+          "stars": "Star tiles",
+          "arches": "Pointed arches",
+          "lanterns": "Row of lanterns"
+        },
+        "pongal": {
+          "kolam": "Kolam border",
+          "toran": "Mango-leaf string",
+          "cane": "Sugarcane"
+        },
+        "onam": {
+          "kasavu": "Cream and gold",
+          "leaf": "Banana leaf",
+          "jasmine": "Jasmine strings"
+        },
+        "lunar": {
+          "lattice": "Red and gold fret",
+          "lacquer": "Black lacquer",
+          "blossom": "Blossom"
+        },
+        "halloween": {
+          "web": "Cobweb",
+          "candy": "Orange and black stripes",
+          "fence": "Picket fence"
+        },
+        "wedding": {
+          "marigold": "Marigold garland",
+          "zari": "Wine silk and gold",
+          "petals": "Rose petals"
+        },
+        "balloons": {
+          "bunting": "Bunting",
+          "stripes": "Party stripes",
+          "dots": "Confetti dots"
         }
       }
     },

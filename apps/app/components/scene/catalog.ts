@@ -21,6 +21,14 @@ export const HERO_IDS = [
   "burger",
   "ramen",
   "sweets",
+  "holi",
+  "eid",
+  "pongal",
+  "onam",
+  "lunar",
+  "halloween",
+  "wedding",
+  "balloons",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -218,6 +226,86 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "mixed",
       frame: "zari",
+      light: "day",
+      sky: "none",
+    },
+  },
+  holi: {
+    colours: ["mixed", "gulal", "sunshine", "teal", "violet", "noir"],
+    frames: ["splashes", "thalis", "bunting"],
+    defaults: {
+      colour: "mixed",
+      frame: "splashes",
+      light: "day",
+      sky: "petals",
+    },
+  },
+  eid: {
+    colours: ["mixed", "emerald", "sapphire", "amethyst", "rose", "noir"],
+    frames: ["stars", "arches", "lanterns"],
+    defaults: {
+      colour: "mixed",
+      frame: "stars",
+      light: "night",
+      sky: "none",
+    },
+  },
+  pongal: {
+    colours: ["mixed", "terracotta", "turmeric", "leaf", "kumkum", "noir"],
+    frames: ["kolam", "toran", "cane"],
+    defaults: {
+      colour: "mixed",
+      frame: "kolam",
+      light: "day",
+      sky: "none",
+    },
+  },
+  onam: {
+    colours: ["mixed", "marigold", "chethi", "leaf", "vadamalli", "noir"],
+    frames: ["kasavu", "leaf", "jasmine"],
+    defaults: {
+      colour: "mixed",
+      frame: "kasavu",
+      light: "day",
+      sky: "petals",
+    },
+  },
+  lunar: {
+    colours: ["mixed", "crimson", "gold", "jade", "plum", "noir"],
+    frames: ["lattice", "lacquer", "blossom"],
+    defaults: {
+      colour: "mixed",
+      frame: "lattice",
+      light: "day",
+      sky: "petals",
+    },
+  },
+  halloween: {
+    colours: ["mixed", "pumpkin", "midnight", "moss", "blood", "noir"],
+    frames: ["web", "candy", "fence"],
+    defaults: {
+      colour: "mixed",
+      frame: "web",
+      light: "night",
+      sky: "none",
+    },
+  },
+  wedding: {
+    colours: ["mixed", "rose", "marigold", "ivory", "peacock", "noir"],
+    frames: ["marigold", "zari", "petals"],
+    defaults: {
+      colour: "mixed",
+      frame: "marigold",
+      light: "day",
+      sky: "petals",
+    },
+  },
+  balloons: {
+    colours: ["mixed", "candy", "ocean", "citrus", "grape", "noir"],
+    frames: ["bunting", "stripes", "dots"],
+    defaults: {
+      colour: "mixed",
+      frame: "bunting",
       light: "day",
       sky: "none",
     },

@@ -19,11 +19,13 @@ import { BAND } from "./tile";
 import type { SceneDefinition } from "./types";
 
 /**
- * Pizza: a large pizza propped up on its wooden peel so it faces the view,
- * pepperoni, basil, mushrooms and olives on melted cheese, one slice lifted
- * clear on strings of cheese; tomatoes, olives and basil strewn on a checked
- * cloth; a shaker of chilli flakes, a bowl of olives and a cutter beside it.
- * At each finder eye a square of pepperoni round a tomato.
+ * Pizza: a large pizza lying on its wooden peel, the peel's front edge on
+ * the cloth and its back propped on a block so the pizza tilts gently
+ * towards the view; flat slices of pepperoni, basil, mushrooms and olives on
+ * melted, blistered cheese; one big slice lifted high by its crust on long
+ * strings of cheese; tomatoes, olives and basil strewn on a checked cloth; a
+ * shaker of chilli flakes, a bowl of olives and a cutter beside it. At each
+ * finder eye a square of pepperoni round a tomato.
  *
  * At an angle the pizza is free of the code. Every topping has a second pose
  * flat inside one dark module and flies there as the scene turns to face you
@@ -107,8 +109,10 @@ const PROPS = [
   [0.62, 13.4, 3.6],
   [0.02, 14.4, 3.2],
 ] as const;
-/** How far the pizza leans back from upright towards the view, from lying flat. */
-const TILT = (42 * Math.PI) / 180;
+/** How far the pizza tilts towards the view, from lying flat. */
+const TILT = (17 * Math.PI) / 180;
+/** How far the lifted slice's crust is raised above the pizza's own plane. */
+const RAISE = (38 * Math.PI) / 180;
 
 function pieceTexture() {
   let seed = 5;
@@ -117,29 +121,51 @@ function pieceTexture() {
     return seed / 2_147_483_647;
   };
   return atlasTexture([
-    // A slice of pepperoni: a cupped round, a darker rim, flecks of fat
+    // A slice of pepperoni, flat: an even face, a darker curled edge, flecks
+    // of fat, a sheen across one side
     (context, { grey }) => {
-      const shade = context.createRadialGradient(-14, -16, 6, 0, 0, 58);
-      shade.addColorStop(0, grey(236));
-      shade.addColorStop(0.7, grey(196));
-      shade.addColorStop(1, grey(120));
-      context.fillStyle = shade;
+      context.fillStyle = grey(112);
       context.beginPath();
-      context.arc(0, 0, 58, 0, 7);
+      context.arc(0, 0, 59, 0, 7);
       context.fill();
-      context.strokeStyle = grey(255, 0.5);
-      context.lineWidth = 3;
+      context.fillStyle = grey(150);
       context.beginPath();
-      context.arc(0, 0, 52, 3.4, 5.2);
-      context.stroke();
-      for (let k = 0; k < 16; k++) {
+      context.arc(0, 0, 54, 0, 7);
+      context.fill();
+      context.fillStyle = grey(206);
+      context.beginPath();
+      context.arc(0, 0, 49, 0, 7);
+      context.fill();
+      for (let k = 0; k < 26; k++) {
         const a = random() * 7;
-        const d = Math.sqrt(random()) * 44;
-        context.fillStyle = random() < 0.6 ? grey(255, 0.4) : grey(130, 0.35);
+        const d = Math.sqrt(random()) * 43;
+        context.fillStyle = random() < 0.62 ? grey(248, 0.6) : grey(128, 0.45);
         context.beginPath();
-        context.arc(Math.cos(a) * d, Math.sin(a) * d, 2 + random() * 4, 0, 7);
+        context.ellipse(
+          Math.cos(a) * d,
+          Math.sin(a) * d,
+          1.6 + random() * 3.4,
+          1.2 + random() * 2.2,
+          random() * 3,
+          0,
+          7,
+        );
         context.fill();
       }
+      // The sheen: a soft pale band, and a thin bright line inside the edge
+      const sheen = context.createLinearGradient(-40, -44, 6, 4);
+      sheen.addColorStop(0, grey(255, 0));
+      sheen.addColorStop(0.45, grey(255, 0.42));
+      sheen.addColorStop(1, grey(255, 0));
+      context.fillStyle = sheen;
+      context.beginPath();
+      context.ellipse(-16, -18, 30, 13, -0.75, 0, 7);
+      context.fill();
+      context.strokeStyle = grey(255, 0.55);
+      context.lineWidth = 2.5;
+      context.beginPath();
+      context.arc(0, 0, 46, 3.5, 4.9);
+      context.stroke();
     },
     // A ring of olive
     (context, { ball }) => {
@@ -223,38 +249,101 @@ function pieceTexture() {
   ]);
 }
 
-/** Melted cheese: blotches of cream and gold, browned spots, sauce showing through (tinted by the cheese). */
+/**
+ * Melted cheese over the whole pie (tinted by the cheese): pools of cream
+ * and gold, sauce showing through towards the edge, browned blisters with
+ * dark rims, small bubbles that catch the light.
+ */
 function cheeseTexture(rand: () => number) {
   const texture = paintTexture(512, 512, (context) => {
-    context.fillStyle = "#f6f0e0";
+    context.fillStyle = "#f4ead2";
     context.fillRect(0, 0, 512, 512);
-    for (let i = 0; i < 260; i++) {
+    // Sauce at the edge, under the cheese
+    const edge = context.createRadialGradient(256, 256, 190, 256, 256, 256);
+    edge.addColorStop(0, "rgba(200,60,30,0)");
+    edge.addColorStop(1, "rgba(200,60,30,0.75)");
+    context.fillStyle = edge;
+    context.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 300; i++) {
       const x = rand() * 512;
       const y = rand() * 512;
-      const r = 10 + rand() * 38;
+      const r = 10 + rand() * 34;
       const pick = rand();
+      const far = Math.hypot(x - 256, y - 256) / 256;
       const glow = context.createRadialGradient(x, y, 0, x, y, r);
       glow.addColorStop(
         0,
         pick < 0.5
-          ? "rgba(255,255,255,0.75)"
+          ? "rgba(255,255,250,0.8)"
           : pick < 0.8
-            ? "rgba(214,150,60,0.45)"
-            : "rgba(190,60,30,0.5)",
+            ? "rgba(226,160,60,0.5)"
+            : `rgba(196,56,28,${0.25 + 0.4 * far})`,
       );
       glow.addColorStop(1, "rgba(255,255,255,0)");
       context.fillStyle = glow;
       context.fillRect(x - r, y - r, r * 2, r * 2);
     }
-    // Browned blisters
-    for (let i = 0; i < 90; i++) {
-      context.fillStyle = `rgba(140,80,30,${0.2 + rand() * 0.3})`;
+    // Browned blisters: a toasted patch with a darker rim, some charred
+    for (let i = 0; i < 120; i++) {
+      const x = rand() * 512;
+      const y = rand() * 512;
+      const rx = 6 + rand() * 17;
+      const ry = rx * (0.6 + rand() * 0.4);
+      const turn = rand() * 3;
+      const char = rand() < 0.25;
+      context.fillStyle = char
+        ? `rgba(92,48,20,${0.5 + rand() * 0.3})`
+        : `rgba(168,98,36,${0.35 + rand() * 0.3})`;
+      context.beginPath();
+      context.ellipse(x, y, rx, ry, turn, 0, 7);
+      context.fill();
+      context.strokeStyle = `rgba(110,58,22,${0.4 + rand() * 0.3})`;
+      context.lineWidth = 1.5 + rand() * 1.5;
+      context.beginPath();
+      context.ellipse(x, y, rx, ry, turn, 0, 7);
+      context.stroke();
+      context.fillStyle = "rgba(255,246,220,0.5)";
+      context.beginPath();
+      context.ellipse(
+        x - rx * 0.3,
+        y - ry * 0.3,
+        rx * 0.3,
+        ry * 0.22,
+        turn,
+        0,
+        7,
+      );
+      context.fill();
+    }
+    for (let i = 0; i < 160; i++) {
+      context.fillStyle = `rgba(255,255,255,${0.3 + rand() * 0.4})`;
+      context.beginPath();
+      context.arc(rand() * 512, rand() * 512, 1 + rand() * 2.2, 0, 7);
+      context.fill();
+    }
+  });
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.anisotropy = 8;
+  return texture;
+}
+
+/** The crust's bake: gold with darker freckles and a few charred bubbles (tinted by the crust). */
+function crustTexture(rand: () => number) {
+  const texture = paintTexture(512, 64, (context) => {
+    context.fillStyle = "#fff6e4";
+    context.fillRect(0, 0, 512, 64);
+    for (let i = 0; i < 110; i++) {
+      const char = rand() < 0.2;
+      context.fillStyle = char
+        ? `rgba(96,52,22,${0.3 + rand() * 0.3})`
+        : `rgba(178,112,44,${0.12 + rand() * 0.2})`;
       context.beginPath();
       context.ellipse(
         rand() * 512,
-        rand() * 512,
-        3 + rand() * 9,
-        2 + rand() * 6,
+        rand() * 64,
+        3 + rand() * (char ? 7 : 16),
+        3 + rand() * 7,
         rand() * 3,
         0,
         7,
@@ -262,8 +351,8 @@ function cheeseTexture(rand: () => number) {
       context.fill();
     }
   });
-  texture.wrapS = THREE.ClampToEdgeWrapping;
-  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
   return texture;
 }
 
@@ -397,8 +486,12 @@ export const pizza: SceneDefinition = {
       atlas: pieceTexture(),
       pictures: 5,
       shapes: [
-        domeShape(0.1, 4),
-        domeShape(0.42, 5),
+        // Pepperoni and mushrooms lie flat, their edges a little curled
+        reliefShape(
+          (x, y) => 0.02 + 0.07 * Math.min(1, (x * x + y * y) * 4) ** 2,
+          4,
+        ),
+        domeShape(0.24, 5),
         reliefShape((x, y) => 0.12 - 0.6 * x * x + 0.1 * y * y, 3),
       ],
       lift: 2.9,
@@ -413,7 +506,11 @@ export const pizza: SceneDefinition = {
 
     // ---- Materials
     const wood = standard(0xb5_79_3f, { roughness: 0.75 });
-    const crust = standard(0xd8_9a_48, { roughness: 0.85 });
+    const crust = standard(0xd8_9a_48, {
+      map: crustTexture(rand),
+      roughness: 0.85,
+      side: THREE.DoubleSide,
+    });
     const sauce = standard(0xb8_32_1c, { roughness: 0.55 });
     const cheese = standard(0xf8_dc_8c, {
       map: cheeseTexture(rand),
@@ -441,10 +538,12 @@ export const pizza: SceneDefinition = {
       level.negate();
     }
     const R = 11.9;
+    const PEEL = 13.3;
+    // The peel's front edge rests on the cloth; the pizza sits back of the middle
     const centre = new THREE.Vector3(
-      -Math.cos(FRONT) * 1.5 * u,
-      (R * Math.sin(TILT) + 2.3) * u,
-      -Math.sin(FRONT) * 1.5 * u,
+      -Math.cos(FRONT) * 4 * u,
+      (PEEL * Math.sin(TILT) + 0.7 * Math.cos(TILT) + 0.06) * u,
+      -Math.sin(FRONT) * 4 * u,
     );
     const pie = new THREE.Group();
     // Local x is level, local y out of the face, local z down the slope
@@ -460,152 +559,218 @@ export const pizza: SceneDefinition = {
         .addScaledVector(level, x * u)
         .addScaledVector(slope, up * u)
         .addScaledVector(lean, out * u);
-    // The peel and its handle, the legs that prop it
+    // The peel, its handle towards the front, the block that props its back
     part(
       pie,
-      new THREE.CylinderGeometry(13.3 * u, 13.3 * u, 0.4 * u, 56),
+      new THREE.CylinderGeometry(PEEL * u, PEEL * u, 0.4 * u, 56),
       wood,
       0,
       -0.5 * u,
       0,
     );
-    part(
-      pie,
-      new THREE.BoxGeometry(9 * u, 0.4 * u, 2.6 * u),
-      wood,
-      17 * u,
-      -0.5 * u,
-      0,
-    );
-    for (const x of [-6, 6]) {
-      const top = onPie(x, 5, -0.6);
-      const foot = new THREE.Vector3(
-        top.x - Math.cos(FRONT) * 5 * u,
-        0,
-        top.z - Math.sin(FRONT) * 5 * u,
-      );
-      const leg = part(
-        body,
-        new THREE.CylinderGeometry(0.4 * u, 0.4 * u, top.distanceTo(foot), 10),
+    {
+      const handle = new THREE.Group();
+      handle.rotation.y = 0.16;
+      pie.add(handle);
+      part(
+        handle,
+        new THREE.BoxGeometry(8 * u, 0.4 * u, 2.4 * u),
         wood,
+        (PEEL + 3.4) * u,
+        -0.5 * u,
+        0,
       );
-      leg.position.lerpVectors(top, foot, 0.5);
-      leg.quaternion.setFromUnitVectors(
-        new THREE.Vector3(0, 1, 0),
-        top.clone().sub(foot).normalize(),
+      part(
+        handle,
+        new THREE.CylinderGeometry(1.2 * u, 1.2 * u, 0.4 * u, 20),
+        wood,
+        (PEEL + 7.4) * u,
+        -0.5 * u,
+        0,
       );
     }
-    // Crust, sauce, cheese
-    part(
-      pie,
-      new THREE.CylinderGeometry(R * u, R * u, 0.5 * u, 56),
-      crust,
-      0,
-      0,
-      0,
-    );
-    const rim = part(
-      pie,
-      new THREE.TorusGeometry(R * u, 1.0 * u, 10, 56),
-      crust,
-      0,
-      0.3 * u,
-      0,
-    );
-    rim.rotation.x = Math.PI / 2;
-    rim.scale.z = 0.62;
-    part(
-      pie,
-      new THREE.CylinderGeometry(11.2 * u, 11.2 * u, 0.12 * u, 56),
-      sauce,
-      0,
-      0.3 * u,
-      0,
-    );
-    part(
-      pie,
-      new THREE.CylinderGeometry(10.7 * u, 10.7 * u, 0.14 * u, 56),
-      [sauce, cheese, sauce],
-      0,
-      0.38 * u,
-      0,
-    );
-    // Where a slice was cut: the peel shows; the slice hangs above it on cheese
-    const cut = Math.atan2(-0.5, -0.85);
-    const wide = 0.74;
-    part(
-      pie,
+    {
+      const under = onPie(0, 6.5, -0.7);
+      const block = part(
+        body,
+        new THREE.BoxGeometry(19 * u, under.y, 4.5 * u),
+        standard(0x8a_58_2c, { roughness: 0.8 }),
+        under.x,
+        under.y / 2 - 0.05 * u,
+        under.z,
+      );
+      block.rotation.y = Math.atan2(-level.z, level.x);
+    }
+    // Where the slice was cut from: towards the back, a little to one side
+    const cut = Math.atan2(-0.42, -0.9);
+    const wide = 0.92;
+    const rest = Math.PI * 2 - wide;
+    /** A sector of a disc `r` across and `h` thick: the pie without the slice, or the slice */
+    const sector = (r: number, h: number, slice: boolean) =>
       new THREE.CylinderGeometry(
-        12.9 * u,
-        12.9 * u,
-        0.2 * u,
-        10,
+        r * u,
+        r * u,
+        h * u,
+        slice ? 12 : 52,
         1,
         false,
-        cut - wide / 2,
-        wide,
-      ),
-      wood,
-      0,
-      0.42 * u,
-      0,
-    );
-    const lifted = new THREE.Group();
-    const away = new THREE.Vector3(
-      Math.sin(cut) * 3 * u,
-      6.4 * u,
-      Math.cos(cut) * 3 * u,
-    );
-    lifted.position.copy(away);
-    pie.add(lifted);
-    part(
-      lifted,
-      new THREE.CylinderGeometry(
-        R * u,
-        R * u,
-        0.5 * u,
+        slice ? cut - wide / 2 : cut + wide / 2,
+        slice ? wide : rest,
+      );
+    /** The raised edge of the crust along an arc, a little flattened */
+    const edge = (to: THREE.Object3D, slice: boolean) => {
+      const from = slice ? cut - wide / 2 : cut + wide / 2;
+      const span = slice ? wide : rest;
+      const steps = slice ? 8 : 48;
+      const points: THREE.Vector3[] = [];
+      for (let k = 0; k <= steps; k++) {
+        const a = from + (span * k) / steps;
+        points.push(
+          new THREE.Vector3(Math.sin(a) * R * u, 0, Math.cos(a) * R * u),
+        );
+      }
+      const geometry = new THREE.TubeGeometry(
+        new THREE.CatmullRomCurve3(points),
+        steps * 2,
+        1.05 * u,
         10,
-        1,
-        false,
-        cut - wide / 2,
-        wide,
-      ),
-      crust,
-    );
-    part(
-      lifted,
-      new THREE.CylinderGeometry(
-        10.7 * u,
-        10.7 * u,
-        0.16 * u,
-        10,
-        1,
-        false,
-        cut - wide / 2,
-        wide,
-      ),
-      [sauce, cheese, sauce],
-      0,
-      0.36 * u,
-      0,
-    );
-    const strand = standard(0xf8_e6_a8, { roughness: 0.4 });
-    for (let k = 0; k < 11; k++) {
-      const a =
-        cut + (k % 2 ? -1 : 1) * (wide / 2) * (0.5 + ((k * 0.37) % 0.5));
-      const r = (2 + ((k * 2.7) % 8)) * u;
-      const from = new THREE.Vector3(Math.sin(a) * r, 0.4 * u, Math.cos(a) * r);
-      const to = from.clone().add(away);
-      const pull = part(
+      );
+      const uv = geometry.attributes.uv as THREE.BufferAttribute;
+      for (let k = 0; k < uv.count; k++) {
+        uv.setX(k, uv.getX(k) * (slice ? 1 : 7));
+      }
+      const rim = part(to, geometry, crust, 0, 0.3 * u, 0);
+      rim.scale.y = 0.66;
+      // Rounded ends where it was cut
+      for (const a of [from, from + span]) {
+        part(
+          to,
+          new THREE.SphereGeometry(1.05 * u, 10, 8),
+          crust,
+          Math.sin(a) * R * u,
+          0.3 * u,
+          Math.cos(a) * R * u,
+        ).scale.y = 0.66;
+      }
+    };
+    /** Crust, sauce and cheese for the pie or the slice */
+    const bake = (to: THREE.Object3D, slice: boolean) => {
+      part(to, sector(R, 0.5, slice), crust);
+      part(to, sector(11.2, 0.12, slice), sauce, 0, 0.3 * u, 0);
+      part(
+        to,
+        sector(10.7, 0.14, slice),
+        [sauce, cheese, sauce],
+        0,
+        0.38 * u,
+        0,
+      );
+      edge(to, slice);
+    };
+    bake(pie, false);
+    // Crumbs and a smear of sauce on the bare peel where the slice lay
+    for (let k = 0; k < 9; k++) {
+      const a = cut + (((k * 0.37) % 1) - 0.5) * wide * 0.7;
+      const r = 3 + ((k * 2.9) % 7);
+      part(
         pie,
-        new THREE.CylinderGeometry(0.1 * u, 0.32 * u, from.distanceTo(to), 6),
-        strand,
+        new THREE.SphereGeometry((0.16 + (k % 3) * 0.07) * u, 6, 5),
+        k % 3 ? crust : sauce,
+        Math.sin(a) * r * u,
+        -0.28 * u,
+        Math.cos(a) * r * u,
+      ).scale.y = 0.5;
+    }
+    // The slice: lifted off the pie and raised by its crust, its point trailing
+    const lifted = new THREE.Group();
+    lifted.position.set(
+      Math.sin(cut) * 1.2 * u,
+      5.2 * u,
+      Math.cos(cut) * 1.2 * u,
+    );
+    lifted.quaternion.setFromAxisAngle(
+      new THREE.Vector3(-Math.cos(cut), 0, Math.sin(cut)),
+      RAISE,
+    );
+    pie.add(lifted);
+    bake(lifted, true);
+    lifted.updateMatrix();
+    pie.updateMatrix();
+    const toWorld = new THREE.Matrix4().multiplyMatrices(
+      pie.matrix,
+      lifted.matrix,
+    );
+    const sliceNormal = new THREE.Vector3(0, 1, 0)
+      .applyQuaternion(lifted.quaternion)
+      .applyQuaternion(pie.quaternion);
+    const sliceTop = new THREE.Vector3(
+      Math.sin(cut) * (R + 1) * u,
+      0.9 * u,
+      Math.cos(cut) * (R + 1) * u,
+    ).applyMatrix4(toWorld).y;
+    // Long strings of cheese from the slice's cut sides and its point down to the pie
+    const strand = standard(0xf8_e2_9c, { roughness: 0.35 });
+    const down = new THREE.Vector3(0, -1, 0).applyQuaternion(
+      pie.quaternion.clone().invert(),
+    );
+    const blob = new THREE.SphereGeometry(1, 8, 6);
+    const inward = new THREE.Vector3(-Math.sin(cut), 0, -Math.cos(cut));
+    /** A string from a point of the pie (in its own plane) up to the same point of the slice */
+    const pull = (a: number, r: number, thick: number, sag: number) => {
+      const from = new THREE.Vector3(
+        Math.sin(a) * r * u,
+        0.4 * u,
+        Math.cos(a) * r * u,
       );
-      pull.position.lerpVectors(from, to, 0.5);
-      pull.quaternion.setFromUnitVectors(
-        new THREE.Vector3(0, 1, 0),
-        to.clone().sub(from).normalize(),
-      );
+      const to = from.clone().applyMatrix4(lifted.matrix);
+      const length = from.distanceTo(to);
+      // It bows towards the slice's point and sags a little
+      const middle = from
+        .clone()
+        .lerp(to, 0.45)
+        .addScaledVector(inward, length * sag)
+        .addScaledVector(down, length * sag * 0.5);
+      const curve = new THREE.QuadraticBezierCurve3(from, middle, to);
+      const rings = 16;
+      const tube = new THREE.TubeGeometry(curve, rings, thick * u, 6);
+      // Stretched thin along its middle, thick where it leaves the cheese
+      const position = tube.attributes.position as THREE.BufferAttribute;
+      const at = new THREE.Vector3();
+      const spot = new THREE.Vector3();
+      for (let ring = 0; ring <= rings; ring++) {
+        curve.getPointAt(ring / rings, at);
+        const t = (ring / rings) * 2 - 1;
+        const thin = 0.3 + 1.5 * t ** 4 + 0.5 * t * t;
+        for (let k = 0; k <= 6; k++) {
+          const i = ring * 7 + k;
+          spot.fromBufferAttribute(position, i).sub(at).multiplyScalar(thin);
+          position.setXYZ(i, at.x + spot.x, at.y + spot.y, at.z + spot.z);
+        }
+      }
+      tube.computeVertexNormals();
+      part(pie, tube, strand);
+      for (const end of [from, to]) {
+        part(pie, blob, strand, end.x, end.y, end.z).scale.set(
+          thick * 3 * u,
+          thick * 1.2 * u,
+          thick * 3 * u,
+        );
+      }
+    };
+    for (let k = 0; k < 6; k++) {
+      const r = 1.6 + k * 1.75 + ((k * 0.61) % 0.6);
+      for (const sideOf of [-1, 1]) {
+        if ((k + (sideOf > 0 ? 2 : 0)) % 5 === 4) continue;
+        pull(
+          cut + sideOf * (wide / 2 - 0.02),
+          r,
+          0.13 + ((k * 0.37 + sideOf + 1) % 0.08),
+          0.08 + ((k * 0.23) % 0.16),
+        );
+      }
+    }
+    for (let k = 0; k < 4; k++) {
+      pull(cut + (k - 1.5) * 0.16, 1.2 + ((k * 1.7) % 3), 0.16, 0.05);
     }
 
     // ---- Toppings
@@ -618,22 +783,24 @@ export const pizza: SceneDefinition = {
       colour: number,
       shape: number,
     ) => {
-      const inCut =
+      const off =
         Math.abs(
           ((Math.atan2(x, z) - cut + Math.PI * 3) % (Math.PI * 2)) - Math.PI,
-        ) <
+        ) -
         wide / 2;
+      // Nothing lies across the cut
+      const r = Math.hypot(x, z);
+      if (Math.abs(off) * r < across * 0.5 && r > across * 0.4) return;
       const local = new THREE.Vector3(
         x * u,
-        (shape === 1 ? 0.6 : 0.52) * u,
+        (shape === 1 ? 0.6 : shape === 2 ? 0.56 : 0.5) * u,
         z * u,
       );
-      if (inCut) local.add(away);
-      pie.updateMatrix();
+      const onSlice = off < 0;
       put(
         true,
-        local.applyMatrix4(pie.matrix),
-        lean,
+        local.applyMatrix4(onSlice ? toWorld : pie.matrix),
+        onSlice ? sliceNormal : lean,
         across * u,
         picture,
         colour,
@@ -642,20 +809,20 @@ export const pizza: SceneDefinition = {
         },
       );
     };
-    const bigOnes = 46;
+    const bigOnes = 30;
     for (let i = 0; i < bigOnes; i++) {
       const r = 9.6 * Math.sqrt((i + 0.6) / bigOnes);
       const a = i * 2.399_96;
       const kind = i % 5;
       if (kind === 3) {
-        top(Math.sin(a) * r, Math.cos(a) * r, 3, BASIL, 1, 2);
+        top(Math.sin(a) * r, Math.cos(a) * r, 3.4, BASIL, 1, 2);
       } else if (kind === 4) {
-        top(Math.sin(a) * r, Math.cos(a) * r, 2.3, MUSHROOM, 3, 0);
+        top(Math.sin(a) * r, Math.cos(a) * r, 2.6, MUSHROOM, 3, 0);
       } else {
         top(
           Math.sin(a) * r,
           Math.cos(a) * r,
-          2.6 + rand() * 0.3,
+          3.3 + rand() * 0.4,
           PEPPERONI,
           4,
           0,
@@ -667,7 +834,7 @@ export const pizza: SceneDefinition = {
       220,
       Math.max(24, Math.round((wanted - bigOnes) * 0.2)),
     );
-    const small = Math.min(1.1, Math.sqrt((280 * 0.4) / rings));
+    const small = Math.min(1.35, Math.sqrt((280 * 0.4) / rings));
     for (let i = 0; i < rings; i++) {
       const r = 10 * Math.sqrt(rand());
       const a = rand() * Math.PI * 2;
@@ -916,7 +1083,7 @@ export const pizza: SceneDefinition = {
       palettes: PALETTES,
       side,
       trim,
-      top: (R * Math.sin(TILT) * 2 + 2.3 + 6.5) * u,
+      top: sliceTop + 1.2 * u,
       eyePiece: () => ({ picture: PEPPERONI, colour: 4, shape: 0 }),
       recolour(p) {
         cloth.color.setHex(p.cloth);
