@@ -18,7 +18,10 @@ import {
   SUPPORT_EMAIL,
   X_PROFILE_URL,
 } from "@repo/config";
-import { CHROME_WEB_STORE_URL } from "@repo/integrations/src/catalog/entries/plugins";
+import {
+  CHROME_WEB_STORE_URL,
+  FIREFOX_ADD_ONS_URL,
+} from "@repo/integrations/src/catalog/entries/plugins";
 import { baseUrl, siteName } from "@/lib/metadata";
 
 const url = (path: string): string => new URL(path, baseUrl).toString();
@@ -77,6 +80,7 @@ export const organizationSchema = {
     NPM_LIBRARY_URL,
     NPM_CLI_URL,
     CHROME_WEB_STORE_URL,
+    FIREFOX_ADD_ONS_URL,
     // The official MCP Registry's record and Glama's page for the MCP server.
     MCP_REGISTRY_URL,
     MCP_GLAMA_URL,
