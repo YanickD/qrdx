@@ -38,6 +38,7 @@ export const HERO_IDS = [
   "cactus",
   "banyan",
   "tree-pixel",
+  "tree-fold",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -409,6 +410,16 @@ export const HERO_CHOICES = {
       sky: "none",
     },
   },
+  "tree-fold": {
+    colours: ["mixed", "pine", "frost", "holly", "gilded", "midnight"],
+    frames: ["pixels"],
+    defaults: {
+      colour: "mixed",
+      frame: "pixels",
+      light: "day",
+      sky: "none",
+    },
+  },
 } as const satisfies Record<
   HeroId,
   {
@@ -434,7 +445,7 @@ export const DEFAULT_HERO: HeroId = "flowers";
  * The picture-first scenes: one plain light and nothing in the air (the
  * stage draws them calm), so the editor offers neither for them.
  */
-export const PLAIN_HEROES: readonly HeroId[] = ["tree-pixel"];
+export const PLAIN_HEROES: readonly HeroId[] = ["tree-pixel", "tree-fold"];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 
 /** A scene's default choice. */

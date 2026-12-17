@@ -551,8 +551,12 @@ function starGeometry(radius: number, depth: number): THREE.BufferGeometry {
   return geometry;
 }
 
-/** A leaf for the folded kind: pointed, with a midrib (white: tinted per leaf). */
-function leafTexture(): THREE.CanvasTexture {
+/**
+ * A leaf for the folded kind: pointed, with a midrib (white: tinted per
+ * leaf). `veins` is how dark the ribs are: faint on a light module's leaf,
+ * where a dark line would count against the module.
+ */
+function leafTexture(veins: number): THREE.CanvasTexture {
   const texture = paintTexture(128, 128, (context) => {
     context.clearRect(0, 0, 128, 128);
     context.fillStyle = "#fff";
@@ -561,7 +565,7 @@ function leafTexture(): THREE.CanvasTexture {
     context.bezierCurveTo(-8, 96, 2, 30, 64, 2);
     context.bezierCurveTo(126, 30, 136, 96, 64, 126);
     context.fill();
-    context.strokeStyle = "rgba(0,0,0,0.3)";
+    context.strokeStyle = `rgba(0,0,0,${veins})`;
     context.lineWidth = 4;
     context.beginPath();
     context.moveTo(64, 122);
@@ -720,7 +724,7 @@ export function buildPixelTree(
   ] as const) {
     if (list.length === 0) continue;
     const leafTone = new THREE.MeshStandardMaterial({
-      map: leafTexture(),
+      map: leafTexture(role === "dark" ? 0.3 : 0.05),
       alphaTest: 0.5,
       side: THREE.DoubleSide,
       roughness: 0.8,

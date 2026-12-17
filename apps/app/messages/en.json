@@ -2004,7 +2004,11 @@
       },
       "tree-pixel": {
         "name": "Pixel tree",
-        "line": "A fir drawn in stacked pixels, with a star, a garland and a present in each corner; every pixel stands on its own square, so the picture from above is the code."
+        "line": "A fir drawn in stacked pixels, with a star on top, ornaments on its boughs and a present in each finder eye; every pixel stands on its own square, so the picture from above is the code."
+      },
+      "tree-fold": {
+        "name": "Leaf tree",
+        "line": "The same tree with a leaf on every pixel: flat on its own square from above, lifted and tipped outwards at an angle; no leaf leaves its square, and the picture from above is the code."
       }
     },
     "editor": {
@@ -2316,6 +2320,14 @@
           "holly": "Holly",
           "gilded": "Gilded",
           "midnight": "Midnight"
+        },
+        "tree-fold": {
+          "mixed": "Mixed",
+          "pine": "Pine",
+          "frost": "Frost",
+          "holly": "Holly",
+          "gilded": "Gilded",
+          "midnight": "Midnight"
         }
       },
       "frames": {
@@ -2485,6 +2497,9 @@
           "brick": "Brick"
         },
         "tree-pixel": {
+          "pixels": "Pixel border"
+        },
+        "tree-fold": {
           "pixels": "Pixel border"
         }
       }
