@@ -1902,6 +1902,10 @@
         "name": "Diwali lamps",
         "line": "A tall brass lamp ringed by rows of clay lamps on a rangoli; the lamps, petals and marigolds are the code."
       },
+      "bengaluru": {
+        "name": "Bengaluru",
+        "line": "A domed stone hall among rain trees and gulmohar in bloom, with a glasshouse, an auto-rickshaw and a tumbler of filter coffee; the leaves and blossom are the code."
+      },
       "backwaters": {
         "name": "Kerala backwaters",
         "line": "A thatched houseboat on green water under coconut palms, with a fishing net on its poles; the lily pads, palm leaves and thatch are the code."
@@ -2013,6 +2017,14 @@
           "jewel": "Jewel",
           "noir": "Noir"
         },
+        "bengaluru": {
+          "mixed": "Mixed",
+          "gulmohar": "Gulmohar red",
+          "raintree": "Rain tree green",
+          "jacaranda": "Jacaranda",
+          "tabebuia": "Pink trumpet",
+          "noir": "Noir"
+        },
         "backwaters": {
           "mixed": "Mixed",
           "monsoon": "Monsoon",
@@ -2070,6 +2082,11 @@
           "garland": "Marigold garland",
           "lamps": "Row of lamps",
           "rangoli": "Rangoli border"
+        },
+        "bengaluru": {
+          "garden": "Flower beds",
+          "stone": "Stone balustrade",
+          "redoxide": "Red oxide floor"
         },
         "backwaters": {
           "coir": "Woven coir",

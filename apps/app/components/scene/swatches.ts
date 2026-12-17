@@ -74,6 +74,14 @@ export const SWATCHES: Record<
     jewel: ["#4a146a", "#f9f5fd", "#7a3ac8"],
     noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
   },
+  bengaluru: {
+    mixed: ["#1f4a22", "#f6fbee", "#8a1c10"],
+    gulmohar: ["#7a1c0c", "#fff8f0", "#d8401e"],
+    raintree: ["#1c4424", "#f4fbec", "#5a9a3a"],
+    jacaranda: ["#2e2470", "#f8f6fd", "#7a5ad0"],
+    tabebuia: ["#7a1446", "#fff6f9", "#e05a98"],
+    noir: ["#1e201c", "#faf8f0", "#c89a3a"],
+  },
   backwaters: {
     mixed: ["#1a4a2a", "#f2fbf6", "#b88a3a"],
     monsoon: ["#0e4444", "#f1fafb", "#2a8a8a"],

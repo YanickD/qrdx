@@ -1,12 +1,13 @@
+import { backwaters } from "./backwaters";
+import { bengaluru } from "./bengaluru";
+import { bonsai } from "./bonsai";
 import { cake } from "./cake";
+import { diwali } from "./diwali";
 import { flowers } from "./flowers";
 import { lighthouse } from "./lighthouse";
 import { pizza } from "./pizza";
 import { samosa } from "./samosa";
 import { tree } from "./tree";
-import { diwali } from "./diwali";
-import { backwaters } from "./backwaters";
-import { bonsai } from "./bonsai";
 import type { SceneDefinition } from "./types";
 import { village } from "./village";
 
@@ -19,6 +20,7 @@ export const SCENES = {
   samosa,
   pizza,
   diwali,
+  bengaluru,
   backwaters,
   bonsai,
 } satisfies Record<string, SceneDefinition>;

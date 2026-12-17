@@ -12,6 +12,7 @@ export const HERO_IDS = [
   "samosa",
   "pizza",
   "diwali",
+  "bengaluru",
   "backwaters",
   "bonsai",
 ] as const;
@@ -123,6 +124,16 @@ export const HERO_CHOICES = {
       frame: "garland",
       light: "night",
       sky: "fireflies",
+    },
+  },
+  bengaluru: {
+    colours: ["mixed", "gulmohar", "raintree", "jacaranda", "tabebuia", "noir"],
+    frames: ["garden", "stone", "redoxide"],
+    defaults: {
+      colour: "mixed",
+      frame: "garden",
+      light: "day",
+      sky: "none",
     },
   },
   backwaters: {

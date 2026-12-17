@@ -169,6 +169,7 @@ describe("the scenes' ids", () => {
       "samosa",
       "pizza",
       "diwali",
+      "bengaluru",
       "backwaters",
       "bonsai",
     ]);
