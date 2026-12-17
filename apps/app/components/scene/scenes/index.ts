@@ -13,6 +13,7 @@ import { eid } from "./eid";
 import { pongal } from "./pongal";
 import { onam } from "./onam";
 import { lunar } from "./lunar";
+import { halloween } from "./halloween";
 import type { SceneDefinition } from "./types";
 import { village } from "./village";
 
@@ -33,6 +34,7 @@ export const SCENES = {
   pongal,
   onam,
   lunar,
+  halloween,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;

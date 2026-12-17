@@ -1933,6 +1933,10 @@
       "lunar": {
         "name": "Lunar New Year",
         "line": "A blossom tree hung with red lanterns beside firecrackers and gold ingots, on a lattice floor; the blossoms, coins, mandarins and peonies are the code."
+      },
+      "halloween": {
+        "name": "Halloween pumpkins",
+        "line": "A heap of carved pumpkins glowing under a crooked tree, with bats, candles and a cauldron; the bats, small pumpkins, leaves and sweets are the code."
       }
     },
     "editor": {
@@ -2100,6 +2104,14 @@
           "jade": "Jade",
           "plum": "Plum",
           "noir": "Noir"
+        },
+        "halloween": {
+          "mixed": "Mixed",
+          "pumpkin": "Pumpkin",
+          "midnight": "Midnight purple",
+          "moss": "Moss green",
+          "blood": "Deep red",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2182,6 +2194,11 @@
           "lattice": "Red and gold fret",
           "lacquer": "Black lacquer",
           "blossom": "Blossom"
+        },
+        "halloween": {
+          "web": "Cobweb",
+          "candy": "Orange and black stripes",
+          "fence": "Picket fence"
         }
       }
     },
