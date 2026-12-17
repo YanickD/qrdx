@@ -15,6 +15,7 @@ export const HERO_IDS = [
   "bengaluru",
   "backwaters",
   "bonsai",
+  "holi",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -154,6 +155,16 @@ export const HERO_CHOICES = {
       frame: "tatami",
       light: "day",
       sky: "none",
+    },
+  },
+  holi: {
+    colours: ["mixed", "gulal", "sunshine", "teal", "violet", "noir"],
+    frames: ["splashes", "thalis", "bunting"],
+    defaults: {
+      colour: "mixed",
+      frame: "splashes",
+      light: "day",
+      sky: "petals",
     },
   },
 } as const satisfies Record<

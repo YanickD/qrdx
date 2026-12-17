@@ -8,6 +8,7 @@ import { lighthouse } from "./lighthouse";
 import { pizza } from "./pizza";
 import { samosa } from "./samosa";
 import { tree } from "./tree";
+import { holi } from "./holi";
 import type { SceneDefinition } from "./types";
 import { village } from "./village";
 
@@ -23,6 +24,7 @@ export const SCENES = {
   bengaluru,
   backwaters,
   bonsai,
+  holi,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;

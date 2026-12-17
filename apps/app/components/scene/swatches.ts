@@ -98,4 +98,12 @@ export const SWATCHES: Record<
     juniper: ["#12443a", "#f4fafa", "#2a8a7a"],
     noir: ["#1e201c", "#faf8f2", "#c89a3a"],
   },
+  holi: {
+    mixed: ["#6a1048", "#fffefc", "#f6c21e"],
+    gulal: ["#6a1048", "#fff8fa", "#e8286a"],
+    sunshine: ["#6a3206", "#fffcf0", "#f6a81e"],
+    teal: ["#0e3a5a", "#f6fcfd", "#1eb4b4"],
+    violet: ["#4a146a", "#faf6fe", "#8a3ad8"],
+    noir: ["#1e1b1c", "#faf8f4", "#c89a3a"],
+  },
 };
