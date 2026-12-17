@@ -13,6 +13,7 @@ export const HERO_IDS = [
   "pizza",
   "diwali",
   "backwaters",
+  "bonsai",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -130,6 +131,16 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "mixed",
       frame: "coir",
+      light: "day",
+      sky: "none",
+    },
+  },
+  bonsai: {
+    colours: ["mixed", "maple", "blossom", "moss", "juniper", "noir"],
+    frames: ["tatami", "pebbles", "lacquer"],
+    defaults: {
+      colour: "mixed",
+      frame: "tatami",
       light: "day",
       sky: "none",
     },

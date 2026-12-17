@@ -82,4 +82,12 @@ export const SWATCHES: Record<
     dusk: ["#2a2466", "#f8f5fd", "#e8903a"],
     noir: ["#1c201e", "#f8faf4", "#c89a3a"],
   },
+  bonsai: {
+    mixed: ["#1c4826", "#fbf9f1", "#8a1e10"],
+    maple: ["#8a1e10", "#fdf8f1", "#e0501e"],
+    blossom: ["#80144a", "#fdf7f9", "#f08ab8"],
+    moss: ["#3c4e10", "#f9faee", "#8aa82a"],
+    juniper: ["#12443a", "#f4fafa", "#2a8a7a"],
+    noir: ["#1e201c", "#faf8f2", "#c89a3a"],
+  },
 };
