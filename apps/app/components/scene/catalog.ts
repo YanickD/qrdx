@@ -23,6 +23,7 @@ export const HERO_IDS = [
   "sweets",
   "maple",
   "monsoon",
+  "blossom",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -242,6 +243,16 @@ export const HERO_CHOICES = {
       frame: "ripples",
       light: "day",
       sky: "none",
+    },
+  },
+  blossom: {
+    colours: ["mixed", "sakura", "plum", "peach", "leaf", "noir"],
+    frames: ["petals", "gingham", "lattice"],
+    defaults: {
+      colour: "mixed",
+      frame: "petals",
+      light: "day",
+      sky: "petals",
     },
   },
 } as const satisfies Record<

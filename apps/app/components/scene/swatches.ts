@@ -162,4 +162,12 @@ export const SWATCHES: Record<
     plum: ["#4a1a5e", "#faf6fc", "#a82a8a"],
     noir: ["#1e2222", "#f7f8f8", "#d8221e"],
   },
+  blossom: {
+    mixed: ["#80144a", "#fdf8f9", "#d83a4a"],
+    sakura: ["#80144a", "#fdf7f9", "#e85a8a"],
+    plum: ["#4a1a5e", "#faf6fc", "#7a4ab8"],
+    peach: ["#8a3208", "#fef8f2", "#e86a3a"],
+    leaf: ["#2c5214", "#f8fbf2", "#4a9a5a"],
+    noir: ["#261c20", "#faf7f8", "#3a3436"],
+  },
 };

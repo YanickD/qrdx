@@ -1945,6 +1945,10 @@
       "monsoon": {
         "name": "Monsoon",
         "line": "A banyan in the rain with a red umbrella under it, paper boats on the puddles, frogs on a stone and a street lamp; the leaves, drops and boats are the code."
+      },
+      "blossom": {
+        "name": "Spring blossom",
+        "line": "A cherry tree in full bloom with paper lanterns in its branches, a picnic rug with a basket and tea, and a crate of tulips; the blossoms and petals are the code."
       }
     },
     "editor": {
@@ -2136,6 +2140,14 @@
           "slate": "Slate",
           "plum": "Plum",
           "noir": "Noir"
+        },
+        "blossom": {
+          "mixed": "Mixed",
+          "sakura": "Sakura",
+          "plum": "Plum",
+          "peach": "Peach",
+          "leaf": "Leaf",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2233,6 +2245,11 @@
           "ripples": "Ripples",
           "bricks": "Wet bricks",
           "bamboo": "Bamboo"
+        },
+        "blossom": {
+          "petals": "Petals",
+          "gingham": "Gingham",
+          "lattice": "Lattice"
         }
       }
     },
