@@ -10,6 +10,10 @@ import {
   type PieceKit,
   TILE_UNIT,
 } from "./piece-kit";
+
+/** The kit as the helpers here use it: everything but `finish`, whose palette type differs from scene to scene. */
+export type FoodKit = Omit<PieceKit, "finish">;
+
 import { BAND } from "./tile";
 import type { SceneDefinition } from "./types";
 
@@ -481,7 +485,7 @@ export function paintDotRows(
 
 /** A turned shape (radius, height pairs), in `scale` units. */
 export function lathe(
-  kit: PieceKit,
+  kit: FoodKit,
   to: THREE.Object3D,
   points: readonly (readonly [number, number])[],
   material: THREE.Material,
@@ -500,7 +504,7 @@ export function lathe(
 
 /** A small bowl with something in it, its rim `radius` across at `height`. */
 export function bowl(
-  kit: PieceKit,
+  kit: FoodKit,
   to: THREE.Object3D,
   x: number,
   z: number,
@@ -573,7 +577,7 @@ export function steamOver(
 
 /** One thing after another round the frame's band. */
 export function alongBand(
-  kit: PieceKit,
+  kit: FoodKit,
   geometry: THREE.BufferGeometry,
   materials: THREE.Material[],
   o: {
@@ -605,7 +609,7 @@ export function alongBand(
 
 /** Thin rails along the band's two edges. */
 export function bandRails(
-  kit: PieceKit,
+  kit: FoodKit,
   material: THREE.Material,
   insets: readonly number[] = [0.06, 0.94],
   thick = 0.16,
@@ -630,7 +634,7 @@ export function bandRails(
 
 /** Something at each of the band's four corners; `make` builds it at the origin. */
 export function atCorners(
-  kit: PieceKit,
+  kit: FoodKit,
   make: (to: THREE.Group, index: number) => void,
 ) {
   for (const [k, [x, z]] of bandCorners(kit.size).entries()) {
@@ -642,7 +646,7 @@ export function atCorners(
 }
 
 /** Something dark in the middle of each finder eye (its top no wider than 3 modules). */
-export function atEyes(kit: PieceKit, make: (to: THREE.Group) => void) {
+export function atEyes(kit: FoodKit, make: (to: THREE.Group) => void) {
   for (const eye of kit.eyes) {
     const one = new THREE.Group();
     one.position.set(eye.x + 3.5 - kit.half, 0.02, eye.y + 3.5 - kit.half);
@@ -656,7 +660,7 @@ export function atEyes(kit: PieceKit, make: (to: THREE.Group) => void) {
  * modules still need after the hero's own. `piece()` says what each one is.
  */
 export function strewToFill(
-  kit: PieceKit,
+  kit: FoodKit,
   inner: number,
   props: readonly (readonly [number, number, number])[],
   most: number,
@@ -723,7 +727,7 @@ export function foodScene(
 
 /** Half a boiled egg, its cut face up, about 2 across and 1.6 long. */
 export function eggHalf(
-  kit: PieceKit,
+  kit: FoodKit,
   to: THREE.Object3D,
   white: THREE.Material,
   yolk: THREE.Material,
@@ -763,7 +767,7 @@ export function eggHalf(
  * viewer, in u. `at(x, y, z)` and `facing(x, y, z)` give world points and
  * directions for pieces placed in it.
  */
-export function viewFrame(kit: PieceKit, front: number) {
+export function viewFrame(kit: FoodKit, front: number) {
   const group = new THREE.Group();
   group.rotation.y = Math.PI / 2 - front;
   group.scale.setScalar(kit.u);
