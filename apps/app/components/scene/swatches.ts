@@ -154,4 +154,12 @@ export const SWATCHES: Record<
     peacock: ["#0e3a5a", "#f4fafc", "#0e7a8a"],
     noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
   },
+  balloons: {
+    mixed: ["#8a1030", "#fffcf6", "#2a7ae8"],
+    candy: ["#8a1048", "#fff8fb", "#f04a8a"],
+    ocean: ["#12347a", "#f6faff", "#2a7ae8"],
+    citrus: ["#7a3208", "#fffcee", "#f6c21e"],
+    grape: ["#4a146a", "#faf6fe", "#9a4ae0"],
+    noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
+  },
 };

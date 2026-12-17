@@ -22,6 +22,7 @@ export const HERO_IDS = [
   "lunar",
   "halloween",
   "wedding",
+  "balloons",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -231,6 +232,16 @@ export const HERO_CHOICES = {
       frame: "marigold",
       light: "day",
       sky: "petals",
+    },
+  },
+  balloons: {
+    colours: ["mixed", "candy", "ocean", "citrus", "grape", "noir"],
+    frames: ["bunting", "stripes", "dots"],
+    defaults: {
+      colour: "mixed",
+      frame: "bunting",
+      light: "day",
+      sky: "none",
     },
   },
 } as const satisfies Record<

@@ -1941,6 +1941,10 @@
       "wedding": {
         "name": "Wedding mandap",
         "line": "A canopy of silk on four flower-wound pillars, with curtains of strung flowers, garlands and tall lamps; the marigolds, roses, jasmine and leaves are the code."
+      },
+      "balloons": {
+        "name": "Birthday balloons",
+        "line": "A great bunch of balloons tied to a heap of wrapped gifts, with a cake and party hats; the confetti, stars, ribbon curls and small balloons are the code."
       }
     },
     "editor": {
@@ -2124,6 +2128,14 @@
           "ivory": "Ivory and gold",
           "peacock": "Peacock",
           "noir": "Noir"
+        },
+        "balloons": {
+          "mixed": "Mixed",
+          "candy": "Candy pink",
+          "ocean": "Ocean blue",
+          "citrus": "Citrus",
+          "grape": "Grape",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2216,6 +2228,11 @@
           "marigold": "Marigold garland",
           "zari": "Wine silk and gold",
           "petals": "Rose petals"
+        },
+        "balloons": {
+          "bunting": "Bunting",
+          "stripes": "Party stripes",
+          "dots": "Confetti dots"
         }
       }
     },
