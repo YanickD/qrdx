@@ -173,6 +173,7 @@ describe("the scenes' ids", () => {
       "dosa",
       "chai",
       "burger",
+      "ramen",
     ]);
     expect(isSceneId(DEFAULT_SCENE)).toBe(true);
     for (const id of SCENE_IDS) expect(SCENES[id].id).toBe(id);

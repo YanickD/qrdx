@@ -16,6 +16,7 @@ export const HERO_IDS = [
   "dosa",
   "chai",
   "burger",
+  "ramen",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -163,6 +164,16 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "mixed",
       frame: "diner",
+      light: "day",
+      sky: "none",
+    },
+  },
+  ramen: {
+    colours: ["mixed", "shoyu", "miso", "matcha", "spicy", "noir"],
+    frames: ["waves", "bamboo", "lacquer"],
+    defaults: {
+      colour: "mixed",
+      frame: "waves",
       light: "day",
       sky: "none",
     },

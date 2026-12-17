@@ -1917,6 +1917,10 @@
       "burger": {
         "name": "Burger",
         "line": "A tall burger on a board with fries and a milkshake; the pickles, tomato, onion rings and lettuce are the code."
+      },
+      "ramen": {
+        "name": "Ramen",
+        "line": "A big bowl of ramen, noodles lifted on chopsticks, with egg, seaweed and steam; the pork, spring onion and mushrooms are the code."
       }
     },
     "editor": {
@@ -2052,6 +2056,14 @@
           "ketchup": "Ketchup",
           "smoky": "Charcoal bun",
           "noir": "Noir"
+        },
+        "ramen": {
+          "mixed": "Mixed",
+          "shoyu": "Shoyu",
+          "miso": "Miso",
+          "matcha": "Matcha",
+          "spicy": "Spicy",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2114,6 +2126,11 @@
           "diner": "Diner checks",
           "sauces": "Ketchup and mustard",
           "bun": "Sesame bun"
+        },
+        "ramen": {
+          "waves": "Indigo waves",
+          "bamboo": "Bamboo mat",
+          "lacquer": "Red lacquer"
         }
       }
     },

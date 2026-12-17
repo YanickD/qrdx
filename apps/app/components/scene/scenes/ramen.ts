@@ -62,7 +62,7 @@ interface RamenPalette extends KitPalette {
 // darks: braised pork, spring onion, mushroom, seaweed and the bowl's waves, bamboo shoot
 const PALETTES: Record<string, RamenPalette> = {
   mixed: {
-    darks: [0x5a_30_10, 0x1f_4a_1a, 0x3e_26_14, 0x1c_28_50, 0x6b_4a_00],
+    darks: [0x5a_30_10, 0x18_3c_14, 0x3e_26_14, 0x1c_28_50, 0x5c_3e_00],
     pales: [0xf6_e3_b0, 0xff_f6_e0, 0xe2_f2_dc],
     lights: [0xf2_c1_4e, 0xf6_d8_8a, 0xf4_b0_6a, 0xd8_ec_a0],
     bowl: 0x24_30_6a,
@@ -127,15 +127,15 @@ const PROPS = [
 /** A square of seaweed: a rough edge, flecks. */
 const sheetPicture: Painter = (context, { grey }) => {
   const random = speckle(17);
-  context.fillStyle = grey(120);
+  context.fillStyle = grey(70);
   context.fillRect(-56, -56, 112, 112);
   const face = context.createLinearGradient(-50, -50, 50, 50);
-  face.addColorStop(0, grey(240));
-  face.addColorStop(1, grey(175));
+  face.addColorStop(0, grey(140));
+  face.addColorStop(1, grey(95));
   context.fillStyle = face;
   context.fillRect(-50, -50, 100, 100);
   for (let k = 0; k < 70; k++) {
-    context.fillStyle = k % 2 ? grey(255, 0.45) : grey(100, 0.4);
+    context.fillStyle = k % 2 ? grey(200, 0.4) : grey(50, 0.4);
     context.fillRect(
       -48 + random() * 92,
       -48 + random() * 92,
@@ -178,7 +178,8 @@ function brothTexture(rand: () => number) {
       context.stroke();
     }
     for (let k = 0; k < 90; k++) {
-      context.fillStyle = k % 3 ? "rgba(200,60,30,0.5)" : "rgba(255,250,230,0.7)";
+      context.fillStyle =
+        k % 3 ? "rgba(200,60,30,0.5)" : "rgba(255,250,230,0.7)";
       context.fillRect(rand() * 512, rand() * 512, 3, 3);
     }
   });
@@ -270,7 +271,13 @@ function floorTexture(size: number, frameId: string) {
         }
       } else {
         // White waves on indigo, a white line each side
-        paintWaves(context, length, width, unit * 0.6, "rgba(244,241,230,0.85)");
+        paintWaves(
+          context,
+          length,
+          width,
+          unit * 0.6,
+          "rgba(244,241,230,0.85)",
+        );
         context.fillStyle = art.line;
         context.fillRect(0, 0, length, 4);
         context.fillRect(0, width - 4, length, 4);
@@ -314,9 +321,15 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   const { part, put, rand, u } = kit;
 
   // ---- Materials
-  const glaze = standard(0x24_30_6a, { roughness: 0.25, side: THREE.DoubleSide });
+  const glaze = standard(0x24_30_6a, {
+    roughness: 0.25,
+    side: THREE.DoubleSide,
+  });
   const china = standard(0xf8_f6_f0, { roughness: 0.3 });
-  const broth = standard(0xff_ff_ff, { map: brothTexture(rand), roughness: 0.22 });
+  const broth = standard(0xff_ff_ff, {
+    map: brothTexture(rand),
+    roughness: 0.22,
+  });
   const noodle = standard(0xf4_dc_94, { roughness: 0.55 });
   const white = standard(0xfb_f8_ee, { roughness: 0.45 });
   const yolk = standard(0xf0_8a_1e, { roughness: 0.4 });
@@ -372,10 +385,23 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     [11.62, RIM - 0.05],
     [11.22, 7.7],
   ] as const) {
-    part(view.group, new THREE.TorusGeometry(r, 0.13, 6, 64), china, 0, y, 0).rotation.x =
-      Math.PI / 2;
+    part(
+      view.group,
+      new THREE.TorusGeometry(r, 0.13, 6, 64),
+      china,
+      0,
+      y,
+      0,
+    ).rotation.x = Math.PI / 2;
   }
-  const soup = part(view.group, new THREE.CircleGeometry(10.75, 56), broth, 0, BROTH, 0);
+  const soup = part(
+    view.group,
+    new THREE.CircleGeometry(10.75, 56),
+    broth,
+    0,
+    BROTH,
+    0,
+  );
   soup.rotation.x = -Math.PI / 2;
 
   // ---- Noodles: a nest in the broth, a tangle lifted on the chopsticks
@@ -397,7 +423,13 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     }
     part(
       view.group,
-      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points, true), 70, 0.3, 6, true),
+      new THREE.TubeGeometry(
+        new THREE.CatmullRomCurve3(points, true),
+        70,
+        0.3,
+        6,
+        true,
+      ),
       noodle,
     );
   }
@@ -411,11 +443,23 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
       new THREE.TubeGeometry(
         new THREE.CatmullRomCurve3([
           new THREE.Vector3(sx, BROTH, sz),
-          new THREE.Vector3(sx * 0.7 + GRIP.x * 0.3 + Math.sin(k) * 0.5, 10.5, sz * 0.7),
-          new THREE.Vector3(GRIP.x + lean * 0.6 + Math.cos(k * 3) * 0.3, 14.2, GRIP.z + Math.sin(k * 2) * 0.3),
+          new THREE.Vector3(
+            sx * 0.7 + GRIP.x * 0.3 + Math.sin(k) * 0.5,
+            10.5,
+            sz * 0.7,
+          ),
+          new THREE.Vector3(
+            GRIP.x + lean * 0.6 + Math.cos(k * 3) * 0.3,
+            14.2,
+            GRIP.z + Math.sin(k * 2) * 0.3,
+          ),
           new THREE.Vector3(GRIP.x + lean, GRIP.y + 0.35, GRIP.z + 0.25),
           new THREE.Vector3(GRIP.x + lean * 1.3, GRIP.y - 0.6, GRIP.z - 0.8),
-          new THREE.Vector3(GRIP.x + lean * 1.6 + Math.sin(k * 5) * 0.3, GRIP.y - 2.4 - (k % 3) * 0.7, GRIP.z - 1.1),
+          new THREE.Vector3(
+            GRIP.x + lean * 1.6 + Math.sin(k * 5) * 0.3,
+            GRIP.y - 2.4 - (k % 3) * 0.7,
+            GRIP.z - 1.1,
+          ),
         ]),
         40,
         0.29,
@@ -428,7 +472,11 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     [0.55, 0.12, 0.0],
     [-0.45, -0.1, 0.07],
   ] as const) {
-    const along = new THREE.Vector3(1, 0.36 + turn, -0.12 + dz * 0.1).normalize();
+    const along = new THREE.Vector3(
+      1,
+      0.36 + turn,
+      -0.12 + dz * 0.1,
+    ).normalize();
     const one = part(
       view.group,
       new THREE.CylinderGeometry(0.26, 0.13, 17, 8),
@@ -463,10 +511,18 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     shape: number,
     spin?: number,
   ) => {
-    put(true, view.at(x, y, z), view.facing(...face), size * u, picture, colour, {
-      shape,
-      spin,
-    });
+    put(
+      true,
+      view.at(x, y, z),
+      view.facing(...face),
+      size * u,
+      picture,
+      colour,
+      {
+        shape,
+        spin,
+      },
+    );
   };
   for (const [k, x] of [-4.4, -0.6, 3.2].entries()) {
     const sheet = part(
@@ -482,23 +538,70 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     for (const dy of [-1.35, 1.35]) {
       point.set(0, dy, 0.12).applyMatrix4(sheet.matrix);
       normal.set(0, 0, 1).transformDirection(sheet.matrix);
-      lay(point.x, point.y, point.z, [normal.x, normal.y, normal.z], 2.7, SEAWEED, 3, 2, 0);
+      lay(
+        point.x,
+        point.y,
+        point.z,
+        [normal.x, normal.y, normal.z],
+        2.7,
+        SEAWEED,
+        3,
+        2,
+        0,
+      );
     }
   }
   // Pork in a fan, mushrooms, bamboo shoots, spring onion over everything
   for (let k = 0; k < 5; k++) {
-    lay(-7.0 + k * 1.55, BROTH + 0.5 + k * 0.14, 4.6 - k * 0.5, [-0.3, 1, 0.3], 4.8, PORK, 0, 0);
+    lay(
+      -7.0 + k * 1.55,
+      BROTH + 0.5 + k * 0.14,
+      4.6 - k * 0.5,
+      [-0.3, 1, 0.3],
+      4.8,
+      PORK,
+      0,
+      0,
+    );
   }
   for (let k = 0; k < 6; k++) {
-    lay(5.4 + Math.cos(k * 1.1) * 2.0, BROTH + 0.5, -3.4 + Math.sin(k * 1.1) * 2.0, [0.1, 1, 0.3], 2.9, MUSHROOM, 2, 1);
+    lay(
+      5.4 + Math.cos(k * 1.1) * 2.0,
+      BROTH + 0.5,
+      -3.4 + Math.sin(k * 1.1) * 2.0,
+      [0.1, 1, 0.3],
+      2.9,
+      MUSHROOM,
+      2,
+      1,
+    );
   }
   for (let k = 0; k < 7; k++) {
-    lay(-6.6 + (k % 4) * 0.9, BROTH + 0.45 + (k % 2) * 0.2, -4.6 + Math.floor(k / 4) * 1.4, [0, 1, 0.3], 2.8, BAMBOO, 4, 0, 0.9 + k * 0.1);
+    lay(
+      -6.6 + (k % 4) * 0.9,
+      BROTH + 0.45 + (k % 2) * 0.2,
+      -4.6 + Math.floor(k / 4) * 1.4,
+      [0, 1, 0.3],
+      2.8,
+      BAMBOO,
+      4,
+      0,
+      0.9 + k * 0.1,
+    );
   }
   for (let k = 0; k < 46; k++) {
     const a = rand() * Math.PI * 2;
     const r = Math.sqrt(rand()) * 9.4;
-    lay(Math.cos(a) * r, BROTH + 0.75 + rand() * 0.35, Math.sin(a) * r, [(rand() - 0.5) * 0.5, 1, 0.2 + (rand() - 0.5) * 0.5], 1.45, ONION, 1, 0);
+    lay(
+      Math.cos(a) * r,
+      BROTH + 0.75 + rand() * 0.35,
+      Math.sin(a) * r,
+      [(rand() - 0.5) * 0.5, 1, 0.2 + (rand() - 0.5) * 0.5],
+      1.45,
+      ONION,
+      1,
+      0,
+    );
   }
   // The waves painted round the bowl
   for (let k = 0; k < 24; k++) {
@@ -508,14 +611,24 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
       [4.2, 9.35, 2.4],
     ] as const) {
       const turn = a + (y < 5 ? Math.PI / 24 : 0);
-      lay(Math.cos(turn) * r, y, Math.sin(turn) * r, [Math.cos(turn), -0.42, Math.sin(turn)], size, WAVE, 3, 2, 0);
+      lay(
+        Math.cos(turn) * r,
+        y,
+        Math.sin(turn) * r,
+        [Math.cos(turn), -0.42, Math.sin(turn)],
+        size,
+        WAVE,
+        3,
+        2,
+        0,
+      );
     }
   }
 
   // ---- Spring onion, mushrooms, pork, seaweed and bamboo strewn out to the frame, as many as the code still needs
   strewToFill(kit, 5.0 * u, PROPS, 1.7 * u, () => {
     const r = rand();
-    if (r < 0.34) return { picture: ONION, colour: 1, shape: 0, size: 0.85 };
+    if (r < 0.34) return { picture: ONION, colour: 1, shape: 0, size: 0.72 };
     if (r < 0.52) return { picture: MUSHROOM, colour: 2, shape: 1 };
     if (r < 0.66) return { picture: PORK, colour: 0, shape: 0 };
     if (r < 0.84) return { picture: SEAWEED, colour: 3, shape: 2, size: 0.85 };
@@ -535,7 +648,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   // ---- Beside it: dumplings, a teapot and a cup, a spoon on its tray
   {
     const set = kit.prop(PROPS[0][0], PROPS[0][1], 0.3, 1.25);
-    const plate = part(set, new THREE.CylinderGeometry(3.4, 3.0, 0.24, 40), china, 0, 0.12, 0);
+    const plate = part(
+      set,
+      new THREE.CylinderGeometry(3.4, 3.0, 0.24, 40),
+      china,
+      0,
+      0.12,
+      0,
+    );
     plate.scale.z = 0.8;
     for (let k = 0; k < 5; k++) {
       const one = part(
@@ -572,9 +692,23 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
       32,
     );
     part(set, new THREE.SphereGeometry(0.32, 10, 8), iron, 0, 3.8, 0);
-    const spout = part(set, new THREE.CylinderGeometry(0.22, 0.4, 2.0, 10), iron, 2.9, 2.4, 0);
+    const spout = part(
+      set,
+      new THREE.CylinderGeometry(0.22, 0.4, 2.0, 10),
+      iron,
+      2.9,
+      2.4,
+      0,
+    );
     spout.rotation.z = -0.9;
-    part(set, new THREE.TorusGeometry(2.1, 0.13, 6, 24, Math.PI), gold, 0, 3.1, 0);
+    part(
+      set,
+      new THREE.TorusGeometry(2.1, 0.13, 6, 24, Math.PI),
+      gold,
+      0,
+      3.1,
+      0,
+    );
     bowl(kit, set, -0.4, 3.0, china, tea, 1.1, 1.3);
     steam = steamOver(set, -0.4, 4.6, 3.0, 2.2 * u, 5);
   }
@@ -583,7 +717,15 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     part(set, new THREE.BoxGeometry(5.6, 0.2, 2.8), tray, 0, 0.1, 0);
     const scoop = part(
       set,
-      new THREE.SphereGeometry(1, 16, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+      new THREE.SphereGeometry(
+        1,
+        16,
+        10,
+        0,
+        Math.PI * 2,
+        Math.PI / 2,
+        Math.PI / 2,
+      ),
       china,
       -1.4,
       0.75,
@@ -591,7 +733,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     );
     scoop.scale.set(1.0, 0.55, 0.75);
     (scoop.material as THREE.Material).side = THREE.DoubleSide;
-    const handle = part(set, new THREE.BoxGeometry(2.6, 0.14, 0.5), china, 0.5, 0.95, 0);
+    const handle = part(
+      set,
+      new THREE.BoxGeometry(2.6, 0.14, 0.5),
+      china,
+      0.5,
+      0.95,
+      0,
+    );
     handle.rotation.z = 0.22;
     bowl(kit, set, 1.9, 0.1, china, oil, 0.75, 0.6);
   }
@@ -600,15 +749,36 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
 
   // ---- The finder eyes: a small bowl inside each square of spring onion
   atEyes(kit, (to) => {
-    part(to, new THREE.CylinderGeometry(1.46, 0.9, 1.1, 28), kit.eyeDark[0], 0, 0.55, 0);
-    part(to, new THREE.CylinderGeometry(1.22, 1.22, 0.08, 24), kit.eyeDark[1], 0, 1.12, 0);
+    part(
+      to,
+      new THREE.CylinderGeometry(1.46, 0.9, 1.1, 28),
+      kit.eyeDark[0],
+      0,
+      0.55,
+      0,
+    );
+    part(
+      to,
+      new THREE.CylinderGeometry(1.22, 1.22, 0.08, 24),
+      kit.eyeDark[1],
+      0,
+      1.12,
+      0,
+    );
   });
 
   // ---- The frame's things on the painted band
   if (frameId === "bamboo") {
     bandRails(kit, stick, [0.04, 0.96], 0.22);
     atCorners(kit, (to) => {
-      part(to, new THREE.CylinderGeometry(0.5, 0.5, 0.9, 12), stick, 0, 0.45, 0);
+      part(
+        to,
+        new THREE.CylinderGeometry(0.5, 0.5, 0.9, 12),
+        stick,
+        0,
+        0.45,
+        0,
+      );
     });
   } else if (frameId === "lacquer") {
     alongBand(kit, new THREE.SphereGeometry(0.18, 8, 6), [gold], {
