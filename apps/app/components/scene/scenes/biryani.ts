@@ -138,7 +138,12 @@ function clothTexture(size: number, frameId: string) {
         context.lineWidth = 2;
         for (let k = 0; k < 2; k++) {
           context.rotate(Math.PI / 4);
-          context.strokeRect(-unit * 0.55, -unit * 0.55, unit * 1.1, unit * 1.1);
+          context.strokeRect(
+            -unit * 0.55,
+            -unit * 0.55,
+            unit * 1.1,
+            unit * 1.1,
+          );
         }
         context.fillStyle = "rgba(214,150,50,0.3)";
         context.beginPath();
@@ -203,7 +208,12 @@ function clothTexture(size: number, frameId: string) {
           context.translate(x, width * 0.5);
           context.rotate(Math.PI / 4);
           context.fillStyle = art.line;
-          context.fillRect(-unit * 0.36, -unit * 0.36, unit * 0.72, unit * 0.72);
+          context.fillRect(
+            -unit * 0.36,
+            -unit * 0.36,
+            unit * 0.72,
+            unit * 0.72,
+          );
           context.fillStyle = "#e8a83a";
           context.fillRect(-unit * 0.15, -unit * 0.15, unit * 0.3, unit * 0.3);
           context.restore();
@@ -385,9 +395,17 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
       onHeap(0.08 + 0.92 * Math.sqrt(rand()), rand() * Math.PI * 2, 0.5);
       normal.x += (rand() - 0.5) * 0.5;
       normal.z += (rand() - 0.5) * 0.5;
-      put(deep, point, normal, size * (0.85 + rand() * 0.3) * u, picture, colour, {
-        shape,
-      });
+      put(
+        deep,
+        point,
+        normal,
+        size * (0.85 + rand() * 0.3) * u,
+        picture,
+        colour,
+        {
+          shape,
+        },
+      );
     }
   };
   scatter(46, 3.1, ONION, 0, 1);
@@ -441,7 +459,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     );
     spoon.rotation.set(0, -(FRONT + 2.0), -0.95);
     spoon.scale.setScalar(u);
-    part(spoon, new THREE.CylinderGeometry(0.2, 0.26, 6.4, 10), gold, 0, 3.2, 0);
+    part(
+      spoon,
+      new THREE.CylinderGeometry(0.2, 0.26, 6.4, 10),
+      gold,
+      0,
+      3.2,
+      0,
+    );
     part(spoon, new THREE.SphereGeometry(0.5, 12, 8), gold, 0, 6.5, 0);
     body.add(spoon);
   }
@@ -449,7 +474,8 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   // ---- Fried onions, mint and whole spices strewn out to the frame, as many as the code still needs
   strewToFill(kit, 6.6 * u, PROPS, 1.7 * u, () => {
     const r = rand();
-    if (r < 0.42) return { picture: ONION, colour: rand() < 0.8 ? 0 : 4, shape: 1 };
+    if (r < 0.42)
+      return { picture: ONION, colour: rand() < 0.8 ? 0 : 4, shape: 1 };
     if (r < 0.74) return { picture: MINT, colour: 1, shape: 1 };
     if (r < 0.9) return { picture: SPICE, colour: 3, shape: 0 };
     return { picture: PIECE, colour: 2, shape: 0 };
@@ -468,7 +494,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   // ---- Beside it: raita, salan with its steam, a plate of onion rings and lemon
   {
     const set = kit.prop(PROPS[0][0], PROPS[0][1], 0.2, 1.25);
-    part(set, new THREE.CylinderGeometry(3.2, 2.8, 0.14, 40), steel, 0, 0.07, 0);
+    part(
+      set,
+      new THREE.CylinderGeometry(3.2, 2.8, 0.14, 40),
+      steel,
+      0,
+      0.07,
+      0,
+    );
     bowl(kit, set, 0, 0, china, raita, 2.3, 1.7);
     for (let k = 0; k < 9; k++) {
       const a = k * 2.4;
@@ -482,7 +515,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
         Math.sin(a) * r,
       );
     }
-    const sprig = part(set, new THREE.SphereGeometry(0.5, 10, 8), green, 0, 1.56, 0);
+    const sprig = part(
+      set,
+      new THREE.SphereGeometry(0.5, 10, 8),
+      green,
+      0,
+      1.56,
+      0,
+    );
     sprig.scale.set(1, 0.2, 0.6);
   }
   let steam: THREE.PointsMaterial | undefined;
@@ -505,7 +545,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   }
   {
     const set = kit.prop(PROPS[2][0], PROPS[2][1], 0.4, 1.2);
-    part(set, new THREE.CylinderGeometry(2.9, 2.5, 0.16, 40), steel, 0, 0.08, 0);
+    part(
+      set,
+      new THREE.CylinderGeometry(2.9, 2.5, 0.16, 40),
+      steel,
+      0,
+      0.08,
+      0,
+    );
     for (let k = 0; k < 4; k++) {
       const ring = part(
         set,
@@ -539,7 +586,15 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     pod.rotation.set(Math.PI / 2, 0, 1.3);
   }
   // The handi's own steam (in the world's frame: the handi sinks under it)
-  const wisps = steamOver(kit.group, 0, (heapY + heapH + 1.2) * u, 0, 5 * u, 5, 1.5 * u);
+  const wisps = steamOver(
+    kit.group,
+    0,
+    (heapY + heapH + 1.2) * u,
+    0,
+    5 * u,
+    5,
+    1.5 * u,
+  );
 
   // ---- The finder eyes: a small handi inside each square of fried onions
   atEyes(kit, (to) => {

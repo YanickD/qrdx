@@ -74,4 +74,12 @@ export const SWATCHES: Record<
     jewel: ["#4a146a", "#f9f5fd", "#7a3ac8"],
     noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
   },
+  biryani: {
+    mixed: ["#5e3810", "#fdf6ea", "#c26a3c"],
+    saffron: ["#6b4a00", "#fef6e0", "#f0a030"],
+    mint: ["#1f3d1a", "#f5fbee", "#4a8a2a"],
+    masala: ["#4a1420", "#fdf2ec", "#b85a38"],
+    indigo: ["#1c2458", "#f6f8fd", "#5a3a14"],
+    noir: ["#1e1c1a", "#faf6ee", "#c8a05a"],
+  },
 };

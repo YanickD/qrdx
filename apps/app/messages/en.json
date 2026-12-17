@@ -1901,6 +1901,10 @@
       "diwali": {
         "name": "Diwali lamps",
         "line": "A tall brass lamp ringed by rows of clay lamps on a rangoli; the lamps, petals and marigolds are the code."
+      },
+      "biryani": {
+        "name": "Biryani",
+        "line": "A copper handi heaped with saffron rice and boiled eggs, raita and salan beside it; the fried onions, mint and spices are the code."
       }
     },
     "editor": {
@@ -2004,6 +2008,14 @@
           "marigold": "Marigold",
           "jewel": "Jewel",
           "noir": "Noir"
+        },
+        "biryani": {
+          "mixed": "Mixed",
+          "saffron": "Saffron",
+          "mint": "Mint",
+          "masala": "Masala",
+          "indigo": "Indigo",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2046,6 +2058,11 @@
           "garland": "Marigold garland",
           "lamps": "Row of lamps",
           "rangoli": "Rangoli border"
+        },
+        "biryani": {
+          "cloth": "Red cloth",
+          "lattice": "Teal lattice",
+          "petals": "Rose petals"
         }
       }
     },

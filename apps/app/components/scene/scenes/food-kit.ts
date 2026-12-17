@@ -737,7 +737,14 @@ export function eggHalf(
     white,
   );
   under.scale.set(0.8, -0.55, 1.1);
-  const face = kit.part(egg, new THREE.CircleGeometry(1, 24), white, 0, 0.01, 0);
+  const face = kit.part(
+    egg,
+    new THREE.CircleGeometry(1, 24),
+    white,
+    0,
+    0.01,
+    0,
+  );
   face.rotation.x = -Math.PI / 2;
   face.scale.set(0.8, 1.1, 1);
   kit.part(
