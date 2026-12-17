@@ -357,7 +357,8 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   const TOP = 6.5;
   box(wood, 22, 0.5, 11, 0, TOP - 0.25, 0);
   for (const x of [-10.2, 10.2]) {
-    for (const z of [-4.7, 4.7]) box(dark, 0.7, TOP - 0.5, 0.7, x, (TOP - 0.5) / 2, z);
+    for (const z of [-4.7, 4.7])
+      box(dark, 0.7, TOP - 0.5, 0.7, x, (TOP - 0.5) / 2, z);
   }
   box(paint, 22, 3.6, 0.25, 0, TOP - 2.3, 5.3);
   box(cream, 22.1, 0.3, 0.3, 0, TOP - 1.0, 5.32);
@@ -369,14 +370,36 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   // ---- The awning on its four poles: stripes by turns, a valance at its front edge
   const SLOPE = 0.44;
   for (const x of [-12, 12]) {
-    part(stall, new THREE.CylinderGeometry(0.26, 0.3, 21, 10), dark, x, 10.5, -6.5);
-    part(stall, new THREE.CylinderGeometry(0.22, 0.26, 18.6, 10), dark, x, 9.3, -1.5);
+    part(
+      stall,
+      new THREE.CylinderGeometry(0.26, 0.3, 21, 10),
+      dark,
+      x,
+      10.5,
+      -6.5,
+    );
+    part(
+      stall,
+      new THREE.CylinderGeometry(0.22, 0.26, 18.6, 10),
+      dark,
+      x,
+      9.3,
+      -1.5,
+    );
   }
   const STRIPES = 12;
   const stripe = 25 / STRIPES;
   for (let k = 0; k < STRIPES; k++) {
     const x = -12.5 + (k + 0.5) * stripe;
-    const cloth = box(k % 2 ? cream : paint, stripe + 0.02, 0.1, 5.7, x, 19.8, -4);
+    const cloth = box(
+      k % 2 ? cream : paint,
+      stripe + 0.02,
+      0.1,
+      5.7,
+      x,
+      19.8,
+      -4,
+    );
     cloth.rotation.x = SLOPE;
     box(k % 2 ? paint : cream, stripe + 0.02, 1.2, 0.1, x, 17.95, -1.42);
   }
@@ -385,8 +408,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   const KX = -4.5;
   const KZ = -0.5;
   box(iron, 5.4, 1.3, 5.4, KX, TOP + 0.65, KZ);
-  part(stall, new THREE.TorusGeometry(1.7, 0.22, 6, 24), iron, KX, TOP + 1.4, KZ)
-    .rotation.x = Math.PI / 2;
+  part(
+    stall,
+    new THREE.TorusGeometry(1.7, 0.22, 6, 24),
+    iron,
+    KX,
+    TOP + 1.4,
+    KZ,
+  ).rotation.x = Math.PI / 2;
   for (let k = 0; k < 10; k++) {
     const a = (k / 10) * Math.PI * 2;
     part(
@@ -400,7 +429,15 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   }
   for (let k = 0; k < 3; k++) {
     const a = (k / 3) * Math.PI * 2 + 0.5;
-    box(iron, 0.3, 1.0, 0.3, KX + Math.cos(a) * 2.9, TOP + 1.8, KZ + Math.sin(a) * 2.9);
+    box(
+      iron,
+      0.3,
+      1.0,
+      0.3,
+      KX + Math.cos(a) * 2.9,
+      TOP + 1.8,
+      KZ + Math.sin(a) * 2.9,
+    );
   }
   const kettle = new THREE.Group();
   kettle.position.set(KX, TOP + 2.3, KZ);
@@ -410,10 +447,15 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     kettle,
     [
       [0, 0],
-      [3.5, 0],
-      [4.4, 0.8],
-      [4.8, 2.6],
-      [4.4, 4.6],
+      [3.4, 0],
+      [4.1, 0.4],
+      [4.5, 1.0],
+      [4.75, 1.8],
+      [4.85, 2.6],
+      [4.8, 3.3],
+      [4.6, 4.0],
+      [4.3, 4.7],
+      [3.85, 5.3],
       [3.3, 5.8],
       [2.5, 6.2],
       [2.5, 6.45],
@@ -426,8 +468,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     48,
   );
   part(kettle, new THREE.SphereGeometry(0.5, 14, 10), dark, 0, 7.8, 0);
-  part(kettle, new THREE.TorusGeometry(2.52, 0.12, 6, 40), steel, 0, 6.3, 0).rotation.x =
-    Math.PI / 2;
+  part(
+    kettle,
+    new THREE.TorusGeometry(2.52, 0.12, 6, 40),
+    steel,
+    0,
+    6.3,
+    0,
+  ).rotation.x = Math.PI / 2;
   // Its spout, towards the glasses, and its handle over the lid
   const TIP = new THREE.Vector3(8.2, 6.9, 0);
   part(
@@ -498,15 +546,33 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
         -3.3 + Math.cos(k * 1.7) * 0.35,
       );
     }
-    part(stall, new THREE.CylinderGeometry(1.85, 1.85, 0.5, 24), lid, x, TOP + 3.85, -3.3);
+    part(
+      stall,
+      new THREE.CylinderGeometry(1.85, 1.85, 0.5, 24),
+      lid,
+      x,
+      TOP + 3.85,
+      -3.3,
+    );
     part(stall, new THREE.SphereGeometry(0.42, 12, 8), lid, x, TOP + 4.3, -3.3);
   }
-  part(stall, new THREE.CylinderGeometry(2.6, 2.2, 0.2, 32), steel, -8.4, TOP + 0.1, 3.3);
+  part(
+    stall,
+    new THREE.CylinderGeometry(2.6, 2.2, 0.2, 32),
+    steel,
+    -8.4,
+    TOP + 0.1,
+    3.3,
+  );
   for (let k = 0; k < 18; k++) {
     const a = k * 2.4;
     const r = 0.3 + (k % 5) * 0.38;
     piece(
-      [-8.4 + Math.cos(a) * r, TOP + 0.45 + (k % 4) * 0.22, 3.3 + Math.sin(a) * r],
+      [
+        -8.4 + Math.cos(a) * r,
+        TOP + 0.45 + (k % 4) * 0.22,
+        3.3 + Math.sin(a) * r,
+      ],
       [(rand() - 0.5) * 0.7, 1, 0.25 + (rand() - 0.5) * 0.7],
       1.9,
       BISCUIT,
@@ -517,7 +583,11 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   // Whole spices by the stove
   for (let k = 0; k < 10; k++) {
     piece(
-      [-9.6 + (k % 5) * 1.1, TOP + 0.2, -3.6 + Math.floor(k / 5) * 1.3 + rand() * 0.4],
+      [
+        -9.6 + (k % 5) * 1.1,
+        TOP + 0.2,
+        -3.6 + Math.floor(k / 5) * 1.3 + rand() * 0.4,
+      ],
       [(rand() - 0.5) * 0.3, 1, 0.2],
       1.3,
       k % 2 ? SPICE : POD,
@@ -547,23 +617,50 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     }
   }
   // ---- A bare bulb under the awning's edge
-  part(stall, new THREE.CylinderGeometry(0.04, 0.04, 2.4, 5), dark, 4.5, 17.1, -2.0);
+  part(
+    stall,
+    new THREE.CylinderGeometry(0.04, 0.04, 2.4, 5),
+    dark,
+    4.5,
+    17.1,
+    -2.0,
+  );
   part(stall, new THREE.SphereGeometry(0.55, 14, 10), bulb, 4.5, 15.6, -2.0);
   const glow = halos([4.5, 15.6, -2.0], 4.2 * u, 0xff_d8_90);
   stall.add(glow.points);
   // Steam at the spout and the lid (in the world's frame: the stall sinks under it)
   const tip = TIP.clone().add(kettle.position).applyMatrix4(stall.matrix);
-  const wisps = steamOver(kit.group, tip.x, tip.y + 0.6 * u, tip.z, 3.4 * u, 5, 1.0 * u);
+  const wisps = steamOver(
+    kit.group,
+    tip.x,
+    tip.y + 0.6 * u,
+    tip.z,
+    3.4 * u,
+    5,
+    1.0 * u,
+  );
 
   // ---- Biscuits, clay cups, glasses of chai, marigolds and spices strewn out to the frame
-  strewToFill(kit, 0, [...PROPS, [Math.PI, 0, 9.4], [Math.PI / 2, 6.5, 6], [-Math.PI / 2, 6.5, 6]], 1.7 * u, () => {
-    const r = rand();
-    if (r < 0.3) return { picture: BISCUIT, colour: 1, shape: 0 };
-    if (r < 0.5) return { picture: CHAI, colour: rand() < 0.5 ? 0 : 3, shape: 0 };
-    if (r < 0.7) return { picture: MARIGOLD, colour: 2, shape: 1 };
-    if (r < 0.85) return { picture: SPICE, colour: 3, shape: 0 };
-    return { picture: POD, colour: 4, shape: 2 };
-  });
+  strewToFill(
+    kit,
+    0,
+    [
+      ...PROPS,
+      [Math.PI, 0, 9.4],
+      [Math.PI / 2, 6.5, 6],
+      [-Math.PI / 2, 6.5, 6],
+    ],
+    1.7 * u,
+    () => {
+      const r = rand();
+      if (r < 0.3) return { picture: BISCUIT, colour: 1, shape: 0 };
+      if (r < 0.5)
+        return { picture: CHAI, colour: rand() < 0.5 ? 0 : 3, shape: 0 };
+      if (r < 0.7) return { picture: MARIGOLD, colour: 2, shape: 1 };
+      if (r < 0.85) return { picture: SPICE, colour: 3, shape: 0 };
+      return { picture: POD, colour: 4, shape: 2 };
+    },
+  );
 
   // ---- Glossy beads along the counter's front edge
   kit.hang((i, radius) => {
@@ -576,7 +673,13 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   });
 
   // ---- In front: stacks of clay cups, a wire carrier of glasses, a plate of rusks
-  const cup = (to: THREE.Object3D, x: number, y: number, z: number, tilt = 0) => {
+  const cup = (
+    to: THREE.Object3D,
+    x: number,
+    y: number,
+    z: number,
+    tilt = 0,
+  ) => {
     const one = lathe(
       kit,
       to,
@@ -602,7 +705,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     for (let k = 0; k < 7; k++) cup(set, -1.2, k * 0.5, -0.3);
     for (let k = 0; k < 4; k++) cup(set, 1.5, k * 0.5, -0.8);
     cup(set, 0.6, 0, 1.6);
-    part(set, new THREE.CylinderGeometry(1.14, 1.14, 0.05, 18), chai, 0.6, 1.3, 1.6);
+    part(
+      set,
+      new THREE.CylinderGeometry(1.14, 1.14, 0.05, 18),
+      chai,
+      0.6,
+      1.3,
+      1.6,
+    );
     cup(set, -2.2, 0.9, 1.9, Math.PI / 2 - 0.15);
   }
   {
@@ -629,14 +739,34 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
         1.22,
         z,
       );
-      part(set, new THREE.CylinderGeometry(0.56, 0.46, 1.25, 12), chai, x, 1.02, z);
-      part(set, new THREE.TorusGeometry(0.66, 0.045, 5, 16), steel, x, 1.3, z).rotation.x =
-        Math.PI / 2;
+      part(
+        set,
+        new THREE.CylinderGeometry(0.56, 0.46, 1.25, 12),
+        chai,
+        x,
+        1.02,
+        z,
+      );
+      part(
+        set,
+        new THREE.TorusGeometry(0.66, 0.045, 5, 16),
+        steel,
+        x,
+        1.3,
+        z,
+      ).rotation.x = Math.PI / 2;
     }
   }
   {
     const set = kit.prop(PROPS[2][0], PROPS[2][1], 0.5, 1.2);
-    part(set, new THREE.CylinderGeometry(2.9, 2.5, 0.16, 40), steel, 0, 0.08, 0);
+    part(
+      set,
+      new THREE.CylinderGeometry(2.9, 2.5, 0.16, 40),
+      steel,
+      0,
+      0.08,
+      0,
+    );
     for (let k = 0; k < 5; k++) {
       const rusk = part(
         set,
@@ -662,8 +792,22 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
 
   // ---- The finder eyes: a clay cup of chai inside each square of biscuits
   atEyes(kit, (to) => {
-    part(to, new THREE.CylinderGeometry(1.46, 1.0, 1.2, 24), kit.eyeDark[0], 0, 0.6, 0);
-    part(to, new THREE.CylinderGeometry(1.22, 1.22, 0.08, 24), kit.eyeDark[1], 0, 1.22, 0);
+    part(
+      to,
+      new THREE.CylinderGeometry(1.46, 1.0, 1.2, 24),
+      kit.eyeDark[0],
+      0,
+      0.6,
+      0,
+    );
+    part(
+      to,
+      new THREE.CylinderGeometry(1.22, 1.22, 0.08, 24),
+      kit.eyeDark[1],
+      0,
+      1.22,
+      0,
+    );
   });
 
   // ---- The frame's things on the painted band
@@ -683,7 +827,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     }
     atCorners(kit, (to) => {
       for (let k = 0; k < 4; k++) {
-        part(to, new THREE.CylinderGeometry(0.8, 0.8, 0.2, 16), baked, 0, 0.12 + k * 0.22, 0);
+        part(
+          to,
+          new THREE.CylinderGeometry(0.8, 0.8, 0.2, 16),
+          baked,
+          0,
+          0.12 + k * 0.22,
+          0,
+        );
       }
     });
   } else {

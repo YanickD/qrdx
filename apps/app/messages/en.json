@@ -1909,6 +1909,10 @@
       "dosa": {
         "name": "Masala dosa",
         "line": "A long crisp dosa across a banana leaf, with sambar, chutneys and a tumbler of filter coffee; the curry leaves, chillies and vadas are the code."
+      },
+      "chai": {
+        "name": "Chai stall",
+        "line": "A kettle steaming on its stove under a striped awning, with rows of small glasses and jars of biscuits; the chai, biscuits and marigolds are the code."
       }
     },
     "editor": {
@@ -2028,6 +2032,14 @@
           "chilli": "Red chilli",
           "coffee": "Filter coffee",
           "noir": "Noir"
+        },
+        "chai": {
+          "mixed": "Mixed",
+          "masala": "Masala",
+          "elaichi": "Cardamom",
+          "kulhad": "Clay cup",
+          "monsoon": "Monsoon",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2080,6 +2092,11 @@
           "leaf": "Banana leaf",
           "kolam": "Kolam",
           "steel": "Steel"
+        },
+        "chai": {
+          "awning": "Awning stripes",
+          "tiles": "Blue tiles",
+          "jute": "Jute"
         }
       }
     },

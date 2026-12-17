@@ -90,4 +90,12 @@ export const SWATCHES: Record<
     coffee: ["#4a2c14", "#fbf5ea", "#d8c08a"],
     noir: ["#1e1c1a", "#faf6ee", "#d6d8dc"],
   },
+  chai: {
+    mixed: ["#5a3210", "#fdf7ec", "#c83c2a"],
+    masala: ["#5e3012", "#fdf2ec", "#1f6a6a"],
+    elaichi: ["#1f3d1a", "#f5fbee", "#3f7a34"],
+    kulhad: ["#6a2c14", "#fdf3e8", "#c06a3a"],
+    monsoon: ["#1c2458", "#f6f8fd", "#263a8a"],
+    noir: ["#1e1c1a", "#faf6ee", "#c8c8c8"],
+  },
 };
