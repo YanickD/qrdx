@@ -1953,6 +1953,10 @@
       "beach": {
         "name": "Summer beach",
         "line": "A coconut palm leaning over a striped parasol, a towel and a bucket, with a sandcastle, a surfboard and a beach ball; the fronds, starfish and shells are the code."
+      },
+      "sunflower": {
+        "name": "Sunflower field",
+        "line": "A rise of tall sunflowers with a scarecrow in a straw hat among them, bees overhead, hay bales, a wheelbarrow and a bit of fence; the flower heads, leaves, seeds and bees are the code."
       }
     },
     "editor": {
@@ -2160,6 +2164,14 @@
           "sunset": "Sunset",
           "palm": "Palm",
           "noir": "Noir"
+        },
+        "sunflower": {
+          "mixed": "Mixed",
+          "gold": "Gold",
+          "flame": "Flame",
+          "lemon": "Lemon",
+          "cocoa": "Cocoa",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2267,6 +2279,11 @@
           "waves": "Waves",
           "towel": "Beach towel",
           "rope": "Rope"
+        },
+        "sunflower": {
+          "seeds": "Seeds",
+          "fence": "Picket fence",
+          "burlap": "Burlap"
         }
       }
     },

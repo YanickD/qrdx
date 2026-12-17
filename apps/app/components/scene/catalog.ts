@@ -25,6 +25,7 @@ export const HERO_IDS = [
   "monsoon",
   "blossom",
   "beach",
+  "sunflower",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -262,6 +263,16 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "mixed",
       frame: "waves",
+      light: "day",
+      sky: "none",
+    },
+  },
+  sunflower: {
+    colours: ["mixed", "gold", "flame", "lemon", "cocoa", "noir"],
+    frames: ["seeds", "fence", "burlap"],
+    defaults: {
+      colour: "mixed",
+      frame: "seeds",
       light: "day",
       sky: "none",
     },

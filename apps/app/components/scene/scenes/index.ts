@@ -16,6 +16,7 @@ import { monsoon } from "./monsoon";
 import { pizza } from "./pizza";
 import { ramen } from "./ramen";
 import { samosa } from "./samosa";
+import { sunflower } from "./sunflower";
 import { sweets } from "./sweets";
 import { tree } from "./tree";
 import type { SceneDefinition } from "./types";
@@ -43,6 +44,7 @@ export const SCENES = {
   monsoon,
   blossom,
   beach,
+  sunflower,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;
