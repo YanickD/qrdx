@@ -106,4 +106,12 @@ export const SWATCHES: Record<
     violet: ["#4a146a", "#faf6fe", "#8a3ad8"],
     noir: ["#1e1b1c", "#faf8f4", "#c89a3a"],
   },
+  eid: {
+    mixed: ["#0e3a4a", "#fbfaf4", "#f0a020"],
+    emerald: ["#0e4a30", "#f6fbf4", "#28b45a"],
+    sapphire: ["#14246a", "#f6f8fd", "#3a7af0"],
+    amethyst: ["#4a146a", "#faf6fe", "#b05af0"],
+    rose: ["#6a1030", "#fff8f6", "#e0a080"],
+    noir: ["#1e1b1c", "#faf8f4", "#c89a3a"],
+  },
 };

@@ -1917,6 +1917,10 @@
       "holi": {
         "name": "Holi colours",
         "line": "Brass plates heaped with coloured powder, with puffs of colour above them; the puffs, splashes and flowers are the code."
+      },
+      "eid": {
+        "name": "Eid lanterns",
+        "line": "A tower of brass lanterns under a crescent, with strings of stars between slender posts; the stars, crescents and little lanterns are the code."
       }
     },
     "editor": {
@@ -2052,6 +2056,14 @@
           "teal": "Teal",
           "violet": "Violet",
           "noir": "Noir"
+        },
+        "eid": {
+          "mixed": "Mixed",
+          "emerald": "Emerald",
+          "sapphire": "Sapphire",
+          "amethyst": "Amethyst",
+          "rose": "Rose gold",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2114,6 +2126,11 @@
           "splashes": "Splashes",
           "thalis": "Plates of colour",
           "bunting": "Bunting"
+        },
+        "eid": {
+          "stars": "Star tiles",
+          "arches": "Pointed arches",
+          "lanterns": "Row of lanterns"
         }
       }
     },
