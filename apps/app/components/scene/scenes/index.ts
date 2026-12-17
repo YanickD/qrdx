@@ -1,16 +1,16 @@
+import { biryani } from "./biryani";
+import { burger } from "./burger";
 import { cake } from "./cake";
+import { chai } from "./chai";
+import { diwali } from "./diwali";
+import { dosa } from "./dosa";
 import { flowers } from "./flowers";
 import { lighthouse } from "./lighthouse";
 import { pizza } from "./pizza";
-import { samosa } from "./samosa";
-import { tree } from "./tree";
-import { diwali } from "./diwali";
-import { biryani } from "./biryani";
-import { dosa } from "./dosa";
-import { chai } from "./chai";
-import { burger } from "./burger";
 import { ramen } from "./ramen";
+import { samosa } from "./samosa";
 import { sweets } from "./sweets";
+import { tree } from "./tree";
 import type { SceneDefinition } from "./types";
 import { village } from "./village";
 
