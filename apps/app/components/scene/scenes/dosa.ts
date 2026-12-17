@@ -144,7 +144,7 @@ const podPicture: Painter = (context, { grey }) => {
 };
 
 /** A cluster of mustard seeds. */
-const seedsPicture: Painter = (context, { ball }) => {
+const seedsPicture: Painter = (_context, { ball }) => {
   const random = speckle(31);
   for (let k = 0; k < 13; k++) {
     const a = k * 2.4;
@@ -273,7 +273,8 @@ function clothTexture(size: number, frameId: string) {
     context.stroke();
     context.restore();
     const art =
-      FRAME_ART[frameId] ?? (FRAME_ART.leaf as { ground: string; line: string });
+      FRAME_ART[frameId] ??
+      (FRAME_ART.leaf as { ground: string; line: string });
     paintBand(context, px, (length, width) => {
       context.fillStyle = art.ground;
       context.fillRect(0, 0, length, width);
@@ -436,7 +437,7 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   const LENGTH = 31;
   const TURNS = 2.4;
   const START = -0.95;
-  const TILT = 0.15;
+  const TILT = 0.05;
   const rise = along
     .clone()
     .multiplyScalar(Math.cos(TILT))
@@ -446,14 +447,12 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     -Math.sin(TILT),
   );
   const roll = new THREE.Group();
-  roll.matrix
-    .makeBasis(rise, up, near.clone().negate())
-    .setPosition(
-      near
-        .clone()
-        .multiplyScalar(-2.4 * u)
-        .add(new THREE.Vector3(0, (plateY + 0.7 + R + 1.9) * u, 0)),
-    );
+  roll.matrix.makeBasis(rise, up, near.clone().negate()).setPosition(
+    near
+      .clone()
+      .multiplyScalar(-2.4 * u)
+      .add(new THREE.Vector3(0, (plateY + 0.7 + R + 0.2) * u, 0)),
+  );
   roll.matrix.decompose(roll.position, roll.quaternion, roll.scale);
   body.add(roll);
   const radiusAt = (turn: number) => R * (1 - (0.22 * turn) / TURNS);
@@ -479,8 +478,7 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     do {
       a = START + 0.2 + rand() * (Math.PI * 2 - 0.5);
     } while (Math.cos(a) * 0.6 - Math.sin(a) * 0.8 < -0.15);
-    const r =
-      (radiusAt((a - START) / (Math.PI * 2)) * (1 + 0.1 * s) + 0.3) * u;
+    const r = (radiusAt((a - START) / (Math.PI * 2)) * (1 + 0.1 * s) + 0.3) * u;
     point
       .set(s * LENGTH * u, Math.cos(a) * r, Math.sin(a) * r)
       .applyMatrix4(roll.matrix);
@@ -495,12 +493,20 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   ) => {
     for (let i = 0; i < count; i++) {
       onRoll(((i + rand()) / count - 0.5) * 0.94);
-      put(true, point, normal, size * (0.85 + rand() * 0.3) * u, picture, colour, {
-        shape,
-      });
+      put(
+        true,
+        point,
+        normal,
+        size * (0.85 + rand() * 0.3) * u,
+        picture,
+        colour,
+        {
+          shape,
+        },
+      );
     }
   };
-  scatter(34, 2.6, ROAST, 0, 0);
+  scatter(20, 2.0, ROAST, 0, 0);
   scatter(30, 2.8, LEAF, 1, 1);
   scatter(14, 3.0, CHILLI, 2, 1);
   scatter(18, 1.7, SEEDS, 3, 0);
@@ -616,13 +622,34 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
       1,
       28,
     );
-    part(set, new THREE.CylinderGeometry(0.95, 0.95, 0.05, 24), coffee, 0, 3.14, 0);
-    part(set, new THREE.CylinderGeometry(0.7, 0.7, 0.06, 20), froth, 0.1, 3.16, 0);
+    part(
+      set,
+      new THREE.CylinderGeometry(0.95, 0.95, 0.05, 24),
+      coffee,
+      0,
+      3.14,
+      0,
+    );
+    part(
+      set,
+      new THREE.CylinderGeometry(0.7, 0.7, 0.06, 20),
+      froth,
+      0.1,
+      3.16,
+      0,
+    );
     steam = steamOver(set, 0, 3.9, 0, 2.6 * u);
   }
   {
     const set = kit.prop(PROPS[1][0], PROPS[1][1], 0.3, 1.2);
-    part(set, new THREE.CylinderGeometry(3.3, 2.9, 0.16, 40), steel, 0, 0.08, 0);
+    part(
+      set,
+      new THREE.CylinderGeometry(3.3, 2.9, 0.16, 40),
+      steel,
+      0,
+      0.08,
+      0,
+    );
     const mat = part(
       set,
       new THREE.CylinderGeometry(2.7, 2.7, 0.05, 6),
@@ -669,7 +696,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
       1,
       32,
     );
-    part(set, new THREE.CylinderGeometry(1.86, 1.86, 0.05, 28), sambar, 0, 2.3, 0);
+    part(
+      set,
+      new THREE.CylinderGeometry(1.86, 1.86, 0.05, 28),
+      sambar,
+      0,
+      2.3,
+      0,
+    );
     for (let j = 0; j < 5; j++) {
       part(
         set,
@@ -772,7 +806,7 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     palettes: PALETTES,
     side,
     trim,
-    top: (plateY + 0.7 + R * 2 + 1.9 + LENGTH * 0.5 * Math.sin(TILT) + 2.6) * u,
+    top: (plateY + 0.7 + R * 2 + 0.2 + LENGTH * 0.5 * Math.sin(TILT) + 2.6) * u,
     eyePiece: (cell) => ({
       picture: VADA,
       colour: (cell.x + cell.y) % 2 ? 0 : 4,

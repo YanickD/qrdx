@@ -1905,6 +1905,10 @@
       "biryani": {
         "name": "Biryani",
         "line": "A copper handi heaped with saffron rice and boiled eggs, raita and salan beside it; the fried onions, mint and spices are the code."
+      },
+      "dosa": {
+        "name": "Masala dosa",
+        "line": "A long crisp dosa across a banana leaf, with sambar, chutneys and a tumbler of filter coffee; the curry leaves, chillies and vadas are the code."
       }
     },
     "editor": {
@@ -2016,6 +2020,14 @@
           "masala": "Masala",
           "indigo": "Indigo",
           "noir": "Noir"
+        },
+        "dosa": {
+          "mixed": "Mixed",
+          "ghee": "Ghee roast",
+          "leaf": "Curry leaf",
+          "chilli": "Red chilli",
+          "coffee": "Filter coffee",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2063,6 +2075,11 @@
           "cloth": "Red cloth",
           "lattice": "Teal lattice",
           "petals": "Rose petals"
+        },
+        "dosa": {
+          "leaf": "Banana leaf",
+          "kolam": "Kolam",
+          "steel": "Steel"
         }
       }
     },

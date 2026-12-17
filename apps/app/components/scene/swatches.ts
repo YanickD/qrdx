@@ -82,4 +82,12 @@ export const SWATCHES: Record<
     indigo: ["#1c2458", "#f6f8fd", "#5a3a14"],
     noir: ["#1e1c1a", "#faf6ee", "#c8a05a"],
   },
+  dosa: {
+    mixed: ["#6a4410", "#fdf8ec", "#3f8f36"],
+    ghee: ["#6b4a00", "#fef6e0", "#e6a644"],
+    leaf: ["#1f3d1a", "#f5fbee", "#4a9a3c"],
+    chilli: ["#6a1a10", "#fdf2ec", "#b8321c"],
+    coffee: ["#4a2c14", "#fbf5ea", "#d8c08a"],
+    noir: ["#1e1c1a", "#faf6ee", "#d6d8dc"],
+  },
 };

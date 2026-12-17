@@ -6,6 +6,7 @@ import { samosa } from "./samosa";
 import { tree } from "./tree";
 import { diwali } from "./diwali";
 import { biryani } from "./biryani";
+import { dosa } from "./dosa";
 import type { SceneDefinition } from "./types";
 import { village } from "./village";
 
@@ -19,6 +20,7 @@ export const SCENES = {
   pizza,
   diwali,
   biryani,
+  dosa,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;
