@@ -82,6 +82,10 @@ import {
 // The docs: search_docs and read_docs_page (./docs.ts)
 import { DOCS_MCP_INSTRUCTIONS, registerDocsTools } from "./docs";
 import {
+  ENTERPRISE_WIFI_REFUSAL,
+  isEnterpriseWifiPayload,
+} from "./enterprise-wifi";
+import {
   buildEmailPayload,
   buildGeoPayload,
   buildMecardPayload,
@@ -693,6 +697,10 @@ export function registerQrTools(
       _meta: QR_CARD_TOOL_META,
     },
     async (input, ctx) => {
+      // A person's Wi-Fi sign-in typed out as data (./enterprise-wifi.ts).
+      if (isEnterpriseWifiPayload(input.data)) {
+        return { isError: true, content: [text(ENTERPRISE_WIFI_REFUSAL)] };
+      }
       let result: Awaited<ReturnType<typeof generateQrCode>>;
       try {
         result = await generateQrCode(input, ctx);
@@ -814,7 +822,7 @@ export function registerQrTools(
     {
       title: "Wi-Fi QR payload",
       description:
-        "Build a Wi-Fi network payload (WIFI:T:WPA;S:...;P:...;;) that phones join when scanned: WPA/WPA2 (and WPA2/WPA3 transition) networks, WPA3-only (T:SAE), WEP or open ones. WPA2/WPA3-Enterprise networks (T:WPA2-EAP with the EAP method and identity) are read by ZXing-based scanner apps, not by phone camera apps. Pass the result as `data` to generate_qr_code.",
+        "Build a Wi-Fi network payload (WIFI:T:WPA;S:...;P:...;;) that phones join when scanned: WPA/WPA2 (and WPA2/WPA3 transition) networks, WPA3-only (T:SAE), WEP or open ones, from the network's name and its shared password. Not for WPA2/WPA3-Enterprise (802.1X) networks. Pass the result as `data` to generate_qr_code.",
       inputSchema: wifiPayloadSchema,
       annotations: { ...readOnly, title: "Wi-Fi QR payload" },
     },
