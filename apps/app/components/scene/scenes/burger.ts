@@ -345,20 +345,22 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
       u,
       48,
     );
+  /** Heights in the stack, stretched above the bottom bun so that it stands tall */
+  const at = (y: number) => 2.9 + (y - 2.9) * 1.45;
   disc(bun, 8.2, 0.8, 2.9, 0.7);
   disc(crumb, 7.9, 2.9, 3.05, 0.05);
-  part(body, ruffle(9.5 * u, 13), lettuce, 0, 3.3 * u, 0);
-  disc(patty, 8.3, 3.3, 5.0);
-  part(body, drape(15.6 * u, 8.25 * u), cheese, 0, 5.08 * u, 0).rotation.y =
+  part(body, ruffle(9.5 * u, 13), lettuce, 0, at(3.3) * u, 0);
+  disc(patty, 8.3, at(3.3), at(5.0));
+  part(body, drape(15.6 * u, 8.25 * u), cheese, 0, at(5.08) * u, 0).rotation.y =
     0.4;
-  disc(crumb, 6.5, 5.1, 6.4, 0.2);
-  disc(patty, 8.1, 6.4, 8.0);
-  part(body, drape(15.2 * u, 8.05 * u), cheese, 0, 8.08 * u, 0).rotation.y =
+  disc(crumb, 6.5, at(5.1), at(6.4), 0.2);
+  disc(patty, 8.1, at(6.4), at(8.0));
+  part(body, drape(15.2 * u, 8.05 * u), cheese, 0, at(8.08) * u, 0).rotation.y =
     1.15;
-  part(body, ruffle(9.2 * u, 11), lettuce, 0, 8.75 * u, 0).rotation.y = 0.5;
+  part(body, ruffle(9.2 * u, 11), lettuce, 0, at(8.75) * u, 0).rotation.y = 0.5;
   // The top bun: a dome, a little askew
   const crown = new THREE.Group();
-  crown.position.set(0.3 * u, 8.7 * u, -0.2 * u);
+  crown.position.set(0.3 * u, at(8.7) * u, -0.2 * u);
   crown.rotation.set(0.05, 0, -0.07);
   body.add(crown);
   const dome = part(
@@ -382,10 +384,10 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   // The pick through it: an olive and a small tomato
   part(
     crown,
-    new THREE.CylinderGeometry(0.1 * u, 0.1 * u, 8 * u, 6),
+    new THREE.CylinderGeometry(0.1 * u, 0.1 * u, 7 * u, 6),
     steel,
     0,
-    8.5 * u,
+    7.5 * u,
     0,
   );
   const fruit = part(
@@ -393,13 +395,13 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     new THREE.SphereGeometry(1.0 * u, 16, 12),
     olive,
     0,
-    9.6 * u,
+    8.6 * u,
     0,
   );
   fruit.scale.y = 1.25;
-  part(crown, new THREE.SphereGeometry(0.4 * u, 10, 8), red, 0, 10.75 * u, 0);
-  part(crown, new THREE.SphereGeometry(1.15 * u, 16, 12), red, 0, 7.0 * u, 0);
-  part(crown, new THREE.SphereGeometry(0.3 * u, 8, 6), steel, 0, 12.6 * u, 0);
+  part(crown, new THREE.SphereGeometry(0.4 * u, 10, 8), red, 0, 9.75 * u, 0);
+  part(crown, new THREE.SphereGeometry(1.15 * u, 16, 12), red, 0, 6.4 * u, 0);
+  part(crown, new THREE.SphereGeometry(0.3 * u, 8, 6), steel, 0, 11.0 * u, 0);
 
   // ---- What pokes out between the layers
   const point = new THREE.Vector3();
@@ -420,7 +422,7 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
       const a = (i / count) * Math.PI * 2 + turn + (rand() - 0.5) * 0.12;
       point.set(
         Math.cos(a) * r * u,
-        (y + (rand() - 0.5) * 0.2) * u,
+        (at(y) + (rand() - 0.5) * 0.2) * u,
         Math.sin(a) * r * u,
       );
       normal.set(Math.cos(a), up + (rand() - 0.5) * 0.2, Math.sin(a));
