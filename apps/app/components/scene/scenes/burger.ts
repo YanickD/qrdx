@@ -21,7 +21,6 @@ import {
   atlasTexture,
   createPieceKit,
   domeShape,
-  FRONT,
   type KitPalette,
   paintBand,
   reliefShape,
@@ -282,8 +281,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   const bun = standard(0xd8_94_3c, { roughness: 0.5 });
   const crumb = standard(0xf6_e2_b0, { roughness: 0.85 });
   const patty = standard(0x4e_2c_18, { roughness: 0.92 });
-  const cheese = standard(0xf8_b8_2c, { roughness: 0.4, side: THREE.DoubleSide });
-  const lettuce = standard(0x6a_b0_3a, { roughness: 0.55, side: THREE.DoubleSide });
+  const cheese = standard(0xf8_b8_2c, {
+    roughness: 0.4,
+    side: THREE.DoubleSide,
+  });
+  const lettuce = standard(0x6a_b0_3a, {
+    roughness: 0.55,
+    side: THREE.DoubleSide,
+  });
   const steel = standard(0xdc_e0_e6, { metalness: 0.9, roughness: 0.24 });
   const olive = standard(0x5a_7a_22, { roughness: 0.35 });
   const red = standard(0xc8_28_1e, { roughness: 0.4 });
@@ -344,10 +349,12 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   disc(crumb, 7.9, 2.9, 3.05, 0.05);
   part(body, ruffle(9.5 * u, 13), lettuce, 0, 3.3 * u, 0);
   disc(patty, 8.3, 3.3, 5.0);
-  part(body, drape(15.6 * u, 8.25 * u), cheese, 0, 5.08 * u, 0).rotation.y = 0.4;
+  part(body, drape(15.6 * u, 8.25 * u), cheese, 0, 5.08 * u, 0).rotation.y =
+    0.4;
   disc(crumb, 6.5, 5.1, 6.4, 0.2);
   disc(patty, 8.1, 6.4, 8.0);
-  part(body, drape(15.2 * u, 8.05 * u), cheese, 0, 8.08 * u, 0).rotation.y = 1.15;
+  part(body, drape(15.2 * u, 8.05 * u), cheese, 0, 8.08 * u, 0).rotation.y =
+    1.15;
   part(body, ruffle(9.2 * u, 11), lettuce, 0, 8.75 * u, 0).rotation.y = 0.5;
   // The top bun: a dome, a little askew
   const crown = new THREE.Group();
@@ -363,11 +370,32 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     0,
   );
   dome.scale.set(8.4 * u, 5.3 * u, 8.4 * u);
-  part(crown, new THREE.CylinderGeometry(8.4 * u, 8.0 * u, 0.5 * u, 48), bun, 0, 0, 0);
+  part(
+    crown,
+    new THREE.CylinderGeometry(8.4 * u, 8.0 * u, 0.5 * u, 48),
+    bun,
+    0,
+    0,
+    0,
+  );
   crown.updateMatrix();
   // The pick through it: an olive and a small tomato
-  part(crown, new THREE.CylinderGeometry(0.1 * u, 0.1 * u, 8 * u, 6), steel, 0, 8.5 * u, 0);
-  const fruit = part(crown, new THREE.SphereGeometry(1.0 * u, 16, 12), olive, 0, 9.6 * u, 0);
+  part(
+    crown,
+    new THREE.CylinderGeometry(0.1 * u, 0.1 * u, 8 * u, 6),
+    steel,
+    0,
+    8.5 * u,
+    0,
+  );
+  const fruit = part(
+    crown,
+    new THREE.SphereGeometry(1.0 * u, 16, 12),
+    olive,
+    0,
+    9.6 * u,
+    0,
+  );
   fruit.scale.y = 1.25;
   part(crown, new THREE.SphereGeometry(0.4 * u, 10, 8), red, 0, 10.75 * u, 0);
   part(crown, new THREE.SphereGeometry(1.15 * u, 16, 12), red, 0, 7.0 * u, 0);
@@ -390,15 +418,27 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   ) => {
     for (let i = 0; i < count; i++) {
       const a = (i / count) * Math.PI * 2 + turn + (rand() - 0.5) * 0.12;
-      point.set(Math.cos(a) * r * u, (y + (rand() - 0.5) * 0.2) * u, Math.sin(a) * r * u);
+      point.set(
+        Math.cos(a) * r * u,
+        (y + (rand() - 0.5) * 0.2) * u,
+        Math.sin(a) * r * u,
+      );
       normal.set(Math.cos(a), up + (rand() - 0.5) * 0.2, Math.sin(a));
-      put(true, point, normal, size * (0.9 + rand() * 0.2) * u, picture, colour, {
-        shape,
-        spin:
-          picture === DRIP || picture === LETTUCE
-            ? (rand() - 0.5) * 0.4
-            : undefined,
-      });
+      put(
+        true,
+        point,
+        normal,
+        size * (0.9 + rand() * 0.2) * u,
+        picture,
+        colour,
+        {
+          shape,
+          spin:
+            picture === DRIP || picture === LETTUCE
+              ? (rand() - 0.5) * 0.4
+              : undefined,
+        },
+      );
     }
   };
   round(18, 3.1, 9.0, -0.25, 3.4, LETTUCE, 1, 1);
@@ -424,9 +464,17 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
         Math.sin(tilt) * Math.sin(a) * 8.4 * u,
       )
       .applyMatrix4(crown.matrix);
-    put(false, point, normal.transformDirection(crown.matrix), 1.0 * u, LETTUCE, 0, {
-      shape: 0,
-    });
+    put(
+      false,
+      point,
+      normal.transformDirection(crown.matrix),
+      1.0 * u,
+      LETTUCE,
+      0,
+      {
+        shape: 0,
+      },
+    );
   }
 
   // ---- Pickles, tomato, onion, lettuce and chips strewn out to the frame, as many as the code still needs
@@ -522,7 +570,8 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
       [1.3, 7.5],
       [0.8, 8.2],
     ] as const) {
-      part(set, new THREE.SphereGeometry(r, 16, 10), cream, 0, y, 0).scale.y = 0.7;
+      part(set, new THREE.SphereGeometry(r, 16, 10), cream, 0, y, 0).scale.y =
+        0.7;
     }
     part(set, new THREE.SphereGeometry(0.55, 14, 10), red, 0.1, 8.95, 0);
     const straw = part(
@@ -537,7 +586,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   }
   {
     const set = kit.prop(PROPS[2][0], PROPS[2][1], 0.4, 1.2);
-    part(set, new THREE.CylinderGeometry(3.0, 2.7, 0.16, 6), wood, 0, 0.08, 0).scale.z = 0.75;
+    part(
+      set,
+      new THREE.CylinderGeometry(3.0, 2.7, 0.16, 6),
+      wood,
+      0,
+      0.08,
+      0,
+    ).scale.z = 0.75;
     bowl(kit, set, -1.2, 0, china, red, 1.15, 0.95);
     bowl(kit, set, 1.3, 0.2, china, mustard, 1.15, 0.95);
     for (let k = 0; k < 4; k++) {
@@ -555,7 +611,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
 
   // ---- The finder eyes: a small bun inside each square of pickles and tomato
   atEyes(kit, (to) => {
-    part(to, new THREE.CylinderGeometry(1.46, 1.4, 0.5, 24), kit.eyeDark[1], 0, 0.25, 0);
+    part(
+      to,
+      new THREE.CylinderGeometry(1.46, 1.4, 0.5, 24),
+      kit.eyeDark[1],
+      0,
+      0.25,
+      0,
+    );
     part(
       to,
       new THREE.SphereGeometry(1.44, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2),
@@ -569,7 +632,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   // ---- The frame's things on the painted band
   if (frameId === "sauces") {
     atCorners(kit, (to, k) => {
-      part(to, new THREE.SphereGeometry(0.8, 16, 12), k % 2 ? mustard : red, 0, 0.6, 0);
+      part(
+        to,
+        new THREE.SphereGeometry(0.8, 16, 12),
+        k % 2 ? mustard : red,
+        0,
+        0.6,
+        0,
+      );
     });
   } else if (frameId === "bun") {
     const seed = new THREE.SphereGeometry(0.2, 8, 6);
@@ -583,7 +653,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
       });
     }
     atCorners(kit, (to) => {
-      part(to, new THREE.CylinderGeometry(0.85, 0.85, 0.24, 20), olive, 0, 0.12, 0);
+      part(
+        to,
+        new THREE.CylinderGeometry(0.85, 0.85, 0.24, 20),
+        olive,
+        0,
+        0.12,
+        0,
+      );
     });
   } else {
     bandRails(kit, steel);

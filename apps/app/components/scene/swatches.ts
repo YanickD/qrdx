@@ -98,4 +98,12 @@ export const SWATCHES: Record<
     monsoon: ["#1c2458", "#f6f8fd", "#263a8a"],
     noir: ["#1e1c1a", "#faf6ee", "#c8c8c8"],
   },
+  burger: {
+    mixed: ["#5a3410", "#fef9f0", "#c8281e"],
+    classic: ["#5a3410", "#fef6e2", "#f8b82c"],
+    garden: ["#24481a", "#f6fbee", "#6ab03a"],
+    ketchup: ["#6a1410", "#fdf2ec", "#c8281e"],
+    smoky: ["#2a262c", "#f7f6f9", "#f2b85a"],
+    noir: ["#1e1c1a", "#faf6ee", "#c8a060"],
+  },
 };

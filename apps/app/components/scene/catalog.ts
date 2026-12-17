@@ -15,6 +15,7 @@ export const HERO_IDS = [
   "biryani",
   "dosa",
   "chai",
+  "burger",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -152,6 +153,16 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "mixed",
       frame: "awning",
+      light: "day",
+      sky: "none",
+    },
+  },
+  burger: {
+    colours: ["mixed", "classic", "garden", "ketchup", "smoky", "noir"],
+    frames: ["diner", "sauces", "bun"],
+    defaults: {
+      colour: "mixed",
+      frame: "diner",
       light: "day",
       sky: "none",
     },
