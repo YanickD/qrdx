@@ -149,9 +149,30 @@ function clothTexture(size: number, frameId: string) {
         (row + col) % 2 ? "rgba(200,70,120,0.15)" : "rgba(214,160,60,0.22)";
       context.beginPath();
       context.moveTo(0, unit * 0.7);
-      context.bezierCurveTo(-unit * 0.75, unit * 0.2, -unit * 0.5, -unit * 0.7, 0, -unit * 0.55);
-      context.bezierCurveTo(unit * 0.5, -unit * 0.45, unit * 0.3, unit * 0.05, unit * 0.45, unit * 0.45);
-      context.bezierCurveTo(unit * 0.3, unit * 0.3, unit * 0.1, unit * 0.45, 0, unit * 0.7);
+      context.bezierCurveTo(
+        -unit * 0.75,
+        unit * 0.2,
+        -unit * 0.5,
+        -unit * 0.7,
+        0,
+        -unit * 0.55,
+      );
+      context.bezierCurveTo(
+        unit * 0.5,
+        -unit * 0.45,
+        unit * 0.3,
+        unit * 0.05,
+        unit * 0.45,
+        unit * 0.45,
+      );
+      context.bezierCurveTo(
+        unit * 0.3,
+        unit * 0.3,
+        unit * 0.1,
+        unit * 0.45,
+        0,
+        unit * 0.7,
+      );
       context.fill();
     });
     // The thalis' rings left on the silk at the middle, in pale gold
@@ -163,7 +184,8 @@ function clothTexture(size: number, frameId: string) {
       [1.2, 2],
     ]);
     const art =
-      FRAME_ART[frameId] ?? (FRAME_ART.zari as { ground: string; line: string });
+      FRAME_ART[frameId] ??
+      (FRAME_ART.zari as { ground: string; line: string });
     paintBand(context, px, (length, width) => {
       context.fillStyle = art.ground;
       context.fillRect(0, 0, length, width);
@@ -191,7 +213,9 @@ function clothTexture(size: number, frameId: string) {
           { length: Math.ceil(length / (unit * 1.2)) + 1 },
           (_, i) => i * unit * 1.2,
         ).entries()) {
-          context.fillStyle = ["#6a9a3a", "#d8607e", "#e8a83a"][k % 3] as string;
+          context.fillStyle = ["#6a9a3a", "#d8607e", "#e8a83a"][
+            k % 3
+          ] as string;
           context.beginPath();
           context.moveTo(x, width * 0.16);
           context.lineTo(x + unit * 0.5, width * 0.5);
@@ -200,7 +224,12 @@ function clothTexture(size: number, frameId: string) {
           context.closePath();
           context.fill();
           context.fillStyle = "rgba(255,255,255,0.8)";
-          context.fillRect(x - unit * 0.12, width * 0.5 - unit * 0.12, unit * 0.24, unit * 0.24);
+          context.fillRect(
+            x - unit * 0.12,
+            width * 0.5 - unit * 0.12,
+            unit * 0.24,
+            unit * 0.24,
+          );
         }
         context.fillStyle = art.line;
         context.fillRect(0, 0, length, 3);
@@ -213,7 +242,10 @@ function clothTexture(size: number, frameId: string) {
         context.lineWidth = 2.5;
         context.beginPath();
         for (let x = 0; x < length + unit; x += unit * 0.5) {
-          context.lineTo(x, width * (Math.round(x / (unit * 0.5)) % 2 ? 0.26 : 0.74));
+          context.lineTo(
+            x,
+            width * (Math.round(x / (unit * 0.5)) % 2 ? 0.26 : 0.74),
+          );
         }
         context.stroke();
         paintDotRows(context, length, width, art.line, unit * 0.5, unit * 0.07);
@@ -252,7 +284,7 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   const { body, part, put, rand, u } = kit;
 
   // ---- Materials
-  const metal = standard(0xdc_df_e4, { metalness: 0.9, roughness: 0.22 });
+  const metal = standard(0xe8_ea_ee, { metalness: 0.62, roughness: 0.26 });
   metal.side = THREE.DoubleSide;
   const leaf = standard(0xf2_f4_f6, { metalness: 0.9, roughness: 0.3 });
   const heart = standard(0xe0_90_28, { roughness: 0.8 });
@@ -334,11 +366,23 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   ) => {
     for (let i = 0; i < count; i++) {
       const a = (i / count) * Math.PI * 2 + turn + (rand() - 0.5) * 0.1;
-      point.set(Math.cos(a) * r * u, (y + (rand() - 0.5) * 0.15) * u, Math.sin(a) * r * u);
+      point.set(
+        Math.cos(a) * r * u,
+        (y + (rand() - 0.5) * 0.15) * u,
+        Math.sin(a) * r * u,
+      );
       normal.set(Math.cos(a) * lean, 1, Math.sin(a) * lean);
-      put(deep, point, normal, size * (0.92 + rand() * 0.16) * u, picture, colour, {
-        shape,
-      });
+      put(
+        deep,
+        point,
+        normal,
+        size * (0.92 + rand() * 0.16) * u,
+        picture,
+        colour,
+        {
+          shape,
+        },
+      );
     }
   };
   // The lowest thali: jalebis round the edge, barfi inside them
@@ -373,7 +417,8 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     if (r < 0.26) return { picture: PETAL, colour: 4, shape: 2 };
     if (r < 0.46) return { picture: JALEBI, colour: 0, shape: 0 };
     if (r < 0.64) return { picture: LADDOO, colour: 1, shape: 1 };
-    if (r < 0.82) return { picture: BARFI, colour: rand() < 0.6 ? 3 : 4, shape: 0 };
+    if (r < 0.82)
+      return { picture: BARFI, colour: rand() < 0.6 ? 3 : 4, shape: 0 };
     return { picture: JAMUN, colour: 2, shape: 1 };
   });
 
@@ -391,7 +436,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   // ---- Beside it: gulab jamun in syrup, an open box of barfi, a plate of kaju katli
   {
     const set = kit.prop(PROPS[0][0], PROPS[0][1], 0.2, 1.25);
-    part(set, new THREE.CylinderGeometry(3.2, 2.8, 0.14, 40), metal, 0, 0.07, 0);
+    part(
+      set,
+      new THREE.CylinderGeometry(3.2, 2.8, 0.14, 40),
+      metal,
+      0,
+      0.07,
+      0,
+    );
     bowl(kit, set, 0, 0, metal, syrup, 2.6, 1.7);
     for (let k = 0; k < 6; k++) {
       const a = k * 1.05;
@@ -418,8 +470,15 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     const set = kit.prop(PROPS[1][0], PROPS[1][1], 0.5, 1.2);
     part(set, new THREE.BoxGeometry(5.4, 1.0, 5.4), paint, 0, 0.5, 0);
     part(set, new THREE.BoxGeometry(5.0, 0.1, 5.0), card, 0, 1.02, 0);
-    const cover = part(set, new THREE.BoxGeometry(5.5, 0.3, 5.5), paint, 0, 2.6, -3.3);
-    cover.rotation.x = -1.15;
+    const cover = part(
+      set,
+      new THREE.BoxGeometry(5.5, 0.3, 5.5),
+      paint,
+      0,
+      2.6,
+      3.3,
+    );
+    cover.rotation.x = 1.15;
     for (let k = 0; k < 9; k++) {
       const x = -1.6 + (k % 3) * 1.6;
       const z = -1.6 + Math.floor(k / 3) * 1.6;
@@ -436,7 +495,14 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   }
   {
     const set = kit.prop(PROPS[2][0], PROPS[2][1], 0.4, 1.2);
-    part(set, new THREE.CylinderGeometry(3.0, 2.6, 0.16, 40), metal, 0, 0.08, 0);
+    part(
+      set,
+      new THREE.CylinderGeometry(3.0, 2.6, 0.16, 40),
+      metal,
+      0,
+      0.08,
+      0,
+    );
     for (let k = 0; k < 4; k++) {
       const one = part(
         set,

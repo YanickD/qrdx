@@ -114,4 +114,12 @@ export const SWATCHES: Record<
     spicy: ["#6a1410", "#fdf2ec", "#8a1a1a"],
     noir: ["#1e1c1a", "#faf6ee", "#f2c14e"],
   },
+  sweets: {
+    mixed: ["#7a3208", "#fef8f0", "#a81e6a"],
+    kesar: ["#7a3208", "#fef6e0", "#f09620"],
+    pista: ["#24481a", "#f5fbee", "#7aa84a"],
+    rose: ["#7a1a3a", "#fef4f4", "#f08aa8"],
+    chocolate: ["#4a2c14", "#fbf5ea", "#d8c08a"],
+    noir: ["#1e1c1a", "#faf6ee", "#d6d8dc"],
+  },
 };

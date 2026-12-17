@@ -1921,6 +1921,10 @@
       "ramen": {
         "name": "Ramen",
         "line": "A big bowl of ramen, noodles lifted on chopsticks, with egg, seaweed and steam; the pork, spring onion and mushrooms are the code."
+      },
+      "sweets": {
+        "name": "Thali of sweets",
+        "line": "Three silver thalis of jalebi, barfi, gulab jamun and a pyramid of laddoos; the sweets and rose petals are the code."
       }
     },
     "editor": {
@@ -2064,6 +2068,14 @@
           "matcha": "Matcha",
           "spicy": "Spicy",
           "noir": "Noir"
+        },
+        "sweets": {
+          "mixed": "Mixed",
+          "kesar": "Saffron",
+          "pista": "Pistachio",
+          "rose": "Rose",
+          "chocolate": "Chocolate",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2131,6 +2143,11 @@
           "waves": "Indigo waves",
           "bamboo": "Bamboo mat",
           "lacquer": "Red lacquer"
+        },
+        "sweets": {
+          "zari": "Zari border",
+          "silver": "Beaten silver",
+          "diamonds": "Barfi diamonds"
         }
       }
     },
