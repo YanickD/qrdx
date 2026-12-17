@@ -18,6 +18,7 @@ export const HERO_IDS = [
   "holi",
   "eid",
   "pongal",
+  "onam",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -187,6 +188,16 @@ export const HERO_CHOICES = {
       frame: "kolam",
       light: "day",
       sky: "none",
+    },
+  },
+  onam: {
+    colours: ["mixed", "marigold", "chethi", "leaf", "vadamalli", "noir"],
+    frames: ["kasavu", "leaf", "jasmine"],
+    defaults: {
+      colour: "mixed",
+      frame: "kasavu",
+      light: "day",
+      sky: "petals",
     },
   },
 } as const satisfies Record<

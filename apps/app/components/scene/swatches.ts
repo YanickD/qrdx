@@ -122,4 +122,12 @@ export const SWATCHES: Record<
     kumkum: ["#7a1048", "#fff6f6", "#b03a3a"],
     noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
   },
+  onam: {
+    mixed: ["#7a3208", "#fffaf0", "#d82a3a"],
+    marigold: ["#7a3208", "#fff8e6", "#f08a1c"],
+    chethi: ["#7a1030", "#fff5f0", "#d82a3a"],
+    leaf: ["#14401e", "#f8fbee", "#6ab02a"],
+    vadamalli: ["#4a146a", "#faf6fe", "#8a3ad8"],
+    noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
+  },
 };
