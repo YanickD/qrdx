@@ -252,10 +252,7 @@ export const balloons: SceneDefinition = {
         curlPicture,
       ]),
       pictures: 4,
-      shapes: [
-        domeShape(0.3, 5),
-        reliefShape((x, y) => 0.06 + 0.1 * x * y, 3),
-      ],
+      shapes: [domeShape(0.3, 5), reliefShape((x, y) => 0.06 + 0.1 * x * y, 3)],
       lift: 3.5,
       facedLift: 1.35,
       calm: 0.3,
@@ -269,7 +266,9 @@ export const balloons: SceneDefinition = {
 
     // ---- Materials
     const skins = Array.from({ length: 5 }, () => glossy(0xe8_2a_4a));
-    const wraps = Array.from({ length: 5 }, () => standard(0xe8_2a_4a, { roughness: 0.5 }));
+    const wraps = Array.from({ length: 5 }, () =>
+      standard(0xe8_2a_4a, { roughness: 0.5 }),
+    );
     const ribbon = standard(0xf6_d0_5a, { roughness: 0.35, metalness: 0.3 });
     const cord = standard(0xf4_f0_e8, { roughness: 0.8 });
     const flame = flameMaterial();
@@ -297,16 +296,70 @@ export const balloons: SceneDefinition = {
       box.position.set(x, 0, z);
       box.rotation.y = turn;
       to.add(box);
-      part(box, new THREE.BoxGeometry(wide * k, tall * k, wide * k), wrap, 0, (tall * k) / 2, 0);
-      part(box, new THREE.BoxGeometry(wide * 1.03 * k, tall * 0.16 * k, wide * 1.03 * k), wrap, 0, tall * 0.94 * k, 0);
-      part(box, new THREE.BoxGeometry(wide * 1.05 * k, tall * 1.02 * k, wide * 0.16 * k), ribbon, 0, tall * 0.51 * k, 0);
-      part(box, new THREE.BoxGeometry(wide * 0.16 * k, tall * 1.02 * k, wide * 1.05 * k), ribbon, 0, tall * 0.51 * k, 0);
+      part(
+        box,
+        new THREE.BoxGeometry(wide * k, tall * k, wide * k),
+        wrap,
+        0,
+        (tall * k) / 2,
+        0,
+      );
+      part(
+        box,
+        new THREE.BoxGeometry(
+          wide * 1.03 * k,
+          tall * 0.16 * k,
+          wide * 1.03 * k,
+        ),
+        wrap,
+        0,
+        tall * 0.94 * k,
+        0,
+      );
+      part(
+        box,
+        new THREE.BoxGeometry(
+          wide * 1.05 * k,
+          tall * 1.02 * k,
+          wide * 0.16 * k,
+        ),
+        ribbon,
+        0,
+        tall * 0.51 * k,
+        0,
+      );
+      part(
+        box,
+        new THREE.BoxGeometry(
+          wide * 0.16 * k,
+          tall * 1.02 * k,
+          wide * 1.05 * k,
+        ),
+        ribbon,
+        0,
+        tall * 0.51 * k,
+        0,
+      );
       for (const lean of [-1, 1]) {
-        const loop = part(box, new THREE.TorusGeometry(wide * 0.17 * k, wide * 0.05 * k, 6, 14), ribbon, lean * wide * 0.16 * k, (tall * 1.03 + wide * 0.13) * k, 0);
+        const loop = part(
+          box,
+          new THREE.TorusGeometry(wide * 0.17 * k, wide * 0.05 * k, 6, 14),
+          ribbon,
+          lean * wide * 0.16 * k,
+          (tall * 1.03 + wide * 0.13) * k,
+          0,
+        );
         loop.rotation.z = lean * 0.9;
         loop.scale.z = 2.4;
       }
-      part(box, new THREE.SphereGeometry(wide * 0.08 * k, 8, 6), ribbon, 0, (tall * 1.03 + wide * 0.06) * k, 0);
+      part(
+        box,
+        new THREE.SphereGeometry(wide * 0.08 * k, 8, 6),
+        ribbon,
+        0,
+        (tall * 1.03 + wide * 0.06) * k,
+        0,
+      );
       return box;
     };
 
@@ -340,8 +393,14 @@ export const balloons: SceneDefinition = {
       const r = (1.75 + rand() * 0.55) * u;
       bunch.push(
         new THREE.Vector3(0, (15.4 + Math.cos(lat) * 5.0 * shell) * u, 0)
-          .addScaledVector(across, Math.sin(lat) * Math.cos(lon) * 6.3 * shell * u)
-          .addScaledVector(toward, Math.sin(lat) * Math.sin(lon) * 4.6 * shell * u),
+          .addScaledVector(
+            across,
+            Math.sin(lat) * Math.cos(lon) * 6.3 * shell * u,
+          )
+          .addScaledVector(
+            toward,
+            Math.sin(lat) * Math.sin(lon) * 4.6 * shell * u,
+          ),
       );
       sizes.push(r);
     }
@@ -357,13 +416,29 @@ export const balloons: SceneDefinition = {
       lean.copy(at).sub(knot).normalize();
       one.quaternion.setFromUnitVectors(up, lean);
       body.add(one);
-      const skin = part(one, balloon, skins[(i * 3 + Math.floor(i / 5)) % 5] as THREE.Material);
+      const skin = part(
+        one,
+        balloon,
+        skins[(i * 3 + Math.floor(i / 5)) % 5] as THREE.Material,
+      );
       skin.scale.set(r, r * 1.2, r);
-      part(one, tie, skins[(i * 3 + Math.floor(i / 5)) % 5] as THREE.Material, 0, -r * 1.24, 0).scale.setScalar(r);
+      part(
+        one,
+        tie,
+        skins[(i * 3 + Math.floor(i / 5)) % 5] as THREE.Material,
+        0,
+        -r * 1.24,
+        0,
+      ).scale.setScalar(r);
       const from = at.clone().addScaledVector(lean, -r * 1.3);
       part(
         body,
-        new THREE.TubeGeometry(new THREE.LineCurve3(knot, from), 1, 0.035 * u, 4),
+        new THREE.TubeGeometry(
+          new THREE.LineCurve3(knot, from),
+          1,
+          0.035 * u,
+          4,
+        ),
         cord,
       ).castShadow = false;
     }
@@ -380,16 +455,25 @@ export const balloons: SceneDefinition = {
         .addScaledVector(toward, 0.9)
         .normalize();
       const picture = [DISC, STAR, CURL, STAR][i % 4] as number;
-      put(true, point, normal, (1.0 + rand() * 0.5) * u, picture, Math.floor(rand() * 5), {
-        shape: picture === CURL ? 1 : 0,
-        spin: rand() * 6,
-      });
+      put(
+        true,
+        point,
+        normal,
+        (1.0 + rand() * 0.5) * u,
+        picture,
+        Math.floor(rand() * 5),
+        {
+          shape: picture === CURL ? 1 : 0,
+          spin: rand() * 6,
+        },
+      );
     }
 
     // ---- Confetti, curls of ribbon and small balloons across the floor
     fillFloor(kit, PROPS, 8.2 * u, 1.9 * u, (x, z, room) => {
       const pick = rand();
-      const picture = pick < 0.32 ? DISC : pick < 0.6 ? STAR : pick < 0.8 ? CURL : BALLOON;
+      const picture =
+        pick < 0.32 ? DISC : pick < 0.6 ? STAR : pick < 0.8 ? CURL : BALLOON;
       point.set(x, picture === BALLOON ? 0.1 : 0.06, z);
       put(
         true,
@@ -405,30 +489,97 @@ export const balloons: SceneDefinition = {
     // ---- Glossy beads at the gifts' feet
     kit.hang((i, radius) => {
       const a = FRONT + (i % 2 ? 1 : -1) * (0.42 + Math.floor(i / 2) * 0.3);
-      return new THREE.Vector3(Math.cos(a) * 7.4 * u, radius, Math.sin(a) * 7.4 * u);
+      return new THREE.Vector3(
+        Math.cos(a) * 7.4 * u,
+        radius,
+        Math.sin(a) * 7.4 * u,
+      );
     });
 
     // ---- Beside it: a cake with candles, party hats and a horn, cupcakes on a stand
     const wicks: THREE.Mesh[] = [];
     {
       const set = kit.prop(PROPS[0][0], PROPS[0][1], 0.2, 1.2);
-      part(set, new THREE.CylinderGeometry(3.0, 3.0, 0.16, 32), plate, 0, 0.5, 0);
-      part(set, new THREE.CylinderGeometry(0.9, 1.5, 0.5, 20), plate, 0, 0.25, 0);
-      part(set, new THREE.CylinderGeometry(2.4, 2.4, 1.7, 32), sponge, 0, 1.45, 0);
-      part(set, new THREE.CylinderGeometry(2.46, 2.46, 0.5, 32), icing, 0, 2.2, 0);
-      part(set, new THREE.CylinderGeometry(1.6, 1.6, 1.4, 28), sponge, 0, 3.1, 0);
-      part(set, new THREE.CylinderGeometry(1.66, 1.66, 0.45, 28), icing, 0, 3.7, 0);
+      part(
+        set,
+        new THREE.CylinderGeometry(3.0, 3.0, 0.16, 32),
+        plate,
+        0,
+        0.5,
+        0,
+      );
+      part(
+        set,
+        new THREE.CylinderGeometry(0.9, 1.5, 0.5, 20),
+        plate,
+        0,
+        0.25,
+        0,
+      );
+      part(
+        set,
+        new THREE.CylinderGeometry(2.4, 2.4, 1.7, 32),
+        sponge,
+        0,
+        1.45,
+        0,
+      );
+      part(
+        set,
+        new THREE.CylinderGeometry(2.46, 2.46, 0.5, 32),
+        icing,
+        0,
+        2.2,
+        0,
+      );
+      part(
+        set,
+        new THREE.CylinderGeometry(1.6, 1.6, 1.4, 28),
+        sponge,
+        0,
+        3.1,
+        0,
+      );
+      part(
+        set,
+        new THREE.CylinderGeometry(1.66, 1.66, 0.45, 28),
+        icing,
+        0,
+        3.7,
+        0,
+      );
       for (let k = 0; k < 14; k++) {
         const a = (k / 14) * Math.PI * 2;
-        const drip = part(set, new THREE.SphereGeometry(0.3, 8, 6), icing, Math.cos(a) * 2.42, 1.86 - (k % 2) * 0.22, Math.sin(a) * 2.42);
+        const drip = part(
+          set,
+          new THREE.SphereGeometry(0.3, 8, 6),
+          icing,
+          Math.cos(a) * 2.42,
+          1.86 - (k % 2) * 0.22,
+          Math.sin(a) * 2.42,
+        );
         drip.scale.y = 1.5 + (k % 3) * 0.3;
-        part(set, new THREE.SphereGeometry(0.24, 8, 6), wraps[k % 5] as THREE.Material, Math.cos(a) * 2.0, 2.56, Math.sin(a) * 2.0);
+        part(
+          set,
+          new THREE.SphereGeometry(0.24, 8, 6),
+          wraps[k % 5] as THREE.Material,
+          Math.cos(a) * 2.0,
+          2.56,
+          Math.sin(a) * 2.0,
+        );
       }
       for (let k = 0; k < 6; k++) {
         const a = (k / 6) * Math.PI * 2 + 0.3;
         const x = Math.cos(a) * 1.0;
         const z = Math.sin(a) * 1.0;
-        part(set, new THREE.CylinderGeometry(0.09, 0.09, 1.1, 6), wraps[(k + 1) % 5] as THREE.Material, x, 4.45, z);
+        part(
+          set,
+          new THREE.CylinderGeometry(0.09, 0.09, 1.1, 6),
+          wraps[(k + 1) % 5] as THREE.Material,
+          x,
+          4.45,
+          z,
+        );
         const wick = part(set, flameShape(0.17), flame, x, 5.3, z);
         wick.castShadow = false;
         wicks.push(wick);
@@ -436,51 +587,151 @@ export const balloons: SceneDefinition = {
     }
     {
       const set = kit.prop(PROPS[1][0], PROPS[1][1], 0.2, 1.2);
-      for (const [k, [x, z, tall, tilt]] of ([
-        [-1.2, -0.3, 4.0, 0],
-        [1.5, 0.6, 3.2, 0.16],
-      ] as const).entries()) {
+      for (const [k, [x, z, tall, tilt]] of (
+        [
+          [-1.2, -0.3, 4.0, 0],
+          [1.5, 0.6, 3.2, 0.16],
+        ] as const
+      ).entries()) {
         const hat = new THREE.Group();
         hat.position.set(x, 0, z);
         hat.rotation.z = tilt;
         set.add(hat);
-        part(hat, new THREE.ConeGeometry(1.4, tall, 24), wraps[k ? 3 : 1] as THREE.Material, 0, tall / 2, 0);
+        part(
+          hat,
+          new THREE.ConeGeometry(1.4, tall, 24),
+          wraps[k ? 3 : 1] as THREE.Material,
+          0,
+          tall / 2,
+          0,
+        );
         for (const y of [0.25, 0.5, 0.75]) {
-          part(hat, new THREE.TorusGeometry(1.4 * (1 - y) + 0.02, 0.09, 6, 24), ribbon, 0, tall * y, 0).rotation.x = Math.PI / 2;
+          part(
+            hat,
+            new THREE.TorusGeometry(1.4 * (1 - y) + 0.02, 0.09, 6, 24),
+            ribbon,
+            0,
+            tall * y,
+            0,
+          ).rotation.x = Math.PI / 2;
         }
-        part(hat, new THREE.TorusGeometry(1.4, 0.14, 6, 24), ribbon, 0, 0.1, 0).rotation.x = Math.PI / 2;
-        part(hat, new THREE.IcosahedronGeometry(0.44, 1), icing, 0, tall + 0.2, 0);
+        part(
+          hat,
+          new THREE.TorusGeometry(1.4, 0.14, 6, 24),
+          ribbon,
+          0,
+          0.1,
+          0,
+        ).rotation.x = Math.PI / 2;
+        part(
+          hat,
+          new THREE.IcosahedronGeometry(0.44, 1),
+          icing,
+          0,
+          tall + 0.2,
+          0,
+        );
       }
       // A party horn laid in front
-      const horn = part(set, new THREE.ConeGeometry(0.6, 3.0, 14, 1, true), wraps[2] as THREE.Material, 0.2, 0.6, 2.6);
+      const horn = part(
+        set,
+        new THREE.ConeGeometry(0.6, 3.0, 14, 1, true),
+        wraps[2] as THREE.Material,
+        0.2,
+        0.6,
+        2.6,
+      );
       horn.rotation.z = Math.PI / 2;
       (horn.material as THREE.Material).side = THREE.DoubleSide;
-      part(set, new THREE.TorusGeometry(0.6, 0.08, 6, 16), ribbon, -1.3, 0.6, 2.6).rotation.y = Math.PI / 2;
+      part(
+        set,
+        new THREE.TorusGeometry(0.6, 0.08, 6, 16),
+        ribbon,
+        -1.3,
+        0.6,
+        2.6,
+      ).rotation.y = Math.PI / 2;
     }
     {
       const set = kit.prop(PROPS[2][0], PROPS[2][1], 0.1, 1.15);
-      part(set, new THREE.CylinderGeometry(3.0, 3.0, 0.14, 32), plate, 0, 1.3, 0);
-      part(set, new THREE.CylinderGeometry(0.3, 0.3, 1.2, 12), plate, 0, 0.7, 0);
-      part(set, new THREE.CylinderGeometry(1.5, 1.7, 0.2, 24), plate, 0, 0.1, 0);
+      part(
+        set,
+        new THREE.CylinderGeometry(3.0, 3.0, 0.14, 32),
+        plate,
+        0,
+        1.3,
+        0,
+      );
+      part(
+        set,
+        new THREE.CylinderGeometry(0.3, 0.3, 1.2, 12),
+        plate,
+        0,
+        0.7,
+        0,
+      );
+      part(
+        set,
+        new THREE.CylinderGeometry(1.5, 1.7, 0.2, 24),
+        plate,
+        0,
+        0.1,
+        0,
+      );
       for (let k = 0; k < 6; k++) {
         const a = (k / 6) * Math.PI * 2;
         const d = k === 5 ? 0 : 1.9;
         const x = Math.cos(a) * d;
         const z = Math.sin(a) * d;
-        part(set, new THREE.CylinderGeometry(0.62, 0.46, 0.7, 14), wraps[k % 5] as THREE.Material, x, 1.72, z);
-        const top = part(set, new THREE.SphereGeometry(0.66, 12, 10), icing, x, 2.1, z);
+        part(
+          set,
+          new THREE.CylinderGeometry(0.62, 0.46, 0.7, 14),
+          wraps[k % 5] as THREE.Material,
+          x,
+          1.72,
+          z,
+        );
+        const top = part(
+          set,
+          new THREE.SphereGeometry(0.66, 12, 10),
+          icing,
+          x,
+          2.1,
+          z,
+        );
         top.scale.y = 0.72;
         part(set, new THREE.ConeGeometry(0.4, 0.6, 10), icing, x, 2.62, z);
-        part(set, new THREE.SphereGeometry(0.16, 8, 6), wraps[(k + 2) % 5] as THREE.Material, x, 2.96, z);
+        part(
+          set,
+          new THREE.SphereGeometry(0.16, 8, 6),
+          wraps[(k + 2) % 5] as THREE.Material,
+          x,
+          2.96,
+          z,
+        );
       }
     }
 
     // ---- The finder eyes: a balloon from above inside each square
     for (const eye of kit.eyes) {
       const one = new THREE.Group();
-      const head = part(one, new THREE.SphereGeometry(1.44, 20, 12), kit.eyeDark[0], 0, 0.7, 0);
+      const head = part(
+        one,
+        new THREE.SphereGeometry(1.44, 20, 12),
+        kit.eyeDark[0],
+        0,
+        0.7,
+        0,
+      );
       head.scale.y = 0.6;
-      part(one, new THREE.SphereGeometry(0.3, 10, 8), kit.eyeDark[1], 0.5, 1.42, -0.5).scale.y = 0.4;
+      part(
+        one,
+        new THREE.SphereGeometry(0.3, 10, 8),
+        kit.eyeDark[1],
+        0.5,
+        1.42,
+        -0.5,
+      ).scale.y = 0.4;
       one.position.set(eye.x + 3.5 - half, 0.02, eye.y + 3.5 - half);
       kit.group.add(one);
     }
@@ -489,14 +740,28 @@ export const balloons: SceneDefinition = {
     const { frame } = kit;
     if (frameId === "dots") {
       for (const [i, p] of bandRing(size, 2.6, 0.5, 0.3).entries()) {
-        const drop = part(frame, new THREE.SphereGeometry(0.34, 10, 8), wraps[i % 5] as THREE.Material, p.x, 0.2, p.z);
+        const drop = part(
+          frame,
+          new THREE.SphereGeometry(0.34, 10, 8),
+          wraps[i % 5] as THREE.Material,
+          p.x,
+          0.2,
+          p.z,
+        );
         drop.scale.y = 0.6;
       }
     } else {
       bandRails(kit, ribbon, [0.04, 0.96], 0.1);
     }
     for (const [i, [x, z]] of bandCorners(size).entries()) {
-      const ball = part(frame, new THREE.SphereGeometry(0.62, 16, 12), skins[(i * 3 + Math.floor(i / 5)) % 5] as THREE.Material, x, 0.56, z);
+      const ball = part(
+        frame,
+        new THREE.SphereGeometry(0.62, 16, 12),
+        skins[(i * 3 + Math.floor(i / 5)) % 5] as THREE.Material,
+        x,
+        0.56,
+        z,
+      );
       ball.scale.y = 0.9;
     }
 
@@ -515,15 +780,22 @@ export const balloons: SceneDefinition = {
         ribbon.color.setHex(p.ribbon);
         trim.color.setHex(p.trim);
         for (let i = 0; i < 5; i++) {
-          (skins[i] as THREE.MeshPhysicalMaterial).color.setHex(p.brights[i % p.brights.length] as number);
-          (wraps[i] as THREE.MeshStandardMaterial).color.setHex(p.brights[i % p.brights.length] as number);
+          (skins[i] as THREE.MeshPhysicalMaterial).color.setHex(
+            p.brights[i % p.brights.length] as number,
+          );
+          (wraps[i] as THREE.MeshStandardMaterial).color.setHex(
+            p.brights[i % p.brights.length] as number,
+          );
         }
       },
       onLight(light, time, left) {
         const flicker = motion
           ? 0.88 + 0.08 * Math.sin(time * 7.3) + 0.04 * Math.sin(time * 13.1)
           : 1;
-        flame.emissiveIntensity = (light === "day" ? 2.4 : light === "golden" ? 3.6 : 4.4) * flicker * left;
+        flame.emissiveIntensity =
+          (light === "day" ? 2.4 : light === "golden" ? 3.6 : 4.4) *
+          flicker *
+          left;
         for (const wick of wicks) wick.visible = left > 0.02;
       },
     });

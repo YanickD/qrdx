@@ -447,7 +447,12 @@ export const eid: SceneDefinition = {
       pane: THREE.Material,
       s: number,
     ) => {
-      const ring = new THREE.CylinderGeometry(r * 1.1 * s, r * 1.1 * s, 0.3 * s, 6);
+      const ring = new THREE.CylinderGeometry(
+        r * 1.1 * s,
+        r * 1.1 * s,
+        0.3 * s,
+        6,
+      );
       part(to, ring, metal, x, (y + 0.15) * s, z);
       part(to, ring, metal, x, (y + h + 0.45) * s, z);
       part(
@@ -595,18 +600,59 @@ export const eid: SceneDefinition = {
       const a = FRONT + Math.PI / 4 + (k * Math.PI) / 2;
       const x = Math.cos(a) * 9.4 * u;
       const z = Math.sin(a) * 9.4 * u;
-      part(body, new THREE.CylinderGeometry(0.9 * u, 1.1 * u, 0.3 * u, 16), metal, x, 0.15 * u, z);
-      part(body, new THREE.CylinderGeometry(0.14 * u, 0.2 * u, 9.6 * u, 10), metal, x, 4.8 * u, z);
-      fanoos(body, x, 9.6, z, 0.85, 1.5, glass[(k + 1) % 5] as THREE.Material, u);
-      part(body, new THREE.ConeGeometry(1.0 * u, 1.1 * u, 6), metal, x, 12.25 * u, z);
-      part(body, new THREE.SphereGeometry(0.22 * u, 8, 6), metal, x, 12.95 * u, z);
+      part(
+        body,
+        new THREE.CylinderGeometry(0.9 * u, 1.1 * u, 0.3 * u, 16),
+        metal,
+        x,
+        0.15 * u,
+        z,
+      );
+      part(
+        body,
+        new THREE.CylinderGeometry(0.14 * u, 0.2 * u, 9.6 * u, 10),
+        metal,
+        x,
+        4.8 * u,
+        z,
+      );
+      fanoos(
+        body,
+        x,
+        9.6,
+        z,
+        0.85,
+        1.5,
+        glass[(k + 1) % 5] as THREE.Material,
+        u,
+      );
+      part(
+        body,
+        new THREE.ConeGeometry(1.0 * u, 1.1 * u, 6),
+        metal,
+        x,
+        12.25 * u,
+        z,
+      );
+      part(
+        body,
+        new THREE.SphereGeometry(0.22 * u, 8, 6),
+        metal,
+        x,
+        12.95 * u,
+        z,
+      );
       lamps.push(x, 10.6 * u, z);
       posts.push(new THREE.Vector3(x, 9.5 * u, z));
     }
     for (const [k, post] of posts.entries()) {
       const a = FRONT + Math.PI / 4 + (k * Math.PI) / 2;
       string(
-        new THREE.Vector3(Math.cos(a) * 2.6 * u, 13.4 * u, Math.sin(a) * 2.6 * u),
+        new THREE.Vector3(
+          Math.cos(a) * 2.6 * u,
+          13.4 * u,
+          Math.sin(a) * 2.6 * u,
+        ),
         post,
         1.6 * u,
         6,
@@ -634,7 +680,13 @@ export const eid: SceneDefinition = {
     fillFloor(kit, PROPS, 8.6 * u, 1.9 * u, (x, z, across) => {
       const pick = rand();
       const picture =
-        pick < 0.46 ? STAR : pick < 0.64 ? CRESCENT : pick < 0.8 ? LANTERN : DATE;
+        pick < 0.46
+          ? STAR
+          : pick < 0.64
+            ? CRESCENT
+            : pick < 0.8
+              ? LANTERN
+              : DATE;
       point.set(x, picture === DATE ? 0.1 : 0.06, z);
       normal.set((rand() - 0.5) * 0.16, 1, (rand() - 0.5) * 0.16);
       put(
@@ -668,7 +720,14 @@ export const eid: SceneDefinition = {
     // ---- Beside it: dates and a coffee pot, a stand of sweets, a lantern on a low table
     {
       const set = kit.prop(PROPS[0][0], PROPS[0][1], 0, 1.2);
-      part(set, new THREE.CylinderGeometry(2.7, 2.4, 0.16, 32), metal, 0, 0.08, 0);
+      part(
+        set,
+        new THREE.CylinderGeometry(2.7, 2.4, 0.16, 32),
+        metal,
+        0,
+        0.08,
+        0,
+      );
       const fruit = new THREE.SphereGeometry(0.42, 10, 8);
       for (let k = 0; k < 14; k++) {
         const top = k > 9;
@@ -761,7 +820,14 @@ export const eid: SceneDefinition = {
     }
     {
       const set = kit.prop(PROPS[2][0], PROPS[2][1], 0.3, 1.2);
-      part(set, new THREE.CylinderGeometry(1.9, 1.9, 0.26, 8), stone, 0, 1.3, 0);
+      part(
+        set,
+        new THREE.CylinderGeometry(1.9, 1.9, 0.26, 8),
+        stone,
+        0,
+        1.3,
+        0,
+      );
       for (let k = 0; k < 4; k++) {
         const a = k * (Math.PI / 2) + 0.4;
         part(
@@ -775,14 +841,7 @@ export const eid: SceneDefinition = {
       }
       fanoos(set, 0, 1.43, 0, 0.9, 1.7, glass[4] as THREE.Material, 1);
       part(set, new THREE.ConeGeometry(1.05, 1.0, 6), metal, 0, 4.23, 0);
-      part(
-        set,
-        new THREE.TorusGeometry(0.3, 0.06, 6, 14),
-        metal,
-        0,
-        4.95,
-        0,
-      );
+      part(set, new THREE.TorusGeometry(0.3, 0.06, 6, 14), metal, 0, 4.95, 0);
     }
 
     // ---- The finder eyes: a small pointed dome inside each square of stars
@@ -823,7 +882,14 @@ export const eid: SceneDefinition = {
       const box = new THREE.CylinderGeometry(0.4, 0.4, 0.8, 6);
       const cap = new THREE.ConeGeometry(0.52, 0.42, 6);
       for (const [i, p] of bandRing(size, 1.7, 0.5).entries()) {
-        const pane = part(frame, box, glass[i % 5] as THREE.Material, p.x, 0.5, p.z);
+        const pane = part(
+          frame,
+          box,
+          glass[i % 5] as THREE.Material,
+          p.x,
+          0.5,
+          p.z,
+        );
         pane.castShadow = false;
         part(frame, cap, metal, p.x, 1.1, p.z);
         part(

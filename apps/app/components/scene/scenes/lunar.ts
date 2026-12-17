@@ -130,14 +130,73 @@ const PROPS = [
   [0.02, 14.4, 3.6],
 ] as const;
 /** The boughs: points (across the view, up, towards the viewer) in u, and how thick. */
-const BOUGHS: readonly (readonly [number, readonly (readonly [number, number, number])[]])[] = [
-  [0.46, [[0, 7, 0], [-3, 9.5, 0.5], [-6, 11, 1], [-8.8, 13.6, 0.5]]],
-  [0.46, [[0, 9, 0], [3, 11, -0.5], [6.5, 12, 0.5], [9.2, 14.6, 0]]],
-  [0.4, [[0, 11.5, 0], [-2, 14.5, -1], [-4.6, 17, -0.5], [-5.8, 20, 0]]],
-  [0.4, [[0, 12, 0], [2, 15.5, 1], [4.2, 18.4, 0.5], [4.8, 21.4, 0]]],
-  [0.38, [[0, 8, 0], [-1, 10, 3], [-2, 12, 5.5], [-1.5, 14.5, 7]]],
-  [0.38, [[0, 10, 0], [1.5, 12, -3], [3, 14.5, -5.5], [2.5, 17, -7]]],
-  [0.36, [[0, 12.4, 0], [0.4, 16, 0], [-0.4, 20, 0.5], [0.5, 23.4, 0]]],
+const BOUGHS: readonly (readonly [
+  number,
+  readonly (readonly [number, number, number])[],
+])[] = [
+  [
+    0.46,
+    [
+      [0, 7, 0],
+      [-3, 9.5, 0.5],
+      [-6, 11, 1],
+      [-8.8, 13.6, 0.5],
+    ],
+  ],
+  [
+    0.46,
+    [
+      [0, 9, 0],
+      [3, 11, -0.5],
+      [6.5, 12, 0.5],
+      [9.2, 14.6, 0],
+    ],
+  ],
+  [
+    0.4,
+    [
+      [0, 11.5, 0],
+      [-2, 14.5, -1],
+      [-4.6, 17, -0.5],
+      [-5.8, 20, 0],
+    ],
+  ],
+  [
+    0.4,
+    [
+      [0, 12, 0],
+      [2, 15.5, 1],
+      [4.2, 18.4, 0.5],
+      [4.8, 21.4, 0],
+    ],
+  ],
+  [
+    0.38,
+    [
+      [0, 8, 0],
+      [-1, 10, 3],
+      [-2, 12, 5.5],
+      [-1.5, 14.5, 7],
+    ],
+  ],
+  [
+    0.38,
+    [
+      [0, 10, 0],
+      [1.5, 12, -3],
+      [3, 14.5, -5.5],
+      [2.5, 17, -7],
+    ],
+  ],
+  [
+    0.36,
+    [
+      [0, 12.4, 0],
+      [0.4, 16, 0],
+      [-0.4, 20, 0.5],
+      [0.5, 23.4, 0],
+    ],
+  ],
 ];
 /** Where the lanterns hang: bough, how far along it, how long the cord (u). */
 const LANTERNS = [
@@ -251,7 +310,13 @@ function floorTexture(size: number, frameId: string) {
         }
       }
     });
-    innerLine(context, px, at, size, frameId === "blossom" ? art.line : "#b81e24");
+    innerLine(
+      context,
+      px,
+      at,
+      size,
+      frameId === "blossom" ? art.line : "#b81e24",
+    );
   });
 }
 
@@ -338,7 +403,14 @@ export const lunar: SceneDefinition = {
         0,
       ).rotation.x = Math.PI / 2;
     }
-    part(body, new THREE.CylinderGeometry(2.95 * u, 2.95 * u, 0.2 * u, 28), soil, 0, 2.85 * u, 0);
+    part(
+      body,
+      new THREE.CylinderGeometry(2.95 * u, 2.95 * u, 0.2 * u, 28),
+      soil,
+      0,
+      2.85 * u,
+      0,
+    );
     const across = new THREE.Vector3(-Math.sin(FRONT), 0, Math.cos(FRONT));
     const toward = new THREE.Vector3(Math.cos(FRONT), 0, Math.sin(FRONT));
     const spot = (s: number, y: number, c: number) =>
@@ -359,7 +431,14 @@ export const lunar: SceneDefinition = {
       ]),
       0.8,
     );
-    part(body, new THREE.ConeGeometry(1.5 * u, 2.4 * u, 9), bark, 0, 3.9 * u, 0);
+    part(
+      body,
+      new THREE.ConeGeometry(1.5 * u, 2.4 * u, 9),
+      bark,
+      0,
+      3.9 * u,
+      0,
+    );
 
     // ---- The boughs, their blossoms and the lanterns
     const point = new THREE.Vector3();
@@ -387,12 +466,24 @@ export const lunar: SceneDefinition = {
             .addScaledVector(toward, 0.7)
             .normalize();
           point
-            .set(Math.cos(a) * out * u, (rand() - 0.3) * 1.2 * u, Math.sin(a) * out * u)
+            .set(
+              Math.cos(a) * out * u,
+              (rand() - 0.3) * 1.2 * u,
+              Math.sin(a) * out * u,
+            )
             .add(at);
-          put(true, point, normal, (1.35 + rand() * 0.4) * u, BLOSSOM, [0, 1, 4, 1, 0][flower % 5] as number, {
-            shape: 1,
-            spin: rand() * 6,
-          });
+          put(
+            true,
+            point,
+            normal,
+            (1.35 + rand() * 0.4) * u,
+            BLOSSOM,
+            [0, 1, 4, 1, 0][flower % 5] as number,
+            {
+              shape: 1,
+              spin: rand() * 6,
+            },
+          );
           flower++;
         }
       }
@@ -421,14 +512,49 @@ export const lunar: SceneDefinition = {
       );
       // Gold ribs, caps and a tassel
       for (let k = 0; k < 6; k++) {
-        const rib = part(one, new THREE.TorusGeometry(1.3 * u, 0.035 * u, 4, 20), gold, 0, 1.3 * u, 0);
+        const rib = part(
+          one,
+          new THREE.TorusGeometry(1.3 * u, 0.035 * u, 4, 20),
+          gold,
+          0,
+          1.3 * u,
+          0,
+        );
         rib.scale.set(1, 1.0, 1.16);
         rib.rotation.y = (k / 6) * Math.PI;
       }
-      part(one, new THREE.CylinderGeometry(0.66 * u, 0.66 * u, 0.3 * u, 14), gold, 0, 2.7 * u, 0);
-      part(one, new THREE.CylinderGeometry(0.66 * u, 0.66 * u, 0.3 * u, 14), gold, 0, -0.1 * u, 0);
-      part(one, new THREE.CylinderGeometry(0.03 * u, 0.03 * u, cord * u, 4), gold, 0, (2.8 + cord / 2) * u, 0);
-      part(one, new THREE.ConeGeometry(0.26 * u, 1.3 * u, 8), gold, 0, -0.9 * u, 0);
+      part(
+        one,
+        new THREE.CylinderGeometry(0.66 * u, 0.66 * u, 0.3 * u, 14),
+        gold,
+        0,
+        2.7 * u,
+        0,
+      );
+      part(
+        one,
+        new THREE.CylinderGeometry(0.66 * u, 0.66 * u, 0.3 * u, 14),
+        gold,
+        0,
+        -0.1 * u,
+        0,
+      );
+      part(
+        one,
+        new THREE.CylinderGeometry(0.03 * u, 0.03 * u, cord * u, 4),
+        gold,
+        0,
+        (2.8 + cord / 2) * u,
+        0,
+      );
+      part(
+        one,
+        new THREE.ConeGeometry(0.26 * u, 1.3 * u, 8),
+        gold,
+        0,
+        -0.9 * u,
+        0,
+      );
       glows.push(at.x, at.y - (cord + 1.4) * u, at.z);
     }
     const lit = halos(glows, 4.2 * u, 0xff_70_40);
@@ -438,7 +564,13 @@ export const lunar: SceneDefinition = {
     fillFloor(kit, PROPS, 4.2 * u, 1.9 * u, (x, z, room) => {
       const pick = rand();
       const picture =
-        pick < 0.42 ? BLOSSOM : pick < 0.66 ? COIN : pick < 0.84 ? MANDARIN : PEONY;
+        pick < 0.42
+          ? BLOSSOM
+          : pick < 0.66
+            ? COIN
+            : pick < 0.84
+              ? MANDARIN
+              : PEONY;
       const raised = picture === MANDARIN || picture === PEONY;
       point.set(x, raised ? 0.1 : 0.06, z);
       put(
@@ -447,7 +579,13 @@ export const lunar: SceneDefinition = {
         up,
         room * (picture === BLOSSOM ? 1.12 : raised ? 0.98 : 1.02),
         picture,
-        picture === COIN ? 2 : picture === MANDARIN ? (rand() < 0.5 ? 2 : 4) : Math.floor(rand() * 5),
+        picture === COIN
+          ? 2
+          : picture === MANDARIN
+            ? rand() < 0.5
+              ? 2
+              : 4
+            : Math.floor(rand() * 5),
         { shape: raised ? 0 : 1, spin: rand() * 6 },
       );
     });
@@ -466,44 +604,118 @@ export const lunar: SceneDefinition = {
     {
       const set = kit.prop(PROPS[0][0], PROPS[0][1], 0.2, 1.2);
       part(set, new THREE.CylinderGeometry(3.2, 3.0, 0.3, 8), red, 0, 0.15, 0);
-      part(set, new THREE.TorusGeometry(3.1, 0.12, 6, 8), gold, 0, 0.32, 0).rotation.x = Math.PI / 2;
+      part(
+        set,
+        new THREE.TorusGeometry(3.1, 0.12, 6, 8),
+        gold,
+        0,
+        0.32,
+        0,
+      ).rotation.x = Math.PI / 2;
       const ingot = (x: number, y: number, z: number, turn: number) => {
         const one = new THREE.Group();
         one.position.set(x, y, z);
         one.rotation.y = turn;
         set.add(one);
-        const boat = part(one, new THREE.SphereGeometry(0.8, 14, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), gold, 0, 0.5, 0);
+        const boat = part(
+          one,
+          new THREE.SphereGeometry(
+            0.8,
+            14,
+            8,
+            0,
+            Math.PI * 2,
+            Math.PI / 2,
+            Math.PI / 2,
+          ),
+          gold,
+          0,
+          0.5,
+          0,
+        );
         boat.scale.set(1.35, 0.62, 0.8);
-        const rim = part(one, new THREE.CylinderGeometry(0.8, 0.8, 0.1, 16), gold, 0, 0.5, 0);
+        const rim = part(
+          one,
+          new THREE.CylinderGeometry(0.8, 0.8, 0.1, 16),
+          gold,
+          0,
+          0.5,
+          0,
+        );
         rim.scale.set(1.35, 1, 0.8);
-        part(one, new THREE.SphereGeometry(0.44, 12, 8), gold, 0, 0.58, 0).scale.y = 0.75;
+        part(
+          one,
+          new THREE.SphereGeometry(0.44, 12, 8),
+          gold,
+          0,
+          0.58,
+          0,
+        ).scale.y = 0.75;
       };
-      for (const [x, z] of [[-1.5, -0.8], [0.2, -1.1], [1.6, -0.3], [-1.1, 0.9], [0.6, 0.8]] as const) {
+      for (const [x, z] of [
+        [-1.5, -0.8],
+        [0.2, -1.1],
+        [1.6, -0.3],
+        [-1.1, 0.9],
+        [0.6, 0.8],
+      ] as const) {
         ingot(x, 0.3, z, x * 0.6);
       }
       ingot(-0.5, 0.95, -0.1, 0.4);
       ingot(0.8, 0.95, 0.1, -0.5);
       ingot(0.1, 1.6, 0, 0.1);
       for (let k = 0; k < 7; k++) {
-        const coin = part(set, new THREE.CylinderGeometry(0.42, 0.42, 0.08, 14), gold, 2.2 + (k % 2) * 0.3, 0.36 + k * 0.085, 1.3 - (k % 3) * 0.08);
+        const coin = part(
+          set,
+          new THREE.CylinderGeometry(0.42, 0.42, 0.08, 14),
+          gold,
+          2.2 + (k % 2) * 0.3,
+          0.36 + k * 0.085,
+          1.3 - (k % 3) * 0.08,
+        );
         coin.rotation.y = k;
       }
     }
     {
       const set = kit.prop(PROPS[1][0], PROPS[1][1], 0.2, 1.2);
-      part(set, new THREE.CylinderGeometry(1.3, 1.5, 0.3, 14), wood, 0, 0.15, 0);
-      part(set, new THREE.CylinderGeometry(0.12, 0.14, 6.6, 8), wood, 0, 3.4, 0);
+      part(
+        set,
+        new THREE.CylinderGeometry(1.3, 1.5, 0.3, 14),
+        wood,
+        0,
+        0.15,
+        0,
+      );
+      part(
+        set,
+        new THREE.CylinderGeometry(0.12, 0.14, 6.6, 8),
+        wood,
+        0,
+        3.4,
+        0,
+      );
       part(set, new THREE.BoxGeometry(4.6, 0.2, 0.2), wood, 0, 6.5, 0);
       part(set, new THREE.SphereGeometry(0.26, 10, 8), gold, 0, 6.85, 0);
       const cracker = new THREE.CylinderGeometry(0.17, 0.17, 0.78, 8);
       const cap = new THREE.CylinderGeometry(0.18, 0.18, 0.1, 8);
       for (const x of [-1.9, 0, 1.9]) {
         part(set, new THREE.BoxGeometry(0.6, 0.36, 0.3), gold, x, 6.2, 0);
-        part(set, new THREE.CylinderGeometry(0.03, 0.03, 5, 4), gold, x, 3.6, 0);
+        part(
+          set,
+          new THREE.CylinderGeometry(0.03, 0.03, 5, 4),
+          gold,
+          x,
+          3.6,
+          0,
+        );
         for (let k = 0; k < 11; k++) {
           for (const lean of [-1, 1]) {
             const one = new THREE.Group();
-            one.position.set(x + lean * 0.3, 5.7 - k * 0.42, lean * (k % 2 ? 0.16 : -0.16));
+            one.position.set(
+              x + lean * 0.3,
+              5.7 - k * 0.42,
+              lean * (k % 2 ? 0.16 : -0.16),
+            );
             one.rotation.z = lean * 0.62;
             one.rotation.y = k * 0.9;
             set.add(one);
@@ -512,7 +724,14 @@ export const lunar: SceneDefinition = {
             part(one, cap, gold, 0, -0.42, 0);
           }
         }
-        part(set, new THREE.ConeGeometry(0.2, 0.9, 6), gold, x, 0.75, 0).rotation.x = Math.PI;
+        part(
+          set,
+          new THREE.ConeGeometry(0.2, 0.9, 6),
+          gold,
+          x,
+          0.75,
+          0,
+        ).rotation.x = Math.PI;
       }
     }
     {
@@ -537,8 +756,16 @@ export const lunar: SceneDefinition = {
       const fruit = new THREE.SphereGeometry(0.62, 14, 10);
       const leafOf = new THREE.SphereGeometry(0.3, 8, 6);
       const heap = [
-        [-1.1, 1.6, -0.6], [0.1, 1.6, -1.2], [1.2, 1.6, -0.5], [-0.9, 1.6, 0.8], [0.4, 1.6, 0.2], [1.2, 1.6, 0.9],
-        [-0.4, 2.4, -0.4], [0.7, 2.4, -0.2], [0.1, 2.4, 0.7], [0.1, 3.2, 0],
+        [-1.1, 1.6, -0.6],
+        [0.1, 1.6, -1.2],
+        [1.2, 1.6, -0.5],
+        [-0.9, 1.6, 0.8],
+        [0.4, 1.6, 0.2],
+        [1.2, 1.6, 0.9],
+        [-0.4, 2.4, -0.4],
+        [0.7, 2.4, -0.2],
+        [0.1, 2.4, 0.7],
+        [0.1, 3.2, 0],
       ] as const;
       for (const [k, [x, y, z]] of heap.entries()) {
         part(set, fruit, orange, x, y, z).scale.y = 0.86;
@@ -555,19 +782,47 @@ export const lunar: SceneDefinition = {
         one.rotation.y = 0.5 - k * 0.3;
         set.add(one);
         part(one, new THREE.BoxGeometry(1.5, 0.06, 2.4), red);
-        part(one, new THREE.CylinderGeometry(0.32, 0.32, 0.03, 14), gold, 0, 0.045, 0);
+        part(
+          one,
+          new THREE.CylinderGeometry(0.32, 0.32, 0.03, 14),
+          gold,
+          0,
+          0.045,
+          0,
+        );
       }
       for (let k = 0; k < 3; k++) {
-        part(set, fruit, orange, 3.3 + (k % 2) * 0.5, 0.55, -0.8 + k * 0.9).scale.y = 0.86;
+        part(
+          set,
+          fruit,
+          orange,
+          3.3 + (k % 2) * 0.5,
+          0.55,
+          -0.8 + k * 0.9,
+        ).scale.y = 0.86;
       }
     }
 
     // ---- The finder eyes: a round lantern from above inside each square
     for (const eye of kit.eyes) {
       const one = new THREE.Group();
-      const head = part(one, new THREE.SphereGeometry(1.44, 20, 12), kit.eyeDark[0], 0, 0.6, 0);
+      const head = part(
+        one,
+        new THREE.SphereGeometry(1.44, 20, 12),
+        kit.eyeDark[0],
+        0,
+        0.6,
+        0,
+      );
       head.scale.y = 0.55;
-      part(one, new THREE.CylinderGeometry(0.6, 0.6, 0.3, 14), kit.eyeDark[1], 0, 1.3, 0);
+      part(
+        one,
+        new THREE.CylinderGeometry(0.6, 0.6, 0.3, 14),
+        kit.eyeDark[1],
+        0,
+        1.3,
+        0,
+      );
       one.position.set(eye.x + 3.5 - half, 0.02, eye.y + 3.5 - half);
       kit.group.add(one);
     }
@@ -580,22 +835,50 @@ export const lunar: SceneDefinition = {
       for (const [i, p] of bandRing(size, 1.9, 0.5, 0.3).entries()) {
         for (let k = 0; k < 5; k++) {
           const a = (k / 5) * Math.PI * 2 + i;
-          part(frame, petal, pink, p.x + Math.cos(a) * 0.34, 0.16, p.z + Math.sin(a) * 0.34).scale.y = 0.4;
+          part(
+            frame,
+            petal,
+            pink,
+            p.x + Math.cos(a) * 0.34,
+            0.16,
+            p.z + Math.sin(a) * 0.34,
+          ).scale.y = 0.4;
         }
         part(frame, new THREE.SphereGeometry(0.16, 8, 6), gold, p.x, 0.24, p.z);
       }
     } else if (frameId === "lacquer") {
       bandRails(kit, gold, [0.04, 0.96], 0.12);
       for (const [x, z] of bandCorners(size)) {
-        part(frame, new THREE.CylinderGeometry(0.62, 0.62, 0.16, 20), gold, x, 0.1, z);
+        part(
+          frame,
+          new THREE.CylinderGeometry(0.62, 0.62, 0.16, 20),
+          gold,
+          x,
+          0.1,
+          z,
+        );
         part(frame, new THREE.BoxGeometry(0.4, 0.2, 0.4), wood, x, 0.14, z);
       }
     } else {
       bandRails(kit, gold, [0.04, 0.96], 0.12);
       for (const [x, z] of bandCorners(size)) {
-        const knob = part(frame, new THREE.SphereGeometry(0.7, 16, 10), silk, x, 0.4, z);
+        const knob = part(
+          frame,
+          new THREE.SphereGeometry(0.7, 16, 10),
+          silk,
+          x,
+          0.4,
+          z,
+        );
         knob.scale.y = 0.7;
-        part(frame, new THREE.CylinderGeometry(0.3, 0.3, 0.2, 12), gold, x, 0.9, z);
+        part(
+          frame,
+          new THREE.CylinderGeometry(0.3, 0.3, 0.2, 12),
+          gold,
+          x,
+          0.9,
+          z,
+        );
       }
     }
 

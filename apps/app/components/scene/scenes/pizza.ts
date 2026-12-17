@@ -683,7 +683,11 @@ export const pizza: SceneDefinition = {
     }
     // The slice: lifted off the pie and raised by its crust, its point trailing
     const lifted = new THREE.Group();
-    lifted.position.set(Math.sin(cut) * 1.2 * u, 5.2 * u, Math.cos(cut) * 1.2 * u);
+    lifted.position.set(
+      Math.sin(cut) * 1.2 * u,
+      5.2 * u,
+      Math.cos(cut) * 1.2 * u,
+    );
     lifted.quaternion.setFromAxisAngle(
       new THREE.Vector3(-Math.cos(cut), 0, Math.sin(cut)),
       RAISE,

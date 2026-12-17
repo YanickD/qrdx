@@ -156,7 +156,13 @@ function floorTexture(size: number, frameId: string) {
     for (let x = 0; x < px + step; x += step) {
       for (let y = 0; y < px + step; y += step / 2) {
         context.beginPath();
-        context.arc(x + ((Math.round((y * 2) / step) % 2) * step) / 2, y, UNIT * 0.22, 0, 7);
+        context.arc(
+          x + ((Math.round((y * 2) / step) % 2) * step) / 2,
+          y,
+          UNIT * 0.22,
+          0,
+          7,
+        );
         context.fill();
       }
     }
@@ -184,9 +190,19 @@ function floorTexture(size: number, frameId: string) {
         context.fillRect(0, width * 0.08, length, 2);
         context.fillRect(0, width * 0.92 - 2, length, 2);
         for (let x = UNIT * 0.3; x < length; x += UNIT * 0.46) {
-          context.fillStyle = ["#e0506a", "#f08aa0", "#c8324e"][Math.round(x) % 3] as string;
+          context.fillStyle = ["#e0506a", "#f08aa0", "#c8324e"][
+            Math.round(x) % 3
+          ] as string;
           context.beginPath();
-          context.ellipse(x, width * (0.26 + 0.5 * ((x * 0.37) % 1)), UNIT * 0.15, UNIT * 0.1, x, 0, 7);
+          context.ellipse(
+            x,
+            width * (0.26 + 0.5 * ((x * 0.37) % 1)),
+            UNIT * 0.15,
+            UNIT * 0.1,
+            x,
+            0,
+            7,
+          );
           context.fill();
         }
       } else {
@@ -197,7 +213,13 @@ function floorTexture(size: number, frameId: string) {
         context.globalAlpha = 1;
       }
     });
-    innerLine(context, px, at, size, frameId === "marigold" ? "#1c5a2a" : art.line);
+    innerLine(
+      context,
+      px,
+      at,
+      size,
+      frameId === "marigold" ? "#1c5a2a" : art.line,
+    );
   });
 }
 
@@ -252,8 +274,14 @@ export const wedding: SceneDefinition = {
     const metal = brass();
     const flame = flameMaterial();
     const ivory = standard(0xfb_f6_ea, { roughness: 0.5 });
-    const roof = standard(0xc8_1e_3a, { roughness: 0.55, side: THREE.DoubleSide });
-    const swag = standard(0xf6_c2_3a, { roughness: 0.55, side: THREE.DoubleSide });
+    const roof = standard(0xc8_1e_3a, {
+      roughness: 0.55,
+      side: THREE.DoubleSide,
+    });
+    const swag = standard(0xf6_c2_3a, {
+      roughness: 0.55,
+      side: THREE.DoubleSide,
+    });
     const gold = standard(0xe8_c0_5a, { metalness: 0.6, roughness: 0.4 });
     const velvet = standard(0x9a_14_30, { roughness: 0.8 });
     const green = standard(0x3f_8a_3a, { roughness: 0.7 });
@@ -280,20 +308,66 @@ export const wedding: SceneDefinition = {
       [4.3, 0.7],
       [0, 0.7],
     ]);
-    part(body, new THREE.TorusGeometry(4.5 * u, 0.12 * u, 6, 48), gold, 0, 0.55 * u, 0).rotation.x = Math.PI / 2;
+    part(
+      body,
+      new THREE.TorusGeometry(4.5 * u, 0.12 * u, 6, 48),
+      gold,
+      0,
+      0.55 * u,
+      0,
+    ).rotation.x = Math.PI / 2;
     for (const s of [-1, 1]) {
       const seat = new THREE.Group();
-      seat.position.set(across.x * s * 1.9 * u - toward.x * 0.4 * u, 0.7 * u, across.z * s * 1.9 * u - toward.z * 0.4 * u);
+      seat.position.set(
+        across.x * s * 1.9 * u - toward.x * 0.4 * u,
+        0.7 * u,
+        across.z * s * 1.9 * u - toward.z * 0.4 * u,
+      );
       seat.rotation.y = -FRONT + Math.PI / 2;
       body.add(seat);
-      part(seat, new THREE.BoxGeometry(2.7 * u, 0.9 * u, 2.3 * u), gold, 0, 0.45 * u, 0);
-      const cushion = part(seat, new THREE.SphereGeometry(1.4 * u, 18, 10), velvet, 0, 1.05 * u, 0);
+      part(
+        seat,
+        new THREE.BoxGeometry(2.7 * u, 0.9 * u, 2.3 * u),
+        gold,
+        0,
+        0.45 * u,
+        0,
+      );
+      const cushion = part(
+        seat,
+        new THREE.SphereGeometry(1.4 * u, 18, 10),
+        velvet,
+        0,
+        1.05 * u,
+        0,
+      );
       cushion.scale.set(1, 0.34, 0.86);
-      const back = part(seat, new THREE.SphereGeometry(1.45 * u, 18, 10), velvet, 0, 2.3 * u, -1.05 * u);
+      const back = part(
+        seat,
+        new THREE.SphereGeometry(1.45 * u, 18, 10),
+        velvet,
+        0,
+        2.3 * u,
+        -1.05 * u,
+      );
       back.scale.set(1, 1.2, 0.22);
-      part(seat, new THREE.TorusGeometry(1.45 * u, 0.13 * u, 6, 24, Math.PI), gold, 0, 2.3 * u, -1.05 * u).scale.y = 1.2;
+      part(
+        seat,
+        new THREE.TorusGeometry(1.45 * u, 0.13 * u, 6, 24, Math.PI),
+        gold,
+        0,
+        2.3 * u,
+        -1.05 * u,
+      ).scale.y = 1.2;
       for (const x of [-1.25, 1.25]) {
-        const bolster = part(seat, new THREE.CylinderGeometry(0.36 * u, 0.36 * u, 1.9 * u, 12), velvet, x * u, 1.5 * u, 0);
+        const bolster = part(
+          seat,
+          new THREE.CylinderGeometry(0.36 * u, 0.36 * u, 1.9 * u, 12),
+          velvet,
+          x * u,
+          1.5 * u,
+          0,
+        );
         bolster.rotation.x = Math.PI / 2;
       }
     }
@@ -324,14 +398,36 @@ export const wedding: SceneDefinition = {
         20,
       );
       for (const y of [1.2, TALL - 0.7]) {
-        part(pillar, new THREE.TorusGeometry(0.68 * u, 0.1 * u, 6, 20), gold, 0, y * u, 0).rotation.x = Math.PI / 2;
+        part(
+          pillar,
+          new THREE.TorusGeometry(0.68 * u, 0.1 * u, 6, 20),
+          gold,
+          0,
+          y * u,
+          0,
+        ).rotation.x = Math.PI / 2;
       }
       // Flowers wound up it
       for (let j = 0; j < 9; j++) {
         const a = j * 1.3 + k;
-        normal.set(Math.cos(a), 0.2, Math.sin(a)).addScaledVector(toward, 0.5).normalize();
-        point.set(x + Math.cos(a) * 0.72 * u, (2 + j * 1.3) * u, z + Math.sin(a) * 0.72 * u);
-        put(true, point, normal, 1.25 * u, j % 3 === 2 ? ROSE : MARIGOLD, j % 3 === 2 ? 1 : j % 2 ? 0 : 4, { shape: 0 });
+        normal
+          .set(Math.cos(a), 0.2, Math.sin(a))
+          .addScaledVector(toward, 0.5)
+          .normalize();
+        point.set(
+          x + Math.cos(a) * 0.72 * u,
+          (2 + j * 1.3) * u,
+          z + Math.sin(a) * 0.72 * u,
+        );
+        put(
+          true,
+          point,
+          normal,
+          1.25 * u,
+          j % 3 === 2 ? ROSE : MARIGOLD,
+          j % 3 === 2 ? 1 : j % 2 ? 0 : 4,
+          { shape: 0 },
+        );
       }
       // A drape tied back beside it, inside the corner
       const drape = new THREE.Group();
@@ -352,15 +448,34 @@ export const wedding: SceneDefinition = {
         0,
         14,
       );
-      part(drape, new THREE.TorusGeometry(0.42 * u, 0.12 * u, 6, 16), gold, 0, (TALL - 5.6) * u, 0).rotation.x = Math.PI / 2;
+      part(
+        drape,
+        new THREE.TorusGeometry(0.42 * u, 0.12 * u, 6, 16),
+        gold,
+        0,
+        (TALL - 5.6) * u,
+        0,
+      ).rotation.x = Math.PI / 2;
     }
     for (let s = 0; s < 4; s++) {
-      const beam = part(body, new THREE.BoxGeometry((WIDE * 2 + 1.2) * u, 0.5 * u, 0.6 * u), gold);
-      beam.position.set(s % 2 ? (s === 1 ? WIDE : -WIDE) * u : 0, (TALL + 0.5) * u, s % 2 ? 0 : (s === 0 ? WIDE : -WIDE) * u);
+      const beam = part(
+        body,
+        new THREE.BoxGeometry((WIDE * 2 + 1.2) * u, 0.5 * u, 0.6 * u),
+        gold,
+      );
+      beam.position.set(
+        s % 2 ? (s === 1 ? WIDE : -WIDE) * u : 0,
+        (TALL + 0.5) * u,
+        s % 2 ? 0 : (s === 0 ? WIDE : -WIDE) * u,
+      );
       beam.rotation.y = s % 2 ? Math.PI / 2 : 0;
       // Swags of silk under the beam
       for (let j = -1; j <= 1; j++) {
-        const one = part(body, new THREE.TorusGeometry(2.05 * u, 0.36 * u, 7, 18, Math.PI), swag);
+        const one = part(
+          body,
+          new THREE.TorusGeometry(2.05 * u, 0.36 * u, 7, 18, Math.PI),
+          swag,
+        );
         one.position.copy(beam.position);
         one.position.y = (TALL + 0.3) * u;
         if (s % 2) one.position.z += j * 4.2 * u;
@@ -371,7 +486,13 @@ export const wedding: SceneDefinition = {
     }
     const canopy = part(
       body,
-      new THREE.ConeGeometry((WIDE + 0.75) * Math.SQRT2 * u, 4.6 * u, 4, 1, true),
+      new THREE.ConeGeometry(
+        (WIDE + 0.75) * Math.SQRT2 * u,
+        4.6 * u,
+        4,
+        1,
+        true,
+      ),
       roof,
       0,
       (TALL + 3.0) * u,
@@ -382,10 +503,21 @@ export const wedding: SceneDefinition = {
       // A gold line down each ridge of the canopy
       const ridge = new THREE.LineCurve3(
         new THREE.Vector3(0, (TALL + 5.3) * u, 0),
-        new THREE.Vector3(sx * (WIDE + 0.75) * u, (TALL + 0.72) * u, sz * (WIDE + 0.75) * u),
+        new THREE.Vector3(
+          sx * (WIDE + 0.75) * u,
+          (TALL + 0.72) * u,
+          sz * (WIDE + 0.75) * u,
+        ),
       );
       part(body, new THREE.TubeGeometry(ridge, 1, 0.12 * u, 6), gold);
-      part(body, new THREE.SphereGeometry(0.42 * u, 10, 8), metal, sx * (WIDE + 0.75) * u, (TALL + 0.75) * u, sz * (WIDE + 0.75) * u);
+      part(
+        body,
+        new THREE.SphereGeometry(0.42 * u, 10, 8),
+        metal,
+        sx * (WIDE + 0.75) * u,
+        (TALL + 0.75) * u,
+        sz * (WIDE + 0.75) * u,
+      );
     }
     turned(
       kit,
@@ -415,11 +547,29 @@ export const wedding: SceneDefinition = {
           else point.set(-WIDE * u, y, along);
           normal.set(far ? 0 : 1, 0.12, far ? 1 : 0);
           const last = i === drop + 1;
-          const picture = last ? LEAF : [MARIGOLD, JASMINE, ROSE][(i + j) % 3] as number;
-          put(true, point, normal, (last ? 1.2 : 1.28) * u, picture, last ? 2 : picture === ROSE ? (j % 2 ? 1 : 3) : picture === JASMINE ? 4 : 0, {
-            shape: picture === LEAF || picture === JASMINE ? 1 : 0,
-            spin: last ? Math.PI : 0,
-          });
+          const picture = last
+            ? LEAF
+            : ([MARIGOLD, JASMINE, ROSE][(i + j) % 3] as number);
+          put(
+            true,
+            point,
+            normal,
+            (last ? 1.2 : 1.28) * u,
+            picture,
+            last
+              ? 2
+              : picture === ROSE
+                ? j % 2
+                  ? 1
+                  : 3
+                : picture === JASMINE
+                  ? 4
+                  : 0,
+            {
+              shape: picture === LEAF || picture === JASMINE ? 1 : 0,
+              spin: last ? Math.PI : 0,
+            },
+          );
         }
       }
     }
@@ -432,7 +582,15 @@ export const wedding: SceneDefinition = {
         if (near) point.set(along, y, (WIDE + 0.3) * u);
         else point.set((WIDE + 0.3) * u, y, along);
         normal.set(near ? 0 : 1, 0.2, near ? 1 : 0);
-        put(true, point, normal, 1.3 * u, j % 4 === 2 ? ROSE : MARIGOLD, j % 4 === 2 ? 1 : j % 2 ? 4 : 0, { shape: 0 });
+        put(
+          true,
+          point,
+          normal,
+          1.3 * u,
+          j % 4 === 2 ? ROSE : MARIGOLD,
+          j % 4 === 2 ? 1 : j % 2 ? 4 : 0,
+          { shape: 0 },
+        );
       }
     }
 
@@ -440,7 +598,11 @@ export const wedding: SceneDefinition = {
     const flames: number[] = [];
     for (const s of [-1, 1]) {
       const lamp = new THREE.Group();
-      lamp.position.set(across.x * s * 9.4 * u + toward.x * 3.4 * u, 0, across.z * s * 9.4 * u + toward.z * 3.4 * u);
+      lamp.position.set(
+        across.x * s * 9.4 * u + toward.x * 3.4 * u,
+        0,
+        across.z * s * 9.4 * u + toward.z * 3.4 * u,
+      );
       body.add(lamp);
       turned(
         kit,
@@ -471,7 +633,8 @@ export const wedding: SceneDefinition = {
         const a = (k / 5) * Math.PI * 2 + FRONT;
         const fx = Math.cos(a) * 1.75 * u;
         const fz = Math.sin(a) * 1.75 * u;
-        part(lamp, flameShape(0.3 * u), flame, fx, 7.75 * u, fz).castShadow = false;
+        part(lamp, flameShape(0.3 * u), flame, fx, 7.75 * u, fz).castShadow =
+          false;
         flames.push(lamp.position.x + fx, 7.8 * u, lamp.position.z + fz);
       }
     }
@@ -480,9 +643,22 @@ export const wedding: SceneDefinition = {
 
     // ---- Flowers, leaves and petals across the floor
     fillFloor(kit, PROPS, 4.9 * u, 1.9 * u, (x, z, room) => {
-      if (corners.some(([sx, sz]) => Math.hypot(x - sx * WIDE * u, z - sz * WIDE * u) < 1.5 * u)) return;
+      if (
+        corners.some(
+          ([sx, sz]) =>
+            Math.hypot(x - sx * WIDE * u, z - sz * WIDE * u) < 1.5 * u,
+        )
+      )
+        return;
       const pick = rand();
-      const picture = pick < 0.34 ? ROSE : pick < 0.62 ? MARIGOLD : pick < 0.82 ? JASMINE : LEAF;
+      const picture =
+        pick < 0.34
+          ? ROSE
+          : pick < 0.62
+            ? MARIGOLD
+            : pick < 0.82
+              ? JASMINE
+              : LEAF;
       const flat = picture === LEAF || picture === JASMINE;
       point.set(x, flat ? 0.06 : 0.1, z);
       put(
@@ -491,7 +667,17 @@ export const wedding: SceneDefinition = {
         up,
         room * (flat ? 1.1 : 1.02),
         picture,
-        picture === ROSE ? (rand() < 0.6 ? 1 : 3) : picture === MARIGOLD ? (rand() < 0.6 ? 0 : 4) : picture === LEAF ? 2 : Math.floor(rand() * 5),
+        picture === ROSE
+          ? rand() < 0.6
+            ? 1
+            : 3
+          : picture === MARIGOLD
+            ? rand() < 0.6
+              ? 0
+              : 4
+            : picture === LEAF
+              ? 2
+              : Math.floor(rand() * 5),
         { shape: flat ? 1 : 0, spin: rand() * 6 },
       );
     });
@@ -499,7 +685,11 @@ export const wedding: SceneDefinition = {
     // ---- Glossy beads round the dais
     kit.hang((i, radius) => {
       const a = i * 2.399_96 + 0.4;
-      return new THREE.Vector3(Math.cos(a) * 4.0 * u, 0.7 * u + radius, Math.sin(a) * 4.0 * u);
+      return new THREE.Vector3(
+        Math.cos(a) * 4.0 * u,
+        0.7 * u + radius,
+        Math.sin(a) * 4.0 * u,
+      );
     });
 
     // ---- Beside it: an urn of roses, a tray with two rings, a stack of gifts
@@ -529,47 +719,105 @@ export const wedding: SceneDefinition = {
       for (let k = 0; k < 11; k++) {
         const a = k * 2.4;
         const d = k < 7 ? 1.15 : 0.45;
-        part(set, bloom, k % 3 ? velvet : swag, Math.cos(a) * d, k < 7 ? 4.7 : 5.3, Math.sin(a) * d);
+        part(
+          set,
+          bloom,
+          k % 3 ? velvet : swag,
+          Math.cos(a) * d,
+          k < 7 ? 4.7 : 5.3,
+          Math.sin(a) * d,
+        );
       }
       for (let k = 0; k < 5; k++) {
-        const leaf = part(set, new THREE.SphereGeometry(0.5, 8, 6), green, Math.cos(k * 1.26) * 1.8, 4.4, Math.sin(k * 1.26) * 1.8);
+        const leaf = part(
+          set,
+          new THREE.SphereGeometry(0.5, 8, 6),
+          green,
+          Math.cos(k * 1.26) * 1.8,
+          4.4,
+          Math.sin(k * 1.26) * 1.8,
+        );
         leaf.scale.set(1.3, 0.2, 0.6);
         leaf.rotation.y = -k * 1.26;
       }
     }
     {
       const set = kit.prop(PROPS[1][0], PROPS[1][1], 0.2, 1.2);
-      part(set, new THREE.CylinderGeometry(2.6, 2.4, 0.3, 32), metal, 0, 0.15, 0);
-      const pillow = part(set, new THREE.SphereGeometry(1.7, 20, 10), velvet, 0, 0.75, 0);
+      part(
+        set,
+        new THREE.CylinderGeometry(2.6, 2.4, 0.3, 32),
+        metal,
+        0,
+        0.15,
+        0,
+      );
+      const pillow = part(
+        set,
+        new THREE.SphereGeometry(1.7, 20, 10),
+        velvet,
+        0,
+        0.75,
+        0,
+      );
       pillow.scale.set(1, 0.36, 1);
-      for (const [x, lean] of [[-0.5, 0.5], [0.5, -0.4]] as const) {
-        const ring = part(set, new THREE.TorusGeometry(0.62, 0.11, 10, 28), gold, x, 1.62, 0);
+      for (const [x, lean] of [
+        [-0.5, 0.5],
+        [0.5, -0.4],
+      ] as const) {
+        const ring = part(
+          set,
+          new THREE.TorusGeometry(0.62, 0.11, 10, 28),
+          gold,
+          x,
+          1.62,
+          0,
+        );
         ring.rotation.set(Math.PI / 2 - 0.9, 0, lean);
       }
       part(set, new THREE.OctahedronGeometry(0.2), ivory, -0.62, 2.22, 0.2);
       for (let k = 0; k < 8; k++) {
         const a = (k / 8) * Math.PI * 2;
-        part(set, new THREE.SphereGeometry(0.22, 8, 6), ivory, Math.cos(a) * 2.2, 0.4, Math.sin(a) * 2.2);
+        part(
+          set,
+          new THREE.SphereGeometry(0.22, 8, 6),
+          ivory,
+          Math.cos(a) * 2.2,
+          0.4,
+          Math.sin(a) * 2.2,
+        );
       }
     }
     {
       const set = kit.prop(PROPS[2][0], PROPS[2][1], 0.1, 1.15);
       const wraps = [velvet, swag, ivory];
-      for (const [k, [x, y, z, w, h]] of ([
-        [0, 0.8, 0, 3.4, 1.6],
-        [0.2, 2.2, 0, 2.4, 1.2],
-        [-0.1, 3.2, 0.1, 1.5, 0.9],
-      ] as const).entries()) {
+      for (const [k, [x, y, z, w, h]] of (
+        [
+          [0, 0.8, 0, 3.4, 1.6],
+          [0.2, 2.2, 0, 2.4, 1.2],
+          [-0.1, 3.2, 0.1, 1.5, 0.9],
+        ] as const
+      ).entries()) {
         const box = new THREE.Group();
         box.position.set(x, y, z);
         box.rotation.y = k * 0.4;
         set.add(box);
-        part(box, new THREE.BoxGeometry(w, h, w * 0.8), wraps[k] as THREE.Material);
+        part(
+          box,
+          new THREE.BoxGeometry(w, h, w * 0.8),
+          wraps[k] as THREE.Material,
+        );
         part(box, new THREE.BoxGeometry(w * 1.02, h * 1.02, w * 0.14), gold);
         part(box, new THREE.BoxGeometry(w * 0.14, h * 1.02, w * 0.82), gold);
       }
       for (const lean of [-0.6, 0.6]) {
-        const bow = part(set, new THREE.TorusGeometry(0.34, 0.1, 6, 14), gold, lean * 0.5, 3.95, 0.1);
+        const bow = part(
+          set,
+          new THREE.TorusGeometry(0.34, 0.1, 6, 14),
+          gold,
+          lean * 0.5,
+          3.95,
+          0.1,
+        );
         bow.rotation.z = lean;
       }
     }
@@ -577,9 +825,23 @@ export const wedding: SceneDefinition = {
     // ---- The finder eyes: a rose from above inside each square
     for (const eye of kit.eyes) {
       const one = new THREE.Group();
-      const head = part(one, new THREE.SphereGeometry(1.44, 20, 12), kit.eyeDark[0], 0, 0.6, 0);
+      const head = part(
+        one,
+        new THREE.SphereGeometry(1.44, 20, 12),
+        kit.eyeDark[0],
+        0,
+        0.6,
+        0,
+      );
       head.scale.y = 0.5;
-      const heart = part(one, new THREE.SphereGeometry(0.62, 14, 10), kit.eyeDark[1], 0, 1.2, 0);
+      const heart = part(
+        one,
+        new THREE.SphereGeometry(0.62, 14, 10),
+        kit.eyeDark[1],
+        0,
+        1.2,
+        0,
+      );
       heart.scale.y = 0.6;
       one.position.set(eye.x + 3.5 - half, 0.02, eye.y + 3.5 - half);
       kit.group.add(one);
@@ -595,7 +857,14 @@ export const wedding: SceneDefinition = {
     } else if (frameId === "petals") {
       bandRails(kit, gold, [0.04, 0.96], 0.1);
       for (const [x, z] of bandCorners(size)) {
-        const head = part(frame, new THREE.IcosahedronGeometry(0.75, 1), velvet, x, 0.4, z);
+        const head = part(
+          frame,
+          new THREE.IcosahedronGeometry(0.75, 1),
+          velvet,
+          x,
+          0.4,
+          z,
+        );
         head.scale.y = 0.6;
       }
     } else {
@@ -606,7 +875,9 @@ export const wedding: SceneDefinition = {
       const yellow = standard(0xf6_c2_1e, { roughness: 0.7 });
       for (const [i, p] of bandRing(size, 0.74, 0.5, 0).entries()) {
         if (i % 3 === 2) part(frame, bud, ivory, p.x, 0.22, p.z);
-        else part(frame, head, i % 3 ? yellow : orange, p.x, 0.3, p.z).scale.y = 0.62;
+        else
+          part(frame, head, i % 3 ? yellow : orange, p.x, 0.3, p.z).scale.y =
+            0.62;
       }
     }
 

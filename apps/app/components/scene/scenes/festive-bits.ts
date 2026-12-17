@@ -9,11 +9,16 @@ import { BAND } from "./tile";
  */
 
 type Tools = ReturnType<typeof greys>;
+/** What these helpers use of a kit, whatever its palette. */
+type Kit = Pick<
+  PieceKit,
+  "cells" | "darkSpots" | "frame" | "part" | "strew" | "tile" | "u"
+>;
 export type Picture = (context: CanvasRenderingContext2D, tools: Tools) => void;
 
 /** A shape turned on a lathe from (radius, height) pairs in u, standing at `y`. */
 export function turned(
-  kit: PieceKit,
+  kit: Kit,
   to: THREE.Object3D,
   material: THREE.Material,
   points: readonly (readonly [number, number])[],
@@ -33,7 +38,7 @@ export function turned(
 
 /** A rail each side of the frame's band (`insets` of the way in from the tile's edge). */
 export function bandRails(
-  kit: PieceKit,
+  kit: Kit,
   material: THREE.Material,
   insets: readonly number[] = [0.05, 0.95],
   thick = 0.16,
@@ -82,7 +87,7 @@ export const UNIT = TILE_UNIT;
  * (world units), `props` the props' spots.
  */
 export function fillFloor(
-  kit: PieceKit,
+  kit: Kit,
   props: readonly (readonly [number, number, number])[],
   inner: number,
   most: number,
@@ -104,7 +109,10 @@ export function fillFloor(
 
 /** A flower from above with `petals` round petals in `rings` rings, a ruffled ball. */
 export const pomPicture =
-  (rings: readonly (readonly [number, number, number])[], ground = 96): Picture =>
+  (
+    rings: readonly (readonly [number, number, number])[],
+    ground = 96,
+  ): Picture =>
   (context, { ball, grey }) => {
     context.fillStyle = grey(ground);
     context.beginPath();

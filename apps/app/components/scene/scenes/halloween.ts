@@ -135,14 +135,72 @@ const HEAP = [
   [0.2, 0, 7.4, 1.4, 0, 0],
 ] as const;
 /** The tree's boughs: (across, up, towards) points and how thick, in u. */
-const BOUGHS: readonly (readonly [number, readonly (readonly [number, number, number])[]])[] = [
-  [0.8, [[1.5, 0, -7.5], [0.6, 5, -7], [1.8, 10, -6.4], [0.4, 14.5, -5.6], [1, 18, -4.6]]],
-  [0.42, [[1.2, 12, -6.2], [-2.5, 14.6, -5], [-6, 15.4, -3.4], [-9, 17.6, -2.4]]],
-  [0.4, [[0.8, 15, -5.6], [4, 17, -4.4], [7.4, 17.4, -2.6], [9.6, 19.6, -2]]],
-  [0.34, [[1, 18, -4.6], [-1.6, 20.5, -2.6], [-3.4, 21, 0], [-3.6, 19.6, 2]]],
-  [0.32, [[1, 18, -4.6], [2.6, 21.4, -3.6], [5.4, 22.6, -1.6], [6.4, 21.4, 0.6]]],
-  [0.26, [[-6, 15.4, -3.4], [-7, 13.6, -1.6], [-7.4, 11.6, -0.6]]],
-  [0.26, [[7.4, 17.4, -2.6], [8.4, 15.4, -0.8], [8.2, 13.4, 0]]],
+const BOUGHS: readonly (readonly [
+  number,
+  readonly (readonly [number, number, number])[],
+])[] = [
+  [
+    0.8,
+    [
+      [1.5, 0, -7.5],
+      [0.6, 5, -7],
+      [1.8, 10, -6.4],
+      [0.4, 14.5, -5.6],
+      [1, 18, -4.6],
+    ],
+  ],
+  [
+    0.42,
+    [
+      [1.2, 12, -6.2],
+      [-2.5, 14.6, -5],
+      [-6, 15.4, -3.4],
+      [-9, 17.6, -2.4],
+    ],
+  ],
+  [
+    0.4,
+    [
+      [0.8, 15, -5.6],
+      [4, 17, -4.4],
+      [7.4, 17.4, -2.6],
+      [9.6, 19.6, -2],
+    ],
+  ],
+  [
+    0.34,
+    [
+      [1, 18, -4.6],
+      [-1.6, 20.5, -2.6],
+      [-3.4, 21, 0],
+      [-3.6, 19.6, 2],
+    ],
+  ],
+  [
+    0.32,
+    [
+      [1, 18, -4.6],
+      [2.6, 21.4, -3.6],
+      [5.4, 22.6, -1.6],
+      [6.4, 21.4, 0.6],
+    ],
+  ],
+  [
+    0.26,
+    [
+      [-6, 15.4, -3.4],
+      [-7, 13.6, -1.6],
+      [-7.4, 11.6, -0.6],
+    ],
+  ],
+  [
+    0.26,
+    [
+      [7.4, 17.4, -2.6],
+      [8.4, 15.4, -0.8],
+      [8.2, 13.4, 0],
+    ],
+  ],
 ];
 
 const FRAME_ART: Record<string, { ground: string; line: string }> = {
@@ -298,7 +356,10 @@ function floorTexture(size: number, frameId: string) {
         for (let x = 0; x < length; x += UNIT * 0.16) {
           context.beginPath();
           context.moveTo(x, width);
-          context.lineTo(x + UNIT * 0.06, width * (0.55 + 0.3 * ((x * 7.3) % 1)));
+          context.lineTo(
+            x + UNIT * 0.06,
+            width * (0.55 + 0.3 * ((x * 7.3) % 1)),
+          );
           context.lineTo(x + UNIT * 0.12, width);
           context.fill();
         }
@@ -310,7 +371,12 @@ function floorTexture(size: number, frameId: string) {
           for (const drop of [0.34, 0.6, 0.86]) {
             context.beginPath();
             context.moveTo(x, width * 0.08);
-            context.quadraticCurveTo(x + UNIT * 0.6, width * drop * 1.5, x + UNIT * 1.2, width * 0.08);
+            context.quadraticCurveTo(
+              x + UNIT * 0.6,
+              width * drop * 1.5,
+              x + UNIT * 1.2,
+              width * 0.08,
+            );
             context.stroke();
           }
           context.beginPath();
@@ -321,7 +387,13 @@ function floorTexture(size: number, frameId: string) {
         context.globalAlpha = 1;
       }
     });
-    innerLine(context, px, at, size, frameId === "candy" ? "#241a1a" : art.ground);
+    innerLine(
+      context,
+      px,
+      at,
+      size,
+      frameId === "candy" ? "#241a1a" : art.ground,
+    );
   });
 }
 
@@ -350,7 +422,12 @@ export const halloween: SceneDefinition = {
     });
     const kit = createPieceKit<HalloweenPalette>(context, {
       id: "halloween",
-      atlas: atlasTexture([gourdPicture, batPicture, leafPicture(48), sweetPicture]),
+      atlas: atlasTexture([
+        gourdPicture,
+        batPicture,
+        leafPicture(48),
+        sweetPicture,
+      ]),
       pictures: 4,
       shapes: [
         domeShape(0.3, 5),
@@ -411,10 +488,28 @@ export const halloween: SceneDefinition = {
       }
       return new THREE.ShapeGeometry(shape);
     };
-    const eyeCut = cut([[-0.5, -0.36], [0.5, -0.2], [0.1, 0.5]]);
-    const eyeCutR = cut([[0.5, -0.36], [-0.5, -0.2], [-0.1, 0.5]]);
-    const noseCut = cut([[-0.3, -0.3], [0.3, -0.3], [0, 0.34]]);
-    const toothCut = cut([[-0.5, 0.42], [0.5, 0.42], [0.36, -0.42], [0, -0.1], [-0.36, -0.42]]);
+    const eyeCut = cut([
+      [-0.5, -0.36],
+      [0.5, -0.2],
+      [0.1, 0.5],
+    ]);
+    const eyeCutR = cut([
+      [0.5, -0.36],
+      [-0.5, -0.2],
+      [-0.1, 0.5],
+    ]);
+    const noseCut = cut([
+      [-0.3, -0.3],
+      [0.3, -0.3],
+      [0, 0.34],
+    ]);
+    const toothCut = cut([
+      [-0.5, 0.42],
+      [0.5, 0.42],
+      [0.36, -0.42],
+      [0, -0.1],
+      [-0.36, -0.42],
+    ]);
     const glows: number[] = [];
 
     // ---- The heap of pumpkins, every face turned to the viewer
@@ -460,9 +555,18 @@ export const halloween: SceneDefinition = {
       onSkin(noseCut, 0, 0.05, 0.2);
       for (let t = -3; t <= 3; t++) {
         const x = t * 0.15;
-        onSkin(toothCut, x, -0.34 + 0.9 * x * x, 0.16, x * 1.2 + (t % 2 ? Math.PI : 0));
+        onSkin(
+          toothCut,
+          x,
+          -0.34 + 0.9 * x * x,
+          0.16,
+          x * 1.2 + (t % 2 ? Math.PI : 0),
+        );
       }
-      const front = spot(s, y + r * squat, c).addScaledVector(toward, r * u * 1.1);
+      const front = spot(s, y + r * squat, c).addScaledVector(
+        toward,
+        r * u * 1.1,
+      );
       glows.push(front.x, front.y, front.z);
     }
 
@@ -476,9 +580,30 @@ export const halloween: SceneDefinition = {
       [8.4, -1.4, 3.0],
     ] as const) {
       const at = spot(s, 0, c);
-      part(body, new THREE.CylinderGeometry(0.55 * u, 0.6 * u, tall * u, 12), wax, at.x, (tall / 2) * u, at.z);
-      part(body, new THREE.TorusGeometry(0.5 * u, 0.12 * u, 6, 12), wax, at.x, tall * u, at.z).rotation.x = Math.PI / 2;
-      part(body, flameShape(0.3 * u), flame, at.x, (tall + 0.7) * u, at.z).castShadow = false;
+      part(
+        body,
+        new THREE.CylinderGeometry(0.55 * u, 0.6 * u, tall * u, 12),
+        wax,
+        at.x,
+        (tall / 2) * u,
+        at.z,
+      );
+      part(
+        body,
+        new THREE.TorusGeometry(0.5 * u, 0.12 * u, 6, 12),
+        wax,
+        at.x,
+        tall * u,
+        at.z,
+      ).rotation.x = Math.PI / 2;
+      part(
+        body,
+        flameShape(0.3 * u),
+        flame,
+        at.x,
+        (tall + 0.7) * u,
+        at.z,
+      ).castShadow = false;
       glows.push(at.x, (tall + 0.8) * u, at.z);
     }
     const lit = halos(glows, 1.9 * u, 0xff_a0_40);
@@ -489,16 +614,32 @@ export const halloween: SceneDefinition = {
     const normal = new THREE.Vector3();
     const up = new THREE.Vector3(0, 1, 0);
     const curves = BOUGHS.map(([thick, points]) => {
-      const curve = new THREE.CatmullRomCurve3(points.map(([s, y, c]) => spot(s, y, c)));
+      const curve = new THREE.CatmullRomCurve3(
+        points.map(([s, y, c]) => spot(s, y, c)),
+      );
       part(body, new THREE.TubeGeometry(curve, 30, thick * u, 7), bark);
       const tip = curve.getPoint(1);
-      const end = part(body, new THREE.ConeGeometry(thick * u, 2.2 * u, 6), bark, tip.x, tip.y, tip.z);
+      const end = part(
+        body,
+        new THREE.ConeGeometry(thick * u, 2.2 * u, 6),
+        bark,
+        tip.x,
+        tip.y,
+        tip.z,
+      );
       end.quaternion.setFromUnitVectors(up, curve.getTangent(1));
       end.translateY(1.1 * u);
       return curve;
     });
     const foot = spot(1.5, 0, -7.5);
-    part(body, new THREE.ConeGeometry(1.7 * u, 2.6 * u, 8), bark, foot.x, 1.3 * u, foot.z);
+    part(
+      body,
+      new THREE.ConeGeometry(1.7 * u, 2.6 * u, 8),
+      bark,
+      foot.x,
+      1.3 * u,
+      foot.z,
+    );
     let bat = 0;
     for (const [k, curve] of curves.entries()) {
       if (k === 0) continue;
@@ -506,17 +647,31 @@ export const halloween: SceneDefinition = {
         const at = curve.getPoint(Math.min(1, t));
         for (let j = 0; j < 2; j++) {
           point
-            .set((rand() - 0.5) * 3.4 * u, (rand() - 0.3) * 2.6 * u, (rand() - 0.5) * 3.4 * u)
+            .set(
+              (rand() - 0.5) * 3.4 * u,
+              (rand() - 0.3) * 2.6 * u,
+              (rand() - 0.5) * 3.4 * u,
+            )
             .add(at);
           normal
             .copy(toward)
             .multiplyScalar(0.9)
-            .add(new THREE.Vector3(rand() - 0.5, 0.5 + rand() * 0.5, rand() - 0.5))
+            .add(
+              new THREE.Vector3(rand() - 0.5, 0.5 + rand() * 0.5, rand() - 0.5),
+            )
             .normalize();
-          put(true, point, normal, (1.7 + rand() * 0.7) * u, BAT, [3, 1, 3, 4, 3][bat % 5] as number, {
-            shape: 1,
-            spin: (rand() - 0.5) * 0.7,
-          });
+          put(
+            true,
+            point,
+            normal,
+            (1.7 + rand() * 0.7) * u,
+            BAT,
+            [3, 1, 3, 4, 3][bat % 5] as number,
+            {
+              shape: 1,
+              spin: (rand() - 0.5) * 0.7,
+            },
+          );
           bat++;
         }
       }
@@ -525,7 +680,8 @@ export const halloween: SceneDefinition = {
     // ---- Small pumpkins, bats, leaves and sweets across the floor
     fillFloor(kit, PROPS, 10.6 * u, 1.9 * u, (x, z, room) => {
       const pick = rand();
-      const picture = pick < 0.3 ? GOURD : pick < 0.52 ? BAT : pick < 0.8 ? LEAF : SWEET;
+      const picture =
+        pick < 0.3 ? GOURD : pick < 0.52 ? BAT : pick < 0.8 ? LEAF : SWEET;
       const raised = picture === GOURD;
       point.set(x, raised ? 0.1 : 0.06, z);
       put(
@@ -534,7 +690,15 @@ export const halloween: SceneDefinition = {
         up,
         room * (picture === GOURD ? 0.98 : picture === BAT ? 1.2 : 1.08),
         picture,
-        picture === GOURD ? (rand() < 0.7 ? 0 : 2) : picture === BAT ? (rand() < 0.6 ? 3 : 1) : Math.floor(rand() * 5),
+        picture === GOURD
+          ? rand() < 0.7
+            ? 0
+            : 2
+          : picture === BAT
+            ? rand() < 0.6
+              ? 3
+              : 1
+            : Math.floor(rand() * 5),
         { shape: raised ? 0 : 1, spin: rand() * 6 },
       );
     });
@@ -543,13 +707,20 @@ export const halloween: SceneDefinition = {
       const d = Math.hypot(x, z);
       if (d > 10.4 * u || d < 7.4 * u) return;
       point.set(x, 0.06, z);
-      put(true, point, up, room * 0.95, LEAF, Math.floor(rand() * 5), { shape: 1, spin: rand() * 6 });
+      put(true, point, up, room * 0.95, LEAF, Math.floor(rand() * 5), {
+        shape: 1,
+        spin: rand() * 6,
+      });
     });
 
     // ---- Glossy beads at the big pumpkin's foot
     kit.hang((i, radius) => {
       const a = FRONT + (i % 2 ? 1 : -1) * (0.3 + Math.floor(i / 2) * 0.22);
-      return new THREE.Vector3(Math.cos(a) * 8.6 * u, radius, Math.sin(a) * 8.6 * u);
+      return new THREE.Vector3(
+        Math.cos(a) * 8.6 * u,
+        radius,
+        Math.sin(a) * 8.6 * u,
+      );
     });
 
     // ---- Beside it: a cauldron, a hat with a broom, a bowl of sweets with candles
@@ -577,22 +748,67 @@ export const halloween: SceneDefinition = {
       );
       for (let k = 0; k < 3; k++) {
         const a = (k / 3) * Math.PI * 2 + 0.5;
-        part(set, new THREE.ConeGeometry(0.3, 1.1, 6), iron, Math.cos(a) * 1.6, 0.5, Math.sin(a) * 1.6).rotation.x = Math.PI;
+        part(
+          set,
+          new THREE.ConeGeometry(0.3, 1.1, 6),
+          iron,
+          Math.cos(a) * 1.6,
+          0.5,
+          Math.sin(a) * 1.6,
+        ).rotation.x = Math.PI;
       }
-      part(set, new THREE.CylinderGeometry(2.05, 2.05, 0.1, 24), brew, 0, 3.85, 0);
-      for (const [x, z, r] of [[-0.8, 0.4, 0.5], [0.6, -0.5, 0.42], [0.5, 0.9, 0.34], [-0.3, -1.0, 0.3], [1.2, 0.2, 0.26]] as const) {
+      part(
+        set,
+        new THREE.CylinderGeometry(2.05, 2.05, 0.1, 24),
+        brew,
+        0,
+        3.85,
+        0,
+      );
+      for (const [x, z, r] of [
+        [-0.8, 0.4, 0.5],
+        [0.6, -0.5, 0.42],
+        [0.5, 0.9, 0.34],
+        [-0.3, -1.0, 0.3],
+        [1.2, 0.2, 0.26],
+      ] as const) {
         part(set, new THREE.SphereGeometry(r, 12, 8), brew, x, 3.9, z);
       }
-      for (const [x, y, r] of [[0.3, 5.0, 0.3], [-0.6, 5.8, 0.22], [0.5, 6.5, 0.16]] as const) {
-        part(set, new THREE.SphereGeometry(r, 10, 8), brew, x, y, 0.2).castShadow = false;
+      for (const [x, y, r] of [
+        [0.3, 5.0, 0.3],
+        [-0.6, 5.8, 0.22],
+        [0.5, 6.5, 0.16],
+      ] as const) {
+        part(
+          set,
+          new THREE.SphereGeometry(r, 10, 8),
+          brew,
+          x,
+          y,
+          0.2,
+        ).castShadow = false;
       }
-      const ladle = part(set, new THREE.CylinderGeometry(0.09, 0.09, 4.2, 6), wood, 1.5, 5.0, -0.6);
+      const ladle = part(
+        set,
+        new THREE.CylinderGeometry(0.09, 0.09, 4.2, 6),
+        wood,
+        1.5,
+        5.0,
+        -0.6,
+      );
       ladle.rotation.z = -0.5;
     }
     {
       const set = kit.prop(PROPS[1][0], PROPS[1][1], 0.2, 1.2);
       // A pointed hat, its tip bent, a bright band and buckle
-      part(set, new THREE.CylinderGeometry(2.7, 2.8, 0.14, 28), felt, 0, 0.1, 0);
+      part(
+        set,
+        new THREE.CylinderGeometry(2.7, 2.8, 0.14, 28),
+        felt,
+        0,
+        0.1,
+        0,
+      );
       turned(
         kit,
         set,
@@ -608,22 +824,64 @@ export const halloween: SceneDefinition = {
         20,
         1,
       );
-      const tip = part(set, new THREE.ConeGeometry(0.24, 1.4, 8), felt, 0.4, 4.9, 0);
+      const tip = part(
+        set,
+        new THREE.ConeGeometry(0.24, 1.4, 8),
+        felt,
+        0.4,
+        4.9,
+        0,
+      );
       tip.rotation.z = -0.9;
-      part(set, new THREE.CylinderGeometry(1.62, 1.72, 0.5, 20), band, 0, 0.5, 0);
+      part(
+        set,
+        new THREE.CylinderGeometry(1.62, 1.72, 0.5, 20),
+        band,
+        0,
+        0.5,
+        0,
+      );
       // The broom laid beside it
-      const stick = part(set, new THREE.CylinderGeometry(0.1, 0.1, 6.4, 6), wood, 0.4, 0.3, 2.6);
+      const stick = part(
+        set,
+        new THREE.CylinderGeometry(0.1, 0.1, 6.4, 6),
+        wood,
+        0.4,
+        0.3,
+        2.6,
+      );
       stick.rotation.z = Math.PI / 2;
-      const brush = part(set, new THREE.ConeGeometry(0.8, 2.4, 10), straw, -3.2, 0.5, 2.6);
+      const brush = part(
+        set,
+        new THREE.ConeGeometry(0.8, 2.4, 10),
+        straw,
+        -3.2,
+        0.5,
+        2.6,
+      );
       brush.rotation.z = -Math.PI / 2;
       brush.scale.z = 0.6;
-      part(set, new THREE.CylinderGeometry(0.34, 0.34, 0.3, 8), band, -2.2, 0.36, 2.6).rotation.z = Math.PI / 2;
+      part(
+        set,
+        new THREE.CylinderGeometry(0.34, 0.34, 0.3, 8),
+        band,
+        -2.2,
+        0.36,
+        2.6,
+      ).rotation.z = Math.PI / 2;
     }
     {
       const set = kit.prop(PROPS[2][0], PROPS[2][1], 0.1, 1.15);
       // A pumpkin bowl of sweets, a candle each side
       part(set, gourdShape(1.9, 9, 0.7), skin, 0, 1.3, 0);
-      part(set, new THREE.CylinderGeometry(1.45, 1.45, 0.3, 20), iron, 0, 2.5, 0);
+      part(
+        set,
+        new THREE.CylinderGeometry(1.45, 1.45, 0.3, 20),
+        iron,
+        0,
+        2.5,
+        0,
+      );
       const colours = [band, brew, wax, felt];
       for (let k = 0; k < 13; k++) {
         const a = k * 2.4;
@@ -638,9 +896,21 @@ export const halloween: SceneDefinition = {
         );
         sweet.scale.y = 0.7;
       }
-      for (const [x, tall] of [[-3.0, 2.2], [3.0, 1.5], [3.9, 0.9]] as const) {
-        part(set, new THREE.CylinderGeometry(0.42, 0.46, tall, 10), wax, x, tall / 2, 0.4);
-        part(set, flameShape(0.24), flame, x, tall + 0.55, 0.4).castShadow = false;
+      for (const [x, tall] of [
+        [-3.0, 2.2],
+        [3.0, 1.5],
+        [3.9, 0.9],
+      ] as const) {
+        part(
+          set,
+          new THREE.CylinderGeometry(0.42, 0.46, tall, 10),
+          wax,
+          x,
+          tall / 2,
+          0.4,
+        );
+        part(set, flameShape(0.24), flame, x, tall + 0.55, 0.4).castShadow =
+          false;
       }
     }
 
@@ -648,7 +918,14 @@ export const halloween: SceneDefinition = {
     for (const eye of kit.eyes) {
       const one = new THREE.Group();
       part(one, gourdShape(1.44, 8, 0.5), kit.eyeDark[0], 0, 0.7, 0);
-      part(one, new THREE.CylinderGeometry(0.22, 0.3, 0.5, 7), kit.eyeDark[1], 0, 1.5, 0);
+      part(
+        one,
+        new THREE.CylinderGeometry(0.22, 0.3, 0.5, 7),
+        kit.eyeDark[1],
+        0,
+        1.5,
+        0,
+      );
       one.position.set(eye.x + 3.5 - half, 0.02, eye.y + 3.5 - half);
       kit.group.add(one);
     }
@@ -670,13 +947,27 @@ export const halloween: SceneDefinition = {
     } else if (frameId === "candy") {
       bandRails(kit, iron, [0.04, 0.96], 0.12);
       for (const [x, z] of bandCorners(size)) {
-        part(frame, new THREE.SphereGeometry(0.6, 14, 10), band, x, 0.5, z).scale.y = 0.75;
+        part(
+          frame,
+          new THREE.SphereGeometry(0.6, 14, 10),
+          band,
+          x,
+          0.5,
+          z,
+        ).scale.y = 0.75;
       }
     } else {
       bandRails(kit, felt, [0.04, 0.96], 0.12);
       for (const [x, z] of bandCorners(size)) {
         part(frame, gourdShape(0.7, 8, 0.75), skin, x, 0.55, z);
-        part(frame, new THREE.CylinderGeometry(0.08, 0.12, 0.3, 6), stalk, x, 1.15, z);
+        part(
+          frame,
+          new THREE.CylinderGeometry(0.08, 0.12, 0.3, 6),
+          stalk,
+          x,
+          1.15,
+          z,
+        );
       }
     }
 
@@ -702,7 +993,8 @@ export const halloween: SceneDefinition = {
           ? 0.88 + 0.08 * Math.sin(time * 6.1) + 0.04 * Math.sin(time * 12.7)
           : 1;
         fire.emissiveIntensity = (GLOW[light] ?? GLOW.day) * flicker * left;
-        flame.emissiveIntensity = (GLOW[light] ?? GLOW.day) * 1.2 * flicker * left;
+        flame.emissiveIntensity =
+          (GLOW[light] ?? GLOW.day) * 1.2 * flicker * left;
         lit.material.opacity = (HALO[light] ?? 0.3) * flicker * left;
       },
     });

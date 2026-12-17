@@ -237,7 +237,8 @@ function floorTexture(size: number, frameId: string) {
       context.save();
       context.translate(px / 2, px / 2);
       context.rotate((k / 16) * Math.PI * 2);
-      context.fillStyle = k % 2 ? "rgba(226,90,140,0.16)" : "rgba(232,168,50,0.22)";
+      context.fillStyle =
+        k % 2 ? "rgba(226,90,140,0.16)" : "rgba(232,168,50,0.22)";
       context.beginPath();
       context.moveTo(0, -r * 1.42);
       context.quadraticCurveTo(r * 0.24, -r * 1.14, 0, -r * 1.04);
@@ -304,7 +305,13 @@ function floorTexture(size: number, frameId: string) {
         }
       }
     });
-    innerLine(context, px, at, size, frameId === "kolam" ? "#8a2a14" : art.line);
+    innerLine(
+      context,
+      px,
+      at,
+      size,
+      frameId === "kolam" ? "#8a2a14" : art.line,
+    );
   });
 }
 
@@ -370,7 +377,10 @@ export const pongal: SceneDefinition = {
     const flame = flameMaterial();
     const cane = standard(0x6a_3a_7a, { roughness: 0.5 });
     const node = standard(0xd8_c8_8a, { roughness: 0.6 });
-    const green = standard(0x3f_8a_3a, { roughness: 0.7, side: THREE.DoubleSide });
+    const green = standard(0x3f_8a_3a, {
+      roughness: 0.7,
+      side: THREE.DoubleSide,
+    });
     const yellow = standard(0xf2_c8_3a, { roughness: 0.5 });
     const husk = standard(0x7a_52_2e, { roughness: 0.9 });
     const jaggery = standard(0xa8_62_22, { roughness: 0.7 });
@@ -465,7 +475,14 @@ export const pongal: SceneDefinition = {
       ).scale.setScalar(k % 2 ? 1 : 1.5);
     }
     const mouth = (base + 7.95) * u;
-    const foam = part(body, new THREE.SphereGeometry(3.3 * u, 24, 14), white, 0, mouth, 0);
+    const foam = part(
+      body,
+      new THREE.SphereGeometry(3.3 * u, 24, 14),
+      white,
+      0,
+      mouth,
+      0,
+    );
     foam.scale.y = 0.5;
     const steam: number[] = [];
     for (let k = 0; k < 22; k++) {
@@ -530,7 +547,9 @@ export const pongal: SceneDefinition = {
       );
       normal
         .copy(towards)
-        .add(new THREE.Vector3(rand() - 0.5, 0, rand() - 0.5).multiplyScalar(0.5));
+        .add(
+          new THREE.Vector3(rand() - 0.5, 0, rand() - 0.5).multiplyScalar(0.5),
+        );
       put(true, point, normal, (4 + rand()) * u, LEAF, 1, {
         shape: 1,
         spin: (k - 3) * 0.22,
@@ -579,16 +598,20 @@ export const pongal: SceneDefinition = {
           .copy(top)
           .addScaledVector(along, 0.8 * u)
           .add(
-            new THREE.Vector3(rand() - 0.5, rand() * 0.6, rand() - 0.5).multiplyScalar(
-              1.6 * u,
-            ),
+            new THREE.Vector3(
+              rand() - 0.5,
+              rand() * 0.6,
+              rand() - 0.5,
+            ).multiplyScalar(1.6 * u),
           );
         normal
           .copy(towards)
           .add(
-            new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).multiplyScalar(
-              0.7,
-            ),
+            new THREE.Vector3(
+              rand() - 0.5,
+              rand() - 0.5,
+              rand() - 0.5,
+            ).multiplyScalar(0.7),
           );
         put(true, point, normal, (5.4 + rand() * 1.6) * u, BLADE, 1, {
           shape: 1,
@@ -648,7 +671,7 @@ export const pongal: SceneDefinition = {
         across * (picture === POT ? 0.95 : 1.08),
         picture,
         picture === KOLAM
-          ? [2, 3, 4, 0][Math.floor(rand() * 4)] ?? 2
+          ? ([2, 3, 4, 0][Math.floor(rand() * 4)] ?? 2)
           : picture === MARIGOLD
             ? 3
             : picture === LEAF
@@ -673,7 +696,14 @@ export const pongal: SceneDefinition = {
     // ---- Beside it: a banana leaf with fruit, a brass bowl of rice with jaggery, cut cane
     {
       const set = kit.prop(PROPS[0][0], PROPS[0][1], 0.2, 1.2);
-      const leaf = part(set, new THREE.SphereGeometry(1, 20, 8), green, 0, 0.08, 0);
+      const leaf = part(
+        set,
+        new THREE.SphereGeometry(1, 20, 8),
+        green,
+        0,
+        0.08,
+        0,
+      );
       leaf.scale.set(3.4, 0.05, 1.9);
       part(set, new THREE.BoxGeometry(6.6, 0.1, 0.12), yellow, 0, 0.14, 0);
       for (let k = 0; k < 5; k++) {
@@ -711,7 +741,14 @@ export const pongal: SceneDefinition = {
         28,
         1,
       ).position.x = -0.5;
-      const rice = part(set, new THREE.SphereGeometry(2, 20, 10), white, -0.5, 1.5, 0);
+      const rice = part(
+        set,
+        new THREE.SphereGeometry(2, 20, 10),
+        white,
+        -0.5,
+        1.5,
+        0,
+      );
       rice.scale.y = 0.42;
       for (let k = 0; k < 5; k++) {
         part(
@@ -865,7 +902,14 @@ export const pongal: SceneDefinition = {
           18,
           1,
         ).position.set(x, 0, z);
-        part(frame, new THREE.SphereGeometry(0.56, 12, 8), white, x, 1.4, z).scale.y = 0.45;
+        part(
+          frame,
+          new THREE.SphereGeometry(0.56, 12, 8),
+          white,
+          x,
+          1.4,
+          z,
+        ).scale.y = 0.45;
       }
     }
 

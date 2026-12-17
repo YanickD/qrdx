@@ -161,7 +161,14 @@ function floorTexture(size: number, frameId: string) {
         context.rotate(((k + (ring % 2) * 0.5) / count) * Math.PI * 2);
         context.beginPath();
         context.moveTo(0, -r);
-        context.bezierCurveTo(r * 0.2, -r * 0.86, r * 0.16, -r * 0.7, 0, -r * 0.6);
+        context.bezierCurveTo(
+          r * 0.2,
+          -r * 0.86,
+          r * 0.16,
+          -r * 0.7,
+          0,
+          -r * 0.6,
+        );
         context.bezierCurveTo(-r * 0.16, -r * 0.7, -r * 0.2, -r * 0.86, 0, -r);
         context.fill();
         context.restore();
@@ -220,7 +227,13 @@ function floorTexture(size: number, frameId: string) {
         }
       }
     });
-    innerLine(context, px, at, size, frameId === "kasavu" ? art.line : "#1c5a2a");
+    innerLine(
+      context,
+      px,
+      at,
+      size,
+      frameId === "kasavu" ? art.line : "#1c5a2a",
+    );
   });
 }
 
@@ -282,8 +295,8 @@ export const onam: SceneDefinition = {
     const water = standard(0xa8_d8_e8, { roughness: 0.2 });
     const green = standard(0x3f_8a_3a, { roughness: 0.7 });
     const white = standard(0xff_fc_f4, { roughness: 0.9 });
-    const curry = [0xe8_b0_2a, 0xc8_4a_1e, 0x6a_9a_2a, 0xf2_e0_a0].map((color) =>
-      standard(color, { roughness: 0.7 }),
+    const curry = [0xe8_b0_2a, 0xc8_4a_1e, 0x6a_9a_2a, 0xf2_e0_a0].map(
+      (color) => standard(color, { roughness: 0.7 }),
     );
     const side = standard(0xf4_ea_d8, { roughness: 0.95 });
     const trim = standard(0xb0_50_0a, { roughness: 0.6 });
@@ -321,7 +334,14 @@ export const onam: SceneDefinition = {
       const a = (k / 5) * Math.PI * 2 + FRONT;
       const x = Math.cos(a) * 3.6 * u;
       const z = Math.sin(a) * 3.6 * u;
-      part(body, new THREE.SphereGeometry(0.5 * u, 10, 6), metal, x, 10.55 * u, z).scale.y = 0.4;
+      part(
+        body,
+        new THREE.SphereGeometry(0.5 * u, 10, 6),
+        metal,
+        x,
+        10.55 * u,
+        z,
+      ).scale.y = 0.4;
       const one = part(body, flameShape(0.4 * u), flame, x, 11.4 * u, z);
       one.castShadow = false;
       flames.push(x, 11.5 * u, z);
@@ -398,8 +418,22 @@ export const onam: SceneDefinition = {
           Math.sin(b) * wide * u,
         );
       }
-      part(umbrella, new THREE.SphereGeometry(0.5 * u, 12, 8), metal, 0, (tall + 1.3) * u, 0);
-      part(umbrella, new THREE.ConeGeometry(0.22 * u, 1.3 * u, 8), metal, 0, (tall + 2.2) * u, 0);
+      part(
+        umbrella,
+        new THREE.SphereGeometry(0.5 * u, 12, 8),
+        metal,
+        0,
+        (tall + 1.3) * u,
+        0,
+      );
+      part(
+        umbrella,
+        new THREE.ConeGeometry(0.22 * u, 1.3 * u, 8),
+        metal,
+        0,
+        (tall + 2.2) * u,
+        0,
+      );
       // Marigolds strung round its rim
       const blooms = k === 0 ? 16 : 13;
       for (let j = 0; j < blooms; j++) {
@@ -422,10 +456,16 @@ export const onam: SceneDefinition = {
     const free = kit.clearOf(inner, PROPS);
     const across = Math.min(
       2.1 * u,
-      Math.sqrt((kit.clearArea(inner, PROPS) * 0.86) / Math.max(1, wanted - 42)),
+      Math.sqrt(
+        (kit.clearArea(inner, PROPS) * 0.86) / Math.max(1, wanted - 42),
+      ),
     );
     const reach = kit.quiet * Math.SQRT2;
-    for (let ring = 0, r = inner + across * 0.6; r < reach; ring++, r += across) {
+    for (
+      let ring = 0, r = inner + across * 0.6;
+      r < reach;
+      ring++, r += across
+    ) {
       const count = Math.max(8, Math.round((r * 2 * Math.PI) / across / 8) * 8);
       const kind = [BLOOM, MARIGOLD, LEAF, STAR, MARIGOLD][ring % 5] as number;
       const pair = (
@@ -483,10 +523,31 @@ export const onam: SceneDefinition = {
     // ---- Beside it: a feast on a banana leaf, a brass measure of rice, the snake boat
     {
       const set = kit.prop(PROPS[0][0], PROPS[0][1], 0.2, 1.2);
-      const leaf = part(set, new THREE.SphereGeometry(1, 20, 8), green, 0, 0.08, 0);
+      const leaf = part(
+        set,
+        new THREE.SphereGeometry(1, 20, 8),
+        green,
+        0,
+        0.08,
+        0,
+      );
       leaf.scale.set(3.5, 0.05, 2);
-      part(set, new THREE.BoxGeometry(6.8, 0.1, 0.12), curry[3] as THREE.Material, 0, 0.14, 0);
-      const rice = part(set, new THREE.SphereGeometry(1.1, 16, 10), white, 0.4, 0.2, 0.7);
+      part(
+        set,
+        new THREE.BoxGeometry(6.8, 0.1, 0.12),
+        curry[3] as THREE.Material,
+        0,
+        0.14,
+        0,
+      );
+      const rice = part(
+        set,
+        new THREE.SphereGeometry(1.1, 16, 10),
+        white,
+        0.4,
+        0.2,
+        0.7,
+      );
       rice.scale.y = 0.6;
       for (let k = 0; k < 7; k++) {
         const heap = part(
@@ -499,8 +560,22 @@ export const onam: SceneDefinition = {
         );
         heap.scale.y = 0.6;
       }
-      part(set, new THREE.CylinderGeometry(0.8, 0.8, 0.06, 16), curry[3] as THREE.Material, -1.8, 0.2, 0.7);
-      part(set, new THREE.CylinderGeometry(0.34, 0.34, 0.9, 10), curry[0] as THREE.Material, 2.2, 0.36, 0.6).rotation.z = Math.PI / 2;
+      part(
+        set,
+        new THREE.CylinderGeometry(0.8, 0.8, 0.06, 16),
+        curry[3] as THREE.Material,
+        -1.8,
+        0.2,
+        0.7,
+      );
+      part(
+        set,
+        new THREE.CylinderGeometry(0.34, 0.34, 0.9, 10),
+        curry[0] as THREE.Material,
+        2.2,
+        0.36,
+        0.6,
+      ).rotation.z = Math.PI / 2;
     }
     {
       const set = kit.prop(PROPS[1][0], PROPS[1][1], 0.2, 1.2);
@@ -534,7 +609,14 @@ export const onam: SceneDefinition = {
           0,
         ).rotation.x = Math.PI / 2;
       }
-      const heap = part(set, new THREE.SphereGeometry(1.8, 18, 10), white, 0, 2.7, 0);
+      const heap = part(
+        set,
+        new THREE.SphereGeometry(1.8, 18, 10),
+        white,
+        0,
+        2.7,
+        0,
+      );
       heap.scale.y = 0.55;
       // A spray of coconut blossom stood in the rice
       for (let k = 0; k < 9; k++) {
@@ -551,10 +633,24 @@ export const onam: SceneDefinition = {
     }
     {
       const set = kit.prop(PROPS[2][0], PROPS[2][1], 0.1, 0.95);
-      const pool = part(set, new THREE.CylinderGeometry(1, 1, 0.06, 36), water, 0, 0.04, 0);
+      const pool = part(
+        set,
+        new THREE.CylinderGeometry(1, 1, 0.06, 36),
+        water,
+        0,
+        0.04,
+        0,
+      );
       pool.scale.set(5.6, 1, 1.5);
       pool.castShadow = false;
-      const boat = part(set, new THREE.SphereGeometry(1, 20, 10), hull, 0, 0.5, 0);
+      const boat = part(
+        set,
+        new THREE.SphereGeometry(1, 20, 10),
+        hull,
+        0,
+        0.5,
+        0,
+      );
       boat.scale.set(4.9, 0.42, 0.56);
       // The stern rises high and curls; the prow is low with a brass tip
       const stern = new THREE.CatmullRomCurve3([
@@ -566,7 +662,14 @@ export const onam: SceneDefinition = {
       ]);
       part(set, new THREE.TubeGeometry(stern, 14, 0.22, 8), hull);
       part(set, new THREE.SphereGeometry(0.34, 10, 8), metal, -4.3, 3.8, 0);
-      const prow = part(set, new THREE.ConeGeometry(0.3, 1.5, 8), metal, 5.2, 0.72, 0);
+      const prow = part(
+        set,
+        new THREE.ConeGeometry(0.3, 1.5, 8),
+        metal,
+        5.2,
+        0.72,
+        0,
+      );
       prow.rotation.z = -Math.PI / 2 + 0.25;
       for (let k = 0; k < 9; k++) {
         for (const sideOf of [-1, 1]) {
@@ -581,8 +684,22 @@ export const onam: SceneDefinition = {
           oar.rotation.x = sideOf * 1.05;
         }
       }
-      part(set, new THREE.CylinderGeometry(0.05, 0.05, 2.2, 6), metal, 0.2, 1.8, 0);
-      part(set, new THREE.ConeGeometry(0.9, 0.6, 14), silks[0] as THREE.Material, 0.2, 3.0, 0);
+      part(
+        set,
+        new THREE.CylinderGeometry(0.05, 0.05, 2.2, 6),
+        metal,
+        0.2,
+        1.8,
+        0,
+      );
+      part(
+        set,
+        new THREE.ConeGeometry(0.9, 0.6, 14),
+        silks[0] as THREE.Material,
+        0.2,
+        3.0,
+        0,
+      );
     }
 
     // ---- The finder eyes: a round bloom inside each square of flowers

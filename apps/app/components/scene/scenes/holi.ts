@@ -243,7 +243,14 @@ function hazeTexture() {
   return texture;
 }
 
-const POWDERS = ["#e8286a", "#f6c21e", "#1e8ae0", "#28b45a", "#8a3ad8", "#f07a1c"];
+const POWDERS = [
+  "#e8286a",
+  "#f6c21e",
+  "#1e8ae0",
+  "#28b45a",
+  "#8a3ad8",
+  "#f07a1c",
+];
 const FRAME_ART: Record<string, { ground: string; line: string }> = {
   splashes: { ground: "#fffdfa", line: "#c81e5a" },
   thalis: { ground: "#6a1048", line: "#e8b84a" },
@@ -448,7 +455,9 @@ export const holi: SceneDefinition = {
           [r * 0.3, h * 0.76],
           [r * 0.12, h * 0.94],
           [0, h],
-        ].map(([x, y]) => new THREE.Vector2((x as number) * u, (y as number) * u)),
+        ].map(
+          ([x, y]) => new THREE.Vector2((x as number) * u, (y as number) * u),
+        ),
         18,
       );
     const towards = new THREE.Vector3(
@@ -470,9 +479,11 @@ export const holi: SceneDefinition = {
       normal
         .copy(towards)
         .add(
-          new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).multiplyScalar(
-            0.5,
-          ),
+          new THREE.Vector3(
+            rand() - 0.5,
+            rand() - 0.5,
+            rand() - 0.5,
+          ).multiplyScalar(0.5),
         );
       put(true, point, normal, across, PUFF, colour, { shape: 2 });
     };
@@ -610,10 +621,31 @@ export const holi: SceneDefinition = {
         gun.position.set(0, lift, 0);
         set.add(gun);
         part(gun, new THREE.CylinderGeometry(0.5, 0.5, 4.2, 18), metal);
-        part(gun, new THREE.CylinderGeometry(0.56, 0.56, 0.3, 18), metal, 0, 1.6, 0);
-        part(gun, new THREE.CylinderGeometry(0.56, 0.56, 0.3, 18), metal, 0, -1.6, 0);
+        part(
+          gun,
+          new THREE.CylinderGeometry(0.56, 0.56, 0.3, 18),
+          metal,
+          0,
+          1.6,
+          0,
+        );
+        part(
+          gun,
+          new THREE.CylinderGeometry(0.56, 0.56, 0.3, 18),
+          metal,
+          0,
+          -1.6,
+          0,
+        );
         part(gun, new THREE.ConeGeometry(0.5, 1, 14), metal, 0, 2.6, 0);
-        part(gun, new THREE.CylinderGeometry(0.1, 0.1, 2.2, 8), steel, 0, -3.1, 0);
+        part(
+          gun,
+          new THREE.CylinderGeometry(0.1, 0.1, 2.2, 8),
+          steel,
+          0,
+          -3.1,
+          0,
+        );
         const grip = part(
           gun,
           new THREE.CylinderGeometry(0.24, 0.24, 1.5, 10),
@@ -635,7 +667,14 @@ export const holi: SceneDefinition = {
         1.3,
         0,
       );
-      part(set, new THREE.CylinderGeometry(1.4, 1.4, 0.1, 24), steel, -0.6, 0.06, 0);
+      part(
+        set,
+        new THREE.CylinderGeometry(1.4, 1.4, 0.1, 24),
+        steel,
+        -0.6,
+        0.06,
+        0,
+      );
       part(
         set,
         new THREE.CylinderGeometry(1.74, 1.74, 0.06, 24),
@@ -662,13 +701,20 @@ export const holi: SceneDefinition = {
           heaps[(k + 1) % heaps.length] as THREE.Material,
           2.1 + (top ? 0.5 + (k - 4) * 0.9 : (k % 2) * 1.3),
           top ? 1.75 : 0.7,
-          top ? 0.2 : (k < 2 ? -0.7 : 0.7),
+          top ? 0.2 : k < 2 ? -0.7 : 0.7,
         ).scale.y = 0.9;
       }
     }
     {
       const set = kit.prop(PROPS[2][0], PROPS[2][1], 0.2, 1.15);
-      part(set, new THREE.CylinderGeometry(2.4, 2.1, 0.16, 32), metal, -0.6, 0.08, 0);
+      part(
+        set,
+        new THREE.CylinderGeometry(2.4, 2.1, 0.16, 32),
+        metal,
+        -0.6,
+        0.08,
+        0,
+      );
       const moon = new THREE.SphereGeometry(0.8, 14, 8, 0, Math.PI);
       for (let k = 0; k < 6; k++) {
         const a = k * 1.05;
@@ -683,8 +729,22 @@ export const holi: SceneDefinition = {
         one.rotation.set(-Math.PI / 2, 0, a);
         one.scale.set(1, 1, 0.55);
       }
-      part(set, new THREE.CylinderGeometry(0.62, 0.48, 1.7, 18), steel, 2.5, 0.85, 0.2);
-      part(set, new THREE.CylinderGeometry(0.56, 0.56, 0.05, 16), cream, 2.5, 1.62, 0.2);
+      part(
+        set,
+        new THREE.CylinderGeometry(0.62, 0.48, 1.7, 18),
+        steel,
+        2.5,
+        0.85,
+        0.2,
+      );
+      part(
+        set,
+        new THREE.CylinderGeometry(0.56, 0.56, 0.05, 16),
+        cream,
+        2.5,
+        1.62,
+        0.2,
+      );
     }
 
     // ---- The finder eyes: a heap on a plate inside each square of small heaps
@@ -698,7 +758,14 @@ export const holi: SceneDefinition = {
         0.15,
         0,
       );
-      part(one, new THREE.ConeGeometry(1.2, 1.5, 18), kit.eyeDark[0], 0, 1.05, 0);
+      part(
+        one,
+        new THREE.ConeGeometry(1.2, 1.5, 18),
+        kit.eyeDark[0],
+        0,
+        1.05,
+        0,
+      );
       one.position.set(eye.x + 3.5 - half, 0.02, eye.y + 3.5 - half);
       kit.group.add(one);
     }
