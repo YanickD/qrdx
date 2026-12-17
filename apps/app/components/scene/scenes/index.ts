@@ -5,6 +5,7 @@ import { biryani } from "./biryani";
 import { blossom } from "./blossom";
 import { bonsai } from "./bonsai";
 import { burger } from "./burger";
+import { cactus } from "./cactus";
 import { cake } from "./cake";
 import { chai } from "./chai";
 import { diwali } from "./diwali";
@@ -47,6 +48,7 @@ export const SCENES = {
   beach,
   sunflower,
   lotus,
+  cactus,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;

@@ -1961,6 +1961,10 @@
       "lotus": {
         "name": "Lotus pond",
         "line": "Tall lotus in bloom over a round pond, with lily pads and koi on the water, reeds, a small stone bridge, a stone lantern, a heron and a turtle; the petals, pads and koi are the code."
+      },
+      "cactus": {
+        "name": "Cactus garden",
+        "line": "A tall saguaro in a terracotta bowl with barrel cacti and prickly pears in pots beside it, all in flower, and a shelf of small cacti; the ribs, pads and flowers are the code."
       }
     },
     "editor": {
@@ -2184,6 +2188,14 @@
           "gold": "Gold",
           "jade": "Jade",
           "noir": "Noir"
+        },
+        "cactus": {
+          "mixed": "Mixed",
+          "sage": "Sage",
+          "lime": "Lime",
+          "sunset": "Sunset",
+          "desert": "Desert",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2301,6 +2313,11 @@
           "pads": "Lily pads",
           "stone": "Stone",
           "scales": "Koi scales"
+        },
+        "cactus": {
+          "tiles": "Painted tiles",
+          "blanket": "Woven blanket",
+          "pebbles": "Pebbles"
         }
       }
     },

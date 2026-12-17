@@ -27,6 +27,7 @@ export const HERO_IDS = [
   "beach",
   "sunflower",
   "lotus",
+  "cactus",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -284,6 +285,16 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "mixed",
       frame: "pads",
+      light: "day",
+      sky: "none",
+    },
+  },
+  cactus: {
+    colours: ["mixed", "sage", "lime", "sunset", "desert", "noir"],
+    frames: ["tiles", "blanket", "pebbles"],
+    defaults: {
+      colour: "mixed",
+      frame: "tiles",
       light: "day",
       sky: "none",
     },
