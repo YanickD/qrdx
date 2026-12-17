@@ -1965,6 +1965,10 @@
       "cactus": {
         "name": "Cactus garden",
         "line": "A tall saguaro in a terracotta bowl with barrel cacti and prickly pears in pots beside it, all in flower, and a shelf of small cacti; the ribs, pads and flowers are the code."
+      },
+      "banyan": {
+        "name": "Banyan",
+        "line": "An ancient banyan with roots hanging from every bough, a brick platform round its trunk and a swing, with a woven cot, a bicycle and water pots in its shade; the leaves, figs and birds are the code."
       }
     },
     "editor": {
@@ -2196,6 +2200,14 @@
           "sunset": "Sunset",
           "desert": "Desert",
           "noir": "Noir"
+        },
+        "banyan": {
+          "mixed": "Mixed",
+          "forest": "Forest",
+          "olive": "Olive",
+          "dusk": "Dusk",
+          "rust": "Rust",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2318,6 +2330,11 @@
           "tiles": "Painted tiles",
           "blanket": "Woven blanket",
           "pebbles": "Pebbles"
+        },
+        "banyan": {
+          "figs": "Leaves and figs",
+          "weave": "Cot weave",
+          "brick": "Brick"
         }
       }
     },
