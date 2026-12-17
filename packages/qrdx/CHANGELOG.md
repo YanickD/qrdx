@@ -6,6 +6,10 @@ Release notes for earlier versions are at [qrdx.dev/changelog](https://qrdx.dev/
 
 - **`getQRSymbol(props)`** returns the QR symbol a design draws, before any styling: the version, the error correction level actually encoded (after the encoder's free raise, or exactly `level` with `exactLevel`), the mask and every module. It encodes the way the renderers do (the logo held to its budget, then `autoLevel`), so an encoder written in another language can be checked against it. The SDK conformance corpus in `sdks/conformance` takes its expected matrices from it. Nothing the engine draws changed.
 
+### @qrdx/cli 0.0.23
+
+- **`qrdx wifi --ssid "<network>" -o wifi.png` makes a code that joins a Wi-Fi network, and asks for the password itself.** It reads the password in the terminal with nothing shown, twice, and never takes it as an option, from a pipe or from a file, so it stays out of shell history and the process list, and an AI agent that writes the command never sees it. Neither the password nor the `WIFI:` text that holds it is printed, in the saved line or in an error. Without a terminal (a script, a pipe, an agent's shell) it exits with code 1 and saves nothing. `--security WPA|WEP|nopass` (default `WPA`; `nopass` asks nothing and runs anywhere), `--hidden`, and every style option of `generate`. The name and the password are escaped the way the MCP server's `qr_payload_wifi` escapes them (`\ ; , : "`). Until now the generate-qr Agent Skill put the password in a `generate` command, which skills.sh's Snyk audit flagged as insecure credential handling (W007).
+
 ## 0.0.69: finishes that read in large images, and a jspdf every bundler can leave out
 
 ### Finishes read at every size

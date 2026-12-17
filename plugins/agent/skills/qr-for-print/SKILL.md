@@ -4,14 +4,14 @@ description: Prepare a QR code for print with QRdx. Works out how big the code m
 license: MIT
 compatibility: Requires Node.js 22 or later and network access to the npm registry for the QRdx CLI. The keyless image URLs need network access to api.qrdx.dev.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # QR codes for print
 
 A code that scans on a screen can fail on paper for three reasons: it is too small for where people stand, the file is the wrong kind, or there is no clear space around it. Settle those before the file goes to a printer.
 
-Files are made with the QRdx CLI, `@qrdx/cli`, on this machine. Every command runs `npx @qrdx/cli@0.0.22`: the version is pinned on purpose, so don't drop it or use `@latest`. The generate-qr skill has the full list of flags and styles.
+Files are made with the QRdx CLI, `@qrdx/cli`, on this machine. Every command runs `npx @qrdx/cli@0.0.23`: the version is pinned on purpose, so don't drop it or use `@latest`. The generate-qr skill has the full list of flags and styles.
 
 ## Workflow
 
@@ -55,16 +55,16 @@ For EPS, `--size` is the width in points, and 72 points are one inch (28.35 poin
 
 ```bash
 # Vector EPS for a print shop, 5 cm wide (5 × 28.35 ≈ 142 points)
-npx @qrdx/cli@0.0.22 generate "https://example.com/menu" -o menu.eps --size 142 --margin 4
+npx @qrdx/cli@0.0.23 generate "https://example.com/menu" -o menu.eps --size 142 --margin 4
 
 # SVG for a designer's layout
-npx @qrdx/cli@0.0.22 generate "https://example.com/menu" -o menu.svg --margin 4
+npx @qrdx/cli@0.0.23 generate "https://example.com/menu" -o menu.svg --margin 4
 
 # CMYK TIFF at 300 dpi, 10 cm wide (10 × 118 = 1180 px)
-npx @qrdx/cli@0.0.22 generate "https://example.com/menu" -o menu.tif --format tiff-cmyk --size 1180 --margin 4
+npx @qrdx/cli@0.0.23 generate "https://example.com/menu" -o menu.tif --format tiff-cmyk --size 1180 --margin 4
 
 # PNG for a 10 cm print at 300 pixels per inch, with a logo
-npx @qrdx/cli@0.0.22 generate "https://example.com/menu" -o menu.png --size 1180 --margin 4 --level H \
+npx @qrdx/cli@0.0.23 generate "https://example.com/menu" -o menu.png --size 1180 --margin 4 --level H \
   --logo "https://qrdx.dev/logo.png"
 ```
 

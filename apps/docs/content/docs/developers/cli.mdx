@@ -4,7 +4,7 @@ description: Generate styled QR codes as SVG, PNG, WebP, GIF, BMP, ICO, TIFF or 
 icon: Terminal
 ---
 
-By the end of this page you will have QR code files made from your terminal, in the same styles as the playground, and a folder of codes made from a CSV in one command, with nothing uploaded anywhere.
+By the end of this page you will have QR code files made from your terminal, in the same styles as the playground, a folder of codes made from a CSV in one command, and a Wi-Fi code whose password never appears on screen, with nothing uploaded anywhere.
 
 `@qrdx/cli` renders the same QR codes as the playground and the [`qrdx` library](/docs/getting-started) from the command line. In scripts and CI it never prompts; run `qrdx generate` with no arguments in a terminal and it asks for the content and options step by step.
 
@@ -69,9 +69,6 @@ qrdx generate "https://example.com" -o palette.svg --body liquid \
 
 # "Scan for the menu" frame
 qrdx generate "https://example.com/menu" --frame banner-bottom --frame-text "Scan for the menu" -o menu.png
-
-# Wi-Fi network
-qrdx generate "WIFI:T:WPA;S:MyNetwork;P:MyPassword;;" -o wifi.svg
 ```
 
 ```txt title="Output of the frame example"
@@ -139,6 +136,33 @@ Every style option above applies to all the codes. The CSV is read as a stream a
 
 To print [dynamic codes](/docs/dynamic-qr-codes) in bulk, create them first (the dashboard's CSV import or [`POST /v1/codes`](/docs/developers/api/create-codes)) and run `qrdx batch` on the results CSV the import gives you, with `--value-column short_link`.
 
+## 4. Make a Wi-Fi code
+
+`qrdx wifi` makes a code that phones scan to join a network. Give it the network's name; it asks for the password:
+
+```bash title="Terminal"
+qrdx wifi --ssid "Cafe Guest" -o wifi.png --frame banner-bottom --frame-text "Free Wi-Fi"
+```
+
+```txt title="Output"
+◆  Wi-Fi password (not shown)
+◆  Type it again
+◇  ✔  Saved to wifi.png (635×727)
+●  The code holds the password: anyone who scans it can join. Test it with a phone before you print it.
+└  Done!
+```
+
+Nothing appears as you type the password, and you type it twice so a typo doesn't end up in print. The command never takes the password as an option and never prints it, or the text the code holds, so it stays out of your shell history and the process list. Because it asks, it needs a terminal: from a script, a pipe or an AI agent's shell it exits with code `1` and saves nothing. When an agent makes the code for you, it gives you the command to run yourself.
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| `--ssid` | | The network's name (required, at most 32 bytes) |
+| `--security` | `WPA` | `WPA` (also WPA2, and WPA2/WPA3 networks), `WEP`, or `nopass` for an open network, which asks nothing and runs anywhere |
+| `--hidden` | | The network doesn't broadcast its name |
+| `-o`, `--output` | `wifi.svg` | Output file |
+
+Every style option from `generate` works here too. Names and passwords with `\`, `;`, `,`, `:` or `"` in them are escaped for you. The image holds the password, so share it as you would the password itself.
+
 ## If something goes wrong
 
 ### `Invalid --body "…"` (or `--eye`, `--dot`, `--frame`)
@@ -148,6 +172,10 @@ The value isn't one of the pattern or frame names. The message lists the accepte
 ### PNG or WebP output fails, SVG works
 
 sharp isn't installed for your platform. Reinstall `@qrdx/cli` with network access so npm can fetch the optional dependency, or output SVG or EPS.
+
+### `qrdx wifi asks for the Wi-Fi password in your own terminal`
+
+The command ran somewhere that isn't a terminal, such as a script, a pipe or an AI agent's shell, so it couldn't ask for the password. Run the same command in a terminal window. For an open network, add `--security nopass`.
 
 ### `--jobs` is refused
 
