@@ -274,4 +274,12 @@ export const SWATCHES: Record<
     rust: ["#8a3208", "#fdf8ee", "#a84a32"],
     noir: ["#1c221e", "#f8f8f5", "#7a7670"],
   },
+  "tree-pixel": {
+    mixed: ["#14502c", "#faf6ee", "#b0182a"],
+    pine: ["#18482f", "#f8f4ea", "#7a5a3c"],
+    frost: ["#16444e", "#f4f7fb", "#4a78a8"],
+    holly: ["#164c28", "#fbf7f0", "#b8242c"],
+    gilded: ["#1a4626", "#fbf6e8", "#b8862e"],
+    midnight: ["#14263f", "#f4f4f8", "#2a3458"],
+  },
 };

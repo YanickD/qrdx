@@ -66,6 +66,7 @@ import {
   HERO_CHOICES,
   HERO_IDS,
   type HeroId,
+  isPlainHero,
   LIGHT_BACKDROPS,
   LIGHT_IDS,
   type LightId,
@@ -460,6 +461,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
     }
   }, [drawnLink]);
   const { colours, frames } = HERO_CHOICES[choice.scene];
+  const plain = isPlainHero(choice.scene);
   // The iframe snippet for "Embed on your site" (app/(app)/(embed)/playground/scenes/embed)
   const embedCode =
     typeof window === "undefined"
@@ -649,20 +651,22 @@ export function QrScenesTool({ heading }: { heading: string }) {
               ))}
             </div>
           </fieldset>
-          <section className="border-b px-4 py-4">
-            <GroupLabel id={ids.light}>{e("light")}</GroupLabel>
-            {segment<LightId>(
-              choice.light,
-              pickLight,
-              LIGHT_IDS,
-              (id) => e(`lights.${id}`),
-              ids.light,
-              (id) => {
-                const Icon = LIGHT_ICONS[id];
-                return <Icon className="size-4" />;
-              },
-            )}
-          </section>
+          {plain ? null : (
+            <section className="border-b px-4 py-4">
+              <GroupLabel id={ids.light}>{e("light")}</GroupLabel>
+              {segment<LightId>(
+                choice.light,
+                pickLight,
+                LIGHT_IDS,
+                (id) => e(`lights.${id}`),
+                ids.light,
+                (id) => {
+                  const Icon = LIGHT_ICONS[id];
+                  return <Icon className="size-4" />;
+                },
+              )}
+            </section>
+          )}
           <fieldset className="min-w-0 border-b px-4 py-4">
             <legend className="sr-only">{e("backdrop")}</legend>
             <GroupLabel>{e("backdrop")}</GroupLabel>
@@ -701,16 +705,18 @@ export function QrScenesTool({ heading }: { heading: string }) {
               ids.frame,
             )}
           </section>
-          <section className="px-4 py-4">
-            <GroupLabel id={ids.sky}>{e("sky")}</GroupLabel>
-            {segment<SkyId>(
-              choice.sky,
-              (id) => pick({ sky: id }),
-              SKY_IDS,
-              (id) => e(`skies.${id}`),
-              ids.sky,
-            )}
-          </section>
+          {plain ? null : (
+            <section className="px-4 py-4">
+              <GroupLabel id={ids.sky}>{e("sky")}</GroupLabel>
+              {segment<SkyId>(
+                choice.sky,
+                (id) => pick({ sky: id }),
+                SKY_IDS,
+                (id) => e(`skies.${id}`),
+                ids.sky,
+              )}
+            </section>
+          )}
         </ScrollArea>
       </TabsContent>
     </Tabs>

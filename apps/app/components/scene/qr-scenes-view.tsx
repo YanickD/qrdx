@@ -22,6 +22,8 @@ import type { CodePixels, FrameRect, Stage } from "./stage";
 
 /** A full turn, in seconds, on a cubic in-out ease. */
 const TURN_SECONDS = 1.1;
+/** A calm scene's full turn (stage.ts `calm`): a little slower. */
+const CALM_TURN_SECONDS = 1.2;
 /** The shortest tween, for a nudge that's nearly there. */
 const MIN_TURN_SECONDS = 0.3;
 /** Pointer travel (px) before a press counts as a drag, not a click. */
@@ -129,7 +131,11 @@ function createTurnControl(report: {
       from: turn,
       to,
       start: performance.now(),
-      duration: Math.max(MIN_TURN_SECONDS, TURN_SECONDS * distance) * 1000,
+      duration:
+        Math.max(
+          MIN_TURN_SECONDS,
+          (stage?.calm ? CALM_TURN_SECONDS : TURN_SECONDS) * distance,
+        ) * 1000,
     };
     request();
   };

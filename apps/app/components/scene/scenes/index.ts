@@ -29,6 +29,7 @@ import { samosa } from "./samosa";
 import { sunflower } from "./sunflower";
 import { sweets } from "./sweets";
 import { tree } from "./tree";
+import { treePixel } from "./tree-pixel";
 import type { SceneDefinition } from "./types";
 import { village } from "./village";
 import { wedding } from "./wedding";
@@ -67,6 +68,7 @@ export const SCENES = {
   lotus,
   cactus,
   banyan,
+  "tree-pixel": treePixel,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;

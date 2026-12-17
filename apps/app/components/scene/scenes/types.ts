@@ -54,6 +54,12 @@ export interface SceneDefinition {
     /** Screen-space ambient occlusion at an angle (gone before it faces you) */
     ao?: { intensity: number; radius: number };
     bloom: { radius: number; strength: number; threshold: number };
+    /**
+     * A calm scene (the picture-first ones): Day's light whatever is picked,
+     * no bloom, no blur or pull-back in the turn, nothing in the air, no
+     * stars or far-off lights behind it. Only the camera moves.
+     */
+    calm?: boolean;
     /** Environment (image-based) light, as a share of full */
     environment: number;
     exposure: number;

@@ -37,6 +37,7 @@ export const HERO_IDS = [
   "lotus",
   "cactus",
   "banyan",
+  "tree-pixel",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -398,6 +399,16 @@ export const HERO_CHOICES = {
       sky: "none",
     },
   },
+  "tree-pixel": {
+    colours: ["mixed", "pine", "frost", "holly", "gilded", "midnight"],
+    frames: ["pixels"],
+    defaults: {
+      colour: "mixed",
+      frame: "pixels",
+      light: "day",
+      sky: "none",
+    },
+  },
 } as const satisfies Record<
   HeroId,
   {
@@ -419,6 +430,13 @@ export interface SceneChoice {
 /** The scene a page opens on. */
 export const DEFAULT_HERO: HeroId = "flowers";
 
+/**
+ * The picture-first scenes: one plain light and nothing in the air (the
+ * stage draws them calm), so the editor offers neither for them.
+ */
+export const PLAIN_HEROES: readonly HeroId[] = ["tree-pixel"];
+export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
+
 /** A scene's default choice. */
 export function defaultChoice(scene: HeroId = DEFAULT_HERO): SceneChoice {
   const defaults = HERO_CHOICES[scene].defaults;
@@ -431,8 +449,7 @@ export const COMBINATION_COUNT = HERO_IDS.reduce(
     total +
     HERO_CHOICES[id].colours.length *
       HERO_CHOICES[id].frames.length *
-      LIGHT_IDS.length *
-      SKY_IDS.length *
+      (isPlainHero(id) ? 1 : LIGHT_IDS.length * SKY_IDS.length) *
       BACKDROP_IDS.length,
   0,
 );

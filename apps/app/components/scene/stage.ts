@@ -102,6 +102,8 @@ export interface Stage {
   readonly blockCount: number;
   /** True while a change cross-fades or a scene is being built: keep drawing */
   readonly busy: boolean;
+  /** True for a calm scene (types.ts): the page turns it a little slower */
+  readonly calm: boolean;
   /**
    * The faced view of the code and its quiet zone, `width` px across, drawn
    * off the page's view (the canvas shows what it showed); null before a
@@ -613,6 +615,11 @@ export function createStage(
     sky: firstChoice?.sky ?? "none",
   };
   let preset = LIGHT_PRESETS[options.light];
+  /** A calm scene is on the stage (types.ts): Day's light, no effects */
+  const calm = () => current?.definition.hero?.calm === true;
+  const choosePreset = () => {
+    preset = LIGHT_PRESETS[calm() ? "day" : options.light];
+  };
   const angledSun = new THREE.Color();
   const facedSun = new THREE.Color();
   const angledSky = new THREE.Color();
@@ -632,10 +639,11 @@ export function createStage(
     const look = BACKDROP_LOOKS[options.backdrop];
     studioUniforms.uInner.value.setHex(look.inner);
     studioUniforms.uOuter.value.setHex(look.outer);
-    studioUniforms.uGlow.value.setHex(look.glow);
-    studioUniforms.uNight.value = look.night;
+    const glow = calm() ? 0 : look.glow;
+    studioUniforms.uGlow.value.setHex(glow);
+    studioUniforms.uNight.value = calm() ? 0 : look.night;
     floorUniforms.uFloor.value.setHex(look.floor);
-    floorUniforms.uGlow.value.setHex(look.glow);
+    floorUniforms.uGlow.value.setHex(glow);
     floorUniforms.uShadow.value = look.shadow;
   };
 
@@ -708,7 +716,7 @@ export function createStage(
       disposeObject(skyEffect.object);
       skyEffect = null;
     }
-    if (!(motion && current) || sky === "none") {
+    if (!(motion && current) || sky === "none" || calm()) {
       return;
     }
     skyEffect = createSky(sky, {
@@ -743,9 +751,10 @@ export function createStage(
     const angledRadius = hero
       ? angledView.radius(aspect) * (aspect < 0.9 ? 0.86 : 1)
       : content.half * angled.zoom;
-    // The swing pulls back a little mid-turn, then settles
+    // The swing pulls back a little mid-turn, then settles (not a calm scene's)
     const radius =
-      lerp(angledRadius, faceRadius, t) * (1 + 0.07 * Math.sin(Math.PI * t));
+      lerp(angledRadius, faceRadius, t) *
+      (1 + (hero?.calm ? 0 : 0.07) * Math.sin(Math.PI * t));
     const pitch = lerp(angled.pitch, 90, t);
     const yaw = lerp(angled.yaw, 0, t);
     const tanV = Math.tan((fov / 2) * DEG);
@@ -796,7 +805,7 @@ export function createStage(
         1 / Math.max(1, viewport.width * pixelRatio),
         1 / Math.max(1, viewport.height * pixelRatio),
       );
-      blur.enabled = amount > 0.02;
+      blur.enabled = amount > 0.02 && !hero?.calm;
     }
     if (hero?.ao) {
       // Gone well before the view turns orthographic (the pass stays on the
@@ -846,9 +855,10 @@ export function createStage(
     for (const effect of effects()) {
       effect.setOpacity(left);
     }
-    bloom.strength = hero
-      ? preset.bloom.strength * (1 - smooth(0.45, 0.9, t))
-      : 0;
+    bloom.strength =
+      hero && !hero.calm
+        ? preset.bloom.strength * (1 - smooth(0.45, 0.9, t))
+        : 0;
     bloom.enabled = bloom.strength > 0.001;
   };
 
@@ -972,6 +982,9 @@ export function createStage(
     floor.position.y = content.floorY - 0.02;
     floor.scale.setScalar(content.faceRadius * 8);
     floorUniforms.uHalf.value = content.faceRadius;
+    choosePreset();
+    applyPreset();
+    applyBackdrop();
     content.applyOptions?.({ colour: options.colour, light: options.light });
     setSky(options.sky);
     scaleEffects(viewport.height * pixelRatio);
@@ -1049,6 +1062,9 @@ export function createStage(
     },
     get busy() {
       return fade !== null || building > 0;
+    },
+    get calm() {
+      return calm();
     },
     snapshot(width, height, time = 0, at?: number) {
       const previous = { ...viewport };
@@ -1130,7 +1146,7 @@ export function createStage(
       if (!changed) return;
       beginFade(OPTION_FADE_MS);
       options = { ...next };
-      preset = LIGHT_PRESETS[options.light];
+      choosePreset();
       applyPreset();
       applyBackdrop();
       current?.applyOptions?.({
