@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { runBatch } from "./commands/batch";
 import { runGenerate } from "./commands/generate";
+import { runWifi } from "./commands/wifi";
 
 // ─── ANSI ────────────────────────────────────────────────────────────────────
 const RESET = "\x1b[0m";
@@ -65,6 +66,9 @@ function showBanner(): void {
   console.log(
     `  ${DIM}$${RESET} ${TEXT}qrdx batch${RESET} ${DIM}<file.csv>${RESET}         ${DIM}A code for every row of a CSV${RESET}`
   );
+  console.log(
+    `  ${DIM}$${RESET} ${TEXT}qrdx wifi${RESET} ${DIM}--ssid <name>${RESET}      ${DIM}A code that joins a Wi-Fi network${RESET}`
+  );
   console.log();
   console.log(
     `  ${DIM}$${RESET} ${TEXT}qrdx --help${RESET}                     ${DIM}Show all commands and options${RESET}`
@@ -85,6 +89,7 @@ ${BOLD}Usage:${RESET} qrdx <command> [options]
 ${BOLD}Commands:${RESET}
   generate, gen, g    Generate a QR code (fully interactive or via flags)
   batch, b            A static QR code for every row of a CSV file
+  wifi                A code that joins a Wi-Fi network; asks for the password
 
 ${BOLD}Generate Options:${RESET}
   <data>              URL or text to encode (positional)
@@ -138,6 +143,16 @@ ${BOLD}Batch Options:${RESET}  ${DIM}qrdx batch <file.csv> [options]${RESET}
   Every style option above applies to all codes. Rows that fail are listed
   in errors.csv in the output folder. No row limit; nothing is uploaded.
 
+${BOLD}Wi-Fi Options:${RESET}  ${DIM}qrdx wifi --ssid <name> [options]${RESET}
+  --ssid              The network's name (required)
+  --security          WPA, WEP or nopass  ${DIM}(default: WPA, which covers WPA2 and WPA2/WPA3)${RESET}
+  --hidden            The network doesn't broadcast its name
+  -o, --output        Output file  ${DIM}(default: wifi.svg)${RESET}
+  The password is never an option: the command asks for it in your terminal,
+  shows nothing as you type it, and never prints it. So it needs a terminal
+  and refuses to run from a pipe or a script; an open network (--security
+  nopass) has no password and runs anywhere. Every style option above applies.
+
 ${BOLD}Gradient Colors:${RESET}
   Pass a JSON object to --fg / --bg / --eye-color / --dot-color for gradients:
   ${DIM}Linear:  '{"type":"linear","stops":[{"color":"#f00","offset":0},{"color":"#00f","offset":100}],"angle":45}'${RESET}
@@ -164,6 +179,7 @@ ${BOLD}Examples:${RESET}
   ${DIM}$${RESET} qrdx generate "https://qrdx.dev" --frame pumpkin --body circle --eye gear -o pumpkin.svg
   ${DIM}$${RESET} qrdx generate "https://qrdx.dev" --frame banner-bottom --frame-text "Scan for the menu" -o menu.png
   ${DIM}$${RESET} qrdx batch products.csv -o codes --format png --size 1024 --body circle
+  ${DIM}$${RESET} qrdx wifi --ssid "Cafe Guest" -o wifi.png --frame banner-bottom --frame-text "Free Wi-Fi"
   ${DIM}$${RESET} qrdx generate "https://qrdx.dev" --fg '{"type":"linear","stops":[{"color":"#6366f1","offset":0},{"color":"#ec4899","offset":100}],"angle":135}' -o gradient.svg
 
   Visit ${TEXT}https://qrdx.dev/?ref=cli${RESET} for more.
@@ -200,6 +216,10 @@ async function main(): Promise<void> {
     case "batch":
     case "b":
       await runBatch(restArgs, generateMeta);
+      break;
+
+    case "wifi":
+      await runWifi(restArgs, generateMeta);
       break;
 
     case "--help":

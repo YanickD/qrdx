@@ -47,7 +47,7 @@ gemini extensions install https://github.com/qrdxinc/qrdx
 
 ## What it runs and what it sends
 
-- **`generate-qr`, `bulk-qr`, `qr-for-print` and `qr-brand-kit` run `npx @qrdx/cli@0.0.22`.** npx downloads that exact version of the CLI from the npm registry the first time, and it needs Node.js 22 or later. The code is drawn on your machine and written to the file the agent names. The CLI sends nothing to QRdx. If the agent passes `--logo` with a URL, the CLI fetches that image.
+- **`generate-qr`, `bulk-qr`, `qr-for-print` and `qr-brand-kit` run `npx @qrdx/cli@0.0.23`.** npx downloads that exact version of the CLI from the npm registry the first time, and it needs Node.js 22 or later. The code is drawn on your machine and written to the file the agent names. The CLI sends nothing to QRdx. If the agent passes `--logo` with a URL, the CLI fetches that image.
 - **`qr-scan-check` reads a PNG file back with `qrdx@0.0.69`**, the QRdx library, which it installs from npm into a scratch folder. The file is read on your machine and nothing is uploaded.
 - **`barcodes` and `qr-for-print` can fetch images with `curl`** from the keyless image APIs at `api.qrdx.dev`, which sends the value to encode to QRdx. `dynamic-qr`, `bulk-qr` and `ai-qr-art` call the REST API only when you have set a QRdx API key in the `QRDX_API_KEY` environment variable; the skills never hold a key and tell the agent not to print it.
 - **The MCP server is remote.** When the agent calls one of its tools, your client sends the tool's arguments, such as the text to encode and the style, to `mcp.qrdx.dev`, which returns the code. The [privacy policy](https://qrdx.dev/legal/privacy-policy) covers that service.

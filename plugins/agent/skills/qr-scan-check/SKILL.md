@@ -4,7 +4,7 @@ description: Check whether a QR code will scan, find out why it doesn't, and fix
 license: MIT
 compatibility: The design check needs network access to the QRdx MCP server (https://mcp.qrdx.dev/mcp). Reading a PNG file needs a shell with Node.js 22 or later and the npm registry. No account or API key.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # QR scan check
@@ -63,6 +63,8 @@ The score comes from one open-source decoder behind a camera model. Phone camera
 ## 2. Read a PNG file back
 
 Do this for a code the user already has as a PNG, and as the last step after making any code that matters. It uses the QRdx library's decoder on this machine; nothing is uploaded.
+
+Not for a Wi-Fi code that has a password: `data` would print the password, which the person typed so that you'd never see it. Ask them to scan it with a phone and check that it joins.
 
 ```bash
 mkdir -p qr-check && cd qr-check && npm init -y >/dev/null && npm install qrdx@0.0.69

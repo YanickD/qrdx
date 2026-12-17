@@ -12,7 +12,7 @@
       "name": "qrdx",
       "source": "plugins/agent",
       "description": "Styled, scannable QR codes from your agent: skills for QR codes, barcodes, dynamic codes, brand styles, print files, AI art, 3D and scan checks, and the QRdx MCP server for scan-checked designs, barcodes, and Wi-Fi, contact and payment codes.",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "author": {
         "name": "QRdx",
         "url": "https://qrdx.dev"

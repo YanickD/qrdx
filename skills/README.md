@@ -61,7 +61,7 @@ In ChatGPT, add the MCP server as a custom connector (`https://mcp.qrdx.dev/mcp`
 
 ## What they run and send
 
-- `generate-qr`, `bulk-qr` and `qr-for-print` run `npx @qrdx/cli@0.0.22`, which downloads that exact version from npm on first use and needs Node.js 22 or later. The version is pinned on purpose so agents never run an unreviewed release; [`AGENTS.md`](AGENTS.md) says how to move it. Codes are rendered locally and nothing is uploaded.
+- `generate-qr`, `bulk-qr` and `qr-for-print` run `npx @qrdx/cli@0.0.23`, which downloads that exact version from npm on first use and needs Node.js 22 or later. The version is pinned on purpose so agents never run an unreviewed release; [`AGENTS.md`](AGENTS.md) says how to move it. Codes are rendered locally and nothing is uploaded.
 - `qr-scan-check` reads a PNG back with `qrdx@0.0.69` from npm, pinned the same way, on your machine.
 - `barcodes`, `qr-brand-kit`, `qr-scan-check`, `dynamic-qr`, `ai-qr-art` and `qr-3d` call the QRdx MCP server or the QRdx API, so the content and style of the code go to QRdx to be drawn. The [privacy policy](https://qrdx.dev/legal/privacy-policy) covers that service.
 - No skill carries a key. Where one is needed, the skill reads it from the `QRDX_API_KEY` environment variable and tells the agent never to print it.
@@ -89,6 +89,7 @@ What it covers:
 - A center logo, with the modules behind it cleared
 - Error correction levels L, M, Q and H
 - The `batch` command: a code for every row of a CSV, with failed rows listed in `errors.csv`
+- The `wifi` command for Wi-Fi codes: the agent asks only for the network's name and hands the command over, and the person types the password into their own terminal, so the agent never sees it
 - Non-interactive runs that are safe in scripts; invalid flags exit with code 1
 
 ## Skill structure
