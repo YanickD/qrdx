@@ -29,6 +29,14 @@ export const HERO_IDS = [
   "halloween",
   "wedding",
   "balloons",
+  "maple",
+  "monsoon",
+  "blossom",
+  "beach",
+  "sunflower",
+  "lotus",
+  "cactus",
+  "banyan",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -306,6 +314,86 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "mixed",
       frame: "bunting",
+      light: "day",
+      sky: "none",
+    },
+  },
+  maple: {
+    colours: ["mixed", "crimson", "amber", "russet", "moss", "noir"],
+    frames: ["leaves", "plaid", "birch"],
+    defaults: {
+      colour: "mixed",
+      frame: "leaves",
+      light: "day",
+      sky: "leaves",
+    },
+  },
+  monsoon: {
+    colours: ["mixed", "emerald", "indigo", "slate", "plum", "noir"],
+    frames: ["ripples", "bricks", "bamboo"],
+    defaults: {
+      colour: "mixed",
+      frame: "ripples",
+      light: "day",
+      sky: "none",
+    },
+  },
+  blossom: {
+    colours: ["mixed", "sakura", "plum", "peach", "leaf", "noir"],
+    frames: ["petals", "gingham", "lattice"],
+    defaults: {
+      colour: "mixed",
+      frame: "petals",
+      light: "day",
+      sky: "petals",
+    },
+  },
+  beach: {
+    colours: ["mixed", "lagoon", "coral", "sunset", "palm", "noir"],
+    frames: ["waves", "towel", "rope"],
+    defaults: {
+      colour: "mixed",
+      frame: "waves",
+      light: "day",
+      sky: "none",
+    },
+  },
+  sunflower: {
+    colours: ["mixed", "gold", "flame", "lemon", "cocoa", "noir"],
+    frames: ["seeds", "fence", "burlap"],
+    defaults: {
+      colour: "mixed",
+      frame: "seeds",
+      light: "day",
+      sky: "none",
+    },
+  },
+  lotus: {
+    colours: ["mixed", "rose", "violet", "gold", "jade", "noir"],
+    frames: ["pads", "stone", "scales"],
+    defaults: {
+      colour: "mixed",
+      frame: "pads",
+      light: "day",
+      sky: "none",
+    },
+  },
+  cactus: {
+    colours: ["mixed", "sage", "lime", "sunset", "desert", "noir"],
+    frames: ["tiles", "blanket", "pebbles"],
+    defaults: {
+      colour: "mixed",
+      frame: "tiles",
+      light: "day",
+      sky: "none",
+    },
+  },
+  banyan: {
+    colours: ["mixed", "forest", "olive", "dusk", "rust", "noir"],
+    frames: ["figs", "weave", "brick"],
+    defaults: {
+      colour: "mixed",
+      frame: "figs",
       light: "day",
       sky: "none",
     },

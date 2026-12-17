@@ -1920,7 +1920,7 @@
       },
       "dosa": {
         "name": "Masala dosa",
-        "line": "A long crisp dosa across a banana leaf, with sambar, chutneys and a tumbler of filter coffee; the curry leaves, chillies and vadas are the code."
+        "line": "A long crisp dosa rolled into a tall cone on a banana leaf, with sambar, chutneys and a tumbler of filter coffee; the curry leaves, chillies and vadas are the code."
       },
       "chai": {
         "name": "Chai stall",
@@ -1969,6 +1969,38 @@
       "balloons": {
         "name": "Birthday balloons",
         "line": "A great bunch of balloons tied to a heap of wrapped gifts, with a cake and party hats; the confetti, stars, ribbon curls and small balloons are the code."
+      },
+      "maple": {
+        "name": "Autumn maple",
+        "line": "A maple in red and gold, shedding its leaves over a park bench, a heap of pumpkins and a rake; the leaves are the code."
+      },
+      "monsoon": {
+        "name": "Monsoon",
+        "line": "A banyan in the rain with a red umbrella under it, paper boats on the puddles, frogs on a stone and a street lamp; the leaves, drops and boats are the code."
+      },
+      "blossom": {
+        "name": "Spring blossom",
+        "line": "A cherry tree in full bloom with paper lanterns in its branches, a picnic rug with a basket and tea, and a crate of tulips; the blossoms and petals are the code."
+      },
+      "beach": {
+        "name": "Summer beach",
+        "line": "A coconut palm leaning over a striped parasol, a towel and a bucket, with a sandcastle, a surfboard and a beach ball; the fronds, starfish and shells are the code."
+      },
+      "sunflower": {
+        "name": "Sunflower field",
+        "line": "A rise of tall sunflowers with a scarecrow in a straw hat among them, bees overhead, hay bales, a wheelbarrow and a bit of fence; the flower heads, leaves, seeds and bees are the code."
+      },
+      "lotus": {
+        "name": "Lotus pond",
+        "line": "Tall lotus in bloom over a round pond, with lily pads and koi on the water, reeds, a small stone bridge, a stone lantern, a heron and a turtle; the petals, pads and koi are the code."
+      },
+      "cactus": {
+        "name": "Cactus garden",
+        "line": "A tall saguaro in a terracotta bowl with barrel cacti and prickly pears in pots beside it, all in flower, and a shelf of small cacti; the ribs, pads and flowers are the code."
+      },
+      "banyan": {
+        "name": "Banyan",
+        "line": "An ancient banyan with roots hanging from every bough, a brick platform round its trunk and a swing, with a woven cot, a bicycle and water pots in its shade; the leaves, figs and birds are the code."
       }
     },
     "editor": {
@@ -2208,6 +2240,70 @@
           "citrus": "Citrus",
           "grape": "Grape",
           "noir": "Noir"
+        },
+        "maple": {
+          "mixed": "Mixed",
+          "crimson": "Crimson",
+          "amber": "Amber",
+          "russet": "Russet",
+          "moss": "Moss",
+          "noir": "Noir"
+        },
+        "monsoon": {
+          "mixed": "Mixed",
+          "emerald": "Emerald",
+          "indigo": "Indigo",
+          "slate": "Slate",
+          "plum": "Plum",
+          "noir": "Noir"
+        },
+        "blossom": {
+          "mixed": "Mixed",
+          "sakura": "Sakura",
+          "plum": "Plum",
+          "peach": "Peach",
+          "leaf": "Leaf",
+          "noir": "Noir"
+        },
+        "beach": {
+          "mixed": "Mixed",
+          "lagoon": "Lagoon",
+          "coral": "Coral",
+          "sunset": "Sunset",
+          "palm": "Palm",
+          "noir": "Noir"
+        },
+        "sunflower": {
+          "mixed": "Mixed",
+          "gold": "Gold",
+          "flame": "Flame",
+          "lemon": "Lemon",
+          "cocoa": "Cocoa",
+          "noir": "Noir"
+        },
+        "lotus": {
+          "mixed": "Mixed",
+          "rose": "Rose",
+          "violet": "Violet",
+          "gold": "Gold",
+          "jade": "Jade",
+          "noir": "Noir"
+        },
+        "cactus": {
+          "mixed": "Mixed",
+          "sage": "Sage",
+          "lime": "Lime",
+          "sunset": "Sunset",
+          "desert": "Desert",
+          "noir": "Noir"
+        },
+        "banyan": {
+          "mixed": "Mixed",
+          "forest": "Forest",
+          "olive": "Olive",
+          "dusk": "Dusk",
+          "rust": "Rust",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2335,6 +2431,46 @@
           "bunting": "Bunting",
           "stripes": "Party stripes",
           "dots": "Confetti dots"
+        },
+        "maple": {
+          "leaves": "Fallen leaves",
+          "plaid": "Plaid",
+          "birch": "Birch bark"
+        },
+        "monsoon": {
+          "ripples": "Ripples",
+          "bricks": "Wet bricks",
+          "bamboo": "Bamboo"
+        },
+        "blossom": {
+          "petals": "Petals",
+          "gingham": "Gingham",
+          "lattice": "Lattice"
+        },
+        "beach": {
+          "waves": "Waves",
+          "towel": "Beach towel",
+          "rope": "Rope"
+        },
+        "sunflower": {
+          "seeds": "Seeds",
+          "fence": "Picket fence",
+          "burlap": "Burlap"
+        },
+        "lotus": {
+          "pads": "Lily pads",
+          "stone": "Stone",
+          "scales": "Koi scales"
+        },
+        "cactus": {
+          "tiles": "Painted tiles",
+          "blanket": "Woven blanket",
+          "pebbles": "Pebbles"
+        },
+        "banyan": {
+          "figs": "Leaves and figs",
+          "weave": "Cot weave",
+          "brick": "Brick"
         }
       }
     },

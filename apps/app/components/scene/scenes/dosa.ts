@@ -29,6 +29,7 @@ import {
   type KitPalette,
   paintBand,
   reliefShape,
+  smooth,
   standard,
   TILE_UNIT,
   tileTexture,
@@ -36,11 +37,12 @@ import {
 import type { SceneDefinition } from "./types";
 
 /**
- * Masala dosa: one long crisp dosa, rolled, lying across a banana leaf on a
- * steel stand, one end propped on the bowls of sambar and chutney, potato
- * masala spilling from the other; beside it filter coffee in its tumbler and
- * cup, a plate of vadas, a pail of sambar. At each finder eye a steel bowl
- * in a square of vadas.
+ * Masala dosa: one long thin crisp dosa rolled into a tall cone, standing on
+ * a banana leaf in a steel plate on its stand; its lower edge is lifted at
+ * one side, where the potato masala is heaped and spills onto the leaf, and
+ * the bowls of sambar and chutney stand on the leaf in front of it. Beside
+ * it filter coffee in its tumbler and cup, a plate of vadas, a pail of
+ * sambar. At each finder eye a steel bowl in a square of vadas.
  *
  * At an angle the dosa is free of the code. Every curry leaf, red chilli,
  * cluster of mustard seeds, vada and roasted patch has a second pose flat
@@ -120,6 +122,13 @@ const PROPS = [
   [0.58, 13.6, 4],
   [0.03, 14.4, 3.6],
 ] as const;
+/** Where the cone stands on the leaf, and the three bowls: towards the viewer, and along the leaf (in u). */
+const CONE = [-3.4, -1.6] as const;
+const BOWLS = [
+  [6.6, -4.8],
+  [7.7, 0.1],
+  [6.0, 5.2],
+] as const;
 
 /** A dried chilli: a curved pod and its stem. */
 const podPicture: Painter = (context, { grey }) => {
@@ -153,46 +162,72 @@ const seedsPicture: Painter = (_context, { ball }) => {
   }
 };
 
-/** The dosa's own skin: golden, with roasted streaks running round the roll. */
+/** The dosa's own skin: thin and golden, lacy with small bubbles, roasted darker in rings as the batter was spread. */
 function dosaTexture(rand: () => number) {
   const texture = paintTexture(512, 512, (context) => {
-    context.fillStyle = "#e6a644";
+    // v runs up the cone: paler at the lower edge, well roasted near the tip
+    const ground = context.createLinearGradient(0, 512, 0, 0);
+    ground.addColorStop(0, "#f6cf7c");
+    ground.addColorStop(0.4, "#efb450");
+    ground.addColorStop(1, "#d98f2c");
+    context.fillStyle = ground;
     context.fillRect(0, 0, 512, 512);
-    for (let k = 0; k < 520; k++) {
+    // The rings the ladle left
+    for (let k = 0; k < 46; k++) {
+      const y = rand() * 512;
+      context.strokeStyle =
+        k % 3
+          ? `rgba(176,96,20,${0.1 + rand() * 0.16})`
+          : `rgba(255,232,160,${0.2 + rand() * 0.2})`;
+      context.lineWidth = 2 + rand() * 9;
+      context.beginPath();
+      context.moveTo(0, y);
+      context.bezierCurveTo(170, y + 6, 340, y - 6, 512, y);
+      context.stroke();
+    }
+    // Roasted patches, small and many
+    for (let k = 0; k < 260; k++) {
       context.fillStyle = [
-        "rgba(190,116,34,0.3)",
-        "rgba(160,88,20,0.24)",
-        "rgba(250,214,130,0.34)",
-        "rgba(214,140,48,0.3)",
-      ][k % 4] as string;
+        "rgba(170,92,22,0.22)",
+        "rgba(140,70,14,0.18)",
+        "rgba(255,226,150,0.3)",
+      ][k % 3] as string;
       context.beginPath();
       context.ellipse(
         rand() * 512,
         rand() * 512,
-        10 + rand() * 46,
-        3 + rand() * 9,
-        (rand() - 0.5) * 0.3,
+        5 + rand() * 20,
+        2 + rand() * 6,
+        (rand() - 0.5) * 0.4,
         0,
         7,
       );
       context.fill();
     }
-    for (let k = 0; k < 120; k++) {
+    // The lace: fine bubbles, a dark rim and a light middle
+    for (let k = 0; k < 2600; k++) {
+      const x = rand() * 512;
       const y = rand() * 512;
-      context.strokeStyle = `rgba(150,84,20,${0.12 + rand() * 0.2})`;
-      context.lineWidth = 1 + rand() * 2;
+      const r = 0.8 + rand() * 2.2;
+      context.fillStyle = "rgba(150,78,16,0.42)";
       context.beginPath();
-      context.moveTo(0, y);
-      context.bezierCurveTo(170, y + 8, 340, y - 8, 512, y);
-      context.stroke();
+      context.arc(x, y, r + 0.7, 0, 7);
+      context.fill();
+      context.fillStyle = "rgba(255,236,176,0.75)";
+      context.beginPath();
+      context.arc(x - 0.3, y - 0.3, r * 0.7, 0, 7);
+      context.fill();
     }
   });
-  texture.repeat.set(3, 1);
+  texture.repeat.set(2, 1);
   return texture;
 }
 
-/** A banana leaf, cut to shape in the alpha. */
-function leafTexture() {
+/** The shade a thing standing on the leaf leaves round its foot: towards the viewer and along the leaf, and its radius (in u). */
+type Foot = readonly [number, number, number];
+
+/** A banana leaf, cut to shape in the alpha, darker where the dosa and the bowls stand on it. */
+function leafTexture(feet: readonly Foot[]) {
   const texture = paintTexture(512, 256, (context) => {
     context.clearRect(0, 0, 512, 256);
     const shade = context.createLinearGradient(0, 0, 0, 256);
@@ -218,6 +253,37 @@ function leafTexture() {
     }
     context.fillStyle = "#cfe8a0";
     context.fillRect(0, 124, 512, 8);
+    // The leaf is 31 by 18: x along it, y away from the viewer
+    for (const [towards, sideways, radius] of feet) {
+      context.save();
+      context.translate(
+        (sideways / 31 + 0.5) * 512,
+        (0.5 - towards / 18) * 256,
+      );
+      context.scale(512 / 31, 256 / 18);
+      // Dark at the foot itself, then a softer shade that falls towards the viewer's right
+      for (const [reach, shift, deep] of [
+        [1.3, 0, 0.9],
+        [1.9, 0.36, 0.62],
+      ] as const) {
+        const foot = context.createRadialGradient(
+          -radius * shift,
+          -radius * shift,
+          radius * 0.9,
+          -radius * shift,
+          -radius * shift,
+          radius * reach,
+        );
+        foot.addColorStop(0, `rgba(2,16,4,${deep})`);
+        foot.addColorStop(0.45, `rgba(2,16,4,${deep * 0.66})`);
+        foot.addColorStop(1, "rgba(2,16,4,0)");
+        context.fillStyle = foot;
+        context.beginPath();
+        context.arc(-radius * shift, -radius * shift, radius * reach, 0, 7);
+        context.fill();
+      }
+      context.restore();
+    }
     context.globalCompositeOperation = "source-over";
   });
   texture.wrapS = THREE.ClampToEdgeWrapping;
@@ -371,13 +437,17 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     side: THREE.DoubleSide,
   });
   const leaf = standard(0xff_ff_ff, {
-    map: leafTexture(),
+    map: leafTexture([
+      [CONE[0], CONE[1], 5.6],
+      ...BOWLS.map(([n, l]) => [n, l, 1.9] as const),
+    ]),
     alphaTest: 0.5,
     roughness: 0.5,
     side: THREE.DoubleSide,
   });
   const green = standard(0x3f_7a_34, { roughness: 0.6 });
-  const potato = standard(0xf0_c2_3c, { roughness: 0.85 });
+  const potato = standard(0xf2_c8_4a, { roughness: 0.9, flatShading: true });
+  const turmeric = standard(0xe0_a0_26, { roughness: 0.9, flatShading: true });
   const sambar = standard(0xc8_64_1e, { roughness: 0.4 });
   const coconut = standard(0xf6_f4_ea, { roughness: 0.6 });
   const tomato = standard(0xb8_32_1c, { roughness: 0.45 });
@@ -418,72 +488,64 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
   // Along the dosa (level, across the view), and towards the viewer
   const along = new THREE.Vector3(-Math.sin(FRONT), 0, Math.cos(FRONT));
   const near = new THREE.Vector3(Math.cos(FRONT), 0, Math.sin(FRONT));
+  // The leaf lies in the plate, rides up over its rim and droops past it
+  const leafY = plateY + 0.14;
   {
-    const shape = new THREE.PlaneGeometry(31 * u, 18 * u, 30, 8);
+    const shape = new THREE.PlaneGeometry(31 * u, 18 * u, 44, 18);
     shape.rotateX(-Math.PI / 2);
     const position = shape.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < position.count; i++) {
-      const over = Math.max(0, Math.abs(position.getX(i)) / u - 11.2);
-      const off = Math.max(0, Math.abs(position.getZ(i)) / u - 7.6);
-      position.setY(i, -(over * over * 0.1 + off * off * 0.5) * u);
+      const d = Math.hypot(position.getX(i), position.getZ(i)) / u;
+      const over = Math.max(0, d - 12);
+      position.setY(i, (0.62 * smooth(9.4, 11.6, d) - over * over * 0.09) * u);
     }
     shape.computeVertexNormals();
-    const mesh = part(body, shape, leaf, 0, (plateY + 0.7) * u, 0);
+    const mesh = part(body, shape, leaf, 0, leafY * u, 0);
     mesh.rotation.y = -(FRONT + Math.PI / 2);
   }
 
-  // ---- The dosa: a rolled sheet, one end raised
-  const R = 3.3;
-  const LENGTH = 31;
-  const TURNS = 2.4;
-  const START = -0.95;
-  const TILT = 0.05;
-  const rise = along
+  // ---- The dosa: one thin crisp sheet rolled into a tall cone, standing on
+  // the leaf, its lower edge lifted at one side where the potato shows
+  const H = 16.6;
+  const RB = 5.6;
+  const ARCH = 5.6;
+  const OPEN = 0.78;
+  const WIDE = 0.8;
+  const baseY = leafY + 0.04;
+  const centre = near
     .clone()
-    .multiplyScalar(Math.cos(TILT))
-    .add(new THREE.Vector3(0, Math.sin(TILT), 0));
-  const up = new THREE.Vector3(0, Math.cos(TILT), 0).addScaledVector(
-    along,
-    -Math.sin(TILT),
-  );
-  const roll = new THREE.Group();
-  roll.matrix.makeBasis(rise, up, near.clone().negate()).setPosition(
-    near
-      .clone()
-      .multiplyScalar(-2.4 * u)
-      .add(new THREE.Vector3(0, (plateY + 0.7 + R + 0.2) * u, 0)),
-  );
-  roll.matrix.decompose(roll.position, roll.quaternion, roll.scale);
-  body.add(roll);
-  const radiusAt = (turn: number) => R * (1 - (0.22 * turn) / TURNS);
+    .multiplyScalar(CONE[0] * u)
+    .addScaledVector(along, CONE[1] * u);
+  /** How high the sheet's lower edge is lifted, `a` round from the front */
+  const edgeAt = (a: number) => {
+    const off = (a - OPEN) / WIDE;
+    return Math.abs(off) < 1 ? ARCH * (1 - off * off) ** 1.5 : 0;
+  };
+  /** A point of the cone `a` round and `y` up (in u), `out` off its skin */
+  const onCone = (a: number, y: number, out = 0, grow = 1) => {
+    const r = (RB * (1 - y / H) * grow + 0.06 + out) * u;
+    return new THREE.Vector3(0, (baseY + y) * u, 0)
+      .add(centre)
+      .addScaledVector(near, Math.cos(a) * r)
+      .addScaledVector(along, Math.sin(a) * r);
+  };
   {
-    const sheet = new THREE.PlaneGeometry(1, 1, 64, 6);
+    // 1.12 turns, so the sheet's last edge overlaps its first
+    const sheet = new THREE.PlaneGeometry(1, 1, 72, 12);
     const position = sheet.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < position.count; i++) {
-      const turn = (position.getX(i) + 0.5) * TURNS;
-      const a = START + turn * Math.PI * 2;
-      // A little wider at the raised end, as a rolled sheet is
-      const s = position.getY(i);
-      const r = radiusAt(turn) * (1 + 0.1 * s) * u;
-      position.setXYZ(i, s * LENGTH * u, Math.cos(a) * r, Math.sin(a) * r);
+      const t = position.getX(i) + 0.5;
+      const a = OPEN + Math.PI + (t - 0.5) * Math.PI * 2 * 1.12;
+      const low = edgeAt(((a + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+      const y = low + (position.getY(i) + 0.5) * (H - low);
+      const at = onCone(a, y, 0, 1 + 0.07 * t);
+      position.setXYZ(i, at.x, at.y, at.z);
     }
     sheet.computeVertexNormals();
-    part(roll, sheet, skin);
+    part(body, sheet, skin);
   }
   const point = new THREE.Vector3();
   const normal = new THREE.Vector3();
-  /** A spot on the dosa that the view can see: `s` along it (-0.5 to 0.5) */
-  const onRoll = (s: number) => {
-    let a = 0;
-    do {
-      a = START + 0.2 + rand() * (Math.PI * 2 - 0.5);
-    } while (Math.cos(a) * 0.6 - Math.sin(a) * 0.8 < -0.15);
-    const r = (radiusAt((a - START) / (Math.PI * 2)) * (1 + 0.1 * s) + 0.3) * u;
-    point
-      .set(s * LENGTH * u, Math.cos(a) * r, Math.sin(a) * r)
-      .applyMatrix4(roll.matrix);
-    normal.set(0, Math.cos(a), Math.sin(a)).transformDirection(roll.matrix);
-  };
   const scatter = (
     count: number,
     size: number,
@@ -492,7 +554,16 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     shape: number,
   ) => {
     for (let i = 0; i < count; i++) {
-      onRoll(((i + rand()) / count - 0.5) * 0.94);
+      // Even over the skin the view can see (less of it near the tip), clear of the lifted edge
+      let a = 0;
+      let y = 0;
+      do {
+        a = (rand() - 0.5) * 3.3;
+        y = H * (1 - Math.sqrt(1 - (0.05 + rand() * 0.75)));
+      } while (y < edgeAt(a) + 1.2);
+      point.copy(onCone(a, y, 0.22, 1.04));
+      normal.set(0, RB, 0).addScaledVector(near, H * Math.cos(a));
+      normal.addScaledVector(along, H * Math.sin(a));
       put(
         true,
         point,
@@ -500,67 +571,68 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
         size * (0.85 + rand() * 0.3) * u,
         picture,
         colour,
-        {
-          shape,
-        },
+        { shape },
       );
     }
   };
-  scatter(20, 2.0, ROAST, 0, 0);
-  scatter(30, 2.8, LEAF, 1, 1);
-  scatter(14, 3.0, CHILLI, 2, 1);
-  scatter(18, 1.7, SEEDS, 3, 0);
+  scatter(8, 1.5, ROAST, 0, 1);
+  scatter(24, 2.1, LEAF, 1, 1);
+  scatter(9, 2.3, CHILLI, 2, 1);
+  scatter(12, 1.3, SEEDS, 3, 0);
 
-  // ---- Potato masala spilling from the low end
-  for (let k = 0; k < 26; k++) {
-    const s = -0.5 - (k % 5) * 0.012 + 0.03;
-    const a = k * 2.4;
-    const r = (k % 4) * 0.62;
+  // ---- Potato masala: heaped inside the cone, spilling out onto the leaf where the edge is lifted
+  for (let k = 0; k < 96; k++) {
+    const a = OPEN + ((k * 0.618) % 1) * 1.16 - 0.58;
+    const far = 1.4 + ((k * 0.381) % 1) ** 0.8 * 6.6;
+    const size = 0.42 + (k % 4) * 0.13;
+    // Heaped high inside, one lump deep at the far end
+    const heap = Math.max(0, 1 - far / 8.2);
+    const y = size * 0.6 + heap * (k % 5) * 0.62;
     point
-      .set(
-        s * LENGTH * u,
-        (Math.cos(a) * r - (k > 12 ? 1.6 : 0)) * u,
-        Math.sin(a) * r * u,
-      )
-      .applyMatrix4(roll.matrix);
+      .set(0, (baseY + y) * u, 0)
+      .add(centre)
+      .addScaledVector(near, Math.cos(a) * far * u)
+      .addScaledVector(along, Math.sin(a) * far * u);
     const lump = part(
       body,
-      new THREE.IcosahedronGeometry((0.8 + (k % 3) * 0.22) * u, 1),
-      potato,
+      new THREE.IcosahedronGeometry(size * u, k % 3 ? 0 : 1),
+      k % 4 === 1 ? turmeric : potato,
       point.x,
-      Math.max(point.y, (plateY + 1.3) * u),
+      point.y,
       point.z,
     );
-    lump.rotation.set(k, k * 2, 0);
-    if (k % 3 === 0) {
+    lump.rotation.set(k, k * 2, k * 0.7);
+    lump.scale.set(1.15, 0.8, 1);
+    if (k % 2 === 0) {
       part(
         body,
-        new THREE.SphereGeometry(0.22 * u, 6, 5),
-        k % 2 ? seed : green,
-        point.x + 0.4 * u,
-        Math.max(point.y, (plateY + 1.3) * u) + 0.75 * u,
-        point.z + 0.3 * u,
+        new THREE.SphereGeometry((k % 4 ? 0.16 : 0.24) * u, 6, 5),
+        k % 4 ? seed : green,
+        point.x + 0.2 * u,
+        point.y + size * 0.74 * u,
+        point.z + 0.12 * u,
       );
     }
   }
 
-  // ---- The bowls the dosa leans over: sambar, coconut chutney, tomato chutney
+  // ---- The three bowls on the leaf in front of it: sambar, coconut chutney, tomato chutney
   for (const [k, fill] of [sambar, coconut, tomato].entries()) {
-    const cup = bowl(kit, body, 0, 0, steel, fill, 2.25, 1.9);
+    const [n, l] = BOWLS[k] as readonly [number, number];
+    const cup = bowl(kit, body, 0, 0, steel, fill, 2.0, 1.7);
     cup.position
       .copy(near)
-      .multiplyScalar(5.0 * u)
-      .addScaledVector(along, (k - 1) * 5.4 * u);
-    cup.position.y = (plateY + 0.75) * u;
+      .multiplyScalar(n * u)
+      .addScaledVector(along, l * u);
+    cup.position.y = (leafY + 0.03) * u;
     cup.scale.setScalar(u);
     for (let j = 0; j < 4; j++) {
       part(
         cup,
         new THREE.SphereGeometry(0.2, 6, 5),
         j % 2 ? seed : green,
-        Math.cos(j * 2.1 + k) * 0.9,
-        1.72,
-        Math.sin(j * 2.1 + k) * 0.9,
+        Math.cos(j * 2.1 + k) * 0.8,
+        1.54,
+        Math.sin(j * 2.1 + k) * 0.8,
       ).scale.y = 0.5;
     }
   }
@@ -806,7 +878,7 @@ function build(context: Parameters<SceneDefinition["build"]>[0]) {
     palettes: PALETTES,
     side,
     trim,
-    top: (plateY + 0.7 + R * 2 + 0.2 + LENGTH * 0.5 * Math.sin(TILT) + 2.6) * u,
+    top: (baseY + H + 1.6) * u,
     eyePiece: (cell) => ({
       picture: VADA,
       colour: (cell.x + cell.y) % 2 ? 0 : 4,

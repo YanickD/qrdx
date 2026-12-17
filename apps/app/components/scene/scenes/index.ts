@@ -1,9 +1,13 @@
 import { backwaters } from "./backwaters";
 import { balloons } from "./balloons";
+import { banyan } from "./banyan";
+import { beach } from "./beach";
 import { bengaluru } from "./bengaluru";
 import { biryani } from "./biryani";
+import { blossom } from "./blossom";
 import { bonsai } from "./bonsai";
 import { burger } from "./burger";
+import { cactus } from "./cactus";
 import { cake } from "./cake";
 import { chai } from "./chai";
 import { diwali } from "./diwali";
@@ -13,12 +17,16 @@ import { flowers } from "./flowers";
 import { halloween } from "./halloween";
 import { holi } from "./holi";
 import { lighthouse } from "./lighthouse";
+import { lotus } from "./lotus";
 import { lunar } from "./lunar";
+import { maple } from "./maple";
+import { monsoon } from "./monsoon";
 import { onam } from "./onam";
 import { pizza } from "./pizza";
 import { pongal } from "./pongal";
 import { ramen } from "./ramen";
 import { samosa } from "./samosa";
+import { sunflower } from "./sunflower";
 import { sweets } from "./sweets";
 import { tree } from "./tree";
 import type { SceneDefinition } from "./types";
@@ -51,6 +59,14 @@ export const SCENES = {
   halloween,
   wedding,
   balloons,
+  maple,
+  monsoon,
+  blossom,
+  beach,
+  sunflower,
+  lotus,
+  cactus,
+  banyan,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;
