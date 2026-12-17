@@ -1921,6 +1921,10 @@
       "eid": {
         "name": "Eid lanterns",
         "line": "A tower of brass lanterns under a crescent, with strings of stars between slender posts; the stars, crescents and little lanterns are the code."
+      },
+      "pongal": {
+        "name": "Pongal pot",
+        "line": "A painted clay pot boiling over on a wood fire under tall sugarcane, on a kolam floor; the marigolds, leaves and kolam flowers are the code."
       }
     },
     "editor": {
@@ -2064,6 +2068,14 @@
           "amethyst": "Amethyst",
           "rose": "Rose gold",
           "noir": "Noir"
+        },
+        "pongal": {
+          "mixed": "Mixed",
+          "terracotta": "Terracotta",
+          "turmeric": "Turmeric",
+          "leaf": "Leaf green",
+          "kumkum": "Kumkum red",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2131,6 +2143,11 @@
           "stars": "Star tiles",
           "arches": "Pointed arches",
           "lanterns": "Row of lanterns"
+        },
+        "pongal": {
+          "kolam": "Kolam border",
+          "toran": "Mango-leaf string",
+          "cane": "Sugarcane"
         }
       }
     },

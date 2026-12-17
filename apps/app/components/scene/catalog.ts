@@ -17,6 +17,7 @@ export const HERO_IDS = [
   "bonsai",
   "holi",
   "eid",
+  "pongal",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -175,6 +176,16 @@ export const HERO_CHOICES = {
       colour: "mixed",
       frame: "stars",
       light: "night",
+      sky: "none",
+    },
+  },
+  pongal: {
+    colours: ["mixed", "terracotta", "turmeric", "leaf", "kumkum", "noir"],
+    frames: ["kolam", "toran", "cane"],
+    defaults: {
+      colour: "mixed",
+      frame: "kolam",
+      light: "day",
       sky: "none",
     },
   },

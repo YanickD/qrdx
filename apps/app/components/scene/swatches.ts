@@ -114,4 +114,12 @@ export const SWATCHES: Record<
     rose: ["#6a1030", "#fff8f6", "#e0a080"],
     noir: ["#1e1b1c", "#faf8f4", "#c89a3a"],
   },
+  pongal: {
+    mixed: ["#6a2410", "#fffaf0", "#f6c84e"],
+    terracotta: ["#6a2410", "#fff8f0", "#b8562a"],
+    turmeric: ["#6b4a00", "#fffcee", "#f2c83a"],
+    leaf: ["#14401e", "#f8fbee", "#4a7a2a"],
+    kumkum: ["#7a1048", "#fff6f6", "#b03a3a"],
+    noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
+  },
 };
