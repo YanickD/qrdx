@@ -9,6 +9,12 @@ export const HERO_IDS = [
   "village",
   "cake",
   "lighthouse",
+  "samosa",
+  "pizza",
+  "diwali",
+  "bengaluru",
+  "backwaters",
+  "bonsai",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -86,6 +92,66 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "mixed",
       frame: "sea",
+      light: "day",
+      sky: "none",
+    },
+  },
+  samosa: {
+    colours: ["mixed", "brass", "chutney", "tamarind", "indigo", "noir"],
+    frames: ["marigolds", "blockprint", "leaf"],
+    defaults: {
+      colour: "mixed",
+      frame: "marigolds",
+      light: "day",
+      sky: "none",
+    },
+  },
+  pizza: {
+    colours: ["mixed", "pepperoni", "verde", "funghi", "olive", "noir"],
+    frames: ["gingham", "tomatoes", "board"],
+    defaults: {
+      colour: "mixed",
+      frame: "gingham",
+      light: "day",
+      sky: "none",
+    },
+  },
+  diwali: {
+    colours: ["mixed", "kumkum", "peacock", "marigold", "jewel", "noir"],
+    frames: ["garland", "lamps", "rangoli"],
+    defaults: {
+      colour: "mixed",
+      frame: "garland",
+      light: "night",
+      sky: "fireflies",
+    },
+  },
+  bengaluru: {
+    colours: ["mixed", "gulmohar", "raintree", "jacaranda", "tabebuia", "noir"],
+    frames: ["garden", "stone", "redoxide"],
+    defaults: {
+      colour: "mixed",
+      frame: "garden",
+      light: "day",
+      sky: "none",
+    },
+  },
+  backwaters: {
+    colours: ["mixed", "monsoon", "paddy", "lotus", "dusk", "noir"],
+    frames: ["coir", "kasavu", "lilies"],
+    defaults: {
+      colour: "mixed",
+      frame: "coir",
+      light: "day",
+      sky: "none",
+    },
+  },
+  bonsai: {
+    colours: ["mixed", "maple", "blossom", "moss", "juniper", "noir"],
+    frames: ["tatami", "pebbles", "lacquer"],
+    defaults: {
+      colour: "mixed",
+      frame: "tatami",
       light: "day",
       sky: "none",
     },

@@ -1889,6 +1889,30 @@
       "lighthouse": {
         "name": "Lighthouse island",
         "line": "A rocky island rising to a striped lighthouse; the pines, rocks and roofs are the code."
+      },
+      "samosa": {
+        "name": "Samosa plate",
+        "line": "A brass plate heaped with samosas, with chutney and a tumbler of chai; the samosas and marigolds are the code."
+      },
+      "pizza": {
+        "name": "Pizza",
+        "line": "A pizza propped on its wooden peel, one slice lifted on strings of cheese; the pepperoni, olives and basil are the code."
+      },
+      "diwali": {
+        "name": "Diwali lamps",
+        "line": "A tall brass lamp ringed by rows of clay lamps on a rangoli; the lamps, petals and marigolds are the code."
+      },
+      "bengaluru": {
+        "name": "Bengaluru",
+        "line": "A domed stone hall among rain trees and gulmohar in bloom, with a glasshouse, an auto-rickshaw and a tumbler of filter coffee; the leaves and blossom are the code."
+      },
+      "backwaters": {
+        "name": "Kerala backwaters",
+        "line": "A thatched houseboat on green water under coconut palms, with a fishing net on its poles; the lily pads, palm leaves and thatch are the code."
+      },
+      "bonsai": {
+        "name": "Bonsai",
+        "line": "An old windswept bonsai in a glazed tray on a lacquer stand, with moss and a tiny stone lantern; its leaves and blossom are the code."
       }
     },
     "editor": {
@@ -1968,6 +1992,54 @@
           "sage": "Sage",
           "sunset": "Sunset",
           "noir": "Noir"
+        },
+        "samosa": {
+          "mixed": "Mixed",
+          "brass": "Brass",
+          "chutney": "Mint chutney",
+          "tamarind": "Tamarind",
+          "indigo": "Indigo",
+          "noir": "Noir"
+        },
+        "pizza": {
+          "mixed": "Mixed",
+          "pepperoni": "Pepperoni",
+          "verde": "Basil",
+          "funghi": "Mushroom",
+          "olive": "Olive",
+          "noir": "Noir"
+        },
+        "diwali": {
+          "mixed": "Mixed",
+          "kumkum": "Kumkum red",
+          "peacock": "Peacock",
+          "marigold": "Marigold",
+          "jewel": "Jewel",
+          "noir": "Noir"
+        },
+        "bengaluru": {
+          "mixed": "Mixed",
+          "gulmohar": "Gulmohar red",
+          "raintree": "Rain tree green",
+          "jacaranda": "Jacaranda",
+          "tabebuia": "Pink trumpet",
+          "noir": "Noir"
+        },
+        "backwaters": {
+          "mixed": "Mixed",
+          "monsoon": "Monsoon",
+          "paddy": "Paddy green",
+          "lotus": "Lotus pink",
+          "dusk": "Dusk",
+          "noir": "Noir"
+        },
+        "bonsai": {
+          "mixed": "Mixed",
+          "maple": "Maple red",
+          "blossom": "Blossom pink",
+          "moss": "Moss",
+          "juniper": "Juniper",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -1995,6 +2067,36 @@
           "sea": "Sea and boats",
           "sandbar": "Sandbar",
           "jetty": "Rope jetty"
+        },
+        "samosa": {
+          "marigolds": "Marigold garland",
+          "blockprint": "Block print",
+          "leaf": "Banana leaf"
+        },
+        "pizza": {
+          "gingham": "Checked cloth",
+          "tomatoes": "Tomatoes and basil",
+          "board": "Wooden board"
+        },
+        "diwali": {
+          "garland": "Marigold garland",
+          "lamps": "Row of lamps",
+          "rangoli": "Rangoli border"
+        },
+        "bengaluru": {
+          "garden": "Flower beds",
+          "stone": "Stone balustrade",
+          "redoxide": "Red oxide floor"
+        },
+        "backwaters": {
+          "coir": "Woven coir",
+          "kasavu": "Cream and gold",
+          "lilies": "Water lilies"
+        },
+        "bonsai": {
+          "tatami": "Tatami edge",
+          "pebbles": "River pebbles",
+          "lacquer": "Lacquer and gold"
         }
       }
     },
