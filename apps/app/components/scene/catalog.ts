@@ -15,6 +15,12 @@ export const HERO_IDS = [
   "bengaluru",
   "backwaters",
   "bonsai",
+  "biryani",
+  "dosa",
+  "chai",
+  "burger",
+  "ramen",
+  "sweets",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -152,6 +158,66 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "mixed",
       frame: "tatami",
+      light: "day",
+      sky: "none",
+    },
+  },
+  biryani: {
+    colours: ["mixed", "saffron", "mint", "masala", "indigo", "noir"],
+    frames: ["cloth", "lattice", "petals"],
+    defaults: {
+      colour: "mixed",
+      frame: "cloth",
+      light: "day",
+      sky: "none",
+    },
+  },
+  dosa: {
+    colours: ["mixed", "ghee", "leaf", "chilli", "coffee", "noir"],
+    frames: ["leaf", "kolam", "steel"],
+    defaults: {
+      colour: "mixed",
+      frame: "leaf",
+      light: "day",
+      sky: "none",
+    },
+  },
+  chai: {
+    colours: ["mixed", "masala", "elaichi", "kulhad", "monsoon", "noir"],
+    frames: ["awning", "tiles", "jute"],
+    defaults: {
+      colour: "mixed",
+      frame: "awning",
+      light: "day",
+      sky: "none",
+    },
+  },
+  burger: {
+    colours: ["mixed", "classic", "garden", "ketchup", "smoky", "noir"],
+    frames: ["diner", "sauces", "bun"],
+    defaults: {
+      colour: "mixed",
+      frame: "diner",
+      light: "day",
+      sky: "none",
+    },
+  },
+  ramen: {
+    colours: ["mixed", "shoyu", "miso", "matcha", "spicy", "noir"],
+    frames: ["waves", "bamboo", "lacquer"],
+    defaults: {
+      colour: "mixed",
+      frame: "waves",
+      light: "day",
+      sky: "none",
+    },
+  },
+  sweets: {
+    colours: ["mixed", "kesar", "pista", "rose", "chocolate", "noir"],
+    frames: ["zari", "silver", "diamonds"],
+    defaults: {
+      colour: "mixed",
+      frame: "zari",
       light: "day",
       sky: "none",
     },

@@ -1,12 +1,18 @@
 import { backwaters } from "./backwaters";
 import { bengaluru } from "./bengaluru";
+import { biryani } from "./biryani";
 import { bonsai } from "./bonsai";
+import { burger } from "./burger";
 import { cake } from "./cake";
+import { chai } from "./chai";
 import { diwali } from "./diwali";
+import { dosa } from "./dosa";
 import { flowers } from "./flowers";
 import { lighthouse } from "./lighthouse";
 import { pizza } from "./pizza";
+import { ramen } from "./ramen";
 import { samosa } from "./samosa";
+import { sweets } from "./sweets";
 import { tree } from "./tree";
 import type { SceneDefinition } from "./types";
 import { village } from "./village";
@@ -23,6 +29,12 @@ export const SCENES = {
   bengaluru,
   backwaters,
   bonsai,
+  biryani,
+  dosa,
+  chai,
+  burger,
+  ramen,
+  sweets,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;
