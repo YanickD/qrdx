@@ -658,6 +658,8 @@ export interface PieceSpec {
   shape?: number;
   /** Its size, as a share of the pad's own (1 by default) */
   size?: number;
+  /** How it is turned on its face (0 keeps its top up the surface; any turn by default) */
+  spin?: number;
 }
 
 /**
@@ -812,7 +814,7 @@ export function createGarden(kit: FoodKit) {
         size * (one.size ?? 1) * u * (0.9 + rand() * 0.25),
         one.picture,
         one.colour,
-        { shape: one.shape },
+        { shape: one.shape, spin: one.spin },
       );
     }
     return y + o.r * sy;
@@ -829,7 +831,7 @@ export function createGarden(kit: FoodKit) {
     normal.set(...towards).transformDirection(frame.matrix);
     put(!one.pale, point, normal, size * u, one.picture, one.colour, {
       shape: one.shape,
-      spin,
+      spin: spin ?? one.spin,
     });
   };
   /**

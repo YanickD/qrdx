@@ -10,6 +10,7 @@ import { dosa } from "./dosa";
 import { flowers } from "./flowers";
 import { lighthouse } from "./lighthouse";
 import { maple } from "./maple";
+import { monsoon } from "./monsoon";
 import { pizza } from "./pizza";
 import { ramen } from "./ramen";
 import { samosa } from "./samosa";
@@ -37,6 +38,7 @@ export const SCENES = {
   ramen,
   sweets,
   maple,
+  monsoon,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;

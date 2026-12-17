@@ -1941,6 +1941,10 @@
       "maple": {
         "name": "Autumn maple",
         "line": "A maple in red and gold, shedding its leaves over a park bench, a heap of pumpkins and a rake; the leaves are the code."
+      },
+      "monsoon": {
+        "name": "Monsoon",
+        "line": "A banyan in the rain with a red umbrella under it, paper boats on the puddles, frogs on a stone and a street lamp; the leaves, drops and boats are the code."
       }
     },
     "editor": {
@@ -2124,6 +2128,14 @@
           "russet": "Russet",
           "moss": "Moss",
           "noir": "Noir"
+        },
+        "monsoon": {
+          "mixed": "Mixed",
+          "emerald": "Emerald",
+          "indigo": "Indigo",
+          "slate": "Slate",
+          "plum": "Plum",
+          "noir": "Noir"
         }
       },
       "frames": {
@@ -2216,6 +2228,11 @@
           "leaves": "Fallen leaves",
           "plaid": "Plaid",
           "birch": "Birch bark"
+        },
+        "monsoon": {
+          "ripples": "Ripples",
+          "bricks": "Wet bricks",
+          "bamboo": "Bamboo"
         }
       }
     },
