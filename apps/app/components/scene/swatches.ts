@@ -123,12 +123,12 @@ export const SWATCHES: Record<
     coal: ["#322824", "#f7f1e3", "#ffa01e"],
   },
   burger: {
-    mixed: ["#5a3410", "#fef9f0", "#c8281e"],
-    classic: ["#5a3410", "#fef6e2", "#f8b82c"],
-    garden: ["#24481a", "#f6fbee", "#6ab03a"],
-    ketchup: ["#6a1410", "#fdf2ec", "#c8281e"],
-    smoky: ["#2a262c", "#f7f6f9", "#f2b85a"],
-    noir: ["#1e1c1a", "#faf6ee", "#c8a060"],
+    classic: ["#623618", "#f7f1e3", "#d02a22"],
+    ketchup: ["#881c16", "#f7f1e3", "#5a8a22"],
+    garden: ["#2a5420", "#f7f1e3", "#d02a22"],
+    mustard: ["#6e4e0c", "#f7f1e3", "#d02a22"],
+    berry: ["#6a1a42", "#f7f1e3", "#5a8a22"],
+    smoky: ["#322824", "#f7f1e3", "#d02a22"],
   },
   ramen: {
     mixed: ["#5a3010", "#fbf8f0", "#24306a"],

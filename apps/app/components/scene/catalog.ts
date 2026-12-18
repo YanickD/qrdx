@@ -213,11 +213,11 @@ export const HERO_CHOICES = {
     },
   },
   burger: {
-    colours: ["mixed", "classic", "garden", "ketchup", "smoky", "noir"],
-    frames: ["diner", "sauces", "bun"],
+    colours: ["classic", "ketchup", "garden", "mustard", "berry", "smoky"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "diner",
+      colour: "classic",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -475,6 +475,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "biryani",
   "dosa",
   "chai",
+  "burger",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 
