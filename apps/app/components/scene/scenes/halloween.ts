@@ -1,24 +1,25 @@
 import * as THREE from "three";
 import {
+  discPoints,
   flatShape,
   type PixelMaterials,
   type PixelPalette,
   type PixelSubject,
   pixelPart,
   pixelScene,
-  rectPoints,
 } from "./pixel-kit";
 
 /**
  * Halloween pumpkins: a great pumpkin seen from above, drawn with the
- * code's own modules. Every dark module is a tile in one family, the
- * pumpkin's ribs running light and deep by turns from its stalk; the
- * light modules on it carry its pale orange, with the ribs' lines drawn
- * across. Small pumpkins and cauldrons stand over blocks of four dark
- * modules and ghosts over blocks of four light ones, bats fly over them,
- * candles and sweets lie between, and a carved pumpkin sits in each
- * finder eye. At an angle the great pumpkin stands as a round dome with
- * orange sides (see pixel-kit.ts). No figures.
+ * code's own modules. Every dark module is a tile in one family, and the
+ * pumpkin's ten lobes run out from its stalk light and deep by turns, on
+ * the dark modules and the light ones alike, to a scalloped edge; a green
+ * stalk stands in the hollow at the middle with a leaf beside it. Small
+ * pumpkins and cauldrons stand over blocks of four dark modules and
+ * ghosts over blocks of four light ones, bats fly over them, candles and
+ * sweets lie between, and a carved pumpkin sits in each finder eye. At an
+ * angle the great pumpkin stands as a round dome ribbed in two oranges
+ * (see pixel-kit.ts). No figures.
  */
 
 const palette = (
@@ -30,11 +31,13 @@ const palette = (
   eye,
   border,
   things: {
-    pumpkinWall: 0xe0_6a_10,
-    pumpkinPale: 0xff_c8_8a,
+    pumpkinWall: 0xe8_74_14,
+    pumpkinDeep: 0xc8_58_0a,
+    hollow: 0xf0_c0_70,
+    pumpkinPale: 0xff_d8_a4,
     rib: 0x5a_22_06,
-    ribPale: 0xf8_b0_6a,
-    stalk: 0xc8_e0_a0,
+    ribPale: 0xff_a8_50,
+    stalk: 0xb0_e0_80,
     stalkDeep: 0x2a_5a_1e,
     stalkPost: 0x3a_6a_22,
     small: 0xc8_5a_0a,
@@ -67,7 +70,7 @@ const PALETTES: Record<string, PixelPalette> = {
     0x1c_14_46,
     0xc0_b8_dc,
   ),
-  moss: palette([0x24_42_1e, 0x3e_62_26, 0x66_80_2a], 0x1c_36_18, 0xc0_cc_a4),
+  moss: palette([0x1e_38_1a, 0x30_50_20, 0x48_60_22], 0x18_2e_14, 0xc0_cc_a4),
   blood: palette([0x52_0e_16, 0x8a_1a_1e, 0xa8_3a_1e], 0x44_0c_12, 0xe0_b8_b0),
   plum: palette([0x3e_18_48, 0x66_22_60, 0x8a_34_60], 0x32_12_3c, 0xd0_b8_d0),
   ink: palette([0x1a_22_38, 0x28_36_52, 0x34_50_6a], 0x14_1a_2c, 0xb8_c0_cc),
@@ -140,7 +143,23 @@ function carved(m: PixelMaterials): THREE.Object3D {
 /** The great pumpkin's reach and height for a code's size. */
 const reach = (size: number) => (size / 2) * 0.46;
 const pumpkinHeight = (size: number) => size * 0.27;
+/** A leaf lying out from its stem end, along the diagonal. */
+const leafPoints = (long: number) =>
+  Array.from({ length: 16 }, (_, i) => {
+    const f = i / 16;
+    const a = f * Math.PI * 2;
+    const along = (0.5 - 0.5 * Math.cos(a)) * long;
+    const across = Math.sin(a) * long * 0.3 * (1 + 0.15 * Math.sin(a * 5));
+    return [
+      (along - across) * Math.SQRT1_2,
+      (along + across) * Math.SQRT1_2,
+    ] as [number, number];
+  });
 const RIBS = 5;
+/** Which of the pumpkin's ten lobes an angle lies in, and where that lobe starts. */
+const lobeOf = (theta: number) =>
+  Math.floor((theta * RIBS - 0.3 + Math.PI / 2) / Math.PI);
+const lobeStart = (k: number) => (k * Math.PI - Math.PI / 2 + 0.3) / RIBS;
 
 export const halloweenSubject: PixelSubject = {
   id: "halloween",
@@ -150,6 +169,8 @@ export const halloweenSubject: PixelSubject = {
   motif: batShape(0.34),
   slots: {
     pumpkinWall: "free",
+    pumpkinDeep: "free",
+    hollow: "pale",
     pumpkinPale: "pale",
     rib: "base",
     ribPale: "pale",
@@ -181,6 +202,7 @@ export const halloweenSubject: PixelSubject = {
         // The great pumpkin: a squat dome, its ribs light and deep by turns
         const rib = Math.abs(Math.cos(theta * RIBS - 0.3));
         const wobble = Math.sin(x * 12.9 + y * 78.2) * 0.15;
+        const deep = ((lobeOf(theta) % 2) + 2) % 2 === 1;
         return {
           h:
             1.4 +
@@ -188,9 +210,9 @@ export const halloweenSubject: PixelSubject = {
             wobble,
           inside: true,
           peak: 0.3,
-          t: 0.45 + 0.55 * rib,
-          v: 0.62 + 0.38 * rib,
-          wall: "pumpkinWall",
+          t: (deep ? 0.3 : 0.75) + 0.25 * rib,
+          v: (deep ? 0.6 : 0.82) + 0.18 * rib,
+          wall: deep ? "pumpkinDeep" : "pumpkinWall",
         };
       }
       // The ground, deeper in the pumpkin's shadow, in a faint web of rings
@@ -205,8 +227,7 @@ export const halloweenSubject: PixelSubject = {
   inlays: (size) => {
     const radius = reach(size);
     const top = 1.4 + pumpkinHeight(size);
-    const half = 0.14 * (size / 29) ** 0.5;
-    const stalk = Math.max(1.2, size * 0.045);
+    const stalk = Math.max(1.5, size * 0.055);
     return [
       // The pumpkin's pale orange on its light modules, lobed at the ribs
       {
@@ -215,36 +236,48 @@ export const halloweenSubject: PixelSubject = {
         outline: Array.from({ length: RIBS * 16 }, (_, n) => {
           const theta = (n / (RIBS * 16)) * Math.PI * 2;
           const r =
-            radius * (0.95 + 0.05 * Math.abs(Math.cos(theta * RIBS - 0.3)));
+            radius *
+            (0.88 + 0.12 * Math.abs(Math.cos(theta * RIBS - 0.3)) ** 0.6);
           return [Math.cos(theta) * r, -Math.sin(theta) * r] as const;
         }),
       },
-      // The lines between its ribs, through the stalk
-      ...Array.from({ length: RIBS }, (_, k) => {
-        const a = ((k + 0.5) * Math.PI) / RIBS + 0.06;
-        const along = [
-          Math.cos(a) * radius * 0.95,
-          Math.sin(a) * radius * 0.95,
-        ];
-        const across = [-Math.sin(a) * half, Math.cos(a) * half];
-        return {
-          at: [0, 0] as const,
-          dark: "rib",
-          light: "ribPale",
-          outline: [
-            [along[0] + across[0], along[1] + across[1]],
-            [-along[0] + across[0], -along[1] + across[1]],
-            [-along[0] - across[0], -along[1] - across[1]],
-            [along[0] - across[0], along[1] - across[1]],
-          ] as [number, number][],
-        };
-      }),
-      // Its stalk, standing up from the middle
+      // Every other lobe a deeper orange, so the ribs run out from the stalk
+      ...Array.from({ length: RIBS }, (_, k) => ({
+        at: [0, 0] as const,
+        light: "ribPale",
+        outline: [
+          [0, 0] as [number, number],
+          ...Array.from({ length: 9 }, (_unused, n) => {
+            const theta =
+              lobeStart(k * 2 + 1) + (n / 8) * (lobeStart(1) - lobeStart(0));
+            const r =
+              radius *
+              (0.88 + 0.12 * Math.abs(Math.cos(theta * RIBS - 0.3)) ** 0.6);
+            return [Math.cos(theta) * r, -Math.sin(theta) * r] as [
+              number,
+              number,
+            ];
+          }),
+        ],
+      })),
+      // The hollow round the stalk, a leaf beside it, and the stalk standing up
+      {
+        at: [0, 0],
+        dark: "rib",
+        light: "hollow",
+        outline: discPoints(stalk * 1.5, 14),
+      },
+      {
+        at: [stalk * 1.2, -stalk * 1.1],
+        dark: "stalkDeep",
+        light: "stalk",
+        outline: leafPoints(Math.max(2.6, size * 0.1)),
+      },
       {
         at: [0, 0],
         dark: "stalkDeep",
         light: "stalk",
-        outline: rectPoints(stalk, stalk),
+        outline: discPoints(stalk * 0.8, 8),
         height: () => top + Math.max(1.2, size * 0.05),
         post: "stalkPost",
       },
