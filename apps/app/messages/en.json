@@ -1884,7 +1884,7 @@
       },
       "flowers": {
         "name": "Flower dome",
-        "line": "A dome of peonies, roses and hydrangeas in a stone planter; the deep blooms are the code."
+        "line": "A round planter of flowers seen from above, drawn with the code's own squares in one family of petal colours, with seven open blossoms toned by the squares they cross, inside a stone rim; leaves, fallen blossoms, clay pots and butterflies round it and a clipped ball in each finder eye. At an angle the squares stand as a dome with a blossom open on top."
       },
       "lighthouse": {
         "name": "Lighthouse island",
@@ -2066,11 +2066,11 @@
           "noir": "Noir"
         },
         "flowers": {
-          "mixed": "Mixed",
           "rose": "Rose",
           "lilac": "Lilac",
           "sunset": "Sunset",
           "meadow": "Meadow",
+          "berry": "Berry",
           "ink": "Ink"
         },
         "lighthouse": {
@@ -2321,9 +2321,7 @@
           "flowers": "Sugar flowers"
         },
         "flowers": {
-          "petals": "Strewn petals",
-          "trellis": "Rose trellis",
-          "hedge": "Box hedge"
+          "fine": "Fine border"
         },
         "lighthouse": {
           "sea": "Sea and boats",

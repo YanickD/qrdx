@@ -104,13 +104,13 @@ export const HERO_CHOICES = {
     },
   },
   flowers: {
-    colours: ["mixed", "rose", "lilac", "sunset", "meadow", "ink"],
-    frames: ["petals", "trellis", "hedge"],
+    colours: ["rose", "lilac", "sunset", "meadow", "berry", "ink"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "petals",
+      colour: "rose",
+      frame: "fine",
       light: "day",
-      sky: "petals",
+      sky: "none",
     },
   },
   lighthouse: {
@@ -433,6 +433,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "lotus",
   "maple",
   "pizza",
+  "flowers",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

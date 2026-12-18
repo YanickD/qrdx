@@ -35,12 +35,12 @@ export const SWATCHES: Record<
     noir: ["#1e1b1c", "#f3eee2", "#b08a3a"],
   },
   flowers: {
-    mixed: ["#7a102a", "#fbf4ee", "#4a1a5e"],
-    rose: ["#8a102c", "#fdf2f2", "#f8dce4"],
-    lilac: ["#4a1a5e", "#f8f4fd", "#e8e4f8"],
-    sunset: ["#8a2a12", "#fff6ea", "#fde6d0"],
-    meadow: ["#1e4a2a", "#fafbf0", "#1e3a6a"],
-    ink: ["#1e202e", "#faf8f4", "#e0deda"],
+    rose: ["#9a1c48", "#f7f1e3", "#ffb0c8"],
+    lilac: ["#5e3a9a", "#f7f1e3", "#d8c4ff"],
+    sunset: ["#b0421a", "#f7f1e3", "#ffc090"],
+    meadow: ["#2a6e34", "#f7f1e3", "#c82a4a"],
+    berry: ["#7a1c5a", "#f7f1e3", "#f8b8e8"],
+    ink: ["#2a3a62", "#f7f1e3", "#c0d0ff"],
   },
   lighthouse: {
     mixed: ["#c02830", "#f6eedc", "#1e3a6a"],
