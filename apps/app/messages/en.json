@@ -1920,7 +1920,7 @@
       },
       "dosa": {
         "name": "Masala dosa",
-        "line": "A long crisp dosa rolled into a tall cone on a banana leaf, with sambar, chutneys and a tumbler of filter coffee; the curry leaves, chillies and vadas are the code."
+        "line": "A steel plate lined with a banana leaf, seen from above and drawn with the code's own squares in one colour family, with a long golden dosa rolled across it, bowls of sambar and coconut chutney, vadas, curry leaves and red chillies, and a tumbler of filter coffee in each finder eye; at an angle the dosa is a long roll standing over the leaf."
       },
       "chai": {
         "name": "Chai stall",
@@ -2154,12 +2154,12 @@
           "coal": "Coal"
         },
         "dosa": {
-          "mixed": "Mixed",
+          "leaf": "Banana leaf",
           "ghee": "Ghee roast",
-          "leaf": "Curry leaf",
           "chilli": "Red chilli",
           "coffee": "Filter coffee",
-          "noir": "Noir"
+          "tamarind": "Tamarind",
+          "steel": "Steel"
         },
         "chai": {
           "mixed": "Mixed",
@@ -2414,9 +2414,7 @@
           "fine": "Fine border"
         },
         "dosa": {
-          "leaf": "Banana leaf",
-          "kolam": "Kolam",
-          "steel": "Steel"
+          "fine": "Fine border"
         },
         "chai": {
           "awning": "Awning stripes",

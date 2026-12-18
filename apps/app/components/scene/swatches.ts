@@ -107,12 +107,12 @@ export const SWATCHES: Record<
     coal: ["#2e2828", "#f7f1e3", "#d07a22"],
   },
   dosa: {
-    mixed: ["#6a4410", "#fdf8ec", "#3f8f36"],
-    ghee: ["#6b4a00", "#fef6e0", "#e6a644"],
-    leaf: ["#1f3d1a", "#f5fbee", "#4a9a3c"],
-    chilli: ["#6a1a10", "#fdf2ec", "#b8321c"],
-    coffee: ["#4a2c14", "#fbf5ea", "#d8c08a"],
-    noir: ["#1e1c1a", "#faf6ee", "#d6d8dc"],
+    leaf: ["#1e5a28", "#f7f1e3", "#d82a1e"],
+    ghee: ["#7a4010", "#f7f1e3", "#d82a1e"],
+    chilli: ["#861c16", "#f7f1e3", "#2e7a2e"],
+    coffee: ["#4a2a1a", "#f7f1e3", "#d02a1e"],
+    tamarind: ["#681c36", "#f7f1e3", "#2e7a2e"],
+    steel: ["#24344e", "#f7f1e3", "#d82a1e"],
   },
   chai: {
     mixed: ["#5a3210", "#fdf7ec", "#c83c2a"],
