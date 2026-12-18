@@ -37,7 +37,6 @@ export const HERO_IDS = [
   "lotus",
   "cactus",
   "banyan",
-  "maple-pixel",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -325,13 +324,13 @@ export const HERO_CHOICES = {
     },
   },
   maple: {
-    colours: ["mixed", "crimson", "amber", "russet", "moss", "noir"],
-    frames: ["leaves", "plaid", "birch"],
+    colours: ["rust", "amber", "crimson", "plum", "olive", "umber"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "leaves",
+      colour: "rust",
+      frame: "fine",
       light: "day",
-      sky: "leaves",
+      sky: "none",
     },
   },
   monsoon: {
@@ -404,16 +403,6 @@ export const HERO_CHOICES = {
       sky: "none",
     },
   },
-  "maple-pixel": {
-    colours: ["rust", "amber", "crimson", "plum", "olive", "umber"],
-    frames: ["fine"],
-    defaults: {
-      colour: "rust",
-      frame: "fine",
-      light: "day",
-      sky: "none",
-    },
-  },
 } as const satisfies Record<
   HeroId,
   {
@@ -442,7 +431,7 @@ export const DEFAULT_HERO: HeroId = "flowers";
 export const PLAIN_HEROES: readonly HeroId[] = [
   "tree",
   "lotus",
-  "maple-pixel",
+  "maple",
   "pizza",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);

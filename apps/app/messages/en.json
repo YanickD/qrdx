@@ -1972,7 +1972,7 @@
       },
       "maple": {
         "name": "Autumn maple",
-        "line": "A maple in red and gold, shedding its leaves over a park bench, a heap of pumpkins and a rake; the leaves are the code."
+        "line": "An autumn maple seen from above, drawn with the code's own squares in one family of rusts and ambers, with a few bright leaves on top and a pumpkin in each finder eye; at an angle the squares stand as the crown's dome."
       },
       "monsoon": {
         "name": "Monsoon",
@@ -2001,10 +2001,6 @@
       "banyan": {
         "name": "Banyan",
         "line": "An ancient banyan with roots hanging from every bough, a brick platform round its trunk and a swing, with a woven cot, a bicycle and water pots in its shade; the leaves, figs and birds are the code."
-      },
-      "maple-pixel": {
-        "name": "Pixel maple",
-        "line": "An autumn maple seen from above, drawn with the code's own squares in one family of rusts and ambers, with a few bright leaves on top and a pumpkin in each finder eye; at an angle the squares stand as the crown's dome."
       }
     },
     "editor": {
@@ -2246,12 +2242,12 @@
           "noir": "Noir"
         },
         "maple": {
-          "mixed": "Mixed",
-          "crimson": "Crimson",
+          "rust": "Rust",
           "amber": "Amber",
-          "russet": "Russet",
-          "moss": "Moss",
-          "noir": "Noir"
+          "crimson": "Crimson",
+          "plum": "Plum",
+          "olive": "Olive",
+          "umber": "Umber"
         },
         "monsoon": {
           "mixed": "Mixed",
@@ -2308,14 +2304,6 @@
           "dusk": "Dusk",
           "rust": "Rust",
           "noir": "Noir"
-        },
-        "maple-pixel": {
-          "rust": "Rust",
-          "amber": "Amber",
-          "crimson": "Crimson",
-          "plum": "Plum",
-          "olive": "Olive",
-          "umber": "Umber"
         }
       },
       "frames": {
@@ -2441,9 +2429,7 @@
           "dots": "Confetti dots"
         },
         "maple": {
-          "leaves": "Fallen leaves",
-          "plaid": "Plaid",
-          "birch": "Birch bark"
+          "fine": "Fine border"
         },
         "monsoon": {
           "ripples": "Ripples",
@@ -2477,9 +2463,6 @@
           "figs": "Leaves and figs",
           "weave": "Cot weave",
           "brick": "Brick"
-        },
-        "maple-pixel": {
-          "fine": "Fine border"
         }
       }
     },

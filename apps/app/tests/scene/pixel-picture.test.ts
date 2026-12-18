@@ -6,7 +6,7 @@ import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
 import { lotusSubject } from "@/components/scene/scenes/lotus";
-import { mapleSubject } from "@/components/scene/scenes/maple-pixel";
+import { mapleSubject } from "@/components/scene/scenes/maple";
 import {
   type PixelSubject,
   pixelPicture,

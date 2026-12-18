@@ -20,7 +20,6 @@ import { lighthouse } from "./lighthouse";
 import { lotus } from "./lotus";
 import { lunar } from "./lunar";
 import { maple } from "./maple";
-import { maplePixel } from "./maple-pixel";
 import { monsoon } from "./monsoon";
 import { onam } from "./onam";
 import { pizza } from "./pizza";
@@ -68,7 +67,6 @@ export const SCENES = {
   lotus,
   cactus,
   banyan,
-  "maple-pixel": maplePixel,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;

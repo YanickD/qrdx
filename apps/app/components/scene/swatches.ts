@@ -211,12 +211,12 @@ export const SWATCHES: Record<
     noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
   },
   maple: {
-    mixed: ["#8a1e10", "#fdf8f0", "#e87a1e"],
-    crimson: ["#7a140c", "#fdf6f2", "#d85a2a"],
-    amber: ["#6b4a00", "#fef9ea", "#f09a1e"],
-    russet: ["#5a2c14", "#fbf6ee", "#c86a2a"],
-    moss: ["#3c4e10", "#fafaee", "#e0a030"],
-    noir: ["#2a201a", "#faf7f0", "#d8a03a"],
+    rust: ["#8e3014", "#f7f1e3", "#f89230"],
+    amber: ["#8c540a", "#f7f1e3", "#f8b030"],
+    crimson: ["#7c1826", "#f7f1e3", "#f87a5a"],
+    plum: ["#62204a", "#f7f1e3", "#f88aa0"],
+    olive: ["#605510", "#f7f1e3", "#f4c03a"],
+    umber: ["#54301b", "#f7f1e3", "#f0a85a"],
   },
   monsoon: {
     mixed: ["#1c4826", "#f6f9fb", "#d8221e"],
@@ -273,13 +273,5 @@ export const SWATCHES: Record<
     dusk: ["#103a50", "#f6f8fc", "#8a6a8a"],
     rust: ["#8a3208", "#fdf8ee", "#a84a32"],
     noir: ["#1c221e", "#f8f8f5", "#7a7670"],
-  },
-  "maple-pixel": {
-    rust: ["#8e3014", "#f7f1e3", "#f89230"],
-    amber: ["#8c540a", "#f7f1e3", "#f8b030"],
-    crimson: ["#7c1826", "#f7f1e3", "#f87a5a"],
-    plum: ["#62204a", "#f7f1e3", "#f88aa0"],
-    olive: ["#605510", "#f7f1e3", "#f4c03a"],
-    umber: ["#54301b", "#f7f1e3", "#f0a85a"],
   },
 };
