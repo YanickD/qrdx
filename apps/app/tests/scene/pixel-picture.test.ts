@@ -17,6 +17,7 @@ import {
 } from "@/components/scene/scenes/pixel-kit";
 import { pizzaSubject } from "@/components/scene/scenes/pizza-pixel";
 import { ramenSubject } from "@/components/scene/scenes/ramen";
+import { sweetsSubject } from "@/components/scene/scenes/sweets";
 import { treeSubject } from "@/components/scene/scenes/tree-pixel";
 
 // The scenes paint textures on canvases; in node a blank canvas will do.
@@ -36,6 +37,7 @@ const SUBJECTS: PixelSubject[] = [
   chaiSubject,
   burgerSubject,
   ramenSubject,
+  sweetsSubject,
 ];
 
 const LINKS = [

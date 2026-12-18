@@ -233,11 +233,11 @@ export const HERO_CHOICES = {
     },
   },
   sweets: {
-    colours: ["mixed", "kesar", "pista", "rose", "chocolate", "noir"],
-    frames: ["zari", "silver", "diamonds"],
+    colours: ["kesar", "rose", "pista", "chocolate", "jamun", "midnight"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "zari",
+      colour: "kesar",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -477,6 +477,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "chai",
   "burger",
   "ramen",
+  "sweets",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 
