@@ -26,11 +26,14 @@ import type { BuildContext, SceneDefinition } from "./types";
 /**
  * What a named colour is for, which decides how it is held:
  * `base` lies on dark modules as part of the picture (a gift in a finder
- * eye): deep. `dark` is a small accent on a dark module: fairly deep.
- * `light` is a small accent on a light module: pale. `free` is never seen
- * from above (or lies outside the code): as given.
+ * eye): deep. `bright` does too, as deep as a tile and no deeper (a bauble
+ * over a block of dark modules). `pale` lies on light modules as part of
+ * the picture: as light as the floor needs. `dark` is a small accent on a
+ * dark module: fairly deep. `light` is a small accent on a light module:
+ * fairly pale. `free` is never seen from above (or lies outside the code):
+ * as given.
  */
-export type PixelSlot = "base" | "dark" | "free" | "light";
+export type PixelSlot = "base" | "bright" | "dark" | "free" | "light" | "pale";
 export type PixelMaterials = Record<string, THREE.MeshStandardMaterial>;
 
 export interface PixelPalette {
@@ -57,24 +60,65 @@ export interface PixelCell {
 
 /** What a subject says about a module. */
 export interface PixelSpot {
+  /** Where the tile's sides start: above 0 it floats (a crown on its trunk) */
+  from?: number;
   /** The tile's height at an angle, in modules */
   h: number;
   /** Inside the subject itself (not the ground round it) */
   inside?: boolean;
+  /** How far the top's two low corners sit under its ridge (a roof, not a brick's flat top) */
+  peak?: number;
+  /** A column under a floating tile, from the floor up to it: `w` wide, never seen from above */
+  stem?: { slot: string; w: number };
   /** Where in the colour family (0 to 1) */
   t: number;
   /** Depth of tone (1, or less for deeper) */
   v?: number;
 }
 
-/** A small thing on top of one module. */
+/**
+ * A thing on top of one module, or of a square block of modules that are
+ * all dark or all light (so it costs no read however large it is).
+ */
 export interface PixelThing {
-  /** Built round the origin, standing on y = 0, inside a circle of radius 0.48 */
-  make: (materials: PixelMaterials, rand: () => number) => THREE.Object3D;
+  /**
+   * How many, for this code's size. With a count the thing is part of the
+   * picture: its colours are `bright` or `base` on dark modules and `pale`
+   * on light ones, and it is not counted as an accent. Without one it is an
+   * accent: one module, spread out, within the accents' budget.
+   */
+  count?: (size: number) => number;
+  /** Built round the origin, standing on y = 0, inside a circle of radius 0.48 times `span` */
+  make: (
+    materials: PixelMaterials,
+    rand: () => number,
+    size: number,
+  ) => THREE.Object3D;
   on: "dark" | "light";
-  /** How readily a module takes one (0 to 1) */
+  /** It stands this far above its tile, on a thin stem */
+  rise?: { by: (size: number) => number; slot: string };
+  /** How readily a module takes one (0 to 1; accents only) */
   share: number;
+  /** The block's side in modules (1 unless counted) */
+  span?: number;
   where: "any" | "inside" | "outside";
+}
+
+/**
+ * A flat shape drawn over several modules, cut along their edges and
+ * toned by each: `dark` where it lies on a dark module, `light` on a light
+ * one, nothing where a tone is left out. Whatever its size it changes no
+ * module's reading.
+ */
+export interface PixelInlay {
+  /** Its middle, from the subject's middle (x right, z towards you) */
+  at: readonly [number, number];
+  dark?: string;
+  /** A part left open inside the outline (a ring) */
+  hole?: readonly (readonly [number, number])[];
+  light?: string;
+  /** The outline in modules round its middle (y away from you) */
+  outline: readonly (readonly [number, number])[];
 }
 
 export interface PixelSubject {
@@ -83,6 +127,8 @@ export interface PixelSubject {
   /** What stands in each finder eye's middle: inside 2.9 by 2.9, on y = 0 */
   eyePiece: (materials: PixelMaterials, index: number) => THREE.Object3D;
   id: string;
+  /** Large flat shapes drawn over the modules, the later over the earlier */
+  inlays?: (size: number, rand: () => number) => PixelInlay[];
   /** How much of the height a light module inside the subject rises to (0: it stays the floor) */
   lift: number;
   /** The border's repeated motif: a small polygon inside a unit square */
@@ -90,6 +136,8 @@ export interface PixelSubject {
   palettes: Record<string, PixelPalette>;
   /** The picture: each module's height and tone */
   plan: (size: number, rand: () => number) => (cell: PixelCell) => PixelSpot;
+  /** The tiles' sides against the family as given (0.5 unless said): higher for a brighter crown */
+  side?: number;
   slots: Record<string, PixelSlot>;
   things: readonly PixelThing[];
   /**
@@ -110,8 +158,10 @@ const CREAM = 0xf7_f1_e3;
 const DARK_MAX = 0.3;
 const EYE_MAX = 0.2;
 const BASE_MAX = 0.27;
+const BRIGHT_MAX = 0.31;
 const ACCENT_MAX = 0.385;
 const LIGHT_MIN = 0.62;
+const PALE_MIN = 0.78;
 /** A finder ring's height at an angle. */
 const EYE_HEIGHT = 0.45;
 /** A tile's top, a hair inside its square. */
@@ -198,8 +248,12 @@ interface Pixel {
   dark: boolean;
   /** In a finder eye */
   eye: boolean;
+  fixed: boolean;
+  from: number;
   h: number;
   inside: boolean;
+  peak: number;
+  stem?: { slot: string; w: number };
   t: number;
   v: number;
   x: number;
@@ -247,8 +301,11 @@ function planPixels(
         cz,
         dark: isDark,
         eye: false,
+        fixed: fixed[y]?.[x] === true,
+        from: 0,
         h: 0,
         inside: false,
+        peak: DROP,
         t: 0,
         v: 1,
         x,
@@ -282,6 +339,11 @@ function planPixels(
           const h = s.h * subject.lift;
           pixel.h = h < 0.08 ? 0 : h;
         }
+        if (pixel.h > 0) {
+          pixel.peak = s.peak ?? DROP;
+          pixel.from = Math.max(0, Math.min(s.from ?? 0, pixel.h - 0.6));
+          if (pixel.from > 0) pixel.stem = s.stem;
+        }
       }
       pixels.push(pixel);
     }
@@ -305,11 +367,16 @@ function topTone(p: Pixel, palette: PixelPalette, out: THREE.Color) {
 }
 
 /** A tile's side tone (seen only at an angle): the family as given. */
-function sideTone(p: Pixel, palette: PixelPalette, out: THREE.Color) {
+function sideTone(
+  p: Pixel,
+  palette: PixelPalette,
+  side: number,
+  out: THREE.Color,
+) {
   if (p.eye) return out.setHex(palette.eye);
   const n = drift(p.x, p.y, 4.5, 1);
   return familyAt(palette, p.t + (n - 0.5) * 0.36, out).multiplyScalar(
-    SIDE * (0.85 + 0.3 * n),
+    (p.inside ? side : SIDE) * (0.85 + 0.3 * n),
   );
 }
 
@@ -463,6 +530,44 @@ export function starPoints(
   return outline;
 }
 
+/** A convex polygon cut to the unit square whose low corner is (x0, z0). */
+function clipToSquare(
+  polygon: readonly [number, number][],
+  x0: number,
+  z0: number,
+): [number, number][] {
+  let points = polygon.map(([x, z]) => [x, z] as [number, number]);
+  for (const [axis, edge, keepBelow] of [
+    [0, x0, false],
+    [0, x0 + 1, true],
+    [1, z0, false],
+    [1, z0 + 1, true],
+  ] as const) {
+    const next: [number, number][] = [];
+    const inside = (q: [number, number]) =>
+      keepBelow ? q[axis] <= edge : q[axis] >= edge;
+    for (const [i, q] of points.entries()) {
+      const r = points[(i + 1) % points.length] as [number, number];
+      if (inside(q)) next.push(q);
+      if (inside(q) !== inside(r)) {
+        const f = (edge - q[axis]) / (r[axis] - q[axis]);
+        next.push([q[0] + (r[0] - q[0]) * f, q[1] + (r[1] - q[1]) * f]);
+      }
+    }
+    points = next;
+    if (points.length < 3) return [];
+  }
+  return points;
+}
+
+/** A regular polygon's outline (a disc, near enough). */
+export function discPoints(radius: number, sides = 16): [number, number][] {
+  return Array.from({ length: sides }, (_, i) => {
+    const a = (i / sides) * Math.PI * 2;
+    return [Math.cos(a) * radius, Math.sin(a) * radius];
+  });
+}
+
 /** The angled view shared by the picture-first scenes. */
 export const PIXEL_ANGLED = {
   yaw: 45,
@@ -484,7 +589,7 @@ export function buildPixelScene(
   const byCell = new Map(pixels.map((p) => [`${p.x},${p.y}`, p]));
   const darks = pixels.filter((p) => p.dark);
   const raised = pixels.filter((p) => !p.dark && p.h > 0);
-  const dropOf = (p: Pixel) => Math.min(DROP, p.h * 0.5);
+  const dropOf = (p: Pixel) => Math.min(p.peak, (p.h - p.from) * 0.5);
 
   // ---- Materials (tones are set per tile; these carry the surface only)
   const matte = (extra: THREE.MeshStandardMaterialParameters = {}) =>
@@ -590,11 +695,29 @@ export function buildPixelScene(
   const walls = instanced(wallGeometry(), wallTone, standing.length);
   walls.userData.upright = true;
   for (const [i, p] of standing.entries()) {
-    const h = Math.max(0.001, p.dark ? p.h - dropOf(p) : p.h);
-    flat.makeScale(1, h, 1).setPosition(p.cx, 0, p.cz);
+    const h = Math.max(0.001, (p.dark ? p.h - dropOf(p) : p.h) - p.from);
+    flat.makeScale(1, h, 1).setPosition(p.cx, p.from, p.cz);
     walls.setMatrixAt(i, flat);
   }
   meshes.push(walls);
+
+  // ---- Columns under floating tiles (a trunk under its crown): sides only
+  const stemmed = standing.filter((p) => p.stem);
+  for (const slot of new Set(stemmed.map((p) => p.stem?.slot as string))) {
+    const under = stemmed.filter((p) => p.stem?.slot === slot);
+    const stems = instanced(
+      wallGeometry(),
+      materials[slot] as THREE.Material,
+      under.length,
+    );
+    stems.userData.upright = true;
+    for (const [i, p] of under.entries()) {
+      const w = p.stem?.w ?? 1;
+      flat.makeScale(w, p.from, w).setPosition(p.cx, 0, p.cz);
+      stems.setMatrixAt(i, flat);
+    }
+    meshes.push(stems);
+  }
 
   // ---- What stands in each finder eye
   for (const [i, o] of finderOrigins(size).entries()) {
@@ -603,41 +726,179 @@ export function buildPixelScene(
     group.add(piece);
   }
 
-  // ---- The small things on top, each on its own module
-  const fits = (p: Pixel, thing: PixelThing) =>
+  const home0 = byCell.get(`${middle.x},${middle.y}`) as Pixel;
+
+  // ---- The things on top: accents first, each on its own module
+  const used = new Set<string>();
+  const stand = (object: THREE.Object3D, thing: PixelThing, y: number) => {
+    if (!thing.rise) {
+      object.position.y = y;
+      return object;
+    }
+    const by = thing.rise.by(size);
+    const post = pixelPart(
+      new THREE.CylinderGeometry(0.06, 0.08, by, 5),
+      materials[thing.rise.slot] as THREE.Material,
+      [0, y + by / 2, 0],
+    );
+    object.position.y = y + by;
+    return new THREE.Group().add(post, object);
+  };
+  const suits = (p: Pixel, thing: PixelThing) =>
     !p.eye &&
     (thing.on === "dark") === p.dark &&
     (thing.where === "any" || (thing.where === "inside") === p.inside);
+  // ---- The counted things, each on a block of modules of one tone: the
+  // large ones before the accents, the single-module ones after
+  const placeCounted = (large: boolean) => {
+    for (const thing of subject.things) {
+      const span = thing.span ?? 1;
+      if (!thing.count || span > 1 !== large) continue;
+      const blocks: Pixel[][] = [];
+      for (let y = 0; y + span <= size; y++) {
+        for (let x = 0; x + span <= size; x++) {
+          const cells: Pixel[] = [];
+          for (let j = 0; j < span; j++) {
+            for (let i = 0; i < span; i++) {
+              cells.push(byCell.get(`${x + i},${y + j}`) as Pixel);
+            }
+          }
+          if (cells.every((p) => !p.fixed && suits(p, thing)))
+            blocks.push(cells);
+        }
+      }
+      for (let i = blocks.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [blocks[i], blocks[j]] = [blocks[j] as Pixel[], blocks[i] as Pixel[]];
+      }
+      let left = Math.round(thing.count(size));
+      for (const cells of blocks) {
+        if (left <= 0) break;
+        if (cells.some((p) => used.has(`${p.x},${p.y}`))) continue;
+        const first = cells[0] as Pixel;
+        const object = stand(
+          thing.make(materials, rand, size),
+          thing,
+          Math.max(0.012, ...cells.map((p) => p.h)),
+        );
+        object.position.x = first.cx - 0.5 + span / 2;
+        object.position.z = first.cz - 0.5 + span / 2;
+        object.userData.block = [first.cx - 0.5, first.cz - 0.5, span];
+        group.add(object);
+        for (const p of cells) used.add(`${p.x},${p.y}`);
+        left -= 1;
+      }
+    }
+  };
+  placeCounted(true);
+
+  const accents = subject.things.filter((thing) => !thing.count);
   const taken = accentCells(dark, rand, (x, y) => {
     if (subject.topper && x === middle.x && y === middle.y) return false;
     const p = byCell.get(`${x},${y}`);
-    if (!p) return false;
+    if (!p || used.has(`${x},${y}`)) return false;
     const share = Math.max(
       0,
-      ...subject.things.filter((thing) => fits(p, thing)).map((t) => t.share),
+      ...accents.filter((thing) => suits(p, thing)).map((t) => t.share),
     );
     return rand() < share;
   });
-  if (subject.topper) taken.pop();
+  if (subject.topper) {
+    taken.pop();
+    used.add(`${middle.x},${middle.y}`);
+  }
   for (const cell of taken) {
     const p = byCell.get(`${cell.x},${cell.y}`) as Pixel;
-    const choices = subject.things.filter((thing) => fits(p, thing));
+    const choices = accents.filter((thing) => suits(p, thing));
     let at = rand() * choices.reduce((sum, thing) => sum + thing.share, 0);
     const thing =
       choices.find((candidate) => {
         at -= candidate.share;
         return at <= 0;
       }) ?? (choices[0] as PixelThing);
-    const object = thing.make(materials, rand);
-    object.position.set(p.cx, Math.max(0.012, p.h), p.cz);
+    const object = stand(
+      thing.make(materials, rand, size),
+      thing,
+      Math.max(0.012, p.h),
+    );
+    object.position.x = p.cx;
+    object.position.z = p.cz;
     object.userData.accent = true;
     object.userData.cell = [p.cx - 0.5, p.cz - 0.5];
     group.add(object);
+    used.add(`${p.x},${p.y}`);
   }
   group.userData.accentCount = taken.length + (subject.topper ? 1 : 0);
 
+  placeCounted(false);
+
+  // ---- Large flat shapes, cut along the modules' edges and toned by each
+  for (const [layer, inlay] of (subject.inlays?.(size, rand) ?? []).entries()) {
+    const outline = inlay.outline.map(([x, y]) => new THREE.Vector2(x, y));
+    const positions: Record<"dark" | "light", number[]> = {
+      dark: [],
+      light: [],
+    };
+    const cx = home0.cx + inlay.at[0];
+    const cz = home0.cz + inlay.at[1];
+    const hole = (inlay.hole ?? []).map(([x, y]) => new THREE.Vector2(x, y));
+    const all = [...outline, ...hole];
+    for (const face of THREE.ShapeUtils.triangulateShape(
+      outline,
+      hole.length > 0 ? [hole] : [],
+    )) {
+      const corners = face.map((index) => {
+        const point = all[index] as THREE.Vector2;
+        return [cx + point.x, cz - point.y] as [number, number];
+      });
+      const xs = corners.map((c) => c[0]);
+      const zs = corners.map((c) => c[1]);
+      for (
+        let mz = Math.floor(Math.min(...zs) + half);
+        mz <= Math.floor(Math.max(...zs) + half);
+        mz++
+      ) {
+        for (
+          let mx = Math.floor(Math.min(...xs) + half);
+          mx <= Math.floor(Math.max(...xs) + half);
+          mx++
+        ) {
+          const p = byCell.get(`${mx},${mz}`);
+          const role = p?.dark ? "dark" : "light";
+          if (!p || p.eye || !inlay[role]) continue;
+          const piece = clipToSquare(corners, p.cx - 0.5, p.cz - 0.5);
+          const y = p.h + 0.014 + layer * 0.004;
+          for (let i = 1; i + 1 < piece.length; i++) {
+            const a = piece[0] as [number, number];
+            let b = piece[i] as [number, number];
+            let c = piece[i + 1] as [number, number];
+            // Facing up, whichever way the outline ran
+            const up =
+              (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]);
+            if (Math.abs(up) < 1e-9) continue;
+            if (up < 0) [b, c] = [c, b];
+            positions[role].push(a[0], y, a[1], b[0], y, b[1], c[0], y, c[1]);
+          }
+        }
+      }
+    }
+    for (const role of ["dark", "light"] as const) {
+      const slot = inlay[role];
+      if (!slot || positions[role].length === 0) continue;
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute(
+        "position",
+        new THREE.Float32BufferAttribute(positions[role], 3),
+      );
+      geometry.computeVertexNormals();
+      const mesh = new THREE.Mesh(geometry, materials[slot]);
+      mesh.receiveShadow = true;
+      group.add(mesh);
+    }
+  }
+
   // ---- The topper: upright and large at an angle, flat in its module facing you
-  const home = byCell.get(`${middle.x},${middle.y}`) as Pixel;
+  const home = home0;
   const topper = subject.topper?.make(materials);
   const topperSize = subject.topper?.size(size) ?? 1;
   if (topper) {
@@ -718,7 +979,7 @@ export function buildPixelScene(
       darkTops.setColorAt(i, topTone(p, palette, tone));
     }
     for (const [i, p] of standing.entries()) {
-      walls.setColorAt(i, sideTone(p, palette, tone));
+      walls.setColorAt(i, sideTone(p, palette, subject.side ?? SIDE, tone));
     }
     for (const mesh of [darkTops, walls]) {
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
@@ -727,8 +988,10 @@ export function buildPixelScene(
       const colour = (materials[name] as THREE.MeshStandardMaterial).color;
       colour.setHex(palette.things[name] ?? 0x80_80_80);
       if (slot === "base") deepen(colour, BASE_MAX);
+      else if (slot === "bright") deepen(colour, BRIGHT_MAX);
       else if (slot === "dark") deepen(colour, ACCENT_MAX);
       else if (slot === "light") paleTo(colour, LIGHT_MIN);
+      else if (slot === "pale") paleTo(colour, PALE_MIN);
     }
     deepen(familyAt(palette, 0.5, bed.color), DARK_MAX - 0.04);
     borderTone.color.setHex(palette.border);

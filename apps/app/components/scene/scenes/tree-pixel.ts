@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import {
+  discPoints,
   type PixelMaterials,
   type PixelPalette,
   type PixelSubject,
@@ -12,10 +13,11 @@ import {
  * Pixel tree: a fir seen from above, drawn with the code's own modules.
  * Every dark module is a tile in one family of greens: the boughs lie in
  * tiers of eight points, deeper under each tier and lighter at its tips,
- * with the ground round the tree at the family's teal end. On top sit a
- * few faceted ornaments, small warm lights, a star at the middle and a
- * wrapped gift in each finder eye. At an angle the tiles stand at the
- * tree's height (see pixel-kit.ts).
+ * with the ground round the tree at the family's teal end. On top sit
+ * ornaments a module across, larger ones over blocks of four dark modules,
+ * small warm lights, a star at the middle toned by each module it crosses,
+ * and a wrapped gift in each finder eye. At an angle the tiles stand as a
+ * tall cone with the star upright on top (see pixel-kit.ts).
  */
 
 const frac = (v: number) => v - Math.floor(v);
@@ -38,12 +40,19 @@ const palette = (
     orn1: ornaments[1],
     orn2: ornaments[2],
     orn3: ornaments[3],
+    big0: ornaments[0],
+    big1: ornaments[1],
+    big2: ornaments[2],
+    big3: ornaments[3],
     gift0: gifts[0],
     gift1: gifts[1],
     gift2: gifts[2],
     ribbon,
-    lamp: 0xf8_b0_30,
+    lamp: 0xff_c4_3a,
     star: 0xff_d2_4a,
+    starLight: 0xff_cc_30,
+    starDark: 0xc8_86_08,
+    shade: 0xeb_e4_d2,
   },
 });
 
@@ -98,13 +107,14 @@ const PALETTES: Record<string, PixelPalette> = {
   ),
 };
 
-const ORNAMENT = new THREE.IcosahedronGeometry(0.27, 0);
-const LAMP = new THREE.CircleGeometry(0.19, 12).rotateX(-Math.PI / 2);
-const BOX = new THREE.BoxGeometry(2.7, 1.5, 2.7);
-const BAND_X = new THREE.BoxGeometry(0.5, 1.53, 2.73);
-const BAND_Z = new THREE.BoxGeometry(2.73, 1.53, 0.5);
-const LOOP = new THREE.OctahedronGeometry(0.5, 0).scale(1, 0.5, 0.55);
-const KNOT = new THREE.BoxGeometry(0.34, 0.34, 0.34);
+const ORNAMENT = new THREE.IcosahedronGeometry(0.46, 0);
+const BAUBLE = new THREE.IcosahedronGeometry(0.92, 1);
+const CAP = new THREE.CylinderGeometry(0.2, 0.24, 0.22, 6);
+const BOX = new THREE.BoxGeometry(2.9, 2.3, 2.9);
+const BAND_X = new THREE.BoxGeometry(0.62, 2.33, 2.93);
+const BAND_Z = new THREE.BoxGeometry(2.93, 2.33, 0.62);
+const LOOP = new THREE.OctahedronGeometry(0.62, 0).scale(1, 0.5, 0.6);
+const KNOT = new THREE.BoxGeometry(0.44, 0.4, 0.44);
 const STAR = new THREE.ExtrudeGeometry(
   new THREE.Shape(
     starPoints(5, 0.46, 0.2).map(([x, y]) => new THREE.Vector2(x, y)),
@@ -112,28 +122,33 @@ const STAR = new THREE.ExtrudeGeometry(
   { depth: 0.1, bevelEnabled: false },
 ).translate(0, 0, -0.05);
 
-/** A wrapped gift: a box, a ribbon both ways, a bow. */
+/** A wrapped gift filling the eye's middle: a box, a ribbon both ways, a bow. */
 function gift(m: PixelMaterials, index: number): THREE.Object3D {
   const group = new THREE.Group();
   const ribbon = m.ribbon as THREE.Material;
   group.add(
-    pixelPart(BOX, m[`gift${index % 3}`] as THREE.Material, [0, 0.75, 0]),
-    pixelPart(BAND_X, ribbon, [0, 0.765, 0]),
-    pixelPart(BAND_Z, ribbon, [0, 0.765, 0]),
-    pixelPart(KNOT, ribbon, [0, 1.66, 0]),
+    pixelPart(BOX, m[`gift${index % 3}`] as THREE.Material, [0, 1.15, 0]),
+    pixelPart(BAND_X, ribbon, [0, 1.165, 0]),
+    pixelPart(BAND_Z, ribbon, [0, 1.165, 0]),
+    pixelPart(KNOT, ribbon, [0, 2.5, 0]),
   );
   for (const side of [-1, 1]) {
-    const loop = pixelPart(LOOP, ribbon, [side * 0.5, 1.72, 0]);
+    const loop = pixelPart(LOOP, ribbon, [side * 0.62, 2.58, 0]);
     loop.rotation.z = side * 0.5;
     group.add(loop);
   }
   return group;
 }
 
+/** How far the tree reaches, and how tall it stands, for a code's size. */
+const reach = (size: number) => (size / 2) * 0.66;
+/** The star's reach from above: about three modules across on a short link. */
+const starReach = (size: number) => 1.55 * (size / 29);
+
 export const treeSubject: PixelSubject = {
   id: "tree-pixel",
   palettes: PALETTES,
-  lift: 0.86,
+  lift: 0.93,
   motif: [
     [0, 0.34],
     [0.26, -0.22],
@@ -144,20 +159,28 @@ export const treeSubject: PixelSubject = {
     orn1: "dark",
     orn2: "dark",
     orn3: "dark",
+    big0: "bright",
+    big1: "bright",
+    big2: "bright",
+    big3: "bright",
     gift0: "base",
     gift1: "base",
     gift2: "base",
     ribbon: "base",
-    lamp: "light",
+    lamp: "pale",
     star: "light",
+    starLight: "pale",
+    starDark: "bright",
+    shade: "pale",
   },
   plan: (size) => {
-    const radius = (size / 2) * 0.7;
-    const tiers = size <= 29 ? 3 : size <= 45 ? 4 : 5;
-    const height = radius * 1.08;
+    const radius = reach(size);
+    const tiers = size <= 33 ? 4 : 5;
+    const height = size * 0.58;
     return ({ r, theta, x, y }) => {
       // Tiers of boughs, each a star of eight points, every other one
-      // turned half a point, the upper ones lying over the lower
+      // turned half a point, the upper ones lying over the lower: from
+      // above, rings that run from deep under a tier to light at its tips
       let inner = 0;
       for (let k = 0; k < tiers; k++) {
         const tip =
@@ -166,25 +189,44 @@ export const treeSubject: PixelSubject = {
             Math.abs(
               frac((theta * POINTS) / (2 * Math.PI) + (tiers - k) * 0.5) - 0.5,
             );
-        const outer = ((radius * (k + 1)) / tiers) * (0.66 + 0.34 * tip);
+        const outer = ((radius * (k + 1)) / tiers) * (0.72 + 0.28 * tip);
         if (r <= outer) {
           const f = Math.min(1, Math.max(0, (r - inner) / (outer - inner)));
           const wobble = frac(Math.sin(x * 12.9 + y * 78.2) * 437.5) - 0.5;
           return {
             h: Math.max(
-              0.7,
-              height * (1 - (k + 0.9 * f ** 1.2) / tiers) + 0.3 * wobble,
+              1,
+              height * (1 - (k + 0.85 * f ** 1.3) / tiers) + 0.3 * wobble,
             ),
             inside: true,
-            t: 0.5 + 0.5 * f,
-            v: 0.68 + 0.32 * f,
+            peak: 0.45,
+            t: 0.62 + 0.38 * f,
+            v: 0.66 + 0.34 * f,
           };
         }
         inner = Math.max(inner, outer);
       }
-      // The ground round the tree
-      return { h: 0.16, t: 0.08, v: 0.9 };
+      // The ground round the tree, deeper in the tree's shadow
+      return { h: 0.16, t: 0.04, v: r < radius * 1.22 ? 0.4 : 0.52 };
     };
+  },
+  inlays: (size) => {
+    const radius = reach(size);
+    const star = starReach(size);
+    return [
+      {
+        at: [0, 0],
+        light: "shade",
+        outline: discPoints(radius * 1.22, 32),
+        hole: discPoints(radius * 1.0, 32),
+      },
+      {
+        at: [0, 0],
+        dark: "starDark",
+        light: "starLight",
+        outline: starPoints(5, star, star * 0.42),
+      },
+    ];
   },
   eyePiece: gift,
   things: [
@@ -196,15 +238,38 @@ export const treeSubject: PixelSubject = {
         pixelPart(
           ORNAMENT,
           m[`orn${Math.floor(rand() * 4)}`] as THREE.Material,
-          [0, 0.22, 0],
+          [0, 0.34, 0],
         ),
+    },
+    {
+      on: "dark",
+      where: "inside",
+      share: 0,
+      span: 2,
+      count: (size) => (size <= 33 ? 5 : Math.round(size * 0.6)),
+      make: (m, rand) => {
+        const group = new THREE.Group();
+        const tone = m[`big${Math.floor(rand() * 4)}`] as THREE.Material;
+        group.add(
+          pixelPart(BAUBLE, tone, [0, 0.8, 0]),
+          pixelPart(CAP, tone, [0, 1.76, 0]),
+        );
+        return group;
+      },
     },
     {
       on: "light",
       where: "inside",
-      share: 0.7,
-      make: (m) => {
-        const lamp = pixelPart(LAMP, m.lamp as THREE.Material, [0, 0.02, 0]);
+      share: 0,
+      count: (size) => Math.round(size * 1.55),
+      make: (m, _rand, size) => {
+        const lamp = pixelPart(
+          new THREE.CircleGeometry(0.16 * Math.sqrt(size / 29), 10).rotateX(
+            -Math.PI / 2,
+          ),
+          m.lamp as THREE.Material,
+          [0, 0.02, 0],
+        );
         lamp.castShadow = false;
         return lamp;
       },
@@ -212,7 +277,7 @@ export const treeSubject: PixelSubject = {
   ],
   topper: {
     slot: "star",
-    size: (codeSize) => Math.max(3, codeSize * 0.11),
+    size: (codeSize) => Math.max(3.4, codeSize * 0.12),
     make: (m) => pixelPart(STAR, m.star as THREE.Material),
   },
 };

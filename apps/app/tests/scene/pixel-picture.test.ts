@@ -177,6 +177,32 @@ describe("the picture-first scenes", () => {
         };
         group.userData.onTurn?.(1);
         const faced = homes();
+        // A thing over a block of modules stays inside the block, and the
+        // block is all dark or all light
+        const bounds = new THREE.Box3();
+        group.traverse((o) => {
+          const block = o.userData.block as
+            | [number, number, number]
+            | undefined;
+          if (!block) return;
+          const [x0, z0, span] = block;
+          bounds.setFromObject(o, true);
+          expect(bounds.min.x).toBeGreaterThanOrEqual(x0 - 0.005);
+          expect(bounds.max.x).toBeLessThanOrEqual(x0 + span + 0.005);
+          expect(bounds.min.z).toBeGreaterThanOrEqual(z0 - 0.005);
+          expect(bounds.max.z).toBeLessThanOrEqual(z0 + span + 0.005);
+          const tones = new Set<boolean>();
+          for (let j = 0; j < span; j++) {
+            for (let i = 0; i < span; i++) {
+              tones.add(
+                dark[Math.round(z0 + size / 2) + j]?.[
+                  Math.round(x0 + size / 2) + i
+                ] === true,
+              );
+            }
+          }
+          expect(tones.size, `block at (${x0},${z0})`).toBe(1);
+        });
         // Dark tops stand on dark modules, light ones on light
         let index = 0;
         for (const mesh of instanced) {
