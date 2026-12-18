@@ -13,14 +13,15 @@ import {
 } from "./pixel-kit";
 
 /**
- * Birthday balloons: a party floor seen from above, drawn with the code's
- * own modules. Every dark module is a tile in one family. Balloons float
- * over blocks of four modules, deep ones over dark blocks and pastel ones
- * over light blocks, round wrapped gifts at the middle with their ribbons
- * crossed; confetti lies between them, party hats and cupcakes stand on
- * the floor and a balloon sits in each finder eye. At an angle the
- * balloons stand on their strings at several heights over the heap of
- * gifts (see pixel-kit.ts). No figures, no writing.
+ * Birthday balloons: a great wrapped gift seen from above, drawn with the
+ * code's own modules. Every dark module is a tile in one family. The gift
+ * lies at the middle, its ribbon crossed over it under a bow, and the
+ * balloons float in a ring round it over blocks of four modules, deep
+ * ones over dark blocks and pastel ones over light blocks; confetti lies
+ * between them, party hats and cupcakes stand on the floor and a balloon
+ * sits in each finder eye. At an angle the balloons stand on their
+ * strings at several heights round the gift (see pixel-kit.ts). No
+ * figures, no writing.
  */
 
 const DEEP = [0xd0_22_3a, 0x24_52_d0, 0x7a_32_c8, 0x1e_8a_4a] as const;
@@ -49,6 +50,8 @@ const palette = (
     giftPale2: gifts[2],
     ribbon: 0xff_dc_70,
     ribbonDeep: 0xb0_78_0a,
+    bow: 0xff_c4_58,
+    bowDeep: 0xc8_5a_08,
     string: 0xe8_e0_d0,
     stringDeep: 0x5a_52_4a,
     hat: 0xc8_24_5a,
@@ -133,9 +136,10 @@ const balloon = (
 ): PixelThing => ({
   on,
   where: "any",
+  zone: "ring",
   share: 0,
   span: 2,
-  count: (size) => Math.max(2, Math.round(size * 0.12)),
+  count: (size) => Math.max(3, Math.round(size * 0.13)),
   rise: { by: (size) => high * (size / 29) ** 0.7, slot: string },
   make: (m) => {
     const group = new THREE.Group();
@@ -148,29 +152,20 @@ const balloon = (
   },
 });
 
-/** The gifts at the middle: their middles, half sizes, heights and papers. */
-const giftsOf = (size: number) => {
-  const g = Math.max(2.5, size * 0.11);
-  return [
-    { d: g, h: size * 0.2, paper: "gift0", w: g, x: 0, z: 0 },
-    {
-      d: g * 0.62,
-      h: size * 0.11,
-      paper: "gift1",
-      w: g * 0.62,
-      x: g * 1.72,
-      z: g * 0.42,
-    },
-    {
-      d: g * 0.56,
-      h: size * 0.08,
-      paper: "gift2",
-      w: g * 0.74,
-      x: -g * 0.3,
-      z: g * 1.66,
-    },
-  ];
-};
+/** The great gift at the middle: its half size and its height, and how far out the ring of balloons reaches. */
+const giftOf = (size: number) => ({
+  half: Math.max(3.5, Math.round(size * 0.16) + 0.5),
+  high: size * 0.2,
+});
+const ringOf = (size: number) => giftOf(size).half + size * 0.28;
+/** A bow's loop: a rounded leaf from the knot out along `angle`. */
+const loop = (reach: number, angle: number) =>
+  Array.from({ length: 14 }, (_, i) => {
+    const f = i / 13;
+    const a = angle + (f - 0.5) * 1.5;
+    const r = reach * Math.sin(Math.PI * f) ** 0.6;
+    return [Math.cos(a) * r, Math.sin(a) * r] as [number, number];
+  });
 
 export const balloonsSubject: PixelSubject = {
   id: "balloons",
@@ -195,6 +190,8 @@ export const balloonsSubject: PixelSubject = {
     giftPale2: "pale",
     ribbon: "pale",
     ribbonDeep: "bright",
+    bow: "pale",
+    bowDeep: "bright",
     string: "pale",
     stringDeep: "base",
     hat: "bright",
@@ -205,50 +202,81 @@ export const balloonsSubject: PixelSubject = {
     eyeKnot: "base",
   } as PixelSubject["slots"],
   plan: (size) => {
-    const gifts = giftsOf(size);
+    const gift = giftOf(size);
+    const ring = ringOf(size);
     return ({ dx, dz, r }) => {
-      for (const [i, gift] of gifts.entries()) {
-        if (
-          Math.abs(dx - gift.x) <= gift.w &&
-          Math.abs(dz - gift.z) <= gift.d
-        ) {
-          // A wrapped gift: a flat-topped box in its paper
-          return {
-            h: gift.h,
-            inside: true,
-            peak: 0.04,
-            t: 0.9 - i * 0.25,
-            v: 0.95 - i * 0.12,
-            wall: gift.paper,
-          };
-        }
+      const out = Math.max(Math.abs(dx), Math.abs(dz));
+      if (out <= gift.half) {
+        // The great gift: a flat-topped box in its paper, its lid a step higher at the rim
+        const rim = out > gift.half - 1;
+        return {
+          h: gift.high + (rim ? 0.5 : 0),
+          inside: true,
+          peak: 0.04,
+          t: rim ? 0.55 : 0.95,
+          v: rim ? 0.74 : 1,
+          wall: "gift0",
+        };
       }
-      // The floor, deeper under the bunch
-      return { h: 0.14, t: 0.05, v: r < (size / 2) * 0.6 ? 0.5 : 0.62 };
+      // The floor, deeper under the ring of balloons
+      const under = r <= ring;
+      return {
+        h: 0.14,
+        t: 0.05,
+        v: under ? 0.5 : 0.62,
+        zone: under ? "ring" : undefined,
+      };
     };
   },
   inlays: (size) => {
-    const band = Math.max(0.5, size * 0.02);
-    return giftsOf(size).flatMap((gift, i): PixelInlay[] => [
+    const gift = giftOf(size);
+    const band = Math.max(0.95, size * 0.036);
+    const bow = gift.half * 0.72;
+    const lifted = (r: number) => gift.high + 0.2 + 1.5 * Math.min(1, r / bow);
+    return [
+      // The gift's paper on its light modules, and its lid's rim a shade apart
       {
-        at: [gift.x, gift.z],
-        light: `giftPale${i}`,
-        outline: rectPoints(gift.w * 2, gift.d * 2),
+        at: [0, 0],
+        light: "giftPale0",
+        outline: rectPoints(gift.half * 2, gift.half * 2),
+      },
+      {
+        at: [0, 0],
+        light: "giftPale1",
+        outline: rectPoints(gift.half * 2, gift.half * 2),
+        hole: rectPoints(gift.half * 2 - 2, gift.half * 2 - 2),
       },
       // Its ribbon, crossed
       {
-        at: [gift.x, gift.z],
+        at: [0, 0],
         dark: "ribbonDeep",
         light: "ribbon",
-        outline: rectPoints(band * 2, gift.d * 2),
+        outline: rectPoints(band * 2, gift.half * 2),
       },
       {
-        at: [gift.x, gift.z],
+        at: [0, 0],
         dark: "ribbonDeep",
         light: "ribbon",
-        outline: rectPoints(gift.w * 2, band * 2),
+        outline: rectPoints(gift.half * 2, band * 2),
       },
-    ]);
+      // The bow: four loops rising from the knot, two long and two short
+      ...[0.6, 0.6 + Math.PI, 2.2, 2.2 + Math.PI].map(
+        (angle, i): PixelInlay => ({
+          at: [0, 0],
+          dark: "bowDeep",
+          light: "bow",
+          outline: loop(i < 2 ? bow : bow * 0.72, angle),
+          height: lifted,
+        }),
+      ),
+      {
+        at: [0, 0],
+        dark: "ribbonDeep",
+        light: "ribbon",
+        outline: rectPoints(band * 1.7, band * 1.7),
+        height: () => gift.high + 0.5,
+      },
+    ];
   },
   eyePiece: eyeBalloon,
   things: [

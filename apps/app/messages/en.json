@@ -1888,11 +1888,11 @@
       },
       "lighthouse": {
         "name": "Lighthouse island",
-        "line": "A rocky islet in the sea seen from above, drawn with the code's own squares in one family of sea colours, with the tower's round cap and gallery at the middle, its beam across the water, the keeper's cottage, pines, boats and gulls, and a buoy in each finder eye. At an angle the tower stands tall in two bands with its lamp on top."
+        "line": "A rocky islet in the sea seen from above, drawn with the code's own squares in one family of sea colours, with the tower's round lamp room and gallery at the middle, its two beams across the rock and the water, rings of foam, the keeper's cottage, pines, boats and gulls, and a buoy in each finder eye. At an angle the tower stands tall in four bands on a wider foot, with its gallery and its lamp on top."
       },
       "samosa": {
         "name": "Samosa plate",
-        "line": "A brass plate of samosas seen from above, drawn with the code's own squares in one warm family, with three samosas round a bowl of green chutney inside the plate's rim, chillies, lemon, marigolds and tumblers of chai on the cloth, and a bowl of chutney in each finder eye. At an angle the samosas stand as tall pyramids."
+        "line": "A brass plate of samosas seen from above, drawn with the code's own squares in one warm family, with three samosas as triangles with crimped edges round a bowl of green chutney inside the plate's rim, chillies, lemon, marigolds and tumblers of chai on the cloth, and a bowl of chutney in each finder eye. At an angle each samosa stands as a tall pyramid of pastry."
       },
       "pizza": {
         "name": "Pizza",
@@ -1900,7 +1900,7 @@
       },
       "diwali": {
         "name": "Diwali lamps",
-        "line": "A rangoli seen from above, drawn with the code's own squares in one family, in rings of petals round a lotus of flame colours, with clay lamps all over it, marigolds and paper lanterns round it, and a large clay lamp in each finder eye. At an angle a tall brass lamp stands at the middle with its flame on top."
+        "line": "A rangoli seen from above, drawn with the code's own squares in one family, as eight long petals and eight short ones round a lotus of flame colours, with a clay lamp on every petal's tip, marigolds and paper lanterns round it, and a large clay lamp in each finder eye. At an angle a tall brass lamp stands at the middle with its flame on top, inside two rings of small lamps."
       },
       "bengaluru": {
         "name": "Bengaluru",
@@ -1956,11 +1956,11 @@
       },
       "lunar": {
         "name": "Lunar New Year",
-        "line": "A great round lantern seen from above, drawn with the code's own squares in one family, its light squares pale red under a gold cap, with small lanterns on posts, plum blossoms, gold ingots, mandarins and coins round it, and a lantern in each finder eye. At an angle the great lantern hangs over its stand as a red drum."
+        "line": "Three paper lanterns hanging in a row, seen from above, drawn with the code's own squares in one family, each a pale red disc in gores round a gold knot under the bar they hang from, with small lanterns on posts, plum blossoms, gold ingots, mandarins and coins round them, and a lantern in each finder eye. At an angle the lanterns hang at three heights from a bar on two poles, each with a dark cap above and below and a tassel under it."
       },
       "halloween": {
         "name": "Halloween pumpkins",
-        "line": "A great pumpkin seen from above, drawn with the code's own squares in one family, its ribs light and deep by turns and its light squares pale orange, with small pumpkins, cauldrons, ghosts, bats, candles and sweets round it, and a carved pumpkin in each finder eye. At an angle the pumpkin stands as a round dome with orange sides and bats fly over it."
+        "line": "A great pumpkin seen from above, drawn with the code's own squares in one family, its ten lobes light and deep by turns out from a green stalk and a leaf, with small pumpkins, cauldrons, ghosts, bats, candles and sweets round it, and a carved pumpkin in each finder eye. At an angle the pumpkin stands as a round dome ribbed in two oranges and bats fly over it."
       },
       "wedding": {
         "name": "Wedding mandap",
@@ -1968,7 +1968,7 @@
       },
       "balloons": {
         "name": "Birthday balloons",
-        "line": "A party floor seen from above, drawn with the code's own squares in one family, with balloons over blocks of four squares, wrapped gifts with crossed ribbons at the middle, confetti, party hats and cupcakes, and a balloon in each finder eye. At an angle the balloons stand on their strings at several heights over the gifts."
+        "line": "A great wrapped gift seen from above, drawn with the code's own squares in one family, its ribbon crossed under a bow at the middle, with balloons in a ring round it over blocks of four squares, confetti, party hats and cupcakes, and a balloon in each finder eye. At an angle the balloons stand on their strings at several heights round the gift."
       },
       "maple": {
         "name": "Autumn maple",

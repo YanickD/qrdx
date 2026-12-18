@@ -33,12 +33,15 @@ const palette = (
   things: {
     towerBand: tower,
     towerWhite: 0xf4_f0_e6,
-    cap: 0xff_d4_d0,
+    cap: 0xff_e8_80,
     capDeep: tower,
     gallery: 0xff_fb_f0,
     galleryDeep: 0x4a_4e_5a,
     lamp: 0xff_d8_3a,
-    beam: 0xff_f0_a8,
+    beam: 0xff_ec_90,
+    beamDeep: 0xb0_8a_1a,
+    foam: 0xd4_e8_f6,
+    footPale: 0xff_dc_d8,
     sand: 0xf4_e4_b8,
     cottage: 0xf0_ea_dc,
     rockWall: 0xa0_90_78,
@@ -169,7 +172,7 @@ const towerHeight = (size: number) => size * 0.56;
 const cottageOf = (size: number) => {
   const w = Math.max(3, Math.round(size * 0.12));
   const d = Math.max(2, Math.round(size * 0.09));
-  return { d, w, x: -(towerRadius(size) + 1 + w / 2), z: 0.5 };
+  return { d, w, x: towerRadius(size) + 1.6 + w / 2, z: 2.5 };
 };
 
 export const lighthouseSubject: PixelSubject = {
@@ -196,6 +199,9 @@ export const lighthouseSubject: PixelSubject = {
     galleryDeep: "bright",
     lamp: "light",
     beam: "pale",
+    beamDeep: "bright",
+    foam: "pale",
+    footPale: "pale",
     sand: "pale",
     cottage: "free",
     rockWall: "free",
@@ -217,17 +223,31 @@ export const lighthouseSubject: PixelSubject = {
     const cottage = cottageOf(size);
     return ({ dx, dz, r, theta, x, y }) => {
       if (r <= tower) {
-        // The tower: a white band below, the coloured band above
+        // The tower's upper half: a coloured band, the gallery, a white band under the lamp
         return {
           h: height,
-          from: height * 0.5,
+          from: height * 0.72,
           inside: true,
           lift: 1,
           peak: 0,
-          stem: { slot: "towerWhite", w: 1 },
+          stem: { slot: "towerBand", w: 1 },
           t: 0.6,
           v: 0.8,
-          wall: "towerBand",
+          wall: "towerWhite",
+        };
+      }
+      if (r <= tower + 1.25) {
+        // Its wider foot: a coloured band on the rock, a white band over it
+        return {
+          h: height * 0.4,
+          from: height * 0.2,
+          inside: true,
+          lift: 1,
+          peak: 0,
+          stem: { slot: "towerBand", w: 1 },
+          t: 0.3,
+          v: 0.7,
+          wall: "towerWhite",
         };
       }
       const shore = islet(size, theta);
@@ -241,7 +261,7 @@ export const lighthouseSubject: PixelSubject = {
         ) {
           // The keeper's cottage: white walls under a pitched roof
           return {
-            h: rock + 2.6 - 0.9 * Math.abs(dz - cottage.z),
+            h: Math.max(rock, 2) + 3.6 - 1.1 * Math.abs(dz - cottage.z),
             inside: true,
             lift: 1,
             peak: 0.5,
@@ -273,30 +293,42 @@ export const lighthouseSubject: PixelSubject = {
     const tower = towerRadius(size);
     const height = towerHeight(size);
     const cottage = cottageOf(size);
-    const long = (size / 2) * 0.7;
-    const wide = 0.3;
-    const aim = -Math.PI / 4;
+    const long = (size / 2) * 0.72;
+    const wide = 0.34;
+    const aim = 0.2;
+    /** The islet's outline, `far` times as large */
+    const shore = (far: number) =>
+      Array.from({ length: 48 }, (_, i) => {
+        const theta = (i / 48) * Math.PI * 2;
+        const r = islet(size, theta) * far;
+        return [Math.cos(theta) * r, -Math.sin(theta) * r] as [number, number];
+      });
     return [
       // The sand and pale rock, where the islet's modules are light
       {
         at: [0, 0],
         light: "sand",
-        outline: Array.from({ length: 48 }, (_, i) => {
-          const theta = (i / 48) * Math.PI * 2;
-          const r = islet(size, theta);
-          return [Math.cos(theta) * r, -Math.sin(theta) * r] as const;
-        }),
+        outline: shore(1),
       },
-      // The beam, lying across the rock and the water towards the free corner
-      {
-        at: [0, 0],
+      // Rings of foam on the water round the islet
+      ...[1.2, 1.46].map((far) => ({
+        at: [0, 0] as const,
+        light: "foam",
+        outline: shore(far + 0.09),
+        hole: shore(far),
+      })),
+      // The two beams, lying across the rock and the water to either side
+      ...[aim, aim + Math.PI].map((a) => ({
+        at: [0, 0] as const,
+        dark: "beamDeep",
         light: "beam",
         outline: [
           [0, 0],
-          [Math.cos(aim - wide) * long, Math.sin(aim - wide) * long],
-          [Math.cos(aim + wide) * long, Math.sin(aim + wide) * long],
-        ],
-      },
+          [Math.cos(a - wide) * long, Math.sin(a - wide) * long],
+          [Math.cos(a) * long * 1.04, Math.sin(a) * long * 1.04],
+          [Math.cos(a + wide) * long, Math.sin(a + wide) * long],
+        ] as [number, number][],
+      })),
       // The cottage's roof
       {
         at: [cottage.x, cottage.z],
@@ -304,20 +336,27 @@ export const lighthouseSubject: PixelSubject = {
         light: "roof",
         outline: rectPoints(cottage.w, cottage.d),
       },
-      // The gallery round the tower, halfway up, and the cap on top
+      // The foot's roof, the gallery round the tower and the lamp room on top
+      {
+        at: [0, 0],
+        dark: "galleryDeep",
+        light: "footPale",
+        outline: discPoints(tower + 1.25, 20),
+        hole: discPoints(tower + 0.05, 20),
+      },
       {
         at: [0, 0],
         dark: "galleryDeep",
         light: "gallery",
-        outline: discPoints(tower + 1.5, 20),
-        hole: discPoints(tower + 0.2, 20),
-        height: () => height * 0.5,
+        outline: discPoints(tower + 1.7, 20),
+        hole: discPoints(tower + 0.9, 20),
+        height: () => height * 0.72,
       },
       {
         at: [0, 0],
         dark: "capDeep",
         light: "cap",
-        outline: discPoints(tower + 0.7, 20),
+        outline: discPoints(tower + 0.55, 20),
         height: () => height + 0.03,
       },
     ];
