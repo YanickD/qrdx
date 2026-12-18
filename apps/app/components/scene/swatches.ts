@@ -235,12 +235,12 @@ export const SWATCHES: Record<
     ink: ["#1e283e", "#f7f1e3", "#ffc4d8"],
   },
   beach: {
-    mixed: ["#1c4826", "#fefaee", "#e83a2a"],
-    lagoon: ["#0e4a4a", "#f6fbf8", "#1e9ab0"],
-    coral: ["#8a2a1c", "#fef8f2", "#f06a4a"],
-    sunset: ["#8a3208", "#fef8ee", "#f08a1e"],
-    palm: ["#1c4826", "#fafbee", "#3aa84a"],
-    noir: ["#1e2222", "#faf8f2", "#f2c14e"],
+    lagoon: ["#12566c", "#f7f1e3", "#c82424"],
+    coral: ["#862828", "#f7f1e3", "#1a5a8a"],
+    sunset: ["#863a10", "#f7f1e3", "#8a1e5a"],
+    palm: ["#1a562e", "#f7f1e3", "#c82424"],
+    deep: ["#172e74", "#f7f1e3", "#f0c01e"],
+    dusk: ["#482266", "#f7f1e3", "#b0520a"],
   },
   sunflower: {
     mixed: ["#6b4a00", "#fefbee", "#f2b81e"],

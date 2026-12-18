@@ -353,11 +353,11 @@ export const HERO_CHOICES = {
     },
   },
   beach: {
-    colours: ["mixed", "lagoon", "coral", "sunset", "palm", "noir"],
-    frames: ["waves", "towel", "rope"],
+    colours: ["lagoon", "coral", "sunset", "palm", "deep", "dusk"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "waves",
+      colour: "lagoon",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -480,6 +480,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "sweets",
   "blossom",
   "monsoon",
+  "beach",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

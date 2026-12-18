@@ -1984,7 +1984,7 @@
       },
       "beach": {
         "name": "Summer beach",
-        "line": "A coconut palm leaning over a striped parasol, a towel and a bucket, with a sandcastle, a surfboard and a beach ball; the fronds, starfish and shells are the code."
+        "line": "A beach seen from above, drawn with the code's own squares in one colour family, the light squares its sand and the sea down one side behind a line of foam, with a coconut palm spread over the middle, a striped parasol over a towel, a sandcastle, a surfboard, starfish and shells, and a beach ball in each finder eye; at an angle the palm is a crown of fronds on its trunk and the parasol a canopy on its pole."
       },
       "sunflower": {
         "name": "Sunflower field",
@@ -2282,12 +2282,12 @@
           "ink": "Ink"
         },
         "beach": {
-          "mixed": "Mixed",
           "lagoon": "Lagoon",
           "coral": "Coral",
           "sunset": "Sunset",
           "palm": "Palm",
-          "noir": "Noir"
+          "deep": "Deep sea",
+          "dusk": "Dusk"
         },
         "sunflower": {
           "mixed": "Mixed",
@@ -2480,9 +2480,7 @@
           "fine": "Fine border"
         },
         "beach": {
-          "waves": "Waves",
-          "towel": "Beach towel",
-          "rope": "Rope"
+          "fine": "Fine border"
         },
         "sunflower": {
           "seeds": "Seeds",
