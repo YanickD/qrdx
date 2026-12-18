@@ -2000,7 +2000,7 @@
       },
       "banyan": {
         "name": "Banyan",
-        "line": "An ancient banyan with roots hanging from every bough, a brick platform round its trunk and a swing, with a woven cot, a bicycle and water pots in its shade; the leaves, figs and birds are the code."
+        "line": "An ancient banyan seen from above, drawn with the code's own squares in one colour family: a crown far wider than it is tall, a great middle mass with boughs reaching out to the sides, figs and parakeets in the leaves, a woven cot in the open, water pots in the shade and a water pot in each finder eye; at an angle the crown is a low broad roof on a thick trunk, with roots hanging to the ground and a brick platform round the trunk."
       },
       "tree-pixel": {
         "name": "Pixel tree",
@@ -2314,12 +2314,12 @@
           "coal": "Coal"
         },
         "banyan": {
-          "mixed": "Mixed",
           "forest": "Forest",
           "olive": "Olive",
-          "dusk": "Dusk",
+          "teal": "Teal",
           "rust": "Rust",
-          "noir": "Noir"
+          "plum": "Plum",
+          "ink": "Ink"
         },
         "tree-pixel": {
           "forest": "Forest",
@@ -2494,9 +2494,7 @@
           "fine": "Fine border"
         },
         "banyan": {
-          "figs": "Leaves and figs",
-          "weave": "Cot weave",
-          "brick": "Brick"
+          "fine": "Fine border"
         },
         "tree-pixel": {
           "fine": "Fine border"
