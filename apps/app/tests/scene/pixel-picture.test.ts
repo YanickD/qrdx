@@ -14,6 +14,7 @@ import { halloweenSubject } from "@/components/scene/scenes/halloween";
 import { holiSubject } from "@/components/scene/scenes/holi";
 import { lighthouseSubject } from "@/components/scene/scenes/lighthouse";
 import { lotusSubject } from "@/components/scene/scenes/lotus";
+import { lunarSubject } from "@/components/scene/scenes/lunar";
 import { mapleSubject } from "@/components/scene/scenes/maple";
 import {
   type PixelSubject,
@@ -44,6 +45,7 @@ const SUBJECTS: PixelSubject[] = [
   balloonsSubject,
   eidSubject,
   halloweenSubject,
+  lunarSubject,
 ];
 
 const LINKS = [

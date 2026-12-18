@@ -179,12 +179,12 @@ export const SWATCHES: Record<
     noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
   },
   lunar: {
-    mixed: ["#8a1018", "#fff8ee", "#d81e24"],
-    crimson: ["#8a1018", "#fff6f0", "#d81e24"],
-    gold: ["#6b4a00", "#fffae8", "#e8a018"],
-    jade: ["#0e4a3a", "#f4fbf4", "#1e9a78"],
-    plum: ["#7a1048", "#fef6fa", "#d82a7a"],
-    noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
+    crimson: ["#9a1a1e", "#f7f1e3", "#ffdc70"],
+    amber: ["#703a06", "#f7f1e3", "#d0202a"],
+    jade: ["#126a44", "#f7f1e3", "#d0202a"],
+    plum: ["#662260", "#f7f1e3", "#d0202a"],
+    indigo: ["#2a348a", "#f7f1e3", "#d0202a"],
+    rosewood: ["#7a2e2a", "#f7f1e3", "#ffdc70"],
   },
   halloween: {
     pumpkin: ["#8a3c08", "#f7f1e3", "#e06a10"],

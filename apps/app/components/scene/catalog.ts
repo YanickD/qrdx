@@ -291,13 +291,13 @@ export const HERO_CHOICES = {
     },
   },
   lunar: {
-    colours: ["mixed", "crimson", "gold", "jade", "plum", "noir"],
-    frames: ["lattice", "lacquer", "blossom"],
+    colours: ["crimson", "amber", "jade", "plum", "indigo", "rosewood"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "lattice",
+      colour: "crimson",
+      frame: "fine",
       light: "day",
-      sky: "petals",
+      sky: "none",
     },
   },
   halloween: {
@@ -449,6 +449,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "balloons",
   "eid",
   "halloween",
+  "lunar",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 
