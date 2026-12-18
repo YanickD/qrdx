@@ -183,11 +183,11 @@ export const HERO_CHOICES = {
     },
   },
   biryani: {
-    colours: ["mixed", "saffron", "mint", "masala", "indigo", "noir"],
-    frames: ["cloth", "lattice", "petals"],
+    colours: ["saffron", "masala", "mint", "kokum", "clove", "coal"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "cloth",
+      colour: "saffron",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -472,6 +472,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "lotus-pixel",
   "maple-pixel",
   "pizza-pixel",
+  "biryani",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

@@ -1916,7 +1916,7 @@
       },
       "biryani": {
         "name": "Biryani",
-        "line": "A copper handi heaped with saffron rice and boiled eggs, raita and salan beside it; the fried onions, mint and spices are the code."
+        "line": "A copper handi of biryani seen from above, drawn with the code's own squares in one family of fried onion and masala, the light squares its saffron rice, with halves of boiled egg, mint and spices on top, a bowl of raita beside it and a small handi in each finder eye; at an angle the pot stands with its rice heaped above the rim."
       },
       "dosa": {
         "name": "Masala dosa",
@@ -2146,12 +2146,12 @@
           "noir": "Noir"
         },
         "biryani": {
-          "mixed": "Mixed",
           "saffron": "Saffron",
-          "mint": "Mint",
           "masala": "Masala",
-          "indigo": "Indigo",
-          "noir": "Noir"
+          "mint": "Mint",
+          "kokum": "Kokum",
+          "clove": "Clove",
+          "coal": "Coal"
         },
         "dosa": {
           "mixed": "Mixed",
@@ -2411,9 +2411,7 @@
           "lacquer": "Lacquer and gold"
         },
         "biryani": {
-          "cloth": "Red cloth",
-          "lattice": "Teal lattice",
-          "petals": "Rose petals"
+          "fine": "Fine border"
         },
         "dosa": {
           "leaf": "Banana leaf",

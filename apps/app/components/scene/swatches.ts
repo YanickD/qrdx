@@ -99,12 +99,12 @@ export const SWATCHES: Record<
     noir: ["#1e201c", "#faf8f2", "#c89a3a"],
   },
   biryani: {
-    mixed: ["#5e3810", "#fdf6ea", "#c26a3c"],
-    saffron: ["#6b4a00", "#fef6e0", "#f0a030"],
-    mint: ["#1f3d1a", "#f5fbee", "#4a8a2a"],
-    masala: ["#4a1420", "#fdf2ec", "#b85a38"],
-    indigo: ["#1c2458", "#f6f8fd", "#5a3a14"],
-    noir: ["#1e1c1a", "#faf6ee", "#c8a05a"],
+    saffron: ["#7a3e10", "#f7f1e3", "#2e8a3a"],
+    masala: ["#862418", "#f7f1e3", "#2a8a3a"],
+    mint: ["#32581e", "#f7f1e3", "#c86a22"],
+    kokum: ["#6c1a40", "#f7f1e3", "#2a824a"],
+    clove: ["#4a2e1c", "#f7f1e3", "#4a7a2e"],
+    coal: ["#2e2828", "#f7f1e3", "#d07a22"],
   },
   dosa: {
     mixed: ["#6a4410", "#fdf8ec", "#3f8f36"],
