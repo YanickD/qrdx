@@ -1892,7 +1892,7 @@
       },
       "samosa": {
         "name": "Samosa plate",
-        "line": "A brass plate heaped with samosas, with chutney and a tumbler of chai; the samosas and marigolds are the code."
+        "line": "A brass plate of samosas seen from above, drawn with the code's own squares in one warm family, with three samosas round a bowl of green chutney inside the plate's rim, chillies, lemon, marigolds and tumblers of chai on the cloth, and a bowl of chutney in each finder eye. At an angle the samosas stand as tall pyramids."
       },
       "pizza": {
         "name": "Pizza",
@@ -2082,12 +2082,12 @@
           "noir": "Noir"
         },
         "samosa": {
-          "mixed": "Mixed",
           "brass": "Brass",
-          "chutney": "Mint chutney",
+          "chutney": "Chutney",
           "tamarind": "Tamarind",
           "indigo": "Indigo",
-          "noir": "Noir"
+          "masala": "Masala",
+          "plum": "Plum"
         },
         "pizza": {
           "tomato": "Tomato",
@@ -2327,9 +2327,7 @@
           "jetty": "Rope jetty"
         },
         "samosa": {
-          "marigolds": "Marigold garland",
-          "blockprint": "Block print",
-          "leaf": "Banana leaf"
+          "fine": "Fine border"
         },
         "pizza": {
           "fine": "Fine border"

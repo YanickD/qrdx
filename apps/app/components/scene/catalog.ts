@@ -131,11 +131,11 @@ export const HERO_CHOICES = {
     },
   },
   samosa: {
-    colours: ["mixed", "brass", "chutney", "tamarind", "indigo", "noir"],
-    frames: ["marigolds", "blockprint", "leaf"],
+    colours: ["brass", "chutney", "tamarind", "indigo", "masala", "plum"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "marigolds",
+      colour: "brass",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -442,6 +442,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "pizza",
   "flowers",
   "cake",
+  "samosa",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 
