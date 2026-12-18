@@ -321,11 +321,11 @@ export const HERO_CHOICES = {
     },
   },
   balloons: {
-    colours: ["mixed", "candy", "ocean", "citrus", "grape", "noir"],
-    frames: ["bunting", "stripes", "dots"],
+    colours: ["candy", "ocean", "citrus", "grape", "mint", "midnight"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "bunting",
+      colour: "candy",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -446,6 +446,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "diwali",
   "holi",
   "lighthouse",
+  "balloons",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

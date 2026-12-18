@@ -203,12 +203,12 @@ export const SWATCHES: Record<
     noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
   },
   balloons: {
-    mixed: ["#8a1030", "#fffcf6", "#2a7ae8"],
-    candy: ["#8a1048", "#fff8fb", "#f04a8a"],
-    ocean: ["#12347a", "#f6faff", "#2a7ae8"],
-    citrus: ["#7a3208", "#fffcee", "#f6c21e"],
-    grape: ["#4a146a", "#faf6fe", "#9a4ae0"],
-    noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
+    candy: ["#a81a44", "#f7f1e3", "#2452d0"],
+    ocean: ["#1a4e96", "#f7f1e3", "#d0223a"],
+    citrus: ["#a0560a", "#f7f1e3", "#7a32c8"],
+    grape: ["#5a2a9a", "#f7f1e3", "#ffeca0"],
+    mint: ["#12705a", "#f7f1e3", "#d0223a"],
+    midnight: ["#2a2e72", "#f7f1e3", "#ffeca0"],
   },
   maple: {
     rust: ["#8e3014", "#f7f1e3", "#f89230"],

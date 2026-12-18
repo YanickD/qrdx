@@ -1968,7 +1968,7 @@
       },
       "balloons": {
         "name": "Birthday balloons",
-        "line": "A great bunch of balloons tied to a heap of wrapped gifts, with a cake and party hats; the confetti, stars, ribbon curls and small balloons are the code."
+        "line": "A party floor seen from above, drawn with the code's own squares in one family, with balloons over blocks of four squares, wrapped gifts with crossed ribbons at the middle, confetti, party hats and cupcakes, and a balloon in each finder eye. At an angle the balloons stand on their strings at several heights over the gifts."
       },
       "maple": {
         "name": "Autumn maple",
@@ -2234,12 +2234,12 @@
           "noir": "Noir"
         },
         "balloons": {
-          "mixed": "Mixed",
-          "candy": "Candy pink",
-          "ocean": "Ocean blue",
+          "candy": "Candy",
+          "ocean": "Ocean",
           "citrus": "Citrus",
           "grape": "Grape",
-          "noir": "Noir"
+          "mint": "Mint",
+          "midnight": "Midnight"
         },
         "maple": {
           "rust": "Rust",
@@ -2412,9 +2412,7 @@
           "petals": "Rose petals"
         },
         "balloons": {
-          "bunting": "Bunting",
-          "stripes": "Party stripes",
-          "dots": "Confetti dots"
+          "fine": "Fine border"
         },
         "maple": {
           "fine": "Fine border"
