@@ -121,11 +121,11 @@ export const HERO_CHOICES = {
     },
   },
   lighthouse: {
-    colours: ["mixed", "classic", "navy", "sage", "sunset", "noir"],
-    frames: ["sea", "sandbar", "jetty"],
+    colours: ["classic", "teal", "navy", "sunset", "sage", "storm"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "sea",
+      colour: "classic",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -445,6 +445,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "samosa",
   "diwali",
   "holi",
+  "lighthouse",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

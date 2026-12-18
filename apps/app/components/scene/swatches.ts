@@ -43,12 +43,12 @@ export const SWATCHES: Record<
     ink: ["#2a3a62", "#f7f1e3", "#c0d0ff"],
   },
   lighthouse: {
-    mixed: ["#c02830", "#f6eedc", "#1e3a6a"],
-    classic: ["#b82028", "#f6eedc", "#3a1a1a"],
-    navy: ["#1e346a", "#f3f0e6", "#22305a"],
-    sage: ["#3a5a40", "#f4f0e0", "#22302a"],
-    sunset: ["#d05a20", "#faeed8", "#8a3a1a"],
-    noir: ["#222224", "#f2f0ea", "#1a1a1c"],
+    classic: ["#1c4882", "#f7f1e3", "#c82428"],
+    teal: ["#125e6a", "#f7f1e3", "#c82a24"],
+    navy: ["#2a327a", "#f7f1e3", "#1e368a"],
+    sunset: ["#7a2a5a", "#f7f1e3", "#d85a14"],
+    sage: ["#2e6048", "#f7f1e3", "#2a5e3e"],
+    storm: ["#2c3a5c", "#f7f1e3", "#2a2c36"],
   },
   samosa: {
     brass: ["#7a4a10", "#f7f1e3", "#f0d07a"],

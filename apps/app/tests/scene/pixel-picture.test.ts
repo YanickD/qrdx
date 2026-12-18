@@ -9,6 +9,7 @@ import { cakeSubject } from "@/components/scene/scenes/cake";
 import { diwaliSubject } from "@/components/scene/scenes/diwali";
 import { flowersSubject } from "@/components/scene/scenes/flowers";
 import { holiSubject } from "@/components/scene/scenes/holi";
+import { lighthouseSubject } from "@/components/scene/scenes/lighthouse";
 import { lotusSubject } from "@/components/scene/scenes/lotus";
 import { mapleSubject } from "@/components/scene/scenes/maple";
 import {
@@ -36,6 +37,7 @@ const SUBJECTS: PixelSubject[] = [
   samosaSubject,
   diwaliSubject,
   holiSubject,
+  lighthouseSubject,
 ];
 
 const LINKS = [

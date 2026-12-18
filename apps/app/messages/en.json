@@ -1888,7 +1888,7 @@
       },
       "lighthouse": {
         "name": "Lighthouse island",
-        "line": "A rocky island rising to a striped lighthouse; the pines, rocks and roofs are the code."
+        "line": "A rocky islet in the sea seen from above, drawn with the code's own squares in one family of sea colours, with the tower's round cap and gallery at the middle, its beam across the water, the keeper's cottage, pines, boats and gulls, and a buoy in each finder eye. At an angle the tower stands tall in two bands with its lamp on top."
       },
       "samosa": {
         "name": "Samosa plate",
@@ -2074,12 +2074,12 @@
           "ink": "Ink"
         },
         "lighthouse": {
-          "mixed": "Mixed",
-          "classic": "Classic red",
+          "classic": "Classic",
+          "teal": "Teal",
           "navy": "Navy",
-          "sage": "Sage",
           "sunset": "Sunset",
-          "noir": "Noir"
+          "sage": "Sage",
+          "storm": "Storm"
         },
         "samosa": {
           "brass": "Brass",
@@ -2322,9 +2322,7 @@
           "fine": "Fine border"
         },
         "lighthouse": {
-          "sea": "Sea and boats",
-          "sandbar": "Sandbar",
-          "jetty": "Rope jetty"
+          "fine": "Fine border"
         },
         "samosa": {
           "fine": "Fine border"
