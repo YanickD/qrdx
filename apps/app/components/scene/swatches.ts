@@ -187,12 +187,12 @@ export const SWATCHES: Record<
     noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
   },
   halloween: {
-    mixed: ["#7a3208", "#fbf6ec", "#f07a14"],
-    pumpkin: ["#7a3208", "#fff8ea", "#f07a14"],
-    midnight: ["#3a1a7a", "#f8f6fe", "#8a4ad8"],
-    moss: ["#1c4014", "#f8fbee", "#7ab02a"],
-    blood: ["#6a1010", "#fff6f2", "#c8241e"],
-    noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
+    pumpkin: ["#8a3c08", "#f7f1e3", "#e06a10"],
+    midnight: ["#3c2a82", "#f7f1e3", "#e06a10"],
+    moss: ["#3e6226", "#f7f1e3", "#e06a10"],
+    blood: ["#8a1a1e", "#f7f1e3", "#e06a10"],
+    plum: ["#662260", "#f7f1e3", "#e06a10"],
+    ink: ["#283652", "#f7f1e3", "#e06a10"],
   },
   wedding: {
     mixed: ["#7a3208", "#fffaf0", "#c81e3a"],

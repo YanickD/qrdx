@@ -1960,7 +1960,7 @@
       },
       "halloween": {
         "name": "Halloween pumpkins",
-        "line": "A heap of carved pumpkins glowing under a crooked tree, with bats, candles and a cauldron; the bats, small pumpkins, leaves and sweets are the code."
+        "line": "A great pumpkin seen from above, drawn with the code's own squares in one family, its ribs light and deep by turns and its light squares pale orange, with small pumpkins, cauldrons, ghosts, bats, candles and sweets round it, and a carved pumpkin in each finder eye. At an angle the pumpkin stands as a round dome with orange sides and bats fly over it."
       },
       "wedding": {
         "name": "Wedding mandap",
@@ -2218,12 +2218,12 @@
           "noir": "Noir"
         },
         "halloween": {
-          "mixed": "Mixed",
           "pumpkin": "Pumpkin",
-          "midnight": "Midnight purple",
-          "moss": "Moss green",
-          "blood": "Deep red",
-          "noir": "Noir"
+          "midnight": "Midnight",
+          "moss": "Moss",
+          "blood": "Blood",
+          "plum": "Plum",
+          "ink": "Ink"
         },
         "wedding": {
           "mixed": "Mixed",
@@ -2400,9 +2400,7 @@
           "blossom": "Blossom"
         },
         "halloween": {
-          "web": "Cobweb",
-          "candy": "Orange and black stripes",
-          "fence": "Picket fence"
+          "fine": "Fine border"
         },
         "wedding": {
           "marigold": "Marigold garland",

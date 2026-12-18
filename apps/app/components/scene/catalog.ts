@@ -301,12 +301,12 @@ export const HERO_CHOICES = {
     },
   },
   halloween: {
-    colours: ["mixed", "pumpkin", "midnight", "moss", "blood", "noir"],
-    frames: ["web", "candy", "fence"],
+    colours: ["pumpkin", "midnight", "moss", "blood", "plum", "ink"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "web",
-      light: "night",
+      colour: "pumpkin",
+      frame: "fine",
+      light: "day",
       sky: "none",
     },
   },
@@ -448,6 +448,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "lighthouse",
   "balloons",
   "eid",
+  "halloween",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 
