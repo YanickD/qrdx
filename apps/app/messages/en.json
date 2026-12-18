@@ -2004,7 +2004,7 @@
       },
       "tree-pixel": {
         "name": "Pixel tree",
-        "line": "A fir drawn in stacked pixels, with a star on top, ornaments on its boughs and a present in each finder eye; every pixel stands on its own square, so the picture from above is the code."
+        "line": "A fir seen from above, drawn with the code's own squares in one family of greens, with a few ornaments, small lights, a star and a gift in each finder eye; at an angle every square stands at the tree's height."
       }
     },
     "editor": {
@@ -2310,11 +2310,11 @@
           "noir": "Noir"
         },
         "tree-pixel": {
-          "mixed": "Mixed",
-          "pine": "Pine",
-          "frost": "Frost",
+          "forest": "Forest",
+          "spruce": "Spruce",
           "holly": "Holly",
           "gilded": "Gilded",
+          "plum": "Plum",
           "midnight": "Midnight"
         }
       },
@@ -2485,7 +2485,7 @@
           "brick": "Brick"
         },
         "tree-pixel": {
-          "pixels": "Pixel border"
+          "fine": "Fine border"
         }
       }
     },

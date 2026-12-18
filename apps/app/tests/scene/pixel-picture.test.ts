@@ -6,9 +6,10 @@ import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
 import {
-  PIXEL_PALETTES,
+  type PixelSubject,
   pixelPicture,
 } from "@/components/scene/scenes/pixel-kit";
+import { treeSubject } from "@/components/scene/scenes/tree-pixel";
 
 // The scenes paint textures on canvases; in node a blank canvas will do.
 beforeAll(() => {
@@ -17,46 +18,93 @@ beforeAll(() => {
   } as unknown as Document;
 });
 
+const SUBJECTS: PixelSubject[] = [treeSubject];
+
 const LINKS = [
   "https://qrdx.dev",
   "https://qrdx.dev/scan?ref=holiday-card&utm_source=social&utm_medium=share&utm_campaign=winter-026&lang=fr",
 ];
 
-const lightness = (hex: number) =>
-  (0.299 * ((hex >> 16) & 0xff) +
-    0.587 * ((hex >> 8) & 0xff) +
-    0.114 * (hex & 0xff)) /
-  255;
+const channels = (hex: number) =>
+  [(hex >> 16) & 0xff, (hex >> 8) & 0xff, hex & 0xff] as const;
+const lightness = (hex: number) => {
+  const [r, g, b] = channels(hex);
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+};
+/** A colour's hue in degrees (0 to 360). */
+const hue = (hex: number) => {
+  const [r, g, b] = channels(hex);
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  if (max === min) return 0;
+  const d = max - min;
+  const h =
+    max === r
+      ? ((g - b) / d) % 6
+      : max === g
+        ? (b - r) / d + 2
+        : (r - g) / d + 4;
+  return (h * 60 + 360) % 360;
+};
 
 describe("the picture-first scenes", () => {
-  it("offer one light and nothing in the air", () => {
-    for (const id of PLAIN_HEROES) {
+  it("are every plain scene, and offer one light and nothing in the air", () => {
+    expect(SUBJECTS.map((s) => s.id).sort()).toEqual([...PLAIN_HEROES].sort());
+    for (const subject of SUBJECTS) {
+      const id = subject.id as (typeof PLAIN_HEROES)[number];
       expect(SCENES[id].hero?.calm).toBe(true);
       expect(HERO_CHOICES[id].defaults.light).toBe("day");
       expect(HERO_CHOICES[id].defaults.sky).toBe("none");
+      // The editor's palettes are the subject's, the first one the default
+      expect([...HERO_CHOICES[id].colours]).toEqual(
+        Object.keys(subject.palettes),
+      );
+      expect(HERO_CHOICES[id].defaults.colour).toBe(
+        Object.keys(subject.palettes)[0],
+      );
     }
   });
 
-  it("draw a picture whose tones are the code: deep on dark modules, pale on light ones, in every palette", () => {
-    for (const kind of ["pixel"] as const) {
-      for (const colour of Object.keys(PIXEL_PALETTES)) {
+  it("draw every dark module in one colour family, deep, and leave every light module the cream floor, in every palette", () => {
+    for (const subject of SUBJECTS) {
+      for (const colour of Object.keys(subject.palettes)) {
         for (const link of LINKS) {
           const { dark, size } = getSceneMatrix(link);
-          const rows = pixelPicture(dark, createRandom(7), kind, colour);
-          const hues = new Set<number>();
+          const rows = pixelPicture(subject, dark, createRandom(7), colour);
+          const tones = new Set<number>();
+          const floors = new Set<number>();
+          const hues: number[] = [];
           for (let y = 0; y < size; y++) {
             for (let x = 0; x < size; x++) {
-              const value = lightness(rows[y]?.[x] as number);
-              hues.add(rows[y]?.[x] as number);
-              if (dark[y]?.[x] ? value > 0.32 : value < 0.78) {
-                throw new Error(
-                  `${kind} ${colour} (${x},${y}): ${dark[y]?.[x] ? "dark" : "light"} module at ${value.toFixed(2)}`,
-                );
+              const tone = rows[y]?.[x] as number;
+              const value = lightness(tone);
+              const where = `${subject.id} ${colour} (${x},${y})`;
+              if (dark[y]?.[x]) {
+                tones.add(tone);
+                hues.push(hue(tone));
+                if (value > 0.32) {
+                  throw new Error(`${where}: dark at ${value.toFixed(2)}`);
+                }
+              } else {
+                floors.add(tone);
+                if (value < 0.9) {
+                  throw new Error(`${where}: light at ${value.toFixed(2)}`);
+                }
               }
             }
           }
-          // A picture, not one colour on another
-          expect(hues.size).toBeGreaterThan(12);
+          // The floor is one cream, never tinted
+          expect(floors.size, `${subject.id} ${colour} floor`).toBe(1);
+          // Tiles drift: many tones, not flat fill
+          expect(tones.size).toBeGreaterThan(40);
+          // One family: every dark hue within a quarter of the wheel of the first
+          const first = hues[0] as number;
+          const spread = Math.max(
+            ...hues.map((h) =>
+              Math.min(Math.abs(h - first), 360 - Math.abs(h - first)),
+            ),
+          );
+          expect(spread, `${subject.id} ${colour} hue spread`).toBeLessThan(90);
         }
       }
     }
@@ -64,7 +112,7 @@ describe("the picture-first scenes", () => {
 
   for (const id of PLAIN_HEROES) {
     for (const link of LINKS) {
-      it(`${id}: every pixel, leaf and bead stays over its own module through the whole turn (${link.length} chars)`, () => {
+      it(`${id}: every tile and every thing on top stays over its own module through the whole turn (${link.length} chars)`, () => {
         const scene = SCENES[id];
         const { dark, size } = getSceneMatrix(link);
         const rand = createRandom(seedFrom(`${id}:${link}`));
@@ -73,18 +121,23 @@ describe("the picture-first scenes", () => {
           dark,
           rand,
           size,
-          choice: { colour: "mixed", frame: "pixels", light: "day" },
+          choice: {
+            colour: HERO_CHOICES[id].defaults.colour,
+            frame: "fine",
+            light: "day",
+          },
         });
         const instanced: THREE.InstancedMesh[] = [];
         const single: THREE.Object3D[] = [];
         group.traverse((o) => {
           if ((o as THREE.InstancedMesh).isInstancedMesh) {
             instanced.push(o as THREE.InstancedMesh);
-          } else if (o.userData.accent || o.userData.upright) {
+          } else if (o.userData.accent) {
             single.push(o);
           }
         });
-        expect(instanced.length).toBeGreaterThanOrEqual(4);
+        expect(instanced.length).toBeGreaterThanOrEqual(3);
+        expect(single.length).toBeGreaterThan(5);
         const matrix = new THREE.Matrix4();
         const point = new THREE.Vector3();
         /** Where each part's middle is, as a module (column, row) */
@@ -92,7 +145,7 @@ describe("the picture-first scenes", () => {
           group.updateMatrixWorld(true);
           const cells: string[] = [];
           for (const mesh of instanced) {
-            // A top or a leaf is a unit square from (−0.5, 0) to (0.5, 1); a wall or a border block stands on its middle
+            // A top is a unit square from (−0.5, 0) to (0.5, 1); a wall or a border motif stands on its middle
             const middle = mesh.userData.decor ? 0.5 : 0;
             for (let i = 0; i < mesh.count; i++) {
               mesh.getMatrixAt(i, matrix);
@@ -112,7 +165,7 @@ describe("the picture-first scenes", () => {
         };
         group.userData.onTurn?.(1);
         const faced = homes();
-        // Dark tops and leaves stand on dark modules, light ones on light
+        // Dark tops stand on dark modules, light ones on light
         let index = 0;
         for (const mesh of instanced) {
           for (let i = 0; i < mesh.count; i++, index++) {

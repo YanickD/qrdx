@@ -400,11 +400,11 @@ export const HERO_CHOICES = {
     },
   },
   "tree-pixel": {
-    colours: ["mixed", "pine", "frost", "holly", "gilded", "midnight"],
-    frames: ["pixels"],
+    colours: ["forest", "spruce", "holly", "gilded", "plum", "midnight"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "pixels",
+      colour: "forest",
+      frame: "fine",
       light: "day",
       sky: "none",
     },

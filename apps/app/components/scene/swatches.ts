@@ -275,11 +275,11 @@ export const SWATCHES: Record<
     noir: ["#1c221e", "#f8f8f5", "#7a7670"],
   },
   "tree-pixel": {
-    mixed: ["#14502c", "#faf6ee", "#b0182a"],
-    pine: ["#18482f", "#f8f4ea", "#7a5a3c"],
-    frost: ["#16444e", "#f4f7fb", "#4a78a8"],
-    holly: ["#164c28", "#fbf7f0", "#b8242c"],
-    gilded: ["#1a4626", "#fbf6e8", "#b8862e"],
-    midnight: ["#14263f", "#f4f4f8", "#2a3458"],
+    forest: ["#1b5a36", "#f7f1e3", "#c8202e"],
+    spruce: ["#1a5560", "#f7f1e3", "#2a62d0"],
+    holly: ["#1c5a34", "#f7f1e3", "#b81826"],
+    gilded: ["#48581f", "#f7f1e3", "#c88a10"],
+    plum: ["#5c2a66", "#f7f1e3", "#d03a8a"],
+    midnight: ["#20336a", "#f7f1e3", "#e08a10"],
   },
 };
