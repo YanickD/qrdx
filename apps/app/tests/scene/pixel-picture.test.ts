@@ -11,7 +11,7 @@ import {
   type PixelSubject,
   pixelPicture,
 } from "@/components/scene/scenes/pixel-kit";
-import { pizzaSubject } from "@/components/scene/scenes/pizza-pixel";
+import { pizzaSubject } from "@/components/scene/scenes/pizza";
 import { treeSubject } from "@/components/scene/scenes/tree";
 
 // The scenes paint textures on canvases; in node a blank canvas will do.

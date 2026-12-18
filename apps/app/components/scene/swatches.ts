@@ -59,12 +59,12 @@ export const SWATCHES: Record<
     noir: ["#1e1c1a", "#faf6ee", "#d6b05a"],
   },
   pizza: {
-    mixed: ["#6a1410", "#fffaf2", "#2e6b22"],
-    pepperoni: ["#6a1410", "#fff6f0", "#c8281e"],
-    verde: ["#24481a", "#f8fbee", "#6a9a2a"],
-    funghi: ["#4a3018", "#fbf6ea", "#b5793f"],
-    olive: ["#1c1826", "#f8f6fb", "#6a4a8a"],
-    noir: ["#1e1b1c", "#f8f4ec", "#c8281e"],
+    tomato: ["#862418", "#f7f1e3", "#2a8a3a"],
+    pesto: ["#3c5a1c", "#f7f1e3", "#c82a2a"],
+    paprika: ["#8e3a0e", "#f7f1e3", "#3a7a2a"],
+    beet: ["#6c1a40", "#f7f1e3", "#2a7a4a"],
+    truffle: ["#4a2e1e", "#f7f1e3", "#9a2a1e"],
+    charcoal: ["#2e2b2e", "#f7f1e3", "#c82424"],
   },
   diwali: {
     mixed: ["#7a1048", "#fff8ee", "#e8a020"],
@@ -289,13 +289,5 @@ export const SWATCHES: Record<
     plum: ["#62204a", "#f7f1e3", "#f88aa0"],
     olive: ["#605510", "#f7f1e3", "#f4c03a"],
     umber: ["#54301b", "#f7f1e3", "#f0a85a"],
-  },
-  "pizza-pixel": {
-    tomato: ["#862418", "#f7f1e3", "#2a8a3a"],
-    pesto: ["#3c5a1c", "#f7f1e3", "#c82a2a"],
-    paprika: ["#8e3a0e", "#f7f1e3", "#3a7a2a"],
-    beet: ["#6c1a40", "#f7f1e3", "#2a7a4a"],
-    truffle: ["#4a2e1e", "#f7f1e3", "#9a2a1e"],
-    charcoal: ["#2e2b2e", "#f7f1e3", "#c82424"],
   },
 };

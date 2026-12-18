@@ -1896,7 +1896,7 @@
       },
       "pizza": {
         "name": "Pizza",
-        "line": "A pizza propped on its wooden peel, one slice lifted on strings of cheese; the pepperoni, olives and basil are the code."
+        "line": "A round pizza seen from above, drawn with the code's own squares in one warm family, the light squares its cheese, with a few toppings on top and a tomato in each finder eye; at an angle the crust stands as a ring round the pie."
       },
       "diwali": {
         "name": "Diwali lamps",
@@ -2009,10 +2009,6 @@
       "maple-pixel": {
         "name": "Pixel maple",
         "line": "An autumn maple seen from above, drawn with the code's own squares in one family of rusts and ambers, with a few bright leaves on top and a pumpkin in each finder eye; at an angle the squares stand as the crown's dome."
-      },
-      "pizza-pixel": {
-        "name": "Pixel pizza",
-        "line": "A round pizza seen from above, drawn with the code's own squares in one warm family, the light squares its cheese, with a few toppings on top and a tomato in each finder eye; at an angle the crust stands as a ring round the pie."
       }
     },
     "editor": {
@@ -2102,12 +2098,12 @@
           "noir": "Noir"
         },
         "pizza": {
-          "mixed": "Mixed",
-          "pepperoni": "Pepperoni",
-          "verde": "Basil",
-          "funghi": "Mushroom",
-          "olive": "Olive",
-          "noir": "Noir"
+          "tomato": "Tomato",
+          "pesto": "Pesto",
+          "paprika": "Paprika",
+          "beet": "Beet",
+          "truffle": "Truffle",
+          "charcoal": "Charcoal"
         },
         "diwali": {
           "mixed": "Mixed",
@@ -2332,14 +2328,6 @@
           "plum": "Plum",
           "olive": "Olive",
           "umber": "Umber"
-        },
-        "pizza-pixel": {
-          "tomato": "Tomato",
-          "pesto": "Pesto",
-          "paprika": "Paprika",
-          "beet": "Beet",
-          "truffle": "Truffle",
-          "charcoal": "Charcoal"
         }
       },
       "frames": {
@@ -2372,9 +2360,7 @@
           "leaf": "Banana leaf"
         },
         "pizza": {
-          "gingham": "Checked cloth",
-          "tomatoes": "Tomatoes and basil",
-          "board": "Wooden board"
+          "fine": "Fine border"
         },
         "diwali": {
           "garland": "Marigold garland",
@@ -2510,9 +2496,6 @@
           "fine": "Fine border"
         },
         "maple-pixel": {
-          "fine": "Fine border"
-        },
-        "pizza-pixel": {
           "fine": "Fine border"
         }
       }

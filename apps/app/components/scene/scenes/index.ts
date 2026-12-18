@@ -25,7 +25,6 @@ import { maplePixel } from "./maple-pixel";
 import { monsoon } from "./monsoon";
 import { onam } from "./onam";
 import { pizza } from "./pizza";
-import { pizzaPixel } from "./pizza-pixel";
 import { pongal } from "./pongal";
 import { ramen } from "./ramen";
 import { samosa } from "./samosa";
@@ -72,7 +71,6 @@ export const SCENES = {
   banyan,
   "lotus-pixel": lotusPixel,
   "maple-pixel": maplePixel,
-  "pizza-pixel": pizzaPixel,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;

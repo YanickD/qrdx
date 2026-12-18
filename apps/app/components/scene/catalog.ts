@@ -39,7 +39,6 @@ export const HERO_IDS = [
   "banyan",
   "lotus-pixel",
   "maple-pixel",
-  "pizza-pixel",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -137,11 +136,11 @@ export const HERO_CHOICES = {
     },
   },
   pizza: {
-    colours: ["mixed", "pepperoni", "verde", "funghi", "olive", "noir"],
-    frames: ["gingham", "tomatoes", "board"],
+    colours: ["tomato", "pesto", "paprika", "beet", "truffle", "charcoal"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "gingham",
+      colour: "tomato",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -426,16 +425,6 @@ export const HERO_CHOICES = {
       sky: "none",
     },
   },
-  "pizza-pixel": {
-    colours: ["tomato", "pesto", "paprika", "beet", "truffle", "charcoal"],
-    frames: ["fine"],
-    defaults: {
-      colour: "tomato",
-      frame: "fine",
-      light: "day",
-      sky: "none",
-    },
-  },
 } as const satisfies Record<
   HeroId,
   {
@@ -465,7 +454,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "tree",
   "lotus-pixel",
   "maple-pixel",
-  "pizza-pixel",
+  "pizza",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 
