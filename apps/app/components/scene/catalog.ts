@@ -151,13 +151,13 @@ export const HERO_CHOICES = {
     },
   },
   diwali: {
-    colours: ["mixed", "kumkum", "peacock", "marigold", "jewel", "noir"],
-    frames: ["garland", "lamps", "rangoli"],
+    colours: ["kumkum", "peacock", "marigold", "jewel", "indigo", "emerald"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "garland",
-      light: "night",
-      sky: "fireflies",
+      colour: "kumkum",
+      frame: "fine",
+      light: "day",
+      sky: "none",
     },
   },
   bengaluru: {
@@ -443,6 +443,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "flowers",
   "cake",
   "samosa",
+  "diwali",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

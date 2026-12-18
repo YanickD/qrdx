@@ -67,12 +67,12 @@ export const SWATCHES: Record<
     charcoal: ["#2e2b2e", "#f7f1e3", "#c82424"],
   },
   diwali: {
-    mixed: ["#7a1048", "#fff8ee", "#e8a020"],
-    kumkum: ["#7a1030", "#fff5f0", "#d8283a"],
-    peacock: ["#103a5a", "#f3fbf8", "#1a8a8a"],
-    marigold: ["#7a3208", "#fff8e6", "#f08a1c"],
-    jewel: ["#4a146a", "#f9f5fd", "#7a3ac8"],
-    noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
+    kumkum: ["#9a1a2a", "#f7f1e3", "#ffd060"],
+    peacock: ["#0e5e72", "#f7f1e3", "#ffd060"],
+    marigold: ["#a04a0a", "#f7f1e3", "#ffd060"],
+    jewel: ["#6a228a", "#f7f1e3", "#ffd060"],
+    indigo: ["#2a2e8a", "#f7f1e3", "#ffd060"],
+    emerald: ["#146a3e", "#f7f1e3", "#ffd060"],
   },
   bengaluru: {
     mixed: ["#1f4a22", "#f6fbee", "#8a1c10"],

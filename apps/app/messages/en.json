@@ -1900,7 +1900,7 @@
       },
       "diwali": {
         "name": "Diwali lamps",
-        "line": "A tall brass lamp ringed by rows of clay lamps on a rangoli; the lamps, petals and marigolds are the code."
+        "line": "A rangoli seen from above, drawn with the code's own squares in one family, in rings of petals round a lotus of flame colours, with clay lamps all over it, marigolds and paper lanterns round it, and a large clay lamp in each finder eye. At an angle a tall brass lamp stands at the middle with its flame on top."
       },
       "bengaluru": {
         "name": "Bengaluru",
@@ -2098,12 +2098,12 @@
           "charcoal": "Charcoal"
         },
         "diwali": {
-          "mixed": "Mixed",
-          "kumkum": "Kumkum red",
+          "kumkum": "Kumkum",
           "peacock": "Peacock",
           "marigold": "Marigold",
           "jewel": "Jewel",
-          "noir": "Noir"
+          "indigo": "Indigo",
+          "emerald": "Emerald"
         },
         "bengaluru": {
           "mixed": "Mixed",
@@ -2333,9 +2333,7 @@
           "fine": "Fine border"
         },
         "diwali": {
-          "garland": "Marigold garland",
-          "lamps": "Row of lamps",
-          "rangoli": "Rangoli border"
+          "fine": "Fine border"
         },
         "bengaluru": {
           "garden": "Flower beds",
