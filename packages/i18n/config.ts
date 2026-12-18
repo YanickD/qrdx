@@ -147,6 +147,15 @@ export const LOCALE_CONFIG = {
     dir: "ltr",
     review: "machine",
   },
+  pa: {
+    segment: "pa",
+    name: "ਪੰਜਾਬੀ",
+    englishName: "Punjabi",
+    hreflang: ["pa"],
+    ogLocale: "pa_IN",
+    dir: "ltr",
+    review: "machine",
+  },
   ar: {
     segment: "ar",
     name: "العربية",
