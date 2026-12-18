@@ -37,7 +37,6 @@ export const HERO_IDS = [
   "lotus",
   "cactus",
   "banyan",
-  "lotus-pixel",
   "maple-pixel",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
@@ -376,11 +375,11 @@ export const HERO_CHOICES = {
     },
   },
   lotus: {
-    colours: ["mixed", "rose", "violet", "gold", "jade", "noir"],
-    frames: ["pads", "stone", "scales"],
+    colours: ["teal", "jade", "lagoon", "dusk", "moss", "ink"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "pads",
+      colour: "teal",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -401,16 +400,6 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "mixed",
       frame: "figs",
-      light: "day",
-      sky: "none",
-    },
-  },
-  "lotus-pixel": {
-    colours: ["teal", "jade", "lagoon", "dusk", "moss", "ink"],
-    frames: ["fine"],
-    defaults: {
-      colour: "teal",
-      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -452,7 +441,7 @@ export const DEFAULT_HERO: HeroId = "flowers";
  */
 export const PLAIN_HEROES: readonly HeroId[] = [
   "tree",
-  "lotus-pixel",
+  "lotus",
   "maple-pixel",
   "pizza",
 ];

@@ -18,7 +18,6 @@ import { halloween } from "./halloween";
 import { holi } from "./holi";
 import { lighthouse } from "./lighthouse";
 import { lotus } from "./lotus";
-import { lotusPixel } from "./lotus-pixel";
 import { lunar } from "./lunar";
 import { maple } from "./maple";
 import { maplePixel } from "./maple-pixel";
@@ -69,7 +68,6 @@ export const SCENES = {
   lotus,
   cactus,
   banyan,
-  "lotus-pixel": lotusPixel,
   "maple-pixel": maplePixel,
 } satisfies Record<string, SceneDefinition>;
 

@@ -1992,7 +1992,7 @@
       },
       "lotus": {
         "name": "Lotus pond",
-        "line": "Tall lotus in bloom over a round pond, with lily pads and koi on the water, reeds, a small stone bridge, a stone lantern, a heron and a turtle; the petals, pads and koi are the code."
+        "line": "A lily pond seen from above, drawn with the code's own squares in one family of teals, with pale lotus flowers, buds and small fish on top and a lotus in bloom in each finder eye; at an angle the pads stand a little out of the water."
       },
       "cactus": {
         "name": "Cactus garden",
@@ -2001,10 +2001,6 @@
       "banyan": {
         "name": "Banyan",
         "line": "An ancient banyan with roots hanging from every bough, a brick platform round its trunk and a swing, with a woven cot, a bicycle and water pots in its shade; the leaves, figs and birds are the code."
-      },
-      "lotus-pixel": {
-        "name": "Pixel lotus",
-        "line": "A lily pond seen from above, drawn with the code's own squares in one family of teals, with pale lotus flowers, buds and small fish on top and a lotus in bloom in each finder eye; at an angle the pads stand a little out of the water."
       },
       "maple-pixel": {
         "name": "Pixel maple",
@@ -2290,12 +2286,12 @@
           "noir": "Noir"
         },
         "lotus": {
-          "mixed": "Mixed",
-          "rose": "Rose",
-          "violet": "Violet",
-          "gold": "Gold",
+          "teal": "Teal",
           "jade": "Jade",
-          "noir": "Noir"
+          "lagoon": "Lagoon",
+          "dusk": "Dusk",
+          "moss": "Moss",
+          "ink": "Ink"
         },
         "cactus": {
           "mixed": "Mixed",
@@ -2312,14 +2308,6 @@
           "dusk": "Dusk",
           "rust": "Rust",
           "noir": "Noir"
-        },
-        "lotus-pixel": {
-          "teal": "Teal",
-          "jade": "Jade",
-          "lagoon": "Lagoon",
-          "dusk": "Dusk",
-          "moss": "Moss",
-          "ink": "Ink"
         },
         "maple-pixel": {
           "rust": "Rust",
@@ -2478,9 +2466,7 @@
           "burlap": "Burlap"
         },
         "lotus": {
-          "pads": "Lily pads",
-          "stone": "Stone",
-          "scales": "Koi scales"
+          "fine": "Fine border"
         },
         "cactus": {
           "tiles": "Painted tiles",
@@ -2491,9 +2477,6 @@
           "figs": "Leaves and figs",
           "weave": "Cot weave",
           "brick": "Brick"
-        },
-        "lotus-pixel": {
-          "fine": "Fine border"
         },
         "maple-pixel": {
           "fine": "Fine border"

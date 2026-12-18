@@ -196,7 +196,6 @@ describe("the scenes' ids", () => {
       "lotus",
       "cactus",
       "banyan",
-      "lotus-pixel",
       "maple-pixel",
     ]);
     expect(isSceneId(DEFAULT_SCENE)).toBe(true);
