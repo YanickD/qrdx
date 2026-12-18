@@ -5,10 +5,13 @@ import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
+import { lotusSubject } from "@/components/scene/scenes/lotus-pixel";
+import { mapleSubject } from "@/components/scene/scenes/maple-pixel";
 import {
   type PixelSubject,
   pixelPicture,
 } from "@/components/scene/scenes/pixel-kit";
+import { pizzaSubject } from "@/components/scene/scenes/pizza-pixel";
 import { treeSubject } from "@/components/scene/scenes/tree-pixel";
 
 // The scenes paint textures on canvases; in node a blank canvas will do.
@@ -18,7 +21,12 @@ beforeAll(() => {
   } as unknown as Document;
 });
 
-const SUBJECTS: PixelSubject[] = [treeSubject];
+const SUBJECTS: PixelSubject[] = [
+  pizzaSubject,
+  mapleSubject,
+  lotusSubject,
+  treeSubject,
+];
 
 const LINKS = [
   "https://qrdx.dev",
@@ -81,7 +89,11 @@ describe("the picture-first scenes", () => {
               const where = `${subject.id} ${colour} (${x},${y})`;
               if (dark[y]?.[x]) {
                 tones.add(tone);
-                hues.push(hue(tone));
+                // A near-grey has no hue to speak of
+                const [r, g, b] = channels(tone);
+                if (Math.max(r, g, b) - Math.min(r, g, b) >= 20) {
+                  hues.push(hue(tone));
+                }
                 if (value > 0.32) {
                   throw new Error(`${where}: dark at ${value.toFixed(2)}`);
                 }

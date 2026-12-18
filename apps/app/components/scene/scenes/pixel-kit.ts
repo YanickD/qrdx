@@ -117,7 +117,7 @@ const EYE_HEIGHT = 0.45;
 /** A tile's top, a hair inside its square. */
 const TOP = 0.985;
 /** A tile's sides against the family as given: nearer its top's depth than a toy brick's. */
-const SIDE = 0.62;
+const SIDE = 0.5;
 /** How far a tile's two low corners sit under its ridge. */
 const DROP = 0.2;
 

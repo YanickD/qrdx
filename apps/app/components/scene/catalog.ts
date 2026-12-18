@@ -38,6 +38,9 @@ export const HERO_IDS = [
   "cactus",
   "banyan",
   "tree-pixel",
+  "lotus-pixel",
+  "maple-pixel",
+  "pizza-pixel",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -409,6 +412,36 @@ export const HERO_CHOICES = {
       sky: "none",
     },
   },
+  "lotus-pixel": {
+    colours: ["teal", "jade", "lagoon", "dusk", "moss", "ink"],
+    frames: ["fine"],
+    defaults: {
+      colour: "teal",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  "maple-pixel": {
+    colours: ["rust", "amber", "crimson", "plum", "olive", "umber"],
+    frames: ["fine"],
+    defaults: {
+      colour: "rust",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  "pizza-pixel": {
+    colours: ["tomato", "pesto", "paprika", "beet", "truffle", "charcoal"],
+    frames: ["fine"],
+    defaults: {
+      colour: "tomato",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
 } as const satisfies Record<
   HeroId,
   {
@@ -434,7 +467,12 @@ export const DEFAULT_HERO: HeroId = "flowers";
  * The picture-first scenes: one plain light and nothing in the air (the
  * stage draws them calm), so the editor offers neither for them.
  */
-export const PLAIN_HEROES: readonly HeroId[] = ["tree-pixel"];
+export const PLAIN_HEROES: readonly HeroId[] = [
+  "tree-pixel",
+  "lotus-pixel",
+  "maple-pixel",
+  "pizza-pixel",
+];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 
 /** A scene's default choice. */

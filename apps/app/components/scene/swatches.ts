@@ -282,4 +282,28 @@ export const SWATCHES: Record<
     plum: ["#5c2a66", "#f7f1e3", "#d03a8a"],
     midnight: ["#20336a", "#f7f1e3", "#e08a10"],
   },
+  "lotus-pixel": {
+    teal: ["#15606e", "#f7f1e3", "#ffa4c4"],
+    jade: ["#1e6a52", "#f7f1e3", "#b82a5a"],
+    lagoon: ["#1b4f8c", "#f7f1e3", "#ffb4a4"],
+    dusk: ["#44388a", "#f7f1e3", "#ffb0d8"],
+    moss: ["#465e2c", "#f7f1e3", "#ffc8a0"],
+    ink: ["#222f44", "#f7f1e3", "#ff9cb8"],
+  },
+  "maple-pixel": {
+    rust: ["#8e3014", "#f7f1e3", "#f89230"],
+    amber: ["#8c540a", "#f7f1e3", "#f8b030"],
+    crimson: ["#7c1826", "#f7f1e3", "#f87a5a"],
+    plum: ["#62204a", "#f7f1e3", "#f88aa0"],
+    olive: ["#605510", "#f7f1e3", "#f4c03a"],
+    umber: ["#54301b", "#f7f1e3", "#f0a85a"],
+  },
+  "pizza-pixel": {
+    tomato: ["#862418", "#f7f1e3", "#2a8a3a"],
+    pesto: ["#3c5a1c", "#f7f1e3", "#c82a2a"],
+    paprika: ["#8e3a0e", "#f7f1e3", "#3a7a2a"],
+    beet: ["#6c1a40", "#f7f1e3", "#2a7a4a"],
+    truffle: ["#4a2e1e", "#f7f1e3", "#9a2a1e"],
+    charcoal: ["#2e2b2e", "#f7f1e3", "#c82424"],
+  },
 };

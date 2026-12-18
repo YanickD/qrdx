@@ -2005,6 +2005,18 @@
       "tree-pixel": {
         "name": "Pixel tree",
         "line": "A fir seen from above, drawn with the code's own squares in one family of greens, with a few ornaments, small lights, a star and a gift in each finder eye; at an angle every square stands at the tree's height."
+      },
+      "lotus-pixel": {
+        "name": "Pixel lotus",
+        "line": "A lily pond seen from above, drawn with the code's own squares in one family of teals, with pale lotus flowers, buds and small fish on top and a lotus in bloom in each finder eye; at an angle the pads stand a little out of the water."
+      },
+      "maple-pixel": {
+        "name": "Pixel maple",
+        "line": "An autumn maple seen from above, drawn with the code's own squares in one family of rusts and ambers, with a few bright leaves on top and a pumpkin in each finder eye; at an angle the squares stand as the crown's dome."
+      },
+      "pizza-pixel": {
+        "name": "Pixel pizza",
+        "line": "A round pizza seen from above, drawn with the code's own squares in one warm family, the light squares its cheese, with a few toppings on top and a tomato in each finder eye; at an angle the crust stands as a ring round the pie."
       }
     },
     "editor": {
@@ -2316,6 +2328,30 @@
           "gilded": "Gilded",
           "plum": "Plum",
           "midnight": "Midnight"
+        },
+        "lotus-pixel": {
+          "teal": "Teal",
+          "jade": "Jade",
+          "lagoon": "Lagoon",
+          "dusk": "Dusk",
+          "moss": "Moss",
+          "ink": "Ink"
+        },
+        "maple-pixel": {
+          "rust": "Rust",
+          "amber": "Amber",
+          "crimson": "Crimson",
+          "plum": "Plum",
+          "olive": "Olive",
+          "umber": "Umber"
+        },
+        "pizza-pixel": {
+          "tomato": "Tomato",
+          "pesto": "Pesto",
+          "paprika": "Paprika",
+          "beet": "Beet",
+          "truffle": "Truffle",
+          "charcoal": "Charcoal"
         }
       },
       "frames": {
@@ -2485,6 +2521,15 @@
           "brick": "Brick"
         },
         "tree-pixel": {
+          "fine": "Fine border"
+        },
+        "lotus-pixel": {
+          "fine": "Fine border"
+        },
+        "maple-pixel": {
+          "fine": "Fine border"
+        },
+        "pizza-pixel": {
           "fine": "Fine border"
         }
       }
