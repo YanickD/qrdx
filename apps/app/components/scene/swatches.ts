@@ -115,12 +115,12 @@ export const SWATCHES: Record<
     steel: ["#24344e", "#f7f1e3", "#d82a1e"],
   },
   chai: {
-    mixed: ["#5a3210", "#fdf7ec", "#c83c2a"],
-    masala: ["#5e3012", "#fdf2ec", "#1f6a6a"],
-    elaichi: ["#1f3d1a", "#f5fbee", "#3f7a34"],
-    kulhad: ["#6a2c14", "#fdf3e8", "#c06a3a"],
-    monsoon: ["#1c2458", "#f6f8fd", "#263a8a"],
-    noir: ["#1e1c1a", "#faf6ee", "#c8c8c8"],
+    masala: ["#6e3a14", "#f7f1e3", "#ffa01e"],
+    elaichi: ["#30541f", "#f7f1e3", "#ffa01e"],
+    kulhad: ["#862e18", "#f7f1e3", "#ffb02a"],
+    monsoon: ["#1a4468", "#f7f1e3", "#ffa82a"],
+    rose: ["#741c40", "#f7f1e3", "#ffb03a"],
+    coal: ["#322824", "#f7f1e3", "#ffa01e"],
   },
   burger: {
     mixed: ["#5a3410", "#fef9f0", "#c8281e"],

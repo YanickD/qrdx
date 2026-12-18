@@ -203,11 +203,11 @@ export const HERO_CHOICES = {
     },
   },
   chai: {
-    colours: ["mixed", "masala", "elaichi", "kulhad", "monsoon", "noir"],
-    frames: ["awning", "tiles", "jute"],
+    colours: ["masala", "elaichi", "kulhad", "monsoon", "rose", "coal"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "awning",
+      colour: "masala",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -474,6 +474,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "pizza-pixel",
   "biryani",
   "dosa",
+  "chai",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

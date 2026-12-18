@@ -6,6 +6,7 @@ import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
 import { biryaniSubject } from "@/components/scene/scenes/biryani";
+import { chaiSubject } from "@/components/scene/scenes/chai";
 import { dosaSubject } from "@/components/scene/scenes/dosa";
 import { lotusSubject } from "@/components/scene/scenes/lotus-pixel";
 import { mapleSubject } from "@/components/scene/scenes/maple-pixel";
@@ -30,6 +31,7 @@ const SUBJECTS: PixelSubject[] = [
   treeSubject,
   biryaniSubject,
   dosaSubject,
+  chaiSubject,
 ];
 
 const LINKS = [

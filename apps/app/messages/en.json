@@ -1923,8 +1923,8 @@
         "line": "A steel plate lined with a banana leaf, seen from above and drawn with the code's own squares in one colour family, with a long golden dosa rolled across it, bowls of sambar and coconut chutney, vadas, curry leaves and red chillies, and a tumbler of filter coffee in each finder eye; at an angle the dosa is a long roll standing over the leaf."
       },
       "chai": {
-        "name": "Chai stall",
-        "line": "A kettle steaming on its stove under a striped awning, with rows of small glasses and jars of biscuits; the chai, biscuits and marigolds are the code."
+        "name": "Chai",
+        "line": "A round brass tray seen from above, drawn with the code's own squares in one colour family, with a kettle in the middle, glasses of chai and round biscuits about it, marigolds on the table and a clay cup in each finder eye; at an angle the kettle stands tall over the glasses."
       },
       "burger": {
         "name": "Burger",
@@ -2162,12 +2162,12 @@
           "steel": "Steel"
         },
         "chai": {
-          "mixed": "Mixed",
           "masala": "Masala",
           "elaichi": "Cardamom",
           "kulhad": "Clay cup",
           "monsoon": "Monsoon",
-          "noir": "Noir"
+          "rose": "Rose",
+          "coal": "Coal"
         },
         "burger": {
           "mixed": "Mixed",
@@ -2417,9 +2417,7 @@
           "fine": "Fine border"
         },
         "chai": {
-          "awning": "Awning stripes",
-          "tiles": "Blue tiles",
-          "jute": "Jute"
+          "fine": "Fine border"
         },
         "burger": {
           "diner": "Diner checks",
