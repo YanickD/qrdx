@@ -21,6 +21,11 @@ import type { BuildContext, SceneDefinition } from "./types";
  * This file is the shared part. A scene is a `PixelSubject`: its palettes,
  * its height and tone for each module, and the small things it puts on top
  * (tree-pixel.ts, lotus-pixel.ts, maple-pixel.ts, pizza-pixel.ts).
+ *
+ * FROZEN (19 Dec): scenes are added beside this file, several at a time,
+ * and each was rendered and scored against it as it stands. A change here
+ * moves every one of them, so a new scene does not edit this file: it
+ * says what it needs in its own plan, things and inlays.
  */
 
 /**
@@ -66,6 +71,8 @@ export interface PixelSpot {
   h: number;
   /** Inside the subject itself (not the ground round it) */
   inside?: boolean;
+  /** How much of `h` a light module here rises to, where the subject's own `lift` does not suit */
+  lift?: number;
   /** How far the top's two low corners sit under its ridge (a roof, not a brick's flat top) */
   peak?: number;
   /** A column under a floating tile, from the floor up to it: `w` wide, never seen from above */
@@ -74,6 +81,10 @@ export interface PixelSpot {
   t: number;
   /** Depth of tone (1, or less for deeper) */
   v?: number;
+  /** The tile's sides in a named colour of their own (stone under a tiled roof), not the family's */
+  wall?: string;
+  /** A name for this part of the picture, for things that belong only there (see `PixelThing.zone`) */
+  zone?: string;
 }
 
 /**
@@ -102,6 +113,8 @@ export interface PixelThing {
   /** The block's side in modules (1 unless counted) */
   span?: number;
   where: "any" | "inside" | "outside";
+  /** Only on modules whose spot has this `zone` */
+  zone?: string;
 }
 
 /**
@@ -114,11 +127,19 @@ export interface PixelInlay {
   /** Its middle, from the subject's middle (x right, z towards you) */
   at: readonly [number, number];
   dark?: string;
+  /**
+   * Its height by distance from its middle, where it does not lie on the
+   * tiles: a level above them, or a cup that rises outwards. From above it
+   * is the same shape either way.
+   */
+  height?: (r: number) => number;
   /** A part left open inside the outline (a ring) */
   hole?: readonly (readonly [number, number])[];
   light?: string;
   /** The outline in modules round its middle (y away from you) */
   outline: readonly (readonly [number, number])[];
+  /** With `height`: a post under its middle, from the floor, in this colour (never seen from above) */
+  post?: string;
 }
 
 export interface PixelSubject {
@@ -256,8 +277,10 @@ interface Pixel {
   stem?: { slot: string; w: number };
   t: number;
   v: number;
+  wall?: string;
   x: number;
   y: number;
+  zone?: string;
 }
 
 /** The picture: every module's tile for this code, and the subject's middle module. */
@@ -333,10 +356,16 @@ function planPixels(
         pixel.inside = s.inside === true;
         pixel.t = s.t;
         pixel.v = s.v ?? 1;
+        pixel.wall = s.wall;
+        pixel.zone = s.zone;
         if (isDark) {
           pixel.h = Math.max(0.1, s.h);
-        } else if (pixel.inside && subject.lift > 0 && !fixed[y]?.[x]) {
-          const h = s.h * subject.lift;
+        } else if (
+          pixel.inside &&
+          (s.lift ?? subject.lift) > 0 &&
+          !fixed[y]?.[x]
+        ) {
+          const h = s.h * (s.lift ?? subject.lift);
           pixel.h = h < 0.08 ? 0 : h;
         }
         if (pixel.h > 0) {
@@ -568,6 +597,18 @@ export function discPoints(radius: number, sides = 16): [number, number][] {
   });
 }
 
+/** A rectangle's outline round its middle: `width` across, `depth` away from you. */
+export function rectPoints(width: number, depth: number): [number, number][] {
+  const w = width / 2;
+  const d = depth / 2;
+  return [
+    [-w, -d],
+    [w, -d],
+    [w, d],
+    [-w, d],
+  ];
+}
+
 /** The angled view shared by the picture-first scenes. */
 export const PIXEL_ANGLED = {
   yaw: 45,
@@ -747,6 +788,7 @@ export function buildPixelScene(
   const suits = (p: Pixel, thing: PixelThing) =>
     !p.eye &&
     (thing.on === "dark") === p.dark &&
+    (thing.zone === undefined || thing.zone === p.zone) &&
     (thing.where === "any" || (thing.where === "inside") === p.inside);
   // ---- The counted things, each on a block of modules of one tone: the
   // large ones before the accents, the single-module ones after
@@ -867,7 +909,11 @@ export function buildPixelScene(
           const role = p?.dark ? "dark" : "light";
           if (!p || p.eye || !inlay[role]) continue;
           const piece = clipToSquare(corners, p.cx - 0.5, p.cz - 0.5);
-          const y = p.h + 0.014 + layer * 0.004;
+          const lying = p.h + 0.014 + layer * 0.004;
+          const yAt = (q: [number, number]) =>
+            inlay.height
+              ? inlay.height(Math.hypot(q[0] - cx, q[1] - cz)) + layer * 0.004
+              : lying;
           for (let i = 1; i + 1 < piece.length; i++) {
             const a = piece[0] as [number, number];
             let b = piece[i] as [number, number];
@@ -877,7 +923,17 @@ export function buildPixelScene(
               (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]);
             if (Math.abs(up) < 1e-9) continue;
             if (up < 0) [b, c] = [c, b];
-            positions[role].push(a[0], y, a[1], b[0], y, b[1], c[0], y, c[1]);
+            positions[role].push(
+              a[0],
+              yAt(a),
+              a[1],
+              b[0],
+              yAt(b),
+              b[1],
+              c[0],
+              yAt(c),
+              c[1],
+            );
           }
         }
       }
@@ -893,7 +949,18 @@ export function buildPixelScene(
       geometry.computeVertexNormals();
       const mesh = new THREE.Mesh(geometry, materials[slot]);
       mesh.receiveShadow = true;
+      mesh.castShadow = inlay.height !== undefined;
       group.add(mesh);
+    }
+    if (inlay.height && inlay.post) {
+      const top = inlay.height(0);
+      const post = pixelPart(
+        new THREE.CylinderGeometry(0.22, 0.3, top, 6),
+        materials[inlay.post] as THREE.Material,
+        [cx, top / 2, cz],
+      );
+      post.userData.upright = true;
+      group.add(post);
     }
   }
 
@@ -978,12 +1045,6 @@ export function buildPixelScene(
     for (const [i, p] of darks.entries()) {
       darkTops.setColorAt(i, topTone(p, palette, tone));
     }
-    for (const [i, p] of standing.entries()) {
-      walls.setColorAt(i, sideTone(p, palette, subject.side ?? SIDE, tone));
-    }
-    for (const mesh of [darkTops, walls]) {
-      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-    }
     for (const [name, slot] of Object.entries(subject.slots)) {
       const colour = (materials[name] as THREE.MeshStandardMaterial).color;
       colour.setHex(palette.things[name] ?? 0x80_80_80);
@@ -992,6 +1053,17 @@ export function buildPixelScene(
       else if (slot === "dark") deepen(colour, ACCENT_MAX);
       else if (slot === "light") paleTo(colour, LIGHT_MIN);
       else if (slot === "pale") paleTo(colour, PALE_MIN);
+    }
+    for (const [i, p] of standing.entries()) {
+      walls.setColorAt(
+        i,
+        p.wall && materials[p.wall]
+          ? tone.copy((materials[p.wall] as THREE.MeshStandardMaterial).color)
+          : sideTone(p, palette, subject.side ?? SIDE, tone),
+      );
+    }
+    for (const mesh of [darkTops, walls]) {
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     }
     deepen(familyAt(palette, 0.5, bed.color), DARK_MAX - 0.04);
     borderTone.color.setHex(palette.border);
