@@ -282,12 +282,4 @@ export const SWATCHES: Record<
     gilded: ["#1a4626", "#fbf6e8", "#b8862e"],
     midnight: ["#14263f", "#f4f4f8", "#2a3458"],
   },
-  "tree-fold": {
-    mixed: ["#14502c", "#faf6ee", "#b0182a"],
-    pine: ["#18482f", "#f8f4ea", "#7a5a3c"],
-    frost: ["#16444e", "#f4f7fb", "#4a78a8"],
-    holly: ["#164c28", "#fbf7f0", "#b8242c"],
-    gilded: ["#1a4626", "#fbf6e8", "#b8862e"],
-    midnight: ["#14263f", "#f4f4f8", "#2a3458"],
-  },
 };

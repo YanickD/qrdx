@@ -10,6 +10,7 @@ import {
   HERO_IDS,
   isPlainHero,
   LIGHT_IDS,
+  PLAIN_HEROES,
   SKY_IDS,
 } from "@/components/scene/catalog";
 import { SCENES } from "@/components/scene/scenes";
@@ -196,7 +197,6 @@ describe("the scenes' ids", () => {
       "cactus",
       "banyan",
       "tree-pixel",
-      "tree-fold",
     ]);
     expect(isSceneId(DEFAULT_SCENE)).toBe(true);
     for (const id of SCENE_IDS) expect(SCENES[id].id).toBe(id);
@@ -333,7 +333,7 @@ describe("the combination in the query", () => {
 
   it("counts its combinations from the lists", () => {
     const plain = HERO_IDS.filter(isPlainHero).length;
-    expect(plain).toBe(2);
+    expect(plain).toBe(PLAIN_HEROES.length);
     // Every other scene: 6 palettes, 3 frames, 3 lights, 5 skies, 6 backdrops.
     // A plain one: 6 palettes, 1 frame, 6 backdrops.
     expect(COMBINATION_COUNT).toBe(

@@ -38,7 +38,7 @@ describe("the picture-first scenes", () => {
   });
 
   it("draw a picture whose tones are the code: deep on dark modules, pale on light ones, in every palette", () => {
-    for (const kind of ["pixel", "fold"] as const) {
+    for (const kind of ["pixel"] as const) {
       for (const colour of Object.keys(PIXEL_PALETTES)) {
         for (const link of LINKS) {
           const { dark, size } = getSceneMatrix(link);
