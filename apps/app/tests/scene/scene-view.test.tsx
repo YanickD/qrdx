@@ -151,8 +151,10 @@ describe("the scene view", () => {
       { ...first, colour: "rose", light: "night", backdrop: "sage" },
       "https://qrdx.dev",
     );
-    // A frame, a scene and a link: swapped in on the same stage
-    await draw({ ...first, frame: "hedge" }, "https://qrdx.dev");
+    // A frame, a scene and a link: swapped in on the same stage. The pixel
+    // scenes list one frame each, so the second frame here is a made-up
+    // name: the view hands any name to the stage
+    await draw({ ...first, frame: "second" }, "https://qrdx.dev");
     await draw(defaultChoice("cake"), "https://qrdx.dev");
     await draw(defaultChoice("cake"), "https://qrdx.dev/menu");
 
@@ -165,7 +167,7 @@ describe("the scene view", () => {
       expect.objectContaining({ backdrop: "sage", light: "night" }),
     );
     expect(calls.shown.map((shown) => `${shown.scene}:${shown.frame}`)).toEqual(
-      expect.arrayContaining(["flowers:hedge", "cake:fine"]),
+      expect.arrayContaining(["flowers:second", "cake:fine"]),
     );
     expect(calls.shown.at(-1)).toMatchObject({
       scene: "cake",
