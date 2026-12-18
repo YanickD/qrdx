@@ -10,15 +10,17 @@ import {
 } from "./pixel-kit";
 
 /**
- * Lunar New Year: a great round lantern seen from above, drawn with the
- * code's own modules. Every dark module is a tile in one family, on a
- * floor laid as a faint lattice; the light modules on the lantern carry
- * its pale red, with its ribs drawn across and a gold cap at the middle.
- * Small lanterns stand on posts over blocks of four dark modules, plum
- * blossoms lie over blocks of four light ones, gold ingots stand on the
- * floor with mandarins, coins and small blossoms between, and a lantern
- * sits in each finder eye. At an angle the great lantern hangs over its
- * stand as a red drum (see pixel-kit.ts). No figures, no writing.
+ * Lunar New Year: three paper lanterns hanging in a row, seen from above,
+ * drawn with the code's own modules. Every dark module is a tile in one
+ * family, on a floor laid as a faint lattice; the light modules on each
+ * lantern carry its pale red, in gores light and deeper by turns round a
+ * gold knot, and the bar they hang from lies across them. Small lanterns
+ * stand on posts, plum blossoms lie over blocks of four light modules,
+ * gold ingots stand on the floor with mandarins, coins and small blossoms
+ * between, and a lantern sits in each finder eye. At an angle the lanterns
+ * hang at three heights from a bar on two poles, each an oval of red gores
+ * with a dark cap above and below and a tassel under it (see pixel-kit.ts).
+ * No figures, no writing.
  */
 
 const palette = (
@@ -31,12 +33,16 @@ const palette = (
   border,
   things: {
     lanternWall: 0xd0_20_2a,
-    lanternPale: 0xff_c4_c0,
-    rib: 0x6a_0e_12,
-    ribPale: 0xf8_a8_a0,
+    lanternPale: 0xff_d0_cc,
+    lanternDeep: 0xa8_14_20,
+    capWall: 0x4a_30_0c,
+    tassel: 0xe0_a8_20,
+    pole: 0x5a_32_14,
+    gorePale: 0xff_a8_a0,
+    bar: 0x5a_32_14,
+    barPale: 0xf0_d8_a8,
     cap: 0xff_dc_70,
     capDeep: 0xb0_78_0a,
-    stand: 0x6a_3a_14,
     small: 0xc0_1c_26,
     smallCap: 0x8a_5e_08,
     post: 0x5a_32_14,
@@ -116,11 +122,39 @@ function eyeLantern(m: PixelMaterials): THREE.Object3D {
   return group;
 }
 
-/** The great lantern's reach, and the heights of its top and its underside, for a code's size. */
-const reach = (size: number) => (size / 2) * 0.44;
-const topOf = (size: number) => size * 0.48;
-const underOf = (size: number) => size * 0.2;
-const RIBS = 4;
+/** A hanging lantern: where it is, how wide, and the heights of its top and its underside. */
+interface Hung {
+  cx: number;
+  gores: number;
+  radius: number;
+  top: number;
+  under: number;
+}
+
+/** Three lanterns in a row under one bar: the great one, and a smaller one each side at its own height. */
+function lanternsOf(size: number): Hung[] {
+  const half = size / 2;
+  const big = half * 0.3;
+  const small = half * 0.18;
+  const off = Math.round(big + small + Math.max(1, size * 0.03));
+  return [
+    { cx: 0, gores: 12, radius: big, top: size * 0.44, under: size * 0.14 },
+    { cx: -off, gores: 8, radius: small, top: size * 0.31, under: size * 0.12 },
+    { cx: off, gores: 8, radius: small, top: size * 0.4, under: size * 0.21 },
+  ];
+}
+/** The bar's height, and how far out its two poles stand. */
+const barOf = (size: number) => size * 0.52;
+const poleOf = (size: number) => {
+  const side = lanternsOf(size)[2] as Hung;
+  return Math.round(side.cx + side.radius + 1.2);
+};
+/** Which gore of a lantern a point lies in (y away from you, as the inlays count). */
+const goreOf = (lantern: Hung, dx: number, away: number) =>
+  Math.floor(
+    ((Math.atan2(away, dx - lantern.cx) + Math.PI) / (Math.PI * 2)) *
+      lantern.gores,
+  ) % lantern.gores;
 
 export const lunarSubject: PixelSubject = {
   id: "lunar",
@@ -130,12 +164,16 @@ export const lunarSubject: PixelSubject = {
   motif: blossomShape(0.3),
   slots: {
     lanternWall: "free",
+    lanternDeep: "free",
+    capWall: "free",
+    tassel: "free",
+    pole: "free",
     lanternPale: "pale",
-    rib: "base",
-    ribPale: "pale",
+    gorePale: "pale",
     cap: "pale",
-    capDeep: "bright",
-    stand: "free",
+    capDeep: "base",
+    bar: "base",
+    barPale: "pale",
     small: "bright",
     smallCap: "base",
     post: "base",
@@ -150,70 +188,112 @@ export const lunarSubject: PixelSubject = {
     eyeCap: "base",
   },
   plan: (size) => {
-    const radius = reach(size);
-    const top = topOf(size);
-    const under = underOf(size);
-    const bulge = size * 0.12;
-    return ({ r, theta, x, y }) => {
-      if (r <= radius) {
-        // The great lantern: a drum rounded above and below, hung over its stand
-        const q = (r / radius) ** 2;
-        const rib = Math.abs(Math.cos(theta * RIBS));
+    const lanterns = lanternsOf(size);
+    const bar = barOf(size);
+    return ({ dx, dz, x, y }) => {
+      for (const lantern of lanterns) {
+        const r = Math.hypot(dx - lantern.cx, dz);
+        if (r > lantern.radius) continue;
+        const mid = (lantern.top + lantern.under) / 2;
+        const reach = (lantern.top - lantern.under) / 2;
+        if (r < Math.max(1.2, lantern.radius * 0.3)) {
+          // Its dark caps, above and below; the middle one runs up to the bar as its cord
+          const cord = r < 0.6;
+          return {
+            h: cord ? bar : lantern.top + 0.7,
+            from: Math.max(0.6, lantern.under - 0.9),
+            inside: true,
+            peak: 0,
+            stem: cord ? { slot: "tassel", w: 0.34 } : undefined,
+            t: 0.2,
+            v: 0.6,
+            wall: "capWall",
+          };
+        }
+        // Its paper body: an oval, in gores light and deep by turns
+        const bulge = Math.sqrt(Math.max(0.1, 1 - (r / lantern.radius) ** 2));
+        const gore = goreOf(lantern, dx, -dz) % 2;
         return {
-          h: top - bulge * q,
-          from: under + bulge * q,
+          h: mid + reach * bulge,
+          from: mid - reach * bulge,
           inside: true,
-          peak: 0.12,
-          stem: r < 1.9 ? { slot: "stand", w: 1 } : undefined,
-          t: 0.5 + 0.5 * rib,
-          v: 0.7 + 0.3 * rib,
-          wall: "lanternWall",
+          peak: 0.1,
+          t: gore ? 0.9 : 0.35,
+          v: gore ? 1 : 0.72,
+          wall: gore ? "lanternWall" : "lanternDeep",
         };
       }
-      // The floor: a faint lattice, deeper under the lantern
+      // The floor: a faint lattice
       const lattice = (x + y) % 4 === 0 || (x - y + 400) % 4 === 0 ? 1 : 0;
-      return {
-        h: 0.14,
-        t: 0.04 + 0.12 * lattice,
-        v: (r < radius * 1.3 ? 0.42 : 0.52) + 0.1 * lattice,
-      };
+      return { h: 0.14, t: 0.04 + 0.12 * lattice, v: 0.5 + 0.1 * lattice };
     };
   },
   inlays: (size) => {
-    const radius = reach(size);
-    const half = 0.14 * (size / 29) ** 0.5;
-    const cap = Math.max(1.5, size * 0.06);
+    const bar = barOf(size);
+    const pole = poleOf(size);
+    const wide = Math.max(0.42, size * 0.016);
+    const strip = (from: number, to: number): [number, number][] => [
+      [from, -wide],
+      [to, -wide],
+      [to, wide],
+      [from, wide],
+    ];
     return [
-      // The lantern's pale red on its light modules
-      { at: [0, 0], light: "lanternPale", outline: discPoints(radius, 40) },
-      // Its ribs, through the middle
-      ...Array.from({ length: RIBS }, (_, k) => {
-        const a = ((k + 0.5) * Math.PI) / RIBS;
-        const along = [
-          Math.cos(a) * radius * 0.97,
-          Math.sin(a) * radius * 0.97,
+      ...lanternsOf(size).flatMap((lantern) => {
+        const knot = Math.max(1.2, lantern.radius * 0.3);
+        return [
+          // The lantern's paper on its light modules
+          {
+            at: [lantern.cx, 0] as const,
+            light: "lanternPale",
+            outline: discPoints(lantern.radius, 40),
+          },
+          // Every other gore a little deeper, so the disc is ribbed
+          ...Array.from({ length: lantern.gores / 2 }, (_, k) => {
+            const a0 = ((k * 2 + 1) / lantern.gores) * Math.PI * 2 - Math.PI;
+            const a1 = a0 + (Math.PI * 2) / lantern.gores;
+            const am = (a0 + a1) / 2;
+            return {
+              at: [lantern.cx, 0] as const,
+              light: "gorePale",
+              outline: [
+                [0, 0],
+                [Math.cos(a0) * lantern.radius, Math.sin(a0) * lantern.radius],
+                [Math.cos(am) * lantern.radius, Math.sin(am) * lantern.radius],
+                [Math.cos(a1) * lantern.radius, Math.sin(a1) * lantern.radius],
+              ] as [number, number][],
+            };
+          }),
+          // Its knot at the middle
+          {
+            at: [lantern.cx, 0] as const,
+            dark: "capDeep",
+            light: "cap",
+            outline: discPoints(knot, 12),
+          },
         ];
-        const across = [-Math.sin(a) * half, Math.cos(a) * half];
-        return {
-          at: [0, 0] as const,
-          dark: "rib",
-          light: "ribPale",
-          outline: [
-            [along[0] + across[0], along[1] + across[1]],
-            [-along[0] + across[0], -along[1] + across[1]],
-            [-along[0] - across[0], -along[1] - across[1]],
-            [along[0] - across[0], along[1] - across[1]],
-          ] as [number, number][],
-        };
       }),
-      // Its gold cap
+      // The bar they hang from, on a pole at each end
       {
         at: [0, 0],
-        dark: "capDeep",
-        light: "cap",
-        outline: discPoints(cap, 16),
-        height: () => topOf(size) + 0.3,
+        dark: "bar",
+        light: "barPale",
+        outline: strip(-pole, pole),
+        height: () => bar + 0.03,
       },
+      ...[-pole, pole].map((px) => ({
+        at: [px, 0] as const,
+        dark: "bar",
+        light: "barPale",
+        outline: [
+          [-0.46, -0.46],
+          [0.46, -0.46],
+          [0.46, 0.46],
+          [-0.46, 0.46],
+        ] as [number, number][],
+        height: () => bar + 0.06,
+        post: "pole",
+      })),
     ];
   },
   eyePiece: eyeLantern,
@@ -223,7 +303,7 @@ export const lunarSubject: PixelSubject = {
       where: "outside",
       share: 0,
       span: 2,
-      count: (size) => Math.round(size * 0.2),
+      count: (size) => Math.round(size * 0.1),
       rise: { by: (size) => 3.6 * (size / 29) ** 0.7, slot: "post" },
       make: (m) => {
         const group = new THREE.Group();
