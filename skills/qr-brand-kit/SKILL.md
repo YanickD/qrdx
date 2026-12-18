@@ -4,7 +4,7 @@ description: Turn a brand's colors and logo into a QR code style that still scan
 license: MIT
 compatibility: Needs network access to the QRdx MCP server (https://mcp.qrdx.dev/mcp). The local route needs Node.js 22 or later and the npm registry. No account or API key.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # QR brand kit
@@ -66,7 +66,7 @@ The main route uses two tools of the QRdx MCP server (connected by the QRdx plug
 The QRdx CLI draws on this machine and can fetch a logo from a URL. It has no scan check, so check the result as the qr-scan-check skill describes.
 
 ```bash
-npx @qrdx/cli@0.0.22 generate "https://example.com/menu" -o brand.png --size 1024 \
+npx @qrdx/cli@0.0.23 generate "https://example.com/menu" -o brand.png --size 1024 \
   --fg "#0B3D2E" --bg "#FFF8E7" --eye-color "#C2410C" \
   --body rounded --eye rounded --dot rounded --level H --margin 4 \
   --frame banner-bottom --frame-text "See the menu" --frame-color "#0B3D2E"

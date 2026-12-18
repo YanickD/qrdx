@@ -4,14 +4,14 @@ description: Make hundreds or thousands of QR codes from a CSV or spreadsheet wi
 license: MIT
 compatibility: Requires Node.js 22 or later and network access to the npm registry. Zipping uses the system zip command.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Bulk QR codes
 
 Turn a CSV into one QR code per row with the QRdx CLI's `batch` command. The codes are drawn on this machine; nothing is uploaded and there is no row limit.
 
-Every command runs `npx @qrdx/cli@0.0.22`. The version is pinned on purpose: don't drop it or use `@latest`. The generate-qr skill lists every style flag; this skill is about getting a clean batch out of real data.
+Every command runs `npx @qrdx/cli@0.0.23`. The version is pinned on purpose: don't drop it or use `@latest`. The generate-qr skill lists every style flag; this skill is about getting a clean batch out of real data.
 
 ## Workflow
 
@@ -29,7 +29,7 @@ Every command runs `npx @qrdx/cli@0.0.22`. The version is pinned on purpose: don
 ## The command
 
 ```bash
-npx @qrdx/cli@0.0.22 batch tables.csv -o codes --format png --size 1024 --margin 4 \
+npx @qrdx/cli@0.0.23 batch tables.csv -o codes --format png --size 1024 --margin 4 \
   --value-column url --name-column table
 ```
 
@@ -92,6 +92,6 @@ Each workspace's plan includes a number of active dynamic codes (https://qrdx.de
 
 - **Quote values with commas.** A URL with a comma in its query must sit in double quotes in the CSV, or it is split into two columns.
 - **PNG, WebP, GIF, BMP, ICO and TIFF need `sharp`**, which npm installs with the CLI as an optional dependency. If it is missing the CLI says so; SVG and EPS need nothing extra.
-- **Secrets in rows** (Wi-Fi passwords, tokens): they end up inside the codes and in `errors.csv` when a row fails. Don't repeat them in replies.
+- **Secrets in rows** (Wi-Fi passwords, tokens): they end up inside the codes and in `errors.csv` when a row fails. Don't ask for them, write them into a CSV or a command, or open a CSV the person says holds them, or its `errors.csv`. For one Wi-Fi network, the generate-qr skill's `wifi` command asks the person for the password in their own terminal. For a file of them, give the person the `batch` command to run on their own computer.
 - **Don't run the batch into the user's source folder.** Use a new output folder each time, so an old run's files are never mixed in.
 - **One code per row, not per cell.** Several links per row need several runs with a different `--value-column` and output folder.
