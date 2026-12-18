@@ -1988,7 +1988,7 @@
       },
       "sunflower": {
         "name": "Sunflower field",
-        "line": "A rise of tall sunflowers with a scarecrow in a straw hat among them, bees overhead, hay bales, a wheelbarrow and a bit of fence; the flower heads, leaves, seeds and bees are the code."
+        "line": "A field of sunflowers seen from above, drawn with the code's own squares in one colour family laid in rows, with one great sunflower open over the middle, smaller ones all round it, a scarecrow's straw hat among them, leaves and bees between and a straw beehive in each finder eye; at an angle the flowers stand on their stems, the great one highest."
       },
       "lotus": {
         "name": "Lotus pond",
@@ -2290,12 +2290,12 @@
           "dusk": "Dusk"
         },
         "sunflower": {
-          "mixed": "Mixed",
+          "meadow": "Meadow",
           "gold": "Gold",
           "flame": "Flame",
-          "lemon": "Lemon",
           "cocoa": "Cocoa",
-          "noir": "Noir"
+          "sky": "Sky",
+          "dusk": "Dusk"
         },
         "lotus": {
           "mixed": "Mixed",
@@ -2483,9 +2483,7 @@
           "fine": "Fine border"
         },
         "sunflower": {
-          "seeds": "Seeds",
-          "fence": "Picket fence",
-          "burlap": "Burlap"
+          "fine": "Fine border"
         },
         "lotus": {
           "pads": "Lily pads",

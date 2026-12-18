@@ -243,12 +243,12 @@ export const SWATCHES: Record<
     dusk: ["#482266", "#f7f1e3", "#b0520a"],
   },
   sunflower: {
-    mixed: ["#6b4a00", "#fefbee", "#f2b81e"],
-    gold: ["#6b4a00", "#fefaea", "#f2b81e"],
-    flame: ["#8a3208", "#fef8ee", "#e86a1e"],
-    lemon: ["#5e5200", "#fdfcee", "#f2dc3a"],
-    cocoa: ["#5a2c14", "#fcf7f0", "#a84a22"],
-    noir: ["#262014", "#faf8f2", "#f2c14e"],
+    meadow: ["#1e5622", "#f7f1e3", "#ffdc3a"],
+    gold: ["#7a4a0c", "#f7f1e3", "#ffdc3a"],
+    flame: ["#882612", "#f7f1e3", "#ffdc3a"],
+    cocoa: ["#46281a", "#f7f1e3", "#ffdc3a"],
+    sky: ["#174474", "#f7f1e3", "#ffdc3a"],
+    dusk: ["#46226a", "#f7f1e3", "#ffdc3a"],
   },
   lotus: {
     mixed: ["#80144a", "#f8fbf8", "#7ac4c8"],

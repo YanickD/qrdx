@@ -363,11 +363,11 @@ export const HERO_CHOICES = {
     },
   },
   sunflower: {
-    colours: ["mixed", "gold", "flame", "lemon", "cocoa", "noir"],
-    frames: ["seeds", "fence", "burlap"],
+    colours: ["meadow", "gold", "flame", "cocoa", "sky", "dusk"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "seeds",
+      colour: "meadow",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -481,6 +481,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "blossom",
   "monsoon",
   "beach",
+  "sunflower",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

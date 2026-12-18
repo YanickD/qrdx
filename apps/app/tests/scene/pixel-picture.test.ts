@@ -20,6 +20,7 @@ import {
 } from "@/components/scene/scenes/pixel-kit";
 import { pizzaSubject } from "@/components/scene/scenes/pizza-pixel";
 import { ramenSubject } from "@/components/scene/scenes/ramen";
+import { sunflowerSubject } from "@/components/scene/scenes/sunflower";
 import { sweetsSubject } from "@/components/scene/scenes/sweets";
 import { treeSubject } from "@/components/scene/scenes/tree-pixel";
 
@@ -44,6 +45,7 @@ const SUBJECTS: PixelSubject[] = [
   blossomSubject,
   monsoonSubject,
   beachSubject,
+  sunflowerSubject,
 ];
 
 const LINKS = [
