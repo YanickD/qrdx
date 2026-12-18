@@ -11,12 +11,12 @@ export const SWATCHES: Record<
   Record<string, [string, string, string]>
 > = {
   tree: {
-    mixed: ["#1c3a28", "#f6f8fb", "#b43a36"],
-    alpine: ["#1a3626", "#f8fafc", "#6a5a48"],
-    frost: ["#16343c", "#eef6fb", "#5a7a9a"],
-    holly: ["#1c3822", "#fafaf6", "#a8242a"],
-    gilded: ["#223a26", "#fbf5e8", "#b88a3a"],
-    midnight: ["#141e30", "#f0f2f8", "#2a304a"],
+    forest: ["#1b5a36", "#f7f1e3", "#c8202e"],
+    spruce: ["#1a5560", "#f7f1e3", "#2a62d0"],
+    holly: ["#1c5a34", "#f7f1e3", "#b81826"],
+    gilded: ["#48581f", "#f7f1e3", "#c88a10"],
+    plum: ["#5c2a66", "#f7f1e3", "#d03a8a"],
+    midnight: ["#20336a", "#f7f1e3", "#e08a10"],
   },
   village: {
     mixed: ["#3a485e", "#f3efe7", "#b02a30"],
@@ -273,14 +273,6 @@ export const SWATCHES: Record<
     dusk: ["#103a50", "#f6f8fc", "#8a6a8a"],
     rust: ["#8a3208", "#fdf8ee", "#a84a32"],
     noir: ["#1c221e", "#f8f8f5", "#7a7670"],
-  },
-  "tree-pixel": {
-    forest: ["#1b5a36", "#f7f1e3", "#c8202e"],
-    spruce: ["#1a5560", "#f7f1e3", "#2a62d0"],
-    holly: ["#1c5a34", "#f7f1e3", "#b81826"],
-    gilded: ["#48581f", "#f7f1e3", "#c88a10"],
-    plum: ["#5c2a66", "#f7f1e3", "#d03a8a"],
-    midnight: ["#20336a", "#f7f1e3", "#e08a10"],
   },
   "lotus-pixel": {
     teal: ["#15606e", "#f7f1e3", "#ffa4c4"],

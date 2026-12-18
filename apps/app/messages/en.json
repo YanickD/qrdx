@@ -1872,7 +1872,7 @@
     "scenes": {
       "tree": {
         "name": "Winter tree",
-        "line": "A snow-laden evergreen on a knitted skirt, a glowing snowflake on top; the green boughs are the code."
+        "line": "A fir seen from above, drawn with the code's own squares in one family of greens, with a few ornaments, small lights, a star and a gift in each finder eye; at an angle every square stands at the tree's height."
       },
       "village": {
         "name": "Hill village",
@@ -2002,10 +2002,6 @@
         "name": "Banyan",
         "line": "An ancient banyan with roots hanging from every bough, a brick platform round its trunk and a swing, with a woven cot, a bicycle and water pots in its shade; the leaves, figs and birds are the code."
       },
-      "tree-pixel": {
-        "name": "Pixel tree",
-        "line": "A fir seen from above, drawn with the code's own squares in one family of greens, with a few ornaments, small lights, a star and a gift in each finder eye; at an angle every square stands at the tree's height."
-      },
       "lotus-pixel": {
         "name": "Pixel lotus",
         "line": "A lily pond seen from above, drawn with the code's own squares in one family of teals, with pale lotus flowers, buds and small fish on top and a lotus in bloom in each finder eye; at an angle the pads stand a little out of the water."
@@ -2058,11 +2054,11 @@
       },
       "colours": {
         "tree": {
-          "mixed": "Mixed",
-          "alpine": "Alpine",
-          "frost": "Frost",
+          "forest": "Forest",
+          "spruce": "Spruce",
           "holly": "Holly",
           "gilded": "Gilded",
+          "plum": "Plum",
           "midnight": "Midnight"
         },
         "village": {
@@ -2321,14 +2317,6 @@
           "rust": "Rust",
           "noir": "Noir"
         },
-        "tree-pixel": {
-          "forest": "Forest",
-          "spruce": "Spruce",
-          "holly": "Holly",
-          "gilded": "Gilded",
-          "plum": "Plum",
-          "midnight": "Midnight"
-        },
         "lotus-pixel": {
           "teal": "Teal",
           "jade": "Jade",
@@ -2356,9 +2344,7 @@
       },
       "frames": {
         "tree": {
-          "knit": "Knitted border",
-          "birch": "Birch logs",
-          "lanterns": "Lantern ledge"
+          "fine": "Fine border"
         },
         "village": {
           "wall": "Stone wall",
@@ -2519,9 +2505,6 @@
           "figs": "Leaves and figs",
           "weave": "Cot weave",
           "brick": "Brick"
-        },
-        "tree-pixel": {
-          "fine": "Fine border"
         },
         "lotus-pixel": {
           "fine": "Fine border"

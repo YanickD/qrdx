@@ -37,7 +37,6 @@ export const HERO_IDS = [
   "lotus",
   "cactus",
   "banyan",
-  "tree-pixel",
   "lotus-pixel",
   "maple-pixel",
   "pizza-pixel",
@@ -83,9 +82,14 @@ export const LIGHT_BACKDROPS: Record<LightId, BackdropId> = {
 /** Each scene's palettes (the first is "mixed") and frames, by id. */
 export const HERO_CHOICES = {
   tree: {
-    colours: ["mixed", "alpine", "frost", "holly", "gilded", "midnight"],
-    frames: ["knit", "birch", "lanterns"],
-    defaults: { colour: "mixed", frame: "knit", light: "day", sky: "snow" },
+    colours: ["forest", "spruce", "holly", "gilded", "plum", "midnight"],
+    frames: ["fine"],
+    defaults: {
+      colour: "forest",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
   },
   village: {
     colours: ["mixed", "slate", "terracotta", "forest", "midnight", "heather"],
@@ -402,16 +406,6 @@ export const HERO_CHOICES = {
       sky: "none",
     },
   },
-  "tree-pixel": {
-    colours: ["forest", "spruce", "holly", "gilded", "plum", "midnight"],
-    frames: ["fine"],
-    defaults: {
-      colour: "forest",
-      frame: "fine",
-      light: "day",
-      sky: "none",
-    },
-  },
   "lotus-pixel": {
     colours: ["teal", "jade", "lagoon", "dusk", "moss", "ink"],
     frames: ["fine"],
@@ -468,7 +462,7 @@ export const DEFAULT_HERO: HeroId = "flowers";
  * stage draws them calm), so the editor offers neither for them.
  */
 export const PLAIN_HEROES: readonly HeroId[] = [
-  "tree-pixel",
+  "tree",
   "lotus-pixel",
   "maple-pixel",
   "pizza-pixel",

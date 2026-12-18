@@ -196,7 +196,6 @@ describe("the scenes' ids", () => {
       "lotus",
       "cactus",
       "banyan",
-      "tree-pixel",
       "lotus-pixel",
       "maple-pixel",
       "pizza-pixel",
