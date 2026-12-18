@@ -343,13 +343,13 @@ export const HERO_CHOICES = {
     },
   },
   blossom: {
-    colours: ["mixed", "sakura", "plum", "peach", "leaf", "noir"],
-    frames: ["petals", "gingham", "lattice"],
+    colours: ["sakura", "plum", "peach", "leaf", "wisteria", "ink"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "petals",
+      colour: "sakura",
+      frame: "fine",
       light: "day",
-      sky: "petals",
+      sky: "none",
     },
   },
   beach: {
@@ -478,6 +478,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "burger",
   "ramen",
   "sweets",
+  "blossom",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

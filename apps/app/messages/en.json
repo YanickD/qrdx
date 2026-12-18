@@ -1980,7 +1980,7 @@
       },
       "blossom": {
         "name": "Spring blossom",
-        "line": "A cherry tree in full bloom with paper lanterns in its branches, a picnic rug with a basket and tea, and a crate of tulips; the blossoms and petals are the code."
+        "line": "A cherry tree in full bloom seen from above, drawn with the code's own squares in one colour family, its boughs marked with large five-petalled flowers and hung with paper lanterns, with a picnic rug and basket, tulips along the near edge, petals on the ground and a paper lantern in each finder eye; at an angle the crown is a broad cloud of blossom on its trunk."
       },
       "beach": {
         "name": "Summer beach",
@@ -2274,12 +2274,12 @@
           "noir": "Noir"
         },
         "blossom": {
-          "mixed": "Mixed",
           "sakura": "Sakura",
           "plum": "Plum",
           "peach": "Peach",
           "leaf": "Leaf",
-          "noir": "Noir"
+          "wisteria": "Wisteria",
+          "ink": "Ink"
         },
         "beach": {
           "mixed": "Mixed",
@@ -2479,9 +2479,7 @@
           "bamboo": "Bamboo"
         },
         "blossom": {
-          "petals": "Petals",
-          "gingham": "Gingham",
-          "lattice": "Lattice"
+          "fine": "Fine border"
         },
         "beach": {
           "waves": "Waves",

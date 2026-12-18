@@ -227,12 +227,12 @@ export const SWATCHES: Record<
     noir: ["#1e2222", "#f7f8f8", "#d8221e"],
   },
   blossom: {
-    mixed: ["#80144a", "#fdf8f9", "#d83a4a"],
-    sakura: ["#80144a", "#fdf7f9", "#e85a8a"],
-    plum: ["#4a1a5e", "#faf6fc", "#7a4ab8"],
-    peach: ["#8a3208", "#fef8f2", "#e86a3a"],
-    leaf: ["#2c5214", "#f8fbf2", "#4a9a5a"],
-    noir: ["#261c20", "#faf7f8", "#3a3436"],
+    sakura: ["#8a2050", "#f7f1e3", "#ffc4d8"],
+    plum: ["#5c1c66", "#f7f1e3", "#f4c8f0"],
+    peach: ["#903226", "#f7f1e3", "#ffd0b8"],
+    leaf: ["#285a2a", "#f7f1e3", "#ffc4d8"],
+    wisteria: ["#382a78", "#f7f1e3", "#e0d0ff"],
+    ink: ["#1e283e", "#f7f1e3", "#ffc4d8"],
   },
   beach: {
     mixed: ["#1c4826", "#fefaee", "#e83a2a"],
