@@ -8,6 +8,7 @@ import {
   defaultChoice,
   HERO_CHOICES,
   HERO_IDS,
+  isPlainHero,
   LIGHT_IDS,
   SKY_IDS,
 } from "@/components/scene/catalog";
@@ -278,8 +279,14 @@ describe("the combination in the query", () => {
     for (const scene of HERO_IDS) {
       for (const colour of HERO_CHOICES[scene].colours) {
         for (const frame of HERO_CHOICES[scene].frames) {
-          for (const light of LIGHT_IDS) {
-            for (const sky of SKY_IDS) {
+          // A plain hero offers no light or sky: only its own
+          const plain = isPlainHero(scene);
+          const lights = plain
+            ? [HERO_CHOICES[scene].defaults.light]
+            : LIGHT_IDS;
+          const skies = plain ? [HERO_CHOICES[scene].defaults.sky] : SKY_IDS;
+          for (const light of lights) {
+            for (const sky of skies) {
               for (const backdrop of BACKDROP_IDS) {
                 const choice = { scene, colour, frame, light, sky, backdrop };
                 const query = encodeSceneQuery(choice);
@@ -325,7 +332,13 @@ describe("the combination in the query", () => {
   });
 
   it("counts its combinations from the lists", () => {
-    expect(COMBINATION_COUNT).toBe(HERO_IDS.length * 6 * 3 * 3 * 5 * 6);
+    const plain = HERO_IDS.filter(isPlainHero).length;
+    expect(plain).toBe(2);
+    // Every other scene: 6 palettes, 3 frames, 3 lights, 5 skies, 6 backdrops.
+    // A plain one: 6 palettes, 1 frame, 6 backdrops.
+    expect(COMBINATION_COUNT).toBe(
+      (HERO_IDS.length - plain) * 6 * 3 * 3 * 5 * 6 + plain * 6 * 6,
+    );
   });
 });
 
