@@ -9,7 +9,7 @@ import {
  * use the Funnel faces and Fragment Mono, with Geist for the letters they
  * lack (packages/design-system/og/fonts): Latin and Cyrillic only, so these
  * keep the English card instead of rows of empty boxes:
- * Japanese, Korean and Chinese (kana, Hangul, Han), Hindi (Devanagari),
+ * Japanese, Korean and Chinese (kana, Hangul, Han), Hindi (Devanagari), Punjabi (Gurmukhi),
  * Arabic, Hebrew and Thai. tests/i18n/og-locale.test.ts checks the others'
  * card text stays in those scripts.
  */
@@ -19,6 +19,7 @@ export const OG_ENGLISH_LOCALES: ReadonlySet<Locale> = new Set<Locale>([
   "zh-Hans",
   "zh-Hant",
   "hi",
+  "pa",
   "ar",
   "he",
   "th",

@@ -29,6 +29,7 @@ export const LOCALES = [
   "zh-Hans",
   "id",
   "hi",
+  "pa",
   "ar",
   "tr",
   "ru",

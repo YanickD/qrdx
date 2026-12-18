@@ -1,0 +1,4046 @@
+{
+  "3a78695388b3": {
+    "source": "Home",
+    "text": "ਹੋਮ",
+    "status": "machine",
+    "context": "appNav.main.main.items.0.label"
+  },
+  "e0d1d308a679": {
+    "source": "Codes",
+    "text": "ਕੋਡ",
+    "status": "machine",
+    "context": "integrations.entries.rest-api.capabilities.0.title"
+  },
+  "78cc9c75d90e": {
+    "source": "Pages & forms",
+    "text": "ਪੇਜ ਤੇ ਫ਼ਾਰਮ",
+    "status": "machine",
+    "context": "appNav.main.main.items.2.label"
+  },
+  "94c116ee118a": {
+    "source": "Analytics",
+    "text": "ਐਨਾਲਿਟਿਕਸ",
+    "status": "machine",
+    "context": "appNav.main.main.items.3.label"
+  },
+  "eb409b2f71a8": {
+    "source": "Barcodes",
+    "text": "ਬਾਰਕੋਡ",
+    "status": "machine",
+    "context": "appNav.main.main.items.4.label"
+  },
+  "dc20b3d5d2cd": {
+    "source": "Library",
+    "text": "ਲਾਇਬ੍ਰੇਰੀ",
+    "status": "machine",
+    "context": "appNav.main.library.label"
+  },
+  "abc7e9892806": {
+    "source": "Files",
+    "text": "ਫ਼ਾਈਲਾਂ",
+    "status": "machine",
+    "context": "appNav.main.library.items.0.label"
+  },
+  "43ae3265b99f": {
+    "source": "Themes",
+    "text": "ਥੀਮ",
+    "status": "machine",
+    "context": "appNav.main.library.items.1.label"
+  },
+  "87bb59ba2f92": {
+    "source": "Workspace",
+    "text": "ਵਰਕਸਪੇਸ",
+    "status": "machine",
+    "context": "appNav.settings.workspace.label"
+  },
+  "c910d474dcd7": {
+    "source": "General",
+    "text": "ਆਮ",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.0.label"
+  },
+  "9556e350ef76": {
+    "source": "Plan & usage",
+    "text": "ਪਲਾਨ ਤੇ ਵਰਤੋਂ",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.1.label"
+  },
+  "5985039f106d": {
+    "source": "Team",
+    "text": "ਟੀਮ",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.2.label"
+  },
+  "a26687bd738a": {
+    "source": "Client portal",
+    "text": "ਕਲਾਇੰਟ ਪੋਰਟਲ",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.3.label"
+  },
+  "dc273117482b": {
+    "source": "Connections",
+    "text": "ਕਨੈਕਸ਼ਨ",
+    "status": "machine",
+    "context": "appNav.settings.connections.label"
+  },
+  "ced67718ea0f": {
+    "source": "Domains",
+    "text": "ਡੋਮੇਨ",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.4.label"
+  },
+  "3bc44ac28dcd": {
+    "source": "Single sign-on",
+    "text": "ਸਿੰਗਲ ਸਾਈਨ-ਆਨ",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.5.label"
+  },
+  "45808d75bf89": {
+    "source": "Webhooks",
+    "text": "ਵੈੱਬਹੁੱਕ",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.7.label"
+  },
+  "1238cef73b97": {
+    "source": "API keys & apps",
+    "text": "API ਕੁੰਜੀਆਂ ਤੇ ਐਪਸ",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.8.label"
+  },
+  "e4d36f9a4e22": {
+    "source": "Audit log",
+    "text": "ਆਡਿਟ ਲੌਗ",
+    "status": "machine",
+    "context": "appNav.settings.workspace.items.6.label"
+  },
+  "7e1b0d5641f2": {
+    "source": "Account",
+    "text": "ਖਾਤਾ",
+    "status": "machine",
+    "context": "appNav.settings.account.label"
+  },
+  "07877769c55c": {
+    "source": "Profile & security",
+    "text": "ਪ੍ਰੋਫ਼ਾਈਲ ਤੇ ਸੁਰੱਖਿਆ",
+    "status": "machine",
+    "context": "appNav.settings.account.items.0.label"
+  },
+  "66962f72a088": {
+    "source": "Preferences",
+    "text": "ਪਸੰਦਾਂ",
+    "status": "machine",
+    "context": "appNav.settings.account.items.1.label"
+  },
+  "788011833a5a": {
+    "source": "Notifications",
+    "text": "ਨੋਟੀਫ਼ਿਕੇਸ਼ਨਾਂ",
+    "status": "machine",
+    "context": "appNav.settings.account.items.2.label"
+  },
+  "090512d93fcc": {
+    "source": "Integrations",
+    "text": "ਇੰਟੀਗ੍ਰੇਸ਼ਨ",
+    "status": "machine",
+    "context": "appNav.settings.account.items.3.label"
+  },
+  "c3ecd1b4dd0e": {
+    "source": "Authorized apps",
+    "text": "ਅਧਿਕਾਰਤ ਐਪਸ",
+    "status": "machine",
+    "context": "appNav.settings.account.items.4.label"
+  },
+  "59afe47d9d37": {
+    "source": "Rewards",
+    "text": "ਇਨਾਮ",
+    "status": "machine",
+    "context": "appNav.settings.rewards.label"
+  },
+  "2614b42d8452": {
+    "source": "Invite friends",
+    "text": "ਦੋਸਤਾਂ ਨੂੰ ਸੱਦਾ ਦਿਓ",
+    "status": "machine",
+    "context": "appNav.settings.account.items.5.label"
+  },
+  "ce78cb6655b7": {
+    "source": "Affiliate program",
+    "text": "ਐਫ਼ਿਲੀਏਟ ਪ੍ਰੋਗਰਾਮ",
+    "status": "machine",
+    "context": "appNav.settings.account.items.5.label"
+  },
+  "67b696468610": {
+    "source": "Dashboard",
+    "text": "ਡੈਸ਼ਬੋਰਡ",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.title"
+  },
+  "64a7994c6feb": {
+    "source": "codes",
+    "text": "ਕੋਡ",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.main.rows.1.area"
+  },
+  "bfa062de040f": {
+    "source": "pages",
+    "text": "ਪੇਜ",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.main.rows.2.area"
+  },
+  "cde0fb0dec14": {
+    "source": "settings",
+    "text": "ਸੈਟਿੰਗਾਂ",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.settings.rows.0.area"
+  },
+  "74a883a037bc": {
+    "source": "Settings",
+    "text": "ਸੈਟਿੰਗਾਂ",
+    "status": "machine",
+    "context": "appNav.areas.dashboard.groups.settings.rows.0.label"
+  },
+  "2e2b6c46649f": {
+    "source": "All codes",
+    "text": "ਸਾਰੇ ਕੋਡ",
+    "status": "machine",
+    "context": "appNav.areas.codes.groups.codes.rows.0.item.label"
+  },
+  "2cff9baabf56": {
+    "source": "Import",
+    "text": "ਇੰਪੋਰਟ",
+    "status": "machine",
+    "context": "appNav.areas.codes.groups.codes.rows.2.item.label"
+  },
+  "903542125c00": {
+    "source": "All pages",
+    "text": "ਸਾਰੇ ਪੇਜ",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.pages.rows.0.item.label"
+  },
+  "8e9184c3b766": {
+    "source": "Start from a template",
+    "text": "ਟੈਂਪਲੇਟ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.label"
+  },
+  "c4d7f1f792df": {
+    "source": "page-templates",
+    "text": "page-templates",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.0.action"
+  },
+  "632a00fb54a6": {
+    "source": "Page templates",
+    "text": "ਪੇਜ ਟੈਂਪਲੇਟ",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.0.label"
+  },
+  "2ee3a5483bd4": {
+    "source": "form-templates",
+    "text": "form-templates",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.1.action"
+  },
+  "6ad7f7c0e2e4": {
+    "source": "Form templates",
+    "text": "ਫ਼ਾਰਮ ਟੈਂਪਲੇਟ",
+    "status": "machine",
+    "context": "appNav.areas.pages.groups.templates.rows.1.label"
+  },
+  "e7a241debad5": {
+    "source": "URL",
+    "text": "URL",
+    "status": "machine",
+    "context": "qrTypes.types.url.name"
+  },
+  "4473afd14cb9": {
+    "source": "Open any website or web page",
+    "text": "ਕੋਈ ਵੀ ਵੈੱਬਸਾਈਟ ਜਾਂ ਵੈੱਬ ਪੇਜ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.url.description"
+  },
+  "7b5cb3c7f705": {
+    "source": "Plain Text",
+    "text": "ਸਾਦਾ ਟੈਕਸਟ",
+    "status": "machine",
+    "context": "qrTypes.types.text.name"
+  },
+  "b4e85fdf01c5": {
+    "source": "Show a short note or message",
+    "text": "ਛੋਟਾ ਨੋਟ ਜਾਂ ਸੁਨੇਹਾ ਦਿਖਾਓ",
+    "status": "machine",
+    "context": "contentTypes.list.text.description"
+  },
+  "969ccbd3cf63": {
+    "source": "Email",
+    "text": "ਈਮੇਲ",
+    "status": "machine",
+    "context": "qrTypes.types.email.name"
+  },
+  "41c3b7d764f3": {
+    "source": "Draft an email with a subject and body",
+    "text": "ਵਿਸ਼ੇ ਤੇ ਸੁਨੇਹੇ ਨਾਲ ਈਮੇਲ ਦਾ ਖਰੜਾ ਬਣਾਓ",
+    "status": "machine",
+    "context": "contentTypes.list.email.description"
+  },
+  "63dceb8800b2": {
+    "source": "Phone",
+    "text": "ਫ਼ੋਨ",
+    "status": "machine",
+    "context": "contentTypes.list.phone.label"
+  },
+  "bbf50884e10f": {
+    "source": "Call a number with one tap",
+    "text": "ਇੱਕ ਟੈਪ ਨਾਲ ਨੰਬਰ 'ਤੇ ਕਾਲ ਕਰੋ",
+    "status": "machine",
+    "context": "contentTypes.list.phone.description"
+  },
+  "40b601a10ca5": {
+    "source": "SMS",
+    "text": "SMS",
+    "status": "machine",
+    "context": "qrTypes.types.sms.name"
+  },
+  "8129c6e42c2a": {
+    "source": "Open a pre-filled text message",
+    "text": "ਪਹਿਲਾਂ ਤੋਂ ਭਰਿਆ ਟੈਕਸਟ ਸੁਨੇਹਾ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.sms.description"
+  },
+  "6a40edf1fc87": {
+    "source": "WhatsApp",
+    "text": "WhatsApp",
+    "status": "machine",
+    "context": "qrTypes.types.whatsapp.name"
+  },
+  "cc39c085735c": {
+    "source": "Start a WhatsApp chat with a message",
+    "text": "ਸੁਨੇਹੇ ਨਾਲ WhatsApp ਚੈਟ ਸ਼ੁਰੂ ਕਰੋ",
+    "status": "machine",
+    "context": "contentTypes.list.whatsapp.description"
+  },
+  "10df5f541da7": {
+    "source": "WiFi",
+    "text": "WiFi",
+    "status": "machine",
+    "context": "contentTypes.list.wifi.label"
+  },
+  "0c3e491ad9b7": {
+    "source": "Join a Wi-Fi network without typing",
+    "text": "ਬਿਨਾਂ ਟਾਈਪ ਕੀਤੇ Wi-Fi ਨੈੱਟਵਰਕ ਨਾਲ ਜੁੜੋ",
+    "status": "machine",
+    "context": "contentTypes.list.wifi.description"
+  },
+  "2b5c3d26721a": {
+    "source": "Contact",
+    "text": "ਸੰਪਰਕ",
+    "status": "machine",
+    "context": "pageCodes.on-business-cards-1.label"
+  },
+  "5ee17deb4ffb": {
+    "source": "Save your contact card to a phone",
+    "text": "ਆਪਣਾ ਸੰਪਰਕ ਕਾਰਡ ਫ਼ੋਨ ਵਿੱਚ ਸੇਵ ਕਰੋ",
+    "status": "machine",
+    "context": "contentTypes.list.vcard.description"
+  },
+  "15b61974b270": {
+    "source": "Location",
+    "text": "ਟਿਕਾਣਾ",
+    "status": "machine",
+    "context": "contentTypes.list.maps.label"
+  },
+  "63bd51938ca9": {
+    "source": "Open a place or directions in Maps",
+    "text": "Maps ਵਿੱਚ ਕੋਈ ਥਾਂ ਜਾਂ ਰਸਤਾ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.maps.description"
+  },
+  "d41f5b4977ee": {
+    "source": "Facebook",
+    "text": "Facebook",
+    "status": "machine",
+    "context": "qrTypes.types.facebook.name"
+  },
+  "8a06e5f8ef9d": {
+    "source": "Open a Facebook page or profile",
+    "text": "Facebook ਪੇਜ ਜਾਂ ਪ੍ਰੋਫ਼ਾਈਲ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.facebook.description"
+  },
+  "bad57ef7837c": {
+    "source": "Instagram",
+    "text": "Instagram",
+    "status": "machine",
+    "context": "qrTypes.types.instagram.name"
+  },
+  "7af66c4bc9d9": {
+    "source": "Open an Instagram profile",
+    "text": "Instagram ਪ੍ਰੋਫ਼ਾਈਲ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.instagram.description"
+  },
+  "eb0050f72303": {
+    "source": "Reddit",
+    "text": "Reddit",
+    "status": "machine",
+    "context": "qrTypes.types.reddit.name"
+  },
+  "73d9e832dc15": {
+    "source": "Open a subreddit or Reddit profile",
+    "text": "ਸਬਰੈਡਿਟ ਜਾਂ Reddit ਪ੍ਰੋਫ਼ਾਈਲ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.reddit.description"
+  },
+  "1bb6fcfbf136": {
+    "source": "TikTok",
+    "text": "TikTok",
+    "status": "machine",
+    "context": "qrTypes.types.tiktok.name"
+  },
+  "cd29fe404136": {
+    "source": "Open a TikTok profile",
+    "text": "TikTok ਪ੍ਰੋਫ਼ਾਈਲ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.tiktok.description"
+  },
+  "3a409cda219d": {
+    "source": "Twitter / X",
+    "text": "Twitter / X",
+    "status": "machine",
+    "context": "contentTypes.list.twitter.label"
+  },
+  "65e335f23f7f": {
+    "source": "Open an X (Twitter) profile",
+    "text": "X (Twitter) ਪ੍ਰੋਫ਼ਾਈਲ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.twitter.description"
+  },
+  "dd84425b72da": {
+    "source": "LinkedIn",
+    "text": "LinkedIn",
+    "status": "machine",
+    "context": "qrTypes.types.linkedin.name"
+  },
+  "a95b9305d767": {
+    "source": "Open a LinkedIn profile or company page",
+    "text": "LinkedIn ਪ੍ਰੋਫ਼ਾਈਲ ਜਾਂ ਕੰਪਨੀ ਪੇਜ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.linkedin.description"
+  },
+  "fb7accfff8c6": {
+    "source": "YouTube",
+    "text": "YouTube",
+    "status": "machine",
+    "context": "qrTypes.types.youtube.name"
+  },
+  "81dfe5941ed0": {
+    "source": "Open a YouTube channel or video",
+    "text": "YouTube ਚੈਨਲ ਜਾਂ ਵੀਡੀਓ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.youtube.description"
+  },
+  "78dfd4d79bda": {
+    "source": "Pinterest",
+    "text": "Pinterest",
+    "status": "machine",
+    "context": "qrTypes.types.pinterest.name"
+  },
+  "dfd9caf97fa7": {
+    "source": "Open a Pinterest profile",
+    "text": "Pinterest ਪ੍ਰੋਫ਼ਾਈਲ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.pinterest.description"
+  },
+  "4eb2ce09b54c": {
+    "source": "Snapchat",
+    "text": "Snapchat",
+    "status": "machine",
+    "context": "qrTypes.types.snapchat.name"
+  },
+  "b5ce116c6f18": {
+    "source": "Add you as a friend on Snapchat",
+    "text": "Snapchat 'ਤੇ ਤੁਹਾਨੂੰ ਦੋਸਤ ਵਜੋਂ ਜੋੜੋ",
+    "status": "machine",
+    "context": "contentTypes.list.snapchat.description"
+  },
+  "3e42e385075b": {
+    "source": "Threads",
+    "text": "Threads",
+    "status": "machine",
+    "context": "qrTypes.types.threads.name"
+  },
+  "0a672d38b9af": {
+    "source": "Open a Threads profile",
+    "text": "Threads ਪ੍ਰੋਫ਼ਾਈਲ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.threads.description"
+  },
+  "9c26139ca220": {
+    "source": "UPI Payment",
+    "text": "UPI ਭੁਗਤਾਨ",
+    "status": "machine",
+    "context": "contentTypes.list.upi.label"
+  },
+  "16def4a4f56e": {
+    "source": "Get paid from any UPI app in India",
+    "text": "ਭਾਰਤ ਵਿੱਚ ਕਿਸੇ ਵੀ UPI ਐਪ ਤੋਂ ਭੁਗਤਾਨ ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.upi.description"
+  },
+  "ab8a4f6bb84d": {
+    "source": "PayPal",
+    "text": "PayPal",
+    "status": "machine",
+    "context": "qrTypes.types.paypal.name"
+  },
+  "edbafd65d55b": {
+    "source": "Get paid with a PayPal.me link",
+    "text": "PayPal.me ਲਿੰਕ ਨਾਲ ਭੁਗਤਾਨ ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.paypal.description"
+  },
+  "338c536466d8": {
+    "source": "Google Review",
+    "text": "Google Review",
+    "status": "machine",
+    "context": "qrTypes.types.google-review.name"
+  },
+  "436c48b655f2": {
+    "source": "Ask customers for a Google review",
+    "text": "ਗਾਹਕਾਂ ਤੋਂ Google ਰਿਵਿਊ ਮੰਗੋ",
+    "status": "machine",
+    "context": "contentTypes.list.google-review.description"
+  },
+  "a1593ecc5a13": {
+    "source": "Venmo",
+    "text": "Venmo",
+    "status": "machine",
+    "context": "qrTypes.types.venmo.name"
+  },
+  "4b6f2fb13a28": {
+    "source": "Request money on Venmo",
+    "text": "Venmo 'ਤੇ ਪੈਸੇ ਮੰਗੋ",
+    "status": "machine",
+    "context": "contentTypes.list.venmo.description"
+  },
+  "7005c0064bda": {
+    "source": "Spotify",
+    "text": "Spotify",
+    "status": "machine",
+    "context": "qrTypes.types.spotify.name"
+  },
+  "c6a63235a8dc": {
+    "source": "Play a song, album, playlist or podcast",
+    "text": "ਗਾਣਾ, ਐਲਬਮ, ਪਲੇਲਿਸਟ ਜਾਂ ਪੌਡਕਾਸਟ ਚਲਾਓ",
+    "status": "machine",
+    "context": "contentTypes.list.spotify.description"
+  },
+  "b4056df6691f": {
+    "source": "Bitcoin",
+    "text": "Bitcoin",
+    "status": "machine",
+    "context": "qrTypes.types.bitcoin.name"
+  },
+  "e67cd215efb8": {
+    "source": "Receive Bitcoin to your wallet",
+    "text": "ਆਪਣੇ ਵਾਲਿਟ ਵਿੱਚ Bitcoin ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoin.description"
+  },
+  "a13bebeb57e1": {
+    "source": "Ethereum",
+    "text": "Ethereum",
+    "status": "machine",
+    "context": "qrTypes.types.ethereum.name"
+  },
+  "6c0ebe263a4f": {
+    "source": "Receive ETH to your wallet",
+    "text": "ਆਪਣੇ ਵਾਲਿਟ ਵਿੱਚ ETH ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.ethereum.description"
+  },
+  "d9bc2c875a30": {
+    "source": "Etsy",
+    "text": "Etsy",
+    "status": "machine",
+    "context": "qrTypes.types.etsy.name"
+  },
+  "bb8ed82e85a8": {
+    "source": "Open your Etsy shop",
+    "text": "ਆਪਣੀ Etsy ਦੁਕਾਨ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.etsy.description"
+  },
+  "34af43e8f247": {
+    "source": "Dub",
+    "text": "Dub",
+    "status": "machine",
+    "context": "contentTypes.list.dubsh.label"
+  },
+  "a5a865ee3833": {
+    "source": "Use a Dub short link with its analytics",
+    "text": "ਉਸਦੇ ਐਨਾਲਿਟਿਕਸ ਨਾਲ Dub ਛੋਟਾ ਲਿੰਕ ਵਰਤੋ",
+    "status": "machine",
+    "context": "contentTypes.list.dubsh.description"
+  },
+  "915ef4bad59a": {
+    "source": "Google Drive",
+    "text": "Google Drive",
+    "status": "machine",
+    "context": "qrTypes.types.google-drive.name"
+  },
+  "e61168c0f91d": {
+    "source": "Share a Drive file or folder",
+    "text": "Drive ਫ਼ਾਈਲ ਜਾਂ ਫ਼ੋਲਡਰ ਸਾਂਝਾ ਕਰੋ",
+    "status": "machine",
+    "context": "contentTypes.list.google-drive.description"
+  },
+  "4cecc708584f": {
+    "source": "Attendance",
+    "text": "ਹਾਜ਼ਰੀ",
+    "status": "machine",
+    "context": "qrTypes.types.attendance.name"
+  },
+  "67f5f288d26a": {
+    "source": "Check people in with a Google Form",
+    "text": "Google Form ਨਾਲ ਲੋਕਾਂ ਦੀ ਹਾਜ਼ਰੀ ਲਗਾਓ",
+    "status": "machine",
+    "context": "contentTypes.list.attendance.description"
+  },
+  "49d2dc07acd9": {
+    "source": "Amazon",
+    "text": "Amazon",
+    "status": "machine",
+    "context": "qrTypes.types.amazon.name"
+  },
+  "d3d1f53cf2cc": {
+    "source": "Open an Amazon product page",
+    "text": "Amazon ਉਤਪਾਦ ਪੇਜ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.amazon.description"
+  },
+  "820763ae11ab": {
+    "source": "Flipkart",
+    "text": "Flipkart",
+    "status": "machine",
+    "context": "qrTypes.types.flipkart.name"
+  },
+  "e7ec6e993e01": {
+    "source": "Open a Flipkart product page",
+    "text": "Flipkart ਉਤਪਾਦ ਪੇਜ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.flipkart.description"
+  },
+  "68e3373a7f76": {
+    "source": "Cal.com",
+    "text": "Cal.com",
+    "status": "machine",
+    "context": "qrTypes.types.calcom.name"
+  },
+  "69b2a1089f85": {
+    "source": "Let people book a meeting with you",
+    "text": "ਲੋਕਾਂ ਨੂੰ ਤੁਹਾਡੇ ਨਾਲ ਮੀਟਿੰਗ ਬੁੱਕ ਕਰਨ ਦਿਓ",
+    "status": "machine",
+    "context": "contentTypes.list.calcom.description"
+  },
+  "fa7d3d951464": {
+    "source": "Pix",
+    "text": "Pix",
+    "status": "machine",
+    "context": "qrTypes.types.pix.name"
+  },
+  "7b46ff8a9488": {
+    "source": "Get paid by Pix from any Brazilian bank",
+    "text": "ਕਿਸੇ ਵੀ ਬ੍ਰਾਜ਼ੀਲੀ ਬੈਂਕ ਤੋਂ Pix ਰਾਹੀਂ ਭੁਗਤਾਨ ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.pix.description"
+  },
+  "2810ba148058": {
+    "source": "SEPA transfer",
+    "text": "SEPA ਟ੍ਰਾਂਸਫ਼ਰ",
+    "status": "machine",
+    "context": "contentTypes.list.sepa.label"
+  },
+  "ede69d3649f9": {
+    "source": "Fill in a euro bank transfer (EPC)",
+    "text": "ਯੂਰੋ ਬੈਂਕ ਟ੍ਰਾਂਸਫ਼ਰ (EPC) ਭਰੋ",
+    "status": "machine",
+    "context": "contentTypes.list.sepa.description"
+  },
+  "5c5af06729d3": {
+    "source": "PayNow",
+    "text": "PayNow",
+    "status": "machine",
+    "context": "qrTypes.types.paynow.name"
+  },
+  "ce2ba3ad6a51": {
+    "source": "Get paid by PayNow in Singapore",
+    "text": "ਸਿੰਗਾਪੁਰ ਵਿੱਚ PayNow ਨਾਲ ਭੁਗਤਾਨ ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.paynow.description"
+  },
+  "a29179a6b7b9": {
+    "source": "PromptPay",
+    "text": "PromptPay",
+    "status": "machine",
+    "context": "qrTypes.types.promptpay.name"
+  },
+  "8bc2d937b480": {
+    "source": "Get paid by PromptPay in Thailand",
+    "text": "ਥਾਈਲੈਂਡ ਵਿੱਚ PromptPay ਨਾਲ ਭੁਗਤਾਨ ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.promptpay.description"
+  },
+  "d3f03ab05542": {
+    "source": "VietQR",
+    "text": "VietQR",
+    "status": "machine",
+    "context": "qrTypes.types.vietqr.name"
+  },
+  "95b3d658ac81": {
+    "source": "Get a bank transfer in Vietnam",
+    "text": "ਵੀਅਤਨਾਮ ਵਿੱਚ ਬੈਂਕ ਟ੍ਰਾਂਸਫ਼ਰ ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.vietqr.description"
+  },
+  "2105f7da1289": {
+    "source": "Cash App",
+    "text": "Cash App",
+    "status": "machine",
+    "context": "qrTypes.types.cashapp.name"
+  },
+  "5c2bdc3e7601": {
+    "source": "Get paid to your $Cashtag",
+    "text": "ਆਪਣੇ $Cashtag 'ਤੇ ਭੁਗਤਾਨ ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.cashapp.description"
+  },
+  "dd53271a2e06": {
+    "source": "Revolut",
+    "text": "Revolut",
+    "status": "machine",
+    "context": "qrTypes.types.revolut.name"
+  },
+  "5a94648461c3": {
+    "source": "Get paid with a revolut.me link",
+    "text": "revolut.me ਲਿੰਕ ਨਾਲ ਭੁਗਤਾਨ ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.revolut.description"
+  },
+  "acdd1e734125": {
+    "source": "Telegram",
+    "text": "Telegram",
+    "status": "machine",
+    "context": "qrTypes.types.telegram.name"
+  },
+  "31d202640cdc": {
+    "source": "Open a Telegram chat, channel or group",
+    "text": "Telegram ਚੈਟ, ਚੈਨਲ ਜਾਂ ਗਰੁੱਪ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.telegram.description"
+  },
+  "1e9806e4227b": {
+    "source": "Signal",
+    "text": "Signal",
+    "status": "machine",
+    "context": "qrTypes.types.signal.name"
+  },
+  "bd7c9436de24": {
+    "source": "Start a Signal chat",
+    "text": "Signal ਚੈਟ ਸ਼ੁਰੂ ਕਰੋ",
+    "status": "machine",
+    "context": "contentTypes.list.signal.description"
+  },
+  "053bc65874ad": {
+    "source": "Discord",
+    "text": "Discord",
+    "status": "machine",
+    "context": "qrTypes.types.discord.name"
+  },
+  "b78506790d9a": {
+    "source": "Invite people to your Discord server",
+    "text": "ਲੋਕਾਂ ਨੂੰ ਆਪਣੇ Discord ਸਰਵਰ 'ਤੇ ਸੱਦੋ",
+    "status": "machine",
+    "context": "contentTypes.list.discord.description"
+  },
+  "81a0d84c9895": {
+    "source": "LINE",
+    "text": "LINE",
+    "status": "machine",
+    "context": "qrTypes.types.line.name"
+  },
+  "29209cbe493e": {
+    "source": "Add you as a friend on LINE",
+    "text": "LINE 'ਤੇ ਤੁਹਾਨੂੰ ਦੋਸਤ ਵਜੋਂ ਜੋੜੋ",
+    "status": "machine",
+    "context": "contentTypes.list.line.description"
+  },
+  "4ed485c71401": {
+    "source": "Bluesky",
+    "text": "Bluesky",
+    "status": "machine",
+    "context": "qrTypes.types.bluesky.name"
+  },
+  "6de0af21d365": {
+    "source": "Open a Bluesky profile",
+    "text": "Bluesky ਪ੍ਰੋਫ਼ਾਈਲ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.bluesky.description"
+  },
+  "a53bdbbb43f0": {
+    "source": "Mastodon",
+    "text": "Mastodon",
+    "status": "machine",
+    "context": "qrTypes.types.mastodon.name"
+  },
+  "eda359459199": {
+    "source": "Open a Mastodon or fediverse profile",
+    "text": "Mastodon ਜਾਂ fediverse ਪ੍ਰੋਫ਼ਾਈਲ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.mastodon.description"
+  },
+  "a731a58c4cf3": {
+    "source": "Twitch",
+    "text": "Twitch",
+    "status": "machine",
+    "context": "qrTypes.types.twitch.name"
+  },
+  "dd82e14a5114": {
+    "source": "Open a Twitch channel",
+    "text": "Twitch ਚੈਨਲ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.twitch.description"
+  },
+  "8506b11e2d83": {
+    "source": "SoundCloud",
+    "text": "SoundCloud",
+    "status": "machine",
+    "context": "qrTypes.types.soundcloud.name"
+  },
+  "e51e2f69221b": {
+    "source": "Play a SoundCloud profile or track",
+    "text": "SoundCloud ਪ੍ਰੋਫ਼ਾਈਲ ਜਾਂ ਟ੍ਰੈਕ ਚਲਾਓ",
+    "status": "machine",
+    "context": "contentTypes.list.soundcloud.description"
+  },
+  "509c517ede79": {
+    "source": "Zoom",
+    "text": "Zoom",
+    "status": "machine",
+    "context": "qrTypes.types.zoom.name"
+  },
+  "0632cec7498a": {
+    "source": "Join a Zoom meeting",
+    "text": "Zoom ਮੀਟਿੰਗ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ",
+    "status": "machine",
+    "context": "contentTypes.list.zoom.description"
+  },
+  "78aeb390abbc": {
+    "source": "Google Meet",
+    "text": "Google Meet",
+    "status": "machine",
+    "context": "qrTypes.types.google-meet.name"
+  },
+  "8370d59ec070": {
+    "source": "Join a Google Meet call",
+    "text": "Google Meet ਕਾਲ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ",
+    "status": "machine",
+    "context": "contentTypes.list.google-meet.description"
+  },
+  "302415affc9a": {
+    "source": "Waze",
+    "text": "Waze",
+    "status": "machine",
+    "context": "qrTypes.types.waze.name"
+  },
+  "8bc07b3a7635": {
+    "source": "Get directions in Waze",
+    "text": "Waze ਵਿੱਚ ਰਸਤਾ ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.waze.description"
+  },
+  "eaa4e0ba3c89": {
+    "source": "Litecoin",
+    "text": "Litecoin",
+    "status": "machine",
+    "context": "qrTypes.types.litecoin.name"
+  },
+  "449a6e9adfab": {
+    "source": "Receive Litecoin to your wallet",
+    "text": "ਆਪਣੇ ਵਾਲਿਟ ਵਿੱਚ Litecoin ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.litecoin.description"
+  },
+  "bbc8f6fd09a9": {
+    "source": "Dogecoin",
+    "text": "Dogecoin",
+    "status": "machine",
+    "context": "qrTypes.types.dogecoin.name"
+  },
+  "89da96767f06": {
+    "source": "Receive Dogecoin to your wallet",
+    "text": "ਆਪਣੇ ਵਾਲਿਟ ਵਿੱਚ Dogecoin ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.dogecoin.description"
+  },
+  "8a9851255d67": {
+    "source": "Bitcoin Cash",
+    "text": "Bitcoin Cash",
+    "status": "machine",
+    "context": "qrTypes.types.bitcoincash.name"
+  },
+  "5dc3583c4af4": {
+    "source": "Receive Bitcoin Cash to your wallet",
+    "text": "ਆਪਣੇ ਵਾਲਿਟ ਵਿੱਚ Bitcoin Cash ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.bitcoincash.description"
+  },
+  "be4b0c384393": {
+    "source": "Solana",
+    "text": "Solana",
+    "status": "machine",
+    "context": "qrTypes.types.solana.name"
+  },
+  "5ac584ff8360": {
+    "source": "Receive SOL with Solana Pay",
+    "text": "Solana Pay ਨਾਲ SOL ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.solana.description"
+  },
+  "089fe32a5314": {
+    "source": "Monero",
+    "text": "Monero",
+    "status": "machine",
+    "context": "qrTypes.types.monero.name"
+  },
+  "4e9dcf898cac": {
+    "source": "Receive Monero to your wallet",
+    "text": "ਆਪਣੇ ਵਾਲਿਟ ਵਿੱਚ Monero ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.monero.description"
+  },
+  "ca7e3d788516": {
+    "source": "MeCard",
+    "text": "MeCard",
+    "status": "machine",
+    "context": "contentTypes.list.mecard.label"
+  },
+  "2b3ec917f669": {
+    "source": "Share a contact in a smaller code than a vCard",
+    "text": "vCard ਨਾਲੋਂ ਛੋਟੇ ਕੋਡ ਵਿੱਚ ਸੰਪਰਕ ਸਾਂਝਾ ਕਰੋ",
+    "status": "machine",
+    "context": "contentTypes.list.mecard.description"
+  },
+  "839a66ffef0c": {
+    "source": "Swiss QR-bill",
+    "text": "Swiss QR-bill",
+    "status": "machine",
+    "context": "contentTypes.list.swiss-qr-bill.label"
+  },
+  "5acf23932a9e": {
+    "source": "Make the payment code of a Swiss QR-bill",
+    "text": "Swiss QR-bill ਦਾ ਭੁਗਤਾਨ ਕੋਡ ਬਣਾਓ",
+    "status": "machine",
+    "context": "contentTypes.list.swiss-qr-bill.description"
+  },
+  "f05f7394225e": {
+    "source": "QR Platba",
+    "text": "QR Platba",
+    "status": "machine",
+    "context": "contentTypes.list.czech-spd.label"
+  },
+  "96af451632f6": {
+    "source": "Get paid by bank transfer in Czechia",
+    "text": "ਚੈਕੀਆ ਵਿੱਚ ਬੈਂਕ ਟ੍ਰਾਂਸਫ਼ਰ ਨਾਲ ਭੁਗਤਾਨ ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.czech-spd.description"
+  },
+  "1e73623015d3": {
+    "source": "Swish",
+    "text": "Swish",
+    "status": "machine",
+    "context": "contentTypes.list.swish.label"
+  },
+  "6d33f419943b": {
+    "source": "Get paid with Swish in Sweden",
+    "text": "ਸਵੀਡਨ ਵਿੱਚ Swish ਨਾਲ ਭੁਗਤਾਨ ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.swish.description"
+  },
+  "1bb63743f5df": {
+    "source": "KHQR",
+    "text": "KHQR",
+    "status": "machine",
+    "context": "contentTypes.list.khqr.label"
+  },
+  "110ded7f4f22": {
+    "source": "Get paid to a Bakong account in Cambodia",
+    "text": "ਕੰਬੋਡੀਆ ਵਿੱਚ Bakong ਖਾਤੇ ਵਿੱਚ ਭੁਗਤਾਨ ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.khqr.description"
+  },
+  "41e68f2cdb38": {
+    "source": "Lightning",
+    "text": "Lightning",
+    "status": "machine",
+    "context": "contentTypes.list.lightning.label"
+  },
+  "b053883a1717": {
+    "source": "Get paid in bitcoin over Lightning",
+    "text": "Lightning ਰਾਹੀਂ bitcoin ਵਿੱਚ ਭੁਗਤਾਨ ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.lightning.description"
+  },
+  "631ff8768671": {
+    "source": "XRP",
+    "text": "XRP",
+    "status": "machine",
+    "context": "contentTypes.list.xrp.label"
+  },
+  "67b5cf5e6a50": {
+    "source": "Receive XRP to your wallet",
+    "text": "ਆਪਣੇ ਵਾਲਿਟ ਵਿੱਚ XRP ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.xrp.description"
+  },
+  "27df28946736": {
+    "source": "Cardano",
+    "text": "Cardano",
+    "status": "machine",
+    "context": "contentTypes.list.cardano.label"
+  },
+  "958894402906": {
+    "source": "Receive ADA to your wallet",
+    "text": "ਆਪਣੇ ਵਾਲਿਟ ਵਿੱਚ ADA ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.cardano.description"
+  },
+  "ffafee3c0575": {
+    "source": "Tron",
+    "text": "Tron",
+    "status": "machine",
+    "context": "contentTypes.list.tron.label"
+  },
+  "6b6329dbda8d": {
+    "source": "Share your Tron address for TRX or USDT",
+    "text": "TRX ਜਾਂ USDT ਲਈ ਆਪਣਾ Tron ਪਤਾ ਸਾਂਝਾ ਕਰੋ",
+    "status": "machine",
+    "context": "contentTypes.list.tron.description"
+  },
+  "1a4219fe5e60": {
+    "source": "TON",
+    "text": "TON",
+    "status": "machine",
+    "context": "contentTypes.list.ton.label"
+  },
+  "3d455c78ae36": {
+    "source": "Receive TON or USDT on TON",
+    "text": "TON 'ਤੇ TON ਜਾਂ USDT ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.ton.description"
+  },
+  "9651c62eb76d": {
+    "source": "Stellar",
+    "text": "Stellar",
+    "status": "machine",
+    "context": "contentTypes.list.stellar.label"
+  },
+  "001774bb1ca3": {
+    "source": "Receive XLM or USDC on Stellar",
+    "text": "Stellar 'ਤੇ XLM ਜਾਂ USDC ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.stellar.description"
+  },
+  "9a523eddafc6": {
+    "source": "Messenger",
+    "text": "Messenger",
+    "status": "machine",
+    "context": "contentTypes.list.messenger.label"
+  },
+  "8bc2e9451ce0": {
+    "source": "Start a Messenger chat with you",
+    "text": "ਤੁਹਾਡੇ ਨਾਲ Messenger ਚੈਟ ਸ਼ੁਰੂ ਕਰੋ",
+    "status": "machine",
+    "context": "contentTypes.list.messenger.description"
+  },
+  "2db2c27ad99b": {
+    "source": "Viber",
+    "text": "Viber",
+    "status": "machine",
+    "context": "contentTypes.list.viber.label"
+  },
+  "127559d99e2e": {
+    "source": "Open a Viber business chat or community",
+    "text": "Viber Business ਚੈਟ ਜਾਂ ਕਮਿਊਨਿਟੀ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.viber.description"
+  },
+  "216924fd2e69": {
+    "source": "KakaoTalk",
+    "text": "KakaoTalk",
+    "status": "machine",
+    "context": "contentTypes.list.kakaotalk.label"
+  },
+  "b39f1ec3ccd1": {
+    "source": "Open a KakaoTalk open chat or channel",
+    "text": "KakaoTalk ਖੁੱਲ੍ਹੀ ਚੈਟ ਜਾਂ ਚੈਨਲ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.kakaotalk.description"
+  },
+  "8f9500d52394": {
+    "source": "Zalo",
+    "text": "Zalo",
+    "status": "machine",
+    "context": "contentTypes.list.zalo.label"
+  },
+  "4847482adcf9": {
+    "source": "Open a Zalo Official Account or group",
+    "text": "Zalo Official Account ਜਾਂ ਗਰੁੱਪ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.zalo.description"
+  },
+  "465047c17854": {
+    "source": "FaceTime",
+    "text": "FaceTime",
+    "status": "machine",
+    "context": "contentTypes.list.facetime.label"
+  },
+  "4f153691a034": {
+    "source": "Start a FaceTime call",
+    "text": "FaceTime ਕਾਲ ਸ਼ੁਰੂ ਕਰੋ",
+    "status": "machine",
+    "context": "contentTypes.list.facetime.description"
+  },
+  "a7b52b269a23": {
+    "source": "Microsoft Teams",
+    "text": "Microsoft Teams",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-teams.label"
+  },
+  "3d13b14cfef7": {
+    "source": "Join a Teams meeting or start a chat",
+    "text": "Teams ਮੀਟਿੰਗ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ ਜਾਂ ਚੈਟ ਸ਼ੁਰੂ ਕਰੋ",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-teams.description"
+  },
+  "382c1b2987d4": {
+    "source": "Webex",
+    "text": "Webex",
+    "status": "machine",
+    "context": "contentTypes.list.webex.label"
+  },
+  "651115a0e158": {
+    "source": "Join a Webex meeting",
+    "text": "Webex ਮੀਟਿੰਗ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ",
+    "status": "machine",
+    "context": "contentTypes.list.webex.description"
+  },
+  "f7b8dd5ece88": {
+    "source": "Calendly",
+    "text": "Calendly",
+    "status": "machine",
+    "context": "contentTypes.list.calendly.label"
+  },
+  "b51ffd6c5b56": {
+    "source": "Let people book time with you",
+    "text": "ਲੋਕਾਂ ਨੂੰ ਤੁਹਾਡੇ ਨਾਲ ਸਮਾਂ ਬੁੱਕ ਕਰਨ ਦਿਓ",
+    "status": "machine",
+    "context": "contentTypes.list.calendly.description"
+  },
+  "343856a7c4d7": {
+    "source": "Google Classroom",
+    "text": "Google Classroom",
+    "status": "machine",
+    "context": "contentTypes.list.google-classroom.label"
+  },
+  "a0b88730be29": {
+    "source": "Invite students to a class",
+    "text": "ਵਿਦਿਆਰਥੀਆਂ ਨੂੰ ਕਲਾਸ ਵਿੱਚ ਸੱਦੋ",
+    "status": "machine",
+    "context": "contentTypes.list.google-classroom.description"
+  },
+  "7f607b65bde0": {
+    "source": "VK",
+    "text": "VK",
+    "status": "machine",
+    "context": "contentTypes.list.vk.label"
+  },
+  "4eb6770af4f6": {
+    "source": "Open a VK profile, page or group",
+    "text": "VK ਪ੍ਰੋਫ਼ਾਈਲ, ਪੇਜ ਜਾਂ ਗਰੁੱਪ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.vk.description"
+  },
+  "5b16689ed91a": {
+    "source": "Weibo",
+    "text": "Weibo",
+    "status": "machine",
+    "context": "contentTypes.list.weibo.label"
+  },
+  "5f9443faa00a": {
+    "source": "Open a Weibo profile",
+    "text": "Weibo ਪ੍ਰੋਫ਼ਾਈਲ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.weibo.description"
+  },
+  "3ce8b7c75edc": {
+    "source": "Tumblr",
+    "text": "Tumblr",
+    "status": "machine",
+    "context": "contentTypes.list.tumblr.label"
+  },
+  "4e5c671bbb96": {
+    "source": "Open a Tumblr blog",
+    "text": "Tumblr ਬਲੌਗ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.tumblr.description"
+  },
+  "8e588cd18774": {
+    "source": "Medium",
+    "text": "Medium",
+    "status": "machine",
+    "context": "contentTypes.list.medium.label"
+  },
+  "34700bc18214": {
+    "source": "Open a Medium profile or story",
+    "text": "Medium ਪ੍ਰੋਫ਼ਾਈਲ ਜਾਂ ਕਹਾਣੀ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.medium.description"
+  },
+  "8c339ec81c3e": {
+    "source": "Substack",
+    "text": "Substack",
+    "status": "machine",
+    "context": "contentTypes.list.substack.label"
+  },
+  "5c84a14e63b0": {
+    "source": "Open a Substack newsletter",
+    "text": "Substack ਨਿਊਜ਼ਲੈਟਰ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.substack.description"
+  },
+  "f911e414cf6b": {
+    "source": "GitHub",
+    "text": "GitHub",
+    "status": "machine",
+    "context": "contentTypes.list.github.label"
+  },
+  "d61a83c4cae9": {
+    "source": "Open a GitHub profile or repository",
+    "text": "GitHub ਪ੍ਰੋਫ਼ਾਈਲ ਜਾਂ ਰਿਪੋਜ਼ਿਟਰੀ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.github.description"
+  },
+  "ad21424a84d7": {
+    "source": "Behance",
+    "text": "Behance",
+    "status": "machine",
+    "context": "contentTypes.list.behance.label"
+  },
+  "6246bf5d9570": {
+    "source": "Open a Behance portfolio",
+    "text": "Behance ਪੋਰਟਫ਼ੋਲੀਓ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.behance.description"
+  },
+  "61bce589e672": {
+    "source": "Dribbble",
+    "text": "Dribbble",
+    "status": "machine",
+    "context": "contentTypes.list.dribbble.label"
+  },
+  "ee0902dedd27": {
+    "source": "Open a Dribbble portfolio",
+    "text": "Dribbble ਪੋਰਟਫ਼ੋਲੀਓ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.dribbble.description"
+  },
+  "2339a2623267": {
+    "source": "Linktree",
+    "text": "Linktree",
+    "status": "machine",
+    "context": "contentTypes.list.linktree.label"
+  },
+  "c36a62ec05ac": {
+    "source": "Open your Linktree page",
+    "text": "ਆਪਣਾ Linktree ਪੇਜ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.linktree.description"
+  },
+  "eec736f63bbb": {
+    "source": "Patreon",
+    "text": "Patreon",
+    "status": "machine",
+    "context": "contentTypes.list.patreon.label"
+  },
+  "d990a359dba9": {
+    "source": "Open a Patreon creator page",
+    "text": "Patreon ਕਰੀਏਟਰ ਪੇਜ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.patreon.description"
+  },
+  "76c38e42cf40": {
+    "source": "Ko-fi",
+    "text": "Ko-fi",
+    "status": "machine",
+    "context": "contentTypes.list.kofi.label"
+  },
+  "03f20f7907bc": {
+    "source": "Get tips on your Ko-fi page",
+    "text": "ਆਪਣੇ Ko-fi ਪੇਜ 'ਤੇ ਟਿਪ ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.kofi.description"
+  },
+  "50a0dd1c115d": {
+    "source": "Buy Me a Coffee",
+    "text": "Buy Me a Coffee",
+    "status": "machine",
+    "context": "contentTypes.list.buymeacoffee.label"
+  },
+  "cb2d6fb0e8f2": {
+    "source": "Get tips on your Buy Me a Coffee page",
+    "text": "ਆਪਣੇ Buy Me a Coffee ਪੇਜ 'ਤੇ ਟਿਪ ਲਓ",
+    "status": "machine",
+    "context": "contentTypes.list.buymeacoffee.description"
+  },
+  "3b00b32d64af": {
+    "source": "Apple Music",
+    "text": "Apple Music",
+    "status": "machine",
+    "context": "contentTypes.list.apple-music.label"
+  },
+  "d12f244b2b95": {
+    "source": "Play a song, album or playlist",
+    "text": "ਗਾਣਾ, ਐਲਬਮ ਜਾਂ ਪਲੇਲਿਸਟ ਚਲਾਓ",
+    "status": "machine",
+    "context": "contentTypes.list.apple-music.description"
+  },
+  "6921a7cac539": {
+    "source": "YouTube Music",
+    "text": "YouTube Music",
+    "status": "machine",
+    "context": "contentTypes.list.youtube-music.label"
+  },
+  "40dd3b330ddf": {
+    "source": "Apple Podcasts",
+    "text": "Apple Podcasts",
+    "status": "machine",
+    "context": "contentTypes.list.apple-podcasts.label"
+  },
+  "37ad409c6b53": {
+    "source": "Open a podcast or episode",
+    "text": "ਪੌਡਕਾਸਟ ਜਾਂ ਐਪੀਸੋਡ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.apple-podcasts.description"
+  },
+  "2faf9cfdecef": {
+    "source": "Amazon Music",
+    "text": "Amazon Music",
+    "status": "machine",
+    "context": "contentTypes.list.amazon-music.label"
+  },
+  "4997d093758b": {
+    "source": "Deezer",
+    "text": "Deezer",
+    "status": "machine",
+    "context": "contentTypes.list.deezer.label"
+  },
+  "01bec391e74c": {
+    "source": "Play a track, album or playlist",
+    "text": "ਟ੍ਰੈਕ, ਐਲਬਮ ਜਾਂ ਪਲੇਲਿਸਟ ਚਲਾਓ",
+    "status": "machine",
+    "context": "contentTypes.list.deezer.description"
+  },
+  "0f622ac0d050": {
+    "source": "TIDAL",
+    "text": "TIDAL",
+    "status": "machine",
+    "context": "contentTypes.list.tidal.label"
+  },
+  "088f5f25925f": {
+    "source": "Bandcamp",
+    "text": "Bandcamp",
+    "status": "machine",
+    "context": "contentTypes.list.bandcamp.label"
+  },
+  "892c3420832c": {
+    "source": "Open an artist, album or track",
+    "text": "ਕਲਾਕਾਰ, ਐਲਬਮ ਜਾਂ ਟ੍ਰੈਕ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.bandcamp.description"
+  },
+  "507e98c562e1": {
+    "source": "Google Docs",
+    "text": "Google Docs",
+    "status": "machine",
+    "context": "contentTypes.list.google-docs.label"
+  },
+  "5be83e1c47ff": {
+    "source": "Open a shared Google Doc",
+    "text": "ਸਾਂਝਾ ਕੀਤਾ Google Doc ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.google-docs.description"
+  },
+  "f109802a741f": {
+    "source": "Google Sheets",
+    "text": "Google Sheets",
+    "status": "machine",
+    "context": "contentTypes.list.google-sheets.label"
+  },
+  "2be210d8ffba": {
+    "source": "Open a shared spreadsheet",
+    "text": "ਸਾਂਝੀ ਸਪ੍ਰੈਡਸ਼ੀਟ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.google-sheets.description"
+  },
+  "6da41d861102": {
+    "source": "Google Slides",
+    "text": "Google Slides",
+    "status": "machine",
+    "context": "contentTypes.list.google-slides.label"
+  },
+  "bfcf6a4e1f4f": {
+    "source": "Open a shared presentation",
+    "text": "ਸਾਂਝੀ ਪੇਸ਼ਕਾਰੀ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.google-slides.description"
+  },
+  "805259086913": {
+    "source": "Google Forms",
+    "text": "Google Forms",
+    "status": "machine",
+    "context": "contentTypes.list.google-forms.label"
+  },
+  "f151e09bdf83": {
+    "source": "Open a Google Form",
+    "text": "Google Form ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.google-forms.description"
+  },
+  "7645f2073fc8": {
+    "source": "Microsoft Forms",
+    "text": "Microsoft Forms",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-forms.label"
+  },
+  "715275c8faa6": {
+    "source": "Open a Microsoft Form",
+    "text": "Microsoft Form ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.microsoft-forms.description"
+  },
+  "73bcfe98830b": {
+    "source": "Notion",
+    "text": "Notion",
+    "status": "machine",
+    "context": "contentTypes.list.notion.label"
+  },
+  "66b41a05a1ff": {
+    "source": "Open a public Notion page",
+    "text": "ਜਨਤਕ Notion ਪੇਜ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.notion.description"
+  },
+  "2f73335c712c": {
+    "source": "Canva",
+    "text": "Canva",
+    "status": "machine",
+    "context": "contentTypes.list.canva.label"
+  },
+  "9b7356ae852d": {
+    "source": "Open a shared Canva design",
+    "text": "ਸਾਂਝਾ ਕੀਤਾ Canva ਡਿਜ਼ਾਈਨ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.canva.description"
+  },
+  "c4424d160bca": {
+    "source": "App Store",
+    "text": "App Store",
+    "status": "machine",
+    "context": "contentTypes.list.app-store.label"
+  },
+  "ea863e47112e": {
+    "source": "Open an iPhone app's App Store page",
+    "text": "iPhone ਐਪ ਦਾ App Store ਪੇਜ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.app-store.description"
+  },
+  "027b1684683a": {
+    "source": "Google Play",
+    "text": "Google Play",
+    "status": "machine",
+    "context": "contentTypes.list.google-play.label"
+  },
+  "4e12b2035297": {
+    "source": "Open an Android app's Google Play page",
+    "text": "Android ਐਪ ਦਾ Google Play ਪੇਜ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.google-play.description"
+  },
+  "d384fa236a1f": {
+    "source": "Tripadvisor",
+    "text": "Tripadvisor",
+    "status": "machine",
+    "context": "contentTypes.list.tripadvisor.label"
+  },
+  "5251ecd50939": {
+    "source": "Open your Tripadvisor listing",
+    "text": "ਆਪਣੀ Tripadvisor ਲਿਸਟਿੰਗ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.tripadvisor.description"
+  },
+  "26abcb97dbdd": {
+    "source": "Trustpilot",
+    "text": "Trustpilot",
+    "status": "machine",
+    "context": "contentTypes.list.trustpilot.label"
+  },
+  "cc1c9c901110": {
+    "source": "Ask customers for a Trustpilot review",
+    "text": "ਗਾਹਕਾਂ ਤੋਂ Trustpilot ਰਿਵਿਊ ਮੰਗੋ",
+    "status": "machine",
+    "context": "contentTypes.list.trustpilot.description"
+  },
+  "893919d40bac": {
+    "source": "Yelp",
+    "text": "Yelp",
+    "status": "machine",
+    "context": "contentTypes.list.yelp.label"
+  },
+  "6c9fe4ad62aa": {
+    "source": "Open your Yelp business page",
+    "text": "ਆਪਣਾ Yelp Business ਪੇਜ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.yelp.description"
+  },
+  "1d927621f532": {
+    "source": "Airbnb",
+    "text": "Airbnb",
+    "status": "machine",
+    "context": "contentTypes.list.airbnb.label"
+  },
+  "a33bb31179a5": {
+    "source": "Open an Airbnb listing or experience",
+    "text": "Airbnb ਲਿਸਟਿੰਗ ਜਾਂ ਤਜਰਬਾ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.airbnb.description"
+  },
+  "14bb3cc7d001": {
+    "source": "Booking.com",
+    "text": "Booking.com",
+    "status": "machine",
+    "context": "contentTypes.list.booking-com.label"
+  },
+  "4ffbeae0492e": {
+    "source": "Open your Booking.com property page",
+    "text": "ਆਪਣਾ Booking.com ਜਾਇਦਾਦ ਪੇਜ ਖੋਲ੍ਹੋ",
+    "status": "machine",
+    "context": "contentTypes.list.booking-com.description"
+  },
+  "f74c0be05e82": {
+    "source": "Calendar event",
+    "text": "ਕੈਲੰਡਰ ਈਵੈਂਟ",
+    "status": "machine",
+    "context": "contentTypes.list.calendar-event.label"
+  },
+  "391b4900f8cd": {
+    "source": "Add an event to the scanner's calendar",
+    "text": "ਸਕੈਨ ਕਰਨ ਵਾਲੇ ਦੇ ਕੈਲੰਡਰ ਵਿੱਚ ਈਵੈਂਟ ਜੋੜੋ",
+    "status": "machine",
+    "context": "contentTypes.list.calendar-event.description"
+  },
+  "76327dec9ae3": {
+    "source": "Popular",
+    "text": "ਮਸ਼ਹੂਰ",
+    "status": "machine",
+    "context": "contentTypes.groups.popular.label"
+  },
+  "b307203708c8": {
+    "source": "Links & files",
+    "text": "ਲਿੰਕ ਤੇ ਫ਼ਾਈਲਾਂ",
+    "status": "machine",
+    "context": "contentTypes.groups.links.label"
+  },
+  "9c4e1630ebb0": {
+    "source": "Contact & connect",
+    "text": "ਸੰਪਰਕ ਤੇ ਜੁੜੋ",
+    "status": "machine",
+    "context": "contentTypes.groups.connect.label"
+  },
+  "7a781ff80909": {
+    "source": "Social & media",
+    "text": "ਸੋਸ਼ਲ ਤੇ ਮੀਡੀਆ",
+    "status": "machine",
+    "context": "contentTypes.groups.social.label"
+  },
+  "b61fa44e6c70": {
+    "source": "Music & podcasts",
+    "text": "ਸੰਗੀਤ ਤੇ ਪੌਡਕਾਸਟ",
+    "status": "machine",
+    "context": "contentTypes.groups.music.label"
+  },
+  "76f68a75f01e": {
+    "source": "Business",
+    "text": "Business",
+    "status": "machine",
+    "context": "templates.business.label"
+  },
+  "632e1c583941": {
+    "source": "Payments",
+    "text": "ਭੁਗਤਾਨ",
+    "status": "machine",
+    "context": "qrTypes.groups.payments.title"
+  },
+  "df12b8f89b61": {
+    "source": "Crypto",
+    "text": "ਕ੍ਰਿਪਟੋ",
+    "status": "machine",
+    "context": "contentTypes.groups.crypto.label"
+  },
+  "b5b68f9d45ff": {
+    "source": "Shopping",
+    "text": "ਖ਼ਰੀਦਦਾਰੀ",
+    "status": "machine",
+    "context": "qrTypes.groups.shopping.title"
+  },
+  "4a9d8bf8bbf2": {
+    "source": "MCP (Model Context Protocol) lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image in the chat.",
+    "text": "MCP (Model Context Protocol) AI ਸਹਾਇਕਾਂ ਨੂੰ ਬਾਹਰੀ ਟੂਲ ਵਰਤਣ ਦਿੰਦਾ ਹੈ। QRdx ਨੂੰ ਇੱਕ ਵਾਰ ਜੋੜੋ, ਸੌਖੇ ਸ਼ਬਦਾਂ ਵਿੱਚ QR ਕੋਡ ਮੰਗੋ, ਤੇ ਤਸਵੀਰ ਚੈਟ ਵਿੱਚ ਲਓ।",
+    "status": "machine",
+    "context": "mcp.intro"
+  },
+  "297a1a709219": {
+    "source": "Add the server",
+    "text": "ਸਰਵਰ ਜੋੜੋ",
+    "status": "machine",
+    "context": "integrations.entries.claude-code.steps.0.title"
+  },
+  "a6f01d2a53d1": {
+    "source": "One command or a few lines of config in Claude, Cursor, VS Code or any other MCP app. No account or API key.",
+    "text": "Claude, Cursor, VS Code ਜਾਂ ਕਿਸੇ ਹੋਰ MCP ਐਪ ਵਿੱਚ ਇੱਕ ਕਮਾਂਡ ਜਾਂ ਕਨਫ਼ਿਗ ਦੀਆਂ ਕੁਝ ਲਾਈਨਾਂ। ਕੋਈ ਖਾਤਾ ਜਾਂ API ਕੁੰਜੀ ਨਹੀਂ।",
+    "status": "machine",
+    "context": "mcp.steps.0.body"
+  },
+  "d1fb89b70dcf": {
+    "source": "Ask your assistant",
+    "text": "ਆਪਣੇ ਸਹਾਇਕ ਨੂੰ ਕਹੋ",
+    "status": "machine",
+    "context": "mcp.steps.1.title"
+  },
+  "2daffec00b4d": {
+    "source": "In plain words: the link or details to encode, colors and shape. It picks the right QRdx tool.",
+    "text": "ਸੌਖੇ ਸ਼ਬਦਾਂ ਵਿੱਚ: ਐਨਕੋਡ ਕਰਨ ਲਈ ਲਿੰਕ ਜਾਂ ਵੇਰਵੇ, ਰੰਗ ਤੇ ਆਕਾਰ। ਉਹ ਸਹੀ QRdx ਟੂਲ ਚੁਣਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.steps.1.body"
+  },
+  "bdd0db52b187": {
+    "source": "Get a QR code back",
+    "text": "QR ਕੋਡ ਵਾਪਸ ਲਓ",
+    "status": "machine",
+    "context": "mcp.steps.2.title"
+  },
+  "12cf56c91b9e": {
+    "source": "A PNG image in the chat, plus SVG, PNG, WebP, TIFF and EPS links ready for Markdown, HTML or print. Apps that support MCP Apps also show the code as a card you can save or open in the editor.",
+    "text": "ਚੈਟ ਵਿੱਚ PNG ਤਸਵੀਰ, ਨਾਲ ਹੀ Markdown, HTML ਜਾਂ ਛਪਾਈ ਲਈ ਤਿਆਰ SVG, PNG, WebP, TIFF ਤੇ EPS ਲਿੰਕ। MCP Apps ਦਾ ਸਮਰਥਨ ਕਰਨ ਵਾਲੀਆਂ ਐਪਸ ਕੋਡ ਨੂੰ ਕਾਰਡ ਵਜੋਂ ਵੀ ਦਿਖਾਉਂਦੀਆਂ ਹਨ ਜਿਸਨੂੰ ਤੁਸੀਂ ਸੇਵ ਕਰ ਸਕਦੇ ਹੋ ਜਾਂ ਐਡੀਟਰ ਵਿੱਚ ਖੋਲ੍ਹ ਸਕਦੇ ਹੋ।",
+    "status": "machine",
+    "context": "mcp.steps.2.body"
+  },
+  "113e5d053802": {
+    "source": "Design a QR code",
+    "text": "QR ਕੋਡ ਡਿਜ਼ਾਈਨ ਕਰੋ",
+    "status": "machine",
+    "context": "mcp.tools.0.title"
+  },
+  "37af010c5c5d": {
+    "source": "Any content type, styled and repaired until it scans Great.",
+    "text": "ਕੋਈ ਵੀ ਸਮੱਗਰੀ ਕਿਸਮ, ਸਟਾਈਲ ਕੀਤੀ ਤੇ ਠੀਕ ਕੀਤੀ ਜਦੋਂ ਤੱਕ ਉਹ ਵਧੀਆ ਸਕੈਨ ਨਾ ਹੋਵੇ।",
+    "status": "machine",
+    "context": "mcp.tools.0.summary"
+  },
+  "f58610704fe0": {
+    "source": "Any content type (link, Wi-Fi, contact, payment, social and more) with the style your assistant picks: colours and gradients, shapes, a frame with its text or a community frame, a border, a logo icon. Can start from a built-in theme or a community item. Validates the content like the editor, checks the scan score and repairs the style until it is Great. Returns the score, what changed, the style JSON, a playground link, a PNG and the SVG.",
+    "text": "ਕੋਈ ਵੀ ਸਮੱਗਰੀ ਕਿਸਮ (ਲਿੰਕ, Wi-Fi, ਸੰਪਰਕ, ਭੁਗਤਾਨ, ਸੋਸ਼ਲ ਤੇ ਹੋਰ) ਤੁਹਾਡੇ ਸਹਾਇਕ ਦੀ ਚੁਣੀ ਸਟਾਈਲ ਨਾਲ: ਰੰਗ ਤੇ ਗ੍ਰੇਡੀਐਂਟ, ਆਕਾਰ, ਆਪਣੇ ਟੈਕਸਟ ਵਾਲਾ ਫ਼ਰੇਮ ਜਾਂ ਕਮਿਊਨਿਟੀ ਫ਼ਰੇਮ, ਬਾਰਡਰ, ਲੋਗੋ ਆਈਕਨ। ਬਿਲਟ-ਇਨ ਥੀਮ ਜਾਂ ਕਮਿਊਨਿਟੀ ਆਈਟਮ ਤੋਂ ਸ਼ੁਰੂ ਕਰ ਸਕਦਾ ਹੈ। ਐਡੀਟਰ ਵਾਂਗ ਸਮੱਗਰੀ ਦੀ ਜਾਂਚ ਕਰਦਾ ਹੈ, ਸਕੈਨ ਸਕੋਰ ਵੇਖਦਾ ਹੈ ਤੇ ਸਟਾਈਲ ਨੂੰ ਉਦੋਂ ਤੱਕ ਠੀਕ ਕਰਦਾ ਹੈ ਜਦੋਂ ਤੱਕ ਉਹ ਵਧੀਆ ਨਾ ਹੋ ਜਾਵੇ। ਸਕੋਰ, ਕੀ ਬਦਲਿਆ, ਸਟਾਈਲ JSON, ਪਲੇਗ੍ਰਾਉਂਡ ਲਿੰਕ, PNG ਤੇ SVG ਵਾਪਸ ਕਰਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.tools.0.description"
+  },
+  "2a34be3a488d": {
+    "source": "List design options",
+    "text": "ਡਿਜ਼ਾਈਨ ਵਿਕਲਪਾਂ ਦੀ ਸੂਚੀ",
+    "status": "machine",
+    "context": "mcp.tools.1.title"
+  },
+  "6e15f7e79b07": {
+    "source": "Every value design_qr accepts, from content types to themes.",
+    "text": "design_qr ਜੋ ਵੀ ਮੁੱਲ ਲੈਂਦਾ ਹੈ, ਸਮੱਗਰੀ ਕਿਸਮਾਂ ਤੋਂ ਥੀਮਾਂ ਤੱਕ।",
+    "status": "machine",
+    "context": "mcp.tools.1.summary"
+  },
+  "256903128f5e": {
+    "source": "Every value design_qr accepts: content types and their fields, shapes, frames, borders, logo icons, built-in themes, error correction levels and limits.",
+    "text": "design_qr ਜੋ ਵੀ ਮੁੱਲ ਲੈਂਦਾ ਹੈ: ਸਮੱਗਰੀ ਕਿਸਮਾਂ ਤੇ ਉਹਨਾਂ ਦੇ ਫ਼ੀਲਡ, ਆਕਾਰ, ਫ਼ਰੇਮ, ਬਾਰਡਰ, ਲੋਗੋ ਆਈਕਨ, ਬਿਲਟ-ਇਨ ਥੀਮ, ਗਲਤੀ ਸੁਧਾਰ ਪੱਧਰ ਤੇ ਸੀਮਾਵਾਂ।",
+    "status": "machine",
+    "context": "mcp.tools.1.description"
+  },
+  "b594fd5e0499": {
+    "source": "Generate a QR code",
+    "text": "QR ਕੋਡ ਬਣਾਓ",
+    "status": "machine",
+    "context": "mcp.tools.2.title"
+  },
+  "7e8302b92baa": {
+    "source": "Renders a code with PNG, SVG, WebP, TIFF and EPS links.",
+    "text": "PNG, SVG, WebP, TIFF ਤੇ EPS ਲਿੰਕਾਂ ਨਾਲ ਕੋਡ ਰੈਂਡਰ ਕਰਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.tools.2.summary"
+  },
+  "2ba0fda106c0": {
+    "source": "Renders the code and returns a PNG image plus public SVG, PNG, WebP, TIFF and EPS image URLs ready for Markdown, HTML or print. Takes the image API options: colors or gradients, body, eye and dot shapes, error correction, margin, a border, a frame and a logo icon, or a whole style from design_qr. Set include_svg for the SVG markup.",
+    "text": "ਕੋਡ ਰੈਂਡਰ ਕਰਦਾ ਹੈ ਤੇ PNG ਤਸਵੀਰ ਨਾਲ ਜਨਤਕ SVG, PNG, WebP, TIFF ਤੇ EPS ਤਸਵੀਰ URL ਵਾਪਸ ਕਰਦਾ ਹੈ ਜੋ Markdown, HTML ਜਾਂ ਛਪਾਈ ਲਈ ਤਿਆਰ ਹਨ। ਤਸਵੀਰ API ਵਿਕਲਪ ਲੈਂਦਾ ਹੈ: ਰੰਗ ਜਾਂ ਗ੍ਰੇਡੀਐਂਟ, ਬਾਡੀ, ਅੱਖ ਤੇ ਬਿੰਦੀ ਦੇ ਆਕਾਰ, ਗਲਤੀ ਸੁਧਾਰ, ਮਾਰਜਨ, ਬਾਰਡਰ, ਫ਼ਰੇਮ ਤੇ ਲੋਗੋ ਆਈਕਨ, ਜਾਂ design_qr ਤੋਂ ਪੂਰੀ ਸਟਾਈਲ। SVG ਮਾਰਕਅੱਪ ਲਈ include_svg ਸੈੱਟ ਕਰੋ।",
+    "status": "machine",
+    "context": "mcp.tools.2.description"
+  },
+  "9eb7c5a18750": {
+    "source": "Create a dynamic code",
+    "text": "ਡਾਇਨਾਮਿਕ ਕੋਡ ਬਣਾਓ",
+    "status": "machine",
+    "context": "mcp.tools.3.title"
+  },
+  "46515109c9c5": {
+    "source": "A code with a short link you can point elsewhere later.",
+    "text": "ਛੋਟੇ ਲਿੰਕ ਵਾਲਾ ਕੋਡ ਜਿਸਨੂੰ ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਹੋਰ ਥਾਂ ਵੱਲ ਮੋੜ ਸਕਦੇ ਹੋ।",
+    "status": "machine",
+    "context": "mcp.tools.3.summary"
+  },
+  "08fc1b093feb": {
+    "source": "A dynamic QR code in your QRdx workspace: it holds a short link, so where it goes can change after printing, and its scans are counted. Returns the short link, the code as a PNG and a link to it in your dashboard. Your app asks you to sign in to QRdx the first time; plan limits apply as in the dashboard.",
+    "text": "ਤੁਹਾਡੇ QRdx ਵਰਕਸਪੇਸ ਵਿੱਚ ਡਾਇਨਾਮਿਕ QR ਕੋਡ: ਇਸ ਵਿੱਚ ਛੋਟਾ ਲਿੰਕ ਹੁੰਦਾ ਹੈ, ਇਸ ਲਈ ਛਪਾਈ ਤੋਂ ਬਾਅਦ ਇਹ ਕਿੱਥੇ ਜਾਂਦਾ ਹੈ ਬਦਲਿਆ ਜਾ ਸਕਦਾ ਹੈ, ਤੇ ਇਸਦੇ ਸਕੈਨ ਗਿਣੇ ਜਾਂਦੇ ਹਨ। ਛੋਟਾ ਲਿੰਕ, PNG ਵਜੋਂ ਕੋਡ ਤੇ ਤੁਹਾਡੇ ਡੈਸ਼ਬੋਰਡ ਵਿੱਚ ਇਸਦਾ ਲਿੰਕ ਵਾਪਸ ਕਰਦਾ ਹੈ। ਤੁਹਾਡੀ ਐਪ ਪਹਿਲੀ ਵਾਰ ਤੁਹਾਨੂੰ QRdx ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰਨ ਲਈ ਕਹਿੰਦੀ ਹੈ; ਡੈਸ਼ਬੋਰਡ ਵਾਂਗ ਪਲਾਨ ਸੀਮਾਵਾਂ ਲਾਗੂ ਹੁੰਦੀਆਂ ਹਨ।",
+    "status": "machine",
+    "context": "mcp.tools.3.description"
+  },
+  "cdc1d6d9d4f0": {
+    "source": "Change where a code goes",
+    "text": "ਕੋਡ ਕਿੱਥੇ ਜਾਂਦਾ ਹੈ ਬਦਲੋ",
+    "status": "machine",
+    "context": "mcp.tools.4.title"
+  },
+  "5feafc794c20": {
+    "source": "Points a dynamic code at a new address; the print stays.",
+    "text": "ਡਾਇਨਾਮਿਕ ਕੋਡ ਨੂੰ ਨਵੇਂ ਪਤੇ ਵੱਲ ਮੋੜਦਾ ਹੈ; ਛਪਾਈ ਉਵੇਂ ਰਹਿੰਦੀ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.tools.4.summary"
+  },
+  "0661b43aeabf": {
+    "source": "Points one of your dynamic codes at a new address. The printed code stays the same. The new address is checked like a new code's.",
+    "text": "ਤੁਹਾਡੇ ਇੱਕ ਡਾਇਨਾਮਿਕ ਕੋਡ ਨੂੰ ਨਵੇਂ ਪਤੇ ਵੱਲ ਮੋੜਦਾ ਹੈ। ਛਪਿਆ ਕੋਡ ਉਹੀ ਰਹਿੰਦਾ ਹੈ। ਨਵਾਂ ਪਤਾ ਨਵੇਂ ਕੋਡ ਵਾਂਗ ਜਾਂਚਿਆ ਜਾਂਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.tools.4.description"
+  },
+  "23eba5aaddf4": {
+    "source": "Scan stats",
+    "text": "ਸਕੈਨ ਅੰਕੜੇ",
+    "status": "machine",
+    "context": "mcp.tools.5.title"
+  },
+  "a54f056bbc7c": {
+    "source": "Scans, visitors, top countries and devices for one code.",
+    "text": "ਇੱਕ ਕੋਡ ਲਈ ਸਕੈਨ, ਸੈਲਾਨੀ, ਸਿਖਰਲੇ ਦੇਸ਼ ਤੇ ਡਿਵਾਈਸਾਂ।",
+    "status": "machine",
+    "context": "mcp.tools.5.summary"
+  },
+  "4ef922d54917": {
+    "source": "Scans and unique visitors for one of your dynamic codes over a range your plan keeps, with the top countries, devices and scans per day. Never single scans or precise locations.",
+    "text": "ਤੁਹਾਡੇ ਪਲਾਨ ਵੱਲੋਂ ਰੱਖੀ ਮਿਆਦ ਵਿੱਚ ਤੁਹਾਡੇ ਇੱਕ ਡਾਇਨਾਮਿਕ ਕੋਡ ਲਈ ਸਕੈਨ ਤੇ ਵਿਲੱਖਣ ਸੈਲਾਨੀ, ਸਿਖਰਲੇ ਦੇਸ਼ਾਂ, ਡਿਵਾਈਸਾਂ ਤੇ ਪ੍ਰਤੀ ਦਿਨ ਸਕੈਨਾਂ ਸਮੇਤ। ਕਦੇ ਵੀ ਇਕੱਲੇ ਸਕੈਨ ਜਾਂ ਸਟੀਕ ਟਿਕਾਣੇ ਨਹੀਂ।",
+    "status": "machine",
+    "context": "mcp.tools.5.description"
+  },
+  "43fadb385cd8": {
+    "source": "List your codes",
+    "text": "ਆਪਣੇ ਕੋਡਾਂ ਦੀ ਸੂਚੀ",
+    "status": "machine",
+    "context": "mcp.tools.6.title"
+  },
+  "2186cb53a1c1": {
+    "source": "Your dynamic codes with their links, status and scans.",
+    "text": "ਤੁਹਾਡੇ ਡਾਇਨਾਮਿਕ ਕੋਡ ਉਹਨਾਂ ਦੇ ਲਿੰਕਾਂ, ਸਥਿਤੀ ਤੇ ਸਕੈਨਾਂ ਸਮੇਤ।",
+    "status": "machine",
+    "context": "mcp.tools.6.summary"
+  },
+  "9e95ef71da11": {
+    "source": "Your dynamic codes with their short links, destinations, status and scan counts, to find one by name or link.",
+    "text": "ਤੁਹਾਡੇ ਡਾਇਨਾਮਿਕ ਕੋਡ ਉਹਨਾਂ ਦੇ ਛੋਟੇ ਲਿੰਕਾਂ, ਮੰਜ਼ਿਲਾਂ, ਸਥਿਤੀ ਤੇ ਸਕੈਨ ਗਿਣਤੀਆਂ ਸਮੇਤ, ਨਾਂ ਜਾਂ ਲਿੰਕ ਨਾਲ ਇੱਕ ਲੱਭਣ ਲਈ।",
+    "status": "machine",
+    "context": "mcp.tools.6.description"
+  },
+  "a409f201afc9": {
+    "source": "Search the community",
+    "text": "ਕਮਿਊਨਿਟੀ ਖੋਜੋ",
+    "status": "machine",
+    "context": "mcp.tools.3.title"
+  },
+  "b6fe1f05ce57": {
+    "source": "Finds CC0 frames and themes by words, type or tag.",
+    "text": "ਸ਼ਬਦਾਂ, ਕਿਸਮ ਜਾਂ ਟੈਗ ਨਾਲ CC0 ਫ਼ਰੇਮ ਤੇ ਥੀਮ ਲੱਭਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.tools.7.summary"
+  },
+  "6834f5cf57aa": {
+    "source": "Finds community frames and themes, free under CC0, by words, type or tag. Item text is written by members and comes back short, without links.",
+    "text": "CC0 ਹੇਠ ਫ਼ਰੀ ਕਮਿਊਨਿਟੀ ਫ਼ਰੇਮ ਤੇ ਥੀਮ, ਸ਼ਬਦਾਂ, ਕਿਸਮ ਜਾਂ ਟੈਗ ਨਾਲ ਲੱਭਦਾ ਹੈ। ਆਈਟਮ ਟੈਕਸਟ ਮੈਂਬਰਾਂ ਵੱਲੋਂ ਲਿਖਿਆ ਹੁੰਦਾ ਹੈ ਤੇ ਛੋਟਾ, ਬਿਨਾਂ ਲਿੰਕਾਂ ਦੇ ਵਾਪਸ ਆਉਂਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.tools.3.description"
+  },
+  "0d8ddc6bc961": {
+    "source": "Get a community item",
+    "text": "ਕਮਿਊਨਿਟੀ ਆਈਟਮ ਲਓ",
+    "status": "machine",
+    "context": "mcp.tools.4.title"
+  },
+  "114324688984": {
+    "source": "One frame or theme with the style it applies.",
+    "text": "ਇੱਕ ਫ਼ਰੇਮ ਜਾਂ ਥੀਮ ਉਸ ਸਟਾਈਲ ਸਮੇਤ ਜੋ ਉਹ ਲਾਗੂ ਕਰਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.tools.8.summary"
+  },
+  "c2e6ca9f32b5": {
+    "source": "One frame or theme with the style it applies, ready to pass to design_qr or generate_qr_code.",
+    "text": "ਇੱਕ ਫ਼ਰੇਮ ਜਾਂ ਥੀਮ ਉਸ ਸਟਾਈਲ ਸਮੇਤ ਜੋ ਉਹ ਲਾਗੂ ਕਰਦਾ ਹੈ, design_qr ਜਾਂ generate_qr_code ਨੂੰ ਦੇਣ ਲਈ ਤਿਆਰ।",
+    "status": "machine",
+    "context": "mcp.tools.4.description"
+  },
+  "530ba26b1f95": {
+    "source": "Save as a theme",
+    "text": "ਥੀਮ ਵਜੋਂ ਸੇਵ ਕਰੋ",
+    "status": "machine",
+    "context": "mcp.tools.5.title"
+  },
+  "1749013d763a": {
+    "source": "Saves a design as a theme in your workspace.",
+    "text": "ਡਿਜ਼ਾਈਨ ਨੂੰ ਤੁਹਾਡੇ ਵਰਕਸਪੇਸ ਵਿੱਚ ਥੀਮ ਵਜੋਂ ਸੇਵ ਕਰਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.tools.9.summary"
+  },
+  "6fc17acdab37": {
+    "source": "Saves a design as a theme in your workspace, under the plan's saved-theme limit. Listed once the connection has a QRdx API key.",
+    "text": "ਡਿਜ਼ਾਈਨ ਨੂੰ ਤੁਹਾਡੇ ਵਰਕਸਪੇਸ ਵਿੱਚ ਥੀਮ ਵਜੋਂ ਸੇਵ ਕਰਦਾ ਹੈ, ਪਲਾਨ ਦੀ ਸੇਵ ਕੀਤੀ ਥੀਮ ਸੀਮਾ ਹੇਠ। ਜਦੋਂ ਕਨੈਕਸ਼ਨ ਕੋਲ QRdx API ਕੁੰਜੀ ਹੋਵੇ ਤਾਂ ਸੂਚੀਬੱਧ ਹੁੰਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.tools.5.description"
+  },
+  "5059cb851dc2": {
+    "source": "Generate a barcode",
+    "text": "ਬਾਰਕੋਡ ਬਣਾਓ",
+    "status": "machine",
+    "context": "mcp.tools.6.title"
+  },
+  "548a6dfc9098": {
+    "source": "Retail, shipping and 2D barcodes, with check digits verified.",
+    "text": "ਰਿਟੇਲ, ਸ਼ਿਪਿੰਗ ਤੇ 2D ਬਾਰਕੋਡ, ਜਾਂਚ ਅੰਕ ਤਸਦੀਕ ਕੀਤੇ ਹੋਏ।",
+    "status": "machine",
+    "context": "mcp.tools.10.summary"
+  },
+  "1a476b884740": {
+    "source": "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode or DotCode. Checks the value (check digits, lengths, characters) and returns a PNG plus public SVG, PNG, PDF and other image URLs.",
+    "text": "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode ਜਾਂ DotCode। ਮੁੱਲ ਦੀ ਜਾਂਚ ਕਰਦਾ ਹੈ (ਜਾਂਚ ਅੰਕ, ਲੰਬਾਈਆਂ, ਅੱਖਰ) ਤੇ PNG ਨਾਲ ਜਨਤਕ SVG, PNG, PDF ਤੇ ਹੋਰ ਤਸਵੀਰ URL ਵਾਪਸ ਕਰਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.tools.10.description"
+  },
+  "acd8dc296352": {
+    "source": "Save a barcode",
+    "text": "ਬਾਰਕੋਡ ਸੇਵ ਕਰੋ",
+    "status": "machine",
+    "context": "mcp.tools.7.title"
+  },
+  "250af9c026eb": {
+    "source": "Keeps a barcode in your workspace to edit later.",
+    "text": "ਬਾਅਦ ਵਿੱਚ ਸੋਧਣ ਲਈ ਬਾਰਕੋਡ ਤੁਹਾਡੇ ਵਰਕਸਪੇਸ ਵਿੱਚ ਰੱਖਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.tools.11.summary"
+  },
+  "09892b7b00fa": {
+    "source": "Keeps a barcode in your workspace's Barcodes to edit and download later. Listed once the connection has a QRdx API key.",
+    "text": "ਬਾਰਕੋਡ ਨੂੰ ਤੁਹਾਡੇ ਵਰਕਸਪੇਸ ਦੇ ਬਾਰਕੋਡਾਂ ਵਿੱਚ ਬਾਅਦ ਵਿੱਚ ਸੋਧਣ ਤੇ ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ ਰੱਖਦਾ ਹੈ। ਜਦੋਂ ਕਨੈਕਸ਼ਨ ਕੋਲ QRdx API ਕੁੰਜੀ ਹੋਵੇ ਤਾਂ ਸੂਚੀਬੱਧ ਹੁੰਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.tools.7.description"
+  },
+  "4c95ba85d6f1": {
+    "source": "Generate AI art",
+    "text": "AI ਆਰਟ ਬਣਾਓ",
+    "status": "machine",
+    "context": "mcp.tools.8.title"
+  },
+  "8b9366cc0aad": {
+    "source": "Paints a code into AI artwork and checks that it scans.",
+    "text": "ਕੋਡ ਨੂੰ AI ਕਲਾਕ੍ਰਿਤੀ ਵਿੱਚ ਰੰਗਦਾ ਹੈ ਤੇ ਜਾਂਚਦਾ ਹੈ ਕਿ ਉਹ ਸਕੈਨ ਹੁੰਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.tools.12.summary"
+  },
+  "fe114ac9b6bc": {
+    "source": "Paints a QR code into AI artwork from your description, a scene or your photo, and checks that it scans. Each image uses one of your workspace's monthly AI art images and takes up to a minute. Listed once the connection has a QRdx API key.",
+    "text": "ਤੁਹਾਡੇ ਵੇਰਵੇ, ਦ੍ਰਿਸ਼ ਜਾਂ ਤੁਹਾਡੀ ਤਸਵੀਰ ਤੋਂ QR ਕੋਡ ਨੂੰ AI ਕਲਾਕ੍ਰਿਤੀ ਵਿੱਚ ਰੰਗਦਾ ਹੈ, ਤੇ ਜਾਂਚਦਾ ਹੈ ਕਿ ਉਹ ਸਕੈਨ ਹੁੰਦਾ ਹੈ। ਹਰ ਤਸਵੀਰ ਤੁਹਾਡੇ ਵਰਕਸਪੇਸ ਦੀਆਂ ਮਹੀਨਾਵਾਰ AI ਆਰਟ ਤਸਵੀਰਾਂ ਵਿੱਚੋਂ ਇੱਕ ਵਰਤਦੀ ਹੈ ਤੇ ਇੱਕ ਮਿੰਟ ਤੱਕ ਲੈਂਦੀ ਹੈ। ਜਦੋਂ ਕਨੈਕਸ਼ਨ ਕੋਲ QRdx API ਕੁੰਜੀ ਹੋਵੇ ਤਾਂ ਸੂਚੀਬੱਧ ਹੁੰਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.tools.8.description"
+  },
+  "3c1004b71f0f": {
+    "source": "Search the docs",
+    "text": "ਦਸਤਾਵੇਜ਼ ਖੋਜੋ",
+    "status": "machine",
+    "context": "mcp.tools.9.title"
+  },
+  "bbbd48819435": {
+    "source": "Finds the docs pages that answer a question, best first.",
+    "text": "ਉਹ ਦਸਤਾਵੇਜ਼ ਪੇਜ ਲੱਭਦਾ ਹੈ ਜੋ ਸਵਾਲ ਦਾ ਜਵਾਬ ਦਿੰਦੇ ਹਨ, ਸਭ ਤੋਂ ਵਧੀਆ ਪਹਿਲਾਂ।",
+    "status": "machine",
+    "context": "mcp.tools.13.summary"
+  },
+  "82ae342a90f8": {
+    "source": "Finds QRdx docs pages for a question: how a feature works, API endpoints and fields, limits and plans, the React library. Returns titles, links and matching snippets, best first.",
+    "text": "ਸਵਾਲ ਲਈ QRdx ਦਸਤਾਵੇਜ਼ ਪੇਜ ਲੱਭਦਾ ਹੈ: ਕੋਈ ਵਿਸ਼ੇਸ਼ਤਾ ਕਿਵੇਂ ਕੰਮ ਕਰਦੀ ਹੈ, API ਐਂਡਪੁਆਇੰਟ ਤੇ ਫ਼ੀਲਡ, ਸੀਮਾਵਾਂ ਤੇ ਪਲਾਨ, React ਲਾਇਬ੍ਰੇਰੀ। ਸਿਰਲੇਖ, ਲਿੰਕ ਤੇ ਮੇਲ ਖਾਂਦੇ ਅੰਸ਼ ਵਾਪਸ ਕਰਦਾ ਹੈ, ਸਭ ਤੋਂ ਵਧੀਆ ਪਹਿਲਾਂ।",
+    "status": "machine",
+    "context": "mcp.tools.9.description"
+  },
+  "13be09937478": {
+    "source": "Read a docs page",
+    "text": "ਦਸਤਾਵੇਜ਼ ਪੇਜ ਪੜ੍ਹੋ",
+    "status": "machine",
+    "context": "mcp.tools.10.title"
+  },
+  "ab1ea2abb117": {
+    "source": "One docs page as Markdown, by its path or URL.",
+    "text": "ਇੱਕ ਦਸਤਾਵੇਜ਼ ਪੇਜ Markdown ਵਜੋਂ, ਇਸਦੇ ਪਾਥ ਜਾਂ URL ਨਾਲ।",
+    "status": "machine",
+    "context": "mcp.tools.14.summary"
+  },
+  "24dd1fdfc3d8": {
+    "source": "One docs page as Markdown, by the path search_docs returned or its URL. Long pages are cut with a link to the rest.",
+    "text": "ਇੱਕ ਦਸਤਾਵੇਜ਼ ਪੇਜ Markdown ਵਜੋਂ, search_docs ਵੱਲੋਂ ਵਾਪਸ ਕੀਤੇ ਪਾਥ ਜਾਂ ਇਸਦੇ URL ਨਾਲ। ਲੰਬੇ ਪੇਜ ਬਾਕੀ ਦੇ ਲਿੰਕ ਨਾਲ ਕੱਟੇ ਜਾਂਦੇ ਹਨ।",
+    "status": "machine",
+    "context": "mcp.tools.10.description"
+  },
+  "abb9f9118ecf": {
+    "source": "List styles",
+    "text": "ਸਟਾਈਲਾਂ ਦੀ ਸੂਚੀ",
+    "status": "machine",
+    "context": "mcp.tools.8.title"
+  },
+  "4148e8949fb3": {
+    "source": "Body patterns, eye shapes, frames, defaults and limits.",
+    "text": "ਬਾਡੀ ਪੈਟਰਨ, ਅੱਖ ਦੇ ਆਕਾਰ, ਫ਼ਰੇਮ, ਡਿਫ਼ਾਲਟ ਤੇ ਸੀਮਾਵਾਂ।",
+    "status": "machine",
+    "context": "mcp.tools.15.summary"
+  },
+  "acfb22e8eaac": {
+    "source": "Body patterns, corner eye and eye dot shapes, built-in frames, error correction levels, defaults and limits.",
+    "text": "ਬਾਡੀ ਪੈਟਰਨ, ਕੋਨੇ ਦੀ ਅੱਖ ਤੇ ਅੱਖ ਦੀ ਬਿੰਦੀ ਦੇ ਆਕਾਰ, ਬਿਲਟ-ਇਨ ਫ਼ਰੇਮ, ਗਲਤੀ ਸੁਧਾਰ ਪੱਧਰ, ਡਿਫ਼ਾਲਟ ਤੇ ਸੀਮਾਵਾਂ।",
+    "status": "machine",
+    "context": "mcp.tools.8.description"
+  },
+  "3cdaca1849c0": {
+    "source": "Wi-Fi network",
+    "text": "Wi-Fi ਨੈੱਟਵਰਕ",
+    "status": "machine",
+    "context": "mcp.tools.9.title"
+  },
+  "6aacc92e7a44": {
+    "source": "A Wi-Fi network: WPA, WEP or open, hidden or not.",
+    "text": "Wi-Fi ਨੈੱਟਵਰਕ: WPA, WEP ਜਾਂ ਖੁੱਲ੍ਹਾ, ਲੁਕਿਆ ਹੋਇਆ ਜਾਂ ਨਹੀਂ।",
+    "status": "machine",
+    "context": "mcp.tools.16.summary"
+  },
+  "13d7414fe8cb": {
+    "source": "A WIFI: payload (WPA, WEP or open, optionally hidden) with special characters escaped.",
+    "text": "WIFI: ਪੇਲੋਡ (WPA, WEP ਜਾਂ ਖੁੱਲ੍ਹਾ, ਚੋਣਵੇਂ ਤੌਰ 'ਤੇ ਲੁਕਿਆ ਹੋਇਆ) ਵਿਸ਼ੇਸ਼ ਅੱਖਰ ਐਸਕੇਪ ਕੀਤੇ ਹੋਏ।",
+    "status": "machine",
+    "context": "mcp.tools.9.description"
+  },
+  "56b934fcd244": {
+    "source": "Contact card",
+    "text": "ਸੰਪਰਕ ਕਾਰਡ",
+    "status": "machine",
+    "context": "pageCodes.for-law-firms-1.label"
+  },
+  "b0ef0328ca43": {
+    "source": "A vCard 3.0 contact with phones, email, website and address.",
+    "text": "ਫ਼ੋਨਾਂ, ਈਮੇਲ, ਵੈੱਬਸਾਈਟ ਤੇ ਪਤੇ ਸਮੇਤ vCard 3.0 ਸੰਪਰਕ।",
+    "status": "machine",
+    "context": "mcp.tools.17.summary"
+  },
+  "35a90e148646": {
+    "source": "A vCard 3.0 contact: name, organization, title, phones, email, website, address and note.",
+    "text": "vCard 3.0 ਸੰਪਰਕ: ਨਾਂ, ਸੰਸਥਾ, ਅਹੁਦਾ, ਫ਼ੋਨ, ਈਮੇਲ, ਵੈੱਬਸਾਈਟ, ਪਤਾ ਤੇ ਨੋਟ।",
+    "status": "machine",
+    "context": "mcp.tools.10.description"
+  },
+  "e22e80134ee4": {
+    "source": "Contact card (MeCard)",
+    "text": "ਸੰਪਰਕ ਕਾਰਡ (MeCard)",
+    "status": "machine",
+    "context": "mcp.tools.14.title"
+  },
+  "073bc75002a5": {
+    "source": "A MeCard contact: the vCard basics in fewer characters.",
+    "text": "MeCard ਸੰਪਰਕ: ਘੱਟ ਅੱਖਰਾਂ ਵਿੱਚ vCard ਦੀਆਂ ਮੂਲ ਗੱਲਾਂ।",
+    "status": "machine",
+    "context": "mcp.tools.18.summary"
+  },
+  "5ec08b9f5893": {
+    "source": "A MeCard contact: the same basics as a vCard in fewer characters, so the code is smaller.",
+    "text": "MeCard ਸੰਪਰਕ: vCard ਵਾਲੀਆਂ ਹੀ ਮੂਲ ਗੱਲਾਂ ਘੱਟ ਅੱਖਰਾਂ ਵਿੱਚ, ਇਸ ਲਈ ਕੋਡ ਛੋਟਾ ਹੁੰਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.tools.14.description"
+  },
+  "1f5a4275b146": {
+    "source": "A mailto: link with cc, bcc, subject and body.",
+    "text": "cc, bcc, ਵਿਸ਼ੇ ਤੇ ਸੁਨੇਹੇ ਸਮੇਤ mailto: ਲਿੰਕ।",
+    "status": "machine",
+    "context": "mcp.tools.19.summary"
+  },
+  "61964d1b5f82": {
+    "source": "A mailto: link with optional cc, bcc, subject and body.",
+    "text": "ਚੋਣਵੇਂ cc, bcc, ਵਿਸ਼ੇ ਤੇ ਸੁਨੇਹੇ ਸਮੇਤ mailto: ਲਿੰਕ।",
+    "status": "machine",
+    "context": "mcp.tools.11.description"
+  },
+  "ca47049e488a": {
+    "source": "Text message",
+    "text": "ਟੈਕਸਟ ਸੁਨੇਹਾ",
+    "status": "machine",
+    "context": "mcp.tools.12.title"
+  },
+  "717d305842d8": {
+    "source": "A text message link, with or without the message.",
+    "text": "ਟੈਕਸਟ ਸੁਨੇਹਾ ਲਿੰਕ, ਸੁਨੇਹੇ ਸਮੇਤ ਜਾਂ ਬਿਨਾਂ।",
+    "status": "machine",
+    "context": "mcp.tools.20.summary"
+  },
+  "32f3122a67d4": {
+    "source": "An sms: link with an optional message, or the older SMSTO: form.",
+    "text": "ਚੋਣਵੇਂ ਸੁਨੇਹੇ ਸਮੇਤ sms: ਲਿੰਕ, ਜਾਂ ਪੁਰਾਣਾ SMSTO: ਰੂਪ।",
+    "status": "machine",
+    "context": "mcp.tools.12.description"
+  },
+  "e023432b1848": {
+    "source": "Map location",
+    "text": "ਨਕਸ਼ੇ ਦਾ ਟਿਕਾਣਾ",
+    "status": "machine",
+    "context": "mcp.tools.13.title"
+  },
+  "2819f106b5cd": {
+    "source": "A map location from latitude and longitude.",
+    "text": "ਅਕਸ਼ਾਂਸ਼ ਅਤੇ ਦੇਸ਼ਾਂਤਰ ਤੋਂ ਨਕਸ਼ੇ ਦੀ ਥਾਂ।",
+    "status": "machine",
+    "context": "mcp.tools.21.summary"
+  },
+  "22a6188ed915": {
+    "source": "A geo: location from latitude and longitude.",
+    "text": "ਅਕਸ਼ਾਂਸ਼ ਅਤੇ ਦੇਸ਼ਾਂਤਰ ਤੋਂ ਬਣੀ geo: ਥਾਂ।",
+    "status": "machine",
+    "context": "mcp.tools.13.description"
+  },
+  "7048f38b33f1": {
+    "source": "Payment",
+    "text": "ਭੁਗਤਾਨ",
+    "status": "machine",
+    "context": "mcp.tools.18.title"
+  },
+  "c4f7cc155490": {
+    "source": "Bank, wallet and crypto payment codes, checked like the forms.",
+    "text": "ਬੈਂਕ, wallet ਅਤੇ crypto ਭੁਗਤਾਨ ਕੋਡ, ਫ਼ਾਰਮਾਂ ਵਾਂਗ ਜਾਂਚੇ ਹੋਏ।",
+    "status": "machine",
+    "context": "mcp.tools.22.summary"
+  },
+  "e9eb33d195b5": {
+    "source": "A Pix, SEPA, Swiss QR-bill, QR Platba, Swish, PayNow, PromptPay, VietQR or KHQR payment code, or a Lightning, XRP, Cardano, Tron, TON or Stellar request, checked like the playground's forms.",
+    "text": "Pix, SEPA, Swiss QR-bill, QR Platba, Swish, PayNow, PromptPay, VietQR ਜਾਂ KHQR ਭੁਗਤਾਨ ਕੋਡ, ਜਾਂ Lightning, XRP, Cardano, Tron, TON ਜਾਂ Stellar ਬੇਨਤੀ, playground ਦੇ ਫ਼ਾਰਮਾਂ ਵਾਂਗ ਜਾਂਚੀ ਹੋਈ।",
+    "status": "machine",
+    "context": "mcp.tools.18.description"
+  },
+  "f963ece25fc7": {
+    "source": "Can Claude make a QR code?",
+    "text": "ਕੀ Claude QR ਕੋਡ ਬਣਾ ਸਕਦਾ ਹੈ?",
+    "status": "machine",
+    "context": "mcp.faqs.0.question"
+  },
+  "e405a7b49b69": {
+    "source": "Yes, with the QRdx MCP server connected. A language model can't work out a QR code's pattern in its head, so a code it draws on its own rarely scans. Connected to QRdx, Claude calls a tool that renders a real, standard code and shows it in the chat. Add the server URL as a custom connector in Claude, or run the claude mcp add command in Claude Code; ChatGPT, Cursor and VS Code connect the same way.",
+    "text": "ਹਾਂ, ਜੇ QRdx MCP server ਜੁੜਿਆ ਹੋਵੇ। ਭਾਸ਼ਾ ਮਾਡਲ QR ਕੋਡ ਦਾ ਪੈਟਰਨ ਆਪਣੇ ਮਨ ਵਿੱਚ ਨਹੀਂ ਬਣਾ ਸਕਦਾ, ਇਸ ਲਈ ਉਸ ਵੱਲੋਂ ਆਪ ਬਣਾਇਆ ਕੋਡ ਘੱਟ ਹੀ scan ਹੁੰਦਾ ਹੈ। QRdx ਨਾਲ ਜੁੜ ਕੇ Claude ਇੱਕ tool ਚਲਾਉਂਦਾ ਹੈ ਜੋ ਅਸਲੀ, ਮਿਆਰੀ ਕੋਡ ਬਣਾ ਕੇ chat ਵਿੱਚ ਵਿਖਾ ਦਿੰਦਾ ਹੈ। Claude ਵਿੱਚ server URL ਨੂੰ custom connector ਵਜੋਂ ਜੋੜੋ, ਜਾਂ Claude Code ਵਿੱਚ claude mcp add ਕਮਾਂਡ ਚਲਾਓ; ChatGPT, Cursor ਅਤੇ VS Code ਵੀ ਇਸੇ ਤਰ੍ਹਾਂ ਜੁੜਦੇ ਹਨ।",
+    "status": "machine",
+    "context": "mcp.faqs.0.answer"
+  },
+  "5e42c847e755": {
+    "source": "Is the QRdx MCP server free?",
+    "text": "ਕੀ QRdx MCP server ਫ਼ਰੀ ਹੈ?",
+    "status": "machine",
+    "context": "mcp.faqs.1.question"
+  },
+  "7bcee6d22cb6": {
+    "source": "Yes. It's free and open source, and designing, rendering and checking codes needs no account. Those codes are static, so they never expire and have no scan limits. Dynamic codes live in a QRdx account, so making one asks you to sign in (or sign up) first; the plan's limits apply as in the dashboard.",
+    "text": "ਹਾਂ। ਇਹ ਫ਼ਰੀ ਅਤੇ open source ਹੈ, ਅਤੇ ਕੋਡ design ਕਰਨ, render ਕਰਨ ਅਤੇ ਜਾਂਚਣ ਲਈ ਖਾਤੇ ਦੀ ਲੋੜ ਨਹੀਂ। ਉਹ ਕੋਡ static ਹੁੰਦੇ ਹਨ, ਇਸ ਲਈ ਕਦੇ ਖ਼ਤਮ ਨਹੀਂ ਹੁੰਦੇ ਅਤੇ ਉਨ੍ਹਾਂ ਦੀ scan ਸੀਮਾ ਵੀ ਨਹੀਂ। Dynamic ਕੋਡ QRdx ਖਾਤੇ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ, ਇਸ ਲਈ ਇੱਕ ਬਣਾਉਣ ਤੋਂ ਪਹਿਲਾਂ sign in (ਜਾਂ sign up) ਕਰਨਾ ਪੈਂਦਾ ਹੈ; plan ਦੀਆਂ ਸੀਮਾਵਾਂ dashboard ਵਾਂਗ ਹੀ ਲਾਗੂ ਹੁੰਦੀਆਂ ਹਨ।",
+    "status": "machine",
+    "context": "mcp.faqs.1.answer"
+  },
+  "770c0287a6f5": {
+    "source": "Does it need an API key?",
+    "text": "ਕੀ ਇਸ ਲਈ API key ਚਾਹੀਦੀ ਹੈ?",
+    "status": "machine",
+    "context": "mcp.faqs.2.question"
+  },
+  "7c864a0e3853": {
+    "source": "No, for designing and rendering codes and browsing the community: the QRdx MCP server is public and free, and it keeps no session state. The dynamic-code tools need you signed in to QRdx instead, which your app asks for the first time you use one. Saving a design to your themes (save_template), saving a barcode (save_barcode), making AI art (generate_ai_art) and using a logo you uploaded need a QRdx API key, sent as Authorization: Bearer qrdx_… in your app's settings for the server. Your app sees those three tools once the key is set.",
+    "text": "ਨਹੀਂ, ਕੋਡ design ਅਤੇ render ਕਰਨ ਅਤੇ community ਵੇਖਣ ਲਈ ਨਹੀਂ: QRdx MCP server ਸਭ ਲਈ ਖੁੱਲ੍ਹਾ ਅਤੇ ਫ਼ਰੀ ਹੈ, ਅਤੇ ਇਹ ਕੋਈ session state ਨਹੀਂ ਰੱਖਦਾ। Dynamic ਕੋਡ ਵਾਲੇ tool ਲਈ ਤੁਹਾਨੂੰ QRdx ਵਿੱਚ sign in ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ, ਜਿਸ ਲਈ ਤੁਹਾਡੀ app ਪਹਿਲੀ ਵਾਰ ਵਰਤਣ ਵੇਲੇ ਕਹਿੰਦੀ ਹੈ। ਆਪਣੀਆਂ theme ਵਿੱਚ design save ਕਰਨ (save_template), barcode save ਕਰਨ (save_barcode), AI art ਬਣਾਉਣ (generate_ai_art) ਅਤੇ ਆਪਣੇ upload ਕੀਤੇ logo ਨੂੰ ਵਰਤਣ ਲਈ QRdx API key ਚਾਹੀਦੀ ਹੈ, ਜੋ server ਲਈ ਤੁਹਾਡੀ app ਦੀਆਂ settings ਵਿੱਚ Authorization: Bearer qrdx_… ਵਜੋਂ ਭੇਜੀ ਜਾਂਦੀ ਹੈ। Key ਲੱਗ ਜਾਣ ਮਗਰੋਂ ਤੁਹਾਡੀ app ਨੂੰ ਉਹ ਤਿੰਨੋਂ tool ਦਿਸਦੇ ਹਨ।",
+    "status": "machine",
+    "context": "mcp.faqs.2.answer"
+  },
+  "d13545262ca7": {
+    "source": "Which AI tools does it work with?",
+    "text": "ਇਹ ਕਿਹੜੀਆਂ AI tool ਨਾਲ ਕੰਮ ਕਰਦਾ ਹੈ?",
+    "status": "machine",
+    "context": "mcp.faqs.1.question"
+  },
+  "21d38422b406": {
+    "source": "Any MCP app that supports remote servers over Streamable HTTP, such as Claude, ChatGPT (as a custom MCP server, where your plan allows it), Claude Code, Cursor, VS Code, Devin Desktop (formerly Windsurf), Gemini CLI and Codex. Apps that only run local stdio servers can connect through the mcp-remote bridge.",
+    "text": "ਹਰ ਉਹ MCP app ਜੋ Streamable HTTP ਰਾਹੀਂ remote server ਚਲਾ ਸਕਦੀ ਹੈ, ਜਿਵੇਂ Claude, ChatGPT (custom MCP server ਵਜੋਂ, ਜਿੱਥੇ ਤੁਹਾਡਾ plan ਇਜਾਜ਼ਤ ਦੇਵੇ), Claude Code, Cursor, VS Code, Devin Desktop (ਪਹਿਲਾਂ Windsurf), Gemini CLI ਅਤੇ Codex। ਜਿਹੜੀਆਂ app ਸਿਰਫ਼ local stdio server ਚਲਾਉਂਦੀਆਂ ਹਨ, ਉਹ mcp-remote bridge ਰਾਹੀਂ ਜੁੜ ਸਕਦੀਆਂ ਹਨ।",
+    "status": "machine",
+    "context": "mcp.faqs.1.answer"
+  },
+  "7b6f0071dd58": {
+    "source": "Can it add logos or gradients?",
+    "text": "ਕੀ ਇਹ logo ਜਾਂ gradient ਜੋੜ ਸਕਦਾ ਹੈ?",
+    "status": "machine",
+    "context": "mcp.faqs.2.question"
+  },
+  "9aae8c31adb9": {
+    "source": "Yes. Linear and radial gradients, frames and borders work without a key, and so do the quick logo icons (Wi-Fi, link, phone and others). A logo you uploaded to QRdx works by its file id with your API key. QRdx never fetches a logo from a web address. Logo QR and Image QR art are made in the playground.",
+    "text": "ਹਾਂ। Linear ਅਤੇ radial gradient, frame ਅਤੇ border ਬਿਨਾਂ key ਦੇ ਕੰਮ ਕਰਦੇ ਹਨ, ਅਤੇ ਝੱਟਪਟ logo icon (Wi-Fi, link, phone ਅਤੇ ਹੋਰ) ਵੀ। QRdx ਉੱਤੇ upload ਕੀਤਾ ਤੁਹਾਡਾ logo ਤੁਹਾਡੀ API key ਨਾਲ ਉਸਦੀ file id ਰਾਹੀਂ ਕੰਮ ਕਰਦਾ ਹੈ। QRdx ਕਦੇ ਕਿਸੇ web ਪਤੇ ਤੋਂ logo ਨਹੀਂ ਲਿਆਉਂਦਾ। Logo QR ਅਤੇ Image QR art playground ਵਿੱਚ ਬਣਦੇ ਹਨ।",
+    "status": "machine",
+    "context": "mcp.faqs.2.answer"
+  },
+  "eb8611405036": {
+    "source": "Can it create dynamic QR codes?",
+    "text": "ਕੀ ਇਹ dynamic QR ਕੋਡ ਬਣਾ ਸਕਦਾ ਹੈ?",
+    "status": "machine",
+    "context": "mcp.faqs.3.question"
+  },
+  "a5537dfea3ae": {
+    "source": "Yes, once you sign in. create_dynamic_code makes a dynamic code in your QRdx workspace: the code holds a short link, so you can point it somewhere else later (update_code_destination) and see how often it's scanned (get_code_stats). The first time, your app asks you to sign in to QRdx, where new accounts sign up too.",
+    "text": "ਹਾਂ, sign in ਕਰਨ ਮਗਰੋਂ। create_dynamic_code ਤੁਹਾਡੇ QRdx workspace ਵਿੱਚ dynamic ਕੋਡ ਬਣਾਉਂਦਾ ਹੈ: ਕੋਡ ਵਿੱਚ ਛੋਟਾ link ਹੁੰਦਾ ਹੈ, ਇਸ ਲਈ ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਉਸਨੂੰ ਕਿਤੇ ਹੋਰ ਭੇਜ ਸਕਦੇ ਹੋ (update_code_destination) ਅਤੇ ਵੇਖ ਸਕਦੇ ਹੋ ਕਿ ਉਹ ਕਿੰਨੀ ਵਾਰ scan ਹੋਇਆ (get_code_stats)। ਪਹਿਲੀ ਵਾਰ ਤੁਹਾਡੀ app ਤੁਹਾਨੂੰ QRdx ਵਿੱਚ sign in ਕਰਨ ਲਈ ਕਹਿੰਦੀ ਹੈ, ਜਿੱਥੇ ਨਵੇਂ ਖਾਤੇ ਵੀ sign up ਹੁੰਦੇ ਹਨ।",
+    "status": "machine",
+    "context": "mcp.faqs.5.answer"
+  },
+  "4522fedddff3": {
+    "source": "Does the code show up in the chat?",
+    "text": "ਕੀ ਕੋਡ chat ਵਿੱਚ ਦਿਸਦਾ ਹੈ?",
+    "status": "machine",
+    "context": "mcp.faqs.4.question"
+  },
+  "6524470caca3": {
+    "source": "design_qr and generate_qr_code return the code as a PNG image, so apps that display images show it in the chat. Apps that support MCP Apps also show a QR card: the code, what it encodes (for Wi-Fi, the network name, never the password), its size or scan score, an Open in editor button, and PNG and SVG buttons where the app can save or open them. Apps without MCP Apps get the same text and image as before.",
+    "text": "design_qr ਅਤੇ generate_qr_code ਕੋਡ ਨੂੰ PNG ਤਸਵੀਰ ਵਜੋਂ ਮੋੜਦੇ ਹਨ, ਇਸ ਲਈ ਤਸਵੀਰਾਂ ਵਿਖਾਉਣ ਵਾਲੀਆਂ app ਉਸਨੂੰ chat ਵਿੱਚ ਵਿਖਾ ਦਿੰਦੀਆਂ ਹਨ। MCP Apps ਚਲਾਉਣ ਵਾਲੀਆਂ app QR card ਵੀ ਵਿਖਾਉਂਦੀਆਂ ਹਨ: ਕੋਡ, ਉਸ ਵਿੱਚ ਕੀ encode ਹੈ (Wi-Fi ਲਈ network ਦਾ ਨਾਂ, password ਕਦੇ ਨਹੀਂ), ਉਸਦਾ ਆਕਾਰ ਜਾਂ scan score, Open in editor ਬਟਨ, ਅਤੇ PNG ਤੇ SVG ਬਟਨ ਜਿੱਥੇ app ਉਨ੍ਹਾਂ ਨੂੰ save ਜਾਂ ਖੋਲ੍ਹ ਸਕੇ। MCP Apps ਤੋਂ ਬਿਨਾਂ app ਨੂੰ ਪਹਿਲਾਂ ਵਾਂਗ ਹੀ text ਅਤੇ ਤਸਵੀਰ ਮਿਲਦੀ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.faqs.4.answer"
+  },
+  "3862376c7e81": {
+    "source": "Does QRdx store the codes I generate?",
+    "text": "ਕੀ QRdx ਮੇਰੇ ਬਣਾਏ ਕੋਡ ਸਾਂਭਦਾ ਹੈ?",
+    "status": "machine",
+    "context": "mcp.faqs.5.question"
+  },
+  "ad02f2790a7a": {
+    "source": "Not the static ones. The tools render images, format text and read the public community. Only these write anything: create_dynamic_code and update_code_destination (the dynamic code you ask for, in your workspace), and save_template and save_barcode (the theme or barcode you ask them to save, in the API key's workspace). generate_ai_art uses one of the workspace's monthly AI art images but keeps neither the image nor a photo you send. The image URLs the tools return contain the encoded data, so don't share them if the data is private, such as a Wi-Fi password.",
+    "text": "Static ਵਾਲੇ ਨਹੀਂ। Tool ਤਸਵੀਰਾਂ render ਕਰਦੇ ਹਨ, text ਨੂੰ format ਕਰਦੇ ਹਨ ਅਤੇ ਖੁੱਲ੍ਹੀ community ਪੜ੍ਹਦੇ ਹਨ। ਸਿਰਫ਼ ਇਹੀ ਕੁਝ ਲਿਖਦੇ ਹਨ: create_dynamic_code ਅਤੇ update_code_destination (ਤੁਹਾਡੇ ਕਹਿਣ ਉੱਤੇ ਤੁਹਾਡੇ workspace ਵਿੱਚ ਬਣਿਆ dynamic ਕੋਡ), ਅਤੇ save_template ਤੇ save_barcode (ਤੁਹਾਡੇ ਕਹਿਣ ਉੱਤੇ API key ਦੇ workspace ਵਿੱਚ save ਹੋਈ theme ਜਾਂ barcode)। generate_ai_art workspace ਦੀਆਂ ਮਹੀਨੇ ਦੀਆਂ AI art ਤਸਵੀਰਾਂ ਵਿੱਚੋਂ ਇੱਕ ਵਰਤਦਾ ਹੈ, ਪਰ ਨਾ ਤਸਵੀਰ ਰੱਖਦਾ ਹੈ ਨਾ ਤੁਹਾਡੀ ਭੇਜੀ ਕੋਈ ਫ਼ੋਟੋ। Tool ਜਿਹੜੇ ਤਸਵੀਰ URL ਮੋੜਦੇ ਹਨ ਉਨ੍ਹਾਂ ਵਿੱਚ encode ਕੀਤਾ data ਹੁੰਦਾ ਹੈ, ਇਸ ਲਈ ਜੇ data ਨਿੱਜੀ ਹੋਵੇ, ਜਿਵੇਂ Wi-Fi password, ਤਾਂ ਉਨ੍ਹਾਂ ਨੂੰ ਸਾਂਝਾ ਨਾ ਕਰੋ।",
+    "status": "machine",
+    "context": "mcp.faqs.7.answer"
+  },
+  "6b3231c3660f": {
+    "source": "Are there limits?",
+    "text": "ਕੀ ਕੋਈ ਸੀਮਾਵਾਂ ਹਨ?",
+    "status": "machine",
+    "context": "mcp.faqs.6.question"
+  },
+  "b0fa61113848": {
+    "source": "Requests are limited to 120 per minute per IP address, and design_qr to 20. Calls with an API key also count toward the workspace's daily API quota. Very long data may not fit in a QR code; the tool then returns an error suggesting a lower error correction level.",
+    "text": "ਬੇਨਤੀਆਂ ਹਰ IP ਪਤੇ ਲਈ 120 ਪ੍ਰਤੀ ਮਿੰਟ ਤੱਕ ਸੀਮਤ ਹਨ, ਅਤੇ design_qr ਦੀਆਂ 20 ਤੱਕ। API key ਵਾਲੀਆਂ call workspace ਦੇ ਰੋਜ਼ਾਨਾ API quota ਵਿੱਚ ਵੀ ਗਿਣੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਬਹੁਤ ਲੰਮਾ data QR ਕੋਡ ਵਿੱਚ ਨਹੀਂ ਸਮਾ ਸਕਦਾ; ਤਦ tool ਗ਼ਲਤੀ ਮੋੜਦਾ ਹੈ ਅਤੇ ਘੱਟ error correction level ਸੁਝਾਉਂਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.faqs.6.answer"
+  },
+  "af62099de2cc": {
+    "source": "Is it in the MCP Registry?",
+    "text": "ਕੀ ਇਹ MCP Registry ਵਿੱਚ ਹੈ?",
+    "status": "machine",
+    "context": "mcp.faqs.9.question"
+  },
+  "4b3b30987c1e": {
+    "source": "Yes. The hosted server is listed in the official MCP Registry as dev.qrdx/qrdx, so apps and directories that read the registry can find it there.",
+    "text": "ਹਾਂ। Host ਕੀਤਾ server ਅਧਿਕਾਰਤ MCP Registry ਵਿੱਚ dev.qrdx/qrdx ਨਾਂ ਨਾਲ ਦਰਜ ਹੈ, ਇਸ ਲਈ registry ਪੜ੍ਹਨ ਵਾਲੀਆਂ app ਅਤੇ directory ਉਸਨੂੰ ਉੱਥੇ ਲੱਭ ਸਕਦੀਆਂ ਹਨ।",
+    "status": "machine",
+    "context": "mcp.faqs.9.answer"
+  },
+  "1e72db2bad7f": {
+    "source": "Can I run it myself?",
+    "text": "ਕੀ ਮੈਂ ਇਸਨੂੰ ਆਪ ਚਲਾ ਸਕਦਾ ਹਾਂ?",
+    "status": "machine",
+    "context": "mcp.faqs.7.question"
+  },
+  "fc6bc91ce6c8": {
+    "source": "Yes. The MCP server is part of the QRdx web app, so a self-hosted instance serves it at /api/mcp on your own domain.",
+    "text": "ਹਾਂ। MCP server QRdx web app ਦਾ ਹਿੱਸਾ ਹੈ, ਇਸ ਲਈ ਆਪ host ਕੀਤਾ instance ਉਸਨੂੰ ਤੁਹਾਡੇ ਆਪਣੇ domain ਉੱਤੇ /api/mcp ਉੱਤੇ ਚਲਾਉਂਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.faqs.7.answer"
+  },
+  "d3bd7b817298": {
+    "source": "Café menu",
+    "text": "Café menu",
+    "status": "machine",
+    "context": "mcp.prompts.0.title"
+  },
+  "0d5a6fb17bc7": {
+    "source": "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules.",
+    "text": "https://example.com/menu ਲਈ ਕਾਲੇ ਅਤੇ ਸੁਨਹਿਰੀ ਰੰਗ ਵਿੱਚ QR ਕੋਡ ਬਣਾਓ, #111111 ਉੱਤੇ #c9a227, ਗੋਲ module ਨਾਲ।",
+    "status": "machine",
+    "context": "mcp.prompts.0.prompt"
+  },
+  "9403a894c895": {
+    "source": "Guest Wi-Fi card",
+    "text": "Guest Wi-Fi card",
+    "status": "machine",
+    "context": "mcp.prompts.1.title"
+  },
+  "a401175353ee": {
+    "source": "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, to print for our front desk.",
+    "text": "Network Guest ਲਈ Wi-Fi QR ਕੋਡ ਬਣਾਓ, WPA password welcome-2026 ਨਾਲ, ਸਾਡੇ front desk ਲਈ ਛਾਪਣ ਵਾਸਤੇ।",
+    "status": "machine",
+    "context": "mcp.prompts.1.prompt"
+  },
+  "7853854e464f": {
+    "source": "Business card",
+    "text": "Business card",
+    "status": "machine",
+    "context": "industries.0.professional.items.law-firms.distances.0.label"
+  },
+  "8f66455ed048": {
+    "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in blue #155dfc.",
+    "text": "Ada Lovelace ਲਈ ਸੰਪਰਕ QR ਕੋਡ ਬਣਾਓ, CTO, Example Inc, +1 555 0100, ada@example.com, ਨੀਲੇ ਰੰਗ #155dfc ਵਿੱਚ।",
+    "status": "machine",
+    "context": "mcp.prompts.2.prompt"
+  },
+  "4e2819c3e439": {
+    "source": "Event check-in",
+    "text": "Event check-in",
+    "status": "machine",
+    "context": "mcp.prompts.3.title"
+  },
+  "cd30c4ce2a7d": {
+    "source": "Create a QR code for https://example.com/checkin/conf-2026 with high error correction, so it still scans from a printed badge.",
+    "text": "https://example.com/checkin/conf-2026 ਦਾ QR ਕੋਡ ਵੱਧ error correction ਨਾਲ ਬਣਾਓ, ਤਾਂ ਜੋ ਛਪੇ badge ਤੋਂ ਵੀ scan ਹੋ ਜਾਵੇ।",
+    "status": "machine",
+    "context": "mcp.prompts.3.prompt"
+  },
+  "cc475a7c15c1": {
+    "source": "Codes from a list",
+    "text": "ਸੂਚੀ ਤੋਂ ਕੋਡ",
+    "status": "machine",
+    "context": "mcp.prompts.4.title"
+  },
+  "4e3251c21539": {
+    "source": "Make a QR code for each link and a Markdown table of the images: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "text": "ਹਰ link ਲਈ ਇੱਕ QR ਕੋਡ ਬਣਾਓ ਅਤੇ ਤਸਵੀਰਾਂ ਦੀ Markdown table ਦਿਓ: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "status": "machine",
+    "context": "mcp.prompts.4.prompt"
+  },
+  "4c6d2f3b44e4": {
+    "source": "Print-ready file",
+    "text": "ਛਪਾਈ ਲਈ ਤਿਆਰ file",
+    "status": "machine",
+    "context": "mcp.prompts.5.title"
+  },
+  "f22ebe5d0dc0": {
+    "source": "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the EPS link.",
+    "text": "https://example.com ਲਈ 1024 px ਦਾ QR ਕੋਡ ਬਣਾਓ, 4-module margin ਨਾਲ, ਅਤੇ ਮੈਨੂੰ EPS link ਦਿਓ।",
+    "status": "machine",
+    "context": "mcp.prompts.5.prompt"
+  },
+  "0ff027f52480": {
+    "source": "Shop location",
+    "text": "ਦੁਕਾਨ ਦੀ ਥਾਂ",
+    "status": "machine",
+    "context": "mcp.prompts.6.title"
+  },
+  "a8cb0d112138": {
+    "source": "Make a QR code that opens our shop at 51.5007, -0.1246 in a maps app, with circle-shaped modules.",
+    "text": "ਇੱਕ QR ਕੋਡ ਬਣਾਓ ਜੋ maps app ਵਿੱਚ 51.5007, -0.1246 ਉੱਤੇ ਸਾਡੀ ਦੁਕਾਨ ਖੋਲ੍ਹੇ, ਗੋਲ ਆਕਾਰ ਦੇ module ਨਾਲ।",
+    "status": "machine",
+    "context": "mcp.prompts.6.prompt"
+  },
+  "7438a38351be": {
+    "source": "Feedback by email",
+    "text": "Email ਰਾਹੀਂ ਰਾਏ",
+    "status": "machine",
+    "context": "mcp.prompts.7.title"
+  },
+  "5bb6c263d3b6": {
+    "source": "Create a QR code that opens an email to feedback@example.com with the subject Store feedback.",
+    "text": "ਇੱਕ QR ਕੋਡ ਬਣਾਓ ਜੋ feedback@example.com ਨੂੰ email ਖੋਲ੍ਹੇ, ਜਿਸਦਾ ਵਿਸ਼ਾ Store feedback ਹੋਵੇ।",
+    "status": "machine",
+    "context": "mcp.prompts.7.prompt"
+  },
+  "19bd8b6f6a13": {
+    "source": "Text to join",
+    "text": "ਜੁੜਨ ਲਈ text ਕਰੋ",
+    "status": "machine",
+    "context": "pageCodes.type-sms-1.label"
+  },
+  "1e4711d8bfd5": {
+    "source": "Make a QR code that opens a text message to +1 555 0199 with the message JOIN, for our loyalty club poster.",
+    "text": "ਸਾਡੇ loyalty club ਦੇ poster ਲਈ ਇੱਕ QR ਕੋਡ ਬਣਾਓ ਜੋ +1 555 0199 ਉੱਤੇ JOIN ਸੁਨੇਹੇ ਨਾਲ text ਸੁਨੇਹਾ ਖੋਲ੍ਹੇ।",
+    "status": "machine",
+    "context": "mcp.prompts.8.prompt"
+  },
+  "ae6c9328fcb4": {
+    "source": "Remote server in settings.json",
+    "text": "settings.json ਵਿੱਚ remote server",
+    "status": "machine",
+    "context": "mcp.clients.zed.hint"
+  },
+  "9203022b8dbf": {
+    "source": "Open Zed's settings (zed: open settings) and add the snippet, or use Settings → AI → MCP Servers → Add Server → Add Remote Server.",
+    "text": "Zed ਦੀਆਂ settings ਖੋਲ੍ਹੋ (zed: open settings) ਅਤੇ snippet ਜੋੜੋ, ਜਾਂ Settings → AI → MCP Servers → Add Server → Add Remote Server ਵਰਤੋ।",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.0"
+  },
+  "93032b5ab96c": {
+    "source": "Zed connects to the server. No sign-in is needed, so you can skip any authentication prompt.",
+    "text": "Zed server ਨਾਲ ਜੁੜ ਜਾਂਦਾ ਹੈ। Sign-in ਦੀ ਲੋੜ ਨਹੀਂ, ਇਸ ਲਈ ਕੋਈ ਵੀ authentication prompt ਛੱਡ ਸਕਦੇ ਹੋ।",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.1"
+  },
+  "157d133a8249": {
+    "source": "Ask the agent panel for a QR code.",
+    "text": "Agent panel ਤੋਂ QR ਕੋਡ ਮੰਗੋ।",
+    "status": "machine",
+    "context": "mcp.clients.zed.steps.2"
+  },
+  "4a7648ff2c41": {
+    "source": "Streamable HTTP in MCP settings",
+    "text": "MCP settings ਵਿੱਚ Streamable HTTP",
+    "status": "machine",
+    "context": "mcp.clients.cline.hint"
+  },
+  "f887071cb1cd": {
+    "source": "In Cline, open MCP Servers → Configure and edit cline_mcp_settings.json.",
+    "text": "Cline ਵਿੱਚ MCP Servers → Configure ਖੋਲ੍ਹੋ ਅਤੇ cline_mcp_settings.json ਬਦਲੋ।",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.0"
+  },
+  "6674c33a4916": {
+    "source": "Add the snippet. Keep \"type\": \"streamableHttp\"; without it Cline uses the older SSE transport.",
+    "text": "Snippet ਜੋੜੋ। \"type\": \"streamableHttp\" ਰੱਖੋ; ਇਸ ਤੋਂ ਬਿਨਾਂ Cline ਪੁਰਾਣਾ SSE transport ਵਰਤਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.1"
+  },
+  "03dde272420a": {
+    "source": "Save, check qrdx shows as connected, then ask for a QR code.",
+    "text": "Save ਕਰੋ, ਵੇਖੋ ਕਿ qrdx ਜੁੜਿਆ ਦਿਸ ਰਿਹਾ ਹੈ, ਫਿਰ QR ਕੋਡ ਮੰਗੋ।",
+    "status": "machine",
+    "context": "mcp.clients.cline.steps.2"
+  },
+  "cd5da2a73b94": {
+    "source": "mcpServers in config.yaml",
+    "text": "config.yaml ਵਿੱਚ mcpServers",
+    "status": "machine",
+    "context": "mcp.clients.continue.hint"
+  },
+  "5766f7c476ca": {
+    "source": "Open Continue's config.yaml.",
+    "text": "Continue ਦੀ config.yaml ਖੋਲ੍ਹੋ।",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.0"
+  },
+  "a413c9942d7e": {
+    "source": "Add the snippet under mcpServers.",
+    "text": "Snippet ਨੂੰ mcpServers ਹੇਠਾਂ ਜੋੜੋ।",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.1"
+  },
+  "067dfb5c254e": {
+    "source": "Use agent mode and ask for a QR code.",
+    "text": "Agent mode ਵਰਤੋ ਅਤੇ QR ਕੋਡ ਮੰਗੋ।",
+    "status": "machine",
+    "context": "mcp.clients.continue.steps.2"
+  },
+  "98f8d2567754": {
+    "source": "One command or settings.json",
+    "text": "ਇੱਕ ਕਮਾਂਡ ਜਾਂ settings.json",
+    "status": "machine",
+    "context": "mcp.clients.gemini.hint"
+  },
+  "589559cff493": {
+    "source": "Run the command. Add -s user to make it available in every project.",
+    "text": "ਕਮਾਂਡ ਚਲਾਓ। ਹਰ project ਵਿੱਚ ਉਪਲਬਧ ਕਰਾਉਣ ਲਈ -s user ਜੋੜੋ।",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.0"
+  },
+  "2ef547c45092": {
+    "source": "Or add the httpUrl entry to ~/.gemini/settings.json yourself.",
+    "text": "ਜਾਂ httpUrl entry ਆਪ ~/.gemini/settings.json ਵਿੱਚ ਜੋੜੋ।",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.1"
+  },
+  "591f7c0e5ffe": {
+    "source": "Start gemini, run /mcp to check qrdx, then ask for a QR code.",
+    "text": "gemini ਸ਼ੁਰੂ ਕਰੋ, qrdx ਜਾਂਚਣ ਲਈ /mcp ਚਲਾਓ, ਫਿਰ QR ਕੋਡ ਮੰਗੋ।",
+    "status": "machine",
+    "context": "mcp.clients.gemini.steps.2"
+  },
+  "2e45e98474a1": {
+    "source": "url in ~/.codex/config.toml",
+    "text": "~/.codex/config.toml ਵਿੱਚ url",
+    "status": "machine",
+    "context": "mcp.clients.codex.hint"
+  },
+  "af029ff9947e": {
+    "source": "Open ~/.codex/config.toml (or .codex/config.toml in a trusted project).",
+    "text": "~/.codex/config.toml ਖੋਲ੍ਹੋ (ਜਾਂ ਭਰੋਸੇਯੋਗ project ਵਿੱਚ .codex/config.toml)।",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.0"
+  },
+  "2d75d99ff4f9": {
+    "source": "Add the snippet.",
+    "text": "Snippet ਜੋੜੋ।",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.1"
+  },
+  "4593f420fdf3": {
+    "source": "Start codex, run /mcp to check qrdx, then ask for a QR code.",
+    "text": "codex ਸ਼ੁਰੂ ਕਰੋ, qrdx ਜਾਂਚਣ ਲਈ /mcp ਚਲਾਓ, ਫਿਰ QR ਕੋਡ ਮੰਗੋ।",
+    "status": "machine",
+    "context": "mcp.clients.codex.steps.2"
+  },
+  "cd81b12cb268": {
+    "source": "One-click install link",
+    "text": "ਇੱਕ-click install link",
+    "status": "machine",
+    "context": "mcp.clients.goose.hint"
+  },
+  "0c04fabc3ddf": {
+    "source": "Add to Goose",
+    "text": "Goose ਵਿੱਚ ਜੋੜੋ",
+    "status": "machine",
+    "context": "mcp.clients.goose.install.label"
+  },
+  "684461b27df1": {
+    "source": "Click Add to Goose and allow the browser to open Goose Desktop.",
+    "text": "Add to Goose ਉੱਤੇ click ਕਰੋ ਅਤੇ browser ਨੂੰ Goose Desktop ਖੋਲ੍ਹਣ ਦਿਓ।",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.0"
+  },
+  "c4e5dd8d3298": {
+    "source": "Confirm the QRdx extension.",
+    "text": "QRdx extension ਪੱਕਾ ਕਰੋ।",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.1"
+  },
+  "5d3c928c989c": {
+    "source": "Ask Goose for a QR code.",
+    "text": "Goose ਤੋਂ QR ਕੋਡ ਮੰਗੋ।",
+    "status": "machine",
+    "context": "mcp.clients.goose.steps.2"
+  },
+  "c21f4084fbe9": {
+    "source": "Add to LM Studio",
+    "text": "LM Studio ਵਿੱਚ ਜੋੜੋ",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.install.label"
+  },
+  "2ccd0e5766ef": {
+    "source": "Click Add to LM Studio and confirm the install, or add the snippet to mcp.json from the Program tab.",
+    "text": "Add to LM Studio ਉੱਤੇ click ਕਰੋ ਅਤੇ install ਪੱਕਾ ਕਰੋ, ਜਾਂ Program tab ਤੋਂ mcp.json ਵਿੱਚ snippet ਜੋੜੋ।",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.0"
+  },
+  "4a61db18dba8": {
+    "source": "Turn the qrdx tools on in a chat.",
+    "text": "Chat ਵਿੱਚ qrdx tool ਚਾਲੂ ਕਰੋ।",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.1"
+  },
+  "77d0b777d55e": {
+    "source": "Ask for a QR code with a model that supports tool calls.",
+    "text": "ਉਸ model ਤੋਂ QR ਕੋਡ ਮੰਗੋ ਜੋ tool call ਚਲਾ ਸਕਦਾ ਹੋਵੇ।",
+    "status": "machine",
+    "context": "mcp.clients.lmstudio.steps.2"
+  },
+  "11539a50e9e4": {
+    "source": "Install Server command",
+    "text": "Install Server ਕਮਾਂਡ",
+    "status": "machine",
+    "context": "mcp.clients.raycast.hint"
+  },
+  "fc45cebe4bbb": {
+    "source": "Open Raycast and run the Install Server command from the MCP extension.",
+    "text": "Raycast ਖੋਲ੍ਹੋ ਅਤੇ MCP extension ਤੋਂ Install Server ਕਮਾਂਡ ਚਲਾਓ।",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.0"
+  },
+  "19fec242a4a7": {
+    "source": "Paste the snippet. It runs the server through the mcp-remote bridge (needs Node.js).",
+    "text": "Snippet paste ਕਰੋ। ਇਹ server ਨੂੰ mcp-remote bridge ਰਾਹੀਂ ਚਲਾਉਂਦਾ ਹੈ (Node.js ਚਾਹੀਦਾ ਹੈ)।",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.1"
+  },
+  "e9a4af05aa73": {
+    "source": "Mention @qrdx in Raycast AI and ask for a QR code.",
+    "text": "Raycast AI ਵਿੱਚ @qrdx ਦਾ ਜ਼ਿਕਰ ਕਰੋ ਅਤੇ QR ਕੋਡ ਮੰਗੋ।",
+    "status": "machine",
+    "context": "mcp.clients.raycast.steps.2"
+  },
+  "6951788ab6a7": {
+    "source": "URL server in MCP servers",
+    "text": "MCP servers ਵਿੱਚ URL server",
+    "status": "machine",
+    "context": "mcp.clients.warp.hint"
+  },
+  "9d0aeaf8a4ab": {
+    "source": "Open Settings → Agents → MCP servers and click Add, or edit ~/.warp/.mcp.json.",
+    "text": "Settings → Agents → MCP servers ਖੋਲ੍ਹੋ ਅਤੇ Add ਉੱਤੇ click ਕਰੋ, ਜਾਂ ~/.warp/.mcp.json ਬਦਲੋ।",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.0"
+  },
+  "1e6a8d0aa7e9": {
+    "source": "Paste the snippet and save.",
+    "text": "Snippet paste ਕਰੋ ਅਤੇ save ਕਰੋ।",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.1"
+  },
+  "5fc9738e678d": {
+    "source": "Ask Warp's agent for a QR code.",
+    "text": "Warp ਦੇ agent ਤੋਂ QR ਕੋਡ ਮੰਗੋ।",
+    "status": "machine",
+    "context": "mcp.clients.warp.steps.2"
+  },
+  "04111a42df8e": {
+    "source": "AI Assistant → Model Context Protocol",
+    "text": "AI Assistant → Model Context Protocol",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.hint"
+  },
+  "86e9c0a5b942": {
+    "source": "Open Settings → Tools → AI Assistant → Model Context Protocol (MCP) and add a server.",
+    "text": "Settings → Tools → AI Assistant → Model Context Protocol (MCP) ਖੋਲ੍ਹੋ ਅਤੇ ਇੱਕ server ਜੋੜੋ।",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.0"
+  },
+  "28fc7f3ec9d2": {
+    "source": "Paste the JSON and choose global or project level.",
+    "text": "JSON paste ਕਰੋ ਅਤੇ global ਜਾਂ project ਪੱਧਰ ਚੁਣੋ।",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.1"
+  },
+  "521135357e12": {
+    "source": "Ask AI Assistant for a QR code.",
+    "text": "AI Assistant ਤੋਂ QR ਕੋਡ ਮੰਗੋ।",
+    "status": "machine",
+    "context": "mcp.clients.jetbrains.steps.2"
+  },
+  "6f03f82e1503": {
+    "source": "Local connector via mcp-remote",
+    "text": "mcp-remote ਰਾਹੀਂ local connector",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.hint"
+  },
+  "7be7b68ae307": {
+    "source": "In Perplexity for Mac, open Settings → Connectors and add a custom connector.",
+    "text": "Mac ਲਈ Perplexity ਵਿੱਚ Settings → Connectors ਖੋਲ੍ਹੋ ਅਤੇ custom connector ਜੋੜੋ।",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.0"
+  },
+  "891fbdaf137f": {
+    "source": "Use the command from the snippet (npx -y mcp-remote with the server URL). It needs Node.js.",
+    "text": "Snippet ਵਾਲੀ ਕਮਾਂਡ ਵਰਤੋ (server URL ਨਾਲ npx -y mcp-remote)। ਇਸ ਲਈ Node.js ਚਾਹੀਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.1"
+  },
+  "e5eecde3b6cf": {
+    "source": "Turn the connector on and ask for a QR code.",
+    "text": "Connector ਚਾਲੂ ਕਰੋ ਅਤੇ QR ਕੋਡ ਮੰਗੋ।",
+    "status": "machine",
+    "context": "mcp.clients.perplexity.steps.2"
+  },
+  "8d1a3156faa2": {
+    "source": "Custom MCP connector",
+    "text": "Custom MCP connector",
+    "status": "machine",
+    "context": "mcp.clients.lechat.hint"
+  },
+  "7d2ba89c629f": {
+    "source": "In Le Chat, open Connectors, click Add Connector and choose Custom MCP Connector. An admin may need to do this.",
+    "text": "Le Chat ਵਿੱਚ Connectors ਖੋਲ੍ਹੋ, Add Connector ਉੱਤੇ click ਕਰੋ ਅਤੇ Custom MCP Connector ਚੁਣੋ। ਇਹ ਸ਼ਾਇਦ admin ਨੂੰ ਕਰਨਾ ਪਵੇ।",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.0"
+  },
+  "f4b953995cd8": {
+    "source": "Name it qrdx and paste the server URL: https://mcp.qrdx.dev/mcp",
+    "text": "ਇਸਦਾ ਨਾਂ qrdx ਰੱਖੋ ਅਤੇ server URL paste ਕਰੋ: https://mcp.qrdx.dev/mcp",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.1"
+  },
+  "8782a861466a": {
+    "source": "Click Connect (no sign-in needed), then ask for a QR code.",
+    "text": "Connect ਉੱਤੇ click ਕਰੋ (sign-in ਦੀ ਲੋੜ ਨਹੀਂ), ਫਿਰ QR ਕੋਡ ਮੰਗੋ।",
+    "status": "machine",
+    "context": "mcp.clients.lechat.steps.2"
+  },
+  "549cc95c3458": {
+    "source": "Microsoft: add an MCP tool",
+    "text": "Microsoft: MCP tool ਜੋੜੋ",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.hint"
+  },
+  "1c9bd6939c99": {
+    "source": "In your agent, open Tools → Add a tool → New tool → Model Context Protocol.",
+    "text": "ਆਪਣੇ agent ਵਿੱਚ Tools → Add a tool → New tool → Model Context Protocol ਖੋਲ੍ਹੋ।",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.0"
+  },
+  "73a9f238419a": {
+    "source": "Enter the server URL https://mcp.qrdx.dev/mcp and choose no authentication.",
+    "text": "Server URL https://mcp.qrdx.dev/mcp ਪਾਓ ਅਤੇ no authentication ਚੁਣੋ।",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.1"
+  },
+  "504afdacb2ea": {
+    "source": "Create the tool, add it to the agent and ask for a QR code.",
+    "text": "Tool ਬਣਾਓ, ਉਸਨੂੰ agent ਵਿੱਚ ਜੋੜੋ ਅਤੇ QR ਕੋਡ ਮੰਗੋ।",
+    "status": "machine",
+    "context": "mcp.clients.copilot-studio.steps.2"
+  },
+  "e6612136c80c": {
+    "source": "Remote URL (HTTP) or mcp-remote",
+    "text": "Remote URL (HTTP) ਜਾਂ mcp-remote",
+    "status": "machine",
+    "context": "mcp.clients.any.hint"
+  },
+  "b40e5c916a1f": {
+    "source": "Add a remote MCP server with the URL https://mcp.qrdx.dev/mcp (Streamable HTTP, no authentication).",
+    "text": "URL https://mcp.qrdx.dev/mcp ਨਾਲ remote MCP server ਜੋੜੋ (Streamable HTTP, ਬਿਨਾਂ authentication)।",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.0"
+  },
+  "1f727fee05ca": {
+    "source": "Apps that only run local servers can use the snippet: it bridges the URL with mcp-remote (needs Node.js).",
+    "text": "ਜਿਹੜੀਆਂ app ਸਿਰਫ਼ local server ਚਲਾਉਂਦੀਆਂ ਹਨ, ਉਹ snippet ਵਰਤ ਸਕਦੀਆਂ ਹਨ: ਇਹ mcp-remote ਨਾਲ URL ਨੂੰ bridge ਕਰਦਾ ਹੈ (Node.js ਚਾਹੀਦਾ ਹੈ)।",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.1"
+  },
+  "6c5017cfad67": {
+    "source": "Restart the app's MCP servers and ask for a QR code.",
+    "text": "App ਦੇ MCP server ਫਿਰ ਸ਼ੁਰੂ ਕਰੋ ਅਤੇ QR ਕੋਡ ਮੰਗੋ।",
+    "status": "machine",
+    "context": "mcp.clients.any.steps.2"
+  },
+  "c0c38a0a0639": {
+    "source": "A plain QR code",
+    "text": "ਸਾਦਾ QR ਕੋਡ",
+    "status": "machine",
+    "context": "aiArt.steps.0.title"
+  },
+  "7f91b9085a46": {
+    "source": "QRdx draws your link as a black-and-white code with the highest error correction (H) and a wide quiet zone.",
+    "text": "QRdx ਤੁਹਾਡੇ link ਨੂੰ ਸਭ ਤੋਂ ਵੱਧ error correction (H) ਅਤੇ ਚੌੜੇ quiet zone ਨਾਲ ਕਾਲੇ-ਚਿੱਟੇ ਕੋਡ ਵਜੋਂ ਬਣਾਉਂਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "aiArt.steps.0.description"
+  },
+  "39b9e234841f": {
+    "source": "Repainted by OpenAI",
+    "text": "OpenAI ਵੱਲੋਂ ਫਿਰ ਰੰਗਿਆ ਗਿਆ",
+    "status": "machine",
+    "context": "aiArt.steps.1.title"
+  },
+  "0609efd46c01": {
+    "source": "OpenAI's GPT Image 2 repaints it as your scene, keeping the module grid, corner eyes and quiet zone. QR visibility sets the balance.",
+    "text": "OpenAI ਦਾ GPT Image 2 ਇਸਨੂੰ ਤੁਹਾਡੇ ਦੱਸੇ scene ਵਿੱਚ ਫਿਰ ਰੰਗਦਾ ਹੈ, module grid, ਕੋਨੇ ਦੀਆਂ ਅੱਖਾਂ ਅਤੇ quiet zone ਉਵੇਂ ਰੱਖ ਕੇ। QR visibility ਸੰਤੁਲਨ ਤੈਅ ਕਰਦੀ ਹੈ।",
+    "status": "machine",
+    "context": "aiArt.steps.1.description"
+  },
+  "8bb385cce50f": {
+    "source": "Verified to scan",
+    "text": "Scan ਹੋਣ ਦੀ ਜਾਂਚ ਹੋਈ",
+    "status": "machine",
+    "context": "aiArt.steps.2.title"
+  },
+  "52fd13ac4bec": {
+    "source": "QRdx decodes every image. One that doesn't scan is strengthened, and nothing that fails is delivered or charged.",
+    "text": "QRdx ਹਰ ਤਸਵੀਰ ਨੂੰ decode ਕਰਦਾ ਹੈ। ਜਿਹੜੀ scan ਨਹੀਂ ਹੁੰਦੀ, ਉਸਨੂੰ ਮਜ਼ਬੂਤ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਅਤੇ ਜਿਹੜੀ ਫੇਲ੍ਹ ਹੋ ਜਾਵੇ ਉਹ ਨਾ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ, ਨਾ ਉਸਦਾ ਖ਼ਰਚਾ ਲਿਆ ਜਾਂਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "aiArt.steps.2.description"
+  },
+  "f9b252148659": {
+    "source": "Upload a logo or photo",
+    "text": "Logo ਜਾਂ ਫ਼ੋਟੋ upload ਕਰੋ",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.0.title"
+  },
+  "237703ec4f8a": {
+    "source": "Open Art in the playground and pick Logo QR or Image QR. The picture is sampled in your browser.",
+    "text": "Playground ਵਿੱਚ Art ਖੋਲ੍ਹੋ ਅਤੇ Logo QR ਜਾਂ Image QR ਚੁਣੋ। ਤਸਵੀਰ ਤੁਹਾਡੇ browser ਵਿੱਚ ਹੀ sample ਕੀਤੀ ਜਾਂਦੀ ਹੈ।",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.0.description"
+  },
+  "63c12d2b7c47": {
+    "source": "Tune the blend",
+    "text": "ਮੇਲ ਠੀਕ ਕਰੋ",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.1.title"
+  },
+  "426d60cad609": {
+    "source": "Set how strongly the picture shows, then style the code: patterns, eyes, colors and frames.",
+    "text": "ਤੈਅ ਕਰੋ ਕਿ ਤਸਵੀਰ ਕਿੰਨੀ ਸਾਫ਼ ਦਿਸੇ, ਫਿਰ ਕੋਡ ਨੂੰ style ਦਿਓ: pattern, ਅੱਖਾਂ, ਰੰਗ ਅਤੇ frame।",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.1.description"
+  },
+  "439b2dca099f": {
+    "source": "Export as vector",
+    "text": "Vector ਵਿੱਚ export ਕਰੋ",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.2.title"
+  },
+  "821019a182d1": {
+    "source": "Download SVG, PDF or EPS that stays sharp at any print size, and test it with a phone camera.",
+    "text": "SVG, PDF ਜਾਂ EPS download ਕਰੋ ਜੋ ਹਰ ਛਪਾਈ ਆਕਾਰ ਉੱਤੇ ਸਾਫ਼ ਰਹਿੰਦਾ ਹੈ, ਅਤੇ phone camera ਨਾਲ ਉਸਨੂੰ ਪਰਖੋ।",
+    "status": "machine",
+    "context": "aiArt.vectorSteps.2.description"
+  },
+  "75553b2b8482": {
+    "source": "Will the QR art actually scan?",
+    "text": "ਕੀ QR art ਸੱਚਮੁੱਚ scan ਹੋਵੇਗਾ?",
+    "status": "machine",
+    "context": "aiArt.faqs.0.question"
+  },
+  "447883ded94b": {
+    "source": "Every image you receive has been decoded back to your exact content on our server, both as it is and through a simulated phone camera (smaller, blurred and lower in contrast). The model starts from a QR code with the highest error correction level (H) and is told to keep its grid. If its image doesn't pass, QRdx strengthens the corner eyes, the border and then the modules of that image only as far as it takes to scan, and redraws it as an Image QR code only as a last resort. An image that still fails isn't delivered and uses no credit. Your browser then scores each variation and picks the best. Still test the final image with a phone camera before printing it.",
+    "text": "ਤੁਹਾਨੂੰ ਮਿਲਣ ਵਾਲੀ ਹਰ ਤਸਵੀਰ ਸਾਡੇ server ਉੱਤੇ decode ਕਰਕੇ ਤੁਹਾਡੀ ਠੀਕ ਸਮੱਗਰੀ ਨਾਲ ਮਿਲਾਈ ਜਾ ਚੁੱਕੀ ਹੁੰਦੀ ਹੈ, ਜਿਵੇਂ ਹੈ ਉਵੇਂ ਵੀ ਅਤੇ ਬਣਾਉਟੀ phone camera (ਛੋਟਾ, ਧੁੰਦਲਾ ਅਤੇ ਘੱਟ contrast) ਰਾਹੀਂ ਵੀ। Model ਸਭ ਤੋਂ ਵੱਧ error correction level (H) ਵਾਲੇ QR ਕੋਡ ਤੋਂ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ ਅਤੇ ਉਸਨੂੰ grid ਬਣਾਈ ਰੱਖਣ ਲਈ ਕਿਹਾ ਜਾਂਦਾ ਹੈ। ਜੇ ਉਸਦੀ ਤਸਵੀਰ ਪਾਸ ਨਹੀਂ ਹੁੰਦੀ, ਤਾਂ QRdx ਉਸ ਤਸਵੀਰ ਦੀਆਂ ਕੋਨੇ ਦੀਆਂ ਅੱਖਾਂ, border ਅਤੇ ਫਿਰ module ਸਿਰਫ਼ ਓਨੇ ਹੀ ਮਜ਼ਬੂਤ ਕਰਦਾ ਹੈ ਜਿੰਨਾ scan ਹੋਣ ਲਈ ਚਾਹੀਦਾ ਹੋਵੇ, ਅਤੇ ਆਖ਼ਰੀ ਉਪਾਅ ਵਜੋਂ ਹੀ ਉਸਨੂੰ Image QR ਕੋਡ ਵਜੋਂ ਫਿਰ ਬਣਾਉਂਦਾ ਹੈ। ਜਿਹੜੀ ਤਸਵੀਰ ਫਿਰ ਵੀ ਫੇਲ੍ਹ ਹੋਵੇ, ਉਹ ਦਿੱਤੀ ਨਹੀਂ ਜਾਂਦੀ ਅਤੇ ਉਸ ਵਿੱਚ ਕੋਈ credit ਨਹੀਂ ਲੱਗਦਾ। ਇਸ ਮਗਰੋਂ ਤੁਹਾਡਾ browser ਹਰ ਰੂਪ ਨੂੰ score ਦੇ ਕੇ ਸਭ ਤੋਂ ਵਧੀਆ ਚੁਣਦਾ ਹੈ। ਫਿਰ ਵੀ ਛਾਪਣ ਤੋਂ ਪਹਿਲਾਂ ਅੰਤਿਮ ਤਸਵੀਰ ਨੂੰ phone camera ਨਾਲ ਪਰਖ ਲਓ।",
+    "status": "machine",
+    "context": "aiArt.faqs.0.answer"
+  },
+  "6d178c8df156": {
+    "source": "How many images can I make?",
+    "text": "ਮੈਂ ਕਿੰਨੀਆਂ ਤਸਵੀਰਾਂ ਬਣਾ ਸਕਦਾ ਹਾਂ?",
+    "status": "machine",
+    "context": "aiArt.faqs.1.question"
+  },
+  "8ff8809a8fda": {
+    "source": "Each delivered image uses one AI art credit; the print-size download is free. Free accounts get 3 credits a month, Pro 30 and Business 150, shared by everyone in the team. Credits reset on the first of each month (UTC), and there is also a safety limit of 25 images per person per day. If a generation fails or doesn't pass the scan check, no credit is used.",
+    "text": "ਦਿੱਤੀ ਗਈ ਹਰ ਤਸਵੀਰ ਵਿੱਚ ਇੱਕ AI art credit ਲੱਗਦਾ ਹੈ; ਛਪਾਈ ਆਕਾਰ ਵਾਲਾ download ਫ਼ਰੀ ਹੈ। ਫ਼ਰੀ ਖਾਤਿਆਂ ਨੂੰ ਮਹੀਨੇ ਵਿੱਚ 3 credit ਮਿਲਦੇ ਹਨ, Pro ਨੂੰ 30 ਅਤੇ Business ਨੂੰ 150, ਜੋ team ਵਿੱਚ ਸਭ ਰਲ ਕੇ ਵਰਤਦੇ ਹਨ। Credit ਹਰ ਮਹੀਨੇ ਦੀ ਪਹਿਲੀ ਤਾਰੀਖ਼ (UTC) ਨੂੰ ਫਿਰ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ, ਅਤੇ ਸੁਰੱਖਿਆ ਲਈ ਹਰ ਬੰਦੇ ਲਈ ਰੋਜ਼ 25 ਤਸਵੀਰਾਂ ਦੀ ਸੀਮਾ ਵੀ ਹੈ। ਜੇ ਕੋਈ ਬਣਤਰ ਫੇਲ੍ਹ ਹੋ ਜਾਵੇ ਜਾਂ scan ਜਾਂਚ ਪਾਸ ਨਾ ਕਰੇ, ਤਾਂ ਕੋਈ credit ਨਹੀਂ ਲੱਗਦਾ।",
+    "status": "machine",
+    "context": "aiArt.faqs.1.answer"
+  },
+  "d35bfd4806ed": {
+    "source": "Do I need an account?",
+    "text": "ਕੀ ਮੈਨੂੰ ਖਾਤਾ ਚਾਹੀਦਾ ਹੈ?",
+    "status": "machine",
+    "context": "aiArt.faqs.2.question"
+  },
+  "62fd234e6010": {
+    "source": "Yes. Each image is a paid call to OpenAI's GPT Image 2, so you need to sign in. AI art credits are separate from AI theme generation.",
+    "text": "ਹਾਂ। ਹਰ ਤਸਵੀਰ OpenAI ਦੇ GPT Image 2 ਨੂੰ ਕੀਤੀ ਗਈ ਖ਼ਰਚੇ ਵਾਲੀ call ਹੈ, ਇਸ ਲਈ ਤੁਹਾਨੂੰ sign in ਕਰਨਾ ਪਵੇਗਾ। AI art credit, AI theme ਬਣਾਉਣ ਤੋਂ ਵੱਖਰੇ ਹਨ।",
+    "status": "machine",
+    "context": "aiArt.faqs.2.answer"
+  },
+  "68896b93fe71": {
+    "source": "Can I change the link after printing?",
+    "text": "ਕੀ ਛਾਪਣ ਮਗਰੋਂ ਮੈਂ link ਬਦਲ ਸਕਦਾ ਹਾਂ?",
+    "status": "machine",
+    "context": "qrTypes.types.url.faqs.1.question"
+  },
+  "e31813ec0367": {
+    "source": "No. The content is part of the artwork, so AI art codes are static. For a destination you can edit later, with scan analytics, create a dynamic code in your dashboard and use its short link as the content of your AI art code.",
+    "text": "ਨਹੀਂ। ਸਮੱਗਰੀ artwork ਦਾ ਹਿੱਸਾ ਹੁੰਦੀ ਹੈ, ਇਸ ਲਈ AI art ਕੋਡ static ਹੁੰਦੇ ਹਨ। ਅਜਿਹੀ ਮੰਜ਼ਲ ਲਈ ਜਿਸਨੂੰ ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਬਦਲ ਸਕੋ ਅਤੇ ਜਿਸ ਵਿੱਚ scan analytics ਹੋਵੇ, ਆਪਣੇ dashboard ਵਿੱਚ dynamic ਕੋਡ ਬਣਾਓ ਅਤੇ ਉਸਦੇ ਛੋਟੇ link ਨੂੰ ਆਪਣੇ AI art ਕੋਡ ਦੀ ਸਮੱਗਰੀ ਵਜੋਂ ਵਰਤੋ।",
+    "status": "machine",
+    "context": "aiArt.faqs.3.answer"
+  },
+  "053d7e10ac84": {
+    "source": "What do QR visibility and creativity do?",
+    "text": "QR visibility ਅਤੇ creativity ਕੀ ਕਰਦੀਆਂ ਹਨ?",
+    "status": "machine",
+    "context": "aiArt.faqs.4.question"
+  },
+  "0de9123d88e2": {
+    "source": "QR visibility sets how strongly the model is asked to favor the code: higher keeps the modules close to black and white, lower lets the scene's light and shadow form them. It also sets how far QRdx may change the image to make it scan. At 50 and below, an image that scans is delivered as it is; otherwise QRdx strengthens the corner eyes and the border, then the modules, only as far as needed. Below 50 it stops sooner rather than cover the scene, so a run can fail (using no credit). Above 50 the code is strengthened even when the image already scans. Creativity sets how freely the model interprets your prompt: lower follows your words closely, higher improvises.",
+    "text": "QR visibility ਤੈਅ ਕਰਦੀ ਹੈ ਕਿ model ਨੂੰ ਕੋਡ ਨੂੰ ਕਿੰਨੀ ਮਜ਼ਬੂਤੀ ਨਾਲ ਤਰਜੀਹ ਦੇਣ ਲਈ ਕਿਹਾ ਜਾਵੇ: ਵੱਧ ਹੋਵੇ ਤਾਂ module ਕਾਲੇ-ਚਿੱਟੇ ਦੇ ਨੇੜੇ ਰਹਿੰਦੇ ਹਨ, ਘੱਟ ਹੋਵੇ ਤਾਂ scene ਦੀ ਰੌਸ਼ਨੀ ਅਤੇ ਪਰਛਾਵਾਂ ਉਨ੍ਹਾਂ ਨੂੰ ਬਣਾਉਂਦੇ ਹਨ। ਇਹ ਇਹ ਵੀ ਤੈਅ ਕਰਦੀ ਹੈ ਕਿ scan ਕਰਾਉਣ ਲਈ QRdx ਤਸਵੀਰ ਨੂੰ ਕਿੰਨਾ ਬਦਲ ਸਕਦਾ ਹੈ। 50 ਅਤੇ ਉਸ ਤੋਂ ਹੇਠਾਂ, ਜਿਹੜੀ ਤਸਵੀਰ scan ਹੋ ਜਾਵੇ ਉਹ ਜਿਵੇਂ ਹੈ ਉਵੇਂ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ; ਨਹੀਂ ਤਾਂ QRdx ਕੋਨੇ ਦੀਆਂ ਅੱਖਾਂ ਅਤੇ border, ਫਿਰ module, ਸਿਰਫ਼ ਲੋੜ ਜਿੰਨੇ ਮਜ਼ਬੂਤ ਕਰਦਾ ਹੈ। 50 ਤੋਂ ਹੇਠਾਂ ਇਹ scene ਨੂੰ ਢੱਕਣ ਦੀ ਥਾਂ ਪਹਿਲਾਂ ਰੁਕ ਜਾਂਦਾ ਹੈ, ਇਸ ਲਈ ਕੋਈ ਕੋਸ਼ਿਸ਼ ਫੇਲ੍ਹ ਹੋ ਸਕਦੀ ਹੈ (ਬਿਨਾਂ credit ਲੱਗੇ)। 50 ਤੋਂ ਉੱਪਰ ਕੋਡ ਉਦੋਂ ਵੀ ਮਜ਼ਬੂਤ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਜਦੋਂ ਤਸਵੀਰ ਪਹਿਲਾਂ ਹੀ scan ਹੋ ਰਹੀ ਹੋਵੇ। Creativity ਤੈਅ ਕਰਦੀ ਹੈ ਕਿ model ਤੁਹਾਡੀ ਮੰਗ ਨੂੰ ਕਿੰਨੀ ਖੁੱਲ੍ਹ ਨਾਲ ਸਮਝੇ: ਘੱਟ ਹੋਵੇ ਤਾਂ ਤੁਹਾਡੇ ਸ਼ਬਦਾਂ ਦੇ ਨੇੜੇ ਰਹਿੰਦਾ ਹੈ, ਵੱਧ ਹੋਵੇ ਤਾਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਕੁਝ ਨਵਾਂ ਜੋੜਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "aiArt.faqs.4.answer"
+  },
+  "8351fb42f6a7": {
+    "source": "What are variations?",
+    "text": "ਰੂਪ ਕੀ ਹੁੰਦੇ ਹਨ?",
+    "status": "machine",
+    "context": "aiArt.faqs.5.question"
+  },
+  "ebde72c4d152": {
+    "source": "Each run makes 1 to 4 variations, each its own image and credit. GPT Image 2 doesn't take a seed, so the same prompt and settings give a different image every time: download the ones you want to keep.",
+    "text": "ਹਰ ਕੋਸ਼ਿਸ਼ 1 ਤੋਂ 4 ਰੂਪ ਬਣਾਉਂਦੀ ਹੈ, ਹਰ ਇੱਕ ਆਪਣੀ ਤਸਵੀਰ ਅਤੇ credit ਨਾਲ। GPT Image 2 seed ਨਹੀਂ ਲੈਂਦਾ, ਇਸ ਲਈ ਇੱਕੋ ਮੰਗ ਅਤੇ settings ਹਰ ਵਾਰ ਵੱਖਰੀ ਤਸਵੀਰ ਦਿੰਦੀਆਂ ਹਨ: ਜਿਹੜੀਆਂ ਰੱਖਣੀਆਂ ਹਨ ਉਹ download ਕਰ ਲਓ।",
+    "status": "machine",
+    "context": "aiArt.faqs.5.answer"
+  },
+  "ef1d0068e74b": {
+    "source": "What does the reference image do?",
+    "text": "ਹਵਾਲਾ ਤਸਵੀਰ ਕੀ ਕਰਦੀ ਹੈ?",
+    "status": "machine",
+    "context": "aiArt.faqs.6.question"
+  },
+  "2c1c1f108888": {
+    "source": "It's sent to the model next to the QR code, so its colors, shapes or logo can carry over into the artwork. It's resized to 512 pixels in your browser first. Only images you upload are accepted, never links.",
+    "text": "ਇਹ QR ਕੋਡ ਦੇ ਨਾਲ model ਨੂੰ ਭੇਜੀ ਜਾਂਦੀ ਹੈ, ਤਾਂ ਜੋ ਉਸਦੇ ਰੰਗ, ਆਕਾਰ ਜਾਂ logo artwork ਵਿੱਚ ਆ ਸਕਣ। ਪਹਿਲਾਂ ਤੁਹਾਡੇ browser ਵਿੱਚ ਇਸਦਾ ਆਕਾਰ 512 pixel ਕਰ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ। ਸਿਰਫ਼ ਤੁਹਾਡੀਆਂ upload ਕੀਤੀਆਂ ਤਸਵੀਰਾਂ ਮੰਨੀਆਂ ਜਾਂਦੀਆਂ ਹਨ, link ਕਦੇ ਨਹੀਂ।",
+    "status": "machine",
+    "context": "aiArt.faqs.6.answer"
+  },
+  "8051a47a6ba4": {
+    "source": "Can I print it large?",
+    "text": "ਕੀ ਮੈਂ ਇਸਨੂੰ ਵੱਡਾ ਛਾਪ ਸਕਦਾ ਹਾਂ?",
+    "status": "machine",
+    "context": "aiArt.faqs.7.question"
+  },
+  "27ddba8236f9": {
+    "source": "Images are 1024 × 1024 pixels, about 8.7 cm (3.4 in) at 300 dpi. The print-size download is 2048 × 2048 pixels, resampled in your browser and checked to scan again before it saves, for about 17 cm (6.8 in) at 300 dpi. It doesn't add detail. For any size, the vector Logo QR and Image QR modes in the playground export SVG, PDF and EPS.",
+    "text": "ਤਸਵੀਰਾਂ 1024 × 1024 pixel ਹੁੰਦੀਆਂ ਹਨ, 300 dpi ਉੱਤੇ ਲਗਭਗ 8.7 cm (3.4 in)। ਛਪਾਈ ਆਕਾਰ ਵਾਲਾ download 2048 × 2048 pixel ਹੁੰਦਾ ਹੈ, ਤੁਹਾਡੇ browser ਵਿੱਚ ਫਿਰ sample ਕੀਤਾ ਅਤੇ save ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਫਿਰ scan ਜਾਂਚਿਆ ਹੋਇਆ, 300 dpi ਉੱਤੇ ਲਗਭਗ 17 cm (6.8 in) ਲਈ। ਇਹ ਵੇਰਵਾ ਨਹੀਂ ਵਧਾਉਂਦਾ। ਹਰ ਆਕਾਰ ਲਈ playground ਵਿੱਚ vector Logo QR ਅਤੇ Image QR mode SVG, PDF ਅਤੇ EPS export ਕਰਦੇ ਹਨ।",
+    "status": "machine",
+    "context": "aiArt.faqs.7.answer"
+  },
+  "14e4b16a8891": {
+    "source": "What can I encode?",
+    "text": "ਮੈਂ ਕੀ encode ਕਰ ਸਕਦਾ ਹਾਂ?",
+    "status": "machine",
+    "context": "aiArt.faqs.8.question"
+  },
+  "7834fde94ef7": {
+    "source": "Any link or text up to 300 characters. Shorter content produces fewer, larger modules, which gives cleaner artwork and more reliable scans.",
+    "text": "300 ਅੱਖਰਾਂ ਤੱਕ ਕੋਈ ਵੀ link ਜਾਂ text। ਛੋਟੀ ਸਮੱਗਰੀ ਨਾਲ module ਘੱਟ ਅਤੇ ਵੱਡੇ ਬਣਦੇ ਹਨ, ਜਿਸ ਨਾਲ artwork ਸਾਫ਼ ਅਤੇ scan ਵੱਧ ਭਰੋਸੇਯੋਗ ਹੁੰਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "aiArt.faqs.8.answer"
+  },
+  "2411f5b0953c": {
+    "source": "Which AI model is used?",
+    "text": "ਕਿਹੜਾ AI model ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ?",
+    "status": "machine",
+    "context": "aiArt.faqs.9.question"
+  },
+  "6ae28ea3daea": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 171 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "OpenAI ਦਾ GPT Image 2, Vercel AI Gateway ਰਾਹੀਂ, 171 style preset ਨਾਲ। QRdx server ਉੱਤੇ ਸਾਦਾ ਕਾਲਾ-ਚਿੱਟਾ QR ਕੋਡ ਬਣਾਉਂਦਾ ਹੈ, model ਉਸਨੂੰ ਤੁਹਾਡੇ scene ਵਜੋਂ ਫਿਰ ਰੰਗਦਾ ਹੈ, ਅਤੇ QRdx ਦੀ ਆਪਣੀ scan ਜਾਂਚ ਪੱਕਾ ਕਰਦੀ ਹੈ ਕਿ ਨਤੀਜਾ decode ਹੋਵੇ, ਕੋਡ ਨੂੰ ਸਿਰਫ਼ ਲੋੜ ਜਿੰਨਾ ਮਜ਼ਬੂਤ ਕਰਕੇ। Scene ਅਤੇ photo mode ਵਿੱਚ ਤਸਵੀਰ ਪਹਿਲਾਂ ਆਉਂਦੀ ਹੈ (ਤੁਹਾਡੇ ਵੇਰਵੇ ਤੋਂ ਬਣੀ, ਜਾਂ ਤੁਹਾਡੀ ਫ਼ੋਟੋ) ਅਤੇ ਕੋਡ ਉਸੇ ਤਰ੍ਹਾਂ ਉਸਦੇ ਵਿਚਕਾਰ ਰੰਗਿਆ ਜਾਂਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
+  },
+  "944a8f8415b3": {
+    "source": "Can I make AI art with the API or an AI assistant?",
+    "text": "ਕੀ ਮੈਂ API ਜਾਂ AI ਸਹਾਇਕ ਨਾਲ AI art ਬਣਾ ਸਕਦਾ ਹਾਂ?",
+    "status": "machine",
+    "context": "aiArt.faqs.10.question"
+  },
+  "6ceb6cca7bce": {
+    "source": "Yes. With a QRdx API key, the REST API (POST /v1/art) and the MCP server's generate_ai_art tool make the same scan-checked images, on your workspace's monthly credits. They can also encode a dynamic code by its id, so the link stays editable. The AI art API page in the developer docs has the details.",
+    "text": "ਹਾਂ। QRdx API key ਨਾਲ REST API (POST /v1/art) ਅਤੇ MCP server ਦਾ generate_ai_art tool ਉਹੀ scan-ਜਾਂਚੀਆਂ ਤਸਵੀਰਾਂ ਬਣਾਉਂਦੇ ਹਨ, ਤੁਹਾਡੇ workspace ਦੇ ਮਹੀਨਾਵਾਰ credit ਉੱਤੇ। ਇਹ dynamic ਕੋਡ ਨੂੰ ਉਸਦੀ id ਨਾਲ ਵੀ encode ਕਰ ਸਕਦੇ ਹਨ, ਤਾਂ ਜੋ link ਬਦਲਿਆ ਜਾ ਸਕੇ। Developer docs ਵਿੱਚ AI art API ਸਫ਼ੇ ਉੱਤੇ ਵੇਰਵਾ ਹੈ।",
+    "status": "machine",
+    "context": "aiArt.faqs.10.answer"
+  },
+  "d054c5dbcf04": {
+    "source": "Does QRdx store my prompt or image?",
+    "text": "ਕੀ QRdx ਮੇਰੀ ਮੰਗ ਜਾਂ ਤਸਵੀਰ ਸਾਂਭਦਾ ਹੈ?",
+    "status": "machine",
+    "context": "aiArt.faqs.10.question"
+  },
+  "c39a25bf842f": {
+    "source": "QRdx doesn't save your prompt, reference image or the generated images; it only counts your credits. The prompt, the QR code image and any reference image are sent through Vercel AI Gateway to OpenAI's GPT Image 2 to create the artwork, and the result comes straight back to your browser, so download the ones you want to keep.",
+    "text": "QRdx ਤੁਹਾਡੀ ਮੰਗ, ਹਵਾਲਾ ਤਸਵੀਰ ਜਾਂ ਬਣੀਆਂ ਤਸਵੀਰਾਂ save ਨਹੀਂ ਕਰਦਾ; ਇਹ ਸਿਰਫ਼ ਤੁਹਾਡੇ credit ਗਿਣਦਾ ਹੈ। ਮੰਗ, QR ਕੋਡ ਤਸਵੀਰ ਅਤੇ ਕੋਈ ਵੀ ਹਵਾਲਾ ਤਸਵੀਰ Vercel AI Gateway ਰਾਹੀਂ OpenAI ਦੇ GPT Image 2 ਨੂੰ artwork ਬਣਾਉਣ ਲਈ ਭੇਜੀ ਜਾਂਦੀ ਹੈ, ਅਤੇ ਨਤੀਜਾ ਸਿੱਧਾ ਤੁਹਾਡੇ browser ਵਿੱਚ ਮੁੜ ਆਉਂਦਾ ਹੈ, ਇਸ ਲਈ ਜਿਹੜੀਆਂ ਰੱਖਣੀਆਂ ਹਨ ਉਹ download ਕਰ ਲਓ।",
+    "status": "machine",
+    "context": "aiArt.faqs.10.answer"
+  },
+  "bae62bc38cdf": {
+    "source": "Link list",
+    "text": "Link ਸੂਚੀ",
+    "status": "machine",
+    "context": "templates.links.label"
+  },
+  "b904a7715560": {
+    "source": "Social media",
+    "text": "Social media",
+    "status": "machine",
+    "context": "templates.social.label"
+  },
+  "c56217ae2eb3": {
+    "source": "vCard Plus",
+    "text": "vCard Plus",
+    "status": "machine",
+    "context": "templates.vcard.label"
+  },
+  "50953f52a4ff": {
+    "source": "Resume / CV",
+    "text": "Resume / CV",
+    "status": "machine",
+    "context": "templates.resume.label"
+  },
+  "99af6606ff9d": {
+    "source": "Menu",
+    "text": "Menu",
+    "status": "machine",
+    "context": "pageCodes.for-food-trucks-3.label"
+  },
+  "9378a2b19253": {
+    "source": "Guest Wi-Fi page",
+    "text": "Guest Wi-Fi ਸਫ਼ਾ",
+    "status": "machine",
+    "context": "hostedTypes.guest-wifi.compare.hostedLabel"
+  },
+  "152428da2871": {
+    "source": "Coupon",
+    "text": "Coupon",
+    "status": "machine",
+    "context": "templates.coupon.label"
+  },
+  "4e1f49a9c8ae": {
+    "source": "Event",
+    "text": "Event",
+    "status": "machine",
+    "context": "templates.event.label"
+  },
+  "af4ea02852eb": {
+    "source": "Invitation",
+    "text": "ਸੱਦਾ",
+    "status": "machine",
+    "context": "hostedTypes.invitation.name"
+  },
+  "27c1551f4d14": {
+    "source": "App download",
+    "text": "App download",
+    "status": "machine",
+    "context": "templates.apps.label"
+  },
+  "ba1d6162230f": {
+    "source": "Feedback & forms",
+    "text": "ਰਾਏ ਅਤੇ ਫ਼ਾਰਮ",
+    "status": "machine",
+    "context": "templates.feedback.label"
+  },
+  "2520a0ba5663": {
+    "source": "Contact form",
+    "text": "ਸੰਪਰਕ ਫ਼ਾਰਮ",
+    "status": "machine",
+    "context": "hostedTypes.contact-form.compare.hostedLabel"
+  },
+  "fb9ef894175c": {
+    "source": "Product",
+    "text": "ਸਾਮਾਨ",
+    "status": "machine",
+    "context": "templates.product.label"
+  },
+  "f2e46531202a": {
+    "source": "Appointments",
+    "text": "ਮੁਲਾਕਾਤਾਂ",
+    "status": "machine",
+    "context": "pageCodes.for-healthcare-2.label"
+  },
+  "f786ebba937c": {
+    "source": "Payments & tips",
+    "text": "ਭੁਗਤਾਨ ਅਤੇ tip",
+    "status": "machine",
+    "context": "templates.payment.label"
+  },
+  "e81c3f054ee7": {
+    "source": "Property listing",
+    "text": "ਜਾਇਦਾਦ ਦੀ ਸੂਚੀ",
+    "status": "machine",
+    "context": "pageTypes.real-estate.name"
+  },
+  "773f831296bc": {
+    "source": "Pet ID tag",
+    "text": "ਪਾਲਤੂ ID tag",
+    "status": "machine",
+    "context": "templates.pet.label"
+  },
+  "f0389a23660a": {
+    "source": "Medical ID",
+    "text": "ਡਾਕਟਰੀ ID",
+    "status": "machine",
+    "context": "templates.medical.label"
+  },
+  "930d77cd70a4": {
+    "source": "Lost & found tag",
+    "text": "ਗੁੰਮ-ਲੱਭਿਆ tag",
+    "status": "machine",
+    "context": "templates.asset-tag.label"
+  },
+  "1d393b0081b6": {
+    "source": "PDF",
+    "text": "PDF",
+    "status": "machine",
+    "context": "templates.pdf.label"
+  },
+  "be7e2f201293": {
+    "source": "Images",
+    "text": "ਤਸਵੀਰਾਂ",
+    "status": "machine",
+    "context": "templates.images.label"
+  },
+  "c730a09a1c2f": {
+    "source": "MP3 / Audio",
+    "text": "MP3 / Audio",
+    "status": "machine",
+    "context": "templates.mp3.label"
+  },
+  "d534be829e32": {
+    "source": "Video",
+    "text": "Video",
+    "status": "machine",
+    "context": "templates.video.label"
+  },
+  "7af36c508516": {
+    "source": "Playlist",
+    "text": "Playlist",
+    "status": "machine",
+    "context": "pageCodes.type-spotify-1.label"
+  },
+  "2f77668a9dfb": {
+    "source": "Message",
+    "text": "ਸੁਨੇਹਾ",
+    "status": "machine",
+    "context": "hostedTypes.message.name"
+  },
+  "f8af257eb7bb": {
+    "source": "Custom page",
+    "text": "ਆਪਣਾ ਸਫ਼ਾ",
+    "status": "machine",
+    "context": "templates.custom.label"
+  },
+  "194f4665bbfd": {
+    "source": "Create or pick Dub short links and track their clicks",
+    "text": "Dub ਛੋਟੇ link ਬਣਾਓ ਜਾਂ ਚੁਣੋ ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ click ਵੇਖੋ",
+    "status": "machine",
+    "context": "integrations.dub.description"
+  },
+  "d6d4b5e38a7a": {
+    "source": "Create short links",
+    "text": "ਛੋਟੇ link ਬਣਾਓ",
+    "status": "machine",
+    "context": "integrations.dub.features.0"
+  },
+  "e23c29515912": {
+    "source": "Track link analytics",
+    "text": "Link analytics ਵੇਖੋ",
+    "status": "machine",
+    "context": "integrations.dub.features.1"
+  },
+  "e4351f23dd28": {
+    "source": "Custom domains",
+    "text": "ਆਪਣੇ domain",
+    "status": "machine",
+    "context": "integrations.dub.features.2"
+  },
+  "5f9c606c986f": {
+    "source": "QR code generation",
+    "text": "QR ਕੋਡ ਬਣਾਉਣਾ",
+    "status": "machine",
+    "context": "integrations.dub.features.3"
+  },
+  "64a2e3f4c9b2": {
+    "source": "Link expiration",
+    "text": "Link ਦੀ ਮਿਆਦ ਖ਼ਤਮ ਹੋਣਾ",
+    "status": "machine",
+    "context": "integrations.dub.features.4"
+  },
+  "907db10e72cf": {
+    "source": "Create or select short links",
+    "text": "Dub ਛੋਟੇ link ਬਣਾਓ ਜਾਂ ਚੁਣੋ",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.0.label"
+  },
+  "e7ca48472050": {
+    "source": "Create new Dub links or select existing links for QR codes.",
+    "text": "ਨਵੇਂ Dub link ਬਣਾਓ ਜਾਂ QR ਕੋਡਾਂ ਲਈ ਮੌਜੂਦ link ਚੁਣੋ।",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.0.description"
+  },
+  "9f9b27d6c2aa": {
+    "source": "Manual Dub URL",
+    "text": "ਆਪ Dub URL ਪਾਓ",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.1.label"
+  },
+  "f4e6abe1426f": {
+    "source": "Accept a Dub short link without connecting an account.",
+    "text": "ਖਾਤਾ ਜੋੜੇ ਬਿਨਾਂ Dub ਛੋਟਾ link ਮੰਨੋ।",
+    "status": "machine",
+    "context": "integrations.dub.capabilities.1.description"
+  },
+  "ccef93016805": {
+    "source": "Import images and logos from Google Drive for your QR codes",
+    "text": "ਆਪਣੇ QR ਕੋਡਾਂ ਲਈ Google Drive ਤੋਂ ਤਸਵੀਰਾਂ ਅਤੇ logo ਲਿਆਓ",
+    "status": "machine",
+    "context": "integrations.google-drive.description"
+  },
+  "a4fee120fef6": {
+    "source": "Browse your Drive files",
+    "text": "ਆਪਣੀਆਂ Drive file ਵੇਖੋ",
+    "status": "machine",
+    "context": "integrations.google-drive.features.0"
+  },
+  "54e468c3854c": {
+    "source": "Import images for QR codes",
+    "text": "QR ਕੋਡਾਂ ਲਈ ਤਸਵੀਰਾਂ ਲਿਆਓ",
+    "status": "machine",
+    "context": "integrations.google-drive.features.1"
+  },
+  "884cfdf82cea": {
+    "source": "Search for files",
+    "text": "File ਲੱਭੋ",
+    "status": "machine",
+    "context": "integrations.google-drive.features.2"
+  },
+  "e639569ef5a5": {
+    "source": "Preview thumbnails",
+    "text": "ਛੋਟੀਆਂ ਤਸਵੀਰਾਂ ਵੇਖੋ",
+    "status": "machine",
+    "context": "integrations.google-drive.features.3"
+  },
+  "8a2382428813": {
+    "source": "Create QR codes for Drive files",
+    "text": "Drive file ਲਈ QR ਕੋਡ ਬਣਾਓ",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.0.label"
+  },
+  "8370bc4cda2a": {
+    "source": "Select Google Drive files or folders and turn their share links into QR codes.",
+    "text": "Google Drive ਦੀਆਂ file ਜਾਂ folder ਚੁਣੋ ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ share link ਨੂੰ QR ਕੋਡ ਬਣਾਓ।",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.0.description"
+  },
+  "da10407b5286": {
+    "source": "Import Drive images",
+    "text": "Drive ਤਸਵੀਰਾਂ ਲਿਆਓ",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.1.label"
+  },
+  "59c5a97f949a": {
+    "source": "Browse images from Google Drive for QR code assets.",
+    "text": "QR ਕੋਡ ਸਾਮਾਨ ਲਈ Google Drive ਤੋਂ ਤਸਵੀਰਾਂ ਵੇਖੋ।",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.1.description"
+  },
+  "0e3009e878bc": {
+    "source": "Manual Drive URL",
+    "text": "ਆਪ Drive URL ਪਾਓ",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.2.label"
+  },
+  "b9ebefe72289": {
+    "source": "Accept a Google Drive file or folder URL without connecting an account.",
+    "text": "ਖਾਤਾ ਜੋੜੇ ਬਿਨਾਂ Google Drive file ਜਾਂ folder URL ਮੰਨੋ।",
+    "status": "machine",
+    "context": "integrations.google-drive.capabilities.2.description"
+  },
+  "558b615970fc": {
+    "source": "Shorten links with your Bitly account, on bit.ly or your branded domain",
+    "text": "ਆਪਣੇ Bitly ਖਾਤੇ ਨਾਲ link ਛੋਟੇ ਕਰੋ, bit.ly ਜਾਂ ਆਪਣੇ branded domain ਉੱਤੇ",
+    "status": "machine",
+    "context": "integrations.bitly.description"
+  },
+  "76cb47909be2": {
+    "source": "Create Bitly links from the QR editor",
+    "text": "QR editor ਤੋਂ Bitly link ਬਣਾਓ",
+    "status": "machine",
+    "context": "integrations.bitly.features.0"
+  },
+  "886d1f44eacb": {
+    "source": "Pick an existing Bitly link",
+    "text": "ਮੌਜੂਦ Bitly link ਚੁਣੋ",
+    "status": "machine",
+    "context": "integrations.bitly.features.1"
+  },
+  "eaed48c5cd33": {
+    "source": "Branded short domains",
+    "text": "Branded ਛੋਟੇ domain",
+    "status": "machine",
+    "context": "integrations.bitly.features.2"
+  },
+  "4f4764d59ad7": {
+    "source": "Groups and domains in settings",
+    "text": "Settings ਵਿੱਚ group ਅਤੇ domain",
+    "status": "machine",
+    "context": "integrations.bitly.features.3"
+  },
+  "a61211e73ddd": {
+    "source": "Shorten with Bitly",
+    "text": "Bitly ਨਾਲ ਛੋਟਾ ਕਰੋ",
+    "status": "machine",
+    "context": "integrations.bitly.capabilities.0.label"
+  },
+  "5823fbbc9e9f": {
+    "source": "Create a Bitly link for a QR code's URL, or reuse one you already have.",
+    "text": "QR ਕੋਡ ਦੇ URL ਲਈ Bitly link ਬਣਾਓ, ਜਾਂ ਪਹਿਲਾਂ ਵਾਲਾ ਫਿਰ ਵਰਤੋ।",
+    "status": "machine",
+    "context": "integrations.bitly.capabilities.0.description"
+  },
+  "d79095eb5bde": {
+    "source": "Generic access token",
+    "text": "ਆਮ access token",
+    "status": "machine",
+    "context": "integrations.bitly.apiKey.label"
+  },
+  "4c59ab11b26a": {
+    "source": "In Bitly, open Settings → Developer settings → API, enter your password and copy the generated access token.",
+    "text": "Bitly ਵਿੱਚ Settings → Developer settings → API ਖੋਲ੍ਹੋ, ਆਪਣਾ password ਪਾਓ ਅਤੇ ਬਣਿਆ access token copy ਕਰੋ।",
+    "status": "machine",
+    "context": "integrations.bitly.apiKey.helpText"
+  },
+  "974443dce3c9": {
+    "source": "Shorten links with your Rebrandly account on your branded domains",
+    "text": "ਆਪਣੇ Rebrandly ਖਾਤੇ ਨਾਲ ਆਪਣੇ branded domain ਉੱਤੇ link ਛੋਟੇ ਕਰੋ",
+    "status": "machine",
+    "context": "integrations.rebrandly.description"
+  },
+  "8af214abc025": {
+    "source": "Create Rebrandly links from the QR editor",
+    "text": "QR editor ਤੋਂ Rebrandly link ਬਣਾਓ",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.0"
+  },
+  "81dd350b1c83": {
+    "source": "Pick an existing Rebrandly link",
+    "text": "ਮੌਜੂਦ Rebrandly link ਚੁਣੋ",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.1"
+  },
+  "4d7d6b2e37f2": {
+    "source": "Branded domains and custom slashtags",
+    "text": "Branded domain ਅਤੇ ਆਪਣੇ slashtag",
+    "status": "machine",
+    "context": "integrations.rebrandly.features.2"
+  },
+  "b42c91f25a6d": {
+    "source": "Shorten with Rebrandly",
+    "text": "Rebrandly ਨਾਲ ਛੋਟਾ ਕਰੋ",
+    "status": "machine",
+    "context": "integrations.rebrandly.capabilities.0.label"
+  },
+  "832975c094d8": {
+    "source": "Create a branded Rebrandly link for a QR code's URL, or reuse one you already have.",
+    "text": "QR ਕੋਡ ਦੇ URL ਲਈ branded Rebrandly link ਬਣਾਓ, ਜਾਂ ਪਹਿਲਾਂ ਵਾਲਾ ਫਿਰ ਵਰਤੋ।",
+    "status": "machine",
+    "context": "integrations.rebrandly.capabilities.0.description"
+  },
+  "16f0ee47f993": {
+    "source": "API key",
+    "text": "API key",
+    "status": "machine",
+    "context": "integrations.rebrandly.apiKey.label"
+  },
+  "140c5c95aa84": {
+    "source": "In Rebrandly, open Account → API keys, click New API key and copy it.",
+    "text": "Rebrandly ਵਿੱਚ Account → API keys ਖੋਲ੍ਹੋ, New API key ਉੱਤੇ click ਕਰੋ ਅਤੇ ਉਸਨੂੰ copy ਕਰੋ।",
+    "status": "machine",
+    "context": "integrations.rebrandly.apiKey.helpText"
+  },
+  "695ca06f886b": {
+    "source": "Shorten links with your Short.io account on your own domain",
+    "text": "ਆਪਣੇ Short.io ਖਾਤੇ ਨਾਲ ਆਪਣੇ domain ਉੱਤੇ link ਛੋਟੇ ਕਰੋ",
+    "status": "machine",
+    "context": "integrations.short-io.description"
+  },
+  "cc73bfe6fde3": {
+    "source": "Create Short.io links from the QR editor",
+    "text": "QR editor ਤੋਂ Short.io link ਬਣਾਓ",
+    "status": "machine",
+    "context": "integrations.short-io.features.0"
+  },
+  "c1dcc6b84209": {
+    "source": "Pick an existing Short.io link",
+    "text": "ਮੌਜੂਦ Short.io link ਚੁਣੋ",
+    "status": "machine",
+    "context": "integrations.short-io.features.1"
+  },
+  "002ffed78d23": {
+    "source": "Choose which of your domains new links use",
+    "text": "ਚੁਣੋ ਕਿ ਨਵੇਂ link ਤੁਹਾਡੇ ਕਿਹੜੇ domain ਵਰਤਣ",
+    "status": "machine",
+    "context": "integrations.short-io.features.2"
+  },
+  "a705830be6d5": {
+    "source": "Shorten with Short.io",
+    "text": "Short.io ਨਾਲ ਛੋਟਾ ਕਰੋ",
+    "status": "machine",
+    "context": "integrations.short-io.capabilities.0.label"
+  },
+  "52d9a8cf62b1": {
+    "source": "Create a Short.io link on your domain for a QR code's URL, or reuse one you already have.",
+    "text": "QR ਕੋਡ ਦੇ URL ਲਈ ਆਪਣੇ domain ਉੱਤੇ Short.io link ਬਣਾਓ, ਜਾਂ ਪਹਿਲਾਂ ਵਾਲਾ ਫਿਰ ਵਰਤੋ।",
+    "status": "machine",
+    "context": "integrations.short-io.capabilities.0.description"
+  },
+  "b2b13b4fb132": {
+    "source": "Secret API key",
+    "text": "ਗੁਪਤ API key",
+    "status": "machine",
+    "context": "integrations.short-io.apiKey.label"
+  },
+  "009d591c9489": {
+    "source": "In Short.io, open Integrations & API → API, click Create API key, keep it a secret (private) key and copy it.",
+    "text": "Short.io ਵਿੱਚ Integrations & API → API ਖੋਲ੍ਹੋ, Create API key ਉੱਤੇ click ਕਰੋ, ਉਸਨੂੰ secret (private) key ਰੱਖੋ ਅਤੇ copy ਕਰੋ।",
+    "status": "machine",
+    "context": "integrations.short-io.apiKey.helpText"
+  },
+  "f1413247c1a0": {
+    "source": "Import your Uniqode dynamic codes and point them at their new QRdx codes",
+    "text": "ਆਪਣੇ Uniqode dynamic ਕੋਡ ਲਿਆਓ ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਉਨ੍ਹਾਂ ਦੇ ਨਵੇਂ QRdx ਕੋਡਾਂ ਵੱਲ ਭੇਜੋ",
+    "status": "machine",
+    "context": "integrations.uniqode.description"
+  },
+  "a435f8a0b371": {
+    "source": "Import dynamic website codes from Codes → Import",
+    "text": "Codes → Import ਤੋਂ dynamic website ਕੋਡ ਲਿਆਓ",
+    "status": "machine",
+    "context": "integrations.uniqode.features.0"
+  },
+  "f58565b30149": {
+    "source": "Point old Uniqode codes at their new QRdx codes, with undo",
+    "text": "ਪੁਰਾਣੇ Uniqode ਕੋਡਾਂ ਨੂੰ ਉਨ੍ਹਾਂ ਦੇ ਨਵੇਂ QRdx ਕੋਡਾਂ ਵੱਲ ਭੇਜੋ, ਵਾਪਸ ਕਰਨ ਦੀ ਸਹੂਲਤ ਨਾਲ",
+    "status": "machine",
+    "context": "integrations.uniqode.features.1"
+  },
+  "018e77bfcc34": {
+    "source": "In Uniqode, open API in the left sidebar and copy your API key. Uniqode's API comes with the Core plan and above, for Owners and Admins.",
+    "text": "Uniqode ਵਿੱਚ ਖੱਬੀ ਪੱਟੀ ਵਿੱਚ API ਖੋਲ੍ਹੋ ਅਤੇ ਆਪਣੀ API key copy ਕਰੋ। Uniqode ਦੀ API Core plan ਅਤੇ ਉਸ ਤੋਂ ਉੱਪਰ ਵਾਲਿਆਂ ਲਈ ਹੈ, Owner ਅਤੇ Admin ਲਈ।",
+    "status": "machine",
+    "context": "integrations.uniqode.apiKey.helpText"
+  },
+  "bce852d540ed": {
+    "source": "Pick a Dropbox file or folder and encode its shared link",
+    "text": "Dropbox file ਜਾਂ folder ਚੁਣੋ ਅਤੇ ਉਸਦਾ shared link encode ਕਰੋ",
+    "status": "machine",
+    "context": "integrations.dropbox.description"
+  },
+  "6a82f408d69a": {
+    "source": "Browse folders and search your Dropbox",
+    "text": "Folder ਵੇਖੋ ਅਤੇ ਆਪਣਾ Dropbox ਲੱਭੋ",
+    "status": "machine",
+    "context": "integrations.dropbox.features.0"
+  },
+  "115aa2cab849": {
+    "source": "Creates a shared link, or reuses the existing one",
+    "text": "Shared link ਬਣਾਉਂਦਾ ਹੈ, ਜਾਂ ਮੌਜੂਦ ਵਾਲਾ ਫਿਰ ਵਰਤਦਾ ਹੈ",
+    "status": "machine",
+    "context": "integrations.dropbox.features.1"
+  },
+  "1e1b1b8e85c2": {
+    "source": "Direct file links for PDF, audio and download blocks",
+    "text": "PDF, audio ਅਤੇ download block ਲਈ ਸਿੱਧੇ file link",
+    "status": "machine",
+    "context": "integrations.dropbox.features.2"
+  },
+  "166ce420fb22": {
+    "source": "Pick from Dropbox",
+    "text": "Dropbox ਤੋਂ ਚੁਣੋ",
+    "status": "machine",
+    "context": "integrations.dropbox.capabilities.0.label"
+  },
+  "5814b0a609d1": {
+    "source": "Browse or search Dropbox, then use the file's shared link as the QR code's URL or a page's file.",
+    "text": "Dropbox ਵੇਖੋ ਜਾਂ ਲੱਭੋ, ਫਿਰ file ਦੇ shared link ਨੂੰ QR ਕੋਡ ਦੇ URL ਜਾਂ ਸਫ਼ੇ ਦੀ file ਵਜੋਂ ਵਰਤੋ।",
+    "status": "machine",
+    "context": "integrations.dropbox.capabilities.0.description"
+  },
+  "c11f80465260": {
+    "source": "Pick a OneDrive or SharePoint file and encode a view-only sharing link",
+    "text": "OneDrive ਜਾਂ SharePoint file ਚੁਣੋ ਅਤੇ ਸਿਰਫ਼ ਵੇਖਣ ਵਾਲਾ sharing link encode ਕਰੋ",
+    "status": "machine",
+    "context": "integrations.onedrive.description"
+  },
+  "e01a26f921cd": {
+    "source": "Personal OneDrive and OneDrive for Business",
+    "text": "ਨਿੱਜੀ OneDrive ਅਤੇ ਕੰਮ ਲਈ OneDrive",
+    "status": "machine",
+    "context": "integrations.onedrive.features.0"
+  },
+  "392d94c0bb32": {
+    "source": "Creates a view-only “Anyone with the link” link",
+    "text": "ਸਿਰਫ਼ ਵੇਖਣ ਵਾਲਾ “Anyone with the link” link ਬਣਾਉਂਦਾ ਹੈ",
+    "status": "machine",
+    "context": "integrations.onedrive.features.1"
+  },
+  "a4b9da214de6": {
+    "source": "Falls back to an organization link when your admin requires it",
+    "text": "ਜਦੋਂ ਤੁਹਾਡਾ admin ਮੰਗੇ ਤਾਂ ਸੰਸਥਾ ਵਾਲੇ link ਉੱਤੇ ਆ ਜਾਂਦਾ ਹੈ",
+    "status": "machine",
+    "context": "integrations.onedrive.features.2"
+  },
+  "de836523383b": {
+    "source": "Pick from OneDrive",
+    "text": "OneDrive ਤੋਂ ਚੁਣੋ",
+    "status": "machine",
+    "context": "integrations.onedrive.capabilities.0.label"
+  },
+  "e7ccb690d381": {
+    "source": "Browse or search OneDrive, then use a view-only sharing link as the QR code's URL.",
+    "text": "OneDrive ਵੇਖੋ ਜਾਂ ਲੱਭੋ, ਫਿਰ ਸਿਰਫ਼ ਵੇਖਣ ਵਾਲੇ sharing link ਨੂੰ QR ਕੋਡ ਦੇ URL ਵਜੋਂ ਵਰਤੋ।",
+    "status": "machine",
+    "context": "integrations.onedrive.capabilities.0.description"
+  },
+  "0f4bedd4db46": {
+    "source": "Pick a Notion page you shared with QRdx and encode its public link",
+    "text": "QRdx ਨਾਲ ਸਾਂਝਾ ਕੀਤਾ Notion ਸਫ਼ਾ ਚੁਣੋ ਅਤੇ ਉਸਦਾ ਖੁੱਲ੍ਹਾ link encode ਕਰੋ",
+    "status": "machine",
+    "context": "integrations.notion.description"
+  },
+  "2a527ddd31ac": {
+    "source": "Search pages you shared with QRdx",
+    "text": "QRdx ਨਾਲ ਸਾਂਝੇ ਕੀਤੇ ਸਫ਼ੇ ਲੱਭੋ",
+    "status": "machine",
+    "context": "integrations.notion.features.0"
+  },
+  "e816509dea93": {
+    "source": "Uses the page's “Publish to web” link",
+    "text": "ਸਫ਼ੇ ਦਾ “Publish to web” link ਵਰਤਦਾ ਹੈ",
+    "status": "machine",
+    "context": "integrations.notion.features.1"
+  },
+  "570c462b8e97": {
+    "source": "Tells you when a page isn't published yet",
+    "text": "ਦੱਸਦਾ ਹੈ ਜਦੋਂ ਸਫ਼ਾ ਅਜੇ publish ਨਹੀਂ ਹੋਇਆ",
+    "status": "machine",
+    "context": "integrations.notion.features.2"
+  },
+  "06486e914ac9": {
+    "source": "Pick a Notion page",
+    "text": "Notion ਸਫ਼ਾ ਚੁਣੋ",
+    "status": "machine",
+    "context": "integrations.notion.capabilities.0.label"
+  },
+  "65816e094589": {
+    "source": "Search the pages you shared with QRdx and use the page's public link as the QR code's URL.",
+    "text": "QRdx ਨਾਲ ਸਾਂਝੇ ਕੀਤੇ ਸਫ਼ੇ ਲੱਭੋ ਅਤੇ ਸਫ਼ੇ ਦੇ ਖੁੱਲ੍ਹੇ link ਨੂੰ QR ਕੋਡ ਦੇ URL ਵਜੋਂ ਵਰਤੋ।",
+    "status": "machine",
+    "context": "integrations.notion.capabilities.0.description"
+  },
+  "f107ed658249": {
+    "source": "Turn your Stripe Payment Links into QR codes in one click",
+    "text": "ਆਪਣੇ Stripe Payment Link ਨੂੰ ਇੱਕ click ਵਿੱਚ QR ਕੋਡ ਬਣਾਓ",
+    "status": "machine",
+    "context": "integrations.stripe.description"
+  },
+  "c1a40558b4e7": {
+    "source": "Active Payment Links with name, amount and currency",
+    "text": "ਨਾਂ, ਰਕਮ ਅਤੇ ਮੁਦਰਾ ਨਾਲ ਚਾਲੂ Payment Link",
+    "status": "machine",
+    "context": "integrations.stripe.features.0"
+  },
+  "8dc79eaeba20": {
+    "source": "Read-only restricted key (Payment Links: Read)",
+    "text": "ਸਿਰਫ਼ ਪੜ੍ਹਨ ਵਾਲੀ ਸੀਮਤ key (Payment Links: Read)",
+    "status": "machine",
+    "context": "integrations.stripe.features.1"
+  },
+  "077536610739": {
+    "source": "Test-mode keys are labeled",
+    "text": "Test-mode key ਉੱਤੇ ਨਿਸ਼ਾਨ ਲੱਗਿਆ ਹੁੰਦਾ ਹੈ",
+    "status": "machine",
+    "context": "integrations.stripe.features.2"
+  },
+  "82798ab5d757": {
+    "source": "Pick a payment link",
+    "text": "ਭੁਗਤਾਨ link ਚੁਣੋ",
+    "status": "machine",
+    "context": "integrations.stripe.capabilities.0.label"
+  },
+  "05d3fe2a7a96": {
+    "source": "List your active Payment Links with their price and make a QR code that opens checkout.",
+    "text": "ਆਪਣੇ ਚਾਲੂ Payment Link ਉਨ੍ਹਾਂ ਦੀ ਕੀਮਤ ਨਾਲ ਵਿਖਾਓ ਅਤੇ checkout ਖੋਲ੍ਹਣ ਵਾਲਾ QR ਕੋਡ ਬਣਾਓ।",
+    "status": "machine",
+    "context": "integrations.stripe.capabilities.0.description"
+  },
+  "222329e63b52": {
+    "source": "Restricted API key",
+    "text": "ਸੀਮਤ API key",
+    "status": "machine",
+    "context": "integrations.stripe.apiKey.label"
+  },
+  "ea9ae44e99fd": {
+    "source": "Create a restricted key with Payment Links set to Read and every other permission set to None.",
+    "text": "ਸੀਮਤ key ਬਣਾਓ ਜਿਸ ਵਿੱਚ Payment Links Read ਉੱਤੇ ਹੋਵੇ ਅਤੇ ਬਾਕੀ ਹਰ ਇਜਾਜ਼ਤ None ਉੱਤੇ।",
+    "status": "machine",
+    "context": "integrations.stripe.apiKey.helpText"
+  },
+  "b5274d51a714": {
+    "source": "Pick a Cal.com event type and make a booking QR code",
+    "text": "Cal.com event type ਚੁਣੋ ਅਤੇ booking QR ਕੋਡ ਬਣਾਓ",
+    "status": "machine",
+    "context": "integrations.calcom.description"
+  },
+  "fb758ef8364f": {
+    "source": "Event types with their length",
+    "text": "ਆਪਣੀ ਲੰਬਾਈ ਨਾਲ event type",
+    "status": "machine",
+    "context": "integrations.calcom.features.0"
+  },
+  "2c6ce26282d9": {
+    "source": "Booking page URLs, ready to encode",
+    "text": "Booking ਸਫ਼ੇ ਦੇ URL, encode ਕਰਨ ਲਈ ਤਿਆਰ",
+    "status": "machine",
+    "context": "integrations.calcom.features.1"
+  },
+  "d88e6d61f9be": {
+    "source": "Hidden event types are skipped",
+    "text": "ਲੁਕੇ event type ਛੱਡ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ",
+    "status": "machine",
+    "context": "integrations.calcom.features.2"
+  },
+  "1ea8d211d94d": {
+    "source": "Pick an event type",
+    "text": "Event type ਚੁਣੋ",
+    "status": "machine",
+    "context": "integrations.calcom.capabilities.0.label"
+  },
+  "45ab4168e878": {
+    "source": "List your event types and encode the booking page, so a scan opens your calendar.",
+    "text": "ਆਪਣੇ event type ਵਿਖਾਓ ਅਤੇ booking ਸਫ਼ਾ encode ਕਰੋ, ਤਾਂ ਜੋ scan ਨਾਲ ਤੁਹਾਡਾ calendar ਖੁੱਲ੍ਹੇ।",
+    "status": "machine",
+    "context": "integrations.calcom.capabilities.0.description"
+  },
+  "eff7f8a10ceb": {
+    "source": "In Cal.com, open Settings → Developer → API keys, create a key and copy it (it is shown once).",
+    "text": "Cal.com ਵਿੱਚ Settings → Developer → API keys ਖੋਲ੍ਹੋ, key ਬਣਾਓ ਅਤੇ copy ਕਰੋ (ਇਹ ਇੱਕ ਵਾਰ ਵਿਖਾਈ ਜਾਂਦੀ ਹੈ)।",
+    "status": "machine",
+    "context": "integrations.calcom.apiKey.helpText"
+  },
+  "dd7f1cae1c74": {
+    "source": "Pick a Calendly event type and make a scheduling QR code",
+    "text": "Calendly event type ਚੁਣੋ ਅਤੇ ਸਮਾਂ ਤੈਅ ਕਰਨ ਵਾਲਾ QR ਕੋਡ ਬਣਾਓ",
+    "status": "machine",
+    "context": "integrations.calendly.description"
+  },
+  "297b1faf29d1": {
+    "source": "Active event types with their length",
+    "text": "ਆਪਣੀ ਲੰਬਾਈ ਨਾਲ ਚਾਲੂ event type",
+    "status": "machine",
+    "context": "integrations.calendly.features.0"
+  },
+  "4f2c5299dfc9": {
+    "source": "Scheduling URLs, ready to encode",
+    "text": "ਸਮਾਂ ਤੈਅ ਕਰਨ ਵਾਲੇ URL, encode ਕਰਨ ਲਈ ਤਿਆਰ",
+    "status": "machine",
+    "context": "integrations.calendly.features.1"
+  },
+  "b74d0c5b3a47": {
+    "source": "Read-only access (users:read, event_types:read)",
+    "text": "ਸਿਰਫ਼ ਪੜ੍ਹਨ ਦੀ ਪਹੁੰਚ (users:read, event_types:read)",
+    "status": "machine",
+    "context": "integrations.calendly.features.2"
+  },
+  "d5b5e1a8917b": {
+    "source": "List your active event types and encode the scheduling link, so a scan opens your booking page.",
+    "text": "ਆਪਣੇ ਚਾਲੂ event type ਵਿਖਾਓ ਅਤੇ ਸਮਾਂ ਤੈਅ ਕਰਨ ਵਾਲਾ link encode ਕਰੋ, ਤਾਂ ਜੋ scan ਨਾਲ ਤੁਹਾਡਾ booking ਸਫ਼ਾ ਖੁੱਲ੍ਹੇ।",
+    "status": "machine",
+    "context": "integrations.calendly.capabilities.0.description"
+  },
+  "843d62c9066a": {
+    "source": "Make QR codes for your Shopify products, one or all at once",
+    "text": "ਆਪਣੇ Shopify ਸਾਮਾਨ ਲਈ QR ਕੋਡ ਬਣਾਓ, ਇੱਕ ਜਾਂ ਸਾਰੇ ਇਕੱਠੇ",
+    "status": "machine",
+    "context": "integrations.shopify.description"
+  },
+  "9ab61d2f6225": {
+    "source": "Active products with image and price",
+    "text": "ਤਸਵੀਰ ਅਤੇ ਕੀਮਤ ਨਾਲ ਚਾਲੂ ਸਾਮਾਨ",
+    "status": "machine",
+    "context": "integrations.shopify.features.0"
+  },
+  "4fd7e56d736e": {
+    "source": "Online Store product URLs (your primary domain)",
+    "text": "Online Store ਸਾਮਾਨ URL (ਤੁਹਾਡਾ ਮੁੱਖ domain)",
+    "status": "machine",
+    "context": "integrations.shopify.features.1"
+  },
+  "d10ebb3cd3f9": {
+    "source": "Bulk: download a CSV for the QR code importer",
+    "text": "ਬਹੁਤ ਸਾਰੇ: QR ਕੋਡ importer ਲਈ CSV download ਕਰੋ",
+    "status": "machine",
+    "context": "integrations.shopify.features.2"
+  },
+  "f5c8cc8860bf": {
+    "source": "Pick a product",
+    "text": "ਸਾਮਾਨ ਚੁਣੋ",
+    "status": "machine",
+    "context": "integrations.shopify.capabilities.0.label"
+  },
+  "6149ac0d3915": {
+    "source": "Search your active products with their image and price, and encode the product's page on your store.",
+    "text": "ਆਪਣਾ ਚਾਲੂ ਸਾਮਾਨ ਉਸਦੀ ਤਸਵੀਰ ਅਤੇ ਕੀਮਤ ਨਾਲ ਲੱਭੋ, ਅਤੇ ਆਪਣੀ ਦੁਕਾਨ ਉੱਤੇ ਸਾਮਾਨ ਦਾ ਸਫ਼ਾ encode ਕਰੋ।",
+    "status": "machine",
+    "context": "integrations.shopify.capabilities.0.description"
+  },
+  "93c45a353a02": {
+    "source": "Admin API access token",
+    "text": "Admin API access token",
+    "status": "machine",
+    "context": "integrations.shopify.apiKey.label"
+  },
+  "abbfafaf7c6f": {
+    "source": "Create an app with the read_products scope for your store, install it, then paste your store domain and its credentials.",
+    "text": "ਆਪਣੀ ਦੁਕਾਨ ਲਈ read_products scope ਨਾਲ app ਬਣਾਓ, ਉਸਨੂੰ install ਕਰੋ, ਫਿਰ ਆਪਣੀ ਦੁਕਾਨ ਦਾ domain ਅਤੇ ਉਸਦੀ ਜਾਣਕਾਰੀ paste ਕਰੋ।",
+    "status": "machine",
+    "context": "integrations.shopify.apiKey.helpText"
+  },
+  "b9d85af6537d": {
+    "source": "Paste any YouTube link: videos, Shorts, playlists and channels are cleaned up with a preview",
+    "text": "ਕੋਈ ਵੀ YouTube link paste ਕਰੋ: video, Shorts, playlist ਅਤੇ channel ਝਲਕ ਨਾਲ ਸਾਫ਼ ਕੀਤੇ ਜਾਂਦੇ ਹਨ",
+    "status": "machine",
+    "context": "integrations.youtube.description"
+  },
+  "658c2aa177d5": {
+    "source": "youtu.be, Shorts, live, embed and YouTube Music links",
+    "text": "youtu.be, Shorts, live, embed ਅਤੇ YouTube Music link",
+    "status": "machine",
+    "context": "integrations.youtube.features.0"
+  },
+  "986669b66c56": {
+    "source": "Keeps timestamps and playlists, drops tracking parameters",
+    "text": "Timestamp ਅਤੇ playlist ਰੱਖਦਾ ਹੈ, tracking parameter ਹਟਾ ਦਿੰਦਾ ਹੈ",
+    "status": "machine",
+    "context": "integrations.youtube.features.1"
+  },
+  "a6aa68a0dea2": {
+    "source": "Title and thumbnail preview",
+    "text": "ਸਿਰਲੇਖ ਅਤੇ thumbnail ਝਲਕ",
+    "status": "machine",
+    "context": "integrations.youtube.features.2"
+  },
+  "aba6e03b42a7": {
+    "source": "Smart YouTube links",
+    "text": "ਸਿਆਣੇ YouTube link",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.0.label"
+  },
+  "b4eb5e305d45": {
+    "source": "Recognizes youtu.be, Shorts, live, embed, music.youtube.com and timestamp links, removes tracking and previews the title and thumbnail.",
+    "text": "youtu.be, Shorts, live, embed, music.youtube.com ਅਤੇ timestamp link ਪਛਾਣਦਾ ਹੈ, tracking ਹਟਾਉਂਦਾ ਹੈ ਅਤੇ ਸਿਰਲੇਖ ਤੇ thumbnail ਦੀ ਝਲਕ ਵਿਖਾਉਂਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.0.description"
+  },
+  "0fc5c92ab780": {
+    "source": "Your channel's videos",
+    "text": "ਤੁਹਾਡੇ channel ਦੀਆਂ video",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.1.label"
+  },
+  "59f080ad0df8": {
+    "source": "Name your channel and pick one of its latest uploads (when this server has a YouTube Data API key).",
+    "text": "ਆਪਣੇ channel ਦਾ ਨਾਂ ਦਿਓ ਅਤੇ ਉਸਦੇ ਤਾਜ਼ਾ upload ਵਿੱਚੋਂ ਇੱਕ ਚੁਣੋ (ਜਦੋਂ ਇਸ server ਕੋਲ YouTube Data API key ਹੋਵੇ)।",
+    "status": "machine",
+    "context": "integrations.youtube.capabilities.1.description"
+  },
+  "ca7fb30bd0b9": {
+    "source": "Paste any Spotify link or URI: songs, albums, artists, playlists and podcasts get a clean link and preview",
+    "text": "ਕੋਈ ਵੀ Spotify link ਜਾਂ URI paste ਕਰੋ: ਗਾਣੇ, album, ਕਲਾਕਾਰ, playlist ਅਤੇ podcast ਨੂੰ ਸਾਫ਼ link ਅਤੇ ਝਲਕ ਮਿਲਦੀ ਹੈ",
+    "status": "machine",
+    "context": "integrations.spotify.description"
+  },
+  "4101ad3eabbe": {
+    "source": "Songs, albums, artists, playlists, podcasts and audiobooks",
+    "text": "ਗਾਣੇ, album, ਕਲਾਕਾਰ, playlist, podcast ਅਤੇ audiobook",
+    "status": "machine",
+    "context": "integrations.spotify.features.0"
+  },
+  "63f3c79f915a": {
+    "source": "open.spotify.com, /intl-xx/ and embed links, spotify: URIs",
+    "text": "open.spotify.com, /intl-xx/ ਅਤੇ embed link, spotify: URI",
+    "status": "machine",
+    "context": "integrations.spotify.features.1"
+  },
+  "7dd5d80a2922": {
+    "source": "Title and cover preview",
+    "text": "ਸਿਰਲੇਖ ਅਤੇ cover ਝਲਕ",
+    "status": "machine",
+    "context": "integrations.spotify.features.2"
+  },
+  "5a71016d62ab": {
+    "source": "Smart Spotify links",
+    "text": "ਸਿਆਣੇ Spotify link",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.0.label"
+  },
+  "cecb90f269c0": {
+    "source": "Recognizes open.spotify.com links (also /intl-xx/ and embeds) and spotify: URIs, removes tracking and previews the title and cover.",
+    "text": "open.spotify.com link (/intl-xx/ ਅਤੇ embed ਵੀ) ਅਤੇ spotify: URI ਪਛਾਣਦਾ ਹੈ, tracking ਹਟਾਉਂਦਾ ਹੈ ਅਤੇ ਸਿਰਲੇਖ ਤੇ cover ਦੀ ਝਲਕ ਵਿਖਾਉਂਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.0.description"
+  },
+  "73f91221eb2f": {
+    "source": "Your playlists",
+    "text": "ਤੁਹਾਡੀਆਂ playlist",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.1.label"
+  },
+  "ed878c236184": {
+    "source": "Paste your profile link and pick one of your public playlists (when this server has Spotify app credentials).",
+    "text": "ਆਪਣੀ profile ਦਾ link paste ਕਰੋ ਅਤੇ ਆਪਣੀਆਂ ਖੁੱਲ੍ਹੀਆਂ playlist ਵਿੱਚੋਂ ਇੱਕ ਚੁਣੋ (ਜਦੋਂ ਇਸ server ਕੋਲ Spotify app ਜਾਣਕਾਰੀ ਹੋਵੇ)।",
+    "status": "machine",
+    "context": "integrations.spotify.capabilities.1.description"
+  },
+  "9e2658346a1c": {
+    "source": "Export scans and form responses to a new Google Sheet, and keep scans in sync",
+    "text": "Scan ਅਤੇ ਫ਼ਾਰਮ ਜਵਾਬ ਨਵੀਂ Google Sheet ਵਿੱਚ ਭੇਜੋ, ਅਤੇ scan ਮਿਲਦੇ ਰੱਖੋ",
+    "status": "machine",
+    "context": "integrations.google-sheets.description"
+  },
+  "a15a10d7ab74": {
+    "source": "New spreadsheet per export, owned by your Google account",
+    "text": "ਹਰ export ਲਈ ਨਵੀਂ spreadsheet, ਤੁਹਾਡੇ Google ਖਾਤੇ ਦੀ ਮਲਕੀਅਤ ਵਿੱਚ",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.0"
+  },
+  "a877008123ea": {
+    "source": "Keep in sync: new scans appended in batches, never one call per scan",
+    "text": "ਮਿਲਦੇ ਰੱਖੋ: ਨਵੇਂ scan ਝੁੰਡਾਂ ਵਿੱਚ ਜੁੜਦੇ ਹਨ, ਹਰ scan ਲਈ ਇੱਕ call ਕਦੇ ਨਹੀਂ",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.1"
+  },
+  "2b1950268c62": {
+    "source": "Retries with backoff and no duplicate rows",
+    "text": "ਠਹਿਰ-ਠਹਿਰ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ਾਂ ਅਤੇ ਦੁਹਰੀਆਂ ਕਤਾਰਾਂ ਨਹੀਂ",
+    "status": "machine",
+    "context": "integrations.google-sheets.features.2"
+  },
+  "74e42c4b89f6": {
+    "source": "Scans to a sheet",
+    "text": "Scan ਤੋਂ sheet",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.0.label"
+  },
+  "7dd8192e4a96": {
+    "source": "Export the scans of one code or all codes to a new sheet (time, code, country, city, device, OS, browser, referrer, language), then optionally append new scans in batches.",
+    "text": "ਇੱਕ ਕੋਡ ਜਾਂ ਸਾਰੇ ਕੋਡਾਂ ਦੇ scan ਨਵੀਂ sheet ਵਿੱਚ ਭੇਜੋ (ਸਮਾਂ, ਕੋਡ, ਦੇਸ਼, ਸ਼ਹਿਰ, device, OS, browser, referrer, ਭਾਸ਼ਾ), ਫਿਰ ਚਾਹੋ ਤਾਂ ਨਵੇਂ scan ਝੁੰਡਾਂ ਵਿੱਚ ਜੋੜਦੇ ਰਹੋ।",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.0.description"
+  },
+  "fd2b0b5e9e3f": {
+    "source": "Form responses to a sheet",
+    "text": "ਫ਼ਾਰਮ ਜਵਾਬ ਤੋਂ sheet",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.1.label"
+  },
+  "3ebb9a9e188f": {
+    "source": "Export a hosted page's form responses to a new sheet, one column per question.",
+    "text": "Host ਕੀਤੇ ਸਫ਼ੇ ਦੇ ਫ਼ਾਰਮ ਜਵਾਬ ਨਵੀਂ sheet ਵਿੱਚ ਭੇਜੋ, ਹਰ ਸਵਾਲ ਲਈ ਇੱਕ column।",
+    "status": "machine",
+    "context": "integrations.google-sheets.capabilities.1.description"
+  },
+  "1447f1c70ea0": {
+    "source": "Add QRdx to a Slack channel and get scan milestones, form responses and code changes there",
+    "text": "QRdx ਨੂੰ Slack channel ਵਿੱਚ ਜੋੜੋ ਅਤੇ scan ਪੜਾਅ, ਫ਼ਾਰਮ ਜਵਾਬ ਅਤੇ ਕੋਡ ਬਦਲਾਅ ਉੱਥੇ ਪਾਓ",
+    "status": "machine",
+    "context": "integrations.slack.description"
+  },
+  "0915e26fdb6b": {
+    "source": "Add to Slack instead of pasting a webhook URL",
+    "text": "Webhook URL paste ਕਰਨ ਦੀ ਥਾਂ Slack ਵਿੱਚ ਜੋੜੋ",
+    "status": "machine",
+    "context": "integrations.slack.features.0"
+  },
+  "437c2c2b49e6": {
+    "source": "Same alerts as pasted webhooks: milestones, form responses, code changes",
+    "text": "Paste ਕੀਤੇ webhook ਵਾਲੀਆਂ ਹੀ ਚੇਤਾਵਨੀਆਂ: ਪੜਾਅ, ਫ਼ਾਰਮ ਜਵਾਬ, ਕੋਡ ਬਦਲਾਅ",
+    "status": "machine",
+    "context": "integrations.slack.features.1"
+  },
+  "30bdc84f2f12": {
+    "source": "Only the incoming-webhook permission",
+    "text": "ਸਿਰਫ਼ ਆਉਣ ਵਾਲੇ webhook ਦੀ ਇਜਾਜ਼ਤ",
+    "status": "machine",
+    "context": "integrations.slack.features.2"
+  },
+  "7f0f2f7e6498": {
+    "source": "Alerts in a channel",
+    "text": "Channel ਵਿੱਚ ਚੇਤਾਵਨੀਆਂ",
+    "status": "machine",
+    "context": "integrations.slack.capabilities.0.label"
+  },
+  "a9578ed5fac8": {
+    "source": "Pick a channel in Slack; QRdx posts the alerts you choose in Settings → Notifications.",
+    "text": "Slack ਵਿੱਚ channel ਚੁਣੋ; QRdx ਉਹ ਚੇਤਾਵਨੀਆਂ ਪਾਉਂਦਾ ਹੈ ਜੋ ਤੁਸੀਂ Settings → Notifications ਵਿੱਚ ਚੁਣਦੇ ਹੋ।",
+    "status": "machine",
+    "context": "integrations.slack.capabilities.0.description"
+  },
+  "5b95d38caf47": {
+    "source": "Create or update a HubSpot contact for every form response on your hosted pages",
+    "text": "ਆਪਣੇ host ਕੀਤੇ ਸਫ਼ਿਆਂ ਦੇ ਹਰ ਫ਼ਾਰਮ ਜਵਾਬ ਲਈ HubSpot ਸੰਪਰਕ ਬਣਾਓ ਜਾਂ ਤਾਜ਼ਾ ਕਰੋ",
+    "status": "machine",
+    "context": "integrations.hubspot.description"
+  },
+  "9d7de62b0c76": {
+    "source": "Upsert by email: no duplicate contacts",
+    "text": "Email ਨਾਲ upsert: ਦੁਹਰੇ ਸੰਪਰਕ ਨਹੀਂ",
+    "status": "machine",
+    "context": "integrations.hubspot.features.0"
+  },
+  "fea5e9e30891": {
+    "source": "Field mapping with suggested defaults",
+    "text": "ਸੁਝਾਏ ਮੂਲ ਮੁੱਲਾਂ ਨਾਲ field ਮੇਲ",
+    "status": "machine",
+    "context": "integrations.hubspot.features.1"
+  },
+  "f4887bf57cf9": {
+    "source": "Batched, retried with backoff, last sync shown in settings",
+    "text": "ਝੁੰਡਾਂ ਵਿੱਚ, ਠਹਿਰ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ਾਂ, ਆਖ਼ਰੀ ਮੇਲ settings ਵਿੱਚ ਵਿਖਾਇਆ",
+    "status": "machine",
+    "context": "integrations.hubspot.features.2"
+  },
+  "9b4766015f1c": {
+    "source": "Form responses to contacts",
+    "text": "ਫ਼ਾਰਮ ਜਵਾਬ ਤੋਂ ਸੰਪਰਕ",
+    "status": "machine",
+    "context": "integrations.hubspot.capabilities.0.label"
+  },
+  "42d4f580c05f": {
+    "source": "Each new response upserts a contact by email, with the fields you map (email, name and phone are suggested).",
+    "text": "ਹਰ ਨਵਾਂ ਜਵਾਬ email ਨਾਲ ਸੰਪਰਕ upsert ਕਰਦਾ ਹੈ, ਤੁਹਾਡੇ ਮੇਲ ਕੀਤੇ field ਨਾਲ (email, ਨਾਂ ਅਤੇ phone ਸੁਝਾਏ ਜਾਂਦੇ ਹਨ)।",
+    "status": "machine",
+    "context": "integrations.hubspot.capabilities.0.description"
+  },
+  "f2d244154c6f": {
+    "source": "Create or update a Klaviyo profile for every form response on your hosted pages, and subscribe the people who consent to a list",
+    "text": "ਆਪਣੇ host ਕੀਤੇ ਸਫ਼ਿਆਂ ਦੇ ਹਰ ਫ਼ਾਰਮ ਜਵਾਬ ਲਈ Klaviyo profile ਬਣਾਓ ਜਾਂ ਤਾਜ਼ਾ ਕਰੋ, ਅਤੇ ਸਹਿਮਤੀ ਦੇਣ ਵਾਲਿਆਂ ਨੂੰ ਸੂਚੀ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ",
+    "status": "machine",
+    "context": "integrations.klaviyo.description"
+  },
+  "6695e86d45ae": {
+    "source": "Profiles matched by email: no duplicate profiles",
+    "text": "Profile email ਨਾਲ ਮਿਲਾਏ ਜਾਂਦੇ ਹਨ: ਦੁਹਰੇ profile ਨਹੀਂ",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.0"
+  },
+  "7740677214ff": {
+    "source": "Subscribed only with a ticked consent checkbox; the list's own opt-in setting applies",
+    "text": "ਸਿਰਫ਼ ਸਹਿਮਤੀ checkbox ਉੱਤੇ ਨਿਸ਼ਾਨ ਲੱਗਣ ਨਾਲ ਸ਼ਾਮਲ; ਸੂਚੀ ਦੀ ਆਪਣੀ opt-in setting ਲਾਗੂ ਹੁੰਦੀ ਹੈ",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.1"
+  },
+  "1bba805719fa": {
+    "source": "Never re-subscribes people who unsubscribed",
+    "text": "ਛੱਡ ਚੁੱਕੇ ਲੋਕਾਂ ਨੂੰ ਕਦੇ ਫਿਰ ਸ਼ਾਮਲ ਨਹੀਂ ਕਰਦਾ",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.2"
+  },
+  "4513e500c548": {
+    "source": "Any question as a custom property, named by its label",
+    "text": "ਕੋਈ ਵੀ ਸਵਾਲ custom property ਵਜੋਂ, ਉਸਦੇ label ਨਾਲ ਨਾਂ ਦਿੱਤਾ",
+    "status": "machine",
+    "context": "integrations.klaviyo.features.3"
+  },
+  "512390b1e45f": {
+    "source": "Form responses to profiles",
+    "text": "ਫ਼ਾਰਮ ਜਵਾਬ ਤੋਂ profile",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.label"
+  },
+  "3c4112192418": {
+    "source": "Each new response creates a profile, or updates the profile with the same email, with the questions you map. People who tick the consent checkbox are also subscribed to the list you pick.",
+    "text": "ਹਰ ਨਵਾਂ ਜਵਾਬ profile ਬਣਾਉਂਦਾ ਹੈ, ਜਾਂ ਉਸੇ email ਵਾਲਾ profile ਤਾਜ਼ਾ ਕਰਦਾ ਹੈ, ਤੁਹਾਡੇ ਮੇਲ ਕੀਤੇ ਸਵਾਲਾਂ ਨਾਲ। ਸਹਿਮਤੀ checkbox ਉੱਤੇ ਨਿਸ਼ਾਨ ਲਾਉਣ ਵਾਲੇ ਤੁਹਾਡੀ ਚੁਣੀ ਸੂਚੀ ਵਿੱਚ ਵੀ ਸ਼ਾਮਲ ਕੀਤੇ ਜਾਂਦੇ ਹਨ।",
+    "status": "machine",
+    "context": "integrations.klaviyo.capabilities.0.description"
+  },
+  "e02ca336c947": {
+    "source": "Add or update Mailchimp audience members from form responses, with tags and consent",
+    "text": "ਫ਼ਾਰਮ ਜਵਾਬਾਂ ਤੋਂ Mailchimp ਦਰਸ਼ਕ ਮੈਂਬਰ ਜੋੜੋ ਜਾਂ ਤਾਜ਼ਾ ਕਰੋ, tag ਅਤੇ ਸਹਿਮਤੀ ਨਾਲ",
+    "status": "machine",
+    "context": "integrations.mailchimp.description"
+  },
+  "163146953adc": {
+    "source": "Pick the audience and tags",
+    "text": "ਦਰਸ਼ਕ ਅਤੇ tag ਚੁਣੋ",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.0"
+  },
+  "5a40c6a1a741": {
+    "source": "Consent: subscribed only with a ticked checkbox, otherwise double opt-in",
+    "text": "ਸਹਿਮਤੀ: ਸਿਰਫ਼ ਨਿਸ਼ਾਨ ਲੱਗੇ checkbox ਨਾਲ ਸ਼ਾਮਲ, ਨਹੀਂ ਤਾਂ double opt-in",
+    "status": "machine",
+    "context": "integrations.mailchimp.features.1"
+  },
+  "3869c32ab373": {
+    "source": "Form responses to an audience",
+    "text": "ਫ਼ਾਰਮ ਜਵਾਬ ਤੋਂ ਦਰਸ਼ਕ",
+    "status": "machine",
+    "context": "integrations.mailchimp.capabilities.0.label"
+  },
+  "7a3ed58a319a": {
+    "source": "Each new response adds or updates a member of the audience you choose, with your tags. Only answered, mapped questions are sent, and a consent checkbox decides who is subscribed.",
+    "text": "ਹਰ ਨਵਾਂ ਜਵਾਬ ਤੁਹਾਡੇ ਚੁਣੇ ਦਰਸ਼ਕਾਂ ਦਾ ਮੈਂਬਰ ਜੋੜਦਾ ਜਾਂ ਤਾਜ਼ਾ ਕਰਦਾ ਹੈ, ਤੁਹਾਡੇ tag ਨਾਲ। ਸਿਰਫ਼ ਜਵਾਬ ਦਿੱਤੇ, ਮੇਲ ਕੀਤੇ ਸਵਾਲ ਭੇਜੇ ਜਾਂਦੇ ਹਨ, ਅਤੇ ਸਹਿਮਤੀ checkbox ਤੈਅ ਕਰਦਾ ਹੈ ਕਿ ਕੌਣ ਸ਼ਾਮਲ ਹੋਵੇ।",
+    "status": "machine",
+    "context": "integrations.mailchimp.capabilities.0.description"
+  },
+  "c6423c5e3ad5": {
+    "source": "Create or update a Pipedrive person for every form response on your hosted pages, and optionally a lead for each one",
+    "text": "ਆਪਣੇ host ਕੀਤੇ ਸਫ਼ਿਆਂ ਦੇ ਹਰ ਫ਼ਾਰਮ ਜਵਾਬ ਲਈ Pipedrive ਬੰਦਾ ਬਣਾਓ ਜਾਂ ਤਾਜ਼ਾ ਕਰੋ, ਅਤੇ ਚਾਹੋ ਤਾਂ ਹਰ ਇੱਕ ਲਈ lead ਵੀ",
+    "status": "machine",
+    "context": "integrations.pipedrive.description"
+  },
+  "b09e551b85f9": {
+    "source": "Persons found by email: no duplicate persons",
+    "text": "ਬੰਦੇ email ਨਾਲ ਲੱਭੇ ਜਾਂਦੇ ਹਨ: ਦੁਹਰੇ ਬੰਦੇ ਨਹੀਂ",
+    "status": "machine",
+    "context": "integrations.pipedrive.features.0"
+  },
+  "3e5b3a129ddc": {
+    "source": "Optional lead for every response, never created twice on a retry",
+    "text": "ਹਰ ਜਵਾਬ ਲਈ ਮਰਜ਼ੀ ਦੀ lead, ਫਿਰ ਕੋਸ਼ਿਸ਼ ਉੱਤੇ ਦੋ ਵਾਰ ਕਦੇ ਨਹੀਂ ਬਣਦੀ",
+    "status": "machine",
+    "context": "integrations.pipedrive.features.1"
+  },
+  "5d304dafaecf": {
+    "source": "Form responses to persons and leads",
+    "text": "ਫ਼ਾਰਮ ਜਵਾਬ ਤੋਂ ਬੰਦੇ ਅਤੇ lead",
+    "status": "machine",
+    "context": "integrations.pipedrive.capabilities.0.label"
+  },
+  "dd1e0836da0a": {
+    "source": "Each new response creates or updates a person found by email, with the fields you map (email, name and phone are suggested), and can add a lead linked to that person.",
+    "text": "ਹਰ ਨਵਾਂ ਜਵਾਬ email ਨਾਲ ਲੱਭਿਆ ਬੰਦਾ ਬਣਾਉਂਦਾ ਜਾਂ ਤਾਜ਼ਾ ਕਰਦਾ ਹੈ, ਤੁਹਾਡੇ ਮੇਲ ਕੀਤੇ field ਨਾਲ (email, ਨਾਂ ਅਤੇ phone ਸੁਝਾਏ ਜਾਂਦੇ ਹਨ), ਅਤੇ ਉਸ ਬੰਦੇ ਨਾਲ ਜੁੜੀ lead ਜੋੜ ਸਕਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "integrations.pipedrive.capabilities.0.description"
+  },
+  "dc0e471c87b1": {
+    "source": "Send every scan and form response to a Segment source as a Track event",
+    "text": "ਹਰ scan ਅਤੇ ਫ਼ਾਰਮ ਜਵਾਬ Segment source ਨੂੰ Track event ਵਜੋਂ ਭੇਜੋ",
+    "status": "machine",
+    "context": "integrations.segment.description"
+  },
+  "3eece667d746": {
+    "source": "Event names you choose, for scans and for form responses",
+    "text": "ਤੁਹਾਡੇ ਚੁਣੇ event ਨਾਂ, scan ਲਈ ਅਤੇ ਫ਼ਾਰਮ ਜਵਾਬਾਂ ਲਈ",
+    "status": "machine",
+    "context": "integrations.segment.features.0"
+  },
+  "af59acf39457": {
+    "source": "US or EU workspaces",
+    "text": "US ਜਾਂ EU workspace",
+    "status": "machine",
+    "context": "integrations.segment.features.1"
+  },
+  "8881f363ce73": {
+    "source": "Batched and retried with backoff, a stable messageId on every event, last sync shown in settings",
+    "text": "ਝੁੰਡਾਂ ਵਿੱਚ ਅਤੇ ਠਹਿਰ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ਾਂ ਨਾਲ, ਹਰ event ਉੱਤੇ ਪੱਕਾ messageId, ਆਖ਼ਰੀ ਮੇਲ settings ਵਿੱਚ ਵਿਖਾਇਆ",
+    "status": "machine",
+    "context": "integrations.segment.features.2"
+  },
+  "d78547ee720f": {
+    "source": "Scans as Track events",
+    "text": "Scan Track event ਵਜੋਂ",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.0.label"
+  },
+  "d0f37bdc94f6": {
+    "source": "Each scan of the workspace's codes becomes a Track call with the code, country, region, city, device, OS, browser, referrer, language, A/B variant and whether it was a QR scan or an NFC tap.",
+    "text": "Workspace ਦੇ ਕੋਡਾਂ ਦਾ ਹਰ scan Track call ਬਣ ਜਾਂਦਾ ਹੈ, ਕੋਡ, ਦੇਸ਼, ਇਲਾਕਾ, ਸ਼ਹਿਰ, device, OS, browser, referrer, ਭਾਸ਼ਾ, A/B ਰੂਪ ਅਤੇ ਇਹ QR scan ਸੀ ਜਾਂ NFC tap, ਇਸ ਸਮੇਤ।",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.0.description"
+  },
+  "6c59444d2d84": {
+    "source": "Form responses as Track events",
+    "text": "ਫ਼ਾਰਮ ਜਵਾਬ Track event ਵਜੋਂ",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.1.label"
+  },
+  "96a031b68a34": {
+    "source": "Each form response on the workspace's hosted pages becomes a Track call with the page, the form and every answered question.",
+    "text": "Workspace ਦੇ host ਕੀਤੇ ਸਫ਼ਿਆਂ ਦਾ ਹਰ ਫ਼ਾਰਮ ਜਵਾਬ Track call ਬਣ ਜਾਂਦਾ ਹੈ, ਸਫ਼ੇ, ਫ਼ਾਰਮ ਅਤੇ ਹਰ ਜਵਾਬ ਦਿੱਤੇ ਸਵਾਲ ਸਮੇਤ।",
+    "status": "machine",
+    "context": "integrations.segment.capabilities.1.description"
+  },
+  "4fea45c10657": {
+    "source": "Write key",
+    "text": "Write key",
+    "status": "machine",
+    "context": "integrations.segment.apiKey.label"
+  },
+  "8747e0eb3671": {
+    "source": "In Segment, add an HTTP API source, open its Settings → API Keys and copy the write key.",
+    "text": "Segment ਵਿੱਚ HTTP API source ਜੋੜੋ, ਉਸਦੀਆਂ Settings → API Keys ਖੋਲ੍ਹੋ ਅਤੇ write key copy ਕਰੋ।",
+    "status": "machine",
+    "context": "integrations.segment.apiKey.helpText"
+  },
+  "c969db0a9b79": {
+    "source": "Create or update a Zoho CRM lead for every form response on your hosted pages",
+    "text": "ਆਪਣੇ host ਕੀਤੇ ਸਫ਼ਿਆਂ ਦੇ ਹਰ ਫ਼ਾਰਮ ਜਵਾਬ ਲਈ Zoho CRM lead ਬਣਾਓ ਜਾਂ ਤਾਜ਼ਾ ਕਰੋ",
+    "status": "machine",
+    "context": "integrations.zoho-crm.description"
+  },
+  "5aacfd50ebe7": {
+    "source": "Leads matched by email: no duplicate leads",
+    "text": "Lead email ਨਾਲ ਮਿਲਾਏ ਜਾਂਦੇ ਹਨ: ਦੁਹਰੇ lead ਨਹੀਂ",
+    "status": "machine",
+    "context": "integrations.zoho-crm.features.0"
+  },
+  "77dca23eee27": {
+    "source": "Form responses to leads",
+    "text": "ਫ਼ਾਰਮ ਜਵਾਬ ਤੋਂ lead",
+    "status": "machine",
+    "context": "integrations.zoho-crm.capabilities.0.label"
+  },
+  "a71d2453fe7d": {
+    "source": "Each new response creates a lead, or updates the lead with the same email, with the fields you map (email, name and phone are suggested).",
+    "text": "ਹਰ ਨਵਾਂ ਜਵਾਬ lead ਬਣਾਉਂਦਾ ਹੈ, ਜਾਂ ਉਸੇ email ਵਾਲਾ lead ਤਾਜ਼ਾ ਕਰਦਾ ਹੈ, ਤੁਹਾਡੇ ਮੇਲ ਕੀਤੇ field ਨਾਲ (email, ਨਾਂ ਅਤੇ phone ਸੁਝਾਏ ਜਾਂਦੇ ਹਨ)।",
+    "status": "machine",
+    "context": "integrations.zoho-crm.capabilities.0.description"
+  },
+  "66077a227143": {
+    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
+    "text": "MCP (Model Context Protocol) ਉਹ ਖੁੱਲ੍ਹਾ ਮਿਆਰ ਹੈ ਜੋ AI ਸਹਾਇਕਾਂ ਨੂੰ ਬਾਹਰੀ tool ਵਰਤਣ ਦਿੰਦਾ ਹੈ। QRdx ਨੂੰ ਇੱਕ ਵਾਰ ਜੋੜੋ, ਸਾਦੇ ਸ਼ਬਦਾਂ ਵਿੱਚ QR ਕੋਡ ਮੰਗੋ, ਅਤੇ ਤਸਵੀਰ chat ਵਿੱਚ ਮੁੜ ਪਾਓ।",
+    "status": "machine",
+    "context": "mcp.intro"
+  },
+  "2ba0c1583141": {
+    "source": "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules, for our café tables.",
+    "text": "https://example.com/menu ਲਈ ਕਾਲੇ ਅਤੇ ਸੁਨਹਿਰੀ ਰੰਗ ਵਿੱਚ QR ਕੋਡ ਬਣਾਓ, #111111 ਉੱਤੇ #c9a227, ਗੋਲ module ਨਾਲ, ਸਾਡੇ café ਮੇਜ਼ਾਂ ਲਈ।",
+    "status": "machine",
+    "context": "mcp.prompts.0.prompt"
+  },
+  "c250f42c6f31": {
+    "source": "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, ready to print on a card for our front desk.",
+    "text": "Network Guest ਲਈ Wi-Fi QR ਕੋਡ ਬਣਾਓ, WPA password welcome-2026 ਨਾਲ, ਸਾਡੇ front desk ਲਈ card ਉੱਤੇ ਛਾਪਣ ਵਾਸਤੇ ਤਿਆਰ।",
+    "status": "machine",
+    "context": "mcp.prompts.1.prompt"
+  },
+  "14c717ad3527": {
+    "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in our brand blue #155dfc.",
+    "text": "Ada Lovelace ਲਈ ਸੰਪਰਕ QR ਕੋਡ ਬਣਾਓ, CTO, Example Inc, +1 555 0100, ada@example.com, ਸਾਡੇ brand ਨੀਲੇ #155dfc ਵਿੱਚ।",
+    "status": "machine",
+    "context": "mcp.prompts.2.prompt"
+  },
+  "cad9f2b66c28": {
+    "source": "Make a QR code for each of these links and give me a Markdown table with the image for each: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "text": "ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਹਰ link ਲਈ QR ਕੋਡ ਬਣਾਓ ਅਤੇ ਮੈਨੂੰ ਹਰ ਇੱਕ ਦੀ ਤਸਵੀਰ ਨਾਲ Markdown table ਦਿਓ: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "status": "machine",
+    "context": "mcp.prompts.4.prompt"
+  },
+  "7beab73138da": {
+    "source": "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the vector EPS link for our printer.",
+    "text": "https://example.com ਲਈ 1024 px ਦਾ QR ਕੋਡ ਬਣਾਓ, 4-module margin ਨਾਲ, ਅਤੇ ਸਾਡੇ ਛਾਪਣ ਵਾਲੇ ਲਈ ਮੈਨੂੰ vector EPS link ਦਿਓ।",
+    "status": "machine",
+    "context": "mcp.prompts.5.prompt"
+  },
+  "73d571cb03ca": {
+    "source": "QRdx draws your link as a black-and-white QR code with the highest error correction (H) and a wide quiet zone. An optional reference image, such as a logo or a palette, goes along with it.",
+    "text": "QRdx ਤੁਹਾਡੇ link ਨੂੰ ਸਭ ਤੋਂ ਵੱਧ error correction (H) ਅਤੇ ਚੌੜੇ quiet zone ਨਾਲ ਕਾਲੇ-ਚਿੱਟੇ QR ਕੋਡ ਵਜੋਂ ਬਣਾਉਂਦਾ ਹੈ। ਮਰਜ਼ੀ ਦੀ ਹਵਾਲਾ ਤਸਵੀਰ, ਜਿਵੇਂ logo ਜਾਂ palette, ਉਸਦੇ ਨਾਲ ਜਾਂਦੀ ਹੈ।",
+    "status": "machine",
+    "context": "aiArt.steps.0.description"
+  },
+  "81fa6747dff2": {
+    "source": "OpenAI's GPT Image 2 repaints the code as your scene, told to keep the module grid, the corner eyes and the quiet zone. QR visibility sets how strongly it favors the code.",
+    "text": "OpenAI ਦਾ GPT Image 2 ਕੋਡ ਨੂੰ ਤੁਹਾਡੇ scene ਵਜੋਂ ਫਿਰ ਰੰਗਦਾ ਹੈ, module grid, ਕੋਨੇ ਦੀਆਂ ਅੱਖਾਂ ਅਤੇ quiet zone ਰੱਖਣ ਲਈ ਕਿਹਾ ਗਿਆ। QR visibility ਤੈਅ ਕਰਦੀ ਹੈ ਕਿ ਇਹ ਕੋਡ ਨੂੰ ਕਿੰਨੀ ਮਜ਼ਬੂਤੀ ਨਾਲ ਤਰਜੀਹ ਦੇਵੇ।",
+    "status": "machine",
+    "context": "aiArt.steps.1.description"
+  },
+  "7c269c1edcf4": {
+    "source": "QRdx decodes every image on the server. If the model's version doesn't scan, QRdx strengthens its corner eyes, border and modules only as much as it takes, redrawing it as Image QR only as a last resort, and nothing that fails is delivered or charged.",
+    "text": "QRdx server ਉੱਤੇ ਹਰ ਤਸਵੀਰ decode ਕਰਦਾ ਹੈ। ਜੇ model ਵਾਲਾ ਰੂਪ scan ਨਹੀਂ ਹੁੰਦਾ, ਤਾਂ QRdx ਉਸਦੀਆਂ ਕੋਨੇ ਦੀਆਂ ਅੱਖਾਂ, border ਅਤੇ module ਸਿਰਫ਼ ਲੋੜ ਜਿੰਨੇ ਮਜ਼ਬੂਤ ਕਰਦਾ ਹੈ, ਉਸਨੂੰ Image QR ਵਜੋਂ ਫਿਰ ਬਣਾਉਣਾ ਸਿਰਫ਼ ਆਖ਼ਰੀ ਉਪਾਅ ਰੱਖ ਕੇ, ਅਤੇ ਜਿਹੜੀ ਫੇਲ੍ਹ ਹੋ ਜਾਵੇ ਉਹ ਨਾ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ, ਨਾ ਉਸਦਾ ਖ਼ਰਚਾ ਲਿਆ ਜਾਂਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "aiArt.steps.2.description"
+  },
+  "d07e7288a367": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "OpenAI ਦਾ GPT Image 2, Vercel AI Gateway ਰਾਹੀਂ, 189 style preset ਨਾਲ। QRdx server ਉੱਤੇ ਸਾਦਾ ਕਾਲਾ-ਚਿੱਟਾ QR ਕੋਡ ਬਣਾਉਂਦਾ ਹੈ, model ਉਸਨੂੰ ਤੁਹਾਡੇ scene ਵਜੋਂ ਫਿਰ ਰੰਗਦਾ ਹੈ, ਅਤੇ QRdx ਦੀ ਆਪਣੀ scan ਜਾਂਚ ਪੱਕਾ ਕਰਦੀ ਹੈ ਕਿ ਨਤੀਜਾ decode ਹੋਵੇ, ਕੋਡ ਨੂੰ ਸਿਰਫ਼ ਲੋੜ ਜਿੰਨਾ ਮਜ਼ਬੂਤ ਕਰਕੇ। Scene ਅਤੇ photo mode ਵਿੱਚ ਤਸਵੀਰ ਪਹਿਲਾਂ ਆਉਂਦੀ ਹੈ (ਤੁਹਾਡੇ ਵੇਰਵੇ ਤੋਂ ਬਣੀ, ਜਾਂ ਤੁਹਾਡੀ ਫ਼ੋਟੋ) ਅਤੇ ਕੋਡ ਉਸੇ ਤਰ੍ਹਾਂ ਉਸਦੇ ਵਿਚਕਾਰ ਰੰਗਿਆ ਜਾਂਦਾ ਹੈ।",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
+  }
+}
