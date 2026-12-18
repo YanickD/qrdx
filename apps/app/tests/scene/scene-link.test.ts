@@ -303,12 +303,12 @@ describe("the combination in the query", () => {
         scene: "cake",
         colour: "berry",
         light: "night",
-        frame: "ribbon",
+        frame: "fine",
         sky: "petals",
         backdrop: "night",
       }),
     ).toBe(
-      "?scene=cake&colour=berry&light=night&frame=ribbon&sky=petals&backdrop=night",
+      "?scene=cake&colour=berry&light=night&frame=fine&sky=petals&backdrop=night",
     );
   });
 

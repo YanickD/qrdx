@@ -5,6 +5,7 @@ import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
+import { cakeSubject } from "@/components/scene/scenes/cake";
 import { flowersSubject } from "@/components/scene/scenes/flowers";
 import { lotusSubject } from "@/components/scene/scenes/lotus";
 import { mapleSubject } from "@/components/scene/scenes/maple";
@@ -28,6 +29,7 @@ const SUBJECTS: PixelSubject[] = [
   lotusSubject,
   treeSubject,
   flowersSubject,
+  cakeSubject,
 ];
 
 const LINKS = [

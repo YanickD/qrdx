@@ -27,12 +27,12 @@ export const SWATCHES: Record<
     heather: ["#3a2440", "#f1e0ea", "#7c2f6a"],
   },
   cake: {
-    mixed: ["#3b2418", "#f7d6de", "#c0566a"],
-    chocolate: ["#3b2418", "#f3e6d2", "#9a6a2a"],
-    berry: ["#5a1424", "#f7d0da", "#b82a4a"],
-    blueberry: ["#1f2550", "#dfdcf4", "#3a4a9a"],
-    pistachio: ["#1f3a22", "#dceed6", "#4a7a3a"],
-    noir: ["#1e1b1c", "#f3eee2", "#b08a3a"],
+    chocolate: ["#6a3418", "#f7f1e3", "#f8c8d0"],
+    berry: ["#8e1c3a", "#f7f1e3", "#ffeed8"],
+    blueberry: ["#34388a", "#f7f1e3", "#dcd8fa"],
+    pistachio: ["#3e6a2e", "#f7f1e3", "#dceec8"],
+    caramel: ["#9a5a0c", "#f7f1e3", "#ffe8c0"],
+    plum: ["#66246a", "#f7f1e3", "#f0d4f4"],
   },
   flowers: {
     rose: ["#9a1c48", "#f7f1e3", "#ffb0c8"],

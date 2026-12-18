@@ -1880,7 +1880,7 @@
       },
       "cake": {
         "name": "Celebration cake",
-        "line": "A tiered cake on a damask cloth; the chocolate glaze is the code."
+        "line": "A three-tier cake seen from above, drawn with the code's own squares in one family of glaze, the light squares its icing, with a piped ring round each tier, berries, sugar pearls and candles on top, macarons on the cloth and a small iced cake in each finder eye. At an angle the tiers stand one on another with fondant sides."
       },
       "flowers": {
         "name": "Flower dome",
@@ -2058,12 +2058,12 @@
           "heather": "Heather"
         },
         "cake": {
-          "mixed": "Mixed",
           "chocolate": "Chocolate",
           "berry": "Berry",
           "blueberry": "Blueberry",
           "pistachio": "Pistachio",
-          "noir": "Noir"
+          "caramel": "Caramel",
+          "plum": "Plum"
         },
         "flowers": {
           "rose": "Rose",
@@ -2316,9 +2316,7 @@
           "moat": "Frozen moat"
         },
         "cake": {
-          "macarons": "Macarons",
-          "ribbon": "Ribbon and pearls",
-          "flowers": "Sugar flowers"
+          "fine": "Fine border"
         },
         "flowers": {
           "fine": "Fine border"

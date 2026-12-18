@@ -94,11 +94,18 @@ export const HERO_CHOICES = {
     defaults: { colour: "mixed", frame: "wall", light: "day", sky: "snow" },
   },
   cake: {
-    colours: ["mixed", "chocolate", "berry", "blueberry", "pistachio", "noir"],
-    frames: ["macarons", "ribbon", "flowers"],
+    colours: [
+      "chocolate",
+      "berry",
+      "blueberry",
+      "pistachio",
+      "caramel",
+      "plum",
+    ],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "macarons",
+      colour: "chocolate",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -434,6 +441,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "maple",
   "pizza",
   "flowers",
+  "cake",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 
