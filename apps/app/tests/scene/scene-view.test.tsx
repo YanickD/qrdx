@@ -165,7 +165,7 @@ describe("the scene view", () => {
       expect.objectContaining({ backdrop: "sage", light: "night" }),
     );
     expect(calls.shown.map((shown) => `${shown.scene}:${shown.frame}`)).toEqual(
-      expect.arrayContaining(["flowers:hedge", "cake:macarons"]),
+      expect.arrayContaining(["flowers:hedge", "cake:fine"]),
     );
     expect(calls.shown.at(-1)).toMatchObject({
       scene: "cake",
