@@ -147,12 +147,12 @@ export const SWATCHES: Record<
     noir: ["#1e1c1a", "#faf6ee", "#d6d8dc"],
   },
   holi: {
-    mixed: ["#6a1048", "#fffefc", "#f6c21e"],
-    gulal: ["#6a1048", "#fff8fa", "#e8286a"],
-    sunshine: ["#6a3206", "#fffcf0", "#f6a81e"],
-    teal: ["#0e3a5a", "#f6fcfd", "#1eb4b4"],
-    violet: ["#4a146a", "#faf6fe", "#8a3ad8"],
-    noir: ["#1e1b1c", "#faf8f4", "#c89a3a"],
+    gulal: ["#9a1a5a", "#f7f1e3", "#f8c020"],
+    sunshine: ["#a0560a", "#f7f1e3", "#e0307a"],
+    teal: ["#0e6468", "#f7f1e3", "#f8c020"],
+    violet: ["#5a2a9a", "#f7f1e3", "#f8c020"],
+    indigo: ["#2a348a", "#f7f1e3", "#e0307a"],
+    leaf: ["#2e6a28", "#f7f1e3", "#e0307a"],
   },
   eid: {
     mixed: ["#0e3a4a", "#fbfaf4", "#f0a020"],

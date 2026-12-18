@@ -251,13 +251,13 @@ export const HERO_CHOICES = {
     },
   },
   holi: {
-    colours: ["mixed", "gulal", "sunshine", "teal", "violet", "noir"],
-    frames: ["splashes", "thalis", "bunting"],
+    colours: ["gulal", "sunshine", "teal", "violet", "indigo", "leaf"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "splashes",
+      colour: "gulal",
+      frame: "fine",
       light: "day",
-      sky: "petals",
+      sky: "none",
     },
   },
   eid: {
@@ -444,6 +444,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "cake",
   "samosa",
   "diwali",
+  "holi",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

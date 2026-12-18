@@ -1940,7 +1940,7 @@
       },
       "holi": {
         "name": "Holi colours",
-        "line": "Brass plates heaped with coloured powder, with puffs of colour above them; the puffs, splashes and flowers are the code."
+        "line": "Brass plates heaped with coloured powder seen from above, drawn with the code's own squares in one family, each heap tinted with its powder, with pale splashes of colour on the floor, water balloons, pails and puffs of colour round them, and a heap on a plate in each finder eye. At an angle the heaps stand as cones, each with sides in its own colour."
       },
       "eid": {
         "name": "Eid lanterns",
@@ -2178,12 +2178,12 @@
           "noir": "Noir"
         },
         "holi": {
-          "mixed": "Mixed",
-          "gulal": "Gulal pink",
+          "gulal": "Gulal",
           "sunshine": "Sunshine",
           "teal": "Teal",
           "violet": "Violet",
-          "noir": "Noir"
+          "indigo": "Indigo",
+          "leaf": "Leaf"
         },
         "eid": {
           "mixed": "Mixed",
@@ -2381,9 +2381,7 @@
           "diamonds": "Barfi diamonds"
         },
         "holi": {
-          "splashes": "Splashes",
-          "thalis": "Plates of colour",
-          "bunting": "Bunting"
+          "fine": "Fine border"
         },
         "eid": {
           "stars": "Star tiles",
