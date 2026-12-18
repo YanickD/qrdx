@@ -223,11 +223,11 @@ export const HERO_CHOICES = {
     },
   },
   ramen: {
-    colours: ["mixed", "shoyu", "miso", "matcha", "spicy", "noir"],
-    frames: ["waves", "bamboo", "lacquer"],
+    colours: ["shoyu", "miso", "spicy", "matcha", "beni", "kuro"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "waves",
+      colour: "shoyu",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -476,6 +476,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "dosa",
   "chai",
   "burger",
+  "ramen",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

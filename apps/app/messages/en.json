@@ -1932,7 +1932,7 @@
       },
       "ramen": {
         "name": "Ramen",
-        "line": "A big bowl of ramen, noodles lifted on chopsticks, with egg, seaweed and steam; the pork, spring onion and mushrooms are the code."
+        "line": "A big bowl of ramen seen from above, drawn with the code's own squares in one colour family, the light squares its broth, with loops of noodles, halves of soft egg, slices of pork, fish cake and spring onion, sheets of seaweed at the rim, chopsticks across it and a tea cup in each finder eye; at an angle the bowl stands with its toppings above the broth."
       },
       "sweets": {
         "name": "Thali of sweets",
@@ -2178,12 +2178,12 @@
           "smoky": "Smoky"
         },
         "ramen": {
-          "mixed": "Mixed",
           "shoyu": "Shoyu",
           "miso": "Miso",
-          "matcha": "Matcha",
           "spicy": "Spicy",
-          "noir": "Noir"
+          "matcha": "Matcha",
+          "beni": "Pickled ginger",
+          "kuro": "Black garlic"
         },
         "sweets": {
           "mixed": "Mixed",
@@ -2423,9 +2423,7 @@
           "fine": "Fine border"
         },
         "ramen": {
-          "waves": "Indigo waves",
-          "bamboo": "Bamboo mat",
-          "lacquer": "Red lacquer"
+          "fine": "Fine border"
         },
         "sweets": {
           "zari": "Zari border",
