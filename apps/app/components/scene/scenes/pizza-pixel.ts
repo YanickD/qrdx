@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import {
+  discPoints,
   flatShape,
   type PixelMaterials,
   type PixelPalette,
@@ -39,6 +40,12 @@ const palette = (
     stalkPale: 0xf4_e6_cc,
     tomato,
     stalk: 0x1e_5a_22,
+    crustDark: 0xb0_6a_22,
+    crustLight: 0xf0_c8_8a,
+    crustWall: 0xa8_68_2a,
+    cheese: 0xff_e6_a0,
+    cut: 0x4a_1a_10,
+    cutLight: 0xe6_c2_82,
   },
 });
 
@@ -173,6 +180,10 @@ const patch = (x: number, y: number, period: number) => {
   );
 };
 
+/** The pie's reach and its crust's width for a code's size. */
+const pieReach = (size: number) => (size / 2) * 0.72;
+const crustWidth = (size: number) => Math.max(2, size * 0.075);
+
 export const pizzaSubject: PixelSubject = {
   id: "pizza-pixel",
   palettes: PALETTES,
@@ -194,11 +205,17 @@ export const pizzaSubject: PixelSubject = {
     stalkPale: "pale",
     tomato: "base",
     stalk: "base",
+    crustDark: "bright",
+    crustLight: "pale",
+    crustWall: "free",
+    cheese: "pale",
+    cut: "base",
+    cutLight: "pale",
   },
   plan: (size) => {
-    const radius = (size / 2) * 0.72;
-    const crust = Math.max(2, size * 0.075);
-    return ({ r, theta, x, y }) => {
+    const radius = pieReach(size);
+    const crust = crustWidth(size);
+    return ({ r, x, y }) => {
       // The board round the pie, deepest
       if (r > radius) return { h: 0.14, t: 0, v: 0.6 };
       if (r > radius - crust) {
@@ -206,16 +223,12 @@ export const pizzaSubject: PixelSubject = {
         const f = (r - (radius - crust)) / crust;
         return {
           h: 1.1 + 1.5 * Math.sin(f * Math.PI) ** 0.7,
-          inside: false,
+          inside: true,
           peak: 0.3,
           t: 1,
           v: 1,
+          wall: "crustWall",
         };
-      }
-      // The pie, cut in eight: the cuts are lower and deeper
-      const slice = Math.abs(Math.sin(4 * theta));
-      if (slice * r < 0.5 && r > 1.2) {
-        return { h: 0.3, inside: true, t: 0.4, v: 0.42 };
       }
       // Sauce just inside the crust and in patches, cheese between
       const cheese =
@@ -226,6 +239,40 @@ export const pizzaSubject: PixelSubject = {
         : { h: 0.55, inside: true, t: 0.48, v: 0.72 };
     };
   },
+  inlays: (size) => {
+    const radius = pieReach(size);
+    const inner = radius - crustWidth(size);
+    const half = 0.16 * (size / 29) ** 0.5;
+    return [
+      // The cheese, where the modules are light
+      { at: [0, 0], light: "cheese", outline: discPoints(inner, 40) },
+      // Four cuts through the middle: eight slices
+      ...[0, 1, 2, 3].map((k) => {
+        const a = (k * Math.PI) / 4 + Math.PI / 8;
+        const along = [Math.cos(a) * inner * 0.97, Math.sin(a) * inner * 0.97];
+        const across = [-Math.sin(a) * half, Math.cos(a) * half];
+        return {
+          at: [0, 0] as const,
+          dark: "cut",
+          light: "cutLight",
+          outline: [
+            [along[0] + across[0], along[1] + across[1]],
+            [-along[0] + across[0], -along[1] + across[1]],
+            [-along[0] - across[0], -along[1] - across[1]],
+            [along[0] - across[0], along[1] - across[1]],
+          ] as [number, number][],
+        };
+      }),
+      // The crust: an unbroken ring, baked brown on dark modules, pale on light
+      {
+        at: [0, 0],
+        dark: "crustDark",
+        light: "crustLight",
+        outline: discPoints(radius, 40),
+        hole: discPoints(inner, 40),
+      },
+    ];
+  },
   eyePiece: tomato,
   things: [
     {
@@ -233,7 +280,7 @@ export const pizzaSubject: PixelSubject = {
       where: "inside",
       share: 0,
       span: 2,
-      count: (size) => Math.round(size * 0.24),
+      count: (size) => Math.round(size * 0.3),
       make: wideSlice,
     },
     {
