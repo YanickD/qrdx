@@ -4842,8 +4842,8 @@
           "weSentANoteAbout": "ਅਸੀਂ ਬਦਲਾਅ ਬਾਰੇ {currentEmail} ਉੱਤੇ ਸੁਨੇਹਾ ਭੇਜਿਆ ਹੈ।",
           "wellSendANoteAbout": "ਅਸੀਂ ਬਦਲਾਅ ਬਾਰੇ {currentEmail} ਉੱਤੇ ਸੁਨੇਹਾ ਭੇਜਾਂਗੇ।",
           "yourEmailIsNowSentto": "ਤੁਹਾਡੀ ਈਮੇਲ ਹੁਣ {sentTo} ਹੈ",
-          "invalidEmail": "ਸਹੀ ਈਮੇਲ ਪਤਾ ਪਾਓ।",
-          "sameEmail": "ਇਹ ਤਾਂ ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੀ ਈਮੇਲ ਹੈ।",
+          "invalidEmail": "ਸਹੀ ਈਮੇਲ ਪਤਾ ਭਰੋ।",
+          "sameEmail": "ਇਹ ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੀ ਈਮੇਲ ਹੈ।",
           "connectionFailed": "ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
         },
         "communityProfileSection": {
