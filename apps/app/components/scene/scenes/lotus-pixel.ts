@@ -49,6 +49,8 @@ const palette = (
     innerDark: 0xd8_3a_4a,
     heartLight: 0xff_cc_3a,
     heartDark: 0xc8_86_08,
+    reed: 0x2a_6a_2a,
+    reedHead: 0x5a_32_14,
   },
 });
 
@@ -113,6 +115,8 @@ const BIG_PETAL = new THREE.OctahedronGeometry(1, 0).scale(0.34, 0.16, 0.68);
 const SEED = new THREE.IcosahedronGeometry(0.3, 0);
 const WIDE_PETAL = new THREE.OctahedronGeometry(1, 0).scale(0.24, 0.1, 0.44);
 const WIDE_HEART = new THREE.IcosahedronGeometry(0.2, 0);
+const REED_HEAD = new THREE.CylinderGeometry(0.15, 0.15, 1.1, 6);
+const REED_BLADE = new THREE.BoxGeometry(0.07, 1, 0.2);
 
 /** A ring of petals round the origin, their tips lifted. */
 function petals(
@@ -206,6 +210,8 @@ export const lotusSubject: PixelSubject = {
     innerDark: "bright",
     heartLight: "pale",
     heartDark: "bright",
+    reed: "base",
+    reedHead: "base",
   },
   plan: (size, rand) => {
     const half = size / 2;
@@ -238,9 +244,10 @@ export const lotusSubject: PixelSubject = {
           Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 0.26;
         if (d <= pad.r && !inNotch) {
           const f = d / pad.r;
-          // A pad: the family's green end, its rim a shade deeper
+          // A pad: the family's green end, its rim a shade deeper; every
+          // other pad stands higher out of the water
           return {
-            h: 0.7,
+            h: pads.indexOf(pad) % 2 === 1 ? 1.7 : 0.7,
             inside: true,
             t: 0.86 + 0.14 * f,
             v: f > 0.78 ? 0.78 : 1,
@@ -250,7 +257,12 @@ export const lotusSubject: PixelSubject = {
       }
       // Water, deep, with rings spreading from the pads
       const ring = 0.5 + 0.5 * Math.sin(nearest * 1.7);
+      // Reeds stand in the free corner and on the far bank
+      const reedy =
+        Math.hypot(dx - half * 0.78, dz - half * 0.78) < size * 0.13 ||
+        Math.hypot(dx + half * 0.1, dz + half * 0.86) < size * 0.11;
       return {
+        zone: reedy ? "reeds" : undefined,
         h: 0.14 + 0.06 * ring,
         t: 0.08 + 0.22 * ring,
         v: 0.5 + 0.16 * ring,
@@ -260,23 +272,29 @@ export const lotusSubject: PixelSubject = {
   inlays: (size) => {
     const reach = size * 0.135;
     return [
+      // The lotus stands open over the middle pad: two cups of petals
+      // rising outwards and its heart, on a stalk
       {
         at: [0, 0],
         dark: "lotusDark",
         light: "lotusLight",
         outline: rosette(8, reach, reach * 0.56, 0),
+        height: (r) => 1.7 + 1.5 * (r / reach) ** 1.6,
+        post: "stem",
       },
       {
         at: [0, 0],
         dark: "innerDark",
         light: "innerLight",
         outline: rosette(8, reach * 0.62, reach * 0.34, Math.PI / 8),
+        height: (r) => 2.1 + 2.4 * (r / reach) ** 1.3,
       },
       {
         at: [0, 0],
         dark: "heartDark",
         light: "heartLight",
         outline: rosette(8, reach * 0.24, reach * 0.2, 0),
+        height: () => 2.5,
       },
     ];
   },
@@ -288,7 +306,7 @@ export const lotusSubject: PixelSubject = {
       share: 0,
       span: 2,
       count: (size) => Math.round(size * 0.2),
-      rise: { by: (size) => 2.3 * (size / 29) ** 0.7, slot: "openStem" },
+      rise: { by: (size) => 4.2 * (size / 29) ** 0.6, slot: "openStem" },
       make: open("open", "openHeart"),
     },
     {
@@ -297,14 +315,14 @@ export const lotusSubject: PixelSubject = {
       share: 0,
       span: 2,
       count: (size) => Math.round(size * 0.17),
-      rise: { by: (size) => 2.8 * (size / 29) ** 0.7, slot: "stem" },
+      rise: { by: (size) => 3.4 * (size / 29) ** 0.6, slot: "stem" },
       make: open("deep", "deepHeart"),
     },
     {
       on: "light",
       where: "any",
       share: 0.8,
-      rise: { by: () => 1.2, slot: "openStem" },
+      rise: { by: () => 3, slot: "openStem" },
       make: (m, rand) => {
         const group = new THREE.Group();
         const tone = m.petal as THREE.Material;
@@ -320,8 +338,36 @@ export const lotusSubject: PixelSubject = {
       on: "dark",
       where: "inside",
       share: 1,
-      rise: { by: () => 1.6, slot: "stem" },
+      rise: { by: () => 3.8, slot: "stem" },
       make: (m) => pixelPart(BUD, m.bud as THREE.Material, [0, 0.4, 0]),
+    },
+    {
+      on: "dark",
+      where: "outside",
+      zone: "reeds",
+      share: 0,
+      count: (size) => Math.round(size * 0.45),
+      make: (m, rand) => {
+        const group = new THREE.Group();
+        const tall = 3.6 + rand() * 2.2;
+        const blade = pixelPart(REED_BLADE, m.reed as THREE.Material, [
+          0.12,
+          tall * 0.3,
+          0,
+        ]);
+        blade.scale.y = tall * 0.6;
+        group.add(
+          pixelPart(
+            new THREE.CylinderGeometry(0.06, 0.08, tall, 5),
+            m.reed as THREE.Material,
+            [0, tall / 2, 0],
+          ),
+          pixelPart(REED_HEAD, m.reedHead as THREE.Material, [0, tall, 0]),
+          blade,
+        );
+        group.rotation.y = rand() * Math.PI * 2;
+        return group;
+      },
     },
     {
       on: "dark",
