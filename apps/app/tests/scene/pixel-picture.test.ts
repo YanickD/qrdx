@@ -9,6 +9,7 @@ import { beachSubject } from "@/components/scene/scenes/beach";
 import { biryaniSubject } from "@/components/scene/scenes/biryani";
 import { blossomSubject } from "@/components/scene/scenes/blossom";
 import { burgerSubject } from "@/components/scene/scenes/burger";
+import { cactusSubject } from "@/components/scene/scenes/cactus";
 import { chaiSubject } from "@/components/scene/scenes/chai";
 import { dosaSubject } from "@/components/scene/scenes/dosa";
 import { lotusSubject } from "@/components/scene/scenes/lotus-pixel";
@@ -46,6 +47,7 @@ const SUBJECTS: PixelSubject[] = [
   monsoonSubject,
   beachSubject,
   sunflowerSubject,
+  cactusSubject,
 ];
 
 const LINKS = [

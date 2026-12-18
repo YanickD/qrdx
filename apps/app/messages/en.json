@@ -1996,7 +1996,7 @@
       },
       "cactus": {
         "name": "Cactus garden",
-        "line": "A tall saguaro in a terracotta bowl with barrel cacti and prickly pears in pots beside it, all in flower, and a shelf of small cacti; the ribs, pads and flowers are the code."
+        "line": "Terracotta pots on gravel seen from above, drawn with the code's own squares in one colour family: a saguaro in the wide bowl in the middle and round barrel cacti in the pots about it, each a ribbed star inside the ring of its pot, all in flower, with pebbles and seedlings on the gravel and a small potted cactus in each finder eye; at an angle the saguaro is a tall column with its arms up and the barrels are domes."
       },
       "banyan": {
         "name": "Banyan",
@@ -2306,12 +2306,12 @@
           "noir": "Noir"
         },
         "cactus": {
-          "mixed": "Mixed",
-          "sage": "Sage",
-          "lime": "Lime",
-          "sunset": "Sunset",
           "desert": "Desert",
-          "noir": "Noir"
+          "sage": "Sage",
+          "sunset": "Sunset",
+          "dusk": "Dusk",
+          "slate": "Slate",
+          "coal": "Coal"
         },
         "banyan": {
           "mixed": "Mixed",
@@ -2491,9 +2491,7 @@
           "scales": "Koi scales"
         },
         "cactus": {
-          "tiles": "Painted tiles",
-          "blanket": "Woven blanket",
-          "pebbles": "Pebbles"
+          "fine": "Fine border"
         },
         "banyan": {
           "figs": "Leaves and figs",
