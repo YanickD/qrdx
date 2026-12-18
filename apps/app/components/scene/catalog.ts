@@ -333,11 +333,11 @@ export const HERO_CHOICES = {
     },
   },
   monsoon: {
-    colours: ["mixed", "emerald", "indigo", "slate", "plum", "noir"],
-    frames: ["ripples", "bricks", "bamboo"],
+    colours: ["rain", "emerald", "indigo", "slate", "plum", "dusk"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "ripples",
+      colour: "rain",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -479,6 +479,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "ramen",
   "sweets",
   "blossom",
+  "monsoon",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

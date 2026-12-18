@@ -12,6 +12,7 @@ import { chaiSubject } from "@/components/scene/scenes/chai";
 import { dosaSubject } from "@/components/scene/scenes/dosa";
 import { lotusSubject } from "@/components/scene/scenes/lotus-pixel";
 import { mapleSubject } from "@/components/scene/scenes/maple-pixel";
+import { monsoonSubject } from "@/components/scene/scenes/monsoon";
 import {
   type PixelSubject,
   pixelPicture,
@@ -40,6 +41,7 @@ const SUBJECTS: PixelSubject[] = [
   ramenSubject,
   sweetsSubject,
   blossomSubject,
+  monsoonSubject,
 ];
 
 const LINKS = [

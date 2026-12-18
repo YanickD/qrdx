@@ -1976,7 +1976,7 @@
       },
       "monsoon": {
         "name": "Monsoon",
-        "line": "A banyan in the rain with a red umbrella under it, paper boats on the puddles, frogs on a stone and a street lamp; the leaves, drops and boats are the code."
+        "line": "A wet street seen from above, drawn with the code's own squares in one colour family, with an open umbrella in the middle, puddles with paper boats round it, drops of rain, small frogs, a street lamp at one corner and a frog in each finder eye; at an angle the umbrella is a canopy on its handle and the lamp a tall post."
       },
       "blossom": {
         "name": "Spring blossom",
@@ -2266,12 +2266,12 @@
           "noir": "Noir"
         },
         "monsoon": {
-          "mixed": "Mixed",
+          "rain": "Rain",
           "emerald": "Emerald",
           "indigo": "Indigo",
           "slate": "Slate",
           "plum": "Plum",
-          "noir": "Noir"
+          "dusk": "Dusk"
         },
         "blossom": {
           "sakura": "Sakura",
@@ -2474,9 +2474,7 @@
           "birch": "Birch bark"
         },
         "monsoon": {
-          "ripples": "Ripples",
-          "bricks": "Wet bricks",
-          "bamboo": "Bamboo"
+          "fine": "Fine border"
         },
         "blossom": {
           "fine": "Fine border"
