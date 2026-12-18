@@ -14,11 +14,11 @@ import {
  * Samosa plate: a brass plate of samosas seen from above, drawn with the
  * code's own modules. Every dark module is a tile in one warm family, the
  * cloth round the plate deepest. Three samosas lie on the plate, each a
- * puffed triangle toned by the modules it crosses, round a bowl of green
- * chutney and inside the plate's unbroken rim; fried chillies and lemon lie between them, marigolds and
- * tumblers of chai stand on the cloth, and a bowl of chutney sits in each
- * finder eye. At an angle the samosas stand as tall pyramids round the
- * bowl (see pixel-kit.ts).
+ * triangle with crimped sides toned by the modules it crosses, round a
+ * bowl of green chutney and inside the plate's unbroken rim; marigolds and
+ * tumblers of chai stand on the cloth with fried chillies and lemon, and
+ * a bowl of chutney sits in each finder eye. At an angle each samosa is a
+ * tall pyramid of pastry tiles round the bowl (see pixel-kit.ts).
  */
 
 const palette = (
@@ -30,18 +30,20 @@ const palette = (
   eye,
   border,
   things: {
-    samosa: 0xff_e4_a8,
+    samosa: 0xff_d8_8c,
     samosaDeep: 0xc0_78_14,
-    edge: 0xf0_b8_60,
+    edge: 0xf0_c0_70,
     dip: 0xb8_e8_90,
     dipDeep: 0x2a_7a_1e,
     bowlPale: 0xe8_e4_dc,
     bowlDeep: 0x5a_52_4a,
     edgeDeep: 0x6a_38_08,
-    plate: 0xfa_ec_c4,
+    plate: 0xfb_f4_e0,
     brass: 0xf0_d0_7a,
     brassDeep: 0x9a_6a_0e,
     brassWall: 0xc8_9a_2a,
+    pastry: 0xe8_b0_58,
+    crust: 0xc0_7c_24,
     chilli: 0x2a_8a_2a,
     lemon: 0xff_e0_4a,
     marigold: 0xff_b0_3a,
@@ -74,13 +76,52 @@ const PALETTES: Record<string, PixelPalette> = {
   plum: palette([0x3e_18_48, 0x66_22_60, 0x8a_34_60], 0x32_12_3c, 0xd0_b8_d0),
 };
 
-/** A puffed triangle: three tips at `reach`, turned by `turn`. */
-const puffed = (reach: number, turn: number) =>
-  Array.from({ length: 12 }, (_, i) => {
-    const a = turn + (i / 12) * Math.PI * 2;
-    const r = reach * [1, 0.8, 0.66, 0.8][i % 4];
-    return [Math.cos(a) * r, Math.sin(a) * r] as const;
+/** A triangle with tips at `reach`, the first at `turn`, its three sides crimped. */
+const crimped = (reach: number, turn: number, crimps = 5) => {
+  const points: [number, number][] = [];
+  for (let side = 0; side < 3; side++) {
+    const a0 = turn + (side / 3) * Math.PI * 2;
+    const a1 = a0 + (Math.PI * 2) / 3;
+    const out = a0 + Math.PI / 3;
+    const steps = crimps * 4;
+    for (let i = 0; i < steps; i++) {
+      const f = i / steps;
+      const bump = reach * 0.06 * Math.abs(Math.sin(f * Math.PI * crimps));
+      points.push([
+        Math.cos(a0) * reach * (1 - f) +
+          Math.cos(a1) * reach * f +
+          Math.cos(out) * bump,
+        Math.sin(a0) * reach * (1 - f) +
+          Math.sin(a1) * reach * f +
+          Math.sin(out) * bump,
+      ]);
+    }
+  }
+  return points;
+};
+
+/** How far out a point lies in such a triangle: 0 at its middle, 1 on its sides (x right, y away from you). */
+const inTriangle = (x: number, y: number, reach: number, turn: number) =>
+  Math.max(
+    ...[0, 1, 2].map((side) => {
+      const out = turn + Math.PI / 3 + (side / 3) * Math.PI * 2;
+      return (x * Math.cos(out) + y * Math.sin(out)) / (reach / 2);
+    }),
+  );
+
+/** The three samosas on the plate: where each lies, its reach and its turn. */
+function samosasOf(size: number) {
+  const inner = plateReach(size) - rimWidth(size);
+  return [0, 1, 2].map((i) => {
+    const turn = 0.5 + (i / 3) * Math.PI * 2;
+    return {
+      reach: inner * 0.5,
+      turn,
+      x: Math.cos(turn) * inner * 0.53,
+      z: -Math.sin(turn) * inner * 0.53,
+    };
   });
+}
 
 const CHILLI = new THREE.ConeGeometry(0.13, 0.84, 5).rotateX(Math.PI / 2);
 const LEMON = new THREE.CylinderGeometry(0.34, 0.34, 0.16, 3);
@@ -155,6 +196,8 @@ export const samosaSubject: PixelSubject = {
     brass: "pale",
     brassDeep: "bright",
     brassWall: "free",
+    pastry: "free",
+    crust: "free",
     chilli: "dark",
     lemon: "light",
     marigold: "pale",
@@ -171,7 +214,9 @@ export const samosaSubject: PixelSubject = {
   plan: (size) => {
     const radius = plateReach(size);
     const rim = rimWidth(size);
-    return ({ r }) => {
+    const samosas = samosasOf(size);
+    const peak = 1 + size * 0.27;
+    return ({ dx, dz, r }) => {
       // The cloth round the plate, deepest
       if (r > radius) return { h: 0.14, t: 0, v: 0.6 };
       if (r > radius - rim) {
@@ -186,60 +231,55 @@ export const samosaSubject: PixelSubject = {
           zone: "rim",
         };
       }
+      for (const samosa of samosas) {
+        const out = inTriangle(
+          dx - samosa.x,
+          -(dz - samosa.z),
+          samosa.reach,
+          samosa.turn,
+        );
+        if (out <= 1) {
+          // A samosa: a pyramid of pastry, highest at its middle
+          return {
+            h: 1 + (peak - 1) * (1 - Math.max(0, out)) ** 0.9,
+            inside: true,
+            lift: 1,
+            peak: 0.3,
+            t: 1 - 0.25 * out,
+            v: 1,
+            wall: out > 0.72 ? "crust" : "pastry",
+            zone: "samosa",
+          };
+        }
+      }
       // The plate under the samosas
       const f = r / (radius - rim);
-      return { h: 0.6, inside: true, t: 0.75 - 0.3 * f, v: 0.9 - 0.2 * f };
+      return { h: 0.6, inside: true, t: 0.3 - 0.2 * f, v: 0.66 };
     };
   },
   inlays: (size) => {
     const radius = plateReach(size);
     const inner = radius - rimWidth(size);
-    const reach = inner * 0.47;
-    const out = inner * 0.52;
     const dip = Math.max(1.3, inner * 0.2);
-    const pyramid = (
-      x: number,
-      z: number,
-      turn: number,
-      peak: number,
-      foot: number,
-      scale = 1,
-    ): PixelInlay[] => {
-      // A pyramid: highest at its middle, down to its three tips
-      const height = (r: number) =>
-        Math.max(foot, peak - (peak - foot) * (r / (reach * scale)));
-      return [
-        // Its crimped edge, a shade deeper, and the pastry inside it
-        {
-          at: [x, z],
-          dark: "edgeDeep",
-          light: "edge",
-          outline: puffed(reach * scale, turn),
-          height,
-        },
-        {
-          at: [x, z],
-          dark: "samosaDeep",
-          light: "samosa",
-          outline: puffed(reach * scale * 0.74, turn),
-          height: (r) => height(r) + 0.02,
-        },
-      ];
-    };
     return [
       // The plate, where its modules are light
       { at: [0, 0], light: "plate", outline: discPoints(inner, 40) },
-      // Three samosas in a ring, a tip of each towards the rim
-      ...[0, 1, 2].flatMap((i) => {
-        const a = 0.5 + (i / 3) * Math.PI * 2;
-        return pyramid(
-          Math.cos(a) * out,
-          -Math.sin(a) * out,
-          a,
-          0.75 + size * 0.17,
-          0.75,
-        );
-      }),
+      // Three samosas in a ring, a tip of each towards the rim: the crimped
+      // edge a shade deeper, the pastry inside it
+      ...samosasOf(size).flatMap((samosa): PixelInlay[] => [
+        {
+          at: [samosa.x, samosa.z],
+          dark: "edgeDeep",
+          light: "edge",
+          outline: crimped(samosa.reach, samosa.turn),
+        },
+        {
+          at: [samosa.x, samosa.z],
+          dark: "samosaDeep",
+          light: "samosa",
+          outline: crimped(samosa.reach * 0.7, samosa.turn, 3),
+        },
+      ]),
       // A bowl of green chutney between them
       {
         at: [0, 0],
