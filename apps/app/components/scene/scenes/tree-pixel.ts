@@ -24,6 +24,13 @@ const frac = (v: number) => v - Math.floor(v);
 /** Points on each tier of boughs, seen from above. */
 const POINTS = 8;
 
+/** A colour's hue as a clear pastel of lightness `l`, for shapes on light modules. */
+const pastel = (hex: number, l: number) => {
+  const hsl = { h: 0, s: 0, l: 0 };
+  new THREE.Color(hex).getHSL(hsl);
+  return new THREE.Color().setHSL(hsl.h, 0.62, l).getHex();
+};
+
 const palette = (
   family: PixelPalette["family"],
   eye: number,
@@ -53,6 +60,8 @@ const palette = (
     starLight: 0xff_cc_30,
     starDark: 0xc8_86_08,
     shade: 0xeb_e4_d2,
+    bough0: pastel(family[2], 0.74),
+    bough1: pastel(family[1], 0.86),
   },
 });
 
@@ -107,7 +116,7 @@ const PALETTES: Record<string, PixelPalette> = {
   ),
 };
 
-const ORNAMENT = new THREE.IcosahedronGeometry(0.46, 0);
+const ORNAMENT = new THREE.IcosahedronGeometry(0.48, 0);
 const BAUBLE = new THREE.IcosahedronGeometry(0.92, 1);
 const CAP = new THREE.CylinderGeometry(0.2, 0.24, 0.22, 6);
 const BOX = new THREE.BoxGeometry(2.9, 2.3, 2.9);
@@ -142,8 +151,21 @@ function gift(m: PixelMaterials, index: number): THREE.Object3D {
 
 /** How far the tree reaches, and how tall it stands, for a code's size. */
 const reach = (size: number) => (size / 2) * 0.66;
+const tiersOf = (size: number) => (size <= 33 ? 4 : 5);
+/** How far tier `k` (0 at the top) reaches at `theta`: a star of eight points. */
+const tierReach = (size: number, k: number, theta: number) => {
+  const tiers = tiersOf(size);
+  const tip =
+    1 -
+    2 *
+      Math.abs(
+        frac((theta * POINTS) / (2 * Math.PI) + (tiers - k) * 0.5) - 0.5,
+      );
+  return ((reach(size) * (k + 1)) / tiers) * (0.72 + 0.28 * tip);
+};
+
 /** The star's reach from above: about three modules across on a short link. */
-const starReach = (size: number) => 1.55 * (size / 29);
+const starReach = (size: number) => 2 * (size / 29);
 
 export const treeSubject: PixelSubject = {
   id: "tree-pixel",
@@ -172,10 +194,12 @@ export const treeSubject: PixelSubject = {
     starLight: "pale",
     starDark: "bright",
     shade: "pale",
+    bough0: "pale",
+    bough1: "pale",
   },
   plan: (size) => {
     const radius = reach(size);
-    const tiers = size <= 33 ? 4 : 5;
+    const tiers = tiersOf(size);
     const height = size * 0.58;
     return ({ r, theta, x, y }) => {
       // Tiers of boughs, each a star of eight points, every other one
@@ -183,13 +207,7 @@ export const treeSubject: PixelSubject = {
       // above, rings that run from deep under a tier to light at its tips
       let inner = 0;
       for (let k = 0; k < tiers; k++) {
-        const tip =
-          1 -
-          2 *
-            Math.abs(
-              frac((theta * POINTS) / (2 * Math.PI) + (tiers - k) * 0.5) - 0.5,
-            );
-        const outer = ((radius * (k + 1)) / tiers) * (0.72 + 0.28 * tip);
+        const outer = tierReach(size, k, theta);
         if (r <= outer) {
           const f = Math.min(1, Math.max(0, (r - inner) / (outer - inner)));
           const wobble = frac(Math.sin(x * 12.9 + y * 78.2) * 437.5) - 0.5;
@@ -200,8 +218,12 @@ export const treeSubject: PixelSubject = {
             ),
             inside: true,
             peak: 0.45,
-            t: 0.62 + 0.38 * f,
-            v: 0.66 + 0.34 * f,
+            // Tier by tier a light ring, then a deep one, the outermost light
+            ...((tiers - 1 - k) % 2 === 0
+              ? { t: 0.86 + 0.14 * f, v: 0.9 + 0.1 * f }
+              : { t: 0.42 + 0.1 * f, v: 0.5 + 0.08 * f }),
+            // The garland hangs along each tier's edge
+            zone: f > 0.62 ? "edge" : undefined,
           };
         }
         inner = Math.max(inner, outer);
@@ -213,6 +235,21 @@ export const treeSubject: PixelSubject = {
   inlays: (size) => {
     const radius = reach(size);
     const star = starReach(size);
+    const tiers = tiersOf(size);
+    // Each tier's boughs on the light modules too, pale, light and deeper
+    // by turns like the tiles, the lower tiers under the upper
+    const boughs = Array.from({ length: tiers }, (_, i) => {
+      const k = tiers - 1 - i;
+      return {
+        at: [0, 0] as const,
+        light: i % 2 === 0 ? "bough0" : "bough1",
+        outline: Array.from({ length: POINTS * 4 }, (_unused, n) => {
+          const theta = (n / (POINTS * 4)) * Math.PI * 2;
+          const r = tierReach(size, k, theta);
+          return [Math.cos(theta) * r, -Math.sin(theta) * r] as const;
+        }),
+      };
+    });
     return [
       {
         at: [0, 0],
@@ -220,6 +257,7 @@ export const treeSubject: PixelSubject = {
         outline: discPoints(radius * 1.22, 32),
         hole: discPoints(radius * 1.0, 32),
       },
+      ...boughs,
       {
         at: [0, 0],
         dark: "starDark",
@@ -258,17 +296,30 @@ export const treeSubject: PixelSubject = {
       },
     },
     {
-      on: "light",
+      on: "dark",
       where: "inside",
       share: 0,
-      count: (size) => Math.round(size * 1.55),
+      count: (size) => Math.round(size * 0.55),
+      make: (m, rand) =>
+        pixelPart(
+          ORNAMENT,
+          m[`big${Math.floor(rand() * 4)}`] as THREE.Material,
+          [0, 0.34, 0],
+        ),
+    },
+    {
+      on: "light",
+      where: "inside",
+      zone: "edge",
+      share: 0,
+      count: (size) => Math.round(size * 2.4),
       make: (m, _rand, size) => {
         const lamp = pixelPart(
-          new THREE.CircleGeometry(0.16 * Math.sqrt(size / 29), 10).rotateX(
+          new THREE.CircleGeometry(0.18 * Math.sqrt(size / 29), 10).rotateX(
             -Math.PI / 2,
           ),
           m.lamp as THREE.Material,
-          [0, 0.02, 0],
+          [0, 0.07, 0],
         );
         lamp.castShadow = false;
         return lamp;
