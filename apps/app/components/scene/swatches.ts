@@ -155,12 +155,12 @@ export const SWATCHES: Record<
     leaf: ["#2e6a28", "#f7f1e3", "#e0307a"],
   },
   eid: {
-    mixed: ["#0e3a4a", "#fbfaf4", "#f0a020"],
-    emerald: ["#0e4a30", "#f6fbf4", "#28b45a"],
-    sapphire: ["#14246a", "#f6f8fd", "#3a7af0"],
-    amethyst: ["#4a146a", "#faf6fe", "#b05af0"],
-    rose: ["#6a1030", "#fff8f6", "#e0a080"],
-    noir: ["#1e1b1c", "#faf8f4", "#c89a3a"],
+    sapphire: ["#1e409a", "#f7f1e3", "#ffd03a"],
+    turquoise: ["#0e6468", "#f7f1e3", "#ffd03a"],
+    amethyst: ["#5e2a92", "#f7f1e3", "#ffd03a"],
+    rose: ["#8e1e4a", "#f7f1e3", "#ffd03a"],
+    bronze: ["#7a4a10", "#f7f1e3", "#ffd03a"],
+    slate: ["#2c4264", "#f7f1e3", "#ffd03a"],
   },
   pongal: {
     mixed: ["#6a2410", "#fffaf0", "#f6c84e"],

@@ -261,12 +261,12 @@ export const HERO_CHOICES = {
     },
   },
   eid: {
-    colours: ["mixed", "emerald", "sapphire", "amethyst", "rose", "noir"],
-    frames: ["stars", "arches", "lanterns"],
+    colours: ["sapphire", "turquoise", "amethyst", "rose", "bronze", "slate"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "stars",
-      light: "night",
+      colour: "sapphire",
+      frame: "fine",
+      light: "day",
       sky: "none",
     },
   },
@@ -447,6 +447,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "holi",
   "lighthouse",
   "balloons",
+  "eid",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

@@ -8,6 +8,7 @@ import { SCENES } from "@/components/scene/scenes";
 import { balloonsSubject } from "@/components/scene/scenes/balloons";
 import { cakeSubject } from "@/components/scene/scenes/cake";
 import { diwaliSubject } from "@/components/scene/scenes/diwali";
+import { eidSubject } from "@/components/scene/scenes/eid";
 import { flowersSubject } from "@/components/scene/scenes/flowers";
 import { holiSubject } from "@/components/scene/scenes/holi";
 import { lighthouseSubject } from "@/components/scene/scenes/lighthouse";
@@ -40,6 +41,7 @@ const SUBJECTS: PixelSubject[] = [
   holiSubject,
   lighthouseSubject,
   balloonsSubject,
+  eidSubject,
 ];
 
 const LINKS = [

@@ -1944,7 +1944,7 @@
       },
       "eid": {
         "name": "Eid lanterns",
-        "line": "A tower of brass lanterns under a crescent, with strings of stars between slender posts; the stars, crescents and little lanterns are the code."
+        "line": "A floor of star tiles seen from above, drawn with the code's own squares in one family, with a gold crescent round the great lantern's cap, small lanterns on posts, gold stars and coffee pots, and a lantern in each finder eye. At an angle the great lantern stands tall, glass over brass, with a crescent on top."
       },
       "pongal": {
         "name": "Pongal pot",
@@ -2186,12 +2186,12 @@
           "leaf": "Leaf"
         },
         "eid": {
-          "mixed": "Mixed",
-          "emerald": "Emerald",
           "sapphire": "Sapphire",
+          "turquoise": "Turquoise",
           "amethyst": "Amethyst",
-          "rose": "Rose gold",
-          "noir": "Noir"
+          "rose": "Rose",
+          "bronze": "Bronze",
+          "slate": "Slate"
         },
         "pongal": {
           "mixed": "Mixed",
@@ -2382,9 +2382,7 @@
           "fine": "Fine border"
         },
         "eid": {
-          "stars": "Star tiles",
-          "arches": "Pointed arches",
-          "lanterns": "Row of lanterns"
+          "fine": "Fine border"
         },
         "pongal": {
           "kolam": "Kolam border",
