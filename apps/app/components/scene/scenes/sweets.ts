@@ -8,7 +8,6 @@ import {
   pixelPart,
   pixelScene,
   rectPoints,
-  starPoints,
 } from "./pixel-kit";
 
 /**
