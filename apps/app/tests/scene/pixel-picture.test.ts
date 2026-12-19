@@ -28,6 +28,7 @@ import { lotusSubject } from "@/components/scene/scenes/lotus";
 import { lunarSubject } from "@/components/scene/scenes/lunar";
 import { mapleSubject } from "@/components/scene/scenes/maple";
 import { monsoonSubject } from "@/components/scene/scenes/monsoon";
+import { onamSubject } from "@/components/scene/scenes/onam";
 import {
   type PixelSubject,
   pixelPicture,
@@ -78,6 +79,7 @@ const SUBJECTS: PixelSubject[] = [
   backwatersSubject,
   bonsaiSubject,
   pongalSubject,
+  onamSubject,
 ];
 
 const LINKS = [

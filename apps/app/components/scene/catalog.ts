@@ -281,13 +281,13 @@ export const HERO_CHOICES = {
     },
   },
   onam: {
-    colours: ["mixed", "marigold", "chethi", "leaf", "vadamalli", "noir"],
-    frames: ["kasavu", "leaf", "jasmine"],
+    colours: ["marigold", "chethi", "leaf", "vadamalli", "lotus", "peacock"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "kasavu",
+      colour: "marigold",
+      frame: "fine",
       light: "day",
-      sky: "petals",
+      sky: "none",
     },
   },
   lunar: {
@@ -466,6 +466,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "backwaters",
   "bonsai",
   "pongal",
+  "onam",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

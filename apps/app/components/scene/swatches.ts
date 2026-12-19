@@ -171,12 +171,12 @@ export const SWATCHES: Record<
     indigo: ["#263e92", "#f7f1e3", "#f09a1e"],
   },
   onam: {
-    mixed: ["#7a3208", "#fffaf0", "#d82a3a"],
-    marigold: ["#7a3208", "#fff8e6", "#f08a1c"],
-    chethi: ["#7a1030", "#fff5f0", "#d82a3a"],
-    leaf: ["#14401e", "#f8fbee", "#6ab02a"],
-    vadamalli: ["#4a146a", "#faf6fe", "#8a3ad8"],
-    noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
+    marigold: ["#964a10", "#f7f1e3", "#f2c82a"],
+    chethi: ["#9e1e36", "#f7f1e3", "#f2c82a"],
+    leaf: ["#22662a", "#f7f1e3", "#f08a1c"],
+    vadamalli: ["#662686", "#f7f1e3", "#f2c82a"],
+    lotus: ["#9a2666", "#f7f1e3", "#f2c82a"],
+    peacock: ["#125a76", "#f7f1e3", "#f08a1c"],
   },
   lunar: {
     crimson: ["#9a1a1e", "#f7f1e3", "#ffdc70"],

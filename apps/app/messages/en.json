@@ -1952,7 +1952,7 @@
       },
       "onam": {
         "name": "Onam flower carpet",
-        "line": "A carpet of flowers in rings round a tall brass lamp, with festival parasols behind; the flowers, leaves and marigolds are the code."
+        "line": "A carpet of flowers seen from above, drawn with the code's own squares in one colour family, each square taking the colour of its ring of petals: a scalloped edge of leaves, then purple, a white star, red, an orange star and yellow round a brass lamp, with loose flowers on the floor; at an angle the carpet is a low mound of petals and the lamp stands in the middle with its flame."
       },
       "lunar": {
         "name": "Lunar New Year",
@@ -2202,12 +2202,12 @@
           "indigo": "Indigo"
         },
         "onam": {
-          "mixed": "Mixed",
           "marigold": "Marigold",
           "chethi": "Chethi red",
           "leaf": "Leaf green",
           "vadamalli": "Vadamalli purple",
-          "noir": "Noir"
+          "lotus": "Lotus pink",
+          "peacock": "Peacock"
         },
         "lunar": {
           "crimson": "Crimson",
@@ -2370,9 +2370,7 @@
           "fine": "Fine border"
         },
         "onam": {
-          "kasavu": "Cream and gold",
-          "leaf": "Banana leaf",
-          "jasmine": "Jasmine strings"
+          "fine": "Fine border"
         },
         "lunar": {
           "fine": "Fine border"
