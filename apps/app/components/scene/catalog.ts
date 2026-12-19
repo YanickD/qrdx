@@ -171,11 +171,11 @@ export const HERO_CHOICES = {
     },
   },
   backwaters: {
-    colours: ["mixed", "monsoon", "paddy", "lotus", "dusk", "noir"],
-    frames: ["coir", "kasavu", "lilies"],
+    colours: ["monsoon", "paddy", "lagoon", "lotus", "dusk", "coir"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "coir",
+      colour: "monsoon",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -463,6 +463,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "cactus",
   "banyan",
   "bengaluru",
+  "backwaters",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

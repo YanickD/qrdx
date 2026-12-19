@@ -5,6 +5,7 @@ import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
+import { backwatersSubject } from "@/components/scene/scenes/backwaters";
 import { balloonsSubject } from "@/components/scene/scenes/balloons";
 import { banyanSubject } from "@/components/scene/scenes/banyan";
 import { beachSubject } from "@/components/scene/scenes/beach";
@@ -72,6 +73,7 @@ const SUBJECTS: PixelSubject[] = [
   cactusSubject,
   banyanSubject,
   bengaluruSubject,
+  backwatersSubject,
 ];
 
 const LINKS = [

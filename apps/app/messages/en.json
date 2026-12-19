@@ -1908,7 +1908,7 @@
       },
       "backwaters": {
         "name": "Kerala backwaters",
-        "line": "A thatched houseboat on green water under coconut palms, with a fishing net on its poles; the lily pads, palm leaves and thatch are the code."
+        "line": "A canal seen from above, drawn with the code's own squares in one colour family, the light squares its water, with a long thatched houseboat along the middle, a canoe beside it, coconut palms over two green banks and lily pads between; at an angle the boat stands under its barrel roof and the palms rise on their trunks."
       },
       "bonsai": {
         "name": "Bonsai",
@@ -2114,12 +2114,12 @@
           "dusk": "Dusk"
         },
         "backwaters": {
-          "mixed": "Mixed",
           "monsoon": "Monsoon",
           "paddy": "Paddy green",
+          "lagoon": "Lagoon",
           "lotus": "Lotus pink",
           "dusk": "Dusk",
-          "noir": "Noir"
+          "coir": "Coir"
         },
         "bonsai": {
           "mixed": "Mixed",
@@ -2337,9 +2337,7 @@
           "fine": "Fine border"
         },
         "backwaters": {
-          "coir": "Woven coir",
-          "kasavu": "Cream and gold",
-          "lilies": "Water lilies"
+          "fine": "Fine border"
         },
         "bonsai": {
           "tatami": "Tatami edge",
