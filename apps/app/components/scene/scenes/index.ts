@@ -10,6 +10,7 @@ import { burger } from "./burger";
 import { cactus } from "./cactus";
 import { cake } from "./cake";
 import { chai } from "./chai";
+import { delhi } from "./delhi";
 import { diwali } from "./diwali";
 import { dosa } from "./dosa";
 import { eid } from "./eid";
@@ -83,6 +84,7 @@ export const SCENES = {
   punjab,
   "sikkim-tea": sikkimTea,
   himachal,
+  delhi,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;

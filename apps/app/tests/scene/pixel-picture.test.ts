@@ -17,6 +17,7 @@ import { burgerSubject } from "@/components/scene/scenes/burger";
 import { cactusSubject } from "@/components/scene/scenes/cactus";
 import { cakeSubject } from "@/components/scene/scenes/cake";
 import { chaiSubject } from "@/components/scene/scenes/chai";
+import { delhiSubject } from "@/components/scene/scenes/delhi";
 import { diwaliSubject } from "@/components/scene/scenes/diwali";
 import { dosaSubject } from "@/components/scene/scenes/dosa";
 import { eidSubject } from "@/components/scene/scenes/eid";
@@ -98,6 +99,7 @@ const SUBJECTS: PixelSubject[] = [
   punjabSubject,
   sikkimTeaSubject,
   himachalSubject,
+  delhiSubject,
 ];
 
 const LINKS = [
