@@ -57,7 +57,7 @@ const PALETTES: Record<string, PixelPalette> = {
     [0xd0_24_30, 0x2a_8a_3a, 0xff_d0_40],
     0xa8_1e_1e,
   ),
-  pesto: palette(
+  basil: palette(
     [0x2a_42_1a, 0x4a_72_1e, 0x8a_7a_1c],
     0x22_38_16,
     0xc4_cc_a0,

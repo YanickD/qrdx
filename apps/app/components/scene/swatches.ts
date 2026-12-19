@@ -60,7 +60,7 @@ export const SWATCHES: Record<
   },
   pizza: {
     tomato: ["#862418", "#f7f1e3", "#2a8a3a"],
-    pesto: ["#3c5a1c", "#f7f1e3", "#c82a2a"],
+    basil: ["#3c5a1c", "#f7f1e3", "#c82a2a"],
     paprika: ["#8e3a0e", "#f7f1e3", "#3a7a2a"],
     beet: ["#6c1a40", "#f7f1e3", "#2a7a4a"],
     truffle: ["#4a2e1e", "#f7f1e3", "#9a2a1e"],

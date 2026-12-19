@@ -162,7 +162,7 @@ export const HERO_CHOICES = {
     },
   },
   pizza: {
-    colours: ["tomato", "pesto", "paprika", "beet", "truffle", "charcoal"],
+    colours: ["tomato", "basil", "paprika", "beet", "truffle", "charcoal"],
     frames: ["fine"],
     defaults: {
       colour: "tomato",
