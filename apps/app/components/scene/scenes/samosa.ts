@@ -30,14 +30,14 @@ const palette = (
   eye,
   border,
   things: {
-    samosa: 0xff_d8_8c,
-    samosaDeep: 0xc0_78_14,
-    edge: 0xf0_c0_70,
+    samosa: 0xff_cc_62,
+    samosaDeep: 0xd8_86_0c,
+    edge: 0xee_a2_48,
     dip: 0xb8_e8_90,
     dipDeep: 0x2a_7a_1e,
     bowlPale: 0xe8_e4_dc,
     bowlDeep: 0x5a_52_4a,
-    edgeDeep: 0x6a_38_08,
+    edgeDeep: 0x7a_36_04,
     plate: 0xfb_f4_e0,
     brass: 0xf0_d0_7a,
     brassDeep: 0x9a_6a_0e,
@@ -83,7 +83,7 @@ const crimped = (reach: number, turn: number, crimps = 5) => {
     const a0 = turn + (side / 3) * Math.PI * 2;
     const a1 = a0 + (Math.PI * 2) / 3;
     const out = a0 + Math.PI / 3;
-    const steps = crimps * 4;
+    const steps = Math.max(1, crimps * 4);
     for (let i = 0; i < steps; i++) {
       const f = i / steps;
       const bump = reach * 0.06 * Math.abs(Math.sin(f * Math.PI * crimps));
@@ -117,8 +117,8 @@ function samosasOf(size: number) {
     return {
       reach: inner * 0.5,
       turn,
-      x: Math.cos(turn) * inner * 0.53,
-      z: -Math.sin(turn) * inner * 0.53,
+      x: Math.cos(turn) * inner * 0.56,
+      z: -Math.sin(turn) * inner * 0.56,
     };
   });
 }
@@ -171,7 +171,7 @@ const marigold =
 
 /** The plate's reach and its rim's width for a code's size. */
 const plateReach = (size: number) => (size / 2) * 0.68;
-const rimWidth = (size: number) => Math.max(1.5, size * 0.055);
+const rimWidth = (size: number) => Math.max(1.1, size * 0.04);
 
 export const samosaSubject: PixelSubject = {
   id: "samosa",
@@ -254,13 +254,13 @@ export const samosaSubject: PixelSubject = {
       }
       // The plate under the samosas
       const f = r / (radius - rim);
-      return { h: 0.6, inside: true, t: 0.3 - 0.2 * f, v: 0.66 };
+      return { h: 0.6, inside: true, t: 0.2 - 0.15 * f, v: 0.5 };
     };
   },
   inlays: (size) => {
     const radius = plateReach(size);
     const inner = radius - rimWidth(size);
-    const dip = Math.max(1.3, inner * 0.2);
+    const dip = Math.max(1.1, inner * 0.16);
     return [
       // The plate, where its modules are light
       { at: [0, 0], light: "plate", outline: discPoints(inner, 40) },
@@ -271,13 +271,13 @@ export const samosaSubject: PixelSubject = {
           at: [samosa.x, samosa.z],
           dark: "edgeDeep",
           light: "edge",
-          outline: crimped(samosa.reach, samosa.turn),
+          outline: crimped(samosa.reach, samosa.turn, 0),
         },
         {
           at: [samosa.x, samosa.z],
           dark: "samosaDeep",
           light: "samosa",
-          outline: crimped(samosa.reach * 0.7, samosa.turn, 3),
+          outline: crimped(samosa.reach * 0.66, samosa.turn, 0),
         },
       ]),
       // A bowl of green chutney between them

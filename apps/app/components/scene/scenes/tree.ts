@@ -25,10 +25,10 @@ const frac = (v: number) => v - Math.floor(v);
 const POINTS = 8;
 
 /** A colour's hue as a clear pastel of lightness `l`, for shapes on light modules. */
-const pastel = (hex: number, l: number) => {
+const pastel = (hex: number, l: number, s = 0.62) => {
   const hsl = { h: 0, s: 0, l: 0 };
   new THREE.Color(hex).getHSL(hsl);
-  return new THREE.Color().setHSL(hsl.h, 0.62, l).getHex();
+  return new THREE.Color().setHSL(hsl.h, s, l).getHex();
 };
 
 const palette = (
@@ -60,8 +60,9 @@ const palette = (
     starLight: 0xff_cc_30,
     starDark: 0xc8_86_08,
     shade: 0xeb_e4_d2,
-    bough0: pastel(family[2], 0.74),
-    bough1: pastel(family[1], 0.86),
+    // A clear tier, then a nearly white one, so each tier's edge shows from above
+    bough0: pastel(family[2], 0.7, 0.9),
+    bough1: pastel(family[1], 0.93, 0.5),
   },
 });
 

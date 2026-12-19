@@ -36,9 +36,11 @@ const palette = (
     lawnDark: 0x2a_5a_1c,
     lawnLight: 0xd6_ee_a6,
     lawnWall: 0x6a_9a_3a,
-    ironDark: 0x4e_34_20,
-    ironLight: 0xee_d2_ac,
-    iron: 0x7a_5a_42,
+    ironDark: 0x8a_4a_14,
+    ironLight: 0xf6_cf_9a,
+    iron: 0xb4_7a_3c,
+    ironDeep: 0x8e_5a_28,
+    ironBand: 0x5e_3c_20,
     deckDark: 0x2e_20_18,
     deckLight: 0xff_ec_cc,
     leafDark: 0x7a_52_06,
@@ -122,31 +124,16 @@ const single =
     return mesh;
   };
 
-/** The tower's height at `u` of the way from its middle to a leg's foot. */
-function profile(u: number): number {
-  const stops: [number, number][] = [
-    [0, 1],
-    [0.1, 0.78],
-    [0.3, 0.4],
-    [0.5, 0.28],
-    [1, 0.08],
-  ];
-  for (let i = 1; i < stops.length; i++) {
-    const [u1, h1] = stops[i] as [number, number];
-    const [u0, h0] = stops[i - 1] as [number, number];
-    if (u <= u1) return h0 + ((h1 - h0) * (u - u0)) / (u1 - u0);
-  }
-  return 0.04;
-}
-
 /** The garden for a code's size (x right, z towards you). */
 function layout(size: number) {
   const half = size / 2;
   const round = half * 0.72;
   const walk = Math.max(1, half * 0.075);
-  const base = Math.max(5.5, half * 0.38);
-  const deck = Math.max(2.5, base * 0.5);
-  const top = Math.max(1.5, base * 0.3);
+  const base = Math.max(6.5, half * 0.45);
+  // The first platform, the body over it and the spire's foot, each a square
+  const deck = Math.floor(base * 0.5 + 0.01);
+  const body = Math.floor(base * 0.36 + 0.01);
+  const top = Math.max(1, Math.floor(base * 0.2 + 0.01));
   const leg = Math.max(0.8, half * 0.06);
   const crown = half * 0.105;
   const ring = half * 0.56;
@@ -165,9 +152,10 @@ function layout(size: number) {
     base,
     deck,
     top,
+    body,
     leg,
     crown,
-    height: size * 0.56,
+    height: size * 0.62,
     trees: spots,
     treeTop: size * 0.13,
     table: [Math.cos(a) * ring, Math.sin(a) * ring] as [number, number],
@@ -198,7 +186,7 @@ function legPoints(
   sx: number,
   sy: number,
 ): [number, number][] {
-  const a = l.deck - 0.4;
+  const a = l.deck + 0.1;
   const b = l.base + 0.5;
   const w = l.leg;
   return [
@@ -230,6 +218,8 @@ export const parisSubject: PixelSubject = {
     ironDark: "bright",
     ironLight: "pale",
     iron: "free",
+    ironDeep: "free",
+    ironBand: "free",
     deckDark: "base",
     deckLight: "pale",
     leafDark: "bright",
@@ -249,25 +239,58 @@ export const parisSubject: PixelSubject = {
   },
   plan: (size) => {
     const l = layout(size);
-    return ({ dx, dz, r }) => {
+    return ({ dx, dz, r, x, y }) => {
       const ax = Math.abs(dx);
       const az = Math.abs(dz);
       const m = Math.max(ax, az);
       const onLeg =
-        m <= l.base + 0.01 && m > l.deck && Math.abs(ax - az) <= l.leg * 1.3;
+        m <= l.base + 0.01 &&
+        m > l.deck &&
+        Math.abs(ax - az) <= Math.max(1, l.leg * 1.3);
       if (m <= l.deck || onLeg) {
-        // The tower: a spire over two platforms, the lower one carried
-        // clear of the ground on four flaring legs
-        const first = 0.5 + l.height * profile(l.deck / l.base);
-        const h = 0.5 + l.height * profile(m / l.base);
+        // The tower: four legs flare to the ground and carry the first
+        // platform; over it they run on, drawing together, to the second,
+        // and the spire stands on that. Between the legs it stays open
+        const first = 0.5 + l.height * 0.33;
+        const second = 0.5 + l.height * 0.58;
+        const diagonal = Math.abs(ax - az) <= Math.max(1, l.leg * 1.3);
+        const lattice = (x + y) % 2 === 0 ? "iron" : "ironDeep";
+        if (onLeg) {
+          const f = (l.base - m) / Math.max(1, l.base - l.deck - 1);
+          return {
+            h: 1.6 * l.k + (first + 0.1 - 1.6 * l.k) * Math.min(1, f) ** 0.85,
+            inside: true,
+            peak: 0.12,
+            t: 0.4,
+            v: 0.8,
+            wall: lattice,
+            zone: "tower",
+          };
+        }
+        if (m > l.top) {
+          // The first platform, and the legs going on up from its corners
+          const f = (l.deck - m + 1) / Math.max(1, l.deck - l.top);
+          return {
+            h: diagonal
+              ? first + (second - first) * Math.min(1, f) ** 0.9
+              : first,
+            from: first - 1,
+            inside: true,
+            peak: 0.12,
+            t: 0.4,
+            v: 0.8,
+            wall: diagonal ? lattice : "ironBand",
+            zone: "tower",
+          };
+        }
         return {
-          h: m <= l.deck && m > l.top ? first : h,
-          from: onLeg ? 0 : first - 0.9,
+          h: second + (0.5 + l.height - second) * (1 - m / (l.top + 1)) ** 1.3,
+          from: second - 1,
           inside: true,
           peak: 0.12,
           t: 0.4,
           v: 0.8,
-          wall: "iron",
+          wall: lattice,
           zone: "tower",
         };
       }
@@ -326,29 +349,25 @@ export const parisSubject: PixelSubject = {
           outline: legPoints(l, sx, sy),
         }),
       ),
+      ...[l.deck, l.body, l.top].flatMap((ring): PixelInlay[] => [
+        {
+          at: [0, 0],
+          dark: "deckDark",
+          light: "deckLight",
+          outline: rectPoints(ring * 2 + 1, ring * 2 + 1),
+        },
+        {
+          at: [0, 0],
+          dark: "ironDark",
+          light: "ironLight",
+          outline: rectPoints(ring * 2 + 0.3, ring * 2 + 0.3),
+        },
+      ]),
       {
         at: [0, 0],
         dark: "deckDark",
         light: "deckLight",
-        outline: rectPoints(l.deck * 2 + 1, l.deck * 2 + 1),
-      },
-      {
-        at: [0, 0],
-        dark: "ironDark",
-        light: "ironLight",
-        outline: rectPoints(l.deck * 2 + 0.3, l.deck * 2 + 0.3),
-      },
-      {
-        at: [0, 0],
-        dark: "deckDark",
-        light: "deckLight",
-        outline: rectPoints(l.top * 2, l.top * 2),
-      },
-      {
-        at: [0, 0],
-        dark: "ironDark",
-        light: "ironLight",
-        outline: starPoints(4, l.top * 0.9, l.top * 0.28),
+        outline: starPoints(4, l.top + 0.4, (l.top + 0.4) * 0.3),
       },
       // The plane trees' crowns
       ...l.trees.map(

@@ -13,11 +13,12 @@ import {
 
 /**
  * Carousel: a fairground carousel seen from above, drawn with the code's
- * own modules. Its round canopy is twelve stripes, red and aqua by turns,
- * with a scalloped edge, a gold boss in the middle and bulbs round the
- * rim; the painted horses show round it on the boards of the platform. At
- * an angle the canopy is a low cone held up on a mirrored drum and slim
- * gold poles, the horses ride their poles round the platform, a pennant
+ * own modules. Its round canopy is eight broad stripes, red and aqua by
+ * turns, with a scalloped edge, a gold boss in the middle and bulbs round
+ * the rim; four large painted horses show round it on the boards of the
+ * platform, each with its saddle and its mane. At an angle the canopy is
+ * a low cone held up on a mirrored drum and slim gold poles, the four
+ * horses ride round the platform with their heads up, a pennant
  * flies from the top and a painted horse stands in each finder eye (see
  * pixel-kit.ts).
  */
@@ -160,7 +161,7 @@ const single =
     return mesh;
   };
 
-const STRIPES = 12;
+const STRIPES = 8;
 const HORSES = ["white", "pink", "blue"] as const;
 
 /** The carousel for a code's size (x right, z towards you). */
@@ -178,11 +179,28 @@ function layout(size: number) {
     poles.add(key(Math.cos(a) * (canopy - 0.9), Math.sin(a) * (canopy - 0.9)));
   }
   // The horses, round the platform outside the canopy
-  const ring = (canopy + platform) / 2 + 0.2;
-  const horses = Array.from({ length: 8 }, (_, i): [number, number, number] => {
-    const a = ((i + 0.5) / 8) * Math.PI * 2;
+  // Four of them, each a few modules long, nose to tail round the ring
+  const ring = Math.round((canopy + platform) / 2 + 0.6);
+  const long = Math.max(1, Math.round(1.2 * u));
+  const wide = Math.max(0, Math.round(0.5 * u - 0.3));
+  const horses = Array.from({ length: 4 }, (_, i): [number, number, number] => {
+    const a = (i / 4) * Math.PI * 2;
     return [Math.round(Math.cos(a) * ring), Math.round(Math.sin(a) * ring), a];
   });
+  /** Where a module sits on a horse: along it (head first) and across it. */
+  const onHorse = (dx: number, dz: number) => {
+    for (const [i, [hx, hz, a]] of horses.entries()) {
+      const tx = Math.round(-Math.sin(a));
+      const tz = Math.round(Math.cos(a));
+      const along = (dx - hx) * tx + (dz - hz) * tz;
+      const across = (dx - hx) * tz - (dz - hz) * tx;
+      // Two modules across at the least, the second towards the canopy
+      if (Math.abs(along) <= long && across <= wide && across >= -wide - 1) {
+        return { i, along, across };
+      }
+    }
+    return;
+  };
   return {
     half,
     u,
@@ -192,9 +210,11 @@ function layout(size: number) {
     poles,
     key,
     horses,
-    body: Math.max(0.5, 0.75 * u - 0.25),
+    onHorse,
+    long,
+    wide,
     rim: 5.6 * k,
-    apex: 10 * k,
+    apex: 8.8 * k,
     floor: 0.7 * k,
   };
 }
@@ -263,20 +283,25 @@ export const carouselSubject: PixelSubject = {
           zone: r > l.canopy - 1.3 ? "rim" : "canopy",
         };
       }
-      for (const [i, [hx, hz]] of l.horses.entries()) {
-        if (Math.abs(dx - hx) <= l.body && Math.abs(dz - hz) <= l.body) {
-          // A horse: a painted body riding its pole
-          return {
-            h: 2.7 * l.k,
-            from: 1.3 * l.k,
-            inside: true,
-            peak: 0.25,
-            stem: { slot: "pole", w: 0.16 },
-            t: 0.5,
-            wall: HORSES[i % HORSES.length] as string,
-            zone: "horse",
-          };
-        }
+      const horse = l.onHorse(dx, dz);
+      if (horse) {
+        // A horse: a painted body riding its pole, its neck and head
+        // standing over the front and its rump a little lower
+        const head = horse.along >= l.long;
+        const rump = horse.along <= -l.long;
+        return {
+          h: (head ? 4.3 : rump ? 2.6 : 2.9) * l.k,
+          from: (head ? 1.9 : 1.3) * l.k,
+          inside: true,
+          peak: 0.12,
+          stem:
+            horse.along === 0 && horse.across === -l.wide - 1
+              ? { slot: "pole", w: 0.16 }
+              : undefined,
+          t: 0.5,
+          wall: HORSES[horse.i % HORSES.length] as string,
+          zone: "horse",
+        };
       }
       if (r <= l.platform) {
         return {
@@ -320,24 +345,57 @@ export const carouselSubject: PixelSubject = {
         outline: discPoints(l.platform + 0.2, 48),
         hole: discPoints(l.platform - 0.3, 48),
       },
-      // The horses, seen from above
-      ...l.horses.map(([x, z, a], i): PixelInlay => {
+      // The horses, seen from above: a long body, a saddle and a mane
+      ...l.horses.flatMap(([x, z, a], i): PixelInlay[] => {
         const name = HORSES[i % HORSES.length] as string;
-        const long = l.body + 0.48;
-        const wide = (l.body + 0.48) * 0.62;
-        return {
-          at: [x, z],
-          dark: `${name}Dark`,
-          light: `${name}Light`,
-          outline: discPoints(1, 14).map(([px, py]) => {
-            const ex = px * wide;
-            const ey = py * long;
-            return [
-              ex * Math.cos(-a) - ey * Math.sin(-a),
-              ex * Math.sin(-a) + ey * Math.cos(-a),
-            ];
-          }),
+        const long = l.long + 0.62;
+        const wide = l.wide + 0.92;
+        // Along the horse (head first) and across it, to the plan's x and z
+        const turn = (along: number, across: number): [number, number] => {
+          // The horse's middle line is half a module towards the canopy
+          const px = -Math.sin(a) * along + Math.cos(a) * (across - 0.5);
+          const pz = Math.cos(a) * along + Math.sin(a) * (across - 0.5);
+          // An outline's y runs away from you
+          return [px, -pz];
         };
+        const body: [number, number][] = [];
+        for (let j = 0; j < 20; j++) {
+          const t = (j / 20) * Math.PI * 2;
+          // A capsule: round at the rump, narrower at the head
+          const along = Math.cos(t) * long;
+          const taper = along > 0 ? 1 - 0.3 * (along / long) : 1;
+          body.push(turn(along, Math.sin(t) * wide * taper));
+        }
+        return [
+          {
+            at: [x, z],
+            dark: `${name}Dark`,
+            light: `${name}Light`,
+            outline: body,
+          },
+          {
+            at: [x, z],
+            dark: "saddle",
+            light: "goldLight",
+            outline: [
+              turn(-0.36, -wide),
+              turn(0.36, -wide),
+              turn(0.36, wide),
+              turn(-0.36, wide),
+            ],
+          },
+          {
+            at: [x, z],
+            dark: "mane",
+            light: "goldLight",
+            outline: [
+              turn(l.long - 0.45, -0.2),
+              turn(l.long + 0.3, -0.2),
+              turn(l.long + 0.3, 0.2),
+              turn(l.long - 0.45, 0.2),
+            ],
+          },
+        ];
       }),
       ...stripes,
       {

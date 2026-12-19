@@ -5,6 +5,7 @@ import {
   type PixelMaterials,
   type PixelPalette,
   type PixelSubject,
+  type PixelThing,
   pixelPart,
   pixelScene,
 } from "./pixel-kit";
@@ -16,8 +17,9 @@ import {
  * violet and orange under a ring; under them the valley is a patchwork of
  * fields: meadow, wheat, lavender and ploughed earth, with bales, sheep
  * and trees. At an angle the three float over the fields, round above and
- * drawn in below, each on its rope, and a small balloon with its basket
- * stands in each finder eye (see pixel-kit.ts).
+ * rounding in to the mouth below, each with its basket hanging under it
+ * and on its rope, and a small balloon with its basket stands in each
+ * finder eye (see pixel-kit.ts).
  */
 
 const palette = (
@@ -64,6 +66,7 @@ const palette = (
     skirt1: 0xf6_f4_ee,
     skirt2: 0xff_8a_1e,
     basket: 0x8a_5a_2a,
+    basketRim: 0x5a_36_14,
     bale: 0xf2_c0_3a,
     sheep: 0xff_ff_ff,
     tree: 0x2a_6a_22,
@@ -100,6 +103,9 @@ const EYE_DOME = new THREE.SphereGeometry(
 const EYE_SKIRT = new THREE.CylinderGeometry(1.16, 0.32, 1.5, 12);
 const EYE_BASKET = new THREE.BoxGeometry(0.6, 0.5, 0.6);
 const EYE_ROPE = new THREE.CylinderGeometry(0.035, 0.035, 0.5, 4);
+const BASKET = new THREE.BoxGeometry(0.9, 0.7, 0.9);
+const BASKET_RIM = new THREE.BoxGeometry(0.96, 0.14, 0.96);
+const BASKET_LINE = new THREE.CylinderGeometry(0.03, 0.03, 1, 4);
 
 /**
  * A small balloon with its basket, filling the eye's middle: a deep dome
@@ -200,7 +206,7 @@ function layout(size: number) {
       x: -half * 0.12,
       z: half * 0.42,
       reach: half * 0.2,
-      alt: size * 0.2,
+      alt: size * 0.24,
       colours: ["violet", "orange"],
       pattern: "stripes",
     },
@@ -223,14 +229,19 @@ function layout(size: number) {
     half,
     k: (size / 29) ** 0.8,
     round: half * 0.72,
-    balloons,
+    balloons: balloons.map((b) => ({
+      ...b,
+      // The module its basket hangs under
+      cx: Math.round(b.x),
+      cz: Math.round(b.z),
+    })),
     across,
     along,
     field,
   };
 }
 
-const GORES = 8;
+const GORES = 6;
 
 /** Which of a balloon's two colours a point of it shows (0 or 1). */
 function colourAt(b: Balloon, r: number, theta: number): number {
@@ -240,6 +251,57 @@ function colourAt(b: Balloon, r: number, theta: number): number {
   }
   return Math.floor(((theta + Math.PI) / (Math.PI * 2)) * GORES) % 2;
 }
+
+/** How high a balloon's skin is, above and below, this far from its middle. */
+function envelope(b: Balloon, d: number) {
+  const out = Math.min(1, d / b.reach);
+  const round = Math.sqrt(1 - out * out);
+  return {
+    top: b.alt + b.reach * round,
+    // A ball's lower half, drawn out to the mouth in the middle
+    from: b.alt - b.reach * (0.8 * round + 0.35 * (1 - out) ** 1.6),
+  };
+}
+
+/**
+ * A balloon's basket, hung under its middle module: built down from the
+ * module's top (where a thing stands), so nothing of it shows from above.
+ */
+const basket =
+  (index: number) => (m: PixelMaterials, _rand: () => number, size: number) => {
+    const l = layout(size);
+    const b = l.balloons[index] as (typeof l.balloons)[number];
+    const { top, from } = envelope(b, Math.hypot(b.cx - b.x, b.cz - b.z));
+    const s = l.k;
+    const drop = 1.5 * s;
+    const group = new THREE.Group();
+    const body = pixelPart(BASKET, m.basket as THREE.Material, [
+      0,
+      from - top - drop - 0.35,
+      0,
+    ]);
+    const rim = pixelPart(BASKET_RIM, m.basketRim as THREE.Material, [
+      0,
+      from - top - drop + 0.02,
+      0,
+    ]);
+    group.add(body, rim);
+    for (const [x, z] of [
+      [0.4, 0.4],
+      [-0.4, 0.4],
+      [0.4, -0.4],
+      [-0.4, -0.4],
+    ] as const) {
+      const line = pixelPart(BASKET_LINE, m.rope as THREE.Material, [
+        x,
+        from - top - drop / 2,
+        z,
+      ]);
+      line.scale.set(1, drop, 1);
+      group.add(line);
+    }
+    return group;
+  };
 
 export const hotAirBalloonsSubject: PixelSubject = {
   id: "hot-air-balloons",
@@ -283,6 +345,7 @@ export const hotAirBalloonsSubject: PixelSubject = {
     skirt1: "free",
     skirt2: "free",
     basket: "free",
+    basketRim: "free",
     bale: "light",
     sheep: "light",
     tree: "dark",
@@ -290,23 +353,24 @@ export const hotAirBalloonsSubject: PixelSubject = {
   plan: (size) => {
     const l = layout(size);
     return ({ dx, dz, r }) => {
-      for (const b of l.balloons) {
+      for (const [i, b] of l.balloons.entries()) {
         const d = Math.hypot(dx - b.x, dz - b.z);
         if (d > b.reach) continue;
-        // A balloon: round above, drawn in to a point below, on its rope
-        const out = d / b.reach;
-        const top = b.alt + b.reach * Math.sqrt(1 - out * out);
+        // A balloon: round above, rounding in to its mouth below, with
+        // its basket under the middle module and its rope to the ground
+        const { top, from } = envelope(b, d);
         const colour = colourAt(b, d, Math.atan2(dz - b.z, dx - b.x));
+        const middle = dx === b.cx && dz === b.cz;
         return {
           h: top,
-          from: b.alt - b.reach * 1.25 * (1 - out) ** 0.85,
+          from,
           inside: true,
           peak: 0.08,
-          stem: d < 0.6 ? { slot: "rope", w: 0.1 } : undefined,
+          stem: middle ? { slot: "rope", w: 0.1 } : undefined,
           t: 0.5,
           v: colour === 0 ? 0.75 : 0.95,
           wall: b.colours[colour] as string,
-          zone: "balloon",
+          zone: middle ? `mouth${i}` : "balloon",
         };
       }
       if (r <= l.round) {
@@ -411,6 +475,18 @@ export const hotAirBalloonsSubject: PixelSubject = {
   },
   eyePiece: eyeBalloon,
   things: [
+    // A basket under each balloon, whichever tone its middle module is
+    ...[0, 1, 2].flatMap((i) =>
+      (["dark", "light"] as const).map(
+        (on): PixelThing => ({
+          on,
+          where: "inside",
+          zone: `mouth${i}`,
+          share: 1,
+          make: basket(i),
+        }),
+      ),
+    ),
     {
       on: "light",
       where: "outside",
