@@ -2037,6 +2037,10 @@
       "hot-air-balloons": {
         "name": "Hot-air balloons",
         "line": "Three hot-air balloons seen from above as patterned rounds, drawn with the code's own squares in one colour family: one striped red and yellow from its crown, one ringed blue and white, one striped violet and orange under a ring, over a valley that is a patchwork of meadow, wheat, lavender and ploughed fields with bales, sheep and trees; at an angle the three float over the fields, each on its rope, and a small balloon with its basket stands in each corner square."
+      },
+      "castle": {
+        "name": "Castle",
+        "line": "A fairy-tale castle's plan seen from above, drawn with the code's own squares in one colour family: a square wall with a round tower under a pointed roof at each corner, a paved courtyard with the keep in its middle, a ring of water all round and a drawbridge over it; at an angle the towers and the keep rise over the wall, plain banners hang on it and a pennant flies from the keep."
       }
     },
     "editor": {
@@ -2412,6 +2416,14 @@
           "harvest": "Harvest",
           "dusk": "Dusk",
           "lake": "Lake teal"
+        },
+        "castle": {
+          "moss": "Moss green",
+          "royal": "Royal blue",
+          "rose": "Rose",
+          "amber": "Amber",
+          "plum": "Plum",
+          "teal": "Teal"
         }
       },
       "frames": {
@@ -2541,6 +2553,9 @@
           "fine": "Fine border"
         },
         "hot-air-balloons": {
+          "fine": "Fine border"
+        },
+        "castle": {
           "fine": "Fine border"
         }
       }
