@@ -38,6 +38,7 @@ import {
 } from "@/components/scene/scenes/pixel-kit";
 import { pizzaSubject } from "@/components/scene/scenes/pizza";
 import { pongalSubject } from "@/components/scene/scenes/pongal";
+import { punjabSubject } from "@/components/scene/scenes/punjab";
 import { rajasthanSubject } from "@/components/scene/scenes/rajasthan";
 import { ramenSubject } from "@/components/scene/scenes/ramen";
 import { samosaSubject } from "@/components/scene/scenes/samosa";
@@ -92,6 +93,7 @@ const SUBJECTS: PixelSubject[] = [
   goaSubject,
   gujaratSubject,
   tamilNaduSubject,
+  punjabSubject,
 ];
 
 const LINKS = [
