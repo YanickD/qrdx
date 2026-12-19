@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import {
+  discPoints,
   flatShape,
   type PixelInlay,
   type PixelMaterials,
@@ -59,6 +60,8 @@ const palette = (
     clockRim: 0xe8_b4_1e,
     clockFace: 0xff_ff_ff,
     clockHand: 0x1e_1e_2e,
+    dialDark: 0x1e_1e_2e,
+    dialLight: 0xff_ff_ff,
     hat: 0x2a_2a_32,
     band: 0x6a_1e_26,
     drop: 0x5a_a2_ee,
@@ -200,9 +203,12 @@ function layout(size: number) {
   const u = size / 29;
   const c = (n: number) => Math.round(n * u);
   const step = Math.max(1, c(1));
-  const wide = Math.max(3, c(3));
+  // The tower is five modules a side, so its roof and its four clock
+  // faces show from above; the hall beside it is lower and narrower
+  const wide = Math.max(5, c(5));
+  const deep = Math.max(3, c(3));
   const tower = { x0: -wide + 1, x1: 0, z0: -wide + 1, z1: 0 };
-  const hall = { x0: tower.x0 - c(6), x1: tower.x0 - 1, z0: tower.z0, z1: 0 };
+  const hall = { x0: tower.x0 - c(4), x1: tower.x0 - 1, z0: -deep + 1, z1: 0 };
   const river = { z0: c(2), z1: c(6) };
   const lanes = Math.max(4, c(4));
   const bridge = {
@@ -302,6 +308,8 @@ export const londonSubject: PixelSubject = {
     clockRim: "light",
     clockFace: "pale",
     clockHand: "light",
+    dialDark: "base",
+    dialLight: "pale",
     hat: "base",
     band: "base",
     drop: "light",
@@ -469,12 +477,54 @@ export const londonSubject: PixelSubject = {
         dark: "slateDark",
         light: "slateLight",
       },
+      // The roof's four hips, corner to corner, and the gold point
+      ...[1, -1].map(
+        (turn): PixelInlay => ({
+          at: boxInlay(tower).at,
+          dark: "goldDark",
+          light: "goldLight",
+          outline: [
+            [-wide * 0.33 - 0.14, turn * (-wide * 0.33 + 0.14)],
+            [-wide * 0.33 + 0.14, turn * (-wide * 0.33 - 0.14)],
+            [wide * 0.33 + 0.14, turn * (wide * 0.33 - 0.14)],
+            [wide * 0.33 - 0.14, turn * (wide * 0.33 + 0.14)],
+          ],
+        }),
+      ),
       {
         at: boxInlay(tower).at,
         dark: "goldDark",
         light: "goldLight",
-        outline: starPoints(4, wide * 0.3, wide * 0.1),
+        outline: starPoints(4, wide * 0.22, wide * 0.08),
       },
+      // A clock face in the middle of each side
+      ...(
+        [
+          [0, 1],
+          [0, -1],
+          [1, 0],
+          [-1, 0],
+        ] as const
+      ).flatMap(([sx, sz]): PixelInlay[] => {
+        const at = [
+          boxInlay(tower).at[0] + sx * (wide - 1) * 0.5,
+          boxInlay(tower).at[1] + sz * (wide - 1) * 0.5,
+        ] as const;
+        return [
+          {
+            at,
+            dark: "goldDark",
+            light: "goldLight",
+            outline: discPoints(0.14 * wide, 16),
+          },
+          {
+            at,
+            dark: "dialDark",
+            light: "dialLight",
+            outline: discPoints(0.095 * wide, 14),
+          },
+        ];
+      }),
       // The bridge and the bus on it
       { ...boxInlay(l.bridge), dark: "bridgeDark", light: "bridgeLight" },
       { ...boxInlay(l.bus), dark: "busDark", light: "busLight" },
