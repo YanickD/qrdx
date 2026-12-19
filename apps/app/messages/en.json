@@ -2017,6 +2017,10 @@
       "gujarat": {
         "name": "Gujarat stepwell",
         "line": "A stepwell seen from above, drawn with the code's own squares in one colour family, the light squares its pale stone: square inside square, the steps go down to green water at the middle, inside an embroidered band set with small round mirrors, and kites fly over the ground outside; at an angle the well is a stone block cut down in steps to its water, with a kiosk at each corner and the kites on their strings."
+      },
+      "tamil-nadu": {
+        "name": "Tamil Nadu tank and tower",
+        "line": "A kolam seen from above, drawn with the code's own squares in one colour family, the light squares its swept ground: white lines make an eight-pointed star round a square tank whose steps go down to the water, with a tall gateway tower in plain stone at its head and banana trees at the sides; at an angle the tower rises tier on tier, the tank is cut down in steps and the trees stand on their trunks."
       }
     },
     "editor": {
@@ -2352,6 +2356,14 @@
           "emerald": "Emerald",
           "saffron": "Saffron",
           "dusk": "Dusk"
+        },
+        "tamil-nadu": {
+          "earth": "Red earth",
+          "indigo": "Indigo",
+          "leaf": "Banana leaf",
+          "plum": "Plum",
+          "teal": "Teal",
+          "saffron": "Saffron"
         }
       },
       "frames": {
@@ -2466,6 +2478,9 @@
           "fine": "Fine border"
         },
         "gujarat": {
+          "fine": "Fine border"
+        },
+        "tamil-nadu": {
           "fine": "Fine border"
         }
       }

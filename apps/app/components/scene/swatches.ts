@@ -306,4 +306,12 @@ export const SWATCHES: Record<
     saffron: ["#a4420e", "#f7f1e3", "#8a4ad0"],
     dusk: ["#662686", "#f7f1e3", "#e83a8a"],
   },
+  "tamil-nadu": {
+    earth: ["#9e3a16", "#f7f1e3", "#ffffff"],
+    indigo: ["#263e92", "#f7f1e3", "#f4c82a"],
+    leaf: ["#1a6636", "#f7f1e3", "#f4c82a"],
+    plum: ["#7e2672", "#f7f1e3", "#f4c82a"],
+    teal: ["#12626e", "#f7f1e3", "#f29a1e"],
+    saffron: ["#a4420e", "#f7f1e3", "#ffffff"],
+  },
 };
