@@ -21,6 +21,7 @@ import { diwaliSubject } from "@/components/scene/scenes/diwali";
 import { dosaSubject } from "@/components/scene/scenes/dosa";
 import { eidSubject } from "@/components/scene/scenes/eid";
 import { flowersSubject } from "@/components/scene/scenes/flowers";
+import { goaSubject } from "@/components/scene/scenes/goa";
 import { halloweenSubject } from "@/components/scene/scenes/halloween";
 import { holiSubject } from "@/components/scene/scenes/holi";
 import { kashmirSubject } from "@/components/scene/scenes/kashmir";
@@ -86,6 +87,7 @@ const SUBJECTS: PixelSubject[] = [
   weddingSubject,
   rajasthanSubject,
   kashmirSubject,
+  goaSubject,
 ];
 
 const LINKS = [

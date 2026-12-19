@@ -14,6 +14,7 @@ import { diwali } from "./diwali";
 import { dosa } from "./dosa";
 import { eid } from "./eid";
 import { flowers } from "./flowers";
+import { goa } from "./goa";
 import { halloween } from "./halloween";
 import { holi } from "./holi";
 import { kashmir } from "./kashmir";
@@ -71,6 +72,7 @@ export const SCENES = {
   banyan,
   rajasthan,
   kashmir,
+  goa,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;
