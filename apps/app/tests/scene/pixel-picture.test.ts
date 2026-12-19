@@ -50,6 +50,7 @@ import { sweetsSubject } from "@/components/scene/scenes/sweets";
 import { tamilNaduSubject } from "@/components/scene/scenes/tamil-nadu";
 import { treeSubject } from "@/components/scene/scenes/tree";
 import { weddingSubject } from "@/components/scene/scenes/wedding";
+import { westBengalSubject } from "@/components/scene/scenes/west-bengal";
 
 // The scenes paint textures on canvases; in node a blank canvas will do.
 beforeAll(() => {
@@ -100,6 +101,7 @@ const SUBJECTS: PixelSubject[] = [
   sikkimTeaSubject,
   himachalSubject,
   delhiSubject,
+  westBengalSubject,
 ];
 
 const LINKS = [

@@ -346,4 +346,12 @@ export const SWATCHES: Record<
     winter: ["#12626e", "#f7f1e3", "#d04a2a"],
     marigold: ["#a4420e", "#f7f1e3", "#5aa83a"],
   },
+  "west-bengal": {
+    leaf: ["#1a6636", "#f7f1e3", "#c83a22"],
+    indigo: ["#263e92", "#f7f1e3", "#c83a22"],
+    plum: ["#662686", "#f7f1e3", "#c83a22"],
+    teal: ["#12626e", "#f7f1e3", "#c83a22"],
+    mustard: ["#8e620c", "#f7f1e3", "#c83a22"],
+    slate: ["#3e4a58", "#f7f1e3", "#c83a22"],
+  },
 };

@@ -41,6 +41,7 @@ import { tree } from "./tree";
 import type { SceneDefinition } from "./types";
 import { village } from "./village";
 import { wedding } from "./wedding";
+import { westBengal } from "./west-bengal";
 
 export const SCENES = {
   flowers,
@@ -85,6 +86,7 @@ export const SCENES = {
   "sikkim-tea": sikkimTea,
   himachal,
   delhi,
+  "west-bengal": westBengal,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;

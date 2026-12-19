@@ -2037,6 +2037,10 @@
       "delhi": {
         "name": "Delhi garden",
         "line": "A formal garden seen from above as a plan, drawn with the code's own squares in one colour family, the light squares pale lawn: two channels of water cross at a square pool and cut the lawn in four inside a red stone wall, with flower beds, a fort gate with a turret at each end in the far wall, a tall fluted tower in one quarter and a cycle-rickshaw outside; at an angle the gate stands over its open arch, the tower rises in three stages and cypresses line the lawns."
+      },
+      "west-bengal": {
+        "name": "Bengal courtyard",
+        "line": "A floor painting seen from above, drawn with the code's own squares in one colour family, the light squares pale floor: white on a red round floor, a ring of eight petals with a flower of eight more inside it and a terracotta pavilion at its centre, a tram of two cars on its track along the near edge and hibiscus flowers round the floor; at an angle the pavilion's roof bows up to its ridge and droops to its corners over open eaves."
       }
     },
     "editor": {
@@ -2412,6 +2416,14 @@
           "dusk": "Dusk",
           "winter": "Winter teal",
           "marigold": "Marigold"
+        },
+        "west-bengal": {
+          "leaf": "Courtyard green",
+          "indigo": "Indigo",
+          "plum": "Plum",
+          "teal": "Pond teal",
+          "mustard": "Mustard",
+          "slate": "Monsoon slate"
         }
       },
       "frames": {
@@ -2541,6 +2553,9 @@
           "fine": "Fine border"
         },
         "delhi": {
+          "fine": "Fine border"
+        },
+        "west-bengal": {
           "fine": "Fine border"
         }
       }
