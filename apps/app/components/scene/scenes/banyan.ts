@@ -28,7 +28,7 @@ const palette = (
   family: PixelPalette["family"],
   eye: number,
   border: number,
-  leaf: [number, number],
+  leaf: [number, number, number],
 ): PixelPalette => ({
   family,
   eye,
@@ -36,6 +36,11 @@ const palette = (
   things: {
     leafLight: leaf[0],
     leafPale: leaf[1],
+    leafRim: leaf[2],
+    boughDark: 0x6a_3c_14,
+    boughLight: 0xe2_b8_82,
+    trunkDark: 0x3a_20_0c,
+    trunkLight: 0xf2_dc_b8,
     bark: 0x5a_3e_2a,
     root: 0x7a_5a_3e,
     brickDark: 0x5a_20_12,
@@ -61,37 +66,37 @@ const PALETTES: Record<string, PixelPalette> = {
     [0x12_36_1e, 0x1c_5e_2a, 0x46_7e_26],
     0x0e_2e_18,
     0xb4_cc_a8,
-    [0xcc_ee_b4, 0xe2_f6_d2],
+    [0xcc_ee_b4, 0xe2_f6_d2, 0x8e_d8_6a],
   ),
   olive: palette(
     [0x2c_34_10, 0x52_5e_16, 0x7e_82_1e],
     0x26_2c_0c,
     0xc8_cc_a0,
-    [0xe0_ea_a8, 0xee_f4_cc],
+    [0xe0_ea_a8, 0xee_f4_cc, 0xc4_d4_5a],
   ),
   teal: palette(
     [0x10_36_3a, 0x14_5e_5a, 0x1e_7e_5a],
     0x0c_2e_30,
     0xa8_cc_c4,
-    [0xbc_ee_dc, 0xd8_f6_ea],
+    [0xbc_ee_dc, 0xd8_f6_ea, 0x6a_d8_b8],
   ),
   rust: palette(
     [0x4a_1c_0e, 0x96_3e_14, 0xb0_6a_1a],
     0x44_18_0c,
     0xdc_c0_a4,
-    [0xff_d8_a8, 0xff_ea_cc],
+    [0xff_d8_a8, 0xff_ea_cc, 0xf6_b0_6a],
   ),
   plum: palette(
     [0x36_16_42, 0x60_26_6a, 0x7a_38_76],
     0x2c_12_36,
     0xcc_b8_d4,
-    [0xf4_d8_f4, 0xfa_ea_fa],
+    [0xf4_d8_f4, 0xfa_ea_fa, 0xe0_a8_e6],
   ),
   ink: palette(
     [0x16_20_30, 0x20_32_48, 0x2a_4a_56],
     0x10_18_26,
     0xb8_bc_c8,
-    [0xd4_ee_d4, 0xe6_f6_e6],
+    [0xd4_ee_d4, 0xe6_f6_e6, 0x9a_d8_a8],
   ),
 };
 
@@ -203,6 +208,11 @@ export const banyanSubject: PixelSubject = {
   slots: {
     leafLight: "pale",
     leafPale: "pale",
+    leafRim: "pale",
+    boughDark: "bright",
+    boughLight: "pale",
+    trunkDark: "base",
+    trunkLight: "pale",
     bark: "free",
     root: "free",
     brickDark: "bright",
@@ -288,30 +298,67 @@ export const banyanSubject: PixelSubject = {
   inlays: (size) => {
     const l = layout(size);
     const { cot } = l;
-    // Clusters of leaves, paler, where the modules are light: one at each
-    // mass's heart and a ring of them round it
-    const leaves: PixelInlay[] = l.masses.flatMap((mass, i) => {
-      const count = i === 0 ? 7 : 5;
-      const round = Array.from({ length: count }, (_, j): PixelInlay => {
-        const a = (j / count) * Math.PI * 2 + i * 0.9;
-        return {
-          at: [
-            mass.x + Math.cos(a) * mass.r * 0.62,
-            mass.z + Math.sin(a) * mass.r * 0.62,
-          ],
-          light: "leafLight",
-          outline: starPoints(7, mass.r * 0.34, mass.r * 0.25),
-        };
-      });
-      return [
-        ...round,
-        {
-          at: [mass.x, mass.z] as const,
-          light: "leafPale",
-          outline: starPoints(8, mass.r * 0.36, mass.r * 0.27),
-        },
-      ];
+    // The canopy from above: each mass a rimmed disc where the modules are
+    // light (the rims first, so only the crown's outer edge keeps one), a
+    // paler heart, boughs running out from the trunk and the trunk's ring
+    const rims = l.masses.map(
+      (mass): PixelInlay => ({
+        at: [mass.x, mass.z],
+        light: "leafRim",
+        outline: discPoints(mass.r, 20),
+      }),
+    );
+    const fills = l.masses.map(
+      (mass): PixelInlay => ({
+        at: [mass.x, mass.z],
+        light: "leafLight",
+        outline: discPoints(mass.r - 0.9 * l.k, 20),
+      }),
+    );
+    const hearts = l.masses.map(
+      (mass): PixelInlay => ({
+        at: [mass.x, mass.z],
+        light: "leafPale",
+        outline: starPoints(8, mass.r * 0.5, mass.r * 0.36),
+      }),
+    );
+    const boughs = l.masses.slice(1).map((mass): PixelInlay => {
+      const reach = Math.hypot(mass.x, mass.z);
+      const ux = mass.x / reach;
+      const uz = mass.z / reach;
+      const w0 = 0.6 * l.k;
+      const w1 = 0.3 * l.k;
+      // Outlines are y away from you, so z flips
+      return {
+        at: [0, 0],
+        dark: "boughDark",
+        light: "boughLight",
+        outline: [
+          [-uz * w0, -ux * w0],
+          [ux * reach - uz * w1, -uz * reach - ux * w1],
+          [ux * reach + uz * w1, -uz * reach + ux * w1],
+          [uz * w0, ux * w0],
+        ],
+      };
     });
+    const leaves: PixelInlay[] = [
+      ...rims,
+      ...fills,
+      ...hearts,
+      ...boughs,
+      {
+        at: [0, 0],
+        dark: "boughDark",
+        light: "boughLight",
+        outline: discPoints(l.trunk + 0.6 * l.k, 14),
+      },
+      {
+        at: [0, 0],
+        dark: "trunkDark",
+        light: "trunkLight",
+        outline: discPoints(l.trunk * 0.62, 12),
+      },
+    ];
     return [
       // The brick platform round the trunk, under the crown
       {
