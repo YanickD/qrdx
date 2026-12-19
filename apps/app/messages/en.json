@@ -1912,7 +1912,7 @@
       },
       "bonsai": {
         "name": "Bonsai",
-        "line": "An old windswept bonsai in a glazed tray on a lacquer stand, with moss and a tiny stone lantern; its leaves and blossom are the code."
+        "line": "A bonsai grove seen from above, drawn with the code's own squares in one colour family, the light squares under the trees their pale leaves, with three crowns of foliage over a glazed tray of soil and moss, roots between them and pebbles round it; at an angle the three small trees stand in the tray at three heights."
       },
       "biryani": {
         "name": "Biryani",
@@ -2122,12 +2122,12 @@
           "coir": "Coir"
         },
         "bonsai": {
-          "mixed": "Mixed",
+          "juniper": "Juniper",
           "maple": "Maple red",
           "blossom": "Blossom pink",
           "moss": "Moss",
-          "juniper": "Juniper",
-          "noir": "Noir"
+          "ginkgo": "Ginkgo gold",
+          "wisteria": "Wisteria"
         },
         "biryani": {
           "saffron": "Saffron",
@@ -2340,9 +2340,7 @@
           "fine": "Fine border"
         },
         "bonsai": {
-          "tatami": "Tatami edge",
-          "pebbles": "River pebbles",
-          "lacquer": "Lacquer and gold"
+          "fine": "Fine border"
         },
         "biryani": {
           "fine": "Fine border"

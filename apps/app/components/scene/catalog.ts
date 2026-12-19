@@ -181,11 +181,11 @@ export const HERO_CHOICES = {
     },
   },
   bonsai: {
-    colours: ["mixed", "maple", "blossom", "moss", "juniper", "noir"],
-    frames: ["tatami", "pebbles", "lacquer"],
+    colours: ["juniper", "maple", "blossom", "moss", "ginkgo", "wisteria"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "tatami",
+      colour: "juniper",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -464,6 +464,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "banyan",
   "bengaluru",
   "backwaters",
+  "bonsai",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

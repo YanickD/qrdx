@@ -91,12 +91,12 @@ export const SWATCHES: Record<
     coir: ["#8a4a16", "#f7f1e3", "#f47ab0"],
   },
   bonsai: {
-    mixed: ["#1c4826", "#fbf9f1", "#8a1e10"],
-    maple: ["#8a1e10", "#fdf8f1", "#e0501e"],
-    blossom: ["#80144a", "#fdf7f9", "#f08ab8"],
-    moss: ["#3c4e10", "#f9faee", "#8aa82a"],
-    juniper: ["#12443a", "#f4fafa", "#2a8a7a"],
-    noir: ["#1e201c", "#faf8f2", "#c89a3a"],
+    juniper: ["#1a6236", "#f7f1e3", "#f06a5a"],
+    maple: ["#a42e14", "#f7f1e3", "#f2b01e"],
+    blossom: ["#9a2662", "#f7f1e3", "#f46aa4"],
+    moss: ["#526216", "#f7f1e3", "#f06a5a"],
+    ginkgo: ["#965e0e", "#f7f1e3", "#f07a3a"],
+    wisteria: ["#563696", "#f7f1e3", "#c88af0"],
   },
   biryani: {
     saffron: ["#7a3e10", "#f7f1e3", "#2e8a3a"],
