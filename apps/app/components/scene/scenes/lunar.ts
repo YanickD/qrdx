@@ -33,12 +33,16 @@ const palette = (
   border,
   things: {
     lanternWall: 0xd0_20_2a,
-    lanternPale: 0xff_d0_cc,
+    lanternPale: 0xff_c2_ba,
+    lanternRed: 0xd8_1c_26,
+    goreRed: 0x8a_0c_16,
+    rimPale: 0xff_dc_70,
+    rimDeep: 0xb0_78_0a,
     lanternDeep: 0xa8_14_20,
     capWall: 0x4a_30_0c,
     tassel: 0xe0_a8_20,
     pole: 0x5a_32_14,
-    gorePale: 0xff_a8_a0,
+    gorePale: 0xff_90_86,
     bar: 0x5a_32_14,
     barPale: 0xf0_d8_a8,
     cap: 0xff_dc_70,
@@ -169,6 +173,10 @@ export const lunarSubject: PixelSubject = {
     tassel: "free",
     pole: "free",
     lanternPale: "pale",
+    lanternRed: "bright",
+    goreRed: "base",
+    rimPale: "pale",
+    rimDeep: "bright",
     gorePale: "pale",
     cap: "pale",
     capDeep: "base",
@@ -245,6 +253,7 @@ export const lunarSubject: PixelSubject = {
           // The lantern's paper on its light modules
           {
             at: [lantern.cx, 0] as const,
+            dark: "lanternRed",
             light: "lanternPale",
             outline: discPoints(lantern.radius, 40),
           },
@@ -255,6 +264,7 @@ export const lunarSubject: PixelSubject = {
             const am = (a0 + a1) / 2;
             return {
               at: [lantern.cx, 0] as const,
+              dark: "goreRed",
               light: "gorePale",
               outline: [
                 [0, 0],
@@ -264,6 +274,14 @@ export const lunarSubject: PixelSubject = {
               ] as [number, number][],
             };
           }),
+          // Its gold hoop round the edge
+          {
+            at: [lantern.cx, 0] as const,
+            dark: "rimDeep",
+            light: "rimPale",
+            outline: discPoints(lantern.radius, 40),
+            hole: discPoints(lantern.radius - Math.max(0.3, size * 0.012), 40),
+          },
           // Its knot at the middle
           {
             at: [lantern.cx, 0] as const,
