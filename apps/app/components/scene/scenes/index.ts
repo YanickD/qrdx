@@ -14,8 +14,10 @@ import { diwali } from "./diwali";
 import { dosa } from "./dosa";
 import { eid } from "./eid";
 import { flowers } from "./flowers";
+import { goa } from "./goa";
 import { halloween } from "./halloween";
 import { holi } from "./holi";
+import { kashmir } from "./kashmir";
 import { lighthouse } from "./lighthouse";
 import { lotus } from "./lotus";
 import { lunar } from "./lunar";
@@ -24,6 +26,7 @@ import { monsoon } from "./monsoon";
 import { onam } from "./onam";
 import { pizza } from "./pizza";
 import { pongal } from "./pongal";
+import { rajasthan } from "./rajasthan";
 import { ramen } from "./ramen";
 import { samosa } from "./samosa";
 import { sunflower } from "./sunflower";
@@ -67,6 +70,9 @@ export const SCENES = {
   lotus,
   cactus,
   banyan,
+  rajasthan,
+  kashmir,
+  goa,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;

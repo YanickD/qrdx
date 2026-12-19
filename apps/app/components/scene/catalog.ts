@@ -37,6 +37,9 @@ export const HERO_IDS = [
   "lotus",
   "cactus",
   "banyan",
+  "rajasthan",
+  "kashmir",
+  "goa",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -161,31 +164,31 @@ export const HERO_CHOICES = {
     },
   },
   bengaluru: {
-    colours: ["mixed", "gulmohar", "raintree", "jacaranda", "tabebuia", "noir"],
-    frames: ["garden", "stone", "redoxide"],
+    colours: ["raintree", "gulmohar", "jacaranda", "tabebuia", "lake", "dusk"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "garden",
+      colour: "raintree",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
   },
   backwaters: {
-    colours: ["mixed", "monsoon", "paddy", "lotus", "dusk", "noir"],
-    frames: ["coir", "kasavu", "lilies"],
+    colours: ["monsoon", "paddy", "lagoon", "lotus", "dusk", "coir"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "coir",
+      colour: "monsoon",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
   },
   bonsai: {
-    colours: ["mixed", "maple", "blossom", "moss", "juniper", "noir"],
-    frames: ["tatami", "pebbles", "lacquer"],
+    colours: ["juniper", "maple", "blossom", "moss", "ginkgo", "wisteria"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "tatami",
+      colour: "juniper",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -271,23 +274,23 @@ export const HERO_CHOICES = {
     },
   },
   pongal: {
-    colours: ["mixed", "terracotta", "turmeric", "leaf", "kumkum", "noir"],
-    frames: ["kolam", "toran", "cane"],
+    colours: ["terracotta", "turmeric", "leaf", "kumkum", "cane", "indigo"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "kolam",
+      colour: "terracotta",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
   },
   onam: {
-    colours: ["mixed", "marigold", "chethi", "leaf", "vadamalli", "noir"],
-    frames: ["kasavu", "leaf", "jasmine"],
+    colours: ["marigold", "chethi", "leaf", "vadamalli", "lotus", "peacock"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "kasavu",
+      colour: "marigold",
+      frame: "fine",
       light: "day",
-      sky: "petals",
+      sky: "none",
     },
   },
   lunar: {
@@ -311,13 +314,13 @@ export const HERO_CHOICES = {
     },
   },
   wedding: {
-    colours: ["mixed", "rose", "marigold", "ivory", "peacock", "noir"],
-    frames: ["marigold", "zari", "petals"],
+    colours: ["rose", "marigold", "ivory", "peacock", "emerald", "plum"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "marigold",
+      colour: "rose",
+      frame: "fine",
       light: "day",
-      sky: "petals",
+      sky: "none",
     },
   },
   balloons: {
@@ -410,6 +413,36 @@ export const HERO_CHOICES = {
       sky: "none",
     },
   },
+  rajasthan: {
+    colours: ["sandstone", "rose", "indigo", "saffron", "emerald", "dusk"],
+    frames: ["fine"],
+    defaults: {
+      colour: "sandstone",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  kashmir: {
+    colours: ["lake", "dawn", "pine", "saffron", "dusk", "teal"],
+    frames: ["fine"],
+    defaults: {
+      colour: "lake",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  goa: {
+    colours: ["sea", "sunset", "palm", "coral", "night", "lagoon"],
+    frames: ["fine"],
+    defaults: {
+      colour: "sea",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
 } as const satisfies Record<
   HeroId,
   {
@@ -462,6 +495,15 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "sunflower",
   "cactus",
   "banyan",
+  "bengaluru",
+  "backwaters",
+  "bonsai",
+  "pongal",
+  "onam",
+  "wedding",
+  "rajasthan",
+  "kashmir",
+  "goa",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

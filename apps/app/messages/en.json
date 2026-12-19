@@ -1904,15 +1904,15 @@
       },
       "bengaluru": {
         "name": "Bengaluru",
-        "line": "A domed stone hall among rain trees and gulmohar in bloom, with a glasshouse, an auto-rickshaw and a tumbler of filter coffee; the leaves and blossom are the code."
+        "line": "A formal garden seen from above, drawn with the code's own squares in one colour family, the light squares its lawn, with a glasshouse across the middle under a dome, four curved beds of flowers and a ring path round it, and flowering trees in the park outside; at an angle the glasshouse stands as a hall of glass and the trees on their trunks."
       },
       "backwaters": {
         "name": "Kerala backwaters",
-        "line": "A thatched houseboat on green water under coconut palms, with a fishing net on its poles; the lily pads, palm leaves and thatch are the code."
+        "line": "A canal seen from above, drawn with the code's own squares in one colour family, the light squares its water, with a long thatched houseboat along the middle, a canoe beside it, coconut palms over two green banks and lily pads between; at an angle the boat stands under its barrel roof and the palms rise on their trunks."
       },
       "bonsai": {
         "name": "Bonsai",
-        "line": "An old windswept bonsai in a glazed tray on a lacquer stand, with moss and a tiny stone lantern; its leaves and blossom are the code."
+        "line": "A bonsai grove seen from above, drawn with the code's own squares in one colour family, the light squares under the trees their pale leaves, with three crowns of foliage over a glazed tray of soil and moss, roots between them and pebbles round it; at an angle the three small trees stand in the tray at three heights."
       },
       "biryani": {
         "name": "Biryani",
@@ -1948,11 +1948,11 @@
       },
       "pongal": {
         "name": "Pongal pot",
-        "line": "A painted clay pot boiling over on a wood fire under tall sugarcane, on a kolam floor; the marigolds, leaves and kolam flowers are the code."
+        "line": "A clay pot boiling over, seen from above on a kolam, drawn with the code's own squares in one colour family, the light squares of the yard pale earth, with froth spilling over the pot's rim, a kolam of crossed squares and dots round it, marigolds and sugarcane at either side; at an angle the pot stands round-shouldered under its froth and the cane stands tall."
       },
       "onam": {
         "name": "Onam flower carpet",
-        "line": "A carpet of flowers in rings round a tall brass lamp, with festival parasols behind; the flowers, leaves and marigolds are the code."
+        "line": "A carpet of flowers seen from above, drawn with the code's own squares in one colour family, each square taking the colour of its ring of petals: a scalloped edge of leaves, then purple, a white star, red, an orange star and yellow round a brass lamp, with loose flowers on the floor; at an angle the carpet is a low mound of petals and the lamp stands in the middle with its flame."
       },
       "lunar": {
         "name": "Lunar New Year",
@@ -1964,7 +1964,7 @@
       },
       "wedding": {
         "name": "Wedding mandap",
-        "line": "A canopy of silk on four flower-wound pillars, with curtains of strung flowers, garlands and tall lamps; the marigolds, roses, jasmine and leaves are the code."
+        "line": "A wedding canopy seen from above, drawn with the code's own squares in one colour family, the light squares of the floor pale, with a square of silk in four panels under a gold edge, flowers at its corners, garlands along its sides and an aisle of petals between two rows of flowers; at an angle the canopy is a tent of silk on four posts."
       },
       "balloons": {
         "name": "Birthday balloons",
@@ -2001,6 +2001,18 @@
       "banyan": {
         "name": "Banyan",
         "line": "An ancient banyan seen from above, drawn with the code's own squares in one colour family: a crown far wider than it is tall, a great middle mass with boughs reaching out to the sides, figs and parakeets in the leaves, a woven cot in the open, water pots in the shade and a water pot in each finder eye; at an angle the crown is a low broad roof on a thick trunk, with roots hanging to the ground and a brick platform round the trunk."
+      },
+      "rajasthan": {
+        "name": "Rajasthan hill fort",
+        "line": "A desert fort seen from above as a plan, drawn with the code's own squares in one colour family, the light squares its sand, with an eight-sided wall and round bastions round a courtyard, a palace and a tank of water, dunes rippling round the hill, camels and a tie-dyed cloth spread to dry; at an angle the fort stands on its hill with its bastions and palace towers."
+      },
+      "kashmir": {
+        "name": "Kashmir lake",
+        "line": "A mountain lake seen from above, drawn with the code's own squares in one colour family, the light squares its water, with a small boat under a yellow canopy among lotus flowers, a houseboat moored beyond it, snow peaks on the far side and red-leafed trees on the near bank; at an angle the peaks rise white over the water and the trees stand on their trunks."
+      },
+      "goa": {
+        "name": "Goa beach",
+        "line": "A beach seen from above, drawn with the code's own squares in one colour family, the light squares pale water and pale sand with the white surf line between them, with a fishing boat and its outrigger off the beach, three umbrellas on the sand and a thatched shack, its tiled terrace and the palms behind them; at an angle the palms stand on their trunks and the umbrellas on their poles."
       }
     },
     "editor": {
@@ -2106,28 +2118,28 @@
           "emerald": "Emerald"
         },
         "bengaluru": {
-          "mixed": "Mixed",
-          "gulmohar": "Gulmohar red",
           "raintree": "Rain tree green",
+          "gulmohar": "Gulmohar red",
           "jacaranda": "Jacaranda",
           "tabebuia": "Pink trumpet",
-          "noir": "Noir"
+          "lake": "Lake",
+          "dusk": "Dusk"
         },
         "backwaters": {
-          "mixed": "Mixed",
           "monsoon": "Monsoon",
           "paddy": "Paddy green",
+          "lagoon": "Lagoon",
           "lotus": "Lotus pink",
           "dusk": "Dusk",
-          "noir": "Noir"
+          "coir": "Coir"
         },
         "bonsai": {
-          "mixed": "Mixed",
+          "juniper": "Juniper",
           "maple": "Maple red",
           "blossom": "Blossom pink",
           "moss": "Moss",
-          "juniper": "Juniper",
-          "noir": "Noir"
+          "ginkgo": "Ginkgo gold",
+          "wisteria": "Wisteria"
         },
         "biryani": {
           "saffron": "Saffron",
@@ -2194,20 +2206,20 @@
           "slate": "Slate"
         },
         "pongal": {
-          "mixed": "Mixed",
           "terracotta": "Terracotta",
           "turmeric": "Turmeric",
           "leaf": "Leaf green",
           "kumkum": "Kumkum red",
-          "noir": "Noir"
+          "cane": "Sugarcane",
+          "indigo": "Indigo"
         },
         "onam": {
-          "mixed": "Mixed",
           "marigold": "Marigold",
           "chethi": "Chethi red",
           "leaf": "Leaf green",
           "vadamalli": "Vadamalli purple",
-          "noir": "Noir"
+          "lotus": "Lotus pink",
+          "peacock": "Peacock"
         },
         "lunar": {
           "crimson": "Crimson",
@@ -2226,12 +2238,12 @@
           "ink": "Ink"
         },
         "wedding": {
-          "mixed": "Mixed",
           "rose": "Rose",
           "marigold": "Marigold",
           "ivory": "Ivory and gold",
           "peacock": "Peacock",
-          "noir": "Noir"
+          "emerald": "Emerald",
+          "plum": "Plum"
         },
         "balloons": {
           "candy": "Candy",
@@ -2304,6 +2316,30 @@
           "teal": "Teal",
           "plum": "Plum",
           "ink": "Ink"
+        },
+        "rajasthan": {
+          "sandstone": "Sandstone",
+          "rose": "Rose city",
+          "indigo": "Blue city",
+          "saffron": "Saffron",
+          "emerald": "Emerald",
+          "dusk": "Dusk"
+        },
+        "kashmir": {
+          "lake": "Lake blue",
+          "dawn": "Dawn",
+          "pine": "Pine",
+          "saffron": "Saffron",
+          "dusk": "Dusk",
+          "teal": "Teal"
+        },
+        "goa": {
+          "sea": "Sea blue",
+          "sunset": "Sunset",
+          "palm": "Palm green",
+          "coral": "Coral",
+          "night": "Night",
+          "lagoon": "Lagoon"
         }
       },
       "frames": {
@@ -2334,19 +2370,13 @@
           "fine": "Fine border"
         },
         "bengaluru": {
-          "garden": "Flower beds",
-          "stone": "Stone balustrade",
-          "redoxide": "Red oxide floor"
+          "fine": "Fine border"
         },
         "backwaters": {
-          "coir": "Woven coir",
-          "kasavu": "Cream and gold",
-          "lilies": "Water lilies"
+          "fine": "Fine border"
         },
         "bonsai": {
-          "tatami": "Tatami edge",
-          "pebbles": "River pebbles",
-          "lacquer": "Lacquer and gold"
+          "fine": "Fine border"
         },
         "biryani": {
           "fine": "Fine border"
@@ -2373,14 +2403,10 @@
           "fine": "Fine border"
         },
         "pongal": {
-          "kolam": "Kolam border",
-          "toran": "Mango-leaf string",
-          "cane": "Sugarcane"
+          "fine": "Fine border"
         },
         "onam": {
-          "kasavu": "Cream and gold",
-          "leaf": "Banana leaf",
-          "jasmine": "Jasmine strings"
+          "fine": "Fine border"
         },
         "lunar": {
           "fine": "Fine border"
@@ -2389,9 +2415,7 @@
           "fine": "Fine border"
         },
         "wedding": {
-          "marigold": "Marigold garland",
-          "zari": "Wine silk and gold",
-          "petals": "Rose petals"
+          "fine": "Fine border"
         },
         "balloons": {
           "fine": "Fine border"
@@ -2418,6 +2442,15 @@
           "fine": "Fine border"
         },
         "banyan": {
+          "fine": "Fine border"
+        },
+        "rajasthan": {
+          "fine": "Fine border"
+        },
+        "kashmir": {
+          "fine": "Fine border"
+        },
+        "goa": {
           "fine": "Fine border"
         }
       }
