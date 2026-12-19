@@ -40,6 +40,8 @@ const palette = (
     foamDark: 0x2a_7a_8a,
     frondDark: 0x2a_82_2e,
     frondLight: 0xcc_f0_b0,
+    heartDark: 0x1a_5a_22,
+    heartLight: 0xa4_e0_82,
     frondWall: 0x3a_9a_3a,
     trunk: 0x7a_52_2a,
     nut: 0x4a_2c_12,
@@ -188,15 +190,24 @@ function within(
 function layout(size: number) {
   const half = size / 2;
   const k = (size / 29) ** 0.8;
-  const reach = half * 0.46;
+  const reach = half * 0.62;
+  // The palm's crown from above: eight broad fronds, none of them straight
+  // down the page, where the parasol stands
+  const turn = Math.PI / 8;
+  const fronds = starPoints(8, reach, reach * 0.42).map(
+    ([x, y]) =>
+      [
+        x * Math.cos(turn) - y * Math.sin(turn),
+        x * Math.sin(turn) + y * Math.cos(turn),
+      ] as [number, number],
+  );
   return {
     half,
     k,
     reach,
-    // The palm's crown from above: seven fronds
-    fronds: starPoints(8, reach, reach * 0.4),
-    top: size * 0.4,
-    parasol: { x: half * 0.06, z: half * 0.7, r: half * 0.2, tall: 3.6 * k },
+    fronds,
+    top: size * 0.42,
+    parasol: { x: 0, z: half * 0.78, r: half * 0.17, tall: 3.6 * k },
     castle: { x: -half * 0.02, z: -half * 0.74, reach: half * 0.13 },
     board: { x: -half * 0.74, z: 0, long: half * 0.3, wide: half * 0.085 },
     shore: (dz: number) => half * (0.68 + 0.05 * Math.sin(dz * 0.55)),
@@ -224,6 +235,8 @@ export const beachSubject: PixelSubject = {
     foamDark: "bright",
     frondDark: "bright",
     frondLight: "pale",
+    heartDark: "base",
+    heartLight: "pale",
     frondWall: "free",
     trunk: "free",
     nut: "base",
@@ -260,7 +273,7 @@ export const beachSubject: PixelSubject = {
           from: h - 0.8,
           inside: true,
           peak: 0.3,
-          stem: r < 1.1 ? { slot: "trunk", w: 0.7 } : undefined,
+          stem: r < 1.1 * l.k ? { slot: "trunk", w: 0.8 } : undefined,
           t: 0.8,
           v: 0.9,
           wall: "frondWall",
@@ -388,12 +401,18 @@ export const beachSubject: PixelSubject = {
         outline: rectPoints(castle.reach * 2, castle.reach * 2),
       },
       ...panels,
-      // The palm's fronds
+      // The palm's fronds, and the deeper heart they grow from
       {
         at: [0, 0],
         dark: "frondDark",
         light: "frondLight",
         outline: l.fronds,
+      },
+      {
+        at: [0, 0],
+        dark: "heartDark",
+        light: "heartLight",
+        outline: starPoints(8, l.reach * 0.34, l.reach * 0.24),
       },
     ];
   },
@@ -404,7 +423,7 @@ export const beachSubject: PixelSubject = {
       where: "inside",
       zone: "heart",
       share: 0,
-      count: () => 3,
+      count: (size) => Math.round(size / 7),
       make: (m) => pixelPart(NUT, m.nut as THREE.Material, [0, 0.36, 0]),
     },
     {
