@@ -16,12 +16,12 @@ import {
  * Rajasthan hill fort: a desert fort seen from above as a plan, drawn with
  * the code's own modules. Every dark module is a tile in one family
  * (sandstone by default) and the light modules are sand. An eight-sided
- * wall with a round bastion at each corner holds a pale courtyard, a
- * palace round its own small court and a square tank of water; a road
- * leaves by the gate, dunes ripple round the hill, camels stand on them and
- * a tie-dyed cloth is spread out to dry. At an angle the fort stands on its
- * hill, its walls notched and its bastions and palace towers above them
- * (see pixel-kit.ts).
+ * wall with a round, gold-capped bastion at each corner holds a pale courtyard, a palace under one great gold dome and a
+ * square tank of water; a road leaves by the gate between the two front
+ * bastions, dunes ripple round the hill, camels stand on them and a
+ * tie-dyed cloth is spread out to dry. At an angle the fort stands on its
+ * hill, its walls notched and its bastions, palace towers and dome above
+ * them (see pixel-kit.ts).
  */
 
 const palette = (
@@ -215,24 +215,32 @@ function within(
   return inside;
 }
 
+/** An eight-sided outline with a flat side towards you. */
+function octagon(radius: number): [number, number][] {
+  return discPoints(radius, 8).map(([x, y]) => {
+    const a = Math.atan2(y, x) + Math.PI / 8;
+    return [Math.cos(a) * radius, Math.sin(a) * radius];
+  });
+}
+
 /** The fort for a code's size (x right, z towards you). */
 function layout(size: number) {
   const half = size / 2;
-  const outer = half * 0.56;
-  const inner = half * 0.44;
-  const palace = { z: -half * 0.13, w: half * 0.25, d: half * 0.16 };
+  const outer = half * 0.58;
+  const inner = half * 0.45;
+  const palace = { z: -half * 0.1, w: half * 0.24, d: half * 0.17 };
   return {
     half,
     k: (size / 29) ** 0.8,
-    hill: discPoints(half * 0.66, 8),
-    outer: discPoints(outer, 8),
-    inner: discPoints(inner, 8),
-    corners: discPoints((outer + inner) / 2, 8),
-    bastion: half * 0.1,
-    gate: half * 0.07,
+    hill: octagon(half * 0.7),
+    outer: octagon(outer),
+    inner: octagon(inner),
+    corners: octagon((outer + inner) / 2 + half * 0.02),
+    bastion: half * 0.115,
+    gate: half * 0.075,
     palace,
-    court: { w: palace.w * 0.42, d: palace.d * 0.4 },
-    tank: { x: -half * 0.2, z: half * 0.22, r: half * 0.085 },
+    dome: palace.d * 0.62,
+    tank: { x: -half * 0.22, z: half * 0.25, r: half * 0.075 },
     cloth: { x: half * 0.5, z: half * 0.78, w: half * 0.3, d: half * 0.2 },
     reach: outer,
   };
@@ -289,7 +297,12 @@ export const rajasthanSubject: PixelSubject = {
         if (Math.hypot(dx - cx, -dz - cy) <= l.bastion) {
           // A bastion: a round tower over the wall
           return {
-            h: plinth + (4 + notch) * l.k,
+            h:
+              plinth +
+              (Math.hypot(dx - cx, -dz - cy) <= l.bastion * 0.5
+                ? 5.2
+                : 4 + notch) *
+                l.k,
             inside: true,
             peak: 0.05,
             t: 0.5,
@@ -315,15 +328,16 @@ export const rajasthanSubject: PixelSubject = {
         }
         const pz = Math.abs(dz - l.palace.z);
         if (ax <= l.palace.w && pz <= l.palace.d) {
-          if (ax <= l.court.w && pz <= l.court.d) {
+          if (Math.hypot(dx, dz - l.palace.z) <= l.dome) {
+            // The great dome over the palace's middle
             return {
-              h: plinth + 0.3 * l.k,
+              h: plinth + 5.8 * l.k,
               inside: true,
-              peak: 0.05,
-              t: 0.4,
-              v: 0.7,
+              peak: 0.6,
+              t: 0.7,
+              v: 0.85,
               wall: "palace",
-              zone: "court",
+              zone: "dome",
             };
           }
           // The palace: a tower at each corner
@@ -440,6 +454,14 @@ export const rajasthanSubject: PixelSubject = {
           outline: discPoints(l.bastion, 12),
         }),
       ),
+      ...l.corners.map(
+        ([x, y]): PixelInlay => ({
+          at: [x, -y],
+          dark: "domeDark",
+          light: "domeLight",
+          outline: discPoints(l.bastion * 0.5, 10),
+        }),
+      ),
       {
         at: [l.tank.x, l.tank.z],
         dark: "waterDark",
@@ -451,7 +473,12 @@ export const rajasthanSubject: PixelSubject = {
         dark: "roofDark",
         light: "roofLight",
         outline: rectPoints(p.w * 2, p.d * 2),
-        hole: rectPoints(l.court.w * 2, l.court.d * 2),
+      },
+      {
+        at: [0, p.z],
+        dark: "domeDark",
+        light: "domeLight",
+        outline: discPoints(l.dome, 14),
       },
       ...[
         [-1, -1],
@@ -521,7 +548,7 @@ export const rajasthanSubject: PixelSubject = {
       on: "light",
       where: "inside",
       zone: "yard",
-      share: 0.6,
+      share: 0.25,
       make: single(flatShape(starPoints(4, 0.3, 0.14), 0.1), "tieGold", 0.03),
     },
   ],
