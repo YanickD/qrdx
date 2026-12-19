@@ -17,10 +17,11 @@ import {
  * own modules. Every dark module is a tile in one family (pine green by
  * default) and the light modules of the round picture are pale meadow. A
  * river comes down from three snow peaks and a railway crosses it on a
- * curving viaduct, its sleepers showing, with a small red train on the
- * line and pines over the meadow. At an angle the peaks rise white at the
- * back, the viaduct stands on its row of piers above the river with the
- * train on top, and the pines stand up (see pixel-kit.ts).
+ * curving viaduct, its sleepers showing, with a small train on the line (a
+ * locomotive and three coaches in another colour) and pines over the
+ * meadow. At an angle the peaks rise white at the back, the viaduct stands
+ * on its row of piers above the river, the locomotive with its funnel
+ * pulls its coaches across it and the pines stand up (see pixel-kit.ts).
  */
 
 const palette = (
@@ -28,6 +29,7 @@ const palette = (
   eye: number,
   border: number,
   train: [number, number, number],
+  coach: [number, number, number],
 ): PixelPalette => ({
   family,
   eye,
@@ -52,6 +54,12 @@ const palette = (
     trainDark: train[0],
     trainLight: train[1],
     train: train[2],
+    coachDark: coach[0],
+    coachLight: coach[1],
+    coach: coach[2],
+    coupling: 0x3a_34_30,
+    funnel: 0x2a_26_24,
+    funnelPale: 0xf0_ec_e4,
     roofDark: 0x4a_4e_5e,
     roofLight: 0xf4_f4_f8,
     pine: 0x14_52_2a,
@@ -71,36 +79,42 @@ const PALETTES: Record<string, PixelPalette> = {
     0x0e_36_28,
     0xb0_cc_bc,
     [0xa8_1e_1e, 0xff_a8_98, 0xd8_2a_1e],
+    [0x1e_3e_8a, 0xb8_cc_ff, 0x3a_62_c8],
   ),
   sky: palette(
     [0x14_26_5e, 0x1a_46_8e, 0x1a_6a_9e],
     0x10_1e_4e,
     0xb0_c0_dc,
     [0xa8_1e_1e, 0xff_a8_98, 0xd8_2a_1e],
+    [0x1e_3e_8a, 0xb8_cc_ff, 0x3a_62_c8],
   ),
   apple: palette(
     [0x5e_12_1e, 0x9a_22_32, 0xb4_42_4a],
     0x52_0e_1a,
     0xe4_c0_c4,
     [0x1e_3e_8a, 0xb8_cc_ff, 0x3a_62_c8],
+    [0xa8_1e_1e, 0xff_a8_98, 0xd8_2a_1e],
   ),
   earth: palette(
     [0x4e_2a_0c, 0x86_4e_12, 0xa2_72_1e],
     0x44_24_0a,
     0xe0_cc_a4,
     [0xa8_1e_1e, 0xff_a8_98, 0xd8_2a_1e],
+    [0x1e_3e_8a, 0xb8_cc_ff, 0x3a_62_c8],
   ),
   dusk: palette(
     [0x3a_16_56, 0x66_26_86, 0x86_3e_96],
     0x30_12_48,
     0xd0_bc_dc,
     [0xa8_1e_1e, 0xff_a8_98, 0xd8_2a_1e],
+    [0x1e_3e_8a, 0xb8_cc_ff, 0x3a_62_c8],
   ),
   teal: palette(
     [0x10_3a_4a, 0x12_62_6e, 0x1a_80_72],
     0x0e_32_40,
     0xa8_cc_cc,
     [0xa8_1e_1e, 0xff_a8_98, 0xd8_2a_1e],
+    [0x1e_3e_8a, 0xb8_cc_ff, 0x3a_62_c8],
   ),
 };
 
@@ -146,6 +160,20 @@ const pine =
     return group;
   };
 
+const FUNNEL = new THREE.CylinderGeometry(0.3, 0.22, 1, 8);
+const FUNNEL_RIM = new THREE.CylinderGeometry(0.36, 0.36, 0.16, 8);
+
+/** The locomotive's funnel, on the module at its front. */
+const funnel = (slot: string) => (m: PixelMaterials) => {
+  const group = new THREE.Group();
+  const tone = m[slot] as THREE.Material;
+  group.add(
+    pixelPart(FUNNEL, tone, [0, 0.5, 0]),
+    pixelPart(FUNNEL_RIM, tone, [0, 1.06, 0]),
+  );
+  return group;
+};
+
 const single =
   (geometry: THREE.BufferGeometry, slot: string) => (m: PixelMaterials) =>
     pixelPart(geometry, m[slot] as THREE.Material, [0, 0.03, 0]);
@@ -175,8 +203,14 @@ function layout(size: number) {
     round: half * 0.72,
     source: -half * 0.34,
     deck: 4.4 * k,
-    // The train: from here to here along the line
-    train: [-half * 0.3, half * 0.2] as [number, number],
+    // The train, by column along the line: a locomotive at the right, its
+    // funnel at the front, then three coaches, a coupling between each two
+    car: (dx: number) => {
+      const i = Math.floor((half * 0.27 - dx) / wide);
+      if (i < 0 || i > 10) return;
+      if (i < 2) return i === 0 ? "smokebox" : "cab";
+      return (i - 2) % 3 === 0 ? "coupling" : "coach";
+    },
     // Each peak: where it stands, how wide at the foot, how high
     peaks: [
       [-half * 0.34, -half * 0.44, half * 0.22, size * 0.24],
@@ -216,6 +250,12 @@ export const himachalSubject: PixelSubject = {
     trainDark: "bright",
     trainLight: "pale",
     train: "free",
+    coachDark: "bright",
+    coachLight: "pale",
+    coach: "free",
+    coupling: "free",
+    funnel: "base",
+    funnelPale: "pale",
     roofDark: "bright",
     roofLight: "pale",
     pine: "base",
@@ -232,21 +272,28 @@ export const himachalSubject: PixelSubject = {
     return ({ dx, dz, r, x }) => {
       if (l.onLine(dx, dz)) {
         // The viaduct: a deck on a row of piers, and the train on it
-        const train = dx >= l.train[0] && dx <= l.train[1];
-        const engine = train && dx > l.train[1] - 1.2 * l.wide;
+        const car = l.car(dx);
+        const up = { smokebox: 1.5, cab: 2.5, coach: 1.9, coupling: 0.3 };
+        const engine = car === "smokebox" || car === "cab";
         return {
-          h: l.deck + (engine ? 1.9 : train ? 1.5 : 0) * l.k,
+          h: l.deck + (car ? up[car] : 0) * l.k,
           from: l.deck - 0.9,
           inside: true,
-          peak: train ? 0.3 : 0.05,
+          peak: car === "coach" || car === "cab" ? 0.3 : 0.05,
           stem:
             Math.floor(x / l.wide) % 2 === 0
               ? { slot: "stone", w: 0.8 }
               : undefined,
           t: 0.4,
           v: 0.75,
-          wall: train ? "train" : "stone",
-          zone: train ? "train" : "line",
+          wall: engine
+            ? "train"
+            : car === "coach"
+              ? "coach"
+              : car
+                ? "coupling"
+                : "stone",
+          zone: car ?? "line",
         };
       }
       let rise = 0;
@@ -306,20 +353,23 @@ export const himachalSubject: PixelSubject = {
       const dx = column + 0.5 - l.half;
       if (Math.abs(dx) > l.span) continue;
       const z = l.row(dx) + (l.wide - 1) / 2;
-      const train = dx >= l.train[0] && dx <= l.train[1];
+      const car = l.car(dx);
+      const engine = car === "smokebox" || car === "cab";
       const tie = Math.floor(column / l.wide) % 2 === 0;
+      const sleeper = tie ? "tie" : "deck";
+      const tone = engine ? "train" : car === "coach" ? "coach" : sleeper;
       line.push({
         at: [dx, z],
-        dark: train ? "trainDark" : tie ? "tieDark" : "deckDark",
-        light: train ? "trainLight" : tie ? "tieLight" : "deckLight",
+        dark: `${tone}Dark`,
+        light: `${tone}Light`,
         outline: rectPoints(1, l.wide),
       });
-      if (train && !tie) {
+      if (car === "coach" || car === "cab") {
         line.push({
           at: [dx, z],
           dark: "roofDark",
           light: "roofLight",
-          outline: rectPoints(0.6, l.wide * 0.6),
+          outline: rectPoints(0.5, l.wide * 0.5),
         });
       }
     }
@@ -352,6 +402,19 @@ export const himachalSubject: PixelSubject = {
   },
   eyePiece: apple,
   things: [
+    ...(
+      [
+        ["dark", "funnel"],
+        ["light", "funnelPale"],
+      ] as const
+    ).map(([on, slot]) => ({
+      on,
+      where: "inside" as const,
+      zone: "smokebox",
+      share: 0,
+      count: (size: number) => Math.max(1, Math.round(size / 29)) ** 2,
+      make: funnel(slot),
+    })),
     {
       on: "dark",
       where: "inside",
