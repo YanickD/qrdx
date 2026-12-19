@@ -48,6 +48,7 @@ export const HERO_IDS = [
   "hot-air-balloons",
   "castle",
   "rocket",
+  "treasure-island",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -531,6 +532,16 @@ export const HERO_CHOICES = {
       sky: "none",
     },
   },
+  "treasure-island": {
+    colours: ["lagoon", "ocean", "jungle", "rum", "sunset", "dusk"],
+    frames: ["fine"],
+    defaults: {
+      colour: "lagoon",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
 } as const satisfies Record<
   HeroId,
   {
@@ -600,6 +611,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "hot-air-balloons",
   "castle",
   "rocket",
+  "treasure-island",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

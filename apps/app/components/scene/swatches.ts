@@ -362,4 +362,12 @@ export const SWATCHES: Record<
     ember: ["#a2263a", "#f7f1e3", "#3262d8"],
     field: ["#166242", "#f7f1e3", "#dc3228"],
   },
+  "treasure-island": {
+    lagoon: ["#12626e", "#f7f1e3", "#f6b81a"],
+    ocean: ["#243a7e", "#f7f1e3", "#f6b81a"],
+    jungle: ["#166242", "#f7f1e3", "#f6b81a"],
+    rum: ["#9a4a0e", "#f7f1e3", "#b8def8"],
+    sunset: ["#9a2a56", "#f7f1e3", "#f6b81a"],
+    dusk: ["#7a308e", "#f7f1e3", "#f6b81a"],
+  },
 };

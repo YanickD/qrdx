@@ -50,6 +50,7 @@ import { samosaSubject } from "@/components/scene/scenes/samosa";
 import { sunflowerSubject } from "@/components/scene/scenes/sunflower";
 import { sweetsSubject } from "@/components/scene/scenes/sweets";
 import { tokyoSubject } from "@/components/scene/scenes/tokyo";
+import { treasureIslandSubject } from "@/components/scene/scenes/treasure-island";
 import { treeSubject } from "@/components/scene/scenes/tree";
 import { weddingSubject } from "@/components/scene/scenes/wedding";
 
@@ -104,6 +105,7 @@ const SUBJECTS: PixelSubject[] = [
   hotAirBalloonsSubject,
   castleSubject,
   rocketSubject,
+  treasureIslandSubject,
 ];
 
 const LINKS = [

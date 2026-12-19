@@ -2045,6 +2045,10 @@
       "rocket": {
         "name": "Rocket",
         "line": "A rocket on its pad seen from above, drawn with the code's own squares in one colour family: the round pad with a striped rim and a ring marked on it, the rocket in the middle as a white round with a coloured nose and four fins, the gantry beside it with its arm reaching across, and the flame trench running out to one side; at an angle the rocket stands tall on its white body beside the gantry's open frame."
+      },
+      "treasure-island": {
+        "name": "Treasure island",
+        "line": "A made-up island in a round of sea seen from above, drawn with the code's own squares in one colour family: sand all round a patch of green, an open chest of gold in the middle, palms as green stars, a red X marked on the sand and a ship in the cove with its two white sails; at an angle the chest stands open with a glint over its gold, the palms rise on their trunks and the ship rides beside the shore."
       }
     },
     "editor": {
@@ -2436,6 +2440,14 @@
           "nebula": "Nebula",
           "ember": "Ember red",
           "field": "Field green"
+        },
+        "treasure-island": {
+          "lagoon": "Lagoon teal",
+          "ocean": "Ocean blue",
+          "jungle": "Jungle green",
+          "rum": "Rum brown",
+          "sunset": "Sunset",
+          "dusk": "Dusk"
         }
       },
       "frames": {
@@ -2571,6 +2583,9 @@
           "fine": "Fine border"
         },
         "rocket": {
+          "fine": "Fine border"
+        },
+        "treasure-island": {
           "fine": "Fine border"
         }
       }
