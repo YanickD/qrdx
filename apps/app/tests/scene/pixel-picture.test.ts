@@ -35,6 +35,7 @@ import {
 } from "@/components/scene/scenes/pixel-kit";
 import { pizzaSubject } from "@/components/scene/scenes/pizza";
 import { pongalSubject } from "@/components/scene/scenes/pongal";
+import { rajasthanSubject } from "@/components/scene/scenes/rajasthan";
 import { ramenSubject } from "@/components/scene/scenes/ramen";
 import { samosaSubject } from "@/components/scene/scenes/samosa";
 import { sunflowerSubject } from "@/components/scene/scenes/sunflower";
@@ -82,6 +83,7 @@ const SUBJECTS: PixelSubject[] = [
   pongalSubject,
   onamSubject,
   weddingSubject,
+  rajasthanSubject,
 ];
 
 const LINKS = [

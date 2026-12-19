@@ -2001,6 +2001,10 @@
       "banyan": {
         "name": "Banyan",
         "line": "An ancient banyan seen from above, drawn with the code's own squares in one colour family: a crown far wider than it is tall, a great middle mass with boughs reaching out to the sides, figs and parakeets in the leaves, a woven cot in the open, water pots in the shade and a water pot in each finder eye; at an angle the crown is a low broad roof on a thick trunk, with roots hanging to the ground and a brick platform round the trunk."
+      },
+      "rajasthan": {
+        "name": "Rajasthan hill fort",
+        "line": "A desert fort seen from above as a plan, drawn with the code's own squares in one colour family, the light squares its sand, with an eight-sided wall and round bastions round a courtyard, a palace and a tank of water, dunes rippling round the hill, camels and a tie-dyed cloth spread to dry; at an angle the fort stands on its hill with its bastions and palace towers."
       }
     },
     "editor": {
@@ -2304,6 +2308,14 @@
           "teal": "Teal",
           "plum": "Plum",
           "ink": "Ink"
+        },
+        "rajasthan": {
+          "sandstone": "Sandstone",
+          "rose": "Rose city",
+          "indigo": "Blue city",
+          "saffron": "Saffron",
+          "emerald": "Emerald",
+          "dusk": "Dusk"
         }
       },
       "frames": {
@@ -2406,6 +2418,9 @@
           "fine": "Fine border"
         },
         "banyan": {
+          "fine": "Fine border"
+        },
+        "rajasthan": {
           "fine": "Fine border"
         }
       }
