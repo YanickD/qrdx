@@ -11,14 +11,14 @@ import {
 } from "./pixel-kit";
 
 /**
- * Bonsai: a grove of three small trees in one tray seen from above, drawn
- * with the code's own modules. Every dark module is a tile in one family
- * (juniper greens by default); the light modules under the trees are their
- * pale leaves. Three clouds of foliage spread over a glazed tray of soil
- * and moss, the roots showing between them, with pebbles on the floor
- * round it and a stack of river stones in each finder eye. At an angle the
- * tray is a low glazed dish and the three trees stand in it at three
- * heights, each crown on its own trunk (see pixel-kit.ts).
+ * Bonsai: one small tree in its tray seen from above, drawn with the
+ * code's own modules. Every dark module is a tile in one family (juniper
+ * greens by default); the light modules under the tree are its pale
+ * leaves. Three pads of foliage spread from one trunk over a glazed tray
+ * of soil and moss, the roots showing at its foot, with pebbles on the
+ * floor round it and a stack of river stones in each finder eye. At an
+ * angle the tray is a glazed dish and the tree stands in it on its one
+ * trunk, the three pads at three heights (see pixel-kit.ts).
  */
 
 const palette = (
@@ -33,8 +33,12 @@ const palette = (
   border,
   things: {
     leaf,
+    leafLow: new THREE.Color(leaf)
+      .lerp(new THREE.Color(family[2]), 0.3)
+      .getHex(),
     leafHi: 0xff_ff_f4,
     leafDark: family[2],
+    leafDeep: family[1],
     leafWall: family[2],
     glazeDark: 0x1e_46_8a,
     glazeLight: 0xc4_d8_f8,
@@ -184,36 +188,60 @@ function band(
   ];
 }
 
-/** The tray and the tree's three clouds for a code's size (x right, z towards you). */
+/** The tray, the trunk and the tree's three pads for a code's size (x right, z towards you). */
 function layout(size: number) {
   const half = size / 2;
+  const f = half / 14.5;
   const wide = half * 0.56;
   const deep = half * 0.36;
   const rim = Math.max(1, half * 0.075);
-  const cloud = (x: number, z: number, r: number, top: number) => ({
-    x: half * x,
-    z: half * z,
-    r: half * r,
+  const pad = (x: number, z: number, r: number, top: number) => ({
+    x: f * x,
+    z: f * z,
+    r: f * r,
     top: size * top,
-    outline: starPoints(9, half * r, half * r * 0.8),
+    outline: starPoints(9, f * r, f * r * 0.84),
   });
   return {
     half,
+    f,
     k: (size / 29) ** 0.8,
+    trayZ: f * 0.2,
     tray: roundRect(wide, deep, rim * 1.6),
     bed: roundRect(wide - rim, deep - rim, rim),
-    foot: [half * 0.04, half * 0.2] as const,
-    // Two lower trees at either side, the tallest behind
-    clouds: [
-      cloud(-0.36, 0.1, 0.25, 0.2),
-      cloud(0.38, 0.0, 0.23, 0.27),
-      cloud(0.0, -0.22, 0.3, 0.4),
+    // The one trunk: a square of modules round this point
+    trunk: { x: f * 0.5, z: f * 0.5, w: f * 0.75 },
+    // The pads from the lowest to the highest: left and low, right and
+    // higher, the top one over the trunk
+    pads: [
+      pad(-3.2, 2.8, 3.0, 0.2),
+      pad(3.9, -1.9, 3.0, 0.29),
+      pad(-0.6, -1.6, 3.5, 0.4),
     ],
     moss: [
-      [-half * 0.2, half * 0.26, half * 0.12],
-      [half * 0.34, half * 0.24, half * 0.1],
+      [f * 5.0, f * 2.6, f * 1.5],
+      [f * 1.0, f * 3.7, f * 1.1],
     ] as [number, number, number][],
+    roots: [
+      [f * 3.4, f * 3.2],
+      [f * 0.6, f * 4.1],
+      [f * 4.3, f * 0.9],
+    ] as [number, number][],
   };
+}
+
+type Layout = ReturnType<typeof layout>;
+type Pad = Layout["pads"][number];
+
+/** The pad a module of the trunk carries: the trunk goes up through all three. */
+function trunkPad(l: Layout, dx: number, dz: number): Pad | undefined {
+  const t = l.trunk;
+  if (Math.abs(dx - t.x) > t.w || Math.abs(dz - t.z) > t.w) return;
+  const right = dx > t.x;
+  const near = dz > t.z;
+  if (near && !right) return l.pads[0];
+  if (right && !near) return l.pads[1];
+  return l.pads[2];
 }
 
 export const bonsaiSubject: PixelSubject = {
@@ -230,8 +258,10 @@ export const bonsaiSubject: PixelSubject = {
   ],
   slots: {
     leaf: "pale",
+    leafLow: "pale",
     leafHi: "pale",
     leafDark: "bright",
+    leafDeep: "base",
     leafWall: "free",
     glazeDark: "bright",
     glazeLight: "pale",
@@ -251,38 +281,57 @@ export const bonsaiSubject: PixelSubject = {
   },
   plan: (size) => {
     const l = layout(size);
+    const thick = 1.25 * l.k;
+    const leaves = (c: Pad, d: number, stem: boolean) => {
+      // A pad of foliage: nearly flat, on the trunk
+      const h = c.top * (1 - 0.1 * Math.min(1, d / c.r) ** 2);
+      return {
+        h,
+        from: h - thick,
+        inside: true,
+        peak: 0.3,
+        stem: stem ? { slot: "trunk", w: 1 } : undefined,
+        t: c === l.pads[2] ? 0.95 : 0.6,
+        v: c === l.pads[2] ? 1 : 0.86,
+        wall: "leafWall",
+        zone: "cloud",
+      };
+    };
     return ({ dx, dz }) => {
-      for (let i = l.clouds.length - 1; i >= 0; i--) {
-        const c = l.clouds[i] as (typeof l.clouds)[number];
+      const carried = trunkPad(l, dx, dz);
+      if (carried) {
+        return leaves(
+          carried,
+          Math.hypot(dx - carried.x, dz - carried.z),
+          true,
+        );
+      }
+      for (let i = l.pads.length - 1; i >= 0; i--) {
+        const c = l.pads[i] as Pad;
         const d = Math.hypot(dx - c.x, dz - c.z);
         if (d <= c.r && within(c.outline, dx - c.x, -(dz - c.z))) {
-          // A crown of foliage: domed, on its trunk
-          const h = c.top * (1 - 0.22 * (d / c.r) ** 2);
-          // A side tree's trunk leans in: it stands under the inner side of its crown
-          const lx = c.x + Math.sign(l.foot[0] - c.x) * c.r * 0.45;
-          const stem =
-            i === 2
-              ? d < 1 && { slot: "trunk", w: 0.95 }
-              : Math.hypot(dx - lx, dz - c.z) < 0.75 && {
-                  slot: "trunk",
-                  w: 0.6,
-                };
-          return {
-            h,
-            from: h - 1.1,
-            inside: true,
-            peak: 0.3,
-            stem: stem || undefined,
-            t: 0.55 + 0.2 * i,
-            v: 0.82 + 0.09 * i,
-            wall: "leafWall",
-            zone: "cloud",
-          };
+          return leaves(c, d, false);
         }
       }
-      if (within(l.bed, dx, -dz)) {
+      const foot = Math.max(
+        Math.abs(dx - l.trunk.x) - l.trunk.w,
+        Math.abs(dz - l.trunk.z) - l.trunk.w,
+      );
+      if (foot <= l.f) {
+        // The roots spreading at the trunk's foot
         return {
-          h: 0.85 * l.k,
+          h: 2.6 * l.k,
+          inside: true,
+          peak: 0.4,
+          t: 0.2,
+          v: 0.6,
+          wall: "trunk",
+          zone: "root",
+        };
+      }
+      if (within(l.bed, dx, -(dz - l.trayZ))) {
+        return {
+          h: 1.5 * l.k,
           inside: true,
           peak: 0.08,
           t: 0.3,
@@ -291,9 +340,9 @@ export const bonsaiSubject: PixelSubject = {
           zone: "soil",
         };
       }
-      if (within(l.tray, dx, -dz)) {
+      if (within(l.tray, dx, -(dz - l.trayZ))) {
         return {
-          h: 1.2 * l.k,
+          h: 2 * l.k,
           inside: true,
           peak: 0.05,
           t: 0.3,
@@ -307,16 +356,22 @@ export const bonsaiSubject: PixelSubject = {
   },
   inlays: (size) => {
     const l = layout(size);
-    const top = l.clouds[2] as (typeof l.clouds)[number];
+    const t = l.trunk;
+    const foot = t.w + l.f;
     return [
       {
-        at: [0, 0],
+        at: [0, l.trayZ],
         dark: "glazeDark",
         light: "glazeLight",
         outline: l.tray,
         hole: l.bed,
       },
-      { at: [0, 0], dark: "soilDark", light: "soilLight", outline: l.bed },
+      {
+        at: [0, l.trayZ],
+        dark: "soilDark",
+        light: "soilLight",
+        outline: l.bed,
+      },
       ...l.moss.map(
         ([x, z, r]): PixelInlay => ({
           at: [x, z],
@@ -324,35 +379,32 @@ export const bonsaiSubject: PixelSubject = {
           outline: starPoints(7, r, r * 0.8),
         }),
       ),
-      // The roots running between the three trees
-      {
-        at: [0, 0],
-        dark: "barkDark",
-        light: "barkLight",
-        outline: band(
-          [l.foot[0], -l.foot[1]],
-          [top.x, -top.z],
-          Math.max(1, l.half * 0.09),
-        ),
-      },
-      ...l.clouds.slice(0, 2).map(
-        (c): PixelInlay => ({
+      // The roots running out over the soil from the trunk's foot
+      ...l.roots.map(
+        ([x, z]): PixelInlay => ({
           at: [0, 0],
           dark: "barkDark",
           light: "barkLight",
-          outline: band(
-            [l.foot[0], -l.foot[1] * 0.4],
-            [c.x, -c.z],
-            Math.max(0.7, l.half * 0.055),
-          ),
+          outline: band([t.x, -t.z], [x, -z], Math.max(0.7, l.half * 0.055)),
         }),
       ),
-      ...l.clouds.flatMap((c): PixelInlay[] => [
-        { at: [c.x, c.z], dark: "leafDark", light: "leaf", outline: c.outline },
-        // The top of the dome, catching the light
+      {
+        at: [t.x, t.z],
+        dark: "barkDark",
+        light: "barkLight",
+        outline: starPoints(6, foot * 1.3, foot),
+      },
+      ...l.pads.flatMap((c, i): PixelInlay[] => [
+        {
+          at: [c.x, c.z],
+          dark: i === 2 ? "leafDark" : "leafDeep",
+          light: i === 2 ? "leaf" : "leafLow",
+          outline: c.outline,
+        },
+        // The top of the pad, catching the light
         {
           at: [c.x - c.r * 0.12, c.z - c.r * 0.12],
-          light: "leafHi",
+          light: i === 2 ? "leafHi" : "leaf",
           outline: starPoints(7, c.r * 0.42, c.r * 0.34),
         },
       ]),
