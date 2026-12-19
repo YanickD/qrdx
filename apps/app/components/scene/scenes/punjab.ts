@@ -18,8 +18,9 @@ import {
  * yellow rows and green rows turn about. A round brick well stands among
  * them with a channel of water running from it, a red tractor is at work
  * in the rows and embroidered squares lie on the ground outside. At an
- * angle the mustard stands in ridges, the well has a post at each side
- * and the tractor its cab and big rear wheels (see pixel-kit.ts).
+ * angle the mustard stands in tall ridges, the well has a post at each
+ * side and a beam across them, and the tractor has its big rear wheels
+ * and a roof on posts over the seat (see pixel-kit.ts).
  */
 
 const palette = (
@@ -49,6 +50,7 @@ const palette = (
     body: 0xd8_2a_1e,
     roofDark: 0x3a_42_56,
     roofLight: 0xf0_f2_f8,
+    roof: 0x4a_52_6a,
     tyreDark: 0x1e_1e_26,
     tyreLight: 0xc4_c6_d0,
     tyre: 0x2a_2a_32,
@@ -217,6 +219,7 @@ export const punjabSubject: PixelSubject = {
     body: "free",
     roofDark: "bright",
     roofLight: "pale",
+    roof: "free",
     tyreDark: "base",
     tyreLight: "pale",
     tyre: "free",
@@ -236,28 +239,37 @@ export const punjabSubject: PixelSubject = {
       const part = tractorPart(l, dx, dz);
       if (part) {
         const wheel = part === "rear" || part === "front";
+        const h = { rear: 4.4, front: 2.6, cab: 7, bonnet: 3.8 }[part] * l.k;
+        // The cab is a roof on its posts, open underneath
+        const cab = part === "cab";
         return {
-          h: { rear: 2.8, front: 1.4, cab: 4.2, bonnet: 2.2 }[part] * l.k,
+          h,
+          from: cab ? h - 0.8 * l.k : undefined,
           inside: true,
-          peak: part === "cab" ? 0.25 : 0.06,
+          peak: cab ? 0.25 : 0.06,
+          stem: cab ? { slot: "body", w: 0.34 } : undefined,
           t: 0.3,
           v: 0.7,
-          wall: wheel ? "tyre" : "body",
+          wall: wheel ? "tyre" : cab ? "roof" : "body",
           zone: "tractor",
         };
       }
       const d = Math.hypot(dx - w.x, dz - w.z);
       if (d <= w.r) {
-        // The well: a brick wall round the water, a post at each side
-        const post = Math.abs(dz - w.z) < 0.5 && d > w.r - 1;
+        // The well: a brick wall round the water, two posts and the beam across them
+        const across = Math.abs(dz - w.z) < 0.5;
+        const post = across && d > w.r - 1;
         const wall = d > w.r * 0.52;
+        const beam = across && !post;
+        const h = (across ? 8.2 : wall ? 3.6 : 1) * l.k;
         return {
-          h: (post ? 5.8 : wall ? 2.3 : 0.7) * l.k,
+          h,
+          from: beam ? h - 0.8 * l.k : undefined,
           inside: true,
-          peak: 0.05,
+          peak: beam ? 0.3 : 0.05,
           t: 0.5,
           v: 0.8,
-          wall: post ? "wood" : "brick",
+          wall: across ? "wood" : "brick",
           zone: wall ? "well" : "water",
         };
       }
@@ -269,9 +281,9 @@ export const punjabSubject: PixelSubject = {
         // The rows: mustard in flower, then green, turn about
         const yellow = Math.floor((dz + 0.5 + l.row * 40) / l.row) % 2 === 0;
         return {
-          h: (yellow ? 1.6 : 0.45) * l.k,
+          h: (yellow ? 3 : 1) * l.k,
           inside: true,
-          peak: yellow ? 0.3 : 0.1,
+          peak: yellow ? 0.55 : 0.2,
           t: yellow ? 0.8 : 0.3,
           v: yellow ? 0.95 : 0.7,
           wall: yellow ? "mustard" : "leaf",
