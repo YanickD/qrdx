@@ -14,12 +14,13 @@ import {
 /**
  * Thali of sweets: a silver thali seen from above, drawn with the code's
  * own modules. Every dark module is a tile in one family (saffron ambers
- * by default). A heap of laddoos stands in the middle, toned by each
- * module it crosses, and the thali is shared out in three parts round it:
- * jalebis, gulab jamuns and diamonds of barfi with silver leaf, each over
- * a block of modules, with rose petals and pistachios between. A laddoo
- * stands in each finder eye. At an angle the laddoos are a stepped heap
- * inside the thali's raised rim (see pixel-kit.ts).
+ * by default). Seven sweets are laid out in it, each toned by the modules
+ * it crosses: a big laddoo in the middle and, round it, a jalebi, a
+ * diamond of pistachio barfi, a gulab jamun, a square of coconut barfi, a
+ * peda and a diamond of kaju katli, with rose petals and pistachios
+ * between. A laddoo stands in each finder eye. At an angle each sweet
+ * stands at its own height in its own colour inside the thali's raised
+ * rim (see pixel-kit.ts).
  */
 
 const palette = (
@@ -36,19 +37,31 @@ const palette = (
     silverDark: 0x56_5e_6c,
     silverLight: 0xdc_e0_e8,
     silverWall: 0xb0_b6_c0,
-    heapDark: 0xb0_6a_0a,
-    heapLight: 0xff_d8_78,
-    heapPale: 0xff_ea_b4,
-    heapWall: 0xe8_9a_1e,
-    partDark: 0x48_50_5e,
-    partLight: 0xd4_d8_e2,
-    jalebi: 0xb8_56_0a,
-    jalebiPale: 0xff_b0_52,
-    jamun: 0x5a_22_10,
-    syrup: 0x8a_3e_16,
-    barfi: 0xe6_f4_c8,
-    barfiRose: 0xff_dc_e4,
+    laddooDark: 0xa8_5e_08,
+    laddooLight: 0xff_cf_6e,
+    laddooWall: 0xee_9a_1a,
+    jalebiDark: 0xb0_46_06,
+    jalebiLight: 0xff_b4_5c,
+    jalebiWall: 0xf0_7a_14,
+    jamunDark: 0x4a_1c_0e,
+    jamunLight: 0xea_b0_8c,
+    jamunWall: 0x7a_30_16,
+    barfiDark: 0x2e_62_1e,
+    barfiLight: 0xd2_f0_b0,
+    barfiWall: 0x8a_c4_5a,
+    pinkDark: 0x9a_1e_52,
+    pinkLight: 0xff_c6_dc,
+    pinkWall: 0xf0_7a_a8,
+    pedaDark: 0x8a_5e_0a,
+    pedaLight: 0xff_ee_a8,
+    pedaWall: 0xf2_d2_6a,
+    katliDark: 0x7a_4e_12,
+    katliLight: 0xff_e2_a6,
+    katliWall: 0xee_e4_cc,
+    leafDark: 0x4a_52_62,
     leaf: 0xf6_f8_fc,
+    pistaDark: 0x2a_56_14,
+    pistaLight: 0xc4_ec_96,
     petal,
     petalDeep: petal,
     pista: 0x7a_b8_4a,
@@ -97,25 +110,6 @@ const PALETTES: Record<string, PixelPalette> = {
   ),
 };
 
-const COIL = new THREE.TorusGeometry(0.66, 0.13, 5, 16).rotateX(Math.PI / 2);
-const COIL_IN = new THREE.TorusGeometry(0.34, 0.12, 5, 12).rotateX(Math.PI / 2);
-const COIL_DOT = new THREE.CylinderGeometry(0.12, 0.12, 0.2, 6);
-const JAMUN = new THREE.IcosahedronGeometry(0.78, 1);
-const SYRUP = new THREE.CylinderGeometry(0.92, 0.92, 0.08, 12);
-const DIAMOND: [number, number][] = [
-  [0, 0.92],
-  [0.6, 0],
-  [0, -0.92],
-  [-0.6, 0],
-];
-const BARFI = new THREE.ExtrudeGeometry(
-  new THREE.Shape(DIAMOND.map(([x, y]) => new THREE.Vector2(x, y))),
-  { depth: 0.42, bevelEnabled: false },
-).rotateX(-Math.PI / 2);
-const LEAF = new THREE.ExtrudeGeometry(
-  new THREE.Shape(DIAMOND.map(([x, y]) => new THREE.Vector2(x * 0.5, y * 0.5))),
-  { depth: 0.03, bevelEnabled: false },
-).rotateX(-Math.PI / 2);
 const PETAL = new THREE.OctahedronGeometry(1, 0).scale(0.26, 0.06, 0.4);
 const PISTA = new THREE.OctahedronGeometry(1, 0).scale(0.14, 0.1, 0.24);
 const BALL = new THREE.IcosahedronGeometry(1.36, 1);
@@ -133,44 +127,6 @@ function laddoo(m: PixelMaterials): THREE.Object3D {
   return group;
 }
 
-/** A jalebi: two coils and its middle, over a block of four modules. */
-const jalebi =
-  (slot: string) =>
-  (m: PixelMaterials, rand: () => number): THREE.Object3D => {
-    const tone = m[slot] as THREE.Material;
-    const group = new THREE.Group();
-    group.add(
-      pixelPart(COIL, tone, [0, 0.14, 0]),
-      pixelPart(COIL_IN, tone, [0, 0.16, 0]),
-      pixelPart(COIL_DOT, tone, [0, 0.1, 0]),
-    );
-    group.rotation.y = rand() * Math.PI * 2;
-    return group;
-  };
-
-/** A gulab jamun in its syrup, over four dark modules. */
-function jamun(m: PixelMaterials): THREE.Object3D {
-  const group = new THREE.Group();
-  group.add(
-    pixelPart(SYRUP, m.syrup as THREE.Material, [0, 0.04, 0]),
-    pixelPart(JAMUN, m.jamun as THREE.Material, [0, 0.74, 0]),
-  );
-  return group;
-}
-
-/** A diamond of barfi with silver leaf, over four light modules. */
-const barfi =
-  (slot: string) =>
-  (m: PixelMaterials, rand: () => number): THREE.Object3D => {
-    const group = new THREE.Group();
-    group.add(
-      pixelPart(BARFI, m[slot] as THREE.Material, [0, 0, 0]),
-      pixelPart(LEAF, m.leaf as THREE.Material, [0, 0.43, 0]),
-    );
-    group.rotation.y = rand() < 0.5 ? 0 : Math.PI / 2;
-    return group;
-  };
-
 const single =
   (geometry: THREE.BufferGeometry, slot: string, y: number) =>
   (m: PixelMaterials, rand: () => number) => {
@@ -179,23 +135,129 @@ const single =
     return mesh;
   };
 
-/** The thali, its rim and the heap of laddoos for a code's size. */
+type Piece = {
+  /** Its middle, from the thali's middle */
+  x: number;
+  z: number;
+  /** Its outline round its own middle (y away from you) */
+  outline: [number, number][];
+  /** A part left open (the jalebi's coil) */
+  hole?: [number, number][];
+  /** Its height at its middle, and how far it falls to its edge (a ball) */
+  tall: number;
+  dome: number;
+  reach: number;
+  tone: string;
+  /** What lies on top of it, at its middle */
+  top?: { tone: string; outline: [number, number][] };
+};
+
+/** A square stood on its corner, `w` across and `d` deep. */
+const lozenge = (w: number, d: number): [number, number][] => [
+  [w, 0],
+  [0, d],
+  [-w, 0],
+  [0, -d],
+];
+
+/** The thali, its rim and the seven sweets laid out in it, for a code's size. */
 function layout(size: number) {
   const half = size / 2;
-  return {
-    thali: half * 0.72,
-    rim: Math.max(1.5, size * 0.055),
-    heap: half * 0.27,
-    k: (size / 29) ** 0.8,
+  const k = (size / 29) ** 0.8;
+  const thali = half * 0.72;
+  const rim = Math.max(1.5, size * 0.055);
+  const r = half * 0.165;
+  const ring = half * 0.4;
+  const at = (i: number) => {
+    const a = -Math.PI / 2 + (i / 6) * Math.PI * 2;
+    return { x: Math.cos(a) * ring, z: Math.sin(a) * ring };
   };
+  const pieces: Piece[] = [
+    // A big laddoo in the middle
+    {
+      x: 0,
+      z: 0,
+      outline: discPoints(r * 1.12, 20),
+      tall: 4.4 * k,
+      dome: 0.5,
+      reach: r * 1.12,
+      tone: "laddoo",
+      top: { tone: "pista", outline: lozenge(r * 0.2, r * 0.34) },
+    },
+    // Round it: a jalebi, barfi, a gulab jamun, coconut barfi, a peda, kaju katli
+    {
+      ...at(0),
+      outline: discPoints(r, 18),
+      hole: discPoints(r * 0.42, 12),
+      tall: 0.95 * k,
+      dome: 0,
+      reach: r,
+      tone: "jalebi",
+    },
+    {
+      ...at(1),
+      outline: lozenge(r * 1.12, r * 0.86),
+      tall: 1.7 * k,
+      dome: 0,
+      reach: r * 1.12,
+      tone: "barfi",
+      top: { tone: "leaf", outline: lozenge(r * 0.5, r * 0.38) },
+    },
+    {
+      ...at(2),
+      outline: discPoints(r * 0.94, 18),
+      tall: 3 * k,
+      dome: 0.5,
+      reach: r * 0.94,
+      tone: "jamun",
+    },
+    {
+      ...at(3),
+      outline: rectPoints(r * 1.7, r * 1.7),
+      tall: 1.9 * k,
+      dome: 0,
+      reach: r * 1.25,
+      tone: "pink",
+      top: { tone: "leaf", outline: rectPoints(r * 0.8, r * 0.8) },
+    },
+    {
+      ...at(4),
+      outline: discPoints(r * 0.98, 18),
+      tall: 1.5 * k,
+      dome: 0.2,
+      reach: r * 0.98,
+      tone: "peda",
+      top: { tone: "pista", outline: discPoints(r * 0.3, 8) },
+    },
+    {
+      ...at(5),
+      outline: lozenge(r * 0.86, r * 1.12),
+      tall: 1.2 * k,
+      dome: 0,
+      reach: r * 1.12,
+      tone: "katli",
+      top: { tone: "leaf", outline: lozenge(r * 0.38, r * 0.5) },
+    },
+  ];
+  return { thali, rim, k, pieces };
 }
 
-/** The thali's three parts, by the angle round its middle. */
-const PARTS = ["jalebi", "jamun", "barfi"] as const;
-const partAt = (theta: number) =>
-  PARTS[
-    Math.floor((((theta + Math.PI * 2.5) % (Math.PI * 2)) / (Math.PI * 2)) * 3)
-  ] as string;
+/** Whether a point lies inside an outline. */
+function within(
+  outline: readonly (readonly [number, number])[],
+  x: number,
+  y: number,
+): boolean {
+  let inside = false;
+  for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) {
+    const [xi, yi] = outline[i] as readonly [number, number];
+    const [xj, yj] = outline[j] as readonly [number, number];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
 
 export const sweetsSubject: PixelSubject = {
   id: "sweets",
@@ -213,19 +275,31 @@ export const sweetsSubject: PixelSubject = {
     silverDark: "bright",
     silverLight: "pale",
     silverWall: "free",
-    heapDark: "bright",
-    heapLight: "pale",
-    heapPale: "pale",
-    heapWall: "free",
-    partDark: "base",
-    partLight: "pale",
-    jalebi: "bright",
-    jalebiPale: "pale",
-    jamun: "base",
-    syrup: "bright",
-    barfi: "pale",
-    barfiRose: "pale",
+    laddooDark: "base",
+    laddooLight: "pale",
+    laddooWall: "free",
+    jalebiDark: "base",
+    jalebiLight: "pale",
+    jalebiWall: "free",
+    jamunDark: "base",
+    jamunLight: "pale",
+    jamunWall: "free",
+    barfiDark: "base",
+    barfiLight: "pale",
+    barfiWall: "free",
+    pinkDark: "base",
+    pinkLight: "pale",
+    pinkWall: "free",
+    pedaDark: "base",
+    pedaLight: "pale",
+    pedaWall: "free",
+    katliDark: "base",
+    katliLight: "pale",
+    katliWall: "free",
+    leafDark: "base",
     leaf: "pale",
+    pistaDark: "base",
+    pistaLight: "pale",
     petal: "light",
     petalDeep: "dark",
     pista: "light",
@@ -235,8 +309,7 @@ export const sweetsSubject: PixelSubject = {
   },
   plan: (size) => {
     const l = layout(size);
-    const step = Math.max(1.4, l.heap / 3);
-    return ({ r, theta }) => {
+    return ({ dx, dz, r }) => {
       // The cloth round the thali, deepest
       if (r > l.thali) return { h: 0.14, t: 0, v: 0.58 };
       if (r > l.thali - l.rim) {
@@ -251,56 +324,36 @@ export const sweetsSubject: PixelSubject = {
           zone: "rim",
         };
       }
-      if (r <= l.heap) {
-        // The heap of laddoos: three steps, each a laddoo high
-        const tier = 3 - Math.min(2, Math.floor(r / step));
-        return {
-          h: (0.6 + 1.9 * tier) * l.k,
-          inside: true,
-          peak: 0.42,
-          t: 0.7 + 0.1 * tier,
-          v: 0.8 + 0.066 * tier,
-          wall: "heapWall",
-          zone: "heap",
-        };
+      for (const piece of l.pieces) {
+        const px = dx - piece.x;
+        const pz = dz - piece.z;
+        if (
+          within(piece.outline, px, -pz) &&
+          !(piece.hole && within(piece.hole, px, -pz))
+        ) {
+          // One sweet: its own height, its own colour down its sides
+          const out = Math.min(1, Math.hypot(px, pz) / piece.reach);
+          return {
+            h: piece.tall * (1 - piece.dome * out ** 2),
+            inside: true,
+            peak: piece.dome > 0 ? 0.3 : 0.06,
+            t: 0.7,
+            v: 0.9,
+            wall: `${piece.tone}Wall`,
+            zone: "sweet",
+          };
+        }
       }
-      // The thali's floor, in its three parts
-      const zone = partAt(theta);
-      return {
-        h: 0.42 * l.k,
-        inside: true,
-        lift: 0,
-        t: zone === "jamun" ? 0.25 : zone === "jalebi" ? 0.95 : 0.6,
-        v: zone === "barfi" ? 0.8 : 1,
-        zone,
-      };
+      // The thali's floor
+      return { h: 0.42 * l.k, inside: true, lift: 0, t: 0.5, zone: "floor" };
     };
   },
   inlays: (size) => {
     const l = layout(size);
     const floor = l.thali - l.rim;
-    const step = Math.max(1.4, l.heap / 3);
-    // The lines between the thali's three parts
-    const lines: PixelInlay[] = [0, 1, 2].map((i) => {
-      const a = -Math.PI / 2 + (i / 3) * Math.PI * 2;
-      const mid = (l.heap + floor) / 2;
-      return {
-        at: [Math.cos(a) * mid, Math.sin(a) * mid],
-        dark: "partDark",
-        light: "partLight",
-        outline: rectPoints(floor - l.heap, Math.max(0.3, size * 0.011)).map(
-          ([x, y]) =>
-            [
-              x * Math.cos(a) + y * Math.sin(a),
-              -x * Math.sin(a) + y * Math.cos(a),
-            ] as const,
-        ),
-      };
-    });
     return [
       // The thali, where the modules are light
       { at: [0, 0], light: "thaliLight", outline: discPoints(floor, 40) },
-      ...lines,
       // The rim: an unbroken ring of silver
       {
         at: [0, 0],
@@ -309,79 +362,48 @@ export const sweetsSubject: PixelSubject = {
         outline: discPoints(l.thali, 44),
         hole: discPoints(floor, 44),
       },
-      // The heap of laddoos, step by step
-      ...[l.heap, step * 2, step].map(
-        (reach, i): PixelInlay => ({
-          at: [0, 0],
-          dark: "heapDark",
-          light: i === 1 ? "heapPale" : "heapLight",
-          outline: starPoints(10 - i * 2, reach, reach * 0.9),
-        }),
-      ),
+      // The sweets, each in its own two tones, and what lies on top of each
+      ...l.pieces.flatMap((piece): PixelInlay[] => [
+        {
+          at: [piece.x, piece.z],
+          dark: `${piece.tone}Dark`,
+          light: `${piece.tone}Light`,
+          outline: piece.outline,
+          hole: piece.hole,
+        },
+        ...(piece.top
+          ? [
+              {
+                at: [piece.x, piece.z] as const,
+                dark: `${piece.top.tone}Dark`,
+                light: piece.top.tone === "leaf" ? "leaf" : "pistaLight",
+                outline: piece.top.outline,
+              },
+            ]
+          : []),
+      ]),
     ];
   },
   eyePiece: laddoo,
   things: [
     {
-      on: "dark",
-      where: "inside",
-      zone: "jamun",
-      share: 0,
-      span: 2,
-      count: (size) => Math.round(size * 0.2),
-      make: jamun,
-    },
-    {
-      on: "dark",
-      where: "inside",
-      zone: "jalebi",
-      share: 0,
-      span: 2,
-      count: (size) => Math.round(size * 0.2),
-      make: jalebi("jalebi"),
-    },
-    {
-      on: "light",
-      where: "inside",
-      zone: "jalebi",
-      share: 0,
-      span: 2,
-      count: (size) => Math.round(size * 0.14),
-      make: jalebi("jalebiPale"),
-    },
-    {
-      on: "light",
-      where: "inside",
-      zone: "barfi",
-      share: 0,
-      span: 2,
-      count: (size) => Math.round(size * 0.14),
-      make: barfi("barfi"),
-    },
-    {
-      on: "light",
-      where: "inside",
-      zone: "jamun",
-      share: 0,
-      span: 2,
-      count: (size) => Math.round(size * 0.1),
-      make: barfi("barfiRose"),
-    },
-    {
       on: "light",
       where: "any",
+      zone: "floor",
       share: 0.8,
       make: single(PETAL, "petal", 0.07),
     },
     {
       on: "dark",
       where: "any",
+      zone: "floor",
       share: 0.6,
       make: single(PETAL, "petalDeep", 0.07),
     },
     {
       on: "light",
       where: "inside",
+      zone: "floor",
       share: 0.4,
       make: single(PISTA, "pista", 0.1),
     },
