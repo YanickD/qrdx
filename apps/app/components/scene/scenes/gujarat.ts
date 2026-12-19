@@ -17,7 +17,8 @@ import {
  * the flights of steps go down to green water at the middle; an embroidered
  * band set with small round mirrors runs round the top, and kites fly over
  * the ground outside. At an angle the well is a stone block cut down in
- * steps to its water, a kiosk at each corner, and the kites stand on their
+ * tall steps to its water, the side nearest you cut low so the flights
+ * across it show, a kiosk at each corner, and the kites stand on their
  * strings (see pixel-kit.ts).
  */
 
@@ -31,10 +32,10 @@ const palette = (
   eye,
   border,
   things: {
-    stepDark: 0xc8_62_14,
+    stepDark: 0xa8_4e_10,
     stepLight: 0xff_f2_d4,
     treadDark: 0x4a_22_08,
-    treadLight: 0xe8_b4_72,
+    treadLight: 0xf8_dc_ae,
     stone: 0xe0_a0_5a,
     stoneDeep: 0xc0_7a_3a,
     waterDark: 0x0e_6a_5a,
@@ -171,7 +172,7 @@ const RINGS = 7;
 /** The well for a code's size (x right, z towards you). */
 function layout(size: number) {
   const half = size / 2;
-  const reach = half * 0.76;
+  const reach = half * 0.72;
   return {
     half,
     k: (size / 29) ** 0.8,
@@ -193,7 +194,7 @@ export const gujaratSubject: PixelSubject = {
     [-0.2, 0],
   ],
   slots: {
-    stepDark: "bright",
+    stepDark: "base",
     stepLight: "pale",
     treadDark: "bright",
     treadLight: "pale",
@@ -201,7 +202,7 @@ export const gujaratSubject: PixelSubject = {
     stoneDeep: "free",
     waterDark: "bright",
     waterLight: "pale",
-    bandDark: "bright",
+    bandDark: "base",
     bandLight: "pale",
     mirrorDark: "bright",
     mirror: "pale",
@@ -221,7 +222,12 @@ export const gujaratSubject: PixelSubject = {
   },
   plan: (size) => {
     const l = layout(size);
-    const top = 0.8 + (RINGS - 2) * 0.6;
+    const rise = 1.35;
+    const top = 1 + (RINGS - 2) * rise;
+    // The side nearest you is cut low, so the flights across the well show
+    const far = l.reach / Math.SQRT2;
+    const open = (dx: number, dz: number) =>
+      1 - 0.74 * Math.min(1, Math.max(0, (dx + dz) / Math.SQRT2 / far) ** 0.8);
     return ({ dx, dz }) => {
       const ax = Math.abs(dx);
       const az = Math.abs(dz);
@@ -241,11 +247,12 @@ export const gujaratSubject: PixelSubject = {
         };
       }
       const ring = Math.min(RINGS - 1, Math.floor(m / l.w));
+      const cut = (top + 0.4) * open(dx, dz);
       if (ring === RINGS - 1) {
         // The top terrace, a kiosk at each corner
         const kiosk = Math.min(ax, az) < l.w * 0.6;
         return {
-          h: (top + (kiosk ? 2 : 0.3)) * l.k,
+          h: (Math.min(top + 0.4, cut) + (kiosk ? 2.4 : 0)) * l.k,
           inside: true,
           peak: kiosk ? 0.6 : 0.06,
           t: 0.5,
@@ -254,9 +261,9 @@ export const gujaratSubject: PixelSubject = {
           zone: kiosk ? "kiosk" : "band",
         };
       }
-      // A flight of steps: each ring a step lower towards the water
+      // A flight of steps: each ring a tall step lower towards the water
       return {
-        h: (0.8 + (ring - 1) * 0.6) * l.k,
+        h: Math.min(1 + (ring - 1) * rise, cut) * l.k,
         inside: true,
         peak: 0.05,
         t: ring % 2 === 0 ? 0.25 : 0.7,
