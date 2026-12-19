@@ -17,6 +17,7 @@ import { flowers } from "./flowers";
 import { goa } from "./goa";
 import { gujarat } from "./gujarat";
 import { halloween } from "./halloween";
+import { himachal } from "./himachal";
 import { holi } from "./holi";
 import { kashmir } from "./kashmir";
 import { lighthouse } from "./lighthouse";
@@ -81,6 +82,7 @@ export const SCENES = {
   "tamil-nadu": tamilNadu,
   punjab,
   "sikkim-tea": sikkimTea,
+  himachal,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;

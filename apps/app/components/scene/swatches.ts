@@ -330,4 +330,12 @@ export const SWATCHES: Record<
     dusk: ["#662686", "#f7f1e3", "#5ab03a"],
     teal: ["#12626e", "#f7f1e3", "#d83a2a"],
   },
+  himachal: {
+    pine: ["#166242", "#f7f1e3", "#d82a1e"],
+    sky: ["#1a468e", "#f7f1e3", "#d82a1e"],
+    apple: ["#9a2232", "#f7f1e3", "#3a62c8"],
+    earth: ["#864e12", "#f7f1e3", "#d82a1e"],
+    dusk: ["#662686", "#f7f1e3", "#d82a1e"],
+    teal: ["#12626e", "#f7f1e3", "#d82a1e"],
+  },
 };

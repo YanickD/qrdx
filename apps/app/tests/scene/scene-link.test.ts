@@ -203,6 +203,7 @@ describe("the scenes' ids", () => {
       "tamil-nadu",
       "punjab",
       "sikkim-tea",
+      "himachal",
     ]);
     expect(isSceneId(DEFAULT_SCENE)).toBe(true);
     for (const id of SCENE_IDS) expect(SCENES[id].id).toBe(id);

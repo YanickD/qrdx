@@ -24,6 +24,7 @@ import { flowersSubject } from "@/components/scene/scenes/flowers";
 import { goaSubject } from "@/components/scene/scenes/goa";
 import { gujaratSubject } from "@/components/scene/scenes/gujarat";
 import { halloweenSubject } from "@/components/scene/scenes/halloween";
+import { himachalSubject } from "@/components/scene/scenes/himachal";
 import { holiSubject } from "@/components/scene/scenes/holi";
 import { kashmirSubject } from "@/components/scene/scenes/kashmir";
 import { lighthouseSubject } from "@/components/scene/scenes/lighthouse";
@@ -96,6 +97,7 @@ const SUBJECTS: PixelSubject[] = [
   tamilNaduSubject,
   punjabSubject,
   sikkimTeaSubject,
+  himachalSubject,
 ];
 
 const LINKS = [
