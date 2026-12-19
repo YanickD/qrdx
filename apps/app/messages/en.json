@@ -2080,7 +2080,7 @@
       },
       "rocket": {
         "name": "Rocket",
-        "line": "A rocket on its pad seen from above, drawn with the code's own squares in one colour family: the round pad with a striped rim and a ring marked on it, the rocket in the middle as a white round with a coloured nose and four fins, the gantry beside it with its arm reaching across, and the flame trench running out to one side; at an angle the rocket stands tall on its white body beside the gantry's open frame."
+        "line": "A rocket in flight seen in plan, drawn with the code's own squares in one colour family: a coloured nose pointing up the code, a round window in a ring on the white body, a band across it, two swept fins at the tail and the flame streaming behind; at an angle the rocket climbs on a slant, nose highest, with its tail fin standing over the engine and the flame falling away behind."
       },
       "treasure-island": {
         "name": "Treasure island",
