@@ -49,6 +49,15 @@ export const HERO_IDS = [
   "west-bengal",
   "mumbai",
   "jaipur",
+  "paris",
+  "new-york",
+  "tokyo",
+  "london",
+  "carousel",
+  "hot-air-balloons",
+  "castle",
+  "rocket",
+  "treasure-island",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -542,6 +551,96 @@ export const HERO_CHOICES = {
       sky: "none",
     },
   },
+  paris: {
+    colours: ["slate", "garden", "bordeaux", "bronze", "plum", "teal"],
+    frames: ["fine"],
+    defaults: {
+      colour: "slate",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  "new-york": {
+    colours: ["midnight", "brownstone", "hudson", "park", "theatre", "dusk"],
+    frames: ["fine"],
+    defaults: {
+      colour: "midnight",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  tokyo: {
+    colours: ["indigo", "matcha", "sakura", "persimmon", "wisteria", "celadon"],
+    frames: ["fine"],
+    defaults: {
+      colour: "indigo",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  london: {
+    colours: ["thames", "rain", "brick", "park", "ale", "dusk"],
+    frames: ["fine"],
+    defaults: {
+      colour: "thames",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  carousel: {
+    colours: ["plum", "ruby", "night", "meadow", "lagoon", "toffee"],
+    frames: ["fine"],
+    defaults: {
+      colour: "plum",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  "hot-air-balloons": {
+    colours: ["meadow", "sky", "dawn", "harvest", "dusk", "lake"],
+    frames: ["fine"],
+    defaults: {
+      colour: "meadow",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  castle: {
+    colours: ["moss", "royal", "rose", "amber", "plum", "teal"],
+    frames: ["fine"],
+    defaults: {
+      colour: "moss",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  rocket: {
+    colours: ["night", "steel", "mars", "nebula", "ember", "field"],
+    frames: ["fine"],
+    defaults: {
+      colour: "night",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  "treasure-island": {
+    colours: ["lagoon", "ocean", "jungle", "rum", "sunset", "dusk"],
+    frames: ["fine"],
+    defaults: {
+      colour: "lagoon",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
 } as const satisfies Record<
   HeroId,
   {
@@ -612,6 +711,15 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "west-bengal",
   "mumbai",
   "jaipur",
+  "paris",
+  "new-york",
+  "tokyo",
+  "london",
+  "carousel",
+  "hot-air-balloons",
+  "castle",
+  "rocket",
+  "treasure-island",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

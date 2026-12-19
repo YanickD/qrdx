@@ -2049,6 +2049,42 @@
       "jaipur": {
         "name": "Jaipur palace front",
         "line": "A pink palace front of many small windows seen from above as a picture, drawn with the code's own squares in one colour family, the light squares pale pink: five floors, each narrower than the one below, a small window in every bay and a gold dome on the top one, a printed cloth before it, paper kites lying about the sky and block-print flowers on the ground; at an angle the floors step up one behind the other to the crown."
+      },
+      "paris": {
+        "name": "Paris garden",
+        "line": "An iron lattice tower seen from above as its plan, drawn with the code's own squares in one colour family: four legs running in from the corners to two platforms and the spire's point, on a round formal garden of four lawns between gravel walks, ringed by plane trees in autumn gold, with a café table and two chairs; at an angle the tower stands tall on its four legs and the trees on their trunks."
+      },
+      "new-york": {
+        "name": "New York block",
+        "line": "A city block seen from above, drawn with the code's own squares in one colour family: a green park with a pond in the middle and towers round it whose setbacks show as squares inside squares, in limestone, pink brick and blue steel, with lower brick houses, a wooden water tank on one roof and a yellow cab in the street; at an angle the towers step up storey by storey and the tank stands on its legs."
+      },
+      "tokyo": {
+        "name": "Tokyo garden",
+        "line": "A red pagoda seen from above, drawn with the code's own squares in one colour family: its five roofs as squares nested inside squares with four ridges running to a gold point, on a round moss garden among blossom trees, with stepping stones to its door and a white bullet train on a viaduct along the near edge; at an angle the pagoda rises tier by tier, each white storey under its red roof."
+      },
+      "london": {
+        "name": "London river",
+        "line": "A clock tower beside a river seen from above, drawn with the code's own squares in one colour family: the tower's square roof and gold point at the end of a long hall on the paved bank, a bridge over the river with a red double-decker bus on it, a red phone box, trees on the far lawn and raindrops on the ground all round; at an angle the tower rises with its clock face towards you and the bus rides the bridge on its piers."
+      },
+      "carousel": {
+        "name": "Carousel",
+        "line": "A fairground carousel seen from above, drawn with the code's own squares in one colour family: its round canopy in twelve stripes, red and aqua by turns, with a scalloped edge, a gold boss and bulbs round the rim, and the painted horses round it on the platform's boards; at an angle the canopy is a low cone on a mirrored drum and slim gold poles, the horses ride their poles and a painted horse stands in each corner square."
+      },
+      "hot-air-balloons": {
+        "name": "Hot-air balloons",
+        "line": "Three hot-air balloons seen from above as patterned rounds, drawn with the code's own squares in one colour family: one striped red and yellow from its crown, one ringed blue and white, one striped violet and orange under a ring, over a valley that is a patchwork of meadow, wheat, lavender and ploughed fields with bales, sheep and trees; at an angle the three float over the fields, each on its rope, and a small balloon with its basket stands in each corner square."
+      },
+      "castle": {
+        "name": "Castle",
+        "line": "A fairy-tale castle's plan seen from above, drawn with the code's own squares in one colour family: a square wall with a round tower under a pointed roof at each corner, a paved courtyard with the keep in its middle, a ring of water all round and a drawbridge over it; at an angle the towers and the keep rise over the wall, plain banners hang on it and a pennant flies from the keep."
+      },
+      "rocket": {
+        "name": "Rocket",
+        "line": "A rocket on its pad seen from above, drawn with the code's own squares in one colour family: the round pad with a striped rim and a ring marked on it, the rocket in the middle as a white round with a coloured nose and four fins, the gantry beside it with its arm reaching across, and the flame trench running out to one side; at an angle the rocket stands tall on its white body beside the gantry's open frame."
+      },
+      "treasure-island": {
+        "name": "Treasure island",
+        "line": "A made-up island in a round of sea seen from above, drawn with the code's own squares in one colour family: sand all round a patch of green, an open chest of gold in the middle, palms as green stars, a red X marked on the sand and a ship in the cove with its two white sails; at an angle the chest stands open with a glint over its gold, the palms rise on their trunks and the ship rides beside the shore."
       }
     },
     "editor": {
@@ -2448,6 +2484,78 @@
           "emerald": "Emerald",
           "saffron": "Saffron",
           "plum": "Plum"
+        },
+        "paris": {
+          "slate": "Slate blue",
+          "garden": "Garden green",
+          "bordeaux": "Bordeaux",
+          "bronze": "Bronze",
+          "plum": "Plum",
+          "teal": "Teal"
+        },
+        "new-york": {
+          "midnight": "Midnight blue",
+          "brownstone": "Brownstone",
+          "hudson": "River teal",
+          "park": "Park green",
+          "theatre": "Theatre red",
+          "dusk": "Dusk"
+        },
+        "tokyo": {
+          "indigo": "Indigo",
+          "matcha": "Matcha green",
+          "sakura": "Blossom",
+          "persimmon": "Persimmon",
+          "wisteria": "Wisteria",
+          "celadon": "Celadon"
+        },
+        "london": {
+          "thames": "River teal",
+          "rain": "Rain blue",
+          "brick": "Brick red",
+          "park": "Park green",
+          "ale": "Ale brown",
+          "dusk": "Dusk"
+        },
+        "carousel": {
+          "plum": "Plum",
+          "ruby": "Ruby",
+          "night": "Night blue",
+          "meadow": "Meadow green",
+          "lagoon": "Lagoon",
+          "toffee": "Toffee"
+        },
+        "hot-air-balloons": {
+          "meadow": "Meadow green",
+          "sky": "Sky blue",
+          "dawn": "Dawn",
+          "harvest": "Harvest",
+          "dusk": "Dusk",
+          "lake": "Lake teal"
+        },
+        "castle": {
+          "moss": "Moss green",
+          "royal": "Royal blue",
+          "rose": "Rose",
+          "amber": "Amber",
+          "plum": "Plum",
+          "teal": "Teal"
+        },
+        "rocket": {
+          "night": "Night blue",
+          "steel": "Steel teal",
+          "mars": "Mars brown",
+          "nebula": "Nebula",
+          "ember": "Ember red",
+          "field": "Field green"
+        },
+        "treasure-island": {
+          "lagoon": "Lagoon teal",
+          "ocean": "Ocean blue",
+          "jungle": "Jungle green",
+          "rum": "Rum brown",
+          "sunset": "Sunset",
+          "dusk": "Dusk"
         }
       },
       "frames": {
@@ -2586,6 +2694,33 @@
           "fine": "Fine border"
         },
         "jaipur": {
+          "fine": "Fine border"
+        },
+        "paris": {
+          "fine": "Fine border"
+        },
+        "new-york": {
+          "fine": "Fine border"
+        },
+        "tokyo": {
+          "fine": "Fine border"
+        },
+        "london": {
+          "fine": "Fine border"
+        },
+        "carousel": {
+          "fine": "Fine border"
+        },
+        "hot-air-balloons": {
+          "fine": "Fine border"
+        },
+        "castle": {
+          "fine": "Fine border"
+        },
+        "rocket": {
+          "fine": "Fine border"
+        },
+        "treasure-island": {
           "fine": "Fine border"
         }
       }

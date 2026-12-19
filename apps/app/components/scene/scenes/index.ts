@@ -9,6 +9,8 @@ import { bonsai } from "./bonsai";
 import { burger } from "./burger";
 import { cactus } from "./cactus";
 import { cake } from "./cake";
+import { carousel } from "./carousel";
+import { castle } from "./castle";
 import { chai } from "./chai";
 import { delhi } from "./delhi";
 import { diwali } from "./diwali";
@@ -20,25 +22,32 @@ import { gujarat } from "./gujarat";
 import { halloween } from "./halloween";
 import { himachal } from "./himachal";
 import { holi } from "./holi";
+import { hotAirBalloons } from "./hot-air-balloons";
 import { jaipur } from "./jaipur";
 import { kashmir } from "./kashmir";
 import { lighthouse } from "./lighthouse";
+import { london } from "./london";
 import { lotus } from "./lotus";
 import { lunar } from "./lunar";
 import { maple } from "./maple";
 import { monsoon } from "./monsoon";
 import { mumbai } from "./mumbai";
+import { newYork } from "./new-york";
 import { onam } from "./onam";
+import { paris } from "./paris";
 import { pizza } from "./pizza";
 import { pongal } from "./pongal";
 import { punjab } from "./punjab";
 import { rajasthan } from "./rajasthan";
 import { ramen } from "./ramen";
+import { rocket } from "./rocket";
 import { samosa } from "./samosa";
 import { sikkimTea } from "./sikkim-tea";
 import { sunflower } from "./sunflower";
 import { sweets } from "./sweets";
 import { tamilNadu } from "./tamil-nadu";
+import { tokyo } from "./tokyo";
+import { treasureIsland } from "./treasure-island";
 import { tree } from "./tree";
 import type { SceneDefinition } from "./types";
 import { village } from "./village";
@@ -91,6 +100,15 @@ export const SCENES = {
   "west-bengal": westBengal,
   mumbai,
   jaipur,
+  paris,
+  "new-york": newYork,
+  tokyo,
+  london,
+  carousel,
+  "hot-air-balloons": hotAirBalloons,
+  castle,
+  rocket,
+  "treasure-island": treasureIsland,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;
