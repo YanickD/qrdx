@@ -2045,6 +2045,10 @@
       "mumbai": {
         "name": "Mumbai sea front",
         "line": "A bay seen from above, drawn with the code's own squares in one colour family, the light squares pale water: the sea fills the near corner, a sand-coloured promenade curves round it with a string of lamps, a road outside that with a black taxi under a yellow roof, pastel blocks in an arc behind, a stone arch gateway on its apron in the water and a local train on its track along the far edge; at an angle the blocks step up to a middle fin, the gateway stands over its open arch and the lamps stand on their posts."
+      },
+      "jaipur": {
+        "name": "Jaipur palace front",
+        "line": "A pink palace front of many small windows seen from above as a picture, drawn with the code's own squares in one colour family, the light squares pale pink: five floors, each narrower than the one below, a small window in every bay and a gold dome on the top one, a printed cloth before it, paper kites lying about the sky and block-print flowers on the ground; at an angle the floors step up one behind the other to the crown."
       }
     },
     "editor": {
@@ -2436,6 +2440,14 @@
           "coral": "Coral",
           "ochre": "Ochre",
           "teal": "Teal"
+        },
+        "jaipur": {
+          "sky": "Sky blue",
+          "indigo": "Indigo",
+          "teal": "Teal",
+          "emerald": "Emerald",
+          "saffron": "Saffron",
+          "plum": "Plum"
         }
       },
       "frames": {
@@ -2571,6 +2583,9 @@
           "fine": "Fine border"
         },
         "mumbai": {
+          "fine": "Fine border"
+        },
+        "jaipur": {
           "fine": "Fine border"
         }
       }

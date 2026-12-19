@@ -20,6 +20,7 @@ import { gujarat } from "./gujarat";
 import { halloween } from "./halloween";
 import { himachal } from "./himachal";
 import { holi } from "./holi";
+import { jaipur } from "./jaipur";
 import { kashmir } from "./kashmir";
 import { lighthouse } from "./lighthouse";
 import { lotus } from "./lotus";
@@ -89,6 +90,7 @@ export const SCENES = {
   delhi,
   "west-bengal": westBengal,
   mumbai,
+  jaipur,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;
