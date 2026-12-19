@@ -306,4 +306,12 @@ export const SWATCHES: Record<
     plum: ["#7a308e", "#f7f1e3", "#ffdc72"],
     teal: ["#12626e", "#f7f1e3", "#f25a8a"],
   },
+  "new-york": {
+    midnight: ["#223676", "#f7f1e3", "#ffe252"],
+    brownstone: ["#924216", "#f7f1e3", "#ffe252"],
+    hudson: ["#12626e", "#f7f1e3", "#ffe252"],
+    park: ["#166242", "#f7f1e3", "#ffe252"],
+    theatre: ["#9a2a56", "#f7f1e3", "#ffe252"],
+    dusk: ["#7a308e", "#f7f1e3", "#ffe252"],
+  },
 };

@@ -30,6 +30,7 @@ import { lotusSubject } from "@/components/scene/scenes/lotus";
 import { lunarSubject } from "@/components/scene/scenes/lunar";
 import { mapleSubject } from "@/components/scene/scenes/maple";
 import { monsoonSubject } from "@/components/scene/scenes/monsoon";
+import { newYorkSubject } from "@/components/scene/scenes/new-york";
 import { onamSubject } from "@/components/scene/scenes/onam";
 import { parisSubject } from "@/components/scene/scenes/paris";
 import {
@@ -90,6 +91,7 @@ const SUBJECTS: PixelSubject[] = [
   kashmirSubject,
   goaSubject,
   parisSubject,
+  newYorkSubject,
 ];
 
 const LINKS = [

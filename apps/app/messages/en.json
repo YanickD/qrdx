@@ -2017,6 +2017,10 @@
       "paris": {
         "name": "Paris garden",
         "line": "An iron lattice tower seen from above as its plan, drawn with the code's own squares in one colour family: four legs running in from the corners to two platforms and the spire's point, on a round formal garden of four lawns between gravel walks, ringed by plane trees in autumn gold, with a café table and two chairs; at an angle the tower stands tall on its four legs and the trees on their trunks."
+      },
+      "new-york": {
+        "name": "New York block",
+        "line": "A city block seen from above, drawn with the code's own squares in one colour family: a green park with a pond in the middle and towers round it whose setbacks show as squares inside squares, in limestone, pink brick and blue steel, with lower brick houses, a wooden water tank on one roof and a yellow cab in the street; at an angle the towers step up storey by storey and the tank stands on its legs."
       }
     },
     "editor": {
@@ -2352,6 +2356,14 @@
           "bronze": "Bronze",
           "plum": "Plum",
           "teal": "Teal"
+        },
+        "new-york": {
+          "midnight": "Midnight blue",
+          "brownstone": "Brownstone",
+          "hudson": "River teal",
+          "park": "Park green",
+          "theatre": "Theatre red",
+          "dusk": "Dusk"
         }
       },
       "frames": {
@@ -2466,6 +2478,9 @@
           "fine": "Fine border"
         },
         "paris": {
+          "fine": "Fine border"
+        },
+        "new-york": {
           "fine": "Fine border"
         }
       }
