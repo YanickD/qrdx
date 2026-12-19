@@ -1964,7 +1964,7 @@
       },
       "wedding": {
         "name": "Wedding mandap",
-        "line": "A canopy of silk on four flower-wound pillars, with curtains of strung flowers, garlands and tall lamps; the marigolds, roses, jasmine and leaves are the code."
+        "line": "A wedding canopy seen from above, drawn with the code's own squares in one colour family, the light squares of the floor pale, with a square of silk in four panels under a gold edge, flowers at its corners, garlands along its sides and an aisle of petals between two rows of flowers; at an angle the canopy is a tent of silk on four posts."
       },
       "balloons": {
         "name": "Birthday balloons",
@@ -2226,12 +2226,12 @@
           "ink": "Ink"
         },
         "wedding": {
-          "mixed": "Mixed",
           "rose": "Rose",
           "marigold": "Marigold",
           "ivory": "Ivory and gold",
           "peacock": "Peacock",
-          "noir": "Noir"
+          "emerald": "Emerald",
+          "plum": "Plum"
         },
         "balloons": {
           "candy": "Candy",
@@ -2379,9 +2379,7 @@
           "fine": "Fine border"
         },
         "wedding": {
-          "marigold": "Marigold garland",
-          "zari": "Wine silk and gold",
-          "petals": "Rose petals"
+          "fine": "Fine border"
         },
         "balloons": {
           "fine": "Fine border"

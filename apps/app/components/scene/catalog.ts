@@ -311,13 +311,13 @@ export const HERO_CHOICES = {
     },
   },
   wedding: {
-    colours: ["mixed", "rose", "marigold", "ivory", "peacock", "noir"],
-    frames: ["marigold", "zari", "petals"],
+    colours: ["rose", "marigold", "ivory", "peacock", "emerald", "plum"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "marigold",
+      colour: "rose",
+      frame: "fine",
       light: "day",
-      sky: "petals",
+      sky: "none",
     },
   },
   balloons: {
@@ -467,6 +467,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "bonsai",
   "pongal",
   "onam",
+  "wedding",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

@@ -195,12 +195,12 @@ export const SWATCHES: Record<
     ink: ["#283652", "#f7f1e3", "#e06a10"],
   },
   wedding: {
-    mixed: ["#7a3208", "#fffaf0", "#c81e3a"],
-    rose: ["#8a1030", "#fff6f6", "#e04a78"],
-    marigold: ["#7a3208", "#fff8e6", "#f08a1c"],
-    ivory: ["#5a3e10", "#fffcf4", "#e8c870"],
-    peacock: ["#0e3a5a", "#f4fafc", "#0e7a8a"],
-    noir: ["#1e1b1c", "#faf6ee", "#c89a3a"],
+    rose: ["#9e1e46", "#f7f1e3", "#ffde72"],
+    marigold: ["#964a10", "#f7f1e3", "#f08a1c"],
+    ivory: ["#866216", "#f7f1e3", "#e8c870"],
+    peacock: ["#125a76", "#f7f1e3", "#ffde72"],
+    emerald: ["#1a6636", "#f7f1e3", "#ffde72"],
+    plum: ["#662686", "#f7f1e3", "#ffde72"],
   },
   balloons: {
     candy: ["#a81a44", "#f7f1e3", "#2452d0"],
