@@ -40,6 +40,8 @@ const palette = (
       .lerp(new THREE.Color(0xff_ff_ff), 0.55)
       .getHex(),
     silkWall: silk[3],
+    heartDark: 0xc4_14_3a,
+    heartLight: 0xff_8e_ae,
     goldDark: 0x8e_62_08,
     goldLight: 0xff_de_72,
     post: 0xd8_a8_3a,
@@ -134,6 +136,22 @@ const cushion = (top: string) => (m: PixelMaterials) => {
   return group;
 };
 
+/** A heart's outline, `r` from its middle to either side. */
+const heartPoints = (r: number): [number, number][] =>
+  Array.from({ length: 40 }, (_, i) => {
+    const t = (i / 40) * Math.PI * 2;
+    return [
+      (r * 16 * Math.sin(t) ** 3) / 16,
+      (r *
+        (13 * Math.cos(t) -
+          5 * Math.cos(2 * t) -
+          2 * Math.cos(3 * t) -
+          Math.cos(4 * t) +
+          2.5)) /
+        16,
+    ];
+  });
+
 /** The canopy and the aisle for a code's size (x right, z towards you). */
 function layout(size: number) {
   const half = size / 2;
@@ -165,6 +183,8 @@ export const weddingSubject: PixelSubject = {
     silkDeep: "base",
     silkPale: "pale",
     silkWall: "free",
+    heartDark: "bright",
+    heartLight: "pale",
     goldDark: "bright",
     goldLight: "pale",
     post: "free",
@@ -226,22 +246,22 @@ export const weddingSubject: PixelSubject = {
   inlays: (size) => {
     const l = layout(size);
     const s = l.side;
-    // The four panels of the tent, two shades by turns
-    const panels: PixelInlay[] = [0, 1, 2, 3].map((i) => {
-      const a = (i * Math.PI) / 2 + Math.PI / 4;
-      const b = a + Math.PI / 2;
-      const reach = s * Math.SQRT2;
-      return {
+    // The silk roof: one cloth, a band of the deeper silk round it
+    const panels: PixelInlay[] = [
+      {
         at: [0, l.mid],
-        dark: i % 2 === 0 ? "silkDark" : "silkDeep",
-        light: i % 2 === 0 ? "silkLight" : "silkPale",
-        outline: [
-          [0, 0],
-          [Math.cos(a) * reach, Math.sin(a) * reach],
-          [Math.cos(b) * reach, Math.sin(b) * reach],
-        ],
-      };
-    });
+        dark: "silkDeep",
+        light: "silkPale",
+        outline: rectPoints(s * 2, s * 2),
+      },
+      {
+        at: [0, l.mid],
+        dark: "silkDark",
+        light: "silkLight",
+        outline: rectPoints((s - l.edge) * 2, (s - l.edge) * 2),
+        hole: rectPoints((s - l.edge * 2) * 2, (s - l.edge * 2) * 2),
+      },
+    ];
     const blob = l.half * 0.034;
     const garlands: PixelInlay[] = [];
     const swags = 5;
@@ -310,11 +330,12 @@ export const weddingSubject: PixelSubject = {
           outline: starPoints(7, l.edge * 1.5, l.edge * 1.1),
         }),
       ),
+      // A heart worked into the middle of the roof
       {
         at: [0, l.mid],
-        dark: "goldDark",
-        light: "goldLight",
-        outline: starPoints(8, l.edge * 1.5, l.edge * 0.9),
+        dark: "heartDark",
+        light: "heartLight",
+        outline: heartPoints(s * 0.66),
       },
     ];
   },
