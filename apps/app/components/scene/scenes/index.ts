@@ -18,6 +18,7 @@ import { flowers } from "./flowers";
 import { goa } from "./goa";
 import { halloween } from "./halloween";
 import { holi } from "./holi";
+import { hotAirBalloons } from "./hot-air-balloons";
 import { kashmir } from "./kashmir";
 import { lighthouse } from "./lighthouse";
 import { london } from "./london";
@@ -83,6 +84,7 @@ export const SCENES = {
   tokyo,
   london,
   carousel,
+  "hot-air-balloons": hotAirBalloons,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;

@@ -2033,6 +2033,10 @@
       "carousel": {
         "name": "Carousel",
         "line": "A fairground carousel seen from above, drawn with the code's own squares in one colour family: its round canopy in twelve stripes, red and aqua by turns, with a scalloped edge, a gold boss and bulbs round the rim, and the painted horses round it on the platform's boards; at an angle the canopy is a low cone on a mirrored drum and slim gold poles, the horses ride their poles and a painted horse stands in each corner square."
+      },
+      "hot-air-balloons": {
+        "name": "Hot-air balloons",
+        "line": "Three hot-air balloons seen from above as patterned rounds, drawn with the code's own squares in one colour family: one striped red and yellow from its crown, one ringed blue and white, one striped violet and orange under a ring, over a valley that is a patchwork of meadow, wheat, lavender and ploughed fields with bales, sheep and trees; at an angle the three float over the fields, each on its rope, and a small balloon with its basket stands in each corner square."
       }
     },
     "editor": {
@@ -2400,6 +2404,14 @@
           "meadow": "Meadow green",
           "lagoon": "Lagoon",
           "toffee": "Toffee"
+        },
+        "hot-air-balloons": {
+          "meadow": "Meadow green",
+          "sky": "Sky blue",
+          "dawn": "Dawn",
+          "harvest": "Harvest",
+          "dusk": "Dusk",
+          "lake": "Lake teal"
         }
       },
       "frames": {
@@ -2526,6 +2538,9 @@
           "fine": "Fine border"
         },
         "carousel": {
+          "fine": "Fine border"
+        },
+        "hot-air-balloons": {
           "fine": "Fine border"
         }
       }

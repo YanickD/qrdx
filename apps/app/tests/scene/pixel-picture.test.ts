@@ -25,6 +25,7 @@ import { flowersSubject } from "@/components/scene/scenes/flowers";
 import { goaSubject } from "@/components/scene/scenes/goa";
 import { halloweenSubject } from "@/components/scene/scenes/halloween";
 import { holiSubject } from "@/components/scene/scenes/holi";
+import { hotAirBalloonsSubject } from "@/components/scene/scenes/hot-air-balloons";
 import { kashmirSubject } from "@/components/scene/scenes/kashmir";
 import { lighthouseSubject } from "@/components/scene/scenes/lighthouse";
 import { londonSubject } from "@/components/scene/scenes/london";
@@ -98,6 +99,7 @@ const SUBJECTS: PixelSubject[] = [
   tokyoSubject,
   londonSubject,
   carouselSubject,
+  hotAirBalloonsSubject,
 ];
 
 const LINKS = [
