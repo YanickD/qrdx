@@ -42,6 +42,7 @@ import { punjabSubject } from "@/components/scene/scenes/punjab";
 import { rajasthanSubject } from "@/components/scene/scenes/rajasthan";
 import { ramenSubject } from "@/components/scene/scenes/ramen";
 import { samosaSubject } from "@/components/scene/scenes/samosa";
+import { sikkimTeaSubject } from "@/components/scene/scenes/sikkim-tea";
 import { sunflowerSubject } from "@/components/scene/scenes/sunflower";
 import { sweetsSubject } from "@/components/scene/scenes/sweets";
 import { tamilNaduSubject } from "@/components/scene/scenes/tamil-nadu";
@@ -94,6 +95,7 @@ const SUBJECTS: PixelSubject[] = [
   gujaratSubject,
   tamilNaduSubject,
   punjabSubject,
+  sikkimTeaSubject,
 ];
 
 const LINKS = [

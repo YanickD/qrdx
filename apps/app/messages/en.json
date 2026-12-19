@@ -2025,6 +2025,10 @@
       "punjab": {
         "name": "Punjab mustard fields",
         "line": "A round of farmland seen from above, drawn with the code's own squares in one colour family, the light squares mustard in flower: yellow rows and green rows turn about, with a round brick well and its channel of water, a red tractor at work in the rows and embroidered squares on the ground outside; at an angle the mustard stands in ridges, the well has a post at each side and the tractor its cab and big rear wheels."
+      },
+      "sikkim-tea": {
+        "name": "Sikkim tea hill",
+        "line": "A hill of tea terraces seen from above, drawn with the code's own squares in one colour family, the light squares pale leaf: the terraces run round the hill as contour rings, two greens turn about, up to a small red-roofed hut at the top, with two strings of plain coloured pennants running down from it and small firs and red flowers on the ground below; at an angle the hill rises terrace by terrace to the hut and the pennants hang between it and their poles."
       }
     },
     "editor": {
@@ -2376,6 +2380,14 @@
           "leaf": "Leaf green",
           "brick": "Brick",
           "dusk": "Dusk"
+        },
+        "sikkim-tea": {
+          "tea": "Tea green",
+          "mist": "Mist blue",
+          "earth": "Earth",
+          "rhododendron": "Rhododendron",
+          "dusk": "Dusk",
+          "teal": "Teal"
         }
       },
       "frames": {
@@ -2496,6 +2508,9 @@
           "fine": "Fine border"
         },
         "punjab": {
+          "fine": "Fine border"
+        },
+        "sikkim-tea": {
           "fine": "Fine border"
         }
       }
