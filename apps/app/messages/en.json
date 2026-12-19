@@ -2013,6 +2013,10 @@
       "goa": {
         "name": "Goa beach",
         "line": "A beach seen from above, drawn with the code's own squares in one colour family, the light squares pale water and pale sand with the white surf line between them, with a fishing boat and its outrigger off the beach, three umbrellas on the sand and a thatched shack, its tiled terrace and the palms behind them; at an angle the palms stand on their trunks and the umbrellas on their poles."
+      },
+      "gujarat": {
+        "name": "Gujarat stepwell",
+        "line": "A stepwell seen from above, drawn with the code's own squares in one colour family, the light squares its pale stone: square inside square, the steps go down to green water at the middle, inside an embroidered band set with small round mirrors, and kites fly over the ground outside; at an angle the well is a stone block cut down in steps to its water, with a kiosk at each corner and the kites on their strings."
       }
     },
     "editor": {
@@ -2340,6 +2344,14 @@
           "coral": "Coral",
           "night": "Night",
           "lagoon": "Lagoon"
+        },
+        "gujarat": {
+          "sandstone": "Sandstone",
+          "indigo": "Indigo",
+          "rose": "Rose",
+          "emerald": "Emerald",
+          "saffron": "Saffron",
+          "dusk": "Dusk"
         }
       },
       "frames": {
@@ -2451,6 +2463,9 @@
           "fine": "Fine border"
         },
         "goa": {
+          "fine": "Fine border"
+        },
+        "gujarat": {
           "fine": "Fine border"
         }
       }

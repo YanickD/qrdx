@@ -40,6 +40,7 @@ export const HERO_IDS = [
   "rajasthan",
   "kashmir",
   "goa",
+  "gujarat",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -443,6 +444,16 @@ export const HERO_CHOICES = {
       sky: "none",
     },
   },
+  gujarat: {
+    colours: ["sandstone", "indigo", "rose", "emerald", "saffron", "dusk"],
+    frames: ["fine"],
+    defaults: {
+      colour: "sandstone",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
 } as const satisfies Record<
   HeroId,
   {
@@ -504,6 +515,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "rajasthan",
   "kashmir",
   "goa",
+  "gujarat",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 
