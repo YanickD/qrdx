@@ -45,6 +45,7 @@ import { pizzaSubject } from "@/components/scene/scenes/pizza";
 import { pongalSubject } from "@/components/scene/scenes/pongal";
 import { rajasthanSubject } from "@/components/scene/scenes/rajasthan";
 import { ramenSubject } from "@/components/scene/scenes/ramen";
+import { rocketSubject } from "@/components/scene/scenes/rocket";
 import { samosaSubject } from "@/components/scene/scenes/samosa";
 import { sunflowerSubject } from "@/components/scene/scenes/sunflower";
 import { sweetsSubject } from "@/components/scene/scenes/sweets";
@@ -102,6 +103,7 @@ const SUBJECTS: PixelSubject[] = [
   carouselSubject,
   hotAirBalloonsSubject,
   castleSubject,
+  rocketSubject,
 ];
 
 const LINKS = [

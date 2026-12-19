@@ -2041,6 +2041,10 @@
       "castle": {
         "name": "Castle",
         "line": "A fairy-tale castle's plan seen from above, drawn with the code's own squares in one colour family: a square wall with a round tower under a pointed roof at each corner, a paved courtyard with the keep in its middle, a ring of water all round and a drawbridge over it; at an angle the towers and the keep rise over the wall, plain banners hang on it and a pennant flies from the keep."
+      },
+      "rocket": {
+        "name": "Rocket",
+        "line": "A rocket on its pad seen from above, drawn with the code's own squares in one colour family: the round pad with a striped rim and a ring marked on it, the rocket in the middle as a white round with a coloured nose and four fins, the gantry beside it with its arm reaching across, and the flame trench running out to one side; at an angle the rocket stands tall on its white body beside the gantry's open frame."
       }
     },
     "editor": {
@@ -2424,6 +2428,14 @@
           "amber": "Amber",
           "plum": "Plum",
           "teal": "Teal"
+        },
+        "rocket": {
+          "night": "Night blue",
+          "steel": "Steel teal",
+          "mars": "Mars brown",
+          "nebula": "Nebula",
+          "ember": "Ember red",
+          "field": "Field green"
         }
       },
       "frames": {
@@ -2556,6 +2568,9 @@
           "fine": "Fine border"
         },
         "castle": {
+          "fine": "Fine border"
+        },
+        "rocket": {
           "fine": "Fine border"
         }
       }

@@ -34,6 +34,7 @@ import { pizza } from "./pizza";
 import { pongal } from "./pongal";
 import { rajasthan } from "./rajasthan";
 import { ramen } from "./ramen";
+import { rocket } from "./rocket";
 import { samosa } from "./samosa";
 import { sunflower } from "./sunflower";
 import { sweets } from "./sweets";
@@ -87,6 +88,7 @@ export const SCENES = {
   carousel,
   "hot-air-balloons": hotAirBalloons,
   castle,
+  rocket,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;
