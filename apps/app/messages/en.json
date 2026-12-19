@@ -2029,6 +2029,10 @@
       "london": {
         "name": "London river",
         "line": "A clock tower beside a river seen from above, drawn with the code's own squares in one colour family: the tower's square roof and gold point at the end of a long hall on the paved bank, a bridge over the river with a red double-decker bus on it, a red phone box, trees on the far lawn and raindrops on the ground all round; at an angle the tower rises with its clock face towards you and the bus rides the bridge on its piers."
+      },
+      "carousel": {
+        "name": "Carousel",
+        "line": "A fairground carousel seen from above, drawn with the code's own squares in one colour family: its round canopy in twelve stripes, red and aqua by turns, with a scalloped edge, a gold boss and bulbs round the rim, and the painted horses round it on the platform's boards; at an angle the canopy is a low cone on a mirrored drum and slim gold poles, the horses ride their poles and a painted horse stands in each corner square."
       }
     },
     "editor": {
@@ -2388,6 +2392,14 @@
           "park": "Park green",
           "ale": "Ale brown",
           "dusk": "Dusk"
+        },
+        "carousel": {
+          "plum": "Plum",
+          "ruby": "Ruby",
+          "night": "Night blue",
+          "meadow": "Meadow green",
+          "lagoon": "Lagoon",
+          "toffee": "Toffee"
         }
       },
       "frames": {
@@ -2511,6 +2523,9 @@
           "fine": "Fine border"
         },
         "london": {
+          "fine": "Fine border"
+        },
+        "carousel": {
           "fine": "Fine border"
         }
       }

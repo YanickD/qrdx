@@ -330,4 +330,12 @@ export const SWATCHES: Record<
     ale: ["#9a4a0e", "#f7f1e3", "#bce0f8"],
     dusk: ["#7a308e", "#f7f1e3", "#ffe26a"],
   },
+  carousel: {
+    plum: ["#7a308e", "#f7f1e3", "#d82622"],
+    ruby: ["#a2263a", "#f7f1e3", "#2ec0b4"],
+    night: ["#243a7e", "#f7f1e3", "#d82622"],
+    meadow: ["#166242", "#f7f1e3", "#d82622"],
+    lagoon: ["#12626e", "#f7f1e3", "#d82622"],
+    toffee: ["#9a4a0e", "#f7f1e3", "#2ec0b4"],
+  },
 };

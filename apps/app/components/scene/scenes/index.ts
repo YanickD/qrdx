@@ -9,6 +9,7 @@ import { bonsai } from "./bonsai";
 import { burger } from "./burger";
 import { cactus } from "./cactus";
 import { cake } from "./cake";
+import { carousel } from "./carousel";
 import { chai } from "./chai";
 import { diwali } from "./diwali";
 import { dosa } from "./dosa";
@@ -81,6 +82,7 @@ export const SCENES = {
   "new-york": newYork,
   tokyo,
   london,
+  carousel,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;
