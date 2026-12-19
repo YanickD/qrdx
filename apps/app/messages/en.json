@@ -2013,6 +2013,10 @@
       "goa": {
         "name": "Goa beach",
         "line": "A beach seen from above, drawn with the code's own squares in one colour family, the light squares pale water and pale sand with the white surf line between them, with a fishing boat and its outrigger off the beach, three umbrellas on the sand and a thatched shack, its tiled terrace and the palms behind them; at an angle the palms stand on their trunks and the umbrellas on their poles."
+      },
+      "paris": {
+        "name": "Paris garden",
+        "line": "An iron lattice tower seen from above as its plan, drawn with the code's own squares in one colour family: four legs running in from the corners to two platforms and the spire's point, on a round formal garden of four lawns between gravel walks, ringed by plane trees in autumn gold, with a café table and two chairs; at an angle the tower stands tall on its four legs and the trees on their trunks."
       }
     },
     "editor": {
@@ -2340,6 +2344,14 @@
           "coral": "Coral",
           "night": "Night",
           "lagoon": "Lagoon"
+        },
+        "paris": {
+          "slate": "Slate blue",
+          "garden": "Garden green",
+          "bordeaux": "Bordeaux",
+          "bronze": "Bronze",
+          "plum": "Plum",
+          "teal": "Teal"
         }
       },
       "frames": {
@@ -2451,6 +2463,9 @@
           "fine": "Fine border"
         },
         "goa": {
+          "fine": "Fine border"
+        },
+        "paris": {
           "fine": "Fine border"
         }
       }

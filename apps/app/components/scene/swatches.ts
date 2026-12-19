@@ -298,4 +298,12 @@ export const SWATCHES: Record<
     night: ["#7a308e", "#f7f1e3", "#ffe462"],
     lagoon: ["#12626e", "#f7f1e3", "#ff9a6a"],
   },
+  paris: {
+    slate: ["#26427e", "#f7f1e3", "#ffdc72"],
+    garden: ["#166242", "#f7f1e3", "#ffdc72"],
+    bordeaux: ["#9a2a56", "#f7f1e3", "#ffdc72"],
+    bronze: ["#9a4a0e", "#f7f1e3", "#f25a8a"],
+    plum: ["#7a308e", "#f7f1e3", "#ffdc72"],
+    teal: ["#12626e", "#f7f1e3", "#f25a8a"],
+  },
 };
