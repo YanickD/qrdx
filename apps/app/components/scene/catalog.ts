@@ -161,11 +161,11 @@ export const HERO_CHOICES = {
     },
   },
   bengaluru: {
-    colours: ["mixed", "gulmohar", "raintree", "jacaranda", "tabebuia", "noir"],
-    frames: ["garden", "stone", "redoxide"],
+    colours: ["raintree", "gulmohar", "jacaranda", "tabebuia", "lake", "dusk"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "garden",
+      colour: "raintree",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -462,6 +462,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "sunflower",
   "cactus",
   "banyan",
+  "bengaluru",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

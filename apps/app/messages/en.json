@@ -1904,7 +1904,7 @@
       },
       "bengaluru": {
         "name": "Bengaluru",
-        "line": "A domed stone hall among rain trees and gulmohar in bloom, with a glasshouse, an auto-rickshaw and a tumbler of filter coffee; the leaves and blossom are the code."
+        "line": "A formal garden seen from above, drawn with the code's own squares in one colour family, the light squares its lawn, with a glasshouse across the middle under a dome, four curved beds of flowers and a ring path round it, and flowering trees in the park outside; at an angle the glasshouse stands as a hall of glass and the trees on their trunks."
       },
       "backwaters": {
         "name": "Kerala backwaters",
@@ -2106,12 +2106,12 @@
           "emerald": "Emerald"
         },
         "bengaluru": {
-          "mixed": "Mixed",
-          "gulmohar": "Gulmohar red",
           "raintree": "Rain tree green",
+          "gulmohar": "Gulmohar red",
           "jacaranda": "Jacaranda",
           "tabebuia": "Pink trumpet",
-          "noir": "Noir"
+          "lake": "Lake",
+          "dusk": "Dusk"
         },
         "backwaters": {
           "mixed": "Mixed",
@@ -2334,9 +2334,7 @@
           "fine": "Fine border"
         },
         "bengaluru": {
-          "garden": "Flower beds",
-          "stone": "Stone balustrade",
-          "redoxide": "Red oxide floor"
+          "fine": "Fine border"
         },
         "backwaters": {
           "coir": "Woven coir",
