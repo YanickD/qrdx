@@ -271,11 +271,11 @@ export const HERO_CHOICES = {
     },
   },
   pongal: {
-    colours: ["mixed", "terracotta", "turmeric", "leaf", "kumkum", "noir"],
-    frames: ["kolam", "toran", "cane"],
+    colours: ["terracotta", "turmeric", "leaf", "kumkum", "cane", "indigo"],
+    frames: ["fine"],
     defaults: {
-      colour: "mixed",
-      frame: "kolam",
+      colour: "terracotta",
+      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -465,6 +465,7 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "bengaluru",
   "backwaters",
   "bonsai",
+  "pongal",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

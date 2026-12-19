@@ -1948,7 +1948,7 @@
       },
       "pongal": {
         "name": "Pongal pot",
-        "line": "A painted clay pot boiling over on a wood fire under tall sugarcane, on a kolam floor; the marigolds, leaves and kolam flowers are the code."
+        "line": "A clay pot boiling over, seen from above on a kolam, drawn with the code's own squares in one colour family, the light squares of the yard pale earth, with froth spilling over the pot's rim, a kolam of crossed squares and dots round it, marigolds and sugarcane at either side; at an angle the pot stands round-shouldered under its froth and the cane stands tall."
       },
       "onam": {
         "name": "Onam flower carpet",
@@ -2194,12 +2194,12 @@
           "slate": "Slate"
         },
         "pongal": {
-          "mixed": "Mixed",
           "terracotta": "Terracotta",
           "turmeric": "Turmeric",
           "leaf": "Leaf green",
           "kumkum": "Kumkum red",
-          "noir": "Noir"
+          "cane": "Sugarcane",
+          "indigo": "Indigo"
         },
         "onam": {
           "mixed": "Mixed",
@@ -2367,9 +2367,7 @@
           "fine": "Fine border"
         },
         "pongal": {
-          "kolam": "Kolam border",
-          "toran": "Mango-leaf string",
-          "cane": "Sugarcane"
+          "fine": "Fine border"
         },
         "onam": {
           "kasavu": "Cream and gold",
