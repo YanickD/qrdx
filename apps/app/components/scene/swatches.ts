@@ -354,4 +354,12 @@ export const SWATCHES: Record<
     mustard: ["#8e620c", "#f7f1e3", "#c83a22"],
     slate: ["#3e4a58", "#f7f1e3", "#c83a22"],
   },
+  mumbai: {
+    dusk: ["#662686", "#f7f1e3", "#1458a8"],
+    slate: ["#3e4a58", "#f7f1e3", "#1458a8"],
+    palm: ["#1a6636", "#f7f1e3", "#1458a8"],
+    coral: ["#9e3232", "#f7f1e3", "#1458a8"],
+    ochre: ["#8e620c", "#f7f1e3", "#1458a8"],
+    teal: ["#12626e", "#f7f1e3", "#e0c082"],
+  },
 };

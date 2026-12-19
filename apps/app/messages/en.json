@@ -2041,6 +2041,10 @@
       "west-bengal": {
         "name": "Bengal courtyard",
         "line": "A floor painting seen from above, drawn with the code's own squares in one colour family, the light squares pale floor: white on a red round floor, a ring of eight petals with a flower of eight more inside it and a terracotta pavilion at its centre, a tram of two cars on its track along the near edge and hibiscus flowers round the floor; at an angle the pavilion's roof bows up to its ridge and droops to its corners over open eaves."
+      },
+      "mumbai": {
+        "name": "Mumbai sea front",
+        "line": "A bay seen from above, drawn with the code's own squares in one colour family, the light squares pale water: the sea fills the near corner, a sand-coloured promenade curves round it with a string of lamps, a road outside that with a black taxi under a yellow roof, pastel blocks in an arc behind, a stone arch gateway on its apron in the water and a local train on its track along the far edge; at an angle the blocks step up to a middle fin, the gateway stands over its open arch and the lamps stand on their posts."
       }
     },
     "editor": {
@@ -2424,6 +2428,14 @@
           "teal": "Pond teal",
           "mustard": "Mustard",
           "slate": "Monsoon slate"
+        },
+        "mumbai": {
+          "dusk": "Dusk plum",
+          "slate": "Monsoon slate",
+          "palm": "Palm green",
+          "coral": "Coral",
+          "ochre": "Ochre",
+          "teal": "Teal"
         }
       },
       "frames": {
@@ -2556,6 +2568,9 @@
           "fine": "Fine border"
         },
         "west-bengal": {
+          "fine": "Fine border"
+        },
+        "mumbai": {
           "fine": "Fine border"
         }
       }

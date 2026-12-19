@@ -26,6 +26,7 @@ import { lotus } from "./lotus";
 import { lunar } from "./lunar";
 import { maple } from "./maple";
 import { monsoon } from "./monsoon";
+import { mumbai } from "./mumbai";
 import { onam } from "./onam";
 import { pizza } from "./pizza";
 import { pongal } from "./pongal";
@@ -87,6 +88,7 @@ export const SCENES = {
   himachal,
   delhi,
   "west-bengal": westBengal,
+  mumbai,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;
