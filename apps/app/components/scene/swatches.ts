@@ -322,4 +322,12 @@ export const SWATCHES: Record<
     wisteria: ["#7a308e", "#f7f1e3", "#ffc2dc"],
     celadon: ["#12626e", "#f7f1e3", "#ffc2dc"],
   },
+  london: {
+    thames: ["#12626e", "#f7f1e3", "#d81e1e"],
+    rain: ["#26427e", "#f7f1e3", "#d81e1e"],
+    brick: ["#9a2a56", "#f7f1e3", "#ffe26a"],
+    park: ["#166242", "#f7f1e3", "#d81e1e"],
+    ale: ["#9a4a0e", "#f7f1e3", "#bce0f8"],
+    dusk: ["#7a308e", "#f7f1e3", "#ffe26a"],
+  },
 };

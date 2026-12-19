@@ -2025,6 +2025,10 @@
       "tokyo": {
         "name": "Tokyo garden",
         "line": "A red pagoda seen from above, drawn with the code's own squares in one colour family: its five roofs as squares nested inside squares with four ridges running to a gold point, on a round moss garden among blossom trees, with stepping stones to its door and a white bullet train on a viaduct along the near edge; at an angle the pagoda rises tier by tier, each white storey under its red roof."
+      },
+      "london": {
+        "name": "London river",
+        "line": "A clock tower beside a river seen from above, drawn with the code's own squares in one colour family: the tower's square roof and gold point at the end of a long hall on the paved bank, a bridge over the river with a red double-decker bus on it, a red phone box, trees on the far lawn and raindrops on the ground all round; at an angle the tower rises with its clock face towards you and the bus rides the bridge on its piers."
       }
     },
     "editor": {
@@ -2376,6 +2380,14 @@
           "persimmon": "Persimmon",
           "wisteria": "Wisteria",
           "celadon": "Celadon"
+        },
+        "london": {
+          "thames": "River teal",
+          "rain": "Rain blue",
+          "brick": "Brick red",
+          "park": "Park green",
+          "ale": "Ale brown",
+          "dusk": "Dusk"
         }
       },
       "frames": {
@@ -2496,6 +2508,9 @@
           "fine": "Fine border"
         },
         "tokyo": {
+          "fine": "Fine border"
+        },
+        "london": {
           "fine": "Fine border"
         }
       }

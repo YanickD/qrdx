@@ -19,6 +19,7 @@ import { halloween } from "./halloween";
 import { holi } from "./holi";
 import { kashmir } from "./kashmir";
 import { lighthouse } from "./lighthouse";
+import { london } from "./london";
 import { lotus } from "./lotus";
 import { lunar } from "./lunar";
 import { maple } from "./maple";
@@ -79,6 +80,7 @@ export const SCENES = {
   paris,
   "new-york": newYork,
   tokyo,
+  london,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;

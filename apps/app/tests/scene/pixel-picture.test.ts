@@ -26,6 +26,7 @@ import { halloweenSubject } from "@/components/scene/scenes/halloween";
 import { holiSubject } from "@/components/scene/scenes/holi";
 import { kashmirSubject } from "@/components/scene/scenes/kashmir";
 import { lighthouseSubject } from "@/components/scene/scenes/lighthouse";
+import { londonSubject } from "@/components/scene/scenes/london";
 import { lotusSubject } from "@/components/scene/scenes/lotus";
 import { lunarSubject } from "@/components/scene/scenes/lunar";
 import { mapleSubject } from "@/components/scene/scenes/maple";
@@ -94,6 +95,7 @@ const SUBJECTS: PixelSubject[] = [
   parisSubject,
   newYorkSubject,
   tokyoSubject,
+  londonSubject,
 ];
 
 const LINKS = [
