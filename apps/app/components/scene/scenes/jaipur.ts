@@ -18,8 +18,9 @@ import {
  * From above the front lies as a picture: five floors, each narrower than
  * the one below, a small window in every bay and a gold dome on the top
  * one. A printed cloth lies before it, kites lie about the sky and
- * block-print flowers dot the ground. At an angle the floors step up one
- * behind the other to the crown (see pixel-kit.ts).
+ * block-print flowers dot the ground. At an angle the floors stand steeply
+ * one above the other to the crown, each face a row of window openings
+ * between pink piers (see pixel-kit.ts).
  */
 
 const palette = (
@@ -37,6 +38,7 @@ const palette = (
     coralLight: 0xff_d6_bc,
     pink: 0xea_84_72,
     pinkDeep: 0xd0_5e_5a,
+    opening: 0x5a_1e_2e,
     winDark: 0x5a_12_28,
     winLight: 0xff_ff_ff,
     domeDark: 0xb8_8a_00,
@@ -189,12 +191,13 @@ export const jaipurSubject: PixelSubject = {
   side: 0.8,
   motif: petals(6, 0.3, 0.5),
   slots: {
-    roseDark: "bright",
+    roseDark: "base",
     roseLight: "pale",
-    coralDark: "bright",
+    coralDark: "base",
     coralLight: "pale",
     pink: "free",
     pinkDeep: "free",
+    opening: "free",
     winDark: "bright",
     winLight: "pale",
     domeDark: "bright",
@@ -222,12 +225,18 @@ export const jaipurSubject: PixelSubject = {
     return ({ dx, dz, x, y }) => {
       const floor = floorAt(l, dx, dz);
       if (floor !== undefined) {
-        // A floor of bays: each a little higher than its neighbour, under a curved top
-        const bay = (Math.floor(dx / l.unit) + floor) % 2 === 0;
+        // A floor of the front: each stands well above the one before it,
+        // and its face is a row of window openings between pink piers
+        const face = (l.front - dz) % l.deep < l.unit;
+        const bay = Math.floor((dx + 40 * l.unit) / l.unit) % 2 === floor % 2;
+        const h = (2.2 + 2.5 * floor + (bay ? 0.35 : 0)) * l.k;
+        const window = face && bay;
         return {
-          h: (1.2 + 1.6 * floor + (bay ? 0.4 : 0)) * l.k,
+          h,
+          from: window ? h - 0.9 * l.k : undefined,
           inside: true,
           peak: bay ? 0.35 : 0.1,
+          stem: window ? { slot: "opening", w: 0.72 } : undefined,
           t: 0.5,
           v: 0.85,
           wall: (x + y) % 2 === 0 ? "pink" : "pinkDeep",
