@@ -40,6 +40,15 @@ export const HERO_IDS = [
   "rajasthan",
   "kashmir",
   "goa",
+  "gujarat",
+  "tamil-nadu",
+  "punjab",
+  "sikkim-tea",
+  "himachal",
+  "delhi",
+  "west-bengal",
+  "mumbai",
+  "jaipur",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -443,6 +452,96 @@ export const HERO_CHOICES = {
       sky: "none",
     },
   },
+  gujarat: {
+    colours: ["sandstone", "indigo", "rose", "emerald", "saffron", "dusk"],
+    frames: ["fine"],
+    defaults: {
+      colour: "sandstone",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  "tamil-nadu": {
+    colours: ["earth", "indigo", "leaf", "plum", "teal", "saffron"],
+    frames: ["fine"],
+    defaults: {
+      colour: "earth",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  punjab: {
+    colours: ["soil", "indigo", "phulkari", "leaf", "brick", "dusk"],
+    frames: ["fine"],
+    defaults: {
+      colour: "soil",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  "sikkim-tea": {
+    colours: ["tea", "mist", "earth", "rhododendron", "dusk", "teal"],
+    frames: ["fine"],
+    defaults: {
+      colour: "tea",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  himachal: {
+    colours: ["pine", "sky", "apple", "earth", "dusk", "teal"],
+    frames: ["fine"],
+    defaults: {
+      colour: "pine",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  delhi: {
+    colours: ["sandstone", "lawn", "indigo", "dusk", "winter", "marigold"],
+    frames: ["fine"],
+    defaults: {
+      colour: "sandstone",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  "west-bengal": {
+    colours: ["leaf", "indigo", "plum", "teal", "mustard", "slate"],
+    frames: ["fine"],
+    defaults: {
+      colour: "leaf",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  mumbai: {
+    colours: ["dusk", "slate", "palm", "coral", "ochre", "teal"],
+    frames: ["fine"],
+    defaults: {
+      colour: "dusk",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
+  jaipur: {
+    colours: ["sky", "indigo", "teal", "emerald", "saffron", "plum"],
+    frames: ["fine"],
+    defaults: {
+      colour: "sky",
+      frame: "fine",
+      light: "day",
+      sky: "none",
+    },
+  },
 } as const satisfies Record<
   HeroId,
   {
@@ -504,6 +603,15 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "rajasthan",
   "kashmir",
   "goa",
+  "gujarat",
+  "tamil-nadu",
+  "punjab",
+  "sikkim-tea",
+  "himachal",
+  "delhi",
+  "west-bengal",
+  "mumbai",
+  "jaipur",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 

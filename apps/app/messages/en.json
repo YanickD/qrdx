@@ -2013,6 +2013,42 @@
       "goa": {
         "name": "Goa beach",
         "line": "A beach seen from above, drawn with the code's own squares in one colour family, the light squares pale water and pale sand with the white surf line between them, with a fishing boat and its outrigger off the beach, three umbrellas on the sand and a thatched shack, its tiled terrace and the palms behind them; at an angle the palms stand on their trunks and the umbrellas on their poles."
+      },
+      "gujarat": {
+        "name": "Gujarat stepwell",
+        "line": "A stepwell seen from above, drawn with the code's own squares in one colour family, the light squares its pale stone: square inside square, the steps go down to green water at the middle, inside an embroidered band set with small round mirrors, and kites fly over the ground outside; at an angle the well is a stone block cut down in steps to its water, with a kiosk at each corner and the kites on their strings."
+      },
+      "tamil-nadu": {
+        "name": "Tamil Nadu tank and tower",
+        "line": "A kolam seen from above, drawn with the code's own squares in one colour family, the light squares its swept ground: white lines make an eight-pointed star round a square tank whose steps go down to the water, with a tall gateway tower in plain stone at its head and banana trees at the sides; at an angle the tower rises tier on tier, the tank is cut down in steps and the trees stand on their trunks."
+      },
+      "punjab": {
+        "name": "Punjab mustard fields",
+        "line": "A round of farmland seen from above, drawn with the code's own squares in one colour family, the light squares mustard in flower: yellow rows and green rows turn about, with a round brick well and its channel of water, a red tractor at work in the rows and embroidered squares on the ground outside; at an angle the mustard stands in ridges, the well has a post at each side and the tractor its cab and big rear wheels."
+      },
+      "sikkim-tea": {
+        "name": "Sikkim tea hill",
+        "line": "A hill of tea terraces seen from above, drawn with the code's own squares in one colour family, the light squares pale leaf: the terraces run round the hill as contour rings, two greens turn about, up to a small red-roofed hut at the top, with two strings of plain coloured pennants running down from it and small firs and red flowers on the ground below; at an angle the hill rises terrace by terrace to the hut and the pennants hang between it and their poles."
+      },
+      "himachal": {
+        "name": "Himachal valley",
+        "line": "A mountain valley seen from above, drawn with the code's own squares in one colour family, the light squares pale meadow: a river comes down from three snow peaks and a railway crosses it on a curving viaduct, its sleepers showing, with a small red train on the line and pines over the meadow; at an angle the peaks rise white at the back, the viaduct stands on its row of piers with the train on top and the pines stand up."
+      },
+      "delhi": {
+        "name": "Delhi garden",
+        "line": "A formal garden seen from above as a plan, drawn with the code's own squares in one colour family, the light squares pale lawn: two channels of water cross at a square pool and cut the lawn in four inside a red stone wall, with flower beds, a fort gate with a turret at each end in the far wall, a tall fluted tower in one quarter and a cycle-rickshaw outside; at an angle the gate stands over its open arch, the tower rises in three stages and cypresses line the lawns."
+      },
+      "west-bengal": {
+        "name": "Bengal courtyard",
+        "line": "A floor painting seen from above, drawn with the code's own squares in one colour family, the light squares pale floor: white on a red round floor, a ring of eight petals with a flower of eight more inside it and a terracotta pavilion at its centre, a tram of two cars on its track along the near edge and hibiscus flowers round the floor; at an angle the pavilion's roof bows up to its ridge and droops to its corners over open eaves."
+      },
+      "mumbai": {
+        "name": "Mumbai sea front",
+        "line": "A bay seen from above, drawn with the code's own squares in one colour family, the light squares pale water: the sea fills the near corner, a sand-coloured promenade curves round it with a string of lamps, a road outside that with a black taxi under a yellow roof, pastel blocks in an arc behind, a stone arch gateway on its apron in the water and a local train on its track along the far edge; at an angle the blocks step up to a middle fin, the gateway stands over its open arch and the lamps stand on their posts."
+      },
+      "jaipur": {
+        "name": "Jaipur palace front",
+        "line": "A pink palace front of many small windows seen from above as a picture, drawn with the code's own squares in one colour family, the light squares pale pink: five floors, each narrower than the one below, a small window in every bay and a gold dome on the top one, a printed cloth before it, paper kites lying about the sky and block-print flowers on the ground; at an angle the floors step up one behind the other to the crown."
       }
     },
     "editor": {
@@ -2340,6 +2376,78 @@
           "coral": "Coral",
           "night": "Night",
           "lagoon": "Lagoon"
+        },
+        "gujarat": {
+          "sandstone": "Sandstone",
+          "indigo": "Indigo",
+          "rose": "Rose",
+          "emerald": "Emerald",
+          "saffron": "Saffron",
+          "dusk": "Dusk"
+        },
+        "tamil-nadu": {
+          "earth": "Red earth",
+          "indigo": "Indigo",
+          "leaf": "Banana leaf",
+          "plum": "Plum",
+          "teal": "Teal",
+          "saffron": "Saffron"
+        },
+        "punjab": {
+          "soil": "Soil",
+          "indigo": "Indigo",
+          "phulkari": "Phulkari pink",
+          "leaf": "Leaf green",
+          "brick": "Brick",
+          "dusk": "Dusk"
+        },
+        "sikkim-tea": {
+          "tea": "Tea green",
+          "mist": "Mist blue",
+          "earth": "Earth",
+          "rhododendron": "Rhododendron",
+          "dusk": "Dusk",
+          "teal": "Teal"
+        },
+        "himachal": {
+          "pine": "Pine green",
+          "sky": "Sky blue",
+          "apple": "Apple red",
+          "earth": "Earth",
+          "dusk": "Dusk",
+          "teal": "Teal"
+        },
+        "delhi": {
+          "sandstone": "Red sandstone",
+          "lawn": "Lawn green",
+          "indigo": "Indigo",
+          "dusk": "Dusk",
+          "winter": "Winter teal",
+          "marigold": "Marigold"
+        },
+        "west-bengal": {
+          "leaf": "Courtyard green",
+          "indigo": "Indigo",
+          "plum": "Plum",
+          "teal": "Pond teal",
+          "mustard": "Mustard",
+          "slate": "Monsoon slate"
+        },
+        "mumbai": {
+          "dusk": "Dusk plum",
+          "slate": "Monsoon slate",
+          "palm": "Palm green",
+          "coral": "Coral",
+          "ochre": "Ochre",
+          "teal": "Teal"
+        },
+        "jaipur": {
+          "sky": "Sky blue",
+          "indigo": "Indigo",
+          "teal": "Teal",
+          "emerald": "Emerald",
+          "saffron": "Saffron",
+          "plum": "Plum"
         }
       },
       "frames": {
@@ -2451,6 +2559,33 @@
           "fine": "Fine border"
         },
         "goa": {
+          "fine": "Fine border"
+        },
+        "gujarat": {
+          "fine": "Fine border"
+        },
+        "tamil-nadu": {
+          "fine": "Fine border"
+        },
+        "punjab": {
+          "fine": "Fine border"
+        },
+        "sikkim-tea": {
+          "fine": "Fine border"
+        },
+        "himachal": {
+          "fine": "Fine border"
+        },
+        "delhi": {
+          "fine": "Fine border"
+        },
+        "west-bengal": {
+          "fine": "Fine border"
+        },
+        "mumbai": {
+          "fine": "Fine border"
+        },
+        "jaipur": {
           "fine": "Fine border"
         }
       }
