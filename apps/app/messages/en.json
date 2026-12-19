@@ -2021,6 +2021,10 @@
       "new-york": {
         "name": "New York block",
         "line": "A city block seen from above, drawn with the code's own squares in one colour family: a green park with a pond in the middle and towers round it whose setbacks show as squares inside squares, in limestone, pink brick and blue steel, with lower brick houses, a wooden water tank on one roof and a yellow cab in the street; at an angle the towers step up storey by storey and the tank stands on its legs."
+      },
+      "tokyo": {
+        "name": "Tokyo garden",
+        "line": "A red pagoda seen from above, drawn with the code's own squares in one colour family: its five roofs as squares nested inside squares with four ridges running to a gold point, on a round moss garden among blossom trees, with stepping stones to its door and a white bullet train on a viaduct along the near edge; at an angle the pagoda rises tier by tier, each white storey under its red roof."
       }
     },
     "editor": {
@@ -2364,6 +2368,14 @@
           "park": "Park green",
           "theatre": "Theatre red",
           "dusk": "Dusk"
+        },
+        "tokyo": {
+          "indigo": "Indigo",
+          "matcha": "Matcha green",
+          "sakura": "Blossom",
+          "persimmon": "Persimmon",
+          "wisteria": "Wisteria",
+          "celadon": "Celadon"
         }
       },
       "frames": {
@@ -2481,6 +2493,9 @@
           "fine": "Fine border"
         },
         "new-york": {
+          "fine": "Fine border"
+        },
+        "tokyo": {
           "fine": "Fine border"
         }
       }

@@ -33,6 +33,7 @@ import { ramen } from "./ramen";
 import { samosa } from "./samosa";
 import { sunflower } from "./sunflower";
 import { sweets } from "./sweets";
+import { tokyo } from "./tokyo";
 import { tree } from "./tree";
 import type { SceneDefinition } from "./types";
 import { village } from "./village";
@@ -77,6 +78,7 @@ export const SCENES = {
   goa,
   paris,
   "new-york": newYork,
+  tokyo,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;

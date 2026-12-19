@@ -314,4 +314,12 @@ export const SWATCHES: Record<
     theatre: ["#9a2a56", "#f7f1e3", "#ffe252"],
     dusk: ["#7a308e", "#f7f1e3", "#ffe252"],
   },
+  tokyo: {
+    indigo: ["#243a7e", "#f7f1e3", "#ffc2dc"],
+    matcha: ["#166242", "#f7f1e3", "#ffc2dc"],
+    sakura: ["#9a2a56", "#f7f1e3", "#ffe26a"],
+    persimmon: ["#9a4a0e", "#f7f1e3", "#ffc2dc"],
+    wisteria: ["#7a308e", "#f7f1e3", "#ffc2dc"],
+    celadon: ["#12626e", "#f7f1e3", "#ffc2dc"],
+  },
 };
