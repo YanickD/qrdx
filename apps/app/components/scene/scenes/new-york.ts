@@ -60,12 +60,16 @@ const palette = (
     houseTrimDark: 0x3c_1e_10,
     houseTrimLight: 0xff_e6_c8,
     house: 0x9a_52_36,
-    tankDark: 0x4a_2e_12,
-    tankLight: 0xff_ea_9e,
+    tankDark: 0x6a_3a_0e,
+    tankLight: 0xf2_c0_82,
+    tankCapDark: 0x2e_1a_0a,
+    tankCapLight: 0xff_ea_c0,
+    glassDark: 0x12_2a_4a,
+    glassLight: 0xc4_e4_fa,
     tank: 0x8a_5a_2e,
     leg: 0x3a_3a_42,
     cabDark: 0x7a_5e_06,
-    cabLight: 0xff_e2_52,
+    cabLight: 0xff_dc_3a,
     cab: 0xf5_c5_18,
     trunk: 0x5a_3a_22,
     crown: 0x2a_6a_22,
@@ -169,7 +173,9 @@ function layout(size: number) {
   const west = park.x0 - street - 1;
   const east = park.x1 + street + 1;
   const north = park.z0 - street - 1;
-  const south = park.z1 + street + 1;
+  // The near street is wide enough for the cab
+  const lane = Math.max(2, c(2));
+  const south = park.z1 + lane + 1;
   const edge = c(9);
   const step = Math.max(1, c(1));
   const buildings: Building[] = [
@@ -232,8 +238,8 @@ function layout(size: number) {
       heights: [0.09, 0.13, 0.16],
     },
   ];
-  const house = buildings[3] as Building;
-  const tank = Math.max(2, c(2));
+  const house = buildings[4] as Building;
+  const tank = Math.max(3, c(3));
   return {
     u,
     k: u ** 0.8,
@@ -248,20 +254,20 @@ function layout(size: number) {
       long: Math.max(1.6, 1.9 * u),
       wide: Math.max(1.1, 1.3 * u),
     },
-    // The water tank: a square of modules on the long house's roof
+    // The water tank: a square of modules on the left house's roof
     tank: {
       x0: house.x0 + step,
       x1: house.x0 + step + tank - 1,
-      z0: house.z0 + step,
-      z1: house.z0 + step + tank - 1,
-      roof: size * 0.1,
+      z0: house.z0 + step + step,
+      z1: house.z0 + step + step + tank - 1,
+      roof: size * 0.18,
     },
-    // The cab: where the two near streets cross
+    // The cab: in the near street, under the park
     cab: {
-      x0: east + 1,
-      x1: east + Math.max(2, c(3)),
-      z0: south + 1,
-      z1: south + street,
+      x0: -c(2),
+      x1: -c(2) + Math.max(4, c(4)) - 1,
+      z0: park.z1 + 1,
+      z1: park.z1 + lane,
     },
   };
 }
@@ -320,6 +326,10 @@ export const newYorkSubject: PixelSubject = {
     house: "free",
     tankDark: "base",
     tankLight: "pale",
+    tankCapDark: "base",
+    tankCapLight: "pale",
+    glassDark: "base",
+    glassLight: "pale",
     tank: "free",
     leg: "free",
     cabDark: "bright",
@@ -339,12 +349,17 @@ export const newYorkSubject: PixelSubject = {
     return ({ dx, dz }) => {
       if (inBox(l.tank, dx, dz)) {
         // The water tank, clear of the roof on its legs
+        const corner =
+          (dx === l.tank.x0 || dx === l.tank.x1) &&
+          (dz === l.tank.z0 || dz === l.tank.z1);
+        const middle =
+          dx > l.tank.x0 && dx < l.tank.x1 && dz > l.tank.z0 && dz < l.tank.z1;
         return {
-          h: l.tank.roof + 2.6 * l.k,
-          from: l.tank.roof + 0.9 * l.k,
+          h: l.tank.roof + (middle ? 4.4 : 3.4) * l.k,
+          from: l.tank.roof + 1.2 * l.k,
           inside: true,
-          peak: 0.5,
-          stem: { slot: "leg", w: 0.22 },
+          peak: middle ? 0.9 : 0.4,
+          stem: corner ? { slot: "leg", w: 0.24 } : undefined,
           t: 0.3,
           v: 0.7,
           wall: "tank",
@@ -371,8 +386,10 @@ export const newYorkSubject: PixelSubject = {
         };
       }
       if (inBox(l.cab, dx, dz)) {
+        // The cab: a long yellow car, its roof over the middle
+        const cabin = dx > l.cab.x0 && dx < l.cab.x1;
         return {
-          h: 1.1 * l.k,
+          h: (cabin ? 2 : 1.3) * l.k,
           inside: true,
           peak: 0.1,
           t: 0.5,
@@ -433,14 +450,39 @@ export const newYorkSubject: PixelSubject = {
           }),
         ),
       ),
-      { ...boxInlay(l.tank), dark: "houseTrimDark", light: "houseTrimLight" },
+      // The water tank: a round wooden tub under a pointed lid
       {
         at: boxInlay(l.tank).at,
         dark: "tankDark",
         light: "tankLight",
-        outline: discPoints((l.tank.x1 - l.tank.x0 + 1) * 0.47, 16),
+        outline: discPoints((l.tank.x1 - l.tank.x0 + 1) * 0.5, 20),
       },
+      {
+        at: boxInlay(l.tank).at,
+        dark: "tankCapDark",
+        light: "tankCapLight",
+        outline: starPoints(
+          8,
+          (l.tank.x1 - l.tank.x0 + 1) * 0.3,
+          (l.tank.x1 - l.tank.x0 + 1) * 0.2,
+        ),
+      },
+      // The cab: yellow, with its two windows and a checked band between
       { ...boxInlay(l.cab), dark: "cabDark", light: "cabLight" },
+      ...[-1, 1].map(
+        (side): PixelInlay => ({
+          at: [
+            boxInlay(l.cab).at[0] + side * (l.cab.x1 - l.cab.x0 + 1) * 0.2,
+            boxInlay(l.cab).at[1],
+          ],
+          dark: "glassDark",
+          light: "glassLight",
+          outline: rectPoints(
+            (l.cab.x1 - l.cab.x0 + 1) * 0.13,
+            (l.cab.z1 - l.cab.z0 + 1) * 0.72,
+          ),
+        }),
+      ),
     ];
   },
   eyePiece: eyeApple,
