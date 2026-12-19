@@ -23,6 +23,7 @@ import { eidSubject } from "@/components/scene/scenes/eid";
 import { flowersSubject } from "@/components/scene/scenes/flowers";
 import { halloweenSubject } from "@/components/scene/scenes/halloween";
 import { holiSubject } from "@/components/scene/scenes/holi";
+import { kashmirSubject } from "@/components/scene/scenes/kashmir";
 import { lighthouseSubject } from "@/components/scene/scenes/lighthouse";
 import { lotusSubject } from "@/components/scene/scenes/lotus";
 import { lunarSubject } from "@/components/scene/scenes/lunar";
@@ -84,6 +85,7 @@ const SUBJECTS: PixelSubject[] = [
   onamSubject,
   weddingSubject,
   rajasthanSubject,
+  kashmirSubject,
 ];
 
 const LINKS = [

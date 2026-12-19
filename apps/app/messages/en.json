@@ -2005,6 +2005,10 @@
       "rajasthan": {
         "name": "Rajasthan hill fort",
         "line": "A desert fort seen from above as a plan, drawn with the code's own squares in one colour family, the light squares its sand, with an eight-sided wall and round bastions round a courtyard, a palace and a tank of water, dunes rippling round the hill, camels and a tie-dyed cloth spread to dry; at an angle the fort stands on its hill with its bastions and palace towers."
+      },
+      "kashmir": {
+        "name": "Kashmir lake",
+        "line": "A mountain lake seen from above, drawn with the code's own squares in one colour family, the light squares its water, with a small boat under a yellow canopy among lotus flowers, a houseboat moored beyond it, snow peaks on the far side and red-leafed trees on the near bank; at an angle the peaks rise white over the water and the trees stand on their trunks."
       }
     },
     "editor": {
@@ -2316,6 +2320,14 @@
           "saffron": "Saffron",
           "emerald": "Emerald",
           "dusk": "Dusk"
+        },
+        "kashmir": {
+          "lake": "Lake blue",
+          "dawn": "Dawn",
+          "pine": "Pine",
+          "saffron": "Saffron",
+          "dusk": "Dusk",
+          "teal": "Teal"
         }
       },
       "frames": {
@@ -2421,6 +2433,9 @@
           "fine": "Fine border"
         },
         "rajasthan": {
+          "fine": "Fine border"
+        },
+        "kashmir": {
           "fine": "Fine border"
         }
       }
