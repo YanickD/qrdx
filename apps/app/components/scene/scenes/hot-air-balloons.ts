@@ -7,7 +7,6 @@ import {
   type PixelSubject,
   pixelPart,
   pixelScene,
-  starPoints,
 } from "./pixel-kit";
 
 /**
