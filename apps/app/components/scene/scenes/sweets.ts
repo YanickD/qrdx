@@ -1,412 +1,501 @@
 import * as THREE from "three";
 import {
-  discPoints,
-  type PixelInlay,
-  type PixelMaterials,
-  type PixelPalette,
-  type PixelSubject,
-  pixelPart,
-  pixelScene,
-  rectPoints,
-} from "./pixel-kit";
+  ballGeometry,
+  circlePoints,
+  coilGeometry,
+  type FoodLook,
+  type FoodSetting,
+  fillDisc,
+  foodScene,
+  liquidTexture,
+  marigoldGeometry,
+  metalTexture,
+  metalTopTexture,
+  pedaGeometry,
+  printTexture,
+  ringHomes,
+  sheetGeometry,
+  trayBody,
+  vesselProfile,
+} from "./organic-food-kit";
+import {
+  foliageMaterial,
+  type LeafPaint,
+  leafCardAtlas,
+  ORGANIC_HERO,
+  ORGANIC_LIGHT,
+  ORGANIC_VIEW,
+} from "./organic-kit";
+import {
+  bodyMaterial,
+  darksWithin,
+  latheBody,
+  lyingCards,
+  pieceMaterial,
+  roundedBlock,
+  shadowed,
+  spacedDarks,
+} from "./organic-solids";
+import type { SceneDefinition } from "./types";
 
 /**
- * Thali of sweets: a silver thali seen from above, drawn with the code's
- * own modules. Every dark module is a tile in one family (saffron ambers
- * by default). Seven sweets are laid out in it, each toned by the modules
- * it crosses: a big laddoo in the middle and, round it, a jalebi, a
- * diamond of pistachio barfi, a gulab jamun, a square of coconut barfi, a
- * peda and a diamond of kaju katli, with rose petals and pistachios
- * between. A laddoo stands in each finder eye. At an angle each sweet
- * stands at its own height in its own colour inside the thali's raised
- * rim (see pixel-kit.ts).
+ * A thali of Indian sweets in the organic look. Seen from straight above
+ * it is a plain code: the dark modules under the thali in a deep sweet
+ * family, the rest a shade apart, the finder eyes their own. At an angle
+ * the tiles pale to stone and a printed cloth lies on them with a metal
+ * thali on it: a pyramid of laddoos at the back, diamonds of barfi with
+ * silver leaf at the left, a heap of jalebi coils at the right and pedas
+ * at the front, katoris of gulab jamun and rasgulla in the side finder
+ * eyes and chopped pistachio in the back one, and marigold heads and
+ * leaves on the cloth. As it turns the cloth and the thali fold
+ * down into the slab and every sweet and flower comes down onto its
+ * module. Festive but calm: nothing moves but the turn.
  */
 
-const palette = (
-  family: PixelPalette["family"],
-  eye: number,
-  border: number,
-  petal: number,
-): PixelPalette => ({
-  family,
-  eye,
-  border,
-  things: {
-    thaliLight: 0xf2_f4_f8,
-    silverDark: 0x56_5e_6c,
-    silverLight: 0xdc_e0_e8,
-    silverWall: 0xb0_b6_c0,
-    laddooDark: 0xa8_5e_08,
-    laddooLight: 0xff_cf_6e,
-    laddooWall: 0xee_9a_1a,
-    jalebiDark: 0xb0_46_06,
-    jalebiLight: 0xff_b4_5c,
-    jalebiWall: 0xf0_7a_14,
-    jamunDark: 0x4a_1c_0e,
-    jamunLight: 0xea_b0_8c,
-    jamunWall: 0x7a_30_16,
-    barfiDark: 0x2e_62_1e,
-    barfiLight: 0xd2_f0_b0,
-    barfiWall: 0x8a_c4_5a,
-    pinkDark: 0x9a_1e_52,
-    pinkLight: 0xff_c6_dc,
-    pinkWall: 0xf0_7a_a8,
-    pedaDark: 0x8a_5e_0a,
-    pedaLight: 0xff_ee_a8,
-    pedaWall: 0xf2_d2_6a,
-    katliDark: 0x7a_4e_12,
-    katliLight: 0xff_e2_a6,
-    katliWall: 0xee_e4_cc,
-    leafDark: 0x4a_52_62,
-    leaf: 0xf6_f8_fc,
-    pistaDark: 0x2a_56_14,
-    pistaLight: 0xc4_ec_96,
-    petal,
-    petalDeep: petal,
-    pista: 0x7a_b8_4a,
-    laddoo: 0xb0_62_0c,
-    nut: 0x3e_6a_1e,
-    cup: 0x7a_1e_2a,
+export const SWEETS_IDS = ["kesar", "pista", "rose"] as const;
+type SweetsId = (typeof SWEETS_IDS)[number];
+
+interface SweetsLook extends FoodLook {
+  /** The cloth: its ground and its print (CSS) */
+  cloth: readonly [string, string];
+  /** The thali's metal: base, light, deep (CSS) */
+  metal: readonly [string, string, string];
+}
+
+const LOOKS: Record<SweetsId, SweetsLook> = {
+  // Saffron browns, a brass thali on a maroon cloth
+  kesar: {
+    canopy: [0x5a_34_10, 0x5e_38_12, 0x56_32_0e, 0x62_3a_14],
+    ground: [0x46_26_1a, 0x4a_28_1c, 0x42_24_18, 0x4e_2a_1e],
+    eye: 0x6a_14_40,
+    flecks: [0xf0_a0_2a],
+    cloth: ["#6e1a26", "#b0663a"],
+    metal: ["#d2a84e", "#f6dc94", "#8a6420"],
+    stone: [0xd6_cc_bc, 0xc8_bd_aa],
+  },
+  // Pistachio greens, a steel thali on a deep green cloth
+  pista: {
+    canopy: [0x2e_44_18, 0x32_48_1a, 0x2a_40_16, 0x36_4c_1c],
+    ground: [0x22_36_1e, 0x26_3a_22, 0x20_32_1c, 0x28_3e_24],
+    eye: 0x6a_14_40,
+    flecks: [0xb8_d8_70],
+    cloth: ["#1e4a3a", "#6a8a4a"],
+    metal: ["#c4c8ce", "#f2f4f6", "#7a8088"],
+    stone: [0xd2_cc_c0, 0xc4_bd_b0],
+  },
+  // Rose and deep plum, a brass thali on a plum cloth
+  rose: {
+    canopy: [0x5e_1a_32, 0x62_1c_36, 0x5a_18_30, 0x66_1e_38],
+    ground: [0x46_18_2a, 0x4a_1a_2e, 0x42_16_28, 0x4e_1c_30],
+    eye: 0x1f_4a_1c,
+    flecks: [0xf0_8a_b0],
+    cloth: ["#4e1a46", "#a0607e"],
+    metal: ["#d2a84e", "#f6dc94", "#8a6420"],
+    stone: [0xd8_cc_c4, 0xca_bc_b4],
+  },
+};
+
+const MARIGOLD_LEAF: LeafPaint = {
+  heart: "#3e7a2a",
+  shape: "oak",
+  tip: "#8ac060",
+  vein: "#c8e8a8",
+};
+
+/** The thali's size and where its floor is, for a code `half` wide. */
+function sizes({ big, grow, half }: FoodSetting) {
+  const cloth = 0.35 * grow;
+  const shape = vesselProfile({
+    depth: 0.8 * grow,
+    foot: 0.56 * half,
+    radius: 0.62 * half,
+    ring: 0.06,
+    round: 0.9,
+    wall: 0.22,
+  });
+  const floor = cloth + shape.inside(0).y;
+  return {
+    cloth,
+    floor,
+    laddoo: 2.3 * big,
+    radius: 0.62 * half,
+    shape,
+    /** The floor's reach, inside the rim */
+    within: shape.inside(0.02).r,
+  };
+}
+
+function sweetsBody(setting: FoodSetting) {
+  const { back, big, grow, half, sides } = setting;
+  const size = sizes(setting);
+  const group = new THREE.Group();
+
+  // ---- A printed cloth over the code
+  const clothMaterial = bodyMaterial(0xff_ff_ff, undefined, 0.92);
+  group.add(
+    trayBody({
+      corner: 1.2 * big,
+      half: half + 0.25,
+      height: size.cloth,
+      material: clothMaterial,
+    }).group,
+  );
+
+  // ---- The thali and its brushed floor
+  const metal = bodyMaterial(0xff_ff_ff, undefined, 0.3);
+  metal.metalness = 0.6;
+  const thali = new THREE.Mesh(latheBody(size.shape.profile, 96), metal);
+  thali.position.y = size.cloth;
+  group.add(thali);
+  const floorMaterial = bodyMaterial(0xff_ff_ff, undefined, 0.3);
+  floorMaterial.metalness = 0.55;
+  group.add(fillDisc(size.within, size.floor + 0.01, floorMaterial, 96));
+
+  // ---- Katoris: gulab jamun and rasgulla in syrup in the side eyes, pistachio in the back one
+  const katori = vesselProfile({
+    depth: 1.3 * grow,
+    foot: 1.4,
+    radius: 2.5,
+    ring: 0.1,
+    round: 0.85,
+    wall: 0.16,
+  });
+  const smalls = [
+    {
+      at: sides[0] as THREE.Vector3,
+      ball: 0x5a_22_0e,
+      fill: ["#b0601e", "#7a3a10"],
+    },
+    {
+      at: sides[1] as THREE.Vector3,
+      ball: 0xf8_f2_e4,
+      fill: ["#f4ecd8", "#e0d4b8"],
+    },
+    { at: back, ball: 0, fill: ["#b4cc5a", "#7a9a34"] },
+  ];
+  const ballShape = new THREE.SphereGeometry(0.5, 20, 14);
+  for (const one of smalls) {
+    const bowl = new THREE.Mesh(latheBody(katori.profile, 48), metal);
+    bowl.position.set(one.at.x, size.cloth, one.at.z);
+    group.add(bowl);
+    const level = katori.inside(0.86);
+    const fill = fillDisc(
+      level.r,
+      size.cloth + level.y,
+      bodyMaterial(
+        0xff_ff_ff,
+        liquidTexture({
+          base: one.fill[0] as string,
+          deep: one.fill[1] as string,
+          specks: one.ball === 0 ? "#4e6a1e" : undefined,
+        }),
+        one.ball === 0 ? 0.8 : 0.15,
+      ),
+    );
+    fill.position.x = one.at.x;
+    fill.position.z = one.at.z;
+    group.add(fill);
+    if (one.ball !== 0) {
+      const sweet = bodyMaterial(
+        one.ball,
+        undefined,
+        one.ball === 0x5a_22_0e ? 0.3 : 0.6,
+      );
+      for (const [k, p] of circlePoints(0.62, 3, 0, 0.5).entries()) {
+        const ball = new THREE.Mesh(ballShape, sweet);
+        const d = 1.25 + 0.08 * k;
+        ball.scale.set(d, d * 0.92, d);
+        ball.position.set(
+          one.at.x + p.x,
+          size.cloth + level.y + 0.15,
+          one.at.z + p.z,
+        );
+        group.add(ball);
+      }
+    }
+  }
+  shadowed(group);
+
+  const maps = new Map<
+    SweetsId,
+    { cloth: THREE.Texture; floor: THREE.Texture; metal: THREE.Texture }
+  >();
+  const paint = (id: SweetsId) => {
+    const look = LOOKS[id];
+    let made = maps.get(id);
+    if (!made) {
+      const cloth = printTexture(look.cloth[0], look.cloth[1], 6);
+      cloth.repeat.set(1 / (9 * big), 1 / (9 * big));
+      made = {
+        cloth,
+        floor: metalTopTexture(...look.metal),
+        metal: metalTexture(...look.metal),
+      };
+      maps.set(id, made);
+    }
+    clothMaterial.map = made.cloth;
+    clothMaterial.needsUpdate = true;
+    metal.map = made.metal;
+    metal.needsUpdate = true;
+    floorMaterial.map = made.floor;
+    floorMaterial.needsUpdate = true;
+  };
+  return {
+    group,
+    paint,
+    tallest: size.floor + 3.2 * size.laddoo,
+  };
+}
+
+const build = foodScene<SweetsId, SweetsLook>({
+  body: sweetsBody,
+  canopy: (setting) => {
+    const { radius } = sizes(setting);
+    return (cell) => cell.r < radius + 0.3;
+  },
+  ids: SWEETS_IDS,
+  looks: LOOKS,
+  pieces(setting, _look, kit) {
+    const { big, grid, half, side, state } = setting;
+    const size = sizes(setting);
+    const { random } = kit;
+    const taken = new Set<number>();
+    const free = (cell: { eye: boolean; index: number }) =>
+      !cell.eye && !taken.has(cell.index);
+    /** A spot on the thali's floor: `share` of the way out towards (x, z) */
+    const toward = (x: number, z: number, share: number) =>
+      new THREE.Vector3(x, 0, z)
+        .normalize()
+        .multiplyScalar(share * size.within);
+    type Pose = ReturnType<typeof kit.pose>;
+    const settle = (
+      at: THREE.Vector3,
+      cell: Parameters<typeof kit.pose>[0],
+      pose: Pose,
+    ) => {
+      taken.add(cell.index);
+      pose.position.x = at.x;
+      pose.position.z = at.z;
+      return pose;
+    };
+
+    // ---- A pyramid of laddoos at the back: six, three, one
+    const D = size.laddoo;
+    const mound = toward(-1, -1, 0.42);
+    const laddoos: Pose[] = [];
+    const rings = [
+      { count: 6, radius: 1.05 * D, y: size.floor },
+      { count: 3, radius: 0.6 * D, y: size.floor + 0.72 * D },
+      { count: 1, radius: 0, y: size.floor + 1.4 * D },
+    ];
+    for (const [i, ring] of rings.entries()) {
+      const points = circlePoints(
+        ring.radius,
+        ring.count,
+        ring.y,
+        i * 0.5,
+        mound.x,
+        mound.z,
+      );
+      for (const { at, cell } of ringHomes(grid, points, free)) {
+        laddoos.push(
+          settle(
+            at,
+            cell,
+            kit.pose(cell, at.y, D, D, 0xf2_a2_26, { jitter: 0, tip: 0.3 }),
+          ),
+        );
+      }
+    }
+    kit.solid(
+      laddoos,
+      ballGeometry("laddoo"),
+      pieceMaterial(state, { roughness: 0.7 }),
+    );
+
+    // ---- Diamonds of barfi at the left, silver leaf on each: cashew and pistachio
+    const block = 2.1 * big;
+    const tray = toward(-1, 1, 0.48);
+    const barfi: Pose[] = [];
+    const leaf: Pose[] = [];
+    const spots: THREE.Vector3[] = [];
+    for (const u of [-1, 0, 1]) {
+      for (const v of [-0.5, 0.5]) {
+        const along = new THREE.Vector3(1, 0, 1)
+          .normalize()
+          .multiplyScalar(u * 1.15 * block);
+        const across = new THREE.Vector3(-1, 0, 1)
+          .normalize()
+          .multiplyScalar(v * 1.15 * block);
+        spots.push(tray.clone().add(along).add(across).setY(size.floor));
+      }
+    }
+    for (const [i, { at, cell }] of ringHomes(grid, spots, free).entries()) {
+      const pose = settle(
+        at,
+        cell,
+        kit.pose(
+          cell,
+          at.y,
+          block,
+          block,
+          i % 3 === 1 ? 0xb4_cc_7a : 0xf2_e4_c8,
+          { jitter: 0, tip: 0 },
+        ),
+      );
+      pose.quaternion.setFromAxisAngle(
+        new THREE.Vector3(0, 1, 0),
+        (random() - 0.5) * 0.12,
+      );
+      barfi.push(pose);
+      const sheet = kit.pose(
+        cell,
+        at.y + 0.45 * block,
+        0.8 * block,
+        1,
+        0xe6_e8_ee,
+        { jitter: 0, tip: 0 },
+      );
+      sheet.position.x = at.x;
+      sheet.position.z = at.z;
+      sheet.quaternion.copy(pose.quaternion);
+      leaf.push(sheet);
+    }
+    kit.solid(
+      barfi,
+      roundedBlock(1, 0.45, 1, 0.1),
+      pieceMaterial(state, { roughness: 0.75 }),
+    );
+    kit.solid(
+      leaf,
+      sheetGeometry(),
+      pieceMaterial(state, { metalness: 0.7, roughness: 0.25 }),
+    );
+
+    // ---- A heap of jalebi at the right, coils lying on coils
+    const heap = toward(1, -1, 0.46);
+    const coils: Pose[] = [];
+    const near = darksWithin(grid, heap.x, heap.z, 0.3 * size.within).filter(
+      free,
+    );
+    const out = (cell: { cx: number; cz: number }) =>
+      Math.hypot(cell.cx - heap.x, cell.cz - heap.z);
+    const picked = spacedDarks(near, 1.6 * big, random, 10).sort(
+      (a, b) => out(a) - out(b),
+    );
+    for (const [i, cell] of picked.entries()) {
+      taken.add(cell.index);
+      // The middle coil on top, the next three on the ring below
+      const layer = i === 0 ? 2 : i < 4 ? 1 : 0;
+      coils.push(
+        kit.pose(
+          cell,
+          size.floor + layer * 0.4 * big,
+          2.9 * big,
+          2.9 * big,
+          0xf0_74_14,
+          {
+            jitter: 0.15,
+            tip: 0.2 + 0.1 * layer,
+          },
+        ),
+      );
+    }
+    kit.solid(coils, coilGeometry(), pieceMaterial(state, { roughness: 0.2 }));
+
+    // ---- Pedas at the front
+    const front = toward(1, 1, 0.5);
+    const pedas: Pose[] = [];
+    const ring = circlePoints(
+      1.15 * 2 * big,
+      5,
+      size.floor,
+      0.3,
+      front.x,
+      front.z,
+    );
+    for (const [i, { at, cell }] of ringHomes(
+      grid,
+      [front.clone().setY(size.floor), ...ring],
+      free,
+    ).entries()) {
+      pedas.push(
+        settle(
+          at,
+          cell,
+          kit.pose(
+            cell,
+            at.y,
+            2 * big,
+            2 * big,
+            i % 2 ? 0xe8_c4_8a : 0xd8_a8_6a,
+            { jitter: 0, tip: 0.05 },
+          ),
+        ),
+      );
+    }
+    kit.solid(pedas, pedaGeometry(), pieceMaterial(state, { roughness: 0.85 }));
+
+    // ---- Marigolds and their leaves on the cloth
+    const cloth = grid.darks.filter(
+      (cell) =>
+        free(cell) &&
+        cell.r > size.radius + 0.9 &&
+        cell.r < half * 0.95 &&
+        cell.edge < 0.95,
+    );
+    const flowers: Pose[] = [];
+    const leaves: typeof cloth = [];
+    for (const [i, cell] of spacedDarks(
+      cloth,
+      2.6 * big,
+      random,
+      Math.round(18 * big),
+    ).entries()) {
+      if (i % 3 === 2) {
+        leaves.push(cell);
+      } else {
+        flowers.push(
+          kit.pose(
+            cell,
+            size.cloth,
+            2.2 * big,
+            2.2 * big,
+            i % 2 ? 0xf8_be_1a : 0xf0_78_10,
+            {
+              tip: 0.12,
+            },
+          ),
+        );
+      }
+    }
+    kit.solid(
+      flowers,
+      marigoldGeometry(),
+      pieceMaterial(state, { roughness: 0.85, vertexColors: true }),
+    );
+    kit.cards(
+      lyingCards({
+        cells: leaves,
+        lift: 0.3,
+        rand: random,
+        size: 2.6 * big,
+        tileOf: kit.tileOf,
+        tones: [0x3e_7a_2a, 0x4a_8a_32, 0x36_6e_26],
+        view: side.toward,
+        y: size.cloth + 0.1,
+      }),
+      foliageMaterial(leafCardAtlas(MARIGOLD_LEAF), state, "card"),
+    );
   },
 });
 
-const PALETTES: Record<string, PixelPalette> = {
-  kesar: palette(
-    [0x4a_24_0c, 0xa0_54_10, 0xb8_86_1a],
-    0x48_20_0a,
-    0xdc_c6_9c,
-    0xf0_4a_7a,
-  ),
-  rose: palette(
-    [0x4a_12_2c, 0x96_1e_46, 0xa8_46_36],
-    0x42_10_26,
-    0xdc_b6_c4,
-    0xf0_5a_8a,
-  ),
-  pista: palette(
-    [0x1e_3c_1c, 0x38_68_22, 0x78_84_20],
-    0x1a_34_18,
-    0xc0_cc_a6,
-    0xf0_4a_7a,
-  ),
-  chocolate: palette(
-    [0x2e_1a_12, 0x58_30_1c, 0x86_54_26],
-    0x28_16_0e,
-    0xd0_c0_ac,
-    0xf0_5a_7a,
-  ),
-  jamun: palette(
-    [0x2c_16_4a, 0x52_22_7a, 0x7a_2a_6e],
-    0x26_12_40,
-    0xc8_b8_d8,
-    0xf0_6a_9a,
-  ),
-  midnight: palette(
-    [0x14_1e_48, 0x1c_34_78, 0x1c_56_86],
-    0x10_18_3c,
-    0xb4_bc_d8,
-    0xf0_4a_7a,
-  ),
-};
-
-const PETAL = new THREE.OctahedronGeometry(1, 0).scale(0.26, 0.06, 0.4);
-const PISTA = new THREE.OctahedronGeometry(1, 0).scale(0.14, 0.1, 0.24);
-const BALL = new THREE.IcosahedronGeometry(1.36, 1);
-const NUT = new THREE.OctahedronGeometry(1, 0).scale(0.3, 0.2, 0.44);
-const CUP = new THREE.CylinderGeometry(1.4, 1.1, 0.6, 12);
-
-/** A laddoo in its paper cup, filling the eye's middle. */
-function laddoo(m: PixelMaterials): THREE.Object3D {
-  const group = new THREE.Group();
-  group.add(
-    pixelPart(CUP, m.cup as THREE.Material, [0, 0.3, 0]),
-    pixelPart(BALL, m.laddoo as THREE.Material, [0, 1.6, 0]),
-    pixelPart(NUT, m.nut as THREE.Material, [0, 2.96, 0]),
-  );
-  return group;
-}
-
-const single =
-  (geometry: THREE.BufferGeometry, slot: string, y: number) =>
-  (m: PixelMaterials, rand: () => number) => {
-    const mesh = pixelPart(geometry, m[slot] as THREE.Material, [0, y, 0]);
-    mesh.rotation.y = rand() * Math.PI * 2;
-    return mesh;
-  };
-
-type Piece = {
-  /** Its middle, from the thali's middle */
-  x: number;
-  z: number;
-  /** Its outline round its own middle (y away from you) */
-  outline: [number, number][];
-  /** A part left open (the jalebi's coil) */
-  hole?: [number, number][];
-  /** Its height at its middle, and how far it falls to its edge (a ball) */
-  tall: number;
-  dome: number;
-  reach: number;
-  tone: string;
-  /** What lies on top of it, at its middle */
-  top?: { tone: string; outline: [number, number][] };
-};
-
-/** A square stood on its corner, `w` across and `d` deep. */
-const lozenge = (w: number, d: number): [number, number][] => [
-  [w, 0],
-  [0, d],
-  [-w, 0],
-  [0, -d],
-];
-
-/** The thali, its rim and the seven sweets laid out in it, for a code's size. */
-function layout(size: number) {
-  const half = size / 2;
-  const k = (size / 29) ** 0.8;
-  const thali = half * 0.72;
-  const rim = Math.max(1.5, size * 0.055);
-  const r = half * 0.165;
-  const ring = half * 0.4;
-  const at = (i: number) => {
-    const a = -Math.PI / 2 + (i / 6) * Math.PI * 2;
-    return { x: Math.cos(a) * ring, z: Math.sin(a) * ring };
-  };
-  const pieces: Piece[] = [
-    // A big laddoo in the middle
-    {
-      x: 0,
-      z: 0,
-      outline: discPoints(r * 1.12, 20),
-      tall: 4.4 * k,
-      dome: 0.5,
-      reach: r * 1.12,
-      tone: "laddoo",
-      top: { tone: "pista", outline: lozenge(r * 0.2, r * 0.34) },
-    },
-    // Round it: a jalebi, barfi, a gulab jamun, coconut barfi, a peda, kaju katli
-    {
-      ...at(0),
-      outline: discPoints(r, 18),
-      hole: discPoints(r * 0.42, 12),
-      tall: 0.95 * k,
-      dome: 0,
-      reach: r,
-      tone: "jalebi",
-    },
-    {
-      ...at(1),
-      outline: lozenge(r * 1.12, r * 0.86),
-      tall: 1.7 * k,
-      dome: 0,
-      reach: r * 1.12,
-      tone: "barfi",
-      top: { tone: "leaf", outline: lozenge(r * 0.5, r * 0.38) },
-    },
-    {
-      ...at(2),
-      outline: discPoints(r * 0.94, 18),
-      tall: 3 * k,
-      dome: 0.5,
-      reach: r * 0.94,
-      tone: "jamun",
-    },
-    {
-      ...at(3),
-      outline: rectPoints(r * 1.7, r * 1.7),
-      tall: 1.9 * k,
-      dome: 0,
-      reach: r * 1.25,
-      tone: "pink",
-      top: { tone: "leaf", outline: rectPoints(r * 0.8, r * 0.8) },
-    },
-    {
-      ...at(4),
-      outline: discPoints(r * 0.98, 18),
-      tall: 1.5 * k,
-      dome: 0.2,
-      reach: r * 0.98,
-      tone: "peda",
-      top: { tone: "pista", outline: discPoints(r * 0.3, 8) },
-    },
-    {
-      ...at(5),
-      outline: lozenge(r * 0.86, r * 1.12),
-      tall: 1.2 * k,
-      dome: 0,
-      reach: r * 1.12,
-      tone: "katli",
-      top: { tone: "leaf", outline: lozenge(r * 0.38, r * 0.5) },
-    },
-  ];
-  return { thali, rim, k, pieces };
-}
-
-/** Whether a point lies inside an outline. */
-function within(
-  outline: readonly (readonly [number, number])[],
-  x: number,
-  y: number,
-): boolean {
-  let inside = false;
-  for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) {
-    const [xi, yi] = outline[i] as readonly [number, number];
-    const [xj, yj] = outline[j] as readonly [number, number];
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
-      inside = !inside;
-    }
-  }
-  return inside;
-}
-
-export const sweetsSubject: PixelSubject = {
+/** The scene: calm light and one soft shadow, a quick soft turn; nothing else moves. */
+export const sweets: SceneDefinition = {
   id: "sweets",
-  palettes: PALETTES,
-  lift: 1,
-  angled: { yaw: 45, pitch: 35, fov: 24, zoom: 1, targetY: 0 },
-  motif: [
-    [0, 0.34],
-    [0.2, 0],
-    [0, -0.34],
-    [-0.2, 0],
-  ],
-  slots: {
-    thaliLight: "pale",
-    silverDark: "bright",
-    silverLight: "pale",
-    silverWall: "free",
-    laddooDark: "base",
-    laddooLight: "pale",
-    laddooWall: "free",
-    jalebiDark: "base",
-    jalebiLight: "pale",
-    jalebiWall: "free",
-    jamunDark: "base",
-    jamunLight: "pale",
-    jamunWall: "free",
-    barfiDark: "base",
-    barfiLight: "pale",
-    barfiWall: "free",
-    pinkDark: "base",
-    pinkLight: "pale",
-    pinkWall: "free",
-    pedaDark: "base",
-    pedaLight: "pale",
-    pedaWall: "free",
-    katliDark: "base",
-    katliLight: "pale",
-    katliWall: "free",
-    leafDark: "base",
-    leaf: "pale",
-    pistaDark: "base",
-    pistaLight: "pale",
-    petal: "light",
-    petalDeep: "dark",
-    pista: "light",
-    laddoo: "base",
-    nut: "base",
-    cup: "base",
-  },
-  plan: (size) => {
-    const l = layout(size);
-    return ({ dx, dz, r }) => {
-      // The cloth round the thali, deepest
-      if (r > l.thali) return { h: 0.14, t: 0, v: 0.58 };
-      if (r > l.thali - l.rim) {
-        // The thali's rim: silver, raised
-        return {
-          h: 1.3 * l.k,
-          inside: true,
-          peak: 0.1,
-          t: 0.3,
-          v: 0.66,
-          wall: "silverWall",
-          zone: "rim",
-        };
-      }
-      for (const piece of l.pieces) {
-        const px = dx - piece.x;
-        const pz = dz - piece.z;
-        if (
-          within(piece.outline, px, -pz) &&
-          !(piece.hole && within(piece.hole, px, -pz))
-        ) {
-          // One sweet: its own height, its own colour down its sides
-          const out = Math.min(1, Math.hypot(px, pz) / piece.reach);
-          return {
-            h: piece.tall * (1 - piece.dome * out ** 2),
-            inside: true,
-            peak: piece.dome > 0 ? 0.3 : 0.06,
-            t: 0.7,
-            v: 0.9,
-            wall: `${piece.tone}Wall`,
-            zone: "sweet",
-          };
-        }
-      }
-      // The thali's floor
-      return { h: 0.42 * l.k, inside: true, lift: 0, t: 0.5, zone: "floor" };
-    };
-  },
-  inlays: (size) => {
-    const l = layout(size);
-    const floor = l.thali - l.rim;
-    return [
-      // The thali, where the modules are light
-      { at: [0, 0], light: "thaliLight", outline: discPoints(floor, 40) },
-      // The rim: an unbroken ring of silver
-      {
-        at: [0, 0],
-        dark: "silverDark",
-        light: "silverLight",
-        outline: discPoints(l.thali, 44),
-        hole: discPoints(floor, 44),
-      },
-      // The sweets, each in its own two tones, and what lies on top of each
-      ...l.pieces.flatMap((piece): PixelInlay[] => [
-        {
-          at: [piece.x, piece.z],
-          dark: `${piece.tone}Dark`,
-          light: `${piece.tone}Light`,
-          outline: piece.outline,
-          hole: piece.hole,
-        },
-        ...(piece.top
-          ? [
-              {
-                at: [piece.x, piece.z] as const,
-                dark: `${piece.top.tone}Dark`,
-                light: piece.top.tone === "leaf" ? "leaf" : "pistaLight",
-                outline: piece.top.outline,
-              },
-            ]
-          : []),
-      ]),
-    ];
-  },
-  eyePiece: laddoo,
-  things: [
-    {
-      on: "light",
-      where: "any",
-      zone: "floor",
-      share: 0.8,
-      make: single(PETAL, "petal", 0.07),
-    },
-    {
-      on: "dark",
-      where: "any",
-      zone: "floor",
-      share: 0.6,
-      make: single(PETAL, "petalDeep", 0.07),
-    },
-    {
-      on: "light",
-      where: "inside",
-      zone: "floor",
-      share: 0.4,
-      make: single(PISTA, "pista", 0.1),
-    },
-  ],
+  limits: { maxW: 1, maxH: 1 },
+  angled: ORGANIC_VIEW,
+  ...ORGANIC_LIGHT,
+  hero: ORGANIC_HERO,
+  build,
 };
-
-export const sweets = pixelScene(sweetsSubject);

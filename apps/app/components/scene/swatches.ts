@@ -109,12 +109,9 @@ export const SWATCHES: Record<
     spicy: ["#5a180e", "#f7f1e3", "#1f3a24"],
   },
   sweets: {
-    kesar: ["#7a4010", "#f7f1e3", "#f04a7a"],
-    rose: ["#7a1a3a", "#f7f1e3", "#ffd878"],
-    pista: ["#2e5420", "#f7f1e3", "#f04a7a"],
-    chocolate: ["#46281a", "#f7f1e3", "#f05a7a"],
-    jamun: ["#421e66", "#f7f1e3", "#ffd878"],
-    midnight: ["#182a62", "#f7f1e3", "#ffd878"],
+    kesar: ["#5a3410", "#f7f1e3", "#6a1440"],
+    pista: ["#2e4418", "#f7f1e3", "#6a1440"],
+    rose: ["#5e1a32", "#f7f1e3", "#1f4a1c"],
   },
   holi: {
     gulal: ["#9a1a5a", "#f7f1e3", "#f8c020"],

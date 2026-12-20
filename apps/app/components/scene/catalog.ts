@@ -256,11 +256,11 @@ export const HERO_CHOICES = {
     },
   },
   sweets: {
-    colours: ["kesar", "rose", "pista", "chocolate", "jamun", "midnight"],
-    frames: ["fine"],
+    colours: ["kesar", "pista", "rose"],
+    frames: ["plain"],
     defaults: {
       colour: "kesar",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -681,7 +681,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "eid",
   "halloween",
   "lunar",
-  "sweets",
   "blossom",
   "monsoon",
   "beach",
@@ -736,6 +735,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "dosa",
   "ramen",
   "burger",
+  "sweets",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 

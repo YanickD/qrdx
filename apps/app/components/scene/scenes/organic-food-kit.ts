@@ -909,6 +909,57 @@ export function weaveTexture(
 }
 
 /**
+ * A block-printed cloth: a plain `ground` with small rosettes of `motif`
+ * set `rows` to a side, every other row shifted half a step, over a fine
+ * weave. Repeats both ways.
+ */
+export function printTexture(
+  ground: string,
+  motif: string,
+  rows = 6,
+): THREE.CanvasTexture {
+  return paintTexture(256, 256, (context) => {
+    context.fillStyle = ground;
+    context.fillRect(0, 0, 256, 256);
+    const step = 256 / rows;
+    const rosette = (x: number, y: number) => {
+      context.fillStyle = motif;
+      for (let k = 0; k < 6; k++) {
+        const a = (k / 6) * Math.PI * 2;
+        context.beginPath();
+        context.ellipse(
+          x + Math.cos(a) * step * 0.13,
+          y + Math.sin(a) * step * 0.13,
+          step * 0.09,
+          step * 0.05,
+          a,
+          0,
+          Math.PI * 2,
+        );
+        context.fill();
+      }
+      context.beginPath();
+      context.arc(x, y, step * 0.05, 0, Math.PI * 2);
+      context.fill();
+    };
+    context.globalAlpha = 0.85;
+    for (let j = 0; j < rows; j++) {
+      for (let i = 0; i < rows; i++) {
+        const x = (i + 0.5 + (j % 2) * 0.5) * step;
+        const y = (j + 0.5) * step;
+        rosette(x, y);
+        if (x > 256 - step * 0.3) rosette(x - 256, y);
+      }
+    }
+    context.globalAlpha = 0.07;
+    context.fillStyle = "#000000";
+    for (let y = 0; y < 256; y += 2) context.fillRect(0, y, 256, 1);
+    for (let x = 0; x < 256; x += 3) context.fillRect(x, 0, 1, 256);
+    context.globalAlpha = 1;
+  });
+}
+
+/**
  * A thin crisp crepe (a dosa, a pancake): golden with a lacy net of
  * browner holes and paler patches. Repeats both ways.
  */
@@ -2152,6 +2203,50 @@ export function biscuitGeometry(tall = 0.2): THREE.LatheGeometry {
     ],
     28,
   );
+}
+
+/** A small round sweet pressed with a thumb (a peda): a soft thick disc with a dimple in its top, about 1 across, standing on y = 0. */
+export function pedaGeometry(): THREE.LatheGeometry {
+  return latheBody(
+    [
+      [0, 0],
+      [0.42, 0],
+      [0.5, 0.12],
+      [0.49, 0.26],
+      [0.42, 0.34],
+      [0.24, 0.36],
+      [0.12, 0.31],
+      [0, 0.3],
+    ],
+    32,
+  );
+}
+
+/**
+ * A flower head of many frilled petals (a marigold): a low dome in rings
+ * of ruffles, about 1 across and 0.4 high, standing on y = 0, coloured
+ * per vertex darker in its folds (give it the petals' tone).
+ */
+export function marigoldGeometry(): THREE.BufferGeometry {
+  const geometry = new THREE.IcosahedronGeometry(0.5, 5);
+  const position = geometry.attributes.position as THREE.BufferAttribute;
+  const colour = new Float32Array(position.count * 3);
+  const n = new THREE.Vector3();
+  for (let i = 0; i < position.count; i++) {
+    n.fromBufferAttribute(position, i).normalize();
+    const a = Math.atan2(n.z, n.x);
+    const b = Math.acos(Math.max(-1, Math.min(1, n.y)));
+    const ring = Math.abs(Math.sin(b * 9));
+    const frill = 0.5 + 0.5 * Math.sin(a * 23 + b * 31);
+    const r = 0.5 * (0.84 + 0.1 * ring + 0.08 * frill);
+    const y = Math.max(0, (n.y + 0.25) * r * 0.62);
+    position.setXYZ(i, n.x * r, y, n.z * r);
+    const shade = 0.6 + 0.4 * (0.5 * ring + 0.5 * frill);
+    colour.set([shade, shade, shade], i * 3);
+  }
+  geometry.setAttribute("color", new THREE.BufferAttribute(colour, 3));
+  geometry.computeVertexNormals();
+  return geometry;
 }
 
 /** A thin flat sheet (silver leaf on a sweet, a slice of cheese), lying on y = 0 with its edges a little wavy: 1 across. */

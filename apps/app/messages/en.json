@@ -1956,7 +1956,7 @@
       },
       "sweets": {
         "name": "Thali of sweets",
-        "line": "A silver thali of sweets seen from above, drawn with the code's own squares in one colour family: a big laddoo in the middle and six sweets set out round it, a jalebi, a diamond of pistachio barfi, a gulab jamun, a square of coconut barfi, a peda and a diamond of kaju katli, with rose petals between and a laddoo in each finder eye; at an angle each sweet stands as its own piece inside the thali's raised rim."
+        "line": "A thali of Indian sweets on a printed cloth. From straight above it is a plain code: the squares under the thali a little lighter and warmer than the rest. At an angle the squares pale to stone and the cloth lies on them with a metal thali on it holding a pyramid of laddoos, diamonds of barfi with silver leaf, a heap of jalebi coils and a few pedas; gulab jamun and rasgulla in little bowls in the side finder eyes and chopped pistachio in the back one, and marigold heads and leaves on the cloth. As it turns, the cloth and the thali fold down into the code and every sweet and flower settles onto its square."
       },
       "holi": {
         "name": "Holi colours",
@@ -2650,7 +2650,8 @@
           "plain": "Plain floor"
         },
         "sweets": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "holi": {
           "fine": "Fine border"
