@@ -16,7 +16,8 @@ import type { SceneSpec } from "./spec";
 // - the scenes page's JSON-LD names no Generate feature.
 // Nothing stands in for it: no other scene is drawn in its place.
 //
-// What phase B's function must do (./adapter.ts checks the first two):
+// What phase B's function must do (nothing here checks it; phase B's
+// tests must, beside the kit's own picture tests):
 // - return a SceneDefinition whose `build` is pure for its arguments: the
 //   same spec, safety level, link and seed give the same picture, in a
 //   browser and in Node without a DOM (scenes/parts.ts and scenes/tile.ts
