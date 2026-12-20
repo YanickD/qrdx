@@ -226,11 +226,11 @@ export const HERO_CHOICES = {
     },
   },
   chai: {
-    colours: ["masala", "elaichi", "kulhad", "monsoon", "rose", "coal"],
-    frames: ["fine"],
+    colours: ["masala", "elaichi", "kulhad"],
+    frames: ["plain"],
     defaults: {
       colour: "masala",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -683,7 +683,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "lunar",
   "biryani",
   "dosa",
-  "chai",
   "burger",
   "ramen",
   "sweets",
@@ -736,6 +735,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "seasons",
   "samosa",
   "cake",
+  "chai",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 

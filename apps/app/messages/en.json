@@ -1944,7 +1944,7 @@
       },
       "chai": {
         "name": "Chai",
-        "line": "A round brass tray seen from above, drawn with the code's own squares in one colour family, with a kettle in the middle, glasses of chai and round biscuits about it, marigolds on the table and a clay cup in each finder eye; at an angle the kettle stands tall over the glasses."
+        "line": "Chai on a wooden board. From straight above it is a plain code: the squares under the tea things in a deep chai brown, the rest in the board's wood. At an angle the squares pale to stone and the board stands on them with a round metal tray in the middle holding a small kettle, two clay kulhads of chai and a plate of round biscuits, a kulhad in each side finder eye, and cardamom, cinnamon, sugar cubes, biscuits and tea leaves on the board, with a little steam rising off the chai. As it turns, the board and the tea things fold down into the code and every biscuit, pod and leaf settles onto its square."
       },
       "burger": {
         "name": "Burger",
@@ -2636,7 +2636,8 @@
           "fine": "Fine border"
         },
         "chai": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "burger": {
           "fine": "Fine border"

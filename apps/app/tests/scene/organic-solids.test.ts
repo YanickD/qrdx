@@ -5,6 +5,7 @@ import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
 import { CAKE_IDS } from "@/components/scene/scenes/cake";
+import { CHAI_IDS } from "@/components/scene/scenes/chai";
 import { DIWALI_IDS } from "@/components/scene/scenes/diwali";
 import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
 import { PIZZA_IDS } from "@/components/scene/scenes/pizza";
@@ -32,8 +33,8 @@ const REACH = 1.5;
  * The organic scenes with solid subjects, each look's choice, and the
  * fewest cards and pieces a look draws: about four fifths of what it draws
  * on the short link (249 on the pizza, 971 in the village, 133 at Diwali,
- * 27 on the samosa tray, 86 round the cake), so a set gone missing drops
- * below it.
+ * 27 on the samosa tray, 86 round the cake, 36 round the chai), so a set
+ * gone missing drops below it.
  */
 const SCENES_WITH_SOLIDS = [
   { id: "pizza", looks: PIZZA_IDS, fewest: 200 },
@@ -41,6 +42,7 @@ const SCENES_WITH_SOLIDS = [
   { id: "diwali", looks: DIWALI_IDS, fewest: 105 },
   { id: "samosa", looks: SAMOSA_IDS, fewest: 21 },
   { id: "cake", looks: CAKE_IDS, fewest: 68 },
+  { id: "chai", looks: CHAI_IDS, fewest: 28 },
 ] as const;
 
 for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {
