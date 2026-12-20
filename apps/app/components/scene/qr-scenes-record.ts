@@ -7,8 +7,9 @@
 // a canvas off the page isn't composited, so the recorder saw no new
 // frames.) Where the browser has no H.264 encoder the sheet hides the option.
 import type { SceneChoice } from "./catalog";
+import type { SceneDefinition } from "./scenes/types";
 
-/** The clip: 720 px square at 30 frames a second. */
+/** The clip: 720 px square, 30 fps. */
 export const TURN_VIDEO = {
   fps: 30,
   size: 720,
@@ -97,17 +98,20 @@ const breathe = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 /**
  * Makes the clip of the scene turning to face you and back, `size` px
  * square, on a canvas of its own (the page's canvas is left alone).
- * `onProgress` hears 0 to 1 as frames are drawn.
+ * `onProgress` hears 0 to 1 as frames are drawn. `scene` is the scene to
+ * draw when it isn't the built-in one `choice` names (a generated scene).
  */
 export async function recordTurn({
   choice,
   link,
   onProgress,
+  scene,
   size = TURN_VIDEO.size,
 }: {
   choice: SceneChoice;
   link: string;
   onProgress?: (done: number) => void;
+  scene?: SceneDefinition;
   size?: number;
 }): Promise<{
   blob: Blob;
@@ -140,7 +144,7 @@ export async function recordTurn({
     choice,
     link,
     motion: true,
-    scene: SCENES[choice.scene],
+    scene: scene ?? SCENES[choice.scene],
   });
   const muxer = new Muxer({
     target: new ArrayBufferTarget(),

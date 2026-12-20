@@ -4,8 +4,10 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ClientMessages } from "@/components/i18n/client-messages";
 import { COMBINATION_COUNT, HERO_IDS } from "@/components/scene/catalog";
+import { generatedScenesBuilt } from "@/components/scene/generated/adapter";
 import { QrScenesTool } from "@/components/scene/qr-scenes-tool";
 import { breadcrumbSchema } from "@/components/sections/tools/json-ld";
+import { isFeatureAvailable } from "@/lib/feature-availability";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
 import { baseUrl } from "@/lib/metadata";
@@ -31,16 +33,20 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * The client components' catalog parts (components/scene/qr-scenes-*.tsx),
- * and the playground's own wording for the scan score
- * (scene-score-pill.tsx) and for undo and redo.
+ * the playground's own wording for the scan score (scene-score-pill.tsx)
+ * and for undo and redo, and Generate's (components/scene/generate: its
+ * section, the faded upgrade gate and the upgrade button).
  */
 const TOOL_MESSAGES = [
   "qrScenes.tool",
   "qrScenes.scenes",
   "qrScenes.editor",
   "qrScenes.share",
+  "qrScenes.generate",
   "editor.scanScore",
   "editor.actionBar.undoRedoButtons",
+  "limits.upgradeGate",
+  "limits.meters",
 ];
 
 export default async function QrScenesPage() {
@@ -51,6 +57,10 @@ export default async function QrScenesPage() {
     getTranslations({ locale, namespace: "playground" }),
   ]);
   const path = localizeHref("/playground/scenes", locale);
+  // Generate is named only where this server offers it (its key and switch,
+  // and the scenes' kit adapter built); the built-in scenes stay free
+  const generateOffered =
+    isFeatureAvailable("sceneGenerate") && generatedScenesBuilt();
   return (
     <>
       <JsonLd data={organizationSchema} />
@@ -73,6 +83,11 @@ export default async function QrScenesPage() {
             "Download the scene as a PNG facing you or at an angle, a short video of the turn, and the plain code as a PNG or SVG",
             "An embed code for any website",
             "A share link that keeps the link in the URL hash",
+            ...(generateOffered
+              ? [
+                  "Generate a 3D scene from a description with AI, checked to scan before it shows (Pro and Business plans)",
+                ]
+              : []),
           ],
         }}
       />

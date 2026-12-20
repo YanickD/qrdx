@@ -79,7 +79,7 @@ export interface StageContent {
 /** The faced code and its quiet zone as pixels, for the scan score. */
 export interface CodePixels {
   data: Uint8ClampedArray;
-  /** What was drawn: the scene, its frame, colour and light, and the link */
+  /** What was drawn: the scene (its key, else its id), its frame, colour and light, and the link */
   drawn: {
     colour: string;
     frame: string;
@@ -374,7 +374,7 @@ interface Content {
 }
 
 const contentKey = ({ choice, link, scene }: StageContent, motion: boolean) =>
-  `${scene.id}\u0000${choice?.frame ?? ""}\u0000${motion ? 1 : 0}\u0000${link}`;
+  `${scene.key ?? scene.id}\u0000${choice?.frame ?? ""}\u0000${motion ? 1 : 0}\u0000${link}`;
 
 function buildContent(
   { choice, link, scene: definition }: StageContent,
@@ -1163,7 +1163,7 @@ export function createStage(
           frame: content.frame,
           light: options.light,
           link: content.link,
-          scene: content.definition.id,
+          scene: content.definition.key ?? content.definition.id,
         },
         width: crop,
         height: crop,

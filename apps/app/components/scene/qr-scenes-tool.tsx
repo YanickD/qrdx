@@ -75,7 +75,16 @@ import {
   SKY_IDS,
   type SkyId,
   shuffleChoice,
+  toSafetyLevel,
+  generatedChoice,
 } from "./catalog";
+import {
+  loadGeneratedScene,
+  useGeneratedScene,
+} from "./generate/generated-scenes";
+import { checkSceneLocally } from "./generate/local-check";
+import type { SceneSpec } from "./generated/spec";
+import { useGenerate } from "./generate/use-generate";
 import { SceneFallback } from "./qr-scenes-fallback";
 import { ShareSheet } from "./qr-scenes-share";
 import {
@@ -95,6 +104,13 @@ import { SWATCHES } from "./swatches";
 // Download in a bottom bar. Nothing leaves the browser: the link lives in
 // this page's state and its URL hash, the combination in its query
 // (lib/scene-link.ts), both written with history.replaceState.
+
+// Generate (AI-built scenes) at the top of the Scene tab: loaded only where
+// the server offers it, so a deployment without it carries none of its code
+const GenerateSection = dynamic(
+  () => import("./generate/generate-section").then((m) => m.GenerateSection),
+  { ssr: false },
+);
 
 // The season's character on the stage's corner, as the playground has
 const SeasonalEditorCanvas = dynamic(
@@ -174,12 +190,18 @@ function framesFor(stage: HTMLElement): {
 const HISTORY_LIMIT = 50;
 
 const sameChoice = (a: SceneChoice, b: SceneChoice) =>
+  a.gen === b.gen &&
+  a.safety === b.safety &&
   a.scene === b.scene &&
   a.colour === b.colour &&
   a.frame === b.frame &&
   a.light === b.light &&
   a.sky === b.sky &&
   a.backdrop === b.backdrop;
+
+/** A generated scene, a link and a palette: what the page's local check scores. */
+const checkKey = (gen: string, link: string, colour: string) =>
+  `${gen}\u0000${link}\u0000${colour}`;
 
 const sameRect = (a: FrameRect | null, b: FrameRect) =>
   a !== null &&
@@ -219,6 +241,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
   const optionName = e as unknown as (key: string) => string;
   const names = useTranslations("qrScenes.scenes");
   const s = useTranslations("qrScenes.share");
+  const g = useTranslations("qrScenes.generate");
   const u = useTranslations("editor.actionBar.undoRedoButtons");
   const ids = {
     input: useId(),
@@ -256,8 +279,19 @@ export function QrScenesTool({ heading }: { heading: string }) {
     undefined,
   );
   const drawnLink = link ?? CANONICAL_ORIGIN;
-  const sceneName = names(`${choice.scene}.name`);
+  // A generated scene the choice names: its spec, once loaded and drawable
+  const generated = useGeneratedScene(choice.gen, choice.safety ?? 0);
+  const genScene = generated?.status === "ready" ? generated.scene : null;
+  const sceneName = choice.gen
+    ? (genScene?.name ?? "")
+    : names(`${choice.scene}.name`);
   const faced = phase === "facing";
+  /**
+   * The generated scene, link and palette whose safety level is known: the
+   * share link's own (`s`, drawn as it says, never scored here) or one the
+   * page's local check settled. Another one is checked before it's trusted.
+   */
+  const settled = useRef<string | null>(null);
 
   useEffect(() => {
     setWebgl(hasWebGL() ? "yes" : "no");
@@ -270,7 +304,15 @@ export function QrScenesTool({ heading }: { heading: string }) {
     const read = () => {
       const fromQuery = decodeSceneQuery(window.location.search);
       const shared = decodeSceneHash(window.location.hash);
-      const hasQuery = new URLSearchParams(window.location.search).has("scene");
+      const params = new URLSearchParams(window.location.search);
+      const hasQuery = params.has("scene") || Boolean(fromQuery.gen);
+      if (fromQuery.gen) {
+        settled.current = checkKey(
+          fromQuery.gen,
+          shared.link ?? CANONICAL_ORIGIN,
+          fromQuery.colour,
+        );
+      }
       setChoice(
         hasQuery
           ? fromQuery
@@ -386,7 +428,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
   const pickLight = (light: LightId) =>
     pick({ light, backdrop: LIGHT_BACKDROPS[light] });
   const pickScene = (scene: HeroId) => {
-    if (choice.scene === scene) return;
+    if (!choice.gen && choice.scene === scene) return;
     commit({
       ...defaultChoice(scene),
       light: choice.light,
@@ -419,6 +461,119 @@ export function QrScenesTool({ heading }: { heading: string }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  // The latest choice, link and commit for Generate's awaits
+  const latest = useRef({ choice, commit, drawnLink, faced });
+  useEffect(() => {
+    latest.current = { choice, commit, drawnLink, faced };
+  });
+
+  /**
+   * Shows a generated scene once the page's local check has scored it on
+   * this link (the server checked only its reference links): the lowest
+   * safety level from the server's that reaches the bar goes into the
+   * choice, and from there into the share link as `s`.
+   */
+  const showGenerated = useCallback(
+    async (
+      scene: { id: string; spec: SceneSpec },
+      signal?: AbortSignal,
+    ) => {
+      const { drawnLink: forLink } = latest.current;
+      const { safety } = await checkSceneLocally({
+        colour: "p0",
+        from: toSafetyLevel(scene.spec.safety),
+        id: scene.id,
+        link: forLink,
+        signal,
+        spec: scene.spec,
+      });
+      settled.current = checkKey(scene.id, forLink, "p0");
+      const now = latest.current;
+      now.commit(
+        generatedChoice(scene.id, {
+          backdrop: now.choice.backdrop,
+          colour: "p0",
+          safety,
+        }),
+      );
+      // The new scene at its angle, as it cross-fades in
+      if (now.faced) view.current?.toggle();
+    },
+    [],
+  );
+  const generate = useGenerate({ reveal: showGenerated });
+
+  /** A scene from "Your scenes" */
+  const pickGenerated = async (id: string) => {
+    if (choice.gen === id) return;
+    const loaded = await loadGeneratedScene(id);
+    if (loaded.status !== "ready") {
+      toast.error(
+        loaded.status === "missing" ? g("errors.missing") : g("errors.cantShow"),
+      );
+      return;
+    }
+    try {
+      await showGenerated(loaded.scene);
+    } catch (error) {
+      console.error("qr-scenes: the generated scene can't be shown", error);
+      toast.error(g("errors.cantShow"));
+    }
+  };
+
+  // A generated scene that can't be shown (deleted, or not drawable here):
+  // say so, and the built-in scene its choice falls back to, same link
+  useEffect(() => {
+    const gen = choice.gen;
+    const status = generated?.status;
+    if (!gen || status === "loading" || status === "ready") return;
+    toast.error(
+      status === "missing" ? g("errors.missing") : g("errors.cantShow"),
+    );
+    setChoice((current) =>
+      current.gen === gen
+        ? {
+            ...defaultChoice(current.scene),
+            backdrop: current.backdrop,
+          }
+        : current,
+    );
+  }, [choice.gen, generated?.status, g]);
+
+  // A generated scene on another link or palette than the one checked:
+  // the local check again (no AI), from the server's safety level up
+  useEffect(() => {
+    const gen = choice.gen;
+    if (!(gen && genScene)) return;
+    const colour = choice.colour;
+    const key = checkKey(gen, drawnLink, colour);
+    if (settled.current === key) return;
+    const controller = new AbortController();
+    checkSceneLocally({
+      colour,
+      from: toSafetyLevel(genScene.spec.safety),
+      id: gen,
+      link: drawnLink,
+      signal: controller.signal,
+      spec: genScene.spec,
+    }).then(
+      ({ safety }) => {
+        settled.current = key;
+        setChoice((current) =>
+          current.gen === gen && current.colour === colour
+            ? { ...current, safety }
+            : current,
+        );
+      },
+      (error: unknown) => {
+        if (!controller.signal.aborted) {
+          console.error("qr-scenes: the local scan check failed", error);
+        }
+      },
+    );
+    return () => controller.abort();
+  }, [choice.gen, choice.colour, drawnLink, genScene]);
 
   const shareUrl = () =>
     `${window.location.origin}${window.location.pathname}${encodeSceneQuery(choice)}${encodeSceneHash({ link: link ?? undefined })}`;
@@ -462,7 +617,12 @@ export function QrScenesTool({ heading }: { heading: string }) {
     }
   }, [drawnLink]);
   const { colours, frames } = HERO_CHOICES[choice.scene];
-  const plain = isPlainHero(choice.scene) || hasOwnWeather(choice.scene);
+  // A generated scene is calm: its palettes and a backdrop, no light, frame or sky
+  const plain =
+    Boolean(choice.gen) ||
+    isPlainHero(choice.scene) ||
+    hasOwnWeather(choice.scene);
+  const genPalettes = genScene?.spec.palettes ?? [];
   // The iframe snippet for "Embed on your site" (app/(app)/(embed)/playground/scenes/embed)
   const embedCode =
     typeof window === "undefined"
@@ -575,10 +735,31 @@ export function QrScenesTool({ heading }: { heading: string }) {
         value="scene"
       >
         <ScrollArea className={scrollAreaClass}>
+          {generate.offered && (
+            <GenerateSection
+              controller={generate}
+              current={genScene ? { name: genScene.name } : null}
+              currentId={choice.gen ?? null}
+              onDeleted={(id) => {
+                if (latest.current.choice.gen === id) {
+                  setChoice((current) =>
+                    current.gen === id
+                      ? {
+                          ...defaultChoice(current.scene),
+                          backdrop: current.backdrop,
+                        }
+                      : current,
+                  );
+                }
+                toast.success(g("yours.deleted"));
+              }}
+              onPick={pickGenerated}
+            />
+          )}
           <section className="grid grid-cols-2 gap-2 px-4 py-4">
             {HERO_IDS.map((id) => (
               <button
-                aria-pressed={choice.scene === id}
+                aria-pressed={!choice.gen && choice.scene === id}
                 className="qp-look flex flex-col items-stretch text-start"
                 key={id}
                 onClick={() => pickScene(id)}
@@ -632,7 +813,36 @@ export function QrScenesTool({ heading }: { heading: string }) {
             <legend className="sr-only">{e("colour")}</legend>
             <GroupLabel>{e("colour")}</GroupLabel>
             <div className="grid grid-cols-3 gap-2">
-              {colours.map((id) => (
+              {choice.gen
+                ? genPalettes.map((palette, index) => {
+                    const id = `p${index}`;
+                    return (
+                      <button
+                        aria-pressed={choice.colour === id}
+                        className="qp-look flex flex-col items-center"
+                        key={id}
+                        onClick={() => pick({ colour: id })}
+                        type="button"
+                      >
+                        <span aria-hidden className="flex h-7 w-full">
+                          {palette.family.map((c, place) => (
+                            <i
+                              className="flex-1"
+                              // biome-ignore lint/suspicious/noArrayIndexKey: three fixed places, a colour may repeat
+                              key={place}
+                              style={{ background: c }}
+                            />
+                          ))}
+                        </span>
+                        {/* The scene's own words, never translated */}
+                        <span className="qp-look-name text-muted-foreground">
+                          {palette.name}
+                        </span>
+                      </button>
+                    );
+                  })
+                : null}
+              {choice.gen ? null : colours.map((id) => (
                 <button
                   aria-pressed={choice.colour === id}
                   className="qp-look flex flex-col items-center"
@@ -696,16 +906,18 @@ export function QrScenesTool({ heading }: { heading: string }) {
               })}
             </div>
           </fieldset>
-          <section className="border-b px-4 py-4">
-            <GroupLabel id={ids.frame}>{e("frame")}</GroupLabel>
-            {segment<string>(
-              choice.frame,
-              (id) => pick({ frame: id }),
-              frames,
-              (id) => optionName(`frames.${choice.scene}.${id}`),
-              ids.frame,
-            )}
-          </section>
+          {choice.gen ? null : (
+            <section className="border-b px-4 py-4">
+              <GroupLabel id={ids.frame}>{e("frame")}</GroupLabel>
+              {segment<string>(
+                choice.frame,
+                (id) => pick({ frame: id }),
+                frames,
+                (id) => optionName(`frames.${choice.scene}.${id}`),
+                ids.frame,
+              )}
+            </section>
+          )}
           {plain ? null : (
             <section className="px-4 py-4">
               <GroupLabel id={ids.sky}>{e("sky")}</GroupLabel>
@@ -817,14 +1029,18 @@ export function QrScenesTool({ heading }: { heading: string }) {
               <div className="absolute inset-0 p-6">
                 <SceneFallback
                   accent={
-                    SWATCHES[choice.scene][choice.colour]?.[2] ?? "#155dfc"
+                    choice.gen
+                      ? (genPalettes[Number(choice.colour.slice(1))]?.eye ??
+                        "#155dfc")
+                      : (SWATCHES[choice.scene][choice.colour]?.[2] ??
+                        "#155dfc")
                   }
                   link={drawnLink}
-                  scene={choice.scene}
+                  scene={choice.gen ? null : choice.scene}
                   sceneName={sceneName}
                 />
               </div>
-            ) : live ? (
+            ) : live && !(choice.gen && !genScene && shown === 0) ? (
               <SceneView
                 choice={choice}
                 faced={facedFrame}

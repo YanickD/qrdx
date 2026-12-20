@@ -26,7 +26,7 @@ import {
 import { InfoHint } from "@/components/help/info-hint";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { soundEvent } from "@/lib/sound/emit";
-import type { SceneChoice } from "./catalog";
+import { type SceneChoice, sceneDrawKey } from "./catalog";
 import type { SceneViewHandle } from "./qr-scenes-view";
 
 // The playground's "Scan score 100 · Great" pill (components/editor/
@@ -39,7 +39,7 @@ const SCORE_DEBOUNCE_MS = 400;
 /** Scores by what the faced picture depends on (the sky and backdrop never reach it). */
 const scores = new Map<string, ScanScoreResult>();
 const keyOf = (choice: SceneChoice, link: string) =>
-  [choice.scene, choice.frame, choice.colour, choice.light, link].join(
+  [sceneDrawKey(choice), choice.frame, choice.colour, choice.light, link].join(
     "\u0000",
   );
 
@@ -87,7 +87,7 @@ export function SceneScorePill({
       if (
         !pixels ||
         controller.signal.aborted ||
-        pixels.drawn.scene !== choice.scene ||
+        pixels.drawn.scene !== sceneDrawKey(choice) ||
         pixels.drawn.frame !== choice.frame ||
         pixels.drawn.colour !== choice.colour ||
         pixels.drawn.light !== choice.light ||

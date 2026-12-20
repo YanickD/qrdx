@@ -93,7 +93,14 @@ export interface SceneDefinition {
   };
   /** Hemisphere light: sky and bounce colours, intensity */
   hemisphere: { bounce: number; intensity: number; sky: number };
+  /** Seeds the picture (stage.ts: `${id}:${link}`) */
   id: string;
+  /**
+   * What the stage caches the built picture under and its scan score names
+   * it by, where one id draws more than one picture (a generated scene's
+   * safety levels, components/scene/generated/adapter.ts); the id otherwise.
+   */
+  key?: string;
   limits: BlockLimits;
   /** How many flakes fall at an angle (0 for none) */
   snow: number;

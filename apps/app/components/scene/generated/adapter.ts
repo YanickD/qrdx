@@ -1,0 +1,54 @@
+import {
+  generatedDefinitionId,
+  generatedSceneKey,
+  type SafetyLevel,
+  toSafetyLevel,
+} from "../catalog";
+import type { SceneDefinition } from "../scenes/types";
+import { sceneKitAdapter } from "./kit-adapter";
+import type { SceneSpec } from "./spec";
+
+// The seam every generated scene is drawn through: the page (the stage, the
+// local check before a new scene shows, the video), the embed and the
+// server's scan check (./scan-check.ts) all call `generatedScene`, so they
+// draw the same picture for the same spec, safety level and link. The kit
+// adapter behind it (./kit-adapter.ts) is written in phase B; until then
+// this throws, and Generate is not offered anywhere.
+
+/** Thrown while the kit adapter (./kit-adapter.ts) isn't written yet. */
+export class GeneratedSceneNotBuiltError extends Error {
+  constructor() {
+    super(
+      "Generated scenes can't be drawn yet: the adapter from a scene spec to the scenes' kit (components/scene/generated/kit-adapter.ts) isn't built.",
+    );
+    this.name = "GeneratedSceneNotBuiltError";
+  }
+}
+
+/** Whether generated scenes can be drawn here (the kit adapter is written). */
+export function generatedScenesBuilt(): boolean {
+  return sceneKitAdapter !== null;
+}
+
+/**
+ * A generated scene as a scene definition, for its public id, its spec and
+ * a safety level (0 to 3; anything else is 0). Its `id` is `gen:<id>`
+ * whatever the adapter returned (the stage and the scan check seed the
+ * picture from it, so both draw the same one) and its `key` names the
+ * level (`gen:<id>:s<n>`), so the stage never shows one level's picture for
+ * another's. Throws GeneratedSceneNotBuiltError until the adapter exists.
+ */
+export function generatedScene(
+  id: string,
+  spec: SceneSpec,
+  safety: number,
+): SceneDefinition {
+  const adapt = sceneKitAdapter;
+  if (!adapt) throw new GeneratedSceneNotBuiltError();
+  const level: SafetyLevel = toSafetyLevel(safety);
+  return {
+    ...adapt(spec, level),
+    id: generatedDefinitionId(id),
+    key: generatedSceneKey(id, level),
+  };
+}

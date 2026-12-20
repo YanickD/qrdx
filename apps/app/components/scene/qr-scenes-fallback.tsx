@@ -13,7 +13,8 @@ export const sceneExampleSrc = (scene: SceneId) =>
  * The /qr-scenes stage without WebGL: the visitor's own plain code (an SVG
  * of their link, from the engine) and a still picture of the scene, which
  * is an example drawn for qrdx.dev and says so. Side by side on the stage,
- * one above the other on phones.
+ * one above the other on phones. A generated scene (`scene` null) has no
+ * still: the plain code and the scene's name.
  */
 export function SceneFallback({
   accent,
@@ -24,7 +25,8 @@ export function SceneFallback({
   /** The frame's colour: the plain code is drawn inside a flat frame of it */
   accent: string;
   link: string;
-  scene: SceneId;
+  /** The built-in scene; null for a generated one */
+  scene: SceneId | null;
   sceneName: string;
 }) {
   const t = useTranslations("qrScenes.tool");
@@ -72,20 +74,29 @@ export function SceneFallback({
           )}
           <figcaption>{t("fallbackCode")}</figcaption>
         </figure>
-        <figure>
-          <img
-            alt={sceneName}
-            decoding="async"
-            height={1200}
-            src={sceneExampleSrc(scene)}
-            width={1200}
-          />
-          <figcaption>
-            {t("fallbackExample", { host: CANONICAL_HOST })}
-          </figcaption>
-        </figure>
+        {scene ? (
+          <figure>
+            <img
+              alt={sceneName}
+              decoding="async"
+              height={1200}
+              src={sceneExampleSrc(scene)}
+              width={1200}
+            />
+            <figcaption>
+              {t("fallbackExample", { host: CANONICAL_HOST })}
+            </figcaption>
+          </figure>
+        ) : null}
       </div>
-      <p>{t("fallbackNote")}</p>
+      <p>
+        {scene
+          ? t("fallbackNote")
+          : t("fallbackNoteGenerated", {
+              name: sceneName,
+              named: sceneName ? "yes" : "no",
+            })}
+      </p>
     </div>
   );
 }

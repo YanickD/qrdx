@@ -15,11 +15,13 @@ export interface GeneratedSceneScores {
   long: number[];
 }
 
-/** RGBA pixels of the code and its quiet zone, seen from straight above. */
+/** RGBA pixels of the code and its quiet zone, seen from straight above (top-raster.ts). */
 export interface SceneRaster {
   data: Uint8ClampedArray;
   width: number;
   height: number;
+  /** Light modules round the code in the picture */
+  quiet: number;
 }
 
 /** Scores one raster for one link (the engine's getScanScoreFromPixels). */

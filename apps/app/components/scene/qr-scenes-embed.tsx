@@ -10,6 +10,7 @@ import {
   encodeSceneQuery,
 } from "@/lib/scene-link";
 import { defaultChoice, type SceneChoice } from "./catalog";
+import { useGeneratedScene } from "./generate/generated-scenes";
 import {
   SceneView,
   type SceneViewHandle,
@@ -18,7 +19,42 @@ import {
 import type { FrameRect } from "./stage";
 
 // The framed scene (app/(app)/(embed)/playground/scenes/embed): the stage filling the frame,
-// a click or Space turns it, and a small link back to the editor.
+// a click or Space turns it, and a small link back to the editor. A
+// generated scene that's gone (deleted) or can't be drawn here shows the
+// plain code of the link instead: the frame still scans.
+
+/** The link's plain code, centred in the frame */
+function EmbedPlainCode({ label, link }: { label: string; link: string }) {
+  const [code, setCode] = useState<string | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    import("./qr-scenes-code")
+      .then(({ getQRCodeDataUrl, plainCodeProps }) =>
+        getQRCodeDataUrl(plainCodeProps(link), "svg", {
+          width: 1024,
+          height: 1024,
+        }),
+      )
+      .then(
+        (url) => {
+          if (!cancelled) setCode(url);
+        },
+        (error: unknown) => {
+          console.error("qr-scenes: the plain code wasn't drawn", error);
+        },
+      );
+    return () => {
+      cancelled = true;
+    };
+  }, [link]);
+  return (
+    <div className="qs-embed-code" data-plain-code-embed="">
+      {code ? (
+        <img alt={label} height={1024} src={code} width={1024} />
+      ) : null}
+    </div>
+  );
+}
 
 export function SceneEmbed() {
   const t = useTranslations("qrScenes.tool");
@@ -74,12 +110,25 @@ export function SceneEmbed() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const generated = useGeneratedScene(choice.gen, choice.safety ?? 0);
+  const plainOnly =
+    generated !== null &&
+    generated.status !== "loading" &&
+    generated.status !== "ready";
+  const sceneName = choice.gen
+    ? generated?.status === "ready"
+      ? generated.scene.name
+      : ""
+    : names(`${choice.scene}.name`);
   const onUnavailable = useCallback(() => undefined, []);
   const editor = `${CANONICAL_ORIGIN}/playground/scenes${encodeSceneQuery(choice)}${encodeSceneHash({ link })}`;
 
   return (
     <div className="qs-embed" data-turn-phase={phase} ref={stageRef}>
-      {ready && (
+      {ready && plainOnly ? (
+        <EmbedPlainCode label={t("fallbackCode")} link={link} />
+      ) : null}
+      {ready && !plainOnly && (
         <SceneView
           choice={choice}
           faced={frame}
@@ -90,7 +139,7 @@ export function SceneEmbed() {
           onPhase={setPhase}
           onUnavailable={onUnavailable}
           reduced={reduced}
-          sceneName={names(`${choice.scene}.name`)}
+          sceneName={sceneName}
         />
       )}
       <p className="sr-only" id={hintId}>
