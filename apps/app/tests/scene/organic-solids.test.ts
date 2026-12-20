@@ -4,9 +4,17 @@ import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
+import { BIRYANI_IDS } from "@/components/scene/scenes/biryani";
+import { BURGER_IDS } from "@/components/scene/scenes/burger";
+import { CAKE_IDS } from "@/components/scene/scenes/cake";
+import { CHAI_IDS } from "@/components/scene/scenes/chai";
 import { DIWALI_IDS } from "@/components/scene/scenes/diwali";
+import { DOSA_IDS } from "@/components/scene/scenes/dosa";
 import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
 import { PIZZA_IDS } from "@/components/scene/scenes/pizza";
+import { RAMEN_IDS } from "@/components/scene/scenes/ramen";
+import { SAMOSA_IDS } from "@/components/scene/scenes/samosa";
+import { SWEETS_IDS } from "@/components/scene/scenes/sweets";
 import { VILLAGE_IDS } from "@/components/scene/scenes/village";
 
 // The scenes paint their textures on canvases; in node a blank one will do,
@@ -29,13 +37,24 @@ const REACH = 1.5;
 /**
  * The organic scenes with solid subjects, each look's choice, and the
  * fewest cards and pieces a look draws: about four fifths of what it draws
- * on the short link (249 on the pizza, 971 in the village, 133 at Diwali),
- * so a set gone missing drops below it.
+ * on the short link (249 on the pizza, 971 in the village, 133 at Diwali,
+ * 27 on the samosa tray, 86 round the cake, 36 round the chai, 37 round
+ * the biryani, 27 on the dosa's leaf, 34 in and round the ramen, 26 round
+ * the burger, 48 on and round the thali of sweets), so a set gone missing
+ * drops below it.
  */
 const SCENES_WITH_SOLIDS = [
   { id: "pizza", looks: PIZZA_IDS, fewest: 200 },
   { id: "village", looks: VILLAGE_IDS, fewest: 780 },
   { id: "diwali", looks: DIWALI_IDS, fewest: 105 },
+  { id: "samosa", looks: SAMOSA_IDS, fewest: 21 },
+  { id: "cake", looks: CAKE_IDS, fewest: 68 },
+  { id: "chai", looks: CHAI_IDS, fewest: 28 },
+  { id: "biryani", looks: BIRYANI_IDS, fewest: 29 },
+  { id: "dosa", looks: DOSA_IDS, fewest: 21 },
+  { id: "ramen", looks: RAMEN_IDS, fewest: 27 },
+  { id: "burger", looks: BURGER_IDS, fewest: 20 },
+  { id: "sweets", looks: SWEETS_IDS, fewest: 38 },
 ] as const;
 
 for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {

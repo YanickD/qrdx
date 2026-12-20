@@ -1,409 +1,515 @@
 import * as THREE from "three";
 import {
-  discPoints,
-  flatShape,
-  type PixelMaterials,
-  type PixelPalette,
-  type PixelSubject,
-  pixelPart,
-  pixelScene,
-  starPoints,
-} from "./pixel-kit";
+  chilliGeometry,
+  eggHalfGeometry,
+  type FoodLook,
+  type FoodSetting,
+  fillDisc,
+  foodScene,
+  liquidTexture,
+  lumpGeometry,
+  metalTexture,
+  moundGeometry,
+  riceTexture,
+  ringGeometry,
+  smoothProfile,
+  stickGeometry,
+  trayBody,
+  vesselProfile,
+  weaveTexture,
+} from "./organic-food-kit";
+import {
+  foliageMaterial,
+  type LeafPaint,
+  leafCardAtlas,
+  ORGANIC_HERO,
+  ORGANIC_LIGHT,
+  ORGANIC_VIEW,
+} from "./organic-kit";
+import {
+  bodyMaterial,
+  clayTexture,
+  darksWithin,
+  latheBody,
+  lyingCards,
+  pieceMaterial,
+  risingAir,
+  shadowed,
+  spacedDarks,
+} from "./organic-solids";
+import type { SceneDefinition } from "./types";
 
 /**
- * Biryani: a copper handi seen from above, drawn with the code's own
- * modules. Every dark module is a tile in one family of fried onion and
- * masala, the light modules inside the pot are its saffron rice, and the
- * copper rim is an unbroken ring. Halves of boiled egg and sprigs of mint
- * lie over blocks of modules, with curls of onion, whole spices and
- * cashews between; a bowl of raita stands at the free corner and a small
- * lidded handi in each finder eye. At an angle the pot stands with its
- * rice heaped above the rim (see pixel-kit.ts).
+ * Biryani in the organic look. Seen from straight above it is a plain
+ * code: the dark modules under the pot in a deep masala family, the rest a
+ * shade apart, the finder eyes their own tone. At an angle the tiles pale
+ * to stone and a woven mat lies on them with a handi in the middle, its
+ * rice heaped in a dome above the rim with saffron streaks, pieces of
+ * chicken, halves of egg, fried onion and mint on top, the lid set down
+ * beside it, raita and salan in two finder eyes, and onion rings, chillies,
+ * cinnamon and bay leaves on the mat; steam rises off the rice. As it turns
+ * the mat, the pot and the rice fold down into the slab and every piece
+ * comes down onto its module.
  */
 
-const palette = (
-  family: PixelPalette["family"],
-  eye: number,
-  border: number,
-  onion: number,
-  mint: number,
-): PixelPalette => ({
-  family,
-  eye,
-  border,
-  things: {
-    rice: 0xff_f2_c8,
-    saffron: 0xff_d2_5a,
-    copperDark: 0xb8_5a_22,
-    copperLight: 0xf2_c0_96,
-    copperWall: 0xb8_62_2c,
-    eggWhite: 0xff_fd_f4,
-    yolk: 0xff_c8_3a,
-    sprig: mint,
-    mintLeaf: mint,
-    curl: onion,
-    spice: 0x6a_32_12,
-    cashew: 0xf0_d8_a8,
-    lemon: 0xf4_d8_3a,
-    ring: 0xd8_8a_c0,
-    steelDark: 0x5a_62_6e,
-    steelLight: 0xe4_e8_ee,
-    steelWall: 0xa8_b0_ba,
-    raita: 0xf8_fa_ee,
-    pot: 0xa8_4a_1e,
-    lid: 0x8a_3a_16,
-    knob: 0x6a_2a_10,
+export const BIRYANI_IDS = ["saffron", "mint", "kokum"] as const;
+type BiryaniId = (typeof BIRYANI_IDS)[number];
+
+interface BiryaniLook extends FoodLook {
+  /** The mat's strands: lit and deep (CSS) */
+  mat: readonly [string, string];
+  /** The handi: metal (base, light, deep, CSS) or clay (one CSS colour) */
+  pot: { clay: string } | { metal: readonly [string, string, string] };
+}
+
+const LOOKS: Record<BiryaniId, BiryaniLook> = {
+  // A copper handi, the code in saffron and masala browns
+  saffron: {
+    canopy: [0x5a_2c_0e, 0x60_30_10, 0x54_2a_0c, 0x64_32_12],
+    ground: [0x46_26_12, 0x4a_28_14, 0x42_24_10, 0x4e_2a_14],
+    eye: 0x1f_4a_1c,
+    flecks: [0xf0_a0_2a],
+    mat: ["#d8ae62", "#a87a3a"],
+    pot: { metal: ["#c8784a", "#f0b088", "#7a3a1e"] },
+    stone: [0xd6_cc_bc, 0xc8_bd_aa],
+  },
+  // A clay handi, the code in deep mint greens
+  mint: {
+    canopy: [0x24_3a_18, 0x28_3e_1a, 0x22_36_16, 0x2c_42_1c],
+    ground: [0x1a_30_22, 0x1e_34_26, 0x18_2e_20, 0x20_36_28],
+    eye: 0x5a_26_10,
+    flecks: [0x8a_c8_6a],
+    mat: ["#d4c48e", "#8a945a"],
+    pot: { clay: "#a8502a" },
+    stone: [0xd2_cc_c0, 0xc4_bd_b0],
+  },
+  // A brass handi, the code in kokum's deep red purple
+  kokum: {
+    canopy: [0x52_14_26, 0x58_16_2a, 0x4e_12_24, 0x5c_18_2e],
+    ground: [0x3e_14_2a, 0x42_16_2e, 0x3a_12_28, 0x46_18_30],
+    eye: 0x1f_4a_1c,
+    flecks: [0xe0_7a_9a],
+    mat: ["#dab28a", "#a8664a"],
+    pot: { metal: ["#d2a84e", "#f6dc94", "#8a6420"] },
+    stone: [0xd8_cc_c4, 0xca_bc_b4],
+  },
+};
+
+const MINT: LeafPaint = {
+  heart: "#3e8a3a",
+  shape: "oval",
+  tip: "#a6dc8a",
+  vein: "#d4f2c0",
+};
+
+const BAY: LeafPaint = {
+  heart: "#6a7a3a",
+  shape: "oval",
+  tip: "#b8c084",
+  vein: "#dfe2b8",
+};
+
+/** The handi's and the rice's sizes for a code `half` wide. */
+function sizes({ big, grow, half }: FoodSetting) {
+  const radius = 0.42 * half;
+  const height = 5 * big;
+  const mat = 0.3 * grow;
+  const rim = mat + height * 0.9;
+  const rice = { height: 3.7 * big, radius: radius * 0.8 };
+  // The lid leans on the belly, off to the front right of the pot
+  const lid = { radius: 0.3 * half, tall: 0.9 * big };
+  const lean = Math.asin(Math.min(0.9, (0.55 * height) / (2 * lid.radius)));
+  const out = radius + lid.radius * Math.cos(lean);
+  const toward = 0.35;
+  return {
+    height,
+    lid: {
+      ...lid,
+      at: new THREE.Vector3(Math.cos(toward) * out, 0, Math.sin(toward) * out),
+      lean,
+      toward,
+    },
+    mat,
+    radius,
+    rice,
+    rim,
+  };
+}
+
+/** The rice's top over a point `r` from the pot's middle (the mound's own curve). */
+const riceAt = (r: number, rice: { height: number; radius: number }) =>
+  rice.height * Math.max(0, 1 - Math.min(1, r / rice.radius) ** 2.2) ** 0.75;
+
+/** A handi: a round belly, a narrower neck and a flared lip, open (the rice fills it). */
+function handiGeometry(radius: number, height: number) {
+  const r = radius;
+  const h = height;
+  return latheBody(
+    [
+      ...smoothProfile(
+        [
+          [0, 0],
+          [0.5 * r, 0],
+          [0.82 * r, 0.1 * h],
+          [0.98 * r, 0.32 * h],
+          [r, 0.5 * h],
+          [0.94 * r, 0.7 * h],
+          [0.83 * r, 0.83 * h],
+          [0.81 * r, 0.9 * h],
+        ],
+        28,
+      ),
+      [0.86 * r, 0.96 * h],
+      [0.88 * r, h],
+      [0.84 * r, h + 0.1],
+      [0.79 * r, 0.97 * h],
+      [0, 0.97 * h],
+    ],
+    72,
+  );
+}
+
+/** A domed lid with a knob, `radius` across, lying on y = 0. */
+function lidGeometry(radius: number, tall: number) {
+  return latheBody(
+    smoothProfile([
+      [0, 0],
+      [0.9 * radius, 0],
+      [radius, 0.08 * tall],
+      [0.9 * radius, 0.35 * tall],
+      [0.55 * radius, 0.8 * tall],
+      [0.2 * radius, tall],
+      [0.12 * radius, 1.15 * tall],
+      [0.2 * radius, 1.5 * tall],
+      [0.14 * radius, 1.85 * tall],
+      [0, 1.9 * tall],
+    ]),
+    56,
+  );
+}
+
+function biryaniBody(setting: FoodSetting) {
+  const { back, big, grow, half, sides } = setting;
+  const size = sizes(setting);
+  const group = new THREE.Group();
+
+  // ---- A woven mat over the code
+  const matMaterial = bodyMaterial(0xff_ff_ff, undefined, 0.92);
+  const mat = trayBody({
+    corner: 1.2 * big,
+    half: half + 0.25,
+    height: size.mat,
+    material: matMaterial,
+  });
+  group.add(mat.group);
+
+  // ---- The handi and its rice, heaped above the rim
+  const potMaterial = bodyMaterial(0xff_ff_ff, undefined, 0.35);
+  const handi = new THREE.Mesh(
+    handiGeometry(size.radius, size.height),
+    potMaterial,
+  );
+  handi.position.y = size.mat;
+  group.add(handi);
+  const rice = riceTexture({
+    base: "#efe2c4",
+    curls: "#7a3e12",
+    grain: "#fffaf0",
+    herb: "#3e8a2e",
+    specks: "#4a2a10",
+    streak: ["#f4a424", "#e8761c", "#f8c850"],
+  });
+  rice.repeat.set(5, 2);
+  const heap = new THREE.Mesh(
+    moundGeometry({
+      height: size.rice.height,
+      lumps: 0.1,
+      radius: size.rice.radius,
+      seed: 4,
+    }),
+    bodyMaterial(0xff_ff_ff, rice, 0.8),
+  );
+  heap.position.y = size.rim;
+  group.add(heap);
+
+  // ---- The lid, set aside: its far edge on the mat, its near edge on the pot's belly
+  {
+    const { at, lean, radius, tall, toward } = size.lid;
+    const lid = new THREE.Mesh(lidGeometry(radius, tall), potMaterial);
+    const holder = new THREE.Group();
+    holder.position.set(at.x, size.mat + radius * Math.sin(lean), at.z);
+    holder.rotation.y = -toward;
+    lid.rotation.z = -lean;
+    holder.add(lid);
+    group.add(holder);
+  }
+
+  // ---- Raita and salan in the side eyes, a little bowl of spice in the back one
+  const steel = bodyMaterial(
+    0xff_ff_ff,
+    metalTexture("#c4c8ce", "#f2f4f6", "#7a8088"),
+    0.3,
+  );
+  steel.metalness = 0.6;
+  const bowl = vesselProfile({
+    depth: 1.3 * grow,
+    foot: 1.3,
+    radius: 2.55,
+    ring: 0.12,
+    round: 0.85,
+    wall: 0.18,
+  });
+  const fills = [
+    liquidTexture({
+      base: "#f4efe2",
+      deep: "#d8d2c2",
+      specks: "#3a7a2a",
+      sheen: "#ffffff",
+    }),
+    liquidTexture({
+      base: "#b8561e",
+      deep: "#7a3010",
+      drops: "#f0a040",
+      sheen: "#ffd8b0",
+    }),
+  ];
+  for (const [i, eye] of sides.entries()) {
+    const vessel = new THREE.Mesh(latheBody(bowl.profile, 48), steel);
+    vessel.position.set(eye.x, size.mat, eye.z);
+    group.add(vessel);
+    const level = bowl.inside(0.8);
+    const fill = fillDisc(
+      level.r,
+      size.mat + level.y,
+      bodyMaterial(0xff_ff_ff, fills[i % 2], 0.3),
+    );
+    fill.position.x = eye.x;
+    fill.position.z = eye.z;
+    group.add(fill);
+  }
+  const small = new THREE.Mesh(
+    latheBody(
+      vesselProfile({
+        depth: 0.9 * grow,
+        foot: 1,
+        radius: 2,
+        ring: 0.1,
+        round: 0.8,
+        wall: 0.16,
+      }).profile,
+      40,
+    ),
+    steel,
+  );
+  small.position.set(back.x, size.mat, back.z);
+  group.add(small);
+  shadowed(group);
+
+  const maps = new Map<BiryaniId, { mat: THREE.Texture; pot: THREE.Texture }>();
+  const paint = (id: BiryaniId) => {
+    const look = LOOKS[id];
+    let made = maps.get(id);
+    if (!made) {
+      const weave = weaveTexture(look.mat[0], look.mat[1], 8);
+      weave.repeat.set(1 / 7, 1 / 7);
+      const pot =
+        "clay" in look.pot
+          ? clayTexture(look.pot.clay)
+          : metalTexture(...look.pot.metal);
+      made = { mat: weave, pot };
+      maps.set(id, made);
+    }
+    matMaterial.map = made.mat;
+    matMaterial.needsUpdate = true;
+    potMaterial.map = made.pot;
+    potMaterial.metalness = "clay" in look.pot ? 0 : 0.55;
+    potMaterial.roughness = "clay" in look.pot ? 0.85 : 0.35;
+    potMaterial.needsUpdate = true;
+  };
+  const steam = risingAir({
+    at: new THREE.Vector3(0, size.rim + size.rice.height * 0.6, 0),
+    count: Math.round(9 * (setting.size / 29) ** 0.6),
+    height: 8 * grow,
+    opacity: 0.34,
+    size: 3 * grow,
+    speed: 0.7,
+    width: size.rice.radius * 0.9,
+  });
+  return {
+    effects: setting.motion ? [steam] : [],
+    group,
+    paint,
+    tallest: size.rim + size.rice.height + 1.2 * grow,
+  };
+}
+
+const build = foodScene<BiryaniId, BiryaniLook>({
+  body: biryaniBody,
+  canopy: (setting) => {
+    const { radius } = sizes(setting);
+    return (cell) => cell.r < radius * 1.02;
+  },
+  ids: BIRYANI_IDS,
+  looks: LOOKS,
+  pieces(setting, _look, kit) {
+    const { big, grid, half, side, state } = setting;
+    const size = sizes(setting);
+    const { random } = kit;
+    const onRice = (cell: { r: number }) =>
+      size.rim + riceAt(cell.r, size.rice);
+
+    // ---- On the rice: chicken, halves of egg, fried onion, mint
+    const top = darksWithin(grid, 0, 0, size.rice.radius - 1.1 * big);
+    const spots = spacedDarks(top, 1.3 * big, random, 26);
+    const chicken: ReturnType<typeof kit.pose>[] = [];
+    const eggs: ReturnType<typeof kit.pose>[] = [];
+    const onion: ReturnType<typeof kit.pose>[] = [];
+    const mint: typeof top = [];
+    for (const [i, cell] of spots.entries()) {
+      const kind = i % 6;
+      const y = onRice(cell) - 0.15;
+      if (kind === 0 || kind === 2 || kind === 5) {
+        chicken.push(
+          kit.pose(cell, y, 2.2 * big, 1.8 * big, 0xa8_5a_22, { tip: 0.3 }),
+        );
+      } else if (kind === 1 && eggs.length < 3) {
+        eggs.push(
+          kit.pose(cell, y, 2.1 * big, 2.1 * big, 0xff_ff_ff, { tip: 0.25 }),
+        );
+      } else if (kind === 3) {
+        onion.push(
+          kit.pose(cell, y + 0.1, 1.4 * big, 1.4 * big, 0x7a_38_10, {
+            tip: 0.5,
+          }),
+        );
+      } else {
+        mint.push(cell);
+      }
+    }
+    kit.solid(
+      chicken,
+      lumpGeometry(3),
+      pieceMaterial(state, { roughness: 0.7 }),
+    );
+    kit.solid(
+      eggs,
+      eggHalfGeometry(),
+      pieceMaterial(state, { roughness: 0.5, vertexColors: true }),
+    );
+    kit.solid(
+      onion,
+      ringGeometry(0.22),
+      pieceMaterial(state, { roughness: 0.75 }),
+    );
+    const mintCards = lyingCards({
+      cells: mint,
+      lift: 0.3,
+      rand: random,
+      size: 1.9 * big,
+      tileOf: kit.tileOf,
+      tones: [0x4a_9a_40, 0x3e_8a_36, 0x5a_aa_4a],
+      view: side.toward,
+      y: 0,
+    });
+    for (const card of mintCards) {
+      card.position.y =
+        onRice({ r: Math.hypot(card.position.x, card.position.z) }) + 0.12;
+    }
+    kit.cards(mintCards, foliageMaterial(leafCardAtlas(MINT), state, "card"));
+
+    // ---- On the mat: onion rings, chillies, cinnamon and bay leaves
+    const lidAt = size.lid.at;
+    const round = grid.darks.filter(
+      (cell) =>
+        !cell.eye &&
+        cell.r > size.radius + 1.2 * big &&
+        cell.r < half * 0.95 &&
+        cell.edge < 0.95 &&
+        Math.hypot(cell.cx - lidAt.x, cell.cz - lidAt.z) > size.lid.radius + 1,
+    );
+    const rings: ReturnType<typeof kit.pose>[] = [];
+    const chillies: ReturnType<typeof kit.pose>[] = [];
+    const sticks: ReturnType<typeof kit.pose>[] = [];
+    const bay: typeof round = [];
+    for (const [i, cell] of spacedDarks(
+      round,
+      2.3 * big,
+      random,
+      24,
+    ).entries()) {
+      const kind = i % 4;
+      if (kind === 0) {
+        rings.push(
+          kit.pose(cell, size.mat + 0.1, 1.9 * big, 0.9, 0xff_ff_ff, {
+            tip: 0.12,
+          }),
+        );
+      } else if (kind === 1 && chillies.length < 5) {
+        chillies.push(
+          kit.pose(cell, size.mat, 3.2 * big, 2.2, 0x3a_8a_24, { tip: 0.06 }),
+        );
+      } else if (kind === 2) {
+        sticks.push(
+          kit.pose(cell, size.mat, 2.4 * big, 2.4 * big, 0x8a_4a_24, {
+            tip: 0.04,
+          }),
+        );
+      } else {
+        bay.push(cell);
+      }
+    }
+    const ringShape = ringGeometry(0.15);
+    {
+      // White to a pink skin, as the samosa's onion
+      const at = ringShape.attributes.position as THREE.BufferAttribute;
+      const colour = new Float32Array(at.count * 3);
+      const inner = new THREE.Color(0xf6_e6_ee);
+      const skin = new THREE.Color(0x9a_3a_6e);
+      const c = new THREE.Color();
+      for (let i = 0; i < at.count; i++) {
+        const r = Math.hypot(at.getX(i), at.getZ(i));
+        c.copy(inner).lerp(skin, Math.min(1, Math.max(0, (r - 0.4) / 0.1)));
+        colour.set([c.r, c.g, c.b], i * 3);
+      }
+      ringShape.setAttribute("color", new THREE.BufferAttribute(colour, 3));
+    }
+    kit.solid(
+      rings,
+      ringShape,
+      pieceMaterial(state, { roughness: 0.4, vertexColors: true }),
+    );
+    kit.solid(
+      chillies,
+      chilliGeometry(),
+      pieceMaterial(state, { roughness: 0.35, vertexColors: true }),
+    );
+    kit.solid(
+      sticks,
+      stickGeometry(0.2),
+      pieceMaterial(state, { roughness: 0.85 }),
+    );
+    kit.cards(
+      lyingCards({
+        cells: bay,
+        lift: 0.25,
+        rand: random,
+        size: 2.4 * big,
+        tileOf: kit.tileOf,
+        tones: [0x7a_8a_44, 0x6a_7a_3a, 0x8a_96_50],
+        view: side.toward,
+        y: size.mat + 0.1,
+      }),
+      foliageMaterial(leafCardAtlas(BAY), state, "card"),
+    );
   },
 });
 
-const PALETTES: Record<string, PixelPalette> = {
-  saffron: palette(
-    [0x4a_22_0e, 0xa0_52_12, 0xc0_70_1a],
-    0x4a_20_0c,
-    0xdc_c4_9c,
-    0xd0_7a_22,
-    0x2e_8a_3a,
-  ),
-  masala: palette(
-    [0x42_14_10, 0xa0_2a_18, 0xb0_5a_18],
-    0x4a_16_10,
-    0xdc_b8_a8,
-    0xc8_52_22,
-    0x2a_8a_3a,
-  ),
-  mint: palette(
-    [0x1e_3e_1c, 0x3a_6a_22, 0x7a_82_1e],
-    0x1c_36_18,
-    0xc0_cc_a4,
-    0xc8_6a_22,
-    0x3a_9a_4a,
-  ),
-  kokum: palette(
-    [0x42_14_32, 0x86_1c_48, 0x9a_42_2e],
-    0x3a_12_2c,
-    0xd8_b4_c4,
-    0xc8_5a_4a,
-    0x2a_82_4a,
-  ),
-  clove: palette(
-    [0x30_1e_16, 0x5a_36_20, 0x86_5a_28],
-    0x2a_1a_12,
-    0xd0_c0_ac,
-    0xb8_6a_2a,
-    0x4a_7a_2e,
-  ),
-  coal: palette(
-    [0x24_1e_1e, 0x3c_32_30, 0x5a_46_3a],
-    0x1e_18_18,
-    0xc4_c0_bc,
-    0xd0_7a_22,
-    0x2e_8a_3a,
-  ),
-};
-
-const EGG = new THREE.CylinderGeometry(0.9, 0.84, 0.3, 14).scale(1, 1, 0.78);
-const YOLK = new THREE.SphereGeometry(
-  0.42,
-  10,
-  4,
-  0,
-  Math.PI * 2,
-  0,
-  Math.PI / 2,
-);
-const LEAF_OUTLINE: [number, number][] = [
-  [0, 0.46],
-  [0.22, 0.14],
-  [0.18, -0.22],
-  [0, -0.44],
-  [-0.18, -0.22],
-  [-0.22, 0.14],
-];
-const LEAF = flatShape(LEAF_OUTLINE, 0.05);
-const BIG_LEAF = flatShape(
-  LEAF_OUTLINE.map(([x, y]) => [x * 1.05, y * 1.05 + 0.44] as const),
-  0.06,
-);
-const CURL = new THREE.TorusGeometry(0.27, 0.11, 5, 10, Math.PI * 1.5).rotateX(
-  Math.PI / 2,
-);
-const ANISE = flatShape(starPoints(8, 0.45, 0.16), 0.1);
-const CASHEW = new THREE.TorusGeometry(0.2, 0.13, 5, 8, Math.PI).rotateX(
-  Math.PI / 2,
-);
-const WEDGE = new THREE.CylinderGeometry(0.42, 0.42, 0.22, 8, 1, false, 0, 2.2);
-const RING = new THREE.TorusGeometry(0.31, 0.08, 5, 12).rotateX(Math.PI / 2);
-const POT = new THREE.CylinderGeometry(1.3, 1.05, 1.5, 12);
-const POT_RIM = new THREE.TorusGeometry(1.3, 0.16, 6, 14).rotateX(Math.PI / 2);
-const LID = new THREE.SphereGeometry(
-  1.2,
-  12,
-  4,
-  0,
-  Math.PI * 2,
-  0,
-  Math.PI / 2,
-).scale(1, 0.5, 1);
-const KNOB = new THREE.IcosahedronGeometry(0.26, 0);
-
-/** A small lidded handi filling the eye's middle. */
-function handi(m: PixelMaterials): THREE.Object3D {
-  const group = new THREE.Group();
-  group.add(
-    pixelPart(POT, m.pot as THREE.Material, [0, 0.75, 0]),
-    pixelPart(POT_RIM, m.lid as THREE.Material, [0, 1.5, 0]),
-    pixelPart(LID, m.lid as THREE.Material, [0, 1.56, 0]),
-    pixelPart(KNOB, m.knob as THREE.Material, [0, 2.3, 0]),
-  );
-  return group;
-}
-
-const turned =
-  (geometry: THREE.BufferGeometry, slot: string, y: number, tilt = 0) =>
-  (m: PixelMaterials, rand: () => number) => {
-    const mesh = pixelPart(geometry, m[slot] as THREE.Material, [0, y, 0]);
-    mesh.rotation.order = "YXZ";
-    mesh.rotation.y = rand() * Math.PI * 2;
-    mesh.rotation.x = tilt;
-    return mesh;
-  };
-
-/** Half a boiled egg, cut side up, over a block of four light modules. */
-function egg(m: PixelMaterials, rand: () => number): THREE.Object3D {
-  const group = new THREE.Group();
-  group.add(
-    pixelPart(EGG, m.eggWhite as THREE.Material, [0, 0.15, 0]),
-    pixelPart(YOLK, m.yolk as THREE.Material, [0, 0.28, 0]),
-  );
-  group.rotation.y = rand() * Math.PI;
-  return group;
-}
-
-/** A sprig of mint: three leaves from one point, over four dark modules. */
-function sprig(m: PixelMaterials, rand: () => number): THREE.Object3D {
-  const group = new THREE.Group();
-  for (let i = 0; i < 3; i++) {
-    const leaf = pixelPart(BIG_LEAF, m.sprig as THREE.Material, [0, 0.1, 0]);
-    leaf.rotation.order = "YXZ";
-    leaf.rotation.y = (i / 3) * Math.PI * 2;
-    leaf.rotation.x = -0.35;
-    group.add(leaf);
-  }
-  group.rotation.y = rand() * Math.PI * 2;
-  return group;
-}
-
-const frac = (v: number) => v - Math.floor(v);
-/** A slow patchwork from 0 to 1: the masala under the onions. */
-const patch = (x: number, y: number, period: number) => {
-  const cell = (cx: number, cy: number) =>
-    frac(Math.sin(cx * 127.1 + cy * 311.7) * 43_758.545_3);
-  const fx = x / period;
-  const fy = y / period;
-  const x0 = Math.floor(fx);
-  const y0 = Math.floor(fy);
-  const u = fx - x0;
-  const v = fy - y0;
-  return (
-    (cell(x0, y0) * (1 - u) + cell(x0 + 1, y0) * u) * (1 - v) +
-    (cell(x0, y0 + 1) * (1 - u) + cell(x0 + 1, y0 + 1) * u) * v
-  );
-};
-
-/** The pot's reach, its rim's width and the scene's heights for a code's size. */
-const potReach = (size: number) => (size / 2) * 0.68;
-const rimWidth = (size: number) => Math.max(1.6, size * 0.06);
-const tall = (size: number) => (size / 29) ** 0.8;
-/** The bowl of raita at the free corner: its middle and its reach. */
-const bowlAt = (size: number) => (size / 2) * 0.73;
-const bowlReach = (size: number) => (size / 2) * 0.21;
-
-export const biryaniSubject: PixelSubject = {
+/** The scene: calm light and one soft shadow, steam off the rice, a quick soft turn. */
+export const biryani: SceneDefinition = {
   id: "biryani",
-  palettes: PALETTES,
-  lift: 1,
-  angled: { yaw: 45, pitch: 36, fov: 24, zoom: 1, targetY: 0 },
-  motif: starPoints(4, 0.32, 0.12),
-  slots: {
-    rice: "pale",
-    saffron: "pale",
-    copperDark: "bright",
-    copperLight: "pale",
-    copperWall: "free",
-    eggWhite: "pale",
-    yolk: "pale",
-    sprig: "bright",
-    mintLeaf: "light",
-    curl: "dark",
-    spice: "dark",
-    cashew: "light",
-    lemon: "light",
-    ring: "light",
-    steelDark: "bright",
-    steelLight: "pale",
-    steelWall: "free",
-    raita: "pale",
-    pot: "base",
-    lid: "base",
-    knob: "base",
-  },
-  plan: (size) => {
-    const radius = potReach(size);
-    const rim = rimWidth(size);
-    const inner = radius - rim;
-    const k = tall(size);
-    const corner = bowlAt(size);
-    const bowl = bowlReach(size);
-    return ({ dx, dz, r, x, y }) => {
-      if (r > radius) {
-        const q = Math.hypot(dx - corner, dz - corner);
-        if (q <= bowl) {
-          // The bowl of raita: a steel rim, the curd lower inside it
-          const edge = q > bowl - Math.max(1, rim * 0.6);
-          return {
-            h: (edge ? 1.5 : 1.1) * k,
-            inside: true,
-            peak: 0.1,
-            t: 0.3,
-            v: edge ? 0.6 : 0.8,
-            wall: "steelWall",
-            zone: "raita",
-          };
-        }
-        // The cloth round the pot, deepest
-        return { h: 0.14, t: 0, v: 0.6 };
-      }
-      if (r > inner) {
-        // The copper rim: the pot's wall, straight up
-        return {
-          h: 3 * k,
-          inside: true,
-          peak: 0.12,
-          t: 0.3,
-          v: 0.7,
-          wall: "copperWall",
-          zone: "rim",
-        };
-      }
-      // The rice, heaped above the rim towards the middle: fried onions
-      // over it in patches, masala between
-      const heap = 2.7 + 3.8 * (1 - (r / inner) ** 2);
-      const onion = patch(x, y, Math.max(2.4, size * 0.08)) > 0.44;
-      return {
-        h: (heap + (onion ? 0.25 : 0)) * k,
-        inside: true,
-        peak: 0.3,
-        t: onion ? 0.95 : 0.45,
-        v: onion ? 1 : 0.7,
-        wall: "copperWall",
-        zone: "rice",
-      };
-    };
-  },
-  inlays: (size, rand) => {
-    const radius = potReach(size);
-    const inner = radius - rimWidth(size);
-    const corner = bowlAt(size);
-    const bowl = bowlReach(size);
-    const bowlRim = Math.max(1, rimWidth(size) * 0.6);
-    // Streaks of saffron through the rice
-    const streaks = Array.from({ length: 5 }, (_, i) => {
-      const a = (i / 5) * Math.PI * 2 + rand() * 0.8;
-      const out = inner * (0.3 + 0.38 * rand());
-      return {
-        at: [Math.cos(a) * out, Math.sin(a) * out] as const,
-        light: "saffron",
-        outline: discPoints(inner * (0.2 + 0.1 * rand()), 14),
-      };
-    });
-    return [
-      // The rice, where the modules are light
-      { at: [0, 0], light: "rice", outline: discPoints(inner, 40) },
-      ...streaks,
-      // The rim: an unbroken ring of copper
-      {
-        at: [0, 0],
-        dark: "copperDark",
-        light: "copperLight",
-        outline: discPoints(radius, 44),
-        hole: discPoints(inner, 44),
-      },
-      // The raita and its steel bowl
-      {
-        at: [corner, corner],
-        light: "raita",
-        outline: discPoints(bowl - bowlRim, 24),
-      },
-      {
-        at: [corner, corner],
-        dark: "steelDark",
-        light: "steelLight",
-        outline: discPoints(bowl, 28),
-        hole: discPoints(bowl - bowlRim, 28),
-      },
-    ];
-  },
-  eyePiece: handi,
-  things: [
-    {
-      on: "light",
-      where: "inside",
-      zone: "rice",
-      share: 0,
-      span: 2,
-      count: (size) => Math.round(size * 0.2),
-      make: egg,
-    },
-    {
-      on: "dark",
-      where: "inside",
-      zone: "rice",
-      share: 0,
-      span: 2,
-      count: (size) => Math.round(size * 0.14),
-      make: sprig,
-    },
-    {
-      on: "dark",
-      where: "inside",
-      zone: "rice",
-      share: 1,
-      make: turned(CURL, "curl", 0.14),
-    },
-    {
-      on: "dark",
-      where: "inside",
-      zone: "rice",
-      share: 0.5,
-      make: turned(ANISE, "spice", 0.05),
-    },
-    {
-      on: "light",
-      where: "inside",
-      zone: "rice",
-      share: 0.6,
-      make: turned(LEAF, "mintLeaf", 0.12, 0.4),
-    },
-    {
-      on: "light",
-      where: "inside",
-      zone: "rice",
-      share: 0.5,
-      make: turned(CASHEW, "cashew", 0.14),
-    },
-    {
-      on: "light",
-      where: "outside",
-      share: 0.35,
-      make: turned(WEDGE, "lemon", 0.11),
-    },
-    {
-      on: "light",
-      where: "outside",
-      share: 0.3,
-      make: turned(RING, "ring", 0.09),
-    },
-  ],
+  limits: { maxW: 1, maxH: 1 },
+  angled: ORGANIC_VIEW,
+  ...ORGANIC_LIGHT,
+  hero: ORGANIC_HERO,
+  build,
 };
-
-export const biryani = pixelScene(biryaniSubject);
