@@ -16,6 +16,7 @@ import {
   featureForCatalogSlug,
   featureUnusableReason,
   isPathShown,
+  isSceneGenerateSwitchedOn,
   missingFeatureSetup,
   toPublicAvailability,
 } from "@repo/availability";
@@ -118,6 +119,7 @@ const NEEDS: Record<FeatureId, string[]> = {
   aiThemes: ["AI_GATEWAY_API_KEY"],
   aiArt: ["AI_GATEWAY_API_KEY"],
   docsChat: ["AI_GATEWAY_API_KEY", "DOCS_ZONE_URL"],
+  sceneGenerate: ["AI_GATEWAY_API_KEY"],
   customDomains: ["VERCEL_API_TOKEN", "VERCEL_PROJECT_ID"],
   fileStorage: [
     "R2_ACCOUNT_ID",
@@ -228,6 +230,36 @@ describe("the docs assistant", () => {
     );
     expect(view.unavailable).toContain("docsChat");
     expect(view.hiddenPaths.some((path) => path.includes("chat"))).toBe(false);
+  });
+});
+
+describe("generating 3D scenes", () => {
+  const on = (env: Record<string, string | undefined>) =>
+    computeFeatures(ctx({ AI_GATEWAY_API_KEY: FAKE, ...env }, vercelProd))
+      .sceneGenerate;
+
+  it("runs with the gateway key and its switch unset", () => {
+    expect(on({})).toBe(true);
+    expect(computeFeatures(ctx({}, vercelProd)).sceneGenerate).toBe(false);
+    expect(missingFeatureSetup("sceneGenerate", ctx({}, vercelProd))).toEqual([
+      "AI_GATEWAY_API_KEY",
+    ]);
+  });
+
+  it("switches off with SCENE_GENERATE_ENABLED=0 or false, and on with anything else", () => {
+    expect(on({ SCENE_GENERATE_ENABLED: "0" })).toBe(false);
+    expect(on({ SCENE_GENERATE_ENABLED: "false" })).toBe(false);
+    expect(on({ SCENE_GENERATE_ENABLED: " FALSE " })).toBe(false);
+    expect(on({ SCENE_GENERATE_ENABLED: "1" })).toBe(true);
+    expect(on({ SCENE_GENERATE_ENABLED: "true" })).toBe(true);
+    expect(isSceneGenerateSwitchedOn(undefined)).toBe(true);
+    expect(isSceneGenerateSwitchedOn("0")).toBe(false);
+  });
+
+  it("hides no page: viewing generated scenes needs no AI", () => {
+    const view = toPublicAvailability(computeFeatures(ctx({}, vercelProd)));
+    expect(view.unavailable).toContain("sceneGenerate");
+    expect(view.hiddenPaths.some((path) => path.includes("scene"))).toBe(false);
   });
 });
 
@@ -928,11 +960,12 @@ const PRODUCTION_LIKE: Record<string, string> = {
 describe("a production-like deployment", () => {
   const features = computeFeatures(ctx(PRODUCTION_LIKE, vercelProd));
 
-  it("offers AI themes and art, the docs assistant, storage, email, link safety, cron, and Google and email sign-in", () => {
+  it("offers AI themes and art, the docs assistant, generated scenes, storage, email, link safety, cron, and Google and email sign-in", () => {
     for (const id of [
       "aiThemes",
       "aiArt",
       "docsChat",
+      "sceneGenerate",
       "fileStorage",
       "email",
       "linkSafety",

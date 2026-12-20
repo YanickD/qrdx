@@ -32,6 +32,7 @@ describe("the model map", () => {
         "docs-chat",
         "prompt-enhancement",
         "qr-theme-generation",
+        "scene-generation",
       ].sort(),
     );
     for (const task of TASKS) {
@@ -39,7 +40,7 @@ describe("the model map", () => {
     }
   });
 
-  it("uses Claude Haiku 5.5 for text, Gemini 3 Flash for the theme schema and GPT Image 2 for art", () => {
+  it("uses Claude Haiku 5.5 for text, Gemini 3 Flash for the theme schema and scenes, and GPT Image 2 for art", () => {
     expect(AI_MODELS.base.model).toBe("anthropic/claude-haiku-5.5");
     // The docs assistant: the same small model and pinning as the theme chat.
     expect(AI_MODELS["docs-chat"]).toEqual(AI_MODELS.base);
@@ -51,6 +52,10 @@ describe("the model map", () => {
     );
     expect(AI_MODELS["qr-theme-generation"].model).toBe(
       "google/gemini-3-flash",
+    );
+    // Generate on the scenes page: the same model and pinning as the theme schema.
+    expect(AI_MODELS["scene-generation"]).toEqual(
+      AI_MODELS["qr-theme-generation"],
     );
     expect(AI_MODELS.art).toMatchObject({
       model: "openai/gpt-image-2",
@@ -92,6 +97,12 @@ describe("provider options", () => {
       gateway: { disallowPromptTraining: true, only: ["anthropic"] },
     });
     expect(textProviderOptions("qr-theme-generation")).toEqual({
+      gateway: { disallowPromptTraining: true, only: ["google", "vertex"] },
+      google: {
+        thinkingConfig: { includeThoughts: false, thinkingBudget: 128 },
+      },
+    });
+    expect(textProviderOptions("scene-generation")).toEqual({
       gateway: { disallowPromptTraining: true, only: ["google", "vertex"] },
       google: {
         thinkingConfig: { includeThoughts: false, thinkingBudget: 128 },

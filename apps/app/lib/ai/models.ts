@@ -12,7 +12,8 @@ export type AITextTask =
   | "qr-theme-generation"
   | "prompt-enhancement"
   | "code-suggestions"
-  | "docs-chat";
+  | "docs-chat"
+  | "scene-generation";
 export type AITask = AITextTask | "art";
 
 /** Options for one provider, as `providerOptions[name]` takes them. */
@@ -127,6 +128,13 @@ export const AI_MODELS: { [T in AITextTask]: AIModelChoice } & {
     model: "anthropic/claude-haiku-5.5",
     providers: ["anthropic"],
   },
+  /**
+   * Generate on the scenes page: one scene spec as structured output
+   * (components/scene/generated/spec.ts). Gemini for the same reason as the
+   * theme: the spec's schema is all enums and numbers, and the sanitiser
+   * clamps what bounds the schema can't carry.
+   */
+  "scene-generation": { model: "google/gemini-3-flash", providers: GOOGLE },
   /**
    * AI QR art. GPT Image 2 since 3 November 2026: in scripts/ai/art-eval.ts
    * 7 of 12 of its images scanned as drawn and the rest needed the lightest
