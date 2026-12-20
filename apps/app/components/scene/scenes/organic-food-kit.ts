@@ -908,6 +908,54 @@ export function weaveTexture(
   });
 }
 
+/**
+ * A thin crisp crepe (a dosa, a pancake): golden with a lacy net of
+ * browner holes and paler patches. Repeats both ways.
+ */
+export function crepeTexture(
+  base = "#dca048",
+  lace = "#9a5a1c",
+): THREE.CanvasTexture {
+  return paintTexture(256, 256, (context) => {
+    const random = painter(67);
+    context.fillStyle = base;
+    context.fillRect(0, 0, 256, 256);
+    for (let k = 0; k < 30; k++) {
+      spot(
+        context,
+        random() * 256,
+        random() * 256,
+        16 + random() * 30,
+        "#f2cc84",
+        0.45,
+      );
+    }
+    for (let k = 0; k < 16; k++) {
+      spot(
+        context,
+        random() * 256,
+        random() * 256,
+        12 + random() * 24,
+        "#b8701e",
+        0.4,
+      );
+    }
+    // The lace: small brown rings, crowded, some open
+    for (let k = 0; k < 260; k++) {
+      const x = random() * 256;
+      const y = random() * 256;
+      const r = 1.5 + random() * 4;
+      context.strokeStyle = lace;
+      context.globalAlpha = 0.25 + random() * 0.3;
+      context.lineWidth = 0.8 + random() * 1.2;
+      context.beginPath();
+      context.arc(x, y, r, 0, Math.PI * 2);
+      context.stroke();
+    }
+    context.globalAlpha = 1;
+  });
+}
+
 /** A baked top seen round a dome (a bun, a biscuit): golden, deeper at the crown, sesame seeds if `seeds`. */
 export function bakedTexture(
   base: string,
@@ -1386,6 +1434,67 @@ export function leafPlateGeometry({
       curl * w * w + 0.06 * Math.sin(u * 9 + w * 2) * Math.abs(w) + 0.08;
     position.setXYZ(i, x, lift, zz);
   }
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/**
+ * A thin sheet rolled up (a dosa, a crepe, a wrap): `length` along x,
+ * about `radius` round, the sheet wound `turns` times in a spiral so its
+ * open ends show the roll, a little narrower towards the end at +x by
+ * `taper`, its middle at height `radius` (it lies on y = 0). Draw it
+ * double-sided. UVs: u along it, v round the spiral.
+ */
+export function rollGeometry({
+  length,
+  radius,
+  taper = 0.12,
+  turns = 1.6,
+}: {
+  length: number;
+  radius: number;
+  taper?: number;
+  turns?: number;
+}): THREE.BufferGeometry {
+  const along = 48;
+  const round = Math.round(56 * turns);
+  const positions: number[] = [];
+  const uvs: number[] = [];
+  const index: number[] = [];
+  for (let i = 0; i <= along; i++) {
+    const u = i / along;
+    const x = (u - 0.5) * length;
+    const scale = 1 - taper * u;
+    for (let j = 0; j <= round; j++) {
+      const v = j / round;
+      // From the inside out, the sheet's outer edge ending along the bottom
+      const a = -Math.PI / 2 - (1 - v) * turns * Math.PI * 2;
+      const r =
+        radius *
+        scale *
+        (0.55 + 0.45 * v) *
+        (1 + 0.025 * Math.sin(u * 23 + v * 9));
+      const y = radius * scale + Math.sin(a) * r;
+      const z = Math.cos(a) * r;
+      positions.push(x, y, z);
+      uvs.push(u * 3, v * turns);
+    }
+  }
+  const per = round + 1;
+  for (let i = 0; i < along; i++) {
+    for (let j = 0; j < round; j++) {
+      const a = i * per + j;
+      const b = a + per;
+      index.push(a, b, a + 1, b, b + 1, a + 1);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(index);
   geometry.computeVertexNormals();
   return geometry;
 }

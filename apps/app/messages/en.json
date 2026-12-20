@@ -1940,7 +1940,7 @@
       },
       "dosa": {
         "name": "Masala dosa",
-        "line": "A steel plate lined with a banana leaf, seen from above and drawn with the code's own squares in one colour family, with a long golden dosa rolled across it, bowls of sambar and coconut chutney, vadas, curry leaves and red chillies, and a tumbler of filter coffee in each finder eye; at an angle the dosa is a long roll standing over the leaf."
+        "line": "A masala dosa on a wooden board. From straight above it is a plain code: the squares along the dosa in a deep golden brown, the rest a shade apart. At an angle the squares pale to stone and the board stands on them with a big piece of banana leaf, a long golden dosa rolled across it with potato showing at its ends, two vadas, sambar in a steel bowl in the back finder eye, tomato and coconut chutney in the side ones, a tumbler of filter coffee in its dabara, and curry leaves and dried red chillies on the leaf, with a little steam rising. As it turns, the board, the leaf and the dosa fold down into the code and every leaf and chilli settles onto its square."
       },
       "chai": {
         "name": "Chai",
@@ -2634,7 +2634,8 @@
           "plain": "Plain floor"
         },
         "dosa": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "chai": {
           "fine": "Fine border",

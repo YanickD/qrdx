@@ -216,11 +216,11 @@ export const HERO_CHOICES = {
     },
   },
   dosa: {
-    colours: ["leaf", "ghee", "chilli", "coffee", "tamarind", "steel"],
-    frames: ["fine"],
+    colours: ["leaf", "ghee", "chilli"],
+    frames: ["plain"],
     defaults: {
       colour: "leaf",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -681,7 +681,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "eid",
   "halloween",
   "lunar",
-  "dosa",
   "burger",
   "ramen",
   "sweets",
@@ -736,6 +735,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "cake",
   "chai",
   "biryani",
+  "dosa",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 

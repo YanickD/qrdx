@@ -89,12 +89,9 @@ export const SWATCHES: Record<
     kokum: ["#521426", "#f7f1e3", "#1f4a1c"],
   },
   dosa: {
-    leaf: ["#1e5a28", "#f7f1e3", "#d82a1e"],
-    ghee: ["#7a4010", "#f7f1e3", "#d82a1e"],
-    chilli: ["#861c16", "#f7f1e3", "#2e7a2e"],
-    coffee: ["#4a2a1a", "#f7f1e3", "#d02a1e"],
-    tamarind: ["#681c36", "#f7f1e3", "#2e7a2e"],
-    steel: ["#24344e", "#f7f1e3", "#d82a1e"],
+    leaf: ["#4c2e0e", "#f7f1e3", "#5a1c10"],
+    ghee: ["#5a3a0c", "#f7f1e3", "#1f4a1c"],
+    chilli: ["#5a1c0e", "#f7f1e3", "#1f4a1c"],
   },
   chai: {
     masala: ["#4c2a11", "#f7f1e3", "#1f4a1c"],
