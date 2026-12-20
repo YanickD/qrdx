@@ -2777,11 +2777,11 @@
     "generate": {
       "title": "Generate a scene",
       "label": "Describe your scene",
-      "placeholder": "For example: a cosy cabin in a snowy forest",
+      "placeholder": "For example: a maple tree in autumn",
       "examples": {
-        "a": "A teapot shaped like a little cottage",
-        "b": "A hot-air balloon over green hills",
-        "c": "A cactus garden in a terracotta bowl"
+        "a": "A snowy fir tree with red baubles",
+        "b": "A three tier strawberry birthday cake",
+        "c": "A margherita pizza fresh from the oven"
       },
       "submit": "Generate",
       "generating": "Building your scene…",
