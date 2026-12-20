@@ -2010,3 +2010,221 @@ export function shrinkAway(object: THREE.Object3D, k: number, until = 0.55) {
   object.visible = left > 0.002;
   object.scale.setScalar(Math.max(0.001, left));
 }
+
+// ---- Rain: puddles and paper boats
+
+/** A puddle on the paving: its middle, its radius in modules, and how much longer it is one way than the other. */
+export interface PuddleSpot {
+  radius: number;
+  stretch?: number;
+  x: number;
+  z: number;
+}
+
+/**
+ * Puddles lying on the paving, as one mesh: each an uneven blob, glossy,
+ * paler towards its far side the way water takes the sky, a darker wet
+ * rim round it. It lies over light modules too, so fade it as the code
+ * turns (`fadeBody` with its `materials`). With `motion`, rings spread
+ * from raindrops on them (`frame(time)` moves them; add `ripples`).
+ * Example: `puddles({ colour: 0x9ab4c4, motion, rand, spots: [{ radius: 2, x: 4, z: 5 }] })`.
+ */
+export function puddles({
+  colour,
+  motion,
+  rand,
+  spots,
+}: {
+  colour: number;
+  motion: boolean;
+  rand: () => number;
+  spots: readonly PuddleSpot[];
+}): {
+  frame: (time: number) => void;
+  materials: THREE.Material[];
+  mesh: THREE.Mesh;
+  ripples: THREE.InstancedMesh | null;
+} {
+  const positions: number[] = [];
+  const colours: number[] = [];
+  const index: number[] = [];
+  const water = new THREE.Color(colour);
+  const sky = new THREE.Color(colour).lerp(new THREE.Color(0xff_ff_ff), 0.45);
+  const rim = new THREE.Color(colour).multiplyScalar(0.62);
+  const c = new THREE.Color();
+  const sides = 40;
+  for (const spot of spots) {
+    const turn = rand() * Math.PI;
+    const stretch = spot.stretch ?? 1.3;
+    const wobble = [rand() * 6, rand() * 6, rand() * 6];
+    const edge = (a: number) =>
+      spot.radius *
+      (1 +
+        0.16 * Math.sin(2 * a + (wobble[0] as number)) +
+        0.09 * Math.sin(3 * a + (wobble[1] as number)) +
+        0.05 * Math.sin(5 * a + (wobble[2] as number)));
+    const at = (a: number, k: number) => {
+      const r = edge(a) * k;
+      const x = Math.cos(a) * r * stretch;
+      const z = Math.sin(a) * r;
+      return [
+        spot.x + x * Math.cos(turn) - z * Math.sin(turn),
+        spot.z + x * Math.sin(turn) + z * Math.cos(turn),
+      ] as const;
+    };
+    // A fan from its middle to an inner ring (the water) and out to the rim
+    const start = positions.length / 3;
+    positions.push(spot.x, 0, spot.z);
+    c.copy(water);
+    colours.push(c.r, c.g, c.b);
+    for (const k of [0.86, 1]) {
+      for (let j = 0; j < sides; j++) {
+        const a = (j / sides) * Math.PI * 2;
+        const [x, z] = at(a, k);
+        positions.push(x, 0, z);
+        // Paler on the side away from the view (the camera looks from +x+z)
+        const far = smoothStep(
+          0,
+          1,
+          (-(x - spot.x) - (z - spot.z)) / (spot.radius * 2) + 0.5,
+        );
+        c.copy(water).lerp(sky, far * 0.8);
+        if (k === 1) c.copy(rim);
+        colours.push(c.r, c.g, c.b);
+      }
+    }
+    for (let j = 0; j < sides; j++) {
+      const a = start + 1 + j;
+      const b = start + 1 + ((j + 1) % sides);
+      index.push(start, b, a);
+      index.push(a, b, b + sides, a, b + sides, a + sides);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colours, 3));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  geometry.translate(0, 0.03, 0);
+  const material = new THREE.MeshStandardMaterial({
+    depthWrite: false,
+    metalness: 0.1,
+    opacity: 0.9,
+    polygonOffset: true,
+    polygonOffsetFactor: -3,
+    roughness: 0.08,
+    transparent: true,
+    vertexColors: true,
+  });
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.receiveShadow = true;
+  if (!motion) {
+    return {
+      frame: () => undefined,
+      materials: [material],
+      mesh,
+      ripples: null,
+    };
+  }
+  // Rings from raindrops: each grows and fades, then starts again elsewhere
+  const each = 3;
+  const count = spots.length * each;
+  const ringMaterial = new THREE.MeshBasicMaterial({
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    toneMapped: false,
+    transparent: true,
+  });
+  const ripples = new THREE.InstancedMesh(
+    new THREE.RingGeometry(0.86, 1, 28).rotateX(-Math.PI / 2),
+    ringMaterial,
+    count,
+  );
+  ripples.frustumCulled = false;
+  const places = Array.from({ length: count }, (_, i) => {
+    const spot = spots[Math.floor(i / each)] as PuddleSpot;
+    const a = rand() * Math.PI * 2;
+    const d = spot.radius * 0.5 * Math.sqrt(rand());
+    return {
+      phase: rand(),
+      reach: Math.min(1.1, spot.radius * 0.45),
+      speed: 0.55 + 0.3 * rand(),
+      x: spot.x + Math.cos(a) * d,
+      z: spot.z + Math.sin(a) * d,
+    };
+  });
+  const matrix = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const s = new THREE.Vector3();
+  const p = new THREE.Vector3();
+  const frame = (time: number) => {
+    for (const [i, place] of places.entries()) {
+      const t = (time * place.speed + place.phase) % 1;
+      const r = place.reach * (0.15 + 0.85 * t);
+      s.set(r, 1, r);
+      p.set(place.x, 0.05, place.z);
+      ripples.setMatrixAt(i, matrix.compose(p, q, s));
+      ripples.setColorAt(i, c.setScalar(0.5 * (1 - t) ** 1.5));
+    }
+    ripples.instanceMatrix.needsUpdate = true;
+    if (ripples.instanceColor) ripples.instanceColor.needsUpdate = true;
+  };
+  frame(0);
+  return { frame, materials: [material, ringMaterial], mesh, ripples };
+}
+
+/**
+ * A folded paper boat, `length` long along +x, its hull's two sides
+ * meeting at a keel and a sail standing up the middle. Flat-shaded white
+ * paper; a solid part (shrink it away as the code turns).
+ */
+export function paperBoat(length: number): THREE.Mesh {
+  const L = length / 2;
+  const w = length * 0.2;
+  const h = length * 0.26;
+  const keel = length * 0.3;
+  const v = [
+    [-keel, 0, 0],
+    [keel, 0, 0],
+    [-L, h, -w],
+    [L, h, -w],
+    [-L, h, w],
+    [L, h, w],
+    [-length * 0.24, h, 0],
+    [length * 0.24, h, 0],
+    [0, h + length * 0.42, 0],
+  ] as const;
+  const faces = [
+    [0, 1, 3],
+    [0, 3, 2],
+    [0, 4, 5],
+    [0, 5, 1],
+    [0, 2, 4],
+    [1, 5, 3],
+    [6, 7, 8],
+  ];
+  const positions: number[] = [];
+  for (const face of faces) {
+    for (const i of face) positions.push(...(v[i] as readonly number[]));
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.computeVertexNormals();
+  const mesh = new THREE.Mesh(
+    geometry,
+    new THREE.MeshStandardMaterial({
+      color: 0xf6_f2_e8,
+      flatShading: true,
+      roughness: 0.8,
+      side: THREE.DoubleSide,
+    }),
+  );
+  mesh.castShadow = true;
+  return mesh;
+}

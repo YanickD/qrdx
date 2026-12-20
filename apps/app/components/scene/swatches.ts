@@ -201,12 +201,9 @@ export const SWATCHES: Record<
     umber: ["#54301b", "#f7f1e3", "#f0a85a"],
   },
   monsoon: {
-    rain: ["#174068", "#f7f1e3", "#c02222"],
-    emerald: ["#14543a", "#f7f1e3", "#c02222"],
-    indigo: ["#282678", "#f7f1e3", "#f0c01e"],
-    slate: ["#283a4a", "#f7f1e3", "#f0c01e"],
-    plum: ["#501e62", "#f7f1e3", "#f0c01e"],
-    dusk: ["#581e36", "#f7f1e3", "#c02222"],
+    rain: ["#1a5236", "#f7f1e3", "#8ea8ba"],
+    emerald: ["#0e5a3e", "#f7f1e3", "#52bc52"],
+    slate: ["#2a3a4a", "#f7f1e3", "#88b45c"],
   },
   blossom: {
     sakura: ["#8a2050", "#f7f1e3", "#ffc4d8"],

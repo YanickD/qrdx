@@ -1996,7 +1996,7 @@
       },
       "monsoon": {
         "name": "Monsoon",
-        "line": "A wet street seen from above, drawn with the code's own squares in one colour family, with an open umbrella in the middle, puddles with paper boats round it, drops of rain, small frogs, a street lamp at one corner and a frog in each finder eye; at an angle the umbrella is a canopy on its handle and the lamp a tall post."
+        "line": "A rain tree in the monsoon. From above it is a plain code: the squares under the crown in its deep wet green, the rest in the wet ground's tone. At an angle the squares pale to wet paving and the tree stands on them: a broad, low, umbrella-like crown of small dark leaves on a dark trunk, each leaf risen from its own square, banana plants under its open side, lush grass along the edges and puddles on the paving with a paper boat on one. Rain falls, rings spread on the puddles and a low mist drifts by. Rain green, emerald or slate."
       },
       "blossom": {
         "name": "Spring blossom",
@@ -2665,7 +2665,8 @@
           "fine": "Fine border"
         },
         "monsoon": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "blossom": {
           "fine": "Fine border"

@@ -39,6 +39,7 @@ const PLANTS = {
   himachal: 50,
   kashmir: 50,
   onam: 50,
+  monsoon: 50,
 } as const;
 
 describe("the plant scenes' foliage", () => {

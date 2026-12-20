@@ -363,11 +363,11 @@ export const HERO_CHOICES = {
     },
   },
   monsoon: {
-    colours: ["rain", "emerald", "indigo", "slate", "plum", "dusk"],
-    frames: ["fine"],
+    colours: ["rain", "emerald", "slate"],
+    frames: ["plain"],
     defaults: {
       colour: "rain",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -696,7 +696,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "ramen",
   "sweets",
   "blossom",
-  "monsoon",
   "beach",
   "sunflower",
   "bengaluru",
@@ -742,6 +741,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "sikkim-tea",
   "himachal",
   "onam",
+  "monsoon",
   "seasons",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
