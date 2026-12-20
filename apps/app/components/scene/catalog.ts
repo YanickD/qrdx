@@ -133,11 +133,11 @@ export const HERO_CHOICES = {
     },
   },
   flowers: {
-    colours: ["rose", "lilac", "sunset", "meadow", "berry", "ink"],
-    frames: ["fine"],
+    colours: ["rose", "lilac", "sunset"],
+    frames: ["plain"],
     defaults: {
       colour: "rose",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -682,7 +682,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "lotus",
   "maple",
   "pizza",
-  "flowers",
   "cake",
   "samosa",
   "diwali",
@@ -737,6 +736,7 @@ export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
  * draws them calm too, so the editor offers neither for them either.
  */
 export const WEATHER_HEROES: readonly HeroId[] = [
+  "flowers",
   "bonsai",
   "banyan",
   "seasons",

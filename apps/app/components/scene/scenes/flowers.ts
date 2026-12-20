@@ -1,397 +1,500 @@
 import * as THREE from "three";
 import {
-  discPoints,
-  flatShape,
-  type PixelInlay,
-  type PixelMaterials,
-  type PixelPalette,
-  type PixelSubject,
-  pixelPart,
-  pixelScene,
-} from "./pixel-kit";
+  accentMarks,
+  type CardPose,
+  createButterflies,
+  deepen,
+  Foliage,
+  facing,
+  foliageMaterial,
+  grassHedge,
+  leafAtlas,
+  type Module,
+  paleMarks,
+  smoothStep,
+  speck,
+  TILE_MAX,
+  tileTone,
+} from "./organic-kit";
+import {
+  flowerAtlas,
+  hedgeCards,
+  type PlantLook,
+  plantScene,
+  roundCards,
+  turnGrass,
+  turnSets,
+} from "./organic-plants-kit";
 
 /**
- * Flower dome: a round planter of big blossoms seen from above, drawn with
- * the code's own modules. Every dark module is a tile in one family of
- * deep petal colours, lighter at each blossom's heart; seven open blossoms
- * lie over the dome, toned by each module they cross, inside a stone rim.
- * Fallen blossoms and clay pots stand on the floor round it, leaves lie
- * between the blooms, butterflies fly over it, and a clipped ball in a
- * planter stands in each finder eye. At an angle the tiles stand as the
- * dome, the middle blossom open on top (see pixel-kit.ts).
+ * Flowers: a small formal garden. From straight above it is a plain code:
+ * the dark modules of each flower bed in its flowers' deep colour, the
+ * hedges and lawn in deep greens; the light modules cream. At an angle the
+ * tiles pale to stone and the garden stands on them: a round bed in the
+ * middle round a clipped ball, four long beds round it, each edged with a
+ * low clipped hedge, every bed thick with small flowers over their leaves
+ * (three colours to a choice), clipped balls where the lawn paths cross,
+ * grass along the edges and in the finder eyes, and butterflies.
  */
 
-const palette = (
-  family: PixelPalette["family"],
-  eye: number,
-  border: number,
-  blooms: [number, number, number],
-  pale: [number, number, number],
-  leaf: number,
-): PixelPalette => ({
-  family,
-  eye,
-  border,
-  things: {
-    a: pale[0],
-    aDeep: blooms[0],
-    b: pale[1],
-    bDeep: blooms[1],
-    c: pale[2],
-    cDeep: blooms[2],
-    heart: 0xff_d8_4a,
-    heartDeep: 0xb8_7a_08,
-    stone: 0xe4_dc_cc,
-    stoneDeep: 0x6a_62_58,
-    stoneWall: 0xb8_ae_9c,
-    leaf,
-    wing: 0xff_b0_3a,
-    wingBody: 0xd8_8a_1a,
-    fallen: pale[0],
-    fallenDeep: blooms[0],
-    pot: 0xa8_4a_22,
-    potPlant: 0x1e_5a_2a,
-    planter: 0x5a_52_48,
-    ball: 0x1c_56_2c,
-    knob: blooms[0],
-  },
-});
-
-const PALETTES: Record<string, PixelPalette> = {
-  rose: palette(
-    [0x5a_10_30, 0x9a_1c_48, 0xb8_3a_5a],
-    0x4a_0e_28,
-    0xdc_b4_c0,
-    [0xc8_24_5a, 0xd8_4a_2a, 0x9a_2a_8a],
-    [0xff_b0_c8, 0xff_c4_a0, 0xe8_c0_f0],
-    0x2a_7a_32,
-  ),
-  lilac: palette(
-    [0x3a_24_70, 0x5e_3a_9a, 0x8a_4a_a8],
-    0x2e_1c_5a,
-    0xc8_bc_dc,
-    [0x7a_4a_d0, 0xc0_3a_8a, 0x3a_5a_c8],
-    [0xd8_c4_ff, 0xff_b8_dc, 0xb8_d0_ff],
-    0x2a_7a_3a,
-  ),
-  sunset: palette(
-    [0x7a_24_10, 0xb0_42_1a, 0xb8_70_1c],
-    0x62_1c_0c,
-    0xe0_c0_a4,
-    [0xd8_4a_14, 0xc8_24_3a, 0xc8_8a_0a],
-    [0xff_c0_90, 0xff_b0_b8, 0xff_e0_8a],
-    0x3a_7a_2a,
-  ),
-  meadow: palette(
-    [0x1c_52_38, 0x2a_6e_34, 0x5a_8a_2a],
-    0x16_42_2c,
-    0xb8_cc_ac,
-    [0xc8_2a_4a, 0x3a_4a_c0, 0xc8_8a_0a],
-    [0xff_b8_c4, 0xc0_c8_ff, 0xff_e4_8a],
-    0x7a_9a_1e,
-  ),
-  berry: palette(
-    [0x4a_14_50, 0x7a_1c_5a, 0xa0_2a_4a],
-    0x3c_10_42,
-    0xd4_b4_cc,
-    [0xb0_2a_8a, 0xc8_2a_3a, 0x6a_3a_c0],
-    [0xf8_b8_e8, 0xff_b4_b4, 0xd0_c0_ff],
-    0x2a_7a_4a,
-  ),
-  ink: palette(
-    [0x1c_24_40, 0x2a_3a_62, 0x34_56_7a],
-    0x14_1c_34,
-    0xb8_c0_d0,
-    [0x3a_5a_c0, 0xc0_3a_6a, 0x0e_86_86],
-    [0xc0_d0_ff, 0xff_c0_d0, 0xb0_e8_e0],
-    0x3a_7a_5a,
-  ),
-};
-
-/** A star of petals: `count` tips at `outer`, turned by `turn`. */
-const rosette = (count: number, outer: number, inner: number, turn: number) =>
-  Array.from({ length: count * 2 }, (_, i) => {
-    const r = i % 2 === 0 ? outer : inner;
-    const a = turn + (i * Math.PI) / count;
-    return [Math.cos(a) * r, Math.sin(a) * r] as const;
-  });
-
-const LEAF = flatShape(
-  [
-    [0, 0.44],
-    [0.22, 0.1],
-    [0.16, -0.26],
-    [0, -0.44],
-    [-0.16, -0.26],
-    [-0.22, 0.1],
-  ],
-  0.05,
-);
-const wingShape = (side: number) =>
-  flatShape(
-    [
-      [side * 0.04, -0.18],
-      [side * 0.36, -0.3],
-      [side * 0.4, 0.22],
-      [side * 0.04, 0.12],
-    ],
-    0.03,
-  );
-const WINGS = [wingShape(-1), wingShape(1)] as const;
-const BODY = new THREE.BoxGeometry(0.07, 0.07, 0.46);
-const FALLEN = flatShape(rosette(5, 0.92, 0.42, 0.3), 0.06);
-const FALLEN_HEART = new THREE.CylinderGeometry(0.26, 0.26, 0.1, 8);
-const POT = new THREE.CylinderGeometry(0.9, 0.62, 1.3, 10);
-const POT_RIM = new THREE.CylinderGeometry(0.95, 0.95, 0.22, 10);
-const POT_PLANT = new THREE.IcosahedronGeometry(0.66, 0);
-const PLANTER = new THREE.BoxGeometry(2.6, 1.1, 2.6);
-const BALL = new THREE.IcosahedronGeometry(1.3, 1);
-const KNOB = new THREE.IcosahedronGeometry(0.26, 0);
-
-/** A clipped ball in a square planter, dotted with buds, filling a finder eye's middle. */
-function topiary(m: PixelMaterials): THREE.Object3D {
-  const group = new THREE.Group();
-  group.add(
-    pixelPart(PLANTER, m.planter as THREE.Material, [0, 0.55, 0]),
-    pixelPart(BALL, m.ball as THREE.Material, [0, 2.2, 0]),
-  );
-  for (let i = 0; i < 7; i++) {
-    const a = i * 2.4;
-    const up = 0.25 + 0.7 * ((i * 0.37) % 1);
-    const out = 1.3 * Math.sqrt(1 - up * up);
-    group.add(
-      pixelPart(KNOB, m.knob as THREE.Material, [
-        Math.cos(a) * out,
-        2.2 + 1.3 * up,
-        Math.sin(a) * out,
-      ]),
-    );
-  }
-  return group;
+interface FlowerBed {
+  /** The flowers' colours at an angle, lightest first */
+  flowers: readonly number[];
+  /** The bed's dark modules' tones from above (deepened) */
+  tile: readonly number[];
+  /** The flower pictures it grows (`flowerAtlas`'s order) */
+  kinds: readonly number[];
 }
 
-/** The dome's reach, its height and the stone rim's width for a code's size. */
-const reach = (size: number) => (size / 2) * 0.6;
-const rimWidth = (size: number) => Math.max(1.5, size * 0.05);
-const domeHeight = (size: number) => size * 0.3;
+interface FlowerLook extends PlantLook {
+  /** The middle bed, the beds before and behind it, the beds left and right */
+  beds: readonly [FlowerBed, FlowerBed, FlowerBed];
+  /** The hedges' and balls' leaves, lightest first; the last is their shade */
+  hedge: readonly number[];
+  /** The leaves under the flowers */
+  leaves: readonly number[];
+}
 
-/** The seven blossoms: one in the middle and six round it. */
-const bloomsOf = (size: number) => {
-  const radius = reach(size);
-  const blooms = [{ r: radius * 0.46, tone: "a", x: 0, z: 0 }] as {
-    r: number;
-    tone: string;
-    x: number;
-    z: number;
-  }[];
-  for (let i = 0; i < 6; i++) {
-    const a = 0.4 + (i / 6) * Math.PI * 2;
-    blooms.push({
-      r: radius * 0.34,
-      tone: i % 2 === 0 ? "b" : "c",
-      x: Math.cos(a) * radius * 0.66,
-      z: Math.sin(a) * radius * 0.66,
-    });
-  }
-  return blooms;
+const GREENS = {
+  canopy: [0x24_56_26, 0x20_4e_22, 0x2a_5e_2a],
+  eye: 0x1c_3c_1c,
+  ground: [0x2e_5a_22, 0x28_52_1e, 0x34_62_26, 0x26_4c_1c],
+  grass: [0x6c_b0_34, 0x5a_a0_2e, 0x82_c0_42, 0x4e_92_2a],
+  hedge: [0x86_bc_54, 0x6c_a8_44, 0x56_92_3a, 0x2c_56_28],
+  leaves: [0x6a_a8_44, 0x5a_96_3c, 0x7a_b4_4c, 0x4a_84_34],
+  stone: [0xd6_ce_bc, 0xc8_c0_ac] as const,
+  tip: 0xd8_e0_7a,
+  tipMix: 0.4,
 };
 
-export const flowersSubject: PixelSubject = {
-  id: "flowers",
-  palettes: PALETTES,
-  lift: 0.94,
-  side: 0.8,
-  motif: [
-    [0, 0.32],
-    [0.2, 0],
-    [0, -0.24],
-    [-0.2, 0],
-  ],
-  slots: {
-    a: "pale",
-    aDeep: "bright",
-    b: "pale",
-    bDeep: "bright",
-    c: "pale",
-    cDeep: "bright",
-    heart: "pale",
-    heartDeep: "bright",
-    stone: "pale",
-    stoneDeep: "bright",
-    stoneWall: "free",
-    leaf: "dark",
-    wing: "light",
-    wingBody: "light",
-    fallen: "pale",
-    fallenDeep: "bright",
-    pot: "bright",
-    potPlant: "base",
-    planter: "base",
-    ball: "base",
-    knob: "base",
-  },
-  plan: (size) => {
-    const radius = reach(size);
-    const rim = rimWidth(size);
-    const height = domeHeight(size);
-    const blooms = bloomsOf(size);
-    return ({ dx, dz, r, x, y }) => {
-      if (r <= radius) {
-        let heart = 0;
-        for (const bloom of blooms) {
-          const q = Math.hypot(dx - bloom.x, dz - bloom.z) / bloom.r;
-          if (q < 1) heart = Math.max(heart, 1 - q);
-        }
-        const wobble = Math.sin(x * 12.9 + y * 78.2) * 0.25;
-        return {
-          h: 1.6 + height * Math.sqrt(1 - (r / radius) ** 2) + wobble,
-          inside: true,
-          peak: 0.4,
-          // Each blossom lighter at its heart, deep between blossoms
-          t: 0.2 + 0.8 * heart ** 0.8,
-          v: 0.5 + 0.5 * heart ** 0.7,
-          // Leaves lie between the outer blossoms, clear of the raised one
-          zone: r > blooms[0].r * 1.1 ? "dome" : undefined,
-        };
-      }
-      // The planter's stone rim
-      if (r <= radius + rim) {
-        return {
-          h: 1.5,
-          inside: true,
-          lift: 1,
-          peak: 0.08,
-          t: 0,
-          v: 0.7,
-          wall: "stoneWall",
-          zone: "rim",
-        };
-      }
-      // The floor, deeper in the dome's shadow
-      return { h: 0.16, t: 0.05, v: r < radius * 1.45 ? 0.45 : 0.6 };
-    };
-  },
-  inlays: (size) => {
-    const radius = reach(size);
-    const height = domeHeight(size);
-    const blooms = bloomsOf(size);
-    const flower = (
-      bloom: (typeof blooms)[number],
-      index: number,
-      raised: boolean,
-    ): PixelInlay[] => {
-      const top = 1.6 + height + 0.5;
-      return [
-        {
-          at: [bloom.x, bloom.z],
-          dark: `${bloom.tone}Deep`,
-          light: bloom.tone,
-          outline: rosette(8, bloom.r * 1.04, bloom.r * 0.6, index * 0.5),
-          height: raised ? (r) => top + 1.3 * (r / bloom.r) ** 1.6 : undefined,
-        },
-        {
-          at: [bloom.x, bloom.z],
-          dark: "heartDeep",
-          light: "heart",
-          outline: discPoints(bloom.r * 0.3, 10),
-          height: raised ? () => top + 0.5 : undefined,
-        },
-      ];
-    };
-    return [
-      // The stone rim, unbroken round the dome
+const LOOKS: Record<string, FlowerLook> = {
+  rose: {
+    ...GREENS,
+    air: ["petals"],
+    airColours: { petals: [0xf8_b0_c8, 0xff_f0_f4, 0xf0_8a_aa] },
+    beds: [
       {
-        at: [0, 0],
-        dark: "stoneDeep",
-        light: "stone",
-        outline: discPoints(radius + rimWidth(size), 40),
-        hole: discPoints(radius, 40),
+        flowers: [0xff_8a_b0, 0xf2_6a_96, 0xe8_50_80],
+        kinds: [1, 0],
+        tile: [0x8a_1c_46, 0x7e_18_40, 0x96_22_4e],
       },
-      ...blooms.slice(1).flatMap((bloom, i) => flower(bloom, i + 1, false)),
-      // The middle blossom stands open on top of the dome
-      ...flower(blooms[0] as (typeof blooms)[number], 0, true),
-    ];
+      {
+        flowers: [0xff_fc_f6, 0xfa_f0_ee, 0xff_f4_f8],
+        kinds: [0, 3],
+        tile: [0x6a_2a_4a, 0x60_26_44, 0x72_2e_50],
+      },
+      {
+        flowers: [0xc8_8a_f0, 0xb4_74_e6, 0xd8_a2_f8],
+        kinds: [3, 1],
+        tile: [0x4e_2a_7a, 0x46_26_70, 0x56_30_82],
+      },
+    ],
+    flecks: [0xff_d0_e0, 0xff_f4_c8],
+    pale: 0xf0_d8_e0,
   },
-  eyePiece: topiary,
-  things: [
-    {
-      on: "light",
-      where: "outside",
-      share: 0,
-      span: 2,
-      count: (size) => Math.round(size * 0.2),
-      make: (m, rand) => {
-        const group = new THREE.Group();
-        group.add(
-          pixelPart(FALLEN, m.fallen as THREE.Material, [0, 0.02, 0]),
-          pixelPart(FALLEN_HEART, m.heart as THREE.Material, [0, 0.1, 0]),
-        );
-        group.rotation.y = rand() * Math.PI * 2;
-        return group;
+  lilac: {
+    ...GREENS,
+    air: ["petals"],
+    airColours: { petals: [0xe0_cc_ff, 0xff_ff_ff, 0xc8_b0_f8] },
+    beds: [
+      {
+        flowers: [0xd0_aa_ff, 0xbc_92_f6, 0xa8_7c_ea],
+        kinds: [3, 1],
+        tile: [0x52_32_8a, 0x4a_2c_80, 0x5a_38_94],
       },
-    },
-    {
-      on: "dark",
-      where: "outside",
-      share: 0,
-      span: 2,
-      count: (size) => Math.round(size * 0.14),
-      make: (m, rand) => {
-        const group = new THREE.Group();
-        group.add(
-          pixelPart(FALLEN, m.fallenDeep as THREE.Material, [0, 0.02, 0]),
-          pixelPart(FALLEN_HEART, m.heartDeep as THREE.Material, [0, 0.1, 0]),
-        );
-        group.rotation.y = rand() * Math.PI * 2;
-        return group;
+      {
+        flowers: [0xff_ff_fc, 0xf4_f4_ff, 0xfa_f8_ff],
+        kinds: [0, 1],
+        tile: [0x3c_3a_6e, 0x36_34_66, 0x42_40_76],
       },
-    },
-    {
-      on: "dark",
-      where: "outside",
-      share: 0,
-      span: 2,
-      count: (size) => Math.max(3, Math.round(size * 0.07)),
-      make: (m) => {
-        const group = new THREE.Group();
-        group.add(
-          pixelPart(POT, m.pot as THREE.Material, [0, 0.65, 0]),
-          pixelPart(POT_RIM, m.pot as THREE.Material, [0, 1.3, 0]),
-          pixelPart(POT_PLANT, m.potPlant as THREE.Material, [0, 1.8, 0]),
-        );
-        return group;
+      {
+        flowers: [0x9a_c0_ff, 0x84_ac_f6, 0xb0_d0_ff],
+        kinds: [1, 3],
+        tile: [0x26_3e_7a, 0x22_38_72, 0x2a_44_84],
       },
-    },
-    {
-      on: "dark",
-      where: "inside",
-      zone: "dome",
-      share: 1,
-      make: (m, rand) => {
-        const leaf = pixelPart(LEAF, m.leaf as THREE.Material, [0, 0.07, 0]);
-        leaf.rotation.y = rand() * Math.PI * 2;
-        return leaf;
+    ],
+    flecks: [0xe8_dc_ff, 0xff_f4_c8],
+    pale: 0xe4_dc_f4,
+  },
+  sunset: {
+    ...GREENS,
+    air: ["petals"],
+    airColours: { petals: [0xff_c0_5a, 0xff_e0_8a, 0xf8_8a_3a] },
+    beds: [
+      {
+        flowers: [0xff_a8_2a, 0xf8_90_1e, 0xff_bc_3a],
+        kinds: [2, 2, 1],
+        tile: [0x9a_42_0c, 0x8e_3c_0a, 0xa4_48_10],
       },
-    },
-    {
-      on: "light",
-      where: "any",
-      share: 0.5,
-      rise: { by: (size) => 2.6 * (size / 29) ** 0.5, slot: "stone" },
-      make: (m, rand) => {
-        // A butterfly, its wings lifted
-        const group = new THREE.Group();
-        for (const [i, shape] of WINGS.entries()) {
-          const wing = pixelPart(shape, m.wing as THREE.Material);
-          wing.rotation.z = i === 0 ? -0.5 : 0.5;
-          group.add(wing);
-        }
-        group.add(pixelPart(BODY, m.wingBody as THREE.Material, [0, 0, 0]));
-        group.rotation.y = rand() * Math.PI * 2;
-        return group;
+      {
+        flowers: [0xff_e0_4a, 0xff_d0_32, 0xff_ec_6a],
+        kinds: [0, 2],
+        tile: [0x72_5a_0c, 0x6a_52_0a, 0x7a_60_10],
       },
-    },
-  ],
+      {
+        flowers: [0xf0_4a_32, 0xe0_3a_2a, 0xff_6a_44],
+        kinds: [1, 3],
+        tile: [0x8a_1e_16, 0x80_1a_12, 0x94_24_1a],
+      },
+    ],
+    flecks: [0xff_e8_9a, 0xff_c8_6a],
+    pale: 0xf4_e0_c0,
+  },
 };
 
-export const flowers = pixelScene(flowersSubject);
+interface Bed {
+  flower: 0 | 1 | 2;
+  rx: number;
+  rz: number;
+  x: number;
+  z: number;
+}
+
+/** How far out of a bed's outline a point is, in modules (negative inside). */
+function outside(bed: Bed, x: number, z: number): number {
+  const u = (x - bed.x) / bed.rx;
+  const v = (z - bed.z) / bed.rz;
+  const e = Math.hypot(u, v);
+  if (e < 1e-6) return -Math.min(bed.rx, bed.rz);
+  const slope = Math.hypot(u / bed.rx, v / bed.rz) / e;
+  return (e - 1) / slope;
+}
+
+/** The lawn round the beds, a hedge or clipped ball, or a bed (its flowers' place in the look). */
+const LAWN = -2;
+const HEDGE = -1;
+
+export const flowers = plantScene<FlowerLook>({
+  id: "flowers",
+  looks: LOOKS,
+  setup: ({ grid, grow, half }) => {
+    const beds: Bed[] = [
+      { flower: 0, rx: half * 0.24, rz: half * 0.24, x: 0, z: 0 },
+      { flower: 1, rx: half * 0.4, rz: half * 0.2, x: 0, z: -half * 0.58 },
+      { flower: 1, rx: half * 0.4, rz: half * 0.2, x: 0, z: half * 0.58 },
+      { flower: 2, rx: half * 0.2, rz: half * 0.4, x: -half * 0.58, z: 0 },
+      { flower: 2, rx: half * 0.2, rz: half * 0.4, x: half * 0.58, z: 0 },
+    ];
+    // The hedges stand a little out from the four long beds' edges
+    const gap = 0.75 * grow;
+    const hedgeWide = 0.95 * grow;
+    // Clipped balls where the lawn paths cross
+    const balls = [
+      [1, 1],
+      [1, -1],
+      [-1, 1],
+      [-1, -1],
+    ].map(([sx, sz]) => ({
+      r: 1.1 * grow,
+      x: (sx as number) * half * 0.4,
+      z: (sz as number) * half * 0.4,
+    }));
+    // A standard rose in the middle bed: a ball of leaves and flowers on a stem
+    // (as large against the beds on a long link as on a short one)
+    const big = (half / 14.5) ** 0.8;
+    const stemHigh = 2.7 * big;
+    const head = 1.55 * big;
+    // How high each bed's flowers mound over a module (0 at its edge)
+    const rise = grid.cells.map(() => 0);
+    const zone = grid.cells.map((cell) => {
+      if (cell.eye) return LAWN;
+      for (const ball of balls) {
+        if (Math.hypot(cell.cx - ball.x, cell.cz - ball.z) < ball.r * 0.85) {
+          return HEDGE;
+        }
+      }
+      for (const [i, bed] of beds.entries()) {
+        const d = outside(bed, cell.cx, cell.cz);
+        if (d < 0) {
+          const e = Math.hypot(
+            (cell.cx - bed.x) / bed.rx,
+            (cell.cz - bed.z) / bed.rz,
+          );
+          rise[cell.index] = (i === 0 ? 0.5 : 1) * (1 - e * e);
+          return bed.flower;
+        }
+        if (i > 0 && Math.abs(d - gap) < hedgeWide * 0.6) return HEDGE;
+      }
+      return LAWN;
+    });
+    const zoneOf = (cell: Module) => zone[cell.index] as number;
+    const tallest = stemHigh + head * 1.8;
+    return {
+      canopy: (cell) => zoneOf(cell) !== LAWN,
+      tallest,
+      tone: (look, cell, canopy, seed, out) => {
+        const at = zoneOf(cell);
+        if (cell.eye || !canopy) return tileTone(look, cell, canopy, seed, out);
+        const family =
+          at >= 0 ? (look.beds[at] as FlowerBed).tile : look.canopy;
+        const hex = family[
+          Math.floor(speck(cell.x, cell.y, seed + 3) * family.length)
+        ] as number;
+        return deepen(out.setHex(hex), TILE_MAX).multiplyScalar(
+          0.88 + 0.12 * speck(cell.x, cell.y, seed + 7),
+        );
+      },
+      make: (look, kit) => {
+        const { blades, base, random, size, tileOf, under } = kit;
+        const parts = new THREE.Group();
+        const s = half / 14.5;
+        const leafSize = 1.25 * (size / 29) ** 0.85;
+        const toward = kit.side.toward;
+        const up = new THREE.Vector3(0, 1, 0);
+
+        // The beds: leaves low over every module, flowers above them, each
+        // card belonging to the dark module it stands over or the nearest
+        const flowerPoses: CardPose[] = [];
+        const leafPoses: CardPose[] = [];
+        const jitter = () =>
+          new THREE.Vector3(random() - 0.5, 0, random() - 0.5);
+        const leafOver = (home: Module, x: number, z: number, y: number) => {
+          const face = up
+            .clone()
+            .addScaledVector(toward, 0.3)
+            .add(jitter().multiplyScalar(1.1))
+            .normalize();
+          leafPoses.push({
+            home: [home.cx, home.cz],
+            normal: face.clone(),
+            position: new THREE.Vector3(
+              x + (random() - 0.5) * 1.1,
+              y + grow * (0.15 + 0.35 * random()),
+              z + (random() - 0.5) * 1.1,
+            ),
+            quaternion: facing(face, jitter()),
+            size: leafSize * (1.5 + 0.6 * random()),
+            tile: tileOf(home).clone(),
+            tone: new THREE.Color(
+              look.leaves[Math.floor(random() * look.leaves.length)] as number,
+            ).multiplyScalar(0.62 + 0.3 * random()),
+            variant: Math.floor(random() * 4),
+          });
+        };
+        const flowerOver = (
+          home: Module,
+          bed: FlowerBed,
+          x: number,
+          z: number,
+          y: number,
+        ) => {
+          const face = up
+            .clone()
+            .addScaledVector(toward, 0.45)
+            .add(jitter().multiplyScalar(0.6))
+            .normalize();
+          const kind = bed.kinds[
+            Math.floor(random() * bed.kinds.length)
+          ] as number;
+          flowerPoses.push({
+            home: [home.cx, home.cz],
+            normal: up.clone(),
+            position: new THREE.Vector3(
+              x + (random() - 0.5) * 0.9,
+              y + grow * (0.55 + 0.5 * random()),
+              z + (random() - 0.5) * 0.9,
+            ),
+            quaternion: facing(face, jitter()),
+            size:
+              leafSize *
+              (kind === 1 || kind === 3 ? 1.3 : 0.95) *
+              (0.8 + 0.4 * random()),
+            tile: tileOf(home).clone(),
+            tone: new THREE.Color(
+              bed.flowers[Math.floor(random() * bed.flowers.length)] as number,
+            ).multiplyScalar(0.9 + 0.14 * random()),
+            variant: kind,
+          });
+        };
+        // As many to a bed on a long link as on a short one
+        const each = 2.7 / s ** 1.25;
+        const inBed = (cell: Module) => zoneOf(cell) >= 0;
+        for (const cell of grid.cells) {
+          const at = zoneOf(cell);
+          if (at < 0) continue;
+          const bed = look.beds[at] as FlowerBed;
+          const mound = (rise[cell.index] as number) * grow * 0.95;
+          if (cell.dark) {
+            leafOver(cell, cell.cx, cell.cz, mound);
+            for (let j = 0; j < 2; j++) {
+              if (random() < 0.75 / s) leafOver(cell, cell.cx, cell.cz, mound);
+            }
+            const count = Math.floor(each + random());
+            for (let j = 0; j < count; j++) {
+              flowerOver(cell, bed, cell.cx, cell.cz, mound);
+            }
+            continue;
+          }
+          // A light module in a bed: its neighbours' leaves and flowers
+          // lean over it, so the bed has no holes at an angle
+          const home = grid.nearestDark(cell.cx, cell.cz, 1.3, inBed);
+          if (!home) continue;
+          if (random() < 0.9 / s) leafOver(home, cell.cx, cell.cz, mound);
+          if (random() < 0.85 / s ** 1.25) {
+            flowerOver(home, bed, cell.cx, cell.cz, mound);
+          }
+        }
+
+        // The hedges round the four long beds, and the clipped balls
+        const hedgePoses: CardPose[] = [];
+        const deeper = look.hedge.map((hex) =>
+          new THREE.Color(hex).multiplyScalar(0.72).getHex(),
+        );
+        const notEye = (cell: Module) => !cell.eye;
+        for (const bed of beds.slice(1)) {
+          const rx = bed.rx + gap;
+          const rz = bed.rz + gap;
+          const around = 2 * Math.PI * Math.sqrt((rx * rx + rz * rz) / 2);
+          const steps = Math.max(12, Math.round(around / (0.6 * grow)));
+          const path = Array.from({ length: steps + 1 }, (_, k) => {
+            const a = (k / steps) * Math.PI * 2;
+            return new THREE.Vector3(
+              bed.x + Math.cos(a) * rx,
+              0,
+              bed.z + Math.sin(a) * rz,
+            );
+          });
+          hedgePoses.push(
+            ...hedgeCards({
+              grid,
+              high: 1.05 * grow,
+              leaf: leafSize * 0.9,
+              path,
+              rand: random,
+              step: 0.34 * grow,
+              tileOf,
+              tones: look.hedge,
+              wide: hedgeWide,
+            }),
+          );
+        }
+        for (const ball of balls) {
+          hedgePoses.push(
+            ...roundCards({
+              accept: notEye,
+              centre: new THREE.Vector3(ball.x, ball.r, ball.z),
+              count: Math.round(44 * (ball.r / grow) ** 2 * grow ** 0.4),
+              grid,
+              high: ball.r * 0.95,
+              leaf: leafSize * 0.95,
+              radius: ball.r,
+              rand: random,
+              tileOf,
+              tones: deeper,
+            }),
+          );
+        }
+
+        const crown = new THREE.Vector3(0, stemHigh + head * 0.7, 0);
+        for (const shell of [0.62, 0.95]) {
+          leafPoses.push(
+            ...roundCards({
+              accept: notEye,
+              centre: crown,
+              count: Math.round(70 * shell * grow ** 1.4),
+              grid,
+              high: head * shell * 0.92,
+              leaf: leafSize * 1.15,
+              radius: head * shell,
+              rand: random,
+              tileOf,
+              tones: deeper,
+            }),
+          );
+        }
+        const middle = look.beds[0];
+        for (const pose of roundCards({
+          accept: notEye,
+          centre: crown,
+          count: Math.round(72 * grow ** 1.4),
+          grid,
+          high: head,
+          leaf: leafSize * 1.15,
+          radius: head * 1.06,
+          rand: random,
+          tileOf,
+          tones: middle.flowers,
+        })) {
+          pose.variant = middle.kinds[
+            Math.floor(random() * middle.kinds.length)
+          ] as number;
+          flowerPoses.push(pose);
+        }
+
+        const leafCards = foliageMaterial(leafAtlas(true), kit.state, "card");
+        const flowerCards = foliageMaterial(flowerAtlas(), kit.state, "card");
+        const leaves = new Foliage(
+          [...leafPoses, ...hedgePoses],
+          leafCards.material,
+          leafCards.depth,
+          random,
+        );
+        const blooms = new Foliage(
+          flowerPoses,
+          flowerCards.material,
+          flowerCards.depth,
+          random,
+        );
+        parts.add(leaves.mesh, blooms.mesh);
+
+        // The standard rose's stem
+        const stem = new THREE.Mesh(
+          new THREE.CylinderGeometry(
+            0.14 * big,
+            0.22 * big,
+            stemHigh,
+            7,
+          ).translate(0, stemHigh / 2, 0),
+          new THREE.MeshStandardMaterial({ color: 0x6a_52_3a, roughness: 0.9 }),
+        );
+        stem.castShadow = true;
+        parts.add(stem);
+
+        const tufts = grassHedge({
+          blades,
+          cells: grid.darks,
+          colours: look.grass,
+          grow: grow * 0.42,
+          inner: 0.16,
+          rand: random,
+          skip: (cell) => zoneOf(cell) !== LAWN,
+        });
+        if (tufts) parts.add(tufts);
+        const marks = accentMarks({
+          colours: look.flecks,
+          dark: kit.dark,
+          grid,
+          into: parts,
+          kind: () => "blossom",
+          rand: random,
+          share: 0.5,
+          where: (cell) => under(cell) && zoneOf(cell) >= 0,
+        });
+        const flyers = kit.motion
+          ? createButterflies(half * 0.62, 4.2 * grow, grow)
+          : null;
+        if (flyers) parts.add(flyers.group);
+        const pale = new THREE.Color(look.pale);
+        return {
+          accents: marks.placed.length,
+          foliage: [leaves, blooms],
+          frame: flyers ? (time) => flyers.frame(time) : undefined,
+          group: parts,
+          turn(curves, t) {
+            turnSets([leaves, blooms], curves.k, t);
+            stem.visible = curves.k < 0.5;
+            stem.scale.y = Math.max(0.001, 1 - smoothStep(0, 0.5, curves.k));
+            turnGrass(tufts, curves.k);
+            paleMarks(marks.materials, pale, base.stone.uStone.value);
+            if (flyers) {
+              flyers.group.visible = t < 0.5;
+              flyers.group.scale.setScalar(
+                Math.max(0.001, 1 - smoothStep(0.05, 0.45, t)),
+              );
+            }
+          },
+        };
+      },
+    };
+  },
+});

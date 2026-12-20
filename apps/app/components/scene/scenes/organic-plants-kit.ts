@@ -7,8 +7,10 @@ import {
   airBox,
   airPreset,
   bladeAtlas,
+  type CardPose,
   type Foliage,
   type FoliageState,
+  facing,
   foliageMaterial,
   foliageState,
   frameHero,
@@ -626,7 +628,7 @@ export function aerialRoots({
       const f = s / steps;
       // A soft S as it falls: out, back, out a little
       const off =
-        Math.sin(f * Math.PI * 1.4 + a) * swing * Math.sin(f * Math.PI);
+        Math.sin(f * Math.PI * bend + a) * swing * Math.sin(f * Math.PI);
       points.push(
         new THREE.Vector3(
           from.x +
@@ -730,3 +732,311 @@ export const shiftSprays = (
 
 /** Picks the stem of a card from the kit's foliage atlases: picture `n` of `PICTURES`. */
 export const picture = (rand: () => number) => Math.floor(rand() * PICTURES);
+
+// ---- Flowers, hedges and topiary
+
+/** A head of petals round a middle, `petals` of them, in greys (the card's tone colours it). */
+function petalHead(
+  context: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  radius: number,
+  petals: number,
+  {
+    heart = 0.24,
+    narrow = 0.36,
+    random,
+    tone = 236,
+  }: { heart?: number; narrow?: number; random: () => number; tone?: number },
+) {
+  context.save();
+  context.translate(x, y);
+  context.rotate(random() * Math.PI);
+  // The shade it throws on what lies under it
+  context.fillStyle = "rgba(120,110,110,0.28)";
+  context.beginPath();
+  context.arc(3, 4, radius * 0.98, 0, Math.PI * 2);
+  context.fill();
+  for (let k = 0; k < petals; k++) {
+    context.save();
+    context.rotate((k / petals) * Math.PI * 2 + (random() - 0.5) * 0.12);
+    const long = radius * (0.9 + random() * 0.12);
+    const shade = context.createLinearGradient(0, 0, 0, -long);
+    shade.addColorStop(0, grey(tone - 46));
+    shade.addColorStop(0.5, grey(tone - 6));
+    shade.addColorStop(1, grey(tone + 10));
+    context.fillStyle = shade;
+    context.beginPath();
+    context.ellipse(
+      0,
+      -long * 0.55,
+      long * narrow,
+      long * 0.5,
+      0,
+      0,
+      Math.PI * 2,
+    );
+    context.fill();
+    context.restore();
+  }
+  const middle = context.createRadialGradient(-2, -3, 1, 0, 0, radius * heart);
+  middle.addColorStop(0, grey(170));
+  middle.addColorStop(1, grey(96));
+  context.fillStyle = middle;
+  context.beginPath();
+  context.arc(0, 0, radius * heart, 0, Math.PI * 2);
+  context.fill();
+  context.restore();
+}
+
+/**
+ * Flower heads, one picture each, painted in greys (the card's tone is the
+ * flower's colour; the middles come out a deeper shade of it): a daisy
+ * with many narrow petals, three small five-petalled flowers, a ruffled
+ * round head (a marigold), and a loose spray of tiny florets.
+ */
+export function flowerAtlas(): THREE.CanvasTexture {
+  return paintAtlas((context, picture, random) => {
+    if (picture === 0) {
+      petalHead(context, 128, 128, 112, 14, { narrow: 0.2, random });
+    } else if (picture === 1) {
+      for (const [x, y, r] of [
+        [86, 96, 62],
+        [170, 110, 58],
+        [124, 178, 56],
+      ] as const) {
+        petalHead(context, x, y, r, 5, { heart: 0.2, narrow: 0.52, random });
+      }
+    } else if (picture === 2) {
+      // Rings of short ruffled petals, the outer ones deeper
+      for (let ring = 0; ring < 5; ring++) {
+        const r = 110 - ring * 21;
+        const petals = 18 - ring * 2;
+        for (let k = 0; k < petals; k++) {
+          const a = (k / petals) * Math.PI * 2 + ring * 0.4 + random() * 0.2;
+          context.fillStyle = grey(176 + ring * 16 + random() * 12);
+          context.beginPath();
+          context.ellipse(
+            128 + Math.cos(a) * r * 0.62,
+            128 + Math.sin(a) * r * 0.62,
+            r * 0.3,
+            r * 0.42,
+            a + Math.PI / 2,
+            0,
+            Math.PI * 2,
+          );
+          context.fill();
+        }
+      }
+    } else {
+      for (let k = 0; k < 16; k++) {
+        const a = random() * Math.PI * 2;
+        const d = 84 * Math.sqrt(random());
+        petalHead(
+          context,
+          128 + Math.cos(a) * d,
+          128 + Math.sin(a) * d,
+          26,
+          5,
+          {
+            heart: 0.26,
+            narrow: 0.55,
+            random,
+            tone: 226 + random() * 24,
+          },
+        );
+      }
+    }
+  });
+}
+
+/**
+ * Cards for a clipped hedge along `path` (points on the floor, in order),
+ * `high` modules tall and `wide` across: leaves on its rounded top and on
+ * both sides, the sides deeper. Each card belongs to the dark module
+ * nearest it (no further than 1.3 modules; a place with none near is left
+ * open). Draw them with a leafy atlas (`leafAtlas(true)`).
+ */
+export function hedgeCards({
+  grid,
+  high,
+  leaf,
+  path,
+  rand,
+  step = 0.55,
+  tileOf,
+  tones,
+  wide,
+}: {
+  grid: ModuleGrid;
+  high: number;
+  leaf: number;
+  path: readonly THREE.Vector3[];
+  rand: () => number;
+  /** How far apart the cards' rows are along the hedge, in modules */
+  step?: number;
+  tileOf: (cell: Module) => THREE.Color;
+  /** Lit tones lightest first; the last is the sides' shade */
+  tones: readonly number[];
+  wide: number;
+}): CardPose[] {
+  const poses: CardPose[] = [];
+  const along = new THREE.Vector3();
+  const side = new THREE.Vector3();
+  const up = new THREE.Vector3(0, 1, 0);
+  for (let i = 0; i + 1 < path.length; i++) {
+    const a = path[i] as THREE.Vector3;
+    const b = path[i + 1] as THREE.Vector3;
+    const length = a.distanceTo(b);
+    along.subVectors(b, a).normalize();
+    side.set(-along.z, 0, along.x);
+    for (let d = 0; d < length; d += step) {
+      for (let j = 0; j < 5; j++) {
+        // 0, 1: the top; 2, 3: the two sides; 4: a low side
+        const across =
+          j < 2
+            ? (rand() - 0.5) * wide * 0.8
+            : (j % 2 === 0 ? 1 : -1) * wide * 0.5;
+        const y =
+          j < 2
+            ? high * (0.92 + 0.1 * rand()) - (across / wide) ** 2 * high * 0.3
+            : high * (j === 4 ? 0.3 : 0.62) + (rand() - 0.5) * 0.3;
+        const p = a
+          .clone()
+          .addScaledVector(along, d + (rand() - 0.5) * step)
+          .addScaledVector(side, across);
+        p.y = y;
+        const home = grid.nearestDark(p.x, p.z, 1.3);
+        if (!home) continue;
+        const normal =
+          j < 2
+            ? up
+                .clone()
+                .addScaledVector(side, (across / wide) * 1.2)
+                .normalize()
+            : side
+                .clone()
+                .multiplyScalar(Math.sign(across))
+                .addScaledVector(up, 0.25)
+                .normalize();
+        const face = normal
+          .clone()
+          .add(
+            new THREE.Vector3(
+              rand() - 0.5,
+              rand() - 0.5,
+              rand() - 0.5,
+            ).multiplyScalar(0.7),
+          )
+          .normalize();
+        const tone = new THREE.Color(
+          tones[
+            Math.min(
+              tones.length - 1,
+              j < 2
+                ? Math.floor(rand() * (tones.length - 1))
+                : tones.length - 1 - Math.floor(rand() * 1.6),
+            )
+          ] as number,
+        ).multiplyScalar(0.88 + 0.2 * rand());
+        poses.push({
+          home: [home.cx, home.cz],
+          normal,
+          position: p,
+          quaternion: facing(
+            face,
+            new THREE.Vector3(rand() - 0.5, rand() - 0.2, rand() - 0.5),
+          ),
+          size: leaf * (0.8 + 0.4 * rand()),
+          tile: tileOf(home).clone(),
+          tone,
+          variant: Math.floor(rand() * PICTURES),
+        });
+      }
+    }
+  }
+  return poses;
+}
+
+/**
+ * Cards over a clipped round (a topiary ball, a tea bush, a cushion):
+ * `count` leaves over the upper part of a squashed sphere at `centre`,
+ * `radius` across and `high` tall, lit from the top and deeper underneath.
+ * Each belongs to the dark module nearest it within 1.3 (`accept` narrows
+ * which), so the round must stand over dark modules.
+ */
+export function roundCards({
+  accept,
+  centre,
+  count,
+  grid,
+  high,
+  leaf,
+  radius,
+  rand,
+  tileOf,
+  tones,
+}: {
+  accept?: (cell: Module) => boolean;
+  centre: THREE.Vector3;
+  count: number;
+  grid: ModuleGrid;
+  high: number;
+  leaf: number;
+  radius: number;
+  rand: () => number;
+  tileOf: (cell: Module) => THREE.Color;
+  /** Lightest first; the last is the underside's shade */
+  tones: readonly number[];
+}): CardPose[] {
+  const poses: CardPose[] = [];
+  for (let i = 0; i < count; i++) {
+    // Over the upper two thirds of the round, more on top
+    const v = 1 - 1.55 * rand() ** 1.2;
+    const a = rand() * Math.PI * 2;
+    const ring = Math.sqrt(Math.max(0, 1 - v * v));
+    const normal = new THREE.Vector3(Math.cos(a) * ring, v, Math.sin(a) * ring);
+    const p = new THREE.Vector3(
+      centre.x + normal.x * radius,
+      centre.y + normal.y * high,
+      centre.z + normal.z * radius,
+    );
+    const home = grid.nearestDark(p.x, p.z, 1.3, accept);
+    if (!home) continue;
+    const light = 0.5 + 0.5 * v;
+    const index = Math.min(
+      tones.length - 1,
+      Math.max(
+        0,
+        Math.floor((1 - light) * (tones.length - 0.2) + (rand() - 0.5) * 1.4),
+      ),
+    );
+    const tone = new THREE.Color(tones[index] as number).multiplyScalar(
+      0.9 + 0.16 * rand(),
+    );
+    const face = normal
+      .clone()
+      .add(
+        new THREE.Vector3(
+          rand() - 0.5,
+          rand() - 0.5,
+          rand() - 0.5,
+        ).multiplyScalar(0.6),
+      )
+      .normalize();
+    poses.push({
+      home: [home.cx, home.cz],
+      normal: normal.clone(),
+      position: p,
+      quaternion: facing(
+        face,
+        new THREE.Vector3(rand() - 0.5, rand() - 0.3, rand() - 0.5),
+      ),
+      size: leaf * (0.8 + 0.4 * rand()),
+      tile: tileOf(home).clone(),
+      tone,
+      variant: Math.floor(rand() * PICTURES),
+    });
+  }
+  return poses;
+}

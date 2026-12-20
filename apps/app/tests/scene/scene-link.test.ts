@@ -359,17 +359,17 @@ describe("the combination in the query", () => {
     expect(plain).toBe(PLAIN_HEROES.length);
     // The leafy scenes bring their own light and air
     const weather = HERO_IDS.filter(hasOwnWeather);
-    expect(weather).toEqual(["bonsai", "banyan", "seasons"]);
-    // Their colour choices: bonsai 3, banyan 3, seasons 4
+    expect(weather).toEqual(["flowers", "bonsai", "banyan", "seasons"]);
+    // Their colour choices: flowers 3, bonsai 3, banyan 3, seasons 4
     const choices = weather.map((id) => HERO_CHOICES[id].colours.length);
-    expect(choices).toEqual([3, 3, 4]);
+    expect(choices).toEqual([3, 3, 3, 4]);
     // Every other scene: 6 palettes, 3 frames, 3 lights, 5 skies, 6 backdrops.
     // A plain one: 6 palettes, 1 frame, 6 backdrops.
     // One with its own weather: its colour choices, 1 frame, 6 backdrops.
     expect(COMBINATION_COUNT).toBe(
       (HERO_IDS.length - plain - weather.length) * 6 * 3 * 3 * 5 * 6 +
         plain * 6 * 6 +
-        (3 + 3 + 4) * 6,
+        (3 + 3 + 3 + 4) * 6,
     );
   });
 });

@@ -1903,8 +1903,8 @@
         "line": "A three-tier cake seen from above, drawn with the code's own squares in one family of glaze, the light squares its icing, with a piped ring round each tier, berries, sugar pearls and candles on top, macarons on the cloth and a small iced cake in each finder eye. At an angle the tiers stand one on another with fondant sides."
       },
       "flowers": {
-        "name": "Flower dome",
-        "line": "A round planter of flowers seen from above, drawn with the code's own squares in one family of petal colours, with seven open blossoms toned by the squares they cross, inside a stone rim; leaves, fallen blossoms, clay pots and butterflies round it and a clipped ball in each finder eye. At an angle the squares stand as a dome with a blossom open on top."
+        "name": "Flower garden",
+        "line": "A small formal garden. From above it is a plain code: each flower bed's squares in its flowers' deep colour, the hedges and lawn in deep greens. At an angle the squares pale to paving and the garden stands on them: a round bed round a clipped ball in the middle and four long beds round it, each edged with a low clipped hedge and thick with small flowers in three colours, each flower risen from its own square, clipped balls where the paths cross, grass in the corners and butterflies in the air. Rose, lilac or sunset beds."
       },
       "lighthouse": {
         "name": "Lighthouse island",
@@ -2176,10 +2176,7 @@
         "flowers": {
           "rose": "Rose",
           "lilac": "Lilac",
-          "sunset": "Sunset",
-          "meadow": "Meadow",
-          "berry": "Berry",
-          "ink": "Ink"
+          "sunset": "Sunset"
         },
         "lighthouse": {
           "classic": "Classic",
@@ -2595,7 +2592,7 @@
           "fine": "Fine border"
         },
         "flowers": {
-          "fine": "Fine border"
+          "plain": "Plain floor"
         },
         "lighthouse": {
           "fine": "Fine border"

@@ -38,9 +38,6 @@ export const SWATCHES: Record<
     rose: ["#9a1c48", "#f7f1e3", "#ffb0c8"],
     lilac: ["#5e3a9a", "#f7f1e3", "#d8c4ff"],
     sunset: ["#b0421a", "#f7f1e3", "#ffc090"],
-    meadow: ["#2a6e34", "#f7f1e3", "#c82a4a"],
-    berry: ["#7a1c5a", "#f7f1e3", "#f8b8e8"],
-    ink: ["#2a3a62", "#f7f1e3", "#c0d0ff"],
   },
   lighthouse: {
     classic: ["#1c4882", "#f7f1e3", "#c82428"],
