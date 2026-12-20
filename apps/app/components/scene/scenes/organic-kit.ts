@@ -804,7 +804,9 @@ function taperedTube(
     for (let j = 0; j < sides; j++) {
       const a = i * (sides + 1) + j;
       const b = a + sides + 1;
-      index.push(a, b, a + 1, b, b + 1, a + 1);
+      // Wound so each face looks out of the tube (the light falls on its
+      // outside, not through to the far wall's inside)
+      index.push(a, a + 1, b, b, a + 1, b + 1);
     }
   }
   // A round tip, so a limb's end never shows as a cut rod
@@ -815,7 +817,7 @@ function taperedTube(
   uvs.push(0.5, 2);
   for (let j = 0; j < sides; j++) {
     const a = segments * (sides + 1) + j;
-    index.push(a, tip, a + 1);
+    index.push(a, a + 1, tip);
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute(
