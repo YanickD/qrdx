@@ -617,9 +617,10 @@ export function aerialRoots({
 }): THREE.BufferGeometry {
   const parts = roots.map(({ end, from }) => {
     const drop = from.y - end;
-    const swing = 0.25 + rand() * 0.55;
+    const swing = (0.35 + rand() * 0.6) * Math.min(1.6, 0.4 + drop * 0.12);
     const a = rand() * Math.PI * 2;
-    const steps = 5;
+    const bend = 1.1 + rand() * 1.1;
+    const steps = 7;
     const points: THREE.Vector3[] = [];
     for (let s = 0; s <= steps; s++) {
       const f = s / steps;
@@ -628,9 +629,13 @@ export function aerialRoots({
         Math.sin(f * Math.PI * 1.4 + a) * swing * Math.sin(f * Math.PI);
       points.push(
         new THREE.Vector3(
-          from.x + Math.cos(a) * off + (rand() - 0.5) * 0.12,
+          from.x +
+            Math.cos(a) * off +
+            Math.cos(a * 3 + f * 4) * swing * 0.35 * f,
           from.y - drop * f,
-          from.z + Math.sin(a) * off + (rand() - 0.5) * 0.12,
+          from.z +
+            Math.sin(a) * off +
+            Math.sin(a * 2 + f * 5) * swing * 0.35 * f,
         ),
       );
     }
@@ -639,8 +644,8 @@ export function aerialRoots({
     return bentTube(
       new THREE.CatmullRomCurve3(points),
       (u) => (grounded ? r0 * (1 + 1.6 * u ** 3) : r0 * (1 - 0.65 * u)),
-      10,
-      5,
+      8,
+      4,
     );
   });
   return joinGeometries(parts);

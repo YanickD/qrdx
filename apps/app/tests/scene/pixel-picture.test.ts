@@ -7,7 +7,6 @@ import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
 import { backwatersSubject } from "@/components/scene/scenes/backwaters";
 import { balloonsSubject } from "@/components/scene/scenes/balloons";
-import { banyanSubject } from "@/components/scene/scenes/banyan";
 import { beachSubject } from "@/components/scene/scenes/beach";
 import { bengaluruSubject } from "@/components/scene/scenes/bengaluru";
 import { biryaniSubject } from "@/components/scene/scenes/biryani";
@@ -95,7 +94,6 @@ const SUBJECTS: PixelSubject[] = [
   beachSubject,
   sunflowerSubject,
   cactusSubject,
-  banyanSubject,
   bengaluruSubject,
   backwatersSubject,
   pongalSubject,

@@ -266,10 +266,7 @@ export const SWATCHES: Record<
   banyan: {
     forest: ["#184e26", "#f7f1e3", "#d83a22"],
     olive: ["#444e14", "#f7f1e3", "#d83a22"],
-    teal: ["#124e4c", "#f7f1e3", "#d83a22"],
     rust: ["#7e3212", "#f7f1e3", "#5ac84a"],
-    plum: ["#4e1e58", "#f7f1e3", "#5ac84a"],
-    ink: ["#1c2a3e", "#f7f1e3", "#d83a22"],
   },
   rajasthan: {
     sandstone: ["#92540e", "#f7f1e3", "#e83a8a"],

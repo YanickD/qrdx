@@ -423,11 +423,11 @@ export const HERO_CHOICES = {
     },
   },
   banyan: {
-    colours: ["forest", "olive", "teal", "rust", "plum", "ink"],
-    frames: ["fine"],
+    colours: ["forest", "olive", "rust"],
+    frames: ["plain"],
     defaults: {
       colour: "forest",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -703,7 +703,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "beach",
   "sunflower",
   "cactus",
-  "banyan",
   "bengaluru",
   "backwaters",
   "pongal",
@@ -737,7 +736,11 @@ export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
  * Scenes that bring their own light and weather (a season's): the stage
  * draws them calm too, so the editor offers neither for them either.
  */
-export const WEATHER_HEROES: readonly HeroId[] = ["bonsai", "seasons"];
+export const WEATHER_HEROES: readonly HeroId[] = [
+  "bonsai",
+  "banyan",
+  "seasons",
+];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 
 /** A scene's default choice. */

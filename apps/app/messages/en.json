@@ -2020,7 +2020,7 @@
       },
       "banyan": {
         "name": "Banyan",
-        "line": "An ancient banyan seen from above, drawn with the code's own squares in one colour family: a crown far wider than it is tall, a great middle mass with boughs reaching out to the sides, figs and parakeets in the leaves, a woven cot in the open, water pots in the shade and a water pot in each finder eye; at an angle the crown is a low broad roof on a thick trunk, with roots hanging to the ground and a brick platform round the trunk."
+        "line": "A great banyan tree. From above it is a plain code: the squares under its crown in the leaves' colour, the rest in the ground's. At an angle the squares pale to paving and the tree stands on them: a very wide, low crown of broad leaves on a thick trunk, thin aerial roots hanging from it in soft curves, a few reaching the ground as new trunks, each leaf risen from its own square."
       },
       "rajasthan": {
         "name": "Rajasthan hill fort",
@@ -2405,10 +2405,7 @@
         "banyan": {
           "forest": "Forest",
           "olive": "Olive",
-          "rust": "Rust",
-          "teal": "Teal",
-          "plum": "Plum",
-          "ink": "Ink"
+          "rust": "Rust"
         },
         "rajasthan": {
           "sandstone": "Sandstone",
@@ -2685,7 +2682,7 @@
           "fine": "Fine border"
         },
         "banyan": {
-          "fine": "Fine border"
+          "plain": "Plain floor"
         },
         "rajasthan": {
           "fine": "Fine border"
