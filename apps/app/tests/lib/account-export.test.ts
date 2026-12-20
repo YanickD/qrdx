@@ -329,6 +329,7 @@ describe("exportQueries", () => {
         "files",
         "folders",
         "formResponsePage",
+        "generatedScenes",
         "integrations",
         "notificationSettings",
         "oauthApps",
