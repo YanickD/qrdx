@@ -1,8 +1,9 @@
 import * as THREE from "three";
 import type { Effect } from "../effects";
-import { finderOrigins, functionMask } from "../qr-layout";
+import { accentCells, finderOrigins, functionMask } from "../qr-layout";
 import { createRandom } from "../random";
 import { paintTexture } from "./parts";
+import type { SceneDefinition } from "./types";
 
 /**
  * The organic scenes' shared part (seasons.ts): foliage made of small cards
@@ -347,7 +348,11 @@ function leafOutline(
   shape: LeafShape,
   picture: number,
   random: () => number,
-): { centre: [number, number]; points: [number, number][]; tips: [number, number][] } {
+): {
+  centre: [number, number];
+  points: [number, number][];
+  tips: [number, number][];
+} {
   const points: [number, number][] = [];
   const tips: [number, number][] = [];
   if (shape === "maple") {
@@ -356,11 +361,11 @@ function leafOutline(
     const centre: [number, number] = [128, 136];
     const reach = 112 - picture * 3;
     const lobes = [
-      { a: 0, long: 1, wide: 0.62 },
-      { a: 0.98 + picture * 0.04, long: 0.92, wide: 0.6 },
-      { a: -0.98 - picture * 0.04, long: 0.9, wide: 0.6 },
-      { a: 2.02, long: 0.6, wide: 0.5 },
-      { a: -2.02, long: 0.58, wide: 0.5 },
+      { a: 0, long: 1, wide: 0.74 },
+      { a: 0.98 + picture * 0.04, long: 0.92, wide: 0.72 },
+      { a: -0.98 - picture * 0.04, long: 0.9, wide: 0.72 },
+      { a: 2.02, long: 0.6, wide: 0.6 },
+      { a: -2.02, long: 0.58, wide: 0.6 },
     ].map((lobe) => ({
       ...lobe,
       a: lobe.a + (random() - 0.5) * 0.12,
@@ -372,16 +377,16 @@ function leafOutline(
       for (const { a: at, long, wide } of lobes) {
         let d = Math.abs(a - at);
         d = Math.min(d, Math.PI * 2 - d);
-        lobe = Math.max(lobe, long * Math.max(0, 1 - d / wide) ** 1.25);
+        lobe = Math.max(lobe, long * Math.max(0, 1 - d / wide) ** 0.85);
       }
       // A notch where the stem meets the blade
       const stem = Math.max(0, 1 - (Math.PI - Math.abs(a)) / 0.4);
-      const teeth = lobe > 0.25 ? 0.035 * ((k * 0.37) % 1) : 0;
-      const r = reach * (0.34 + 0.66 * lobe + teeth) * (1 - 0.6 * stem);
+      const teeth = lobe > 0.25 ? 0.02 * ((k * 0.37) % 1) : 0;
+      const r = reach * (0.44 + 0.56 * lobe + teeth) * (1 - 0.6 * stem);
       points.push([centre[0] + Math.sin(a) * r, centre[1] - Math.cos(a) * r]);
     }
     for (const { a, long } of lobes) {
-      const r = reach * (0.34 + 0.66 * long);
+      const r = reach * (0.44 + 0.56 * long);
       tips.push([centre[0] + Math.sin(a) * r, centre[1] - Math.cos(a) * r]);
     }
     return { centre, points, tips };
@@ -643,7 +648,9 @@ export function barkTexture(
   rings = kind === "cherry" ? 3 : 0,
 ): THREE.CanvasTexture {
   const texture = paintTexture(128, 256, (context) => {
-    const random = painterRandom(kind === "bark" ? 5 : kind === "birch" ? 9 : 7);
+    const random = painterRandom(
+      kind === "bark" ? 5 : kind === "birch" ? 9 : 7,
+    );
     if (kind === "birch") {
       context.fillStyle = "#ece7da";
       context.fillRect(0, 0, 128, 256);
@@ -692,7 +699,12 @@ export function barkTexture(
         // Pale breathing marks across the trunk
         for (let k = 0; k < 40; k++) {
           context.fillStyle = `rgba(196,150,120,${0.35 + random() * 0.35})`;
-          context.fillRect(random() * 128, random() * 256, 6 + random() * 12, 1.6);
+          context.fillRect(
+            random() * 128,
+            random() * 256,
+            6 + random() * 12,
+            1.6,
+          );
         }
       }
     }
@@ -728,7 +740,14 @@ export function trunkGeometry({
   radius: number;
   rings?: number;
 }): THREE.BufferGeometry {
-  const geometry = new THREE.CylinderGeometry(1, 1, 1, 14, Math.max(12, rings * 4), true);
+  const geometry = new THREE.CylinderGeometry(
+    1,
+    1,
+    1,
+    14,
+    Math.max(12, rings * 4),
+    true,
+  );
   geometry.translate(0, 0.5, 0);
   const position = geometry.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < position.count; i++) {
@@ -822,7 +841,11 @@ export function fallenLeaves({
     const s = size * (0.75 + rand() * 0.4);
     euler.set((rand() - 0.5) * 0.3, rand() * Math.PI * 2, 0, "YXZ");
     matrix.compose(
-      new THREE.Vector3(Math.cos(a) * d, 0.05 + (i % 9) * 0.004, Math.sin(a) * d),
+      new THREE.Vector3(
+        Math.cos(a) * d,
+        0.05 + (i % 9) * 0.004,
+        Math.sin(a) * d,
+      ),
       q.setFromEuler(euler),
       new THREE.Vector3(s, 1, s),
     );
@@ -1263,11 +1286,12 @@ export function sprayAt(
   const lz = (-dx * s + dz * c) / spray.rz;
   const phi = Math.atan2(lz, lx);
   const n = spray.lobes.length;
-  const f = (((phi / (Math.PI * 2)) * n) % n + n) % n;
+  const f = ((((phi / (Math.PI * 2)) * n) % n) + n) % n;
   const i = Math.floor(f);
   const w = (1 - Math.cos((f - i) * Math.PI)) / 2;
   const lobe =
-    (spray.lobes[i] as number) * (1 - w) + (spray.lobes[(i + 1) % n] as number) * w;
+    (spray.lobes[i] as number) * (1 - w) +
+    (spray.lobes[(i + 1) % n] as number) * w;
   const away = Math.hypot(dx, dz) || 1;
   return { lobe, ox: dx / away, oz: dz / away, q: Math.hypot(lx, lz) / lobe };
 }
@@ -1362,8 +1386,7 @@ export function crownSprays(layout: CrownLayout, rand: () => number): Spray[] {
     const f = spray.y;
     // Uneven: the low ring's sprays rise a little each, the middle tiers
     // shift up or down
-    const shift =
-      f === 0 ? rand() * 0.1 : f < 1 ? (rand() - 0.5) * 0.12 : 0;
+    const shift = f === 0 ? rand() * 0.1 : f < 1 ? (rand() - 0.5) * 0.12 : 0;
     spray.y = from + (to - from) * (f + shift);
   }
   return sprays;
@@ -1495,19 +1518,17 @@ export function sprayCrown({
         .multiplyScalar(0.6)
         .addScaledVector(p.clone().sub(heart).normalize(), 0.4)
         .normalize();
-      const outward = new THREE.Vector3(
-        ux * c - uz * s,
-        0,
-        ux * s + uz * c,
-      );
+      const outward = new THREE.Vector3(ux * c - uz * s, 0, ux * s + uz * c);
       if (q < 0.25) outward.set(rand() - 0.5, 0, rand() - 0.5).normalize();
       // Its face: out of the skin, tipped every way a little; its tip outwards and a little down
       const face = normal
         .clone()
         .add(
-          new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).multiplyScalar(
-            0.6,
-          ),
+          new THREE.Vector3(
+            rand() - 0.5,
+            rand() - 0.5,
+            rand() - 0.5,
+          ).multiplyScalar(0.6),
         );
       if (view) face.addScaledVector(view, 0.45);
       face.normalize();
@@ -1527,7 +1548,11 @@ export function sprayCrown({
       let shadowed = 0;
       for (let step = 1.2; step < 14; step += 1.1) {
         ray.copy(p).addScaledVector(shadowFrom, step);
-        if (sprays.some((other, k) => k !== index && sprayDepth(other, ray) > 0.08)) {
+        if (
+          sprays.some(
+            (other, k) => k !== index && sprayDepth(other, ray) > 0.08,
+          )
+        ) {
           shadowed = 1;
           break;
         }
@@ -1676,17 +1701,25 @@ export function coneCrown({
         .clone()
         .multiplyScalar(Math.cos(droop))
         .addScaledVector(radial, Math.sin(droop))
-        .add(new THREE.Vector3(rand() - 0.5, 0, rand() - 0.5).multiplyScalar(0.5))
+        .add(
+          new THREE.Vector3(rand() - 0.5, 0, rand() - 0.5).multiplyScalar(0.5),
+        )
         .normalize();
       const under = j > 0 ? rand() * drop * 0.6 : 0;
-      const tone = new THREE.Color(tones[Math.floor(rand() * tones.length)] as number);
+      const tone = new THREE.Color(
+        tones[Math.floor(rand() * tones.length)] as number,
+      );
       // Lighter out at a tier's rim, deep in the shade just under the tier above
       tone.multiplyScalar(
         (0.62 + 0.38 * (1 - f)) *
           (j > 0 ? 0.56 + 0.2 * rand() : 0.92 + 0.2 * rand()) *
           (0.62 + 0.38 * u),
       );
-      const position = new THREE.Vector3(x, y - under + (rand() - 0.5) * 0.3, z);
+      const position = new THREE.Vector3(
+        x,
+        y - under + (rand() - 0.5) * 0.3,
+        z,
+      );
       boughs.push({
         home: [cell.cx, cell.cz],
         normal: radial.clone().multiplyScalar(0.7).addScaledVector(up, 0.72),
@@ -1842,6 +1875,7 @@ export interface Ambience extends Effect {
  * or thin rain. Sizes in modules. One draw call; only the time changes.
  */
 export function createDrift({
+  blink = 0,
   bottom = 0,
   colours,
   count,
@@ -1856,6 +1890,8 @@ export function createDrift({
   sway,
   width,
 }: {
+  /** How much each one blinks on and off on its own time (fireflies: 1) */
+  blink?: number;
   bottom?: number;
   colours: readonly number[];
   count: number;
@@ -1897,6 +1933,7 @@ export function createDrift({
     depthWrite: false,
     transparent: true,
     uniforms: {
+      uBlink: { value: blink },
       uBottom: { value: bottom },
       uFall: { value: new THREE.Vector2(fall[0], fall[1]) },
       uHeight: { value: height },
@@ -1912,8 +1949,9 @@ export function createDrift({
     vertexShader: /* glsl */ `
       attribute vec4 seed;
       attribute vec3 tint;
-      uniform float uTime, uHeight, uBottom, uSize, uScale, uSway, uSpin;
+      uniform float uTime, uHeight, uBottom, uSize, uScale, uSway, uSpin, uBlink;
       uniform vec2 uFall;
+      varying float vBlink;
       varying float vFade;
       varying float vSpin;
       varying vec3 vTint;
@@ -1931,12 +1969,15 @@ export function createDrift({
         gl_PointSize = uSize * (0.7 + seed.w * 0.5) * projectionMatrix[1][1] * perspective * uScale;
         vFade = smoothstep(0.0, 0.1, y / uHeight) * (1.0 - smoothstep(0.82, 1.0, y / uHeight));
         vSpin = uSpin * (uTime * (0.5 + seed.w) + seed.w * 6.28);
+        float on = 0.5 + 0.5 * sin(uTime * (0.9 + seed.w * 1.4) + seed.w * 50.0);
+        vBlink = mix(1.0, on * on * on, uBlink);
         vTint = tint;
       }
     `,
     fragmentShader: /* glsl */ `
       uniform sampler2D uMap;
       uniform float uOpacity, uStrength;
+      varying float vBlink;
       varying float vFade;
       varying float vSpin;
       varying vec3 vTint;
@@ -1944,7 +1985,7 @@ export function createDrift({
         vec2 c = gl_PointCoord - 0.5;
         float s = sin(vSpin), k = cos(vSpin);
         vec2 r = vec2(k * c.x - s * c.y, s * c.x + k * c.y) + 0.5;
-        float a = texture2D(uMap, r).a * uOpacity * uStrength * vFade;
+        float a = texture2D(uMap, r).a * uOpacity * uStrength * vFade * vBlink;
         if (a < 0.01) discard;
         gl_FragColor = vec4(vTint, a);
       }
@@ -2106,4 +2147,1146 @@ export function knitTexture(a: string, b: string): THREE.CanvasTexture {
   texture.wrapT = THREE.ClampToEdgeWrapping;
   texture.anisotropy = 8;
   return texture;
+}
+
+// ---------------------------------------------------------------------------
+// Scene parts: what a scene puts round its crown, and how it all turns.
+// A scene is a look (colours), a crown (`sprayCrown` or `coneCrown`) and
+// these parts; seasons.ts is one, and the organic scene guide walks
+// through making another.
+// ---------------------------------------------------------------------------
+
+const UP_AXIS = new THREE.Vector3(0, 1, 0);
+const pickOne = <T>(list: readonly T[], rand: () => number) =>
+  list[Math.floor(rand() * list.length)] as T;
+
+/** The angled view every organic scene shares: from the code's front corner, 30 degrees up, long lens. */
+export const ORGANIC_VIEW = {
+  fov: 22,
+  pitch: 30,
+  targetY: 0,
+  yaw: 45,
+  zoom: 1,
+} as const satisfies SceneDefinition["angled"];
+
+/** Calm daylight: a warm sun from the back left, a pale sky, a cream floor; no stage snow. */
+export const ORGANIC_LIGHT = {
+  ground: 0xf7_f4_ee,
+  hemisphere: { bounce: 0xff_f4_e8, intensity: 0.6, sky: 0xdc_e6_f6 },
+  snow: 0,
+  sun: { azimuth: -50, color: 0xff_f0_e0, elevation: 40, intensity: 2.2 },
+} as const satisfies Pick<
+  SceneDefinition,
+  "ground" | "hemisphere" | "snow" | "sun"
+>;
+
+/**
+ * The turn every organic scene shares: calm light, no bloom, a small spin
+ * and a strong soft blur at the turn's middle (none with reduced motion),
+ * one second for the whole turn.
+ */
+export const ORGANIC_HERO = {
+  bloom: { radius: 0.2, strength: 0, threshold: 9 },
+  calm: true,
+  environment: 0.5,
+  exposure: 1,
+  light: { skyAngled: 0.6, skyFaced: 0.36, sunAngled: 2.2, sunFaced: 1.02 },
+  snowfall: 0,
+  spin: 13,
+  turnBlur: 16,
+  turnSeconds: 1,
+} as const satisfies NonNullable<SceneDefinition["hero"]>;
+
+/** Where each part of an organic scene is at a turn `t` (0 angled, 1 faced). */
+export interface TurnCurves {
+  /** How far the cards have come down onto their modules (0 standing, 1 flat) */
+  k: number;
+  /** The cards' soft rounded light (1 at an angle, 0 faced: flat tiles) */
+  puff: number;
+  /** The shade under the crown (1 full, 0 gone) */
+  shade: number;
+  /** The paving's stone (1 at an angle, 0 faced: the code's tones) */
+  stone: number;
+  /** How much the cards sway in the wind (0 throughout with reduced motion) */
+  sway: number;
+  /** How far the cards have taken their module's tone (0 own colour, 1 the tile's) */
+  tidy: number;
+}
+
+/** The turn's curves; with reduced motion nothing sways. */
+export function turnCurves(t: number, motion: boolean): TurnCurves {
+  return {
+    k: smoothStep(0.04, 0.9, t),
+    puff: 1 - smoothStep(0.3, 0.9, t),
+    shade: 1 - smoothStep(0.1, 0.6, t),
+    stone: 1 - smoothStep(0.45, 0.97, t),
+    sway: motion ? 1 - smoothStep(0.1, 0.7, t) : 0,
+    tidy: smoothStep(0.5, 0.94, t),
+  };
+}
+
+/** Hands the turn's curves to the foliage shaders. */
+export function setFoliageTurn(state: FoliageState, curves: TurnCurves) {
+  state.uTidy.value = curves.tidy;
+  state.uPuff.value = curves.puff;
+  state.uSway.value = curves.sway;
+}
+
+/** What the stage reads to frame a hero scene; set on the build's group. */
+export function frameHero(
+  group: THREE.Group,
+  {
+    footprint,
+    half,
+    tallest,
+    tile,
+  }: {
+    /** The base's half width at a turn (the slab widens as it faces you) */
+    footprint: (t: number) => number;
+    half: number;
+    /** The highest point of the tallest subject (its star, its crown) */
+    tallest: number;
+    tile: number;
+  },
+) {
+  // The slab about two fifths of a wide stage, the top near its top fifth
+  const roomy = half * 1.62;
+  group.userData.framePoints = [
+    new THREE.Vector3(0, tallest * 1.24, 0),
+    new THREE.Vector3(0, -half * 0.5, 0),
+    ...[
+      [1, 1],
+      [1, -1],
+      [-1, 1],
+      [-1, -1],
+    ].map(
+      ([sx, sz]) =>
+        new THREE.Vector3((sx as number) * roomy, 0, (sz as number) * roomy),
+    ),
+  ];
+  group.userData.radius = Math.max(tile * Math.SQRT2, tallest * 1.1);
+  group.userData.faceRadius = tile;
+  group.userData.footprint = footprint;
+}
+
+// ---- The base: a stone slab, the dark bed and the paving
+
+/** A slab's faces (+x, −x, top, bottom, +z, −z): the lit and shaded sides of a pale warm stone. */
+export const SLAB_SIDES = [
+  0xd9_cf_c8,
+  0xc6_ba_b2,
+  CREAM,
+  0xb4_a8_a0,
+  0xcf_c4_bc,
+  0xbd_b1_a9,
+] as const;
+
+/** The paving's stone, as `pavingMaterial` reads it. */
+export interface PavingStone {
+  uStone: { value: number };
+  uStoneA: { value: THREE.Color };
+  uStoneB: { value: THREE.Color };
+}
+
+/** A scene's base, from `organicBase`. */
+export interface OrganicBase {
+  /** The dark bed under the paving's hairlines: the ground's deep tone faced, stone at an angle */
+  bed: THREE.MeshStandardMaterial;
+  /** Add these to the build's group */
+  objects: readonly THREE.Object3D[];
+  /** Colours the code (each dark module's tone as it faces you), the two stone tones and the bed */
+  paint: (
+    look: { bed: number; stone: readonly [number, number] },
+    toneOf: (cell: Module) => THREE.Color,
+  ) => void;
+  paving: THREE.InstancedMesh;
+  /** The slab (the stage keeps it whole): what is added to it widens with it */
+  slab: THREE.Group;
+  stone: PavingStone;
+  /** At a turn: the paving's stone, the bed's tone and the slab's width (`margin` modules past the code at an angle) */
+  turn: (t: number, curves: TurnCurves, margin: number) => void;
+  /** The slab's half width at a turn, as a share of the tile's */
+  widthAt: (t: number, margin: number) => number;
+}
+
+/**
+ * A stone slab with lit and shaded sides and a darker foot, a cream top
+ * the size of the faced tile, the dark bed under the dark modules and the
+ * paving over them. At an angle the slab is only `margin` modules wider
+ * than the code and the paving is stone; as it faces you it widens into
+ * the quiet zone and the paving takes the code's tones.
+ */
+export function organicBase({
+  deep = 1.5,
+  grid,
+  sides = SLAB_SIDES,
+  tile,
+}: {
+  /** How thick the slab is, in modules */
+  deep?: number;
+  grid: ModuleGrid;
+  /** The slab's six faces' colours (`SLAB_SIDES`) */
+  sides?: readonly number[];
+  /** The faced tile's half width: the code's half, its quiet zone and a margin */
+  tile: number;
+}): OrganicBase {
+  const { darks, half } = grid;
+  const slab = new THREE.Group();
+  slab.userData.keep = true;
+  const top = new THREE.Mesh(
+    new THREE.PlaneGeometry(tile * 2, tile * 2).rotateX(-Math.PI / 2),
+    new THREE.MeshStandardMaterial({ color: CREAM, roughness: 0.94 }),
+  );
+  top.position.y = 0.001;
+  top.receiveShadow = true;
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(tile * 2, deep, tile * 2),
+    sides.map(
+      (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.9 }),
+    ),
+  );
+  body.position.y = -deep / 2 - 0.002;
+  const foot = new THREE.Mesh(
+    new THREE.BoxGeometry(tile * 2 + 0.03, deep * 0.42, tile * 2 + 0.03),
+    new THREE.MeshStandardMaterial({ color: 0xb2_a6_9f, roughness: 0.9 }),
+  );
+  foot.position.y = -deep * 0.79 - 0.002;
+  for (const side of [body, foot]) {
+    side.userData.offCode = true;
+    side.userData.upright = true;
+  }
+  slab.add(top, body, foot);
+
+  const bed = new THREE.MeshStandardMaterial({ roughness: 1 });
+  const positions: number[] = [];
+  for (const p of darks) {
+    const x0 = p.cx - 0.5;
+    const z0 = p.cz - 0.5;
+    positions.push(x0, 0, z0, x0, 0, z0 + 1, x0 + 1, 0, z0 + 1);
+    positions.push(x0, 0, z0, x0 + 1, 0, z0 + 1, x0 + 1, 0, z0);
+  }
+  const bedGeometry = new THREE.BufferGeometry();
+  bedGeometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  bedGeometry.computeVertexNormals();
+  const mask = new THREE.Mesh(bedGeometry, bed);
+  mask.position.y = 0.004;
+
+  const stone: PavingStone = {
+    uStone: { value: 1 },
+    uStoneA: { value: new THREE.Color() },
+    uStoneB: { value: new THREE.Color() },
+  };
+  const paving = new THREE.InstancedMesh(
+    new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0),
+    pavingMaterial(stone),
+    darks.length,
+  );
+  const stones = new Float32Array(darks.length);
+  const flat = new THREE.Matrix4();
+  // A hair inside its module all round (the dark bed fills the hairline)
+  const lay = new THREE.Matrix4()
+    .makeTranslation(0, 0, 0.499)
+    .multiply(new THREE.Matrix4().makeRotationX(-Math.PI / 2))
+    .multiply(new THREE.Matrix4().makeScale(0.998, 0.998, 1));
+  for (const [i, p] of darks.entries()) {
+    flat.makeTranslation(p.cx, 0.02, p.cz).multiply(lay);
+    paving.setMatrixAt(i, flat);
+    stones[i] = speck(p.x, p.y, 11) < 0.5 ? 0 : 1;
+  }
+  paving.geometry.setAttribute(
+    "aStone",
+    new THREE.InstancedBufferAttribute(stones, 1),
+  );
+  paving.receiveShadow = true;
+  paving.frustumCulled = false;
+  paving.userData.keep = true;
+  paving.userData.decor = true;
+  paving.userData.cardRole = "dark";
+
+  const bedTone = new THREE.Color();
+  const widthAt = (t: number, margin: number) => {
+    const from = (half + margin) / tile;
+    return from + (1 - from) * smoothStep(0.2, 0.86, t);
+  };
+  return {
+    bed,
+    objects: [slab, mask, paving],
+    paint(look, toneOf) {
+      for (const [i, cell] of darks.entries()) {
+        paving.setColorAt(i, toneOf(cell));
+      }
+      if (paving.instanceColor) paving.instanceColor.needsUpdate = true;
+      stone.uStoneA.value.setHex(look.stone[0]);
+      stone.uStoneB.value.setHex(look.stone[1]);
+      deepen(bedTone.setHex(look.bed), TILE_MAX - 0.04);
+    },
+    paving,
+    slab,
+    stone,
+    turn(t, curves, margin) {
+      stone.uStone.value = curves.stone;
+      bed.color.copy(bedTone).lerp(stone.uStoneA.value, curves.stone);
+      const wide = widthAt(t, margin);
+      slab.scale.set(wide, 1, wide);
+    },
+    widthAt,
+  };
+}
+
+/** A look's tile families: the tones of the dark modules under the subject, out on the ground, and in the eyes. */
+export interface TileFamilies {
+  canopy: readonly number[];
+  eye: number;
+  ground: readonly number[];
+}
+
+/** A dark module's tone as the code faces you: one of its family's close tones, held dark (`TILE_MAX`). */
+export function tileTone(
+  families: TileFamilies,
+  cell: Module,
+  canopy: boolean,
+  seed: number,
+  out: THREE.Color,
+): THREE.Color {
+  if (cell.eye) {
+    return deepen(out.setHex(families.eye), TILE_MAX - 0.08).multiplyScalar(
+      0.9 + 0.1 * speck(cell.x, cell.y, seed),
+    );
+  }
+  const family = canopy ? families.canopy : families.ground;
+  const tone = family[
+    Math.floor(speck(cell.x, cell.y, seed + 3) * family.length)
+  ] as number;
+  return deepen(out.setHex(tone), TILE_MAX).multiplyScalar(
+    0.88 + 0.12 * speck(cell.x, cell.y, seed + 7),
+  );
+}
+
+/**
+ * A soft round shade on the paving under a crown, `reach` modules out,
+ * set a little towards the sun's far side. `set(shown)` fades it (the
+ * turn's `shade` curve).
+ */
+export function shadeDisc({
+  colour = 0x3a_30_28,
+  opacity = 0.22,
+  reach,
+}: {
+  colour?: number;
+  opacity?: number;
+  reach: number;
+}): { mesh: THREE.Mesh; set: (shown: number) => void } {
+  const map = paintTexture(128, 128, (context) => {
+    const soft = context.createRadialGradient(64, 64, 4, 64, 64, 64);
+    soft.addColorStop(0, "rgba(255,255,255,1)");
+    soft.addColorStop(0.45, "rgba(255,255,255,0.62)");
+    soft.addColorStop(1, "rgba(255,255,255,0)");
+    context.fillStyle = soft;
+    context.fillRect(0, 0, 128, 128);
+  });
+  const material = new THREE.MeshBasicMaterial({
+    color: colour,
+    depthWrite: false,
+    map,
+    opacity,
+    transparent: true,
+  });
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
+    material,
+  );
+  mesh.position.set(reach * 0.1, 0.06, -reach * 0.08);
+  mesh.scale.setScalar(reach * 2.3);
+  mesh.renderOrder = 1;
+  mesh.userData.keep = true;
+  return {
+    mesh,
+    set(shown) {
+      material.opacity = opacity * shown;
+      mesh.visible = material.opacity > 0.005;
+    },
+  };
+}
+
+// ---- Grass and flowers
+
+/**
+ * A grass hedge: tufts of `each` blades on the dark modules it is given,
+ * thick on the code's outer ring and in the finder eyes (tallest in their
+ * middles), thinner inside (`inner` of the modules there). Blades come
+ * from `bladeAtlas` through `foliageMaterial(…, "blade")`. Null when there
+ * is no grass (no colours).
+ */
+export function grassHedge({
+  blades,
+  cells,
+  colours,
+  each = 5,
+  grow,
+  inner = 0.34,
+  rand,
+  skip,
+}: {
+  blades: ReturnType<typeof foliageMaterial>;
+  /** The modules it may stand on (dark ones: it must fold onto them) */
+  cells: readonly Module[];
+  colours: readonly number[];
+  each?: number;
+  /** How large against a 29-module code (`(size / 29) ** 0.42`) */
+  grow: number;
+  inner?: number;
+  rand: () => number;
+  /** Modules to leave bare (under the crown) */
+  skip?: (cell: Module) => boolean;
+}): THREE.InstancedMesh | null {
+  if (colours.length === 0) return null;
+  const spots: { cell: Module; tall: number }[] = [];
+  for (const cell of cells) {
+    if (skip?.(cell)) continue;
+    const border = smoothStep(0.8, 0.93, cell.edge);
+    const share = cell.eye ? 1 : inner + (1 - inner) * border;
+    if (rand() > share) continue;
+    spots.push({
+      cell,
+      tall: cell.eyeCore ? 3.4 : cell.eye ? 2.7 : 1.7 + 1.5 * border,
+    });
+  }
+  const mesh = new THREE.InstancedMesh(
+    new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0),
+    blades.material,
+    Math.max(1, spots.length * each),
+  );
+  mesh.count = spots.length * each;
+  const puff = new Float32Array(mesh.count * 3);
+  const variant = new Float32Array(mesh.count * 2);
+  const tileTones = new Float32Array(mesh.count * 3);
+  const matrix = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const euler = new THREE.Euler();
+  const colour = new THREE.Color();
+  for (const [s, { cell, tall }] of spots.entries()) {
+    const turn = rand() * Math.PI;
+    for (let j = 0; j < each; j++) {
+      const i = s * each + j;
+      const high = tall * grow * (0.7 + rand() * 0.6);
+      euler.set(
+        (rand() - 0.5) * 0.5,
+        turn + (j / each) * Math.PI + (rand() - 0.5) * 0.5,
+        0,
+        "YXZ",
+      );
+      matrix.compose(
+        new THREE.Vector3(
+          cell.cx + (rand() - 0.5) * 0.7,
+          0.02,
+          cell.cz + (rand() - 0.5) * 0.7,
+        ),
+        q.setFromEuler(euler),
+        new THREE.Vector3(high * 0.62, high, 1),
+      );
+      mesh.setMatrixAt(i, matrix);
+      puff.set([0, 1, 0], i * 3);
+      variant.set([Math.floor(rand() * PICTURES), rand()], i * 2);
+      colour
+        .setHex(pickOne(colours, rand))
+        .multiplyScalar(0.86 + 0.24 * rand());
+      mesh.setColorAt(i, colour);
+    }
+  }
+  mesh.geometry.setAttribute(
+    "aPuff",
+    new THREE.InstancedBufferAttribute(puff, 3),
+  );
+  mesh.geometry.setAttribute(
+    "aVar",
+    new THREE.InstancedBufferAttribute(variant, 2),
+  );
+  mesh.geometry.setAttribute(
+    "aTile",
+    new THREE.InstancedBufferAttribute(tileTones, 3),
+  );
+  mesh.customDepthMaterial = blades.depth;
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  mesh.frustumCulled = false;
+  return mesh;
+}
+
+/**
+ * Small flowers standing in the grass, as cards (draw them with
+ * `blossomAtlas`): many in the finder eyes' middles, a few along the
+ * edges, very few inside. Each stands over its own dark module.
+ */
+export function grassFlowers({
+  cells,
+  colours,
+  grow,
+  rand,
+  skip,
+  tileOf,
+}: {
+  cells: readonly Module[];
+  colours: readonly number[];
+  grow: number;
+  rand: () => number;
+  skip?: (cell: Module) => boolean;
+  tileOf: (cell: Module) => THREE.Color;
+}): CardPose[] {
+  const blooms: CardPose[] = [];
+  for (const cell of cells) {
+    if (skip?.(cell)) continue;
+    const share = cell.eyeCore ? 0.62 : cell.edge > 0.8 ? 0.14 : 0.03;
+    if (rand() > share) continue;
+    const tall = grow * (cell.eyeCore ? 2.2 : 1.3) * (0.8 + 0.4 * rand());
+    blooms.push({
+      home: [cell.cx, cell.cz],
+      normal: UP_AXIS.clone(),
+      position: new THREE.Vector3(
+        cell.cx + (rand() - 0.5) * 0.5,
+        tall,
+        cell.cz + (rand() - 0.5) * 0.5,
+      ),
+      quaternion: facing(
+        new THREE.Vector3(rand() - 0.2, 1.1, rand() + 0.3),
+        new THREE.Vector3(rand() - 0.5, 0, rand() - 0.5),
+      ),
+      size: grow * (1.25 + 0.5 * rand()),
+      tile: tileOf(cell).clone(),
+      tone: new THREE.Color(pickOne(colours, rand)),
+      variant: 1,
+    });
+  }
+  return blooms;
+}
+
+// ---- The accent marks: part of the code's picture from above
+
+/** A mark's shape: a small blossom, a leaf, a round the size of a module, or a small dot. */
+export type MarkKind = "blossom" | "dot" | "leaf" | "round";
+
+/** A flat mark inside a module's square, lying on the floor. */
+export function markGeometry(kind: MarkKind): THREE.BufferGeometry {
+  if (kind === "round" || kind === "dot") {
+    return new THREE.CircleGeometry(kind === "round" ? 0.43 : 0.2, 20).rotateX(
+      -Math.PI / 2,
+    );
+  }
+  const shape = new THREE.Shape();
+  if (kind === "leaf") {
+    shape.moveTo(0, -0.42);
+    shape.quadraticCurveTo(0.36, -0.05, 0, 0.42);
+    shape.quadraticCurveTo(-0.36, -0.05, 0, -0.42);
+  } else {
+    for (let k = 0; k <= 50; k++) {
+      const a = (k / 50) * Math.PI * 2;
+      const r = 0.27 + 0.14 * Math.abs(Math.cos(a * 2.5));
+      if (k === 0) shape.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+      else shape.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+  }
+  return new THREE.ShapeGeometry(shape, 6).rotateX(-Math.PI / 2);
+}
+
+/** One accent mark as placed: its module, its colour's place in the list, its shape. */
+export interface PlacedMark {
+  cell: Module;
+  colour: number;
+  kind: MarkKind;
+}
+
+/**
+ * Brighter marks on a few dark modules (no more than `accentCells`
+ * allows: about 5 % of the data modules, never on a finder, timing or
+ * alignment pattern), in `colours` held at `FLECK_MAX` so they still read
+ * dark. `where` picks the modules (under the crown), `share` thins them,
+ * `kind(i)` gives each its shape. A dot always takes the second colour.
+ */
+export function accentMarks({
+  colours,
+  dark,
+  grid,
+  into,
+  kind,
+  rand,
+  share,
+  where,
+}: {
+  colours: readonly number[];
+  dark: readonly (readonly boolean[])[];
+  grid: ModuleGrid;
+  into: THREE.Group;
+  kind: (i: number) => MarkKind;
+  rand: () => number;
+  share: number;
+  where: (cell: Module) => boolean;
+}): { materials: THREE.MeshStandardMaterial[]; placed: PlacedMark[] } {
+  const taken = accentCells(dark, rand, (x, y) => {
+    const cell = grid.at(x, y);
+    return cell?.dark === true && where(cell) && rand() < share;
+  });
+  const materials = colours.map((hex) => {
+    const material = new THREE.MeshStandardMaterial({ roughness: 0.6 });
+    deepen(material.color.setHex(hex), FLECK_MAX);
+    material.userData.own = material.color.clone();
+    return material;
+  });
+  const geometries = new Map<MarkKind, THREE.BufferGeometry>();
+  const placed: PlacedMark[] = [];
+  for (const [i, at] of taken.entries()) {
+    const cell = grid.at(at.x, at.y) as Module;
+    const shape = kind(i);
+    let geometry = geometries.get(shape);
+    if (!geometry) {
+      geometry = markGeometry(shape);
+      geometries.set(shape, geometry);
+    }
+    const colour = shape === "dot" ? 1 : i % materials.length;
+    const mesh = new THREE.Mesh(
+      geometry,
+      materials[colour % materials.length] as THREE.Material,
+    );
+    mesh.position.set(cell.cx, 0.045, cell.cz);
+    mesh.rotation.y = rand() * Math.PI * 2;
+    mesh.receiveShadow = true;
+    mesh.userData.accent = true;
+    mesh.userData.cell = [cell.cx - 0.5, cell.cz - 0.5];
+    into.add(mesh);
+    placed.push({ cell, colour, kind: shape });
+  }
+  return { materials, placed };
+}
+
+/** The accent marks at an angle: towards `toward` (pale, like fallen petals) by `at` (the turn's `stone`), their own colour at 0. */
+export function paleMarks(
+  materials: readonly THREE.MeshStandardMaterial[],
+  toward: THREE.Color,
+  at: number,
+) {
+  for (const material of materials) {
+    material.color.copy(material.userData.own as THREE.Color).lerp(toward, at);
+  }
+}
+
+// ---- Wood for a spray crown
+
+/**
+ * A broadleaf tree's wood under a `crownSprays` crown: a ringed, flared
+ * trunk to a third of the way into the crown and a thick limb into each
+ * spray lower than `limbGap` under the crown's top (the top sprays rest on
+ * the others). `rings` is ring bands per bark repeat (5 modules of
+ * height): cherry 3, plain bark 0 to 2, birch 0.
+ */
+export function crownWood({
+  bark = "bark",
+  colour,
+  limbGap,
+  radius,
+  rand,
+  rings,
+  sprays,
+}: {
+  bark?: "bark" | "birch" | "cherry";
+  colour: number;
+  limbGap: number;
+  radius: number;
+  rand: () => number;
+  rings?: number;
+  sprays: readonly Spray[];
+}): {
+  group: THREE.Group;
+  height: number;
+  material: THREE.MeshStandardMaterial;
+} {
+  const group = new THREE.Group();
+  const bands = rings ?? (bark === "cherry" ? 3 : 0);
+  const texture = barkTexture(bark, bands);
+  const crownFoot = Math.min(...sprays.map((s) => s.y - s.down));
+  const top = Math.max(...sprays.map((s) => s.y + s.up));
+  const height = crownFoot + (top - crownFoot) * 0.3;
+  const repeats = Math.max(1, Math.round(height / 5));
+  texture.repeat.set(2, repeats);
+  const material = new THREE.MeshStandardMaterial({
+    color: colour,
+    map: texture,
+    roughness: 0.9,
+  });
+  const trunk = new THREE.Mesh(
+    trunkGeometry({
+      bend: radius * 0.35,
+      height,
+      radius,
+      rings: repeats * bands,
+    }),
+    material,
+  );
+  trunk.castShadow = true;
+  trunk.receiveShadow = true;
+  group.add(trunk);
+  for (const spray of sprays.filter((s) => s.y < top - limbGap)) {
+    group.add(
+      limb(
+        new THREE.Vector3(0, crownFoot * (0.82 + 0.1 * rand()), 0),
+        new THREE.Vector3(spray.x * 0.78, spray.y, spray.z * 0.78),
+        radius * 0.55,
+        radius * 0.2,
+        material,
+      ),
+    );
+  }
+  return { group, height, material };
+}
+
+// ---- The air
+
+/** What drifts in the air at an angle. */
+export type AirKind =
+  | "fireflies"
+  | "leaves"
+  | "none"
+  | "petals"
+  | "rain"
+  | "seeds"
+  | "snow";
+
+/** The box the air drifts in, in modules. */
+export interface AirBox {
+  bottom: number;
+  height: number;
+  width: number;
+}
+
+/** The air's box for a scene: across the whole stage (not just the slab), from under the slab to well over the top. */
+export const airBox = (half: number, tallest: number): AirBox => ({
+  bottom: -half * 1.4,
+  height: tallest * 1.5 + half * 1.4,
+  width: half * 9,
+});
+
+/** Each kind's colours when a scene gives none. */
+export const AIR_COLOURS = {
+  fireflies: [0xf4_e4_6a, 0xd6_f0_6e, 0xff_d2_5a],
+  leaves: [0xf0_8a_1c, 0xe2_5a_1a, 0xf6_b8_2c, 0xc8_3a_1c],
+  petals: [0xf8_c0_d4, 0xff_e0_ea, 0xf0_9c_ba],
+  rain: [0x7e_92_a8, 0x94_a6_ba],
+  seeds: [0xff_ff_ff, 0xf6_f2_e0],
+  snow: [0xff_ff_ff, 0xd4_e2_ee, 0xc2_d6_e6],
+} as const satisfies Record<Exclude<AirKind, "none">, readonly number[]>;
+
+/**
+ * Ready-made air, as many as suit a code of `size` modules (a long link
+ * has more): petals tumbling down, dandelion seeds floating, thin rain
+ * (add "leaves" for autumn's rain and leaves), leaves tumbling, snow with
+ * a few large soft flakes close to the eye, or fireflies blinking as they
+ * wander. One draw call each; add each one's `object` to the group and
+ * hand them all to `userData.effects`. Build them only with motion on.
+ */
+export function airPreset(
+  kind: AirKind,
+  {
+    box,
+    colours,
+    grow,
+    size,
+  }: {
+    box: AirBox;
+    colours?: readonly number[];
+    grow: number;
+    size: number;
+  },
+): Ambience[] {
+  if (kind === "none") return [];
+  const tones = colours ?? AIR_COLOURS[kind];
+  switch (kind) {
+    case "petals":
+      return [
+        createDrift({
+          ...box,
+          colours: tones,
+          count: Math.round(size * 5),
+          fall: [1.6, 3.2],
+          shape: "petal",
+          size: 0.8 * grow,
+          sway: 1.6,
+        }),
+      ];
+    case "seeds":
+      return [
+        createDrift({
+          ...box,
+          colours: tones,
+          count: Math.round(size * 2.2),
+          fall: [0.5, 1.2],
+          opacity: 0.8,
+          shape: "seed",
+          size: 0.85 * grow,
+          spin: 0.15,
+          sway: 1.6,
+        }),
+      ];
+    case "rain":
+      return [
+        createDrift({
+          ...box,
+          colours: tones,
+          count: Math.round(size * 9),
+          fall: [26, 34],
+          opacity: 0.42,
+          seed: 43,
+          shape: "streak",
+          size: 2.6 * grow,
+          spin: 0,
+          sway: 0,
+        }),
+      ];
+    case "leaves":
+      return [
+        createDrift({
+          ...box,
+          colours: tones,
+          count: Math.round(size * 3.4),
+          fall: [2, 3.8],
+          shape: "leaf",
+          size: 1.1 * grow,
+          sway: 1.7,
+        }),
+      ];
+    case "snow":
+      return [
+        createDrift({
+          ...box,
+          colours: tones,
+          count: Math.round(size * 16),
+          fall: [1.6, 3.4],
+          shape: "flake",
+          size: 0.5 * grow,
+          spin: 0,
+          sway: 0.9,
+        }),
+        createDrift({
+          ...box,
+          colours: [0xc6_da_e8, 0xd8_e6_f0],
+          count: 18,
+          fall: [2.2, 3.6],
+          front: true,
+          opacity: 0.42,
+          seed: 47,
+          shape: "soft",
+          size: 3.4 * grow,
+          spin: 0,
+          sway: 1.4,
+        }),
+      ];
+    case "fireflies":
+      return [
+        createDrift({
+          ...box,
+          blink: 1,
+          bottom: 0,
+          colours: tones,
+          count: Math.round(size * 1.4),
+          fall: [-0.35, 0.35],
+          height: box.height * 0.45,
+          opacity: 0.95,
+          seed: 59,
+          shape: "glow",
+          size: 1.1 * grow,
+          spin: 0,
+          sway: 2.4,
+          width: box.width * 0.4,
+        }),
+      ];
+    default:
+      return [];
+  }
+}
+
+/** Small warm lights at `places` (a tree's string of lights), twinkling; `move` carries them down with the crown. */
+export const lightsTwinkle = (
+  places: readonly THREE.Vector3[],
+  grow: number,
+  colours: readonly number[] = [0xff_d0_7a, 0xff_e6_a8, 0xff_b8_5a],
+) => createTwinkle(places, colours, 1.7 * grow, true);
+
+/** A large soft warm glow at one point (a star on a tree's tip). */
+export const starGlow = (
+  at: THREE.Vector3,
+  grow: number,
+  colour = 0xff_c8_3a,
+) => createTwinkle([at], [colour], 12 * grow, "soft");
+
+/** Three butterflies wandering round a crown `reach` out, near `top` high, wings beating; call `frame(time)` each frame. */
+export function createButterflies(reach: number, top: number, grow: number) {
+  const group = new THREE.Group();
+  group.userData.keep = true;
+  const wing = new THREE.Shape();
+  wing.moveTo(0, 0);
+  wing.bezierCurveTo(0.2, 0.75, 0.95, 0.85, 0.9, 0.25);
+  wing.bezierCurveTo(1, -0.2, 0.6, -0.6, 0.32, -0.42);
+  wing.bezierCurveTo(0.15, -0.3, 0.05, -0.1, 0, 0);
+  const geometry = new THREE.ShapeGeometry(wing, 6).rotateX(-Math.PI / 2);
+  const flyers = [0xff_ff_ff, 0xf8_d8_4a, 0xf2_a2_3a].map((colour, i) => {
+    const body = new THREE.Group();
+    const material = new THREE.MeshStandardMaterial({
+      color: colour,
+      roughness: 0.7,
+      side: THREE.DoubleSide,
+    });
+    const wings = [1, -1].map((side) => {
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.scale.set(side * 1.05 * grow, 1, 1.05 * grow);
+      mesh.castShadow = true;
+      body.add(mesh);
+      return { mesh, side };
+    });
+    group.add(body);
+    return { body, i, wings };
+  });
+  const frame = (time: number) => {
+    for (const { body, i, wings } of flyers) {
+      const a = time * (0.16 + i * 0.03) + i * 2.1;
+      const r = reach * (1.08 + 0.16 * Math.sin(time * 0.31 + i * 1.7));
+      body.position.set(
+        Math.cos(a) * r,
+        top * (0.34 + 0.12 * i) + Math.sin(time * 0.7 + i * 2.4) * 1.1,
+        Math.sin(a) * r,
+      );
+      body.rotation.y = -a;
+      const beat = 0.15 + 0.95 * Math.abs(Math.sin(time * 7 + i * 1.3));
+      for (const { mesh, side } of wings) mesh.rotation.z = side * beat;
+    }
+  };
+  frame(0);
+  return { frame, group };
+}
+
+// ---- Props for a fir (or any festive subject)
+
+/** A five-pointed star, upright, a little thick, about 1 in radius. */
+export function starGeometry(): THREE.BufferGeometry {
+  const shape = new THREE.Shape();
+  for (let k = 0; k < 10; k++) {
+    const r = k % 2 === 0 ? 1 : 0.44;
+    const a = Math.PI / 2 + (k * Math.PI) / 5;
+    if (k === 0) shape.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+    else shape.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  shape.closePath();
+  return new THREE.ExtrudeGeometry(shape, {
+    bevelEnabled: false,
+    depth: 0.24,
+  }).translate(0, 0, -0.12);
+}
+
+/** Ornaments' shapes, each about 1 in radius: a round, a drop drawn to a point at its cap, and a small star. */
+export function ornamentGeometries(): THREE.BufferGeometry[] {
+  const profile: THREE.Vector2[] = [];
+  for (let k = 0; k <= 9; k++) {
+    const a = Math.PI - (k / 9) * Math.PI;
+    profile.push(
+      new THREE.Vector2(
+        1.3 * Math.sin(a) * Math.sin(a / 2),
+        -Math.cos(a) * 1.2,
+      ),
+    );
+  }
+  return [
+    new THREE.SphereGeometry(1, 12, 8),
+    new THREE.LatheGeometry(profile, 10),
+    starGeometry().scale(1.25, 1.25, 1.6),
+  ];
+}
+
+/** Wrapping papers and ribbons that go together. */
+export const GIFT_PAPERS = [
+  [0xc8_2a_30, 0xf2_d0_6a],
+  [0x2a_62_b8, 0xf4_f0_e6],
+  [0xd8_3a_6a, 0xf2_d0_6a],
+  [0xe8_e2_d4, 0xc8_2a_30],
+  [0x2a_a8_98, 0xf4_f0_e6],
+  [0xd8_9a_20, 0x2a_6e_42],
+] as const;
+
+/** A wrapped box with a ribbon round it and a bow, standing on y = 0, in modules. */
+export function giftBox(
+  width: number,
+  height: number,
+  paper: number,
+  ribbon: number,
+): THREE.Group {
+  const group = new THREE.Group();
+  const wrap = new THREE.MeshStandardMaterial({ color: paper, roughness: 0.6 });
+  const band = new THREE.MeshStandardMaterial({
+    color: ribbon,
+    roughness: 0.45,
+  });
+  const box = new THREE.Mesh(new THREE.BoxGeometry(width, height, width), wrap);
+  box.position.y = height / 2;
+  const lid = new THREE.Mesh(
+    new THREE.BoxGeometry(width * 1.07, height * 0.2, width * 1.07),
+    wrap,
+  );
+  lid.position.y = height * 0.92;
+  group.add(box, lid);
+  for (const turn of [0, Math.PI / 2]) {
+    const strip = new THREE.Mesh(
+      new THREE.BoxGeometry(width * 1.09, height * 1.045, width * 0.17),
+      band,
+    );
+    strip.position.y = height * 0.515;
+    strip.rotation.y = turn;
+    group.add(strip);
+  }
+  for (const side of [-1, 1]) {
+    const loop = new THREE.Mesh(
+      new THREE.TorusGeometry(width * 0.17, width * 0.055, 6, 12),
+      band,
+    );
+    loop.position.set(side * width * 0.17, height * 1.05 + width * 0.13, 0);
+    loop.rotation.set(0, 0, side * 0.5);
+    group.add(loop);
+  }
+  group.traverse((o) => {
+    o.castShadow = true;
+  });
+  return group;
+}
+
+/**
+ * A string of lights' path winding `turns` times down a cone from near
+ * its tip to its skirt, evenly along its length, lying on the boughs and
+ * dipping a little between them.
+ */
+export function garlandPath(shape: ConeShape, turns: number): THREE.Vector3[] {
+  const path: THREE.Vector3[] = [];
+  const steps = Math.round(turns * 26);
+  for (let i = 0; i <= steps; i++) {
+    const f = 0.05 + 0.93 * Math.sqrt(i / steps);
+    const a = f * turns * Math.PI * 2;
+    const r = shape.reach * f;
+    const y = shape.skin(r * 0.94).y + 0.5 + 0.4 * Math.sin(a * 5) * f;
+    path.push(
+      new THREE.Vector3(Math.cos(a) * r * 0.94, y, Math.sin(a) * r * 0.94),
+    );
+  }
+  return path;
+}
+
+/**
+ * Wreaths: three low sprays of needle cards lying round each finder eye's
+ * ring (draw them with `needleAtlas`, with the crown's cards). Each card
+ * stands over its own ring module.
+ */
+export function eyeWreaths({
+  grid,
+  grow,
+  rand,
+  tileOf,
+  tones,
+}: {
+  grid: ModuleGrid;
+  grow: number;
+  rand: () => number;
+  tileOf: (cell: Module) => THREE.Color;
+  tones: readonly number[];
+}): CardPose[] {
+  const cards: CardPose[] = [];
+  for (const cell of grid.darks) {
+    if (!cell.eye || cell.eyeCore) continue;
+    const eye = grid.eyes.find(
+      (o) =>
+        cell.x >= o.x - 1 &&
+        cell.x < o.x + 8 &&
+        cell.y >= o.y - 1 &&
+        cell.y < o.y + 8,
+    );
+    if (!eye) continue;
+    const mx = eye.x + 3.5 - grid.half;
+    const mz = eye.y + 3.5 - grid.half;
+    const out = new THREE.Vector3(cell.cx - mx, 0, cell.cz - mz).normalize();
+    const along = new THREE.Vector3(-out.z, 0, out.x);
+    for (let j = 0; j < 3; j++) {
+      const tip = along
+        .clone()
+        .multiplyScalar(j === 1 ? -1 : 1)
+        .addScaledVector(out, (rand() - 0.5) * 0.8)
+        .addScaledVector(UP_AXIS, 0.25)
+        .normalize();
+      cards.push({
+        home: [cell.cx, cell.cz],
+        normal: UP_AXIS.clone().addScaledVector(out, 0.3),
+        position: new THREE.Vector3(
+          cell.cx + (rand() - 0.5) * 0.4,
+          0.5 + rand() * 0.8,
+          cell.cz + (rand() - 0.5) * 0.4,
+        ),
+        quaternion: facing(
+          UP_AXIS.clone().add(new THREE.Vector3(rand() - 0.5, 0, rand() - 0.5)),
+          tip,
+        ),
+        size: grow * (2.5 + rand() * 0.9),
+        tile: tileOf(cell).clone(),
+        tone: new THREE.Color(pickOne(tones, rand)).multiplyScalar(
+          0.8 + 0.3 * rand(),
+        ),
+        variant: Math.floor(rand() * PICTURES),
+      });
+    }
+  }
+  return cards;
+}
+
+/**
+ * A knitted band round a slab's edge, `width` modules across at an angle
+ * (where the slab is `from` of its faced width): add `group` to the base's
+ * slab so it rides out with it. `turn(t)` lays a cream veil over it as the
+ * scene faces you, so it pales there, clear of the quiet zone.
+ */
+export function knitBand({
+  colours,
+  from,
+  tile,
+  width,
+}: {
+  colours: readonly [string, string];
+  from: number;
+  tile: number;
+  width: number;
+}): { group: THREE.Group; turn: (t: number) => void } {
+  const across = width / from;
+  const knit = knitTexture(colours[0], colours[1]);
+  knit.repeat.set(Math.round((tile * 2) / (across * 2)), 1);
+  const band = new THREE.MeshStandardMaterial({ map: knit, roughness: 0.9 });
+  const veil = new THREE.MeshBasicMaterial({
+    color: CREAM,
+    opacity: 0,
+    transparent: true,
+  });
+  const group = new THREE.Group();
+  for (let side = 0; side < 4; side++) {
+    const arm = new THREE.Group();
+    arm.rotation.y = (side * Math.PI) / 2;
+    for (const [material, y] of [
+      [band, 0.004],
+      [veil, 0.007],
+    ] as const) {
+      const strip = new THREE.Mesh(
+        new THREE.PlaneGeometry(tile * 2, across).rotateX(-Math.PI / 2),
+        material,
+      );
+      strip.position.set(0, y, tile - across / 2 - 0.1 / from);
+      strip.receiveShadow = true;
+      arm.add(strip);
+    }
+    group.add(arm);
+  }
+  return {
+    group,
+    turn(t) {
+      veil.opacity = 0.5 * smoothStep(0.45, 0.95, t);
+      veil.visible = veil.opacity > 0.01;
+    },
+  };
 }

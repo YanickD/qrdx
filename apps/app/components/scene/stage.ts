@@ -657,7 +657,10 @@ export function createStage(
     blur.enabled = false;
     composer.addPass(blur);
     // A scene's strong blur: a gaussian across, then down
-    for (const direction of [new THREE.Vector2(1, 0), new THREE.Vector2(0, 1)]) {
+    for (const direction of [
+      new THREE.Vector2(1, 0),
+      new THREE.Vector2(0, 1),
+    ]) {
       const pass = new ShaderPass(GAUSSIAN_BLUR);
       pass.uniforms.uDirection.value = direction;
       pass.enabled = false;
