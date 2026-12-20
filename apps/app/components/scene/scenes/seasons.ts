@@ -1189,11 +1189,7 @@ export function buildSeasons({
       const y =
         firPlan.shape.skin(r * 0.94).y + 0.5 + 0.4 * Math.sin(a * 5) * f;
       garland.push(
-        new THREE.Vector3(
-          Math.cos(a) * r * 0.94,
-          y,
-          Math.sin(a) * r * 0.94,
-        ),
+        new THREE.Vector3(Math.cos(a) * r * 0.94, y, Math.sin(a) * r * 0.94),
       );
     }
   }
@@ -1482,7 +1478,11 @@ export function buildSeasons({
   const tallest = Math.max(top, firTop);
   if (motion) {
     // Across the whole stage, not just over the slab
-    const box = { bottom: -half * 1.4, height: tallest * 1.5 + half * 1.4, width: half * 9 };
+    const box = {
+      bottom: -half * 1.4,
+      height: tallest * 1.5 + half * 1.4,
+      width: half * 9,
+    };
     air.spring = [
       createDrift({
         ...box,

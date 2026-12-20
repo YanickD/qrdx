@@ -819,11 +819,10 @@ export function createStage(
       const amount = Math.sin(Math.PI * t);
       const strong = hero?.turnBlur ?? 0;
       // A strong blur is given in pixels on a frame 900 high: the widest
-      // pass takes two thirds of it, the finer ones a third of the last
+      // pass takes four sevenths of it, each finer one half the last, so
+      // their taps overlap and the blur is smooth
       const wide =
-        strong > 0
-          ? (strong * 0.66 * viewport.height * pixelRatio) / 900
-          : 2.2;
+        strong > 0 ? (strong * 0.57 * viewport.height * pixelRatio) / 900 : 2.2;
       const texel = [
         1 / Math.max(1, viewport.width * pixelRatio),
         1 / Math.max(1, viewport.height * pixelRatio),
@@ -833,7 +832,7 @@ export function createStage(
       blur.enabled =
         amount > 0.02 && (!hero?.calm || hero.soft === true || strong > 0);
       for (const [i, pass] of fineBlur.entries()) {
-        const fine = amount * wide * (i === 0 ? 0.34 : 0.12);
+        const fine = amount * wide * (i === 0 ? 0.5 : 0.25);
         pass.uniforms.uAmount.value = fine;
         pass.uniforms.uTexel.value.set(...texel);
         pass.enabled = strong > 0 && fine > 0.3;
