@@ -8,6 +8,7 @@ import {
   defaultChoice,
   HERO_CHOICES,
   HERO_IDS,
+  hasOwnWeather,
   isPlainHero,
   LIGHT_IDS,
   PLAIN_HEROES,
@@ -217,6 +218,7 @@ describe("the scenes' ids", () => {
       "castle",
       "rocket",
       "treasure-island",
+      "seasons",
     ]);
     expect(isSceneId(DEFAULT_SCENE)).toBe(true);
     for (const id of SCENE_IDS) expect(SCENES[id].id).toBe(id);
@@ -299,8 +301,9 @@ describe("the combination in the query", () => {
     for (const scene of HERO_IDS) {
       for (const colour of HERO_CHOICES[scene].colours) {
         for (const frame of HERO_CHOICES[scene].frames) {
-          // A plain hero offers no light or sky: only its own
-          const plain = isPlainHero(scene);
+          // A plain hero offers no light or sky: only its own; so does one
+          // that brings its own weather
+          const plain = isPlainHero(scene) || hasOwnWeather(scene);
           const lights = plain
             ? [HERO_CHOICES[scene].defaults.light]
             : LIGHT_IDS;
@@ -354,10 +357,15 @@ describe("the combination in the query", () => {
   it("counts its combinations from the lists", () => {
     const plain = HERO_IDS.filter(isPlainHero).length;
     expect(plain).toBe(PLAIN_HEROES.length);
+    const weather = HERO_IDS.filter(hasOwnWeather);
+    expect(weather).toEqual(["seasons"]);
     // Every other scene: 6 palettes, 3 frames, 3 lights, 5 skies, 6 backdrops.
     // A plain one: 6 palettes, 1 frame, 6 backdrops.
+    // One with its own weather: 4 seasons, 1 frame, 6 backdrops.
     expect(COMBINATION_COUNT).toBe(
-      (HERO_IDS.length - plain) * 6 * 3 * 3 * 5 * 6 + plain * 6 * 6,
+      (HERO_IDS.length - plain - weather.length) * 6 * 3 * 3 * 5 * 6 +
+        plain * 6 * 6 +
+        weather.length * 4 * 6,
     );
   });
 });

@@ -1,6 +1,6 @@
 # Security policy
 
-This folder is the QRdx agent plugin: the `generate-qr` skill and the connection to the QRdx MCP server. It follows the security policy of the QRdx repository, [SECURITY.md](../../SECURITY.md).
+This folder is the QRdx agent plugin: the QRdx skills (copies of the folders in `skills/`) and the connection to the QRdx MCP server. It follows the security policy of the QRdx repository, [SECURITY.md](../../SECURITY.md).
 
 ## Reporting a vulnerability
 

@@ -1,8 +1,10 @@
 import "server-only";
 
 import { unstable_cache } from "next/cache";
+import type { ReadyArtView } from "@/lib/ready-art/shared";
 import type { ThemeStyles } from "@/types/theme";
 import {
+  ART_ROW,
   type HomeSectionId,
   periodStart,
   pickTopTier,
@@ -19,6 +21,7 @@ import {
   topMakers,
   trendingItems,
 } from "./queries";
+import { newestReadyArt } from "./ready-art";
 import { checkScanGate, type ScanGate } from "./scan-gate";
 import { COMMUNITY_TAG, communityState } from "./store";
 import {
@@ -49,6 +52,8 @@ export interface CommunityHome {
   templates: CommunityItemCard[];
   collections: CommunityItemCard[];
   makers: CommunityMaker[];
+  /** The newest ready-made AI art designs (empty while ART_ROW is off) */
+  art: ReadyArtView[];
 }
 
 /** Members' newest items, called "new this week" when enough are. */
@@ -80,6 +85,7 @@ async function loadHome(): Promise<CommunityHome> {
     templates,
     collections,
     makers,
+    art,
   ] = await Promise.all([
     mostSavedItems({ since: periodStart("day", now), limit: TOP_SIZE }),
     mostSavedItems({ since: periodStart("week", now), limit: TOP_SIZE }),
@@ -95,6 +101,7 @@ async function loadHome(): Promise<CommunityHome> {
     listItems({ type: "page-template", sort: "newest", limit: 8 }),
     listItems({ type: "collection", limit: 8 }),
     topMakers(12),
+    ART_ROW ? newestReadyArt(ROW_SIZE) : Promise.resolve([]),
   ]);
   const top = pickTopTier([
     { period: "day", items: today },
@@ -114,13 +121,15 @@ async function loadHome(): Promise<CommunityHome> {
     templates,
     collections,
     makers,
+    art,
   };
 }
 
 /** Everything the /community overview shows (cached for a minute). */
 export const getCommunityHome = unstable_cache(
   loadHome,
-  ["community-home", CARD_CACHE_KEY],
+  // home-v2: the AI art row's designs (16 Dec 2026)
+  ["community-home", CARD_CACHE_KEY, "home-v2"],
   {
     revalidate: 60,
     tags: [COMMUNITY_TAG, "community-themes"],
@@ -140,6 +149,7 @@ export const homeSizes = (
   templates: home.templates.length,
   collections: home.collections.length,
   makers: home.makers.length,
+  art: home.art.length,
 });
 
 /** Whether any collection is published (for the Collections tab). */

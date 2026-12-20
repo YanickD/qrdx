@@ -499,9 +499,11 @@ export const checkoutSession = pgTable(
 );
 
 // Pro previews (apps/app/lib/pro-preview.ts): a free, no-card taste of Pro
-// that someone who never had a subscription started once, by pressing a
-// button, until 13 Dec 2026 (no new rows since: Pro's free trial through
-// Polar replaced it, and a row here still rules one out). While `ends_at` is ahead their own plan counts as Pro for limits
+// that someone who never had a subscription starts once, by pressing a
+// button: any "Try Pro free" until 13 Dec 2026, and since 17 Dec 2026 only
+// the one shown where a dynamic-code limit stops them (elsewhere it is
+// Pro's free trial through Polar, which a row here rules out). While
+// `ends_at` is ahead their own plan counts as Pro for limits
 // and features (apps/app/lib/plans.ts getPlan, packages/auth/pro-preview.ts),
 // AI allowances excepted; after it nothing changes here and nothing stops
 // working, it simply no longer counts. One row per person, never reused:
@@ -1736,9 +1738,10 @@ export const qrCode = pgTable(
     // callers. NULL = made before the column existed (13 Nov 2026).
     createdVia: text("created_via", { enum: CODE_CREATED_VIA }),
     // Frozen over a Free limit (apps/app/lib/freeze): the code keeps
-    // redirecting, but its destination, design and options can't be
-    // changed and its scans aren't recorded, until the workspace upgrades,
-    // archives down to the limit or keeps this code instead of another.
+    // redirecting and recording every scan, but its destination, design
+    // and options can't be changed and its analytics are locked behind an
+    // upgrade, until the workspace upgrades, archives down to the limit or
+    // keeps this code instead of another.
     // Written only by lib/freeze/server.ts syncFreeze. NULL = not frozen
     // (every older code).
     frozenAt: timestamp("frozen_at"),

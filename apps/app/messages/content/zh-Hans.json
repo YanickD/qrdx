@@ -4036,5 +4036,11 @@
     "text": "QRdx 会在服务器上解码每一张图片。如果模型生成的版本无法扫描，QRdx 只会在必要的范围内加强其角上的定位点、边框和模块，仅在万不得已时才将其重绘为 Image QR，未通过验证的图片不会交付，也不会扣费。",
     "status": "machine",
     "context": "aiArt.steps.2.description"
+  },
+  "d07e7288a367": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "使用 OpenAI 的 GPT Image 2，通过 Vercel AI Gateway 调用，提供 189 种风格预设。QRdx 先在服务器上绘制一个普通的黑白二维码，再由模型按你的场景重新绘制，随后 QRdx 自带的扫描检测会确认结果可以被解码，只在必要时才增强二维码。在场景和照片模式下，先生成画面（根据你的描述生成，或使用你的照片），再以同样的方式把二维码绘制到画面中央。",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
   }
 }

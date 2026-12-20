@@ -56,8 +56,10 @@ const noStore = { "Cache-Control": "no-store" };
  * a Pro preview ends (lib/email/pro-preview-ending.tsx), and deletes the
  * blog's view salts and dedupe rows of past days (lib/blog/views.ts).
  *
- * Callers: .github/workflows/webhook-worker.yml every 5 minutes with
- * ?source=github, and vercel.json once a day. The frequent call first checks
+ * Callers: on qrdx.dev an Upstash QStash schedule every 5 minutes with the
+ * header `X-QRdx-Cron: frequent` (it can't keep a query string),
+ * .github/workflows/webhook-worker.yml with ?source=github as a backup
+ * (GitHub runs it only a few times a day), and vercel.json once a day. The frequent call first checks
  * the Upstash marker (lib/events/worker-due.ts) and returns
  * `{ skipped: true }` without touching Postgres when nothing is due. The
  * daily call always runs in full. Every full run re-seeds the marker from the
@@ -71,7 +73,9 @@ export async function GET(request: Request) {
   // only burn real deliveries' attempts ("disabled outside production"), and
   // their checks shouldn't show on production's health page.
   const live = isOutboundDeliveryAllowed();
-  const frequent = new URL(request.url).searchParams.get("source") === "github";
+  const frequent =
+    new URL(request.url).searchParams.get("source") === "github" ||
+    request.headers.get("x-qrdx-cron") === "frequent";
   let trigger = "daily";
   if (frequent) {
     const check = await checkWorkerDue(startedAt);

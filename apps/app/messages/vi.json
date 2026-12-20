@@ -245,6 +245,20 @@
         "signIn": "Hãy đăng nhập để bắt đầu dùng thử Pro.",
         "rateLimited": "Bạn đã thử quá nhiều lần. Vui lòng thử lại sau vài phút.",
         "failed": "Trang thanh toán chưa mở được. Bạn hãy thử lại sau giây lát."
+      },
+      "preview": {
+        "note": "Không cần thẻ, và sẽ không bị tính phí khi kết thúc.",
+        "whenItEnds": "Khi bản xem trước kết thúc, bạn sẽ chuyển sang gói Miễn phí và các mã của bạn vẫn tiếp tục chuyển hướng. Từ {freezeFromDate}, các mã vượt quá giới hạn của gói Miễn phí sẽ bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã muốn giữ: các mã này vẫn ghi nhận lượt quét, và bạn cần nâng cấp để xem các lượt quét đó. Ảnh nghệ thuật AI và trò chuyện với AI giữ ở mức cho phép của gói Miễn phí trong thời gian xem trước.",
+        "started": "Bạn đang dùng thử Pro đến {date}.",
+        "errors": {
+          "alreadyUsed": "Bạn đã dùng thử Pro rồi.",
+          "notEligible": "Dùng thử Pro dành cho các tài khoản chưa từng có gói đăng ký.",
+          "notAtLimit": "Bản xem trước Pro bắt đầu khi một không gian làm việc bạn trả phí đạt giới hạn mã QR động. Hiện chưa có không gian nào đạt giới hạn, nên chưa có gì được bắt đầu.",
+          "unavailable": "Hiện chưa thể dùng thử Pro tại đây.",
+          "signIn": "Hãy đăng nhập để bắt đầu dùng thử Pro.",
+          "rateLimited": "Bạn đã thử quá nhiều lần. Vui lòng thử lại sau vài phút.",
+          "failed": "Chưa bắt đầu được bản dùng thử Pro. Vui lòng thử lại sau giây lát."
+        }
       }
     },
     "themeToggle": {
@@ -3188,7 +3202,6 @@
       "contentControls": {
         "startFromAStyle": "Bắt đầu từ một kiểu",
         "browseAllLength": "Xem tất cả {length, number}",
-        "fineTuneColorsDotsAnd": "Tinh chỉnh màu, chấm và logo",
         "applyTheLabelStyle": "Áp dụng kiểu {label}"
       },
       "customFrameFields": {
@@ -3934,14 +3947,7 @@
       "art": "Nghệ thuật",
       "style": "Kiểu dáng",
       "export": "Xuất",
-      "panes": "Các phần của mã",
-      "downloadYourCode": "Tải mã của bạn",
-      "steps": {
-        "content": "Bước 1 · Mã mở ra nội dung gì",
-        "customisations": "Bước 2 · Mã trông như thế nào",
-        "art": "Bước 2 · Một bức ảnh trong mã",
-        "ai": "Bước 2 · Mô tả giao diện và AI sẽ thiết kế"
-      }
+      "panes": "Các phần của mã"
     },
     "qrPreviewPanel": {
       "sample": "Mẫu",

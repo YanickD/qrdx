@@ -61,9 +61,11 @@ export const PLUGINS: PluginInfo[] = [
     slug: "chrome",
     kind: "Browser extension",
     // Brave, Edge and Opera run the same build, and the Chrome Web Store
-    // listing offers it to them (checked 12 Dec 2026).
+    // listing offers it to them (checked 12 Dec 2026). Firefox has its own
+    // listing (live 16 Dec 2026).
     platforms: [
       "Chrome 120+",
+      "Firefox 140+",
       "Brave",
       "Edge",
       "Opera",

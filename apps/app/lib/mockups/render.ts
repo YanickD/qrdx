@@ -15,6 +15,21 @@ export type CodeSource = string | HTMLCanvasElement | HTMLImageElement;
 
 const pictures = new Map<string, Promise<HTMLImageElement>>();
 
+/**
+ * Whether a picture comes from another origin (the assets host, for AI art
+ * and ready-made designs). Its pixels can only be read back from a canvas
+ * when it's asked for with CORS, so those get `crossOrigin`; data:, blob:
+ * and same-origin paths don't need it.
+ */
+export function needsCors(src: string, pageOrigin: string): boolean {
+  if (!/^(https?:)?\/\//i.test(src)) return false;
+  try {
+    return new URL(src, pageOrigin).origin !== pageOrigin;
+  } catch {
+    return false;
+  }
+}
+
 /** A picture, loaded once per URL. */
 export function loadPicture(src: string): Promise<HTMLImageElement> {
   const known = pictures.get(src);
@@ -22,6 +37,7 @@ export function loadPicture(src: string): Promise<HTMLImageElement> {
   const loading = new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image();
     image.decoding = "async";
+    if (needsCors(src, window.location.origin)) image.crossOrigin = "anonymous";
     image.onload = () => resolve(image);
     image.onerror = () => {
       pictures.delete(src);

@@ -158,7 +158,7 @@ For the second, it calls `qr_payload_wifi`, which returns `WIFI:T:WPA;S:Office G
 | `update_code_destination` | Points one of your dynamic codes that opens a website at a new URL; the printed code stays the same, and routing rules you set in the dashboard still apply. A code that opens a hosted page is changed in the dashboard. Needs [sign-in](#sign-in) |
 | `get_code_stats` | Scans and unique visitors for one of your dynamic codes over a range your plan shows, with the top countries, devices and operating systems and scans per day. Needs [sign-in](#sign-in) |
 | `list_codes` | Your dynamic codes with their ids, short links, destinations, status and scan counts. Needs [sign-in](#sign-in) |
-| `qr_payload_wifi` | Builds a `WIFI:` network payload with special characters escaped: WPA/WPA2 (and WPA2/WPA3 transition), WPA3-only (`T:SAE`), WEP or open, optionally hidden. WPA2/WPA3-Enterprise networks (`T:WPA2-EAP`, with the EAP method and identity) are read by ZXing-based scanner apps, not by phone camera apps |
+| `qr_payload_wifi` | Builds a `WIFI:` network payload with special characters escaped: WPA/WPA2 (and WPA2/WPA3 transition), WPA3-only (`T:SAE`), WEP or open, optionally hidden. Not for WPA2/WPA3-Enterprise networks: their codes hold one person's own sign-in, so the MCP tools don't make them (the editor at qrdx.dev does) |
 | `qr_payload_vcard` | Builds a vCard 3.0 contact (RFC 2426): name, organization, title, phones, email, website, address and note |
 | `qr_payload_mecard` | Builds a MeCard contact (`MECARD:`), the compact alternative to a vCard: name, reading, nickname, phone, email, website, birthday, address and note |
 | `qr_payload_email` | Builds a `mailto:` link (RFC 6068) with optional cc, bcc, subject and body |
@@ -190,10 +190,16 @@ The codes `design_qr` and `generate_qr_code` make are static: what they encode i
 ```
 
 ```txt title="design_qr result (first lines)"
-Scan score 85/100 (great). No changes were needed. Content: WiFi · Cafe Guest (47 bytes). Open it in the playground: https://qrdx.dev/playground?style=1.eyJiIjoiI0ZGRjdFRCIs…&ref=mcp
+Scan score 85/100 (great). No changes were needed. Content: WiFi · Cafe Guest (47 bytes). Open its style in the playground (the link carries the look, not the content: type that in there): https://qrdx.dev/playground?style=1.eyJiIjoiI0ZGRjdFRCIs…&ref=mcp
 ```
 
-The result's JSON holds `payload` (the exact string the code encodes), `style`, `qrdxStyle`, `score`, `grade`, `stillFailing` (checks that still fail, with a fix each), `repairs`, `changes` and `playgroundUrl`, followed by the PNG and the SVG.
+The result's JSON holds `payload` (the exact string the code encodes), `style`, `qrdxStyle`, `score`, `grade`, `stillFailing` (checks that still fail, with a fix each), `repairs`, `changes`, `ignored`, `playgroundUrl` and `playgroundLeftOut`, followed by the PNG and the SVG.
+
+An option `design_qr` doesn't have changes nothing, and the result says so. `ignored` lists each one with the option it most likely meant, and the answer's text starts with the same list:
+
+```txt title="design_qr result with style.eyes and style.logoIcon"
+Ignored: style.eyes (use style.cornerEyePattern), style.logoIcon (use style.logo). They aren't options of this tool, so they changed nothing; list_options lists the accepted ones. Scan score 92/100 (great). …
+```
 
 Options you leave out get defaults (eyes follow the dot color, square shapes, margin 4, error correction Q, no frame). QRdx then runs the editor's scan check on the design: it renders the code, decodes it at 96, 160 and 320 px through a phone-camera model, and checks contrast, quiet zone, eye shapes and shape pairs. Below Great (85), it repairs the style, up to three times, changing as little as it can (darker colors that keep their hue, a safer eye shape, less error correction for long content). If that isn't enough, it falls back to a classic black-on-white code with your frame. The result says what was changed and why.
 
@@ -213,7 +219,7 @@ More inputs:
 
 Logos are scored by the modules they cover, as in the editor, so a repair may raise error correction to H or remove the logo. The QRdx mark that the editor shows by default isn't drawn here.
 
-The result's `qrdxStyle` is the design as the editor's style JSON. Pass it to `save_template`, to `generate_qr_code` as `style` to render the same design at another size, or to the image API's [`style`](/docs/developers/image-api#style). `playground_url` opens the design in the [playground](/playground): it carries the style only, never the logo or the content, and `playgroundLeftOut` says what it leaves out.
+The result's `qrdxStyle` is the design as the editor's style JSON. Pass it to `save_template`, to `generate_qr_code` as `style` to render the same design at another size, or to the image API's [`style`](/docs/developers/image-api#style). `playground_url` opens the design in the [playground](/playground). It carries the style, and the content when that is a web address, which goes after the `#` (browsers don't send that part to a server), so the editor opens with the link filled in. It never carries a logo or any other content, such as a Wi-Fi password or a contact: `playgroundLeftOut` then lists `logo` or `content`, and you type the content in the editor.
 
 ### generate_qr_code
 
@@ -223,7 +229,7 @@ The inputs match the [image API parameters](/docs/developers/image-api#parameter
 
 ### The QR card [#qr-card]
 
-In apps that support [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview), `design_qr` and `generate_qr_code` also show a QR card in the chat. It has the code, what it encodes (a Wi-Fi code shows its network name, never the password), the size and error correction or the scan score, and an **Open in editor** button. The editor link carries the style only, like `playground_url`.
+In apps that support [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview), `design_qr` and `generate_qr_code` also show a QR card in the chat. It has the code, what it encodes (a Wi-Fi code shows its network name, never the password), the size and error correction or the scan score, and an **Open in editor** button. On `design_qr`'s card that button opens its `playground_url`; on `generate_qr_code`'s the link carries the style only.
 
 The PNG and SVG buttons depend on what the app allows. Where it can save files from a card, they save them. Otherwise they open the image API URL in your browser, so `design_qr`'s card shows them only in apps that save files: its content never goes in an image URL. Apps may ask you to confirm before a link opens.
 

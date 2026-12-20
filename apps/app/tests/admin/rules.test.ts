@@ -251,7 +251,7 @@ describe("proPreviewLabel", () => {
 
   it("tells apart someone who may start a Pro trial from who can't", () => {
     expect(proPreviewLabel({ status: "eligible" })).toBe(
-      "None (may start a Pro trial)",
+      "None (may start a Pro trial, or a preview at the code limit)",
     );
     expect(proPreviewLabel({ status: "subscribed" })).toBe(
       "Not offered (has had a subscription)",

@@ -152,6 +152,15 @@ describe("the overview's skeleton", () => {
       render(<GallerySkeleton view="kits" />).innerHTML,
     );
   });
+
+  it("draws AI art with its categories, heading and cards", () => {
+    const sample = sampleOf(render(<GallerySkeleton view="ai-art" />));
+    expect(sample.querySelector("h2")?.textContent).toBe("Newest first");
+    expect(sample.textContent).toContain("All designs");
+    expect(sample.textContent).toContain("Categories");
+    expect(sample.textContent).toContain("How it works");
+    expect(withClass(sample, GALLERY_GRID)[0]?.children).toHaveLength(6);
+  });
 });
 
 describe("a row's sample", () => {

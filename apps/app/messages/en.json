@@ -67,6 +67,10 @@
         "description": "Agendas, badges and session feedback",
         "short": "Agendas and badges"
       },
+      "teams": {
+        "description": "Workspaces, client portals, SSO and custom domains",
+        "short": "Agencies, print studios, teams"
+      },
       "enterprise": {
         "description": "Single sign-on, audit log and a contract",
         "short": "SSO, audit log, contract"
@@ -192,6 +196,7 @@
     "getProDialog": {
       "upgradeToValue": "Upgrade to {value}",
       "unlocksThis": "Unlocks this",
+      "teamsLink": "Buying for an agency, print studio, or team? See QRdx for Teams →",
       "staticQrCodesStayFree": "Static QR codes stay free, and your codes keep working if you ever cancel. <link>Our guarantee</link>",
       "comparePlansAndPrices": "Compare plans and prices",
       "maybeLater": "Maybe later",
@@ -245,6 +250,20 @@
         "signIn": "Sign in to start your Pro trial.",
         "rateLimited": "Too many attempts. Try again in a few minutes.",
         "failed": "Checkout didn't open. Try again in a moment."
+      },
+      "preview": {
+        "note": "No card needed, and nothing is charged when it ends.",
+        "whenItEnds": "When the preview ends you move to Free and your codes keep redirecting; from {freezeFromDate}, codes over Free's limit are frozen until you upgrade or choose which to keep: they keep recording scans, and seeing those scans needs an upgrade. AI art and AI chat stay at Free's allowance during the preview.",
+        "started": "Your Pro preview is on until {date}.",
+        "errors": {
+          "alreadyUsed": "You've already used your Pro preview.",
+          "notEligible": "The Pro preview is for accounts that haven't had a subscription.",
+          "notAtLimit": "The Pro preview starts when a workspace you pay for has reached its dynamic QR code limit. None has, so nothing was started.",
+          "unavailable": "The Pro preview isn't available here right now.",
+          "signIn": "Sign in to start a Pro preview.",
+          "rateLimited": "Too many attempts. Try again in a few minutes.",
+          "failed": "The Pro preview didn't start. Try again in a moment."
+        }
       }
     },
     "themeToggle": {
@@ -292,6 +311,7 @@
       "typeWifi": "Wi-Fi",
       "typeVcard": "vCard",
       "typePdf": "PDF",
+      "teams": "Agencies & Teams",
       "enterprise": "Enterprise",
       "agencies": "Agencies",
       "openSource": "Open source",
@@ -2085,6 +2105,10 @@
       "treasure-island": {
         "name": "Treasure island",
         "line": "A made-up island in a round of sea seen from above, drawn with the code's own squares in one colour family: sand all round a patch of green, an open chest of gold in the middle, palms as green stars, a red X marked on the sand and a ship in the cove with its two white sails; at an angle the chest stands open with a glint over its gold, the palms rise on their trunks and the ship rides beside the shore."
+      },
+      "seasons": {
+        "name": "Four seasons",
+        "line": "One tree through the year. From above it is a plain code: the squares under the crown in the crown's colour, the rest in the ground's. At an angle the squares pale to paving and the tree stands on them, its crown made of small leaves that rise from their own squares, with grass along the edges. Spring is in blossom, summer is green, autumn turns in the rain and winter is a fir with ornaments, lights and snow."
       }
     },
     "editor": {
@@ -2556,6 +2580,12 @@
           "rum": "Rum brown",
           "sunset": "Sunset",
           "dusk": "Dusk"
+        },
+        "seasons": {
+          "spring": "Spring",
+          "summer": "Summer",
+          "autumn": "Autumn",
+          "winter": "Winter"
         }
       },
       "frames": {
@@ -2722,6 +2752,9 @@
         },
         "treasure-island": {
           "fine": "Fine border"
+        },
+        "seasons": {
+          "plain": "Plain floor"
         }
       }
     },
@@ -3047,8 +3080,8 @@
         "scale": "Scale",
         "transparentBackground": "Transparent background",
         "makeManyFromACsv": "Make many from a CSV with this style",
-        "nudgeDynamic": "Need to change the link after printing, or count scans? Make it dynamic with a free account and download it again. It keeps working whatever happens to your plan.",
-        "nudgeDynamicCta": "Make it dynamic",
+        "nudgeDynamic": "Save & track scans for this code — change the link after printing, free on every plan.",
+        "nudgeDynamicCta": "Save & track scans",
         "nudgeSave": "Save this design to a free account and use it on any device.",
         "nudgeSaveCta": "Save design",
         "scannedFromAbout": "Scanned from about",
@@ -4473,7 +4506,6 @@
       "contentControls": {
         "startFromAStyle": "Start from a style",
         "browseAllLength": "Browse all {length, number}",
-        "fineTuneColorsDotsAnd": "Fine-tune colors, dots and logo",
         "applyTheLabelStyle": "Apply the {label} style"
       },
       "customFrameFields": {
@@ -5219,14 +5251,7 @@
       "art": "Art",
       "style": "Style",
       "export": "Export",
-      "panes": "Parts of your code",
-      "downloadYourCode": "Download your code",
-      "steps": {
-        "content": "Step 1 · What the code opens",
-        "customisations": "Step 2 · How it looks",
-        "art": "Step 2 · A picture in the code",
-        "ai": "Step 2 · Describe a look and AI designs it"
-      }
+      "panes": "Parts of your code"
     },
     "qrPreviewPanel": {
       "sample": "Sample",
@@ -5733,7 +5758,9 @@
       "typePage": "Page",
       "typeKit": "Kit",
       "typeCollection": "Collection",
-      "typeCollectionCount": "Collection · {count, number}"
+      "typeCollectionCount": "Collection · {count, number}",
+      "typeReadyArt": "Ready-made AI art",
+      "readyMade": "Ready-made"
     },
     "itemPreviews": {
       "onATableTent": "On a table tent",
@@ -8276,7 +8303,9 @@
           "codesKeepTheDomainThey": "Codes keep the domain they already use.",
           "manageDomainsOnTheDomains": "Manage domains on the <link>Domains</link> page.",
           "movingCodesToACustom": "Moving codes to a custom domain needs {value}. ",
-          "yourPlanDoesntIncludeCustom": "Your plan doesn't include custom domains. "
+          "yourPlanDoesntIncludeCustom": "Your plan doesn't include custom domains. ",
+          "useOwnDomain": "Use your own domain ({plan})",
+          "upgradeForDomains": "Upgrade to {plan}"
         },
         "folderDialogs": {
           "foldersOnlyOrganizeYourList": "Folders only organize your list. Moving a code never changes its link.",
@@ -9991,7 +10020,8 @@
               "title": "Pro trial",
               "endsOn": "Ends on {date}.",
               "whenItEnds": "When it ends, your codes keep redirecting and new things count against Free's limits again. From {freezeFromDate}, if you have more active codes than Free includes when it ends, only that many stay editable, with their analytics, and the rest are frozen, as when a paid plan ends: they keep recording scans, and seeing those scans needs an upgrade. AI art and AI chat stay at Free's allowance during the trial.",
-              "buyToKeep": "To keep Pro after that, buy it here."
+              "buyToKeep": "To keep Pro after that, buy it here.",
+              "endsInDays": "{days, plural, one {# day} other {# days}} left — ends on {date}."
             },
             "teamPlan": "This workspace's plan comes from the subscription of an owner or billing member.",
             "askToUpgrade": "Ask a workspace owner or billing member to upgrade.",
@@ -10117,12 +10147,15 @@
         "codeLiveCard": {
           "title": "Your code is live",
           "body": "It keeps working on Free, with no end date. If it goes on print for a business, Pro adds:",
+          "milestoneTitle": "Your codes hit {count, number}+ scans",
+          "milestoneBody": "Your printed codes are getting real scans. Upgrade to Pro to unlock custom domains, scan alerts, and full history:",
           "customDomain": "Your own domain on the short link",
           "customSlug": "A back-half you choose instead of a random one",
           "scanEmails": "Emails on a code’s first scan and at {first, number}, {second, number} and {third, number} scans, plus a weekly summary",
           "linkControls": "Passwords, start and end dates, and scan limits",
           "fullHistory": "Look back over every scan, not only the last {months, plural, one {month} other {# months}}",
           "price": "Pro is {month} a month or {year} a year.",
+          "upgradeToPro": "Upgrade to Pro",
           "seePro": "See Pro",
           "hide": "Hide",
           "invite": "Or <link>invite a friend</link>: when they make their first dynamic code, you both get {count, number} more."
@@ -10143,6 +10176,13 @@
           "downloadHint": "SVG stays sharp at any print size.",
           "downloadAction": "Download",
           "makeFirstCode": "Make your first dynamic code"
+        },
+        "teamInviteCard": {
+          "title": "Invite your team",
+          "body": "Share dynamic codes, folders, and scan analytics with teammates in this workspace.",
+          "bodyAfterScan": "Your QR codes are getting scans — invite teammates to share analytics and manage codes together.",
+          "cta": "Invite teammates",
+          "hide": "Hide"
         },
         "inviteCard": {
           "title": "Know someone who prints QR codes?",
@@ -10585,6 +10625,12 @@
         "backupCodes": "You get backup codes for the day your phone or passkey isn't with you.",
         "notNow": "Not now",
         "setUp": "Set up two-step"
+      },
+      "proPreviewBanner": {
+        "titleDaysLeft": "Pro trial: {days, plural, one {# day} other {# days}} left",
+        "titleLastDay": "Pro trial: ends today",
+        "body": "No card was needed and nothing is charged when it ends on {date}. Upgrade to Pro any time to keep your Pro features and limits.",
+        "upgrade": "Upgrade to Pro"
       }
     },
     "workspaces": {

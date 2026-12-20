@@ -6,6 +6,9 @@ const REPO = GITHUB_REPO_URL;
 /** The extension's Chrome Web Store listing (live since 2026-11). */
 export const CHROME_WEB_STORE_URL =
   "https://chromewebstore.google.com/detail/bpepiomjdoicpmbihlohodghdglkhicc";
+/** The same extension's Firefox Add-ons (AMO) listing (live since 16 Dec 2026). */
+export const FIREFOX_ADD_ONS_URL =
+  "https://addons.mozilla.org/en-US/firefox/addon/qrdx-qr-code-for-this-page/";
 /** The extension's Raycast Store listing (live since 30 Nov 2026). */
 export const RAYCAST_STORE_URL =
   "https://www.raycast.com/ritesh_bucha/qrdx-raycast";
@@ -19,11 +22,11 @@ export const plugins: IntegrationCatalogEntry[] = [
     slug: "chrome",
     name: "Chrome extension",
     tagline:
-      "A styled QR code for the current tab, any link, image or selected text, one click away in Chrome.",
+      "A styled QR code for the current tab, any link, image or selected text, one click away in Chrome or Firefox.",
     description: [
       "The extension shows a QR code for the page you're on. Edit the value, pick one of 12 style presets, set colors and size, then download a PNG or SVG, copy the image, or open it in QRdx.",
       "Right-click a link, an image or selected text to get its QR code. Everything runs in your browser; nothing is sent anywhere.",
-      "Brave, Microsoft Edge and Opera run the same extension and offer to add it from its Chrome Web Store listing.",
+      "Firefox (140 or later) installs it from Firefox Add-ons. Brave, Microsoft Edge and Opera run the same extension and offer to add it from its Chrome Web Store listing.",
     ],
     kind: "guide",
     surface: "plugins",
@@ -38,14 +41,19 @@ export const plugins: IntegrationCatalogEntry[] = [
       label: "Add to Chrome",
       href: CHROME_WEB_STORE_URL,
     },
+    secondaryAction: {
+      type: "link",
+      label: "Add to Firefox",
+      href: FIREFOX_ADD_ONS_URL,
+    },
     steps: [
       {
-        title: "Add it from the Chrome Web Store",
-        body: "Open the QRdx listing in the Chrome Web Store and click Add to Chrome. It's free and needs no account.",
+        title: "Add it from your browser's store",
+        body: "Open the QRdx listing in the Chrome Web Store and click Add to Chrome, or in Firefox Add-ons and click Add to Firefox. It's free and needs no account.",
       },
       {
         title: "Pin QRdx",
-        body: "Pin it from the puzzle-piece menu, then click its icon on any page.",
+        body: "Pin it from the puzzle-piece menu (in Firefox, the Extensions button), then click its icon on any page.",
       },
     ],
     capabilities: [
@@ -75,6 +83,8 @@ export const plugins: IntegrationCatalogEntry[] = [
       "tab",
       "context menu",
       "google",
+      "firefox",
+      "mozilla",
       "brave",
       "edge",
       "opera",

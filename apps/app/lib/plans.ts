@@ -46,9 +46,10 @@ import {
  * editable, with analytics to read; the rest redirect and record scans but
  * are frozen.
  *
- * Pro preview (lib/pro-preview.ts): until 13 Dec 2026 someone who never
- * had a subscription could start 14 days of Pro once, without a card (Pro's
- * free trial through Polar replaced it). While one runs, getPlan
+ * Pro preview (lib/pro-preview.ts): someone who never had a subscription
+ * can start 14 days of Pro once, without a card, where a dynamic-code limit
+ * stops them (everywhere else "Try Pro free" is Pro's free trial through
+ * Polar, since 13 Dec 2026). While one runs, getPlan
  * counts their own plan as Pro, and so do the workspaces they pay for
  * (getOwnerPlanForOrganization, getPlanForScope, packages/auth/plan.ts).
  * When it ends it is the same as a Pro subscription ending: nothing stops

@@ -47,7 +47,7 @@ export interface QrCard {
    */
   svg: string | null;
   png: string | null;
-  /** Opens the design in the QRdx editor (style only, as design_qr's link) */
+  /** Opens the design in the QRdx editor: design_qr's playground link, or the style only */
   editor: string | null;
   /** File name for saved images, without the extension */
   fileName: string;

@@ -245,6 +245,20 @@
         "signIn": "Log masuk untuk memulakan percubaan Pro anda.",
         "rateLimited": "Terlalu banyak percubaan. Cuba lagi dalam beberapa minit.",
         "failed": "Pembayaran tidak dibuka. Cuba lagi sebentar nanti."
+      },
+      "preview": {
+        "note": "Tidak perlu kad, dan tiada caj dikenakan apabila tamat.",
+        "whenItEnds": "Apabila pratonton tamat, anda beralih ke Percuma dan kod anda terus mengubah hala; mulai {freezeFromDate}, kod yang melebihi had Percuma akan dibekukan sehingga anda naik taraf atau memilih kod yang ingin dikekalkan: kod itu terus merekodkan imbasan, dan untuk melihat imbasan tersebut anda perlu naik taraf. Seni AI dan sembang AI kekal pada had Percuma sepanjang pratonton.",
+        "started": "Pratonton Pro anda aktif sehingga {date}.",
+        "errors": {
+          "alreadyUsed": "Anda sudah menggunakan pratonton Pro anda.",
+          "notEligible": "Pratonton Pro adalah untuk akaun yang belum pernah melanggan.",
+          "notAtLimit": "Pratonton Pro bermula apabila ruang kerja yang anda bayar telah mencapai had kod QR dinamiknya. Tiada ruang kerja yang mencapainya, jadi tiada apa-apa yang dimulakan.",
+          "unavailable": "Pratonton Pro tidak tersedia di sini buat masa ini.",
+          "signIn": "Log masuk untuk memulakan pratonton Pro.",
+          "rateLimited": "Terlalu banyak percubaan. Cuba lagi dalam beberapa minit.",
+          "failed": "Pratonton Pro tidak dapat dimulakan. Cuba lagi sebentar nanti."
+        }
       }
     },
     "themeToggle": {
@@ -3188,7 +3202,6 @@
       "contentControls": {
         "startFromAStyle": "Mulakan dengan satu gaya",
         "browseAllLength": "Layari semua {length, number}",
-        "fineTuneColorsDotsAnd": "Laras halus warna, titik dan logo",
         "applyTheLabelStyle": "Guna gaya {label}"
       },
       "customFrameFields": {
@@ -3934,14 +3947,7 @@
       "art": "Seni",
       "style": "Gaya",
       "export": "Eksport",
-      "panes": "Bahagian kod anda",
-      "downloadYourCode": "Muat turun kod anda",
-      "steps": {
-        "content": "Langkah 1 · Apa yang dibuka oleh kod",
-        "customisations": "Langkah 2 · Rupa kod anda",
-        "art": "Langkah 2 · Gambar dalam kod",
-        "ai": "Langkah 2 · Huraikan rupa, AI mereka bentuknya"
-      }
+      "panes": "Bahagian kod anda"
     },
     "qrPreviewPanel": {
       "sample": "Contoh",

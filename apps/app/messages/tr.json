@@ -245,6 +245,20 @@
         "signIn": "Pro denemenizi başlatmak için oturum açın.",
         "rateLimited": "Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.",
         "failed": "Ödeme sayfası açılmadı. Birazdan tekrar deneyin."
+      },
+      "preview": {
+        "note": "Kart gerekmez ve süre bittiğinde hiçbir ücret alınmaz.",
+        "whenItEnds": "Önizleme sona erdiğinde Ücretsiz plana geçersiniz ve kodlarınız yönlendirmeye devam eder; {freezeFromDate} tarihinden itibaren Ücretsiz planın sınırını aşan kodlar, yükseltme yapana ya da hangilerini tutacağınızı seçene kadar dondurulmuş olur: tarama kaydetmeye devam ederler, ancak bu taramaları görmek için yükseltme gerekir. Önizleme sırasında yapay zekâ ile sanat ve yapay zekâ sohbeti Ücretsiz planın kotasında kalır.",
+        "started": "Pro denemeniz {date} tarihine kadar açık.",
+        "errors": {
+          "alreadyUsed": "Pro denemenizi zaten kullandınız.",
+          "notEligible": "Pro denemesi, daha önce aboneliği olmamış hesaplar içindir.",
+          "notAtLimit": "Pro önizlemesi, ödeme yaptığınız bir çalışma alanı dinamik QR kod sınırına ulaştığında başlar. Hiçbiri ulaşmadığı için hiçbir şey başlatılmadı.",
+          "unavailable": "Pro denemesi şu anda burada kullanılamıyor.",
+          "signIn": "Pro denemesini başlatmak için giriş yapın.",
+          "rateLimited": "Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.",
+          "failed": "Pro denemesi başlamadı. Lütfen biraz sonra tekrar deneyin."
+        }
       }
     },
     "themeToggle": {
@@ -3188,7 +3202,6 @@
       "contentControls": {
         "startFromAStyle": "Bir stille başlayın",
         "browseAllLength": "Tümüne göz atın ({length, number})",
-        "fineTuneColorsDotsAnd": "Renkleri, noktaları ve logoyu ayarlayın",
         "applyTheLabelStyle": "{label} stilini uygula"
       },
       "customFrameFields": {
@@ -3934,14 +3947,7 @@
       "art": "Sanat",
       "style": "Stil",
       "export": "Dışa aktar",
-      "panes": "Kodunuzun bölümleri",
-      "downloadYourCode": "Kodunuzu indirin",
-      "steps": {
-        "content": "Adım 1 · Kodun neyi açacağı",
-        "customisations": "Adım 2 · Nasıl görüneceği",
-        "art": "Adım 2 · Koda bir görsel ekleyin",
-        "ai": "Adım 2 · Bir görünüm tarif edin, yapay zekâ tasarlasın"
-      }
+      "panes": "Kodunuzun bölümleri"
     },
     "qrPreviewPanel": {
       "sample": "Örnek",

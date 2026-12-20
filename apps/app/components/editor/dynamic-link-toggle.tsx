@@ -23,9 +23,8 @@ import {
 } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { useGateCheckout } from "@/components/billing/checkout-buttons";
 import { ProPreviewButton } from "@/components/billing/pro-preview-button";
-import { offersProPreview } from "@/components/billing/pro-preview-offer";
+import { useWallPreviewOffer } from "@/components/billing/wall-preview";
 import {
   currentBuilderRequest,
   openPlaygroundBuilder,
@@ -36,7 +35,6 @@ import { InfoHint } from "@/components/help/info-hint";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { markProgrammaticQrContent } from "@/lib/analytics/react";
 import { usePostLoginAction } from "@/lib/hooks/use-post-login-action";
-import { useSubscription } from "@/lib/hooks/use-subscription";
 import { INVITE_BONUS_CODES } from "@/lib/invites/terms";
 import {
   createDynamicCode,
@@ -306,11 +304,13 @@ export function DynamicLimitCard({
    */
   invite?: boolean;
   /**
-   * "Try Pro free" (Pro's free trial) under the buttons, without the extra
-   * dialog (PlaygroundLimitCard says when)
+   * "Try Pro free" under the buttons, without the extra dialog
+   * (PlaygroundLimitCard says when). This card only shows at the
+   * dynamic-code limit, so it's the free, no-card Pro preview
+   * (lib/pro-preview.ts; owner decision, 17 Dec 2026), never the card trial
    */
   preview?: boolean;
-  /** Leaving for the trial's checkout: the message can go */
+  /** After the preview started: the limit no longer applies */
   onPreviewStarted?: () => void;
 }) {
   const t = useTranslations("editor.dynamicLinkToggle");
@@ -333,6 +333,7 @@ export function DynamicLimitCard({
         // At its own width, like the buttons above, with the note under it.
         <ProPreviewButton
           className="items-start pt-1"
+          offer="preview"
           onStarted={onPreviewStarted}
           source="inline_limit"
         />
@@ -360,33 +361,15 @@ export function DynamicLimitCard({
 }
 
 /**
- * The playground's limit card, offering Pro's free trial itself by the Get
- * Pro dialog's rule (components/get-pro-dialog.tsx): the dialog would show
- * checkout, the person may start a trial, and their plan is the one behind
- * the gate, read again from GET /api/subscription when the card appears,
- * as the dialog does. Dynamic codes aren't an AI allowance, so a trial
- * lifts them.
+ * The playground's limit card, offering the no-card Pro preview itself
+ * (this is the wall: the server just refused one more dynamic code), to
+ * whoever useWallPreviewOffer says may have it
+ * (components/billing/wall-preview.tsx).
  */
 export function PlaygroundLimitCard(
   props: Omit<ComponentProps<typeof DynamicLimitCard>, "preview">,
 ) {
-  const shellCanUpgrade = useGetProDialogStore(
-    (state) => state.shellCanUpgrade,
-  );
-  const { buttons, canLift } = useGateCheckout({
-    open: true,
-    plan: "pro",
-    payer: "workspace",
-    shellCanUpgrade,
-  });
-  const { subscriptionStatus } = useSubscription();
-  const preview =
-    buttons &&
-    offersProPreview({
-      preview: subscriptionStatus?.proPreview,
-      canLift,
-      plan: "pro",
-    });
+  const preview = useWallPreviewOffer();
   return <DynamicLimitCard {...props} preview={preview} />;
 }
 

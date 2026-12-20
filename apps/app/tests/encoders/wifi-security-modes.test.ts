@@ -2,7 +2,9 @@
 // Wi-Fi Alliance WPA3 specification's QR format, which Android's own Wi-Fi
 // QR parser reads) and WPA2/WPA3-Enterprise (T:WPA2-EAP with ZXing's E:,
 // PH2:, A: and I: fields, github.com/zxing/zxing/wiki/Barcode-Contents).
-// The modes that were there before keep their exact payloads.
+// The modes that were there before keep their exact payloads. The MCP tools
+// don't make enterprise codes (tests/api/mcp-enterprise-wifi.test.ts); the
+// editor's encoder and content check still do.
 import { describe, expect, it } from "vitest";
 import { buildWifiPayload, wifiPayloadSchema } from "@/app/api/mcp/payloads";
 import { parseScan } from "@/components/scanner/parse";
@@ -155,7 +157,7 @@ describe("form, AI chat and MCP", () => {
     expect(parsed.error?.issues[0]?.path).toEqual(["identity"]);
   });
 
-  it("design_qr encodes an enterprise network like the editor", () => {
+  it("the editor's content check encodes an enterprise network", () => {
     const result = validateDesignContent({
       type: "wifi",
       ssid: "Campus",
@@ -170,26 +172,20 @@ describe("form, AI chat and MCP", () => {
     );
   });
 
-  it("qr_payload_wifi builds WPA3 and enterprise networks", () => {
+  it("qr_payload_wifi builds WPA3 networks and refuses enterprise ones", () => {
     const build = (input: unknown) =>
       buildWifiPayload(wifiPayloadSchema.parse(input));
     expect(build({ ssid: "Home", password: "abc", security: "SAE" })).toBe(
       "WIFI:T:SAE;S:Home;P:abc;;",
     );
-    expect(
-      build({
-        ssid: "Campus",
-        password: "pw",
-        security: "WPA2-EAP",
-        identity: "bo",
-      }),
-    ).toBe("WIFI:T:WPA2-EAP;S:Campus;E:PEAP;PH2:MSCHAPV2;I:bo;P:pw;;");
-    const missing = wifiPayloadSchema.safeParse({
+    const enterprise = wifiPayloadSchema.safeParse({
       ssid: "Campus",
       password: "pw",
       security: "WPA2-EAP",
+      identity: "bo",
     });
-    expect(missing.success).toBe(false);
-    expect(missing.error?.issues[0]?.path).toEqual(["identity"]);
+    expect(enterprise.success).toBe(false);
+    expect(enterprise.error?.issues[0]?.path).toEqual(["security"]);
+    expect(enterprise.error?.issues[0]?.message).toMatch(/Enterprise/);
   });
 });

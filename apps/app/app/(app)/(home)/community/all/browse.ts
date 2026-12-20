@@ -85,6 +85,33 @@ export function allHref(query: AllQuery, next: Partial<AllQuery> = {}): string {
   return search ? `/community/all?${search}` : "/community/all";
 }
 
+/**
+ * Which ready-made AI art designs "All" shows in its block: a search's
+ * matches, or the newest; none under "Members" or "Staff picks" (the
+ * designs are QRdx's, and none is a pick). They're never in the rankings
+ * themselves: a design has no bookmarks, uses or remixes to rank by.
+ */
+export function readyArtBlockOf(query: AllQuery): "matches" | "newest" | null {
+  if (query.from === "community" || query.from === "picks") return null;
+  return query.q ? "matches" : "newest";
+}
+
+/**
+ * Results before the AI art block: two full rows at three columns, three
+ * at two, so the block never splits a row.
+ */
+export const BEFORE_ART = 6;
+
+/** The list cut around the AI art block (all of it first when there's none). */
+export function splitAroundArt<T>(
+  cards: readonly T[],
+  withArt: boolean,
+): { head: T[]; tail: T[] } {
+  return withArt
+    ? { head: cards.slice(0, BEFORE_ART), tail: cards.slice(BEFORE_ART) }
+    : { head: [...cards], tail: [] };
+}
+
 /** Whether the list is a ranking (its cards show their place). */
 export const isRanking = (query: AllQuery) =>
   !query.q && query.sort !== "newest";

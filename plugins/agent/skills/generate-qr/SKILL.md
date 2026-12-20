@@ -4,21 +4,21 @@ description: Generate a styled, scannable QR code with the QRdx CLI (@qrdx/cli) 
 license: MIT
 compatibility: Requires Node.js 22 or later and network access to the npm registry.
 metadata:
-  version: "2.6.0"
+  version: "2.7.0"
 ---
 
 # Generate QR Code
 
 Generate a styled, scannable QR code with the QRdx CLI, [`@qrdx/cli`](https://www.npmjs.com/package/@qrdx/cli). Its command is `qrdx`; the `qrdx` npm package itself is the React library. The code is rendered on this machine and nothing is uploaded. The only network requests are npm downloading the CLI and, if you pass `--logo` with a URL, fetching that image.
 
-**The CLI version is pinned on purpose.** Every command here runs `npx @qrdx/cli@0.0.22`, the release this file was checked against, so an agent never runs whatever happens to be newest on npm. The CLI ships an `npm-shrinkwrap.json`, so the pin fixes the versions of its dependencies too. Don't drop the version or swap in `@latest`. To update the skill: run `npm view @qrdx/cli version`, read that version's `npx @qrdx/cli@<version> --help`, update the flags and value lists below to match, then change the version in every command and bump `metadata.version`.
+**The CLI version is pinned on purpose.** Every command here runs `npx @qrdx/cli@0.0.23`, the release this file was checked against, so an agent never runs whatever happens to be newest on npm. The CLI ships an `npm-shrinkwrap.json`, so the pin fixes the versions of its dependencies too. Don't drop the version or swap in `@latest`. To update the skill: run `npm view @qrdx/cli version`, read that version's `npx @qrdx/cli@<version> --help`, update the flags and value lists below to match, then change the version in every command and bump `metadata.version`.
 
-**Secrets.** Put a Wi-Fi password or other secret only in the command you run. Never repeat it back in replies, summaries or logs; call it "the password you gave".
+**Secrets.** Never ask for a Wi-Fi password, token or key, and never put one in a command, a file or a reply. For a Wi-Fi code, the CLI's `wifi` command asks the person for the password in their own terminal, so you never see it (see [Wi-Fi networks](#wi-fi-networks)). If someone pastes a password into the chat anyway, don't use it anywhere and don't repeat it: give them the command to run themselves.
 
 ## Usage
 
 ```bash
-npx @qrdx/cli@0.0.22 generate "<data>" -o <output> [flags]
+npx @qrdx/cli@0.0.23 generate "<data>" -o <output> [flags]
 ```
 
 - `<data>`: the URL or text to encode (required). Wrap it in quotes.
@@ -52,7 +52,7 @@ Any `--frame-text`, `--frame-color` or `--frame-text-color` without `--frame` us
 
 ## Accepted values
 
-These are the values `@qrdx/cli@0.0.22` accepts. Anything else exits with an error that lists them.
+These are the values `@qrdx/cli@0.0.23` accepts. Anything else exits with an error that lists them.
 
 **Body** (`--body`): `square` `rounded` `circle` `circle-large` `circle-mixed` `small-square` `diamond` `pacman` `vertical-line` `horizontal-line` `liquid` `liquid-horizontal` `liquid-vertical` `classy` `classy-rounded` `leaf` `plus` `hexagon` `octagon` `star` `heart` `random-dots` `mosaic` `stitch` `pixel`
 
@@ -97,10 +97,27 @@ Pass a palette to `--fg` to hand 2 to 8 colors out across the dots. The eyes kee
 
 `mode`: `groups` (each run of joined dots takes one color, the default), `modules` (each dot its own), `rows` (bands from top to bottom) or `tones` (soft patches, meant for shades of one color). `seed` reshuffles where the colors land. Every color needs strong contrast with the background, like a solid `--fg`.
 
+## Wi-Fi networks
+
+A Wi-Fi code holds the network's password, so the person types the password into their own terminal and you never see it.
+
+1. Ask only for the network's name, and for the security type if it isn't the usual WPA: WEP, or an open network with no password. Don't ask for the password.
+2. Give the person this command, with the name filled in, to run in a terminal window on their own computer:
+
+   ```bash
+   npx @qrdx/cli@0.0.23 wifi --ssid "<network>" -o wifi.png
+   ```
+
+   It asks for the password twice and shows nothing as they type. Add `--security WEP` for a WEP network, `--hidden` if the network doesn't broadcast its name, and any style flag from the table above. The file goes in the folder the terminal is in, unless `-o` has a full path.
+3. Don't run it yourself. Without a terminal it stops with `qrdx wifi asks for the Wi-Fi password in your own terminal…`, exit code `1`, and saves nothing. Never type, pipe or pass the password to it. An open network is the exception: with `--security nopass` there is no password, nothing is asked, and you can run it like `generate`.
+4. Don't open, decode or scan-check the file it writes: what it decodes to includes the password. Ask the person to scan it with a phone and check that it joins.
+
+**Flags of `wifi`:** `--ssid <name>` (required, at most 32 bytes), `--security <WPA|WEP|nopass>` (default `WPA`, which also covers WPA2 and WPA2/WPA3 networks), `--hidden`, `-o, --output <path>` (default `wifi.svg`), and every style flag of `generate`. There is no password flag: `--password`, `-p` and the like are refused, and a value without a flag is refused too, neither shown back.
+
 ## Many codes from a CSV
 
 ```bash
-npx @qrdx/cli@0.0.22 batch <file.csv> -o <folder> [--format svg|png|webp|gif|bmp|ico|tiff|tiff-cmyk|eps] [style flags]
+npx @qrdx/cli@0.0.23 batch <file.csv> -o <folder> [--format svg|png|webp|gif|bmp|ico|tiff|tiff-cmyk|eps] [style flags]
 ```
 
 - `-o, --out <folder>`: where the codes go (default `qr-codes`); the CLI creates it.
@@ -116,88 +133,91 @@ Every style flag from `generate` applies to all the codes. Rows that fail (empty
 
 ```bash
 # Basic URL → SVG
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o qr.svg
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o qr.svg
 
 # High-res PNG
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o qr.png --size 2048 --level H
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o qr.png --size 2048 --level H
 
 # Vector EPS for a print shop (--size is the width in points)
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o qr.eps --size 144
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o qr.eps --size 144
 
 # CMYK TIFF for a print shop that asks for TIFF (300 dpi, black as black ink only)
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o label.tif --format tiff-cmyk --size 1200
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o label.tif --format tiff-cmyk --size 1200
 
 # Lossless WebP for the web
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o qr.webp
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o qr.webp
 
 # Uncompressed 24-bit BMP for older systems (a transparent background comes out white)
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o qr.bmp
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o qr.bmp
 
 # GIF for an email builder that only takes GIF (at most 256 colors)
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o qr.gif
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o qr.gif
 
 # Favicon: one .ico with the code at 16, 32, 48 and 256 px
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o favicon.ico
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o favicon.ico
 
 # Porthole eyes with cushion centres
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o porthole.svg --eye porthole --dot cushion
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o porthole.svg --eye porthole --dot cushion
 
 # Glossy dots and eyes
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o glossy.svg --body rounded --finish gloss
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o glossy.svg --body rounded --finish gloss
 
 # Cross-stitch dots in a dark red
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o stitch.png --body stitch --fg "#7f1d1d"
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o stitch.png --body stitch --fg "#7f1d1d"
 
 # A palette of four colors across the dots
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o palette.svg --body liquid \
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o palette.svg --body liquid \
   --fg '{"type":"palette","colors":["#1d4ed8","#b91c1c","#065f46","#6d28d9"],"mode":"groups"}'
 
 # Branded style with custom patterns
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o branded.svg \
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o branded.svg \
   --fg "#1a1a2e" --bg "#f5f5f5" --body circle --eye rounded --dot flower
 
 # With center logo (use --level H for best scannability)
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o logo-qr.png \
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o logo-qr.png \
   --logo "https://qrdx.dev/logo.png" --level H
 
 # Call-to-action frame with a label
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o menu.png \
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o menu.png \
   --frame banner-bottom --frame-text "Scan for the menu"
 
 # Linear gradient foreground
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o gradient.svg \
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o gradient.svg \
   --fg '{"type":"linear","stops":[{"color":"#6366f1","offset":0},{"color":"#ec4899","offset":100}],"angle":135}'
 
 # Radial gradient background
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o radial-bg.svg \
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o radial-bg.svg \
   --bg '{"type":"radial","stops":[{"color":"#fef9c3","offset":0},{"color":"#fde047","offset":100}]}'
 
 # Gradient fg + gradient eye color
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o multi-gradient.svg \
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o multi-gradient.svg \
   --fg '{"type":"linear","stops":[{"color":"#0ea5e9","offset":0},{"color":"#6366f1","offset":100}],"angle":90}' \
   --eye-color '{"type":"radial","stops":[{"color":"#f97316","offset":0},{"color":"#ef4444","offset":100}]}'
 
 # Arrow frame: a curved arrow pointing at the code
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o arrow.svg --frame arrow
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o arrow.svg --frame arrow
 
 # Pumpkin frame with spooky styling (keep a light background so it scans)
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o pumpkin.svg \
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o pumpkin.svg \
   --frame pumpkin --body circle --eye gear --dot leaf --fg "#1a0a00"
 
 # Dot ring: the code in a disc of dots inside a dark ring with a label
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o dot-ring.png --frame dot-ring --level H
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o dot-ring.png --frame dot-ring --level H
 
 # Combined: frame + gradient + logo
-npx @qrdx/cli@0.0.22 generate "https://qrdx.dev" -o full.svg \
+npx @qrdx/cli@0.0.23 generate "https://qrdx.dev" -o full.svg \
   --frame standard-box --level H \
   --fg '{"type":"linear","stops":[{"color":"#1e3a5f","offset":0},{"color":"#3b82f6","offset":100}],"angle":45}' \
   --logo "https://qrdx.dev/logo.png"
 
-# Wi-Fi QR (put the real network name and password in the command only)
-npx @qrdx/cli@0.0.22 generate "WIFI:T:WPA;S:<network>;P:<password>;;" -o wifi.png
+# Wi-Fi QR: for the person to run in their own terminal; it asks for the password
+npx @qrdx/cli@0.0.23 wifi --ssid "<network>" -o wifi.png
+
+# An open Wi-Fi network has no password, so you can run this one
+npx @qrdx/cli@0.0.23 wifi --ssid "<network>" --security nopass -o wifi.png
 
 # vCard
-npx @qrdx/cli@0.0.22 generate "BEGIN:VCARD
+npx @qrdx/cli@0.0.23 generate "BEGIN:VCARD
 VERSION:3.0
 FN:Jane Smith
 TEL:+15551234567
@@ -205,7 +225,7 @@ EMAIL:jane@example.com
 END:VCARD" -o contact.svg
 
 # One PNG per row of a CSV, named by its "name" column
-npx @qrdx/cli@0.0.22 batch links.csv -o codes --format png --size 1024 --body rounded
+npx @qrdx/cli@0.0.23 batch links.csv -o codes --format png --size 1024 --body rounded
 ```
 
 ## Present Results to User
@@ -224,14 +244,20 @@ If ICO: say it's a favicon with 16, 32, 48 and 256 px images. If a frame was ask
 If a frame was used: name it, and the frame label.
 If gradients were used: briefly describe the effect (e.g. "indigo-to-pink diagonal gradient").
 If a palette or a finish was used: name it (e.g. "four colors across the dots, glossy finish"). For the dot shapes and palettes a finish isn't drawn on (see Accepted values), say the code was drawn flat so it scans.
-For a Wi-Fi code: say it holds the network's login, without repeating the password.
+For a Wi-Fi code: the person ran the command and saw the saved line, so tell them the image holds the password (anyone who scans it can join, so share it as they would the password) and to scan it with a phone before printing. For an open network you ran yourself, report the saved line as usual.
 For `batch`: say how many codes were saved, where, and point to `errors.csv` if rows were skipped.
 
 ## Troubleshooting
 
 Invalid input makes the CLI exit with code `1` and print the reason: `✗ …` for a bad flag, `■ …` when rendering fails. Nothing is written.
 
-**`No data to encode`**: the data string is missing. Wrap multi-line values (vCard, Wi-Fi) in quotes.
+**`No data to encode`**: the data string is missing. Wrap multi-line values, such as a vCard, in quotes.
+
+**`qrdx wifi asks for the Wi-Fi password in your own terminal`**: the `wifi` command ran in your shell, which isn't a terminal. Give the person the command to run themselves. Never pass the password another way.
+
+**`qrdx wifi never takes the password on the command line`** or **`qrdx wifi takes the network name with --ssid, and nothing else without an option`**: take the password, or anything else without a flag, out of the command. It asks for the password itself.
+
+**`WPA passwords are 8 to 63 characters (or 64 hex digits)`**: shown in the person's terminal when the password can't be a WPA one. They type it again; for a WEP network, add `--security WEP`.
 
 **`Invalid --body "…"` / `--eye` / `--dot` / `--finish` / `--level` / `--frame`**: the message lists the accepted values.
 
@@ -257,7 +283,7 @@ Invalid input makes the CLI exit with code `1` and print the reason: `✗ …` f
 
 **`WebP output needs the sharp package`**: sharp's native binary didn't install on this platform. PNG doesn't need it, so use `.png`, `.svg` or `.eps`, or reinstall following https://sharp.pixelplumbing.com/install.
 
-**`Unknown option`**: the flag doesn't exist in 0.0.22. Check the table above.
+**`Unknown option`**: the flag doesn't exist in 0.0.23. Check the table above.
 
 **npm `EBADENGINE` warning or a syntax error on start**: the CLI needs Node.js 22 or later. Check `node --version`.
 

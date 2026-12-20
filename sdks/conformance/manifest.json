@@ -2,7 +2,7 @@
   "format": 1,
   "engine": {
     "name": "qrdx",
-    "version": "0.0.69"
+    "version": "0.0.70"
   },
   "defaults": {
     "size": 128,
