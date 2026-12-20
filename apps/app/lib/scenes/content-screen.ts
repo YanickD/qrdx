@@ -15,8 +15,11 @@ import type { SpecRefusal } from "@/components/scene/generated/spec";
 // phrases that name a god are listed.
 // Pure, client- and server-safe.
 
+/** The rules the screen checks words for ("other" and "unsupported" are the model's alone). */
+type Screened = Exclude<SpecRefusal, "other" | "unsupported">;
+
 /** Single words, by the rule they break. */
-const WORDS: Record<Exclude<SpecRefusal, "other">, readonly string[]> = {
+const WORDS: Record<Screened, readonly string[]> = {
   religious: [
     "god's",
     "god’s",
@@ -127,7 +130,7 @@ const WORDS: Record<Exclude<SpecRefusal, "other">, readonly string[]> = {
 };
 
 /** Phrases of two or more words, by rule. */
-const PHRASES: Record<Exclude<SpecRefusal, "other">, readonly string[]> = {
+const PHRASES: Record<Screened, readonly string[]> = {
   religious: [
     "a god",
     "the god",
@@ -173,7 +176,7 @@ export function screenWords(text: string): string[] {
   return plain.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? [];
 }
 
-const RULES = Object.keys(WORDS) as Exclude<SpecRefusal, "other">[];
+const RULES = Object.keys(WORDS) as Screened[];
 const WORD_RULE = new Map<string, SpecRefusal>(
   RULES.flatMap((rule) => WORDS[rule].map((word) => [word, rule] as const)),
 );
