@@ -10,6 +10,7 @@ import { CAKE_IDS } from "@/components/scene/scenes/cake";
 import { CHAI_IDS } from "@/components/scene/scenes/chai";
 import { DIWALI_IDS } from "@/components/scene/scenes/diwali";
 import { DOSA_IDS } from "@/components/scene/scenes/dosa";
+import { HOLI_IDS } from "@/components/scene/scenes/holi";
 import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
 import { PIZZA_IDS } from "@/components/scene/scenes/pizza";
 import { RAMEN_IDS } from "@/components/scene/scenes/ramen";
@@ -55,6 +56,7 @@ const SCENES_WITH_SOLIDS = [
   { id: "ramen", looks: RAMEN_IDS, fewest: 27 },
   { id: "burger", looks: BURGER_IDS, fewest: 20 },
   { id: "sweets", looks: SWEETS_IDS, fewest: 38 },
+  { id: "holi", looks: HOLI_IDS, fewest: 40 },
 ] as const;
 
 for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {

@@ -1075,17 +1075,22 @@ export function pumpkinGeometry(ribs = 10): THREE.BufferGeometry {
 /**
  * A heap of loose powder (colour, flour, sugar) about 1 across and `tall`
  * high standing on y = 0: a soft cone with a rounded top and a skirt that
- * spreads, a little lumpy. About 300 triangles.
+ * spreads, a little lumpy. About 500 triangles (fewer with fewer
+ * `segments` round and `rows` up).
  */
-export function powderHeapGeometry(tall = 0.55): THREE.BufferGeometry {
+export function powderHeapGeometry(
+  tall = 0.55,
+  segments = 24,
+  rows = 10,
+): THREE.BufferGeometry {
   const profile: [number, number][] = [];
-  for (let k = 10; k >= 0; k--) {
-    const f = k / 10;
+  for (let k = rows; k >= 0; k--) {
+    const f = k / rows;
     // A skirt that flares at the foot, a cone, a rounded top
     const y = tall * (1 - f) ** 1.25 * (1 - 0.35 * (1 - f) ** 6);
     profile.push([0.5 * f, y]);
   }
-  const geometry = latheBody(profile, 24);
+  const geometry = latheBody(profile, segments);
   const position = geometry.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < position.count; i++) {
     const x = position.getX(i);
@@ -1096,6 +1101,32 @@ export function powderHeapGeometry(tall = 0.55): THREE.BufferGeometry {
     position.setY(i, Math.max(0, position.getY(i) + lump * tall));
   }
   return smoothLathe(geometry);
+}
+
+/**
+ * A small bowl (a katori) heaped with powder, about 1 across and 0.62
+ * tall, standing on y = 0. Two groups: 0 the bowl (`fixedPieceMaterial`
+ * in brass or clay), 1 the powder (give it the piece's tone).
+ */
+export function powderBowlGeometry(): THREE.BufferGeometry {
+  const bowl = latheBody(
+    [
+      [0, 0],
+      [0.26, 0],
+      [0.3, 0.04],
+      [0.44, 0.18],
+      [0.5, 0.32],
+      [0.5, 0.35],
+      [0.46, 0.34],
+      [0.4, 0.22],
+      [0, 0.2],
+    ],
+    14,
+  );
+  const heap = powderHeapGeometry(0.62, 14, 6);
+  heap.scale(0.88, 0.7, 0.88);
+  heap.translate(0, 0.2, 0);
+  return groupsOf([bowl, heap]);
 }
 
 // ---- Floors

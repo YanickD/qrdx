@@ -1956,7 +1956,7 @@
       },
       "holi": {
         "name": "Holi colours",
-        "line": "Brass plates heaped with coloured powder seen from above, drawn with the code's own squares in one family, each heap tinted with its powder, with pale splashes of colour on the floor, water balloons, pails and puffs of colour round them, and a heap on a plate in each finder eye. At an angle the heaps stand as cones, each with sides in its own colour."
+        "line": "Holi colours on a paved yard. From above it is a plain code: the squares under the plate in the look's deep colour, the rest a shade apart. At an angle the squares pale to paving splashed with thrown colour, and a wide brass plate stands on them heaped with pink, yellow, green, blue, orange and violet powder, with clay bowls of powder in two finder eyes, a brass water gun in the third, water balloons and rose and marigold petals on the floor. With motion on, soft puffs of colour rise off the heaps. Gulal pink, sunshine yellow or teal."
       },
       "eid": {
         "name": "Eid lanterns",
@@ -2606,7 +2606,8 @@
           "plain": "Plain floor"
         },
         "holi": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "eid": {
           "fine": "Fine border"

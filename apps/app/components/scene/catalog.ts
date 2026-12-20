@@ -253,11 +253,11 @@ export const HERO_CHOICES = {
     },
   },
   holi: {
-    colours: ["gulal", "sunshine", "teal", "violet", "indigo", "leaf"],
-    frames: ["fine"],
+    colours: ["gulal", "sunshine", "teal"],
+    frames: ["plain"],
     defaults: {
       colour: "gulal",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -639,7 +639,6 @@ export const DEFAULT_HERO: HeroId = "flowers";
  */
 export const PLAIN_HEROES: readonly HeroId[] = [
   "lotus",
-  "holi",
   "lighthouse",
   "balloons",
   "eid",
@@ -698,6 +697,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "biryani",
   "dosa",
   "ramen",
+  "holi",
   "burger",
   "sweets",
 ];

@@ -16,7 +16,6 @@ import { eidSubject } from "@/components/scene/scenes/eid";
 import { goaSubject } from "@/components/scene/scenes/goa";
 import { gujaratSubject } from "@/components/scene/scenes/gujarat";
 import { halloweenSubject } from "@/components/scene/scenes/halloween";
-import { holiSubject } from "@/components/scene/scenes/holi";
 import { hotAirBalloonsSubject } from "@/components/scene/scenes/hot-air-balloons";
 import { jaipurSubject } from "@/components/scene/scenes/jaipur";
 import { lighthouseSubject } from "@/components/scene/scenes/lighthouse";
@@ -50,7 +49,6 @@ beforeAll(() => {
 
 const SUBJECTS: PixelSubject[] = [
   lotusSubject,
-  holiSubject,
   lighthouseSubject,
   balloonsSubject,
   eidSubject,
