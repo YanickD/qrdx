@@ -1,7 +1,6 @@
 import * as THREE from "three";
 import { accentCells, finderOrigins, functionMask } from "../qr-layout";
 import { createRandom } from "../random";
-import { BOUGH_PICTURES, cardTexture } from "./cards";
 import {
   type Ambience,
   barkTexture,
@@ -18,7 +17,9 @@ import {
   facing,
   foliageMaterial,
   foliageState,
+  knitTexture,
   leafAtlas,
+  needleAtlas,
   PICTURES,
   pavingMaterial,
   smoothStep,
@@ -26,7 +27,7 @@ import {
   speck,
   TILE_MAX,
 } from "./organic-kit";
-import { createTile, QUIET, quietHalf, SLAB } from "./tile";
+import { QUIET } from "./tile";
 import type { BuildContext, SceneDefinition } from "./types";
 
 /**
@@ -64,6 +65,9 @@ interface Look {
   /** Small flowers standing in the grass (none in the cold seasons) */
   flowers?: readonly number[];
   grass: readonly number[];
+  /** The tint the grass's tips take, and how much of it */
+  tip: number;
+  tipMix: number;
   /** The tiles outside the crown */
   ground: readonly number[];
   /** The paving at an angle: two close stone tones */
@@ -79,12 +83,14 @@ const LOOKS: Record<SeasonId, Look> = {
     eye: 0x1d_5c_2c,
     flecks: [0xe0_5a_8c],
     stone: [0xcf_c7_b5, 0xc0_b7_a3],
-    crown: [0xff_ea_f0, 0xff_d0_de, 0xfa_b2_cc, 0xf0_90_b4],
-    crownOdd: 0x8c_b8_5c,
-    deep: 0xcc_66_96,
-    mix: 0.7,
+    crown: [0xff_fa_fb, 0xff_ee_f4, 0xff_dc_ea, 0xfd_c4_dc, 0xf9_a8_cc],
+    crownOdd: 0xa8_cc_70,
+    deep: 0xb6_9c_aa,
+    mix: 0.9,
     flowers: [0xff_ff_ff, 0xff_ee_9c, 0xff_d6_e4],
-    grass: [0x6a_b0_40, 0x58_9c_3a, 0x88_c0_52, 0x4a_8c_3c],
+    grass: [0x8e_d8_3a, 0x7a_ca_30, 0xa6_e4_4e, 0x66_ba_2c],
+    tip: 0xf6_9a_b8,
+    tipMix: 0.8,
     fallen: [0xf8_c0_d4, 0xff_e0_ea, 0xf0_9c_ba],
     trunk: 0xff_ff_ff,
   },
@@ -99,7 +105,9 @@ const LOOKS: Record<SeasonId, Look> = {
     deep: 0x1c_56_2e,
     mix: 0.7,
     flowers: [0xff_ff_ff, 0xff_e0_6a, 0xf6_f0_ff],
-    grass: [0x5a_a4_30, 0x48_90_2c, 0x74_b4_3c],
+    grass: [0x6c_c0_30, 0x58_ae_2a, 0x86_d0_3e, 0x4a_9c_28],
+    tip: 0xe8_e8_6a,
+    tipMix: 0.55,
     fallen: [0x6a_a8_3a, 0x8a_bc_4a],
     trunk: 0xff_ff_ff,
   },
@@ -114,6 +122,8 @@ const LOOKS: Record<SeasonId, Look> = {
     deep: 0x8c_30_14,
     mix: 1.5,
     grass: [0xd8_b0_48, 0xc0_94_38, 0xe6_c8_6a, 0xa8_8a_3a],
+    tip: 0xe0_6a_24,
+    tipMix: 0.6,
     fallen: [0xf0_8a_1c, 0xe2_5a_1a, 0xf6_b8_2c, 0xc8_3a_1c],
     trunk: 0xd8_c8_b8,
   },
@@ -128,6 +138,8 @@ const LOOKS: Record<SeasonId, Look> = {
     deep: 0x10_38_28,
     mix: 0.7,
     grass: [],
+    tip: 0xff_ff_ff,
+    tipMix: 0,
     fallen: [],
     trunk: 0xc8_b8_a8,
   },
@@ -161,30 +173,47 @@ interface Blob {
   ry: number;
 }
 
-/** The round crown: one clump in the middle, six round it, one on top. */
-function crownBlobs(reach: number, rand: () => number): Blob[] {
-  const blobs: Blob[] = [
-    { cx: 0, cy: reach * 1.48, cz: 0, rx: reach * 0.62, ry: reach * 0.6 },
-  ];
+/**
+ * The round crown, as wide as the code and high on its trunk: a ring of
+ * flat clumps low down, a big one in the middle above them, two more
+ * leaning out higher up and one on top. Clumps at different heights leave
+ * gaps between them. `half` is half the code's width.
+ */
+function crownBlobs(half: number, rand: () => number): Blob[] {
   const turn = rand() * Math.PI * 2;
-  for (let i = 0; i < 6; i++) {
-    const a = turn + (i / 6) * Math.PI * 2 + (rand() - 0.5) * 0.3;
-    const out = reach * (0.52 + 0.08 * rand());
-    const rx = reach * (0.42 + 0.07 * rand());
+  const blobs: Blob[] = [
+    { cx: 0, cy: half * 1.4, cz: 0, rx: half * 0.56, ry: half * 0.44 },
+  ];
+  // Low clumps reaching out to the code's border, at uneven heights
+  for (let i = 0; i < 5; i++) {
+    const a = turn + (i / 5) * Math.PI * 2 + (rand() - 0.5) * 0.4;
+    const rx = half * (0.36 + 0.1 * rand());
+    const out = half * (0.88 + 0.03 * rand()) - rx;
     blobs.push({
       cx: Math.cos(a) * out,
-      cy: reach * (1.08 + 0.2 * rand()),
+      cy: half * (i % 2 === 0 ? 0.92 : 1.16) + half * 0.1 * rand(),
       cz: Math.sin(a) * out,
       rx,
-      ry: rx * 0.88,
+      ry: rx * (0.62 + 0.12 * rand()),
+    });
+  }
+  for (let i = 0; i < 3; i++) {
+    const a = turn + 0.5 + (i / 3) * Math.PI * 2 + (rand() - 0.5) * 0.5;
+    const rx = half * (0.3 + 0.08 * rand());
+    blobs.push({
+      cx: Math.cos(a) * half * 0.4,
+      cy: half * (1.74 + 0.16 * rand()),
+      cz: Math.sin(a) * half * 0.4,
+      rx,
+      ry: rx * 0.76,
     });
   }
   blobs.push({
-    cx: reach * 0.1,
-    cy: reach * 1.92,
-    cz: -reach * 0.06,
-    rx: reach * 0.42,
-    ry: reach * 0.4,
+    cx: half * 0.06,
+    cy: half * 2.1,
+    cz: -half * 0.05,
+    rx: half * 0.32,
+    ry: half * 0.27,
   });
   return blobs;
 }
@@ -255,8 +284,8 @@ function roundCrown(
       if (q0 >= 1.12) continue;
       const steep = 1 / Math.max(0.3, Math.sqrt(Math.max(0, 1 - q0 * q0)));
       // More cards where the skin is steep (its side), a few under the rim
-      const tops = Math.min(5, Math.round(steep * 1.6));
-      const unders = q0 > 0.5 ? Math.min(2, Math.round(steep * 0.6)) : 0;
+      const tops = Math.min(7, Math.round(steep * 2.3));
+      const unders = q0 > 0.4 ? Math.min(3, Math.round(steep * 0.9)) : 0;
       for (let j = 0; j < tops + unders; j++) {
         const under = j >= tops;
         // Fanned out a little from its module, never far
@@ -296,7 +325,10 @@ function roundCrown(
           -0.35 + (rand() - 0.5),
           rand() - 0.5,
         ).addScaledVector(normal, 0.3);
-        const lift = (p.y - low) / (high - low);
+        // Each clump is light on top and shaded under its own rim
+        const lift = under
+          ? 0.1 * ((p.y - low) / (high - low))
+          : Math.min(1, (p.y - (blob.cy - blob.ry * 0.3)) / (blob.ry * 1.3));
         const odd = look.crownOdd !== undefined && rand() < 0.06;
         // The crown's tones run from its lightest to its deepest: the side
         // towards the sun takes the light ones, the far side the deep ones
@@ -326,7 +358,7 @@ function roundCrown(
           normal: soft,
           position: p.clone().addScaledVector(normal, rand() * 0.5),
           quaternion: facing(face, up),
-          size: grow * (2.6 + rand() * 1.1) * (odd ? 0.72 : 1),
+          size: grow * (2.5 + rand() * 1.3) * (odd ? 0.72 : 1),
           tile: tileOf(cell).clone(),
           tone,
           variant: odd
@@ -377,9 +409,9 @@ function roundCrown(
 
 /** The fir's shape: its skin's height at a radius, in tiers. */
 function firShape(reach: number, size: number) {
-  const tiers = size > 40 ? 6 : 5;
-  const base = reach * 0.44;
-  const apex = reach * 2.5;
+  const tiers = size > 40 ? 8 : 7;
+  const base = reach * 0.34;
+  const apex = reach * 2.56;
   const cone = (f: number) =>
     base + (apex - base) * (1 - Math.min(1, f)) ** 1.12;
   return {
@@ -415,7 +447,8 @@ function firCrown(
   const radial = new THREE.Vector3();
   for (const cell of cells) {
     if (!(cell.dark && cell.canopy)) continue;
-    const count = 3 + (rand() < 0.5 ? 1 : 0);
+    // A full, dense tree: several sprays to a module, some tucked under
+    const count = 5 + (rand() < 0.5 ? 1 : 0);
     for (let j = 0; j < count; j++) {
       const a = rand() * Math.PI * 2;
       const d = rand() * 0.9;
@@ -457,13 +490,13 @@ function firCrown(
         normal: radial.clone().multiplyScalar(0.7).addScaledVector(UP, 0.72),
         position,
         quaternion: facing(face, tip),
-        size: grow * (2.3 + rand() * 1.1) * (0.62 + 0.5 * f),
+        size: grow * (2.7 + rand() * 1.3) * (0.66 + 0.5 * f),
         tile: tileOf(cell).clone(),
         tone,
-        variant: Math.floor(rand() * BOUGH_PICTURES),
+        variant: Math.floor(rand() * PICTURES),
       });
       // Snow lying on some of the upper sprays
-      if (j === 0 && rand() < 0.34) {
+      if (j === 0 && rand() < 0.2) {
         snow.push({
           home: [cell.cx, cell.cz],
           normal: UP.clone().multiplyScalar(0.9).addScaledVector(radial, 0.3),
@@ -625,7 +658,11 @@ interface SeasonParts {
   turn: (k: number, t: number) => void;
 }
 
-const SEASON_VIEW = { yaw: 45, pitch: 30, fov: 24, zoom: 1, targetY: 0 };
+const SEASON_VIEW = { yaw: 45, pitch: 30, fov: 22, zoom: 1, targetY: 0 };
+/** How thick the stone slab is, in modules. */
+const SLAB_DEEP = 1.5;
+/** The knitted band on winter's slab, in modules across. */
+const KNIT = 1.5;
 
 export function buildSeasons({
   choice,
@@ -640,10 +677,11 @@ export function buildSeasons({
   const group = new THREE.Group();
   const fixed = functionMask(dark);
   const eyes = finderOrigins(size);
-  const reach = half * 0.58;
+  // The crown is as wide as the code within its border modules
+  const reach = half * 0.86;
   const grow = (size / 29) ** 0.42;
   const seed = Math.floor(rand() * 1_000_000);
-  const blobs = crownBlobs(reach, createRandom(seed + 1));
+  const blobs = crownBlobs(half, createRandom(seed + 1));
 
   // ---- The modules
   const cells: Cell[] = [];
@@ -677,22 +715,45 @@ export function buildSeasons({
   const darks = cells.filter((cell) => cell.dark);
   const underRound = (cell: Cell) =>
     !cell.eye && blobs.some((blob) => footprint(blob, cell.cx, cell.cz) < 1);
-  const underFir = (cell: Cell) => !cell.eye && cell.r < reach * 1.04;
+  const underFir = (cell: Cell) => !cell.eye && cell.r < reach;
 
   // ---- The tile, the dark bed and the paving
   const floor = new THREE.MeshStandardMaterial({
     color: CREAM,
     roughness: 0.94,
   });
-  const tileSide = new THREE.MeshStandardMaterial({
-    color: 0xe4_da_c6,
-    roughness: 0.84,
-  });
-  const trim = new THREE.MeshStandardMaterial({
-    color: 0xcf_c6_b2,
-    roughness: 0.9,
-  });
-  group.add(createTile({ floor, half: tile, side: tileSide, trim }));
+  // The base: at an angle a stone slab no wider than the code (the grass is
+  // its border); as it turns to face you it widens into the quiet zone
+  const slab = new THREE.Group();
+  slab.userData.keep = true;
+  {
+    const top = new THREE.Mesh(
+      new THREE.PlaneGeometry(tile * 2, tile * 2).rotateX(-Math.PI / 2),
+      floor,
+    );
+    top.position.y = 0.001;
+    top.receiveShadow = true;
+    const sides = new THREE.Mesh(
+      new THREE.BoxGeometry(tile * 2, SLAB_DEEP, tile * 2),
+      [0xd9_cf_c8, 0xc6_ba_b2, CREAM, 0xb4_a8_a0, 0xcf_c4_bc, 0xbd_b1_a9].map(
+        (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.9 }),
+      ),
+    );
+    sides.position.y = -SLAB_DEEP / 2 - 0.002;
+    sides.userData.offCode = true;
+    sides.userData.upright = true;
+    const foot = new THREE.Mesh(
+      new THREE.BoxGeometry(tile * 2 + 0.03, SLAB_DEEP * 0.42, tile * 2 + 0.03),
+      new THREE.MeshStandardMaterial({ color: 0xb2_a6_9f, roughness: 0.9 }),
+    );
+    foot.position.y = -SLAB_DEEP * 0.79 - 0.002;
+    foot.userData.offCode = true;
+    foot.userData.upright = true;
+    slab.add(top, sides, foot);
+  }
+  group.add(slab);
+  /** How far the slab reaches past the code at an angle, by season (winter keeps a knitted band) */
+  const marginOf = (id: SeasonId) => (id === "winter" ? KNIT + 0.35 : 0.14);
   const bed = new THREE.MeshStandardMaterial({ roughness: 1 });
   {
     const positions: number[] = [];
@@ -787,22 +848,16 @@ export function buildSeasons({
     const spots: { cell: Cell; tall: number }[] = [];
     for (const cell of darks) {
       if (canopy[indexOf(cell)]) continue;
-      const share = cell.eyeCore
-        ? 1
-        : cell.eye
-          ? 0.7
-          : 0.22 + 0.78 * smoothStep(0.62, 0.96, cell.edge);
+      // A thick hedge on the border modules and in the eyes, thinner inside
+      const border = smoothStep(0.8, 0.93, cell.edge);
+      const share = cell.eye ? 1 : 0.34 + 0.66 * border;
       if (random() > share) continue;
       spots.push({
         cell,
-        tall: cell.eyeCore
-          ? 2.3
-          : cell.eye
-            ? 1.25
-            : 1.05 + 0.8 * smoothStep(0.6, 1, cell.edge),
+        tall: cell.eyeCore ? 3.4 : cell.eye ? 2.7 : 1.7 + 1.5 * border,
       });
     }
-    const each = 3;
+    const each = 5;
     const mesh = new THREE.InstancedMesh(
       new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0),
       blades.material,
@@ -819,28 +874,28 @@ export function buildSeasons({
       const turn = random() * Math.PI;
       for (let j = 0; j < each; j++) {
         const i = s * each + j;
-        const high = tall * grow * (0.75 + random() * 0.5);
+        const high = tall * grow * (0.7 + random() * 0.6);
         euler.set(
-          (random() - 0.5) * 0.3,
+          (random() - 0.5) * 0.5,
           turn + (j / each) * Math.PI + (random() - 0.5) * 0.5,
           0,
           "YXZ",
         );
         matrix.compose(
           new THREE.Vector3(
-            cell.cx + (random() - 0.5) * 0.5,
+            cell.cx + (random() - 0.5) * 0.7,
             0.02,
-            cell.cz + (random() - 0.5) * 0.5,
+            cell.cz + (random() - 0.5) * 0.7,
           ),
           q.setFromEuler(euler),
-          new THREE.Vector3(high * 0.72, high, 1),
+          new THREE.Vector3(high * 0.62, high, 1),
         );
         mesh.setMatrixAt(i, matrix);
         puff.set([0, 1, 0], i * 3);
         variant.set([Math.floor(random() * PICTURES), random()], i * 2);
         tmpColour
           .setHex(pick(look.grass, random))
-          .multiplyScalar(0.82 + 0.3 * random());
+          .multiplyScalar(0.86 + 0.24 * random());
         mesh.setColorAt(i, tmpColour);
       }
     }
@@ -934,7 +989,7 @@ export function buildSeasons({
     const euler = new THREE.Euler();
     for (let i = 0; i < count; i++) {
       const a = random() * Math.PI * 2;
-      const d = reach * (0.15 + 1.15 * random() ** 0.8);
+      const d = reach * (0.08 + 0.92 * random() ** 0.8);
       const s = grow * (0.5 + random() * 0.4);
       euler.set((random() - 0.5) * 0.3, random() * Math.PI * 2, 0, "YXZ");
       matrix.compose(
@@ -966,12 +1021,12 @@ export function buildSeasons({
       color: 0x3a_30_28,
       depthWrite: false,
       map: shadeTexture(),
-      opacity: 0.38,
+      opacity: 0.22,
       transparent: true,
     }),
   );
-  shade.position.set(reach * 0.12, 0.06, -reach * 0.1);
-  shade.scale.setScalar(reach * 2.9);
+  shade.position.set(reach * 0.1, 0.06, -reach * 0.08);
+  shade.scale.setScalar(reach * 2.3);
   shade.renderOrder = 1;
   shade.userData.keep = true;
   group.add(shade);
@@ -1035,8 +1090,8 @@ export function buildSeasons({
     // The trunk and its limbs, each reaching into a clump
     const wood = new THREE.Group();
     const bark = barkTexture(id === "summer" ? "birch" : "bark");
-    const trunkHeight = reach * 1.34;
-    const trunkRadius = Math.max(0.8, size * 0.034);
+    const trunkHeight = half * 1.36;
+    const trunkRadius = Math.max(0.85, size * 0.036);
     bark.repeat.set(2, Math.max(1, Math.round(trunkHeight / 5)));
     const barkTone = new THREE.MeshStandardMaterial({
       color: look.trunk,
@@ -1050,13 +1105,13 @@ export function buildSeasons({
     trunk.castShadow = true;
     trunk.receiveShadow = true;
     wood.add(trunk);
-    for (const blob of blobs.slice(1, 7)) {
+    for (const blob of blobs.slice(1, 6)) {
       wood.add(
         limb(
-          new THREE.Vector3(0, trunkHeight * (0.56 + 0.2 * random()), 0),
-          new THREE.Vector3(blob.cx * 0.85, blob.cy * 0.96, blob.cz * 0.85),
-          trunkRadius * 0.42,
-          trunkRadius * 0.14,
+          new THREE.Vector3(0, trunkHeight * (0.46 + 0.12 * random()), 0),
+          new THREE.Vector3(blob.cx * 0.8, blob.cy * 0.98, blob.cz * 0.8),
+          trunkRadius * 0.4,
+          trunkRadius * 0.13,
           barkTone,
         ),
       );
@@ -1120,18 +1175,48 @@ export function buildSeasons({
       new THREE.Vector3(cell.cx, shape.skin(cell.r).y + 0.5, cell.cz);
     return { look, marks, parts, random, shape, up };
   })();
+  // The garland: small warm lights on a line winding down the tree
+  const garland: THREE.Vector3[] = [];
+  {
+    const turns = size > 40 ? 8 : 6.5;
+    const steps = Math.round(turns * 26);
+    for (let i = 0; i <= steps; i++) {
+      // Even along its length: the line is longer low down, where it is wide
+      const f = 0.05 + 0.93 * Math.sqrt(i / steps);
+      const a = f * turns * Math.PI * 2;
+      const r = reach * f;
+      // Lying on the boughs: it dips a little between them
+      const y =
+        firPlan.shape.skin(r * 0.94).y + 0.5 + 0.4 * Math.sin(a * 5) * f;
+      garland.push(
+        new THREE.Vector3(
+          Math.cos(a) * r * 0.94,
+          y,
+          Math.sin(a) * r * 0.94,
+        ),
+      );
+    }
+  }
   const lightSpots = firPlan.marks.placed.filter((m) => m.kind === "dot");
-  const lightsFrom = lightSpots.map((m) => firPlan.up(m.cell));
-  const lightsTo = lightSpots.map(
-    (m) => new THREE.Vector3(m.cell.cx, 0.12, m.cell.cz),
-  );
+  const lightsFrom = [
+    ...garland.filter((_, i) => i % 2 === 0),
+    ...lightSpots.map((m) => firPlan.up(m.cell)),
+  ];
+  const starAt = firPlan.shape.apex + grow * 1.7;
+  let winterBand: {
+    knitted: THREE.Group;
+    veil: THREE.MeshBasicMaterial;
+  } | null = null;
 
-  const winterSeason = (lights: ReturnType<typeof createTwinkle> | null) => {
+  const winterSeason = (
+    lights: ReturnType<typeof createTwinkle> | null,
+    glow: ReturnType<typeof createTwinkle> | null,
+  ) => {
     const { look, marks, parts, random, shape, up } = firPlan;
     const canopy = canopyOf.winter;
     for (const cell of cells) cell.canopy = canopy[indexOf(cell)] === true;
     const tileOf = (cell: Cell) => tones.winter[indexOf(cell)] as THREE.Color;
-    const boughCards = foliageMaterial(cardTexture("bough"), state, "card");
+    const boughCards = foliageMaterial(needleAtlas(), state, "card");
     const snowCards = foliageMaterial(snowAtlas(), state, "card", 0.5);
     const fir = firCrown(cells, reach, look, size, random, tileOf);
 
@@ -1150,10 +1235,10 @@ export function buildSeasons({
       const mz = eye.y + 3.5 - half;
       const out = new THREE.Vector3(cell.cx - mx, 0, cell.cz - mz).normalize();
       const along = new THREE.Vector3(-out.z, 0, out.x);
-      for (let j = 0; j < 2; j++) {
+      for (let j = 0; j < 3; j++) {
         const tip = along
           .clone()
-          .multiplyScalar(j === 0 ? 1 : -1)
+          .multiplyScalar(j === 1 ? -1 : 1)
           .addScaledVector(out, (random() - 0.5) * 0.8)
           .addScaledVector(UP, 0.25)
           .normalize();
@@ -1162,7 +1247,7 @@ export function buildSeasons({
           normal: UP.clone().addScaledVector(out, 0.3),
           position: new THREE.Vector3(
             cell.cx + (random() - 0.5) * 0.4,
-            0.45 + random() * 0.5,
+            0.5 + random() * 0.8,
             cell.cz + (random() - 0.5) * 0.4,
           ),
           quaternion: facing(
@@ -1171,12 +1256,12 @@ export function buildSeasons({
             ),
             tip,
           ),
-          size: grow * (1.9 + random() * 0.7),
+          size: grow * (2.5 + random() * 0.9),
           tile: tileOf(cell).clone(),
           tone: new THREE.Color(pick(look.crown, random)).multiplyScalar(
             0.8 + 0.3 * random(),
           ),
-          variant: Math.floor(random() * BOUGH_PICTURES),
+          variant: Math.floor(random() * PICTURES),
         });
       }
     }
@@ -1205,7 +1290,7 @@ export function buildSeasons({
     });
     const trunkRadius = Math.max(0.7, size * 0.03);
     const trunk = new THREE.Mesh(
-      trunkGeometry(shape.base + reach * 0.5, trunkRadius, 0),
+      trunkGeometry(shape.base + reach * 0.6, trunkRadius, 0),
       barkTone,
     );
     trunk.castShadow = true;
@@ -1216,7 +1301,9 @@ export function buildSeasons({
     const papers = [
       [0xc8_2a_30, 0xf2_d0_6a],
       [0x2a_62_b8, 0xf4_f0_e6],
+      [0xd8_3a_6a, 0xf2_d0_6a],
       [0xe8_e2_d4, 0xc8_2a_30],
+      [0x2a_a8_98, 0xf4_f0_e6],
       [0xd8_9a_20, 0x2a_6e_42],
     ] as const;
     for (const [i, eye] of eyes.entries()) {
@@ -1224,19 +1311,20 @@ export function buildSeasons({
         number,
         number,
       ];
-      const box = giftBox(2.5, 1.9, paper, ribbon);
+      const box = giftBox(3.3 * grow, 2.7 * grow, paper, ribbon);
       box.position.set(eye.x + 3.5 - half, 0.02, eye.y + 3.5 - half);
       box.rotation.y = 0.2 + i * 0.5;
       boxes.add(box);
     }
-    for (let i = 0; i < 4; i++) {
-      const a = 0.6 + i * 1.7 + random() * 0.5;
-      const d = trunkRadius + grow * (1.6 + random() * 1.2);
+    // Several sizes under the tree, the larger ones further out
+    for (let i = 0; i < 8; i++) {
+      const a = 0.6 + i * 2.4 + random() * 0.5;
+      const d = reach * (0.5 + ((i * 5) % 8) * 0.075);
       const [paper, ribbon] = papers[(i + 1) % papers.length] as readonly [
         number,
         number,
       ];
-      const w = grow * (1.3 + random() * 0.6);
+      const w = grow * (1.1 + ((i * 5) % 8) * 0.2 + random() * 0.4);
       const box = giftBox(w, w * (0.6 + random() * 0.4), paper, ribbon);
       box.position.set(Math.cos(a) * d, 0.02, Math.sin(a) * d);
       box.rotation.y = random() * Math.PI;
@@ -1248,14 +1336,14 @@ export function buildSeasons({
     const star = new THREE.Mesh(
       starGeometry(),
       new THREE.MeshStandardMaterial({
-        color: 0xf6_c2_3a,
-        emissive: 0x7a_52_08,
-        roughness: 0.4,
+        color: 0xff_d2_4a,
+        emissive: 0xc8_86_10,
+        roughness: 0.35,
       }),
     );
-    star.position.y = shape.apex + grow * 1.1;
+    star.position.y = shape.apex + grow * 1.7;
     star.rotation.y = (SEASON_VIEW.yaw * Math.PI) / 180;
-    star.scale.setScalar(grow * 1.5);
+    star.scale.setScalar(grow * 2.3);
     star.castShadow = true;
     wood.add(star);
 
@@ -1266,8 +1354,8 @@ export function buildSeasons({
       );
       const material = new THREE.MeshStandardMaterial({
         color: hex,
-        metalness: 0.25,
-        roughness: 0.28,
+        metalness: 0.45,
+        roughness: 0.16,
       });
       const mesh = new THREE.InstancedMesh(
         new THREE.SphereGeometry(1, 16, 12),
@@ -1281,23 +1369,51 @@ export function buildSeasons({
       return { mesh, mine };
     });
 
-    // A thin border, winter's only
-    const line = quietHalf(size) + 0.8;
-    const border = new THREE.MeshStandardMaterial({
-      color: 0xb9_cf_c2,
-      roughness: 0.9,
+    // The garland's wire: a thin line winding down the tree under its lights
+    const wire = new THREE.Mesh(
+      new THREE.TubeGeometry(
+        new THREE.CatmullRomCurve3(garland.map((g) => g.clone())),
+        garland.length * 2,
+        0.04 * grow,
+        4,
+      ),
+      new THREE.MeshStandardMaterial({ color: 0xd9_b8_5c, roughness: 0.5 }),
+    );
+    wood.add(wire);
+
+    // A knitted band on the slab's edge, winter's only: it rides the slab
+    // out as the scene faces you and pales there, clear of the quiet zone
+    const from = (half + marginOf("winter")) / tile;
+    const across = KNIT / from;
+    const knit = knitTexture("#c8323a", "#2f7d52");
+    knit.repeat.set(Math.round((tile * 2) / (across * 2)), 1);
+    const band = new THREE.MeshStandardMaterial({ map: knit, roughness: 0.9 });
+    const veil = new THREE.MeshBasicMaterial({
+      color: CREAM,
+      opacity: 0,
+      transparent: true,
     });
-    for (const [w, d, x, z] of [
-      [line * 2 + 0.07, 0.07, 0, -line],
-      [line * 2 + 0.07, 0.07, 0, line],
-      [0.07, line * 2 + 0.07, -line, 0],
-      [0.07, line * 2 + 0.07, line, 0],
-    ] as const) {
-      const rule = new THREE.Mesh(new THREE.BoxGeometry(w, 0.03, d), border);
-      rule.position.set(x, 0.015, z);
-      rule.userData.offCode = true;
-      parts.add(rule);
+    const knitted = new THREE.Group();
+    for (let side = 0; side < 4; side++) {
+      const arm = new THREE.Group();
+      arm.rotation.y = (side * Math.PI) / 2;
+      for (const [material, y] of [
+        [band, 0.004],
+        [veil, 0.007],
+      ] as const) {
+        const strip = new THREE.Mesh(
+          new THREE.PlaneGeometry(tile * 2, across).rotateX(-Math.PI / 2),
+          material,
+        );
+        strip.position.set(0, y, tile - across / 2 - 0.1 / from);
+        strip.receiveShadow = true;
+        arm.add(strip);
+      }
+      knitted.add(arm);
     }
+    knitted.visible = false;
+    slab.add(knitted);
+    winterBand = { knitted, veil };
 
     const matrix = new THREE.Matrix4();
     const p = new THREE.Vector3();
@@ -1318,7 +1434,7 @@ export function buildSeasons({
           part.visible = standing;
           part.scale.y = Math.max(0.001, 1 - k);
         }
-        const big = grow * 0.62;
+        const big = grow * 0.9;
         for (const { mesh, mine } of balls) {
           mesh.visible = t < 0.995;
           for (const [i, m] of mine.entries()) {
@@ -1340,11 +1456,15 @@ export function buildSeasons({
             .copy(material.userData.own as THREE.Color)
             .lerp(stoneTone, stone.uStone.value);
         }
-        lights?.move((i, out) =>
-          out
-            .copy(lightsFrom[i] as THREE.Vector3)
-            .lerp(lightsTo[i] as THREE.Vector3, k),
-        );
+        veil.opacity = 0.5 * smoothStep(0.45, 0.95, t);
+        veil.visible = veil.opacity > 0.01;
+        // The lights come down with the tree (the stage fades them as it turns)
+        lights?.move((i, out) => {
+          out.copy(lightsFrom[i] as THREE.Vector3);
+          out.y *= 1 - k;
+          return out;
+        });
+        glow?.move((_, out) => out.set(0, starAt * (1 - k), 0));
       },
     };
     return parts_;
@@ -1353,30 +1473,33 @@ export function buildSeasons({
   // ---- The air, every season's made now (the stage takes its list once)
   const air: Partial<Record<SeasonId, Ambience[]>> = {};
   let lights: ReturnType<typeof createTwinkle> | null = null;
+  let glow: ReturnType<typeof createTwinkle> | null = null;
   let butterflies: {
     group: THREE.Group;
     frame: (time: number) => void;
   } | null = null;
   const firTop = firShape(reach, size).apex;
+  const tallest = Math.max(top, firTop);
   if (motion) {
-    const box = { bottom: 0.2, height: top * 1.2, width: tile * 1.7 };
+    // Across the whole stage, not just over the slab
+    const box = { bottom: -half * 1.4, height: tallest * 1.5 + half * 1.4, width: half * 9 };
     air.spring = [
       createDrift({
         ...box,
         colours: LOOKS.spring.fallen,
-        count: Math.round(size * 1.3),
-        fall: [0.9, 1.7],
+        count: Math.round(size * 5),
+        fall: [1.6, 3.2],
         shape: "petal",
-        size: 0.62 * grow,
-        sway: 1.1,
+        size: 0.8 * grow,
+        sway: 1.6,
       }),
     ];
     air.summer = [
       createDrift({
         ...box,
         colours: [0xff_ff_ff, 0xf6_f2_e0],
-        count: Math.round(size * 0.6),
-        fall: [0.3, 0.7],
+        count: Math.round(size * 2.2),
+        fall: [0.5, 1.2],
         opacity: 0.8,
         shape: "seed",
         size: 0.85 * grow,
@@ -1388,8 +1511,8 @@ export function buildSeasons({
       createDrift({
         ...box,
         colours: [0x7e_92_a8, 0x94_a6_ba],
-        count: Math.round(size * 2.4),
-        fall: [17, 23],
+        count: Math.round(size * 9),
+        fall: [26, 34],
         opacity: 0.42,
         seed: 43,
         shape: "streak",
@@ -1400,36 +1523,58 @@ export function buildSeasons({
       createDrift({
         ...box,
         colours: LOOKS.autumn.fallen,
-        count: Math.round(size * 0.9),
-        fall: [1.1, 2],
+        count: Math.round(size * 3.4),
+        fall: [2, 3.8],
         shape: "leaf",
-        size: 0.9 * grow,
-        sway: 1.2,
+        size: 1.1 * grow,
+        sway: 1.7,
       }),
     ];
     lights = createTwinkle(
       lightsFrom,
       [0xff_d0_7a, 0xff_e6_a8, 0xff_b8_5a],
-      0.8 * grow,
+      1.7 * grow,
+      true,
+    );
+    // The star's glow
+    glow = createTwinkle(
+      [new THREE.Vector3(0, starAt, 0)],
+      [0xff_c8_3a],
+      12 * grow,
+      "soft",
     );
     air.winter = [
       createDrift({
         ...box,
-        colours: [0xff_ff_ff],
-        count: Math.round(size * 5),
-        fall: [1, 2.1],
-        height: firTop * 1.15,
+        colours: [0xff_ff_ff, 0xd4_e2_ee, 0xc2_d6_e6],
+        count: Math.round(size * 16),
+        fall: [1.6, 3.4],
         shape: "flake",
-        size: 0.42 * grow,
+        size: 0.5 * grow,
         spin: 0,
-        sway: 0.5,
+        sway: 0.9,
       }),
+      // A few large soft flakes close to the eye, out of focus
+      createDrift({
+        ...box,
+        colours: [0xc6_da_e8, 0xd8_e6_f0],
+        count: 18,
+        fall: [2.2, 3.6],
+        front: true,
+        opacity: 0.42,
+        seed: 47,
+        shape: "soft",
+        size: 3.4 * grow,
+        spin: 0,
+        sway: 1.4,
+      }),
+      glow,
       lights,
     ];
     for (const list of Object.values(air)) {
       for (const effect of list) group.add(effect.object);
     }
-    butterflies = createButterflies(reach, top, grow);
+    butterflies = createButterflies(reach, top * 0.9, grow);
     group.add(butterflies.group);
   }
 
@@ -1445,7 +1590,7 @@ export function buildSeasons({
     if (!parts) {
       parts =
         id === "winter"
-          ? winterSeason(lights)
+          ? winterSeason(lights, glow)
           : roundSeason(id, SEASON_IDS.indexOf(id));
       living.add(parts.group);
       built[id] = parts;
@@ -1455,6 +1600,11 @@ export function buildSeasons({
 
   let season: SeasonId = "spring";
   let turned = 0;
+  /** The slab's width at a turn, as a share of the faced tile's */
+  const slabScale = (t: number) => {
+    const from = (half + marginOf(season)) / tile;
+    return from + (1 - from) * smoothStep(0.2, 0.86, t);
+  };
   const bedTone = new THREE.Color();
   const onTurn = (t: number) => {
     turned = t;
@@ -1466,8 +1616,10 @@ export function buildSeasons({
     state.uPuff.value = 1 - smoothStep(0.3, 0.9, t);
     state.uSway.value = motion ? 1 - smoothStep(0.1, 0.7, t) : 0;
     bed.color.copy(bedTone).lerp(stone.uStoneA.value, stone.uStone.value);
+    const wide = slabScale(t);
+    slab.scale.set(wide, 1, wide);
     parts.turn(k, t);
-    const shaded = 0.38 * (1 - smoothStep(0.1, 0.6, t));
+    const shaded = 0.22 * (1 - smoothStep(0.1, 0.6, t));
     (shade.material as THREE.MeshBasicMaterial).opacity = shaded;
     shade.visible = shaded > 0.005;
     if (butterflies) {
@@ -1483,6 +1635,8 @@ export function buildSeasons({
       ? (options.colour as SeasonId)
       : "spring";
     const look = LOOKS[season];
+    state.uTip.value.setHex(look.tip);
+    state.uTipMix.value = look.tipMix;
     for (const id of SEASON_IDS) {
       const parts = id === season ? seasonOf(id) : built[id];
       if (parts) parts.group.visible = id === season;
@@ -1492,6 +1646,7 @@ export function buildSeasons({
       paving.setColorAt(i, tones[season][indexOf(cell)] as THREE.Color);
     }
     if (paving.instanceColor) paving.instanceColor.needsUpdate = true;
+    if (winterBand) winterBand.knitted.visible = season === "winter";
     stone.uStoneA.value.setHex(look.stone[0]);
     stone.uStoneB.value.setHex(look.stone[1]);
     deepen(bedTone.setHex(look.ground[1] as number), TILE_MAX - 0.04);
@@ -1506,23 +1661,25 @@ export function buildSeasons({
     group.userData.effects = Object.values(air).flat();
   }
 
-  const tallest = Math.max(top, firTop);
+  // The view keeps the slab and the whole tree in the middle with room
+  // round them: the slab about two fifths of a wide stage, the tree's top
+  // near its top fifth
+  const roomy = half * 1.62;
   group.userData.framePoints = [
-    new THREE.Vector3(0, tallest + 0.6, 0),
-    new THREE.Vector3(reach * 1.15, tallest * 0.72, 0),
-    new THREE.Vector3(-reach * 1.15, tallest * 0.72, 0),
+    new THREE.Vector3(0, tallest * 1.24, 0),
+    new THREE.Vector3(0, -half * 0.5, 0),
     ...[
       [1, 1],
       [1, -1],
       [-1, 1],
       [-1, -1],
     ].flatMap(([sx, sz]) => [
-      new THREE.Vector3((sx as number) * tile, 1.2, (sz as number) * tile),
-      new THREE.Vector3((sx as number) * tile, -SLAB, (sz as number) * tile),
+      new THREE.Vector3((sx as number) * roomy, 0, (sz as number) * roomy),
     ]),
   ];
-  group.userData.radius = tile * Math.SQRT2;
+  group.userData.radius = Math.max(tile * Math.SQRT2, tallest * 1.1);
   group.userData.faceRadius = tile;
+  group.userData.footprint = (t: number) => tile * slabScale(t);
   /** For checks: each season's cards, built on demand */
   group.userData.seasonFoliage = (id: SeasonId) => seasonOf(id).foliage;
   group.userData.applyOptions({ colour: choice?.colour ?? "spring" });
@@ -1639,8 +1796,9 @@ export const seasons: SceneDefinition = {
   snow: 0,
   hero: {
     calm: true,
-    soft: true,
-    turnSeconds: 0.9,
+    spin: 13,
+    turnBlur: 16,
+    turnSeconds: 1,
     environment: 0.5,
     exposure: 1,
     light: { sunAngled: 2.2, sunFaced: 1.02, skyAngled: 0.6, skyFaced: 0.36 },

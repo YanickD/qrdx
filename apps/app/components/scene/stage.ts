@@ -354,6 +354,8 @@ interface Content {
   floorY: number;
   /** The frame it was built with ("" for a scene's own) */
   frame: string;
+  /** The base's half width at a turn, where it changes (the floor's shadow follows it) */
+  footprint?: (t: number) => number;
   framePoints: THREE.Vector3[];
   group: THREE.Group;
   /** The code's half width with the stage's quiet zone (older scenes' framing) */
@@ -433,6 +435,7 @@ function buildContent(
     effects,
     faceRadius: (parts.userData.faceRadius as number | undefined) ?? half,
     floorY: Number.isFinite(bounds.min.y) ? bounds.min.y : 0,
+    footprint: parts.userData.footprint as Content["footprint"],
     frame: choice?.frame ?? "",
     framePoints,
     group,
@@ -599,10 +602,19 @@ export function createStage(
   // A soft blur in the middle of a turn (none at rest; off with reduced
   // motion), so the swing reads as motion and lands crisp
   let blur: ShaderPass | null = null;
+  const fineBlur: ShaderPass[] = [];
   if (motion) {
     blur = new ShaderPass(SWING_BLUR);
     blur.enabled = false;
     composer.addPass(blur);
+    // Two finer passes for a scene's strong blur: each fills the gaps
+    // between the taps of the one before
+    for (let i = 0; i < 2; i++) {
+      const pass = new ShaderPass(SWING_BLUR);
+      pass.enabled = false;
+      composer.addPass(pass);
+      fineBlur.push(pass);
+    }
   }
   composer.addPass(new OutputPass());
   const finish = new ShaderPass(FINISH);
@@ -763,7 +775,9 @@ export function createStage(
     const distance = radius / Math.min(tanV, tanV * aspect);
     camera.fov = fov;
     camera.aspect = aspect;
-    camera.rotation.set(-pitch * DEG, yaw * DEG, 0, "YXZ");
+    // A scene's small spin: the picture rolls in its plane and comes back
+    const roll = (hero?.spin ?? 0) * Math.sin(Math.PI * t);
+    camera.rotation.set(-pitch * DEG, yaw * DEG, roll * DEG, "YXZ");
     const view = new THREE.Vector3(0, 0, -1).applyEuler(camera.rotation);
     const aimAt = hero
       ? angledView.target.clone().lerp(new THREE.Vector3(0, 0, 0), t)
@@ -799,15 +813,31 @@ export function createStage(
       0.62 * Math.max(place.sy, (place.sx * viewport.width) / viewport.height);
     studioUniforms.uHorizon.value = (place.ty + 1) / 2 - 0.02 * place.sy;
     floorUniforms.uFaced.value = t;
+    floorUniforms.uHalf.value = content.footprint?.(t) ?? content.faceRadius;
     finish.uniforms.uLift.value = FACED_LIFT * smooth(0.6, 1, t);
     if (blur) {
       const amount = Math.sin(Math.PI * t);
-      blur.uniforms.uAmount.value = amount * 2.2;
-      blur.uniforms.uTexel.value.set(
+      const strong = hero?.turnBlur ?? 0;
+      // A strong blur is given in pixels on a frame 900 high: the widest
+      // pass takes two thirds of it, the finer ones a third of the last
+      const wide =
+        strong > 0
+          ? (strong * 0.66 * viewport.height * pixelRatio) / 900
+          : 2.2;
+      const texel = [
         1 / Math.max(1, viewport.width * pixelRatio),
         1 / Math.max(1, viewport.height * pixelRatio),
-      );
-      blur.enabled = amount > 0.02 && (!hero?.calm || hero.soft === true);
+      ] as const;
+      blur.uniforms.uAmount.value = amount * wide;
+      blur.uniforms.uTexel.value.set(...texel);
+      blur.enabled =
+        amount > 0.02 && (!hero?.calm || hero.soft === true || strong > 0);
+      for (const [i, pass] of fineBlur.entries()) {
+        const fine = amount * wide * (i === 0 ? 0.34 : 0.12);
+        pass.uniforms.uAmount.value = fine;
+        pass.uniforms.uTexel.value.set(...texel);
+        pass.enabled = strong > 0 && fine > 0.3;
+      }
     }
     if (hero?.ao) {
       // Gone well before the view turns orthographic (the pass stays on the

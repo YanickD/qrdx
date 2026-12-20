@@ -110,7 +110,7 @@ function blossom(
   context.translate(x, y);
   context.rotate(turn);
   // The shade it throws on what lies under it
-  context.fillStyle = "rgba(110,48,70,0.4)";
+  context.fillStyle = "rgba(168,150,160,0.34)";
   context.beginPath();
   context.arc(2, 3, radius * 1.02, 0, Math.PI * 2);
   context.fill();
@@ -118,8 +118,8 @@ function blossom(
     context.save();
     context.rotate((k / 5) * Math.PI * 2);
     const petal = context.createLinearGradient(0, 0, 0, -radius);
-    petal.addColorStop(0, grey(tone - 52));
-    petal.addColorStop(0.45, grey(tone - 12));
+    petal.addColorStop(0, grey(tone - 30));
+    petal.addColorStop(0.45, grey(tone - 8));
     petal.addColorStop(1, grey(tone + 8));
     context.fillStyle = petal;
     context.beginPath();
@@ -145,8 +145,8 @@ function blossom(
   }
   // The heart: deeper, with a few pale stamens
   const heart = context.createRadialGradient(0, 0, 0, 0, 0, radius * 0.34);
-  heart.addColorStop(0, "rgba(206,92,112,0.95)");
-  heart.addColorStop(1, "rgba(206,92,112,0)");
+  heart.addColorStop(0, "rgba(236,150,172,0.9)");
+  heart.addColorStop(1, "rgba(236,150,172,0)");
   context.fillStyle = heart;
   context.beginPath();
   context.arc(0, 0, radius * 0.34, 0, Math.PI * 2);
@@ -325,6 +325,70 @@ export function leafAtlas(broad = false): THREE.CanvasTexture {
   });
 }
 
+/**
+ * A fir's bough: four sprays of needles, from the card's foot up. A stem
+ * with side twigs, each lined with short needles on both sides, the ones
+ * nearer the tip lighter.
+ */
+export function needleAtlas(): THREE.CanvasTexture {
+  return atlas((context, picture, random) => {
+    context.lineCap = "round";
+    const twig = (
+      x0: number,
+      y0: number,
+      angle: number,
+      long: number,
+      tone: number,
+    ) => {
+      const steps = Math.max(5, Math.round(long / 7));
+      const dx = Math.cos(angle);
+      const dy = Math.sin(angle);
+      context.strokeStyle = grey(tone - 70);
+      context.lineWidth = 2.4;
+      context.beginPath();
+      context.moveTo(x0, y0);
+      context.lineTo(x0 + dx * long, y0 + dy * long);
+      context.stroke();
+      for (let k = 0; k <= steps; k++) {
+        const f = k / steps;
+        const x = x0 + dx * long * f;
+        const y = y0 + dy * long * f;
+        const needle = (13 + random() * 6) * (1 - 0.45 * f);
+        for (const side of [-1, 1]) {
+          const a = angle + side * (0.62 + random() * 0.3);
+          context.strokeStyle = grey(
+            tone - 34 + f * 40 + random() * 34 + (side < 0 ? 10 : -6),
+          );
+          context.lineWidth = 2.9 + random() * 1.1;
+          context.beginPath();
+          context.moveTo(x, y);
+          context.lineTo(x + Math.cos(a) * needle, y + Math.sin(a) * needle);
+          context.stroke();
+        }
+      }
+    };
+    const lean = (random() - 0.5) * 0.24;
+    const up = -Math.PI / 2 + lean;
+    const twigs = 4 + (picture % 2);
+    // Side twigs first, the lowest longest; the stem over them
+    for (let k = 0; k < twigs; k++) {
+      const f = (k + 0.4) / twigs;
+      const x = 128 + Math.cos(up) * 200 * f;
+      const y = 244 + Math.sin(up) * 200 * f;
+      for (const side of [-1, 1]) {
+        twig(
+          x,
+          y,
+          up + side * (0.7 + 0.25 * random() + picture * 0.05),
+          (98 - 52 * f) * (0.85 + random() * 0.3),
+          176 + f * 30,
+        );
+      }
+    }
+    twig(128, 246, up, 226, 206);
+  });
+}
+
 /** Grass: four tufts of curved blades, deeper at the foot, pale at the tips. */
 export function bladeAtlas(): THREE.CanvasTexture {
   return atlas(
@@ -448,6 +512,9 @@ export interface FoliageState {
   /** 0 at an angle: the painted card. 1 facing you: a plain square in its tile's tone */
   uTidy: { value: number };
   uTime: { value: number };
+  /** The tint a blade's tip takes (the season's), and how much of it */
+  uTip: { value: THREE.Color };
+  uTipMix: { value: number };
 }
 
 export const foliageState = (): FoliageState => ({
@@ -455,6 +522,8 @@ export const foliageState = (): FoliageState => ({
   uSway: { value: 0 },
   uTidy: { value: 0 },
   uTime: { value: 0 },
+  uTip: { value: new THREE.Color(0xff_ff_ff) },
+  uTipMix: { value: 0 },
 });
 
 /**
@@ -477,13 +546,14 @@ export function foliageMaterial(
 	float swayPhase = aVar.y * 6.2831;
 	float gust = sin(uTime * 0.9 + instanceMatrix[3].x * 0.31 + instanceMatrix[3].z * 0.23);
 	float flutter = sin(uTime * 2.3 + swayPhase + position.x * 3.0);
-	transformed.x += (gust * 0.03 + flutter * 0.012) * uSway;
-	transformed.z += flutter * 0.05 * (uv.y - 0.3) * uSway;`
+	transformed.x += (gust * 0.075 + flutter * 0.028) * uSway;
+	transformed.y += gust * 0.03 * uSway;
+	transformed.z += flutter * 0.1 * (uv.y - 0.3) * uSway;`
       : `
 	float swayPhase = aVar.y * 6.2831;
 	float gust = sin(uTime * 1.1 + instanceMatrix[3].x * 0.37 + instanceMatrix[3].z * 0.29);
 	float flutter = sin(uTime * 2.7 + swayPhase);
-	transformed.x += (gust * 0.1 + flutter * 0.035) * uv.y * uv.y * uSway;`;
+	transformed.x += (gust * 0.2 + flutter * 0.06) * uv.y * uv.y * uSway;`;
   const vertex = (shader: { uniforms: object; vertexShader: string }) => {
     Object.assign(shader.uniforms, state);
     shader.vertexShader = shader.vertexShader
@@ -520,7 +590,7 @@ export function foliageMaterial(
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "#include <common>",
-        "#include <common>\nuniform float uTidy;\nvarying vec3 vTile;",
+        "#include <common>\nuniform float uTidy;\nuniform vec3 uTip;\nuniform float uTipMix;\nvarying vec3 vTile;",
       )
       .replace(
         "#include <map_fragment>",
@@ -529,7 +599,9 @@ export function foliageMaterial(
       )
       .replace(
         "#include <color_fragment>",
-        "#include <color_fragment>\n\tdiffuseColor.rgb = mix(diffuseColor.rgb, vTile, uTidy);",
+        kind === "blade"
+          ? "#include <color_fragment>\n\tdiffuseColor.rgb = mix(diffuseColor.rgb, uTip, uTipMix * smoothstep(0.42, 0.95, vMapUv.y));\n\tdiffuseColor.rgb = mix(diffuseColor.rgb, vTile, uTidy);"
+          : "#include <color_fragment>\n\tdiffuseColor.rgb = mix(diffuseColor.rgb, vTile, uTidy);",
       )
       .replace(
         "#include <normal_fragment_begin>",
@@ -750,14 +822,37 @@ export function pavingMaterial(stone: {
   return material;
 }
 
-type Shape = "dot" | "flake" | "leaf" | "petal" | "seed" | "streak";
+type Shape =
+  | "dot"
+  | "flake"
+  | "glow"
+  | "leaf"
+  | "petal"
+  | "seed"
+  | "soft"
+  | "streak";
 
 function sprite(shape: Shape): THREE.CanvasTexture {
   const texture = paintTexture(64, 64, (context) => {
     context.clearRect(0, 0, 64, 64);
     context.fillStyle = "#fff";
     context.strokeStyle = "#fff";
-    if (shape === "dot" || shape === "flake") {
+    if (shape === "glow" || shape === "soft") {
+      // A light's bright heart in a wide soft halo, or a flake out of focus
+      const soft = context.createRadialGradient(32, 32, 0, 32, 32, 31);
+      if (shape === "glow") {
+        soft.addColorStop(0, "rgba(255,255,255,1)");
+        soft.addColorStop(0.16, "rgba(255,255,255,0.95)");
+        soft.addColorStop(0.3, "rgba(255,255,255,0.34)");
+        soft.addColorStop(1, "rgba(255,255,255,0)");
+      } else {
+        soft.addColorStop(0, "rgba(255,255,255,0.7)");
+        soft.addColorStop(0.55, "rgba(255,255,255,0.5)");
+        soft.addColorStop(1, "rgba(255,255,255,0)");
+      }
+      context.fillStyle = soft;
+      context.fillRect(0, 0, 64, 64);
+    } else if (shape === "dot" || shape === "flake") {
       const soft = context.createRadialGradient(32, 32, 0, 32, 32, 30);
       soft.addColorStop(0, "rgba(255,255,255,1)");
       soft.addColorStop(
@@ -820,6 +915,7 @@ export function createDrift({
   colours,
   count,
   fall,
+  front = false,
   height,
   opacity = 0.9,
   seed = 41,
@@ -834,6 +930,8 @@ export function createDrift({
   count: number;
   /** Slowest and fastest fall, modules a second */
   fall: readonly [number, number];
+  /** Drawn over everything, as if close to the eye */
+  front?: boolean;
   height: number;
   opacity?: number;
   seed?: number;
@@ -864,6 +962,7 @@ export function createDrift({
   geometry.setAttribute("seed", new THREE.BufferAttribute(seeds, 4));
   geometry.setAttribute("tint", new THREE.BufferAttribute(tints, 3));
   const material = new THREE.ShaderMaterial({
+    depthTest: !front,
     depthWrite: false,
     transparent: true,
     uniforms: {
@@ -920,7 +1019,9 @@ export function createDrift({
       }
     `,
   });
-  return ambience(new THREE.Points(geometry, material), material);
+  const points = new THREE.Points(geometry, material);
+  if (front) points.renderOrder = 6;
+  return ambience(points, material);
 }
 
 /**
@@ -932,6 +1033,7 @@ export function createTwinkle(
   places: readonly THREE.Vector3[],
   colours: readonly number[],
   size: number,
+  halo: boolean | "soft" = false,
 ): Ambience & { move: (at: (i: number, out: THREE.Vector3) => void) => void } {
   const rand = createRandom(53);
   const count = places.length;
@@ -954,7 +1056,9 @@ export function createTwinkle(
     depthWrite: false,
     transparent: true,
     uniforms: {
-      uMap: { value: sprite("dot") },
+      uMap: {
+        value: sprite(halo === "soft" ? "soft" : halo ? "glow" : "dot"),
+      },
       uOpacity: { value: 1 },
       uScale: { value: 1 },
       uSize: { value: size },
@@ -1029,4 +1133,40 @@ function ambience(
       (material.uniforms.uTime as { value: number }).value = time;
     },
   };
+}
+
+/**
+ * A knitted band for a base's edge: a pale ground with a row of small
+ * stitched diamonds in two colours between two thin lines. It repeats
+ * along its length.
+ */
+export function knitTexture(a: string, b: string): THREE.CanvasTexture {
+  const texture = paintTexture(96, 48, (context) => {
+    context.fillStyle = "#f7f1e3";
+    context.fillRect(0, 0, 96, 48);
+    context.fillStyle = a;
+    context.fillRect(0, 3, 96, 3);
+    context.fillRect(0, 42, 96, 3);
+    // Stitches: small squares on a grid, as knitting draws a diamond
+    const stitch = (x: number, y: number, colour: string) => {
+      context.fillStyle = colour;
+      context.fillRect(x * 4 + 0.5, y * 4 + 0.5, 3, 3);
+    };
+    for (let half = 0; half < 2; half++) {
+      const x0 = half * 12;
+      const colour = half === 0 ? a : b;
+      for (let dy = -3; dy <= 3; dy++) {
+        const wide = 3 - Math.abs(dy);
+        for (let dx = -wide; dx <= wide; dx++) {
+          if (Math.abs(dx) === wide || (dx === 0 && dy === 0)) {
+            stitch(x0 + 6 + dx, 6 + dy, colour);
+          }
+        }
+      }
+    }
+  });
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.anisotropy = 8;
+  return texture;
 }

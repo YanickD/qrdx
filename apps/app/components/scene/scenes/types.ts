@@ -77,6 +77,17 @@ export interface SceneDefinition {
      * middle of the turn stays (seasons.ts). Everything else as `calm`.
      */
     soft?: boolean;
+    /**
+     * How far the picture rolls in its own plane in the middle of the turn,
+     * in degrees (none at either end): a small spin as it tilts to face you.
+     */
+    spin?: number;
+    /**
+     * A strong blur in the middle of the turn, in pixels at its peak on a
+     * frame 900 pixels high (none at either end, none with reduced motion).
+     * It hides the moment a scene's parts fold into the code.
+     */
+    turnBlur?: number;
     /** A full turn in seconds, where the page's own pace does not suit */
     turnSeconds?: number;
   };
