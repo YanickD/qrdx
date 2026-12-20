@@ -165,6 +165,7 @@ describe("the scenes' ids", () => {
   it("are the hero scenes, in the picker's order", () => {
     expect([...SCENE_IDS]).toEqual(Object.keys(SCENES));
     expect([...SCENE_IDS]).toEqual([
+      "seasons",
       "flowers",
       "village",
       "cake",
@@ -216,8 +217,9 @@ describe("the scenes' ids", () => {
       "castle",
       "rocket",
       "treasure-island",
-      "seasons",
     ]);
+    // The page opens on the seasons' tree
+    expect(DEFAULT_SCENE).toBe("seasons");
     expect(isSceneId(DEFAULT_SCENE)).toBe(true);
     for (const id of SCENE_IDS) expect(SCENES[id].id).toBe(id);
   });
@@ -369,6 +371,7 @@ describe("the combination in the query", () => {
     // The leafy scenes bring their own light and air
     const weather = HERO_IDS.filter(hasOwnWeather);
     expect(weather).toEqual([
+      "seasons",
       "flowers",
       "village",
       "cake",
@@ -387,12 +390,11 @@ describe("the combination in the query", () => {
       "kashmir",
       "sikkim-tea",
       "himachal",
-      "seasons",
     ]);
-    // Their own looks: 3 each, 4 seasons
+    // Their own looks: 4 seasons, 3 each for the rest
     const choices = weather.map((id) => HERO_CHOICES[id].colours.length);
     expect(choices).toEqual([
-      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4,
+      4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
     ]);
     // Every other scene: 6 palettes, 3 frames, 3 lights, 5 skies, 6 backdrops.
     // A plain one: 6 palettes, 1 frame, 6 backdrops.

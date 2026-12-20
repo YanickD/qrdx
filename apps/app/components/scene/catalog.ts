@@ -4,6 +4,7 @@
 
 /** The hero scenes, in the picker's order. */
 export const HERO_IDS = [
+  "seasons",
   "flowers",
   "village",
   "cake",
@@ -55,7 +56,6 @@ export const HERO_IDS = [
   "castle",
   "rocket",
   "treasure-island",
-  "seasons",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -679,9 +679,9 @@ export const sceneDrawKey = (choice: SceneChoice): string =>
 
 /**
  * A generated scene's choice: its palette (`p0`…), a backdrop, the safety
- * level; one light (Day), nothing in the air and the kit's one frame (a
- * generated scene is calm, like the picture-first scenes). `scene` is the
- * built-in scene the page falls back to.
+ * level; one light (Day), no sky from the stage and the kit's one frame (a
+ * generated scene is calm, like the organic scenes: it brings its own air,
+ * with motion on only). `scene` is the built-in scene the page falls back to.
  */
 export function generatedChoice(
   publicId: string,
@@ -705,7 +705,7 @@ export function generatedChoice(
 }
 
 /** The scene a page opens on. */
-export const DEFAULT_HERO: HeroId = "flowers";
+export const DEFAULT_HERO: HeroId = "seasons";
 
 /**
  * The picture-first scenes: one plain light and nothing in the air (the

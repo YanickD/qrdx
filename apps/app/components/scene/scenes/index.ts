@@ -53,6 +53,7 @@ import { wedding } from "./wedding";
 import { westBengal } from "./west-bengal";
 
 export const SCENES = {
+  seasons,
   flowers,
   village,
   cake,
@@ -104,7 +105,6 @@ export const SCENES = {
   castle,
   rocket,
   "treasure-island": treasureIsland,
-  seasons,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;
