@@ -16,11 +16,11 @@ import {
   SHORT_LINK,
 } from "@/components/scene/generated/scan-check";
 import {
+  MODEL_FORMS,
   type SceneSpec,
   type SceneSpecModelOutput,
   SPEC_AMBIENCE,
   SPEC_EYE_PIECES,
-  MODEL_FORMS,
   SPEC_MATERIALS,
   SPEC_MOTIFS,
   SPEC_SHAPES,

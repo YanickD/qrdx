@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { createRandom } from "../random";
+import { pumpkinGeometry } from "../scenes/organic-festive-kit";
 import {
   beadRingGeometry,
   circlePoints,
@@ -39,9 +40,7 @@ import {
   trunkGeometry,
   underCrown,
 } from "../scenes/organic-kit";
-import { pumpkinGeometry } from "../scenes/organic-festive-kit";
 import { flowerAtlas, shiftSprays } from "../scenes/organic-plants-kit";
-import { pizzaProfile } from "../scenes/pizza";
 import {
   bodyMaterial,
   clayTexture,
@@ -62,6 +61,7 @@ import {
   spacedDarks,
   woodTexture,
 } from "../scenes/organic-solids";
+import { pizzaProfile } from "../scenes/pizza";
 import {
   type GeneratedLook,
   lifted,

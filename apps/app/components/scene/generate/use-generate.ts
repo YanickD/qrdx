@@ -62,8 +62,8 @@ export function generateErrorFor(
       : code === "SCENE_NOT_DRAWABLE"
         ? "cantDraw"
         : code === "SCENE_NOT_SCANNABLE"
-        ? "notScannable"
-        : "failed";
+          ? "notScannable"
+          : "failed";
   }
   if (status === 504) return "timeout";
   if (status === 429) {

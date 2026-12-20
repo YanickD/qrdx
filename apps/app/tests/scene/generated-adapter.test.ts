@@ -158,7 +158,10 @@ describe("the organic adapter's weak forms, made good", () => {
         ...formSpec("cluster"),
         subject: { ...formSpec("cluster").subject, wall },
       };
-      const { group } = build(generatedScene("TestMounds", spec, 0), SHORT_LINK);
+      const { group } = build(
+        generatedScene("TestMounds", spec, 0),
+        SHORT_LINK,
+      );
       group.userData.pieceSets("p0");
       // A smooth mound was a squashed half sphere standing alone: none of any wall
       const halfBalls = meshes(group).filter(
