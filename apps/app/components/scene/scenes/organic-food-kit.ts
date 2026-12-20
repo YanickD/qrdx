@@ -1826,6 +1826,35 @@ export function coilGeometry(): THREE.BufferGeometry {
   return geometry;
 }
 
+/**
+ * A dumpling (a gyoza): a half moon lying on a flat, fried base, its top
+ * pinched to a pleated ridge, coloured per vertex (pale skin, the base
+ * browned; give it a white tone). About 1 long.
+ */
+export function dumplingGeometry(): THREE.BufferGeometry {
+  const geometry = new THREE.SphereGeometry(0.5, 40, 18);
+  const position = geometry.attributes.position as THREE.BufferAttribute;
+  const colour = new Float32Array(position.count * 3);
+  const skin = new THREE.Color(0xee_c8_8c);
+  const fried = new THREE.Color(0xa0_52_14);
+  const c = new THREE.Color();
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i);
+    // An ellipsoid 1 long, its base flattened on y = 0
+    const y = Math.max(position.getY(i), -0.32) * 0.56 + 0.18;
+    const t = y / 0.46;
+    // Pinched to a ridge along the top, pleated, and bent to a half moon
+    const z =
+      position.getZ(i) * 0.46 * (1 - 0.7 * t ** 3) + 0.12 * (1 - (2 * x) ** 2);
+    position.setXYZ(i, x, y + 0.035 * Math.sin(x * 38) * t ** 4, z);
+    c.copy(fried).lerp(skin, Math.min(1, t / 0.55) ** 0.6);
+    colour.set([c.r, c.g, c.b], i * 3);
+  }
+  geometry.setAttribute("color", new THREE.BufferAttribute(colour, 3));
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 /** A soft-boiled egg cut in half, lying cut face up: white, and a deep orange yolk, coloured per vertex (give it a white tone). About 1 long. */
 export function eggHalfGeometry(): THREE.BufferGeometry {
   const geometry = new THREE.SphereGeometry(

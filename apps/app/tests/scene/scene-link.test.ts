@@ -367,6 +367,7 @@ describe("the combination in the query", () => {
       "biryani",
       "dosa",
       "chai",
+      "ramen",
       "seasons",
     ]);
     // Every other scene: 6 palettes, 3 frames, 3 lights, 5 skies, 6 backdrops.
@@ -374,11 +375,11 @@ describe("the combination in the query", () => {
     // One in the organic look brings its own weather and offers its own
     // looks, 1 frame and 6 backdrops: 3 villages, 3 cakes, 3 trays of
     // samosas, 3 pizzas, 3 Diwali rangolis, 3 pots of biryani, 3 dosas,
-    // 3 cups of chai, 4 seasons.
+    // 3 cups of chai, 3 bowls of ramen, 4 seasons.
     expect(COMBINATION_COUNT).toBe(
       (HERO_IDS.length - plain - weather.length) * 6 * 3 * 3 * 5 * 6 +
         plain * 6 * 6 +
-        (3 + 3 + 3 + 3 + 3 + 3 + 3 + 3 + 4) * 6,
+        (3 + 3 + 3 + 3 + 3 + 3 + 3 + 3 + 3 + 4) * 6,
     );
   });
 });

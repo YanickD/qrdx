@@ -246,11 +246,11 @@ export const HERO_CHOICES = {
     },
   },
   ramen: {
-    colours: ["shoyu", "miso", "spicy", "matcha", "beni", "kuro"],
-    frames: ["fine"],
+    colours: ["shoyu", "miso", "spicy"],
+    frames: ["plain"],
     defaults: {
       colour: "shoyu",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -682,7 +682,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "halloween",
   "lunar",
   "burger",
-  "ramen",
   "sweets",
   "blossom",
   "monsoon",
@@ -736,6 +735,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "chai",
   "biryani",
   "dosa",
+  "ramen",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 

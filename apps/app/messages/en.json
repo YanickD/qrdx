@@ -1952,7 +1952,7 @@
       },
       "ramen": {
         "name": "Ramen",
-        "line": "A big bowl of ramen seen from above, drawn with the code's own squares in one colour family, the light squares its broth, with loops of noodles, halves of soft egg, slices of pork, fish cake and spring onion, sheets of seaweed at the rim, chopsticks across it and a tea cup in each finder eye; at an angle the bowl stands with its toppings above the broth."
+        "line": "A bowl of ramen on a wooden board. From straight above it is a plain code: the squares under the bowl in a deep broth brown, the rest a shade apart. At an angle the squares pale to stone and the board stands on them with a deep bowl in the middle: broth with a heap of noodles, halves of soft egg, slices of pork and fish cake, spring onion and greens, two sheets of seaweed at the back of the rim and chopsticks across it, a cup of green tea and a dish of soy sauce in the side finder eyes, a ceramic spoon, and a plate of gyoza, with a little steam rising off the broth. As it turns, the board and the bowl fold down into the code and every topping settles onto its square."
       },
       "sweets": {
         "name": "Thali of sweets",
@@ -2645,7 +2645,8 @@
           "fine": "Fine border"
         },
         "ramen": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "sweets": {
           "fine": "Fine border"

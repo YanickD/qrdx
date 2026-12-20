@@ -1,392 +1,511 @@
 import * as THREE from "three";
 import {
-  discPoints,
-  type PixelInlay,
-  type PixelMaterials,
-  type PixelPalette,
-  type PixelSubject,
-  pixelPart,
-  pixelScene,
-  rectPoints,
-} from "./pixel-kit";
+  dumplingGeometry,
+  eggHalfGeometry,
+  type FoodLook,
+  type FoodSetting,
+  fillDisc,
+  foodScene,
+  liquidTexture,
+  moundGeometry,
+  noodleTexture,
+  ringGeometry,
+  sliceFaceTexture,
+  trayBody,
+  tubeAlong,
+  vesselProfile,
+} from "./organic-food-kit";
+import {
+  foliageMaterial,
+  type LeafPaint,
+  leafCardAtlas,
+  ORGANIC_HERO,
+  ORGANIC_LIGHT,
+  ORGANIC_VIEW,
+} from "./organic-kit";
+import {
+  bodyMaterial,
+  cutSliceGeometry,
+  darksWithin,
+  latheBody,
+  lyingCards,
+  pieceMaterial,
+  risingAir,
+  shadowed,
+  spacedDarks,
+  woodTexture,
+} from "./organic-solids";
+import type { SceneDefinition } from "./types";
 
 /**
- * Ramen: a big bowl seen from above, drawn with the code's own modules.
- * Every dark module is a tile in one family (the browns of soy broth by
- * default); the light modules inside the bowl are its broth, with loops of
- * noodles through it, and the bowl's rim is an unbroken ring. Halves of
- * soft egg, slices of pork and rounds of fish cake lie over blocks of
- * modules, with spring onion and mushrooms between; sheets of seaweed
- * stand at the rim, a pair of chopsticks rests across it, and a small tea
- * cup stands in each finder eye. At an angle the bowl stands with its
- * toppings above the broth (see pixel-kit.ts).
+ * A bowl of ramen in the organic look. Seen from straight above it is a
+ * plain code: the dark modules under the bowl in a deep broth family, the
+ * rest in the board's tone, the finder eyes their own. At an angle the
+ * tiles pale to stone and a dark wooden board stands on them with a deep
+ * bowl in the middle: broth with a heap of noodles, halves of soft egg,
+ * slices of pork and fish cake, spring onion and greens floating on it,
+ * sheets of seaweed at the back of the rim and chopsticks across it, a cup
+ * of tea and a dish of sauce in the side finder eyes, a ceramic spoon and a
+ * plate of gyoza at the front; steam rises. As it
+ * turns the board and the bowl fold down into the slab and every topping
+ * comes down onto its module.
  */
 
-const palette = (
-  family: PixelPalette["family"],
-  eye: number,
-  border: number,
-  bowl: [number, number, number],
-): PixelPalette => ({
-  family,
-  eye,
-  border,
-  things: {
-    broth: 0xff_ee_c4,
-    noodle: 0xff_d4_6e,
-    bowlDark: bowl[0],
-    bowlLight: bowl[1],
-    bowlWall: bowl[2],
-    noriDark: 0x12_2a_1c,
-    noriLight: 0xcc_dc_c4,
-    noriWall: 0x16_32_20,
-    stickDark: 0x6a_2e_10,
-    stickLight: 0xf0_d2_a4,
-    eggWhite: 0xff_fd_f4,
-    yolk: 0xff_b8_2a,
-    pork: 0xa8_56_3a,
-    porkRim: 0x7a_32_1e,
-    cake: 0xff_fb_f6,
-    swirl: 0xff_9a_b4,
-    onion: 0x4a_a8_3a,
-    onionPale: 0x6a_c8_5a,
-    cap: 0xe0_c8_a4,
-    cup: 0x2a_4a_6a,
-    cupRim: 0x1e_36_52,
-    tea: 0x3a_5a_1e,
-  },
-});
+export const RAMEN_IDS = ["shoyu", "miso", "spicy"] as const;
+type RamenId = (typeof RAMEN_IDS)[number];
 
-const PALETTES: Record<string, PixelPalette> = {
-  shoyu: palette(
-    [0x34_1c_0e, 0x7e_44_14, 0xa8_76_22],
-    0x32_1a_0c,
-    0xd8_c4_a4,
-    [0x1e_3a_6a, 0xdc_e6_f6, 0x2a_4e_8a],
-  ),
-  miso: palette(
-    [0x48_2c_0a, 0x8e_5e_0e, 0xae_8c_1c],
-    0x42_26_08,
-    0xd8_cc_9c,
-    [0x7a_22_18, 0xf6_dc_d4, 0x9a_2e_20],
-  ),
-  spicy: palette(
-    [0x46_10_0e, 0xa6_20_16, 0xb2_4e_1a],
-    0x4a_12_0e,
-    0xdc_b6_a6,
-    [0x24_20_20, 0xe4_e0_dc, 0x34_2e_2c],
-  ),
-  matcha: palette(
-    [0x1e_3c_1c, 0x38_66_22, 0x76_84_20],
-    0x1a_34_18,
-    0xc0_cc_a6,
-    [0x5a_3a_1a, 0xf0_e2_cc, 0x7a_52_2a],
-  ),
-  beni: palette(
-    [0x46_12_30, 0x8a_1e_48, 0xa0_44_32],
-    0x3c_10_2a,
-    0xda_b6_c6,
-    [0x1e_3a_6a, 0xdc_e6_f6, 0x2a_4e_8a],
-  ),
-  kuro: palette(
-    [0x22_1e_1e, 0x3a_32_30, 0x5a_48_3c],
-    0x1c_18_18,
-    0xc4_c0_bc,
-    [0x8a_22_1a, 0xf6_dc_d4, 0xa8_2c_20],
-  ),
+interface RamenLook extends FoodLook {
+  /** The bowl's glaze */
+  bowl: number;
+  /** The broth: base, deep, oil drops (CSS) */
+  broth: readonly [string, string, string];
+}
+
+const LOOKS: Record<RamenId, RamenLook> = {
+  // Soy broth in a black bowl
+  shoyu: {
+    canopy: [0x46_26_12, 0x4a_2a_14, 0x42_24_10, 0x4e_2c_16],
+    ground: [0x2c_24_20, 0x30_26_22, 0x2a_22_1e, 0x32_28_24],
+    eye: 0x5a_14_14,
+    flecks: [0xd8_9a_4a],
+    bowl: 0x26_22_22,
+    broth: ["#9a5a2a", "#5a2e12", "#e8b060"],
+    stone: [0xd4_cc_c0, 0xc6_bd_b0],
+  },
+  // Miso broth in a pale bowl
+  miso: {
+    canopy: [0x4e_36_12, 0x52_3a_14, 0x4a_34_10, 0x56_3c_16],
+    ground: [0x34_2e_1c, 0x38_32_1e, 0x32_2c_1a, 0x3a_34_20],
+    eye: 0x1f_3a_24,
+    flecks: [0xe0_b8_6a],
+    bowl: 0xf0_ea_de,
+    broth: ["#d8a868", "#a8743a", "#f6d498"],
+    stone: [0xd6_cc_bc, 0xc8_bd_aa],
+  },
+  // Chilli-oil broth in an indigo bowl
+  spicy: {
+    canopy: [0x5a_18_0e, 0x60_1c_10, 0x54_16_0c, 0x64_1e_12],
+    ground: [0x3e_16_16, 0x42_18_18, 0x3a_14_14, 0x46_1a_1a],
+    eye: 0x1f_3a_24,
+    flecks: [0xe8_5a_2a],
+    bowl: 0x2a_34_48,
+    broth: ["#c8481e", "#8a2a10", "#f08a3a"],
+    stone: [0xd6_c8_bc, 0xc8_b8_aa],
+  },
 };
 
-const EGG = new THREE.CylinderGeometry(0.9, 0.84, 0.34, 14).scale(1, 1, 0.8);
-const YOLK = new THREE.SphereGeometry(
-  0.44,
-  10,
-  4,
-  0,
-  Math.PI * 2,
-  0,
-  Math.PI / 2,
-);
-const PORK = new THREE.CylinderGeometry(0.92, 0.88, 0.28, 14);
-const PORK_EYE = new THREE.CylinderGeometry(0.5, 0.5, 0.06, 10);
-const CAKE = new THREE.CylinderGeometry(0.9, 0.9, 0.24, 12);
-const SWIRL = new THREE.TorusGeometry(0.42, 0.1, 4, 12, Math.PI * 1.6).rotateX(
-  Math.PI / 2,
-);
-const SWIRL_DOT = new THREE.CylinderGeometry(0.14, 0.14, 0.06, 6);
-const ONION = new THREE.TorusGeometry(0.28, 0.12, 5, 10).rotateX(Math.PI / 2);
-const STALK = new THREE.CylinderGeometry(0.1, 0.12, 0.3, 5);
-const CAP = new THREE.SphereGeometry(0.4, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2);
-const CUP = new THREE.CylinderGeometry(1.34, 1, 1.9, 12);
-const CUP_RIM = new THREE.TorusGeometry(1.3, 0.13, 5, 14).rotateX(Math.PI / 2);
-const TEA = new THREE.CylinderGeometry(1.18, 1.18, 0.1, 12);
+const GREENS: LeafPaint = {
+  heart: "#3a7a2a",
+  shape: "oval",
+  tip: "#9ad07a",
+  vein: "#cdeeb0",
+};
 
-/** A tea cup filling the eye's middle. */
-function teaCup(m: PixelMaterials): THREE.Object3D {
-  const group = new THREE.Group();
-  group.add(
-    pixelPart(CUP, m.cup as THREE.Material, [0, 0.95, 0]),
-    pixelPart(CUP_RIM, m.cupRim as THREE.Material, [0, 1.9, 0]),
-    pixelPart(TEA, m.tea as THREE.Material, [0, 1.86, 0]),
-  );
-  return group;
-}
-
-/** Half a soft egg, cut side up, over four light modules. */
-function egg(m: PixelMaterials, rand: () => number): THREE.Object3D {
-  const group = new THREE.Group();
-  group.add(
-    pixelPart(EGG, m.eggWhite as THREE.Material, [0, 0.17, 0]),
-    pixelPart(YOLK, m.yolk as THREE.Material, [0, 0.32, 0]),
-  );
-  group.rotation.y = rand() * Math.PI;
-  return group;
-}
-
-/** A slice of pork over four dark modules. */
-function pork(m: PixelMaterials): THREE.Object3D {
-  const group = new THREE.Group();
-  group.add(
-    pixelPart(PORK, m.porkRim as THREE.Material, [0, 0.14, 0]),
-    pixelPart(PORK_EYE, m.pork as THREE.Material, [0, 0.3, 0]),
-  );
-  return group;
-}
-
-/** A round of fish cake with its pink swirl, over four light modules. */
-function fishCake(m: PixelMaterials, rand: () => number): THREE.Object3D {
-  const group = new THREE.Group();
-  group.add(
-    pixelPart(CAKE, m.cake as THREE.Material, [0, 0.12, 0]),
-    pixelPart(SWIRL, m.swirl as THREE.Material, [0, 0.24, 0]),
-    pixelPart(SWIRL_DOT, m.swirl as THREE.Material, [0, 0.26, 0]),
-  );
-  group.rotation.y = rand() * Math.PI * 2;
-  return group;
-}
-
-/** A mushroom standing in one module. */
-function mushroom(m: PixelMaterials): THREE.Object3D {
-  const group = new THREE.Group();
-  group.add(
-    pixelPart(STALK, m.cap as THREE.Material, [0, 0.15, 0]),
-    pixelPart(CAP, m.cap as THREE.Material, [0, 0.28, 0]),
-  );
-  return group;
-}
-
-const ring = (slot: string) => (m: PixelMaterials) =>
-  pixelPart(ONION, m[slot] as THREE.Material, [0, 0.14, 0]);
-
-/** The bowl, its seaweed and its chopsticks for a code's size. */
-function layout(size: number) {
-  const half = size / 2;
-  const reach = half * 0.7;
-  const rim = Math.max(1.6, size * 0.06);
+/** The bowl's sizes for a code `half` wide. */
+function sizes({ big, grow, half }: FoodSetting) {
+  const board = 0.7 * grow;
+  const radius = 0.64 * half;
+  const depth = 5.4 * big;
+  const shape = vesselProfile({
+    depth,
+    foot: 0.24 * half,
+    radius,
+    ring: 0.3,
+    round: 0.75,
+    wall: 0.45,
+  });
+  const broth = shape.inside(0.8);
+  /** A plate of gyoza at the front corner */
+  const plate = {
+    at: new THREE.Vector3(0.68 * half, 0, 0.68 * half),
+    radius: 0.25 * half,
+  };
+  /** A ceramic spoon at the front left, its bowl towards the ramen */
+  const spoon = new THREE.Vector3(-0.3 * half, 0, 0.74 * half);
   return {
-    reach,
-    rim,
-    inner: reach - rim,
-    k: (size / 29) ** 0.8,
-    // Two sheets of seaweed at the far rim
-    nori: [-0.3, 0.3].map((f) => ({
-      x: half * f,
-      z: -(reach - rim) * 0.72,
-      w: half * 0.2,
-      d: Math.max(1, half * 0.09),
-    })),
+    board,
+    broth: { r: broth.r, y: board + broth.y },
+    depth,
+    plate,
+    radius,
+    shape,
+    spoon,
   };
 }
 
-export const ramenSubject: PixelSubject = {
-  id: "ramen",
-  palettes: PALETTES,
-  lift: 1,
-  angled: { yaw: 45, pitch: 36, fov: 24, zoom: 1, targetY: 0 },
-  motif: [
-    [-0.26, 0.1],
-    [0.26, 0.1],
-    [0.16, -0.14],
-    [-0.16, -0.14],
-  ],
-  slots: {
-    broth: "pale",
-    noodle: "pale",
-    bowlDark: "bright",
-    bowlLight: "pale",
-    bowlWall: "free",
-    noriDark: "base",
-    noriLight: "pale",
-    noriWall: "free",
-    stickDark: "base",
-    stickLight: "pale",
-    eggWhite: "pale",
-    yolk: "pale",
-    pork: "bright",
-    porkRim: "base",
-    cake: "pale",
-    swirl: "pale",
-    onion: "dark",
-    onionPale: "light",
-    cap: "light",
-    cup: "base",
-    cupRim: "base",
-    tea: "base",
-  },
-  plan: (size) => {
-    const l = layout(size);
-    return ({ dx, dz, r, x, y }) => {
-      // The table round the bowl, deepest
-      if (r > l.reach) return { h: 0.14, t: 0, v: 0.58 };
-      if (r > l.inner) {
-        // The bowl's rim, flaring up
-        const f = (r - l.inner) / l.rim;
-        return {
-          h: (2.6 + 0.9 * f) * l.k,
-          inside: true,
-          peak: 0.12,
-          t: 0.25,
-          v: 0.7,
-          wall: "bowlWall",
-          zone: "rim",
-        };
-      }
-      for (const sheet of l.nori) {
-        if (
-          Math.abs(dx - sheet.x) <= sheet.w / 2 &&
-          Math.abs(dz - sheet.z) <= sheet.d / 2
-        ) {
-          // A sheet of seaweed standing in the broth
-          return {
-            h: 5.2 * l.k,
-            inside: true,
-            peak: 0.04,
-            t: 0.1,
-            v: 0.5,
-            wall: "noriWall",
-            zone: "nori",
-          };
-        }
-      }
-      // The broth: noodles in loops under it
-      const loop = 0.5 + 0.5 * Math.sin(r * 2.1 + Math.sin(x * 0.9 + y * 0.7));
-      return {
-        h: (2.1 + 0.25 * loop) * l.k,
-        inside: true,
-        peak: 0.16,
-        t: 0.5 + 0.5 * loop,
-        v: 0.76 + 0.24 * loop,
-        wall: "bowlWall",
-        zone: "broth",
-      };
-    };
-  },
-  inlays: (size, rand) => {
-    const l = layout(size);
-    const thread = Math.max(0.34, l.inner * 0.045);
-    // Loops of noodles through the broth
-    const loops: PixelInlay[] = Array.from({ length: 6 }, (_, i) => {
-      const a = (i / 6) * Math.PI * 2 + rand();
-      const r = l.inner * (0.26 + 0.14 * rand());
-      const out = (l.inner - r) * (0.35 + 0.5 * rand());
-      return {
-        at: [Math.cos(a) * out, Math.sin(a) * out],
-        light: "noodle",
-        outline: discPoints(r, 20),
-        hole: discPoints(r - thread, 20),
-      };
-    });
-    const turn = 0.5;
-    const stick = (offset: number): PixelInlay => ({
-      at: [l.reach * 0.62 + offset, l.reach * 0.3 + offset],
-      dark: "stickDark",
-      light: "stickLight",
-      outline: rectPoints(l.reach * 1.1, Math.max(0.42, l.reach * 0.035)).map(
-        ([px, py]) =>
-          [
-            px * Math.cos(turn) - py * Math.sin(turn),
-            px * Math.sin(turn) + py * Math.cos(turn),
-          ] as const,
-      ),
-      height: () => 3.9 * l.k,
-    });
-    return [
-      // The broth, where the modules are light
-      { at: [0, 0], light: "broth", outline: discPoints(l.inner, 40) },
-      ...loops,
-      // The sheets of seaweed
-      ...l.nori.map(
-        (sheet): PixelInlay => ({
-          at: [sheet.x, sheet.z],
-          dark: "noriDark",
-          light: "noriLight",
-          outline: rectPoints(sheet.w, sheet.d),
-        }),
-      ),
-      // The rim: an unbroken ring
-      {
-        at: [0, 0],
-        dark: "bowlDark",
-        light: "bowlLight",
-        outline: discPoints(l.reach, 44),
-        hole: discPoints(l.inner, 44),
-      },
-      // A pair of chopsticks resting across the rim
-      stick(0),
-      stick(Math.max(0.9, l.reach * 0.09)),
-    ];
-  },
-  eyePiece: teaCup,
-  things: [
-    {
-      on: "light",
-      where: "inside",
-      zone: "broth",
-      share: 0,
-      span: 2,
-      count: (size) => Math.round(size * 0.1),
-      make: egg,
-    },
-    {
-      on: "light",
-      where: "inside",
-      zone: "broth",
-      share: 0,
-      span: 2,
-      count: (size) => Math.round(size * 0.1),
-      make: fishCake,
-    },
-    {
-      on: "dark",
-      where: "inside",
-      zone: "broth",
-      share: 0,
-      span: 2,
-      count: (size) => Math.round(size * 0.2),
-      make: pork,
-    },
-    {
-      on: "dark",
-      where: "inside",
-      zone: "broth",
-      share: 1,
-      make: ring("onion"),
-    },
-    {
-      on: "light",
-      where: "inside",
-      zone: "broth",
-      share: 0.7,
-      make: ring("onionPale"),
-    },
-    {
-      on: "light",
-      where: "inside",
-      zone: "broth",
-      share: 0.4,
-      make: mushroom,
-    },
-    { on: "dark", where: "outside", share: 0.25, make: ring("onion") },
-  ],
-};
+function ramenBody(setting: FoodSetting) {
+  const { back, big, grow, half, sides } = setting;
+  const size = sizes(setting);
+  const group = new THREE.Group();
 
-export const ramen = pixelScene(ramenSubject);
+  // ---- A dark wooden board
+  const board = trayBody({
+    corner: 2.4 * big,
+    half: half + 0.25,
+    height: size.board,
+    material: bodyMaterial(
+      0xff_ff_ff,
+      (() => {
+        const wood = woodTexture("#8a5a34", "#4a2c16");
+        wood.repeat.set(1 / 9, 1 / 9);
+        return wood;
+      })(),
+      0.7,
+    ),
+  });
+  group.add(board.group);
+
+  // ---- The bowl, its broth and a heap of noodles off to one side
+  const glaze = bodyMaterial(0xff_ff_ff, undefined, 0.25);
+  const bowl = new THREE.Mesh(latheBody(size.shape.profile, 96), glaze);
+  bowl.position.y = size.board;
+  group.add(bowl);
+  const brothMaterial = bodyMaterial(0xff_ff_ff, undefined, 0.18);
+  group.add(fillDisc(size.broth.r, size.broth.y, brothMaterial, 72));
+  const noodles = noodleTexture("#f2d68a", "#b88a3e");
+  noodles.repeat.set(3, 2);
+  const heap = new THREE.Mesh(
+    moundGeometry({
+      height: 1.6 * big,
+      lumps: 0.12,
+      radius: size.broth.r * 0.62,
+      seed: 3,
+    }),
+    bodyMaterial(0xff_ff_ff, noodles, 0.6),
+  );
+  heap.position.set(
+    -0.18 * size.broth.r,
+    size.broth.y - 0.2,
+    -0.18 * size.broth.r,
+  );
+  group.add(heap);
+
+  // ---- Seaweed standing at the back of the rim
+  const nori = bodyMaterial(0x1a_24_1a, undefined, 0.6);
+  nori.side = THREE.DoubleSide;
+  for (const [i, a] of [-0.35, 0.3].entries()) {
+    const angle = Math.PI * 1.25 + a;
+    const sheet = new THREE.Mesh(
+      new THREE.PlaneGeometry(3 * big, 3.4 * big),
+      nori,
+    );
+    const r = size.broth.r - 0.8 * big;
+    sheet.position.set(
+      Math.cos(angle) * r,
+      size.broth.y + 0.9 * big,
+      Math.sin(angle) * r,
+    );
+    sheet.rotation.y = -angle + Math.PI / 2;
+    sheet.rotation.x = -0.6 + i * 0.12;
+    group.add(sheet);
+  }
+
+  // ---- Chopsticks across the rim, towards the front right
+  const sticks = bodyMaterial(0x6a_3e_1e, undefined, 0.55);
+  const rimY = size.board + size.depth + 0.35;
+  for (const off of [-0.45, 0.45]) {
+    const from = new THREE.Vector3(-0.78 * half, rimY + 0.1, 0.2 * half + off);
+    const to = new THREE.Vector3(0.74 * half, rimY + 0.6, -0.04 * half + off);
+    group.add(
+      new THREE.Mesh(
+        tubeAlong([from, from.clone().lerp(to, 0.5), to], [0.2, 0.12], 12, 8),
+        sticks,
+      ),
+    );
+  }
+
+  // ---- A cup of tea and a dish of sauce in the side eyes, a little cup in the back one
+  const ceramic = bodyMaterial(0xf2_ee_e6, undefined, 0.3);
+  const smalls = [
+    {
+      at: sides[0] as THREE.Vector3,
+      depth: 2.2,
+      fill: ["#8ab04a", "#5a7a2a"],
+      radius: 2,
+    },
+    {
+      at: sides[1] as THREE.Vector3,
+      depth: 0.7,
+      fill: ["#3a1c0e", "#1e0e06"],
+      radius: 2.6,
+    },
+    { at: back, depth: 1.8, fill: ["#8ab04a", "#5a7a2a"], radius: 1.7 },
+  ];
+  for (const one of smalls) {
+    const shape = vesselProfile({
+      depth: one.depth * grow,
+      foot: one.radius * 0.6,
+      radius: one.radius,
+      ring: 0.1,
+      round: 0.4,
+      wall: 0.16,
+    });
+    const cup = new THREE.Mesh(latheBody(shape.profile, 40), ceramic);
+    cup.position.set(one.at.x, size.board, one.at.z);
+    group.add(cup);
+    const level = shape.inside(0.8);
+    const fill = fillDisc(
+      level.r,
+      size.board + level.y,
+      bodyMaterial(
+        0xff_ff_ff,
+        liquidTexture({
+          base: one.fill[0] as string,
+          deep: one.fill[1] as string,
+        }),
+        0.2,
+      ),
+    );
+    fill.position.x = one.at.x;
+    fill.position.z = one.at.z;
+    group.add(fill);
+  }
+  // ---- A ceramic spoon (a renge): a deep oval bowl and a handle rising from it
+  {
+    const s = 1.3 * big;
+    const spoon = new THREE.Group();
+    const scoop = new THREE.Mesh(
+      new THREE.SphereGeometry(
+        1,
+        28,
+        12,
+        0,
+        Math.PI * 2,
+        Math.PI / 2,
+        Math.PI / 2,
+      ),
+      ceramic,
+    );
+    scoop.material = ceramic.clone();
+    (scoop.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+    scoop.scale.set(1.15 * s, 0.5 * s, 0.85 * s);
+    scoop.position.y = 0.5 * s;
+    spoon.add(scoop);
+    spoon.add(
+      new THREE.Mesh(
+        tubeAlong(
+          [
+            new THREE.Vector3(-1 * s, 0.45 * s, 0),
+            new THREE.Vector3(-1.9 * s, 0.6 * s, 0),
+            new THREE.Vector3(-2.7 * s, 1.05 * s, 0),
+          ],
+          [0.26 * s, 0.18 * s],
+          16,
+          8,
+        ),
+        ceramic,
+      ),
+    );
+    spoon.position.set(size.spoon.x, size.board, size.spoon.z);
+    // Its handle away from the bowl, its scoop towards it
+    spoon.rotation.y = Math.atan2(size.spoon.z, -size.spoon.x);
+    group.add(spoon);
+  }
+
+  // ---- Gyoza on a small plate at the front corner
+  const plateShape = vesselProfile({
+    depth: 0.7 * big,
+    foot: 0.6 * size.plate.radius,
+    radius: size.plate.radius,
+    ring: 0.08,
+    round: 0.8,
+    wall: 0.14,
+  });
+  const plate = new THREE.Mesh(latheBody(plateShape.profile, 56), ceramic);
+  plate.position.set(size.plate.at.x, size.board, size.plate.at.z);
+  group.add(plate);
+  const gyoza = new THREE.Mesh(
+    dumplingGeometry(),
+    new THREE.MeshStandardMaterial({
+      color: 0xff_ff_ff,
+      roughness: 0.55,
+      vertexColors: true,
+    }),
+  );
+  const plateFloor = size.board + plateShape.inside(0).y;
+  for (let k = 0; k < 4; k++) {
+    const one = gyoza.clone();
+    const long = 3.1 * big;
+    one.scale.set(long, long, long);
+    // Lengths along the view's left to right, side by side towards the front, leaning a little
+    const step = (k - 1.5) * 0.44 * long * Math.SQRT1_2;
+    one.position.set(
+      size.plate.at.x + step,
+      plateFloor,
+      size.plate.at.z + step,
+    );
+    one.rotation.order = "YXZ";
+    one.rotation.y = Math.PI / 4;
+    one.rotation.x = 0.14;
+    group.add(one);
+  }
+  shadowed(group);
+
+  const broths = new Map<RamenId, THREE.Texture>();
+  const paint = (id: RamenId) => {
+    const look = LOOKS[id];
+    let map = broths.get(id);
+    if (!map) {
+      map = liquidTexture({
+        base: look.broth[0],
+        deep: look.broth[1],
+        drops: look.broth[2],
+        sheen: "#fff4e0",
+      });
+      broths.set(id, map);
+    }
+    brothMaterial.map = map;
+    brothMaterial.needsUpdate = true;
+    glaze.color.setHex(look.bowl);
+  };
+  const steam = risingAir({
+    at: new THREE.Vector3(0, size.broth.y + 1.5 * big, 0),
+    count: Math.round(10 * (setting.size / 29) ** 0.6),
+    height: 9 * grow,
+    opacity: 0.26,
+    size: 3.2 * grow,
+    speed: 0.8,
+    width: size.radius * 0.8,
+  });
+  return {
+    effects: setting.motion ? [steam] : [],
+    group,
+    paint,
+    tallest: size.board + size.depth + 4.5 * big,
+  };
+}
+
+const build = foodScene<RamenId, RamenLook>({
+  body: ramenBody,
+  canopy: (setting) => {
+    const { radius } = sizes(setting);
+    return (cell) => cell.r < radius + 0.4;
+  },
+  ids: RAMEN_IDS,
+  looks: LOOKS,
+  pieces(setting, _look, kit) {
+    const { big, grid, side, state } = setting;
+    const size = sizes(setting);
+    const { random } = kit;
+    const y = size.broth.y + 0.02;
+    // Toppings round the noodles, on the broth
+    const ring = darksWithin(grid, 0, 0, size.broth.r - 1.3 * big).filter(
+      (cell) =>
+        Math.hypot(
+          cell.cx + 0.18 * size.broth.r,
+          cell.cz + 0.18 * size.broth.r,
+        ) >
+        size.broth.r * 0.45,
+    );
+    const eggs: ReturnType<typeof kit.pose>[] = [];
+    const pork: ReturnType<typeof kit.pose>[] = [];
+    const naruto: ReturnType<typeof kit.pose>[] = [];
+    const onion: ReturnType<typeof kit.pose>[] = [];
+    const greens: typeof ring = [];
+    for (const [i, cell] of spacedDarks(
+      ring,
+      1.9 * big,
+      random,
+      22,
+    ).entries()) {
+      const kind = i % 7;
+      if (kind === 0 && eggs.length < 2) {
+        eggs.push(
+          kit.pose(cell, y, 3.2 * big, 3.2 * big, 0xff_ff_ff, {
+            jitter: 0.15,
+            tip: 0.1,
+          }),
+        );
+      } else if ((kind === 1 || kind === 4) && pork.length < 3) {
+        pork.push(
+          kit.pose(cell, y + 0.05, 3 * big, 0.5, 0xff_ff_ff, {
+            jitter: 0.15,
+            tip: 0.35,
+          }),
+        );
+      } else if (kind === 2 && naruto.length < 2) {
+        naruto.push(
+          kit.pose(cell, y + 0.08, 1.9 * big, 0.4, 0xff_ff_ff, {
+            jitter: 0.15,
+            tip: 0.2,
+          }),
+        );
+      } else if (kind === 3 || kind === 6) {
+        greens.push(cell);
+      } else {
+        onion.push(
+          kit.pose(cell, y + 0.1, 0.9 * big, 0.9 * big, 0x6a_b0_3a, {
+            tip: 0.2,
+          }),
+        );
+      }
+    }
+    // More spring onion scattered over everything
+    for (const cell of spacedDarks(
+      darksWithin(grid, 0, 0, size.broth.r - 0.8),
+      1.4,
+      random,
+      14,
+    )) {
+      onion.push(
+        kit.pose(
+          cell,
+          y + 0.6 * big + random() * 0.4,
+          0.8 * big,
+          0.8 * big,
+          0x7a_c0_44,
+          { tip: 0.5 },
+        ),
+      );
+    }
+    kit.solid(
+      eggs,
+      eggHalfGeometry(),
+      pieceMaterial(state, { roughness: 0.4, vertexColors: true }),
+    );
+    kit.solid(
+      pork,
+      cutSliceGeometry(),
+      pieceMaterial(state, {
+        map: sliceFaceTexture("#8a4a24", "#e8b48a", "#f6dcc0"),
+        roughness: 0.6,
+      }),
+    );
+    kit.solid(
+      naruto,
+      cutSliceGeometry(),
+      pieceMaterial(state, {
+        map: sliceFaceTexture("#f6f0ea", "#fbf8f4", "#e85a8a"),
+        roughness: 0.5,
+      }),
+    );
+    kit.solid(
+      onion,
+      ringGeometry(0.3),
+      pieceMaterial(state, { roughness: 0.5 }),
+    );
+    kit.cards(
+      lyingCards({
+        cells: greens,
+        lift: 0.4,
+        rand: random,
+        size: 2.6 * big,
+        tileOf: kit.tileOf,
+        tones: [0x3a_8a_2e, 0x4a_9a_36, 0x2e_7a_26],
+        view: side.toward,
+        y: y + 0.1,
+      }),
+      foliageMaterial(leafCardAtlas(GREENS), state, "card"),
+    );
+  },
+});
+
+/** The scene: calm light and one soft shadow, steam off the broth, a quick soft turn. */
+export const ramen: SceneDefinition = {
+  id: "ramen",
+  limits: { maxW: 1, maxH: 1 },
+  angled: ORGANIC_VIEW,
+  ...ORGANIC_LIGHT,
+  hero: ORGANIC_HERO,
+  build,
+};

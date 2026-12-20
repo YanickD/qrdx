@@ -107,12 +107,9 @@ export const SWATCHES: Record<
     smoky: ["#322824", "#f7f1e3", "#d02a22"],
   },
   ramen: {
-    shoyu: ["#663612", "#f7f1e3", "#2a4e8a"],
-    miso: ["#74500c", "#f7f1e3", "#9a2e20"],
-    spicy: ["#8a1a12", "#f7f1e3", "#4aa83a"],
-    matcha: ["#2e5420", "#f7f1e3", "#7a522a"],
-    beni: ["#701a3e", "#f7f1e3", "#2a4e8a"],
-    kuro: ["#302a28", "#f7f1e3", "#a82c20"],
+    shoyu: ["#462612", "#f7f1e3", "#5a1414"],
+    miso: ["#4e3612", "#f7f1e3", "#1f3a24"],
+    spicy: ["#5a180e", "#f7f1e3", "#1f3a24"],
   },
   sweets: {
     kesar: ["#7a4010", "#f7f1e3", "#f04a7a"],
