@@ -165,7 +165,6 @@ describe("the scenes' ids", () => {
     expect([...SCENE_IDS]).toEqual(Object.keys(SCENES));
     expect([...SCENE_IDS]).toEqual([
       "flowers",
-      "tree",
       "village",
       "cake",
       "lighthouse",
@@ -189,9 +188,7 @@ describe("the scenes' ids", () => {
       "halloween",
       "wedding",
       "balloons",
-      "maple",
       "monsoon",
-      "blossom",
       "beach",
       "sunflower",
       "lotus",
@@ -225,8 +222,19 @@ describe("the scenes' ids", () => {
   });
 
   it("refuse anything else", () => {
-    // The first round's scenes are gone; their share links open the village
-    for (const value of ["", "rooftops", "Village", "toString", null, 1]) {
+    // The first round's scenes are gone; their share links open the village.
+    // So are the pixel tree, maple and blossom, which seasons covers
+    for (const value of [
+      "",
+      "rooftops",
+      "tree",
+      "maple",
+      "blossom",
+      "Village",
+      "toString",
+      null,
+      1,
+    ]) {
       expect(isSceneId(value), String(value)).toBe(false);
     }
   });

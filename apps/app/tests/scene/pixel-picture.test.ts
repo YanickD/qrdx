@@ -10,7 +10,6 @@ import { balloonsSubject } from "@/components/scene/scenes/balloons";
 import { beachSubject } from "@/components/scene/scenes/beach";
 import { bengaluruSubject } from "@/components/scene/scenes/bengaluru";
 import { biryaniSubject } from "@/components/scene/scenes/biryani";
-import { blossomSubject } from "@/components/scene/scenes/blossom";
 import { burgerSubject } from "@/components/scene/scenes/burger";
 import { cakeSubject } from "@/components/scene/scenes/cake";
 import { carouselSubject } from "@/components/scene/scenes/carousel";
@@ -29,7 +28,6 @@ import { lighthouseSubject } from "@/components/scene/scenes/lighthouse";
 import { londonSubject } from "@/components/scene/scenes/london";
 import { lotusSubject } from "@/components/scene/scenes/lotus";
 import { lunarSubject } from "@/components/scene/scenes/lunar";
-import { mapleSubject } from "@/components/scene/scenes/maple";
 import { mumbaiSubject } from "@/components/scene/scenes/mumbai";
 import { newYorkSubject } from "@/components/scene/scenes/new-york";
 import { parisSubject } from "@/components/scene/scenes/paris";
@@ -48,7 +46,6 @@ import { sweetsSubject } from "@/components/scene/scenes/sweets";
 import { tamilNaduSubject } from "@/components/scene/scenes/tamil-nadu";
 import { tokyoSubject } from "@/components/scene/scenes/tokyo";
 import { treasureIslandSubject } from "@/components/scene/scenes/treasure-island";
-import { treeSubject } from "@/components/scene/scenes/tree";
 import { weddingSubject } from "@/components/scene/scenes/wedding";
 import { westBengalSubject } from "@/components/scene/scenes/west-bengal";
 
@@ -60,9 +57,7 @@ beforeAll(() => {
 });
 
 const SUBJECTS: PixelSubject[] = [
-  mapleSubject,
   lotusSubject,
-  treeSubject,
   cakeSubject,
   samosaSubject,
   holiSubject,
@@ -77,7 +72,6 @@ const SUBJECTS: PixelSubject[] = [
   burgerSubject,
   ramenSubject,
   sweetsSubject,
-  blossomSubject,
   beachSubject,
   sunflowerSubject,
   bengaluruSubject,

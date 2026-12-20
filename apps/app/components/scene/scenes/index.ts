@@ -4,7 +4,6 @@ import { banyan } from "./banyan";
 import { beach } from "./beach";
 import { bengaluru } from "./bengaluru";
 import { biryani } from "./biryani";
-import { blossom } from "./blossom";
 import { bonsai } from "./bonsai";
 import { burger } from "./burger";
 import { cactus } from "./cactus";
@@ -29,7 +28,6 @@ import { lighthouse } from "./lighthouse";
 import { london } from "./london";
 import { lotus } from "./lotus";
 import { lunar } from "./lunar";
-import { maple } from "./maple";
 import { monsoon } from "./monsoon";
 import { mumbai } from "./mumbai";
 import { newYork } from "./new-york";
@@ -49,7 +47,6 @@ import { sweets } from "./sweets";
 import { tamilNadu } from "./tamil-nadu";
 import { tokyo } from "./tokyo";
 import { treasureIsland } from "./treasure-island";
-import { tree } from "./tree";
 import type { SceneDefinition } from "./types";
 import { village } from "./village";
 import { wedding } from "./wedding";
@@ -57,7 +54,6 @@ import { westBengal } from "./west-bengal";
 
 export const SCENES = {
   flowers,
-  tree,
   village,
   cake,
   lighthouse,
@@ -81,9 +77,7 @@ export const SCENES = {
   halloween,
   wedding,
   balloons,
-  maple,
   monsoon,
-  blossom,
   beach,
   sunflower,
   lotus,

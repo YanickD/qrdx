@@ -1890,10 +1890,6 @@
     "metaDescription": "Paste a link and pick a 3D scene: a dome of flowers, a snowy winter tree, a hill village, a celebration cake or a lighthouse island. Turn it to face you and it lines up into a working QR code for your link. Free, with no account, and nothing is stored.",
     "title": "3D QR code scenes",
     "scenes": {
-      "tree": {
-        "name": "Winter tree",
-        "line": "A fir seen from above, drawn with the code's own squares in one family of greens, with a few ornaments, small lights, a star and a gift in each finder eye; at an angle every square stands at the tree's height."
-      },
       "village": {
         "name": "Hill village",
         "line": "A hill village. From straight above it is a plain code: the squares round the hilltop in its roofs' colour, the rest in meadow greens. At an angle the squares pale to stone and a green hill stands on them, a path winding up it to a few plastered houses with tiled roofs, round trees and small firs among them, every leaf risen from its own square, grass and flowers round its foot and smoke rising from the chimneys. As it turns, the hill and the houses fold down into the code and every leaf settles onto its square."
@@ -1990,17 +1986,9 @@
         "name": "Birthday balloons",
         "line": "A great wrapped gift seen from above, drawn with the code's own squares in one family, its ribbon crossed under a bow at the middle, with balloons in a ring round it over blocks of four squares, confetti, party hats and cupcakes, and a balloon in each finder eye. At an angle the balloons stand on their strings at several heights round the gift."
       },
-      "maple": {
-        "name": "Autumn maple",
-        "line": "An autumn maple seen from above, drawn with the code's own squares in one family of rusts and ambers, with a few bright leaves on top and a pumpkin in each finder eye; at an angle the squares stand as the crown's dome."
-      },
       "monsoon": {
         "name": "Monsoon",
         "line": "A rain tree in the monsoon. From above it is a plain code: the squares under the crown in its deep wet green, the rest in the wet ground's tone. At an angle the squares pale to wet paving and the tree stands on them: a broad, low, umbrella-like crown of small dark leaves on a dark trunk, each leaf risen from its own square, banana plants under its open side, lush grass along the edges and puddles on the paving with a paper boat on one. Rain falls, rings spread on the puddles and a low mist drifts by. Rain green, emerald or slate."
-      },
-      "blossom": {
-        "name": "Spring blossom",
-        "line": "A cherry tree in full bloom seen from above, drawn with the code's own squares in one colour family, its boughs marked with large five-petalled flowers and hung with paper lanterns, with a picnic rug and basket, tulips along the near edge, petals on the ground and a paper lantern in each finder eye; at an angle the crown is a broad cloud of blossom on its trunk."
       },
       "beach": {
         "name": "Summer beach",
@@ -2149,14 +2137,6 @@
         "night": "Night"
       },
       "colours": {
-        "tree": {
-          "forest": "Forest",
-          "spruce": "Spruce",
-          "holly": "Holly",
-          "gilded": "Gilded",
-          "plum": "Plum",
-          "midnight": "Midnight"
-        },
         "village": {
           "mixed": "Mixed",
           "slate": "Slate",
@@ -2343,14 +2323,6 @@
           "mint": "Mint",
           "midnight": "Midnight"
         },
-        "maple": {
-          "rust": "Rust",
-          "amber": "Amber",
-          "crimson": "Crimson",
-          "plum": "Plum",
-          "olive": "Olive",
-          "umber": "Umber"
-        },
         "monsoon": {
           "emerald": "Emerald",
           "indigo": "Indigo",
@@ -2358,14 +2330,6 @@
           "plum": "Plum",
           "rain": "Rain",
           "dusk": "Dusk"
-        },
-        "blossom": {
-          "sakura": "Sakura",
-          "plum": "Plum",
-          "peach": "Peach",
-          "leaf": "Leaf",
-          "wisteria": "Wisteria",
-          "ink": "Ink"
         },
         "beach": {
           "lagoon": "Lagoon",
@@ -2580,9 +2544,6 @@
         }
       },
       "frames": {
-        "tree": {
-          "fine": "Fine border"
-        },
         "village": {
           "wall": "Stone wall",
           "garland": "Pine garland",
@@ -2661,15 +2622,9 @@
         "balloons": {
           "fine": "Fine border"
         },
-        "maple": {
-          "fine": "Fine border"
-        },
         "monsoon": {
           "fine": "Fine border",
           "plain": "Plain floor"
-        },
-        "blossom": {
-          "fine": "Fine border"
         },
         "beach": {
           "fine": "Fine border"

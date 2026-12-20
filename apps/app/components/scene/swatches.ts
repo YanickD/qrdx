@@ -10,14 +10,6 @@ export const SWATCHES: Record<
   HeroId,
   Record<string, [string, string, string]>
 > = {
-  tree: {
-    forest: ["#1b5a36", "#f7f1e3", "#c8202e"],
-    spruce: ["#1a5560", "#f7f1e3", "#2a62d0"],
-    holly: ["#1c5a34", "#f7f1e3", "#b81826"],
-    gilded: ["#48581f", "#f7f1e3", "#c88a10"],
-    plum: ["#5c2a66", "#f7f1e3", "#d03a8a"],
-    midnight: ["#20336a", "#f7f1e3", "#e08a10"],
-  },
   village: {
     mixed: ["#7c3020", "#f7f1e3", "#3c4a66"],
     terracotta: ["#7a2e1c", "#f7f1e3", "#24602a"],
@@ -192,26 +184,10 @@ export const SWATCHES: Record<
     mint: ["#12705a", "#f7f1e3", "#d0223a"],
     midnight: ["#2a2e72", "#f7f1e3", "#ffeca0"],
   },
-  maple: {
-    rust: ["#8e3014", "#f7f1e3", "#f89230"],
-    amber: ["#8c540a", "#f7f1e3", "#f8b030"],
-    crimson: ["#7c1826", "#f7f1e3", "#f87a5a"],
-    plum: ["#62204a", "#f7f1e3", "#f88aa0"],
-    olive: ["#605510", "#f7f1e3", "#f4c03a"],
-    umber: ["#54301b", "#f7f1e3", "#f0a85a"],
-  },
   monsoon: {
     rain: ["#1a5236", "#f7f1e3", "#8ea8ba"],
     emerald: ["#0e5a3e", "#f7f1e3", "#52bc52"],
     slate: ["#2a3a4a", "#f7f1e3", "#88b45c"],
-  },
-  blossom: {
-    sakura: ["#8a2050", "#f7f1e3", "#ffc4d8"],
-    plum: ["#5c1c66", "#f7f1e3", "#f4c8f0"],
-    peach: ["#903226", "#f7f1e3", "#ffd0b8"],
-    leaf: ["#285a2a", "#f7f1e3", "#ffc4d8"],
-    wisteria: ["#382a78", "#f7f1e3", "#e0d0ff"],
-    ink: ["#1e283e", "#f7f1e3", "#ffc4d8"],
   },
   beach: {
     lagoon: ["#12566c", "#f7f1e3", "#c82424"],

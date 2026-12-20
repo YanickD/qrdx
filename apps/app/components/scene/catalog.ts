@@ -5,7 +5,6 @@
 /** The hero scenes, in the picker's order. */
 export const HERO_IDS = [
   "flowers",
-  "tree",
   "village",
   "cake",
   "lighthouse",
@@ -29,9 +28,7 @@ export const HERO_IDS = [
   "halloween",
   "wedding",
   "balloons",
-  "maple",
   "monsoon",
-  "blossom",
   "beach",
   "sunflower",
   "lotus",
@@ -100,16 +97,6 @@ export const LIGHT_BACKDROPS: Record<LightId, BackdropId> = {
 
 /** Each scene's palettes (the first is "mixed") and frames, by id. */
 export const HERO_CHOICES = {
-  tree: {
-    colours: ["forest", "spruce", "holly", "gilded", "plum", "midnight"],
-    frames: ["fine"],
-    defaults: {
-      colour: "forest",
-      frame: "fine",
-      light: "day",
-      sky: "none",
-    },
-  },
   village: {
     colours: ["mixed", "terracotta", "slate"],
     frames: ["plain"],
@@ -352,32 +339,12 @@ export const HERO_CHOICES = {
       sky: "none",
     },
   },
-  maple: {
-    colours: ["rust", "amber", "crimson", "plum", "olive", "umber"],
-    frames: ["fine"],
-    defaults: {
-      colour: "rust",
-      frame: "fine",
-      light: "day",
-      sky: "none",
-    },
-  },
   monsoon: {
     colours: ["rain", "emerald", "slate"],
     frames: ["plain"],
     defaults: {
       colour: "rain",
       frame: "plain",
-      light: "day",
-      sky: "none",
-    },
-  },
-  blossom: {
-    colours: ["sakura", "plum", "peach", "leaf", "wisteria", "ink"],
-    frames: ["fine"],
-    defaults: {
-      colour: "sakura",
-      frame: "fine",
       light: "day",
       sky: "none",
     },
@@ -678,9 +645,7 @@ export const DEFAULT_HERO: HeroId = "flowers";
  * stage draws them calm), so the editor offers neither for them.
  */
 export const PLAIN_HEROES: readonly HeroId[] = [
-  "tree",
   "lotus",
-  "maple",
   "cake",
   "samosa",
   "holi",
@@ -695,7 +660,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "burger",
   "ramen",
   "sweets",
-  "blossom",
   "beach",
   "sunflower",
   "bengaluru",
