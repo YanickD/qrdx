@@ -89,23 +89,30 @@ export function normaliseHex(value: unknown): string | null {
   return HEX_PATTERN.test(text) ? text : null;
 }
 
-const RUN_ON_COLOURS =
-  /^\s*#?[0-9a-f]{3,6}(?:\s*['",][\s'",]*#?[0-9a-f]{3,6})+\s*$/iu;
+/** A "#" and the six digits after it, wherever it is in a string. */
+const WRITTEN_COLOUR = /#([0-9a-f]{6})/gu;
 
 /**
- * A palette list's colours. The model sometimes runs a whole list into one
- * string ("#1d3d12','#2b5a1b','#3a732a"); a string of nothing but colours and
- * the quotes and commas between them counts as those colours.
+ * The colours one string of a palette gives. Each "#" and the six digits
+ * after it count, as the model doesn't always write a colour alone: it
+ * runs a list into one string ("#1d3d12','#2b5a1b'"), puts words after a
+ * colour ("#4d1126Regular", "#1a3c1a Forest", "#5a1008Code #7a1d14") or
+ * an alpha ("#1e3d1000"). A string without one is a single colour or
+ * nothing ("#abc", "aabbcc", "red").
  */
+function coloursIn(value: unknown): string[] {
+  if (typeof value !== "string") return [];
+  const written = [...value.toLowerCase().matchAll(WRITTEN_COLOUR)].map(
+    (match) => `#${match[1]}`,
+  );
+  if (written.length > 0) return written;
+  const one = normaliseHex(value);
+  return one ? [one] : [];
+}
+
+/** A palette list's colours, in order (./coloursIn for each string). */
 function colourList(value: unknown): string[] {
-  return list(value)
-    .flatMap((entry) =>
-      typeof entry === "string" && RUN_ON_COLOURS.test(entry)
-        ? entry.split(/['",\s]+/u).filter(Boolean)
-        : [entry],
-    )
-    .map(normaliseHex)
-    .filter((c): c is string => c !== null);
+  return list(value).flatMap(coloursIn);
 }
 
 /** Spaces collapsed, cut at a word to `max`, trailing joiners dropped. */
@@ -226,7 +233,7 @@ function sanitizePalette(raw: unknown): SpecPalette | null {
     accents,
     pale,
     // The finder rings default to the family's deepest colour.
-    eye: normaliseHex(raw.eye) ?? calm[0],
+    eye: coloursIn(raw.eye)[0] ?? calm[0],
   };
 }
 

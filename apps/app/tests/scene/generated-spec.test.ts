@@ -277,28 +277,29 @@ describe("sanitizeSceneSpec", () => {
     }
   });
 
-  it("splits a palette list the model ran into one string", () => {
+  it("reads the colours the model writes oddly in a palette", () => {
     const palette = base.palettes[0]!;
-    // As the tuning run saw it: three colours in one string, quotes mixed
-    const runOn = palette.family.join("','");
-    const spec = kept(
-      answer({
-        palettes: [
-          {
-            ...palette,
-            family: [runOn],
-            accents: [`${palette.accents[0]}", "${palette.accents[0]}`],
-          },
-        ],
-      }),
-    );
-    expect(spec.palettes[0]!.family).toHaveLength(3);
-    expect(spec.palettes[0]!.accents).toHaveLength(2);
-    // Words between the colours are not a list of colours
+    const [a, b, c] = palette.family;
+    const familyOf = (family: unknown[], eye: unknown = palette.eye) =>
+      kept(answer({ palettes: [{ ...palette, family, eye }] })).palettes[0]!;
+    // As the tuning runs saw them: a list run into one string, words or an
+    // alpha after a colour, colours with words between them
+    for (const family of [
+      [[a, b, c].join("','")],
+      [`${a}Regular `, `${b}Regular `, c],
+      [`${a}Code ${b}Code ${c}`],
+      [`${a}00`, b, c],
+      [`${a} and ${b} and ${c}`],
+    ]) {
+      expect(familyOf(family).family, String(family)).toEqual(
+        calmFamily([a, b, c] as [string, string, string]),
+      );
+    }
+    expect(familyOf([a, b, c], `${palette.eye} Deep`).eye).toBe(palette.eye);
+    // Short and bare forms still read as one colour each; words alone don't
+    expect(familyOf(["#ABC", "1F6B3A", c]).family).toHaveLength(3);
     const worded = sanitizeSceneSpec(
-      answer({
-        palettes: [{ ...palette, family: [palette.family.join(" and ")] }],
-      }),
+      answer({ palettes: [{ ...palette, family: ["forest", "moss", c] }] }),
     );
     expect(worded).toBeNull();
   });
