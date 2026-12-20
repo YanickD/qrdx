@@ -290,7 +290,9 @@ describe("the Generate section's states", () => {
       }),
     );
     expect(state()).toBe("free");
-    expect(text()).toContain("Describe a scene and AI builds it for your code.");
+    expect(text()).toContain(
+      "Describe a scene and AI builds it for your code.",
+    );
     expect(text()).not.toContain("It starts with your first payment.");
     expect(text()).not.toContain("Sign in");
   });
@@ -338,9 +340,7 @@ describe("the Generate section's states", () => {
   });
 
   it("used up on Pro: the box disabled and the upgrade to Business", async () => {
-    await show(
-      answer({ allowance: allowance({ used: 5, remaining: 0 }) }),
-    );
+    await show(answer({ allowance: allowance({ used: 5, remaining: 0 }) }));
     expect(state()).toBe("used-pro");
     expect(box()?.disabled).toBe(true);
     expect(text()).toContain(
@@ -407,20 +407,23 @@ describe("a try", () => {
     [504, "SCENE_GENERATE_TIMEOUT", "timeout", "It took too long"],
     [429, "SCENE_GENERATE_ATTEMPTS", "attempts", "Try again tomorrow."],
     [429, "RATE_LIMITED", "rateLimited", "Wait a moment"],
-  ])("%i %s: says so under the box, with the error sound", async (status, code, kind, words) => {
-    await show(answer());
-    await type("A lantern on a pier");
-    server.generate.push(async () => json({ code, message: "x" }, status));
-    await submit();
-    expect(state()).toBe(`error-${kind}`);
-    expect(container.querySelector("[role='alert']")?.textContent).toContain(
-      words,
-    );
-    expect(sounds).toEqual(["error"]);
-    // Typing again clears it
-    await type("A lantern on a pier at night");
-    expect(state()).toBe("ready");
-  });
+  ])(
+    "%i %s: says so under the box, with the error sound",
+    async (status, code, kind, words) => {
+      await show(answer());
+      await type("A lantern on a pier");
+      server.generate.push(async () => json({ code, message: "x" }, status));
+      await submit();
+      expect(state()).toBe(`error-${kind}`);
+      expect(container.querySelector("[role='alert']")?.textContent).toContain(
+        words,
+      );
+      expect(sounds).toEqual(["error"]);
+      // Typing again clears it
+      await type("A lantern on a pier at night");
+      expect(state()).toBe("ready");
+    },
+  );
 
   it("402: the allowance answers, and the section shows it used up", async () => {
     await show(answer());
@@ -470,7 +473,9 @@ describe("a try", () => {
     reveal = async () => {
       throw new Error("Generated scenes are not built yet");
     };
-    const errors = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const errors = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
     server.generate.push(async () => json({ scene: SCENE }));
     await submit();
     errors.mockRestore();
@@ -554,9 +559,9 @@ describe("the page's local check", () => {
 
   it("scores the palette on the stage", async () => {
     const { tools: t } = tools((_, colour) => (colour === "p2" ? 100 : 0));
-    expect(
-      (await checkSceneLocally({ ...base, colour: "p2" }, t)).safety,
-    ).toBe(0);
+    expect((await checkSceneLocally({ ...base, colour: "p2" }, t)).safety).toBe(
+      0,
+    );
   });
 
   it("stops on its signal", async () => {

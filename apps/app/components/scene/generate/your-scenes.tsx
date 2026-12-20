@@ -58,7 +58,10 @@ export function YourScenes({
       className="border-b px-4 py-4"
       data-your-scenes=""
     >
-      <h2 className="text-muted-foreground mb-2 text-xs font-medium" id={titleId}>
+      <h2
+        className="text-muted-foreground mb-2 text-xs font-medium"
+        id={titleId}
+      >
         {t("title")}
       </h2>
       <ul className="grid grid-cols-2 gap-2">
@@ -74,7 +77,6 @@ export function YourScenes({
                 {item.swatch.map((colour, index) => (
                   <i
                     className="flex-1"
-                    // biome-ignore lint/suspicious/noArrayIndexKey: three fixed places, a colour may repeat
                     key={index}
                     style={{ background: colour }}
                   />
@@ -131,7 +133,9 @@ export function YourScenes({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t("deleteTitle")}</AlertDialogTitle>
-            <AlertDialogDescription>{t("deleteConfirm")}</AlertDialogDescription>
+            <AlertDialogDescription>
+              {t("deleteConfirm")}
+            </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{t("keep")}</AlertDialogCancel>

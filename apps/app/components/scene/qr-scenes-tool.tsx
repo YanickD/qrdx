@@ -63,6 +63,7 @@ import {
   type BackdropId,
   COMBINATION_COUNT,
   defaultChoice,
+  generatedChoice,
   HERO_CHOICES,
   HERO_IDS,
   type HeroId,
@@ -76,15 +77,14 @@ import {
   type SkyId,
   shuffleChoice,
   toSafetyLevel,
-  generatedChoice,
 } from "./catalog";
 import {
   loadGeneratedScene,
   useGeneratedScene,
 } from "./generate/generated-scenes";
 import { checkSceneLocally } from "./generate/local-check";
-import type { SceneSpec } from "./generated/spec";
 import { useGenerate } from "./generate/use-generate";
+import type { SceneSpec } from "./generated/spec";
 import { SceneFallback } from "./qr-scenes-fallback";
 import { ShareSheet } from "./qr-scenes-share";
 import {
@@ -475,10 +475,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
    * choice, and from there into the share link as `s`.
    */
   const showGenerated = useCallback(
-    async (
-      scene: { id: string; spec: SceneSpec },
-      signal?: AbortSignal,
-    ) => {
+    async (scene: { id: string; spec: SceneSpec }, signal?: AbortSignal) => {
       const { drawnLink: forLink } = latest.current;
       const { safety } = await checkSceneLocally({
         colour: "p0",
@@ -510,7 +507,9 @@ export function QrScenesTool({ heading }: { heading: string }) {
     const loaded = await loadGeneratedScene(id);
     if (loaded.status !== "ready") {
       toast.error(
-        loaded.status === "missing" ? g("errors.missing") : g("errors.cantShow"),
+        loaded.status === "missing"
+          ? g("errors.missing")
+          : g("errors.cantShow"),
       );
       return;
     }
@@ -828,7 +827,6 @@ export function QrScenesTool({ heading }: { heading: string }) {
                           {palette.family.map((c, place) => (
                             <i
                               className="flex-1"
-                              // biome-ignore lint/suspicious/noArrayIndexKey: three fixed places, a colour may repeat
                               key={place}
                               style={{ background: c }}
                             />
@@ -842,24 +840,30 @@ export function QrScenesTool({ heading }: { heading: string }) {
                     );
                   })
                 : null}
-              {choice.gen ? null : colours.map((id) => (
-                <button
-                  aria-pressed={choice.colour === id}
-                  className="qp-look flex flex-col items-center"
-                  key={id}
-                  onClick={() => pick({ colour: id })}
-                  type="button"
-                >
-                  <span aria-hidden className="flex h-7 w-full">
-                    {SWATCHES[choice.scene][id].map((c) => (
-                      <i className="flex-1" key={c} style={{ background: c }} />
-                    ))}
-                  </span>
-                  <span className="qp-look-name text-muted-foreground">
-                    {optionName(`colours.${choice.scene}.${id}`)}
-                  </span>
-                </button>
-              ))}
+              {choice.gen
+                ? null
+                : colours.map((id) => (
+                    <button
+                      aria-pressed={choice.colour === id}
+                      className="qp-look flex flex-col items-center"
+                      key={id}
+                      onClick={() => pick({ colour: id })}
+                      type="button"
+                    >
+                      <span aria-hidden className="flex h-7 w-full">
+                        {SWATCHES[choice.scene][id].map((c) => (
+                          <i
+                            className="flex-1"
+                            key={c}
+                            style={{ background: c }}
+                          />
+                        ))}
+                      </span>
+                      <span className="qp-look-name text-muted-foreground">
+                        {optionName(`colours.${choice.scene}.${id}`)}
+                      </span>
+                    </button>
+                  ))}
             </div>
           </fieldset>
           {plain ? null : (

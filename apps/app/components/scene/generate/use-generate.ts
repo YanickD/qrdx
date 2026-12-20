@@ -9,7 +9,10 @@ import type {
 } from "@/lib/scenes/types";
 import { soundEvent } from "@/lib/sound/emit";
 import type { SpecPalette } from "../generated/spec";
-import { forgetGeneratedScene, rememberGeneratedScene } from "./generated-scenes";
+import {
+  forgetGeneratedScene,
+  rememberGeneratedScene,
+} from "./generated-scenes";
 
 // Generate's requests for the scenes page (components/scene/qr-scenes-tool.tsx
 // keeps this, so a generation carries on while another tab of the panel is
@@ -196,7 +199,9 @@ export function useGenerate({
 
   const setPrompt = useCallback((next: string) => {
     setPromptState(next.slice(0, SCENE_PROMPT_MAX));
-    setPhase((current) => (current.kind === "error" ? { kind: "idle" } : current));
+    setPhase((current) =>
+      current.kind === "error" ? { kind: "idle" } : current,
+    );
   }, []);
 
   const keepPrompt = useCallback(() => {

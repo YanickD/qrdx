@@ -39,10 +39,7 @@ const median = (tones: number[][]) => {
  * middle tone of the dark modules' centres and of the light ones'), since a
  * scene has no single colour of its own for the contrast checks.
  */
-export function sceneScoreProps(
-  pixels: ScorePixels,
-  link: string,
-): QRProps {
+export function sceneScoreProps(pixels: ScorePixels, link: string): QRProps {
   const { dark, size } = getSceneMatrix(link);
   const across = size + 2 * pixels.quiet;
   const unit = pixels.width / across;
@@ -82,4 +79,3 @@ export function sceneScoreProps(
     bgColor: hex(median(lightTones)),
   };
 }
-

@@ -422,9 +422,7 @@ describe("a generated scene in the query", () => {
       const decoded = decodeSceneQuery(query);
       expect(decoded.gen).toBeUndefined();
       expect(decoded.safety).toBeUndefined();
-      expect(decoded).toEqual(
-        decodeSceneQuery("?scene=cake&colour=berry"),
-      );
+      expect(decoded).toEqual(decodeSceneQuery("?scene=cake&colour=berry"));
     }
   });
 

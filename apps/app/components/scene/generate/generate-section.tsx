@@ -187,7 +187,9 @@ export function GenerateSection({
         data-generate-state="paused"
       >
         <p className="text-muted-foreground text-xs text-pretty">
-          {t("paused", { date: day(answer.allowance?.resetsAt ?? nextMonth()) })}
+          {t("paused", {
+            date: day(answer.allowance?.resetsAt ?? nextMonth()),
+          })}
         </p>
       </section>
     );
@@ -200,7 +202,10 @@ export function GenerateSection({
   if (signedOut || allowance.limit === 0) {
     const trial = !signedOut && allowance.unpaidPlan !== null;
     return (
-      <div className="border-b" data-generate-state={signedOut ? "signed-out" : "free"}>
+      <div
+        className="border-b"
+        data-generate-state={signedOut ? "signed-out" : "free"}
+      >
         <UpgradeGate
           action={t("gate.action")}
           body={
@@ -307,7 +312,10 @@ export function GenerateSection({
             footer={
               <>
                 {phase.kind === "error" && (
-                  <p className="text-destructive text-xs text-pretty" role="alert">
+                  <p
+                    className="text-destructive text-xs text-pretty"
+                    role="alert"
+                  >
                     {t(`errors.${phase.error}`)}
                   </p>
                 )}
@@ -345,7 +353,10 @@ export function GenerateSection({
               data-generate-current=""
             >
               <span className="font-medium">{current.name}</span>
-              <span className="text-muted-foreground"> · {t("madeWithAi")}</span>
+              <span className="text-muted-foreground">
+                {" "}
+                · {t("madeWithAi")}
+              </span>
             </p>
           )}
         </div>,

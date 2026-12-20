@@ -49,9 +49,7 @@ function EmbedPlainCode({ label, link }: { label: string; link: string }) {
   }, [link]);
   return (
     <div className="qs-embed-code" data-plain-code-embed="">
-      {code ? (
-        <img alt={label} height={1024} src={code} width={1024} />
-      ) : null}
+      {code ? <img alt={label} height={1024} src={code} width={1024} /> : null}
     </div>
   );
 }

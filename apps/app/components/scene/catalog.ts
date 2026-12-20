@@ -715,9 +715,7 @@ export const generatedSceneKey = (publicId: string, safety: SafetyLevel) =>
 
 /** The picture a choice draws, as the stage names it (stage.ts CodePixels.drawn.scene). */
 export const sceneDrawKey = (choice: SceneChoice): string =>
-  choice.gen
-    ? generatedSceneKey(choice.gen, choice.safety ?? 0)
-    : choice.scene;
+  choice.gen ? generatedSceneKey(choice.gen, choice.safety ?? 0) : choice.scene;
 
 /**
  * A generated scene's choice: its palette (`p0`…), a backdrop, the safety

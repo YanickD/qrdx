@@ -1,4 +1,4 @@
-import { type SafetyLevel, SAFETY_LEVELS } from "../catalog";
+import { SAFETY_LEVELS, type SafetyLevel } from "../catalog";
 import type { SceneSpec } from "../generated/spec";
 import type { ScorePixels } from "../scene-score-props";
 import type { SceneDefinition } from "../scenes/types";
@@ -40,12 +40,15 @@ export interface LocalCheckTools {
 
 /** The page's own tools, loaded when first needed (three.js and the engine). */
 export async function pageCheckTools(): Promise<LocalCheckTools> {
-  const [{ generatedScene }, { topViewPixels }, { SCORE_CODE_WIDTH, scoreScene }] =
-    await Promise.all([
-      import("../generated/adapter"),
-      import("../generated/top-raster"),
-      import("../scene-score"),
-    ]);
+  const [
+    { generatedScene },
+    { topViewPixels },
+    { SCORE_CODE_WIDTH, scoreScene },
+  ] = await Promise.all([
+    import("../generated/adapter"),
+    import("../generated/top-raster"),
+    import("../scene-score"),
+  ]);
   return {
     build: generatedScene,
     pixels: (definition, link, colour) =>

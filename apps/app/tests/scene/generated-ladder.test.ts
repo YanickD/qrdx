@@ -54,7 +54,9 @@ const { checkGeneratedScene, LONG_LINK, SCAN_BARS, SHORT_LINK } = await import(
 const { generatedScene, generatedScenesBuilt } = await import(
   "@/components/scene/generated/adapter"
 );
-const { SCORE_CODE_WIDTH } = await import("@/components/scene/scene-score-props");
+const { SCORE_CODE_WIDTH } = await import(
+  "@/components/scene/scene-score-props"
+);
 
 const ID = "Fir0Example1";
 const SPEC: SceneSpec = (() => {
@@ -140,7 +142,9 @@ describe("the safety ladder", () => {
   });
 
   it("answers not scannable with the last level's scores when every level fails, and logs level 3", async () => {
-    const errors = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const errors = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
     const { score } = scorer(() => 10);
     const result = await checkGeneratedScene(SPEC, ID, {
       deadlineMs: far(),

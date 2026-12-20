@@ -174,7 +174,8 @@ export function ShareSheet({
       const scene = choice.gen
         ? await generatedDefinition(choice.gen, choice.safety ?? 0)
         : undefined;
-      if (scene === null) throw new Error("The generated scene can't be loaded");
+      if (scene === null)
+        throw new Error("The generated scene can't be loaded");
       const { blob, format: used } = await recordTurn({
         choice,
         link: drawnLink,
