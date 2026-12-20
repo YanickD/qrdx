@@ -26,6 +26,7 @@ import {
   SCENE_DAILY_ATTEMPTS,
   SCENE_DEFAULT_MONTHLY_USD,
   SCENE_FAILED_ATTEMPTS_FACTOR,
+  SCENE_KIT,
   SCENE_PENDING_COUNTS_MS,
 } from "@/lib/scenes/config";
 import { newScenePublicId } from "@/lib/scenes/public-id";
@@ -328,6 +329,8 @@ export async function reserveScene(
           status: "pending",
           prompt,
           plan,
+          // The kit that checks and draws it (the column's default is phase A's "pixel")
+          kit: SCENE_KIT,
         })
         .returning({ createdAt: generatedScene.createdAt });
       createdAt = inserted?.createdAt ?? now;

@@ -12,10 +12,11 @@ import type { SceneSpec } from "./spec";
 // local check before a new scene shows, the video), the embed and the
 // server's scan check (./scan-check.ts) all call `generatedScene`, so they
 // draw the same picture for the same spec, safety level and link. The kit
-// adapter behind it (./kit-adapter.ts) is written in phase B; until then
-// this throws, and Generate is not offered anywhere.
+// adapter behind it (./kit-adapter.ts) draws in the organic look
+// (./organic-adapter.ts); were it ever null again, this would throw and
+// Generate would not be offered anywhere.
 
-/** Thrown while the kit adapter (./kit-adapter.ts) isn't written yet. */
+/** Thrown when no kit adapter is set (./kit-adapter.ts). */
 export class GeneratedSceneNotBuiltError extends Error {
   constructor() {
     super(
@@ -25,7 +26,7 @@ export class GeneratedSceneNotBuiltError extends Error {
   }
 }
 
-/** Whether generated scenes can be drawn here (the kit adapter is written). */
+/** Whether generated scenes can be drawn here (a kit adapter is set). */
 export function generatedScenesBuilt(): boolean {
   return sceneKitAdapter !== null;
 }
@@ -36,7 +37,7 @@ export function generatedScenesBuilt(): boolean {
  * whatever the adapter returned (the stage and the scan check seed the
  * picture from it, so both draw the same one) and its `key` names the
  * level (`gen:<id>:s<n>`), so the stage never shows one level's picture for
- * another's. Throws GeneratedSceneNotBuiltError until the adapter exists.
+ * another's. Throws GeneratedSceneNotBuiltError when no adapter is set.
  */
 export function generatedScene(
   id: string,

@@ -193,7 +193,7 @@ describe("sanitizeSceneSpec", () => {
           { ...base.things[0], thing: "dragon" },
           {
             ...base.things[0],
-            thing: "lantern",
+            thing: "ornament",
             where: "everywhere",
             on: "sky",
           },
@@ -216,7 +216,7 @@ describe("sanitizeSceneSpec", () => {
     expect(spec.shapes.map((s) => s.shape)).toEqual(["heart"]);
     expect(spec.things).toHaveLength(1);
     expect(spec.things[0]).toMatchObject({
-      thing: "lantern",
+      thing: "ornament",
       where: "any",
       on: "dark",
     });

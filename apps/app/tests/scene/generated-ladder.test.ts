@@ -1,10 +1,11 @@
 // The server's scan check of a generated scene (components/scene/generated/
 // scan-check.ts) walking the safety ladder, with a stand-in kit adapter and
-// a stand-in raster: the real adapter is phase B's (generated/kit-adapter.ts),
-// so here the check's order, its stops, its deadline and its signal are held,
-// and that it builds the scene as the page does (id gen:<id>, a key per
-// level). The picture-for-picture comparison with the kit's own build
-// (pixelPicture) waits for that adapter.
+// a stand-in raster, so the check's own order, its stops, its deadline and
+// its signal are held apart from any picture, and that it builds the scene
+// as the page does (id gen:<id>, a key per level). The real adapter's
+// pictures are held by generated-adapter.test.ts and generated-fuzz.test.ts,
+// and the check's raster against the page's own build by
+// generated-picture.test.ts.
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { sanitizeSceneSpec } from "@/components/scene/generated/sanitize";
 import type { SceneSpec } from "@/components/scene/generated/spec";

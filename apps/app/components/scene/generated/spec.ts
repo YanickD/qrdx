@@ -6,8 +6,10 @@ import { z } from "zod";
 // three palettes. It has no free geometry and no field that is drawn as text:
 // only `name`, `line` and the palette names are free text, and they are shown
 // as labels, never drawn. An adapter turns the spec into a scene with the
-// pixel kit (components/scene/generated/pixel-adapter.ts), so the kit's scan
-// rules hold for every spec.
+// organic kit (components/scene/generated/organic-adapter.ts), so the kit's
+// scan rules hold for every spec. Every id in these lists is drawn by a maker
+// the organic scenes use or by a small piece made the same way
+// (./organic-pieces.ts); an id nothing draws honestly is not in a list.
 //
 // Pure, client- and server-safe. `sceneSpecSchema` is the strict shape the
 // server stores and the page draws; `sceneSpecModelSchema` is the looser one
@@ -26,7 +28,7 @@ export const SPEC_FORMS = [
   "cluster", // several small mounds (a bunch of balloons, a pile of fruit)
 ] as const;
 
-/** Outlines for large flat shapes and the topper: parametric, never free points. */
+/** Outlines for large flat shapes inlaid in the subject's top: parametric, never free points. */
 export const SPEC_SHAPES = [
   "disc",
   "ring",
@@ -57,63 +59,55 @@ export const SPEC_MATERIALS = [
   "crust",
 ] as const;
 
-/** Small things on top. Each id maps to a maker the kit's scenes already draw. */
+/** Small things on top. Each id maps to a maker the organic scenes draw (./organic-pieces.ts). */
 export const SPEC_THINGS = [
-  "ornament",
-  "bauble",
-  "light-dot",
-  "leaf",
-  "wide-leaf",
-  "flower",
-  "bloom",
-  "petal",
-  "lantern",
+  "ornament", // the winter fir's baubles
+  "light-dot", // a small glowing light
+  "leaf", // a leaf card
+  "wide-leaf", // a broad leaf card (a lily pad, a banana leaf)
+  "flower", // a flower card from the flower beds
+  "bloom", // a marigold-like ruffled bloom
+  "petal", // a blossom card
   "apple",
-  "tomato",
+  "tomato", // the pizza's tomatoes
+  "berry", // the cake's blueberries
+  "strawberry", // the cake's strawberries
+  "rosette", // the cake's piped cream rosettes
+  "macaron", // the cake's macarons
   "mushroom",
-  "bee",
-  "bird",
-  "boat",
-  "basket",
+  "boat", // the monsoon's paper boat
 ] as const;
 
-/** What stands in each finder eye's middle. Each id maps to an existing eye piece. */
+/** What stands in each finder eye's middle. Each id maps to an organic eye piece. */
 export const SPEC_EYE_PIECES = [
-  "gift",
-  "pumpkin",
-  "bloom",
-  "tomato",
-  "petit-four",
-  "buoy",
-  "lantern",
-  "balloon",
-  "topiary",
-  "beach-ball",
-  "basket",
+  "gift", // the winter fir's gift boxes
+  "wreath", // the winter fir's wreaths round the eye rings
+  "topiary", // a clipped round bush in a clay pot
   "potted-cactus",
-  "hive",
-  "apple",
-  "barrel",
+  "cupcake", // the cake's cupcakes
   "tea-cup",
-  "clay-cup",
-  "stones",
-  "umbrella",
-  "wreath",
-  "frog",
-  "water-pot",
-  "spool",
+  "clay-cup", // the tea scene's clay cup
+  "bowl",
+  "pumpkin",
+  "stones", // a few river pebbles
+  "bloom", // a heap of ruffled blooms
+  "tomato", // a heap of tomatoes
 ] as const;
 
-export const SPEC_MOTIFS = [
-  "dot",
-  "diamond",
-  "triangle",
-  "leaf",
-  "petal",
+/** Small marks on a few modules of the subject. */
+export const SPEC_MOTIFS = ["dot", "leaf", "petal"] as const;
+
+/** What stands at the subject's top (tall forms only): the fir's star or a soft outline. */
+export const SPEC_TOPPERS = [
+  "none",
   "star",
+  "heart",
+  "petals",
+  "leaf",
+  "drop",
 ] as const;
 
-/** Calm motion in the air at an angle. The pixel kit draws none (calm); an organic kit may. */
+/** Motion in the air at an angle, drawn only with motion on (never in the reduced-motion picture). */
 export const SPEC_AMBIENCE = [
   "none",
   "snow",
@@ -137,6 +131,11 @@ export const SPEC_REFUSALS = [
 
 export type SpecForm = (typeof SPEC_FORMS)[number];
 export type SpecShape = (typeof SPEC_SHAPES)[number];
+export type SpecThing = (typeof SPEC_THINGS)[number];
+export type SpecEyePiece = (typeof SPEC_EYE_PIECES)[number];
+export type SpecMotif = (typeof SPEC_MOTIFS)[number];
+export type SpecTopper = (typeof SPEC_TOPPERS)[number];
+export type SpecAmbience = (typeof SPEC_AMBIENCE)[number];
 export type SpecZone = (typeof SPEC_ZONES)[number];
 export type SpecRefusal = (typeof SPEC_REFUSALS)[number];
 
@@ -206,13 +205,13 @@ const subjectSchema = z.object({
   /** Tallest point as a share of the code's width */
   height: z.number().min(0.06).max(0.6),
   tiers: z.number().int().min(1).max(5),
-  /** Clumps (crown, cluster) or star points (cone, tiers) */
+  /** cluster: how many small mounds (0: the kit's own count); the other forms ignore it */
   lobes: z.number().int().min(0).max(8),
   /** crown: trunk radius as a share of the code's width (0: none) */
   trunk: z.number().min(0).max(0.1),
   /** dish: rim width as a share of reach */
   rim: z.number().min(0).max(0.18),
-  /** How much of the height light modules inside the subject rise to */
+  /** Kept for stored specs; the organic kit raises no module (light modules stay flat and light) */
   lift: unit,
   tone: z.enum(SPEC_TONES),
   wall: z.enum(SPEC_MATERIALS),
@@ -238,7 +237,7 @@ const shapeSchema = z.object({
   onDark: z.number().int().min(-1).max(3),
   /** Pale index drawn on light modules (pale slot), or -1 for none */
   onLight: z.number().int().min(-1).max(1),
-  /** 0: lies on the tiles; above 0: a level above them, as a share of height */
+  /** Kept for stored specs; the organic kit inlays every shape in the subject's top */
   raised: unit,
 });
 
@@ -273,7 +272,7 @@ const sceneSpecShape = z.object({
   shapes: z.array(shapeSchema).max(SPEC_LIMITS.shapes),
   things: z.array(thingSchema).max(SPEC_LIMITS.things),
   eyePiece: z.enum(SPEC_EYE_PIECES),
-  topper: z.enum(["none", ...SPEC_SHAPES]),
+  topper: z.enum(SPEC_TOPPERS),
   motif: z.enum(SPEC_MOTIFS),
   ambience: z.enum(SPEC_AMBIENCE),
   palettes: z.array(specPaletteSchema).min(1).max(SPEC_LIMITS.palettes),
@@ -494,7 +493,7 @@ export const sceneSpecModelSchema = z.object({
     }),
   ),
   eyePiece: z.enum(SPEC_EYE_PIECES),
-  topper: z.enum(["none", ...SPEC_SHAPES]),
+  topper: z.enum(SPEC_TOPPERS),
   motif: z.enum(SPEC_MOTIFS),
   ambience: z.enum(SPEC_AMBIENCE),
   palettes: z.array(modelPaletteSchema),

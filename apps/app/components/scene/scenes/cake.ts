@@ -137,7 +137,7 @@ function plan({ big, grow, half }: FoodSetting): CakePlan {
 }
 
 /** A cupcake about 1 across at its top, standing on y = 0: a ridged paper case, a swirl of icing and a berry. */
-function cupcake(
+export function cupcake(
   size: number,
   cup: THREE.Material,
   icing: THREE.Material,

@@ -16,7 +16,9 @@ import {
   SPEC_SHAPES,
   SPEC_THINGS,
   SPEC_TONES,
+  SPEC_TOPPERS,
   SPEC_ZONES,
+  type SpecEyePiece,
   type SpecForm,
   type SpecPalette,
   sceneSpecSchema,
@@ -214,14 +216,14 @@ function sanitizePalette(raw: unknown): SpecPalette | null {
 // ── The rest of the spec ───────────────────────────────────────────────────
 
 /** The finder-eye piece a form gets when the answer names none the list knows. */
-const EYE_FOR_FORM: Record<SpecForm, (typeof SPEC_EYE_PIECES)[number]> = {
+const EYE_FOR_FORM: Record<SpecForm, SpecEyePiece> = {
   cone: "gift",
-  tiers: "petit-four",
+  tiers: "cupcake",
   dome: "stones",
   crown: "topiary",
   dish: "tea-cup",
   field: "stones",
-  cluster: "balloon",
+  cluster: "stones",
 };
 
 const L = SPEC_LIMITS;
@@ -349,7 +351,7 @@ export function sanitizeSceneSpecDetailed(raw: unknown): SanitizeResult {
     shapes,
     things,
     eyePiece: pick(raw.eyePiece, SPEC_EYE_PIECES, EYE_FOR_FORM[form]),
-    topper: pick(raw.topper, ["none", ...SPEC_SHAPES] as const, "none"),
+    topper: pick(raw.topper, SPEC_TOPPERS, "none"),
     motif: pick(raw.motif, SPEC_MOTIFS, "dot"),
     ambience: pick(raw.ambience, SPEC_AMBIENCE, "none"),
     palettes,

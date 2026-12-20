@@ -8,8 +8,8 @@ import type { GeneratedSceneCheck } from "@/components/scene/generated/check-typ
 // (components/scene/generated/adapter.ts) and scores it; it is loaded only
 // when asked for, so no route that doesn't need it bundles three.js.
 //
-// While the kit adapter isn't written (components/scene/generated/
-// kit-adapter.ts, phase B) there is no check, so Generate is not offered
+// Were no kit adapter set (components/scene/generated/kit-adapter.ts; the
+// organic one is) there would be no check, so Generate would not be offered
 // (lib/scenes/availability.ts): a scene nobody checked must never be kept.
 
 /** The scan check, or null while this deployment has none. */

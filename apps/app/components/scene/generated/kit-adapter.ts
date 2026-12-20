@@ -1,5 +1,6 @@
 import type { SafetyLevel } from "../catalog";
 import type { SceneDefinition } from "../scenes/types";
+import { organicAdapter } from "./organic-adapter";
 import type { SceneSpec } from "./spec";
 
 // THE one function Generate still needs (generate spec, section 2, "The
@@ -8,7 +9,8 @@ import type { SceneSpec } from "./spec";
 // section, "Your scenes", the share links, the page's local check and the
 // server's scan check) calls it through ./adapter.ts `generatedScene`.
 //
-// Until it is written this is null, and then:
+// Phase B wrote it for the organic look (./organic-adapter.ts). Were it null
+// again:
 // - ./adapter.ts `generatedScene` throws GeneratedSceneNotBuiltError;
 // - lib/scenes/scene-check.ts has no scan check, so the server answers
 //   "not offered" (GET /api/scenes/allowance `available: false`, POST
@@ -16,8 +18,9 @@ import type { SceneSpec } from "./spec";
 // - the scenes page's JSON-LD names no Generate feature.
 // Nothing stands in for it: no other scene is drawn in its place.
 //
-// What phase B's function must do (nothing here checks it; phase B's
-// tests must, beside the kit's own picture tests):
+// What the function must do (tests/scene/generated-adapter.test.ts,
+// generated-fuzz.test.ts and generated-ladder.test.ts check it, beside the
+// kit's own picture tests):
 // - return a SceneDefinition whose `build` is pure for its arguments: the
 //   same spec, safety level, link and seed give the same picture, in a
 //   browser and in Node without a DOM (scenes/parts.ts and scenes/tile.ts
@@ -33,9 +36,14 @@ import type { SceneSpec } from "./spec";
 // - keep the dark modules dark and the light ones light from straight
 //   above (the faced view) for every palette, as the kit's built-in scenes
 //   do, and set `userData.onTurn(t)` like them;
-// - be a calm scene (`hero.calm: true`): one light, nothing in the air.
+// - be a calm scene (`hero.calm: true`): the stage's one light, no stage
+//   sky. One change from the first draft of this contract: the organic
+//   look's scenes bring their own air (a season's snow, petals, leaves,
+//   rain, fireflies), so a generated scene in that look does too, with
+//   motion on only (`userData.effects`; none with reduced motion, and none
+//   in the picture from straight above).
 // It may ignore the frame (`choice.frame` is "fine") and the light (Day).
-// When it ships, set lib/scenes/config.ts SCENE_KIT to the kit's name.
+// lib/scenes/config.ts SCENE_KIT names the kit it draws with.
 
 /** Turns a generated scene's spec into a scene at a safety level. */
 export type GeneratedSceneAdapter = (
@@ -43,5 +51,5 @@ export type GeneratedSceneAdapter = (
   safety: SafetyLevel,
 ) => SceneDefinition;
 
-/** Phase B: the kit's adapter. Null until it is written. */
-export const sceneKitAdapter: GeneratedSceneAdapter | null = null;
+/** The kit's adapter: the organic look's. */
+export const sceneKitAdapter: GeneratedSceneAdapter | null = organicAdapter;

@@ -2589,7 +2589,8 @@ export const generatedScene = pgTable(
     name: text("name"),
     spec: jsonb("spec").$type<Record<string, unknown>>(),
     specVersion: integer("spec_version").notNull().default(1),
-    // The adapter that checked the spec ("pixel")
+    // The adapter that checked the spec (apps/app lib/scenes/config.ts
+    // SCENE_KIT, "organic"; the default is phase A's "pixel")
     kit: text("kit").notNull().default("pixel"),
     // The safety level the server's scan check settled on (0 to 3)
     safety: integer("safety").notNull().default(0),

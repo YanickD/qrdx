@@ -21,10 +21,13 @@ import { topViewPixels } from "./top-raster";
 // signal, and it gives the event loop a turn so one check doesn't hold the
 // server's other requests.
 //
-// Not here yet: the kit's structural checks the spec puts before the scores
-// (the pixel tests' dark and light ranges, one floor colour, hue spread,
-// the accent budget). They belong to the kit, so phase B adds them with
-// the adapter.
+// The kit's structural rules the spec puts before the scores are held by
+// the organic adapter as it draws, not checked here per request: every dark
+// tile is made dark (organic-look.ts darkTile, TILE_MAX), light modules
+// stay the slab's cream, families are one calm hue (./sanitize.ts) and
+// accents keep within 5 % of the dark modules (organic-adapter.ts). The
+// tests hold them for every form, level and palette and for random specs
+// (tests/scene/generated-adapter.test.ts, generated-fuzz.test.ts).
 
 /** The short link the built-in scenes are held to: 100 on it. */
 export const SHORT_LINK = "https://qrdx.dev";
