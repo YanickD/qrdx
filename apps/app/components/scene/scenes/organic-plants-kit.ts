@@ -1372,3 +1372,161 @@ export function pebbles({
   }
   return joinGeometries(parts);
 }
+
+// ---- Terraces
+
+/** One terrace's flat: from `inner` to `outer` round the middle, at height `y`. */
+export interface TerraceFlat {
+  inner: number;
+  outer: number;
+  y: number;
+}
+
+/**
+ * Terraces round a hill as one lathe body standing on y = 0: `levels`
+ * flat rings, each a `step` higher than the one below and edged by a low,
+ * rounded wall, up to a round top. The walls' feet stand from `radius` in
+ * to `radius * inner`, evenly. The flats take `top` and the walls `wall`
+ * (per vertex, by how level the surface is). `outline` pushes the hill
+ * out or in each way round, so the terraces follow a hill's contours
+ * rather than a cake's; the flats' `inner` and `outer` are before it
+ * (multiply by `outline(angle)`). Returns the geometry, each flat,
+ * lowest first (the last is the round top, `inner` 0), and the ground's
+ * height at any distance from the middle, to stand things on.
+ * Example: `terraceBody({ levels: 4, radius: 13, step: 1.7, top: 0x8a7448, wall: 0xb8a888 })`.
+ */
+export function terraceBody({
+  bevel = 0.4,
+  foot,
+  inner = 0.2,
+  levels,
+  outline = () => 1,
+  radius,
+  seam = (Math.PI * 5) / 4,
+  step,
+  top,
+  wall,
+}: {
+  /** How far each wall leans in over its height, in modules */
+  bevel?: number;
+  /** How far the lowest wall leans in: wider makes it a gentle bank up from the floor (default `bevel`) */
+  foot?: number;
+  inner?: number;
+  levels: number;
+  /** How far out the hill reaches each way round (an angle from +x towards +z), as a share of `radius` (1: round) */
+  outline?: (angle: number) => number;
+  radius: number;
+  /** Where round the lathe's seam goes (where the view can't see it) */
+  seam?: number;
+  step: number;
+  top: number;
+  wall: number;
+}): {
+  flats: TerraceFlat[];
+  geometry: THREE.BufferGeometry;
+  /** The ground's height at a distance from the middle (before the outline) */
+  heightAt: (distance: number) => number;
+} {
+  const feet = Array.from(
+    { length: levels },
+    (_, i) => radius * (1 - (i / Math.max(1, levels - 1)) * (1 - inner)),
+  );
+  const profile: [number, number][] = [[0, 0]];
+  const flats: TerraceFlat[] = [];
+  for (let i = 0; i < levels; i++) {
+    const at = feet[i] as number;
+    const y = i * step;
+    const lean = i === 0 ? (foot ?? bevel) : bevel;
+    profile.push(
+      ...(i === 0 && lean > bevel
+        ? ([
+            [at, y],
+            [at - lean * 0.45, y + step * 0.42],
+            [at - lean * 0.8, y + step * 0.86],
+            [at - lean, y + step],
+          ] as [number, number][])
+        : ([
+            [at, y],
+            [at - lean * 0.2, y + step * 0.72],
+            [at - lean * 0.55, y + step * 0.96],
+            [at - lean, y + step],
+          ] as [number, number][])),
+    );
+    const next = i + 1 < levels ? (feet[i + 1] as number) : 0;
+    flats.push({ inner: next, outer: at - lean, y: y + step });
+    if (i + 1 < levels) profile.push([next + 0.02, y + step]);
+  }
+  profile.push([0, levels * step]);
+  const geometry = new THREE.LatheGeometry(
+    profile.map(([r, y]) => new THREE.Vector2(r, y)),
+    72,
+    seam,
+  );
+  const position = geometry.getAttribute("position") as THREE.BufferAttribute;
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i);
+    const z = position.getZ(i);
+    const f = outline(Math.atan2(z, x));
+    position.setXYZ(i, x * f, position.getY(i), z * f);
+  }
+  geometry.computeVertexNormals();
+  const normal = geometry.getAttribute("normal") as THREE.BufferAttribute;
+  const colours = new Float32Array(normal.count * 3);
+  const flat = new THREE.Color(top);
+  const side = new THREE.Color(wall);
+  const c = new THREE.Color();
+  for (let i = 0; i < normal.count; i++) {
+    const x = position.getX(i);
+    const z = position.getZ(i);
+    c.copy(side).lerp(flat, smoothStep(0.55, 0.9, normal.getY(i)));
+    // A soft mottle, so the earth isn't one flat colour
+    c.multiplyScalar(
+      0.93 +
+        0.05 * Math.sin(x * 0.9 + 1.3) * Math.sin(z * 0.8 - 0.4) +
+        0.03 * Math.sin(x * 2.3 + z * 1.7),
+    );
+    colours.set([c.r, c.g, c.b], i * 3);
+  }
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colours, 3));
+  // The outside of the profile, from the foot in to the top
+  const skin = profile.slice(1);
+  const heightAt = (distance: number) => {
+    let y = 0;
+    for (let i = 0; i + 1 < skin.length; i++) {
+      const [ra, ya] = skin[i] as [number, number];
+      const [rb, yb] = skin[i + 1] as [number, number];
+      if (distance <= ra && distance >= rb && ra > rb) {
+        y = Math.max(y, ya + ((ra - distance) / (ra - rb)) * (yb - ya));
+      }
+    }
+    return distance <= 0 ? levels * step : y;
+  };
+  return { flats, geometry, heightAt };
+}
+
+/**
+ * The meshes in `groups` (wood: trunks and limbs, each group placed where
+ * it stands) as one mesh in `material`, for one draw call. The groups'
+ * own geometries are let go.
+ * Example: `joinedWood([a.group, b.group], a.material)`.
+ */
+export function joinedWood(
+  groups: readonly THREE.Object3D[],
+  material: THREE.Material,
+): THREE.Mesh {
+  const parts: THREE.BufferGeometry[] = [];
+  for (const group of groups) {
+    group.updateMatrixWorld(true);
+    group.traverse((object) => {
+      if (object instanceof THREE.Mesh) {
+        const geometry = object.geometry as THREE.BufferGeometry;
+        parts.push(geometry.clone().applyMatrix4(object.matrixWorld));
+        geometry.dispose();
+      }
+    });
+  }
+  const mesh = new THREE.Mesh(joinGeometries(parts), material);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
+}

@@ -493,11 +493,11 @@ export const HERO_CHOICES = {
     },
   },
   "sikkim-tea": {
-    colours: ["tea", "mist", "earth", "rhododendron", "dusk", "teal"],
-    frames: ["fine"],
+    colours: ["tea", "mist", "rhododendron"],
+    frames: ["plain"],
     defaults: {
       colour: "tea",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -710,7 +710,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "gujarat",
   "tamil-nadu",
   "punjab",
-  "sikkim-tea",
   "himachal",
   "delhi",
   "west-bengal",
@@ -742,6 +741,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "bonsai",
   "cactus",
   "banyan",
+  "sikkim-tea",
   "seasons",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);

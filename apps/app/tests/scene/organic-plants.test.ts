@@ -30,7 +30,13 @@ const REACH = 1.5;
  * bodies that fold away; only its pads, flowers and rosettes are cards
  * (43 to 46 on the short link, about 100 on the long one).
  */
-const PLANTS = { bonsai: 50, banyan: 50, flowers: 50, cactus: 30 } as const;
+const PLANTS = {
+  bonsai: 50,
+  banyan: 50,
+  flowers: 50,
+  cactus: 30,
+  "sikkim-tea": 50,
+} as const;
 
 describe("the plant scenes' foliage", () => {
   for (const [id, least] of Object.entries(PLANTS)) {

@@ -302,12 +302,9 @@ export const SWATCHES: Record<
     dusk: ["#662686", "#f7f1e3", "#ffe03a"],
   },
   "sikkim-tea": {
-    tea: ["#1a6632", "#f7f1e3", "#d83a2a"],
-    mist: ["#1e4a8e", "#f7f1e3", "#5ab03a"],
-    earth: ["#864e12", "#f7f1e3", "#5ab03a"],
-    rhododendron: ["#9a2256", "#f7f1e3", "#5ab03a"],
-    dusk: ["#662686", "#f7f1e3", "#5ab03a"],
-    teal: ["#12626e", "#f7f1e3", "#d83a2a"],
+    tea: ["#1e5a28", "#f7f1e3", "#94cc5a"],
+    mist: ["#1a4e44", "#f7f1e3", "#82c090"],
+    rhododendron: ["#1e5a28", "#f7f1e3", "#e82c3e"],
   },
   himachal: {
     pine: ["#166242", "#f7f1e3", "#d82a1e"],
