@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import type { Effect } from "../effects";
+import { finderOrigins, functionMask } from "../qr-layout";
 import { createRandom } from "../random";
 import { paintTexture } from "./parts";
 
@@ -325,6 +326,188 @@ export function leafAtlas(broad = false): THREE.CanvasTexture {
   });
 }
 
+/** The shapes a single-leaf card can carry. */
+export type LeafShape = "maple" | "oak" | "oval";
+
+/** How a single-leaf card is painted (CSS colours; the card's own tone multiplies them). */
+export interface LeafPaint {
+  /** Its colour by the stem: the deeper end of its gradient */
+  heart: string;
+  shape: LeafShape;
+  /** Its colour at the lobes' tips: the paler end */
+  tip: string;
+  /** A few small dots round the heart (a blossom leaf's stamens); none if left out */
+  dots?: string;
+  /** Its veins, drawn thin over the blade; none if left out */
+  vein?: string;
+}
+
+/** A leaf's outline in a 256 square, stem at the foot: points round it, and where its tips are. */
+function leafOutline(
+  shape: LeafShape,
+  picture: number,
+  random: () => number,
+): { centre: [number, number]; points: [number, number][]; tips: [number, number][] } {
+  const points: [number, number][] = [];
+  const tips: [number, number][] = [];
+  if (shape === "maple") {
+    // Five pointed lobes round a middle a little above the card's centre,
+    // the top three long, the two by the stem short; fine teeth on the lobes
+    const centre: [number, number] = [128, 136];
+    const reach = 112 - picture * 3;
+    const lobes = [
+      { a: 0, long: 1, wide: 0.62 },
+      { a: 0.98 + picture * 0.04, long: 0.92, wide: 0.6 },
+      { a: -0.98 - picture * 0.04, long: 0.9, wide: 0.6 },
+      { a: 2.02, long: 0.6, wide: 0.5 },
+      { a: -2.02, long: 0.58, wide: 0.5 },
+    ].map((lobe) => ({
+      ...lobe,
+      a: lobe.a + (random() - 0.5) * 0.12,
+      long: lobe.long * (0.92 + random() * 0.12),
+    }));
+    for (let k = 0; k < 220; k++) {
+      const a = -Math.PI + (k / 220) * Math.PI * 2;
+      let lobe = 0;
+      for (const { a: at, long, wide } of lobes) {
+        let d = Math.abs(a - at);
+        d = Math.min(d, Math.PI * 2 - d);
+        lobe = Math.max(lobe, long * Math.max(0, 1 - d / wide) ** 1.25);
+      }
+      // A notch where the stem meets the blade
+      const stem = Math.max(0, 1 - (Math.PI - Math.abs(a)) / 0.4);
+      const teeth = lobe > 0.25 ? 0.035 * ((k * 0.37) % 1) : 0;
+      const r = reach * (0.34 + 0.66 * lobe + teeth) * (1 - 0.6 * stem);
+      points.push([centre[0] + Math.sin(a) * r, centre[1] - Math.cos(a) * r]);
+    }
+    for (const { a, long } of lobes) {
+      const r = reach * (0.34 + 0.66 * long);
+      tips.push([centre[0] + Math.sin(a) * r, centre[1] - Math.cos(a) * r]);
+    }
+    return { centre, points, tips };
+  }
+  // A blade from the stem (y 226) to its tip (y 12): smooth for the oval,
+  // in rounded lobes for the oak
+  const foot = 226;
+  const length = 212;
+  const wide = (shape === "oval" ? 74 : 86) * (0.86 + picture * 0.06);
+  const lobes = 4 + (picture % 2);
+  const lean = (random() - 0.5) * 10;
+  const halfWidth = (v: number) => {
+    const body = Math.sin(Math.PI * Math.min(1, 0.04 + v * 0.98)) ** 0.85;
+    const swell = shape === "oval" ? 1 - 0.25 * v : 1 - 0.15 * v;
+    if (shape === "oval") return wide * body * swell;
+    const lobe = 0.58 + 0.42 * Math.abs(Math.sin(v * Math.PI * lobes)) ** 0.55;
+    return wide * body * swell * lobe;
+  };
+  const steps = 90;
+  for (let k = 0; k <= steps; k++) {
+    const v = k / steps;
+    points.push([128 + halfWidth(v) + lean * v, foot - v * length]);
+  }
+  for (let k = steps; k >= 0; k--) {
+    const v = k / steps;
+    points.push([128 - halfWidth(v) + lean * v, foot - v * length]);
+  }
+  tips.push([128 + lean, foot - length]);
+  if (shape === "oak") {
+    for (let k = 0; k < lobes; k++) {
+      const v = (k + 0.5) / lobes;
+      for (const side of [-1, 1]) {
+        tips.push([128 + side * halfWidth(v) + lean * v, foot - v * length]);
+      }
+    }
+  }
+  return { centre: [128, foot - length * 0.35], points, tips };
+}
+
+/**
+ * Single large leaves, one to a card, four pictures: a five-lobed maple, an
+ * oak's rounded lobes or a plain oval with its midrib. Each is deeper by
+ * its stem and paler to its tips (a soft gradient from `heart` to `tip`),
+ * with its stem at the card's foot. Paint the colours you want to see on a
+ * lit leaf; the card's own tone (its place in the crown) multiplies them.
+ */
+export function leafCardAtlas(paint: LeafPaint): THREE.CanvasTexture {
+  return atlas((context, picture, random) => {
+    const { centre, points, tips } = leafOutline(paint.shape, picture, random);
+    // The stem, from the card's foot into the blade
+    context.strokeStyle = paint.heart;
+    context.lineCap = "round";
+    context.lineWidth = 7;
+    context.beginPath();
+    context.moveTo(128, 252);
+    context.lineTo(centre[0], Math.min(232, centre[1] + 70));
+    context.stroke();
+    context.beginPath();
+    for (const [k, [x, y]] of points.entries()) {
+      if (k === 0) context.moveTo(x, y);
+      else context.lineTo(x, y);
+    }
+    context.closePath();
+    const fill =
+      paint.shape === "maple"
+        ? context.createRadialGradient(
+            centre[0],
+            centre[1] + 28,
+            4,
+            centre[0],
+            centre[1],
+            118,
+          )
+        : context.createLinearGradient(128, 228, 128, 12);
+    fill.addColorStop(0, paint.heart);
+    fill.addColorStop(paint.shape === "maple" ? 0.18 : 0.2, paint.heart);
+    fill.addColorStop(paint.shape === "maple" ? 0.62 : 1, paint.tip);
+    fill.addColorStop(1, paint.tip);
+    context.fillStyle = fill;
+    context.fill();
+    context.save();
+    context.clip();
+    if (paint.shape !== "maple") {
+      // One half of the blade a shade deeper, as it folds along its midrib
+      context.fillStyle = "rgba(0,0,0,0.07)";
+      context.fillRect(0, 0, 128, 256);
+    }
+    if (paint.vein) {
+      context.strokeStyle = paint.vein;
+      context.globalAlpha = 0.55;
+      context.lineWidth = 2.4;
+      const from: [number, number] =
+        paint.shape === "maple" ? [centre[0], centre[1] + 30] : [128, 226];
+      for (const [x, y] of tips) {
+        context.beginPath();
+        context.moveTo(...from);
+        context.quadraticCurveTo(
+          (from[0] + x) / 2 + (random() - 0.5) * 8,
+          (from[1] + y) / 2,
+          x,
+          y,
+        );
+        context.stroke();
+      }
+      context.globalAlpha = 1;
+    }
+    context.restore();
+    if (paint.dots) {
+      context.fillStyle = paint.dots;
+      for (let k = 0; k < 6; k++) {
+        const a = (k / 6) * Math.PI * 2 + random() * 0.5;
+        const d = 7 + random() * 9;
+        context.beginPath();
+        context.arc(
+          centre[0] + Math.cos(a) * d,
+          centre[1] + 14 + Math.sin(a) * d,
+          2.6,
+          0,
+          Math.PI * 2,
+        );
+        context.fill();
+      }
+    }
+  });
+}
+
 /**
  * A fir's bough: four sprays of needles, from the card's foot up. A stem
  * with side twigs, each lined with short needles on both sides, the ones
@@ -449,19 +632,49 @@ export function snowAtlas(): THREE.CanvasTexture {
   });
 }
 
-/** Bark: furrowed brown, or a pale birch's skin with dark flecks. */
-export function barkTexture(kind: "bark" | "birch"): THREE.CanvasTexture {
+/**
+ * Bark, painted to repeat up a trunk: `bark` furrowed brown, `cherry`
+ * reddish with pale breathing marks and dark ring bands round it, `birch`
+ * pale with dark flecks. `rings` lays that many ring bands across one
+ * repeat (cherry has three of its own).
+ */
+export function barkTexture(
+  kind: "bark" | "birch" | "cherry",
+  rings = kind === "cherry" ? 3 : 0,
+): THREE.CanvasTexture {
   const texture = paintTexture(128, 256, (context) => {
-    const random = painterRandom(kind === "bark" ? 5 : 9);
-    if (kind === "bark") {
-      context.fillStyle = "#7d5b45";
+    const random = painterRandom(kind === "bark" ? 5 : kind === "birch" ? 9 : 7);
+    if (kind === "birch") {
+      context.fillStyle = "#ece7da";
       context.fillRect(0, 0, 128, 256);
-      for (let k = 0; k < 34; k++) {
+      for (let k = 0; k < 16; k++) {
+        context.fillStyle = `rgba(150,146,132,${0.12 + random() * 0.14})`;
+        context.fillRect(random() * 128, 0, 2 + random() * 5, 256);
+      }
+      for (let k = 0; k < 46; k++) {
+        const scar = random() < 0.16;
+        context.fillStyle = `rgba(44,40,36,${scar ? 0.9 : 0.5 + random() * 0.4})`;
+        context.beginPath();
+        context.ellipse(
+          random() * 128,
+          random() * 256,
+          scar ? 9 + random() * 7 : 4 + random() * 12,
+          scar ? 4 + random() * 3 : 1.2 + random() * 1.4,
+          (random() - 0.5) * 0.2,
+          0,
+          Math.PI * 2,
+        );
+        context.fill();
+      }
+    } else {
+      context.fillStyle = kind === "cherry" ? "#8a5444" : "#7d5b45";
+      context.fillRect(0, 0, 128, 256);
+      for (let k = 0; k < (kind === "cherry" ? 14 : 34); k++) {
         const x = random() * 128;
         const deep = random() < 0.6;
         context.strokeStyle = deep
-          ? `rgba(52,34,24,${0.5 + random() * 0.4})`
-          : `rgba(176,140,108,${0.3 + random() * 0.3})`;
+          ? `rgba(52,34,24,${0.35 + random() * 0.4})`
+          : `rgba(176,140,108,${0.25 + random() * 0.3})`;
         context.lineWidth = deep ? 2 + random() * 4 : 1 + random() * 2;
         context.beginPath();
         let y = -10 + random() * 60;
@@ -475,32 +688,159 @@ export function barkTexture(kind: "bark" | "birch"): THREE.CanvasTexture {
         }
         context.stroke();
       }
-      return;
+      if (kind === "cherry") {
+        // Pale breathing marks across the trunk
+        for (let k = 0; k < 40; k++) {
+          context.fillStyle = `rgba(196,150,120,${0.35 + random() * 0.35})`;
+          context.fillRect(random() * 128, random() * 256, 6 + random() * 12, 1.6);
+        }
+      }
     }
-    context.fillStyle = "#ece7da";
-    context.fillRect(0, 0, 128, 256);
-    for (let k = 0; k < 16; k++) {
-      context.fillStyle = `rgba(150,146,132,${0.12 + random() * 0.14})`;
-      context.fillRect(random() * 128, 0, 2 + random() * 5, 256);
-    }
-    for (let k = 0; k < 46; k++) {
-      const scar = random() < 0.16;
-      context.fillStyle = `rgba(44,40,36,${scar ? 0.9 : 0.5 + random() * 0.4})`;
-      context.beginPath();
-      context.ellipse(
-        random() * 128,
-        random() * 256,
-        scar ? 9 + random() * 7 : 4 + random() * 12,
-        scar ? 4 + random() * 3 : 1.2 + random() * 1.4,
-        (random() - 0.5) * 0.2,
-        0,
-        Math.PI * 2,
-      );
-      context.fill();
+    for (let k = 0; k < rings; k++) {
+      // A band round the trunk: a dark groove with a lit lip over it
+      const y = ((k + 0.5) / rings) * 256 + (random() - 0.5) * 18;
+      context.fillStyle = "rgba(40,22,16,0.62)";
+      context.fillRect(0, y, 128, 4);
+      context.fillStyle = "rgba(214,170,140,0.35)";
+      context.fillRect(0, y - 3, 128, 2);
     }
   });
   texture.anisotropy = 8;
   return texture;
+}
+
+/**
+ * A trunk standing on y = 0, `height` tall: tapered, a little bent,
+ * flared at its foot, with `rings` slight bulges up it (set the bark's
+ * `rings` to match the repeats so the bands sit on them).
+ * Example: `new THREE.Mesh(trunkGeometry({ height: 18, radius: 1.1, rings: 9 }), barkMaterial)`.
+ */
+export function trunkGeometry({
+  bend = 0,
+  flare = 0.9,
+  height,
+  radius,
+  rings = 0,
+}: {
+  bend?: number;
+  flare?: number;
+  height: number;
+  radius: number;
+  rings?: number;
+}): THREE.BufferGeometry {
+  const geometry = new THREE.CylinderGeometry(1, 1, 1, 14, Math.max(12, rings * 4), true);
+  geometry.translate(0, 0.5, 0);
+  const position = geometry.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < position.count; i++) {
+    const y = position.getY(i);
+    const a = Math.atan2(position.getZ(i), position.getX(i));
+    const ring = rings > 0 ? 0.04 * Math.cos(y * rings * Math.PI * 2) ** 8 : 0;
+    const r =
+      radius *
+      (0.7 + 0.3 * (1 - y)) *
+      (1 + flare * Math.exp(-y * 11)) *
+      (1 + 0.07 * Math.sin(a * 3 + y * 9) + ring);
+    position.setXYZ(
+      i,
+      Math.cos(a) * r + Math.sin(y * 2.4) * bend,
+      y * height,
+      Math.sin(a) * r + Math.sin(y * 1.7 + 1) * bend * 0.6,
+    );
+  }
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/** A tapering limb from one point to another (a branch showing in a crown's gaps). */
+export function limb(
+  from: THREE.Vector3,
+  to: THREE.Vector3,
+  r0: number,
+  r1: number,
+  material: THREE.Material,
+): THREE.Mesh {
+  const length = from.distanceTo(to);
+  const mesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(r1, r0, length, 7, 1, true),
+    material,
+  );
+  mesh.position.copy(from).lerp(to, 0.5);
+  mesh.quaternion.setFromUnitVectors(
+    new THREE.Vector3(0, 1, 0),
+    to.clone().sub(from).normalize(),
+  );
+  mesh.castShadow = true;
+  return mesh;
+}
+
+/**
+ * Leaves lying flat on the paving round a trunk, `count` of them, mostly
+ * near it and thinning out to `reach`: the picture is the first of a leaf
+ * card atlas (`leafCardAtlas`), so they match the crown. `gone(g)` thins
+ * them to nothing (0 all there, 1 none), as a scene faces you; they lie
+ * over light modules too, so they must be gone at the top view.
+ */
+export function fallenLeaves({
+  atlas,
+  colours,
+  count,
+  rand,
+  reach,
+  size,
+}: {
+  atlas: THREE.Texture;
+  colours: readonly number[];
+  count: number;
+  rand: () => number;
+  /** How far out from the trunk they lie, in modules */
+  reach: number;
+  /** Their size in modules */
+  size: number;
+}): { gone: (g: number) => void; mesh: THREE.InstancedMesh } {
+  const map = atlas.clone();
+  map.repeat.set(1 / PICTURES, 1);
+  map.needsUpdate = true;
+  const material = new THREE.MeshStandardMaterial({
+    alphaTest: 0.3,
+    map,
+    roughness: 0.8,
+    side: THREE.DoubleSide,
+  });
+  const mesh = new THREE.InstancedMesh(
+    new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
+    material,
+    Math.max(1, count),
+  );
+  mesh.count = count;
+  const matrix = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const euler = new THREE.Euler();
+  const colour = new THREE.Color();
+  for (let i = 0; i < count; i++) {
+    const a = rand() * Math.PI * 2;
+    const d = reach * (0.1 + 0.9 * rand() ** 1.4);
+    const s = size * (0.75 + rand() * 0.4);
+    euler.set((rand() - 0.5) * 0.3, rand() * Math.PI * 2, 0, "YXZ");
+    matrix.compose(
+      new THREE.Vector3(Math.cos(a) * d, 0.05 + (i % 9) * 0.004, Math.sin(a) * d),
+      q.setFromEuler(euler),
+      new THREE.Vector3(s, 1, s),
+    );
+    mesh.setMatrixAt(i, matrix);
+    colour
+      .setHex(colours[Math.floor(rand() * colours.length)] as number)
+      .multiplyScalar(0.92 + 0.12 * rand());
+    mesh.setColorAt(i, colour);
+  }
+  mesh.receiveShadow = true;
+  mesh.frustumCulled = false;
+  return {
+    gone(g) {
+      mesh.visible = g < 0.99;
+      material.alphaTest = 0.3 + 0.72 * g;
+    },
+    mesh,
+  };
 }
 
 /** What the foliage shaders read, set by the scene each turn and frame. */
@@ -784,6 +1124,448 @@ export function facing(
   x.normalize();
   const y = new THREE.Vector3().crossVectors(z, x);
   return out.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+}
+
+/** One module of the code, as an organic scene sees it (positions in modules from the code's middle; z towards the viewer's side of the rows). */
+export interface Module {
+  cx: number;
+  cz: number;
+  dark: boolean;
+  /** How near the code's edge: 0 in the middle, 1 on the outermost ring */
+  edge: number;
+  /** In a finder eye or its separator */
+  eye: boolean;
+  /** In a finder eye's dark 3 by 3 middle */
+  eyeCore: boolean;
+  /** Part of a finder, timing or alignment pattern */
+  fixed: boolean;
+  /** Its place in `cells`: `y * size + x` */
+  index: number;
+  /** Distance from the code's middle, in modules */
+  r: number;
+  x: number;
+  y: number;
+}
+
+/** Every module of a code, with lookups the organic builders share. */
+export interface ModuleGrid {
+  /** The module at a column and row, if there is one */
+  at: (x: number, y: number) => Module | undefined;
+  cells: readonly Module[];
+  darks: readonly Module[];
+  /** The three finder eyes' top-left modules */
+  eyes: readonly { x: number; y: number }[];
+  half: number;
+  /** The dark module nearest a point on the floor, no further than `reach` modules (and that `accept` allows), or null */
+  nearestDark: (
+    x: number,
+    z: number,
+    reach: number,
+    accept?: (cell: Module) => boolean,
+  ) => Module | null;
+  size: number;
+}
+
+/** The code's modules for the organic builders: `moduleGrid(dark)`. */
+export function moduleGrid(dark: readonly (readonly boolean[])[]): ModuleGrid {
+  const size = dark.length;
+  const half = size / 2;
+  const fixed = functionMask(dark);
+  const eyes = finderOrigins(size);
+  const cells: Module[] = [];
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const cx = x + 0.5 - half;
+      const cz = y + 0.5 - half;
+      const eye = eyes.find(
+        (o) => x >= o.x - 1 && x < o.x + 8 && y >= o.y - 1 && y < o.y + 8,
+      );
+      cells.push({
+        cx,
+        cz,
+        dark: dark[y]?.[x] === true,
+        edge: Math.max(Math.abs(cx), Math.abs(cz)) / (half - 0.5),
+        eye: eye !== undefined,
+        eyeCore:
+          eye !== undefined &&
+          x >= eye.x + 2 &&
+          x < eye.x + 5 &&
+          y >= eye.y + 2 &&
+          y < eye.y + 5,
+        fixed: fixed[y]?.[x] === true,
+        index: y * size + x,
+        r: Math.hypot(cx, cz),
+        x,
+        y,
+      });
+    }
+  }
+  const at = (x: number, y: number) =>
+    x >= 0 && y >= 0 && x < size && y < size ? cells[y * size + x] : undefined;
+  return {
+    at,
+    cells,
+    darks: cells.filter((cell) => cell.dark),
+    eyes,
+    half,
+    nearestDark(x, z, reach, accept) {
+      const span = Math.ceil(reach) + 1;
+      const mx = Math.floor(x + half);
+      const my = Math.floor(z + half);
+      let best: Module | null = null;
+      let bestAway = reach;
+      for (let y = my - span; y <= my + span; y++) {
+        for (let k = mx - span; k <= mx + span; k++) {
+          const cell = at(k, y);
+          if (!cell?.dark || (accept && !accept(cell))) continue;
+          const away = Math.hypot(cell.cx - x, cell.cz - z);
+          if (away <= bestAway) {
+            best = cell;
+            bestAway = away;
+          }
+        }
+      }
+      return best;
+    },
+    size,
+  };
+}
+
+/** One spray of a broadleaf crown: a broad, flattish pad of leaves, lit on top and shaded under. */
+export interface Spray {
+  /** How far its underside drops below its middle, in modules */
+  down: number;
+  /** Its outline: the radius at evenly spaced angles round it, as a share of `rx` and `rz` (smooth between) */
+  lobes: readonly number[];
+  /** Half its width along its own x and z (before `turn`), in modules */
+  rx: number;
+  rz: number;
+  /** Turned this far round the vertical, radians */
+  turn: number;
+  /** How far its top rises over its middle, in modules */
+  up: number;
+  x: number;
+  y: number;
+  z: number;
+}
+
+/** Where a point of the floor lies under a spray: `q` 0 at its middle, 1 on its outline; (`ox`, `oz`) outwards. */
+export function sprayAt(
+  spray: Spray,
+  x: number,
+  z: number,
+): { lobe: number; ox: number; oz: number; q: number } {
+  const c = Math.cos(spray.turn);
+  const s = Math.sin(spray.turn);
+  const dx = x - spray.x;
+  const dz = z - spray.z;
+  const lx = (dx * c + dz * s) / spray.rx;
+  const lz = (-dx * s + dz * c) / spray.rz;
+  const phi = Math.atan2(lz, lx);
+  const n = spray.lobes.length;
+  const f = (((phi / (Math.PI * 2)) * n) % n + n) % n;
+  const i = Math.floor(f);
+  const w = (1 - Math.cos((f - i) * Math.PI)) / 2;
+  const lobe =
+    (spray.lobes[i] as number) * (1 - w) + (spray.lobes[(i + 1) % n] as number) * w;
+  const away = Math.hypot(dx, dz) || 1;
+  return { lobe, ox: dx / away, oz: dz / away, q: Math.hypot(lx, lz) / lobe };
+}
+
+/** How deep a point lies inside a spray: 1 at its heart, 0 on its skin, below 0 outside. */
+export function sprayDepth(spray: Spray, p: THREE.Vector3): number {
+  const { q } = sprayAt(spray, p.x, p.z);
+  const v = (p.y - spray.y) / (p.y >= spray.y ? spray.up : spray.down);
+  return 1 - Math.hypot(q, v);
+}
+
+/** True where any of the sprays is overhead: the crown's footprint on the code. */
+export const underCrown = (sprays: readonly Spray[], x: number, z: number) =>
+  sprays.some((spray) => sprayAt(spray, x, z).q < 1);
+
+/** The shape of a broadleaf crown, for `crownSprays`. */
+export interface CrownLayout {
+  /** The long axis's direction on the floor, radians from +x towards +z. Put it along the view's left to right and the crown reads wide */
+  axis?: number;
+  /** The height of the crown's underside and of its top, in modules */
+  base: number;
+  /** A see-through gap: how far one spray of the lowest ring is drawn in and shrunk (0 to 1; default 0.5) */
+  open?: number;
+  /** The crown's half width along its long axis and across it, in modules */
+  reach: readonly [number, number];
+  /** How many tiers of sprays, 3 to 5 (default 4) */
+  tiers?: number;
+  top: number;
+}
+
+/**
+ * A broadleaf crown as tiers of broad, flattish sprays at uneven heights:
+ * a wide ring low down, smaller ones set in and higher, one on top. Wider
+ * than tall, with gaps between the sprays. Feed it to `sprayCrown`.
+ * Example: `crownSprays({ base: 15, top: 32, reach: [14, 12], axis: -Math.PI / 4 }, rand)`.
+ */
+export function crownSprays(layout: CrownLayout, rand: () => number): Spray[] {
+  const tiers = Math.min(5, Math.max(3, Math.round(layout.tiers ?? 4)));
+  const counts = { 3: [6, 3, 1], 4: [6, 4, 2, 1], 5: [6, 5, 3, 2, 1] }[
+    tiers as 3 | 4 | 5
+  ];
+  const [along, across] = layout.reach;
+  const axis = layout.axis ?? 0;
+  const ca = Math.cos(axis);
+  const sa = Math.sin(axis);
+  const sprays: Spray[] = [];
+  const turn0 = rand() * Math.PI * 2;
+  // The low ring has a spray at each end of the long axis (the crown's
+  // widest), and its gap at the back left
+  const gap = 4;
+  for (let tier = 0; tier < tiers; tier++) {
+    const f = tier / (tiers - 1);
+    const count = counts[tier] as number;
+    // Out from the middle, and how big, as shares of the reach
+    const out = 0.56 * (1 - f) ** 0.85;
+    const big = (tier === 0 ? 0.5 : 0.46) - 0.06 * f;
+    for (let i = 0; i < count; i++) {
+      const a =
+        tier === 0
+          ? (i / count) * Math.PI * 2 + (rand() - 0.5) * 0.3
+          : turn0 +
+            tier * 0.9 +
+            ((i + 0.5) / count) * Math.PI * 2 +
+            (rand() - 0.5) * (2.2 / count);
+      const shrink =
+        tier === 0 && i === gap ? 1 - 0.45 * (layout.open ?? 0.5) : 1;
+      const lx = Math.cos(a) * out * along * shrink;
+      const lz = Math.sin(a) * out * across * shrink;
+      const rx = big * along * shrink * (0.9 + 0.2 * rand());
+      const rz = big * across * shrink * (0.9 + 0.2 * rand());
+      const size = Math.max(rx, rz);
+      sprays.push({
+        down: size * (0.13 + 0.04 * rand()),
+        lobes: Array.from({ length: 7 }, () => 0.8 + 0.32 * rand()),
+        rx,
+        rz,
+        turn: axis,
+        up: size * (0.3 + 0.16 * f + 0.06 * rand()),
+        x: lx * ca - lz * sa,
+        y: f,
+        z: lx * sa + lz * ca,
+      });
+    }
+  }
+  // Heights: the lowest ring's underside at the base, the top spray's top at
+  // the top, the tiers between at uneven steps
+  const low = sprays.filter((s) => s.y === 0);
+  const high = sprays.filter((s) => s.y === 1);
+  const from = layout.base + Math.max(...low.map((s) => s.down));
+  const to = layout.top - Math.max(...high.map((s) => s.up));
+  for (const spray of sprays) {
+    const f = spray.y;
+    // Uneven: the low ring's sprays rise a little each, the middle tiers
+    // shift up or down
+    const shift =
+      f === 0 ? rand() * 0.1 : f < 1 ? (rand() - 0.5) * 0.12 : 0;
+    spray.y = from + (to - from) * (f + shift);
+  }
+  return sprays;
+}
+
+/** Tones for a crown of leaf cards. */
+export interface CrownTones {
+  /** Lit leaves, from the lightest */
+  lit: readonly number[];
+  /** How far the tones scatter across the light (0.2: calm, 0.6: mottled; default 0.35) */
+  mix?: number;
+  /** The undersides and the shade inside: the crown's colour in shadow, not grey */
+  shade: number;
+}
+
+/** Towards a calm day's sun at an angle (azimuth -50, elevation 40, as the organic scenes light it). */
+export const ORGANIC_SUN = new THREE.Vector3(-0.587, 0.643, 0.492);
+/** High overhead, a little to the sun's side: the light a crown's sprays shade each other from. */
+const OVERHEAD = new THREE.Vector3(-0.28, 0.92, 0.26).normalize();
+
+/**
+ * The leaf cards of a broadleaf crown made of sprays: on each spray's top
+ * many large single leaves (lit, pale), round its rim more, and under its
+ * rim a few in the shade colour. Every card belongs to the dark module
+ * nearest it (no further than `reach`, 1.3 modules by default; a place
+ * with none near is left open), so it can come down onto that module.
+ * `leaf` is the cards' size in modules (about 1.35 on a 29-module code;
+ * grow it with the code so the crown keeps its look). `tileOf` is a
+ * module's tone as the code faces you.
+ */
+export function sprayCrown({
+  density = 5.5,
+  grid,
+  leaf,
+  rand,
+  reach = 1.3,
+  shadowFrom = OVERHEAD,
+  sprays,
+  sun = ORGANIC_SUN,
+  tileOf,
+  tones,
+  view,
+}: {
+  /** Leaves to a leaf's area of spray top (5.5: full, with gaps between the sprays) */
+  density?: number;
+  grid: ModuleGrid;
+  leaf: number;
+  rand: () => number;
+  reach?: number;
+  /** Where the light that the sprays shade each other from comes from (high overhead by default) */
+  shadowFrom?: THREE.Vector3;
+  sprays: readonly Spray[];
+  /** The scene's sun: the side of the crown towards it is lighter */
+  sun?: THREE.Vector3;
+  tileOf: (cell: Module) => THREE.Color;
+  tones: CrownTones;
+  /** Towards the angled view's camera: leaves turn a little towards it, so they read full rather than edge-on */
+  view?: THREE.Vector3;
+}): CardPose[] {
+  const poses: CardPose[] = [];
+  const low = Math.min(...sprays.map((s) => s.y - s.down));
+  const high = Math.max(...sprays.map((s) => s.y + s.up));
+  const heart = new THREE.Vector3(0, low + (high - low) * 0.4, 0);
+  const shade = new THREE.Color(tones.shade);
+  const mix = tones.mix ?? 0.35;
+  const p = new THREE.Vector3();
+  const ray = new THREE.Vector3();
+  const normal = new THREE.Vector3();
+  const area = leaf * leaf * 0.55;
+  for (const [index, spray] of sprays.entries()) {
+    const c = Math.cos(spray.turn);
+    const s = Math.sin(spray.turn);
+    const meanLobe =
+      spray.lobes.reduce((sum, lobe) => sum + lobe * lobe, 0) /
+      spray.lobes.length;
+    const count = Math.round(
+      (density * Math.PI * spray.rx * spray.rz * meanLobe) / area,
+    );
+    for (let j = 0; j < count; j++) {
+      const phi = rand() * Math.PI * 2;
+      const q0 = Math.sqrt(rand()) * 0.97;
+      // Its point on the floor (the lobe found from where it lands)
+      const ux = Math.cos(phi);
+      const uz = Math.sin(phi);
+      let lx = ux * spray.rx * q0;
+      let lz = uz * spray.rz * q0;
+      let x = spray.x + lx * c - lz * s;
+      let z = spray.z + lx * s + lz * c;
+      const lobe = sprayAt(spray, x, z).lobe;
+      lx *= lobe;
+      lz *= lobe;
+      x = spray.x + lx * c - lz * s;
+      z = spray.z + lx * s + lz * c;
+      const q = q0;
+      const rim = Math.sqrt(Math.max(0, 1 - q * q));
+      // On top; near the rim some round its edge, some under it
+      const roll = rand();
+      const kind =
+        q > 0.55 && roll < 0.28 * q
+          ? "under"
+          : q > 0.7 && roll < 0.55
+            ? "rim"
+            : "top";
+      const y =
+        kind === "top"
+          ? spray.y + spray.up * rim ** 0.85
+          : kind === "under"
+            ? spray.y - spray.down * rim
+            : spray.y + (rand() * 1.1 - 0.45) * spray.up * Math.max(0.35, rim);
+      p.set(x, y, z);
+      if (
+        sprays.some((other, k) => k !== index && sprayDepth(other, p) > 0.16)
+      ) {
+        continue;
+      }
+      const home = grid.nearestDark(x, z, reach);
+      if (!home) continue;
+      // Out of the spray's skin (an ellipsoid's gradient)
+      const a = spray.rx * lobe;
+      const b = kind === "under" ? spray.down : spray.up;
+      const d = spray.rz * lobe;
+      const gx = lx / (a * a);
+      const gz = lz / (d * d);
+      normal
+        .set(gx * c - gz * s, (y - spray.y) / (b * b), gx * s + gz * c)
+        .normalize();
+      const soft = normal
+        .clone()
+        .multiplyScalar(0.6)
+        .addScaledVector(p.clone().sub(heart).normalize(), 0.4)
+        .normalize();
+      const outward = new THREE.Vector3(
+        ux * c - uz * s,
+        0,
+        ux * s + uz * c,
+      );
+      if (q < 0.25) outward.set(rand() - 0.5, 0, rand() - 0.5).normalize();
+      // Its face: out of the skin, tipped every way a little; its tip outwards and a little down
+      const face = normal
+        .clone()
+        .add(
+          new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).multiplyScalar(
+            0.6,
+          ),
+        );
+      if (view) face.addScaledVector(view, 0.45);
+      face.normalize();
+      const tip = outward
+        .clone()
+        .multiplyScalar(0.9)
+        .add(
+          new THREE.Vector3(
+            (rand() - 0.5) * 0.9,
+            kind === "under" ? -0.5 : -0.2 + (rand() - 0.5) * 0.6,
+            (rand() - 0.5) * 0.9,
+          ),
+        );
+      const light = 0.5 + 0.5 * soft.dot(sun);
+      const tall = (y - low) / Math.max(1e-3, high - low);
+      // In another spray's shadow: a few steps towards the sun meet it
+      let shadowed = 0;
+      for (let step = 1.2; step < 14; step += 1.1) {
+        ray.copy(p).addScaledVector(shadowFrom, step);
+        if (sprays.some((other, k) => k !== index && sprayDepth(other, ray) > 0.08)) {
+          shadowed = 1;
+          break;
+        }
+      }
+      const tone = new THREE.Color();
+      if (kind === "under") {
+        tone.copy(shade).multiplyScalar(0.82 + 0.16 * rand());
+      } else {
+        const place = Math.min(
+          0.999,
+          Math.max(
+            0,
+            1.05 - light * 0.95 - tall * 0.3 + (rand() - 0.5) * mix * 2,
+          ),
+        );
+        tone.setHex(tones.lit[Math.floor(place * tones.lit.length)] as number);
+        // Deeper towards the rim's lower edge and on the side away from the sun
+        const shadeBy =
+          (kind === "rim" ? 0.5 + 0.3 * rand() : 0.15 * (1 - rim)) +
+          0.5 * Math.max(0, 0.5 - light) +
+          0.85 * shadowed;
+        tone.lerp(shade, Math.min(0.92, shadeBy));
+      }
+      poses.push({
+        home: [home.cx, home.cz],
+        normal: soft,
+        position: p
+          .clone()
+          .addScaledVector(normal, (rand() - 0.35) * 0.3 * leaf),
+        quaternion: facing(face, tip),
+        size: leaf * (kind === "under" ? 0.8 : 0.82 + 0.36 * rand()),
+        tile: tileOf(home).clone(),
+        tone,
+        variant: Math.floor(rand() * PICTURES),
+      });
+    }
+  }
+  return poses;
 }
 
 /**

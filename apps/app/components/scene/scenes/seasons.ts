@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { accentCells, finderOrigins, functionMask } from "../qr-layout";
+import { accentCells } from "../qr-layout";
 import { createRandom } from "../random";
 import {
   type Ambience,
@@ -10,22 +10,31 @@ import {
   CREAM,
   createDrift,
   createTwinkle,
+  crownSprays,
   deepen,
   FLECK_MAX,
   Foliage,
+  fallenLeaves,
   type FoliageState,
   facing,
   foliageMaterial,
   foliageState,
   knitTexture,
-  leafAtlas,
+  type LeafPaint,
+  leafCardAtlas,
+  limb,
+  type Module,
+  moduleGrid,
   needleAtlas,
   PICTURES,
   pavingMaterial,
   smoothStep,
   snowAtlas,
   speck,
+  sprayCrown,
   TILE_MAX,
+  trunkGeometry,
+  underCrown,
 } from "./organic-kit";
 import { QUIET } from "./tile";
 import type { BuildContext, SceneDefinition } from "./types";
@@ -60,6 +69,8 @@ interface Look {
   eye: number;
   /** What lies on the paving near the trunk at an angle */
   fallen: readonly number[];
+  /** The crown's single leaves (the round tree's; winter's fir has needles) */
+  leaf?: LeafPaint;
   /** Small brighter marks on a few of the crown's tiles, seen from above */
   flecks: readonly number[];
   /** Small flowers standing in the grass (none in the cold seasons) */
@@ -83,15 +94,16 @@ const LOOKS: Record<SeasonId, Look> = {
     eye: 0x1d_5c_2c,
     flecks: [0xe0_5a_8c],
     stone: [0xcf_c7_b5, 0xc0_b7_a3],
-    crown: [0xff_fa_fb, 0xff_ee_f4, 0xff_dc_ea, 0xfd_c4_dc, 0xf9_a8_cc],
+    crown: [0xff_ff_ff, 0xff_fb_fc, 0xff_f2_f7, 0xfc_e6_f0],
     crownOdd: 0xa8_cc_70,
-    deep: 0xb6_9c_aa,
-    mix: 0.9,
+    deep: 0x9c_8e_9e,
+    leaf: { dots: "#fff2b8", heart: "#f7bcd8", shape: "maple", tip: "#ffffff" },
+    mix: 0.4,
     flowers: [0xff_ff_ff, 0xff_ee_9c, 0xff_d6_e4],
     grass: [0x8e_d8_3a, 0x7a_ca_30, 0xa6_e4_4e, 0x66_ba_2c],
     tip: 0xf6_9a_b8,
     tipMix: 0.8,
-    fallen: [0xf8_c0_d4, 0xff_e0_ea, 0xf0_9c_ba],
+    fallen: [0xff_f4_f8, 0xff_e8_f0, 0xfb_d8_e6],
     trunk: 0xff_ff_ff,
   },
   summer: {
@@ -101,14 +113,15 @@ const LOOKS: Record<SeasonId, Look> = {
     eye: 0x3a_66_1a,
     flecks: [0x7a_b0_30],
     stone: [0xcf_c7_b5, 0xc0_b7_a3],
-    crown: [0x86_c2_4a, 0x5c_a8_3c, 0x3f_8f_36, 0x2c_74_30],
-    deep: 0x1c_56_2e,
-    mix: 0.7,
+    crown: [0xa6_d8_5a, 0x86_c4_4a, 0x64_ac_40, 0x4a_94_38],
+    deep: 0x2e_62_58,
+    leaf: { heart: "#a8c49a", shape: "oval", tip: "#f6ffe4", vein: "#f2ffd8" },
+    mix: 0.4,
     flowers: [0xff_ff_ff, 0xff_e0_6a, 0xf6_f0_ff],
     grass: [0x6c_c0_30, 0x58_ae_2a, 0x86_d0_3e, 0x4a_9c_28],
     tip: 0xe8_e8_6a,
     tipMix: 0.55,
-    fallen: [0x6a_a8_3a, 0x8a_bc_4a],
+    fallen: [0xc4_dc_96, 0xb0_d0_80],
     trunk: 0xff_ff_ff,
   },
   autumn: {
@@ -118,9 +131,10 @@ const LOOKS: Record<SeasonId, Look> = {
     eye: 0x6a_50_16,
     flecks: [0xd8_78_10, 0xc8_30_18],
     stone: [0xcc_c2_ac, 0xbd_b1_98],
-    crown: [0xf8_c0_34, 0xf2_96_20, 0xe6_6a_1c, 0xcc_40_1c],
-    deep: 0x8c_30_14,
-    mix: 1.5,
+    crown: [0xff_d8_5a, 0xff_b8_3a, 0xfa_90_2c, 0xe8_62_24],
+    deep: 0x9a_40_22,
+    leaf: { heart: "#e89870", shape: "oak", tip: "#fff4cc", vein: "#ffe8b8" },
+    mix: 0.5,
     grass: [0xd8_b0_48, 0xc0_94_38, 0xe6_c8_6a, 0xa8_8a_3a],
     tip: 0xe0_6a_24,
     tipMix: 0.6,
@@ -146,102 +160,19 @@ const LOOKS: Record<SeasonId, Look> = {
 };
 
 /** One module, as the scene sees it. */
-interface Cell {
-  /** Under the crown (the season's own footprint) */
-  canopy: boolean;
-  cx: number;
-  cz: number;
-  dark: boolean;
-  /** In a finder eye or its separator */
-  eye: boolean;
-  /** In a finder eye's dark 3 by 3 middle */
-  eyeCore: boolean;
-  /** How near the code's edge (0 in the middle, 1 on the outermost row) */
-  edge: number;
-  fixed: boolean;
-  r: number;
-  x: number;
-  y: number;
-}
-
-/** A soft round part of a crown: an ellipsoid of leaves. */
-interface Blob {
-  cx: number;
-  cy: number;
-  cz: number;
-  rx: number;
-  ry: number;
-}
-
-/**
- * The round crown, as wide as the code and high on its trunk: a ring of
- * flat clumps low down, a big one in the middle above them, two more
- * leaning out higher up and one on top. Clumps at different heights leave
- * gaps between them. `half` is half the code's width.
- */
-function crownBlobs(half: number, rand: () => number): Blob[] {
-  const turn = rand() * Math.PI * 2;
-  const blobs: Blob[] = [
-    { cx: 0, cy: half * 1.4, cz: 0, rx: half * 0.56, ry: half * 0.44 },
-  ];
-  // Low clumps reaching out to the code's border, at uneven heights
-  for (let i = 0; i < 5; i++) {
-    const a = turn + (i / 5) * Math.PI * 2 + (rand() - 0.5) * 0.4;
-    const rx = half * (0.36 + 0.1 * rand());
-    const out = half * (0.88 + 0.03 * rand()) - rx;
-    blobs.push({
-      cx: Math.cos(a) * out,
-      cy: half * (i % 2 === 0 ? 0.92 : 1.16) + half * 0.1 * rand(),
-      cz: Math.sin(a) * out,
-      rx,
-      ry: rx * (0.62 + 0.12 * rand()),
-    });
-  }
-  for (let i = 0; i < 3; i++) {
-    const a = turn + 0.5 + (i / 3) * Math.PI * 2 + (rand() - 0.5) * 0.5;
-    const rx = half * (0.3 + 0.08 * rand());
-    blobs.push({
-      cx: Math.cos(a) * half * 0.4,
-      cy: half * (1.74 + 0.16 * rand()),
-      cz: Math.sin(a) * half * 0.4,
-      rx,
-      ry: rx * 0.76,
-    });
-  }
-  blobs.push({
-    cx: half * 0.06,
-    cy: half * 2.1,
-    cz: -half * 0.05,
-    rx: half * 0.32,
-    ry: half * 0.27,
-  });
-  return blobs;
-}
-
-const footprint = (blob: Blob, x: number, z: number) =>
-  Math.hypot(x - blob.cx, z - blob.cz) / blob.rx;
-
-/** How deep a point lies inside a blob (0 at its skin, 1 at its heart; below 0 outside). */
-const depthIn = (blob: Blob, p: THREE.Vector3) =>
-  1 -
-  Math.hypot(
-    (p.x - blob.cx) / blob.rx,
-    (p.y - blob.cy) / (blob.ry * (p.y < blob.cy ? 0.62 : 1)),
-    (p.z - blob.cz) / blob.rx,
-  );
+type Cell = Module;
 
 const pick = <T>(list: readonly T[], rand: () => number) =>
   list[Math.floor(rand() * list.length)] as T;
 
 const tmpColour = new THREE.Color();
 const UP = new THREE.Vector3(0, 1, 0);
-/** Towards the day's sun at an angle (lights.ts: azimuth -50, elevation 40). */
-const SUN = new THREE.Vector3(-0.587, 0.643, 0.492);
 
 /** A tile's tone as the code faces you: one of its family's close tones, held dark. */
 function tileTone(
   look: Look,
   cell: Cell,
+  canopy: boolean,
   seed: number,
   out: THREE.Color,
 ): THREE.Color {
@@ -250,7 +181,7 @@ function tileTone(
       0.9 + 0.1 * speck(cell.x, cell.y, seed),
     );
   }
-  const family = cell.canopy ? look.canopy : look.ground;
+  const family = canopy ? look.canopy : look.ground;
   const tone = family[
     Math.floor(speck(cell.x, cell.y, seed + 3) * family.length)
   ] as number;
@@ -259,152 +190,17 @@ function tileTone(
   );
 }
 
-/** The round crown's cards: every dark module under it sends a few up to the crown's skin above it. */
-function roundCrown(
-  cells: readonly Cell[],
-  blobs: readonly Blob[],
+/** The accent marks at an angle: pale, as if fallen on the paving (`at` 1), their own colour facing you (0). */
+function paleMarks(
+  materials: readonly THREE.MeshStandardMaterial[],
   look: Look,
-  size: number,
-  rand: () => number,
-  tileOf: (cell: Cell) => THREE.Color,
-): CardPose[] {
-  const poses: CardPose[] = [];
-  const grow = (size / 29) ** 0.42;
-  const low = Math.min(...blobs.map((b) => b.cy - b.ry * 0.62));
-  const high = Math.max(...blobs.map((b) => b.cy + b.ry));
-  const heart = new THREE.Vector3(0, (low + high) / 2, 0);
-  const p = new THREE.Vector3();
-  const normal = new THREE.Vector3();
-  const jitter = new THREE.Vector3();
-  for (const cell of cells) {
-    if (!(cell.dark && cell.canopy)) continue;
-    let placed = 0;
-    for (const [index, blob] of blobs.entries()) {
-      const q0 = footprint(blob, cell.cx, cell.cz);
-      if (q0 >= 1.12) continue;
-      const steep = 1 / Math.max(0.3, Math.sqrt(Math.max(0, 1 - q0 * q0)));
-      // More cards where the skin is steep (its side), a few under the rim
-      const tops = Math.min(7, Math.round(steep * 2.3));
-      const unders = q0 > 0.4 ? Math.min(3, Math.round(steep * 0.9)) : 0;
-      for (let j = 0; j < tops + unders; j++) {
-        const under = j >= tops;
-        // Fanned out a little from its module, never far
-        const a = rand() * Math.PI * 2;
-        const d = rand() * 1.05;
-        const x = cell.cx + Math.cos(a) * d;
-        const z = cell.cz + Math.sin(a) * d;
-        const q = Math.min(0.985, footprint(blob, x, z));
-        const s = Math.sqrt(1 - q * q);
-        p.set(
-          x,
-          blob.cy + (under ? -0.62 : 1) * blob.ry * s + (rand() - 0.5) * 0.5,
-          z,
-        );
-        // Not one buried in a neighbouring clump (its module keeps one all the same)
-        const buried = blobs.some(
-          (other, k) => k !== index && depthIn(other, p) > 0.2,
-        );
-        if (buried && !(placed === 0 && j === tops + unders - 1)) continue;
-        normal
-          .set(
-            (p.x - blob.cx) / (blob.rx * blob.rx),
-            (p.y - blob.cy) / (blob.ry * blob.ry * (under ? 0.4 : 1)),
-            (p.z - blob.cz) / (blob.rx * blob.rx),
-          )
-          .normalize();
-        const soft = normal
-          .clone()
-          .multiplyScalar(0.6)
-          .addScaledVector(p.clone().sub(heart).normalize(), 0.4)
-          .normalize();
-        jitter.set(rand() - 0.5, rand() - 0.5, rand() - 0.5);
-        const face = normal.clone().addScaledVector(jitter, 1.1).normalize();
-        // Hanging a little: a card's tip tends down and out
-        const up = new THREE.Vector3(
-          rand() - 0.5,
-          -0.35 + (rand() - 0.5),
-          rand() - 0.5,
-        ).addScaledVector(normal, 0.3);
-        // Each clump is light on top and shaded under its own rim
-        const lift = under
-          ? 0.1 * ((p.y - low) / (high - low))
-          : Math.min(1, (p.y - (blob.cy - blob.ry * 0.3)) / (blob.ry * 1.3));
-        const odd = look.crownOdd !== undefined && rand() < 0.06;
-        // The crown's tones run from its lightest to its deepest: the side
-        // towards the sun takes the light ones, the far side the deep ones
-        const lit = 0.5 + 0.5 * soft.dot(SUN);
-        const place = Math.min(
-          0.999,
-          Math.max(0, 1.05 - lit * 1.1 + (rand() - 0.5) * look.mix),
-        );
-        const tone = new THREE.Color(
-          odd
-            ? (look.crownOdd as number)
-            : (look.crown[Math.floor(place * look.crown.length)] as number),
-        );
-        // Deeper low down, under the rim and between clumps: towards the
-        // crown's own shadow colour
-        const depth = Math.max(0, ...blobs.map((other) => depthIn(other, p)));
-        const shadeBy =
-          1 -
-          (0.66 + 0.34 * lift) *
-            (under ? 0.72 : 1) *
-            (1 - 0.4 * Math.min(1, depth * 2.2));
-        if (!odd)
-          tone.lerp(tmpColour.setHex(look.deep), Math.min(1, shadeBy * 1.5));
-        tone.multiplyScalar((1 - 0.25 * shadeBy) * (0.94 + 0.12 * rand()));
-        poses.push({
-          home: [cell.cx, cell.cz],
-          normal: soft,
-          position: p.clone().addScaledVector(normal, rand() * 0.5),
-          quaternion: facing(face, up),
-          size: grow * (2.5 + rand() * 1.3) * (odd ? 0.72 : 1),
-          tile: tileOf(cell).clone(),
-          tone,
-          variant: odd
-            ? 3
-            : ([0, 2, 0, 2, 1][Math.floor(rand() * 5)] as number),
-        });
-        placed += 1;
-      }
-    }
-    // One more, deep in the highest clump over it: what shows between the others
-    const inner = blobs
-      .filter((blob) => footprint(blob, cell.cx, cell.cz) < 0.92)
-      .sort((a, b) => b.cy - a.cy)[0];
-    if (inner) {
-      for (let j = 0; j < 2; j++) {
-        const q = footprint(inner, cell.cx, cell.cz);
-        p.set(
-          cell.cx + (rand() - 0.5) * 0.9,
-          inner.cy +
-            inner.ry * Math.sqrt(1 - q * q) * (j === 0 ? 0.45 : -0.1) +
-            (rand() - 0.5) * 0.8,
-          cell.cz + (rand() - 0.5) * 0.9,
-        );
-        normal
-          .copy(p)
-          .sub(heart)
-          .normalize()
-          .add(jitter.set(rand() - 0.5, rand() - 0.5, rand() - 0.5))
-          .normalize();
-        poses.push({
-          home: [cell.cx, cell.cz],
-          normal: p.clone().sub(heart).normalize(),
-          position: p.clone(),
-          quaternion: facing(
-            normal,
-            new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5),
-          ),
-          size: grow * (3.3 + rand() * 0.9),
-          tile: tileOf(cell).clone(),
-          tone: new THREE.Color(look.deep).multiplyScalar(0.8 + 0.2 * rand()),
-          variant: Math.floor(rand() * 3),
-        });
-      }
-    }
+  at: number,
+) {
+  const pale = tmpColour.setHex(look.fallen[0] ?? look.stone[0]);
+  pale.lerp(new THREE.Color(look.stone[0]), 0.35);
+  for (const material of materials) {
+    material.color.copy(material.userData.own as THREE.Color).lerp(pale, at);
   }
-  return poses;
 }
 
 /** The fir's shape: its skin's height at a radius, in tiers. */
@@ -434,6 +230,7 @@ function firShape(reach: number, size: number) {
 /** The fir's boughs: every dark module under it sends a few sprays up to the tier above it. */
 function firCrown(
   cells: readonly Cell[],
+  canopy: readonly boolean[],
   reach: number,
   look: Look,
   size: number,
@@ -446,7 +243,7 @@ function firCrown(
   const grow = (size / 29) ** 0.42;
   const radial = new THREE.Vector3();
   for (const cell of cells) {
-    if (!(cell.dark && cell.canopy)) continue;
+    if (!(cell.dark && canopy[cell.index])) continue;
     // A full, dense tree: several sprays to a module, some tucked under
     const count = 5 + (rand() < 0.5 ? 1 : 0);
     for (let j = 0; j < count; j++) {
@@ -514,53 +311,6 @@ function firCrown(
     }
   }
   return { boughs, snow };
-}
-
-/** A trunk: tapered, a little bent, flared at its foot. */
-function trunkGeometry(
-  height: number,
-  radius: number,
-  bend: number,
-): THREE.BufferGeometry {
-  const geometry = new THREE.CylinderGeometry(1, 1, 1, 14, 12, true);
-  geometry.translate(0, 0.5, 0);
-  const position = geometry.attributes.position as THREE.BufferAttribute;
-  for (let i = 0; i < position.count; i++) {
-    const y = position.getY(i);
-    const a = Math.atan2(position.getZ(i), position.getX(i));
-    const r =
-      radius *
-      (0.7 + 0.3 * (1 - y)) *
-      (1 + 0.9 * Math.exp(-y * 11)) *
-      (1 + 0.07 * Math.sin(a * 3 + y * 9));
-    position.setXYZ(
-      i,
-      Math.cos(a) * r + Math.sin(y * 2.4) * bend,
-      y * height,
-      Math.sin(a) * r + Math.sin(y * 1.7 + 1) * bend * 0.6,
-    );
-  }
-  geometry.computeVertexNormals();
-  return geometry;
-}
-
-/** A limb from one point to another, tapering. */
-function limb(
-  from: THREE.Vector3,
-  to: THREE.Vector3,
-  r0: number,
-  r1: number,
-  material: THREE.Material,
-): THREE.Mesh {
-  const length = from.distanceTo(to);
-  const mesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(r1, r0, length, 7, 1, true),
-    material,
-  );
-  mesh.position.copy(from).lerp(to, 0.5);
-  mesh.quaternion.setFromUnitVectors(UP, to.clone().sub(from).normalize());
-  mesh.castShadow = true;
-  return mesh;
 }
 
 /** A five-pointed star, upright, a little thick. */
@@ -659,6 +409,14 @@ interface SeasonParts {
 }
 
 const SEASON_VIEW = { yaw: 45, pitch: 30, fov: 22, zoom: 1, targetY: 0 };
+/**
+ * The broadleaf crown, in half widths of the code: its underside and top,
+ * its half width along the view's left to right and across it; and its
+ * leaves' size in modules on a 29-module code.
+ */
+const CROWN = { across: 0.84, along: 1.02, base: 1, leaf: 2.05, top: 2.25 };
+/** Towards the angled view's camera (yaw 45, pitch 30). */
+const TOWARDS_VIEW = new THREE.Vector3(0.612, 0.5, 0.612);
 /** How thick the stone slab is, in modules. */
 const SLAB_DEEP = 1.5;
 /** The knitted band on winter's slab, in modules across. */
@@ -675,46 +433,28 @@ export function buildSeasons({
   // The floor round the code: its quiet zone and a narrow margin (no frame band)
   const tile = half + QUIET + 2;
   const group = new THREE.Group();
-  const fixed = functionMask(dark);
-  const eyes = finderOrigins(size);
-  // The crown is as wide as the code within its border modules
+  const grid = moduleGrid(dark);
+  const { cells, darks, eyes } = grid;
+  // The fir is as wide as the code within its border modules
   const reach = half * 0.86;
   const grow = (size / 29) ** 0.42;
   const seed = Math.floor(rand() * 1_000_000);
-  const blobs = crownBlobs(half, createRandom(seed + 1));
-
-  // ---- The modules
-  const cells: Cell[] = [];
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const cx = x + 0.5 - half;
-      const cz = y + 0.5 - half;
-      const eye = eyes.find(
-        (o) => x >= o.x - 1 && x < o.x + 8 && y >= o.y - 1 && y < o.y + 8,
-      );
-      cells.push({
-        canopy: false,
-        cx,
-        cz,
-        dark: dark[y]?.[x] === true,
-        edge: Math.max(Math.abs(cx), Math.abs(cz)) / (half - 0.5),
-        eye: eye !== undefined,
-        eyeCore:
-          eye !== undefined &&
-          x >= eye.x + 2 &&
-          x < eye.x + 5 &&
-          y >= eye.y + 2 &&
-          y < eye.y + 5,
-        fixed: fixed[y]?.[x] === true,
-        r: Math.hypot(cx, cz),
-        x,
-        y,
-      });
-    }
-  }
-  const darks = cells.filter((cell) => cell.dark);
+  // The broadleaf crown: wide along the view's left to right (where the
+  // code's diagonal gives it room), high on its trunk, in tiers of sprays
+  const sprays = crownSprays(
+    {
+      axis: -Math.PI / 4,
+      base: half * CROWN.base,
+      reach: [half * CROWN.along, half * CROWN.across],
+      tiers: size > 40 ? 5 : 4,
+      top: half * CROWN.top,
+    },
+    createRandom(seed + 1),
+  );
+  /** The crown's leaves: large, and as large against the crown on a long link */
+  const leafSize = CROWN.leaf * (size / 29) ** 0.85;
   const underRound = (cell: Cell) =>
-    !cell.eye && blobs.some((blob) => footprint(blob, cell.cx, cell.cz) < 1);
+    !cell.eye && underCrown(sprays, cell.cx, cell.cz);
   const underFir = (cell: Cell) => !cell.eye && cell.r < reach;
 
   // ---- The tile, the dark bed and the paving
@@ -831,9 +571,11 @@ export function buildSeasons({
   };
   for (const id of SEASON_IDS) {
     for (const cell of cells) {
-      cell.canopy = id === "winter" ? underFir(cell) : underRound(cell);
-      canopyOf[id].push(cell.canopy);
-      tones[id].push(tileTone(LOOKS[id], cell, seed % 97, new THREE.Color()));
+      const canopy = id === "winter" ? underFir(cell) : underRound(cell);
+      canopyOf[id].push(canopy);
+      tones[id].push(
+        tileTone(LOOKS[id], cell, canopy, seed % 97, new THREE.Color()),
+      );
     }
   }
   const indexOf = (cell: Cell) => cell.y * size + cell.x;
@@ -964,55 +706,7 @@ export function buildSeasons({
     return { materials, placed };
   };
 
-  /** What lies on the paving near the trunk at an angle; it thins to nothing as the scene faces you. */
-  const fallen = (
-    look: Look,
-    shape: "leaf" | "petal",
-    random: () => number,
-  ) => {
-    if (look.fallen.length === 0) return null;
-    const count = Math.round(size * 2.6);
-    const map = fallenTexture(shape);
-    const material = new THREE.MeshStandardMaterial({
-      alphaTest: 0.3,
-      map,
-      roughness: 0.8,
-      side: THREE.DoubleSide,
-    });
-    const mesh = new THREE.InstancedMesh(
-      new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
-      material,
-      count,
-    );
-    const matrix = new THREE.Matrix4();
-    const q = new THREE.Quaternion();
-    const euler = new THREE.Euler();
-    for (let i = 0; i < count; i++) {
-      const a = random() * Math.PI * 2;
-      const d = reach * (0.08 + 0.92 * random() ** 0.8);
-      const s = grow * (0.5 + random() * 0.4);
-      euler.set((random() - 0.5) * 0.3, random() * Math.PI * 2, 0, "YXZ");
-      matrix.compose(
-        new THREE.Vector3(
-          Math.cos(a) * d,
-          0.05 + (i % 9) * 0.004,
-          Math.sin(a) * d,
-        ),
-        q.setFromEuler(euler),
-        new THREE.Vector3(s * 0.7, 1, s),
-      );
-      mesh.setMatrixAt(i, matrix);
-      tmpColour
-        .setHex(pick(look.fallen, random))
-        .multiplyScalar(0.9 + 0.2 * random());
-      mesh.setColorAt(i, tmpColour);
-    }
-    mesh.receiveShadow = true;
-    mesh.frustumCulled = false;
-    return { material, mesh };
-  };
-
-  const top = Math.max(...blobs.map((b) => b.cy + b.ry));
+  const top = Math.max(...sprays.map((s) => s.y + s.up));
 
   // ---- The shade the tree lays on the paving at an angle (gone as it faces you)
   const shade = new THREE.Mesh(
@@ -1037,14 +731,18 @@ export function buildSeasons({
     const random = createRandom(seed + 10 + order);
     const parts = new THREE.Group();
     const canopy = canopyOf[id];
-    for (const cell of cells) cell.canopy = canopy[indexOf(cell)] === true;
     const tileOf = (cell: Cell) => tones[id][indexOf(cell)] as THREE.Color;
-    const cards = foliageMaterial(
-      id === "spring" ? blossomAtlas() : leafAtlas(id === "autumn"),
-      state,
-      "card",
-    );
-    const cards0 = roundCrown(cells, blobs, look, size, random, tileOf);
+    const leaves = leafCardAtlas(look.leaf as LeafPaint);
+    const cards = foliageMaterial(leaves, state, "card");
+    const cards0 = sprayCrown({
+      grid,
+      leaf: leafSize,
+      rand: random,
+      sprays,
+      tileOf,
+      tones: { lit: look.crown, mix: look.mix, shade: look.deep },
+      view: TOWARDS_VIEW,
+    });
     const blooms: CardPose[] = [];
     // Small flowers standing in the grass: in the eyes' middles, a few along the edges
     if (look.flowers) {
@@ -1087,31 +785,41 @@ export function buildSeasons({
       sets.push(flowers);
     }
 
-    // The trunk and its limbs, each reaching into a clump
+    // The trunk and its limbs, each reaching into a spray
     const wood = new THREE.Group();
-    const bark = barkTexture(id === "summer" ? "birch" : "bark");
-    const trunkHeight = half * 1.36;
+    const bark = barkTexture(
+      id === "summer" ? "birch" : id === "spring" ? "cherry" : "bark",
+      id === "autumn" ? 2 : undefined,
+    );
+    const crownFoot = Math.min(...sprays.map((s) => s.y - s.down));
+    const trunkHeight = crownFoot + (top - crownFoot) * 0.3;
     const trunkRadius = Math.max(0.85, size * 0.036);
-    bark.repeat.set(2, Math.max(1, Math.round(trunkHeight / 5)));
+    const repeats = Math.max(1, Math.round(trunkHeight / 5));
+    bark.repeat.set(2, repeats);
     const barkTone = new THREE.MeshStandardMaterial({
       color: look.trunk,
       map: bark,
       roughness: 0.9,
     });
     const trunk = new THREE.Mesh(
-      trunkGeometry(trunkHeight, trunkRadius, trunkRadius * 0.35),
+      trunkGeometry({
+        bend: trunkRadius * 0.35,
+        height: trunkHeight,
+        radius: trunkRadius,
+        rings: id === "summer" ? 0 : repeats * (id === "spring" ? 3 : 2),
+      }),
       barkTone,
     );
     trunk.castShadow = true;
     trunk.receiveShadow = true;
     wood.add(trunk);
-    for (const blob of blobs.slice(1, 6)) {
+    for (const spray of sprays.filter((s) => s.y < top - half * 0.3)) {
       wood.add(
         limb(
-          new THREE.Vector3(0, trunkHeight * (0.46 + 0.12 * random()), 0),
-          new THREE.Vector3(blob.cx * 0.8, blob.cy * 0.98, blob.cz * 0.8),
-          trunkRadius * 0.4,
-          trunkRadius * 0.13,
+          new THREE.Vector3(0, crownFoot * (0.82 + 0.1 * random()), 0),
+          new THREE.Vector3(spray.x * 0.78, spray.y, spray.z * 0.78),
+          trunkRadius * 0.55,
+          trunkRadius * 0.2,
           barkTone,
         ),
       );
@@ -1120,7 +828,17 @@ export function buildSeasons({
 
     const tufts = grass(look, canopy, random);
     if (tufts) parts.add(tufts);
-    const lying = fallen(look, id === "spring" ? "petal" : "leaf", random);
+    const lying =
+      look.fallen.length > 0
+        ? fallenLeaves({
+            atlas: leaves,
+            colours: look.fallen,
+            count: Math.round(size * 1.8),
+            rand: random,
+            reach: reach * 0.8,
+            size: leafSize * 0.62,
+          })
+        : null;
     if (lying) parts.add(lying.mesh);
     const marks = flecks(
       look,
@@ -1147,11 +865,10 @@ export function buildSeasons({
           tufts.visible = standing;
           tufts.scale.y = Math.max(0.001, 1 - smoothStep(0.1, 0.9, k));
         }
-        if (lying) {
-          const gone = smoothStep(0.25, 0.8, t);
-          lying.mesh.visible = gone < 0.99;
-          lying.material.alphaTest = 0.3 + 0.72 * gone;
-        }
+        lying?.gone(smoothStep(0.25, 0.8, t));
+        // The marks on the crown's tiles lie pale on the paving at an angle,
+        // like fallen petals or leaves
+        paleMarks(marks.materials, look, stone.uStone.value);
       },
     };
   };
@@ -1210,11 +927,10 @@ export function buildSeasons({
   ) => {
     const { look, marks, parts, random, shape, up } = firPlan;
     const canopy = canopyOf.winter;
-    for (const cell of cells) cell.canopy = canopy[indexOf(cell)] === true;
     const tileOf = (cell: Cell) => tones.winter[indexOf(cell)] as THREE.Color;
     const boughCards = foliageMaterial(needleAtlas(), state, "card");
     const snowCards = foliageMaterial(snowAtlas(), state, "card", 0.5);
-    const fir = firCrown(cells, reach, look, size, random, tileOf);
+    const fir = firCrown(cells, canopy, reach, look, size, random, tileOf);
 
     // Wreaths: low sprays lying round each finder eye's ring
     for (const cell of darks) {
@@ -1286,7 +1002,7 @@ export function buildSeasons({
     });
     const trunkRadius = Math.max(0.7, size * 0.03);
     const trunk = new THREE.Mesh(
-      trunkGeometry(shape.base + reach * 0.6, trunkRadius, 0),
+      trunkGeometry({ height: shape.base + reach * 0.6, radius: trunkRadius }),
       barkTone,
     );
     trunk.castShadow = true;
@@ -1486,7 +1202,7 @@ export function buildSeasons({
     air.spring = [
       createDrift({
         ...box,
-        colours: LOOKS.spring.fallen,
+        colours: [0xf8_c0_d4, 0xff_e0_ea, 0xf0_9c_ba],
         count: Math.round(size * 5),
         fall: [1.6, 3.2],
         shape: "petal",
@@ -1701,43 +1417,6 @@ function shadeTexture(): THREE.CanvasTexture {
     context.fillRect(0, 0, 128, 128);
   }
   return new THREE.CanvasTexture(canvas);
-}
-
-/** A petal or a leaf lying flat, solid at its heart and thinner to its edge (it thins away from there). */
-function fallenTexture(shape: "leaf" | "petal"): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = 64;
-  canvas.height = 64;
-  const context = canvas.getContext("2d");
-  if (context) {
-    context.save();
-    context.beginPath();
-    if (shape === "petal") {
-      context.moveTo(32, 60);
-      context.bezierCurveTo(6, 44, 10, 8, 32, 5);
-      context.bezierCurveTo(54, 8, 58, 44, 32, 60);
-    } else {
-      context.moveTo(32, 3);
-      context.quadraticCurveTo(60, 30, 32, 61);
-      context.quadraticCurveTo(4, 30, 32, 3);
-    }
-    context.clip();
-    const fade = context.createRadialGradient(32, 32, 2, 32, 32, 34);
-    fade.addColorStop(0, "rgba(255,255,255,1)");
-    fade.addColorStop(1, "rgba(255,255,255,0.4)");
-    context.fillStyle = fade;
-    context.fillRect(0, 0, 64, 64);
-    context.restore();
-    context.strokeStyle = "rgba(150,150,150,0.5)";
-    context.lineWidth = 1.5;
-    context.beginPath();
-    context.moveTo(32, 58);
-    context.lineTo(32, 10);
-    context.stroke();
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
 }
 
 /** Three butterflies wandering round the crown, wings beating. */
