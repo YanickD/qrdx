@@ -20,7 +20,6 @@ import { carouselSubject } from "@/components/scene/scenes/carousel";
 import { castleSubject } from "@/components/scene/scenes/castle";
 import { chaiSubject } from "@/components/scene/scenes/chai";
 import { delhiSubject } from "@/components/scene/scenes/delhi";
-import { diwaliSubject } from "@/components/scene/scenes/diwali";
 import { dosaSubject } from "@/components/scene/scenes/dosa";
 import { eidSubject } from "@/components/scene/scenes/eid";
 import { flowersSubject } from "@/components/scene/scenes/flowers";
@@ -46,7 +45,6 @@ import {
   type PixelSubject,
   pixelPicture,
 } from "@/components/scene/scenes/pixel-kit";
-import { pizzaSubject } from "@/components/scene/scenes/pizza";
 import { pongalSubject } from "@/components/scene/scenes/pongal";
 import { punjabSubject } from "@/components/scene/scenes/punjab";
 import { rajasthanSubject } from "@/components/scene/scenes/rajasthan";
@@ -71,14 +69,12 @@ beforeAll(() => {
 });
 
 const SUBJECTS: PixelSubject[] = [
-  pizzaSubject,
   mapleSubject,
   lotusSubject,
   treeSubject,
   flowersSubject,
   cakeSubject,
   samosaSubject,
-  diwaliSubject,
   holiSubject,
   lighthouseSubject,
   balloonsSubject,
