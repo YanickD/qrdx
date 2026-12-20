@@ -72,6 +72,13 @@ export interface SceneDefinition {
     };
     /** Falling flakes at an angle (0 for none) */
     snowfall: number;
+    /**
+     * A calm scene whose turn still reads as motion: the soft blur in the
+     * middle of the turn stays (seasons.ts). Everything else as `calm`.
+     */
+    soft?: boolean;
+    /** A full turn in seconds, where the page's own pace does not suit */
+    turnSeconds?: number;
   };
   /** Hemisphere light: sky and bounce colours, intensity */
   hemisphere: { bounce: number; intensity: number; sky: number };

@@ -42,6 +42,7 @@ import { rajasthan } from "./rajasthan";
 import { ramen } from "./ramen";
 import { rocket } from "./rocket";
 import { samosa } from "./samosa";
+import { seasons } from "./seasons";
 import { sikkimTea } from "./sikkim-tea";
 import { sunflower } from "./sunflower";
 import { sweets } from "./sweets";
@@ -109,6 +110,7 @@ export const SCENES = {
   castle,
   rocket,
   "treasure-island": treasureIsland,
+  seasons,
 } satisfies Record<string, SceneDefinition>;
 
 export type SceneId = keyof typeof SCENES;

@@ -104,6 +104,8 @@ export interface Stage {
   readonly busy: boolean;
   /** True for a calm scene (types.ts): the page turns it a little slower */
   readonly calm: boolean;
+  /** A full turn in seconds, for a scene that sets its own (types.ts) */
+  readonly turnSeconds: number | undefined;
   /**
    * The faced view of the code and its quiet zone, `width` px across, drawn
    * off the page's view (the canvas shows what it showed); null before a
@@ -805,7 +807,7 @@ export function createStage(
         1 / Math.max(1, viewport.width * pixelRatio),
         1 / Math.max(1, viewport.height * pixelRatio),
       );
-      blur.enabled = amount > 0.02 && !hero?.calm;
+      blur.enabled = amount > 0.02 && (!hero?.calm || hero.soft === true);
     }
     if (hero?.ao) {
       // Gone well before the view turns orthographic (the pass stays on the
@@ -1065,6 +1067,9 @@ export function createStage(
     },
     get calm() {
       return calm();
+    },
+    get turnSeconds() {
+      return current?.definition.hero?.turnSeconds;
     },
     snapshot(width, height, time = 0, at?: number) {
       const previous = { ...viewport };

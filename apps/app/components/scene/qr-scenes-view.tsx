@@ -134,7 +134,8 @@ function createTurnControl(report: {
       duration:
         Math.max(
           MIN_TURN_SECONDS,
-          (stage?.calm ? CALM_TURN_SECONDS : TURN_SECONDS) * distance,
+          (stage?.turnSeconds ??
+            (stage?.calm ? CALM_TURN_SECONDS : TURN_SECONDS)) * distance,
         ) * 1000,
     };
     request();
