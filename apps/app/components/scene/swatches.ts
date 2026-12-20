@@ -307,12 +307,9 @@ export const SWATCHES: Record<
     rhododendron: ["#1e5a28", "#f7f1e3", "#e82c3e"],
   },
   himachal: {
-    pine: ["#166242", "#f7f1e3", "#d82a1e"],
-    sky: ["#1a468e", "#f7f1e3", "#d82a1e"],
-    apple: ["#9a2232", "#f7f1e3", "#3a62c8"],
-    earth: ["#864e12", "#f7f1e3", "#d82a1e"],
-    dusk: ["#662686", "#f7f1e3", "#d82a1e"],
-    teal: ["#12626e", "#f7f1e3", "#d82a1e"],
+    pine: ["#165a3a", "#f7f1e3", "#e05a8a"],
+    snow: ["#164e40", "#f7f1e3", "#eaf0f6"],
+    autumn: ["#1a4e30", "#f7f1e3", "#c4aa4a"],
   },
   delhi: {
     sandstone: ["#9e3214", "#f7f1e3", "#5aa83a"],

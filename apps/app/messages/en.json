@@ -2051,8 +2051,8 @@
         "line": "A tea garden on a hill. From above it is a plain code: the squares under the rows of tea in the tea's deep green, the rest in the earth's. At an angle the squares pale to paving and the hill stands on them: terraces of earth climbing round it, each planted with a row of clipped tea bushes, stone steps straight up its front, tall shade trees on the top and to either side, and a light mist drifting over it, each leaf risen from its own square. Tea green, mist blue or rhododendrons in flower."
       },
       "himachal": {
-        "name": "Himachal valley",
-        "line": "A mountain valley seen from above, drawn with the code's own squares in one colour family, the light squares pale meadow: a river comes down from three snow peaks and a railway crosses it on a curving viaduct, its sleepers showing, with a small train on the line, an engine and its coaches, and pines over the meadow; at an angle the peaks rise white at the back, the viaduct stands on its row of piers with the engine and coaches on top and the pines stand up."
+        "name": "Himachal firs",
+        "line": "A stand of firs on a mountain slope. From above it is a plain code: the squares under the firs in their needles' deep green, the rest in the meadow's. At an angle the squares pale to paving and the slope rises from them towards the back, tall firs of several sizes standing on it, the tallest behind, with grey boulders and grass on the meadow, each sprig of needles risen from its own square. Pine green in summer, snow on the slope and on the firs' tiers, or an autumn meadow turned gold."
       },
       "delhi": {
         "name": "Delhi garden",
@@ -2463,7 +2463,9 @@
           "apple": "Apple red",
           "earth": "Earth",
           "dusk": "Dusk",
-          "teal": "Teal"
+          "teal": "Teal",
+          "snow": "Snow",
+          "autumn": "Autumn gold"
         },
         "delhi": {
           "sandstone": "Red sandstone",
@@ -2704,7 +2706,8 @@
           "plain": "Plain floor"
         },
         "himachal": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "delhi": {
           "fine": "Fine border"

@@ -503,11 +503,11 @@ export const HERO_CHOICES = {
     },
   },
   himachal: {
-    colours: ["pine", "sky", "apple", "earth", "dusk", "teal"],
-    frames: ["fine"],
+    colours: ["pine", "snow", "autumn"],
+    frames: ["plain"],
     defaults: {
       colour: "pine",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -710,7 +710,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "gujarat",
   "tamil-nadu",
   "punjab",
-  "himachal",
   "delhi",
   "west-bengal",
   "mumbai",
@@ -742,6 +741,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "cactus",
   "banyan",
   "sikkim-tea",
+  "himachal",
   "seasons",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
