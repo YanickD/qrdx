@@ -34,7 +34,7 @@ from .qr import QR, make
 
 __version__ = "0.0.1"
 # The engine version whose conformance corpus this release passes
-ENGINE_VERSION = "0.0.69"
+ENGINE_VERSION = "0.0.70"
 
 __all__ = [
     "ENGINE_VERSION",
