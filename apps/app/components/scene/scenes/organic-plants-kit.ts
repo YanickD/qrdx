@@ -1,0 +1,727 @@
+import * as THREE from "three";
+import { createRandom } from "../random";
+import {
+  type AirBox,
+  type AirKind,
+  type Ambience,
+  airBox,
+  airPreset,
+  bladeAtlas,
+  type Foliage,
+  type FoliageState,
+  foliageMaterial,
+  foliageState,
+  frameHero,
+  type Module,
+  type ModuleGrid,
+  moduleGrid,
+  ORGANIC_HERO,
+  ORGANIC_LIGHT,
+  ORGANIC_VIEW,
+  type OrganicBase,
+  type OrganicSide,
+  organicBase,
+  organicSide,
+  PICTURES,
+  type Spray,
+  setFoliageTurn,
+  shadeDisc,
+  smoothStep,
+  type TileFamilies,
+  type TurnCurves,
+  tileTone,
+  turnCurves,
+} from "./organic-kit";
+import { paintTexture } from "./parts";
+import { QUIET } from "./tile";
+import type { BuildContext, SceneDefinition } from "./types";
+
+/**
+ * The plant scenes' shared part (bonsai, banyan, flowers, cactus, tea,
+ * firs, chinar, the flower carpet, monsoon), on top of the frozen organic
+ * kit: a scene scaffold that does everything seasons.ts does round its
+ * subject (the base, the code's tones, the turn, the air, the framing, the
+ * colour choices), and the pieces those subjects need that the kit lacks:
+ * pots and bowls, bent and gnarled wood, aerial roots, moss, flower heads,
+ * cactus bodies and pads, several crowns or firs side by side, terraces,
+ * mist and puddles. Every picture is painted at build time.
+ *
+ * The look rules are the kit's (organic-scene-guide.md, section 1): from
+ * above a plain code, every card over its own dark module when faced and
+ * never more than 1.4 modules sideways of it on the way; everything that is
+ * not a card folds away before the code faces you.
+ */
+
+// ---- The scaffold
+
+/** What every plant scene's colour choice has: the code's tones from above, the paving, grass and air at an angle. */
+export interface PlantLook extends TileFamilies {
+  /** What drifts in the air at an angle */
+  air: readonly AirKind[];
+  /** The air's colours by kind (the kit's own when left out) */
+  airColours?: Partial<Record<AirKind, readonly number[]>>;
+  /** The accent marks' colours on a few of the subject's tiles */
+  flecks: readonly number[];
+  /** Grass blades' colours (none: no grass) */
+  grass: readonly number[];
+  /** How tall the grass stands (1: as seasons' summer) */
+  grassHeight?: number;
+  /** What the accent marks pale towards at an angle */
+  pale: number;
+  /** The paving at an angle: two close stone tones */
+  stone: readonly [number, number];
+  /** The tint the grass's tips take, and how much of it */
+  tip: number;
+  tipMix: number;
+}
+
+/** What a plant scene's setup gets: the code, the base and the shared foliage state. */
+export interface PlantShared {
+  base: OrganicBase;
+  /** The grass blades' material (every look shares it) */
+  blades: ReturnType<typeof foliageMaterial>;
+  dark: readonly (readonly boolean[])[];
+  grid: ModuleGrid;
+  /** `(size / 29) ** 0.42`: how much larger props and grass are on a longer link */
+  grow: number;
+  half: number;
+  motion: boolean;
+  /** The build's seed: give each part its own stream (`createRandom(seed + n)`) */
+  seed: number;
+  side: OrganicSide;
+  size: number;
+  state: FoliageState;
+  /** The faced tile's half width */
+  tile: number;
+}
+
+/** What one colour choice puts on the tile, as `PlantPlan.make` returns it. */
+export interface PlantParts {
+  /** How many accent marks it laid */
+  accents: number;
+  /** Its card sets (the no-scatter test reads them) */
+  foliage: Foliage[];
+  /** Called each frame with motion on (butterflies) */
+  frame?: (time: number) => void;
+  group: THREE.Group;
+  /** Called with the turn's curves and `t` (0 angled, 1 faced) */
+  turn: (curves: TurnCurves, t: number) => void;
+}
+
+/** What a colour choice's builder gets besides the shared part. */
+export interface LookKit extends PlantShared {
+  /** The colour choice's id */
+  id: string;
+  /** This look's own random stream, in call order */
+  random: () => number;
+  /** A dark module's tone as the code faces you, in this look */
+  tileOf: (cell: Module) => THREE.Color;
+  /** Under the subject (the canopy family) */
+  under: (cell: Module) => boolean;
+}
+
+/** A plant scene's plan, from its `setup`. */
+export interface PlantPlan<L extends PlantLook> {
+  /** Extra air for a look (mist, butterflies' partners), built once with motion on */
+  air?: (look: L, box: AirBox) => Ambience[];
+  /** The modules under the subject: their tiles take the canopy family */
+  canopy: (cell: Module) => boolean;
+  /** One colour choice's parts (called the first time it is shown) */
+  make: (look: L, kit: LookKit) => PlantParts;
+  /** How far the slab reaches past the code at an angle, in modules (0.14) */
+  margin?: number;
+  /** A soft shade on the paving under the subject, `reach` modules out (none if left out) */
+  shade?: { opacity?: number; reach: number };
+  /** The top of the tallest part, in modules */
+  tallest: number;
+  /** A dark module's faced tone, where the canopy and ground families are not enough (rings of colour) */
+  tone?: (
+    look: L,
+    cell: Module,
+    canopy: boolean,
+    seed: number,
+    out: THREE.Color,
+  ) => THREE.Color;
+}
+
+/**
+ * A leafy scene round one subject, the way seasons.ts is made: the stone
+ * slab and paving, every colour choice's tones, the turn (cards down,
+ * paving to the code's tones, sway and air gone), the air for each look
+ * (with motion on), the hero framing and the calm, soft turn. `setup` is
+ * called once per build with the code; its `make` builds one colour
+ * choice's parts the first time it is shown, from its own random stream.
+ * The build's group exposes `lookFoliage(id)` (each look's card sets) and
+ * `accentCount` for the checks.
+ * Example: `export const bonsai = plantScene({ id: "bonsai", looks: LOOKS, setup })`.
+ */
+export function plantScene<L extends PlantLook>({
+  id,
+  looks,
+  setup,
+}: {
+  id: string;
+  /** The colour choices, the first the default */
+  looks: Record<string, L>;
+  setup: (shared: PlantShared) => PlantPlan<L>;
+}): SceneDefinition {
+  const ids = Object.keys(looks);
+  const first = ids[0] as string;
+  const build = ({
+    choice,
+    dark,
+    motion,
+    rand,
+    size,
+  }: BuildContext): THREE.Group => {
+    const half = size / 2;
+    const tile = half + QUIET + 2;
+    const group = new THREE.Group();
+    const grid = moduleGrid(dark);
+    const grow = (size / 29) ** 0.42;
+    const seed = Math.floor(rand() * 1_000_000);
+    const base = organicBase({ grid, tile });
+    group.add(...base.objects);
+    const state = foliageState();
+    const blades = foliageMaterial(bladeAtlas(), state, "blade", 0.7);
+    const shared: PlantShared = {
+      base,
+      blades,
+      dark,
+      grid,
+      grow,
+      half,
+      motion: motion === true,
+      seed,
+      side: organicSide(false),
+      size,
+      state,
+      tile,
+    };
+    const plan = setup(shared);
+    const margin = plan.margin ?? 0.14;
+    const canopy = grid.cells.map((cell) => !cell.eye && plan.canopy(cell));
+    const under = (cell: Module) => canopy[cell.index] === true;
+    const tones: Record<string, THREE.Color[]> = {};
+    const tonesOf = (lookId: string) => {
+      let list = tones[lookId];
+      if (!list) {
+        const look = looks[lookId] as L;
+        list = grid.cells.map((cell) =>
+          plan.tone
+            ? plan.tone(look, cell, under(cell), seed % 97, new THREE.Color())
+            : tileTone(look, cell, under(cell), seed % 97, new THREE.Color()),
+        );
+        tones[lookId] = list;
+      }
+      return list;
+    };
+    const shade = plan.shade
+      ? shadeDisc({ opacity: plan.shade.opacity, reach: plan.shade.reach })
+      : null;
+    if (shade) group.add(shade.mesh);
+
+    // The air, every look's made now (the stage takes its list once)
+    const air: Record<string, Ambience[]> = {};
+    if (motion) {
+      const box = airBox(half, plan.tallest);
+      for (const lookId of ids) {
+        const look = looks[lookId] as L;
+        air[lookId] = [
+          ...look.air.flatMap((kind) =>
+            airPreset(kind, {
+              box,
+              colours: look.airColours?.[kind],
+              grow,
+              size,
+            }),
+          ),
+          ...(plan.air?.(look, box) ?? []),
+        ];
+        for (const effect of air[lookId] ?? []) group.add(effect.object);
+      }
+    }
+
+    // A look is built when it is first shown, and kept (the stage merges
+    // only what the first build returns unmarked)
+    const living = new THREE.Group();
+    living.userData.keep = true;
+    group.add(living);
+    const built: Record<string, PlantParts> = {};
+    const partsOf = (lookId: string): PlantParts => {
+      let parts = built[lookId];
+      if (!parts) {
+        const list = tonesOf(lookId);
+        parts = plan.make(looks[lookId] as L, {
+          ...shared,
+          id: lookId,
+          random: createRandom(seed + 10 + ids.indexOf(lookId)),
+          tileOf: (cell) => list[cell.index] as THREE.Color,
+          under,
+        });
+        living.add(parts.group);
+        built[lookId] = parts;
+      }
+      return parts;
+    };
+
+    let current = first;
+    let turned = 0;
+    const onTurn = (t: number) => {
+      turned = t;
+      const curves = turnCurves(t, motion === true);
+      base.turn(t, curves, margin);
+      setFoliageTurn(state, curves);
+      partsOf(current).turn(curves, t);
+      shade?.set(curves.shade);
+    };
+    group.userData.onTurn = onTurn;
+    group.userData.applyOptions = (options: { colour: string }) => {
+      current = ids.includes(options.colour) ? options.colour : first;
+      const look = looks[current] as L;
+      state.uTip.value.setHex(look.tip);
+      state.uTipMix.value = look.tipMix;
+      for (const lookId of ids) {
+        const parts = lookId === current ? partsOf(lookId) : built[lookId];
+        if (parts) parts.group.visible = lookId === current;
+        for (const effect of air[lookId] ?? []) {
+          effect.setActive(lookId === current);
+        }
+      }
+      const list = tonesOf(current);
+      base.paint(
+        {
+          bed: look.ground[1] ?? look.ground[0] ?? look.eye,
+          stone: look.stone,
+        },
+        (cell) => list[cell.index] as THREE.Color,
+      );
+      group.userData.accentCount = partsOf(current).accents;
+      onTurn(turned);
+    };
+    if (motion) {
+      group.userData.onFrame = (time: number) => {
+        state.uTime.value = time;
+        built[current]?.frame?.(time);
+      };
+      group.userData.effects = Object.values(air).flat();
+    }
+    frameHero(group, {
+      footprint: (t) => tile * base.widthAt(t, margin),
+      half,
+      tallest: plan.tallest,
+      tile,
+    });
+    /** For checks: each look's cards, built on demand */
+    group.userData.lookFoliage = (lookId: string) => partsOf(lookId).foliage;
+    group.userData.applyOptions({ colour: choice?.colour ?? first });
+    return group;
+  };
+  return {
+    id,
+    limits: { maxW: 1, maxH: 1 },
+    angled: ORGANIC_VIEW,
+    ...ORGANIC_LIGHT,
+    hero: ORGANIC_HERO,
+    build,
+  };
+}
+
+// ---- Folding: what is not a card goes before the code faces you
+
+/**
+ * Folds a solid part (wood, a pot, a cactus) down into the floor as the
+ * cards come down: full at `k` 0, flat and hidden by `until`.
+ */
+export function fold(object: THREE.Object3D, k: number, until = 0.7) {
+  object.visible = k < until;
+  object.scale.y = Math.max(0.001, 1 - smoothStep(0, until, k));
+}
+
+/** Card sets at a turn: they come down by `k` and are hidden once the code faces you. */
+export function turnSets(sets: readonly Foliage[], k: number, t: number) {
+  for (const set of sets) {
+    set.mesh.visible = t < 0.995;
+    set.turn(k);
+  }
+}
+
+/** A grass hedge at a turn: it shrinks into the floor and is gone before the code faces you. */
+export function turnGrass(tufts: THREE.Object3D | null, k: number) {
+  if (!tufts) return;
+  tufts.visible = k < 0.985;
+  tufts.scale.y = Math.max(0.001, 1 - smoothStep(0.1, 0.9, k));
+}
+
+// ---- Painting
+
+const grey = (tone: number) => {
+  const v = Math.round(Math.min(255, Math.max(0, tone)));
+  return `rgb(${v},${v},${v})`;
+};
+
+/**
+ * An atlas of `PICTURES` pictures side by side, `width` by `height` pixels
+ * each, as the kit's foliage cards read it (`aVar.x` picks the picture).
+ * `draw` paints one picture in its own clipped part, with a seeded random.
+ */
+export function paintAtlas(
+  draw: (
+    context: CanvasRenderingContext2D,
+    picture: number,
+    random: () => number,
+  ) => void,
+  width = 256,
+  height = 256,
+): THREE.CanvasTexture {
+  const texture = paintTexture(width * PICTURES, height, (context) => {
+    context.clearRect(0, 0, width * PICTURES, height);
+    for (let picture = 0; picture < PICTURES; picture++) {
+      context.save();
+      context.translate(picture * width, 0);
+      context.beginPath();
+      context.rect(3, 3, width - 6, height - 6);
+      context.clip();
+      draw(context, picture, createRandom(picture * 7919 + 101));
+      context.restore();
+    }
+  });
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.anisotropy = 8;
+  return texture;
+}
+
+/**
+ * Moss: four cushions of soft round tufts, lit on top and darker in the
+ * folds, with fine pale specks (paint the card's tone green). For moss on
+ * a pot's soil or on stones.
+ */
+export function mossAtlas(): THREE.CanvasTexture {
+  return paintAtlas((context, picture, random) => {
+    const tufts = 9 + picture * 2;
+    for (let k = 0; k < tufts; k++) {
+      const a = random() * Math.PI * 2;
+      const d = 70 * Math.sqrt(random());
+      const x = 128 + Math.cos(a) * d;
+      const y = 132 + Math.sin(a) * d * 0.8;
+      const r = 30 + random() * 22;
+      const soft = context.createRadialGradient(
+        x - r * 0.2,
+        y - r * 0.35,
+        2,
+        x,
+        y,
+        r,
+      );
+      soft.addColorStop(0, grey(250));
+      soft.addColorStop(0.6, grey(206));
+      soft.addColorStop(1, grey(150));
+      context.fillStyle = soft;
+      context.beginPath();
+      context.ellipse(x, y, r, r * 0.86, random(), 0, Math.PI * 2);
+      context.fill();
+    }
+    for (let k = 0; k < 140; k++) {
+      const a = random() * Math.PI * 2;
+      const d = 88 * Math.sqrt(random());
+      context.fillStyle = grey(random() < 0.5 ? 255 : 140);
+      context.beginPath();
+      context.arc(
+        128 + Math.cos(a) * d,
+        132 + Math.sin(a) * d * 0.8,
+        1.4 + random() * 1.6,
+        0,
+        Math.PI * 2,
+      );
+      context.fill();
+    }
+  });
+}
+
+// ---- Wood: bent tubes, gnarled trunks, aerial roots
+
+/**
+ * A tube along a curve, its radius `radius(u)` from foot (0) to tip (1),
+ * its tip capped round. The kit's limbs are made the same way; this one
+ * takes any curve and any profile.
+ */
+export function bentTube(
+  curve: THREE.Curve<THREE.Vector3>,
+  radius: (u: number, angle: number) => number,
+  segments = 16,
+  sides = 8,
+): THREE.BufferGeometry {
+  const frames = curve.computeFrenetFrames(segments, false);
+  const positions: number[] = [];
+  const uvs: number[] = [];
+  const index: number[] = [];
+  const p = new THREE.Vector3();
+  for (let i = 0; i <= segments; i++) {
+    const u = i / segments;
+    curve.getPointAt(u, p);
+    const n = frames.normals[i] as THREE.Vector3;
+    const b = frames.binormals[i] as THREE.Vector3;
+    for (let j = 0; j <= sides; j++) {
+      const a = (j / sides) * Math.PI * 2;
+      const r = radius(u, a);
+      positions.push(
+        p.x + r * (Math.cos(a) * n.x + Math.sin(a) * b.x),
+        p.y + r * (Math.cos(a) * n.y + Math.sin(a) * b.y),
+        p.z + r * (Math.cos(a) * n.z + Math.sin(a) * b.z),
+      );
+      uvs.push(j / sides, u * 2);
+    }
+  }
+  for (let i = 0; i < segments; i++) {
+    for (let j = 0; j < sides; j++) {
+      const a = i * (sides + 1) + j;
+      const b = a + sides + 1;
+      index.push(a, b, a + 1, b, b + 1, a + 1);
+    }
+  }
+  const tip = positions.length / 3;
+  curve.getPointAt(1, p);
+  const t = curve.getTangentAt(1);
+  const end = radius(1, 0);
+  positions.push(p.x + t.x * end, p.y + t.y * end, p.z + t.z * end);
+  uvs.push(0.5, 2);
+  for (let j = 0; j < sides; j++) {
+    const a = segments * (sides + 1) + j;
+    index.push(a, tip, a + 1);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/** Several geometries with the same attributes (position, normal, uv) as one, for one draw call. */
+export function joinGeometries(
+  parts: readonly THREE.BufferGeometry[],
+): THREE.BufferGeometry {
+  const positions: number[] = [];
+  const normals: number[] = [];
+  const uvs: number[] = [];
+  const index: number[] = [];
+  for (const part of parts) {
+    const geometry = part;
+    const start = positions.length / 3;
+    const position = geometry.attributes.position as THREE.BufferAttribute;
+    const normal = geometry.attributes.normal as
+      | THREE.BufferAttribute
+      | undefined;
+    const uv = geometry.attributes.uv as THREE.BufferAttribute | undefined;
+    for (let i = 0; i < position.count; i++) {
+      positions.push(position.getX(i), position.getY(i), position.getZ(i));
+      normals.push(
+        normal?.getX(i) ?? 0,
+        normal?.getY(i) ?? 1,
+        normal?.getZ(i) ?? 0,
+      );
+      uvs.push(uv?.getX(i) ?? 0, uv?.getY(i) ?? 0);
+    }
+    if (geometry.index) {
+      for (let i = 0; i < geometry.index.count; i++) {
+        index.push(start + geometry.index.getX(i));
+      }
+    } else {
+      for (let i = 0; i < position.count; i++) index.push(start + i);
+    }
+    part.dispose();
+  }
+  const joined = new THREE.BufferGeometry();
+  joined.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  joined.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+  joined.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  joined.setIndex(index);
+  return joined;
+}
+
+/**
+ * A gnarled trunk through `points` (from its foot on the floor or soil),
+ * `r0` thick at the foot to `r1` at the top, swelling where it bends
+ * (`knots`), flared into its roots at the foot, its bark ridged.
+ * Example: `gnarledTrunk({ points, r0: 1.4, r1: 0.45, knots: 3, rand })`.
+ */
+export function gnarledTrunk({
+  flare = 1.1,
+  knots = 3,
+  points,
+  r0,
+  r1,
+  rand,
+}: {
+  /** How far the foot flares out, as a share of `r0` */
+  flare?: number;
+  knots?: number;
+  points: readonly THREE.Vector3[];
+  r0: number;
+  r1: number;
+  rand: () => number;
+}): THREE.BufferGeometry {
+  const curve = new THREE.CatmullRomCurve3(
+    points.map((p) => p.clone()),
+    false,
+    "centripetal",
+  );
+  const bumps = Array.from({ length: knots }, () => ({
+    at: 0.15 + rand() * 0.7,
+    by: 0.12 + rand() * 0.16,
+  }));
+  const ridges = 5 + Math.floor(rand() * 3);
+  return bentTube(
+    curve,
+    (u, a) => {
+      let r = r1 + (r0 - r1) * (1 - u) ** 1.3;
+      r *= 1 + flare * Math.exp(-u * 16);
+      for (const { at, by } of bumps) {
+        r *= 1 + by * Math.exp(-(((u - at) / 0.06) ** 2));
+      }
+      // Ridged bark, deeper low down; the flare splits into root buttresses
+      r *=
+        1 +
+        0.06 * Math.sin(a * ridges + u * 7) +
+        0.25 * Math.exp(-u * 14) * Math.max(0, Math.cos(a * 4));
+      return r;
+    },
+    Math.max(24, points.length * 8),
+    12,
+  );
+}
+
+/**
+ * Aerial roots hanging from a crown: thin, soft, curved strands from
+ * `from` points (under the crown's sprays) down to `to` heights, each
+ * swaying out and back as it falls, thickening where it reaches the
+ * floor. One geometry.
+ */
+export function aerialRoots({
+  rand,
+  roots,
+  thick,
+}: {
+  rand: () => number;
+  /** Where each root starts and how far down it reaches (0: the floor) */
+  roots: readonly { end: number; from: THREE.Vector3 }[];
+  /** A root's radius at its top, in modules */
+  thick: number;
+}): THREE.BufferGeometry {
+  const parts = roots.map(({ end, from }) => {
+    const drop = from.y - end;
+    const swing = 0.25 + rand() * 0.55;
+    const a = rand() * Math.PI * 2;
+    const steps = 5;
+    const points: THREE.Vector3[] = [];
+    for (let s = 0; s <= steps; s++) {
+      const f = s / steps;
+      // A soft S as it falls: out, back, out a little
+      const off =
+        Math.sin(f * Math.PI * 1.4 + a) * swing * Math.sin(f * Math.PI);
+      points.push(
+        new THREE.Vector3(
+          from.x + Math.cos(a) * off + (rand() - 0.5) * 0.12,
+          from.y - drop * f,
+          from.z + Math.sin(a) * off + (rand() - 0.5) * 0.12,
+        ),
+      );
+    }
+    const grounded = end <= 0.01;
+    const r0 = thick * (0.7 + rand() * 0.6);
+    return bentTube(
+      new THREE.CatmullRomCurve3(points),
+      (u) => (grounded ? r0 * (1 + 1.6 * u ** 3) : r0 * (1 - 0.65 * u)),
+      10,
+      5,
+    );
+  });
+  return joinGeometries(parts);
+}
+
+// ---- Pots and bowls
+
+/**
+ * A pot, bowl or tray as a lathe: `profile` points (radius, height) from
+ * the foot's middle round the outside up to the lip and back down inside
+ * to the soil, stretched to an oval by `oval` (across over along) and
+ * turned along `axis`. Example: `vessel({ profile, oval: 0.66, axis: -Math.PI / 4 })`.
+ */
+export function vessel({
+  axis = 0,
+  oval = 1,
+  profile,
+  segments = 48,
+}: {
+  axis?: number;
+  oval?: number;
+  profile: readonly [number, number][];
+  segments?: number;
+}): THREE.BufferGeometry {
+  const geometry = new THREE.LatheGeometry(
+    profile.map(([r, y]) => new THREE.Vector2(r, y)),
+    segments,
+  );
+  geometry.scale(1, 1, oval);
+  geometry.rotateY(-axis);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/**
+ * A glaze for a pot: a deep colour, a little gloss, a soft paler band where
+ * the glaze runs thin at the lip (`lip` 0 to 1 of the pot's height).
+ */
+export function glazeMaterial(
+  colour: number,
+  rim: number,
+  height: number,
+): THREE.MeshStandardMaterial {
+  const material = new THREE.MeshStandardMaterial({
+    color: 0xff_ff_ff,
+    roughness: 0.32,
+  });
+  const deep = new THREE.Color(colour);
+  const pale = new THREE.Color(rim);
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uDeep = { value: deep };
+    shader.uniforms.uPale = { value: pale };
+    shader.uniforms.uHeight = { value: height };
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying float vRise;")
+      .replace(
+        "#include <begin_vertex>",
+        "#include <begin_vertex>\n\tvRise = position.y;",
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        "#include <common>\nuniform vec3 uDeep;\nuniform vec3 uPale;\nuniform float uHeight;\nvarying float vRise;",
+      )
+      .replace(
+        "#include <color_fragment>",
+        "#include <color_fragment>\n\tdiffuseColor.rgb *= mix(uDeep, uPale, smoothstep(uHeight * 0.72, uHeight, vRise) * 0.7);",
+      );
+  };
+  material.customProgramCacheKey = () => "organic-plants-glaze";
+  return material;
+}
+
+// ---- Sprays and crowns placed off the middle
+
+/** A crown's sprays moved by (`x`, `z`) on the floor. */
+export const shiftSprays = (
+  sprays: readonly Spray[],
+  x: number,
+  z: number,
+): Spray[] => sprays.map((s) => ({ ...s, x: s.x + x, z: s.z + z }));
+
+/** Picks the stem of a card from the kit's foliage atlases: picture `n` of `PICTURES`. */
+export const picture = (rand: () => number) => Math.floor(rand() * PICTURES);

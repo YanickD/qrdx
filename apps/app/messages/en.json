@@ -1932,7 +1932,7 @@
       },
       "bonsai": {
         "name": "Bonsai",
-        "line": "A bonsai seen from above, drawn with the code's own squares in one colour family, the light squares under the tree its pale leaves, with three pads of foliage on one tree over a glazed tray of soil and moss, its roots showing and pebbles round it; at an angle the tree stands on one trunk in the tray with its three pads at three heights."
+        "line": "An old, wide bonsai in a shallow glazed pot. From above it is a plain code: the squares under the pot and the foliage in the foliage's colour, the rest in the moss's. At an angle the squares pale to paving and the pot stands on them, moss on its soil and a gnarled trunk leaning out of it, its branches carrying flat pads of foliage, each leaf risen from its own square. Juniper, a red maple or a tree in blossom."
       },
       "biryani": {
         "name": "Biryani",
@@ -2232,10 +2232,7 @@
         "bonsai": {
           "juniper": "Juniper",
           "maple": "Maple red",
-          "blossom": "Blossom pink",
-          "moss": "Moss",
-          "ginkgo": "Ginkgo gold",
-          "wisteria": "Wisteria"
+          "blossom": "Blossom pink"
         },
         "biryani": {
           "saffron": "Saffron",
@@ -2622,7 +2619,7 @@
           "fine": "Fine border"
         },
         "bonsai": {
-          "fine": "Fine border"
+          "plain": "Plain floor"
         },
         "biryani": {
           "fine": "Fine border"
