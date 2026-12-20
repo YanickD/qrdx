@@ -66,6 +66,7 @@ import {
   HERO_CHOICES,
   HERO_IDS,
   type HeroId,
+  hasOwnWeather,
   isPlainHero,
   LIGHT_BACKDROPS,
   LIGHT_IDS,
@@ -461,7 +462,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
     }
   }, [drawnLink]);
   const { colours, frames } = HERO_CHOICES[choice.scene];
-  const plain = isPlainHero(choice.scene);
+  const plain = isPlainHero(choice.scene) || hasOwnWeather(choice.scene);
   // The iframe snippet for "Embed on your site" (app/(app)/(embed)/playground/scenes/embed)
   const embedCode =
     typeof window === "undefined"

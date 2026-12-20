@@ -2085,6 +2085,10 @@
       "treasure-island": {
         "name": "Treasure island",
         "line": "A made-up island in a round of sea seen from above, drawn with the code's own squares in one colour family: sand all round a patch of green, an open chest of gold in the middle, palms as green stars, a red X marked on the sand and a ship in the cove with its two white sails; at an angle the chest stands open with a glint over its gold, the palms rise on their trunks and the ship rides beside the shore."
+      },
+      "seasons": {
+        "name": "Four seasons",
+        "line": "One tree through the year. From above it is a plain code: the squares under the crown in the crown's colour, the rest in the ground's. At an angle the squares pale to paving and the tree stands on them, its crown made of small leaves that rise from their own squares, with grass along the edges. Spring is in blossom, summer is green, autumn turns in the rain and winter is a fir with ornaments, lights and snow."
       }
     },
     "editor": {
@@ -2556,6 +2560,12 @@
           "rum": "Rum brown",
           "sunset": "Sunset",
           "dusk": "Dusk"
+        },
+        "seasons": {
+          "spring": "Spring",
+          "summer": "Summer",
+          "autumn": "Autumn",
+          "winter": "Winter"
         }
       },
       "frames": {
@@ -2722,6 +2732,9 @@
         },
         "treasure-island": {
           "fine": "Fine border"
+        },
+        "seasons": {
+          "plain": "Plain floor"
         }
       }
     },

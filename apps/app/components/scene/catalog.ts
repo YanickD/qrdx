@@ -58,6 +58,7 @@ export const HERO_IDS = [
   "castle",
   "rocket",
   "treasure-island",
+  "seasons",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -641,6 +642,16 @@ export const HERO_CHOICES = {
       sky: "none",
     },
   },
+  seasons: {
+    colours: ["spring", "summer", "autumn", "winter"],
+    frames: ["plain"],
+    defaults: {
+      colour: "spring",
+      frame: "plain",
+      light: "day",
+      sky: "none",
+    },
+  },
 } as const satisfies Record<
   HeroId,
   {
@@ -723,6 +734,13 @@ export const PLAIN_HEROES: readonly HeroId[] = [
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 
+/**
+ * Scenes that bring their own light and weather (a season's): the stage
+ * draws them calm too, so the editor offers neither for them either.
+ */
+export const WEATHER_HEROES: readonly HeroId[] = ["seasons"];
+export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
+
 /** A scene's default choice. */
 export function defaultChoice(scene: HeroId = DEFAULT_HERO): SceneChoice {
   const defaults = HERO_CHOICES[scene].defaults;
@@ -735,7 +753,9 @@ export const COMBINATION_COUNT = HERO_IDS.reduce(
     total +
     HERO_CHOICES[id].colours.length *
       HERO_CHOICES[id].frames.length *
-      (isPlainHero(id) ? 1 : LIGHT_IDS.length * SKY_IDS.length) *
+      (isPlainHero(id) || hasOwnWeather(id)
+        ? 1
+        : LIGHT_IDS.length * SKY_IDS.length) *
       BACKDROP_IDS.length,
   0,
 );
