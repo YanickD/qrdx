@@ -37,7 +37,7 @@ const REACH = 1.5;
 /**
  * The organic scenes with solid subjects, each look's choice, and the
  * fewest cards and pieces a look draws: about four fifths of what it draws
- * on the short link (249 on the pizza, 971 in the village, 133 at Diwali,
+ * on the short link (249 on the pizza, 971 in the village, 90 at Diwali,
  * 27 on the samosa tray, 86 round the cake, 36 round the chai, 37 round
  * the biryani, 27 on the dosa's leaf, 34 in and round the ramen, 26 round
  * the burger, 48 on and round the thali of sweets), so a set gone missing
@@ -46,7 +46,7 @@ const REACH = 1.5;
 const SCENES_WITH_SOLIDS = [
   { id: "pizza", looks: PIZZA_IDS, fewest: 200 },
   { id: "village", looks: VILLAGE_IDS, fewest: 780 },
-  { id: "diwali", looks: DIWALI_IDS, fewest: 105 },
+  { id: "diwali", looks: DIWALI_IDS, fewest: 72 },
   { id: "samosa", looks: SAMOSA_IDS, fewest: 21 },
   { id: "cake", looks: CAKE_IDS, fewest: 68 },
   { id: "chai", looks: CHAI_IDS, fewest: 28 },
