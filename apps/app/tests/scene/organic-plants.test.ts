@@ -25,7 +25,7 @@ const LINKS = [
 const REACH = 1.5;
 
 /** The plant scenes in the leafy look (organic-plants-kit.ts), and how many cards each colour must at least have. */
-const PLANTS = { bonsai: 50, banyan: 50, flowers: 50 } as const;
+const PLANTS = { bonsai: 50, banyan: 50, flowers: 50, cactus: 50 } as const;
 
 describe("the plant scenes' foliage", () => {
   for (const [id, least] of Object.entries(PLANTS)) {

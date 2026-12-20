@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { createRandom } from "../random";
 import {
   type AirBox,
@@ -475,11 +476,13 @@ export function bentTube(
       uvs.push(j / sides, u * 2);
     }
   }
+  // Wound so the faces look out (the ring turns from the curve's normal
+  // towards its binormal, anticlockwise round the tangent)
   for (let i = 0; i < segments; i++) {
     for (let j = 0; j < sides; j++) {
       const a = i * (sides + 1) + j;
       const b = a + sides + 1;
-      index.push(a, b, a + 1, b, b + 1, a + 1);
+      index.push(a, a + 1, b, b, a + 1, b + 1);
     }
   }
   const tip = positions.length / 3;
@@ -490,7 +493,7 @@ export function bentTube(
   uvs.push(0.5, 2);
   for (let j = 0; j < sides; j++) {
     const a = segments * (sides + 1) + j;
-    index.push(a, tip, a + 1);
+    index.push(a, a + 1, tip);
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute(
@@ -683,8 +686,9 @@ export function vessel({
 }
 
 /**
- * A glaze for a pot: a deep colour, a little gloss, a soft paler band where
- * the glaze runs thin at the lip (`lip` 0 to 1 of the pot's height).
+ * A glaze for a pot: a deep colour, a little gloss, a soft paler band
+ * (`rim`) where the glaze runs thin at the lip, from 0.72 of `height` (the
+ * pot's height) up.
  */
 export function glazeMaterial(
   colour: number,
@@ -1039,4 +1043,169 @@ export function roundCards({
     });
   }
   return poses;
+}
+
+// ---- Cacti: ribbed bodies, pads, pebbles
+
+/**
+ * A cactus body along `curve`: `ribs` ridges round it (sharp grooves
+ * between), `radius(u)` from foot (0) to tip (1). Its uv runs once round
+ * each rib and once along every `spacing` of its length, so `ribTexture`
+ * puts a row of areoles down each ridge at the same spacing on every body.
+ * Bodies with the same texture can be joined (`joinGeometries`).
+ * Example: `ribbedBody({ curve, length: 9, radius: (u) => 0.8, ribs: 10 })`.
+ */
+export function ribbedBody({
+  curve,
+  length,
+  radius,
+  ribs,
+  segments = 16,
+  spacing = 0.55,
+}: {
+  curve: THREE.Curve<THREE.Vector3>;
+  length: number;
+  radius: (u: number) => number;
+  ribs: number;
+  segments?: number;
+  spacing?: number;
+}): THREE.BufferGeometry {
+  const geometry = bentTube(
+    curve,
+    (u, a) =>
+      radius(u) * (0.86 + 0.14 * Math.abs(Math.cos((ribs * a) / 2)) ** 0.7),
+    segments,
+    ribs * 4,
+  );
+  const uv = geometry.getAttribute("uv") as THREE.BufferAttribute;
+  for (let i = 0; i < uv.count; i++) {
+    uv.setXY(i, uv.getX(i) * ribs, (uv.getY(i) / 2) * (length / spacing));
+  }
+  return geometry;
+}
+
+/**
+ * A cactus's skin for `ribbedBody`, in greys (the material's colour greens
+ * it): lit ridges, shaded grooves, and down each ridge a row of pale
+ * areoles with fine spines. Repeats in both directions.
+ */
+export function ribTexture(): THREE.CanvasTexture {
+  const texture = paintTexture(64, 64, (context) => {
+    const across = context.createLinearGradient(0, 0, 64, 0);
+    across.addColorStop(0, grey(236));
+    across.addColorStop(0.3, grey(200));
+    across.addColorStop(0.5, grey(150));
+    across.addColorStop(0.7, grey(200));
+    across.addColorStop(1, grey(236));
+    context.fillStyle = across;
+    context.fillRect(0, 0, 64, 64);
+    // An areole on the ridge (both edges, so it wraps whole), with spines
+    for (const x of [0, 64]) {
+      for (const y of [16, 48]) {
+        context.strokeStyle = "rgba(255,250,235,0.85)";
+        context.lineWidth = 1.2;
+        for (let k = 0; k < 6; k++) {
+          const a = (k / 6) * Math.PI * 2 + 0.3;
+          context.beginPath();
+          context.moveTo(x, y);
+          context.lineTo(x + Math.cos(a) * 9, y + Math.sin(a) * 9);
+          context.stroke();
+        }
+        context.fillStyle = grey(250);
+        context.beginPath();
+        context.arc(x, y, 3.4, 0, Math.PI * 2);
+        context.fill();
+      }
+    }
+  });
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.anisotropy = 8;
+  return texture;
+}
+
+/**
+ * Prickly-pear pads, one to a card, in greys (the card's tone greens
+ * them): a rounded paddle lit on one side, with a scatter of pale areoles
+ * and spines; four slightly different shapes.
+ */
+export function padAtlas(): THREE.CanvasTexture {
+  return paintAtlas((context, picture, random) => {
+    const wide = [78, 70, 84, 66][picture] as number;
+    const long = [104, 110, 98, 112][picture] as number;
+    context.save();
+    context.translate(128, 136);
+    context.rotate((random() - 0.5) * 0.2);
+    const body = context.createRadialGradient(-26, -30, 10, 0, 0, long);
+    body.addColorStop(0, grey(238));
+    body.addColorStop(0.6, grey(196));
+    body.addColorStop(1, grey(140));
+    context.fillStyle = body;
+    context.beginPath();
+    context.ellipse(0, 0, wide, long, 0, 0, Math.PI * 2);
+    context.fill();
+    context.strokeStyle = grey(120);
+    context.lineWidth = 3;
+    context.stroke();
+    for (let k = 0; k < 26; k++) {
+      const a = random() * Math.PI * 2;
+      const d = Math.sqrt(random()) * 0.82;
+      const x = Math.cos(a) * wide * d;
+      const y = Math.sin(a) * long * d;
+      context.strokeStyle = "rgba(255,250,235,0.8)";
+      context.lineWidth = 1.4;
+      for (let j = 0; j < 3; j++) {
+        const b = random() * Math.PI * 2;
+        context.beginPath();
+        context.moveTo(x, y);
+        context.lineTo(x + Math.cos(b) * 8, y + Math.sin(b) * 8);
+        context.stroke();
+      }
+      context.fillStyle = grey(250);
+      context.beginPath();
+      context.arc(x, y, 3, 0, Math.PI * 2);
+      context.fill();
+    }
+    context.restore();
+  });
+}
+
+/**
+ * Rounded stones, `count` of them, one geometry: each a squashed,
+ * slightly lumpy ball `size` across (from 0.6 to 1.2 of it), on the floor
+ * at the places `at` gives (x, z, and the floor's height there).
+ */
+export function pebbles({
+  at,
+  count,
+  rand,
+  size,
+}: {
+  at: () => readonly [number, number, number];
+  count: number;
+  rand: () => number;
+  size: number;
+}): THREE.BufferGeometry {
+  const parts: THREE.BufferGeometry[] = [];
+  for (let i = 0; i < count; i++) {
+    const [x, z, y] = at();
+    const r = size * (0.3 + 0.3 * rand());
+    const ball = new THREE.IcosahedronGeometry(1, 1);
+    ball.deleteAttribute("normal");
+    ball.deleteAttribute("uv");
+    // Shared corners, so the lumps do not crack it open
+    const stone = mergeVertices(ball);
+    ball.dispose();
+    const p = stone.getAttribute("position") as THREE.BufferAttribute;
+    for (let j = 0; j < p.count; j++) {
+      const k = 0.85 + 0.25 * rand();
+      p.setXYZ(j, p.getX(j) * k, p.getY(j) * k, p.getZ(j) * k);
+    }
+    stone.scale(r * (1 + 0.3 * rand()), r * (0.55 + 0.2 * rand()), r);
+    stone.rotateY(rand() * Math.PI);
+    stone.translate(x, y + r * 0.3, z);
+    stone.computeVertexNormals();
+    parts.push(stone);
+  }
+  return joinGeometries(parts);
 }

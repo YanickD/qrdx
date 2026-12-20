@@ -1,376 +1,605 @@
 import * as THREE from "three";
 import {
-  discPoints,
-  type PixelInlay,
-  type PixelMaterials,
-  type PixelPalette,
-  type PixelSubject,
-  pixelPart,
-  pixelScene,
-  starPoints,
-} from "./pixel-kit";
+  accentMarks,
+  type CardPose,
+  deepen,
+  Foliage,
+  facing,
+  foliageMaterial,
+  grassHedge,
+  type Module,
+  paleMarks,
+  speck,
+  TILE_MAX,
+  tileTone,
+} from "./organic-kit";
+import {
+  flowerAtlas,
+  fold,
+  glazeMaterial,
+  joinGeometries,
+  type PlantLook,
+  padAtlas,
+  pebbles,
+  plantScene,
+  ribbedBody,
+  ribTexture,
+  turnGrass,
+  turnSets,
+  vessel,
+} from "./organic-plants-kit";
 
 /**
- * Cactus garden: terracotta pots on gravel seen from above, drawn with the
- * code's own modules. Every dark module is a tile in one family (desert
- * browns by default). A saguaro stands in the wide bowl in the middle and
- * round barrel cacti in the pots about it, each a ribbed star toned by the
- * modules it crosses inside the ring of its pot; flowers sit on the
- * cacti, pebbles and seedlings lie on the gravel, and a small potted
- * cactus stands in each finder eye. At an angle the saguaro is a tall
- * column with its arms up and the barrels are domes (see pixel-kit.ts).
+ * Cactus: a wide terracotta bowl of cacti on sandy paving. From straight
+ * above it is a plain code: the dark modules inside the bowl in the cacti's
+ * deep green, those under its rim in the bowl's colour, the rest in the
+ * sand's deep brown; the light modules cream. At an angle the tiles pale
+ * to sand-coloured stone and the bowl stands on them: a tall ribbed column
+ * with two arms, a shorter one beside it, a round barrel cactus crowned
+ * with flowers, a few small barrels, and a prickly pear of flat pads with
+ * flowers on its top pads, pebbles on the bowl's gravel; small rosettes and
+ * dry grass on the paving round it.
  */
 
-const palette = (
-  family: PixelPalette["family"],
-  eye: number,
-  border: number,
-  flower: [number, number],
-): PixelPalette => ({
-  family,
-  eye,
-  border,
-  things: {
-    ribDark: 0x12_46_20,
-    ribLight: 0xd4_f2_c8,
-    grooveDark: 0x0c_30_18,
-    grooveLight: 0xe4_f6_d8,
-    cactusWall: 0x2e_8a_42,
-    potDark: 0x6a_2e_12,
-    potLight: 0xfa_d6_bc,
-    potWall: 0xc8_62_32,
-    soilLight: 0xf2_e4_d0,
-    flower: flower[0],
-    flowerDeep: flower[1],
-    flowerHeart: 0xff_d0_3a,
-    flowerDeepHeart: 0xd8_9a_0a,
-    pebble: 0xc8_c0_b4,
-    sprout: 0x4a_9a_3a,
-    eyePot: 0x9a_44_1c,
-    eyeCactus: 0x1e_62_2e,
-    eyeFlower: 0xa8_1e_5a,
+interface CactusLook extends PlantLook {
+  barrel: number;
+  /** The barrel's flowers, and the prickly pear's */
+  blooms: readonly [readonly number[], readonly number[]];
+  body: number;
+  bowl: number;
+  bowlRim: number;
+  /** The dark modules under the bowl's rim from above */
+  bowlTile: readonly number[];
+  pads: readonly number[];
+  pebble: number;
+  rosettes: readonly number[];
+  sand: number;
+}
+
+const LOOKS: Record<string, CactusLook> = {
+  desert: {
+    air: ["seeds"],
+    barrel: 0x86_a8_4a,
+    blooms: [
+      [0xff_5a_8a, 0xff_7a_a2, 0xf8_4a_7a],
+      [0xff_d8_4a, 0xff_c8_32, 0xff_e4_6a],
+    ],
+    body: 0x5a_92_4a,
+    bowl: 0xc0_66_3a,
+    bowlRim: 0xe8_a8_80,
+    bowlTile: [0x7a_3c_18, 0x82_40_1a, 0x72_38_14],
+    canopy: [0x2e_5a_2a, 0x28_52_26, 0x34_62_2e],
+    eye: 0x3e_2e_16,
+    flecks: [0xff_6a_9a, 0xff_d8_4a],
+    grass: [0xc8_b0_6a, 0xb8_a0_58, 0xd8_c0_7a],
+    grassHeight: 0.4,
+    ground: [0x5a_44_20, 0x52_3e_1c, 0x62_4a_24, 0x4e_3a_1a],
+    pads: [0x9a_c0_5a, 0x86_b0_4e, 0xa8_c8_66],
+    pale: 0xf0_dc_c0,
+    pebble: 0xd0_c0_a4,
+    rosettes: [0x9a_c4_aa, 0x8a_b8_9c, 0xaa_cc_b0],
+    sand: 0xe0_c8_96,
+    stone: [0xea_de_c2, 0xde_d0_b0],
+    tip: 0xe8_d8_a0,
+    tipMix: 0.5,
   },
-});
-
-const PINK: [number, number] = [0xff_7a_b0, 0xd8_2a_7a];
-const GOLD: [number, number] = [0xff_c4_3a, 0xd0_7a_0a];
-
-const PALETTES: Record<string, PixelPalette> = {
-  desert: palette(
-    [0x4a_22_10, 0x96_4a_1c, 0xb0_78_2a],
-    0x44_1e_0e,
-    0xdc_c4_a4,
-    PINK,
-  ),
-  sage: palette(
-    [0x1e_3a_2a, 0x34_60_3e, 0x5e_7e_3a],
-    0x1a_32_24,
-    0xbc_cc_b4,
-    PINK,
-  ),
-  sunset: palette(
-    [0x52_16_22, 0xa0_2a_3a, 0xb8_52_3a],
-    0x4a_12_1e,
-    0xe0_bc_b8,
-    GOLD,
-  ),
-  dusk: palette(
-    [0x2e_1a_52, 0x52_2c_7e, 0x70_40_8a],
-    0x26_14_44,
-    0xc8_b8_d8,
-    GOLD,
-  ),
-  slate: palette(
-    [0x1c_2a_3c, 0x2c_44_5c, 0x3a_62_72],
-    0x16_22_30,
-    0xb8_c4_cc,
-    PINK,
-  ),
-  coal: palette(
-    [0x24_1e_1c, 0x3e_32_2c, 0x5e_48_38],
-    0x1e_18_16,
-    0xc6_c0_ba,
-    PINK,
-  ),
+  sage: {
+    air: ["seeds"],
+    barrel: 0x8a_b4_96,
+    blooms: [
+      [0xff_7a_b0, 0xff_9a_c4, 0xf8_62_a0],
+      [0xff_9a_c4, 0xff_b4_d4, 0xff_7a_b0],
+    ],
+    body: 0x6a_9e_8a,
+    bowl: 0x52_6e_82,
+    bowlRim: 0x9a_b4_c4,
+    bowlTile: [0x34_44_4e, 0x30_40_4a, 0x38_4a_54],
+    canopy: [0x2c_52_36, 0x28_4c_32, 0x30_58_3a],
+    eye: 0x26_2e_2a,
+    flecks: [0xff_7a_b0, 0xff_d0_e0],
+    grass: [0xb4_b8_8a, 0xa4_aa_7a, 0xc4_c8_9a],
+    grassHeight: 0.4,
+    ground: [0x3e_44_36, 0x38_3e_30, 0x44_4a_3a, 0x34_3a_2e],
+    pads: [0xa4_c8_b0, 0x94_bc_a2, 0xb4_d2_bc],
+    pale: 0xe8_e0_e4,
+    pebble: 0xc4_c0_b8,
+    rosettes: [0xb4_c8_d4, 0xa4_bc_c8, 0xc4_d4_dc],
+    sand: 0xcc_c6_b4,
+    stone: [0xe2_de_d4, 0xd6_d2_c6],
+    tip: 0xe0_e0_c0,
+    tipMix: 0.4,
+  },
+  sunset: {
+    air: ["seeds"],
+    barrel: 0x8a_a8_44,
+    blooms: [
+      [0xff_8a_2a, 0xff_a4_3a, 0xf8_74_22],
+      [0xff_5a_3a, 0xff_74_4a, 0xf0_4a_2e],
+    ],
+    body: 0x5a_92_4a,
+    bowl: 0xa8_44_2a,
+    bowlRim: 0xe0_94_72,
+    bowlTile: [0x84_22_30, 0x7a_1e_2c, 0x8c_26_34],
+    canopy: [0x2e_5a_2a, 0x28_52_26, 0x34_62_2e],
+    eye: 0x40_1e_16,
+    flecks: [0xff_a4_3a, 0xff_5a_3a],
+    grass: [0xd0_a8_6a, 0xc0_98_58, 0xdc_b8_7a],
+    grassHeight: 0.4,
+    ground: [0x5a_2a_1e, 0x52_26_1a, 0x62_30_22, 0x4e_24_18],
+    pads: [0x9a_c0_5a, 0x86_b0_4e, 0xa8_c8_66],
+    pale: 0xf4_d8_c4,
+    pebble: 0xd4_b8_a4,
+    rosettes: [0x9a_c4_aa, 0x8a_b8_9c, 0xaa_cc_b0],
+    sand: 0xe6_c0_a0,
+    stone: [0xec_d8_c4, 0xe0_ca_b2],
+    tip: 0xe8_c8_a0,
+    tipMix: 0.5,
+  },
 };
 
-const PETAL = new THREE.OctahedronGeometry(1, 0).scale(0.12, 0.08, 0.24);
-const HEART = new THREE.IcosahedronGeometry(0.11, 0);
-const PEBBLE = new THREE.IcosahedronGeometry(0.3, 0).scale(1.2, 0.5, 0.9);
-const SPROUT = new THREE.IcosahedronGeometry(0.3, 0).scale(1, 1.3, 1);
-const EYE_POT = new THREE.CylinderGeometry(1.4, 1.05, 1.3, 10);
-const EYE_RIM = new THREE.CylinderGeometry(1.45, 1.45, 0.3, 10);
-const EYE_CACTUS = new THREE.IcosahedronGeometry(1.12, 1).scale(1, 1.1, 1);
-const EYE_RIB = new THREE.TorusGeometry(1.14, 0.08, 4, 14);
-const EYE_FLOWER = new THREE.IcosahedronGeometry(0.34, 0).scale(1, 0.6, 1);
+/** The view's left to right on the floor */
+const AXIS = -Math.PI / 4;
+const CA = Math.cos(AXIS);
+const SA = Math.sin(AXIS);
+/** A place on the floor from the view's left to right (`a`) and towards the viewer (`c`). */
+const floorAt = (a: number, c: number) =>
+  new THREE.Vector3(a * CA - c * SA, 0, a * SA + c * CA);
 
-/** A round cactus in its pot, in flower, filling the eye's middle. */
-function pottedCactus(m: PixelMaterials): THREE.Object3D {
-  const group = new THREE.Group();
-  group.add(
-    pixelPart(EYE_POT, m.eyePot as THREE.Material, [0, 0.65, 0]),
-    pixelPart(EYE_RIM, m.eyePot as THREE.Material, [0, 1.3, 0]),
-    pixelPart(EYE_CACTUS, m.eyeCactus as THREE.Material, [0, 2.3, 0]),
-    pixelPart(EYE_FLOWER, m.eyeFlower as THREE.Material, [0, 3.56, 0]),
-  );
-  for (let i = 0; i < 3; i++) {
-    const rib = pixelPart(EYE_RIB, m.eyeCactus as THREE.Material, [0, 2.3, 0]);
-    rib.scale.y = 1.1;
-    rib.rotation.y = (i / 3) * Math.PI;
-    group.add(rib);
-  }
-  return group;
-}
+/** A column's profile: straight, swelling a little, its top a round dome. */
+const column = (thick: number, length: number) => (u: number) => {
+  const dome = 1 - Math.min(0.45, (thick * 1.1) / length);
+  const swell = 1 + 0.06 * Math.sin(u * Math.PI);
+  if (u < dome) return thick * swell;
+  const d = (u - dome) / (1 - dome);
+  return thick * Math.max(0.12, Math.sqrt(1 - d * d));
+};
 
-/** A cactus flower in one module. */
-const flower =
-  (slot: string, heart: string) =>
-  (m: PixelMaterials, rand: () => number): THREE.Object3D => {
-    const group = new THREE.Group();
-    const turn = rand() * Math.PI;
-    for (let i = 0; i < 6; i++) {
-      const a = turn + (i / 6) * Math.PI * 2;
-      const petal = pixelPart(PETAL, m[slot] as THREE.Material, [
-        Math.sin(a) * 0.2,
-        0.1,
-        Math.cos(a) * 0.2,
-      ]);
-      petal.rotation.order = "YXZ";
-      petal.rotation.y = a;
-      petal.rotation.x = -0.4;
-      group.add(petal);
-    }
-    group.add(pixelPart(HEART, m[heart] as THREE.Material, [0, 0.16, 0]));
-    return group;
-  };
-
-const single =
-  (geometry: THREE.BufferGeometry, slot: string, y: number) =>
-  (m: PixelMaterials, rand: () => number) => {
-    const mesh = pixelPart(geometry, m[slot] as THREE.Material, [0, y, 0]);
-    mesh.rotation.y = rand() * Math.PI * 2;
-    return mesh;
-  };
-
-/** The pots and what grows in them for a code's size (x right, z towards you). */
-function layout(size: number) {
-  const half = size / 2;
-  const k = (size / 29) ** 0.8;
-  const small = half * 0.19;
-  return {
-    k,
-    rim: Math.max(1, size * 0.04),
-    bowl: half * 0.34,
-    // The saguaro: its trunk's reach and how far out its arms stand
-    trunk: Math.max(1.5, size * 0.055),
-    arm: Math.max(2.6, size * 0.1),
-    pots: [
-      { x: 0, z: -half * 0.72, r: small, ribs: 10, tall: 2.6 },
-      { x: -half * 0.72, z: 0, r: small, ribs: 12, tall: 3.2 },
-      { x: half * 0.72, z: half * 0.02, r: small * 0.94, ribs: 8, tall: 2.2 },
-      { x: half * 0.02, z: half * 0.73, r: small, ribs: 12, tall: 2.8 },
-      { x: half * 0.74, z: half * 0.74, r: small * 1.1, ribs: 7, tall: 3.8 },
-    ],
-  };
-}
-
-export const cactusSubject: PixelSubject = {
+export const cactus = plantScene<CactusLook>({
   id: "cactus",
-  palettes: PALETTES,
-  lift: 1,
-  motif: starPoints(4, 0.34, 0.1),
-  slots: {
-    ribDark: "base",
-    ribLight: "pale",
-    grooveDark: "base",
-    grooveLight: "pale",
-    cactusWall: "free",
-    potDark: "base",
-    potLight: "pale",
-    potWall: "free",
-    soilLight: "pale",
-    flower: "light",
-    flowerDeep: "dark",
-    flowerHeart: "light",
-    flowerDeepHeart: "dark",
-    pebble: "light",
-    sprout: "dark",
-    eyePot: "base",
-    eyeCactus: "base",
-    eyeFlower: "base",
-  },
-  plan: (size) => {
-    const l = layout(size);
-    return ({ dx, dz, r, x, y }) => {
-      if (r <= l.bowl) {
-        const ax = Math.abs(dx);
-        if (r <= l.trunk) {
-          // The saguaro's trunk
-          return {
-            h: (9.5 - 0.6 * (r / l.trunk) ** 2) * l.k,
-            inside: true,
-            peak: 0.3,
-            t: 0.8,
-            v: 0.9,
-            wall: "cactusWall",
-            zone: "cactus",
-          };
-        }
-        if (Math.abs(dz) <= 0.9 && ax <= l.arm + 0.9) {
-          // Its arms: out from the trunk, then up
-          const up = ax > l.arm - 0.9;
-          const h = (up ? (dx > 0 ? 7.4 : 6.2) : 4.4) * l.k;
-          return {
-            h,
-            from: 3.2 * l.k,
-            inside: true,
-            peak: 0.3,
-            t: 0.8,
-            v: 0.9,
-            wall: "cactusWall",
-            zone: "cactus",
-          };
-        }
-        // The bowl: its rim, and the soil inside
-        const edge = r > l.bowl - l.rim;
-        return {
-          h: (edge ? 1.7 : 1.2) * l.k,
-          inside: true,
-          peak: 0.1,
-          t: 0.4,
-          v: edge ? 0.7 : 0.56,
-          wall: "potWall",
-          zone: edge ? "rim" : "soil",
+  looks: LOOKS,
+  setup: ({ grid, grow, half }) => {
+    const s = half / 14.5;
+    const bowlR = half * 0.6;
+    const bowlHigh = 1.3 * s;
+    const soil = bowlHigh * 0.78;
+    const tall = half * 1.0;
+    const inBowl = (cell: Module) => Math.hypot(cell.cx, cell.cz) / bowlR;
+    return {
+      canopy: (cell) => inBowl(cell) < 1.06,
+      margin: 0.14,
+      shade: { opacity: 0.26, reach: bowlR * 1.05 },
+      tallest: soil + tall,
+      tone: (look, cell, canopy, seed, out) => {
+        if (cell.eye || !canopy) return tileTone(look, cell, canopy, seed, out);
+        const family = inBowl(cell) < 0.92 ? look.canopy : look.bowlTile;
+        const hex = family[
+          Math.floor(speck(cell.x, cell.y, seed + 3) * family.length)
+        ] as number;
+        return deepen(out.setHex(hex), TILE_MAX).multiplyScalar(
+          0.88 + 0.12 * speck(cell.x, cell.y, seed + 7),
+        );
+      },
+      make: (look, kit) => {
+        const { blades, base, random, size, tileOf } = kit;
+        const parts = new THREE.Group();
+        const solids = new THREE.Group();
+        const toward = kit.side.toward;
+        const up = new THREE.Vector3(0, 1, 0);
+        const leafSize = 1.25 * (size / 29) ** 0.85;
+        const skin = ribTexture();
+
+        // The bowl, its gravel
+        const profile: [number, number][] = [
+          [0, 0.02],
+          [0.8, 0.02],
+          [0.86, 0.12 * bowlHigh],
+          [0.95, 0.45 * bowlHigh],
+          [1.0, 0.85 * bowlHigh],
+          [1.04, bowlHigh],
+          [1.04, bowlHigh + 0.12 * s],
+          [0.99, bowlHigh + 0.14 * s],
+          [0.97, bowlHigh * 0.92],
+          [0.96, soil],
+          [0, soil],
+        ].map(([r, y]) => [(r as number) * bowlR, y as number]);
+        const bowlMaterial = glazeMaterial(
+          look.bowl,
+          look.bowlRim,
+          bowlHigh + 0.14 * s,
+        );
+        bowlMaterial.roughness = 0.82;
+        const bowl = new THREE.Mesh(vessel({ profile }), bowlMaterial);
+        bowl.castShadow = true;
+        bowl.receiveShadow = true;
+        const gravel = new THREE.Mesh(
+          new THREE.CircleGeometry(bowlR * 0.97, 48).rotateX(-Math.PI / 2),
+          new THREE.MeshStandardMaterial({ color: look.sand, roughness: 1 }),
+        );
+        gravel.position.y = soil + 0.02;
+        gravel.receiveShadow = true;
+        solids.add(bowl, gravel);
+
+        // The columns: a tall one with two arms, a shorter one, a short pair
+        const columns: THREE.BufferGeometry[] = [];
+        const upright = (
+          at: THREE.Vector3,
+          length: number,
+          thick: number,
+          lean: THREE.Vector3,
+        ) => {
+          const curve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(at.x, soil - 0.2, at.z),
+            new THREE.Vector3(at.x, soil + length * 0.5, at.z).addScaledVector(
+              lean,
+              length * 0.03,
+            ),
+            new THREE.Vector3(at.x, soil + length, at.z).addScaledVector(
+              lean,
+              length * 0.08,
+            ),
+          ]);
+          columns.push(
+            ribbedBody({
+              curve,
+              length,
+              radius: column(thick, length),
+              ribs: 10,
+              segments: 30,
+              spacing: 0.6 * s,
+            }),
+          );
+          return curve;
         };
-      }
-      for (const pot of l.pots) {
-        const q = Math.hypot(dx - pot.x, dz - pot.z);
-        if (q > pot.r) continue;
-        if (q > pot.r - l.rim) {
-          return {
-            h: 1.5 * l.k,
-            inside: true,
-            peak: 0.1,
-            t: 0.4,
-            v: 0.7,
-            wall: "potWall",
-            zone: "rim",
-          };
-        }
-        // A barrel cactus: a dome inside its pot
-        const f = q / (pot.r - l.rim);
-        return {
-          h: (1.4 + pot.tall * Math.sqrt(1 - f * f * 0.8)) * l.k,
-          inside: true,
-          peak: 0.3,
-          t: 0.8,
-          v: 0.9,
-          wall: "cactusWall",
-          zone: "cactus",
+        const arm = (
+          trunk: THREE.Curve<THREE.Vector3>,
+          from: number,
+          out: THREE.Vector3,
+          reach: number,
+          rise: number,
+          thick: number,
+        ) => {
+          const start = trunk.getPointAt(from);
+          const bend = start.clone().addScaledVector(out, reach);
+          const points = [
+            start.clone(),
+            start
+              .clone()
+              .addScaledVector(out, reach * 0.7)
+              .setY(start.y - thick * 0.2),
+            bend.clone().setY(start.y + thick * 1.2),
+            bend.clone().setY(start.y + rise * 0.6),
+            bend.clone().setY(start.y + rise),
+          ];
+          const curve = new THREE.CatmullRomCurve3(points);
+          const length = curve.getLength();
+          columns.push(
+            ribbedBody({
+              curve,
+              length,
+              radius: (u) => column(thick, length)(u) * (u < 0.1 ? 0.9 : 1),
+              ribs: 8,
+              segments: 26,
+              spacing: 0.6 * s,
+            }),
+          );
         };
-      }
-      // The gravel, deepest
-      const grit = Math.sin(x * 12.9 + y * 78.2);
-      return { h: 0.14 + 0.05 * grit, t: 0.1 + 0.1 * grit, v: 0.6 };
+        const tallAt = floorAt(-half * 0.1, -half * 0.2);
+        const trunk = upright(
+          tallAt,
+          tall,
+          half * 0.085,
+          floorAt(0.2, -0.3).normalize(),
+        );
+        arm(
+          trunk,
+          0.4,
+          floorAt(-1, 0.25).normalize(),
+          half * 0.2,
+          half * 0.36,
+          half * 0.058,
+        );
+        arm(
+          trunk,
+          0.52,
+          floorAt(1, -0.2).normalize(),
+          half * 0.17,
+          half * 0.3,
+          half * 0.052,
+        );
+        upright(
+          floorAt(half * 0.27, -half * 0.12),
+          tall * 0.58,
+          half * 0.072,
+          floorAt(0.4, 0.2).normalize(),
+        );
+        upright(
+          floorAt(half * 0.34, half * 0.18),
+          tall * 0.3,
+          half * 0.058,
+          floorAt(0.6, 0.6).normalize(),
+        );
+        upright(
+          floorAt(half * 0.24, half * 0.26),
+          tall * 0.2,
+          half * 0.05,
+          floorAt(-0.4, 0.7).normalize(),
+        );
+        const bodyMaterial = new THREE.MeshStandardMaterial({
+          color: look.body,
+          map: skin,
+          roughness: 0.72,
+        });
+        const columnMesh = new THREE.Mesh(
+          joinGeometries(columns),
+          bodyMaterial,
+        );
+        columnMesh.castShadow = true;
+        columnMesh.receiveShadow = true;
+        solids.add(columnMesh);
+
+        // The barrels: one large, in flower, and two small
+        const barrels: THREE.BufferGeometry[] = [];
+        const barrelAt = (at: THREE.Vector3, round: number) => {
+          const high = round * 1.6;
+          const curve = new THREE.LineCurve3(
+            new THREE.Vector3(at.x, soil - 0.15, at.z),
+            new THREE.Vector3(at.x, soil + high, at.z),
+          );
+          barrels.push(
+            ribbedBody({
+              curve,
+              length: high * 1.4,
+              radius: (u) =>
+                round *
+                Math.max(0.1, Math.sin(Math.PI * (0.14 + 0.86 * u))) ** 0.7,
+              ribs: 16,
+              segments: 14,
+              spacing: 0.5 * s,
+            }),
+          );
+          return new THREE.Vector3(at.x, soil + high, at.z);
+        };
+        const big = half * 0.14;
+        const crownAt = barrelAt(floorAt(-half * 0.02, half * 0.26), big);
+        barrelAt(floorAt(-half * 0.26, half * 0.34), half * 0.075);
+        barrelAt(floorAt(half * 0.08, half * 0.46), half * 0.062);
+        const barrelMesh = new THREE.Mesh(
+          joinGeometries(barrels),
+          new THREE.MeshStandardMaterial({
+            color: look.barrel,
+            map: skin,
+            roughness: 0.72,
+          }),
+        );
+        barrelMesh.castShadow = true;
+        barrelMesh.receiveShadow = true;
+        solids.add(barrelMesh);
+
+        // Pebbles on the gravel, a few stones on the paving
+        const stones = new THREE.Mesh(
+          joinGeometries([
+            pebbles({
+              at: () => {
+                const a = random() * Math.PI * 2;
+                const d = bowlR * (0.25 + 0.65 * Math.sqrt(random()));
+                return [Math.cos(a) * d, Math.sin(a) * d, soil];
+              },
+              count: 18,
+              rand: random,
+              size: 0.75 * grow,
+            }),
+            pebbles({
+              at: () => {
+                const a = random() * Math.PI * 2;
+                const d = bowlR * (1.12 + 0.2 * random());
+                return [Math.cos(a) * d, Math.sin(a) * d, 0];
+              },
+              count: 9,
+              rand: random,
+              size: 1.2 * grow,
+            }),
+          ]),
+          new THREE.MeshStandardMaterial({
+            color: look.pebble,
+            roughness: 0.9,
+          }),
+        );
+        stones.castShadow = true;
+        stones.receiveShadow = true;
+        solids.add(stones);
+        parts.add(solids);
+
+        // Cards: the prickly pear's pads, flowers, rosettes on the paving
+        const pads: CardPose[] = [];
+        const blooms: CardPose[] = [];
+        const card = (
+          position: THREE.Vector3,
+          normal: THREE.Vector3,
+          upward: THREE.Vector3,
+          cardSize: number,
+          tone: number,
+          variant: number,
+          into: CardPose[],
+          reach = 2,
+        ) => {
+          const home = grid.nearestDark(position.x, position.z, reach);
+          if (!home) return;
+          into.push({
+            home: [home.cx, home.cz],
+            normal: normal.clone(),
+            position,
+            quaternion: facing(normal, upward),
+            size: cardSize,
+            tile: tileOf(home).clone(),
+            tone: new THREE.Color(tone).multiplyScalar(0.88 + 0.18 * random()),
+            variant,
+          });
+        };
+        const padLong = half * 0.2;
+        const pearAt = floorAt(-half * 0.36, -half * 0.02);
+        const padOn = (
+          foot: THREE.Vector3,
+          direction: THREE.Vector3,
+          yaw: number,
+          depth: number,
+        ) => {
+          const long = padLong * (1 - depth * 0.12) * (0.9 + 0.2 * random());
+          const middle = foot.clone().addScaledVector(direction, long * 0.45);
+          const face = toward
+            .clone()
+            .setY(0)
+            .applyAxisAngle(up, yaw)
+            .normalize();
+          const pick = Math.floor(random() * look.pads.length);
+          card(
+            middle,
+            face,
+            direction,
+            long / 0.8,
+            look.pads[pick] as number,
+            Math.floor(random() * 4),
+            pads,
+          );
+          const top = foot.clone().addScaledVector(direction, long * 0.85);
+          if (depth >= 2) {
+            // Flowers on the top pads' rims
+            if (random() < 0.8) {
+              card(
+                top.clone().add(new THREE.Vector3(0, padLong * 0.04, 0)),
+                face.clone().add(up).normalize(),
+                up,
+                leafSize * 1.6,
+                look.blooms[1][Math.floor(random() * 3)] as number,
+                0,
+                blooms,
+              );
+            }
+            return;
+          }
+          const children = depth === 0 ? 3 : 2;
+          for (let k = 0; k < children; k++) {
+            const side =
+              (k - (children - 1) / 2) * 0.75 + (random() - 0.5) * 0.3;
+            const across = new THREE.Vector3()
+              .crossVectors(face, direction)
+              .normalize();
+            const next = direction
+              .clone()
+              .multiplyScalar(Math.cos(side))
+              .addScaledVector(across, Math.sin(side))
+              .add(new THREE.Vector3(0, 0.25, 0))
+              .normalize();
+            padOn(
+              top.clone().addScaledVector(across, Math.sin(side) * long * 0.2),
+              next,
+              yaw + (random() - 0.5) * 1.1,
+              depth + 1,
+            );
+          }
+        };
+        padOn(new THREE.Vector3(pearAt.x, soil, pearAt.z), up.clone(), 0.3, 0);
+
+        // The big barrel's crown of flowers
+        for (let k = 0; k < 7; k++) {
+          const a = (k / 7) * Math.PI * 2 + random() * 0.3;
+          const ring = k === 6 ? 0 : big * 0.42;
+          const at = crownAt
+            .clone()
+            .add(
+              new THREE.Vector3(
+                Math.cos(a) * ring,
+                -big * 0.08,
+                Math.sin(a) * ring,
+              ),
+            );
+          const face = new THREE.Vector3(
+            Math.cos(a) * 0.5,
+            1,
+            Math.sin(a) * 0.5,
+          )
+            .addScaledVector(toward, 0.3)
+            .normalize();
+          card(
+            at,
+            face,
+            new THREE.Vector3(Math.cos(a), 0.2, Math.sin(a)),
+            leafSize * (k === 6 ? 1.7 : 1.45),
+            look.blooms[0][Math.floor(random() * 3)] as number,
+            0,
+            blooms,
+          );
+        }
+        // Rosettes on the paving round the bowl
+        const rosettes: CardPose[] = [];
+        for (const cell of grid.darks) {
+          const r = Math.hypot(cell.cx, cell.cz) / bowlR;
+          if (cell.eye || r < 1.12 || random() > 0.08) continue;
+          card(
+            new THREE.Vector3(
+              cell.cx + (random() - 0.5) * 0.4,
+              0.16 * grow,
+              cell.cz + (random() - 0.5) * 0.4,
+            ),
+            up.clone().addScaledVector(toward, 0.7).normalize(),
+            new THREE.Vector3(random() - 0.5, 0, random() - 0.5),
+            leafSize * (0.9 + 0.4 * random()),
+            look.rosettes[
+              Math.floor(random() * look.rosettes.length)
+            ] as number,
+            2,
+            rosettes,
+            1.3,
+          );
+        }
+        const padCards = foliageMaterial(padAtlas(), kit.state, "card");
+        const flowerCards = foliageMaterial(flowerAtlas(), kit.state, "card");
+        const pear = new Foliage(
+          pads,
+          padCards.material,
+          padCards.depth,
+          random,
+        );
+        const flowers = new Foliage(
+          [...blooms, ...rosettes],
+          flowerCards.material,
+          flowerCards.depth,
+          random,
+        );
+        parts.add(pear.mesh, flowers.mesh);
+
+        const tufts = grassHedge({
+          blades,
+          cells: grid.darks,
+          colours: look.grass,
+          grow: grow * (look.grassHeight ?? 1),
+          inner: 0.03,
+          rand: random,
+          skip: (cell) => inBowl(cell) < 1.12,
+        });
+        if (tufts) parts.add(tufts);
+        const marks = accentMarks({
+          colours: look.flecks,
+          dark: kit.dark,
+          grid,
+          into: parts,
+          kind: () => "blossom",
+          rand: random,
+          share: 0.5,
+          where: (cell) => inBowl(cell) < 0.9,
+        });
+        const pale = new THREE.Color(look.pale);
+        return {
+          accents: marks.placed.length,
+          foliage: [pear, flowers],
+          group: parts,
+          turn(curves, t) {
+            turnSets([pear, flowers], curves.k, t);
+            fold(solids, curves.k, 0.7);
+            turnGrass(tufts, curves.k);
+            paleMarks(marks.materials, pale, base.stone.uStone.value);
+          },
+        };
+      },
     };
   },
-  inlays: (size) => {
-    const l = layout(size);
-    const pots: PixelInlay[] = l.pots.flatMap((pot) => {
-      const inner = pot.r - l.rim;
-      return [
-        {
-          at: [pot.x, pot.z] as const,
-          dark: "grooveDark",
-          light: "grooveLight",
-          outline: discPoints(inner, 20),
-        },
-        {
-          at: [pot.x, pot.z] as const,
-          dark: "ribDark",
-          light: "ribLight",
-          outline: starPoints(pot.ribs, inner, inner * 0.5),
-        },
-        {
-          at: [pot.x, pot.z] as const,
-          dark: "potDark",
-          light: "potLight",
-          outline: discPoints(pot.r, 24),
-          hole: discPoints(inner, 24),
-        },
-      ];
-    });
-    const armWide = 1.8;
-    return [
-      ...pots,
-      // The bowl: soil inside an unbroken ring of terracotta
-      {
-        at: [0, 0],
-        light: "soilLight",
-        outline: discPoints(l.bowl - l.rim, 32),
-      },
-      {
-        at: [0, 0],
-        dark: "potDark",
-        light: "potLight",
-        outline: discPoints(l.bowl, 36),
-        hole: discPoints(l.bowl - l.rim, 36),
-      },
-      // The saguaro from above: its arms and its ribbed trunk
-      {
-        at: [0, 0],
-        dark: "ribDark",
-        light: "ribLight",
-        outline: [
-          [-l.arm - 0.9, -armWide / 2],
-          [l.arm + 0.9, -armWide / 2],
-          [l.arm + 0.9, armWide / 2],
-          [-l.arm - 0.9, armWide / 2],
-        ],
-      },
-      {
-        at: [0, 0],
-        dark: "grooveDark",
-        light: "grooveLight",
-        outline: discPoints(l.trunk, 16),
-      },
-      {
-        at: [0, 0],
-        dark: "ribDark",
-        light: "ribLight",
-        outline: starPoints(8, l.trunk, l.trunk * 0.5),
-      },
-    ];
-  },
-  eyePiece: pottedCactus,
-  things: [
-    {
-      on: "light",
-      where: "inside",
-      zone: "cactus",
-      share: 1,
-      make: flower("flower", "flowerHeart"),
-    },
-    {
-      on: "dark",
-      where: "inside",
-      zone: "cactus",
-      share: 1,
-      make: flower("flowerDeep", "flowerDeepHeart"),
-    },
-    {
-      on: "light",
-      where: "outside",
-      share: 0.3,
-      make: single(PEBBLE, "pebble", 0.1),
-    },
-    {
-      on: "dark",
-      where: "outside",
-      share: 0.25,
-      make: single(SPROUT, "sprout", 0.3),
-    },
-  ],
-};
-
-export const cactus = pixelScene(cactusSubject);
+});

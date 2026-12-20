@@ -2016,7 +2016,7 @@
       },
       "cactus": {
         "name": "Cactus garden",
-        "line": "Terracotta pots on gravel seen from above, drawn with the code's own squares in one colour family: a saguaro in the wide bowl in the middle and round barrel cacti in the pots about it, each a ribbed star inside the ring of its pot, all in flower, with pebbles and seedlings on the gravel and a small potted cactus in each finder eye; at an angle the saguaro is a tall column with its arms up and the barrels are domes."
+        "line": "A wide terracotta bowl of cacti on sandy paving. From above it is a plain code: the squares inside the bowl in the cacti's deep green, those under its rim in the bowl's colour, the rest in the sand's deep brown. At an angle the squares pale to sand-coloured paving and the bowl stands on them: a tall ribbed column with two arms, a shorter one beside it, a round barrel cactus crowned with flowers and a prickly pear of flat pads with flowers on its top pads, pebbles on the gravel, small rosettes and dry grass round it. Desert, sage or sunset."
       },
       "banyan": {
         "name": "Banyan",
@@ -2394,10 +2394,7 @@
         "cactus": {
           "sage": "Sage",
           "sunset": "Sunset",
-          "desert": "Desert",
-          "dusk": "Dusk",
-          "slate": "Slate",
-          "coal": "Coal"
+          "desert": "Desert"
         },
         "banyan": {
           "forest": "Forest",
@@ -2676,7 +2673,7 @@
           "fine": "Fine border"
         },
         "cactus": {
-          "fine": "Fine border"
+          "plain": "Plain floor"
         },
         "banyan": {
           "plain": "Plain floor"

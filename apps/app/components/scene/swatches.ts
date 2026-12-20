@@ -256,9 +256,6 @@ export const SWATCHES: Record<
     desert: ["#7a3c18", "#f7f1e3", "#2e8a42"],
     sage: ["#2c5236", "#f7f1e3", "#ff7ab0"],
     sunset: ["#842230", "#f7f1e3", "#2e8a42"],
-    dusk: ["#44246a", "#f7f1e3", "#2e8a42"],
-    slate: ["#263a4e", "#f7f1e3", "#2e8a42"],
-    coal: ["#322824", "#f7f1e3", "#2e8a42"],
   },
   banyan: {
     forest: ["#184e26", "#f7f1e3", "#d83a22"],

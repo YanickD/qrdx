@@ -413,11 +413,11 @@ export const HERO_CHOICES = {
     },
   },
   cactus: {
-    colours: ["desert", "sage", "sunset", "dusk", "slate", "coal"],
-    frames: ["fine"],
+    colours: ["desert", "sage", "sunset"],
+    frames: ["plain"],
     defaults: {
       colour: "desert",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -701,7 +701,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "monsoon",
   "beach",
   "sunflower",
-  "cactus",
   "bengaluru",
   "backwaters",
   "pongal",
@@ -738,6 +737,7 @@ export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 export const WEATHER_HEROES: readonly HeroId[] = [
   "flowers",
   "bonsai",
+  "cactus",
   "banyan",
   "seasons",
 ];
