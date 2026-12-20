@@ -108,9 +108,6 @@ export const SWATCHES: Record<
     sapphire: ["#1e409a", "#f7f1e3", "#ffd03a"],
     turquoise: ["#0e6468", "#f7f1e3", "#ffd03a"],
     amethyst: ["#5e2a92", "#f7f1e3", "#ffd03a"],
-    rose: ["#8e1e4a", "#f7f1e3", "#ffd03a"],
-    bronze: ["#7a4a10", "#f7f1e3", "#ffd03a"],
-    slate: ["#2c4264", "#f7f1e3", "#ffd03a"],
   },
   pongal: {
     terracotta: ["#6e2610", "#f7f1e3", "#f09a1e"],

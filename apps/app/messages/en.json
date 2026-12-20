@@ -1960,7 +1960,7 @@
       },
       "eid": {
         "name": "Eid lanterns",
-        "line": "A floor of star tiles seen from above, drawn with the code's own squares in one family, with a gold crescent round the great lantern's cap, small lanterns on posts, gold stars and coffee pots, and a lantern in each finder eye. At an angle the great lantern stands tall, glass over brass, with a crescent on top."
+        "line": "An Eid table set among glowing lanterns. From above it is a plain code: the squares under the table in the look's deep colour, the rest a shade apart. At an angle the squares pale to paving with a patterned rug on them, and on the rug a low table with a brass tray top holds a plate of dates, a plate of small sweets, bowls of sheer khurma and a coffee pot, with floor cushions at its sides. Tall brass lanterns with crescents cut in their glass stand in the side finder eyes, each with two small ones at its foot, a cord between them carries little lanterns and star lights, small lanterns with star cut-outs ring the rug, and cups wait on a tray in the back eye. With motion on the lanterns glow and the lights sway. Sapphire, turquoise or amethyst."
       },
       "pongal": {
         "name": "Pongal pot",
@@ -2610,7 +2610,8 @@
           "plain": "Plain floor"
         },
         "eid": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "pongal": {
           "fine": "Fine border",

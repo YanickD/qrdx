@@ -10,6 +10,7 @@ import { CAKE_IDS } from "@/components/scene/scenes/cake";
 import { CHAI_IDS } from "@/components/scene/scenes/chai";
 import { DIWALI_IDS } from "@/components/scene/scenes/diwali";
 import { DOSA_IDS } from "@/components/scene/scenes/dosa";
+import { EID_IDS } from "@/components/scene/scenes/eid";
 import { HOLI_IDS } from "@/components/scene/scenes/holi";
 import { LUNAR_IDS } from "@/components/scene/scenes/lunar";
 import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
@@ -44,8 +45,8 @@ const REACH = 1.5;
  * 27 on the samosa tray, 86 round the cake, 36 round the chai, 37 round
  * the biryani, 27 on the dosa's leaf, 34 in and round the ramen, 26 round
  * the burger, 48 on and round the thali of sweets, 80 round the Holi
- * plate, 70 round the Pongal pot, 72 round the Lunar New Year table), so a
- * set gone missing drops below it.
+ * plate, 70 round the Pongal pot, 72 round the Lunar New Year table, 34
+ * on and round the Eid table), so a set gone missing drops below it.
  */
 const SCENES_WITH_SOLIDS = [
   { id: "pizza", looks: PIZZA_IDS, fewest: 200 },
@@ -62,6 +63,7 @@ const SCENES_WITH_SOLIDS = [
   { id: "holi", looks: HOLI_IDS, fewest: 64 },
   { id: "pongal", looks: PONGAL_IDS, fewest: 56 },
   { id: "lunar", looks: LUNAR_IDS, fewest: 58 },
+  { id: "eid", looks: EID_IDS, fewest: 27 },
 ] as const;
 
 for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {

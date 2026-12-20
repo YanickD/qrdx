@@ -263,11 +263,11 @@ export const HERO_CHOICES = {
     },
   },
   eid: {
-    colours: ["sapphire", "turquoise", "amethyst", "rose", "bronze", "slate"],
-    frames: ["fine"],
+    colours: ["sapphire", "turquoise", "amethyst"],
+    frames: ["plain"],
     defaults: {
       colour: "sapphire",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -641,7 +641,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "lotus",
   "lighthouse",
   "balloons",
-  "eid",
   "halloween",
   "beach",
   "sunflower",
@@ -698,6 +697,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "holi",
   "pongal",
   "lunar",
+  "eid",
   "burger",
   "sweets",
 ];
