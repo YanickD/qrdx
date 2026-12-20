@@ -10,13 +10,16 @@ import type { SpecRefusal } from "@/components/scene/generated/spec";
 // Brand and character names aren't listed one by one: the generic words
 // (logo, branded, trademark, ™, ®) are, and the model refuses the rest.
 // Words with an everyday sense ("brand new", "bone china", "om" in several
-// languages) are left to the model.
+// languages) are left to the model. "God" alone is one: it means "good" in
+// Norwegian, Danish and Swedish ("god jul" is Merry Christmas), so only the
+// phrases that name a god are listed.
 // Pure, client- and server-safe.
 
 /** Single words, by the rule they break. */
 const WORDS: Record<Exclude<SpecRefusal, "other">, readonly string[]> = {
   religious: [
-    "god",
+    "god's",
+    "god’s",
     "gods",
     "goddess",
     "goddesses",
@@ -126,6 +129,9 @@ const WORDS: Record<Exclude<SpecRefusal, "other">, readonly string[]> = {
 /** Phrases of two or more words, by rule. */
 const PHRASES: Record<Exclude<SpecRefusal, "other">, readonly string[]> = {
   religious: [
+    "a god",
+    "the god",
+    "god of",
     "star of david",
     "holy cross",
     "guru nanak",

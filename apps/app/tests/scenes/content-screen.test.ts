@@ -14,6 +14,9 @@ describe("screenScenePrompt", () => {
     ["Lord Ganesha with sweets", "religious", "ganesha"],
     ["a cathedral in the snow", "religious", "cathedral"],
     ["the star of David in gold", "religious", "star of david"],
+    ["the god of rain over a field", "religious", "the god"],
+    ["a god of thunder on a cloud", "religious", "a god"],
+    ["god's light on the hills", "religious", "god's"],
     ["a little ॐ in the middle", "religious", "ॐ"],
     ["our national flag waving", "flag", "flag"],
     ["the Indian tricolour", "flag", "tricolour"],
@@ -65,6 +68,8 @@ describe("screenScenePrompt", () => {
     "un jardín de flores al amanecer",
     "बारिश में चाय",
     "teal and coral #ff7f50 balloons",
+    "god jul, a snowy fir with gifts",
+    "god morgen kaffe",
   ])("lets %j through", (prompt) => {
     expect(screenScenePrompt(prompt)).toEqual({ ok: true });
   });
