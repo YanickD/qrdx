@@ -1890,21 +1890,17 @@
     "metaDescription": "Paste a link and pick a 3D scene: a dome of flowers, a snowy winter tree, a hill village, a celebration cake or a lighthouse island. Turn it to face you and it lines up into a working QR code for your link. Free, with no account, and nothing is stored.",
     "title": "3D QR code scenes",
     "scenes": {
-      "tree": {
-        "name": "Winter tree",
-        "line": "A fir seen from above, drawn with the code's own squares in one family of greens, with a few ornaments, small lights, a star and a gift in each finder eye; at an angle every square stands at the tree's height."
-      },
       "village": {
         "name": "Hill village",
-        "line": "A snowy hill town in a pine wood, up to its bell tower; the roofs and pines are the code."
+        "line": "A hill village. From straight above it is a plain code: the squares round the hilltop in its roofs' colour, the rest in meadow greens. At an angle the squares pale to stone and a green hill stands on them, a path winding up it to a few plastered houses with tiled roofs, round trees and small firs among them, every leaf risen from its own square, grass and flowers round its foot and smoke rising from the chimneys. As it turns, the hill and the houses fold down into the code and every leaf settles onto its square."
       },
       "cake": {
         "name": "Celebration cake",
         "line": "A three-tier cake seen from above, drawn with the code's own squares in one family of glaze, the light squares its icing, with a piped ring round each tier, berries, sugar pearls and candles on top, macarons on the cloth and a small iced cake in each finder eye. At an angle the tiers stand one on another with fondant sides."
       },
       "flowers": {
-        "name": "Flower dome",
-        "line": "A round planter of flowers seen from above, drawn with the code's own squares in one family of petal colours, with seven open blossoms toned by the squares they cross, inside a stone rim; leaves, fallen blossoms, clay pots and butterflies round it and a clipped ball in each finder eye. At an angle the squares stand as a dome with a blossom open on top."
+        "name": "Flower garden",
+        "line": "A flower garden. From above it is a plain code: each bed's squares in its flowers' deep colour, the hedges and lawn in deep greens. At an angle the squares pale to paving and the garden stands on them: a deep border curving round the back, full of tall spires of hollyhocks, delphiniums and foxgloves, a round bed with a standard rose in the middle, a smaller standard rose either side of the open paving in front, low clipped hedges, grass in the corners and butterflies in the air, each flower risen from its own square. Rose, lilac or sunset."
       },
       "lighthouse": {
         "name": "Lighthouse island",
@@ -1916,11 +1912,11 @@
       },
       "pizza": {
         "name": "Pizza",
-        "line": "A round pizza seen from above, drawn with the code's own squares in one warm family, the light squares its cheese, with a few toppings on top and a tomato in each finder eye; at an angle the crust stands as a ring round the pie."
+        "line": "A pizza on a wooden board. From straight above it is a plain code: the squares under the pizza in its sauce's colour, the rest in the board's wood. At an angle the squares pale to stone and the board stands on them, the pizza on it with a puffed crust, melted cheese and its toppings, each lying over its own square, a little steam rising, cherry tomatoes and basil in two finder eyes and a pot of basil in the third. As it turns, the board and the pizza fold down into the code and every topping settles onto its square."
       },
       "diwali": {
         "name": "Diwali lamps",
-        "line": "A rangoli seen from above, drawn with the code's own squares in one family, as eight long petals and eight short ones round a lotus of flame colours, with a clay lamp on every petal's tip, marigolds and paper lanterns round it, and a large clay lamp in each finder eye. At an angle a tall brass lamp stands at the middle with its flame on top, inside two rings of small lamps."
+        "line": "Diwali lamps round a rangoli. From straight above it is a plain code: the squares under the rangoli in its colour, the rest in the courtyard's deep floor. At an angle the squares pale to stone and a low round platform stands on them with a rangoli on its top, a tall brass lamp with five flames at its middle, a ring of lit clay lamps round its edge and a garland of marigolds round its foot, a large clay lamp and marigolds in two finder eyes, a brass bowl of water with floating flowers and lamps in the third, and small tea lights on the floor, each lamp and flower over its own square. As it turns, the flames go out, the platform and the brass lamp fold down into the code and every lamp and flower settles onto its square."
       },
       "bengaluru": {
         "name": "Bengaluru",
@@ -1932,7 +1928,7 @@
       },
       "bonsai": {
         "name": "Bonsai",
-        "line": "A bonsai seen from above, drawn with the code's own squares in one colour family, the light squares under the tree its pale leaves, with three pads of foliage on one tree over a glazed tray of soil and moss, its roots showing and pebbles round it; at an angle the tree stands on one trunk in the tray with its three pads at three heights."
+        "line": "An old, wide bonsai in a shallow glazed pot. From above it is a plain code: the squares under the pot and the foliage in the foliage's colour, the rest in the moss's. At an angle the squares pale to paving and the pot stands on them, moss on its soil and a gnarled trunk leaning out of it, its branches carrying flat pads of foliage, each leaf risen from its own square. Juniper, a red maple or a tree in blossom."
       },
       "biryani": {
         "name": "Biryani",
@@ -1972,7 +1968,7 @@
       },
       "onam": {
         "name": "Onam flower carpet",
-        "line": "A carpet of flowers seen from above, drawn with the code's own squares in one colour family, each square taking the colour of its ring of petals: a scalloped edge of leaves, then purple, a white star, red, an orange star and yellow round a brass lamp, with loose flowers on the floor; at an angle the carpet is a low mound of petals and the lamp stands in the middle with its flame."
+        "line": "A pookalam, the flower carpet laid for Onam. From above it is a plain code: inside the carpet each square takes a deep tone of the ring of flowers it lies in, the rest the ground's. At an angle the squares pale to paving and the carpet is a low mound of flower heads, ring over ring: marigolds round a tall brass lamp with five small flames, then a star of white flowers, red, purple and a scalloped edge of leaves, each flower risen from its own square. Banana plants stand in one corner, marigolds are strung round the other two, loose flowers lie on the paving and now and then a petal drifts down. Marigold, chethi red or vadamalli purple."
       },
       "lunar": {
         "name": "Lunar New Year",
@@ -1990,17 +1986,9 @@
         "name": "Birthday balloons",
         "line": "A great wrapped gift seen from above, drawn with the code's own squares in one family, its ribbon crossed under a bow at the middle, with balloons in a ring round it over blocks of four squares, confetti, party hats and cupcakes, and a balloon in each finder eye. At an angle the balloons stand on their strings at several heights round the gift."
       },
-      "maple": {
-        "name": "Autumn maple",
-        "line": "An autumn maple seen from above, drawn with the code's own squares in one family of rusts and ambers, with a few bright leaves on top and a pumpkin in each finder eye; at an angle the squares stand as the crown's dome."
-      },
       "monsoon": {
         "name": "Monsoon",
-        "line": "A wet street seen from above, drawn with the code's own squares in one colour family, with an open umbrella in the middle, puddles with paper boats round it, drops of rain, small frogs, a street lamp at one corner and a frog in each finder eye; at an angle the umbrella is a canopy on its handle and the lamp a tall post."
-      },
-      "blossom": {
-        "name": "Spring blossom",
-        "line": "A cherry tree in full bloom seen from above, drawn with the code's own squares in one colour family, its boughs marked with large five-petalled flowers and hung with paper lanterns, with a picnic rug and basket, tulips along the near edge, petals on the ground and a paper lantern in each finder eye; at an angle the crown is a broad cloud of blossom on its trunk."
+        "line": "A rain tree in the monsoon. From above it is a plain code: the squares under the crown in its deep wet green, the rest in the wet ground's tone. At an angle the squares pale to wet paving and the tree stands on them: a broad, low, umbrella-like crown of small dark leaves on a dark trunk, each leaf risen from its own square, banana plants under its open side, lush grass along the edges and puddles on the paving with a paper boat on one. Rain falls, rings spread on the puddles and a low mist drifts by. Rain green, emerald or slate."
       },
       "beach": {
         "name": "Summer beach",
@@ -2016,19 +2004,19 @@
       },
       "cactus": {
         "name": "Cactus garden",
-        "line": "Terracotta pots on gravel seen from above, drawn with the code's own squares in one colour family: a saguaro in the wide bowl in the middle and round barrel cacti in the pots about it, each a ribbed star inside the ring of its pot, all in flower, with pebbles and seedlings on the gravel and a small potted cactus in each finder eye; at an angle the saguaro is a tall column with its arms up and the barrels are domes."
+        "line": "A wide terracotta bowl of cacti on sandy paving. From above it is a plain code: the squares inside the bowl in the cacti's deep green, those under its rim in the bowl's colour, the rest in the sand's deep brown. At an angle the squares pale to sand-coloured paving and the bowl stands on them: a tall ribbed column with two arms, a shorter one beside it, a round barrel cactus crowned with flowers and a prickly pear of flat pads with flowers on its top pads, pebbles on the gravel, small rosettes and dry grass round it. Desert, sage or sunset."
       },
       "banyan": {
         "name": "Banyan",
-        "line": "An ancient banyan seen from above, drawn with the code's own squares in one colour family: a crown far wider than it is tall, a great middle mass with boughs reaching out to the sides, figs and parakeets in the leaves, a woven cot in the open, water pots in the shade and a water pot in each finder eye; at an angle the crown is a low broad roof on a thick trunk, with roots hanging to the ground and a brick platform round the trunk."
+        "line": "A great banyan tree. From above it is a plain code: the squares under its crown in the leaves' colour, the rest in the ground's. At an angle the squares pale to paving and the tree stands on them: a very wide, low crown of broad leaves on a thick trunk, thin aerial roots hanging from it in soft curves, a few reaching the ground as new trunks, each leaf risen from its own square."
       },
       "rajasthan": {
         "name": "Rajasthan hill fort",
         "line": "A desert fort seen from above as a plan, drawn with the code's own squares in one colour family, the light squares its sand, with an eight-sided wall and a gold-capped round bastion at each corner round a courtyard, a palace under a gold dome and a tank of water, dunes rippling round the hill, camels and a tie-dyed cloth spread to dry; at an angle the fort stands on its hill with its bastions, palace towers and dome."
       },
       "kashmir": {
-        "name": "Kashmir lake",
-        "line": "A mountain lake seen from above, drawn with the code's own squares in one colour family, the light squares its water, with a small boat under a yellow canopy among lotus flowers, a houseboat moored beyond it, snow peaks on the far side and red-leafed trees on the near bank; at an angle the peaks rise white over the water and the trees stand on their trunks."
+        "name": "Kashmir chinars",
+        "line": "Two old chinar trees in autumn. From above it is a plain code: the squares under the crowns in the leaves' colour, the rest in the ground's. At an angle the squares pale to paving and the trees stand on them side by side: broad domed crowns of five-lobed leaves on pale, mottled trunks, the paving carpeted with fallen leaves, grass along the edges and now and then a leaf drifting down, each leaf of the crowns risen from its own square. Saffron, a deep dawn red, or summer green."
       },
       "goa": {
         "name": "Goa beach",
@@ -2048,11 +2036,11 @@
       },
       "sikkim-tea": {
         "name": "Sikkim tea hill",
-        "line": "A hill of tea terraces seen from above, drawn with the code's own squares in one colour family, the light squares pale leaf: the terraces run round the hill as contour rings, two greens turn about, up to a small red-roofed hut at the top, with two strings of plain coloured pennants running down from it and small firs and red flowers on the ground below; at an angle the hill rises terrace by terrace to the hut and the pennants hang between it and their poles."
+        "line": "A tea garden on a hill. From above it is a plain code: the squares under the rows of tea in the tea's deep green, the rest in the earth's. At an angle the squares pale to paving and the hill stands on them: terraces of earth climbing round it, each planted with a row of clipped tea bushes, stone steps straight up its front, tall shade trees on the top and to either side, and a light mist drifting over it, each leaf risen from its own square. Tea green, mist blue or rhododendrons in flower."
       },
       "himachal": {
-        "name": "Himachal valley",
-        "line": "A mountain valley seen from above, drawn with the code's own squares in one colour family, the light squares pale meadow: a river comes down from three snow peaks and a railway crosses it on a curving viaduct, its sleepers showing, with a small train on the line, an engine and its coaches, and pines over the meadow; at an angle the peaks rise white at the back, the viaduct stands on its row of piers with the engine and coaches on top and the pines stand up."
+        "name": "Himachal firs",
+        "line": "A stand of firs on a mountain slope. From above it is a plain code: the squares under the firs in their needles' deep green, the rest in the meadow's. At an angle the squares pale to paving and the slope rises from them towards the back, tall firs of several sizes standing on it, the tallest behind, with grey boulders and grass on the meadow, each sprig of needles risen from its own square. Pine green in summer, snow on the slope and on the firs' tiers, or an autumn meadow turned gold."
       },
       "delhi": {
         "name": "Delhi garden",
@@ -2149,14 +2137,6 @@
         "night": "Night"
       },
       "colours": {
-        "tree": {
-          "forest": "Forest",
-          "spruce": "Spruce",
-          "holly": "Holly",
-          "gilded": "Gilded",
-          "plum": "Plum",
-          "midnight": "Midnight"
-        },
         "village": {
           "mixed": "Mixed",
           "slate": "Slate",
@@ -2176,10 +2156,7 @@
         "flowers": {
           "rose": "Rose",
           "lilac": "Lilac",
-          "sunset": "Sunset",
-          "meadow": "Meadow",
-          "berry": "Berry",
-          "ink": "Ink"
+          "sunset": "Sunset"
         },
         "lighthouse": {
           "classic": "Classic",
@@ -2232,10 +2209,7 @@
         "bonsai": {
           "juniper": "Juniper",
           "maple": "Maple red",
-          "blossom": "Blossom pink",
-          "moss": "Moss",
-          "ginkgo": "Ginkgo gold",
-          "wisteria": "Wisteria"
+          "blossom": "Blossom pink"
         },
         "biryani": {
           "saffron": "Saffron",
@@ -2349,14 +2323,6 @@
           "mint": "Mint",
           "midnight": "Midnight"
         },
-        "maple": {
-          "rust": "Rust",
-          "amber": "Amber",
-          "crimson": "Crimson",
-          "plum": "Plum",
-          "olive": "Olive",
-          "umber": "Umber"
-        },
         "monsoon": {
           "emerald": "Emerald",
           "indigo": "Indigo",
@@ -2364,14 +2330,6 @@
           "plum": "Plum",
           "rain": "Rain",
           "dusk": "Dusk"
-        },
-        "blossom": {
-          "sakura": "Sakura",
-          "plum": "Plum",
-          "peach": "Peach",
-          "leaf": "Leaf",
-          "wisteria": "Wisteria",
-          "ink": "Ink"
         },
         "beach": {
           "lagoon": "Lagoon",
@@ -2400,18 +2358,12 @@
         "cactus": {
           "sage": "Sage",
           "sunset": "Sunset",
-          "desert": "Desert",
-          "dusk": "Dusk",
-          "slate": "Slate",
-          "coal": "Coal"
+          "desert": "Desert"
         },
         "banyan": {
           "forest": "Forest",
           "olive": "Olive",
-          "rust": "Rust",
-          "teal": "Teal",
-          "plum": "Plum",
-          "ink": "Ink"
+          "rust": "Rust"
         },
         "rajasthan": {
           "sandstone": "Sandstone",
@@ -2427,7 +2379,8 @@
           "pine": "Pine",
           "saffron": "Saffron",
           "dusk": "Dusk",
-          "teal": "Teal"
+          "teal": "Teal",
+          "summer": "Summer green"
         },
         "goa": {
           "sea": "Sea blue",
@@ -2475,7 +2428,9 @@
           "apple": "Apple red",
           "earth": "Earth",
           "dusk": "Dusk",
-          "teal": "Teal"
+          "teal": "Teal",
+          "snow": "Snow",
+          "autumn": "Autumn gold"
         },
         "delhi": {
           "sandstone": "Red sandstone",
@@ -2589,19 +2544,17 @@
         }
       },
       "frames": {
-        "tree": {
-          "fine": "Fine border"
-        },
         "village": {
           "wall": "Stone wall",
           "garland": "Pine garland",
-          "moat": "Frozen moat"
+          "moat": "Frozen moat",
+          "plain": "Plain floor"
         },
         "cake": {
           "fine": "Fine border"
         },
         "flowers": {
-          "fine": "Fine border"
+          "plain": "Plain floor"
         },
         "lighthouse": {
           "fine": "Fine border"
@@ -2610,10 +2563,12 @@
           "fine": "Fine border"
         },
         "pizza": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "diwali": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "bengaluru": {
           "fine": "Fine border"
@@ -2622,7 +2577,7 @@
           "fine": "Fine border"
         },
         "bonsai": {
-          "fine": "Fine border"
+          "plain": "Plain floor"
         },
         "biryani": {
           "fine": "Fine border"
@@ -2652,7 +2607,8 @@
           "fine": "Fine border"
         },
         "onam": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "lunar": {
           "fine": "Fine border"
@@ -2666,14 +2622,9 @@
         "balloons": {
           "fine": "Fine border"
         },
-        "maple": {
-          "fine": "Fine border"
-        },
         "monsoon": {
-          "fine": "Fine border"
-        },
-        "blossom": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "beach": {
           "fine": "Fine border"
@@ -2685,16 +2636,17 @@
           "fine": "Fine border"
         },
         "cactus": {
-          "fine": "Fine border"
+          "plain": "Plain floor"
         },
         "banyan": {
-          "fine": "Fine border"
+          "plain": "Plain floor"
         },
         "rajasthan": {
           "fine": "Fine border"
         },
         "kashmir": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "goa": {
           "fine": "Fine border"
@@ -2709,10 +2661,12 @@
           "fine": "Fine border"
         },
         "sikkim-tea": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "himachal": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "delhi": {
           "fine": "Fine border"

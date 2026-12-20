@@ -1,0 +1,105 @@
+import * as THREE from "three";
+import { beforeAll, describe, expect, it } from "vitest";
+import { getSceneMatrix } from "@/components/scene/matrix";
+import { partitionDark } from "@/components/scene/partition";
+import { createRandom, seedFrom } from "@/components/scene/random";
+import { SCENES } from "@/components/scene/scenes";
+import { DIWALI_IDS } from "@/components/scene/scenes/diwali";
+import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
+import { PIZZA_IDS } from "@/components/scene/scenes/pizza";
+import { VILLAGE_IDS } from "@/components/scene/scenes/village";
+
+// The scenes paint their textures on canvases; in node a blank one will do,
+// since this test only reads where the cards and pieces are.
+beforeAll(() => {
+  globalThis.document ??= {
+    createElement: () => ({ width: 0, height: 0, getContext: () => null }),
+  } as unknown as Document;
+});
+
+const LINKS = [
+  "https://qrdx.dev",
+  // The 105-character link the page checks use
+  "https://qrdx.dev/scan?ref=holiday-card&utm_source=social&utm_medium=share&utm_campaign=winter-026&lang=fr",
+];
+
+/** The furthest a card or piece may stand sideways from its own module, in modules. */
+const REACH = 1.5;
+
+/**
+ * The organic scenes with solid subjects, each look's choice, and the
+ * fewest cards and pieces a look draws: about four fifths of what it draws
+ * on the short link (249 on the pizza, 971 in the village, 133 at Diwali),
+ * so a set gone missing drops below it.
+ */
+const SCENES_WITH_SOLIDS = [
+  { id: "pizza", looks: PIZZA_IDS, fewest: 200 },
+  { id: "village", looks: VILLAGE_IDS, fewest: 780 },
+  { id: "diwali", looks: DIWALI_IDS, fewest: 105 },
+] as const;
+
+for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {
+  describe(`the ${id} scene's cards and pieces`, () => {
+    for (const link of LINKS) {
+      it(`keeps every card and piece by its own dark module through the whole turn (${link.length} chars)`, () => {
+        const { dark, size } = getSceneMatrix(link);
+        const scene = SCENES[id];
+        const rand = createRandom(seedFrom(`${id}:${link}`));
+        const group = scene.build({
+          blocks: partitionDark(dark, scene.limits, rand),
+          choice: { colour: looks[0], frame: "plain", light: "day" },
+          dark,
+          rand,
+          size,
+        });
+        const at = new THREE.Vector3();
+        for (const look of looks) {
+          const sets: PlacedSet[] = group.userData.pieceSets(look);
+          expect(sets.length, look).toBeGreaterThan(0);
+          let placed = 0;
+          let furthest = 0;
+          for (const set of sets) {
+            for (const [i, pose] of set.poses.entries()) {
+              placed += 1;
+              const [hx, hz] = pose.home;
+              // Its module is a dark one
+              const x = Math.floor(hx + size / 2);
+              const y = Math.floor(hz + size / 2);
+              expect(dark[y]?.[x], `${look} ${i} home`).toBe(true);
+              for (let step = 0; step <= 10; step++) {
+                set.at(i, step / 10, at);
+                furthest = Math.max(furthest, Math.hypot(at.x - hx, at.z - hz));
+              }
+              // Facing you, it lies over its module's middle
+              set.at(i, 1, at);
+              expect(Math.hypot(at.x - hx, at.z - hz)).toBeLessThan(1e-6);
+              expect(at.y).toBeLessThan(0.1);
+            }
+          }
+          expect(placed, look).toBeGreaterThanOrEqual(fewest);
+          expect(furthest, `${look}: furthest sideways`).toBeLessThanOrEqual(
+            REACH,
+          );
+        }
+      });
+    }
+
+    it("counts its accents for each look", () => {
+      const link = LINKS[0] as string;
+      const { dark, size } = getSceneMatrix(link);
+      const scene = SCENES[id];
+      const rand = createRandom(seedFrom(`${id}:${link}`));
+      const group = scene.build({
+        blocks: partitionDark(dark, scene.limits, rand),
+        choice: { colour: looks[0], frame: "plain", light: "day" },
+        dark,
+        rand,
+        size,
+      });
+      for (const look of looks) {
+        group.userData.applyOptions({ colour: look });
+        expect(group.userData.accentCount, look).toBeGreaterThanOrEqual(1);
+      }
+    });
+  });
+}

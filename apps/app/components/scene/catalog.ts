@@ -5,7 +5,6 @@
 /** The hero scenes, in the picker's order. */
 export const HERO_IDS = [
   "flowers",
-  "tree",
   "village",
   "cake",
   "lighthouse",
@@ -29,9 +28,7 @@ export const HERO_IDS = [
   "halloween",
   "wedding",
   "balloons",
-  "maple",
   "monsoon",
-  "blossom",
   "beach",
   "sunflower",
   "lotus",
@@ -100,20 +97,10 @@ export const LIGHT_BACKDROPS: Record<LightId, BackdropId> = {
 
 /** Each scene's palettes (the first is "mixed") and frames, by id. */
 export const HERO_CHOICES = {
-  tree: {
-    colours: ["forest", "spruce", "holly", "gilded", "plum", "midnight"],
-    frames: ["fine"],
-    defaults: {
-      colour: "forest",
-      frame: "fine",
-      light: "day",
-      sky: "none",
-    },
-  },
   village: {
-    colours: ["mixed", "slate", "terracotta", "forest", "midnight", "heather"],
-    frames: ["wall", "garland", "moat"],
-    defaults: { colour: "mixed", frame: "wall", light: "day", sky: "snow" },
+    colours: ["mixed", "terracotta", "slate"],
+    frames: ["plain"],
+    defaults: { colour: "mixed", frame: "plain", light: "day", sky: "none" },
   },
   cake: {
     colours: [
@@ -133,11 +120,11 @@ export const HERO_CHOICES = {
     },
   },
   flowers: {
-    colours: ["rose", "lilac", "sunset", "meadow", "berry", "ink"],
-    frames: ["fine"],
+    colours: ["rose", "lilac", "sunset"],
+    frames: ["plain"],
     defaults: {
       colour: "rose",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -163,21 +150,21 @@ export const HERO_CHOICES = {
     },
   },
   pizza: {
-    colours: ["tomato", "basil", "paprika", "beet", "truffle", "charcoal"],
-    frames: ["fine"],
+    colours: ["tomato", "basil", "truffle"],
+    frames: ["plain"],
     defaults: {
       colour: "tomato",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
   diwali: {
-    colours: ["kumkum", "peacock", "marigold", "jewel", "indigo", "emerald"],
-    frames: ["fine"],
+    colours: ["kumkum", "peacock", "marigold"],
+    frames: ["plain"],
     defaults: {
       colour: "kumkum",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -203,11 +190,11 @@ export const HERO_CHOICES = {
     },
   },
   bonsai: {
-    colours: ["juniper", "maple", "blossom", "moss", "ginkgo", "wisteria"],
-    frames: ["fine"],
+    colours: ["juniper", "maple", "blossom"],
+    frames: ["plain"],
     defaults: {
       colour: "juniper",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -303,11 +290,11 @@ export const HERO_CHOICES = {
     },
   },
   onam: {
-    colours: ["marigold", "chethi", "leaf", "vadamalli", "lotus", "peacock"],
-    frames: ["fine"],
+    colours: ["marigold", "chethi", "vadamalli"],
+    frames: ["plain"],
     defaults: {
       colour: "marigold",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -352,32 +339,12 @@ export const HERO_CHOICES = {
       sky: "none",
     },
   },
-  maple: {
-    colours: ["rust", "amber", "crimson", "plum", "olive", "umber"],
-    frames: ["fine"],
-    defaults: {
-      colour: "rust",
-      frame: "fine",
-      light: "day",
-      sky: "none",
-    },
-  },
   monsoon: {
-    colours: ["rain", "emerald", "indigo", "slate", "plum", "dusk"],
-    frames: ["fine"],
+    colours: ["rain", "emerald", "slate"],
+    frames: ["plain"],
     defaults: {
       colour: "rain",
-      frame: "fine",
-      light: "day",
-      sky: "none",
-    },
-  },
-  blossom: {
-    colours: ["sakura", "plum", "peach", "leaf", "wisteria", "ink"],
-    frames: ["fine"],
-    defaults: {
-      colour: "sakura",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -413,21 +380,21 @@ export const HERO_CHOICES = {
     },
   },
   cactus: {
-    colours: ["desert", "sage", "sunset", "dusk", "slate", "coal"],
-    frames: ["fine"],
+    colours: ["desert", "sage", "sunset"],
+    frames: ["plain"],
     defaults: {
       colour: "desert",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
   banyan: {
-    colours: ["forest", "olive", "teal", "rust", "plum", "ink"],
-    frames: ["fine"],
+    colours: ["forest", "olive", "rust"],
+    frames: ["plain"],
     defaults: {
       colour: "forest",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -443,11 +410,11 @@ export const HERO_CHOICES = {
     },
   },
   kashmir: {
-    colours: ["lake", "dawn", "pine", "saffron", "dusk", "teal"],
-    frames: ["fine"],
+    colours: ["saffron", "dawn", "summer"],
+    frames: ["plain"],
     defaults: {
-      colour: "lake",
-      frame: "fine",
+      colour: "saffron",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -493,21 +460,21 @@ export const HERO_CHOICES = {
     },
   },
   "sikkim-tea": {
-    colours: ["tea", "mist", "earth", "rhododendron", "dusk", "teal"],
-    frames: ["fine"],
+    colours: ["tea", "mist", "rhododendron"],
+    frames: ["plain"],
     defaults: {
       colour: "tea",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
   himachal: {
-    colours: ["pine", "sky", "apple", "earth", "dusk", "teal"],
-    frames: ["fine"],
+    colours: ["pine", "snow", "autumn"],
+    frames: ["plain"],
     defaults: {
       colour: "pine",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -752,14 +719,9 @@ export const DEFAULT_HERO: HeroId = "flowers";
  * stage draws them calm), so the editor offers neither for them.
  */
 export const PLAIN_HEROES: readonly HeroId[] = [
-  "tree",
   "lotus",
-  "maple",
-  "pizza",
-  "flowers",
   "cake",
   "samosa",
-  "diwali",
   "holi",
   "lighthouse",
   "balloons",
@@ -772,26 +734,17 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "burger",
   "ramen",
   "sweets",
-  "blossom",
-  "monsoon",
   "beach",
   "sunflower",
-  "cactus",
-  "banyan",
   "bengaluru",
   "backwaters",
-  "bonsai",
   "pongal",
-  "onam",
   "wedding",
   "rajasthan",
-  "kashmir",
   "goa",
   "gujarat",
   "tamil-nadu",
   "punjab",
-  "sikkim-tea",
-  "himachal",
   "delhi",
   "west-bengal",
   "mumbai",
@@ -809,10 +762,26 @@ export const PLAIN_HEROES: readonly HeroId[] = [
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 
 /**
- * Scenes that bring their own light and weather (a season's): the stage
- * draws them calm too, so the editor offers neither for them either.
+ * Scenes in the organic look, which bring their own light and air (a
+ * season's weather, a pizza's steam, a village's chimney smoke, Diwali's
+ * flames): the stage draws them calm too, so the editor offers neither for
+ * them either.
  */
-export const WEATHER_HEROES: readonly HeroId[] = ["seasons"];
+export const WEATHER_HEROES: readonly HeroId[] = [
+  "village",
+  "pizza",
+  "diwali",
+  "flowers",
+  "bonsai",
+  "cactus",
+  "banyan",
+  "kashmir",
+  "sikkim-tea",
+  "himachal",
+  "onam",
+  "monsoon",
+  "seasons",
+];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 
 /** A scene's default choice. */

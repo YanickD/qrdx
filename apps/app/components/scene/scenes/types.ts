@@ -53,6 +53,14 @@ export interface SceneDefinition {
   hero?: {
     /** Screen-space ambient occlusion at an angle (gone before it faces you) */
     ao?: { intensity: number; radius: number };
+    /**
+     * Seen at an angle from the code's far side: the view's yaw turned 180
+     * degrees (from behind the finder eye opposite the free corner), so all
+     * three eyes show in front of the subject. The turn then spins 135
+     * degrees under its blur to face you upright, and the sun turns with
+     * the view so the light falls the same way.
+     */
+    back?: boolean;
     bloom: { radius: number; strength: number; threshold: number };
     /**
      * A calm scene (the picture-first ones): Day's light whatever is picked,

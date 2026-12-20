@@ -7,59 +7,45 @@ import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
 import { backwatersSubject } from "@/components/scene/scenes/backwaters";
 import { balloonsSubject } from "@/components/scene/scenes/balloons";
-import { banyanSubject } from "@/components/scene/scenes/banyan";
 import { beachSubject } from "@/components/scene/scenes/beach";
 import { bengaluruSubject } from "@/components/scene/scenes/bengaluru";
 import { biryaniSubject } from "@/components/scene/scenes/biryani";
-import { blossomSubject } from "@/components/scene/scenes/blossom";
-import { bonsaiSubject } from "@/components/scene/scenes/bonsai";
 import { burgerSubject } from "@/components/scene/scenes/burger";
-import { cactusSubject } from "@/components/scene/scenes/cactus";
 import { cakeSubject } from "@/components/scene/scenes/cake";
 import { carouselSubject } from "@/components/scene/scenes/carousel";
 import { castleSubject } from "@/components/scene/scenes/castle";
 import { chaiSubject } from "@/components/scene/scenes/chai";
 import { delhiSubject } from "@/components/scene/scenes/delhi";
-import { diwaliSubject } from "@/components/scene/scenes/diwali";
 import { dosaSubject } from "@/components/scene/scenes/dosa";
 import { eidSubject } from "@/components/scene/scenes/eid";
-import { flowersSubject } from "@/components/scene/scenes/flowers";
 import { goaSubject } from "@/components/scene/scenes/goa";
 import { gujaratSubject } from "@/components/scene/scenes/gujarat";
 import { halloweenSubject } from "@/components/scene/scenes/halloween";
-import { himachalSubject } from "@/components/scene/scenes/himachal";
 import { holiSubject } from "@/components/scene/scenes/holi";
 import { hotAirBalloonsSubject } from "@/components/scene/scenes/hot-air-balloons";
 import { jaipurSubject } from "@/components/scene/scenes/jaipur";
-import { kashmirSubject } from "@/components/scene/scenes/kashmir";
 import { lighthouseSubject } from "@/components/scene/scenes/lighthouse";
 import { londonSubject } from "@/components/scene/scenes/london";
 import { lotusSubject } from "@/components/scene/scenes/lotus";
 import { lunarSubject } from "@/components/scene/scenes/lunar";
-import { mapleSubject } from "@/components/scene/scenes/maple";
-import { monsoonSubject } from "@/components/scene/scenes/monsoon";
 import { mumbaiSubject } from "@/components/scene/scenes/mumbai";
 import { newYorkSubject } from "@/components/scene/scenes/new-york";
-import { onamSubject } from "@/components/scene/scenes/onam";
 import { parisSubject } from "@/components/scene/scenes/paris";
 import {
   type PixelSubject,
   pixelPicture,
 } from "@/components/scene/scenes/pixel-kit";
-import { pizzaSubject } from "@/components/scene/scenes/pizza";
 import { pongalSubject } from "@/components/scene/scenes/pongal";
 import { punjabSubject } from "@/components/scene/scenes/punjab";
 import { rajasthanSubject } from "@/components/scene/scenes/rajasthan";
 import { ramenSubject } from "@/components/scene/scenes/ramen";
 import { rocketSubject } from "@/components/scene/scenes/rocket";
 import { samosaSubject } from "@/components/scene/scenes/samosa";
-import { sikkimTeaSubject } from "@/components/scene/scenes/sikkim-tea";
 import { sunflowerSubject } from "@/components/scene/scenes/sunflower";
 import { sweetsSubject } from "@/components/scene/scenes/sweets";
 import { tamilNaduSubject } from "@/components/scene/scenes/tamil-nadu";
 import { tokyoSubject } from "@/components/scene/scenes/tokyo";
 import { treasureIslandSubject } from "@/components/scene/scenes/treasure-island";
-import { treeSubject } from "@/components/scene/scenes/tree";
 import { weddingSubject } from "@/components/scene/scenes/wedding";
 import { westBengalSubject } from "@/components/scene/scenes/west-bengal";
 
@@ -71,14 +57,9 @@ beforeAll(() => {
 });
 
 const SUBJECTS: PixelSubject[] = [
-  pizzaSubject,
-  mapleSubject,
   lotusSubject,
-  treeSubject,
-  flowersSubject,
   cakeSubject,
   samosaSubject,
-  diwaliSubject,
   holiSubject,
   lighthouseSubject,
   balloonsSubject,
@@ -91,26 +72,17 @@ const SUBJECTS: PixelSubject[] = [
   burgerSubject,
   ramenSubject,
   sweetsSubject,
-  blossomSubject,
-  monsoonSubject,
   beachSubject,
   sunflowerSubject,
-  cactusSubject,
-  banyanSubject,
   bengaluruSubject,
   backwatersSubject,
-  bonsaiSubject,
   pongalSubject,
-  onamSubject,
   weddingSubject,
   rajasthanSubject,
-  kashmirSubject,
   goaSubject,
   gujaratSubject,
   tamilNaduSubject,
   punjabSubject,
-  sikkimTeaSubject,
-  himachalSubject,
   delhiSubject,
   westBengalSubject,
   mumbaiSubject,

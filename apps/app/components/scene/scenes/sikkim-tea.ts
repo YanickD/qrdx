@@ -1,326 +1,471 @@
 import * as THREE from "three";
+import { createRandom } from "../random";
 import {
-  discPoints,
-  flatShape,
-  type PixelInlay,
-  type PixelMaterials,
-  type PixelPalette,
-  type PixelSubject,
-  pixelPart,
-  pixelScene,
-  rectPoints,
-  starPoints,
-} from "./pixel-kit";
+  accentMarks,
+  type CardPose,
+  createDrift,
+  crownSprays,
+  crownWood,
+  Foliage,
+  foliageMaterial,
+  grassHedge,
+  type LeafPaint,
+  leafAtlas,
+  leafCardAtlas,
+  type Module,
+  paleMarks,
+  sprayCrown,
+} from "./organic-kit";
+import {
+  flowerAtlas,
+  hedgeCards,
+  joinedWood,
+  joinGeometries,
+  type PlantLook,
+  plantScene,
+  terraceBody,
+  turnGrass,
+  turnSets,
+} from "./organic-plants-kit";
+import { foldBody, placeCards, shiftedGrid } from "./organic-solids";
 
 /**
- * Sikkim tea hill: a hill of tea terraces seen from above, drawn with the
- * code's own modules. Every dark module is a tile in one family (tea green
- * by default) and the light modules of the hill are pale leaf. The terraces
- * run round the hill as contour rings, two greens turn about, up to a small
- * red-roofed hut at the top; two strings of plain coloured pennants run
- * down from it, and small firs and red flowers stand on the ground below.
- * At an angle the hill rises terrace by terrace to the hut and the
- * pennants hang in the air between it and their poles (see pixel-kit.ts).
+ * Sikkim tea hill: terraces of tea round a hill. From straight above it is
+ * a plain code: the dark modules under the rows of tea in the tea's deep
+ * green, the rest in the earth's; the light modules cream. At an angle the
+ * tiles pale to stone and the hill stands on them: terrace over terrace
+ * of earth, each edged by a low wall and planted with a row of rounded,
+ * clipped tea bushes, a few tall shade trees with light, airy crowns, and
+ * slow mist drifting over the slopes.
  */
 
-const BUNTING = ["Red", "Gold", "Blue", "White", "Pink"] as const;
+interface TeaLook extends PlantLook {
+  bark: number;
+  /** Flower trusses in the shade trees' crowns, and how many of their cards (rhododendrons in flower) */
+  bloom?: { share: number; tones: readonly number[] };
+  /** The tea's leaves, lightest first; the last is the rows' sides in shade */
+  bush: readonly number[];
+  /** The shade trees' leaves, lightest first */
+  crown: readonly number[];
+  /** The crowns' shade */
+  deep: number;
+  leaf: LeafPaint;
+  /** How much of the shade the crowns take */
+  mix: number;
+  /** The mist's colour */
+  mist: number;
+  /** The terraces' flats and walls */
+  soil: number;
+  wall: number;
+}
 
-const palette = (
-  family: PixelPalette["family"],
-  eye: number,
-  border: number,
-  roof: [number, number, number],
-): PixelPalette => ({
-  family,
-  eye,
-  border,
-  things: {
-    teaDark: 0x2e_7e_16,
-    teaLight: 0xdc_f4_9a,
-    tea: 0x5a_b0_3a,
-    shadeDark: 0x0c_4a_36,
-    shadeLight: 0x9c_dc_b4,
-    shade: 0x2a_7a_4e,
-    roofDark: roof[0],
-    roofLight: roof[1],
-    roof: roof[2],
-    hutWall: 0xf4_ec_dc,
-    pole: 0x8a_5a_2a,
-    buntRedDark: 0xb0_1e_1e,
-    buntRedLight: 0xff_9a_8a,
-    buntGoldDark: 0x9a_6a_00,
-    buntGoldLight: 0xff_e0_4a,
-    buntBlueDark: 0x1a_3e_9a,
-    buntBlueLight: 0x9a_c4_ff,
-    buntWhiteDark: 0x5a_56_6a,
-    buntWhiteLight: 0xff_ff_ff,
-    buntPinkDark: 0x8a_1e_6a,
-    buntPinkLight: 0xff_a8_e0,
-    fir: 0x1e_6a_3a,
-    bloom: 0xe8_3a_5a,
-    bloomGold: 0xf2_b0_1e,
-    basket: 0x7a_4a_1a,
-    leaves: 0x2a_6a_1e,
-  },
-});
-
-const PALETTES: Record<string, PixelPalette> = {
-  tea: palette(
-    [0x10_3e_1e, 0x1a_66_32, 0x3a_8a_2e],
-    0x0e_36_1a,
-    0xb0_cc_b0,
-    [0xa8_1e_1e, 0xff_a8_98, 0xd8_3a_2a],
-  ),
-  mist: palette(
-    [0x14_2a_5e, 0x1e_4a_8e, 0x2a_6a_9e],
-    0x10_22_4e,
-    0xb0_c0_dc,
-    [0xa8_1e_1e, 0xff_a8_98, 0xd8_3a_2a],
-  ),
-  earth: palette(
-    [0x4e_2a_0c, 0x86_4e_12, 0xa2_72_1e],
-    0x44_24_0a,
-    0xe0_cc_a4,
-    [0xa8_1e_1e, 0xff_a8_98, 0xd8_3a_2a],
-  ),
-  rhododendron: palette(
-    [0x5e_12_32, 0x9a_22_56, 0xb4_42_6e],
-    0x52_0e_2a,
-    0xe4_c0_cc,
-    [0x1e_3e_8a, 0xb8_cc_ff, 0x3a_62_c8],
-  ),
-  dusk: palette(
-    [0x3a_16_56, 0x66_26_86, 0x86_3e_96],
-    0x30_12_48,
-    0xd0_bc_dc,
-    [0xa8_1e_1e, 0xff_a8_98, 0xd8_3a_2a],
-  ),
-  teal: palette(
-    [0x10_3a_4a, 0x12_62_6e, 0x1a_80_72],
-    0x0e_32_40,
-    0xa8_cc_cc,
-    [0xa8_1e_1e, 0xff_a8_98, 0xd8_3a_2a],
-  ),
+const EARTH = {
+  eye: 0x2c_34_18,
+  ground: [0x46_3a_1c, 0x4e_40_1e, 0x40_34_1a, 0x3a_30_18],
+  grass: [0x6c_b0_34, 0x5a_a0_2e, 0x82_c0_42, 0x4e_92_2a],
+  stone: [0xd4_cc_b6, 0xc4_bc_a4] as const,
+  tip: 0xd8_e0_7a,
+  tipMix: 0.4,
 };
 
-const FIR_LOW = new THREE.ConeGeometry(0.42, 0.9, 6);
-const FIR_TOP = new THREE.ConeGeometry(0.3, 0.8, 6);
-const BLOOM = flatShape(starPoints(5, 0.34, 0.16), 0.1);
-const DOT = flatShape(discPoints(0.22, 8), 0.1);
-const BASKET = new THREE.CylinderGeometry(1.3, 0.8, 2, 10);
-const HEAP = new THREE.SphereGeometry(
-  1.2,
-  10,
-  4,
-  0,
-  Math.PI * 2,
-  0,
-  Math.PI / 2,
-);
-
-/** A picker's basket heaped with leaves, in the eye's middle. */
-function basket(m: PixelMaterials): THREE.Object3D {
-  const group = new THREE.Group();
-  const heap = pixelPart(HEAP, m.leaves as THREE.Material, [0, 2, 0]);
-  heap.scale.y = 0.6;
-  group.add(pixelPart(BASKET, m.basket as THREE.Material, [0, 1, 0]), heap);
-  return group;
-}
-
-/** A small fir: two cones, one on the other. */
-function fir(m: PixelMaterials): THREE.Object3D {
-  const group = new THREE.Group();
-  const green = m.fir as THREE.Material;
-  group.add(
-    pixelPart(FIR_LOW, green, [0, 0.45, 0]),
-    pixelPart(FIR_TOP, green, [0, 1.1, 0]),
-  );
-  return group;
-}
-
-const single =
-  (geometry: THREE.BufferGeometry, slot: string) => (m: PixelMaterials) =>
-    pixelPart(geometry, m[slot] as THREE.Material, [0, 0.03, 0]);
-
-const RINGS = 6;
-
-/** The hill for a code's size (x right, z towards you). */
-function layout(size: number) {
-  const half = size / 2;
-  const k = (size / 29) ** 0.8;
-  const reach = half * 0.66;
-  const w = reach / RINGS;
-  // The hill's edge wanders: how far out it lies in each direction
-  const wander = (theta: number) =>
-    1 + 0.09 * Math.sin(3 * theta + 1) + 0.05 * Math.sin(5 * theta + 2.4);
-  // A contour's outline, `r` out from the top
-  const contour = (r: number): [number, number][] =>
-    Array.from({ length: 48 }, (_, i) => {
-      const a = (i / 48) * Math.PI * 2;
-      // The outline's y runs away from you, the plan's z towards you
-      const out = r * wander(-a);
-      return [Math.cos(a) * out, Math.sin(a) * out];
-    });
-  const step = 1.15 * k;
-  const hut = Math.max(1.5, half * 0.105);
-  return {
-    half,
-    k,
-    w,
-    wander,
-    contour,
-    step,
-    hut,
-    top: 0.5 + (RINGS - 1) * step,
-    // Each string of pennants: where its pole stands
-    poles: [
-      [half * 0.44, half * 0.2],
-      [-half * 0.3, half * 0.42],
-    ] as [number, number][],
-  };
-}
-
-export const sikkimTeaSubject: PixelSubject = {
-  id: "sikkim-tea",
-  palettes: PALETTES,
-  lift: 1,
-  side: 0.8,
-  motif: [
-    [-0.22, 0.2],
-    [0.22, 0.2],
-    [0, -0.24],
-  ],
-  slots: {
-    teaDark: "bright",
-    teaLight: "pale",
-    tea: "free",
-    shadeDark: "bright",
-    shadeLight: "pale",
-    shade: "free",
-    roofDark: "bright",
-    roofLight: "pale",
-    roof: "free",
-    hutWall: "free",
-    pole: "free",
-    buntRedDark: "bright",
-    buntRedLight: "pale",
-    buntGoldDark: "bright",
-    buntGoldLight: "pale",
-    buntBlueDark: "bright",
-    buntBlueLight: "pale",
-    buntWhiteDark: "bright",
-    buntWhiteLight: "pale",
-    buntPinkDark: "bright",
-    buntPinkLight: "pale",
-    fir: "dark",
-    bloom: "light",
-    bloomGold: "light",
-    basket: "base",
-    leaves: "base",
+const LOOKS: Record<string, TeaLook> = {
+  tea: {
+    ...EARTH,
+    air: [],
+    bark: 0xc4_b8_a8,
+    bush: [0xb0_dc_6e, 0x94_cc_5a, 0x78_b8_4a, 0x3c_74_32],
+    canopy: [0x1e_5a_28, 0x22_60_2c, 0x1a_52_24],
+    crown: [0xc4_dc_96, 0xa8_cc_80, 0x8c_b8_6a, 0x72_a2_58],
+    deep: 0x3a_5c_4c,
+    flecks: [0xc8_e8_7a, 0xe0_f0_9a],
+    leaf: { heart: "#7e9c6a", shape: "oval", tip: "#f0f8e0", vein: "#e8f4d8" },
+    mist: 0xff_ff_ff,
+    mix: 0.4,
+    pale: 0xdc_dc_b8,
+    soil: 0x7a_76_44,
+    wall: 0x8e_64_44,
   },
-  plan: (size) => {
-    const l = layout(size);
-    return ({ dx, dz, r, theta }) => {
-      if (Math.max(Math.abs(dx), Math.abs(dz)) <= l.hut) {
-        // The hut on the hilltop, under its pitched roof
+  mist: {
+    ...EARTH,
+    air: [],
+    bark: 0xc0_bc_b4,
+    bush: [0x9e_d4_a4, 0x82_c0_90, 0x66_aa_7a, 0x30_66_52],
+    canopy: [0x1a_4e_44, 0x1e_56_48, 0x16_46_3e],
+    crown: [0xb4_d4_c4, 0x98_c4_b0, 0x7e_b0_9c, 0x66_98_88],
+    deep: 0x3a_54_5c,
+    flecks: [0xb8_e8_c8, 0xe0_f4_e8],
+    grass: [0x5c_a0_70, 0x4e_90_64, 0x70_b0_80, 0x44_84_5a],
+    ground: [0x3e_3a_26, 0x44_40_2a, 0x38_34_22, 0x34_30_20],
+    leaf: { heart: "#6e948a", shape: "oval", tip: "#eef8f4", vein: "#e4f2ec" },
+    mist: 0xe8_f0_ff,
+    mix: 0.45,
+    pale: 0xd8_e0_dc,
+    soil: 0x74_80_60,
+    wall: 0x92_76_5c,
+  },
+  rhododendron: {
+    ...EARTH,
+    air: ["petals"],
+    airColours: { petals: [0xf0_5a_6a, 0xff_8a_8a, 0xe0_44_5a] },
+    bark: 0xc8_b4_a4,
+    bloom: { share: 0.42, tones: [0xe8_2c_3e, 0xf4_4e_5e, 0xd0_20_36] },
+    bush: [0xb0_dc_6e, 0x94_cc_5a, 0x78_b8_4a, 0x3c_74_32],
+    canopy: [0x1e_5a_28, 0x22_60_2c, 0x1a_52_24],
+    crown: [0x7a_a8_62, 0x62_96_54, 0x4e_84_48, 0x3e_72_3e],
+    deep: 0x2c_4a_3a,
+    flecks: [0xf0_5a_6a, 0xff_a0_a0],
+    leaf: { heart: "#5e8a5e", shape: "oval", tip: "#eef8e4", vein: "#e4f2dc" },
+    mist: 0xff_f4_f4,
+    mix: 0.4,
+    pale: 0xe8_d0_cc,
+    soil: 0x7a_76_44,
+    wall: 0x8e_64_44,
+  },
+};
+
+/** The view's left to right on the floor */
+const AXIS = -Math.PI / 4;
+const DEGREE = Math.PI / 180;
+/** Which way the stone steps climb the hill: up its front, a little to the right */
+const PATH = 10 * DEGREE;
+/** How far apart two angles are, 0 to pi */
+const apart = (a: number, b: number) => {
+  const d = (((a - b) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  return Math.min(d, Math.PI * 2 - d);
+};
+
+export const sikkimTea = plantScene<TeaLook>({
+  id: "sikkim-tea",
+  looks: LOOKS,
+  setup: ({ grid, grow, half, seed }) => {
+    const s = half / 14.5;
+    // The hill: its middle a little towards the back, so its front
+    // terraces sweep towards the viewer
+    const centre = { x: -half * 0.08, z: -half * 0.08 };
+    // Longer along the view's left to right, and not quite round
+    const outline = (a: number) =>
+      1 +
+      0.1 * Math.cos(2 * (a - AXIS)) +
+      0.05 * Math.sin(3 * a + 2.1) +
+      0.03 * Math.sin(5 * a + 0.7);
+    const around = (a: number, r: number) => ({
+      x: centre.x + Math.cos(a) * r * outline(a),
+      z: centre.z + Math.sin(a) * r * outline(a),
+    });
+    const levels = 5;
+    const step = half * 0.095;
+    const terrace = {
+      bevel: 0.5,
+      foot: half * 0.12,
+      inner: 0.17,
+      levels,
+      outline,
+      radius: half * 0.9,
+      step,
+    };
+    // Where the flats are (the same numbers the body is built from)
+    const { flats, heightAt } = terraceBody({ ...terrace, top: 0, wall: 0 });
+    // The shade trees: one on the top, one either side low on the hill
+    const trees = [
+      { a: 0, flat: levels - 1, out: 0 },
+      { a: 150, flat: 1, out: 0.5 },
+      { a: 300, flat: 1, out: 0.5 },
+    ].map(({ a, flat, out }) => {
+      const f = flats[flat] as (typeof flats)[number];
+      const at = around(a * DEGREE, f.inner + (f.outer - f.inner) * out);
+      return {
+        sprays: crownSprays(
+          {
+            axis: AXIS,
+            base: 7.4 * s,
+            open: 0,
+            reach: [3.7 * s, 3.1 * s],
+            tiers: 3,
+            top: 10.4 * s,
+          },
+          createRandom(seed + 3 + flat * 7 + a),
+        ),
+        x: at.x,
+        y: f.y,
+        z: at.z,
+      };
+    });
+    // The rows of tea: along each flat, one or two, clear of the trees
+    // A row up the gentle bank at the hill's foot, then along each flat
+    // (the top's a small ring round its tree)
+    const rows = [
+      { r: terrace.radius - terrace.foot * 0.5, wide: terrace.foot * 0.7 },
+      ...flats.flatMap((f) => {
+        const width = f.outer - f.inner;
+        const count = Math.max(1, Math.floor(width / (2.6 * grow)));
+        return Array.from({ length: count }, (_, j) => ({
+          r:
+            f.inner === 0
+              ? f.outer * 0.62
+              : f.outer - ((j + 0.5) * width) / count,
+          wide: f.inner === 0 ? f.outer * 0.5 : (width / count) * 0.84,
+        }));
+      }),
+    ];
+    const top = flats[levels - 1] as (typeof flats)[number];
+    /** How far out from the hill's middle, before the outline */
+    const fromMiddle = (cell: Module) => {
+      const dx = cell.cx - centre.x;
+      const dz = cell.cz - centre.z;
+      return Math.hypot(dx, dz) / outline(Math.atan2(dz, dx));
+    };
+    const inRow = (cell: Module) => {
+      const d = fromMiddle(cell);
+      return (
+        d < top.outer * 0.8 ||
+        rows.some((row) => Math.abs(d - row.r) < row.wide * 0.6)
+      );
+    };
+    const tallest = top.y + 10.4 * s + 1;
+    return {
+      air: (look, box) => [
+        createDrift({
+          ...box,
+          bottom: 0,
+          colours: [look.mist],
+          count: 14,
+          fall: [0.02, 0.08],
+          height: tallest * 0.75,
+          opacity: 0.26,
+          seed: 77,
+          shape: "soft",
+          size: 9 * grow,
+          spin: 0,
+          sway: 3.4,
+          width: half * 2.6,
+        }),
+      ],
+      canopy: inRow,
+      tallest,
+      make: (look, kit) => {
+        const { blades, base, random, size, tileOf, under } = kit;
+        const parts = new THREE.Group();
+        const leafSize = 2.2 * (size / 29) ** 0.85;
+        // The hill and the trees' wood fold down together
+        const land = new THREE.Group();
+        const hill = new THREE.Mesh(
+          terraceBody({ ...terrace, top: look.soil, wall: look.wall }).geometry,
+          new THREE.MeshStandardMaterial({
+            roughness: 0.95,
+            vertexColors: true,
+          }),
+        );
+        hill.position.set(centre.x, 0, centre.z);
+        hill.castShadow = true;
+        hill.receiveShadow = true;
+        land.add(hill);
+
+        // The rows of tea, clipped round on top
+        const tea: CardPose[] = [];
+        for (const row of rows) {
+          const length = 2 * Math.PI * row.r;
+          const steps = Math.max(16, Math.round(length / (0.55 * grow)));
+          const path = Array.from({ length: steps + 1 }, (_, k) => {
+            const at = around((k / steps) * Math.PI * 2, row.r);
+            return new THREE.Vector3(at.x, 0, at.z);
+          });
+          // The row's bushes: a soft rise and fall along it, one bush to
+          // about a module and a quarter
+          const bushes = Math.round(length / (1.25 * grow));
+          for (const pose of hedgeCards({
+            grid,
+            high: 1.05 * grow,
+            leaf: leafSize * 0.5,
+            path,
+            rand: random,
+            step: 0.34 * grow,
+            tileOf,
+            tones: look.bush,
+            wide: row.wide,
+          })) {
+            // Not over the steps, nor into a tree's trunk
+            const r = Math.hypot(
+              pose.position.x - centre.x,
+              pose.position.z - centre.z,
+            );
+            if (
+              apart(
+                Math.atan2(
+                  pose.position.z - centre.z,
+                  pose.position.x - centre.x,
+                ),
+                PATH,
+              ) *
+                r <
+              0.8 * grow
+            ) {
+              continue;
+            }
+            if (
+              trees.some(
+                (tree) =>
+                  Math.hypot(
+                    pose.position.x - tree.x,
+                    pose.position.z - tree.z,
+                  ) <
+                  0.9 * s,
+              )
+            ) {
+              continue;
+            }
+            const dx = pose.position.x - centre.x;
+            const dz = pose.position.z - centre.z;
+            const a = Math.atan2(dz, dx);
+            pose.position.y =
+              pose.position.y * (0.8 + 0.2 * Math.cos(a * bushes) ** 2) +
+              heightAt(Math.hypot(dx, dz) / outline(a));
+            tea.push(pose);
+          }
+        }
+
+        // The shade trees: tall trunks, light crowns high over the tea
+        const atlas = leafCardAtlas(look.leaf);
+        const crownPoses: CardPose[] = [];
+        const woods: ReturnType<typeof crownWood>[] = [];
+        for (const tree of trees) {
+          crownPoses.push(
+            ...placeCards(
+              sprayCrown({
+                density: 3.8,
+                grid: shiftedGrid(grid, tree.x, tree.z),
+                leaf: leafSize * 0.8,
+                rand: random,
+                sprays: tree.sprays,
+                sun: kit.side.sun,
+                tileOf,
+                tones: { lit: look.crown, mix: look.mix, shade: look.deep },
+                view: kit.side.toward,
+              }),
+              tree.x,
+              tree.y,
+              tree.z,
+            ),
+          );
+          const wood = crownWood({
+            bark: "bark",
+            colour: look.bark,
+            limbGap: 2.4 * s,
+            radius: 0.36 * s,
+            rand: random,
+            rings: 0,
+            sprays: tree.sprays,
+          });
+          wood.group.position.set(tree.x, tree.y, tree.z);
+          woods.push(wood);
+        }
+        const first = woods[0] as (typeof woods)[number];
+        land.add(
+          joinedWood(
+            woods.map((wood) => wood.group),
+            first.material,
+          ),
+        );
+        // Stone steps straight up the hill, one to about half a module
+        const steps: THREE.BufferGeometry[] = [];
+        const reachTop = top.outer * 0.9;
+        for (let r = terrace.radius + 0.3; r > reachTop; r -= 0.5 * grow) {
+          const at = around(PATH, r);
+          steps.push(
+            new THREE.BoxGeometry(0.42 * grow, 0.22, 1.2 * grow)
+              .rotateY(-PATH)
+              .translate(at.x, heightAt(r) - 0.06, at.z),
+          );
+        }
+        const stair = new THREE.Mesh(
+          joinGeometries(steps),
+          new THREE.MeshStandardMaterial({ color: look.wall, roughness: 0.9 }),
+        );
+        stair.material.color.lerp(new THREE.Color(0xe8_e0_d0), 0.55);
+        stair.castShadow = true;
+        stair.receiveShadow = true;
+        land.add(stair);
+        parts.add(land);
+
+        const teaCards = foliageMaterial(leafAtlas(true), kit.state, "card");
+        const leafCards = foliageMaterial(atlas, kit.state, "card");
+        const rowsSet = new Foliage(
+          tea,
+          teaCards.material,
+          teaCards.depth,
+          random,
+        );
+        // Rhododendrons in flower: some of the crowns' cards are red trusses
+        const trusses: CardPose[] = [];
+        if (look.bloom) {
+          for (let i = crownPoses.length - 1; i >= 0; i--) {
+            if (random() > look.bloom.share) continue;
+            const pose = crownPoses[i] as CardPose;
+            pose.variant = random() < 0.5 ? 1 : 3;
+            pose.tone = new THREE.Color(
+              look.bloom.tones[
+                Math.floor(random() * look.bloom.tones.length)
+              ] as number,
+            ).multiplyScalar(0.9 + 0.2 * random());
+            pose.size *= 0.85;
+            pose.position.addScaledVector(pose.normal, 0.18);
+            trusses.push(pose);
+            crownPoses.splice(i, 1);
+          }
+        }
+        const crowns = new Foliage(
+          crownPoses,
+          leafCards.material,
+          leafCards.depth,
+          random,
+        );
+        parts.add(rowsSet.mesh, crowns.mesh);
+        const sets = [rowsSet, crowns];
+        if (trusses.length > 0) {
+          const flowerCards = foliageMaterial(flowerAtlas(), kit.state, "card");
+          const blooms = new Foliage(
+            trusses,
+            flowerCards.material,
+            flowerCards.depth,
+            random,
+          );
+          parts.add(blooms.mesh);
+          sets.push(blooms);
+        }
+
+        // Grass round the hill's foot, in the corners and the finder eyes
+        const tufts = grassHedge({
+          blades,
+          cells: grid.darks,
+          colours: look.grass,
+          grow: grow * 0.6,
+          inner: 0.05,
+          rand: random,
+          skip: (cell) => fromMiddle(cell) < terrace.radius + 0.4,
+        });
+        if (tufts) parts.add(tufts);
+        const marks = accentMarks({
+          colours: look.flecks,
+          dark: kit.dark,
+          grid,
+          into: parts,
+          kind: () => "leaf",
+          rand: random,
+          share: 0.5,
+          where: under,
+        });
+        const pale = new THREE.Color(look.pale);
         return {
-          h: l.top + (Math.abs(dz) < 0.6 ? 3 : 2.4) * l.k,
-          inside: true,
-          peak: 0.6,
-          t: 0.4,
-          v: 0.75,
-          wall: "hutWall",
-          zone: "hut",
+          accents: marks.placed.length,
+          foliage: sets,
+          group: parts,
+          turn(curves, t) {
+            turnSets(sets, curves.k, t);
+            foldBody(land, curves.k);
+            turnGrass(tufts, curves.k);
+            paleMarks(marks.materials, pale, base.stone.uStone.value);
+          },
         };
-      }
-      const ring = Math.floor(r / l.wander(theta) / l.w);
-      if (ring < RINGS) {
-        // A terrace: each ring a step lower than the one inside it
-        const lit = ring % 2 === 0;
-        return {
-          h: 0.5 + (RINGS - 1 - ring) * l.step,
-          inside: true,
-          peak: 0.2,
-          t: lit ? 0.8 : 0.3,
-          v: lit ? 0.95 : 0.7,
-          wall: lit ? "tea" : "shade",
-          zone: "hill",
-        };
-      }
-      return { h: 0.16, t: 0.2, v: 0.65, zone: "ground" };
+      },
     };
   },
-  inlays: (size) => {
-    const l = layout(size);
-    const rings: PixelInlay[] = [];
-    for (let ring = RINGS - 1; ring >= 0; ring--) {
-      const lit = ring % 2 === 0;
-      rings.push({
-        at: [0, 0],
-        dark: lit ? "teaDark" : "shadeDark",
-        light: lit ? "teaLight" : "shadeLight",
-        outline: l.contour((ring + 1) * l.w),
-      });
-    }
-    const hutTop = l.top + 3 * l.k;
-    const pennants: PixelInlay[] = [];
-    const wide = Math.max(0.5, l.half * 0.045);
-    for (const [px, pz] of l.poles) {
-      const far = Math.hypot(px, pz);
-      const ring = Math.min(RINGS - 1, Math.floor(far / l.w));
-      const poleTop = 0.5 + (RINGS - 1 - ring) * l.step + 3.4 * l.k;
-      const count = 7;
-      const a = Math.atan2(pz, px);
-      for (let i = 1; i <= count; i++) {
-        const f = i / count;
-        // The string sags a little between the roof and the pole
-        const high =
-          hutTop + (poleTop - hutTop) * f - 0.7 * l.k * 4 * f * (1 - f);
-        const tone = BUNTING[i % BUNTING.length] as string;
-        pennants.push({
-          at: [px * f, pz * f],
-          dark: `bunt${tone}Dark`,
-          light: `bunt${tone}Light`,
-          outline: [
-            [-wide, wide * 0.7],
-            [wide, wide * 0.7],
-            [0, -wide],
-          ].map(([x, y]) => [
-            (x as number) * Math.sin(a) + (y as number) * Math.cos(a),
-            (x as number) * Math.cos(a) - (y as number) * Math.sin(a),
-          ]) as [number, number][],
-          height: () => high,
-          post: i === count ? "pole" : undefined,
-        });
-      }
-    }
-    return [
-      ...rings,
-      {
-        at: [0, 0],
-        dark: "roofDark",
-        light: "roofLight",
-        outline: rectPoints(l.hut * 2, l.hut * 2),
-      },
-      ...pennants,
-    ];
-  },
-  eyePiece: basket,
-  things: [
-    { on: "dark", where: "outside", share: 0.7, make: fir },
-    {
-      on: "light",
-      where: "outside",
-      share: 0.5,
-      make: single(BLOOM, "bloom"),
-    },
-    {
-      on: "light",
-      where: "outside",
-      share: 0.3,
-      make: single(DOT, "bloomGold"),
-    },
-  ],
-};
-
-export const sikkimTea = pixelScene(sikkimTeaSubject);
+});

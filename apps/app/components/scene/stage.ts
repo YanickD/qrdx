@@ -199,6 +199,55 @@ const SWING_BLUR = {
 };
 
 /**
+ * One direction of a separable gaussian blur, `uSigma` texels: taps in
+ * pairs read between two texels with both their weights (exact while the
+ * reach fits 24 pairs; wider, the pairs spread evenly), so a strong blur
+ * stays smooth with no grain at any amount.
+ */
+const GAUSSIAN_BLUR = {
+  uniforms: {
+    tDiffuse: { value: null },
+    uDirection: { value: new THREE.Vector2(1, 0) },
+    uSigma: { value: 0 },
+    uTexel: { value: new THREE.Vector2(1 / 1024, 1 / 1024) },
+  },
+  vertexShader: /* glsl */ `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: /* glsl */ `
+    uniform sampler2D tDiffuse;
+    uniform vec2 uDirection;
+    uniform vec2 uTexel;
+    uniform float uSigma;
+    varying vec2 vUv;
+    void main() {
+      float sigma = max(uSigma, 0.001);
+      float reach = 3.0 * sigma;
+      float stride = max(1.0, reach / 48.0);
+      vec2 along = uDirection * uTexel * stride;
+      vec4 sum = texture2D(tDiffuse, vUv);
+      float total = 1.0;
+      for (int k = 1; k <= 24; k++) {
+        float i1 = float(k) * 2.0 - 1.0;
+        if (i1 * stride > reach) break;
+        float i2 = i1 + 1.0;
+        float w1 = exp(-0.5 * pow(i1 * stride / sigma, 2.0));
+        float w2 = exp(-0.5 * pow(i2 * stride / sigma, 2.0));
+        float w = w1 + w2;
+        vec2 at = along * ((i1 * w1 + i2 * w2) / w);
+        sum += (texture2D(tDiffuse, vUv + at) + texture2D(tDiffuse, vUv - at)) * w;
+        total += 2.0 * w;
+      }
+      gl_FragColor = sum / total;
+    }
+  `,
+};
+
+/**
  * The last pass, on display colours: the faced picture's lift (`uLift`, see
  * FACED_LIFT), the cross-fade from the frame before a change (`tOld`, `uMix`
  * of it), and half a step of noise so the backdrop's gradients never band.
@@ -602,18 +651,21 @@ export function createStage(
   // A soft blur in the middle of a turn (none at rest; off with reduced
   // motion), so the swing reads as motion and lands crisp
   let blur: ShaderPass | null = null;
-  const fineBlur: ShaderPass[] = [];
+  const strongBlur: ShaderPass[] = [];
   if (motion) {
     blur = new ShaderPass(SWING_BLUR);
     blur.enabled = false;
     composer.addPass(blur);
-    // Two finer passes for a scene's strong blur: each fills the gaps
-    // between the taps of the one before
-    for (let i = 0; i < 2; i++) {
-      const pass = new ShaderPass(SWING_BLUR);
+    // A scene's strong blur: a gaussian across, then down
+    for (const direction of [
+      new THREE.Vector2(1, 0),
+      new THREE.Vector2(0, 1),
+    ]) {
+      const pass = new ShaderPass(GAUSSIAN_BLUR);
+      pass.uniforms.uDirection.value = direction;
       pass.enabled = false;
       composer.addPass(pass);
-      fineBlur.push(pass);
+      strongBlur.push(pass);
     }
   }
   composer.addPass(new OutputPass());
@@ -770,7 +822,8 @@ export function createStage(
       lerp(angledRadius, faceRadius, t) *
       (1 + (hero?.calm ? 0 : 0.07) * Math.sin(Math.PI * t));
     const pitch = lerp(angled.pitch, 90, t);
-    const yaw = lerp(angled.yaw, 0, t);
+    // From the far side (hero.back) the view comes round 135 degrees, not 45
+    const yaw = lerp(angledYaw(shown), 0, t);
     const tanV = Math.tan((fov / 2) * DEG);
     const distance = radius / Math.min(tanV, tanV * aspect);
     camera.fov = fov;
@@ -818,24 +871,22 @@ export function createStage(
     if (blur) {
       const amount = Math.sin(Math.PI * t);
       const strong = hero?.turnBlur ?? 0;
-      // A strong blur is given in pixels on a frame 900 high: the widest
-      // pass takes four sevenths of it, each finer one half the last, so
-      // their taps overlap and the blur is smooth
-      const wide =
-        strong > 0 ? (strong * 0.57 * viewport.height * pixelRatio) / 900 : 2.2;
       const texel = [
         1 / Math.max(1, viewport.width * pixelRatio),
         1 / Math.max(1, viewport.height * pixelRatio),
       ] as const;
-      blur.uniforms.uAmount.value = amount * wide;
+      blur.uniforms.uAmount.value = amount * 2.2;
       blur.uniforms.uTexel.value.set(...texel);
       blur.enabled =
-        amount > 0.02 && (!hero?.calm || hero.soft === true || strong > 0);
-      for (const [i, pass] of fineBlur.entries()) {
-        const fine = amount * wide * (i === 0 ? 0.5 : 0.25);
-        pass.uniforms.uAmount.value = fine;
+        strong === 0 && amount > 0.02 && (!hero?.calm || hero.soft === true);
+      // A strong blur is given in pixels on a frame 900 high: its gaussian's
+      // spread is half that at the peak, in the middle of the turn
+      const sigma =
+        (amount * strong * 0.5 * viewport.height * pixelRatio) / 900;
+      for (const pass of strongBlur) {
+        pass.uniforms.uSigma.value = sigma;
         pass.uniforms.uTexel.value.set(...texel);
-        pass.enabled = strong > 0 && fine > 0.3;
+        pass.enabled = strong > 0 && sigma > 0.25;
       }
     }
     if (hero?.ao) {
@@ -874,7 +925,10 @@ export function createStage(
       sun.intensity = shown.sun.intensity * dim;
       scene.environmentIntensity = 0;
     }
-    const azimuth = (hero ? preset.sun.azimuth : shown.sun.azimuth) * DEG;
+    // The sun turns with a far-side view, so the light falls the same way
+    const azimuth =
+      (hero ? preset.sun.azimuth + (hero.back ? 180 : 0) : shown.sun.azimuth) *
+      DEG;
     sun.position.set(
       Math.cos(elevation) * Math.sin(azimuth) * 120,
       Math.sin(elevation) * 120,
@@ -1293,8 +1347,13 @@ function boxCorners(box: THREE.Box3): THREE.Vector3[] {
  * what it must show) and, for a frame's aspect, the half-height at that
  * point that keeps every frame point in view with a small margin.
  */
+/** The angled view's yaw: turned 180 degrees for a scene seen from its far side. */
+const angledYaw = (definition: SceneDefinition) =>
+  definition.angled.yaw - (definition.hero?.back ? 180 : 0);
+
 function angledFit(definition: SceneDefinition, points: THREE.Vector3[]) {
-  const { fov, pitch, yaw } = definition.angled;
+  const { fov, pitch } = definition.angled;
+  const yaw = angledYaw(definition);
   const rotation = new THREE.Euler(-pitch * DEG, yaw * DEG, 0, "YXZ");
   const inverse = new THREE.Quaternion().setFromEuler(rotation).invert();
   const local = points.map((p) => p.clone().applyQuaternion(inverse));
