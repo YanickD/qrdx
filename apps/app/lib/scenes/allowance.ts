@@ -40,7 +40,10 @@ import { newScenePublicId } from "@/lib/scenes/public-id";
 // the try's row is written first, then the workspace's counted rows are
 // read back in order, and the try goes ahead only when it is within the
 // allowance in that order. Of six parallel tries for one remaining scene,
-// the earliest goes ahead and the rest are refused.
+// the earliest goes ahead and the rest are refused. What's left: a try whose
+// insert is still running while a later one reads (a few milliseconds) can
+// rank first without being seen, so in that window one extra scene can be
+// made; the spend cap still bounds the cost.
 
 type Row = typeof generatedScene.$inferSelect;
 
@@ -309,18 +312,25 @@ export async function reserveScene(
 ): Promise<ReserveOutcome> {
   const id = cuid();
   let publicId = newScenePublicId();
+  // created_at comes from the database's clock at the insert, so a row
+  // ranked before this one was, but for the insert statement's own few
+  // milliseconds, already visible to the read below.
+  let createdAt = now;
   for (let attempt = 0; ; attempt += 1) {
     try {
-      await db.insert(generatedScene).values({
-        id,
-        publicId,
-        organizationId: scope.organizationId,
-        userId: scope.userId,
-        status: "pending",
-        prompt,
-        plan,
-        createdAt: now,
-      });
+      const [inserted] = await db
+        .insert(generatedScene)
+        .values({
+          id,
+          publicId,
+          organizationId: scope.organizationId,
+          userId: scope.userId,
+          status: "pending",
+          prompt,
+          plan,
+        })
+        .returning({ createdAt: generatedScene.createdAt });
+      createdAt = inserted?.createdAt ?? now;
       break;
     } catch (error) {
       // 71 random bits: a collision is a curiosity, retried with a new id.
@@ -359,7 +369,7 @@ export async function reserveScene(
     reservation: {
       id,
       publicId,
-      createdAt: now,
+      createdAt,
       allowance: allowanceOf(plan, position + 1, now),
     },
   };

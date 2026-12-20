@@ -8,7 +8,9 @@ import type { SpecRefusal } from "@/components/scene/generated/spec";
 // covers other languages and anything a list can't name.
 //
 // Brand and character names aren't listed one by one: the generic words
-// (logo, brand, trademark, ™, ®) are, and the model refuses the rest.
+// (logo, branded, trademark, ™, ®) are, and the model refuses the rest.
+// Words with an everyday sense ("brand new", "bone china", "om" in several
+// languages) are left to the model.
 // Pure, client- and server-safe.
 
 /** Single words, by the rule they break. */
@@ -70,7 +72,6 @@ const WORDS: Record<Exclude<SpecRefusal, "other">, readonly string[]> = {
     "shrines",
     "crucifix",
     "swastika",
-    "om",
     "menorah",
     "trishul",
     "nativity",
@@ -81,7 +82,6 @@ const WORDS: Record<Exclude<SpecRefusal, "other">, readonly string[]> = {
   brand: [
     "logo",
     "logos",
-    "brand",
     "brands",
     "branded",
     "trademark",
@@ -125,8 +125,6 @@ const WORDS: Record<Exclude<SpecRefusal, "other">, readonly string[]> = {
     "skulls",
     "skeleton",
     "skeletons",
-    "bone",
-    "bones",
     "crossbones",
   ],
 };
