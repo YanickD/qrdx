@@ -1972,7 +1972,7 @@
       },
       "onam": {
         "name": "Onam flower carpet",
-        "line": "A carpet of flowers seen from above, drawn with the code's own squares in one colour family, each square taking the colour of its ring of petals: a scalloped edge of leaves, then purple, a white star, red, an orange star and yellow round a brass lamp, with loose flowers on the floor; at an angle the carpet is a low mound of petals and the lamp stands in the middle with its flame."
+        "line": "A pookalam, the flower carpet laid for Onam. From above it is a plain code: inside the carpet each square takes a deep tone of the ring of flowers it lies in, the rest the ground's. At an angle the squares pale to paving and the carpet is a low mound of flower heads, ring over ring: marigolds round a tall brass lamp with five small flames, then a star of white flowers, red, purple and a scalloped edge of leaves, each flower risen from its own square. Banana plants stand in one corner, marigolds are strung round the other two, loose flowers lie on the paving and now and then a petal drifts down. Marigold, chethi red or vadamalli purple."
       },
       "lunar": {
         "name": "Lunar New Year",
@@ -2646,7 +2646,8 @@
           "fine": "Fine border"
         },
         "onam": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "lunar": {
           "fine": "Fine border"

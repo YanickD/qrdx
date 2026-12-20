@@ -33,7 +33,6 @@ import { mapleSubject } from "@/components/scene/scenes/maple";
 import { monsoonSubject } from "@/components/scene/scenes/monsoon";
 import { mumbaiSubject } from "@/components/scene/scenes/mumbai";
 import { newYorkSubject } from "@/components/scene/scenes/new-york";
-import { onamSubject } from "@/components/scene/scenes/onam";
 import { parisSubject } from "@/components/scene/scenes/paris";
 import {
   type PixelSubject,
@@ -86,7 +85,6 @@ const SUBJECTS: PixelSubject[] = [
   bengaluruSubject,
   backwatersSubject,
   pongalSubject,
-  onamSubject,
   weddingSubject,
   rajasthanSubject,
   goaSubject,

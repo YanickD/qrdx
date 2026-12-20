@@ -303,11 +303,11 @@ export const HERO_CHOICES = {
     },
   },
   onam: {
-    colours: ["marigold", "chethi", "leaf", "vadamalli", "lotus", "peacock"],
-    frames: ["fine"],
+    colours: ["marigold", "chethi", "vadamalli"],
+    frames: ["plain"],
     defaults: {
       colour: "marigold",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -702,7 +702,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "bengaluru",
   "backwaters",
   "pongal",
-  "onam",
   "wedding",
   "rajasthan",
   "goa",
@@ -742,6 +741,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "kashmir",
   "sikkim-tea",
   "himachal",
+  "onam",
   "seasons",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);

@@ -1,5 +1,8 @@
 import * as THREE from "three";
-import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import {
+  mergeGeometries,
+  mergeVertices,
+} from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { createRandom } from "../random";
 import {
   type AirBox,
@@ -1529,4 +1532,481 @@ export function joinedWood(
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   return mesh;
+}
+
+// ---- Flower carpets
+
+/**
+ * One ring of a flower carpet (a pookalam), from the middle out: it reaches
+ * out to `to` (a share of the carpet's radius), its flowers are `colour`,
+ * and it may have a star of `points` pointed rays in `star`, from its inner
+ * edge out into the next ring, the ring's own flowers between the rays.
+ */
+export interface CarpetRing {
+  colour: number;
+  points?: number;
+  star?: number;
+  to: number;
+}
+
+/**
+ * Where a point of a flower carpet lies: its ring (an index into `rings`;
+ * `rings.length` past the last, on the leaf edge) and whether it is in that
+ * ring's star. `share` is its distance out as a share of the carpet's
+ * radius, `angle` its bearing on the floor (`Math.atan2(z, x)`). The
+ * carpet's picture and the cards laid on it both use it, so they agree.
+ */
+export function carpetPlace(
+  rings: readonly CarpetRing[],
+  share: number,
+  angle: number,
+): { ring: number; star: boolean } {
+  for (const [i, ring] of rings.entries()) {
+    if (!(ring.points && ring.star !== undefined)) continue;
+    const from = i > 0 ? (rings[i - 1] as CarpetRing).to : 0;
+    const next = rings[i + 1]?.to ?? ring.to + 0.1;
+    const f = ((((angle / (Math.PI * 2)) * ring.points) % 1) + 1) % 1;
+    const tip = 1 - Math.abs(f - 0.5) * 2;
+    const outer = ring.to + (next - ring.to) * 0.9;
+    if (share > from && share < from + (outer - from) * tip) {
+      return { ring: i, star: true };
+    }
+  }
+  const ring = rings.findIndex((r) => share < r.to);
+  return { ring: ring < 0 ? rings.length : ring, star: false };
+}
+
+/**
+ * A flower carpet's picture, as it is laid on a floor: its rings (`rings`,
+ * innermost first, as `carpetPlace` reads them), each a bed of thousands
+ * of small petals over a deeper ground, stars of pointed rays where a ring
+ * has one, and a scalloped edge of overlapping leaves in `edge` round the
+ * outside. The carpet's radius is 0.48 of the picture's width from its
+ * middle: lay it on a disc of radius R with `u = 0.5 + 0.48 * x / R` and
+ * `v = 0.5 - 0.48 * z / R`, so its rings and stars sit where
+ * `carpetPlace` says. Outside the leaves it is clear.
+ * Example: `carpetTexture([{ colour: 0xffc21a, to: 0.2 }, { colour: 0xff8a10, to: 0.45, points: 8, star: 0xfff6e8 }], 0x3a8a2e)`.
+ */
+export function carpetTexture(
+  rings: readonly CarpetRing[],
+  edge: number,
+  seed = 7,
+): THREE.CanvasTexture {
+  const side = 1024;
+  const middle = side / 2;
+  const full = side * 0.48;
+  const last = (rings.at(-1)?.to ?? 0.9) * full;
+  const colourAt = (x: number, y: number) => {
+    const place = carpetPlace(rings, Math.hypot(x, y) / full, Math.atan2(y, x));
+    const ring = rings[place.ring];
+    if (!ring) return edge;
+    return place.star ? (ring.star as number) : ring.colour;
+  };
+  const rgb = new THREE.Color();
+  const css = (hex: number, k: number) => {
+    rgb
+      .setHex(hex)
+      .convertSRGBToLinear()
+      .multiplyScalar(k)
+      .convertLinearToSRGB();
+    return `rgb(${Math.round(Math.min(1, rgb.r) * 255)},${Math.round(Math.min(1, rgb.g) * 255)},${Math.round(Math.min(1, rgb.b) * 255)})`;
+  };
+  return paintTexture(side, side, (context) => {
+    const random = createRandom(seed);
+    // The ground: each ring's colour, deeper, so gaps between petals read as shade
+    const image = context.createImageData(side, side);
+    for (let py = 0; py < side; py++) {
+      for (let px = 0; px < side; px++) {
+        const x = px + 0.5 - middle;
+        const y = py + 0.5 - middle;
+        const d = Math.hypot(x, y);
+        if (d > full) continue;
+        rgb.setHex(colourAt(x, y)).multiplyScalar(0.62);
+        const at = (py * side + px) * 4;
+        image.data[at] = rgb.r * 255;
+        image.data[at + 1] = rgb.g * 255;
+        image.data[at + 2] = rgb.b * 255;
+        image.data[at + 3] = 255;
+      }
+    }
+    context.putImageData(image, 0, 0);
+    // The petals: small ovals any way round, each its place's colour
+    const count = Math.round((Math.PI * last * last) / 26);
+    for (let k = 0; k < count; k++) {
+      const a = random() * Math.PI * 2;
+      const d = last * Math.sqrt(random());
+      const x = Math.cos(a) * d;
+      const y = Math.sin(a) * d;
+      context.fillStyle = css(colourAt(x, y), 0.72 + 0.5 * random());
+      context.beginPath();
+      context.ellipse(
+        middle + x,
+        middle + y,
+        3 + 4 * random(),
+        2 + 2.2 * random(),
+        random() * Math.PI,
+        0,
+        Math.PI * 2,
+      );
+      context.fill();
+    }
+    // Small whole florets dotted over it, lighter
+    for (let k = 0; k < count / 24; k++) {
+      const a = random() * Math.PI * 2;
+      const d = last * Math.sqrt(random());
+      const x = Math.cos(a) * d;
+      const y = Math.sin(a) * d;
+      context.fillStyle = css(colourAt(x, y), 1.25);
+      for (let p = 0; p < 5; p++) {
+        const b = (p / 5) * Math.PI * 2 + a;
+        context.beginPath();
+        context.arc(
+          middle + x + Math.cos(b) * 3,
+          middle + y + Math.sin(b) * 3,
+          2.4,
+          0,
+          Math.PI * 2,
+        );
+        context.fill();
+      }
+    }
+    // The leaf edge: two rows of pointed leaves, overlapping, a pale midrib each
+    for (const row of [0, 1]) {
+      const leaves = 60;
+      for (let k = 0; k < leaves; k++) {
+        const a = ((k + row * 0.5) / leaves) * Math.PI * 2;
+        const foot = last - full * (0.03 + 0.02 * row);
+        const tip = full * (row === 0 ? 0.995 : 0.96);
+        const wide = full * (0.05 + 0.012 * random());
+        context.save();
+        context.translate(middle, middle);
+        context.rotate(a);
+        context.fillStyle = css(
+          edge,
+          (row === 0 ? 0.8 : 1.05) + 0.25 * random(),
+        );
+        context.beginPath();
+        context.moveTo(foot, 0);
+        context.quadraticCurveTo((foot + tip) / 2, -wide, tip, 0);
+        context.quadraticCurveTo((foot + tip) / 2, wide, foot, 0);
+        context.fill();
+        context.strokeStyle = css(edge, 1.6);
+        context.lineWidth = 1.5;
+        context.beginPath();
+        context.moveTo(foot + 4, 0);
+        context.lineTo(tip - 6, 0);
+        context.stroke();
+        context.restore();
+      }
+    }
+  });
+}
+
+/** A flower carpet's height over the floor at `share` of its radius out: a low dome, `height` in the middle, easing to its edge. */
+export const carpetHeight = (share: number, height: number) =>
+  share >= 1 ? 0 : height * (1 - share ** 2.4) ** 0.75;
+
+/**
+ * A flower carpet's body: a low dome `radius` across and `height` high
+ * (`carpetHeight`), its top laid with `map` (a `carpetTexture`) the way
+ * `carpetTexture` says. Its material is see-through-able, so it can fade
+ * as the code turns to face you.
+ */
+export function carpetMound({
+  height,
+  map,
+  radius,
+}: {
+  height: number;
+  map: THREE.Texture;
+  radius: number;
+}): THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial> {
+  const steps = 28;
+  const profile: THREE.Vector2[] = [];
+  for (let k = 0; k <= steps; k++) {
+    const share = k / steps;
+    profile.push(
+      new THREE.Vector2(
+        Math.max(0.001, share * radius),
+        carpetHeight(share, height) + 0.004,
+      ),
+    );
+  }
+  // Up the outside, from the foot of its edge to the middle of its top
+  profile.reverse();
+  const geometry = new THREE.LatheGeometry(profile, 96);
+  const position = geometry.attributes.position as THREE.BufferAttribute;
+  const uv = geometry.attributes.uv as THREE.BufferAttribute;
+  for (let i = 0; i < position.count; i++) {
+    uv.setXY(
+      i,
+      0.5 + (0.48 * position.getX(i)) / radius,
+      0.5 - (0.48 * position.getZ(i)) / radius,
+    );
+  }
+  const mesh = new THREE.Mesh(
+    geometry,
+    new THREE.MeshStandardMaterial({
+      map,
+      roughness: 0.94,
+      transparent: true,
+    }),
+  );
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+// ---- Banana plants
+
+/**
+ * A banana leaf's picture in greys (the leaf's own colour tints it), its
+ * stalk at the bottom (v 0) and its tip at the top (v 1): paler by the
+ * midrib, fine veins slanting out towards the tip, and a few tears from
+ * the edge along the veins, cut clear (draw it with `alphaTest`).
+ */
+export function bananaLeafTexture(seed = 5): THREE.CanvasTexture {
+  return paintTexture(256, 1024, (context) => {
+    const random = createRandom(seed);
+    const across = context.createLinearGradient(0, 0, 256, 0);
+    across.addColorStop(0, "rgb(150,150,150)");
+    across.addColorStop(0.42, "rgb(214,214,214)");
+    across.addColorStop(0.5, "rgb(232,232,232)");
+    across.addColorStop(0.58, "rgb(214,214,214)");
+    across.addColorStop(1, "rgb(150,150,150)");
+    context.fillStyle = across;
+    context.fillRect(0, 0, 256, 1024);
+    // Veins from the midrib to the edge, slanting towards the tip
+    for (let y = 1024 + 40; y > -40; y -= 5) {
+      context.strokeStyle =
+        random() < 0.5 ? "rgba(255,255,255,0.16)" : "rgba(40,40,40,0.08)";
+      context.lineWidth = 1.2;
+      context.beginPath();
+      context.moveTo(126, y);
+      context.lineTo(0, y - 34);
+      context.moveTo(130, y);
+      context.lineTo(256, y - 34);
+      context.stroke();
+    }
+    // The midrib, pale, a fine shade either side
+    context.fillStyle = "rgb(120,120,120)";
+    context.fillRect(116, 0, 24, 1024);
+    context.fillStyle = "rgb(246,246,246)";
+    context.fillRect(119, 0, 18, 1024);
+    // Tears along the veins, from the edge in
+    context.globalCompositeOperation = "destination-out";
+    for (const edge of [0, 256]) {
+      const inward = edge === 0 ? 1 : -1;
+      for (let k = 0; k < 7; k++) {
+        const y = 120 + random() * 760;
+        const deep = 40 + random() * 70;
+        context.beginPath();
+        context.moveTo(edge, y + 2.5);
+        context.lineTo(edge + inward * deep, y - deep * 0.27);
+        context.lineTo(edge, y - 2.5);
+        context.fill();
+      }
+    }
+    context.globalCompositeOperation = "source-over";
+  });
+}
+
+/** One banana plant of a clump: its foot, its stem's height in modules (its leaves reach about half as far again), and which way its first leaf points (radians, from +x towards +z). */
+export interface BananaStem {
+  tall: number;
+  turn: number;
+  x: number;
+  z: number;
+}
+
+/** One leaf along +x from its stalk's foot: rising at `rise` radians and bending down to `droop` by its tip, its halves hanging from the midrib (`hang`). */
+function bananaLeaf(
+  length: number,
+  width: number,
+  rise: number,
+  droop: number,
+  hang: number,
+  twist: number,
+): THREE.BufferGeometry {
+  const along = 24;
+  const cross = 6;
+  const positions: number[] = [];
+  const uvs: number[] = [];
+  const index: number[] = [];
+  const p = new THREE.Vector3();
+  const n = new THREE.Vector3();
+  const ds = length / along;
+  for (let i = 0; i <= along; i++) {
+    const v = i / along;
+    const a = rise + (droop - rise) * v ** 1.4;
+    n.set(-Math.sin(a), Math.cos(a), 0);
+    const blade = Math.max(0, (v - 0.16) / 0.84);
+    const w =
+      v < 0.16
+        ? width * 0.05
+        : Math.max(
+            width * 0.05,
+            width * Math.sqrt(Math.max(0, 1 - (2 * blade - 1) ** 6)),
+          );
+    const tw = twist * v;
+    for (let j = 0; j <= cross; j++) {
+      const s = (j / cross) * 2 - 1;
+      const sag = Math.abs(s) ** 1.5 * w * hang;
+      positions.push(
+        p.x + n.x * (s * w * Math.sin(tw) - sag),
+        p.y + n.y * (s * w * Math.sin(tw) - sag),
+        p.z + s * w * Math.cos(tw),
+      );
+      uvs.push((s + 1) / 2, v);
+    }
+    p.x += Math.cos(a) * ds;
+    p.y += Math.sin(a) * ds;
+  }
+  for (let i = 0; i < along; i++) {
+    for (let j = 0; j < cross; j++) {
+      const a = i * (cross + 1) + j;
+      const b = a + cross + 1;
+      index.push(a, b, a + 1, b, b + 1, a + 1);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/**
+ * A clump of banana plants: each a smooth striped stem with a fan of
+ * long, torn, arching leaves from its top (the youngest most upright, the
+ * oldest hanging down, dry). Two meshes for the whole clump (stems and
+ * leaves); its group stands at the middle of the plants' feet, so it can
+ * shrink into them as the code turns (`shrinkAway`): it is a solid part.
+ * Example: `bananaClump({ plants: [{ tall: 6, turn: 0.4, x: -6, z: -6 }], leaf: 0x5aa83a, stem: 0x8aa84a, dry: 0xb09a5a, rand })`.
+ */
+export function bananaClump({
+  dry,
+  leaf,
+  plants,
+  rand,
+  stem,
+}: {
+  /** The oldest leaves' colour */
+  dry: number;
+  leaf: number;
+  plants: readonly BananaStem[];
+  rand: () => number;
+  stem: number;
+}): { group: THREE.Group; top: number } {
+  const leaves: THREE.BufferGeometry[] = [];
+  const stems: THREE.BufferGeometry[] = [];
+  const tint = new THREE.Color();
+  const own = new THREE.Color();
+  const paint = (
+    geometry: THREE.BufferGeometry,
+    colour: THREE.Color,
+    streak: (i: number) => number,
+  ) => {
+    const count = (geometry.attributes.position as THREE.BufferAttribute).count;
+    const colours = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const k = streak(i);
+      colours.set([colour.r * k, colour.g * k, colour.b * k], i * 3);
+    }
+    geometry.setAttribute("color", new THREE.BufferAttribute(colours, 3));
+  };
+  for (const plant of plants) {
+    const tall = plant.tall;
+    // The stem: a little narrower up top, sheaths striping it lengthways
+    const body = new THREE.CylinderGeometry(
+      tall * 0.062,
+      tall * 0.085,
+      tall,
+      14,
+      4,
+      true,
+    ).translate(plant.x, tall / 2, plant.z);
+    const position = body.attributes.position as THREE.BufferAttribute;
+    own.setHex(stem);
+    paint(body, own, (i) => {
+      const a = Math.atan2(
+        position.getZ(i) - plant.z,
+        position.getX(i) - plant.x,
+      );
+      const y = position.getY(i) / tall;
+      return (0.8 + 0.22 * Math.sin(a * 5 + y * 2) ** 2) * (0.7 + 0.3 * y);
+    });
+    stems.push(body);
+    // The leaves, round the top by turns; the last one old and hanging
+    const count = 8;
+    for (let i = 0; i < count; i++) {
+      const old = i === count - 1;
+      const heading = plant.turn + i * 2.4 + (rand() - 0.5) * 0.4;
+      const length = tall * (old ? 0.7 : 0.78 + 0.16 * rand());
+      const rise = old ? -0.5 : 1.3 - 0.13 * i + (rand() - 0.5) * 0.15;
+      const droop = old ? -1.45 : -0.35 - 0.14 * i + (rand() - 0.5) * 0.2;
+      const geometry = bananaLeaf(
+        length,
+        tall * (old ? 0.15 : 0.19 + 0.04 * rand()),
+        rise,
+        droop,
+        old ? 0.9 : 0.35 + 0.2 * rand(),
+        (rand() - 0.5) * 0.6,
+      )
+        .rotateY(-heading)
+        .translate(plant.x, tall * (0.96 + 0.04 * rand()), plant.z);
+      // The youngest leaves paler and yellower, the rest a little apart
+      tint
+        .setHex(old ? dry : leaf)
+        .lerp(own.setHex(0xb8_d8_5a), old ? 0 : i === 0 ? 0.5 : 0.25 * rand())
+        .multiplyScalar(old ? 1 : 0.86 + 0.24 * rand());
+      paint(geometry, tint, () => 1);
+      leaves.push(geometry);
+    }
+  }
+  const middle = new THREE.Vector3(
+    plants.reduce((sum, plant) => sum + plant.x, 0) / plants.length,
+    0,
+    plants.reduce((sum, plant) => sum + plant.z, 0) / plants.length,
+  );
+  const join = (parts: THREE.BufferGeometry[]) => {
+    const joined = mergeGeometries(parts).translate(-middle.x, 0, -middle.z);
+    for (const part of parts) part.dispose();
+    return joined;
+  };
+  const leafMaterial = new THREE.MeshStandardMaterial({
+    alphaTest: 0.5,
+    map: bananaLeafTexture(),
+    roughness: 0.72,
+    side: THREE.DoubleSide,
+    vertexColors: true,
+  });
+  const leafMesh = new THREE.Mesh(join(leaves), leafMaterial);
+  const stemMesh = new THREE.Mesh(
+    join(stems),
+    new THREE.MeshStandardMaterial({ roughness: 0.7, vertexColors: true }),
+  );
+  const group = new THREE.Group();
+  group.position.copy(middle);
+  for (const mesh of [leafMesh, stemMesh]) {
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    group.add(mesh);
+  }
+  leafMesh.geometry.computeBoundingBox();
+  return { group, top: leafMesh.geometry.boundingBox?.max.y ?? 0 };
+}
+
+/**
+ * Shrinks a solid part that stands on the floor (a clump of plants) into
+ * its own foot as the code turns: full at `k` 0, gone by `until`, every
+ * way at once, so nothing lies flattened over the code on the way.
+ */
+export function shrinkAway(object: THREE.Object3D, k: number, until = 0.55) {
+  const left = 1 - smoothStep(0, until, k);
+  object.visible = left > 0.002;
+  object.scale.setScalar(Math.max(0.001, left));
 }
