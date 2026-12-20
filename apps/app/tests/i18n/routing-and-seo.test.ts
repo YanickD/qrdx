@@ -592,11 +592,17 @@ describe("next.config.ts routing", () => {
     const rules = englishOnlyRedirects("(?:qrdx\\.dev)", {
       except: SITE_TRANSLATED_PATHS,
     });
-    // The site serves every translated language now (SITE_LOCALES), so an
-    // excepted page keeps no redirect in any of them.
+    // The site serves most translated languages (SITE_LOCALES), so an
+    // excepted page keeps no redirect in those. A language the site
+    // doesn't serve yet (Punjabi) still redirects its excepted pages to
+    // English, one rule per page.
+    const notOnSite = TRANSLATED_LOCALES.some(
+      (locale) => !SITE_LOCALES.includes(locale),
+    );
     expect(rules).toHaveLength(
       englishOnlyRedirects("(?:qrdx\\.dev)").length -
-        SITE_TRANSLATED_PATHS.length,
+        SITE_TRANSLATED_PATHS.length +
+        (notOnSite ? SITE_TRANSLATED_PATHS.length : 0),
     );
     const target = (path: string) =>
       rules.find((rule) => matches(rule.source, path))?.destination;
@@ -621,6 +627,9 @@ describe("next.config.ts routing", () => {
         matches(rule.source, "/ja/barcode-generator/ean-13"),
       )?.destination,
     ).toBe("/barcode-generator/:format");
+    // Punjabi isn't served by the site yet, so its generator pages
+    // still redirect to English.
+    expect(target("/pa/qr-code-generator")).toBe("/qr-code-generator");
     expect(target("/es/pricing")).toBe("/pricing");
     expect(target("/es")).toBe("/");
     // Only English-only pages, named as they're listed.

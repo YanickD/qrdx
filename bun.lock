@@ -293,7 +293,7 @@
     },
     "packages/cli": {
       "name": "@qrdx/cli",
-      "version": "0.0.22",
+      "version": "0.0.23",
       "bin": {
         "qrdx": "./dist/index.js",
       },
@@ -516,7 +516,7 @@
     },
     "packages/qrdx": {
       "name": "qrdx",
-      "version": "0.0.69",
+      "version": "0.0.70",
       "dependencies": {
         "csstype": "^3.2.3",
         "fflate": "^0.8.3",

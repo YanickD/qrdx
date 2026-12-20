@@ -65,7 +65,9 @@ function visitorIp(requestHeaders: Pick<Headers, "get">): string | undefined {
  * preview's own reads (lib/pro-preview.ts getProPreviewState). Anyone else
  * is refused (trial_used), never sent to a paid checkout from a free-trial
  * button, and so is a customer Polar's "Prevent trial abuse" setting
- * recognises (TrialAlreadyRedeemed).
+ * recognises (TrialAlreadyRedeemed). The no-card Pro preview starts again
+ * since 17 Dec 2026, only at the dynamic-code limit (POST /api/pro-preview):
+ * someone who took it there, running or over, gets no trial here.
  */
 export async function createCheckout(input: {
   plan: PaidPlan;

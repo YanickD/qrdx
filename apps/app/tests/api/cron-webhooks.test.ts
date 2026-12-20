@@ -1,5 +1,6 @@
-// GET /api/cron/webhooks: the frequent caller (?source=github, GitHub Actions
-// every 5 minutes) checks the Upstash marker first and skips without touching
+// GET /api/cron/webhooks: the frequent caller (?source=github from GitHub
+// Actions, or the header X-QRdx-Cron: frequent from a scheduler that can't
+// keep a query string) checks the Upstash marker first and skips without touching
 // Postgres while nothing is due; it runs in full when work is due or the
 // marker can't be trusted; the daily cron call always runs in full (and
 // alone completes support's due turn-offs of two-step verification); every
@@ -238,6 +239,60 @@ describe("frequent calls (?source=github)", () => {
     vi.setSystemTime(T0 + 5 * MINUTE);
     await json(await call("github"));
     expect(ranWorker()).toBe(true);
+  });
+});
+
+// A scheduler that can't keep ?source=github on the URL (a QStash schedule
+// forwards headers reliably) marks the frequent call with a header instead.
+function callWithCronHeader(value: string) {
+  return GET(
+    new Request("https://qrdx.dev/api/cron/webhooks", {
+      headers: { authorization: "Bearer test", "x-qrdx-cron": value },
+    }),
+  );
+}
+
+describe("frequent calls (X-QRdx-Cron: frequent)", () => {
+  it("skips like ?source=github when nothing is due, and records a check", async () => {
+    state.nextDeliveryDueAt = T0 + 30 * MINUTE;
+    await call(); // the daily run seeds the marker
+    state.dbCalls = [];
+
+    vi.setSystemTime(T0 + 5 * MINUTE);
+    const body = await json(await callWithCronHeader("frequent"));
+
+    expect(body).toEqual({
+      skipped: true,
+      nextDueAt: new Date(T0 + 30 * MINUTE).toISOString(),
+    });
+    expect(state.dbCalls).toEqual([]);
+    expect(redis().strings.get("qrdx:cron:last-check:webhooks")).toBe(
+      new Date(T0 + 5 * MINUTE).toISOString(),
+    );
+  });
+
+  it("runs without the daily-only work once scheduled work is due", async () => {
+    await call();
+    await scheduleWorkerRun(T0 + 2 * MINUTE);
+    state.dbCalls = [];
+
+    vi.setSystemTime(T0 + 3 * MINUTE);
+    const body = await json(await callWithCronHeader("frequent"));
+    expect(body.skipped).toBeUndefined();
+    expect(state.dbCalls).not.toContain("pruneStaleKnownDevices");
+    expect(state.dbCalls).not.toContain("completeDueTwoFactorResets");
+    expect(ranWorker()).toBe(true);
+  });
+
+  it("treats any other value as the daily call", async () => {
+    state.nextDeliveryDueAt = T0 + 30 * MINUTE;
+    await call();
+    state.dbCalls = [];
+
+    vi.setSystemTime(T0 + 5 * MINUTE);
+    const body = await json(await callWithCronHeader("daily"));
+    expect(body.skipped).toBeUndefined();
+    expect(state.dbCalls).toContain("completeDueTwoFactorResets");
   });
 });
 

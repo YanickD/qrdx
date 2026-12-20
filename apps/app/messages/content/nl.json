@@ -4036,5 +4036,11 @@
     "text": "QRdx decodeert elke afbeelding op de server. Scant de versie van het model niet, dan versterkt QRdx de hoekogen, de rand en de modules alleen zoveel als nodig is. Pas als laatste redmiddel tekent QRdx de code opnieuw als Image QR. Niets wat faalt wordt geleverd of in rekening gebracht.",
     "status": "machine",
     "context": "aiArt.steps.2.description"
+  },
+  "d07e7288a367": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "GPT Image 2 van OpenAI, via Vercel AI Gateway, met 189 stijlpresets. QRdx tekent op de server een gewone zwart-witte QR-code, het model schildert die opnieuw als jouw scène, en de eigen scancontrole van QRdx zorgt ervoor dat het resultaat te decoderen is. De code wordt daarbij alleen versterkt als dat nodig is. In scène- en fotomodus komt eerst de afbeelding (een afbeelding op basis van je beschrijving, of je foto) en wordt de code op dezelfde manier in het midden geschilderd.",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
   }
 }

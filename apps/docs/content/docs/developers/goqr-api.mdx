@@ -43,13 +43,13 @@ file after.png
 | `bgcolor=<color>` | `bg=<hex>` | Hex only, as for `fg`. `00000000` gives a transparent background |
 | `qzone=<modules>` | `margin=<modules>` | Both count modules. QRdx takes `0` to `16` |
 | `margin=<pixels>` | none | QRdx has no margin in pixels: its `margin` is the quiet zone, in modules. Leave goQR.me's out |
-| `format=png`, `svg` or `eps` | the same | QRdx has no `gif`, `jpeg` or `jpg`: use `png`, or `webp` for a smaller file |
+| `format=png`, `gif`, `svg` or `eps` | the same | QRdx has no `jpeg` or `jpg`: use `png`, or `webp` for a smaller file |
 | `charset-source`, `charset-target` | not needed | QRdx always encodes text as UTF-8, which is goQR.me's default too. Left in, they're ignored. If you sent ISO-8859-1 data, send it as UTF-8 instead |
 | `GET` or `POST` | `GET` only | A `POST` to the image API returns `405` |
 
 Three defaults differ, and the rewrite below sets each one so the codes look as they did:
 
-- **Format:** goQR.me returns PNG. QRdx returns SVG unless you ask for `png`, `webp` or `eps`. Keep PNG for email, since many email clients don't show SVG.
+- **Format:** goQR.me returns PNG. QRdx returns SVG unless you ask for `png`, `webp`, `gif`, `bmp`, `ico`, `tiff`, `tiff-cmyk` or `eps`. Keep PNG for email, since many email clients don't show SVG.
 - **Size:** goQR.me draws `200x200`, QRdx `512`.
 - **Error correction:** goQR.me uses `L`. QRdx uses `Q`, which survives more damage but makes a denser code. Drop the added `level=L` if you'd rather have QRdx's default.
 
@@ -135,7 +135,7 @@ A color the rewrite didn't reach, such as one built in code, is still in decimal
 
 ### `400` with `"param": "format"` or `"param": "margin"`
 
-A `gif`, `jpeg` or `jpg` format, or a `qzone` over 16, came from code the rewrite didn't reach. Use `png`, and a `margin` of `16` or less.
+A `jpeg` or `jpg` format, or a `qzone` over 16, came from code the rewrite didn't reach. Use `png`, and a `margin` of `16` or less.
 
 ### `429` after a bulk reload
 

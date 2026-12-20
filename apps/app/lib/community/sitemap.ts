@@ -4,7 +4,7 @@
 // sitemap of their own that robots.txt names. Pure: lib/community/queries.ts
 // reads the items.
 import { OFFICIAL_HANDLE, profilePath } from "./handles";
-import { type CommunityItemType, itemPath } from "./types";
+import { COMMUNITY_ART_HREF, type CommunityItemType, itemPath } from "./types";
 
 /**
  * Item types whose pages search engines don't index yet (owner decision,
@@ -45,19 +45,24 @@ const later = (a: string | undefined, b: string | undefined) =>
   a && b ? (a > b ? a : b) : (a ?? b);
 
 /**
- * The indexed item pages (isIndexedItemType), then the profiles with any
- * item, frames included: a profile is a gallery of its creator's work. A
- * profile's date is its latest item's. The engine's official frames have
- * pages whether or not the database holds them (queries.ts, getItem), so
- * @qrdx is listed whenever there are any, and keeps the database's date
- * when it holds items of its own.
+ * The AI art tab (/community/ai-art) while it has designs to show, dated by
+ * its newest; then the indexed item pages (isIndexedItemType), then the
+ * profiles with any item, frames included: a profile is a gallery of its
+ * creator's work. A profile's date is its latest item's. The engine's
+ * official frames have pages whether or not the database holds them
+ * (queries.ts, getItem), so @qrdx is listed whenever there are any, and
+ * keeps the database's date when it holds items of its own. The designs'
+ * own pages are in the ready-made gallery's sitemap (app/ready-art).
  */
 export function communitySitemapEntries({
   items,
   officialFrameSlugs,
+  aiArt = null,
 }: {
   items: readonly SitemapItem[];
   officialFrameSlugs: readonly string[];
+  /** The ready-made designs: null when there are none to show */
+  aiArt?: { lastModified?: string } | null;
 }): CommunitySitemapEntry[] {
   const pages = new Map<string, string | undefined>();
   const profiles = new Map<string, string | undefined>();
@@ -89,6 +94,13 @@ export function communitySitemapEntries({
         lastModified ? { path, lastModified } : { path },
       );
   return [
+    ...(aiArt
+      ? [
+          aiArt.lastModified
+            ? { path: COMMUNITY_ART_HREF, lastModified: aiArt.lastModified }
+            : { path: COMMUNITY_ART_HREF },
+        ]
+      : []),
     ...list([...pages]),
     ...list([...profiles].map(([handle, date]) => [profilePath(handle), date])),
   ];

@@ -72,6 +72,7 @@ import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { PanelFallback } from "@/app/(app)/dashboard/codes/[id]/_components/routing-panel";
 import type { ShellData } from "@/components/app-shell/shell-data";
 import { useAvailability } from "@/components/availability-provider";
+import { WallPreviewOffer } from "@/components/billing/wall-preview";
 import { Skeleton } from "@/components/clean/skeleton";
 import { CopyButton } from "@/components/copy-button";
 import { AccountSourcePicker } from "@/components/data-connections/source-picker";
@@ -932,6 +933,9 @@ export default function CodeBuilderModal({
         plan === "business" ? openUpgradeDialog("business") : openGetProDialog()
       }
       unlimitedCodesPlan={plans?.upgrades.unlimitedCodes}
+      // The code cap stopped it: the no-card Pro preview, after which
+      // the same form saves.
+      wallOffer={<WallPreviewOffer onStarted={() => setError(null)} />}
     />
   );
 
@@ -1074,6 +1078,7 @@ export default function CodeBuilderModal({
         current={code?.domain ?? null}
         disabled={isPending}
         onChange={(domainId) => update("domainId", domainId)}
+        onUpgrade={openGetProDialog}
         options={domainOptions}
         value={fields.domainId}
       />

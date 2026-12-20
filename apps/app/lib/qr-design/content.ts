@@ -239,6 +239,47 @@ export function contentCatalog() {
   }));
 }
 
+/**
+ * Wi-Fi's WPA2/WPA3-Enterprise fields: the network's EAP settings and one
+ * person's own sign-in (identity, the username, with their password). The
+ * MCP tools don't take them (app/api/mcp/enterprise-wifi.ts): app
+ * directories don't allow tools to collect a person's credentials, and
+ * OpenAI's rejected QRdx 0.1.8 for these fields (16 Dec 2026). The editor
+ * and the in-app AI designer still make enterprise codes.
+ */
+export const ENTERPRISE_WIFI_FIELDS: ReadonlySet<string> = new Set([
+  "eapMethod",
+  "phase2",
+  "identity",
+  "anonymousIdentity",
+]);
+
+/** Wi-Fi's enterprise security value, which the MCP tools don't offer. */
+export const ENTERPRISE_WIFI_ENCRYPTION = "WPA2-EAP";
+
+/** contentCatalog() as the MCP tools describe it: Wi-Fi without its enterprise fields. */
+export function mcpContentCatalog() {
+  return contentCatalog().map((entry) =>
+    entry.type === "wifi"
+      ? {
+          ...entry,
+          fields: entry.fields
+            .filter((field) => !ENTERPRISE_WIFI_FIELDS.has(field.name))
+            .map((field) =>
+              field.values
+                ? {
+                    ...field,
+                    values: field.values.filter(
+                      (value) => value !== ENTERPRISE_WIFI_ENCRYPTION,
+                    ),
+                  }
+                : field,
+            ),
+        }
+      : entry,
+  );
+}
+
 /** One line per type: `wifi (WiFi): ssid*, password, encryption=WPA|WEP|nopass|SAE|WPA2-EAP, hidden, …` */
 export function contentFieldGuide(): string {
   return CONTENT_TYPE_IDS.map((type) => {
@@ -409,12 +450,18 @@ const FIELD_DESCRIPTIONS: Record<string, string> = {
 };
 
 /**
- * The payment-key fields as the MCP tools describe them: without the key
- * types they refuse (a CPF or CNPJ Pix key, PromptPay's national/tax ID, a
- * VietQR card number; app/api/mcp/payment-keys.ts), which app directories
- * don't allow tools to ask for. Everything else reads as FIELD_DESCRIPTIONS.
+ * The fields as the MCP tools describe them where they differ: the payment
+ * keys without the key types they refuse (a CPF or CNPJ Pix key, PromptPay's
+ * national/tax ID, a VietQR card number; app/api/mcp/payment-keys.ts), and
+ * Wi-Fi without its enterprise security (ENTERPRISE_WIFI_FIELDS), which app
+ * directories don't allow tools to ask for. Everything else reads as
+ * FIELD_DESCRIPTIONS.
  */
 const MCP_FIELD_DESCRIPTIONS: Record<string, string> = {
+  password:
+    "The Wi-Fi network's shared password, the one every guest types (8-63 characters for WPA)",
+  encryption:
+    "Wi-Fi security: WPA (WPA/WPA2, and WPA2/WPA3 transition), SAE (WPA3 only), WEP or nopass (open)",
   pixKey: "Pix key: +55 phone, email or random key",
   proxyType: "Who gets paid: paynow mobile|uen, promptpay mobile|ewallet",
   proxy: "Mobile number, UEN (paynow) or e-wallet ID (promptpay)",
@@ -424,13 +471,14 @@ const MCP_FIELD_DESCRIPTIONS: Record<string, string> = {
 
 function buildContentInputSchema(
   descriptions: Record<string, string>,
+  without: ReadonlySet<string> = new Set(),
 ): z.ZodType<ContentInput> {
   return z.object({
     type: z
       .enum(CONTENT_TYPE_IDS)
       .describe("What the code opens. Fields per type are in the description."),
     ...Object.fromEntries(
-      ALL_FIELD_NAMES.map((name) => [
+      ALL_FIELD_NAMES.filter((name) => !without.has(name)).map((name) => [
         name,
         (BOOLEAN_FIELD_NAMES.has(name) ? z.boolean() : z.string())
           .optional()
@@ -447,11 +495,14 @@ function buildContentInputSchema(
  */
 export const contentInputSchema = buildContentInputSchema(FIELD_DESCRIPTIONS);
 
-/** The same, as the MCP tools (design_qr) describe it: MCP_FIELD_DESCRIPTIONS. */
-export const mcpContentInputSchema = buildContentInputSchema({
-  ...FIELD_DESCRIPTIONS,
-  ...MCP_FIELD_DESCRIPTIONS,
-});
+/**
+ * The same, as the MCP tools (design_qr) describe it: MCP_FIELD_DESCRIPTIONS,
+ * and no enterprise Wi-Fi fields (ENTERPRISE_WIFI_FIELDS).
+ */
+export const mcpContentInputSchema = buildContentInputSchema(
+  { ...FIELD_DESCRIPTIONS, ...MCP_FIELD_DESCRIPTIONS },
+  ENTERPRISE_WIFI_FIELDS,
+);
 
 export type ContentInput = { type: ContentType } & Record<
   string,

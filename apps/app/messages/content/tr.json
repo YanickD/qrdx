@@ -4036,5 +4036,11 @@
     "text": "QRdx her görseli sunucuda çözümler. Modelin ürettiği sürüm taranmazsa QRdx köşe gözlerini, kenarlığı ve modülleri yalnızca gerektiği kadar güçlendirir; yalnızca son çare olarak Image QR şeklinde yeniden çizer. Başarısız olan hiçbir şey teslim edilmez ve ücretlendirilmez.",
     "status": "machine",
     "context": "aiArt.steps.2.description"
+  },
+  "d07e7288a367": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "OpenAI'ın GPT Image 2 modeli, Vercel AI Gateway üzerinden ve 189 stil ön ayarıyla kullanılır. QRdx sunucuda düz siyah beyaz bir QR kod çizer, model bunu sizin sahnenize göre yeniden boyar ve QRdx'in kendi tarama kontrolü sonucun okunabildiğinden emin olur; kodu yalnızca gerektiği kadar güçlendirir. Sahne ve fotoğraf modlarında önce görsel gelir (açıklamanızdan üretilen bir görsel ya da fotoğrafınız) ve kod aynı şekilde görselin ortasına boyanır.",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
   }
 }

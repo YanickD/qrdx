@@ -4036,5 +4036,11 @@
     "text": "QRdx giải mã mọi hình ảnh trên máy chủ. Nếu phiên bản của mô hình không quét được, QRdx chỉ tăng cường mắt ở góc, viền và các module vừa đủ cần thiết, và chỉ vẽ lại thành Image QR như giải pháp cuối cùng. Hình ảnh nào không đạt sẽ không được giao và không bị tính phí.",
     "status": "machine",
     "context": "aiArt.steps.2.description"
+  },
+  "d07e7288a367": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "GPT Image 2 của OpenAI, thông qua Vercel AI Gateway, với 189 kiểu có sẵn. QRdx vẽ một mã QR đen trắng đơn giản trên máy chủ, mô hình sẽ vẽ lại nó thành khung cảnh của bạn, và bước kiểm tra quét riêng của QRdx đảm bảo kết quả vẫn giải mã được, chỉ tăng cường mã ở mức cần thiết. Ở chế độ cảnh và ảnh, hình ảnh được tạo trước (một hình từ mô tả của bạn, hoặc ảnh của bạn) rồi mã được vẽ vào giữa hình theo cách tương tự.",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
   }
 }

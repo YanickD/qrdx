@@ -13,13 +13,14 @@ export interface SubscriptionStatus {
 
 /**
  * The signed-in person's Pro preview (lib/pro-preview.ts), as the browser
- * needs it: whether they may start Pro's free trial now ("Try Pro free"),
- * and when a preview started before 13 Dec 2026 ends.
+ * needs it: whether they may start one now ("Try Pro free": the no-card
+ * preview where a dynamic-code limit stopped them, Pro's free trial
+ * anywhere else), and when a running preview ends.
  */
 export interface ProPreviewSummary {
   /**
    * Never had a subscription or a preview, and this deployment sells Pro:
-   * may start Pro's free trial
+   * may start a preview at the dynamic-code limit, or Pro's free trial
    */
   eligible: boolean;
   /** A preview is running: when it ends (ISO string); else null */

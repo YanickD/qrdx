@@ -30,8 +30,9 @@ export interface ShellLimits {
   inviteOffer?: boolean;
   /**
    * The signed-in person's Pro preview (lib/pro-preview.ts): limit cards
-   * offer Pro's free trial to someone eligible whose plan lifts this
-   * workspace.
+   * offer "Try Pro free" to someone eligible whose plan lifts this
+   * workspace (the no-card preview at the dynamic-code limit, Pro's free
+   * trial at the others).
    */
   proPreview?: ProPreviewSummary;
 }

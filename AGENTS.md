@@ -26,7 +26,7 @@ QRdx is an open-source QR code platform (https://qrdx.dev): a free static QR gen
 | `packages/i18n` | `@repo/i18n`: the languages (`config.ts`), translated paths and their URLs, the docs' URL rules, and the loader for the docs' messages (a copy of the docs' part of `apps/app/messages/en.json`, written before use, not committed) |
 | `packages/rate-limit`, `packages/next-config`, `packages/typescript-config` | Shared helpers and config |
 | `plugins/*` | Chrome, Figma, Raycast and Canva plugins, and the Google Workspace and Adobe Express add-ons |
-| `skills/` | Agent Skills, such as `generate-qr` |
+| `skills/` | Agent Skills: `generate-qr`, `barcodes`, `dynamic-qr`, `qr-brand-kit`, `qr-scan-check`, `qr-for-print`, `bulk-qr`, `ai-qr-art` and `qr-3d`; `skills/AGENTS.md` has their rules |
 | `sdks/` | SDKs for other languages (outside the bun workspaces) and `sdks/conformance`, the test corpus the engine writes for them (`bun run --filter qrdx sdk:conformance`; regenerate it when an engine change moves what it draws). `sdks/README.md` has the rules |
 
 ## Run, test, check
@@ -74,4 +74,4 @@ The pre-push hook runs the engine build, both typechecks, the lint check (`bun r
 - [CONTRIBUTING.md](CONTRIBUTING.md): setup, project layout, checks and pull requests
 - [SECURITY.md](SECURITY.md): report vulnerabilities privately, never in a public issue
 - [TRADEMARK.md](TRADEMARK.md): the code is open source; the QRdx name and logo are not
-- [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md): AGPL-3.0-or-later for the app; `packages/qrdx`, `packages/cli`, `packages/react-native`, `packages/api`, `plugins/*`, `skills/generate-qr`, `packages/docs-assets/registry/qrdx` (the shadcn/ui registry components), `sdks/conformance`, `sdks/python`, `sdks/dart/qrdx`, `sdks/dart/qrdx_flutter`, `sdks/go`, `sdks/php`, `sdks/ruby`, `sdks/jvm` and `sdks/dotnet` are MIT (their own `LICENSE` files); `apps/app/ee` and `packages/auth/ee` are under the QRdx Commercial License (their `LICENSE.md`)
+- [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md): AGPL-3.0-or-later for the app; `packages/qrdx`, `packages/cli`, `packages/react-native`, `packages/api`, `plugins/*`, the skill folders in `skills/` (`skills/generate-qr`, `skills/barcodes`, `skills/dynamic-qr`, `skills/qr-brand-kit`, `skills/qr-scan-check`, `skills/qr-for-print`, `skills/bulk-qr`, `skills/ai-qr-art`, `skills/qr-3d`), `packages/docs-assets/registry/qrdx` (the shadcn/ui registry components), `sdks/conformance`, `sdks/python`, `sdks/dart/qrdx`, `sdks/dart/qrdx_flutter`, `sdks/go`, `sdks/php`, `sdks/ruby`, `sdks/jvm` and `sdks/dotnet` are MIT (their own `LICENSE` files); `apps/app/ee` and `packages/auth/ee` are under the QRdx Commercial License (their `LICENSE.md`)

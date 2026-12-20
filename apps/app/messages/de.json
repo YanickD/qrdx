@@ -245,6 +245,20 @@
         "signIn": "Melde dich an, um deine Pro-Testphase zu starten.",
         "rateLimited": "Zu viele Versuche. Versuch es in ein paar Minuten noch einmal.",
         "failed": "Der Checkout wurde nicht geöffnet. Versuche es gleich noch einmal."
+      },
+      "preview": {
+        "note": "Keine Karte nötig, und am Ende wird nichts abgebucht.",
+        "whenItEnds": "Wenn die Vorschau endet, wechselst du zu Kostenlos und deine Codes leiten weiter. Ab {freezeFromDate} werden Codes über dem Limit von Kostenlos eingefroren, bis du upgradest oder auswählst, welche du behalten möchtest: Sie zeichnen weiterhin Scans auf, aber um diese Scans zu sehen, brauchst du ein Upgrade. KI-Kunst und KI-Chat bleiben während der Vorschau im Kontingent von Kostenlos.",
+        "started": "Deine Pro-Vorschau läuft bis {date}.",
+        "errors": {
+          "alreadyUsed": "Du hast deine Pro-Vorschau schon genutzt.",
+          "notEligible": "Die Pro-Vorschau gibt es für Konten, die noch kein Abo hatten.",
+          "notAtLimit": "Die Pro-Vorschau startet, wenn ein Workspace, für den du bezahlst, sein Limit für dynamische QR-Codes erreicht hat. Das ist bei keinem der Fall, daher wurde nichts gestartet.",
+          "unavailable": "Die Pro-Vorschau ist hier gerade nicht verfügbar.",
+          "signIn": "Melde dich an, um eine Pro-Vorschau zu starten.",
+          "rateLimited": "Zu viele Versuche. Versuch es in ein paar Minuten noch einmal.",
+          "failed": "Die Pro-Vorschau wurde nicht gestartet. Versuch es gleich noch einmal."
+        }
       }
     },
     "themeToggle": {
@@ -3188,7 +3202,6 @@
       "contentControls": {
         "startFromAStyle": "Mit einem Stil starten",
         "browseAllLength": "Alle {length, number} ansehen",
-        "fineTuneColorsDotsAnd": "Farben, Punkte und Logo anpassen",
         "applyTheLabelStyle": "Stil „{label}“ anwenden"
       },
       "customFrameFields": {
@@ -3934,14 +3947,7 @@
       "art": "Art",
       "style": "Stil",
       "export": "Export",
-      "panes": "Teile deines Codes",
-      "downloadYourCode": "Code herunterladen",
-      "steps": {
-        "content": "Schritt 1 · Was der Code öffnet",
-        "customisations": "Schritt 2 · So sieht er aus",
-        "art": "Schritt 2 · Ein Bild im Code",
-        "ai": "Schritt 2 · Beschreibe einen Look, die KI gestaltet ihn"
-      }
+      "panes": "Teile deines Codes"
     },
     "qrPreviewPanel": {
       "sample": "Beispiel",

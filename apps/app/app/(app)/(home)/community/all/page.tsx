@@ -1,4 +1,5 @@
 import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
+import { cn } from "@repo/design-system/lib/utils";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GALLERY_FRAME } from "@/components/community/browse-geometry";
@@ -10,9 +11,21 @@ import {
 } from "@/components/community/browse-sidebar";
 import { CommunityContent } from "@/components/community/community-content";
 import { cardKey, ItemCard } from "@/components/community/item-card";
+import {
+  ART_BLOCK,
+  ReadyArtBlock,
+} from "@/components/community/ready-art-block";
 import { readsDatabaseWhileRendering } from "@/lib/build-without-database";
 import type { RankPeriod } from "@/lib/community/home-sections";
+import {
+  communityReadyArtFacets,
+  newestReadyArt,
+  searchReadyArt,
+} from "@/lib/community/ready-art";
+import { COMMUNITY_ART_HREF } from "@/lib/community/types";
 import { createMetadata } from "@/lib/metadata";
+import type { ReadyArtView } from "@/lib/ready-art/shared";
+import { artHref } from "../ai-art/browse";
 import {
   type AllFrom,
   type AllQuery,
@@ -21,6 +34,8 @@ import {
   allHref,
   isRanking,
   parseAllQuery,
+  readyArtBlockOf,
+  splitAroundArt,
 } from "./browse";
 
 export const metadata: Metadata = createMetadata({
@@ -82,6 +97,26 @@ function headingOf(query: AllQuery): string {
 /** Cards whose designs are in the HTML: the first row. */
 const EAGER_CARDS = 3;
 
+/**
+ * The ready-made AI art block's designs (lib/community/ready-art.ts) and
+ * how many there are in all (readyArtBlockOf says which).
+ */
+async function readyArtBlock(
+  query: AllQuery,
+): Promise<{ designs: ReadyArtView[]; total: number } | null> {
+  const kind = readyArtBlockOf(query);
+  if (!kind) return null;
+  if (kind === "matches" && query.q) {
+    const found = await searchReadyArt(query.q);
+    return { designs: found.designs.slice(0, ART_BLOCK), total: found.total };
+  }
+  const [designs, facets] = await Promise.all([
+    newestReadyArt(ART_BLOCK),
+    communityReadyArtFacets(),
+  ]);
+  return { designs, total: facets.total };
+}
+
 export default async function CommunityAllPage({
   searchParams,
 }: {
@@ -89,7 +124,13 @@ export default async function CommunityAllPage({
 }) {
   await readsDatabaseWhileRendering();
   const query = parseAllQuery(await searchParams);
-  const cards = await allCards(query);
+  const [cards, art] = await Promise.all([
+    allCards(query),
+    readyArtBlock(query),
+  ]);
+  const showArt = Boolean(art && art.designs.length > 0);
+  // The list, cut after its first rows for the AI art block.
+  const { head, tail } = splitAroundArt(cards, showArt);
   const ranked = isRanking(query);
   const link = (next: Partial<AllQuery>) => allHref(query, next);
 
@@ -160,16 +201,40 @@ export default async function CommunityAllPage({
           </h2>
         }
       >
-        {cards.length > 0 ? (
+        {head.length > 0 && (
           <ol className={GALLERY_GRID}>
-            {cards.map((card, index) => (
+            {head.map((card, index) => (
               <li key={cardKey(card)}>
                 <ItemCard card={card} eager={index < EAGER_CARDS} />
               </li>
             ))}
           </ol>
-        ) : (
-          <Empty query={query} />
+        )}
+        {cards.length === 0 && !(query.q && showArt) && <Empty query={query} />}
+        {art && showArt && (
+          <ReadyArtBlock
+            designs={art.designs}
+            divided={cards.length > 0}
+            href={
+              query.q
+                ? artHref({ category: null, q: query.q })
+                : COMMUNITY_ART_HREF
+            }
+            total={art.total}
+          />
+        )}
+        {tail.length > 0 && (
+          // The same list, carried on after the block
+          <ol
+            className={cn(GALLERY_GRID, "border-t border-[var(--hc-line)]")}
+            start={head.length + 1}
+          >
+            {tail.map((card) => (
+              <li key={cardKey(card)}>
+                <ItemCard card={card} />
+              </li>
+            ))}
+          </ol>
         )}
       </BrowseLayout>
     </CommunityContent>

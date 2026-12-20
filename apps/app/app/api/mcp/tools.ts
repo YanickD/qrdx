@@ -82,6 +82,10 @@ import {
 // The docs: search_docs and read_docs_page (./docs.ts)
 import { DOCS_MCP_INSTRUCTIONS, registerDocsTools } from "./docs";
 import {
+  ENTERPRISE_WIFI_REFUSAL,
+  isEnterpriseWifiPayload,
+} from "./enterprise-wifi";
+import {
   buildEmailPayload,
   buildGeoPayload,
   buildMecardPayload,
@@ -105,6 +109,7 @@ import {
   type QrCard,
   registerQrCard,
 } from "./qr-card";
+import { sentArguments } from "./sent-arguments";
 
 export const MCP_SERVER_INFO = { name: "qrdx", version: "1.6.0" };
 
@@ -186,7 +191,11 @@ const designLimiter = createRateLimiter({
 });
 
 /** The request an MCP tool call came in on (headers carry the API key). */
-type ToolContext = { http?: { req?: Request } };
+type ToolContext = {
+  http?: { req?: Request };
+  /** The JSON-RPC request being answered */
+  mcpReq?: { id?: unknown };
+};
 const requestOf = (ctx: ToolContext): Request | null => ctx.http?.req ?? null;
 
 /**
@@ -281,7 +290,7 @@ type GenerateInput = z.output<typeof generateInput>;
 
 const FLAT_KEYS = Object.keys(flatOptional) as (keyof typeof flatOptional)[];
 
-/** The editor link for a render: its style only, never a logo or content, like design_qr's. */
+/** The editor link for a render: its style only, never a logo or content (design_qr's also carries a web address). */
 function editorLink(style: ThemeStyles): string | null {
   const { showLogo: _logo, ...withoutLogo } = style;
   return playgroundLink(withoutLogo).url;
@@ -609,6 +618,9 @@ export function registerQrTools(
       try {
         result = await designQr(input, {
           scope: () => credentialScope(ctx),
+          // What the call sent before the schema dropped unknown options:
+          // the result names them (./design.ts, `ignored`).
+          sent: sentArguments(ctx.mcpReq?.id, "design_qr"),
         });
       } catch (error) {
         const failed = toolError(error);
@@ -685,6 +697,10 @@ export function registerQrTools(
       _meta: QR_CARD_TOOL_META,
     },
     async (input, ctx) => {
+      // A person's Wi-Fi sign-in typed out as data (./enterprise-wifi.ts).
+      if (isEnterpriseWifiPayload(input.data)) {
+        return { isError: true, content: [text(ENTERPRISE_WIFI_REFUSAL)] };
+      }
       let result: Awaited<ReturnType<typeof generateQrCode>>;
       try {
         result = await generateQrCode(input, ctx);
@@ -806,7 +822,7 @@ export function registerQrTools(
     {
       title: "Wi-Fi QR payload",
       description:
-        "Build a Wi-Fi network payload (WIFI:T:WPA;S:...;P:...;;) that phones join when scanned: WPA/WPA2 (and WPA2/WPA3 transition) networks, WPA3-only (T:SAE), WEP or open ones. WPA2/WPA3-Enterprise networks (T:WPA2-EAP with the EAP method and identity) are read by ZXing-based scanner apps, not by phone camera apps. Pass the result as `data` to generate_qr_code.",
+        "Build a Wi-Fi network payload (WIFI:T:WPA;S:...;P:...;;) that phones join when scanned: WPA/WPA2 (and WPA2/WPA3 transition) networks, WPA3-only (T:SAE), WEP or open ones, from the network's name and its shared password. Not for WPA2/WPA3-Enterprise (802.1X) networks. Pass the result as `data` to generate_qr_code.",
       inputSchema: wifiPayloadSchema,
       annotations: { ...readOnly, title: "Wi-Fi QR payload" },
     },

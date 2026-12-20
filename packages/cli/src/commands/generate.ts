@@ -1,6 +1,7 @@
 import { createReadStream } from "node:fs";
 import { extname } from "node:path";
 import * as readline from "node:readline";
+import type { Writable } from "node:stream";
 import * as p from "@clack/prompts";
 import type {
   BodyPattern,
@@ -528,7 +529,7 @@ function savedSize(
   return `${Math.round(width)}×${Math.round(height)}`;
 }
 
-function inferFormat(
+export function inferFormat(
   outputPath: string,
   format: OutputFormat | undefined
 ): OutputFormat {
@@ -971,45 +972,66 @@ export async function runGenerate(
   }
 
   // ── Generate ──────────────────────────────────────────────────────────
-  const spinner = p.spinner();
-  spinner.start("Generating QR code...");
-
   try {
-    const qrProps = buildQrProps(value as string, {
-      level,
-      body,
-      eye,
-      dot,
-      // Never asked for: only --finish sets it (flat when left out)
-      finish: flags.finish,
-      fg,
-      bg,
-      eyeColor,
-      dotColor,
-      margin,
-      size,
-      frame,
-      logo,
-    });
-
-    if (outputPath) {
-      const format = inferFormat(outputPath, flags.format);
-      await saveOutput({ ...qrProps, outputPath, format });
-      spinner.stop(
-        `${GREEN}✔${RESET}  Saved to ${TEXT}${outputPath}${RESET} ${DIM}(${savedSize(format, size, frame)})${RESET}`
-      );
-      if (format === "ico" && frame) {
-        p.log.warn("An ICO holds the code alone, so the frame was left out.");
-      }
-    } else {
-      spinner.stop("QR code ready");
-    }
+    await saveCode(
+      value as string,
+      {
+        level,
+        body,
+        eye,
+        dot,
+        // Never asked for: only --finish sets it (flat when left out)
+        finish: flags.finish,
+        fg,
+        bg,
+        eyeColor,
+        dotColor,
+        margin,
+        size,
+        frame,
+        logo,
+      },
+      outputPath,
+      inferFormat(outputPath, flags.format)
+    );
   } catch (err) {
-    spinner.error("Failed to generate QR code");
     const msg = err instanceof Error ? err.message : String(err);
     p.log.error(msg);
     process.exit(1);
   }
 
   p.outro(`${DIM}Done!${RESET}`);
+}
+
+/** One code's settings: what buildQrProps takes besides the value. */
+export type CodeSettings = Parameters<typeof buildQrProps>[1];
+
+/**
+ * Renders `value` and saves it to `outputPath` behind a spinner, then prints
+ * the saved line (generate and wifi). A failure stops the spinner and is
+ * thrown, for the caller to report.
+ */
+export async function saveCode(
+  value: string,
+  settings: CodeSettings,
+  outputPath: string,
+  format: OutputFormat,
+  output?: Writable
+): Promise<void> {
+  const spinner = p.spinner({ output });
+  spinner.start("Generating QR code...");
+  try {
+    await saveOutput({ ...buildQrProps(value, settings), outputPath, format });
+  } catch (err) {
+    spinner.error("Failed to generate QR code");
+    throw err;
+  }
+  spinner.stop(
+    `${GREEN}✔${RESET}  Saved to ${TEXT}${outputPath}${RESET} ${DIM}(${savedSize(format, settings.size, settings.frame)})${RESET}`
+  );
+  if (format === "ico" && settings.frame) {
+    p.log.warn("An ICO holds the code alone, so the frame was left out.", {
+      output,
+    });
+  }
 }

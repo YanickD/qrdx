@@ -1,8 +1,12 @@
-# Calls the webhook worker (/api/cron/webhooks) every 5 minutes, so webhook
-# retries, closed scan batches and data-sync retries go out within a few
-# minutes, and destinations created without a Web Risk answer (large
-# batches, lib/safety/recheck.ts) are looked up. Vercel Hobby only allows daily crons (apps/app/vercel.json keeps
-# that daily full run); Actions minutes are free for this public repo.
+# A backup caller of the webhook worker (/api/cron/webhooks), which sends
+# webhook retries, closed scan batches and data-sync retries, and looks up
+# destinations created without a Web Risk answer (large batches,
+# lib/safety/recheck.ts). The cron says every 5 minutes, but GitHub runs this
+# repository's schedules only 1 to 4 times a day (measured 16 Dec 2026), so
+# qrdx.dev's frequent caller is an Upstash QStash schedule that sends
+# X-QRdx-Cron: frequent every 5 minutes. Vercel only allows daily crons on
+# Hobby (apps/app/vercel.json keeps that daily full run); Actions minutes are
+# free for this public repo.
 #
 # Required secret: CRON_SECRET (Settings → Secrets and variables → Actions),
 # the same value as CRON_SECRET in the Vercel project. Until it exists, runs

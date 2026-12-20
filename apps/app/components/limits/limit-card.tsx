@@ -11,7 +11,10 @@ import {
   meterPercent,
 } from "@/app/(app)/settings/usage/_lib/meters";
 import { ProPreviewButton } from "@/components/billing/pro-preview-button";
-import { offersProPreview } from "@/components/billing/pro-preview-offer";
+import {
+  isDynamicCodeWall,
+  proOfferAt,
+} from "@/components/billing/pro-preview-offer";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import type { KnownCheckoutSurface } from "@/lib/checkout-surface";
 import { INVITE_BONUS_CODES } from "@/lib/invites/terms";
@@ -21,10 +24,13 @@ import { UpgradeButton } from "./upgrade-button";
 /**
  * One limit at 90% or more: the count against the cap, why, and the one
  * thing to do about it (upgrade, when this person can and checkout sells
- * that plan). Next to an upgrade to Pro, someone who may start a Pro
- * preview (lib/pro-preview.ts) is offered that too, except for AI
- * allowances, which a preview doesn't lift. `usageHref` adds a link to
- * Plan & usage.
+ * that plan). Next to an upgrade to Pro, someone who may start one is
+ * offered "Try Pro free" too (components/billing/pro-preview-offer.ts):
+ * where the limit is dynamic codes and it's reached, the free, no-card Pro
+ * preview (lib/pro-preview.ts; owner decision, 17 Dec 2026); at every
+ * other limit Pro lifts, Pro's free trial, which takes a card; never for
+ * AI allowances, which neither lifts. `usageHref` adds a link to Plan &
+ * usage.
  */
 export function LimitCard({
   meter,
@@ -57,11 +63,12 @@ export function LimitCard({
   // the limit too (lib/invites), said under the upgrade, never instead of it.
   const limits = usePlanLimits();
   const invite = meter.id === "dynamicCodes" && limits?.inviteOffer === true;
-  const preview = offersProPreview({
+  const offer = proOfferAt({
     preview: limits?.proPreview,
     canLift: limits?.canUpgrade === true,
     plan: upgrade?.plan,
     ai: meter.id === "aiArt" || meter.id === "aiThemes",
+    wall: isDynamicCodeWall(meter),
   });
   return (
     <div className={cn("space-y-3", className)}>
@@ -95,8 +102,12 @@ export function LimitCard({
             surface={surface}
             upgrade={upgrade}
           />
-          {preview && (
-            <ProPreviewButton onStarted={onNavigate} source={surface} />
+          {offer && (
+            <ProPreviewButton
+              offer={offer}
+              onStarted={onNavigate}
+              source={surface}
+            />
           )}
         </div>
       )}

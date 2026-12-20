@@ -150,8 +150,8 @@ npx @qrdx/cli generate "https://qrdx.dev" -o qr.png --body circle --eye rounded 
 **More**
 
 - [shadcn/ui components](https://qrdx.dev/docs/developers/shadcn): `npx shadcn@latest add @qrdx/qr-code` adds a QR code with PNG and SVG downloads, and `@qrdx/qr-code-scanner` adds a scanner. Older versions of the CLI take the full URL instead, such as `https://qrdx.dev/r/qr-code.json`.
-- [Agent skill](skills): `generate-qr` teaches coding agents to make QR codes with the CLI.
-- Plugins: the [Chrome extension](https://chromewebstore.google.com/detail/bpepiomjdoicpmbihlohodghdglkhicc) is in the Chrome Web Store. The [Figma](plugins/figma), [Raycast](plugins/raycast) and [Canva](plugins/canva) plugins and the [Adobe Express](plugins/adobe-express) add-on install from source.
+- [Agent skills](skills): `generate-qr` teaches coding agents to make QR codes with the CLI, and the others cover barcodes, dynamic codes, brand styles, scan checks, print files, bulk runs, AI art and 3D.
+- Plugins: the browser extension is in the [Chrome Web Store](https://chromewebstore.google.com/detail/bpepiomjdoicpmbihlohodghdglkhicc) and [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/qrdx-qr-code-for-this-page/), and the [Raycast extension](https://www.raycast.com/ritesh_bucha/qrdx-raycast) is in the Raycast Store. The [Figma](plugins/figma) and [Canva](plugins/canva) plugins and the [Adobe Express](plugins/adobe-express) add-on install from source.
 
 ## Self-hosting
 
@@ -174,7 +174,7 @@ QRdx earns from the paid plans on qrdx.dev (Pro and Business) and from enterpris
 ## License
 
 - The web app and everything else in this repository outside the folders below are licensed under the [GNU Affero General Public License v3.0 or later](LICENSE). If you run a modified version as a network service, you have to offer its source code to its users under the same license.
-- The React library ([`packages/qrdx`](packages/qrdx), from 0.0.47), the CLI ([`packages/cli`](packages/cli), from 0.0.5), the React Native package ([`packages/react-native`](packages/react-native)), the plugins in [`plugins/`](plugins), the agent skill in [`skills/generate-qr`](skills/generate-qr) and the shadcn/ui registry components in [`packages/docs-assets/registry/qrdx`](packages/docs-assets/registry/qrdx) are MIT-licensed, each with its own `LICENSE` file. Earlier npm releases of the library and the CLI were AGPL-3.0-or-later.
+- The React library ([`packages/qrdx`](packages/qrdx), from 0.0.47), the CLI ([`packages/cli`](packages/cli), from 0.0.5), the React Native package ([`packages/react-native`](packages/react-native)), the plugins in [`plugins/`](plugins), the agent skills in [`skills/`](skills) (each skill's folder) and the shadcn/ui registry components in [`packages/docs-assets/registry/qrdx`](packages/docs-assets/registry/qrdx) are MIT-licensed, each with its own `LICENSE` file. Earlier npm releases of the library and the CLI were AGPL-3.0-or-later.
 - The `ee/` folders ([`apps/app/ee`](apps/app/ee), [`packages/auth/ee`](packages/auth/ee)) hold business features (workspace single sign-on, the audit log, the client portal and client reports, white-label pages with custom CSS, and conversion tracking) under the QRdx Commercial License in each folder's `LICENSE.md`. You can read, test and contribute to that code; using it in production needs a written agreement with QRdx. On a self-hosted instance these features stay off unless `QRDX_EE_LICENSE` holds a valid key, which QRdx issues with the agreement, with an expiry, and which your server checks offline.
 
 [LICENSING.md](LICENSING.md) has the details.

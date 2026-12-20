@@ -27,7 +27,7 @@ PNG, WebP, GIF, BMP, ICO and TIFF output use [sharp](https://sharp.pixelplumbing
 qrdx generate <data> [options]
 ```
 
-`gen` and `g` are aliases for `generate`, and `qrdx <data>` works too.
+`gen` and `g` are aliases for `generate`, and `qrdx <data>` works too. `qrdx batch` makes a code for every row of a CSV, and `qrdx wifi` a code that joins a Wi-Fi network (both below).
 
 **Options**
 
@@ -106,8 +106,8 @@ qrdx generate "https://qrdx.dev" --frame arrow -o arrow.svg
 # "Scan me" frame
 qrdx generate "https://qrdx.dev/menu" --frame banner-bottom --frame-text "Scan for the menu" -o menu.png
 
-# Wi-Fi QR
-qrdx generate "WIFI:T:WPA;S:MyNetwork;P:MyPassword;;" -o wifi.svg
+# Wi-Fi QR: asks for the password, without showing it (see below)
+qrdx wifi --ssid "MyNetwork" -o wifi.svg
 
 # Interactive mode (TTY)
 qrdx generate
@@ -122,6 +122,23 @@ qrdx batch products.csv -o codes --format png --size 1024 --body circle
 `qrdx batch` (or `qrdx b`) reads a CSV and writes one static QR code per row into a folder, with the same columns as the free [bulk generator](https://qrdx.dev/tools/bulk). The content comes from a column named `value`, `url`, `link`, `data`, `content`, `text` or `qr` (else the first column), and file names from one named `file name`, `name`, `label`, `id`, `title` or `sku` (else `qr-00001.svg`, `qr-00002.svg` and so on). Pick others with `--value-column` and `--name-column`, by header name or column number, and use `--no-header` when the first row is a code.
 
 Every style option of `generate` applies to all the codes. The file is read as a stream and each code is written as soon as it's made, so there's no row limit; nothing is uploaded and no account is needed. Rows that can't be encoded are skipped and listed, with the reason, in `errors.csv` in the output folder. `--jobs` sets how many codes render at a time (4 for SVG, 8 for every other format by default).
+
+## Wi-Fi: a code that joins a network
+
+```bash
+qrdx wifi --ssid "Cafe Guest" -o wifi.png
+```
+
+`qrdx wifi` makes a code that phones join a Wi-Fi network from. It asks for the password in your terminal, twice, and shows nothing as you type. It never takes the password as an option or reads it from a pipe, so the password stays out of your shell history and the process list, and an AI agent that writes the command for you never sees it. For the same reason it never prints the password or the text it encodes.
+
+| Flag | Default | Description |
+|------|---------|-------------|
+| `--ssid` | | The network's name (required, at most 32 bytes) |
+| `--security` | `WPA` | `WPA` (also WPA2, and WPA2/WPA3 networks), `WEP` or `nopass` for an open network |
+| `--hidden` | | The network doesn't broadcast its name |
+| `--output` | `wifi.svg` | Output path, as for `generate` |
+
+Every style option of `generate` applies. Because it asks for the password, it needs a terminal: run from a script, a pipe or an AI agent's shell, it exits with code `1` and saves nothing. An open network has no password, so `--security nopass` runs anywhere. WPA passwords are 8 to 63 characters (or 64 hex digits); special characters (`\ ; , : "`) in the name and password are escaped for you. The image holds the password, so share it as you would the password.
 
 ## Patterns
 
@@ -155,7 +172,7 @@ Each gradient needs at least 2 stops; `offset` is a percentage from 0 to 100.
 
 ## Interactive mode
 
-When run in a TTY without an output path or data, `qrdx generate` starts a guided prompt flow: data, output path, then optional customizations (patterns, colors, frame, logo, margin). In CI (`CI=true`) or when stdin/stdout is not a TTY it never prompts.
+When run in a TTY without an output path or data, `qrdx generate` starts a guided prompt flow: data, output path, then optional customizations (patterns, colors, frame, logo, margin). In CI (`CI=true`) or when stdin/stdout is not a TTY it never prompts. `qrdx wifi` always asks for the password (except with `--security nopass`), so it needs a TTY.
 
 ## Requirements
 

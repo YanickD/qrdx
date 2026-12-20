@@ -46,6 +46,9 @@ export function typeFromSegment(segment: string): CommunityItemType | null {
 export const itemPath = (type: CommunityItemType, slug: string) =>
   `/community/${TYPE_SEGMENTS[type]}/${slug}`;
 
+/** The AI art tab: the ready-made designs (lib/community/ready-art.ts). */
+export const COMMUNITY_ART_HREF = "/community/ai-art";
+
 export interface CommunityCreator {
   /** null for official frames the database doesn't hold */
   profileId: string | null;
