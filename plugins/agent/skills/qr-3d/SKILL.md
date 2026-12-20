@@ -1,10 +1,10 @@
 ---
 name: qr-3d
-description: Get a QR code in 3D with QRdx, either as a 3D picture (the code drawn as raised blocks, a PNG or SVG for slides, sites and posts) or as a model for a 3D printer (an STL or a 3MF with a base plate and raised modules, sized in millimeters). Today both are made in the QRdx web editor, so this skill designs the code, hands over the editor link and walks the person through the download, with the right width, heights and colors for a print that scans. Use when the user says "3D QR code", "3D print a QR code", "STL of a QR code", "3MF QR code", "QR code for my 3D printer", "isometric QR code", "QR code as blocks", "raised QR code", "QR keychain, coaster, sign or plaque", or asks what size to print a 3D code.
+description: Get a QR code in 3D with QRdx, either as a 3D picture (the code drawn as raised blocks, a PNG or SVG for slides, sites and posts) or as a model for a 3D printer (an STL or a 3MF with a base plate and raised modules, sized in millimeters). Both are made in the QRdx web editor, or in code with the qrdx npm package (0.0.70 or later), so this skill designs the code, then hands over the editor link and walks the person through the download, or shows the library call, with the right width, heights and colors for a print that scans. Use when the user says "3D QR code", "3D print a QR code", "STL of a QR code", "3MF QR code", "QR code for my 3D printer", "isometric QR code", "QR code as blocks", "raised QR code", "QR keychain, coaster, sign or plaque", or asks what size to print a 3D code.
 license: MIT
-compatibility: Designing the code needs network access to the QRdx MCP server (https://mcp.qrdx.dev/mcp). The 3D files are downloaded by the person in a web browser at qrdx.dev. No account or API key.
+compatibility: Designing the code needs network access to the QRdx MCP server (https://mcp.qrdx.dev/mcp). The 3D files are downloaded by the person in a web browser at qrdx.dev, or made in code with the qrdx npm package (Node.js or a browser). No account or API key.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # QR codes in 3D
@@ -14,7 +14,7 @@ QRdx makes two 3D things from a code:
 - **A 3D picture**: the code drawn as raised blocks, saved as a PNG or SVG. It is a picture for slides, sites and posts, and it still scans.
 - **A 3D print model**: an STL or 3MF file with a base plate and raised modules, for a 3D printer.
 
-**Where they come from today.** Both are made in the QRdx web editor's Download dialog, by a person in a browser. The QRdx CLI, the MCP server and the REST API don't make 3D files, and the `qrdx` npm package as published at 0.0.69 doesn't export the 3D functions. So don't look for a flag, a tool or an endpoint, and don't write an STL yourself: design the code, hand over the editor link, and guide the download. Say plainly that the last step is theirs.
+**Where they come from.** A person makes both in the QRdx web editor's Download dialog. In code, the `qrdx` npm package makes them from version 0.0.70 on (In code, below). The QRdx CLI, the MCP server and the REST API don't make 3D files, so don't look for a flag, a tool or an endpoint, and don't write an STL yourself: design the code, then hand over the editor link and guide the download (say plainly that the last step is theirs), or, when the person is writing code, show the library call.
 
 ## Workflow
 
@@ -31,7 +31,7 @@ QRdx makes two 3D things from a code:
 
    Use plain colors with strong contrast. For a print, don't spend time on dot and eye shapes or a logo: the model doesn't carry them (see What the model holds).
 4. **Give the person the `playground_url`** from the answer, together with the link or text the code holds. The URL opens the editor with that **style**. When the content is a web address, the link can carry it too and the editor opens with it filled in. For any other content, or when `playgroundLeftOut` in the answer lists `content`, or when the editor opens on a sample code, the link didn't bring it: **Download** stays switched off until they type their link into **Website address** (or pick another type under **Change**). Without the MCP server, send them to https://qrdx.dev/playground to do both there.
-5. **Walk them through the download** (next two sections).
+5. **Walk them through the download** (next two sections), or, when the person is writing code, give them the library call (In code).
 6. **For a print, give the numbers**: the width, the module size it gives, and how far it scans from (Sizing).
 
 ## The 3D print model, in the editor
@@ -57,6 +57,25 @@ The left side of the dialog shows the model from the front with its format, widt
 5. Click the download button. The file is named `qr-code-3d.png`.
 
 In the 3D picture the corner eyes are drawn as rounded squares so that the code scans; the design itself doesn't change. The picture is not a print file.
+
+## In code
+
+The `qrdx` npm package (`npm install qrdx`, version 0.0.70 or later; earlier versions don't have these functions) makes the same files without a browser. Import them from `qrdx/core`: the plain `qrdx` entry also loads React, so in a Node script without React it fails.
+
+- `getQRAsSTL(props, { widthMm, moduleHeightMm, baseMm, raise })` returns the STL's bytes (`Uint8Array`), one solid.
+- `getQRAs3MF(props, options)` returns a promise of the 3MF's bytes, the plate and the modules in two colors.
+- `toIsometricSVGString(props, { size, height, view, raise, plate, background })` returns the 3D picture as SVG markup. In Node, `getQRAsIsometricPNG(props, options)` from `qrdx/node` returns it as PNG bytes (install `@resvg/resvg-js` next to it).
+
+```ts
+import { writeFileSync } from "node:fs";
+import { getQRAs3MF, getQRAsSTL } from "qrdx/core";
+
+const props = { value: "https://example.com/menu", fgColor: "#111111", bgColor: "#ffffff" };
+writeFileSync("qr-code.stl", getQRAsSTL(props, { widthMm: 40 }));
+writeFileSync("qr-code.3mf", await getQRAs3MF(props, { widthMm: 40 }));
+```
+
+`props` are the same design props the library's other functions take. The same width, height and base ranges apply (Sizing a print), and a value outside its range throws a `RangeError`.
 
 ## Sizing a print
 
