@@ -855,6 +855,159 @@ export function flowerAtlas(): THREE.CanvasTexture {
 }
 
 /**
+ * The flowers of tall spires, one picture each, painted in greys (the
+ * card's tone colours them): an open cup of five broad crinkled petals
+ * round a deep throat and a pale column (a hollyhock), a cluster of small
+ * five-petalled florets with pale eyes (a delphinium), two long bells
+ * hanging from the card's top with spotted throats (a foxglove), and a
+ * few closed buds on short stalks for a spire's tip. Stand the cards with
+ * their tops up (`facing(face, up)`) so the bells hang.
+ * Example: `foliageMaterial(spireAtlas(), state, "card")`.
+ */
+export function spireAtlas(): THREE.CanvasTexture {
+  return paintAtlas((context, picture, random) => {
+    if (picture === 0) {
+      // The cup's five petals, each a broad fan crinkled at its rim
+      context.save();
+      context.translate(128, 128);
+      const turn = random() * Math.PI;
+      for (let k = 0; k < 5; k++) {
+        context.save();
+        context.rotate(turn + (k / 5) * Math.PI * 2);
+        const fan = context.createRadialGradient(0, 0, 8, 0, 0, 118);
+        fan.addColorStop(0, grey(92));
+        fan.addColorStop(0.32, grey(178));
+        fan.addColorStop(0.8, grey(236));
+        fan.addColorStop(1, grey(246));
+        context.fillStyle = fan;
+        context.beginPath();
+        context.moveTo(0, 0);
+        const steps = 14;
+        for (let j = 0; j <= steps; j++) {
+          const a = -0.72 + (1.44 * j) / steps;
+          const r = 112 + 6 * Math.sin(j * 2.3 + k) - 10 * Math.abs(a) ** 2;
+          context.lineTo(Math.sin(a) * r, -Math.cos(a) * r);
+        }
+        context.closePath();
+        context.fill();
+        // Fine veins out from the throat
+        context.strokeStyle = "rgba(90,80,80,0.18)";
+        context.lineWidth = 1.4;
+        for (let v = -3; v <= 3; v++) {
+          context.beginPath();
+          context.moveTo(0, -18);
+          context.lineTo(v * 11, -96);
+          context.stroke();
+        }
+        context.restore();
+      }
+      const throat = context.createRadialGradient(0, 0, 2, 0, 0, 34);
+      throat.addColorStop(0, grey(70));
+      throat.addColorStop(1, "rgba(110,100,100,0)");
+      context.fillStyle = throat;
+      context.beginPath();
+      context.arc(0, 0, 34, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = grey(252);
+      context.beginPath();
+      context.arc(0, 0, 9, 0, Math.PI * 2);
+      context.fill();
+      context.restore();
+    } else if (picture === 1) {
+      // Florets with pale eyes, and a bud or two
+      for (const [x, y, r] of [
+        [84, 92, 50],
+        [168, 86, 46],
+        [126, 160, 52],
+        [64, 178, 34],
+        [196, 170, 36],
+      ] as const) {
+        petalHead(context, x, y, r, 5, {
+          heart: 0.3,
+          narrow: 0.58,
+          random,
+          tone: 214 + random() * 22,
+        });
+        context.fillStyle = grey(252);
+        context.beginPath();
+        context.arc(x, y, r * 0.16, 0, Math.PI * 2);
+        context.fill();
+      }
+    } else if (picture === 2) {
+      // Two bells hanging from the top, opening downwards and out
+      for (const [x, y, s] of [
+        [86, 30, 1],
+        [170, 74, 0.86],
+      ] as const) {
+        context.save();
+        context.translate(x, y);
+        context.scale(s, s);
+        context.rotate(-0.25 + random() * 0.2);
+        const bell = context.createLinearGradient(-40, 0, 40, 0);
+        bell.addColorStop(0, grey(160));
+        bell.addColorStop(0.45, grey(240));
+        bell.addColorStop(1, grey(190));
+        context.fillStyle = bell;
+        context.beginPath();
+        context.moveTo(-12, 0);
+        context.bezierCurveTo(-24, 60, -36, 110, -50, 150);
+        context.quadraticCurveTo(0, 170, 50, 146);
+        context.bezierCurveTo(34, 106, 22, 58, 12, 0);
+        context.closePath();
+        context.fill();
+        // The open mouth and its spotted throat
+        context.fillStyle = grey(206);
+        context.beginPath();
+        context.ellipse(0, 150, 46, 16, 0, 0, Math.PI * 2);
+        context.fill();
+        context.fillStyle = grey(110);
+        for (let k = 0; k < 9; k++) {
+          context.beginPath();
+          context.arc(
+            (random() - 0.5) * 50,
+            118 + random() * 34,
+            2.4 + random() * 1.6,
+            0,
+            Math.PI * 2,
+          );
+          context.fill();
+        }
+        context.restore();
+      }
+    } else {
+      // Closed buds on short stalks
+      for (const [x, y, r] of [
+        [100, 110, 26],
+        [150, 92, 22],
+        [128, 158, 30],
+        [176, 150, 18],
+      ] as const) {
+        context.strokeStyle = grey(120);
+        context.lineWidth = 4;
+        context.beginPath();
+        context.moveTo(128, 236);
+        context.quadraticCurveTo(x, y + 60, x, y + r);
+        context.stroke();
+        const shade = context.createRadialGradient(
+          x - r * 0.3,
+          y - r * 0.4,
+          2,
+          x,
+          y,
+          r * 1.3,
+        );
+        shade.addColorStop(0, grey(244));
+        shade.addColorStop(1, grey(150));
+        context.fillStyle = shade;
+        context.beginPath();
+        context.ellipse(x, y, r * 0.78, r * 1.15, 0, 0, Math.PI * 2);
+        context.fill();
+      }
+    }
+  });
+}
+
+/**
  * Cards for a clipped hedge along `path` (points on the floor, in order),
  * `high` modules tall and `wide` across: leaves on its rounded top and on
  * both sides, the sides deeper. Each card belongs to the dark module
@@ -967,7 +1120,9 @@ export function hedgeCards({
  * `count` leaves over the upper part of a squashed sphere at `centre`,
  * `radius` across and `high` tall, lit from the top and deeper underneath.
  * Each belongs to the dark module nearest it within 1.3 (`accept` narrows
- * which), so the round must stand over dark modules.
+ * which), so the round must stand over dark modules; with `pull`, a card
+ * with none near moves in towards the round's middle until it finds one
+ * (a ball on a stem keeps no holes where the floor under it is light).
  */
 export function roundCards({
   accept,
@@ -976,6 +1131,7 @@ export function roundCards({
   grid,
   high,
   leaf,
+  pull = false,
   radius,
   rand,
   tileOf,
@@ -987,6 +1143,8 @@ export function roundCards({
   grid: ModuleGrid;
   high: number;
   leaf: number;
+  /** Move a card with no dark module near in towards the middle until it finds one */
+  pull?: boolean;
   radius: number;
   rand: () => number;
   tileOf: (cell: Module) => THREE.Color;
@@ -1005,7 +1163,12 @@ export function roundCards({
       centre.y + normal.y * high,
       centre.z + normal.z * radius,
     );
-    const home = grid.nearestDark(p.x, p.z, 1.3, accept);
+    let home = grid.nearestDark(p.x, p.z, 1.3, accept);
+    for (let step = 1; pull && !home && step <= 4; step++) {
+      p.x = centre.x + normal.x * radius * (1 - step / 4);
+      p.z = centre.z + normal.z * radius * (1 - step / 4);
+      home = grid.nearestDark(p.x, p.z, 1.3, accept);
+    }
     if (!home) continue;
     const light = 0.5 + 0.5 * v;
     const index = Math.min(
