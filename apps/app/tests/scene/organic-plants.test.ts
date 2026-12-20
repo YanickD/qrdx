@@ -37,6 +37,7 @@ const PLANTS = {
   cactus: 30,
   "sikkim-tea": 50,
   himachal: 50,
+  kashmir: 50,
 } as const;
 
 describe("the plant scenes' foliage", () => {

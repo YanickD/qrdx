@@ -262,12 +262,9 @@ export const SWATCHES: Record<
     dusk: ["#662686", "#f7f1e3", "#ffe46a"],
   },
   kashmir: {
-    lake: ["#1a468e", "#f7f1e3", "#ffe462"],
-    dawn: ["#9a2a56", "#f7f1e3", "#ffe462"],
-    pine: ["#166242", "#f7f1e3", "#e0521c"],
-    saffron: ["#9a4a0e", "#f7f1e3", "#f47ab0"],
-    dusk: ["#7a308e", "#f7f1e3", "#ffe462"],
-    teal: ["#12626e", "#f7f1e3", "#e0521c"],
+    saffron: ["#a84210", "#f7f1e3", "#ffaa3a"],
+    dawn: ["#961e1e", "#f7f1e3", "#f45a4a"],
+    summer: ["#1e5a28", "#f7f1e3", "#92c858"],
   },
   goa: {
     sea: ["#145696", "#f7f1e3", "#ffe462"],

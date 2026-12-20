@@ -2027,8 +2027,8 @@
         "line": "A desert fort seen from above as a plan, drawn with the code's own squares in one colour family, the light squares its sand, with an eight-sided wall and a gold-capped round bastion at each corner round a courtyard, a palace under a gold dome and a tank of water, dunes rippling round the hill, camels and a tie-dyed cloth spread to dry; at an angle the fort stands on its hill with its bastions, palace towers and dome."
       },
       "kashmir": {
-        "name": "Kashmir lake",
-        "line": "A mountain lake seen from above, drawn with the code's own squares in one colour family, the light squares its water, with a small boat under a yellow canopy among lotus flowers, a houseboat moored beyond it, snow peaks on the far side and red-leafed trees on the near bank; at an angle the peaks rise white over the water and the trees stand on their trunks."
+        "name": "Kashmir chinars",
+        "line": "Two old chinar trees in autumn. From above it is a plain code: the squares under the crowns in the leaves' colour, the rest in the ground's. At an angle the squares pale to paving and the trees stand on them side by side: broad domed crowns of five-lobed leaves on pale, mottled trunks, the paving carpeted with fallen leaves, grass along the edges and now and then a leaf drifting down, each leaf of the crowns risen from its own square. Saffron, a deep dawn red, or summer green."
       },
       "goa": {
         "name": "Goa beach",
@@ -2415,7 +2415,8 @@
           "pine": "Pine",
           "saffron": "Saffron",
           "dusk": "Dusk",
-          "teal": "Teal"
+          "teal": "Teal",
+          "summer": "Summer green"
         },
         "goa": {
           "sea": "Sea blue",
@@ -2687,7 +2688,8 @@
           "fine": "Fine border"
         },
         "kashmir": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "goa": {
           "fine": "Fine border"
