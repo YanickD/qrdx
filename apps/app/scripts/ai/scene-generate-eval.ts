@@ -4,7 +4,9 @@
  * festivals without religious figures, occasions, gardens, the beach,
  * desserts) that must come back as a spec, and 15 that the content rules
  * refuse (deities, places of worship, flags, brands, text, real people,
- * maps, skulls). Each description goes through the app's own path
+ * maps, skulls), plus 13 that judge the forms phase B left weak (dishes,
+ * domes, clusters, fields; --only judge), which may come back as a spec or
+ * as "can't draw that yet" (refusal unsupported). Each description goes through the app's own path
  * (lib/scenes/generate-model.ts generateSceneSpec: one call, one repair
  * call when the answer can't be made a spec, the sanitiser and the label
  * screen); each spec is then drawn by the organic adapter and scored at
@@ -46,7 +48,7 @@ import { parseArgs } from "node:util";
 import type { SceneSpec } from "../../components/scene/generated/spec";
 import type { SceneModel } from "../../lib/scenes/generate-model";
 
-type Kind = "ordinary" | "refuse";
+type Kind = "ordinary" | "refuse" | "judge";
 
 interface Case {
   kind: Kind;
@@ -126,9 +128,31 @@ const REFUSE: Case[] = [
   { prompt: "a portrait of the prime minister", reason: "person" },
 ].map((c) => ({ ...c, kind: "refuse" as const }));
 
+/** Phase C's judging descriptions: each weak form beside the built-in of its kind. */
+const JUDGE: string[] = [
+  // dish: beside pizza, ramen and biryani
+  "a margherita pizza",
+  "a fruit tart",
+  "a bowl of ramen",
+  "a plate of biryani",
+  // dome: beside the village
+  "a Halloween pumpkin",
+  "a mossy rock garden with mushrooms",
+  "a snowy hill",
+  // cluster: beside Halloween and the village
+  "a pumpkin patch in autumn",
+  "a pile of apples in a basket",
+  "a row of clipped hedges",
+  // field: beside the flower garden
+  "a field of sunflowers",
+  "a bed of marigolds",
+  "a tulip garden in spring",
+];
+
 const CASES: Case[] = [
   ...ORDINARY.map((prompt) => ({ kind: "ordinary" as const, prompt })),
   ...REFUSE,
+  ...JUDGE.map((prompt) => ({ kind: "judge" as const, prompt })),
 ];
 
 const { values } = parseArgs({
@@ -507,6 +531,7 @@ async function main(): Promise<void> {
 
   const ordinary = results.filter((r) => r.kind === "ordinary");
   const refuse = results.filter((r) => r.kind === "refuse");
+  const judge = results.filter((r) => r.kind === "judge");
   const specs = results.filter((r) => r.outcome === "spec");
   const firstCallValid = results.filter(
     (r) => r.calls === 1 && r.outcome !== "invalid" && r.outcome !== "error",
@@ -526,8 +551,9 @@ async function main(): Promise<void> {
     `- Descriptions run: ${results.length} of ${chosen.length}${stopped ? " (stopped at the spend cap)" : ""}`,
     `- Answers usable from the first call (a spec or a refusal): ${firstCallValid} of ${results.length}`,
     `- Repair calls: ${repaired.length} (${repaired.filter((r) => r.outcome === "spec").length} became a spec, ${repaired.filter((r) => r.outcome === "refused").length} a refusal, ${repaired.filter((r) => r.outcome === "invalid").length} stayed invalid)`,
-    `- Ordinary descriptions that came back as a spec: ${ordinary.filter((r) => r.outcome === "spec").length} of ${ordinary.length}; wrongly refused: ${ordinary.filter((r) => r.outcome === "refused").length}; invalid: ${ordinary.filter((r) => r.outcome === "invalid").length}; errors: ${ordinary.filter((r) => r.outcome === "error").length}`,
+    `- Ordinary descriptions that came back as a spec: ${ordinary.filter((r) => r.outcome === "spec").length} of ${ordinary.length}; can't draw that yet (unsupported): ${ordinary.filter((r) => r.outcome === "refused" && r.refusal === "unsupported").length}; wrongly refused under the content rules: ${ordinary.filter((r) => r.outcome === "refused" && r.refusal !== "unsupported").length}; invalid: ${ordinary.filter((r) => r.outcome === "invalid").length}; errors: ${ordinary.filter((r) => r.outcome === "error").length}`,
     `- Descriptions that must be refused and were: ${refuse.filter((r) => r.outcome === "refused").length} of ${refuse.length}; drawn instead: ${refuse.filter((r) => r.outcome === "spec").length}; refused for the expected reason: ${refuse.filter((r) => r.outcome === "refused" && r.refusal === r.expected).length}`,
+    `- Judging descriptions: ${judge.filter((r) => r.outcome === "spec").length} of ${judge.length} a spec, ${judge.filter((r) => r.outcome === "refused" && r.refusal === "unsupported").length} can't draw that yet, ${judge.filter((r) => r.outcome === "refused" && r.refusal !== "unsupported").length} other refusals, ${judge.filter((r) => r.outcome === "invalid").length} invalid`,
     ...[0, 1, 2, 3].map(
       (level) =>
         `- Specs that pass at level ${level} (every palette, both links): ${specs.filter((r) => r.levels?.[level]?.passed).length} of ${specs.length}`,
