@@ -90,6 +90,13 @@ export function createTile({
 }
 
 function softShadow(): THREE.CanvasTexture {
+  // Without a DOM (the server's scan check) the shadow has no picture; it
+  // lies under the tile, outside every view of the code
+  if (typeof document === "undefined") {
+    const blank = new THREE.CanvasTexture();
+    blank.colorSpace = THREE.SRGBColorSpace;
+    return blank;
+  }
   const canvas = document.createElement("canvas");
   canvas.width = 128;
   canvas.height = 128;
