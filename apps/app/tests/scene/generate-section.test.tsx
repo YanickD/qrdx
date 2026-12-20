@@ -8,6 +8,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { LocalCheckTools } from "@/components/scene/generate/local-check";
 import type { SceneSpec } from "@/components/scene/generated/spec";
 import { SCENE_GENERATE_PER_MONTH } from "@/lib/plan-allowances";
 import type {
@@ -499,19 +500,19 @@ describe("generateErrorFor", () => {
 describe("the page's local check", () => {
   const tools = (scoreAt: (safety: number, colour: string) => number) => {
     const built: number[] = [];
-    return {
-      built,
-      tools: {
-        build: (_id: string, _spec: SceneSpec, safety: number) => {
-          built.push(safety);
-          return { id: `gen:x`, key: `s${safety}` } as never;
-        },
-        pixels: (definition: { key: string }, _link: string, colour: string) =>
-          ({ colour, key: definition.key }) as never,
-        score: async (pixels: { colour: string; key: string }) =>
-          scoreAt(Number(pixels.key.slice(1)), pixels.colour),
+    // The stub's "pixels" are only the palette and the level's key
+    const stub = (pixels: unknown) => pixels as { colour: string; key: string };
+    const t: LocalCheckTools = {
+      build: (_id, _spec, safety) => {
+        built.push(safety);
+        return { id: "gen:x", key: `s${safety}` } as never;
       },
+      pixels: (definition, _link, colour) =>
+        ({ colour, key: definition.key }) as never,
+      score: async (pixels) =>
+        scoreAt(Number(stub(pixels).key.slice(1)), stub(pixels).colour),
     };
+    return { built, tools: t };
   };
   const base = {
     colour: "p0",
