@@ -165,7 +165,6 @@ describe("the scenes' ids", () => {
     expect([...SCENE_IDS]).toEqual(Object.keys(SCENES));
     expect([...SCENE_IDS]).toEqual([
       "flowers",
-      "tree",
       "village",
       "cake",
       "lighthouse",
@@ -189,9 +188,7 @@ describe("the scenes' ids", () => {
       "halloween",
       "wedding",
       "balloons",
-      "maple",
       "monsoon",
-      "blossom",
       "beach",
       "sunflower",
       "lotus",
@@ -225,8 +222,19 @@ describe("the scenes' ids", () => {
   });
 
   it("refuse anything else", () => {
-    // The first round's scenes are gone; their share links open the village
-    for (const value of ["", "rooftops", "Village", "toString", null, 1]) {
+    // The first round's scenes are gone; their share links open the village.
+    // So are the pixel tree, maple and blossom, which seasons covers
+    for (const value of [
+      "",
+      "rooftops",
+      "tree",
+      "maple",
+      "blossom",
+      "Village",
+      "toString",
+      null,
+      1,
+    ]) {
       expect(isSceneId(value), String(value)).toBe(false);
     }
   });
@@ -357,17 +365,34 @@ describe("the combination in the query", () => {
   it("counts its combinations from the lists", () => {
     const plain = HERO_IDS.filter(isPlainHero).length;
     expect(plain).toBe(PLAIN_HEROES.length);
+    // The leafy scenes bring their own light and air
     const weather = HERO_IDS.filter(hasOwnWeather);
-    expect(weather).toEqual(["village", "pizza", "diwali", "seasons"]);
+    expect(weather).toEqual([
+      "flowers",
+      "village",
+      "pizza",
+      "diwali",
+      "bonsai",
+      "onam",
+      "monsoon",
+      "cactus",
+      "banyan",
+      "kashmir",
+      "sikkim-tea",
+      "himachal",
+      "seasons",
+    ]);
+    // Their own looks: 3 each, 4 seasons
+    const choices = weather.map((id) => HERO_CHOICES[id].colours.length);
+    expect(choices).toEqual([3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4]);
     // Every other scene: 6 palettes, 3 frames, 3 lights, 5 skies, 6 backdrops.
     // A plain one: 6 palettes, 1 frame, 6 backdrops.
     // One in the organic look brings its own weather and offers its own
-    // looks, 1 frame and 6 backdrops: 3 villages, 3 pizzas, 3 Diwali
-    // rangolis, 4 seasons.
+    // looks, 1 frame and 6 backdrops.
     expect(COMBINATION_COUNT).toBe(
       (HERO_IDS.length - plain - weather.length) * 6 * 3 * 3 * 5 * 6 +
         plain * 6 * 6 +
-        (3 + 3 + 3 + 4) * 6,
+        (3 + 3 + 3 + 3 + 3 + 3 + 3 + 3 + 3 + 3 + 3 + 3 + 4) * 6,
     );
   });
 });

@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { paintTexture } from "./parts";
 
 // Instanced soft cards (petals, leaves, needles, snow) for the scenes built
-// of thousands of small pieces (flowers.ts, tree.ts): one InstancedMesh per
+// of thousands of small pieces (through piece-kit.ts): one InstancedMesh per
 // kind and role. Each card has two poses: a tidy one, inside its module's
 // square (checked here, and by the top-view test), which it takes as the
 // code faces you; and a lush one at an angle, bigger and spilling over its
