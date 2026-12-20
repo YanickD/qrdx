@@ -737,7 +737,7 @@ export function paperLanternGeometry(
   ribs = 12,
   squash = 0.82,
 ): THREE.BufferGeometry {
-  const rings = 12;
+  const rings = 9;
   const globe: [number, number][] = [];
   for (let k = 0; k <= rings; k++) {
     const b = (k / rings) * Math.PI;
@@ -773,7 +773,7 @@ export function paperLanternGeometry(
         [0.21, 0.36],
         [0, 0.38],
       ],
-      16,
+      12,
     ),
     latheBody(
       [
@@ -782,7 +782,7 @@ export function paperLanternGeometry(
         [0.2, top + 0.04],
         [0, top + 0.05],
       ],
-      16,
+      12,
     ),
     // The loop it hangs by
     new THREE.TorusGeometry(0.07, 0.018, 5, 10).translate(0, top + 0.12, 0),
@@ -1463,7 +1463,7 @@ function joinPlain(
  * a piece can have parts in different materials and still be one
  * instanced mesh. With `colour`, every part must have a `color` attribute.
  */
-function groupsOf(
+export function groupsOf(
   parts: readonly THREE.BufferGeometry[],
   colour = false,
 ): THREE.BufferGeometry {

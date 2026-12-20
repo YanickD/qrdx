@@ -126,9 +126,6 @@ export const SWATCHES: Record<
     crimson: ["#9a1a1e", "#f7f1e3", "#ffdc70"],
     amber: ["#703a06", "#f7f1e3", "#d0202a"],
     jade: ["#126a44", "#f7f1e3", "#d0202a"],
-    plum: ["#662260", "#f7f1e3", "#d0202a"],
-    indigo: ["#2a348a", "#f7f1e3", "#d0202a"],
-    rosewood: ["#7a2e2a", "#f7f1e3", "#ffdc70"],
   },
   halloween: {
     pumpkin: ["#8a3c08", "#f7f1e3", "#e06a10"],

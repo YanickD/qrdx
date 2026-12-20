@@ -293,11 +293,11 @@ export const HERO_CHOICES = {
     },
   },
   lunar: {
-    colours: ["crimson", "amber", "jade", "plum", "indigo", "rosewood"],
-    frames: ["fine"],
+    colours: ["crimson", "amber", "jade"],
+    frames: ["plain"],
     defaults: {
       colour: "crimson",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -643,7 +643,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "balloons",
   "eid",
   "halloween",
-  "lunar",
   "beach",
   "sunflower",
   "bengaluru",
@@ -698,6 +697,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "ramen",
   "holi",
   "pongal",
+  "lunar",
   "burger",
   "sweets",
 ];

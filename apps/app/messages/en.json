@@ -1972,7 +1972,7 @@
       },
       "lunar": {
         "name": "Lunar New Year",
-        "line": "Three paper lanterns hanging in a row, seen from above, drawn with the code's own squares in one family, each a pale red disc in gores round a gold knot under the bar they hang from, with small lanterns on posts, plum blossoms, gold ingots, mandarins and coins round them, and a lantern in each finder eye. At an angle the lanterns hang at three heights from a bar on two poles, each with a dark cap above and below and a tassel under it."
+        "line": "A Lunar New Year table under paper lanterns. From above it is a plain code: the squares under the table in the look's deep colour, the rest a shade apart. At an angle the squares pale to paving with a round red rug of gold coins and clouds, and on it a red lacquer table with a bamboo steamer of dumplings, a plate of mandarins, a teapot and red envelopes. Two plum trees in blossom stand in the side finder eyes with strings of firecrackers hanging from them, big red lanterns hang on a cord between them, a bowl of mandarins and gold ingots sits in the back eye, and small lanterns, envelopes, oranges and ingots lie about. With motion on the lanterns glow and sway and blossom drifts down. Crimson, amber or jade."
       },
       "halloween": {
         "name": "Halloween pumpkins",
@@ -2621,7 +2621,8 @@
           "plain": "Plain floor"
         },
         "lunar": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "halloween": {
           "fine": "Fine border"

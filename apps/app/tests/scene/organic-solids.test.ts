@@ -11,6 +11,7 @@ import { CHAI_IDS } from "@/components/scene/scenes/chai";
 import { DIWALI_IDS } from "@/components/scene/scenes/diwali";
 import { DOSA_IDS } from "@/components/scene/scenes/dosa";
 import { HOLI_IDS } from "@/components/scene/scenes/holi";
+import { LUNAR_IDS } from "@/components/scene/scenes/lunar";
 import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
 import { PIZZA_IDS } from "@/components/scene/scenes/pizza";
 import { PONGAL_IDS } from "@/components/scene/scenes/pongal";
@@ -42,8 +43,9 @@ const REACH = 1.5;
  * on the short link (249 on the pizza, 971 in the village, 90 at Diwali,
  * 27 on the samosa tray, 86 round the cake, 36 round the chai, 37 round
  * the biryani, 27 on the dosa's leaf, 34 in and round the ramen, 26 round
- * the burger, 48 on and round the thali of sweets), so a set gone missing
- * drops below it.
+ * the burger, 48 on and round the thali of sweets, 80 round the Holi
+ * plate, 70 round the Pongal pot, 72 round the Lunar New Year table), so a
+ * set gone missing drops below it.
  */
 const SCENES_WITH_SOLIDS = [
   { id: "pizza", looks: PIZZA_IDS, fewest: 200 },
@@ -59,6 +61,7 @@ const SCENES_WITH_SOLIDS = [
   { id: "sweets", looks: SWEETS_IDS, fewest: 38 },
   { id: "holi", looks: HOLI_IDS, fewest: 64 },
   { id: "pongal", looks: PONGAL_IDS, fewest: 56 },
+  { id: "lunar", looks: LUNAR_IDS, fewest: 58 },
 ] as const;
 
 for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {

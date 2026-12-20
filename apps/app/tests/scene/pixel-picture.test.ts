@@ -21,7 +21,6 @@ import { jaipurSubject } from "@/components/scene/scenes/jaipur";
 import { lighthouseSubject } from "@/components/scene/scenes/lighthouse";
 import { londonSubject } from "@/components/scene/scenes/london";
 import { lotusSubject } from "@/components/scene/scenes/lotus";
-import { lunarSubject } from "@/components/scene/scenes/lunar";
 import { mumbaiSubject } from "@/components/scene/scenes/mumbai";
 import { newYorkSubject } from "@/components/scene/scenes/new-york";
 import { parisSubject } from "@/components/scene/scenes/paris";
@@ -52,7 +51,6 @@ const SUBJECTS: PixelSubject[] = [
   balloonsSubject,
   eidSubject,
   halloweenSubject,
-  lunarSubject,
   beachSubject,
   sunflowerSubject,
   bengaluruSubject,
