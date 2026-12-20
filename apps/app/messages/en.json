@@ -1900,7 +1900,7 @@
       },
       "cake": {
         "name": "Celebration cake",
-        "line": "A three-tier cake seen from above, drawn with the code's own squares in one family of glaze, the light squares its icing, with a piped ring round each tier, berries, sugar pearls and candles on top, macarons on the cloth and a small iced cake in each finder eye. At an angle the tiers stand one on another with fondant sides."
+        "line": "A celebration cake. From straight above it is a plain code: the squares under the cake in the icing's deep colour, the rest a shade apart. At an angle the squares pale to stone and a checked cloth lies on them with a white cake stand in the middle: three round tiers, each narrower, iced and glazed with drips, a piped border round each tier's foot, rosettes of cream round each top edge and berries heaped on the top, a cupcake in each finder eye, and macarons, strawberries, berries and mint leaves on the cloth. As it turns, the cloth, the stand and the tiers fold down into the code and every rosette, berry and macaron settles onto its square."
       },
       "flowers": {
         "name": "Flower dome",
@@ -2599,7 +2599,8 @@
           "plain": "Plain floor"
         },
         "cake": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "flowers": {
           "fine": "Fine border"

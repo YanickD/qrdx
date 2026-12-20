@@ -736,6 +736,77 @@ export function frostingTexture(
   });
 }
 
+/**
+ * A cake tier's icing, laid out for `latheBody(roundedDiscProfile(...))`:
+ * that lathe runs its v from the foot's middle (0) up the side (about
+ * 0.125 at the foot's edge to 0.875 at the top edge, most of the height in
+ * the middle) and over the top to its middle (1). `base` and `light` paint
+ * the icing with soft palette-knife sweeps round the turn; `drip` glazes
+ * the top and runs down the upper side in rounded drips of mixed length.
+ * Example: `tierTexture({ base: "#f2b0c2", light: "#fcdbe4", drip: "#a8183a" })`.
+ */
+export function tierTexture({
+  base,
+  drip,
+  light,
+}: {
+  base: string;
+  drip?: string;
+  light: string;
+}): THREE.CanvasTexture {
+  return paintTexture(512, 256, (context) => {
+    const random = painter(61);
+    context.fillStyle = base;
+    context.fillRect(0, 0, 512, 256);
+    for (let k = 0; k < 44; k++) {
+      context.strokeStyle = light;
+      context.globalAlpha = 0.14 + random() * 0.22;
+      context.lineWidth = 4 + random() * 9;
+      const y = 36 + random() * 210;
+      const x = random() * 512;
+      context.beginPath();
+      context.moveTo(x - 90, y);
+      context.quadraticCurveTo(
+        x,
+        y + (random() - 0.5) * 10,
+        x + 90 + random() * 80,
+        y + (random() - 0.5) * 6,
+      );
+      context.stroke();
+    }
+    context.globalAlpha = 1;
+    if (!drip) return;
+    // The glaze over the top and the rim, then drips down the side (canvas
+    // y 32 is the top edge; y 96 about three quarters of the way up)
+    context.fillStyle = drip;
+    context.fillRect(0, 0, 512, 42);
+    let x = -6;
+    while (x < 512) {
+      const width = 9 + random() * 15;
+      const length = 30 + random() * 66;
+      context.beginPath();
+      context.moveTo(x, 38);
+      context.lineTo(x + width, 38);
+      context.lineTo(x + width, 38 + length - width / 2);
+      context.arc(
+        x + width / 2,
+        38 + length - width / 2,
+        width / 2,
+        0,
+        Math.PI,
+      );
+      context.closePath();
+      context.fill();
+      x += width * (0.75 + random() * 0.7);
+    }
+    // A wet sheen along the glaze
+    context.fillStyle = "#ffffff";
+    context.globalAlpha = 0.14;
+    context.fillRect(0, 44, 512, 3);
+    context.globalAlpha = 1;
+  });
+}
+
 /** A woven cloth or mat in two colours: soft checks with a fine weave (a table mat, a napkin). */
 export function clothTexture(
   a: string,
@@ -1102,6 +1173,73 @@ export function standGeometry(
 }
 
 /**
+ * A cake tier's profile for `latheBody`: a straight side `height` tall,
+ * its top edge rounded by `round` and its foot just eased, so a stack of
+ * them reads as iced tiers (the solids' `roundedDiscProfile` bulges its
+ * whole side in a half ellipse, which on a tall tier reads as a cushion).
+ * It has the same nine points as `roundedDiscProfile`, so `tierTexture`
+ * lies on it the same way: v 0.125 at the foot's edge, 0.625 where the
+ * top edge starts to round, 0.875 at the top edge, 1 at the top's middle.
+ */
+export function tierProfile(
+  radius: number,
+  height: number,
+  round: number,
+): [number, number][] {
+  const r = Math.min(round, height / 3, radius / 3);
+  return [
+    [0, 0],
+    [radius - r * 0.25, 0],
+    [radius, r * 0.3],
+    [radius, height * 0.35],
+    [radius, height * 0.62],
+    [radius, height - r],
+    [radius - r * 0.3, height - r * 0.3],
+    [radius - r, height],
+    [0, height],
+  ];
+}
+
+/**
+ * A ring of piped beads lying flat (the shell border round a cake tier's
+ * foot or top edge, a pie's crimp): `count` soft beads round a circle
+ * `radius` across, each `bead` thick, nestling a little into what it
+ * stands on (y = 0).
+ * Example: `new THREE.Mesh(beadRingGeometry({ radius: 7, bead: 0.36, count: 58 }), cream)`.
+ */
+export function beadRingGeometry({
+  bead,
+  count,
+  radius,
+}: {
+  bead: number;
+  count: number;
+  radius: number;
+}): THREE.BufferGeometry {
+  const geometry = new THREE.TorusGeometry(radius, bead, 10, count * 8);
+  geometry.rotateX(-Math.PI / 2);
+  const position = geometry.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i);
+    const y = position.getY(i);
+    const z = position.getZ(i);
+    const a = Math.atan2(z, x);
+    const cx = Math.cos(a) * radius;
+    const cz = Math.sin(a) * radius;
+    // Fullest in each bead's middle, pinched between beads
+    const f = 0.6 + 0.4 * Math.abs(Math.cos((a * count) / 2)) ** 0.7;
+    position.setXYZ(
+      i,
+      cx + (x - cx) * f,
+      y * f + bead * 0.75,
+      cz + (z - cz) * f,
+    );
+  }
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/**
  * A heap (rice in a pot, a mound of sweets, a dome of frosting): a smooth
  * round dome `radius` wide and `height` tall, lumpy by `lumps` (a share of
  * its height), its UVs running round it (u) and from its foot to its top
@@ -1378,6 +1516,103 @@ export function ballGeometry(
   return geometry;
 }
 
+/**
+ * A strawberry lying on its side, about 1 long: a plump cone with pale
+ * seeds and a green leafy cap, coloured per vertex (give it a white tone).
+ */
+export function strawberryGeometry(): THREE.BufferGeometry {
+  const body = new THREE.SphereGeometry(0.5, 28, 20);
+  const position = body.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i);
+    const y = position.getY(i);
+    const z = position.getZ(i);
+    // Narrow to a soft tip below, broad shoulders under the cap
+    const f = 0.42 + 0.58 * ((y + 0.5) / 1) ** 0.55;
+    position.setXYZ(i, x * f * 0.95, y * 1.05, z * f * 0.95);
+  }
+  body.computeVertexNormals();
+  const cap = new THREE.CircleGeometry(0.34, 10);
+  const rim = cap.attributes.position as THREE.BufferAttribute;
+  for (let i = 1; i < rim.count; i++) {
+    const a = Math.atan2(rim.getY(i), rim.getX(i));
+    const r = 0.34 * (0.55 + 0.45 * Math.abs(Math.cos(a * 2.5)));
+    rim.setXYZ(i, Math.cos(a) * r, Math.sin(a) * r, 0);
+  }
+  cap.rotateX(-Math.PI / 2).translate(0, 0.53, 0);
+  cap.computeVertexNormals();
+  const merged = mergeParts(body, cap);
+  const at = merged.attributes.position as THREE.BufferAttribute;
+  const colour = new Float32Array(at.count * 3);
+  const red = new THREE.Color(0xd8_1e_2c);
+  const deep = new THREE.Color(0x9a_10_1c);
+  const seed = new THREE.Color(0xf6_d8_7a);
+  const leaf = new THREE.Color(0x3e_7a_24);
+  const c = new THREE.Color();
+  for (let i = 0; i < at.count; i++) {
+    const x = at.getX(i);
+    const y = at.getY(i);
+    const z = at.getZ(i);
+    const speck = Math.sin(x * 61 + y * 37) * Math.sin(z * 53 - y * 29);
+    if (y > 0.5) c.copy(leaf);
+    else if (speck > 0.82) c.copy(seed);
+    else c.copy(red).lerp(deep, Math.max(0, -y) * 0.8);
+    colour.set([c.r, c.g, c.b], i * 3);
+  }
+  merged.setAttribute("color", new THREE.BufferAttribute(colour, 3));
+  // On its side, its tip towards +x
+  merged.rotateZ(Math.PI / 2 - 0.2).translate(0, 0.42, 0);
+  return merged;
+}
+
+/**
+ * A macaron, about 1 across and 0.6 tall: two domed shells and a paler
+ * filling, coloured per vertex (shells 0.8 grey, filling white), so its
+ * tone is the filling and the shells a shade deeper.
+ */
+export function macaronGeometry(): THREE.BufferGeometry {
+  // Each shell's profile runs from its foot's middle round its outside to its top's middle
+  const lower = latheBody(
+    [
+      [0, 0],
+      [0.28, 0.01],
+      [0.44, 0.06],
+      [0.5, 0.14],
+      [0.48, 0.2],
+      [0.4, 0.24],
+      [0, 0.24],
+    ],
+    28,
+  );
+  const filling = new THREE.CylinderGeometry(0.43, 0.43, 0.1, 28).translate(
+    0,
+    0.29,
+    0,
+  );
+  const upper = latheBody(
+    [
+      [0, 0],
+      [0.4, 0],
+      [0.48, 0.04],
+      [0.5, 0.1],
+      [0.44, 0.18],
+      [0.28, 0.23],
+      [0, 0.24],
+    ],
+    28,
+  ).translate(0, 0.34, 0);
+  const merged = mergeParts(lower, filling, upper);
+  const at = merged.attributes.position as THREE.BufferAttribute;
+  const colour = new Float32Array(at.count * 3);
+  for (let i = 0; i < at.count; i++) {
+    const y = at.getY(i);
+    const v = y > 0.235 && y < 0.345 ? 1 : 0.8;
+    colour.set([v, v, v], i * 3);
+  }
+  merged.setAttribute("color", new THREE.BufferAttribute(colour, 3));
+  return merged;
+}
+
 /** A coil of fried batter (a jalebi): a thick lumpy tube in a flat spiral of two and a half turns, about 1 across. */
 export function coilGeometry(): THREE.BufferGeometry {
   const points: THREE.Vector3[] = [];
@@ -1419,7 +1654,7 @@ export function eggHalfGeometry(): THREE.BufferGeometry {
   geometry.rotateX(Math.PI).scale(0.66, 0.5, 0.5).translate(0, 0.25, 0);
   const cap = new THREE.CircleGeometry(0.5, 24).rotateX(-Math.PI / 2);
   cap.scale(0.66, 1, 0.5).translate(0, 0.25, 0);
-  const merged = mergeTwo(geometry, cap);
+  const merged = mergeParts(geometry, cap);
   const position = merged.attributes.position as THREE.BufferAttribute;
   const colour = new Float32Array(position.count * 3);
   const white = new THREE.Color(0xff_fb_f2);
@@ -1439,16 +1674,13 @@ export function eggHalfGeometry(): THREE.BufferGeometry {
   return merged;
 }
 
-/** Two non-indexed or indexed geometries with positions and normals as one (no other attributes). */
-function mergeTwo(
-  a: THREE.BufferGeometry,
-  b: THREE.BufferGeometry,
-): THREE.BufferGeometry {
-  const parts = [a.toNonIndexed(), b.toNonIndexed()];
+/** Geometries (indexed or not) as one, positions and normals only (no other attributes); each keeps its smooth normals. */
+function mergeParts(...parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
   const positions: number[] = [];
   const normals: number[] = [];
-  for (const part of parts) {
-    part.computeVertexNormals();
+  for (const one of parts) {
+    if (!one.attributes.normal) one.computeVertexNormals();
+    const part = one.toNonIndexed();
     positions.push(
       ...(part.attributes.position as THREE.BufferAttribute).array,
     );
@@ -1483,7 +1715,7 @@ export function chilliGeometry(): THREE.BufferGeometry {
     6,
     6,
   );
-  const merged = mergeTwo(pod, stalk);
+  const merged = mergeParts(pod, stalk);
   const position = merged.attributes.position as THREE.BufferAttribute;
   const colour = new Float32Array(position.count * 3);
   const green = new THREE.Color(0x3a_6a_1e);

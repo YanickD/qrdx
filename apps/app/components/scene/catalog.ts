@@ -116,18 +116,11 @@ export const HERO_CHOICES = {
     defaults: { colour: "mixed", frame: "plain", light: "day", sky: "none" },
   },
   cake: {
-    colours: [
-      "chocolate",
-      "berry",
-      "blueberry",
-      "pistachio",
-      "caramel",
-      "plum",
-    ],
-    frames: ["fine"],
+    colours: ["chocolate", "berry", "pistachio"],
+    frames: ["plain"],
     defaults: {
       colour: "chocolate",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -682,7 +675,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "lotus",
   "maple",
   "flowers",
-  "cake",
   "holi",
   "lighthouse",
   "balloons",
@@ -743,6 +735,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "diwali",
   "seasons",
   "samosa",
+  "cake",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 

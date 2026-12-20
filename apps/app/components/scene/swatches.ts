@@ -24,12 +24,9 @@ export const SWATCHES: Record<
     slate: ["#3c4a66", "#f7f1e3", "#24602a"],
   },
   cake: {
-    chocolate: ["#6a3418", "#f7f1e3", "#f8c8d0"],
-    berry: ["#8e1c3a", "#f7f1e3", "#ffeed8"],
-    blueberry: ["#34388a", "#f7f1e3", "#dcd8fa"],
-    pistachio: ["#3e6a2e", "#f7f1e3", "#dceec8"],
-    caramel: ["#9a5a0c", "#f7f1e3", "#ffe8c0"],
-    plum: ["#66246a", "#f7f1e3", "#f0d4f4"],
+    chocolate: ["#44200f", "#f7f1e3", "#5a1022"],
+    berry: ["#5e152c", "#f7f1e3", "#1f3a24"],
+    pistachio: ["#2e3e13", "#f7f1e3", "#5a1422"],
   },
   flowers: {
     rose: ["#9a1c48", "#f7f1e3", "#ffb0c8"],

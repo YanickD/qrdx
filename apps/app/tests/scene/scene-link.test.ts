@@ -360,6 +360,7 @@ describe("the combination in the query", () => {
     const weather = HERO_IDS.filter(hasOwnWeather);
     expect(weather).toEqual([
       "village",
+      "cake",
       "samosa",
       "pizza",
       "diwali",
@@ -368,12 +369,12 @@ describe("the combination in the query", () => {
     // Every other scene: 6 palettes, 3 frames, 3 lights, 5 skies, 6 backdrops.
     // A plain one: 6 palettes, 1 frame, 6 backdrops.
     // One in the organic look brings its own weather and offers its own
-    // looks, 1 frame and 6 backdrops: 3 villages, 3 trays of samosas,
-    // 3 pizzas, 3 Diwali rangolis, 4 seasons.
+    // looks, 1 frame and 6 backdrops: 3 villages, 3 cakes, 3 trays of
+    // samosas, 3 pizzas, 3 Diwali rangolis, 4 seasons.
     expect(COMBINATION_COUNT).toBe(
       (HERO_IDS.length - plain - weather.length) * 6 * 3 * 3 * 5 * 6 +
         plain * 6 * 6 +
-        (3 + 3 + 3 + 3 + 4) * 6,
+        (3 + 3 + 3 + 3 + 3 + 4) * 6,
     );
   });
 });
