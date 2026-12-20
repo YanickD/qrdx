@@ -19,7 +19,7 @@ import type { SceneSpec } from "./spec";
 export class GeneratedSceneNotBuiltError extends Error {
   constructor() {
     super(
-      "Generated scenes can't be drawn yet: the adapter from a scene spec to the scenes' kit (components/scene/generated/kit-adapter.ts) isn't built.",
+      "Generated scenes are not built yet: the adapter from a scene spec to the scenes' kit (components/scene/generated/kit-adapter.ts) isn't written.",
     );
     this.name = "GeneratedSceneNotBuiltError";
   }
