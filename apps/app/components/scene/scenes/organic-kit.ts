@@ -770,24 +770,120 @@ export function trunkGeometry({
   return geometry;
 }
 
-/** A tapering limb from one point to another (a branch showing in a crown's gaps). */
+/** A tube along a curve, its radius easing from `r0` to `r1`, its end capped round. */
+function taperedTube(
+  curve: THREE.Curve<THREE.Vector3>,
+  r0: number,
+  r1: number,
+  segments = 12,
+  sides = 7,
+): THREE.BufferGeometry {
+  const frames = curve.computeFrenetFrames(segments, false);
+  const positions: number[] = [];
+  const uvs: number[] = [];
+  const index: number[] = [];
+  const p = new THREE.Vector3();
+  for (let i = 0; i <= segments; i++) {
+    const u = i / segments;
+    curve.getPointAt(u, p);
+    // Thick at the foot, thinning fast, then slowly
+    const r = r1 + (r0 - r1) * (1 - u) ** 1.6;
+    const n = frames.normals[i] as THREE.Vector3;
+    const b = frames.binormals[i] as THREE.Vector3;
+    for (let j = 0; j <= sides; j++) {
+      const a = (j / sides) * Math.PI * 2;
+      positions.push(
+        p.x + r * (Math.cos(a) * n.x + Math.sin(a) * b.x),
+        p.y + r * (Math.cos(a) * n.y + Math.sin(a) * b.y),
+        p.z + r * (Math.cos(a) * n.z + Math.sin(a) * b.z),
+      );
+      uvs.push(j / sides, u * 2);
+    }
+  }
+  for (let i = 0; i < segments; i++) {
+    for (let j = 0; j < sides; j++) {
+      const a = i * (sides + 1) + j;
+      const b = a + sides + 1;
+      index.push(a, b, a + 1, b, b + 1, a + 1);
+    }
+  }
+  // A round tip, so a limb's end never shows as a cut rod
+  const tip = positions.length / 3;
+  curve.getPointAt(1, p);
+  const t = curve.getTangentAt(1);
+  positions.push(p.x + t.x * r1, p.y + t.y * r1, p.z + t.z * r1);
+  uvs.push(0.5, 2);
+  for (let j = 0; j < sides; j++) {
+    const a = segments * (sides + 1) + j;
+    index.push(a, tip, a + 1);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/**
+ * A branch from one point to another, as a tree grows one: it leaves its
+ * foot steeply, sweeps out in a curve and ends round inside its spray,
+ * tapering all the way, with a short fork turned up off its outer half
+ * (none when `fork` is 0). Never a straight rod.
+ * Example: `limb(new THREE.Vector3(0, 12, 0), new THREE.Vector3(6, 19, 2), 0.6, 0.18, bark)`.
+ */
 export function limb(
   from: THREE.Vector3,
   to: THREE.Vector3,
   r0: number,
   r1: number,
   material: THREE.Material,
+  fork = 0.45,
 ): THREE.Mesh {
-  const length = from.distanceTo(to);
-  const mesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(r1, r0, length, 7, 1, true),
-    material,
+  const rise = Math.max(0.5, to.y - from.y);
+  const out = new THREE.Vector3(to.x - from.x, 0, to.z - from.z);
+  // Steep from its foot, then out over its last half
+  const curve = new THREE.CubicBezierCurve3(
+    from.clone(),
+    from
+      .clone()
+      .addScaledVector(out, 0.12)
+      .add(new THREE.Vector3(0, rise * 0.55, 0)),
+    from
+      .clone()
+      .lerp(to, 0.62)
+      .add(new THREE.Vector3(0, rise * 0.22, 0)),
+    to.clone(),
   );
-  mesh.position.copy(from).lerp(to, 0.5);
-  mesh.quaternion.setFromUnitVectors(
-    new THREE.Vector3(0, 1, 0),
-    to.clone().sub(from).normalize(),
-  );
+  const mesh = new THREE.Mesh(taperedTube(curve, r0, r1), material);
+  if (fork > 0) {
+    // A fork off its outer half, rising and turned to one side of the limb
+    const at = curve.getPointAt(0.58);
+    const side = new THREE.Vector3(-out.z, 0, out.x).normalize();
+    const length = from.distanceTo(to) * fork;
+    const end = at
+      .clone()
+      .addScaledVector(out.clone().normalize(), length * 0.45)
+      .addScaledVector(side, length * 0.55)
+      .add(new THREE.Vector3(0, length * 0.65, 0));
+    const twig = new THREE.QuadraticBezierCurve3(
+      at,
+      at
+        .clone()
+        .lerp(end, 0.5)
+        .add(new THREE.Vector3(0, length * 0.15, 0)),
+      end,
+    );
+    const branch = new THREE.Mesh(
+      taperedTube(twig, r1 + (r0 - r1) * 0.35, r1 * 0.6, 6, 6),
+      material,
+    );
+    branch.castShadow = true;
+    mesh.add(branch);
+  }
   mesh.castShadow = true;
   return mesh;
 }
@@ -1313,7 +1409,12 @@ export interface CrownLayout {
   axis?: number;
   /** The height of the crown's underside and of its top, in modules */
   base: number;
-  /** A see-through gap: how far one spray of the lowest ring is drawn in and shrunk (0 to 1; default 0.5) */
+  /**
+   * A large see-through window on the view's left (the long axis' far
+   * end): the low spray under it reaches out and drops a little, the
+   * sprays beside it in the tiers above are taken out or drawn up and in
+   * (0 none, 1 widest; default 0.6)
+   */
   open?: number;
   /** The crown's half width along its long axis and across it, in modules */
   reach: readonly [number, number];
@@ -1322,74 +1423,104 @@ export interface CrownLayout {
   top: number;
 }
 
+/** How far an angle is from another, 0 to pi. */
+const angleFrom = (a: number, b: number) => {
+  const d = (((a - b) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  return Math.min(d, Math.PI * 2 - d);
+};
+
 /**
- * A broadleaf crown as tiers of broad, flattish sprays at uneven heights:
- * a wide ring low down, smaller ones set in and higher, one on top. Wider
- * than tall, with gaps between the sprays. Feed it to `sprayCrown`.
+ * A broadleaf crown as broad, flattish sprays at uneven heights and
+ * spreads: a wide ring low down, smaller ones set in and higher, two or
+ * three at the top, each spray's height drawn across half a tier either
+ * way so no tier reads as a layer of cake. On the view's left a large
+ * see-through window (`open`) between a low spray reaching out under it
+ * and the sprays above. Wider than tall, with gaps between the sprays.
+ * Feed it to `sprayCrown`.
  * Example: `crownSprays({ base: 15, top: 32, reach: [14, 12], axis: -Math.PI / 4 }, rand)`.
  */
 export function crownSprays(layout: CrownLayout, rand: () => number): Spray[] {
   const tiers = Math.min(5, Math.max(3, Math.round(layout.tiers ?? 4)));
-  const counts = { 3: [6, 3, 1], 4: [6, 4, 2, 1], 5: [6, 5, 3, 2, 1] }[
+  const counts = { 3: [6, 4, 2], 4: [6, 4, 3, 2], 5: [6, 5, 4, 3, 2] }[
     tiers as 3 | 4 | 5
   ];
   const [along, across] = layout.reach;
   const axis = layout.axis ?? 0;
+  const open = Math.min(1, Math.max(0, layout.open ?? 0.6));
   const ca = Math.cos(axis);
   const sa = Math.sin(axis);
-  const sprays: Spray[] = [];
+  const sprays: (Spray & { f: number })[] = [];
   const turn0 = rand() * Math.PI * 2;
-  // The low ring has a spray at each end of the long axis (the crown's
-  // widest), and its gap at the back left
-  const gap = 4;
+  const step = 1 / (tiers - 1);
+  // The window looks out along the long axis' far end (the view's left)
+  const window = Math.PI;
   for (let tier = 0; tier < tiers; tier++) {
-    const f = tier / (tiers - 1);
+    const f = tier * step;
     const count = counts[tier] as number;
     // Out from the middle, and how big, as shares of the reach
-    const out = 0.56 * (1 - f) ** 0.85;
-    const big = (tier === 0 ? 0.5 : 0.46) - 0.06 * f;
+    const out = 0.58 * (1 - f) ** 0.8;
+    const big = (tier === 0 ? 0.5 : 0.45) - 0.08 * f;
     for (let i = 0; i < count; i++) {
       const a =
         tier === 0
-          ? (i / count) * Math.PI * 2 + (rand() - 0.5) * 0.3
+          ? (i / count) * Math.PI * 2 + (rand() - 0.5) * 0.4
           : turn0 +
             tier * 0.9 +
             ((i + 0.5) / count) * Math.PI * 2 +
-            (rand() - 0.5) * (2.2 / count);
-      const shrink =
-        tier === 0 && i === gap ? 1 - 0.45 * (layout.open ?? 0.5) : 1;
-      const lx = Math.cos(a) * out * along * shrink;
-      const lz = Math.sin(a) * out * across * shrink;
-      const rx = big * along * shrink * (0.9 + 0.2 * rand());
-      const rz = big * across * shrink * (0.9 + 0.2 * rand());
+            (rand() - 0.5) * (2.4 / count);
+      // Each its own height, spread and size: tiers run into each other
+      let rise = (rand() - 0.5) * step * (tier === 0 ? 0.45 : 0.95);
+      const spread = 0.74 + 0.5 * rand();
+      let grow = 0.78 + 0.44 * rand();
+      const near = angleFrom(a, window);
+      // How far out, as a share of the reach (the window's frame sets its own)
+      let reachOut = out * spread;
+      if (open > 0 && tier === 0 && near < 0.55) {
+        // The low spray under the window reaches out and drops a little
+        reachOut = out * (1.05 + 0.2 * open);
+        rise = -step * 0.3 * open;
+        grow = Math.max(grow, 0.92);
+      } else if (open > 0 && tier === 1 && near < 0.45 + 0.8 * open) {
+        // The window itself: nothing at its height on that side
+        continue;
+      } else if (open > 0 && tier === 2 && near < 0.6) {
+        // Over the window a spray reaches out as far as its middle and
+        // rises, so the window is framed above and below with sky between
+        reachOut = 0.3 + 0.16 * open;
+        rise = Math.abs(rise) + step * 0.3 * open;
+        grow = Math.max(grow, 0.95);
+      }
+      const lx = Math.cos(a) * reachOut * along;
+      const lz = Math.sin(a) * reachOut * across;
+      const rx = big * along * grow * (0.85 + 0.3 * rand());
+      const rz = big * across * grow * (0.85 + 0.3 * rand());
       const size = Math.max(rx, rz);
       sprays.push({
-        down: size * (0.13 + 0.04 * rand()),
-        lobes: Array.from({ length: 7 }, () => 0.8 + 0.32 * rand()),
+        down: size * (0.13 + 0.05 * rand()),
+        f: f + rise,
+        lobes: Array.from({ length: 7 }, () => 0.78 + 0.36 * rand()),
         rx,
         rz,
         turn: axis,
-        up: size * (0.3 + 0.16 * f + 0.06 * rand()),
+        up: size * (0.3 + 0.16 * f + 0.08 * rand()),
         x: lx * ca - lz * sa,
-        y: f,
+        y: 0,
         z: lx * sa + lz * ca,
       });
     }
   }
-  // Heights: the lowest ring's underside at the base, the top spray's top at
-  // the top, the tiers between at uneven steps
-  const low = sprays.filter((s) => s.y === 0);
-  const high = sprays.filter((s) => s.y === 1);
-  const from = layout.base + Math.max(...low.map((s) => s.down));
-  const to = layout.top - Math.max(...high.map((s) => s.up));
-  for (const spray of sprays) {
-    const f = spray.y;
-    // Uneven: the low ring's sprays rise a little each, the middle tiers
-    // shift up or down
-    const shift = f === 0 ? rand() * 0.1 : f < 1 ? (rand() - 0.5) * 0.12 : 0;
-    spray.y = from + (to - from) * (f + shift);
-  }
-  return sprays;
+  // Heights: the lowest spray's underside at the base, the highest's top at
+  // the top, every spray at its own share between
+  const lowF = Math.min(...sprays.map((s) => s.f));
+  const highF = Math.max(...sprays.map((s) => s.f));
+  const lows = sprays.filter((s) => s.f - lowF < step * 0.5);
+  const highs = sprays.filter((s) => highF - s.f < step * 0.5);
+  const from = layout.base + Math.max(...lows.map((s) => s.down));
+  const to = layout.top - Math.max(...highs.map((s) => s.up));
+  return sprays.map(({ f, ...spray }) => ({
+    ...spray,
+    y: from + ((to - from) * (f - lowF)) / Math.max(1e-6, highF - lowF),
+  }));
 }
 
 /** Tones for a crown of leaf cards. */
@@ -2196,6 +2327,40 @@ export const ORGANIC_HERO = {
   turnBlur: 16,
   turnSeconds: 1,
 } as const satisfies NonNullable<SceneDefinition["hero"]>;
+
+/**
+ * The same turn seen from the code's far side (types.ts `hero.back`): the
+ * camera behind the finder eye opposite the free corner, so all three eyes
+ * show in front of the subject; the turn spins 135 degrees under its blur
+ * to face you upright. Use `organicSide(true)` for what faces the camera.
+ */
+export const ORGANIC_BACK_HERO = {
+  ...ORGANIC_HERO,
+  back: true,
+} as const satisfies NonNullable<SceneDefinition["hero"]>;
+
+/** Which way an organic scene's angled view looks, for parts that face the camera or take the sun's side. */
+export interface OrganicSide {
+  /** The floor's angle (radians from +x towards +z) of the view's nearest corner */
+  front: number;
+  /** Towards the sun at an angle (the stage turns it with a far-side view) */
+  sun: THREE.Vector3;
+  /** Towards the camera at an angle (yaw 45 or 225, pitch 30) */
+  toward: THREE.Vector3;
+  /** A turn round the vertical that faces a flat thing (a star) to the camera */
+  yaw: number;
+}
+
+/** The view's side: `organicSide(false)` from the free corner (yaw 45), `true` from the far side (`ORGANIC_BACK_HERO`). */
+export function organicSide(back: boolean): OrganicSide {
+  const k = back ? -1 : 1;
+  return {
+    front: back ? (-3 * Math.PI) / 4 : Math.PI / 4,
+    sun: new THREE.Vector3(ORGANIC_SUN.x * k, ORGANIC_SUN.y, ORGANIC_SUN.z * k),
+    toward: new THREE.Vector3(0.612 * k, 0.5, 0.612 * k),
+    yaw: ((ORGANIC_VIEW.yaw + (back ? 180 : 0)) * Math.PI) / 180,
+  };
+}
 
 /** Where each part of an organic scene is at a turn `t` (0 angled, 1 faced). */
 export interface TurnCurves {

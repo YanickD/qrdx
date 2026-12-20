@@ -822,7 +822,8 @@ export function createStage(
       lerp(angledRadius, faceRadius, t) *
       (1 + (hero?.calm ? 0 : 0.07) * Math.sin(Math.PI * t));
     const pitch = lerp(angled.pitch, 90, t);
-    const yaw = lerp(angled.yaw, 0, t);
+    // From the far side (hero.back) the view comes round 135 degrees, not 45
+    const yaw = lerp(angledYaw(shown), 0, t);
     const tanV = Math.tan((fov / 2) * DEG);
     const distance = radius / Math.min(tanV, tanV * aspect);
     camera.fov = fov;
@@ -924,7 +925,10 @@ export function createStage(
       sun.intensity = shown.sun.intensity * dim;
       scene.environmentIntensity = 0;
     }
-    const azimuth = (hero ? preset.sun.azimuth : shown.sun.azimuth) * DEG;
+    // The sun turns with a far-side view, so the light falls the same way
+    const azimuth =
+      (hero ? preset.sun.azimuth + (hero.back ? 180 : 0) : shown.sun.azimuth) *
+      DEG;
     sun.position.set(
       Math.cos(elevation) * Math.sin(azimuth) * 120,
       Math.sin(elevation) * 120,
@@ -1343,8 +1347,13 @@ function boxCorners(box: THREE.Box3): THREE.Vector3[] {
  * what it must show) and, for a frame's aspect, the half-height at that
  * point that keeps every frame point in view with a small margin.
  */
+/** The angled view's yaw: turned 180 degrees for a scene seen from its far side. */
+const angledYaw = (definition: SceneDefinition) =>
+  definition.angled.yaw - (definition.hero?.back ? 180 : 0);
+
 function angledFit(definition: SceneDefinition, points: THREE.Vector3[]) {
-  const { fov, pitch, yaw } = definition.angled;
+  const { fov, pitch } = definition.angled;
+  const yaw = angledYaw(definition);
   const rotation = new THREE.Euler(-pitch * DEG, yaw * DEG, 0, "YXZ");
   const inverse = new THREE.Quaternion().setFromEuler(rotation).invert();
   const local = points.map((p) => p.clone().applyQuaternion(inverse));

@@ -32,10 +32,12 @@ import {
   type Module,
   moduleGrid,
   needleAtlas,
+  ORGANIC_BACK_HERO,
   ORGANIC_HERO,
   ORGANIC_LIGHT,
   ORGANIC_VIEW,
   organicBase,
+  organicSide,
   ornamentGeometries,
   paleMarks,
   setFoliageTurn,
@@ -92,6 +94,8 @@ interface Look extends TileFamilies {
   leaf?: LeafPaint;
   /** Their size in modules on a 29-module code (larger reads bolder, smaller airier) */
   leafSize?: number;
+  /** How tall the grass stands against the other seasons' (1 by default) */
+  grassHeight?: number;
   /** The accent marks' colours on a few of the crown's tiles, seen from above */
   flecks: readonly number[];
   /** Small flowers standing in the grass (none in the cold seasons) */
@@ -114,15 +118,17 @@ const LOOKS: Record<SeasonId, Look> = {
     eye: 0x1d_5c_2c,
     flecks: [0xe0_5a_8c],
     stone: [0xcf_c7_b5, 0xc0_b7_a3],
-    crown: [0xff_f4_f8, 0xff_ea_f2, 0xff_de_ea, 0xfc_d2_e2],
-    deep: 0xb2_a6_b0,
-    leaf: { dots: "#fff2b8", heart: "#f7bcd8", shape: "maple", tip: "#ffffff" },
+    // An even, soft pink: leaves pink to pale, never deep pink to white
+    crown: [0xff_ff_ff, 0xff_f8_fa, 0xfd_f0_f4, 0xf8_e6_ee],
+    deep: 0xb2_a0_a8,
+    leaf: { dots: "#fff4c8", heart: "#f4c4d8", shape: "maple", tip: "#fce4ee" },
     leafSize: 2.7,
-    mix: 0.4,
+    mix: 0.28,
     flowers: [0xff_ff_ff, 0xff_ee_9c, 0xff_d6_e4],
-    grass: [0x8e_d8_3a, 0x7a_ca_30, 0xa6_e4_4e, 0x66_ba_2c],
-    tip: 0xf6_9a_b8,
-    tipMix: 0.8,
+    grass: [0x7c_d0_34, 0x9c_dc_4e, 0x6a_c4_2a, 0xb0_e2_5c],
+    grassHeight: 0.8,
+    tip: 0xf0_a4_bc,
+    tipMix: 0.6,
     fallen: [0xff_f4_f8, 0xff_e8_f0, 0xfb_d8_e6],
     trunk: 0xff_ff_ff,
   },
@@ -208,8 +214,10 @@ interface SeasonParts {
 const CROWN = { across: 0.84, along: 1.02, base: 1, top: 2.25 };
 /** The fir, in half widths of the code (its skirt) and in its skirt's radius (its lowest rim and its tip). */
 const FIR = { apex: 2.2, base: 0.3, reach: 0.96 };
-/** Towards the angled view's camera (yaw 45, pitch 30). */
-const TOWARDS_VIEW = new THREE.Vector3(0.612, 0.5, 0.612);
+/** Seen from the code's far side, all three finder eyes in front (the stage's `hero.back`). */
+const BACK = false;
+/** Which way the angled view looks: towards its camera, the sun, the near corner. */
+const SIDE = organicSide(BACK);
 /** The knitted band on winter's slab, in modules across. */
 const KNIT = 1.5;
 
@@ -299,8 +307,9 @@ export function buildSeasons({
       rand: random,
       sprays,
       tileOf,
+      sun: SIDE.sun,
       tones: { lit: look.crown, mix: look.mix, shade: look.deep },
-      view: TOWARDS_VIEW,
+      view: SIDE.toward,
     });
     const blooms = look.flowers
       ? grassFlowers({
@@ -340,7 +349,7 @@ export function buildSeasons({
       blades,
       cells: darks,
       colours: look.grass,
-      grow,
+      grow: grow * (look.grassHeight ?? 1),
       rand: random,
       skip: underTree,
     });
@@ -507,7 +516,7 @@ export function buildSeasons({
       boxes.add(box);
     }
     for (let i = 0; i < 7; i++) {
-      const a = Math.PI / 4 + (i / 6 - 0.5) * 2 + (random() - 0.5) * 0.12;
+      const a = SIDE.front + (i / 6 - 0.5) * 2 + (random() - 0.5) * 0.12;
       const d = firReach * (0.84 + (i % 3) * 0.1 + random() * 0.04);
       const [paper, ribbon] = GIFT_PAPERS[
         (i + 1) % GIFT_PAPERS.length
@@ -530,7 +539,7 @@ export function buildSeasons({
       }),
     );
     star.position.y = starAt;
-    star.rotation.y = (ORGANIC_VIEW.yaw * Math.PI) / 180;
+    star.rotation.y = SIDE.yaw;
     star.scale.setScalar(grow * 2.3);
     star.castShadow = true;
     wood.add(star);
@@ -780,6 +789,6 @@ export const seasons: SceneDefinition = {
   limits: { maxW: 1, maxH: 1 },
   angled: ORGANIC_VIEW,
   ...ORGANIC_LIGHT,
-  hero: ORGANIC_HERO,
+  hero: BACK ? ORGANIC_BACK_HERO : ORGANIC_HERO,
   build: buildSeasons,
 };
