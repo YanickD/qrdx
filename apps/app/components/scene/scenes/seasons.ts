@@ -9,6 +9,8 @@ import {
   type CardPose,
   CREAM,
   createDrift,
+  coneCrown,
+  coneShape,
   createTwinkle,
   crownSprays,
   deepen,
@@ -203,116 +205,6 @@ function paleMarks(
   }
 }
 
-/** The fir's shape: its skin's height at a radius, in tiers. */
-function firShape(reach: number, size: number) {
-  const tiers = size > 40 ? 8 : 7;
-  const base = reach * 0.34;
-  const apex = reach * 2.56;
-  const cone = (f: number) =>
-    base + (apex - base) * (1 - Math.min(1, f)) ** 1.12;
-  return {
-    apex,
-    base,
-    tiers,
-    /** The skin over radius `r`: each tier a flatter skirt, its tips standing out over the next */
-    skin(r: number) {
-      const f = Math.min(0.999, r / reach);
-      const tier = Math.floor(f * tiers);
-      const u = f * tiers - tier;
-      const top = cone(tier / tiers);
-      const foot = cone((tier + 1) / tiers);
-      const drop = top - foot;
-      return { u, y: top - drop * 0.1 - u * drop * 0.42, drop };
-    },
-  };
-}
-
-/** The fir's boughs: every dark module under it sends a few sprays up to the tier above it. */
-function firCrown(
-  cells: readonly Cell[],
-  canopy: readonly boolean[],
-  reach: number,
-  look: Look,
-  size: number,
-  rand: () => number,
-  tileOf: (cell: Cell) => THREE.Color,
-): { boughs: CardPose[]; snow: CardPose[] } {
-  const boughs: CardPose[] = [];
-  const snow: CardPose[] = [];
-  const shape = firShape(reach, size);
-  const grow = (size / 29) ** 0.42;
-  const radial = new THREE.Vector3();
-  for (const cell of cells) {
-    if (!(cell.dark && canopy[cell.index])) continue;
-    // A full, dense tree: several sprays to a module, some tucked under
-    const count = 5 + (rand() < 0.5 ? 1 : 0);
-    for (let j = 0; j < count; j++) {
-      const a = rand() * Math.PI * 2;
-      const d = rand() * 0.9;
-      const x = cell.cx + Math.cos(a) * d;
-      const z = cell.cz + Math.sin(a) * d;
-      const r = Math.hypot(x, z);
-      const { drop, u, y } = shape.skin(r);
-      if (r < 0.01) radial.set(1, 0, 0);
-      else radial.set(x / r, 0, z / r);
-      // Near the tip the sprays stand up; lower down they droop outwards
-      const f = r / reach;
-      const droop =
-        f < 0.14 ? -1.1 + f * 4 : 0.28 + 0.4 * u + (rand() - 0.5) * 0.3;
-      const tip = radial
-        .clone()
-        .multiplyScalar(Math.cos(droop))
-        .addScaledVector(UP, -Math.sin(droop));
-      const face = UP.clone()
-        .multiplyScalar(Math.cos(droop))
-        .addScaledVector(radial, Math.sin(droop))
-        .add(
-          new THREE.Vector3(rand() - 0.5, 0, rand() - 0.5).multiplyScalar(0.5),
-        )
-        .normalize();
-      const under = j > 0 ? rand() * drop * 0.55 : 0;
-      const tone = new THREE.Color(pick(look.crown, rand));
-      tone.multiplyScalar(
-        (0.62 + 0.38 * (1 - f)) *
-          (j > 0 ? 0.62 + 0.2 * rand() : 0.92 + 0.2 * rand()) *
-          (0.72 + 0.28 * u),
-      );
-      const position = new THREE.Vector3(
-        x,
-        y - under + (rand() - 0.5) * 0.3,
-        z,
-      );
-      boughs.push({
-        home: [cell.cx, cell.cz],
-        normal: radial.clone().multiplyScalar(0.7).addScaledVector(UP, 0.72),
-        position,
-        quaternion: facing(face, tip),
-        size: grow * (2.7 + rand() * 1.3) * (0.66 + 0.5 * f),
-        tile: tileOf(cell).clone(),
-        tone,
-        variant: Math.floor(rand() * PICTURES),
-      });
-      // Snow lying on some of the upper sprays
-      if (j === 0 && rand() < 0.2) {
-        snow.push({
-          home: [cell.cx, cell.cz],
-          normal: UP.clone().multiplyScalar(0.9).addScaledVector(radial, 0.3),
-          position: position.clone().addScaledVector(UP, 0.22),
-          quaternion: facing(
-            UP.clone().addScaledVector(radial, 0.35 + 0.6 * Math.sin(droop)),
-            tip,
-          ),
-          size: grow * (1 + rand() * 0.7),
-          tile: tileOf(cell).clone(),
-          tone: new THREE.Color(0xf2_f6_fb).multiplyScalar(0.9 + 0.1 * rand()),
-          variant: Math.floor(rand() * PICTURES),
-        });
-      }
-    }
-  }
-  return { boughs, snow };
-}
-
 /** A five-pointed star, upright, a little thick. */
 function starGeometry(): THREE.BufferGeometry {
   const shape = new THREE.Shape();
@@ -351,6 +243,25 @@ function fleckGeometry(kind: "blossom" | "dot" | "leaf" | "round") {
   }
   return new THREE.ShapeGeometry(shape, 6).rotateX(-Math.PI / 2);
 }
+
+/** A drop-shaped ornament: round below, drawn to a point at its cap, about 2 tall and 2 across. */
+function dropGeometry(): THREE.BufferGeometry {
+  const profile: THREE.Vector2[] = [];
+  for (let k = 0; k <= 9; k++) {
+    const a = Math.PI - (k / 9) * Math.PI;
+    profile.push(
+      new THREE.Vector2(1.3 * Math.sin(a) * Math.sin(a / 2), -Math.cos(a) * 1.2),
+    );
+  }
+  return new THREE.LatheGeometry(profile, 10);
+}
+
+/** The ornaments' shapes (each about 1 in radius): a round, a drop and a small star. */
+const ORNAMENTS = [
+  new THREE.SphereGeometry(1, 12, 8),
+  dropGeometry(),
+  starGeometry().scale(1.25, 1.25, 1.6),
+];
 
 /** A wrapped box with a ribbon round it and a bow, standing on y = 0. */
 function giftBox(
@@ -415,6 +326,8 @@ const SEASON_VIEW = { yaw: 45, pitch: 30, fov: 22, zoom: 1, targetY: 0 };
  * leaves' size in modules on a 29-module code.
  */
 const CROWN = { across: 0.84, along: 1.02, base: 1, leaf: 2.05, top: 2.25 };
+/** The fir, in half widths of the code (its skirt) and in its skirt's radius (its lowest rim and its tip). */
+const FIR = { apex: 2.2, base: 0.3, reach: 0.96 };
 /** Towards the angled view's camera (yaw 45, pitch 30). */
 const TOWARDS_VIEW = new THREE.Vector3(0.612, 0.5, 0.612);
 /** How thick the stone slab is, in modules. */
@@ -455,7 +368,10 @@ export function buildSeasons({
   const leafSize = CROWN.leaf * (size / 29) ** 0.85;
   const underRound = (cell: Cell) =>
     !cell.eye && underCrown(sprays, cell.cx, cell.cz);
-  const underFir = (cell: Cell) => !cell.eye && cell.r < reach;
+  // The fir: a skirt nearly as wide as the code, about as wide as it is
+  // tall to its star
+  const firReach = half * FIR.reach;
+  const underFir = (cell: Cell) => !cell.eye && cell.r < firReach;
 
   // ---- The tile, the dark bed and the paving
   const floor = new THREE.MeshStandardMaterial({
@@ -879,7 +795,12 @@ export function buildSeasons({
     const random = createRandom(seed + 20);
     const parts = new THREE.Group();
     const canopy = canopyOf.winter;
-    const shape = firShape(reach, size);
+    const shape = coneShape({
+      apex: firReach * FIR.apex,
+      base: firReach * FIR.base,
+      reach: firReach,
+      tiers: size > 40 ? 7 : 6,
+    });
     const marks = flecks(
       look,
       canopy,
@@ -901,7 +822,7 @@ export function buildSeasons({
       // Even along its length: the line is longer low down, where it is wide
       const f = 0.05 + 0.93 * Math.sqrt(i / steps);
       const a = f * turns * Math.PI * 2;
-      const r = reach * f;
+      const r = firReach * f;
       // Lying on the boughs: it dips a little between them
       const y =
         firPlan.shape.skin(r * 0.94).y + 0.5 + 0.4 * Math.sin(a * 5) * f;
@@ -930,7 +851,16 @@ export function buildSeasons({
     const tileOf = (cell: Cell) => tones.winter[indexOf(cell)] as THREE.Color;
     const boughCards = foliageMaterial(needleAtlas(), state, "card");
     const snowCards = foliageMaterial(snowAtlas(), state, "card", 0.5);
-    const fir = firCrown(cells, canopy, reach, look, size, random, tileOf);
+    const fir = coneCrown({
+      canopy: (cell) => canopy[cell.index] === true,
+      grid,
+      leaf: grow * 3.2,
+      rand: random,
+      shape,
+      snowShare: 0.2,
+      tileOf,
+      tones: look.crown,
+    });
 
     // Wreaths: low sprays lying round each finder eye's ring
     for (const cell of darks) {
@@ -1002,13 +932,15 @@ export function buildSeasons({
     });
     const trunkRadius = Math.max(0.7, size * 0.03);
     const trunk = new THREE.Mesh(
-      trunkGeometry({ height: shape.base + reach * 0.6, radius: trunkRadius }),
+      trunkGeometry({ height: shape.base + firReach * 0.6, radius: trunkRadius }),
       barkTone,
     );
     trunk.castShadow = true;
     wood.add(trunk);
 
-    // Wrapped boxes: one in each eye, a few under the tree
+    // Wrapped boxes: one in each eye, a few under the tree, as large against
+    // the code on a long link as on a short one
+    const boxScale = (size / 29) ** 0.8;
     const boxes = new THREE.Group();
     const papers = [
       [0xc8_2a_30, 0xf2_d0_6a],
@@ -1023,20 +955,21 @@ export function buildSeasons({
         number,
         number,
       ];
-      const box = giftBox(3.3 * grow, 2.7 * grow, paper, ribbon);
+      const box = giftBox(3.3 * boxScale, 2.7 * boxScale, paper, ribbon);
       box.position.set(eye.x + 3.5 - half, 0.02, eye.y + 3.5 - half);
       box.rotation.y = 0.2 + i * 0.5;
       boxes.add(box);
     }
-    // Several sizes under the tree, the larger ones further out
-    for (let i = 0; i < 8; i++) {
-      const a = 0.6 + i * 2.4 + random() * 0.5;
-      const d = reach * (0.5 + ((i * 5) % 8) * 0.075);
+    // Several sizes out in front of the skirt, where the view sees them
+    // (the front of the slab is the code's free corner, no eye there)
+    for (let i = 0; i < 7; i++) {
+      const a = Math.PI / 4 + (i / 6 - 0.5) * 2 + (random() - 0.5) * 0.12;
+      const d = firReach * (0.84 + (i % 3) * 0.1 + random() * 0.04);
       const [paper, ribbon] = papers[(i + 1) % papers.length] as readonly [
         number,
         number,
       ];
-      const w = grow * (1.1 + ((i * 5) % 8) * 0.2 + random() * 0.4);
+      const w = boxScale * (1.3 + ((i * 2) % 5) * 0.32 + random() * 0.3);
       const box = giftBox(w, w * (0.6 + random() * 0.4), paper, ribbon);
       box.position.set(Math.cos(a) * d, 0.02, Math.sin(a) * d);
       box.rotation.y = random() * Math.PI;
@@ -1069,16 +1002,56 @@ export function buildSeasons({
         metalness: 0.45,
         roughness: 0.16,
       });
+      // Three shapes: rounds, drops and small stars, taking turns
+      return ORNAMENTS.map((geometry, shape) => {
+        const own = mine.filter((_, i) => i % ORNAMENTS.length === shape);
+        const mesh = new THREE.InstancedMesh(
+          geometry,
+          material,
+          Math.max(1, own.length),
+        );
+        mesh.count = own.length;
+        mesh.castShadow = true;
+        mesh.frustumCulled = false;
+        parts.add(mesh);
+        return { mesh, mine: own, turn: own.map(() => random() * Math.PI * 2) };
+      });
+    }).flat();
+
+    // More ornaments, seen only at an angle: each hangs on the tier over its
+    // own dark module and shrinks away as the tree comes down, so the code
+    // seen from above has only the marks above
+    const taken = new Set(marks.placed.map((m) => m.cell.index));
+    const hung = darks.filter(
+      (cell) =>
+        canopy[cell.index] &&
+        !taken.has(cell.index) &&
+        cell.r > firReach * 0.12 &&
+        // As many to the tree's area on a long link as on a short one
+        random() < 0.2 * (29 / size) ** 1.25,
+    );
+    const hangColours = [
+      0xc8_20_28, 0xd8_a0_20, 0x28_58_c0, 0x8a_3c_b8, 0x1a_a0_90, 0xe0_4a_8a,
+    ];
+    const hanging = ORNAMENTS.map((geometry, shape) => {
+      const own = hung.filter((_, i) => i % ORNAMENTS.length === shape);
       const mesh = new THREE.InstancedMesh(
-        new THREE.SphereGeometry(1, 16, 12),
-        material,
-        Math.max(1, mine.length),
+        geometry,
+        new THREE.MeshStandardMaterial({ metalness: 0.45, roughness: 0.18 }),
+        Math.max(1, own.length),
       );
-      mesh.count = mine.length;
-      mesh.castShadow = true;
+      mesh.count = own.length;
+      for (const [i, cell] of own.entries()) {
+        mesh.setColorAt(i, tmpColour.setHex(pick(hangColours, random)));
+      }
       mesh.frustumCulled = false;
       parts.add(mesh);
-      return { mesh, mine };
+      return {
+        mesh,
+        own,
+        size: own.map(() => (size / 29) ** 0.8 * (0.62 + 0.3 * random())),
+        turn: own.map(() => random() * Math.PI * 2),
+      };
     });
 
     // The garland's wire: a thin line winding down the tree under its lights
@@ -1097,7 +1070,7 @@ export function buildSeasons({
     // out as the scene faces you and pales there, clear of the quiet zone
     const from = (half + marginOf("winter")) / tile;
     const across = KNIT / from;
-    const knit = knitTexture("#c8323a", "#2f7d52");
+    const knit = knitTexture("#c8202e", "#13703f");
     knit.repeat.set(Math.round((tile * 2) / (across * 2)), 1);
     const band = new THREE.MeshStandardMaterial({ map: knit, roughness: 0.9 });
     const veil = new THREE.MeshBasicMaterial({
@@ -1147,7 +1120,7 @@ export function buildSeasons({
           part.scale.y = Math.max(0.001, 1 - k);
         }
         const big = grow * 0.9;
-        for (const { mesh, mine } of balls) {
+        for (const { mesh, mine, turn } of balls) {
           mesh.visible = t < 0.995;
           for (const [i, m] of mine.entries()) {
             p.copy(up(m.cell)).lerp(
@@ -1157,6 +1130,18 @@ export function buildSeasons({
             const radius = big + (0.43 - big) * k;
             // Flat as a disc by the time it lies on its module
             s.set(radius, radius * Math.max(0.02, 1 - k), radius);
+            q.setFromAxisAngle(UP, turn[i] as number);
+            mesh.setMatrixAt(i, matrix.compose(p, q, s));
+          }
+          mesh.instanceMatrix.needsUpdate = true;
+        }
+        const shrink = 1 - smoothStep(0.15, 0.7, k);
+        for (const { mesh, own, size: sizes, turn } of hanging) {
+          mesh.visible = shrink > 0.01;
+          for (const [i, cell] of own.entries()) {
+            p.copy(up(cell)).lerp(new THREE.Vector3(cell.cx, 0.05, cell.cz), k);
+            s.setScalar(Math.max(0.001, (sizes[i] as number) * shrink));
+            q.setFromAxisAngle(UP, turn[i] as number);
             mesh.setMatrixAt(i, matrix.compose(p, q, s));
           }
           mesh.instanceMatrix.needsUpdate = true;
@@ -1190,7 +1175,7 @@ export function buildSeasons({
     group: THREE.Group;
     frame: (time: number) => void;
   } | null = null;
-  const firTop = firShape(reach, size).apex;
+  const firTop = firPlan.shape.apex;
   const tallest = Math.max(top, firTop);
   if (motion) {
     // Across the whole stage, not just over the slab

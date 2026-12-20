@@ -1568,6 +1568,155 @@ export function sprayCrown({
   return poses;
 }
 
+/** A tiered cone (a fir): how high its skin is over each radius, tier by tier. */
+export interface ConeShape {
+  /** Its tip's height */
+  apex: number;
+  /** Its lowest skirt's height at its rim */
+  base: number;
+  /** Its skirt's radius */
+  reach: number;
+  /** The skin over radius `r`: its height `y`, how far across its tier (`u`, 0 by the tier above, 1 at its rim) and that tier's `drop` */
+  skin: (r: number) => { drop: number; u: number; y: number };
+  tiers: number;
+}
+
+/**
+ * A fir's shape: `tiers` skirts from `base` at the rim up to `apex`, each a
+ * little flatter than the cone and its rim standing out over the next one
+ * by `step` of a tier's height, so the tiers read.
+ * Example: `coneShape({ apex: 30, base: 4, reach: 14, tiers: 6 })`.
+ */
+export function coneShape({
+  apex,
+  base,
+  reach,
+  step = 0.62,
+  tiers,
+}: {
+  apex: number;
+  base: number;
+  reach: number;
+  step?: number;
+  tiers: number;
+}): ConeShape {
+  const cone = (f: number) =>
+    base + (apex - base) * (1 - Math.min(1, f)) ** 1.12;
+  return {
+    apex,
+    base,
+    reach,
+    skin(r) {
+      const f = Math.min(0.999, r / reach);
+      const tier = Math.floor(f * tiers);
+      const u = f * tiers - tier;
+      const top = cone(tier / tiers);
+      const drop = top - cone((tier + 1) / tiers);
+      return { drop, u, y: top - drop * 0.06 - u * drop * (1 - step) };
+    },
+    tiers,
+  };
+}
+
+/**
+ * A fir's boughs: every dark module under the cone (`canopy`) sends
+ * `sprays` needle cards up to the tier over it, drooping outwards low down
+ * and standing up near the tip, the ones tucked under a tier deeper. Some
+ * upper sprays carry a card of lying snow (`snowShare`; give those cards
+ * `snowAtlas`). `leaf` is the cards' size in modules.
+ */
+export function coneCrown({
+  canopy,
+  grid,
+  leaf,
+  rand,
+  shape,
+  snowShare = 0,
+  sprays = 5.5,
+  tileOf,
+  tones,
+}: {
+  canopy: (cell: Module) => boolean;
+  grid: ModuleGrid;
+  leaf: number;
+  rand: () => number;
+  shape: ConeShape;
+  snowShare?: number;
+  /** Cards to a module, on average */
+  sprays?: number;
+  tileOf: (cell: Module) => THREE.Color;
+  /** The boughs' tones (picked at random, then lit by their place) */
+  tones: readonly number[];
+}): { boughs: CardPose[]; snow: CardPose[] } {
+  const boughs: CardPose[] = [];
+  const snow: CardPose[] = [];
+  const up = new THREE.Vector3(0, 1, 0);
+  const radial = new THREE.Vector3();
+  for (const cell of grid.darks) {
+    if (!canopy(cell)) continue;
+    const count = Math.floor(sprays) + (rand() < sprays % 1 ? 1 : 0);
+    for (let j = 0; j < count; j++) {
+      const a = rand() * Math.PI * 2;
+      const d = rand() * 0.9;
+      const x = cell.cx + Math.cos(a) * d;
+      const z = cell.cz + Math.sin(a) * d;
+      const r = Math.hypot(x, z);
+      const { drop, u, y } = shape.skin(r);
+      if (r < 0.01) radial.set(1, 0, 0);
+      else radial.set(x / r, 0, z / r);
+      // Near the tip the sprays stand up; lower down they droop outwards
+      const f = r / shape.reach;
+      const droop =
+        f < 0.14 ? -1.1 + f * 4 : 0.28 + 0.45 * u + (rand() - 0.5) * 0.3;
+      const tip = radial
+        .clone()
+        .multiplyScalar(Math.cos(droop))
+        .addScaledVector(up, -Math.sin(droop));
+      const face = up
+        .clone()
+        .multiplyScalar(Math.cos(droop))
+        .addScaledVector(radial, Math.sin(droop))
+        .add(new THREE.Vector3(rand() - 0.5, 0, rand() - 0.5).multiplyScalar(0.5))
+        .normalize();
+      const under = j > 0 ? rand() * drop * 0.6 : 0;
+      const tone = new THREE.Color(tones[Math.floor(rand() * tones.length)] as number);
+      // Lighter out at a tier's rim, deep in the shade just under the tier above
+      tone.multiplyScalar(
+        (0.62 + 0.38 * (1 - f)) *
+          (j > 0 ? 0.56 + 0.2 * rand() : 0.92 + 0.2 * rand()) *
+          (0.62 + 0.38 * u),
+      );
+      const position = new THREE.Vector3(x, y - under + (rand() - 0.5) * 0.3, z);
+      boughs.push({
+        home: [cell.cx, cell.cz],
+        normal: radial.clone().multiplyScalar(0.7).addScaledVector(up, 0.72),
+        position,
+        quaternion: facing(face, tip),
+        size: leaf * (0.85 + rand() * 0.45) * (0.66 + 0.5 * f),
+        tile: tileOf(cell).clone(),
+        tone,
+        variant: Math.floor(rand() * PICTURES),
+      });
+      if (j === 0 && rand() < snowShare) {
+        snow.push({
+          home: [cell.cx, cell.cz],
+          normal: up.clone().multiplyScalar(0.9).addScaledVector(radial, 0.3),
+          position: position.clone().addScaledVector(up, 0.22),
+          quaternion: facing(
+            up.clone().addScaledVector(radial, 0.35 + 0.6 * Math.sin(droop)),
+            tip,
+          ),
+          size: leaf * (0.33 + rand() * 0.24),
+          tile: tileOf(cell).clone(),
+          tone: new THREE.Color(0xf2_f6_fb).multiplyScalar(0.9 + 0.1 * rand()),
+          variant: Math.floor(rand() * PICTURES),
+        });
+      }
+    }
+  }
+  return { boughs, snow };
+}
+
 /**
  * The paving: one flat square per dark module, exactly over it. Its
  * instance colour is the module's tone as the code faces you; `uStone`
@@ -1918,33 +2067,39 @@ function ambience(
 }
 
 /**
- * A knitted band for a base's edge: a pale ground with a row of small
- * stitched diamonds in two colours between two thin lines. It repeats
- * along its length.
+ * A knitted band for a base's edge: cream, a solid stripe along each side
+ * in `a`, and between them a row of bold filled diamonds in `a` and `b` by
+ * turns, each with a cream stitch at its heart and small `b` stitches
+ * between. It repeats along its length (one repeat twice as long as the
+ * band is wide).
  */
 export function knitTexture(a: string, b: string): THREE.CanvasTexture {
-  const texture = paintTexture(96, 48, (context) => {
+  const texture = paintTexture(128, 64, (context) => {
     context.fillStyle = "#f7f1e3";
-    context.fillRect(0, 0, 96, 48);
-    context.fillStyle = a;
-    context.fillRect(0, 3, 96, 3);
-    context.fillRect(0, 42, 96, 3);
-    // Stitches: small squares on a grid, as knitting draws a diamond
+    context.fillRect(0, 0, 128, 64);
+    // Stitches: squares on a 4 px grid, as knitting draws a pattern
     const stitch = (x: number, y: number, colour: string) => {
       context.fillStyle = colour;
-      context.fillRect(x * 4 + 0.5, y * 4 + 0.5, 3, 3);
+      context.fillRect(x * 4 + 0.4, y * 4 + 0.4, 3.2, 3.2);
     };
+    for (let x = 0; x < 32; x++) {
+      for (const y of [1, 2, 13, 14]) stitch(x, y, a);
+    }
     for (let half = 0; half < 2; half++) {
-      const x0 = half * 12;
+      const x0 = half * 16 + 8;
       const colour = half === 0 ? a : b;
-      for (let dy = -3; dy <= 3; dy++) {
-        const wide = 3 - Math.abs(dy);
+      for (let dy = -4; dy <= 4; dy++) {
+        const wide = 4 - Math.abs(dy);
         for (let dx = -wide; dx <= wide; dx++) {
-          if (Math.abs(dx) === wide || (dx === 0 && dy === 0)) {
-            stitch(x0 + 6 + dx, 6 + dy, colour);
-          }
+          stitch(x0 + dx, 8 + dy, dx === 0 && dy === 0 ? "#f7f1e3" : colour);
         }
       }
+      // Small stitches in the other colour between the diamonds
+      const other = half === 0 ? b : a;
+      stitch(x0 + 8, 5, other);
+      stitch(x0 + 8, 11, other);
+      stitch(x0 + 7, 8, other);
+      stitch(x0 + 9, 8, other);
     }
   });
   texture.wrapS = THREE.RepeatWrapping;
