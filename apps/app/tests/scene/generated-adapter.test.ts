@@ -9,11 +9,15 @@ import * as THREE from "three";
 import { beforeAll, describe, expect, it } from "vitest";
 import { SAFETY_LEVELS } from "@/components/scene/catalog";
 import { generatedScene } from "@/components/scene/generated/adapter";
-import { ladderSpec } from "@/components/scene/generated/organic-adapter";
+import {
+  ladderSpec,
+  stalkOf,
+} from "@/components/scene/generated/organic-adapter";
 import { lookOf } from "@/components/scene/generated/organic-look";
 import {
   eyePieces,
   type PieceKit,
+  STEMMED_THINGS,
   THING_DRAW,
   thingSets,
 } from "@/components/scene/generated/organic-pieces";
@@ -22,6 +26,7 @@ import {
   type SceneSpec,
   SPEC_EYE_PIECES,
   SPEC_THINGS,
+  type SpecForm,
 } from "@/components/scene/generated/spec";
 import {
   faceAndColour,
@@ -125,7 +130,9 @@ describe("the organic adapter's cards and pieces", () => {
               expect(at.y).toBeLessThan(0.1);
             }
           }
-          expect(placed, colour).toBeGreaterThan(30);
+          // Enough of them for the bound to mean something (a dish's things
+          // have no stalks, so it places the fewest: 30 on a short link)
+          expect(placed, colour).toBeGreaterThanOrEqual(20);
           expect(furthest, `${colour}: furthest sideways`).toBeLessThanOrEqual(
             REACH,
           );
@@ -175,6 +182,49 @@ describe("the organic adapter's vocabulary", () => {
         made.foliage.reduce((n, set) => n + set.poses.length, 0) +
         made.pieces.reduce((n, set) => n + set.poses.length, 0);
       expect(drawn, thing).toBeGreaterThan(0);
+    }
+  });
+
+  it("stands only counted flowers and leaves on stalks, and nothing on a dish or a cake", () => {
+    // The tuning run's fruit tart had strawberries on sticks
+    for (const thing of SPEC_THINGS) {
+      const counted = { kind: "counted" as const, rise: 0.1, thing };
+      expect(stalkOf(counted, true, 29) > 0, thing).toBe(
+        STEMMED_THINGS.has(thing),
+      );
+      expect(stalkOf(counted, false, 29), thing).toBe(0);
+      expect(stalkOf({ ...counted, kind: "accent" }, true, 29), thing).toBe(0);
+    }
+    expect([...STEMMED_THINGS].sort()).toEqual([
+      "bloom",
+      "flower",
+      "leaf",
+      "petal",
+      "wide-leaf",
+    ]);
+    /** Instances drawn with a counted flower on the subject rising `rise`. */
+    const instances = (form: SpecForm, rise: number) => {
+      const spec = formSpec(form);
+      const flower = {
+        ...(spec.things[2] as SceneSpec["things"][number]),
+        on: "dark" as const,
+        rise,
+        where: "inside" as const,
+      };
+      const { group } = build(
+        generatedScene("TestStalks", { ...spec, things: [flower] }, 0),
+        SHORT_LINK,
+      );
+      let count = 0;
+      group.traverse((object) => {
+        const mesh = object as THREE.InstancedMesh;
+        if (mesh.isInstancedMesh) count += mesh.count;
+      });
+      return count;
+    };
+    expect(instances("field", 0.15)).toBeGreaterThan(instances("field", 0));
+    for (const form of ["dish", "tiers"] as const) {
+      expect(instances(form, 0.15), form).toBe(instances(form, 0));
     }
   });
 

@@ -196,12 +196,15 @@ export const THING_DRAW: Record<SpecThing, ThingDraw> = {
   "wide-leaf": { card: "wide-leaf", width: 2.8 },
 };
 
-/** Green stalks for growing things, wood for the rest. */
-const PLANT_THINGS: ReadonlySet<SpecThing> = new Set([
+/**
+ * The things that may stand on a green stalk (a counted thing's rise):
+ * flowers and leaves growing. A fruit, a sweet or a mushroom sits where it
+ * is, and on a dish or a cake nothing grows a stalk (./organic-adapter.ts).
+ */
+export const STEMMED_THINGS: ReadonlySet<SpecThing> = new Set([
   "bloom",
   "flower",
   "leaf",
-  "mushroom",
   "petal",
   "wide-leaf",
 ]);
@@ -274,7 +277,6 @@ export function thingSets(
     pieces.push(set);
   };
   const stalks: PiecePose[] = [];
-  const woods: PiecePose[] = [];
   for (const [thing, list] of byThing) {
     const draw = THING_DRAW[thing];
     for (const place of list) {
@@ -283,14 +285,14 @@ export function thingSets(
         place.cell,
         place.at.y,
         new THREE.Vector3(0.12 * big, place.stalk, 0.12 * big),
-        new THREE.Color(PLANT_THINGS.has(thing) ? 0x4a_8a_3a : 0x6a_4a_2a),
+        new THREE.Color(0x4a_8a_3a),
         tileOf(place.cell),
         random,
         { jitter: 0, tip: 0 },
       );
       stalk.position.x = place.at.x;
       stalk.position.z = place.at.z;
-      (PLANT_THINGS.has(thing) ? stalks : woods).push(stalk);
+      stalks.push(stalk);
     }
     if (draw.card) {
       const atlas =
@@ -416,7 +418,6 @@ export function thingSets(
     );
   }
   solid(stalks, stalkGeometry(), pieceMaterial(state, { roughness: 0.7 }));
-  solid(woods, stalkGeometry(), pieceMaterial(state, { roughness: 0.7 }));
   return { foliage, group, pieces };
 }
 

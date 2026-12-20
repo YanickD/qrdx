@@ -48,6 +48,7 @@ import {
 import {
   eyePieces,
   type PieceKit,
+  STEMMED_THINGS,
   THING_DRAW,
   type ThingPlace,
   thingSets,
@@ -125,6 +126,21 @@ const MARK_KIND: Record<SpecMotif, MarkKind> = {
 const WIDE = 1.6;
 
 /**
+ * A thing's stalk, in modules: a counted flower or leaf's rise, on any form
+ * but a dish or a cake (`stems`). Fruit, sweets, mushrooms and accents sit
+ * where they are.
+ */
+export function stalkOf(
+  thing: Pick<SceneSpec["things"][number], "kind" | "rise" | "thing">,
+  stems: boolean,
+  size: number,
+): number {
+  return stems && thing.kind === "counted" && STEMMED_THINGS.has(thing.thing)
+    ? thing.rise * size
+    : 0;
+}
+
+/**
  * Where the spec's things stand: each on its own dark module (on light,
  * over a light module and belonging to the nearest dark one), spaced by
  * its width, never in a finder eye; on the subject's surface inside it, on
@@ -137,6 +153,7 @@ function layoutThings({
   rand,
   size,
   big,
+  stems,
   things,
 }: {
   big: number;
@@ -145,6 +162,8 @@ function layoutThings({
   grid: ModuleGrid;
   rand: () => number;
   size: number;
+  /** Flowers and leaves may stand on stalks (not on a dish or a cake) */
+  stems: boolean;
   things: SceneSpec["things"];
 }): ThingPlace[] {
   const places: ThingPlace[] = [];
@@ -208,7 +227,7 @@ function layoutThings({
           thing.on === "dark"
             ? (look.accentList[index % look.accentList.length] as number)
             : (look.paleList[index % look.paleList.length] as number),
-        stalk: thing.kind === "counted" ? thing.rise * size : 0,
+        stalk: stalkOf(thing, stems, size),
         thing: thing.thing,
         wide,
       });
@@ -253,6 +272,7 @@ function setupScene(
     grid,
     rand: createRandom(seed + 3),
     size,
+    stems: spec.subject.form !== "dish" && spec.subject.form !== "tiers",
     things: spec.things,
   });
   const eyes = grid.eyes.map(
