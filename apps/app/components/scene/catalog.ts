@@ -236,11 +236,11 @@ export const HERO_CHOICES = {
     },
   },
   burger: {
-    colours: ["classic", "ketchup", "garden", "mustard", "berry", "smoky"],
-    frames: ["fine"],
+    colours: ["classic", "garden", "smoky"],
+    frames: ["plain"],
     defaults: {
       colour: "classic",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -681,7 +681,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "eid",
   "halloween",
   "lunar",
-  "burger",
   "sweets",
   "blossom",
   "monsoon",
@@ -736,6 +735,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "biryani",
   "dosa",
   "ramen",
+  "burger",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 

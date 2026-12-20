@@ -956,7 +956,49 @@ export function crepeTexture(
   });
 }
 
-/** A baked top seen round a dome (a bun, a biscuit): golden, deeper at the crown, sesame seeds if `seeds`. */
+/**
+ * A seared surface (a patty, a steak, a slab of paneer): `base` brown with
+ * small darker `char` flecks crowded over it and a few slightly lighter
+ * glints. Repeats both ways.
+ */
+export function searTexture(base: string, char: string): THREE.CanvasTexture {
+  return paintTexture(256, 128, (context) => {
+    const random = painter(73);
+    context.fillStyle = base;
+    context.fillRect(0, 0, 256, 128);
+    context.fillStyle = char;
+    for (let k = 0; k < 420; k++) {
+      context.globalAlpha = 0.25 + random() * 0.45;
+      context.beginPath();
+      context.arc(
+        random() * 256,
+        random() * 128,
+        0.8 + random() * 2.6,
+        0,
+        Math.PI * 2,
+      );
+      context.fill();
+    }
+    context.fillStyle = "#ffffff";
+    for (let k = 0; k < 50; k++) {
+      context.globalAlpha = 0.06 + random() * 0.08;
+      context.beginPath();
+      context.ellipse(
+        random() * 256,
+        random() * 128,
+        3 + random() * 5,
+        1 + random() * 1.5,
+        random() * Math.PI,
+        0,
+        Math.PI * 2,
+      );
+      context.fill();
+    }
+    context.globalAlpha = 1;
+  });
+}
+
+/** A baked top for a lathe dome (a bun, a biscuit): `base` at the profile's end (the crown) fading to `deep` at its foot, a few paler patches, sesame seeds if `seeds`. */
 export function bakedTexture(
   base: string,
   deep: string,
@@ -1497,6 +1539,129 @@ export function rollGeometry({
   geometry.setIndex(index);
   geometry.computeVertexNormals();
   return geometry;
+}
+
+/**
+ * A square sheet laid over a round top (a slice of cheese over a patty, a
+ * cloth over a small table): `size` across, flat over the middle out to
+ * `over` from it, its corners falling softly by `fall` past that and
+ * drawn in a little. Its middle lies on y = 0. Draw it double-sided.
+ */
+export function drapeGeometry({
+  fall,
+  over,
+  size,
+}: {
+  fall: number;
+  over: number;
+  size: number;
+}): THREE.BufferGeometry {
+  const geometry = new THREE.PlaneGeometry(size, size, 20, 20).rotateX(
+    -Math.PI / 2,
+  );
+  const position = geometry.attributes.position as THREE.BufferAttribute;
+  const reach = Math.max(0.01, size * Math.SQRT1_2 - over);
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i);
+    const z = position.getZ(i);
+    const past = Math.max(0, Math.hypot(x, z) - over) / reach;
+    const pull = 1 - 0.14 * past;
+    position.setXYZ(
+      i,
+      x * pull,
+      -fall * past ** 1.6 + 0.02 * Math.sin(x * 3 + z * 2),
+      z * pull,
+    );
+  }
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/**
+ * A frilled ring (a lettuce leaf under a bun, a ruffled hem): from `inner`
+ * out to `radius`, rising and falling in `waves` waves `lift` high and
+ * drooping a little at its edge, coloured per vertex from `heart` to a
+ * paler `edge` (give it a white material). Lies on y = 0. Draw it
+ * double-sided.
+ */
+export function frillGeometry({
+  edge,
+  heart,
+  inner,
+  lift,
+  radius,
+  waves,
+}: {
+  edge: number;
+  heart: number;
+  inner: number;
+  lift: number;
+  radius: number;
+  waves: number;
+}): THREE.BufferGeometry {
+  const geometry = new THREE.RingGeometry(inner, radius, 120, 5).rotateX(
+    -Math.PI / 2,
+  );
+  const position = geometry.attributes.position as THREE.BufferAttribute;
+  const colour = new Float32Array(position.count * 3);
+  const from = new THREE.Color(heart);
+  const to = new THREE.Color(edge);
+  const c = new THREE.Color();
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i);
+    const z = position.getZ(i);
+    const a = Math.atan2(z, x);
+    const f = (Math.hypot(x, z) - inner) / (radius - inner);
+    const wave = Math.sin(a * waves) + 0.45 * Math.sin(a * waves * 2.3 + 1);
+    position.setY(i, lift * f * wave * 0.6 - lift * 0.5 * f * f);
+    c.copy(from).lerp(to, f ** 1.5);
+    colour.set([c.r, c.g, c.b], i * 3);
+  }
+  geometry.setAttribute("color", new THREE.BufferAttribute(colour, 3));
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/**
+ * Sticks standing in a bundle (fries in a cup, breadsticks in a jar):
+ * `count` square sticks `thick` across within `radius` of the middle,
+ * their feet on y = 0, `height` tall give or take a fifth, leaning out a
+ * little. One geometry (positions and normals).
+ */
+export function bundleGeometry({
+  count,
+  height,
+  radius,
+  seed = 1,
+  thick,
+}: {
+  count: number;
+  height: number;
+  radius: number;
+  seed?: number;
+  thick: number;
+}): THREE.BufferGeometry {
+  const random = painter(seed + 90);
+  const sticks: THREE.BufferGeometry[] = [];
+  const turn = new THREE.Euler();
+  for (let k = 0; k < count; k++) {
+    const a = random() * Math.PI * 2;
+    const r = radius * Math.sqrt(random());
+    const tall = height * (0.8 + random() * 0.4);
+    const stick = new THREE.BoxGeometry(thick, tall, thick).translate(
+      0,
+      tall / 2,
+      0,
+    );
+    // Spun about its own length first, then leant outwards
+    stick.rotateY(random() * Math.PI);
+    const lean = 0.08 + (r / Math.max(radius, 0.01)) * 0.22;
+    turn.set(Math.sin(a) * lean, 0, -Math.cos(a) * lean);
+    stick.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(turn));
+    stick.translate(Math.cos(a) * r, 0, Math.sin(a) * r);
+    sticks.push(stick);
+  }
+  return mergeParts(...sticks);
 }
 
 /** A tube along a smooth path (a kettle's spout or handle, chopsticks, a coil): `radius` one for all or tapering from the first to the second. */

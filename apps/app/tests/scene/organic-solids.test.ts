@@ -5,6 +5,7 @@ import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
 import { BIRYANI_IDS } from "@/components/scene/scenes/biryani";
+import { BURGER_IDS } from "@/components/scene/scenes/burger";
 import { CAKE_IDS } from "@/components/scene/scenes/cake";
 import { CHAI_IDS } from "@/components/scene/scenes/chai";
 import { DIWALI_IDS } from "@/components/scene/scenes/diwali";
@@ -37,8 +38,8 @@ const REACH = 1.5;
  * fewest cards and pieces a look draws: about four fifths of what it draws
  * on the short link (249 on the pizza, 971 in the village, 133 at Diwali,
  * 27 on the samosa tray, 86 round the cake, 36 round the chai, 37 round
- * the biryani, 27 on the dosa's leaf, 34 in and round the ramen), so a
- * set gone missing drops below it.
+ * the biryani, 27 on the dosa's leaf, 34 in and round the ramen, 26 round
+ * the burger), so a set gone missing drops below it.
  */
 const SCENES_WITH_SOLIDS = [
   { id: "pizza", looks: PIZZA_IDS, fewest: 200 },
@@ -50,6 +51,7 @@ const SCENES_WITH_SOLIDS = [
   { id: "biryani", looks: BIRYANI_IDS, fewest: 29 },
   { id: "dosa", looks: DOSA_IDS, fewest: 21 },
   { id: "ramen", looks: RAMEN_IDS, fewest: 27 },
+  { id: "burger", looks: BURGER_IDS, fewest: 20 },
 ] as const;
 
 for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {

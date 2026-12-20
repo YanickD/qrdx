@@ -99,12 +99,9 @@ export const SWATCHES: Record<
     kulhad: ["#5d2611", "#f7f1e3", "#1f4a1c"],
   },
   burger: {
-    classic: ["#623618", "#f7f1e3", "#d02a22"],
-    ketchup: ["#881c16", "#f7f1e3", "#5a8a22"],
-    garden: ["#2a5420", "#f7f1e3", "#d02a22"],
-    mustard: ["#6e4e0c", "#f7f1e3", "#d02a22"],
-    berry: ["#6a1a42", "#f7f1e3", "#5a8a22"],
-    smoky: ["#322824", "#f7f1e3", "#d02a22"],
+    classic: ["#4e2a12", "#f7f1e3", "#5e1410"],
+    garden: ["#2a3e14", "#f7f1e3", "#5e1410"],
+    smoky: ["#3a2a24", "#f7f1e3", "#6a1810"],
   },
   ramen: {
     shoyu: ["#462612", "#f7f1e3", "#5a1414"],

@@ -1948,7 +1948,7 @@
       },
       "burger": {
         "name": "Burger",
-        "line": "A burger on its board seen from above, drawn with the code's own squares in one colour family: a seeded bun with the corners of a slice of cheese and a frill of lettuce round it, a carton of fries, slices of pickle, tomato and onion, and a small burger in each finder eye; at an angle the bun is a dome over the cheese, the lettuce and the patty."
+        "line": "A burger on a wooden board. From straight above it is a plain code: the squares under the burger and the fries in a deep toasted brown, the rest a shade apart. At an angle the squares pale to stone and the board stands on them with a tall burger in the middle (a toasted bun, a seared patty, a slice of cheese hanging over it, tomato, a frill of lettuce and a seeded top bun), a cup of fries beside it, mustard and ketchup in the side finder eyes and a dip in the back one, and fries, pickles, onion rings, cherry tomatoes and lettuce leaves on the board. As it turns, the board and the burger fold down into the code and every fry and slice settles onto its square."
       },
       "ramen": {
         "name": "Ramen",
@@ -2642,7 +2642,8 @@
           "plain": "Plain floor"
         },
         "burger": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "ramen": {
           "fine": "Fine border",
