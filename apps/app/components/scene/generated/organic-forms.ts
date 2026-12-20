@@ -39,15 +39,19 @@ import {
   trunkGeometry,
   underCrown,
 } from "../scenes/organic-kit";
+import { pumpkinGeometry } from "../scenes/organic-festive-kit";
 import { flowerAtlas, shiftSprays } from "../scenes/organic-plants-kit";
+import { pizzaProfile } from "../scenes/pizza";
 import {
   bodyMaterial,
   clayTexture,
   crustTexture,
   dishTopTexture,
+  dollopGeometry,
   foldBody,
   hillBody,
   latheBody,
+  lyingCards,
   type PiecePose,
   Pieces,
   pieceMaterial,
@@ -55,6 +59,7 @@ import {
   placeCards,
   shadowed,
   shiftedGrid,
+  spacedDarks,
   woodTexture,
 } from "../scenes/organic-solids";
 import {
@@ -75,12 +80,13 @@ import type { SceneSpec } from "./spec";
 // - tiers: the cake, round iced tiers on a stand on a cloth, rosettes of
 //   cream round each top edge;
 // - dome: the village's round hill, smooth and soft, coloured per vertex;
-// - dish: the pizza's board with a round dish on it, its rim raised and its
-//   top a smooth fill in the family's tones;
+// - dish: the pizza's board with a round dish on it; a crust is the pizza's
+//   own body, sauce and melted cheese painted on its top and soft dollops on
+//   it; any other wall a plate with a raised rim and a smooth fill;
 // - field: onam's carpet and the flower beds, a low mound of flower heads
 //   over every module, a leaf edge round it;
 // - cluster: the village's and the tea garden's groups, several small round
-//   crowns (or smooth mounds) together.
+//   crowns together, or a patch of Halloween's ribbed pumpkins (wall clay).
 // Sizes follow the built-in scene each comes from: `reach` 0.72 and
 // `height` 0.6 draw it as large as that scene.
 
@@ -132,6 +138,8 @@ export interface FormPlan {
   margin: number;
   /** The subject's radius on the floor, in modules (zones, shapes and tones are in its shares) */
   R: number;
+  /** Dark modules the form's own pieces stand on; the spec's things keep off them */
+  reserved?: readonly Module[];
   /** A soft shade on the paving under it, this far out (none: null) */
   shade: number | null;
   /** Where a thing stands over a floor point on the subject */
@@ -143,6 +151,9 @@ export interface FormPlan {
 }
 
 const UP = new THREE.Vector3(0, 1, 0);
+
+/** A colour number as CSS, for painted textures. */
+const cssOf = (hex: number) => `#${hex.toString(16).padStart(6, "0")}`;
 
 // ---- Materials for sides, stems and walls (never seen from above)
 
@@ -734,13 +745,37 @@ function dishForm(setting: FormSetting): FormPlan {
   const R = 0.84 * half * reachScale;
   const rim = Math.max(1.2 * big, spec.subject.rim * R);
   const wall = 1.2 * grow * heightScale * 1.4;
-  const fillY = boardHeight + wall * 0.62;
+  // A crust (a pizza, a tart, a pie) is the pizza's own body: a thin base
+  // and a puffed, blistered rim; its top is painted sauce and melted cheese
+  // and soft dollops stand on it, as on the pizza
+  const crusted = spec.subject.wall === "crust";
+  // Savoury (tomatoes, mushrooms): melted cheese and dollops, as the pizza.
+  // Anything else on a crust is sweet (a tart, a pie): a glazed top and
+  // piped cream rosettes instead
+  const savoury = spec.things.some(
+    (thing) => thing.thing === "tomato" || thing.thing === "mushroom",
+  );
+  const pizza = crusted
+    ? pizzaProfile(R, rim, 1.2 * grow * (0.8 + 0.4 * heightScale))
+    : null;
+  const fillY = pizza
+    ? boardHeight + pizza.floor + 0.03
+    : boardHeight + wall * 0.62;
+  // Every third of the pizza's spaced toppings is cheese; here the rest are the spec's things
+  const dollops = crusted
+    ? spacedDarks(
+        grid.darks.filter((cell) => !cell.eye && cell.r < R - rim - 0.9),
+        2.25 * big,
+        createRandom(seed + 5),
+      ).filter((_, i) => i % 3 === 1)
+    : [];
   return {
     canopy: (cell) => cell.r < R,
     floor: boardHeight,
     grass: false,
     margin: 0.75,
     R,
+    reserved: dollops,
     shade: null,
     surface: (x, z) =>
       Math.hypot(x, z) < R - rim ? fillY + 0.05 : boardHeight + wall,
@@ -749,17 +784,85 @@ function dishForm(setting: FormSetting): FormPlan {
     make(look, kit) {
       const group = new THREE.Group();
       const bodies = new THREE.Group();
+      // The pizza's board: its wood and grain
+      const grain = woodTexture("#c08a56", "#7a4a26");
+      grain.repeat.set(1 / 9, 1 / 9);
       const board = trayBody({
-        corner: 1.6 * big,
+        corner: 2.4 * big,
         half: half + 0.25,
         height: boardHeight,
-        material: bodyMaterial(
-          0xff_ff_ff,
-          woodTexture("#c8965e", "#9a6a3a"),
-          0.75,
-        ),
+        material: bodyMaterial(0xff_ff_ff, grain, 0.78),
       });
       bodies.add(board.group);
+      if (pizza) {
+        const crustPicture = crustTexture();
+        crustPicture.repeat.set(9, 1);
+        const crust = new THREE.Mesh(
+          latheBody(pizza.profile, 72),
+          bodyMaterial(0xff_ff_ff, crustPicture, 0.8),
+        );
+        crust.position.y = boardHeight;
+        bodies.add(crust);
+        const top = new THREE.Mesh(
+          new THREE.CircleGeometry(R - rim + 0.2, 72).rotateX(-Math.PI / 2),
+          bodyMaterial(
+            0xff_ff_ff,
+            dishTopTexture({
+              ...(savoury
+                ? {
+                    cheese: cssOf(
+                      lifted(look.paleList[0] as number, 0.9, 0.3, 0.8),
+                    ),
+                  }
+                : {}),
+              char: savoury ? "#7a3a14" : "#9a5a24",
+              deep: cssOf(lifted(look.family[1], 0.34, 0.5, 0.9)),
+              sauce: cssOf(lifted(look.family[2], 0.47, 0.5, 0.9)),
+            }),
+            0.62,
+          ),
+        );
+        top.position.y = fillY - 0.02;
+        top.receiveShadow = true;
+        bodies.add(top);
+        shadowed(bodies);
+        group.add(bodies);
+        // Soft dollops (savoury) or piped rosettes (sweet) in the palette's
+        // pale colour, each on its own dark module
+        const cream = new THREE.Color();
+        const poses = dollops.map((cell) =>
+          pieceOn(
+            cell,
+            fillY,
+            savoury
+              ? new THREE.Vector3(2.1 * big, 2, 2.1 * big)
+              : new THREE.Vector3(1.9 * big, 1.8, 1.9 * big),
+            cream.setHex(lifted(look.paleList[0] as number, 0.93, 0.3, 0.7)),
+            kit.tileOf(cell),
+            kit.random,
+            { jitter: 0.28, tip: 0.08 },
+          ),
+        );
+        const pieces =
+          poses.length > 0
+            ? [
+                new Pieces(
+                  poses,
+                  savoury ? dollopGeometry() : rosetteGeometry(),
+                  pieceMaterial(kit.state, { roughness: 0.55 }),
+                ),
+              ]
+            : [];
+        for (const set of pieces) group.add(set.mesh);
+        return {
+          foliage: [],
+          group,
+          pieces,
+          turn(curves) {
+            foldBody(bodies, curves.k);
+          },
+        };
+      }
       // The dish: a soft foot, a raised rim `rim` wide, its well a little lower
       const dish = new THREE.Mesh(
         latheBody(
@@ -985,47 +1088,6 @@ function fieldForm(setting: FormSetting): FormPlan {
   };
 }
 
-/** A round mound (a scoop, a clipped bush): half a squashed ball, coloured per vertex foot to top, softly mottled. */
-function roundMound(
-  radius: number,
-  height: number,
-  look: GeneratedLook,
-  seed: number,
-): THREE.Mesh {
-  const geometry = new THREE.SphereGeometry(
-    radius,
-    40,
-    14,
-    0,
-    Math.PI * 2,
-    0,
-    Math.PI / 2,
-  );
-  geometry.scale(1, height / radius, 1);
-  const position = geometry.attributes.position as THREE.BufferAttribute;
-  const colour = new Float32Array(position.count * 3);
-  const foot = new THREE.Color(look.lit[3] as number);
-  const top = new THREE.Color(look.lit[1] as number);
-  const c = new THREE.Color();
-  for (let i = 0; i < position.count; i++) {
-    const x = position.getX(i);
-    const z = position.getZ(i);
-    const mottle =
-      0.92 + 0.08 * Math.sin(x * 1.3 + seed) * Math.sin(z * 1.1 - seed);
-    c.copy(foot)
-      .lerp(top, Math.min(1, position.getY(i) / height))
-      .multiplyScalar(mottle);
-    colour.set([c.r, c.g, c.b], i * 3);
-  }
-  geometry.setAttribute("color", new THREE.BufferAttribute(colour, 3));
-  return shadowed(
-    new THREE.Mesh(
-      geometry,
-      new THREE.MeshStandardMaterial({ roughness: 0.75, vertexColors: true }),
-    ),
-  );
-}
-
 // ---- cluster: the village's and the tea garden's groups
 
 function clusterForm(setting: FormSetting): FormPlan {
@@ -1034,7 +1096,10 @@ function clusterForm(setting: FormSetting): FormPlan {
   const count = spec.subject.lobes > 0 ? Math.max(3, spec.subject.lobes) : 5;
   const ring = half * 0.5 * reachScale;
   const each = half * 0.3 * reachScale * (5 / count) ** 0.3;
-  const leafy = spec.subject.wall === "bark" || spec.subject.wall === "family";
+  // Clay: a patch of ribbed pumpkins (Halloween's pumpkin, large). Every
+  // other wall: leafy bushes. Plain smooth mounds read as eggs, so none.
+  const pumpkins = spec.subject.wall === "clay";
+  const leafy = !pumpkins;
   const layout = createRandom(seed + 2);
   const turn0 = layout() * Math.PI * 2;
   const centres = Array.from({ length: count }, (_, i) => {
@@ -1064,8 +1129,10 @@ function clusterForm(setting: FormSetting): FormPlan {
     const at = centres[i] as THREE.Vector3;
     return shiftSprays(sprays, at.x, at.z);
   });
+  // A pumpkin a little taller than half its width, as Halloween's
   const mound = (i: number) => ({
-    height: each * 0.9 * heightScale * (0.85 + 0.15 * ((i * 5) % 3)),
+    height:
+      each * 1.05 * (0.95 + 0.05 * heightScale) * (0.85 + 0.15 * ((i * 5) % 3)),
     radius: each * 1.05,
   });
   // Round as a scoop or a bush, not a pointed heap
@@ -1171,17 +1238,63 @@ function clusterForm(setting: FormSetting): FormPlan {
           },
         };
       }
+      // Pumpkins: ribbed bodies with a stalk in the family's lit tone
       const mounds = new THREE.Group();
+      const geometry = pumpkinGeometry(10);
+      const skin = new THREE.MeshStandardMaterial({
+        color: lifted(look.family[2], 0.52, 0.55, 0.92),
+        roughness: 0.55,
+        vertexColors: true,
+      });
+      const stalk = new THREE.MeshStandardMaterial({
+        color: 0x6a_6a_2a,
+        roughness: 0.8,
+        vertexColors: true,
+      });
+      const spin = createRandom(seed + 7);
       for (const [i, at] of centres.entries()) {
         const m = mound(i);
-        const mesh = roundMound(m.radius, m.height, look, (seed + i) % 13);
-        patternBody(mesh.geometry, look, kit, grid, at);
+        const mesh = shadowed(new THREE.Mesh(geometry, [skin, stalk]));
+        // The body is 0.68 of its width high, its stalk to 0.9
+        mesh.scale.set(m.radius * 2, m.height / 0.68, m.radius * 2);
+        mesh.rotation.y = spin() * Math.PI * 2;
         mesh.position.set(at.x, 0, at.z);
         mounds.add(mesh);
       }
       group.add(mounds);
+      // Vine leaves lying at their feet on the paving between them (grass
+      // round the patch would hide them), each on its own dark module
+      const feet = grid.darks.filter((cell) => {
+        if (cell.eye) return false;
+        return centres.some((at, i) => {
+          const d = Math.hypot(cell.cx - at.x, cell.cz - at.z);
+          const r = mound(i).radius;
+          return d > r * 0.7 && d < r * 1.02;
+        });
+      });
+      const vine = foliageMaterial(
+        leafCardAtlas({ heart: "#d8eac0", shape: "maple", tip: "#f2f8e8" }),
+        kit.state,
+        "card",
+      );
+      const leaves = new Foliage(
+        lyingCards({
+          cells: spacedDarks(feet, 1.8, kit.random, count * 4),
+          lift: 0.35,
+          rand: kit.random,
+          size: 2.4 * (setting.size / 29) ** 0.5,
+          tileOf: kit.tileOf,
+          tones: [0x5a_8a_2e, 0x4a_7a_26, 0x6a_9a_36],
+          view: side.toward,
+          y: 0.08,
+        }),
+        vine.material,
+        vine.depth,
+        kit.random,
+      );
+      group.add(leaves.mesh);
       return {
-        foliage: [],
+        foliage: [leaves],
         group,
         pieces: [],
         turn(curves) {

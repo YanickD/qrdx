@@ -402,6 +402,7 @@ describe("a try", () => {
 
   it.each([
     [422, "SCENE_CONTENT_NOT_ALLOWED", "content", "We can't build that."],
+    [422, "SCENE_NOT_DRAWABLE", "cantDraw", "We can't draw that yet."],
     [422, "SCENE_NOT_SCANNABLE", "notScannable", "didn't come out right"],
     [502, "SCENE_GENERATE_FAILED", "failed", "didn't come out right"],
     [504, "SCENE_GENERATE_TIMEOUT", "timeout", "It took too long"],

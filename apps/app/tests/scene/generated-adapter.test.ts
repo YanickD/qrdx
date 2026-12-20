@@ -25,6 +25,7 @@ import { LONG_LINK, SHORT_LINK } from "@/components/scene/generated/scan-check";
 import {
   type SceneSpec,
   SPEC_EYE_PIECES,
+  SPEC_MATERIALS,
   SPEC_THINGS,
   type SpecForm,
 } from "@/components/scene/generated/spec";
@@ -140,6 +141,87 @@ describe("the organic adapter's cards and pieces", () => {
       });
     }
   }
+});
+
+describe("the organic adapter's weak forms, made good", () => {
+  const meshes = (group: THREE.Object3D) => {
+    const found: THREE.Mesh[] = [];
+    group.traverse((object) => {
+      if ((object as THREE.Mesh).isMesh) found.push(object as THREE.Mesh);
+    });
+    return found;
+  };
+
+  it("draws a clay cluster as ribbed pumpkins with vine leaves, and no cluster as plain smooth mounds", () => {
+    for (const wall of SPEC_MATERIALS) {
+      const spec = {
+        ...formSpec("cluster"),
+        subject: { ...formSpec("cluster").subject, wall },
+      };
+      const { group } = build(generatedScene("TestMounds", spec, 0), SHORT_LINK);
+      group.userData.pieceSets("p0");
+      // A smooth mound was a squashed half sphere standing alone: none of any wall
+      const halfBalls = meshes(group).filter(
+        (mesh) =>
+          !(mesh as THREE.InstancedMesh).isInstancedMesh &&
+          mesh.geometry instanceof THREE.SphereGeometry &&
+          mesh.geometry.parameters.thetaLength === Math.PI / 2,
+      );
+      expect(halfBalls, wall).toHaveLength(0);
+    }
+    const patch = {
+      ...formSpec("cluster"),
+      subject: { ...formSpec("cluster").subject, wall: "clay" as const },
+    };
+    const { group } = build(generatedScene("TestPatch", patch, 0), SHORT_LINK);
+    group.userData.pieceSets("p0");
+    // Five pumpkins (lobes 5): one ribbed body-and-stalk geometry, five times
+    const shared = new Map<THREE.BufferGeometry, number>();
+    for (const mesh of meshes(group)) {
+      if (
+        (mesh as THREE.InstancedMesh).isInstancedMesh ||
+        !Array.isArray(mesh.material) ||
+        mesh.geometry.groups.length !== 2
+      ) {
+        continue;
+      }
+      shared.set(mesh.geometry, (shared.get(mesh.geometry) ?? 0) + 1);
+    }
+    expect([...shared.values()]).toContain(5);
+  });
+
+  it("puts soft dollops on a crust dish, each on its own dark module, and no thing on theirs", () => {
+    for (const link of [SHORT_LINK, LONG_LINK]) {
+      const spec = formSpec("dish");
+      const { dark, group, size } = build(
+        generatedScene("TestCrust", spec, 0),
+        link,
+      );
+      const sets: PlacedSet[] = group.userData.pieceSets("p0");
+      const homes = new Map<string, number>();
+      for (const set of sets) {
+        for (const pose of set.poses) {
+          const key = `${pose.home[0]},${pose.home[1]}`;
+          homes.set(key, (homes.get(key) ?? 0) + 1);
+          const x = Math.floor(pose.home[0] + size / 2);
+          const y = Math.floor(pose.home[1] + size / 2);
+          expect(dark[y]?.[x]).toBe(true);
+        }
+      }
+      // The dollops are the subject's own pieces: the first solid set
+      const dollops = sets.find(
+        (set) =>
+          (set as { mesh?: THREE.Mesh }).mesh?.geometry.type ===
+          "SphereGeometry",
+      );
+      expect(dollops, link.length.toString()).toBeDefined();
+      expect(dollops?.poses.length ?? 0).toBeGreaterThanOrEqual(4);
+      for (const pose of dollops?.poses ?? []) {
+        // Only the dollop stands there (things keep off reserved modules)
+        expect(homes.get(`${pose.home[0]},${pose.home[1]}`)).toBe(1);
+      }
+    }
+  });
 });
 
 describe("the organic adapter's vocabulary", () => {

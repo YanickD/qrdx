@@ -29,6 +29,8 @@ export const PROMPT_STORAGE_KEY = "qrdx:scene-prompt";
 /** What a try that kept nothing says (generate spec, section 1, the states' table). */
 export type GenerateError =
   | "content"
+  /** A subject the forms can't draw yet */
+  | "cantDraw"
   | "notScannable"
   | "failed"
   | "timeout"
@@ -57,7 +59,9 @@ export function generateErrorFor(
   if (status === 422) {
     return code === "SCENE_CONTENT_NOT_ALLOWED"
       ? "content"
-      : code === "SCENE_NOT_SCANNABLE"
+      : code === "SCENE_NOT_DRAWABLE"
+        ? "cantDraw"
+        : code === "SCENE_NOT_SCANNABLE"
         ? "notScannable"
         : "failed";
   }

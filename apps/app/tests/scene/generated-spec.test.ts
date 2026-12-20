@@ -16,7 +16,9 @@ import {
   familyHasGrey,
   familyHueSpread,
   isGeneratedSceneId,
+  MODEL_FORMS,
   type SceneSpec,
+  SPEC_FORMS,
   SPEC_LIMITS,
   sceneSpecModelSchema,
   sceneSpecSchema,
@@ -201,12 +203,12 @@ describe("sanitizeSceneSpec", () => {
       }),
     );
     expect(spec.subject).toMatchObject({
-      form: "dome",
+      form: "crown",
       tone: "even",
       wall: "family",
     });
-    // The dome's own eye piece
-    expect(spec.eyePiece).toBe("stones");
+    // The tree's own eye piece
+    expect(spec.eyePiece).toBe("topiary");
     expect(spec).toMatchObject({
       topper: "none",
       motif: "dot",
@@ -220,6 +222,22 @@ describe("sanitizeSceneSpec", () => {
       where: "any",
       on: "dark",
     });
+  });
+
+  it("never makes a dome from the model's answer, and draws every dish as a crust", () => {
+    const hill = kept(
+      answer({ subject: { ...base.subject, form: "dome", wall: "stone" } }),
+    );
+    expect(hill.subject.form).toBe("crown");
+    expect(MODEL_FORMS).not.toContain("dome");
+    for (const wall of ["clay", "stone", "cream", "family"]) {
+      const dish = kept(
+        answer({ subject: { ...base.subject, form: "dish", wall } }),
+      );
+      expect(dish.subject.wall, wall).toBe("crust");
+    }
+    // A stored dome still parses and draws
+    expect(SPEC_FORMS).toContain("dome");
   });
 
   it("cuts arrays to their maximums", () => {

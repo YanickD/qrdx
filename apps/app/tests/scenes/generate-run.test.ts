@@ -403,6 +403,30 @@ describe("POST /api/scenes/generate", () => {
     });
   });
 
+  it("answers 422 'can't draw that yet' to a subject the forms can't draw, and doesn't count it", async () => {
+    gateway.respondWith(() =>
+      modelAnswer({ ...FIR_ANSWER, refused: true, refusal: "unsupported" }),
+    );
+    const response = await generate({ prompt: "a snowman on a hill" });
+    expect(response.status).toBe(422);
+    const body = await response.json();
+    expect(body).toMatchObject({
+      code: "SCENE_NOT_DRAWABLE",
+      data: { reason: "unsupported" },
+    });
+    expect(body.message).toContain("We can't draw that yet.");
+    expect(body.message).toContain("Nothing was used from your allowance.");
+    expect(rows()[0]).toMatchObject({
+      status: "refused",
+      failure: "refused:unsupported",
+      spec: null,
+    });
+    expect((await allowance()).allowance).toMatchObject({
+      used: 0,
+      remaining: 5,
+    });
+  });
+
   it("refuses labels the model wrote that break the rules, like a refusal", async () => {
     gateway.respondWith(() =>
       modelAnswer({ ...FIR_ANSWER, name: "Temple Fir" }),

@@ -99,9 +99,17 @@ export function formSpec(form: SpecForm): SceneSpec {
   };
 }
 
-export const FORM_SPECS = SPEC_FORMS.map(
-  (form) => [form, formSpec(form)] as const,
-);
+export const FORM_SPECS: readonly (readonly [string, SceneSpec])[] = [
+  ...SPEC_FORMS.map((form) => [form, formSpec(form)] as const),
+  // A cluster with clay walls is a patch of pumpkins
+  [
+    "pumpkins",
+    {
+      ...formSpec("cluster"),
+      subject: { ...formSpec("cluster").subject, wall: "clay" },
+    },
+  ],
+];
 
 /** sRGB lightness (0–1) of the middle pixel of module (`x`, `y`) in a top raster. */
 export function moduleLightness(raster: TopViewPixels, x: number, y: number) {

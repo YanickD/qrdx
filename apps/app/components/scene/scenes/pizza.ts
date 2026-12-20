@@ -190,7 +190,7 @@ function boardGeometry(halfWidth: number, height: number, corner: number) {
 }
 
 /** The pizza's body: a thin base and a puffed crust round it, turned from one profile. */
-function pizzaProfile(radius: number, crust: number, height: number) {
+export function pizzaProfile(radius: number, crust: number, height: number) {
   const r = radius;
   const w = crust;
   const h = height;

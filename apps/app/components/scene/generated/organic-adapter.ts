@@ -167,7 +167,8 @@ function layoutThings({
   things: SceneSpec["things"];
 }): ThingPlace[] {
   const places: ThingPlace[] = [];
-  const taken = new Set<number>();
+  // The form's own pieces (a crust's dollops) keep their modules
+  const taken = new Set<number>(form.reserved?.map((cell) => cell.index));
   const data = grid.darks.filter((cell) => !cell.eye).length;
   // Accents together stay within 5 % of the code's dark data modules
   let accentsLeft = Math.floor(data * 0.05);

@@ -21,11 +21,25 @@ export const SCENE_SPEC_VERSION = 1;
 export const SPEC_FORMS = [
   "cone", // one pointed hero rising to a tip (a fir, a tent)
   "tiers", // stacked rings, each narrower (a tiered cake)
-  "dome", // one rounded mass (a bush, a scoop, a hill)
+  "dome", // one rounded mass (a hill); stored specs only: the model no longer writes it
   "crown", // a rounded canopy on a trunk (a broadleaf tree)
   "dish", // a round flat thing with a raised rim (a pie, a plate)
   "field", // low ground with things standing in it (a pond, a meadow)
   "cluster", // several small mounds (a bunch of balloons, a pile of fruit)
+] as const;
+
+/**
+ * The forms the model may write. A dome (a bare hill) didn't reach the
+ * built-in scenes' bar, so the model no longer writes one; stored domes
+ * still draw.
+ */
+export const MODEL_FORMS = [
+  "cone",
+  "tiers",
+  "crown",
+  "dish",
+  "field",
+  "cluster",
 ] as const;
 
 /** Outlines for large flat shapes inlaid in the subject's top: parametric, never free points. */
@@ -126,6 +140,7 @@ export const SPEC_REFUSALS = [
   "person",
   "map",
   "skull",
+  "unsupported", // a subject the forms can't draw yet: "can't draw that yet"
   "other",
 ] as const;
 
@@ -454,7 +469,7 @@ export const sceneSpecModelSchema = z.object({
   name: z.string(),
   line: z.string(),
   subject: z.object({
-    form: z.enum(SPEC_FORMS),
+    form: z.enum(MODEL_FORMS),
     reach: z.number(),
     height: z.number(),
     tiers: z.number(),

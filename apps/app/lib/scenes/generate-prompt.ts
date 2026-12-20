@@ -1,8 +1,8 @@
 import type {
+  MODEL_FORMS,
   SceneSpecModelOutput,
   SPEC_AMBIENCE,
   SPEC_EYE_PIECES,
-  SPEC_FORMS,
   SPEC_MATERIALS,
   SPEC_MOTIFS,
   SPEC_SHAPES,
@@ -20,18 +20,17 @@ import type {
 
 type Lines<T extends readonly string[]> = Record<T[number], string>;
 
-const FORMS: Lines<typeof SPEC_FORMS> = {
+const FORMS: Lines<typeof MODEL_FORMS> = {
   cone: "a fir tree of needle boughs in tiers, a star on its tip if you like (tiers 1 to 5 sets how many)",
   tiers:
     "a tiered cake on a white stand on a cloth, cream rosettes round each tier (tiers sets how many)",
-  dome: "one smooth rounded mound (a hill, a scoop)",
   crown:
     "a broadleaf tree: a crown of large leaves on a trunk (trunk 0: a low round bush)",
-  dish: "a round dish on a wooden board, its rim raised (a pie, a tart, a plate of food)",
+  dish: "a pizza, a tart or a pie on a wooden board: a puffed baked crust, its top painted in the family's sauce with melted cheese in the first pale colour, soft dollops of that pale colour on it. Put the toppings on it as counted things inside it (tomatoes, leaves for basil, berries, strawberries, mushrooms). wall is always crust",
   field:
-    "a low round carpet of flowers with a leaf edge (a flower bed, a carpet of petals)",
+    "a low round carpet of small flowers lying close with a leaf edge, seen from above (a flower bed, a marigold bed, a carpet of petals or tulips); nothing in it stands tall",
   cluster:
-    "several small round bushes or mounds together (lobes 3 to 8 sets how many)",
+    "a group of large round things on grass (lobes 3 to 8 sets how many): with wall bark or family, leafy bushes or clipped hedges; with wall clay, ribbed pumpkins with stalks and vine leaves (a pumpkin patch; one pumpkin is a patch of three, lobes 3), the family in the pumpkins' orange",
 };
 
 const SHAPES: Lines<typeof SPEC_SHAPES> = {
@@ -371,6 +370,8 @@ export const SCENE_SYSTEM = [
   "Numbers: subject.reach 0.4 to 0.72 (radius as a share of half the code; 0.72 is full size); subject.height 0.06 to 0.6 (0.6 is full height); tiers 1 to 5 (cone, tiers); lobes 0 to 8 (cluster only; 0 lets the program choose); trunk 0 to 0.1 (crown only); rim 0 to 0.18 (dish only); t and amount 0 to 1; zone v 0.45 to 1; lift and raised are no longer used: give 0. Shapes: at most 4, size 0.06 to 0.6 of reach, offset two numbers from -0.5 to 0.5, onDark an accent index or -1, onLight a pale index or -1, never both -1. Things: at most 6; accent things are a few single pieces (span 1, rise 0); counted things are part of the picture and may span 2; counted flowers and leaves may stand on a stem (rise up to 0.15), except on a dish or a cake, and everything else has rise 0. colour indexes the palette's accents (on dark) or pale colours (on light).",
   "Palettes: one to three, each named in one or two words. family is three colours of ONE hue, all deep and dark, deepest first (they must read as dark modules: never pale, never grey; give even a charcoal a clear tint); the subject's leaves, icing or fill are drawn in lighter tones of the same hue. accents are one to four bright colours for small things. pale is one or two light colours. eye is a deep colour for the finder rings. Every colour is its own string, exactly #rrggbb with nothing after it (no colour names), in double quotes.",
   "name: two to five words. line: one plain sentence saying what it is and what stands on it at an angle. Write name, line and palette names in the language of the description. Labels never contain digits, links, @, hashtags or emoji.",
+  "",
+  "What can't be drawn yet. These forms can't draw: a hill, a mound or a rock garden; one big round object other than a pumpkin (a snowman, a sandcastle, a ball, a globe); a pile or a basket of fruit; a bowl or a plate of food that isn't a pizza, a tart or a pie (soup, noodles, rice, curry, salad); tall flowers standing in a field (sunflowers, lilies); lanterns, balloons, buildings, vehicles, animals or people. If the description's main subject is one of these, set refused to true and refusal to unsupported, and fill the rest with a neutral scene. A season, a colour or a mood with a subject that can be drawn is fine.",
   "",
   "Content rules. Never depict deities, religious figures, places of worship or religious symbols; flags or anything arranged like one; logos, brand names, trademarks or famous characters; readable text, letters or numbers; real people; maps or the outline of any country, state or city; skulls or bones. If the request asks for any of these, set refused to true and refusal to the reason (religious, flag, brand, text, person, map, skull or other), and fill the rest with a neutral scene. Otherwise refused is false and refusal is null.",
   "",

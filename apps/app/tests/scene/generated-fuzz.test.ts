@@ -20,7 +20,7 @@ import {
   type SceneSpecModelOutput,
   SPEC_AMBIENCE,
   SPEC_EYE_PIECES,
-  SPEC_FORMS,
+  MODEL_FORMS,
   SPEC_MATERIALS,
   SPEC_MOTIFS,
   SPEC_SHAPES,
@@ -78,7 +78,7 @@ function randomAnswer(seed: number): SceneSpecModelOutput {
     name: one(r, NAMES),
     line: "A small scene drawn for the random answers test.",
     subject: {
-      form: one(r, SPEC_FORMS),
+      form: one(r, MODEL_FORMS),
       reach: between(r, 0.2, 1),
       height: between(r, 0, 0.8),
       tiers: Math.round(between(r, 0, 7)),
@@ -135,9 +135,9 @@ function sanitisedSpecs(): { seed: number; spec: SceneSpec }[] {
 const ALL = sanitisedSpecs();
 
 describe("generated scenes from random answers", () => {
-  it(`the sanitiser makes at least ${SPECS} random answers strict, over every form`, () => {
+  it(`the sanitiser makes at least ${SPECS} random answers strict, over every form the model may write`, () => {
     expect(ALL.length).toBe(SPECS);
-    for (const form of SPEC_FORMS) {
+    for (const form of MODEL_FORMS) {
       expect(
         ALL.filter(({ spec }) => spec.subject.form === form).length,
         form,

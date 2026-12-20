@@ -9,7 +9,7 @@ import {
   type SceneSpec,
   SPEC_AMBIENCE,
   SPEC_EYE_PIECES,
-  SPEC_FORMS,
+  MODEL_FORMS,
   SPEC_LIMITS,
   SPEC_MATERIALS,
   SPEC_MOTIFS,
@@ -266,7 +266,8 @@ export function sanitizeSceneSpecDetailed(raw: unknown): SanitizeResult {
     return { spec: null, issues: ["The answer is not a JSON object"] };
   }
   const subjectRaw = isObject(raw.subject) ? raw.subject : {};
-  const form = pick(subjectRaw.form, SPEC_FORMS, "dome");
+  // The forms the model may write; anything else is a tree
+  const form = pick(subjectRaw.form, MODEL_FORMS, "crown");
 
   const palettes = list(raw.palettes)
     .map(sanitizePalette)
@@ -369,7 +370,11 @@ export function sanitizeSceneSpecDetailed(raw: unknown): SanitizeResult {
       rim: clamp(subjectRaw.rim, L.rim, 0),
       lift: clamp(subjectRaw.lift, [0, 1], 0.3),
       tone: pick(subjectRaw.tone, SPEC_TONES, "even"),
-      wall: pick(subjectRaw.wall, SPEC_MATERIALS, "family"),
+      // A dish is drawn as a crust only (plates and bowls are not there yet)
+      wall:
+        form === "dish"
+          ? "crust"
+          : pick(subjectRaw.wall, SPEC_MATERIALS, "family"),
     },
     zones,
     shapes,
