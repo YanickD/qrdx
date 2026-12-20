@@ -273,11 +273,11 @@ export const HERO_CHOICES = {
     },
   },
   pongal: {
-    colours: ["terracotta", "turmeric", "leaf", "kumkum", "cane", "indigo"],
-    frames: ["fine"],
+    colours: ["terracotta", "turmeric", "leaf"],
+    frames: ["plain"],
     defaults: {
       colour: "terracotta",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -648,7 +648,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "sunflower",
   "bengaluru",
   "backwaters",
-  "pongal",
   "wedding",
   "rajasthan",
   "goa",
@@ -698,6 +697,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "dosa",
   "ramen",
   "holi",
+  "pongal",
   "burger",
   "sweets",
 ];

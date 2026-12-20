@@ -113,12 +113,9 @@ export const SWATCHES: Record<
     slate: ["#2c4264", "#f7f1e3", "#ffd03a"],
   },
   pongal: {
-    terracotta: ["#963a18", "#f7f1e3", "#f09a1e"],
-    turmeric: ["#965e0c", "#f7f1e3", "#d02a2a"],
-    leaf: ["#22662a", "#f7f1e3", "#f09a1e"],
-    kumkum: ["#9e1e3e", "#f7f1e3", "#f09a1e"],
-    cane: ["#6a2a7a", "#f7f1e3", "#f09a1e"],
-    indigo: ["#263e92", "#f7f1e3", "#f09a1e"],
+    terracotta: ["#6e2610", "#f7f1e3", "#f09a1e"],
+    turmeric: ["#7a4c06", "#f7f1e3", "#d02a2a"],
+    leaf: ["#1e4a1c", "#f7f1e3", "#f09a1e"],
   },
   onam: {
     marigold: ["#7a4214", "#f7f1e3", "#ffaa1a"],

@@ -1964,7 +1964,7 @@
       },
       "pongal": {
         "name": "Pongal pot",
-        "line": "A clay pot boiling over, seen from above on a kolam, drawn with the code's own squares in one colour family, the light squares of the yard pale earth, with froth spilling over the pot's rim, a kolam of crossed squares and dots round it, marigolds and sugarcane at either side; at an angle the pot stands round-shouldered under its froth and the cane stands tall."
+        "line": "A Pongal pot boiling over on a paved yard. From above it is a plain code: the squares round the pot in the look's deep colour, the rest a shade apart. At an angle the squares pale to paving with a kolam drawn in rice flour round a clay pot on three hearth stones over a small fire, froth spilling down its sides and turmeric leaves tied round its neck. Bundles of purple sugarcane stand in two finder eyes, marigolds ring the kolam, and at the front a banana leaf holds sweet pongal, with coconuts and pieces of cane beside it. With motion on the fire flickers and steam rises. Terracotta, turmeric or leaf green."
       },
       "onam": {
         "name": "Onam flower carpet",
@@ -2613,7 +2613,8 @@
           "fine": "Fine border"
         },
         "pongal": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "onam": {
           "fine": "Fine border",

@@ -1104,6 +1104,62 @@ export function powderHeapGeometry(
 }
 
 /**
+ * A long leaf (sugarcane, turmeric, a mango leaf on a string) from its
+ * foot at the origin along +x: rising at `rise` radians and bending down
+ * to `droop` by its tip, widest in the middle, pointed, its halves folded
+ * up a little from the midrib. Shaded per vertex (pale midrib, darker
+ * edges) for `joinColoured`; draw it double-sided. 4 triangles a segment.
+ */
+export function leafBlade({
+  droop,
+  fold = 0.25,
+  length,
+  rise,
+  segments = 8,
+  width,
+}: {
+  droop: number;
+  fold?: number;
+  length: number;
+  rise: number;
+  segments?: number;
+  width: number;
+}): THREE.BufferGeometry {
+  const positions: number[] = [];
+  const shades: number[] = [];
+  const index: number[] = [];
+  const step = length / segments;
+  let x = 0;
+  let y = 0;
+  for (let i = 0; i <= segments; i++) {
+    const u = i / segments;
+    if (i > 0) {
+      const a = rise - (rise + droop) * ((i - 0.5) / segments) ** 1.3;
+      x += Math.cos(a) * step;
+      y += Math.sin(a) * step;
+    }
+    const w = (width / 2) * Math.sin(Math.PI * (0.1 + 0.9 * u)) ** 0.6;
+    positions.push(x, y + fold * w, -w, x, y, 0, x, y + fold * w, w);
+    shades.push(0.74, 0.74, 0.74, 1, 1, 1, 0.74, 0.74, 0.74);
+    if (i > 0) {
+      const a = (i - 1) * 3;
+      const b = i * 3;
+      index.push(a, b, a + 1, a + 1, b, b + 1);
+      index.push(a + 1, b + 1, a + 2, a + 2, b + 1, b + 2);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(shades, 3));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/**
  * A small bowl (a katori) heaped with powder, about 1 across and 0.62
  * tall, standing on y = 0. Two groups: 0 the bowl (`fixedPieceMaterial`
  * in brass or clay), 1 the powder (give it the piece's tone).
