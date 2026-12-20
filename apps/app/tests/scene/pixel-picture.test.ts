@@ -20,7 +20,6 @@ import { carouselSubject } from "@/components/scene/scenes/carousel";
 import { castleSubject } from "@/components/scene/scenes/castle";
 import { chaiSubject } from "@/components/scene/scenes/chai";
 import { delhiSubject } from "@/components/scene/scenes/delhi";
-import { diwaliSubject } from "@/components/scene/scenes/diwali";
 import { dosaSubject } from "@/components/scene/scenes/dosa";
 import { eidSubject } from "@/components/scene/scenes/eid";
 import { flowersSubject } from "@/components/scene/scenes/flowers";
@@ -76,7 +75,6 @@ const SUBJECTS: PixelSubject[] = [
   flowersSubject,
   cakeSubject,
   samosaSubject,
-  diwaliSubject,
   holiSubject,
   lighthouseSubject,
   balloonsSubject,

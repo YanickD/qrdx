@@ -1920,7 +1920,7 @@
       },
       "diwali": {
         "name": "Diwali lamps",
-        "line": "A rangoli seen from above, drawn with the code's own squares in one family, as eight long petals and eight short ones round a lotus of flame colours, with a clay lamp on every petal's tip, marigolds and paper lanterns round it, and a large clay lamp in each finder eye. At an angle a tall brass lamp stands at the middle with its flame on top, inside two rings of small lamps."
+        "line": "Diwali lamps round a rangoli. From straight above it is a plain code: the squares under the rangoli in its colour, the rest in the courtyard's deep floor. At an angle the squares pale to stone and a low round platform stands on them with a rangoli on its top, a tall brass lamp with five flames at its middle, a ring of lit clay lamps round its edge and a garland of marigolds round its foot, a large clay lamp and marigolds in two finder eyes, a brass bowl of water with floating flowers and lamps in the third, and small tea lights on the floor, each lamp and flower over its own square. As it turns, the flames go out, the platform and the brass lamp fold down into the code and every lamp and flower settles onto its square."
       },
       "bengaluru": {
         "name": "Bengaluru",
@@ -2615,7 +2615,8 @@
           "plain": "Plain floor"
         },
         "diwali": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "bengaluru": {
           "fine": "Fine border"

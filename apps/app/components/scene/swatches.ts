@@ -61,12 +61,9 @@ export const SWATCHES: Record<
     truffle: ["#4a2e1e", "#f7f1e3", "#b07a2a"],
   },
   diwali: {
-    kumkum: ["#9a1a2a", "#f7f1e3", "#ffd060"],
-    peacock: ["#0e5e72", "#f7f1e3", "#ffd060"],
-    marigold: ["#a04a0a", "#f7f1e3", "#ffd060"],
-    jewel: ["#6a228a", "#f7f1e3", "#ffd060"],
-    indigo: ["#2a2e8a", "#f7f1e3", "#ffd060"],
-    emerald: ["#146a3e", "#f7f1e3", "#ffd060"],
+    kumkum: ["#6e1220", "#f7f1e3", "#ffb82e"],
+    peacock: ["#0e3e4e", "#f7f1e3", "#20b0b4"],
+    marigold: ["#7a3608", "#f7f1e3", "#ff8a14"],
   },
   bengaluru: {
     raintree: ["#1e622e", "#f7f1e3", "#e84a1e"],

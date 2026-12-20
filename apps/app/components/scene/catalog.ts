@@ -173,11 +173,11 @@ export const HERO_CHOICES = {
     },
   },
   diwali: {
-    colours: ["kumkum", "peacock", "marigold", "jewel", "indigo", "emerald"],
-    frames: ["fine"],
+    colours: ["kumkum", "peacock", "marigold"],
+    frames: ["plain"],
     defaults: {
       colour: "kumkum",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -684,7 +684,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "flowers",
   "cake",
   "samosa",
-  "diwali",
   "holi",
   "lighthouse",
   "balloons",
@@ -735,12 +734,14 @@ export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 
 /**
  * Scenes in the organic look, which bring their own light and air (a
- * season's weather, a pizza's steam, a village's chimney smoke): the stage
- * draws them calm too, so the editor offers neither for them either.
+ * season's weather, a pizza's steam, a village's chimney smoke, Diwali's
+ * flames): the stage draws them calm too, so the editor offers neither for
+ * them either.
  */
 export const WEATHER_HEROES: readonly HeroId[] = [
   "village",
   "pizza",
+  "diwali",
   "seasons",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);

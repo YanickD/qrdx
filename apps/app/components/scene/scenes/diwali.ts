@@ -1,476 +1,747 @@
 import * as THREE from "three";
+import { createRandom } from "../random";
 import {
-  discPoints,
-  flatShape,
-  type PixelMaterials,
-  type PixelPalette,
-  type PixelSubject,
-  pixelPart,
-  pixelScene,
-} from "./pixel-kit";
+  type Ambience,
+  accentMarks,
+  airBox,
+  createDrift,
+  Foliage,
+  foliageMaterial,
+  foliageState,
+  frameHero,
+  type LeafPaint,
+  leafCardAtlas,
+  type Module,
+  moduleGrid,
+  ORGANIC_HERO,
+  ORGANIC_LIGHT,
+  ORGANIC_VIEW,
+  organicBase,
+  organicSide,
+  paleMarks,
+  setFoliageTurn,
+  smoothStep,
+  type TileFamilies,
+  tileTone,
+  turnCurves,
+} from "./organic-kit";
+import {
+  bodyMaterial,
+  fadeBody,
+  flames,
+  foldBody,
+  lampGeometry,
+  latheBody,
+  lyingCards,
+  type PiecePose,
+  Pieces,
+  type PlacedSet,
+  petalRingsTexture,
+  pieceMaterial,
+  pieceOn,
+  plasterTexture,
+  roundedDiscProfile,
+  ruffleGeometry,
+  shadowed,
+  smoothLathe,
+  spacedDarks,
+  teaLightGeometry,
+} from "./organic-solids";
+import { QUIET } from "./tile";
+import type { BuildContext, SceneDefinition } from "./types";
 
 /**
- * Diwali lamps: a rangoli seen from above, drawn with the code's own
- * modules. Every dark module is a tile in one family, and the rangoli is
- * the picture: eight long petals to its edge and eight short ones between
- * them on a deeper ground, each toned by the modules it crosses, round a
- * lotus of flame colours. A clay lamp stands on every petal's tip, larger
- * ones lie over blocks of four light modules, with marigolds and paper
- * lanterns on stands round it and a large clay lamp in each finder eye.
- * At an angle a tall brass lamp stands at the middle with its flame on
- * top, inside two rings of small lamps (see pixel-kit.ts). No figures.
+ * Diwali lamps in the organic look. Seen from straight above it is a
+ * plain code: the dark modules under the rangoli in its colour's family,
+ * the rest in the courtyard's deep floor, the finder eyes in a third
+ * colour. At an angle the tiles pale to stone and a low round platform
+ * stands on them with a rangoli painted on its top, a tall brass lamp
+ * with five flames at its middle, a ring of lit clay lamps round its edge
+ * and a garland of marigolds round its foot; a large clay lamp and
+ * marigolds in two finder eyes, a brass bowl of water with floating
+ * flowers and lamps in the third, small tea lights on the floor. The
+ * flames flicker and glow with motion on, and a few petals drift. As it
+ * turns the flames go out, the platform and the lamp fold down into the
+ * slab and every lamp and flower comes down onto its module. No figures,
+ * no writing. The colour choice is the rangoli.
  */
 
-const palette = (
-  family: PixelPalette["family"],
-  eye: number,
-  border: number,
-  petals: [number, number, number],
-  lanterns: [number, number],
-): PixelPalette => ({
-  family,
-  eye,
-  border,
-  things: {
-    petal0: petals[0],
-    petal1: petals[1],
-    petal2: petals[2],
-    lotus: 0xff_d0_60,
-    lotusDeep: 0xc0_5a_08,
-    heart: 0xff_e8_90,
-    heartDeep: 0x9a_3a_08,
-    brass: 0xf0_d4_80,
-    brassDeep: 0x9a_6a_0e,
-    brassWall: 0xc8_9a_2a,
-    clayWall: 0xb8_5a_2a,
-    tipClay: 0x9a_42_1a,
-    tipFlame: 0xd8_7a_00,
-    flame: 0xff_d0_3a,
-    clay: 0xf0_b0_8a,
-    clayFlame: 0xff_d8_40,
-    clayDeep: 0x8a_3a_1a,
-    emberDeep: 0xe0_6a_00,
-    bigClay: 0xf4_c4_a4,
-    bigFlame: 0xff_d8_40,
-    marigold: 0xc8_5a_0a,
-    marigoldHeart: 0xa0_3a_08,
-    lantern0: lanterns[0],
-    lantern1: lanterns[1],
-    stand: 0x6a_4a_1a,
-    eyeClay: 0x8a_3a_1a,
-    eyeOil: 0x5a_3a_0a,
-    eyeFlame: 0xc8_5a_08,
-  },
-});
+export const DIWALI_IDS = ["kumkum", "peacock", "marigold"] as const;
+type DiwaliId = (typeof DIWALI_IDS)[number];
 
-const PALETTES: Record<string, PixelPalette> = {
-  kumkum: palette(
-    [0x5a_0e_1e, 0x9a_1a_2a, 0xb8_42_1e],
-    0x4a_0c_18,
-    0xe0_b8_b0,
-    [0xff_b8_c4, 0xff_e0_80, 0xc8_ec_d4],
-    [0x1e_4a_a0, 0x1e_6a_3a],
-  ),
-  peacock: palette(
-    [0x0e_3a_5a, 0x0e_5e_72, 0x1e_7a_5e],
-    0x0c_30_4a,
-    0xa8_c8_cc,
-    [0xb0_e4_e0, 0xff_e0_90, 0xc0_d4_ff],
-    [0xb0_1e_4a, 0xc8_6a_0a],
-  ),
-  marigold: palette(
-    [0x6a_2a_08, 0xa0_4a_0a, 0xb0_74_14],
-    0x58_22_06,
-    0xe0_c8_a0,
-    [0xff_dc_80, 0xff_bc_a0, 0xc8_e8_f0],
-    [0x8a_1e_5a, 0x1e_5a_8a],
-  ),
-  jewel: palette(
-    [0x3a_1a_6a, 0x6a_22_8a, 0x9a_2a_7a],
-    0x2e_14_56,
-    0xd0_b8_dc,
-    [0xe0_bc_ff, 0xff_e0_90, 0xc8_f0_d8],
-    [0xc8_6a_0a, 0x0e_6a_6a],
-  ),
-  indigo: palette(
-    [0x1a_1e_5a, 0x2a_2e_8a, 0x4a_3a_9a],
-    0x14_18_48,
-    0xbc_bc_dc,
-    [0xc4_cc_ff, 0xff_e0_90, 0xff_c0_d0],
-    [0xb0_1e_4a, 0xc8_6a_0a],
-  ),
-  emerald: palette(
-    [0x0e_4a_34, 0x14_6a_3e, 0x3e_86_2e],
-    0x0c_3c_2a,
-    0xb0_cc_b4,
-    [0xc4_ec_c4, 0xff_e0_90, 0xff_c4_c4],
-    [0xb0_1e_4a, 0x5a_2a_9a],
-  ),
+interface DiwaliLook extends TileFamilies {
+  /** The rangoli's colours by rings (CSS), painted on `floor` */
+  rangoli: readonly [string, string, string, string];
+  /** The platform's plaster (CSS), the rangoli's ground */
+  floor: string;
+  /** The accent marks' colours on a few of the rangoli's tiles, seen from above */
+  flecks: readonly number[];
+  /** The paving at an angle: two close stone tones */
+  stone: readonly [number, number];
+}
+
+const LOOKS: Record<DiwaliId, DiwaliLook> = {
+  // Kumkum red, marigold, white and leaf green
+  kumkum: {
+    canopy: [0x6e_12_20, 0x62_10_1c, 0x78_16_24, 0x5a_0e_1a],
+    ground: [0x3e_22_1c, 0x46_26_1e, 0x36_1e_18, 0x4e_2a_20],
+    eye: 0x1e_4a_2a,
+    flecks: [0xe0_a0_2a],
+    stone: [0xd8_cc_bc, 0xca_bc_aa],
+    floor: "#9a3428",
+    rangoli: ["#e23a4e", "#ffb82e", "#fff2dc", "#2e9a5a"],
+  },
+  // Peacock blues and greens with gold
+  peacock: {
+    canopy: [0x0e_3e_4e, 0x0c_38_46, 0x12_46_56, 0x0a_32_40],
+    ground: [0x26_22_36, 0x2c_26_3c, 0x22_1e_30, 0x30_2a_40],
+    eye: 0x2a_1e_5a,
+    flecks: [0x2a_b0_a0],
+    stone: [0xd2_cc_c2, 0xc4_bd_b2],
+    floor: "#1c5662",
+    rangoli: ["#20b0b4", "#ffd060", "#3a5ad8", "#4aa84a"],
+  },
+  // Marigold orange and yellow with white and red
+  marigold: {
+    canopy: [0x7a_36_08, 0x6e_30_06, 0x84_3c_0a, 0x66_2c_06],
+    ground: [0x3a_24_14, 0x42_28_16, 0x34_20_12, 0x48_2c_18],
+    eye: 0x6a_12_2a,
+    flecks: [0xff_c0_2a],
+    stone: [0xd8_ce_bc, 0xca_be_aa],
+    floor: "#8e4412",
+    rangoli: ["#ff8a14", "#ffd236", "#fff4e0", "#d42a44"],
+  },
 };
 
-/** A star of petals: `count` tips at `outer`, turned by `turn`. */
-const rosette = (count: number, outer: number, inner: number, turn: number) =>
-  Array.from({ length: count * 2 }, (_, i) => {
-    const r = i % 2 === 0 ? outer : inner;
-    const a = turn + (i * Math.PI) / count;
-    return [Math.cos(a) * r, Math.sin(a) * r] as const;
-  });
+/** Marigold heads by turns: orange, yellow, deep orange */
+const MARIGOLDS = [0xf2_8a_12, 0xff_ba_1c, 0xe0_66_0c] as const;
+/** A loose marigold petal, tinted by its tone */
+const PETAL: LeafPaint = {
+  heart: "#ffe2b8",
+  shape: "oval",
+  tip: "#fff8ee",
+};
+/** Clay lamps by turns */
+const CLAY = [0xc4_62_36, 0xb2_52_2c, 0xd2_76_46] as const;
 
-/** A lamp's bowl with a spout, and its flame. */
-const bowlShape = (reach: number) =>
-  Array.from({ length: 12 }, (_, i) => {
-    const a = (i / 12) * Math.PI * 2;
-    const r = reach * (i === 3 ? 1 : 0.8);
-    return [Math.cos(a) * r, Math.sin(a) * r] as const;
-  });
-const BOWL = flatShape(bowlShape(0.46), 0.2);
-const FLAME = new THREE.ConeGeometry(0.15, 0.62, 6);
-const BIG_BOWL = flatShape(bowlShape(0.94), 0.42);
-const BIG_FLAME = new THREE.ConeGeometry(0.3, 1.5, 6);
-const MARIGOLD = flatShape(rosette(10, 0.92, 0.76, 0), 0.3);
-const MARIGOLD_HEART = new THREE.CylinderGeometry(0.5, 0.56, 0.5, 10);
-const LANTERN = new THREE.CylinderGeometry(0.7, 0.7, 1.5, 6);
-const LANTERN_CAP = new THREE.ConeGeometry(0.86, 0.5, 6);
-const EYE_BOWL = new THREE.CylinderGeometry(1.42, 0.7, 1.1, 12);
-const EYE_OIL = new THREE.CylinderGeometry(1.24, 1.24, 0.08, 12);
-const EYE_FLAME = new THREE.ConeGeometry(0.42, 1.9, 6);
-const TIP_BOWL = flatShape(bowlShape(0.46), 0.34);
-const TIP_FLAME = new THREE.ConeGeometry(0.2, 0.95, 6);
-const TOP_FLAME = new THREE.ExtrudeGeometry(
-  new THREE.Shape(
-    [
-      [0, 0.46],
-      [0.17, 0.14],
-      [0.24, -0.14],
-      [0.14, -0.38],
-      [0, -0.44],
-      [-0.14, -0.38],
-      [-0.24, -0.14],
-      [-0.17, 0.14],
-    ].map(([x, y]) => new THREE.Vector2(x, y)),
-  ),
-  { depth: 0.1, bevelEnabled: false },
-).translate(0, 0, -0.05);
+/** The view's side (the free corner): what faces the camera, where the sun is. */
+const SIDE = organicSide(false);
+/** How far the slab reaches past the code at an angle, in modules */
+const MARGIN = 0.3;
 
-/** A large clay lamp alight, filling a finder eye's middle. */
-function eyeLamp(m: PixelMaterials): THREE.Object3D {
+/**
+ * The tall brass lamp: a round stepped foot, a slim stem with two knobs,
+ * a wide bowl drawn out to five spouts, a small finial; about 6.2 tall.
+ */
+const STAND: readonly [number, number][] = [
+  [0, 0],
+  [1.55, 0],
+  [1.65, 0.1],
+  [1.6, 0.28],
+  [1.3, 0.4],
+  [0.95, 0.48],
+  [0.8, 0.62],
+  [0.5, 0.8],
+  [0.3, 1],
+  [0.24, 1.3],
+  [0.22, 1.9],
+  [0.4, 2],
+  [0.42, 2.15],
+  [0.24, 2.28],
+  [0.2, 3.4],
+  [0.36, 3.5],
+  [0.38, 3.62],
+  [0.2, 3.74],
+  [0.18, 4.3],
+  [0.32, 4.42],
+  [0.9, 4.62],
+  [1.35, 4.8],
+  [1.5, 4.95],
+  [1.52, 5.05],
+  [1.38, 5.08],
+  [1.1, 4.94],
+  [0.4, 4.86],
+  [0.22, 4.95],
+  [0.16, 5.4],
+  [0.28, 5.6],
+  [0.16, 5.85],
+  [0, 6.2],
+];
+const SPOUTS = 5;
+/** Where each spout's wick is, before the lamp is scaled */
+const WICK = { r: 1.66, y: 5.1 };
+
+function standGeometry(turn: number): THREE.BufferGeometry {
+  const geometry = latheBody(STAND, 60);
+  const position = geometry.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < position.count; i++) {
+    const y = position.getY(i);
+    const x = position.getX(i);
+    const z = position.getZ(i);
+    if (y < 4.55 || Math.hypot(x, z) < 0.6) continue;
+    // The bowl's rim drawn out to five spouts
+    const lobe = Math.max(0, Math.cos(SPOUTS * (Math.atan2(z, x) - turn))) ** 6;
+    const out = 1 + 0.24 * lobe * smoothStep(4.55, 5, y);
+    position.setX(i, x * out);
+    position.setZ(i, z * out);
+  }
+  return smoothLathe(geometry);
+}
+
+/** A wide shallow brass bowl (an urli), about 6.2 across and 1.3 tall; water stands in it at 0.95. */
+const BOWL: readonly [number, number][] = [
+  [0, 0],
+  [1.5, 0],
+  [2.3, 0.3],
+  [2.85, 0.8],
+  [3.05, 1.15],
+  [3.1, 1.28],
+  [2.96, 1.3],
+  [2.82, 1.1],
+  [2.5, 0.8],
+  [1.5, 0.45],
+  [0, 0.4],
+];
+const WATER = { r: 2.6, y: 0.95 };
+
+/** One lamp's flame: which piece it sits on, and where its wick is on that piece (at its own size 1). */
+interface Wick {
+  pieces: Pieces;
+  index: number;
+  local: THREE.Vector3;
+}
+
+interface LookParts {
+  accents: number;
+  /** Flickers the flames */
+  frame: (time: number) => void;
+  /** The flames' glow, an effect (shown with motion on) */
+  glow: Ambience;
+  group: THREE.Group;
+  /** The lamps, flowers and petals that come down onto their modules */
+  sets: (Foliage | Pieces)[];
+  turn: (k: number, t: number) => void;
+}
+
+export function buildDiwali({
+  choice,
+  dark,
+  motion,
+  rand,
+  size,
+}: BuildContext): THREE.Group {
+  const half = size / 2;
+  // The floor round the code: its quiet zone and a narrow margin
+  const tile = half + QUIET + 2;
   const group = new THREE.Group();
-  group.add(
-    pixelPart(EYE_BOWL, m.eyeClay as THREE.Material, [0, 0.55, 0]),
-    pixelPart(EYE_OIL, m.eyeOil as THREE.Material, [0, 1.12, 0]),
-    pixelPart(EYE_FLAME, m.eyeFlame as THREE.Material, [0, 2.05, 0]),
+  const grid = moduleGrid(dark);
+  const { cells, darks } = grid;
+  /** Props as large against the code on a long link (heights a little less) */
+  const grow = (size / 29) ** 0.42;
+  const big = (size / 29) ** 0.8;
+  const seed = Math.floor(rand() * 1_000_000);
+
+  // ---- Sizes: the platform and its rangoli
+  const reach = half * 0.6;
+  const platform = 1.0 * grow;
+  const canopyOf = (cell: Module) => !cell.eye && cell.r < reach - 0.3;
+  const canopy = cells.map(canopyOf);
+
+  // ---- The eyes: the bowl of water in one at the side (the brass lamp
+  // would stand in front of one at the back), large clay lamps in the others
+  const eyeMiddles = grid.eyes.map(
+    (eye) => new THREE.Vector3(eye.x + 3.5 - half, 0, eye.y + 3.5 - half),
   );
+  const back = eyeMiddles.reduce((a, b) => (b.x + b.z < a.x + a.z ? b : a));
+  const bowlEye = eyeMiddles.find((eye) => eye !== back) as THREE.Vector3;
+  const lampEyes = eyeMiddles.filter((eye) => eye !== bowlEye);
+  const inEye = (cell: Module, eye: THREE.Vector3) =>
+    Math.abs(cell.cx - eye.x) < 3.5 && Math.abs(cell.cz - eye.z) < 3.5;
+
+  // ---- The base, and each look's tiles as the code faces you
+  const base = organicBase({ grid, tile });
+  group.add(...base.objects);
+  const tones = {} as Record<DiwaliId, THREE.Color[]>;
+  for (const id of DIWALI_IDS) {
+    tones[id] = cells.map((cell) =>
+      tileTone(
+        LOOKS[id],
+        cell,
+        canopy[cell.index] === true,
+        seed % 97,
+        new THREE.Color(),
+      ),
+    );
+  }
+
+  // ---- The bodies every look shares: the platform, the brass lamp, the bowl
+  const body = new THREE.Group();
+  const floorMaterial = bodyMaterial(0xff_ff_ff, undefined, 0.9);
+  const dais = new THREE.Mesh(
+    latheBody(
+      roundedDiscProfile(reach, platform, Math.min(0.2, platform * 0.4)),
+      96,
+    ),
+    floorMaterial,
+  );
+  body.add(shadowed(dais));
+  const rangoliMaterial = new THREE.MeshStandardMaterial({
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    roughness: 0.92,
+    transparent: true,
+  });
+  const rangoli = new THREE.Mesh(
+    new THREE.CircleGeometry(reach - 0.25, 96).rotateX(-Math.PI / 2),
+    rangoliMaterial,
+  );
+  rangoli.position.y = platform + 0.005;
+  rangoli.receiveShadow = true;
+  body.add(rangoli);
+  // The brass lamp at the middle, a spout either side of the view
+  // As tall against the platform on a long link as on a short one
+  const lampTall = 1.5 * big ** 0.85;
+  const spoutTurn = Math.atan2(SIDE.toward.z, SIDE.toward.x) + Math.PI / SPOUTS;
+  const brass = new THREE.MeshStandardMaterial({
+    color: 0xd8_a8_4a,
+    metalness: 0.55,
+    roughness: 0.3,
+  });
+  const stand = new THREE.Mesh(standGeometry(spoutTurn), brass);
+  stand.scale.setScalar(lampTall);
+  stand.position.y = platform;
+  body.add(shadowed(stand));
+  // The bowl of water in an eye at the side
+  const bowlScale = Math.min(grow, 3.4 / 3.1);
+  const bowl = new THREE.Mesh(latheBody(BOWL, 64), brass);
+  bowl.scale.setScalar(bowlScale);
+  bowl.position.set(bowlEye.x, 0, bowlEye.z);
+  const water = new THREE.Mesh(
+    new THREE.CircleGeometry(WATER.r * bowlScale, 48).rotateX(-Math.PI / 2),
+    new THREE.MeshStandardMaterial({
+      color: 0x2c_64_74,
+      metalness: 0.1,
+      roughness: 0.12,
+    }),
+  );
+  water.position.set(bowlEye.x, WATER.y * bowlScale, bowlEye.z);
+  water.receiveShadow = true;
+  body.add(shadowed(bowl), water);
+  group.add(body);
+  const waterY = WATER.y * bowlScale;
+
+  // ---- What every look shares: how pieces are drawn
+  const state = foliageState();
+  const clayMaterial = pieceMaterial(state, { roughness: 0.82 });
+  const flowerMaterial = pieceMaterial(state, { roughness: 0.7 });
+  const lightMaterial = pieceMaterial(state, {
+    roughness: 0.4,
+    vertexColors: true,
+  });
+  const petalCards = foliageMaterial(leafCardAtlas(PETAL), state, "card");
+  const lampShape = lampGeometry();
+  const flowerShape = ruffleGeometry();
+  const teaShape = teaLightGeometry();
+  const tallest = platform + 6.2 * lampTall + 0.7 * lampTall;
+
+  /** One look's lamps and flowers (each look the same places, its own tiles). */
+  const lookParts = (id: DiwaliId): LookParts => {
+    const look = LOOKS[id];
+    // Every look draws the same stream, so each is laid out alike
+    const random = createRandom(seed + 10);
+    const parts = new THREE.Group();
+    const tileOf = (cell: Module) => tones[id][cell.index] as THREE.Color;
+    const own = new THREE.Color();
+    const pose = (
+      cell: Module,
+      y: number,
+      width: number,
+      tall: number,
+      tone: number,
+      jitter = 0.2,
+    ): PiecePose =>
+      pieceOn(
+        cell,
+        y,
+        new THREE.Vector3(width, tall, width),
+        own.setHex(tone),
+        tileOf(cell),
+        random,
+        { jitter, tip: 0.06 },
+      );
+    /** A pose standing at a point on a ring, over the dark module nearest it (or none). */
+    const onRing = (
+      x: number,
+      z: number,
+      y: number,
+      width: number,
+      tall: number,
+      tone: number,
+      taken: Set<number>,
+    ): PiecePose | null => {
+      const cell = grid.nearestDark(
+        x,
+        z,
+        1.3,
+        (c) => !c.eye && !taken.has(c.index),
+      );
+      if (!cell) return null;
+      taken.add(cell.index);
+      const at = pose(cell, y, width, tall, tone, 0);
+      at.position.set(x, y, z);
+      return at;
+    };
+
+    const lamps: PiecePose[] = [];
+    const flowers: PiecePose[] = [];
+    const lights: PiecePose[] = [];
+    const taken = new Set<number>();
+
+    // A ring of clay lamps round the rangoli's edge
+    const ringAt = reach - 1.1;
+    const ringCount = Math.round((2 * Math.PI * ringAt) / (2.6 * big));
+    for (let i = 0; i < ringCount; i++) {
+      const a = (i / ringCount) * Math.PI * 2 + 0.2;
+      const lamp = onRing(
+        Math.cos(a) * ringAt,
+        Math.sin(a) * ringAt,
+        platform,
+        1.5 * big,
+        1.3,
+        CLAY[i % CLAY.length] as number,
+        taken,
+      );
+      if (lamp) {
+        // Its spout turned outwards
+        lamp.quaternion.setFromEuler(
+          new THREE.Euler(
+            (random() - 0.5) * 0.1,
+            -a,
+            (random() - 0.5) * 0.1,
+            "YXZ",
+          ),
+        );
+        lamps.push(lamp);
+      }
+    }
+    // A garland of marigolds round the platform's foot
+    const garlandAt = reach + 0.5;
+    const garlandCount = Math.round((2 * Math.PI * garlandAt) / (0.95 * big));
+    for (let i = 0; i < garlandCount; i++) {
+      const a = (i / garlandCount) * Math.PI * 2;
+      const head = onRing(
+        Math.cos(a) * garlandAt,
+        Math.sin(a) * garlandAt,
+        0,
+        1.05 * big,
+        1,
+        MARIGOLDS[i % MARIGOLDS.length] as number,
+        taken,
+      );
+      if (head) flowers.push(head);
+    }
+    // Two eyes: a large clay lamp on the middle, marigolds round it
+    const eyeLamp = 2.8 * big;
+    for (const eye of lampEyes) {
+      const middle = darks
+        .filter((cell) => cell.eyeCore && inEye(cell, eye))
+        .sort(
+          (a, b) =>
+            Math.hypot(a.cx - eye.x, a.cz - eye.z) -
+            Math.hypot(b.cx - eye.x, b.cz - eye.z),
+        )[0];
+      if (middle) lamps.push(pose(middle, 0, eyeLamp, 2.4, CLAY[0], 0));
+      const ring = darks.filter(
+        (cell) => cell.eye && !cell.eyeCore && inEye(cell, eye),
+      );
+      for (const [i, cell] of spacedDarks(ring, 2.3, random, 5).entries()) {
+        flowers.push(
+          pose(
+            cell,
+            0,
+            1.3 * big,
+            1.1,
+            MARIGOLDS[i % MARIGOLDS.length] as number,
+          ),
+        );
+      }
+    }
+    // The third: flowers and two small lamps floating in the bowl
+    const floating = spacedDarks(
+      darks.filter((cell) => cell.eyeCore && inEye(cell, bowlEye)),
+      1.4,
+      random,
+      6,
+    );
+    for (const [i, cell] of floating.entries()) {
+      if (i < 2) {
+        lamps.push(pose(cell, waterY - 0.05, 1.2 * big, 1.1, CLAY[1], 0.15));
+      } else {
+        flowers.push(
+          pose(
+            cell,
+            waterY - 0.12,
+            1.25 * big,
+            0.9,
+            MARIGOLDS[i % 3] as number,
+            0.15,
+          ),
+        );
+      }
+    }
+    // Tea lights on the floor, away from the platform and the eyes
+    const floor = darks.filter(
+      (cell) =>
+        !cell.eye &&
+        cell.r > reach + 2 &&
+        cell.edge < 0.97 &&
+        eyeMiddles.every(
+          (eye) => Math.hypot(cell.cx - eye.x, cell.cz - eye.z) > 6,
+        ),
+    );
+    const lightCells = spacedDarks(floor, 3.6 * big, random, 12);
+    for (const cell of lightCells) {
+      lights.push(pose(cell, 0, 1.05 * big, 1.2, 0xff_ff_ff, 0.15));
+    }
+    // A few loose petals on the floor between them
+    const used = new Set(lightCells.map((cell) => cell.index));
+    const petals = new Foliage(
+      lyingCards({
+        cells: spacedDarks(
+          darks.filter(
+            (cell) =>
+              !cell.eye && cell.r > reach + 1.2 && !used.has(cell.index),
+          ),
+          1.9 * big,
+          random,
+          Math.round(28 * big),
+        ),
+        lift: 0.2,
+        rand: random,
+        size: 0.85 * big,
+        tileOf,
+        tones: MARIGOLDS,
+        view: SIDE.toward,
+        y: 0.04,
+      }),
+      petalCards.material,
+      petalCards.depth,
+      random,
+    );
+    parts.add(petals.mesh);
+
+    const sets: (Foliage | Pieces)[] = [petals];
+    const solid = (
+      poses: PiecePose[],
+      geometry: THREE.BufferGeometry,
+      material: THREE.Material,
+    ) => {
+      const pieces = new Pieces(poses, geometry, material);
+      parts.add(pieces.mesh);
+      sets.push(pieces);
+      return pieces;
+    };
+    const lampSet = solid(lamps, lampShape, clayMaterial);
+    solid(flowers, flowerShape, flowerMaterial);
+    const lightSet = solid(lights, teaShape, lightMaterial);
+
+    // The flames: every clay lamp's at its spout, every tea light's at its
+    // middle, and the brass lamp's five
+    const wicks: Wick[] = [
+      ...lamps.map((_, index) => ({
+        index,
+        // Between the oil's middle and the spout, so it reads as the lamp's
+        local: new THREE.Vector3(0.3, 0.3, 0),
+        pieces: lampSet,
+      })),
+      ...lights.map((_, index) => ({
+        index,
+        local: new THREE.Vector3(0, 0.34, 0),
+        pieces: lightSet,
+      })),
+    ];
+    const spouts = Array.from({ length: SPOUTS }, (_, i) => {
+      const a = spoutTurn + (i / SPOUTS) * Math.PI * 2;
+      return new THREE.Vector3(
+        Math.cos(a) * WICK.r * lampTall,
+        WICK.y * lampTall,
+        Math.sin(a) * WICK.r * lampTall,
+      );
+    });
+    const places = [...wicks, ...spouts].map(() => new THREE.Vector3());
+    const sizes = [
+      ...lamps.map((lamp) => 0.45 * lamp.scale.x ** 0.8),
+      ...lights.map(() => 0.42 * grow),
+      ...spouts.map(() => 0.42 * lampTall),
+    ];
+    const fire = flames(places, sizes);
+    parts.add(fire.mesh);
+    if (motion) {
+      fire.glow.setActive(false);
+      parts.add(fire.glow.object);
+    }
+    const p = new THREE.Vector3();
+    const q = new THREE.Quaternion();
+    const s = new THREE.Vector3();
+    const flat = new THREE.Quaternion();
+    const placeFlames = (k: number) => {
+      for (const [i, wick] of wicks.entries()) {
+        const piece = wick.pieces.poses[wick.index] as PiecePose;
+        wick.pieces.at(wick.index, k, p);
+        q.copy(piece.quaternion).slerp(flat, k);
+        s.set(
+          piece.scale.x + (0.94 - piece.scale.x) * k,
+          piece.scale.y + (0.02 - piece.scale.y) * k,
+          piece.scale.z + (0.94 - piece.scale.z) * k,
+        );
+        (places[i] as THREE.Vector3)
+          .copy(wick.local)
+          .multiply(s)
+          .applyQuaternion(q)
+          .add(p);
+      }
+      for (const [j, spout] of spouts.entries()) {
+        (places[wicks.length + j] as THREE.Vector3).set(
+          spout.x,
+          platform + spout.y * body.scale.y,
+          spout.z,
+        );
+      }
+    };
+
+    // The accents: a few brighter marks under the rangoli (hidden by it at an angle)
+    const marks = accentMarks({
+      colours: look.flecks,
+      dark,
+      grid,
+      into: parts,
+      kind: (i) => (i % 2 === 0 ? "round" : "dot"),
+      rand: random,
+      share: 0.5,
+      where: (cell) => canopy[cell.index] === true,
+    });
+    const pale = new THREE.Color(look.stone[0]);
+    return {
+      accents: marks.placed.length,
+      frame: fire.frame,
+      glow: fire.glow,
+      group: parts,
+      sets,
+      turn(k, t) {
+        for (const set of sets) {
+          set.mesh.visible = t < 0.995;
+          set.turn(k);
+        }
+        placeFlames(k);
+        fire.shown(1 - smoothStep(0.02, 0.3, k));
+        paleMarks(marks.materials, pale, base.stone.uStone.value);
+      },
+    };
+  };
+
+  // ---- The air: a few marigold petals (built only with motion on)
+  const drift: Ambience[] = [];
+  if (motion) {
+    const petals = createDrift({
+      ...airBox(half, tallest),
+      colours: [0xff_a0_1a, 0xff_c8_3a, 0xe8_6a_0c],
+      count: Math.round(14 * (size / 29) ** 0.6),
+      fall: [1.2, 2.4],
+      shape: "petal",
+      size: 0.85 * grow,
+      sway: 1.5,
+    });
+    drift.push(petals);
+    group.add(petals.object);
+  }
+
+  // ---- A look is built when it is first shown, and kept
+  const living = new THREE.Group();
+  living.userData.keep = true;
+  group.add(living);
+  // The bodies turn and are repainted after the stage's first merge: keep them whole
+  body.userData.keep = true;
+  const built: Partial<Record<DiwaliId, LookParts>> = {};
+  const lookOf = (id: DiwaliId): LookParts => {
+    let parts = built[id];
+    if (!parts) {
+      parts = lookParts(id);
+      living.add(parts.group);
+      built[id] = parts;
+    }
+    return parts;
+  };
+  const rangolis: Partial<Record<DiwaliId, THREE.Texture>> = {};
+  const plasters: Partial<Record<DiwaliId, THREE.Texture>> = {};
+
+  let current: DiwaliId = "kumkum";
+  let turned = 0;
+  const onTurn = (t: number) => {
+    turned = t;
+    const curves = turnCurves(t, motion === true);
+    base.turn(t, curves, MARGIN);
+    setFoliageTurn(state, curves);
+    foldBody(body, curves.k);
+    fadeBody(rangoli, [rangoliMaterial], t, 0.15, 0.55);
+    lookOf(current).turn(curves.k, t);
+  };
+  group.userData.onTurn = onTurn;
+  group.userData.applyOptions = (options: { colour: string }) => {
+    current = (DIWALI_IDS as readonly string[]).includes(options.colour)
+      ? (options.colour as DiwaliId)
+      : "kumkum";
+    const look = LOOKS[current];
+    for (const id of DIWALI_IDS) {
+      const parts = id === current ? lookOf(id) : built[id];
+      if (parts) {
+        parts.group.visible = id === current;
+        parts.glow.setActive(motion === true && id === current);
+      }
+    }
+    rangolis[current] ??= petalRingsTexture(look.rangoli);
+    plasters[current] ??= plasterTexture(look.floor);
+    rangoliMaterial.map = rangolis[current] as THREE.Texture;
+    rangoliMaterial.needsUpdate = true;
+    floorMaterial.map = plasters[current] as THREE.Texture;
+    floorMaterial.needsUpdate = true;
+    base.paint(
+      { bed: look.ground[1] as number, stone: look.stone },
+      (cell) => tones[current][cell.index] as THREE.Color,
+    );
+    group.userData.accentCount = lookOf(current).accents;
+    onTurn(turned);
+  };
+  if (motion) {
+    group.userData.onFrame = (time: number) => {
+      state.uTime.value = time;
+      lookOf(current).frame(time);
+    };
+    // Every look's glow is listed now (the stage takes its list once); only the shown one is on
+    group.userData.effects = [
+      ...drift,
+      ...DIWALI_IDS.map((id) => lookOf(id).glow),
+    ];
+  }
+
+  frameHero(group, {
+    footprint: (t) => tile * base.widthAt(t, MARGIN),
+    half,
+    tallest,
+    tile,
+  });
+  /** For checks: each look's lamps and flowers, built on demand */
+  group.userData.pieceSets = (id: DiwaliId): PlacedSet[] => lookOf(id).sets;
+  group.userData.applyOptions({ colour: choice?.colour ?? "kumkum" });
   return group;
 }
 
-const lamp =
-  (
-    bowl: THREE.BufferGeometry,
-    flame: THREE.BufferGeometry,
-    clay: string,
-    fire: string,
-    y: number,
-  ) =>
-  (m: PixelMaterials, rand: () => number) => {
-    const group = new THREE.Group();
-    group.add(
-      pixelPart(bowl, m[clay] as THREE.Material, [0, 0.02, 0]),
-      pixelPart(flame, m[fire] as THREE.Material, [0, y, 0]),
-    );
-    group.rotation.y = rand() * Math.PI * 2;
-    return group;
-  };
-
-/** The rangoli's reach, its rings, and the brass lamp's size for a code's size. */
-const reach = (size: number) => (size / 2) * 0.66;
-const PETALS = 8;
-const STEP = (Math.PI * 2) / PETALS;
-/** How far round an angle lies from the nearest petal's middle, the petals turned by `turn`. */
-const offPetal = (theta: number, turn: number) => {
-  const d = (((theta - turn) % STEP) + STEP) % STEP;
-  return Math.min(d, STEP - d);
-};
-/** A petal's half width (an angle) by how far along it: pointed at its tip, full before its middle. */
-const petalHalf = (f: number) => 0.37 * Math.sin(Math.PI * f ** 0.7);
-/** One petal's outline: from `r0` out to its tip at `r1`, along `angle`. */
-const petalOutline = (r0: number, r1: number, angle: number) => {
-  const side = Array.from({ length: 13 }, (_, i) => {
-    const f = i / 12;
-    return [r0 + (r1 - r0) * f, petalHalf(f)] as const;
-  });
-  return [
-    ...side.map(([r, w]) => [r, angle - w] as const),
-    ...side.reverse().map(([r, w]) => [r, angle + w] as const),
-  ].map(([r, a]) => [Math.cos(a) * r, Math.sin(a) * r] as [number, number]);
-};
-/**
- * The rangoli's two rounds of petals: the long ones to its edge, the short
- * ones between them. Each with where it starts, its tip and its turn.
- */
-const roundsOf = (size: number) => {
-  const outer = reach(size);
-  return [
-    { r0: outer * 0.34, r1: outer, turn: 0 },
-    { r0: outer * 0.34, r1: outer * 0.78, turn: STEP / 2 },
-  ];
-};
-/** Which round's petal a point lies on (0 the long, 1 the short), or -1. */
-const petalAt = (size: number, r: number, theta: number) => {
-  const rounds = roundsOf(size);
-  for (const k of [1, 0]) {
-    const round = rounds[k] as (typeof rounds)[number];
-    if (
-      r >= round.r0 &&
-      r <= round.r1 &&
-      offPetal(theta, round.turn) <=
-        petalHalf((r - round.r0) / (round.r1 - round.r0))
-    ) {
-      return k;
-    }
-  }
-  return -1;
-};
-/** Whether a point is at a petal's tip, where a lamp stands. */
-const atTip = (size: number, dx: number, dz: number) =>
-  roundsOf(size).some((round) =>
-    Array.from({ length: PETALS }, (_, i) => round.turn + i * STEP).some(
-      (a) =>
-        Math.hypot(
-          dx - Math.cos(a) * (round.r1 - 0.7),
-          dz - Math.sin(a) * (round.r1 - 0.7),
-        ) < 0.72,
-    ),
-  );
-const lampRadius = (size: number) => Math.max(1.3, size * 0.045);
-const lampHeight = (size: number) => size * 0.42;
-
-export const diwaliSubject: PixelSubject = {
+/** The scene: calm light and one soft shadow, flames and a few petals, a quick soft turn. */
+export const diwali: SceneDefinition = {
   id: "diwali",
-  palettes: PALETTES,
-  lift: 1,
-  side: 0.8,
-  motif: [
-    [0, 0.34],
-    [0.16, 0.06],
-    [0.22, -0.2],
-    [-0.22, -0.2],
-    [-0.16, 0.06],
-  ],
-  slots: {
-    petal0: "pale",
-    petal1: "pale",
-    petal2: "pale",
-    lotus: "pale",
-    lotusDeep: "bright",
-    heart: "pale",
-    heartDeep: "bright",
-    brass: "pale",
-    brassDeep: "bright",
-    brassWall: "free",
-    clayWall: "free",
-    tipClay: "bright",
-    tipFlame: "bright",
-    flame: "light",
-    clay: "light",
-    clayFlame: "light",
-    clayDeep: "dark",
-    emberDeep: "dark",
-    bigClay: "pale",
-    bigFlame: "pale",
-    marigold: "bright",
-    marigoldHeart: "bright",
-    lantern0: "bright",
-    lantern1: "bright",
-    stand: "base",
-    eyeClay: "base",
-    eyeOil: "base",
-    eyeFlame: "base",
-  },
-  plan: (size) => {
-    const stem = lampRadius(size);
-    const height = lampHeight(size);
-    return ({ dx, dz, r, theta }) => {
-      // The brass lamp: a tall stem on a wide foot
-      if (r <= stem) {
-        return {
-          h: height,
-          inside: true,
-          peak: 0.05,
-          t: 1,
-          v: 1,
-          wall: "brassWall",
-        };
-      }
-      if (r <= stem + Math.max(1.2, size * 0.04)) {
-        return {
-          h: Math.max(1.6, height * 0.16),
-          inside: true,
-          peak: 0.05,
-          t: 0.9,
-          v: 0.8,
-          wall: "brassWall",
-        };
-      }
-      // The rangoli: a lamp's low stand at each petal's tip
-      if (atTip(size, dx, dz)) {
-        return {
-          h: 1.5,
-          inside: true,
-          lift: 1,
-          peak: 0.05,
-          t: 1,
-          v: 1,
-          wall: "clayWall",
-          zone: "tip",
-        };
-      }
-      // Its petals, the short round over the long, on a ground a shade deeper
-      const petal = petalAt(size, r, theta);
-      if (petal >= 0 || r <= reach(size) * 0.84) {
-        return {
-          h: petal === 1 ? 0.62 : petal === 0 ? 0.48 : 0.34,
-          inside: true,
-          lift: 0,
-          t: petal === 1 ? 0.62 : petal === 0 ? 1 : 0.22,
-          v: petal === 1 ? 0.8 : petal === 0 ? 1 : 0.56,
-          zone: "rangoli",
-        };
-      }
-      // The floor round it
-      return { h: 0.14, t: 0.04, v: 0.5 };
-    };
-  },
-  inlays: (size) => {
-    const stem = lampRadius(size);
-    const foot = stem + Math.max(1.2, size * 0.04);
-    const bloom = foot + Math.max(2.2, size * 0.085);
-    return [
-      // The rangoli's ground on the light modules, then its two rounds of petals
-      {
-        at: [0, 0],
-        light: "petal2",
-        outline: discPoints(reach(size) * 0.84, 40),
-      },
-      ...roundsOf(size).flatMap((round, k) =>
-        Array.from({ length: PETALS }, (_, i) => ({
-          at: [0, 0] as const,
-          light: `petal${k}`,
-          outline: petalOutline(round.r0, round.r1, round.turn + i * STEP),
-        })),
-      ),
-      // A lotus of flame colours round the lamp's foot
-      {
-        at: [0, 0],
-        dark: "lotusDeep",
-        light: "lotus",
-        outline: rosette(8, bloom, bloom * 0.62, 0),
-      },
-      {
-        at: [0, 0],
-        dark: "heartDeep",
-        light: "heart",
-        outline: rosette(8, bloom * 0.7, bloom * 0.46, Math.PI / 8),
-      },
-      // The lamp's foot and its dish on top
-      {
-        at: [0, 0],
-        dark: "brassDeep",
-        light: "brass",
-        outline: discPoints(foot, 24),
-      },
-      {
-        at: [0, 0],
-        dark: "brassDeep",
-        light: "brass",
-        outline: discPoints(stem + 1.3, 16),
-        height: (r) => lampHeight(size) + 0.04 + 0.5 * (r / (stem + 1.3)) ** 2,
-      },
-    ];
-  },
-  eyePiece: eyeLamp,
-  things: [
-    // A clay lamp on every petal's tip
-    {
-      on: "light",
-      where: "any",
-      zone: "tip",
-      share: 0,
-      count: () => 4 * PETALS,
-      make: lamp(TIP_BOWL, TIP_FLAME, "bigClay", "bigFlame", 0.74),
-    },
-    {
-      on: "dark",
-      where: "any",
-      zone: "tip",
-      share: 0,
-      count: () => 4 * PETALS,
-      make: lamp(TIP_BOWL, TIP_FLAME, "tipClay", "tipFlame", 0.74),
-    },
-    {
-      on: "light",
-      where: "any",
-      zone: "rangoli",
-      share: 0,
-      span: 2,
-      count: (size) => Math.round(size * 0.12),
-      make: lamp(BIG_BOWL, BIG_FLAME, "bigClay", "bigFlame", 1.1),
-    },
-    {
-      on: "dark",
-      where: "outside",
-      share: 0,
-      span: 2,
-      count: (size) => Math.round(size * 0.17),
-      make: (m, rand) => {
-        const group = new THREE.Group();
-        group.add(
-          pixelPart(MARIGOLD, m.marigold as THREE.Material, [0, 0.02, 0]),
-          pixelPart(
-            MARIGOLD_HEART,
-            m.marigoldHeart as THREE.Material,
-            [0, 0.3, 0],
-          ),
-        );
-        group.rotation.y = rand() * Math.PI * 2;
-        return group;
-      },
-    },
-    {
-      on: "dark",
-      where: "outside",
-      share: 0,
-      span: 2,
-      count: (size) => Math.max(3, Math.round(size * 0.08)),
-      rise: { by: (size) => 3.2 * (size / 29) ** 0.6, slot: "stand" },
-      make: (m, rand) => {
-        // A paper lantern on its stand
-        const group = new THREE.Group();
-        const tone = m[`lantern${Math.floor(rand() * 2)}`] as THREE.Material;
-        group.add(
-          pixelPart(LANTERN, tone, [0, 0.75, 0]),
-          pixelPart(LANTERN_CAP, m.stand as THREE.Material, [0, 1.75, 0]),
-        );
-        return group;
-      },
-    },
-    {
-      on: "light",
-      where: "any",
-      share: 1,
-      make: lamp(BOWL, FLAME, "clay", "clayFlame", 0.5),
-    },
-    {
-      on: "dark",
-      where: "any",
-      share: 0.8,
-      make: lamp(BOWL, FLAME, "clayDeep", "emberDeep", 0.5),
-    },
-  ],
-  topper: {
-    slot: "flame",
-    size: (codeSize) => Math.max(2.8, codeSize * 0.1),
-    make: (m) => pixelPart(TOP_FLAME, m.flame as THREE.Material),
-  },
+  limits: { maxW: 1, maxH: 1 },
+  angled: ORGANIC_VIEW,
+  ...ORGANIC_LIGHT,
+  hero: ORGANIC_HERO,
+  build: buildDiwali,
 };
-
-export const diwali = pixelScene(diwaliSubject);

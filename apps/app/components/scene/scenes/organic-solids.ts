@@ -421,12 +421,38 @@ export function petalRingsTexture(
 export function latheBody(
   profile: readonly (readonly [number, number])[],
   segments = 48,
-): THREE.BufferGeometry {
-  const geometry = new THREE.LatheGeometry(
-    profile.map(([r, y]) => new THREE.Vector2(Math.max(0, r), y)),
-    segments,
+): THREE.LatheGeometry {
+  return smoothLathe(
+    new THREE.LatheGeometry(
+      profile.map(([r, y]) => new THREE.Vector2(Math.max(0, r), y)),
+      segments,
+    ),
   );
+}
+
+/**
+ * A lathe body's normals worked out from its faces, the seam where it
+ * closes made smooth too (each side of it alone would show as a hairline).
+ * Call it again after moving its vertices (a lamp pinched to a spout).
+ */
+export function smoothLathe(
+  geometry: THREE.LatheGeometry,
+): THREE.LatheGeometry {
   geometry.computeVertexNormals();
+  const { points, segments } = geometry.parameters;
+  const rows = points.length;
+  const normal = geometry.attributes.normal as THREE.BufferAttribute;
+  const v = new THREE.Vector3();
+  const w = new THREE.Vector3();
+  for (let j = 0; j < rows; j++) {
+    const end = segments * rows + j;
+    v.fromBufferAttribute(normal, j)
+      .add(w.fromBufferAttribute(normal, end))
+      .normalize();
+    normal.setXYZ(j, v.x, v.y, v.z);
+    normal.setXYZ(end, v.x, v.y, v.z);
+  }
+  normal.needsUpdate = true;
   return geometry;
 }
 
@@ -983,7 +1009,37 @@ export function lampGeometry(): THREE.BufferGeometry {
     position.setX(i, x * (1 + 0.45 * pinch));
     position.setZ(i, z * (1 - 0.25 * pinch));
   }
-  geometry.computeVertexNormals();
+  smoothLathe(geometry);
+  return geometry;
+}
+
+/**
+ * A tea light: a shallow metal cup with cream wax in it, about 1 across
+ * and 0.36 tall; coloured per vertex, so its pieces' tone is white.
+ */
+export function teaLightGeometry(): THREE.BufferGeometry {
+  const geometry = latheBody(
+    [
+      [0, 0],
+      [0.46, 0],
+      [0.5, 0.04],
+      [0.5, 0.33],
+      [0.47, 0.36],
+      [0.43, 0.31],
+      [0, 0.3],
+    ],
+    24,
+  );
+  const position = geometry.attributes.position as THREE.BufferAttribute;
+  const colour = new Float32Array(position.count * 3);
+  const metal = new THREE.Color(0xd4_d6_d8);
+  const wax = new THREE.Color(0xff_f4_e0);
+  for (let i = 0; i < position.count; i++) {
+    const r = Math.hypot(position.getX(i), position.getZ(i));
+    const c = r < 0.44 && position.getY(i) < 0.32 ? wax : metal;
+    colour.set([c.r, c.g, c.b], i * 3);
+  }
+  geometry.setAttribute("color", new THREE.BufferAttribute(colour, 3));
   return geometry;
 }
 
@@ -1110,12 +1166,15 @@ export function wholeTomatoGeometry(): THREE.BufferGeometry {
 /**
  * Small flames that flicker (a lamp's, a candle's): a teardrop each, warm
  * white at its foot to orange at its tip, unlit, and a soft glow round
- * each (the kit's twinkle with halos). `frame(time)` flickers them;
- * `shown(s)` shrinks them away (0 gone) as the scene turns.
+ * each (the kit's twinkle with halos; add `glow.object` to the scene and
+ * its effects only with motion on). `size` is one for all or one a flame.
+ * `places` are read on every draw: move them (a lamp coming down) and
+ * call `shown(s)`, which also shrinks the flames away (0 gone) as the
+ * scene turns; `frame(time)` flickers them.
  */
 export function flames(
   places: readonly THREE.Vector3[],
-  size: number,
+  size: number | readonly number[],
   glowColours: readonly number[] = [0xff_c0_5a, 0xff_9a_3a],
 ): {
   frame: (time: number) => void;
@@ -1125,6 +1184,8 @@ export function flames(
   mesh: THREE.InstancedMesh;
   shown: (s: number) => void;
 } {
+  const sizeOf = (i: number) =>
+    typeof size === "number" ? size : (size[i] ?? 0);
   const geometry = latheBody(
     Array.from({ length: 9 }, (_, k) => {
       const y = k / 8;
@@ -1138,12 +1199,17 @@ export function flames(
   const colour = new Float32Array(
     (geometry.attributes.position as THREE.BufferAttribute).count * 3,
   );
-  const foot = new THREE.Color(0xff_f6_d8);
-  const tip = new THREE.Color(0xff_8a_1a);
+  // Warm white at its foot through gold to orange, so it reads in daylight
+  const foot = new THREE.Color(0xff_f2_c0);
+  const middle = new THREE.Color(0xff_c4_3a);
+  const tip = new THREE.Color(0xff_6a_10);
   const c = new THREE.Color();
   const position = geometry.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < position.count; i++) {
-    c.copy(foot).lerp(tip, smoothStep(0.15, 0.95, position.getY(i)));
+    const y = position.getY(i);
+    c.copy(foot)
+      .lerp(middle, smoothStep(0.05, 0.45, y))
+      .lerp(tip, smoothStep(0.45, 0.95, y));
     colour.set([c.r, c.g, c.b], i * 3);
   }
   geometry.setAttribute("color", new THREE.BufferAttribute(colour, 3));
@@ -1159,18 +1225,27 @@ export function flames(
   mesh.count = places.length;
   mesh.frustumCulled = false;
   mesh.userData.keep = true;
+  const mean =
+    places.reduce((sum, _, i) => sum + sizeOf(i), 0) /
+    Math.max(1, places.length);
+  let scale = 1;
+  let now = 0;
+  const glowAt = (i: number, out: THREE.Vector3) =>
+    out
+      .copy(places[i] as THREE.Vector3)
+      .setY((places[i] as THREE.Vector3).y + sizeOf(i) * scale * 0.7);
   const glow = createTwinkle(
-    places.map((p) => p.clone().add(new THREE.Vector3(0, size * 0.5, 0))),
+    places.map((_, i) => glowAt(i, new THREE.Vector3())),
     glowColours,
-    size * 2.4,
+    mean * 2.4,
     true,
   );
   const matrix = new THREE.Matrix4();
   const q = new THREE.Quaternion();
   const s = new THREE.Vector3();
   const lean = new THREE.Euler();
-  let scale = 1;
   const draw = (time: number) => {
+    now = time;
     for (const [i, place] of places.entries()) {
       const f =
         1 +
@@ -1182,11 +1257,8 @@ export function flames(
         0.08 * Math.sin(time * 6.3 + i * 2.3),
       );
       q.setFromEuler(lean);
-      s.set(
-        size * scale * (2 - f) * 0.9,
-        size * scale * f * 1.6,
-        size * scale * (2 - f) * 0.9,
-      );
+      const own = sizeOf(i) * scale;
+      s.set(own * (2 - f) * 0.9, own * f * 1.6, own * (2 - f) * 0.9);
       mesh.setMatrixAt(i, matrix.compose(place, q, s));
     }
     mesh.instanceMatrix.needsUpdate = true;
@@ -1199,7 +1271,8 @@ export function flames(
     shown(next) {
       scale = Math.max(0.001, next);
       mesh.visible = next > 0.01;
-      draw(0);
+      draw(now);
+      glow.move(glowAt);
     },
   };
 }
