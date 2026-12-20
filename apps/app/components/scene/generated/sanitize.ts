@@ -72,15 +72,40 @@ function known<T extends string>(
   return allowed.includes(value as T) ? (value as T) : null;
 }
 
-/** "#ABC", "#AABBCC" or "aabbcc" as "#aabbcc"; null for anything else. */
+/**
+ * "#ABC", "#AABBCC" or "aabbcc" as "#aabbcc"; null for anything else. A
+ * colour followed by its name ("#1a3c1a Forest", which the model sometimes
+ * writes in a palette) keeps the colour.
+ */
 export function normaliseHex(value: unknown): string | null {
   if (typeof value !== "string") return null;
   let text = value.trim().toLowerCase();
+  const named = /^(#?[0-9a-f]{3}(?:[0-9a-f]{3})?)\s+\S/.exec(text);
+  if (named) text = named[1] as string;
   if (!text.startsWith("#")) text = `#${text}`;
   if (/^#[0-9a-f]{3}$/.test(text)) {
     text = `#${[...text.slice(1)].map((c) => c + c).join("")}`;
   }
   return HEX_PATTERN.test(text) ? text : null;
+}
+
+const RUN_ON_COLOURS =
+  /^\s*#?[0-9a-f]{3,6}(?:\s*['",][\s'",]*#?[0-9a-f]{3,6})+\s*$/iu;
+
+/**
+ * A palette list's colours. The model sometimes runs a whole list into one
+ * string ("#1d3d12','#2b5a1b','#3a732a"); a string of nothing but colours and
+ * the quotes and commas between them counts as those colours.
+ */
+function colourList(value: unknown): string[] {
+  return list(value)
+    .flatMap((entry) =>
+      typeof entry === "string" && RUN_ON_COLOURS.test(entry)
+        ? entry.split(/['",\s]+/u).filter(Boolean)
+        : [entry],
+    )
+    .map(normaliseHex)
+    .filter((c): c is string => c !== null);
 }
 
 /** Spaces collapsed, cut at a word to `max`, trailing joiners dropped. */
@@ -189,18 +214,10 @@ function sanitizePalette(raw: unknown): SpecPalette | null {
   if (!isObject(raw)) return null;
   const name = fitText(raw.name, SPEC_LIMITS.paletteNameMax);
   if (name.length < 2 || !LABEL_PATTERN.test(name)) return null;
-  const family = list(raw.family)
-    .map(normaliseHex)
-    .filter((c): c is string => c !== null);
+  const family = colourList(raw.family);
   if (family.length < 3) return null;
-  const accents = list(raw.accents)
-    .map(normaliseHex)
-    .filter((c): c is string => c !== null)
-    .slice(0, SPEC_LIMITS.accents);
-  const pale = list(raw.pale)
-    .map(normaliseHex)
-    .filter((c): c is string => c !== null)
-    .slice(0, SPEC_LIMITS.pale);
+  const accents = colourList(raw.accents).slice(0, SPEC_LIMITS.accents);
+  const pale = colourList(raw.pale).slice(0, SPEC_LIMITS.pale);
   if (accents.length === 0 || pale.length === 0) return null;
   const calm = calmFamily(family.slice(0, 3) as [string, string, string]);
   return {

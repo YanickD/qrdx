@@ -96,7 +96,7 @@ export function sceneContentError(reason: SpecRefusal): HttpError {
   return new HttpError(
     422,
     "SCENE_CONTENT_NOT_ALLOWED",
-    `We can't build that. Scenes can't show religious figures or buildings, flags, logos or brand names, text, real people, maps or skulls. ${NOTHING_USED}`,
+    `We can't build that. Scenes can't show religious figures or places of worship, flags, logos or brand names, text, real people, maps or skulls. ${NOTHING_USED}`,
     undefined,
     undefined,
     { reason },

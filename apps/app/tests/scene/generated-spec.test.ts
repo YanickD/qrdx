@@ -255,6 +255,11 @@ describe("sanitizeSceneSpec", () => {
     expect(normaliseHex("1F6B3A")).toBe("#1f6b3a");
     expect(normaliseHex("#12345")).toBeNull();
     expect(normaliseHex("red")).toBeNull();
+    // A colour with its name after it, as the model sometimes writes one
+    expect(normaliseHex("#1A3C1A Haut-Brion")).toBe("#1a3c1a");
+    expect(normaliseHex("#2d5a27 Forest green")).toBe("#2d5a27");
+    expect(normaliseHex("#12345 Forest")).toBeNull();
+    expect(normaliseHex("Forest #2d5a27")).toBeNull();
     const palette = base.palettes[0]!;
     const spec = kept(
       answer({
@@ -270,6 +275,32 @@ describe("sanitizeSceneSpec", () => {
     for (const colour of [...spec.palettes[0]!.family, spec.palettes[0]!.eye]) {
       expect(colour).toMatch(/^#[0-9a-f]{6}$/);
     }
+  });
+
+  it("splits a palette list the model ran into one string", () => {
+    const palette = base.palettes[0]!;
+    // As the tuning run saw it: three colours in one string, quotes mixed
+    const runOn = palette.family.join("','");
+    const spec = kept(
+      answer({
+        palettes: [
+          {
+            ...palette,
+            family: [runOn],
+            accents: [`${palette.accents[0]}", "${palette.accents[0]}`],
+          },
+        ],
+      }),
+    );
+    expect(spec.palettes[0]!.family).toHaveLength(3);
+    expect(spec.palettes[0]!.accents).toHaveLength(2);
+    // Words between the colours are not a list of colours
+    const worded = sanitizeSceneSpec(
+      answer({
+        palettes: [{ ...palette, family: [palette.family.join(" and ")] }],
+      }),
+    );
+    expect(worded).toBeNull();
   });
 
   it("tints a near-grey family to one hue, and a pure grey one to slate", () => {
