@@ -48,12 +48,9 @@ export const SWATCHES: Record<
     storm: ["#2c3a5c", "#f7f1e3", "#2a2c36"],
   },
   samosa: {
-    brass: ["#7a4a10", "#f7f1e3", "#f0d07a"],
-    chutney: ["#346428", "#f7f1e3", "#f0d07a"],
-    tamarind: ["#7a2228", "#f7f1e3", "#f0d07a"],
-    indigo: ["#2c388a", "#f7f1e3", "#f0d07a"],
-    masala: ["#a03c0c", "#f7f1e3", "#f0d07a"],
-    plum: ["#662260", "#f7f1e3", "#f0d07a"],
+    brass: ["#66420f", "#f7f1e3", "#1f4a1c"],
+    chutney: ["#24461f", "#f7f1e3", "#5a1c10"],
+    tamarind: ["#5c1e1a", "#f7f1e3", "#1f4a1c"],
   },
   pizza: {
     tomato: ["#862418", "#f7f1e3", "#2a8a3a"],

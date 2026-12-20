@@ -1912,7 +1912,7 @@
       },
       "samosa": {
         "name": "Samosa plate",
-        "line": "A brass plate of samosas seen from above, drawn with the code's own squares in one warm family, with three samosas as triangles with crimped edges round a bowl of green chutney inside the plate's rim, chillies, lemon, marigolds and tumblers of chai on the cloth, and a bowl of chutney in each finder eye. At an angle each samosa stands as a tall pyramid of pastry."
+        "line": "A tray of samosas. From straight above it is a plain code: the squares under the samosas in a deep golden brown, the rest in the tray's colour. At an angle the squares pale to stone and a metal tray stands on them with four golden, crimped samosas on a piece of banana leaf, two broken open to show the potato and peas, bowls of green and tamarind chutney in two finder eyes, sliced onion rings, green chillies and coriander round them, and a little steam rising. As it turns, the tray and the samosas fold down into the code and every ring, chilli and leaf settles onto its square."
       },
       "pizza": {
         "name": "Pizza",
@@ -2608,7 +2608,8 @@
           "fine": "Fine border"
         },
         "samosa": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "pizza": {
           "fine": "Fine border",

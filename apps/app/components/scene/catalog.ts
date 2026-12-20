@@ -153,11 +153,11 @@ export const HERO_CHOICES = {
     },
   },
   samosa: {
-    colours: ["brass", "chutney", "tamarind", "indigo", "masala", "plum"],
-    frames: ["fine"],
+    colours: ["brass", "chutney", "tamarind"],
+    frames: ["plain"],
     defaults: {
       colour: "brass",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -683,7 +683,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "maple",
   "flowers",
   "cake",
-  "samosa",
   "holi",
   "lighthouse",
   "balloons",
@@ -743,6 +742,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "pizza",
   "diwali",
   "seasons",
+  "samosa",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 

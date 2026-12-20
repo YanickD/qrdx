@@ -50,7 +50,6 @@ import { punjabSubject } from "@/components/scene/scenes/punjab";
 import { rajasthanSubject } from "@/components/scene/scenes/rajasthan";
 import { ramenSubject } from "@/components/scene/scenes/ramen";
 import { rocketSubject } from "@/components/scene/scenes/rocket";
-import { samosaSubject } from "@/components/scene/scenes/samosa";
 import { sikkimTeaSubject } from "@/components/scene/scenes/sikkim-tea";
 import { sunflowerSubject } from "@/components/scene/scenes/sunflower";
 import { sweetsSubject } from "@/components/scene/scenes/sweets";
@@ -74,7 +73,6 @@ const SUBJECTS: PixelSubject[] = [
   treeSubject,
   flowersSubject,
   cakeSubject,
-  samosaSubject,
   holiSubject,
   lighthouseSubject,
   balloonsSubject,

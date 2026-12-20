@@ -7,6 +7,7 @@ import { SCENES } from "@/components/scene/scenes";
 import { DIWALI_IDS } from "@/components/scene/scenes/diwali";
 import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
 import { PIZZA_IDS } from "@/components/scene/scenes/pizza";
+import { SAMOSA_IDS } from "@/components/scene/scenes/samosa";
 import { VILLAGE_IDS } from "@/components/scene/scenes/village";
 
 // The scenes paint their textures on canvases; in node a blank one will do,
@@ -29,13 +30,14 @@ const REACH = 1.5;
 /**
  * The organic scenes with solid subjects, each look's choice, and the
  * fewest cards and pieces a look draws: about four fifths of what it draws
- * on the short link (249 on the pizza, 971 in the village, 133 at Diwali),
- * so a set gone missing drops below it.
+ * on the short link (249 on the pizza, 971 in the village, 133 at Diwali,
+ * 27 on the samosa tray), so a set gone missing drops below it.
  */
 const SCENES_WITH_SOLIDS = [
   { id: "pizza", looks: PIZZA_IDS, fewest: 200 },
   { id: "village", looks: VILLAGE_IDS, fewest: 780 },
   { id: "diwali", looks: DIWALI_IDS, fewest: 105 },
+  { id: "samosa", looks: SAMOSA_IDS, fewest: 21 },
 ] as const;
 
 for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {
