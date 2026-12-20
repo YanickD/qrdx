@@ -120,13 +120,7 @@ const WORDS: Record<Exclude<SpecRefusal, "other">, readonly string[]> = {
     "president",
   ],
   map: ["map", "maps", "atlas"],
-  skull: [
-    "skull",
-    "skulls",
-    "skeleton",
-    "skeletons",
-    "crossbones",
-  ],
+  skull: ["skull", "skulls", "skeleton", "skeletons", "crossbones"],
 };
 
 /** Phrases of two or more words, by rule. */
@@ -169,10 +163,7 @@ export type ScreenResult =
  * never reads as "map").
  */
 export function screenWords(text: string): string[] {
-  const plain = text
-    .normalize("NFKD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase();
+  const plain = text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
   return plain.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? [];
 }
 

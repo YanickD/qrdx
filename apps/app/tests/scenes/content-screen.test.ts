@@ -91,9 +91,10 @@ describe("screenSceneLabels", () => {
   });
 
   it("checks the name, the line and every palette name", () => {
-    expect(screenSceneLabels({ ...labels, name: "Temple Fir" })).toMatchObject(
-      { ok: false, reason: "religious" },
-    );
+    expect(screenSceneLabels({ ...labels, name: "Temple Fir" })).toMatchObject({
+      ok: false,
+      reason: "religious",
+    });
     expect(
       screenSceneLabels({ ...labels, line: "A fir with a flag on top." }),
     ).toMatchObject({ ok: false, reason: "flag" });

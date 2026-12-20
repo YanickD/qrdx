@@ -11,16 +11,19 @@ import { enforceRateLimits, getClientIp } from "@/lib/request-guards";
 import {
   attemptCapReached,
   getSceneAllowance,
+  reserveScene,
   type SceneAllowance,
   type SceneRowPatch,
   sceneDay,
   sceneMonth,
   sceneSpend,
   spendPaused,
-  reserveScene,
   updateSceneRow,
 } from "@/lib/scenes/allowance";
-import { notOfferedWhenMissing, sceneNotOffered } from "@/lib/scenes/availability";
+import {
+  notOfferedWhenMissing,
+  sceneNotOffered,
+} from "@/lib/scenes/availability";
 import {
   SCENE_CHECK_BUDGET_MS,
   SCENE_CHECK_MIN_MS,

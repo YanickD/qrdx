@@ -81,7 +81,12 @@ export function modelAnswer(
     ],
     finishReason: { unified: "stop", raw: "STOP" },
     usage: {
-      inputTokens: { total: input, noCache: input, cacheRead: 0, cacheWrite: 0 },
+      inputTokens: {
+        total: input,
+        noCache: input,
+        cacheRead: 0,
+        cacheWrite: 0,
+      },
       outputTokens: { total: out, text: out, reasoning: 0 },
     },
     providerMetadata: { gateway: { cost, generationId: "gen_test" } },

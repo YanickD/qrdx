@@ -129,9 +129,10 @@ const AMBIENCE: Lines<typeof SPEC_AMBIENCE> = {
 };
 
 const lines = (title: string, entries: Record<string, string>) =>
-  [title, ...Object.entries(entries).map(([id, text]) => `- ${id}: ${text}`)].join(
-    "\n",
-  );
+  [
+    title,
+    ...Object.entries(entries).map(([id, text]) => `- ${id}: ${text}`),
+  ].join("\n");
 
 /** Three short answers the model can copy the shape of (none is a real person's). */
 export const SCENE_EXAMPLES: readonly {

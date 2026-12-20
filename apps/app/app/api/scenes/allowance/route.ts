@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { handleError } from "@/lib/error-response";
 import { isMissingSchemaError } from "@/lib/community/tables";
+import { handleError } from "@/lib/error-response";
 import { can } from "@/lib/permissions";
 import {
   getSceneAllowance,

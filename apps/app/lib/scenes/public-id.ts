@@ -3,8 +3,7 @@
 // so share links can't be guessed or walked. Uniqueness is the database's
 // (generated_scene_public_id_unique): a collision is retried.
 
-const BASE62 =
-  "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+const BASE62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 export const SCENE_PUBLIC_ID_LENGTH = 12;
 
 export function newScenePublicId(): string {

@@ -8,8 +8,8 @@ import {
 } from "ai";
 import { sanitizeSceneSpecDetailed } from "@/components/scene/generated/sanitize";
 import {
-  SPEC_REFUSALS,
   type SceneSpec,
+  SPEC_REFUSALS,
   type SpecRefusal,
   sceneSpecModelSchema,
 } from "@/components/scene/generated/spec";
@@ -50,7 +50,9 @@ export interface SceneModelAnswer {
   costMicros: number;
 }
 
-export type SceneModel = (request: SceneModelRequest) => Promise<SceneModelAnswer>;
+export type SceneModel = (
+  request: SceneModelRequest,
+) => Promise<SceneModelAnswer>;
 
 /** The call took longer than its time. */
 export class SceneModelTimeoutError extends Error {

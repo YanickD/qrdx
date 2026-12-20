@@ -18,8 +18,8 @@ import {
   sum,
 } from "drizzle-orm";
 import { env } from "@/env";
-import { getPaidPlanForScope, getPlanForScope } from "@/lib/plans";
 import { SCENE_GENERATE_PER_MONTH } from "@/lib/plan-allowances";
+import { getPaidPlanForScope, getPlanForScope } from "@/lib/plans";
 import type { Plan } from "@/lib/pricing";
 import {
   SCENE_CEILING_MICROS,

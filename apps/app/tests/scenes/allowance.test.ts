@@ -276,7 +276,9 @@ describe("attempt caps", () => {
       scene({ userId: "u2" }),
     ]);
     expect(await attemptCapReached(scope("u1", "ws-a"), 20)).toBeNull();
-    fakeDb.seed("generatedScene", [scene({ status: "failed", failure: "model" })]);
+    fakeDb.seed("generatedScene", [
+      scene({ status: "failed", failure: "model" }),
+    ]);
     expect(await attemptCapReached(scope("u1", "ws-a"), 20)).toBe("daily");
   });
 
@@ -292,14 +294,34 @@ describe("attempt caps", () => {
         }),
       ),
       // Not attempts, other workspaces, last month
-      scene({ userId: "u30", createdAt: earlier, status: "failed", failure: "allowance" }),
-      scene({ userId: "u31", createdAt: earlier, organizationId: "ws-b", status: "failed", failure: "model" }),
-      scene({ userId: "u32", createdAt: new Date("2026-11-20T00:00:00Z"), status: "failed", failure: "model" }),
+      scene({
+        userId: "u30",
+        createdAt: earlier,
+        status: "failed",
+        failure: "allowance",
+      }),
+      scene({
+        userId: "u31",
+        createdAt: earlier,
+        organizationId: "ws-b",
+        status: "failed",
+        failure: "model",
+      }),
+      scene({
+        userId: "u32",
+        createdAt: new Date("2026-11-20T00:00:00Z"),
+        status: "failed",
+        failure: "model",
+      }),
     ]);
     expect(await attemptCapReached(scope("u1", "ws-a"), 5)).toBeNull();
     // A pending row that never finished is a failed try too.
     fakeDb.seed("generatedScene", [
-      scene({ userId: "u33", createdAt: new Date("2026-12-03T00:00:00Z"), status: "pending" }),
+      scene({
+        userId: "u33",
+        createdAt: new Date("2026-12-03T00:00:00Z"),
+        status: "pending",
+      }),
     ]);
     expect(await attemptCapReached(scope("u1", "ws-a"), 5)).toBe("failed");
   });
@@ -312,7 +334,10 @@ describe("the month's spend cap", () => {
       scene({ organizationId: "ws-a", costMicros: 4100 }),
       scene({ organizationId: "ws-b", status: "refused", costMicros: 900 }),
       scene({ organizationId: "ws-c", status: "pending", costMicros: 0 }),
-      scene({ createdAt: new Date("2026-11-30T00:00:00Z"), costMicros: 9_000_000 }),
+      scene({
+        createdAt: new Date("2026-11-30T00:00:00Z"),
+        costMicros: 9_000_000,
+      }),
     ]);
     expect(await sceneSpend()).toEqual({
       spentMicros: 5000,
@@ -322,7 +347,11 @@ describe("the month's spend cap", () => {
   });
 
   it("pauses when the tries in flight and one more, at their ceiling, would pass the cap", () => {
-    const state = { spentMicros: 19_974_000, inFlight: 1, capMicros: 20_000_000 };
+    const state = {
+      spentMicros: 19_974_000,
+      inFlight: 1,
+      capMicros: 20_000_000,
+    };
     // 19.974 + 2 × 0.013 = 20.000: not past the cap
     expect(spendPaused(state, 1)).toBe(false);
     expect(spendPaused({ ...state, spentMicros: 19_974_001 }, 1)).toBe(true);

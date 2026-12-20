@@ -6,6 +6,7 @@ import {
   LINE_PATTERN,
   paletteCounts,
   SCENE_SPEC_VERSION,
+  type SceneSpec,
   SPEC_AMBIENCE,
   SPEC_EYE_PIECES,
   SPEC_FORMS,
@@ -16,7 +17,6 @@ import {
   SPEC_THINGS,
   SPEC_TONES,
   SPEC_ZONES,
-  type SceneSpec,
   type SpecForm,
   type SpecPalette,
   sceneSpecSchema,
@@ -166,8 +166,7 @@ export function calmFamily(
   family: readonly [string, string, string],
 ): [string, string, string] {
   const [first] = family;
-  const firstHue =
-    colourChroma(first) > 0 ? colourHue(first) : SLATE_HUE;
+  const firstHue = colourChroma(first) > 0 ? colourHue(first) : SLATE_HUE;
   const tint = (c: string) =>
     colourChroma(c) < SPEC_LIMITS.greyChroma
       ? tinted(c, firstHue, TINT_CHROMA)
@@ -302,17 +301,13 @@ export function sanitizeSceneSpecDetailed(raw: unknown): SanitizeResult {
         {
           thing,
           on,
-          where: pick(
-            item.where,
-            ["inside", "outside", "any"] as const,
-            "any",
-          ),
+          where: pick(item.where, ["inside", "outside", "any"] as const, "any"),
           zone: known(item.zone, SPEC_ZONES),
           kind,
           amount: clamp(item.amount, [0, 1], 0.3),
-          span: (counted && clamp(item.span, [1, 2], 1, true) === 2
-            ? 2
-            : 1) as 1 | 2,
+          span: (counted && clamp(item.span, [1, 2], 1, true) === 2 ? 2 : 1) as
+            | 1
+            | 2,
           rise: counted ? clamp(item.rise, L.rise, 0) : 0,
           colour,
         },
@@ -367,10 +362,7 @@ export function sanitizeSceneSpecDetailed(raw: unknown): SanitizeResult {
       "name: 2 to 40 letters, spaces and light punctuation only (no digits, links, @ or emoji)",
     );
   }
-  if (
-    !LINE_PATTERN.test(candidate.line) ||
-    candidate.line.length < L.lineMin
-  ) {
+  if (!LINE_PATTERN.test(candidate.line) || candidate.line.length < L.lineMin) {
     issues.push(
       "line: one plain sentence of 8 to 140 characters (no digits, links, @ or emoji)",
     );

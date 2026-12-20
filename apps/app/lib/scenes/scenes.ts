@@ -30,7 +30,10 @@ export async function getPublicScene(
   let row: { spec: unknown; createdAt: Date } | undefined;
   try {
     [row] = await db
-      .select({ spec: generatedScene.spec, createdAt: generatedScene.createdAt })
+      .select({
+        spec: generatedScene.spec,
+        createdAt: generatedScene.createdAt,
+      })
       .from(generatedScene)
       .where(
         and(
@@ -86,7 +89,10 @@ export function decodeSceneCursor(raw: string | null): Cursor | null {
     .toString("utf8")
     .split("|");
   const createdAt = new Date(iso ?? "");
-  if (Number.isNaN(createdAt.getTime()) || !isGeneratedSceneId(publicId ?? "")) {
+  if (
+    Number.isNaN(createdAt.getTime()) ||
+    !isGeneratedSceneId(publicId ?? "")
+  ) {
     return null;
   }
   return { createdAt, publicId: publicId as string };

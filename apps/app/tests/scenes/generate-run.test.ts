@@ -4,7 +4,15 @@
 // in-memory tables. Every status the page handles, what each try records,
 // and that only kept scenes count.
 import { NextRequest } from "next/server";
-import { afterAll, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
+import {
+  afterAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  type Mock,
+  vi,
+} from "vitest";
 import type {
   GeneratedSceneCheck,
   GeneratedSceneCheckResult,
@@ -12,7 +20,6 @@ import type {
 import { fakeDb } from "../support/fake-db";
 import { gatewayError, installFakeGateway } from "../support/fake-gateway";
 
-type Plan = "free" | "pro" | "business";
 const state = vi.hoisted(() => {
   process.env.AI_GATEWAY_API_KEY = "test-gateway-key";
   return {
@@ -126,7 +133,10 @@ async function allowance() {
 }
 
 /** The runner called directly (for a short time budget), its error as the route would answer it. */
-async function runWithBudget(left: number, signal = new AbortController().signal) {
+async function runWithBudget(
+  left: number,
+  signal = new AbortController().signal,
+) {
   try {
     const result = await runSceneGenerate({
       scope: { userId: "u1", organizationId: "ws-a", role: "owner" },
@@ -168,13 +178,14 @@ describe("POST /api/scenes/generate", () => {
     const body = await response.json();
 
     const [row] = rows();
+    if (!row) throw new Error("expected the try's row");
     expect(body).toEqual({
       scene: {
-        id: row?.publicId,
+        id: row.publicId,
         name: "Snowy Fir",
         line: FIR_SPEC.line,
         spec: { ...FIR_SPEC, safety: 1 },
-        createdAt: (row?.createdAt as Date).toISOString(),
+        createdAt: (row.createdAt as Date).toISOString(),
       },
       allowance: {
         plan: "pro",
@@ -203,17 +214,20 @@ describe("POST /api/scenes/generate", () => {
       costMicros: 4100,
       failure: null,
     });
-    expect(row?.finishedAt).toBeInstanceOf(Date);
+    expect(row.finishedAt).toBeInstanceOf(Date);
 
     // The check scored the same spec, by the public id, inside the budget.
     expect(check).toHaveBeenCalledTimes(1);
     const [spec, id, options] = check.mock.calls[0]!;
     expect(spec).toEqual(FIR_SPEC);
-    expect(id).toBe(row?.publicId);
+    expect(id).toBe(row.publicId);
     expect(options.deadlineMs).toBeGreaterThan(Date.now());
     expect(options.deadlineMs).toBeLessThanOrEqual(Date.now() + 25_000);
 
-    expect((await allowance()).allowance).toMatchObject({ used: 1, remaining: 4 });
+    expect((await allowance()).allowance).toMatchObject({
+      used: 1,
+      remaining: 4,
+    });
   });
 
   it("asks the gateway for Google only, no prompt training, at most 1,500 output tokens, one call", async () => {
@@ -383,11 +397,16 @@ describe("POST /api/scenes/generate", () => {
       costMicros: 4100,
       spec: null,
     });
-    expect((await allowance()).allowance).toMatchObject({ used: 0, remaining: 5 });
+    expect((await allowance()).allowance).toMatchObject({
+      used: 0,
+      remaining: 5,
+    });
   });
 
   it("refuses labels the model wrote that break the rules, like a refusal", async () => {
-    gateway.respondWith(() => modelAnswer({ ...FIR_ANSWER, name: "Temple Fir" }));
+    gateway.respondWith(() =>
+      modelAnswer({ ...FIR_ANSWER, name: "Temple Fir" }),
+    );
     const response = await generate();
     expect(response.status).toBe(422);
     expect(await response.json()).toMatchObject({
@@ -407,7 +426,11 @@ describe("POST /api/scenes/generate", () => {
     const second = JSON.stringify(gateway.calls[1]!.body.prompt);
     expect(second).toContain("{ not json");
     const row = rows()[0]!;
-    expect(row).toMatchObject({ status: "ready", inputTokens: 2400, outputTokens: 1200 });
+    expect(row).toMatchObject({
+      status: "ready",
+      inputTokens: 2400,
+      outputTokens: 1200,
+    });
     // The unparsed answer has no gateway cost: tokens × the fallback price.
     expect(row.costMicros).toBeGreaterThan(4100);
   });
@@ -652,17 +675,20 @@ describe("switched off", () => {
     ["without AI_GATEWAY_API_KEY", { AI_GATEWAY_API_KEY: undefined }],
     ["with SCENE_GENERATE_ENABLED=0", { SCENE_GENERATE_ENABLED: "0" }],
     ["with SCENE_GENERATE_ENABLED=false", { SCENE_GENERATE_ENABLED: "false" }],
-  ])("answers 503 %s, before the session, the body or the gateway", async (_name, env) => {
-    const routes = await freshRoutes(env);
-    try {
-      state.signedIn = false;
-      const response = await routes.post();
-      expect(response.status).toBe(503);
-      expect((await response.json()).code).toBe("AI_NOT_CONFIGURED");
-      expect(gateway.calls).toHaveLength(0);
-      expect(await routes.allowance()).toMatchObject({ available: false });
-    } finally {
-      routes.restore();
-    }
-  });
+  ])(
+    "answers 503 %s, before the session, the body or the gateway",
+    async (_name, env) => {
+      const routes = await freshRoutes(env);
+      try {
+        state.signedIn = false;
+        const response = await routes.post();
+        expect(response.status).toBe(503);
+        expect((await response.json()).code).toBe("AI_NOT_CONFIGURED");
+        expect(gateway.calls).toHaveLength(0);
+        expect(await routes.allowance()).toMatchObject({ available: false });
+      } finally {
+        routes.restore();
+      }
+    },
+  );
 });
