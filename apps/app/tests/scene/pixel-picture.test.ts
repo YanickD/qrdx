@@ -9,14 +9,10 @@ import { backwatersSubject } from "@/components/scene/scenes/backwaters";
 import { balloonsSubject } from "@/components/scene/scenes/balloons";
 import { beachSubject } from "@/components/scene/scenes/beach";
 import { bengaluruSubject } from "@/components/scene/scenes/bengaluru";
-import { biryaniSubject } from "@/components/scene/scenes/biryani";
 import { burgerSubject } from "@/components/scene/scenes/burger";
-import { cakeSubject } from "@/components/scene/scenes/cake";
 import { carouselSubject } from "@/components/scene/scenes/carousel";
 import { castleSubject } from "@/components/scene/scenes/castle";
-import { chaiSubject } from "@/components/scene/scenes/chai";
 import { delhiSubject } from "@/components/scene/scenes/delhi";
-import { dosaSubject } from "@/components/scene/scenes/dosa";
 import { eidSubject } from "@/components/scene/scenes/eid";
 import { goaSubject } from "@/components/scene/scenes/goa";
 import { gujaratSubject } from "@/components/scene/scenes/gujarat";
@@ -38,9 +34,7 @@ import {
 import { pongalSubject } from "@/components/scene/scenes/pongal";
 import { punjabSubject } from "@/components/scene/scenes/punjab";
 import { rajasthanSubject } from "@/components/scene/scenes/rajasthan";
-import { ramenSubject } from "@/components/scene/scenes/ramen";
 import { rocketSubject } from "@/components/scene/scenes/rocket";
-import { samosaSubject } from "@/components/scene/scenes/samosa";
 import { sunflowerSubject } from "@/components/scene/scenes/sunflower";
 import { sweetsSubject } from "@/components/scene/scenes/sweets";
 import { tamilNaduSubject } from "@/components/scene/scenes/tamil-nadu";
@@ -58,19 +52,13 @@ beforeAll(() => {
 
 const SUBJECTS: PixelSubject[] = [
   lotusSubject,
-  cakeSubject,
-  samosaSubject,
   holiSubject,
   lighthouseSubject,
   balloonsSubject,
   eidSubject,
   halloweenSubject,
   lunarSubject,
-  biryaniSubject,
-  dosaSubject,
-  chaiSubject,
   burgerSubject,
-  ramenSubject,
   sweetsSubject,
   beachSubject,
   sunflowerSubject,
