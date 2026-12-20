@@ -21,6 +21,7 @@ import { RAMEN_IDS } from "@/components/scene/scenes/ramen";
 import { SAMOSA_IDS } from "@/components/scene/scenes/samosa";
 import { SWEETS_IDS } from "@/components/scene/scenes/sweets";
 import { VILLAGE_IDS } from "@/components/scene/scenes/village";
+import { WEDDING_IDS } from "@/components/scene/scenes/wedding";
 
 // The scenes paint their textures on canvases; in node a blank one will do,
 // since this test only reads where the cards and pieces are.
@@ -47,8 +48,8 @@ const REACH = 1.5;
  * the biryani, 27 on the dosa's leaf, 34 in and round the ramen, 26 round
  * the burger, 48 on and round the thali of sweets, 80 round the Holi
  * plate, 70 round the Pongal pot, 72 round the Lunar New Year table, 34
- * on and round the Eid table, 82 in and round the pumpkin patch), so a set
- * gone missing drops below it.
+ * on and round the Eid table, 82 in and round the pumpkin patch, 76 in
+ * and round the wedding mandap), so a set gone missing drops below it.
  */
 const SCENES_WITH_SOLIDS = [
   { id: "pizza", looks: PIZZA_IDS, fewest: 200 },
@@ -67,6 +68,7 @@ const SCENES_WITH_SOLIDS = [
   { id: "lunar", looks: LUNAR_IDS, fewest: 58 },
   { id: "eid", looks: EID_IDS, fewest: 27 },
   { id: "halloween", looks: HALLOWEEN_IDS, fewest: 66 },
+  { id: "wedding", looks: WEDDING_IDS, fewest: 61 },
 ] as const;
 
 for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {

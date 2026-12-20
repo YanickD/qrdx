@@ -133,9 +133,6 @@ export const SWATCHES: Record<
     rose: ["#9e1e46", "#f7f1e3", "#ffde72"],
     marigold: ["#964a10", "#f7f1e3", "#f08a1c"],
     ivory: ["#866216", "#f7f1e3", "#e8c870"],
-    peacock: ["#125a76", "#f7f1e3", "#ffde72"],
-    emerald: ["#1a6636", "#f7f1e3", "#ffde72"],
-    plum: ["#662686", "#f7f1e3", "#ffde72"],
   },
   balloons: {
     candy: ["#a81a44", "#f7f1e3", "#2452d0"],

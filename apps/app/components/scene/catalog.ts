@@ -313,11 +313,11 @@ export const HERO_CHOICES = {
     },
   },
   wedding: {
-    colours: ["rose", "marigold", "ivory", "peacock", "emerald", "plum"],
-    frames: ["fine"],
+    colours: ["rose", "marigold", "ivory"],
+    frames: ["plain"],
     defaults: {
       colour: "rose",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -645,7 +645,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "sunflower",
   "bengaluru",
   "backwaters",
-  "wedding",
   "rajasthan",
   "goa",
   "gujarat",
@@ -698,6 +697,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "lunar",
   "eid",
   "halloween",
+  "wedding",
   "burger",
   "sweets",
 ];

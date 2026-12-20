@@ -609,16 +609,16 @@ export function joinColoured(
  * A marigold head, light enough to use by the hundred: a puffed ball of
  * ruffled petal rings about 1 across and 0.8 tall standing on y = 0,
  * shaded per vertex darker in its folds (give it the petals' tone). About
- * 120 triangles.
+ * 120 triangles at the default 5 `rings` by 12 `around`; `marigoldHead(4, 8)`
+ * (about 64) is enough for heads threaded by the hundred on garlands.
  */
-export function marigoldHead(): THREE.BufferGeometry {
-  const rings = 5;
+export function marigoldHead(rings = 5, around = 12): THREE.BufferGeometry {
   const profile: [number, number][] = [];
   for (let k = 0; k <= rings; k++) {
     const b = (k / rings) * Math.PI;
     profile.push([Math.max(0, 0.5 * Math.sin(b)), 0.4 - 0.4 * Math.cos(b)]);
   }
-  const geometry = latheBody(profile, 12);
+  const geometry = latheBody(profile, around);
   const position = geometry.attributes.position as THREE.BufferAttribute;
   const shade = new Float32Array(position.count * 3);
   for (let i = 0; i < position.count; i++) {
@@ -669,24 +669,27 @@ export function swag(
  * A garland along any curve as one geometry coloured per vertex: flower
  * heads (`marigoldHead`) threaded along it every `step`, `size` across, in
  * `colours` by turns, with a jasmine bud between every `jasmine` heads (0
- * for none). Draw it with `new THREE.MeshStandardMaterial({ vertexColors:
- * true })`; it is a body (fold or shrink it with the turn).
+ * for none). `head` swaps the flower (a lighter `marigoldHead(4, 8)` when
+ * there are hundreds). Draw it with `new THREE.MeshStandardMaterial({
+ * vertexColors: true })`; it is a body (fold or shrink it with the turn).
  * Example: `garland({ curve: swag(a, b, 2), step: 0.7, size: 0.8, colours: [0xf28a12, 0xffba1c] })`.
  */
 export function garland({
   colours,
   curve,
+  head: given,
   jasmine = 0,
   size,
   step,
 }: {
   colours: readonly number[];
   curve: THREE.Curve<THREE.Vector3>;
+  head?: THREE.BufferGeometry;
   jasmine?: number;
   size: number;
   step: number;
 }): THREE.BufferGeometry {
-  const head = marigoldHead();
+  const head = given ?? marigoldHead();
   const bud = jasmineBud();
   const count = Math.max(2, Math.round(curve.getLength() / step));
   const parts: ColouredPart[] = [];
@@ -718,7 +721,9 @@ export function garland({
     });
   }
   const joined = joinColoured(parts);
-  head.dispose();
+  if (!given) {
+    head.dispose();
+  }
   bud.dispose();
   return joined;
 }
