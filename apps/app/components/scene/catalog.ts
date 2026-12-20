@@ -206,11 +206,11 @@ export const HERO_CHOICES = {
     },
   },
   biryani: {
-    colours: ["saffron", "masala", "mint", "kokum", "clove", "coal"],
-    frames: ["fine"],
+    colours: ["saffron", "mint", "kokum"],
+    frames: ["plain"],
     defaults: {
       colour: "saffron",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -681,7 +681,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "eid",
   "halloween",
   "lunar",
-  "biryani",
   "dosa",
   "burger",
   "ramen",
@@ -736,6 +735,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "samosa",
   "cake",
   "chai",
+  "biryani",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 

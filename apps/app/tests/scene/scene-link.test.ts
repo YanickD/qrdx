@@ -364,6 +364,7 @@ describe("the combination in the query", () => {
       "samosa",
       "pizza",
       "diwali",
+      "biryani",
       "chai",
       "seasons",
     ]);
@@ -371,11 +372,12 @@ describe("the combination in the query", () => {
     // A plain one: 6 palettes, 1 frame, 6 backdrops.
     // One in the organic look brings its own weather and offers its own
     // looks, 1 frame and 6 backdrops: 3 villages, 3 cakes, 3 trays of
-    // samosas, 3 pizzas, 3 Diwali rangolis, 3 cups of chai, 4 seasons.
+    // samosas, 3 pizzas, 3 Diwali rangolis, 3 pots of biryani, 3 cups of
+    // chai, 4 seasons.
     expect(COMBINATION_COUNT).toBe(
       (HERO_IDS.length - plain - weather.length) * 6 * 3 * 3 * 5 * 6 +
         plain * 6 * 6 +
-        (3 + 3 + 3 + 3 + 3 + 3 + 4) * 6,
+        (3 + 3 + 3 + 3 + 3 + 3 + 3 + 4) * 6,
     );
   });
 });

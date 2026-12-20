@@ -554,16 +554,21 @@ export function liquidTexture({
 /**
  * Cooked rice: a pale ground crowded with small grains at all angles, a
  * few patches of coloured grains (saffron, `streak`) and specks
- * (`specks`, fried onion or herbs). Repeats both ways.
+ * (`specks`, whole spice). `curls` lays thin crescents over it (fried
+ * onion) and `herb` small leaves (mint, coriander). Repeats both ways.
  */
 export function riceTexture({
   base = "#f4ecd8",
+  curls,
   grain = "#fffaf0",
+  herb,
   specks,
   streak,
 }: {
   base?: string;
+  curls?: string;
   grain?: string;
+  herb?: string;
   specks?: string;
   streak?: readonly string[];
 }): THREE.CanvasTexture {
@@ -620,6 +625,37 @@ export function riceTexture({
         context.translate(random() * 256, random() * 256);
         context.rotate(random() * Math.PI);
         context.fillRect(-3, -1, 6 + random() * 4, 2);
+        context.restore();
+      }
+    }
+    if (curls) {
+      context.strokeStyle = curls;
+      context.lineCap = "round";
+      for (let k = 0; k < 90; k++) {
+        const x = random() * 256;
+        const y = random() * 256;
+        const from = random() * Math.PI * 2;
+        context.lineWidth = 1.6 + random() * 1.4;
+        context.beginPath();
+        context.arc(
+          x,
+          y,
+          3.5 + random() * 4,
+          from,
+          from + 1.4 + random() * 1.4,
+        );
+        context.stroke();
+      }
+    }
+    if (herb) {
+      context.fillStyle = herb;
+      for (let k = 0; k < 36; k++) {
+        context.save();
+        context.translate(random() * 256, random() * 256);
+        context.rotate(random() * Math.PI);
+        context.beginPath();
+        context.ellipse(0, 0, 3.4, 1.7, 0, 0, Math.PI * 2);
+        context.fill();
         context.restore();
       }
     }
@@ -828,6 +864,47 @@ export function clothTexture(
     for (let y = 0; y < 256; y += 3) context.fillRect(0, y, 256, 1);
     for (let x = 0; x < 256; x += 3) context.fillRect(x, 0, 1, 256);
     context.globalAlpha = 1;
+  });
+}
+
+/**
+ * A woven mat (palm, cane, straw): `strands` strands each way going over
+ * and under, every strand lit across its width with fine fibres along it.
+ * Repeat it so a strand is under a module wide.
+ */
+export function weaveTexture(
+  light: string,
+  deep: string,
+  strands = 8,
+): THREE.CanvasTexture {
+  return paintTexture(256, 256, (context) => {
+    const w = 256 / strands;
+    context.fillStyle = deep;
+    context.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < strands; i++) {
+      for (let j = 0; j < strands; j++) {
+        const x = i * w;
+        const y = j * w;
+        // Along x where i + j is even, along y where it's odd
+        const along = (i + j) % 2 === 0;
+        const across = along
+          ? context.createLinearGradient(x, y, x, y + w)
+          : context.createLinearGradient(x, y, x + w, y);
+        across.addColorStop(0, deep);
+        across.addColorStop(0.2, light);
+        across.addColorStop(0.75, light);
+        across.addColorStop(1, deep);
+        context.fillStyle = across;
+        context.fillRect(x + 1, y + 1, w - 2, w - 2);
+        context.globalAlpha = 0.1;
+        context.fillStyle = "#000000";
+        for (let k = 4; k < w - 3; k += 4) {
+          if (along) context.fillRect(x + 2, y + k, w - 4, 1);
+          else context.fillRect(x + k, y + 2, 1, w - 4);
+        }
+        context.globalAlpha = 1;
+      }
+    }
   });
 }
 

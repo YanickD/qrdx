@@ -1936,7 +1936,7 @@
       },
       "biryani": {
         "name": "Biryani",
-        "line": "A copper handi of biryani seen from above, drawn with the code's own squares in one family of fried onion and masala, the light squares its saffron rice, with halves of boiled egg, mint and spices on top, a bowl of raita beside it and a small handi in each finder eye; at an angle the pot stands with its rice heaped above the rim."
+        "line": "Biryani on a woven mat. From straight above it is a plain code: the squares under the pot in a deep masala brown, the rest a shade apart. At an angle the squares pale to stone and the mat lies on them with a handi in the middle, its rice heaped above the rim with saffron streaks and fried onion, pieces of chicken, halves of egg and mint on top, the lid leaning beside it, raita and salan in the side finder eyes, and onion rings, green chillies, cinnamon and bay leaves on the mat, with a little steam rising off the rice. As it turns, the mat and the pot fold down into the code and every piece settles onto its square."
       },
       "dosa": {
         "name": "Masala dosa",
@@ -2630,7 +2630,8 @@
           "fine": "Fine border"
         },
         "biryani": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "dosa": {
           "fine": "Fine border"

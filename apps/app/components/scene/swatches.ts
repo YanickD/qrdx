@@ -84,12 +84,9 @@ export const SWATCHES: Record<
     wisteria: ["#563696", "#f7f1e3", "#c88af0"],
   },
   biryani: {
-    saffron: ["#7a3e10", "#f7f1e3", "#2e8a3a"],
-    masala: ["#862418", "#f7f1e3", "#2a8a3a"],
-    mint: ["#32581e", "#f7f1e3", "#c86a22"],
-    kokum: ["#6c1a40", "#f7f1e3", "#2a824a"],
-    clove: ["#4a2e1c", "#f7f1e3", "#4a7a2e"],
-    coal: ["#2e2828", "#f7f1e3", "#d07a22"],
+    saffron: ["#5a2c0e", "#f7f1e3", "#1f4a1c"],
+    mint: ["#243a18", "#f7f1e3", "#5a2610"],
+    kokum: ["#521426", "#f7f1e3", "#1f4a1c"],
   },
   dosa: {
     leaf: ["#1e5a28", "#f7f1e3", "#d82a1e"],
