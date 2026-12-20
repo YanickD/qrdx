@@ -1,354 +1,437 @@
 import * as THREE from "three";
 import {
-  discPoints,
-  type PixelMaterials,
-  type PixelPalette,
-  type PixelSubject,
-  pixelPart,
-  pixelScene,
-  rectPoints,
-  starPoints,
-} from "./pixel-kit";
+  bakedTexture,
+  ballGeometry,
+  bundleGeometry,
+  drapeGeometry,
+  type FoodLook,
+  type FoodSetting,
+  fillDisc,
+  foodScene,
+  frillGeometry,
+  liquidTexture,
+  ringGeometry,
+  searTexture,
+  sliceFaceTexture,
+  smoothProfile,
+  stickGeometry,
+  trayBody,
+  vesselProfile,
+} from "./organic-food-kit";
+import {
+  foliageMaterial,
+  type LeafPaint,
+  leafCardAtlas,
+  ORGANIC_HERO,
+  ORGANIC_LIGHT,
+  ORGANIC_VIEW,
+} from "./organic-kit";
+import {
+  bodyMaterial,
+  cutSliceGeometry,
+  latheBody,
+  lyingCards,
+  pieceMaterial,
+  roundedDiscProfile,
+  shadowed,
+  spacedDarks,
+  tomatoSliceTexture,
+  woodTexture,
+} from "./organic-solids";
+import type { SceneDefinition } from "./types";
 
 /**
- * Burger: a burger on its board seen from above, drawn with the code's own
- * modules. Every dark module is a tile in one family (the board's browns
- * by default). The seeded bun is a round shape toned by each module it
- * crosses, with the corners of a slice of cheese and a frill of lettuce
- * showing round it; a carton of fries stands at the free corner, slices of
- * pickle, tomato and onion lie on the board, and a small burger stands in
- * each finder eye. At an angle the bun is a dome over the cheese, the
- * lettuce and the patty (see pixel-kit.ts).
+ * A burger in the organic look. Seen from straight above it is a plain
+ * code: the dark modules under the burger and the fries in a deep toasted
+ * family, the rest in the board's tone, the finder eyes their own. At an
+ * angle the tiles pale to stone and a wooden board stands on them with a
+ * tall burger in the middle (a toasted bottom bun, a seared patty, a slice
+ * of cheese hanging over it, tomato, a frill of lettuce and a seeded top
+ * bun), a cup of fries, ketchup and mustard in the side finder eyes and a
+ * dip in the back one, and fries, pickles, onion rings, cherry tomatoes
+ * and lettuce leaves on the board. As it turns the board and the burger
+ * fold down into the slab and every fry and slice comes down onto its
+ * module. Nothing moves but the turn.
  */
 
-const palette = (
-  family: PixelPalette["family"],
-  eye: number,
-  border: number,
-  carton: number,
-): PixelPalette => ({
-  family,
-  eye,
-  border,
-  things: {
-    bunDark: 0xa8_5e_14,
-    bunLight: 0xf8_d6_a2,
-    bunWall: 0xd8_92_3a,
-    patty: 0x4a_26_14,
-    cheeseDark: 0xb0_7a_08,
-    cheeseLight: 0xff_d8_1e,
-    lettuceDark: 0x2e_7a_22,
-    lettuceLight: 0xd2_f0_a8,
-    seed: 0xf0_c8_7a,
-    seedDeep: 0xff_f6_e0,
-    fryLight: 0xff_e0_6a,
-    fryDark: 0xb0_7e_0a,
-    carton,
-    pickle: 0x5a_8a_22,
-    tomato: 0xe8_3a_2a,
-    onion: 0xc8_8a_d0,
-    miniBun: 0x9a_52_14,
-    miniPatty: 0x3e_20_12,
-    miniCheese: 0xa8_76_0a,
-    miniSeed: 0xb8_7a_2a,
+export const BURGER_IDS = ["classic", "garden", "smoky"] as const;
+type BurgerId = (typeof BURGER_IDS)[number];
+
+interface BurgerLook extends FoodLook {
+  /** The fries cup's paper */
+  cup: number;
+  /** The board's wood: base and grain (CSS) */
+  wood: readonly [string, string];
+}
+
+const LOOKS: Record<BurgerId, BurgerLook> = {
+  // Toasted browns on a warm board, a red cup
+  classic: {
+    canopy: [0x4e_2a_12, 0x52_2c_14, 0x4a_28_10, 0x56_2e_16],
+    ground: [0x3a_24_14, 0x3e_26_16, 0x38_22_12, 0x40_28_18],
+    eye: 0x5e_14_10,
+    flecks: [0xe0_a8_3a],
+    cup: 0xb8_2a_22,
+    stone: [0xd6_cc_bc, 0xc8_bd_aa],
+    wood: ["#c08a56", "#7a4a26"],
+  },
+  // Lettuce greens on pale wood, a green cup
+  garden: {
+    canopy: [0x2a_3e_14, 0x2e_42_16, 0x28_3a_12, 0x32_46_18],
+    ground: [0x1c_32_1e, 0x20_36_22, 0x1a_30_1c, 0x22_38_24],
+    eye: 0x5e_14_10,
+    flecks: [0x9a_c8_5a],
+    cup: 0x3e_7a_2e,
+    stone: [0xd2_cc_c0, 0xc4_bd_b0],
+    wood: ["#d2a878", "#8a6040"],
+  },
+  // Charcoal on dark wood, a black cup
+  smoky: {
+    canopy: [0x3a_2a_24, 0x3e_2c_26, 0x36_28_22, 0x42_30_2a],
+    ground: [0x2a_24_22, 0x2e_26_24, 0x28_22_20, 0x30_28_26],
+    eye: 0x6a_18_10,
+    flecks: [0xe8_a0_40],
+    cup: 0x2a_26_24,
+    stone: [0xd4_cc_c4, 0xc6_bd_b4],
+    wood: ["#7a5236", "#3e2818"],
+  },
+};
+
+const LETTUCE: LeafPaint = {
+  heart: "#5aa83a",
+  shape: "oval",
+  tip: "#c8e890",
+  vein: "#e8f6c8",
+};
+
+/** The burger's and the fries cup's sizes and places for a code `half` wide. */
+function sizes({ big, grow, half }: FoodSetting) {
+  const board = 0.75 * grow;
+  const radius = 0.3 * half;
+  const layers = {
+    bottom: 1.7 * big,
+    patty: 1.6 * big,
+    tomato: 0.45 * big,
+    top: 3.4 * big,
+  };
+  const cup = {
+    depth: 4.2 * big,
+    radius: 0.13 * half,
+    x: 0.56 * half,
+    z: -0.1 * half,
+  };
+  return { board, cup, layers, radius };
+}
+
+function burgerBody(setting: FoodSetting) {
+  const { big, grow, half, back, sides } = setting;
+  const size = sizes(setting);
+  const R = size.radius;
+  const { bottom, patty, tomato, top } = size.layers;
+  const group = new THREE.Group();
+
+  // ---- A wooden board the size of the code
+  const boardMaterial = bodyMaterial(0xff_ff_ff, undefined, 0.78);
+  group.add(
+    trayBody({
+      corner: 2.4 * big,
+      half: half + 0.25,
+      height: size.board,
+      material: boardMaterial,
+    }).group,
+  );
+
+  // ---- The burger, bottom to top
+  let y = size.board;
+  const crumb = bodyMaterial(
+    0xff_ff_ff,
+    bakedTexture("#efc684", "#c8782e"),
+    0.75,
+  );
+  const base = new THREE.Mesh(
+    latheBody(
+      [
+        ...smoothProfile([
+          [0, 0],
+          [0.9 * R, 0],
+          [R, 0.35 * bottom],
+          [R, 0.75 * bottom],
+          [0.95 * R, bottom],
+        ]),
+        [0, bottom],
+      ],
+      72,
+    ),
+    crumb,
+  );
+  base.position.y = y;
+  group.add(base);
+  y += bottom;
+  const seared = searTexture("#5a2c14", "#24100a");
+  seared.repeat.set(3, 1);
+  const meat = new THREE.Mesh(
+    latheBody(roundedDiscProfile(1.06 * R, patty, 0.45 * patty), 72),
+    bodyMaterial(0xff_ff_ff, seared, 0.85),
+  );
+  meat.position.y = y - 0.05;
+  group.add(meat);
+  y += patty - 0.05;
+  const cheese = new THREE.Mesh(
+    drapeGeometry({ fall: 1.5 * big, over: 0.92 * R, size: 2.05 * R }),
+    new THREE.MeshStandardMaterial({
+      color: 0xf2_b0_2a,
+      roughness: 0.45,
+      side: THREE.DoubleSide,
+    }),
+  );
+  cheese.position.y = y + 0.02;
+  cheese.rotation.y = Math.PI / 4 + 0.2;
+  group.add(cheese);
+  y += 0.06;
+  const tomatoes = new THREE.Mesh(
+    cutSliceGeometry(),
+    bodyMaterial(0xff_ff_ff, tomatoSliceTexture(), 0.45),
+  );
+  for (const k of [0, 1, 2]) {
+    const slice = tomatoes.clone();
+    const a = (k / 3) * Math.PI * 2 + 0.4;
+    slice.scale.set(0.95 * R, tomato / 0.12, 0.95 * R);
+    slice.position.set(Math.cos(a) * 0.42 * R, y, Math.sin(a) * 0.42 * R);
+    group.add(slice);
+  }
+  y += tomato;
+  const lettuce = new THREE.Mesh(
+    frillGeometry({
+      edge: 0xc4_e4_84,
+      heart: 0x4a_9a_32,
+      inner: 0.45 * R,
+      lift: 0.9 * big,
+      radius: 1.2 * R,
+      waves: 9,
+    }),
+    new THREE.MeshStandardMaterial({
+      color: 0xff_ff_ff,
+      roughness: 0.55,
+      side: THREE.DoubleSide,
+      vertexColors: true,
+    }),
+  );
+  lettuce.position.y = y;
+  group.add(lettuce);
+  y += 0.15;
+  const crown = new THREE.Mesh(
+    latheBody(
+      smoothProfile([
+        [0, 0],
+        [0.95 * R, 0],
+        [1.04 * R, 0.12 * top],
+        [1.02 * R, 0.35 * top],
+        [0.86 * R, 0.68 * top],
+        [0.5 * R, 0.93 * top],
+        [0, top],
+      ]),
+      72,
+    ),
+    bodyMaterial(0xff_ff_ff, bakedTexture("#b8641e", "#eab068", 110), 0.6),
+  );
+  crown.position.y = y;
+  group.add(crown);
+  y += top;
+
+  // ---- A cup of fries to the right of the burger
+  const paper = bodyMaterial(0xff_ff_ff, undefined, 0.7);
+  const cupShape = vesselProfile({
+    depth: size.cup.depth,
+    foot: 0.78 * size.cup.radius,
+    radius: size.cup.radius,
+    ring: 0.05,
+    round: 0.05,
+    wall: 0.08,
+  });
+  const cup = new THREE.Mesh(latheBody(cupShape.profile, 48), paper);
+  cup.position.set(size.cup.x, size.board, size.cup.z);
+  group.add(cup);
+  const fries = new THREE.Mesh(
+    bundleGeometry({
+      count: 20,
+      height: size.cup.depth + 2.4 * big,
+      radius: 0.72 * size.cup.radius,
+      seed: 3,
+      thick: 0.42 * big,
+    }),
+    bodyMaterial(0xe8_b4_4c, undefined, 0.6),
+  );
+  fries.position.set(size.cup.x, size.board + 0.3 * size.cup.depth, size.cup.z);
+  group.add(fries);
+
+  // ---- Ketchup and mustard in the side eyes, a dip in the back one
+  const ceramic = bodyMaterial(0xf4_f0_e8, undefined, 0.3);
+  const ramekin = vesselProfile({
+    depth: 1.4 * grow,
+    foot: 1.6,
+    radius: 2.3,
+    ring: 0.1,
+    round: 0.5,
+    wall: 0.16,
+  });
+  const dips = [
+    { at: sides[0] as THREE.Vector3, fill: ["#c8201a", "#8a120e"] },
+    { at: sides[1] as THREE.Vector3, fill: ["#e8b41e", "#c08a10"] },
+    { at: back, fill: ["#f4ead0", "#d8caa4"] },
+  ];
+  for (const dip of dips) {
+    const dish = new THREE.Mesh(latheBody(ramekin.profile, 40), ceramic);
+    dish.position.set(dip.at.x, size.board, dip.at.z);
+    group.add(dish);
+    const level = ramekin.inside(0.8);
+    const fill = fillDisc(
+      level.r,
+      size.board + level.y,
+      bodyMaterial(
+        0xff_ff_ff,
+        liquidTexture({
+          base: dip.fill[0] as string,
+          deep: dip.fill[1] as string,
+        }),
+        0.25,
+      ),
+    );
+    fill.position.x = dip.at.x;
+    fill.position.z = dip.at.z;
+    group.add(fill);
+  }
+  shadowed(group);
+
+  const woods = new Map<BurgerId, THREE.Texture>();
+  const paint = (id: BurgerId) => {
+    const look = LOOKS[id];
+    let wood = woods.get(id);
+    if (!wood) {
+      wood = woodTexture(look.wood[0], look.wood[1]);
+      wood.repeat.set(1 / 9, 1 / 9);
+      woods.set(id, wood);
+    }
+    boardMaterial.map = wood;
+    boardMaterial.needsUpdate = true;
+    paper.color.setHex(look.cup);
+  };
+  return { group, paint, tallest: y + 0.5 };
+}
+
+const build = foodScene<BurgerId, BurgerLook>({
+  body: burgerBody,
+  canopy: (setting) => {
+    const { cup, radius } = sizes(setting);
+    return (cell) =>
+      cell.r < radius * 1.1 ||
+      Math.hypot(cell.cx - cup.x, cell.cz - cup.z) < cup.radius + 0.4;
+  },
+  ids: BURGER_IDS,
+  looks: LOOKS,
+  pieces(setting, _look, kit) {
+    const { big, grid, half, side, state } = setting;
+    const size = sizes(setting);
+    const { random } = kit;
+    const y = size.board;
+    const free = grid.darks.filter(
+      (cell) =>
+        !cell.eye &&
+        cell.r > size.radius * 1.25 + 0.6 &&
+        cell.r < half * 0.95 &&
+        cell.edge < 0.95 &&
+        Math.hypot(cell.cx - size.cup.x, cell.cz - size.cup.z) >
+          size.cup.radius + 1.2,
+    );
+    const fries: ReturnType<typeof kit.pose>[] = [];
+    const pickles: ReturnType<typeof kit.pose>[] = [];
+    const rings: ReturnType<typeof kit.pose>[] = [];
+    const tomatoes: ReturnType<typeof kit.pose>[] = [];
+    const leaves: typeof free = [];
+    for (const [i, cell] of spacedDarks(
+      free,
+      2.2 * big,
+      random,
+      26,
+    ).entries()) {
+      const kind = i % 6;
+      if (kind === 0 || kind === 3) {
+        fries.push(
+          kit.pose(cell, y, 2.8 * big, 2.8 * big, 0xe8_b4_4c, { tip: 0.05 }),
+        );
+      } else if (kind === 1) {
+        pickles.push(kit.pose(cell, y, 1.5 * big, 4, 0xff_ff_ff, { tip: 0.1 }));
+      } else if (kind === 2) {
+        rings.push(
+          kit.pose(cell, y + 0.05, 1.8 * big, 0.9, 0xff_ff_ff, { tip: 0.1 }),
+        );
+      } else if (kind === 4 && tomatoes.length < 4) {
+        tomatoes.push(
+          kit.pose(cell, y, 1.3 * big, 1.3 * big, 0xd8_2a_1a, { tip: 0.1 }),
+        );
+      } else {
+        leaves.push(cell);
+      }
+    }
+    kit.solid(
+      fries,
+      stickGeometry(0.26),
+      pieceMaterial(state, { roughness: 0.6 }),
+    );
+    kit.solid(
+      pickles,
+      cutSliceGeometry(),
+      pieceMaterial(state, {
+        map: sliceFaceTexture("#3e5a1e", "#a8b852", "#d0d880"),
+        roughness: 0.4,
+      }),
+    );
+    const ringShape = ringGeometry(0.16);
+    {
+      // White to a pink skin, as the samosa's onion
+      const at = ringShape.attributes.position as THREE.BufferAttribute;
+      const colour = new Float32Array(at.count * 3);
+      const inner = new THREE.Color(0xf6_e6_ee);
+      const skin = new THREE.Color(0x9a_3a_6e);
+      const c = new THREE.Color();
+      for (let i = 0; i < at.count; i++) {
+        const r = Math.hypot(at.getX(i), at.getZ(i));
+        c.copy(inner).lerp(skin, Math.min(1, Math.max(0, (r - 0.4) / 0.1)));
+        colour.set([c.r, c.g, c.b], i * 3);
+      }
+      ringShape.setAttribute("color", new THREE.BufferAttribute(colour, 3));
+    }
+    kit.solid(
+      rings,
+      ringShape,
+      pieceMaterial(state, { roughness: 0.4, vertexColors: true }),
+    );
+    kit.solid(
+      tomatoes,
+      ballGeometry("berry"),
+      pieceMaterial(state, { roughness: 0.3 }),
+    );
+    kit.cards(
+      lyingCards({
+        cells: leaves,
+        lift: 0.3,
+        rand: random,
+        size: 2.8 * big,
+        tileOf: kit.tileOf,
+        tones: [0x6a_b0_44, 0x5a_a0_3a, 0x7a_c0_4e],
+        view: side.toward,
+        y: y + 0.1,
+      }),
+      foliageMaterial(leafCardAtlas(LETTUCE), state, "card"),
+    );
   },
 });
 
-const PALETTES: Record<string, PixelPalette> = {
-  classic: palette(
-    [0x38_1e_10, 0x7a_42_1a, 0xa0_6e_2a],
-    0x36_1c_0e,
-    0xd8_c4_a8,
-    0xd0_2a_22,
-  ),
-  ketchup: palette(
-    [0x46_12_10, 0xa4_22_1a, 0xb0_50_1c],
-    0x4a_14_10,
-    0xdc_b8_a8,
-    0xf0_f0_f0,
-  ),
-  garden: palette(
-    [0x1c_3c_1e, 0x34_66_24, 0x72_82_22],
-    0x18_34_1a,
-    0xc0_cc_a8,
-    0xd0_2a_22,
-  ),
-  mustard: palette(
-    [0x46_30_0a, 0x86_60_0e, 0xa8_8e_1a],
-    0x40_2a_08,
-    0xd8_cc_9c,
-    0xd0_2a_22,
-  ),
-  berry: palette(
-    [0x44_14_34, 0x82_1e_4c, 0x9a_44_30],
-    0x3a_12_2c,
-    0xd8_b4_c6,
-    0xd0_3a_2a,
-  ),
-  smoky: palette(
-    [0x24_1e_1c, 0x3e_32_2c, 0x5e_48_38],
-    0x1e_18_16,
-    0xc6_c0_ba,
-    0xd0_2a_22,
-  ),
-};
-
-const SEED = new THREE.OctahedronGeometry(1, 0).scale(0.14, 0.07, 0.24);
-const FRY = new THREE.BoxGeometry(0.34, 1, 0.34).translate(0, 0.5, 0);
-const PICKLE = new THREE.CylinderGeometry(0.42, 0.42, 0.14, 10);
-const TOMATO = new THREE.CylinderGeometry(0.44, 0.44, 0.16, 12);
-const ONION = new THREE.TorusGeometry(0.32, 0.09, 5, 12).rotateX(Math.PI / 2);
-const MINI_BASE = new THREE.CylinderGeometry(1.36, 1.2, 0.5, 12);
-const MINI_PATTY = new THREE.CylinderGeometry(1.42, 1.42, 0.5, 12);
-const MINI_CHEESE = new THREE.BoxGeometry(2.05, 0.14, 2.05);
-const MINI_TOP = new THREE.SphereGeometry(
-  1.4,
-  12,
-  5,
-  0,
-  Math.PI * 2,
-  0,
-  Math.PI / 2,
-).scale(1, 0.8, 1);
-
-/** A small burger filling the eye's middle. */
-function miniBurger(m: PixelMaterials): THREE.Object3D {
-  const group = new THREE.Group();
-  const cheese = pixelPart(
-    MINI_CHEESE,
-    m.miniCheese as THREE.Material,
-    [0, 1.08, 0],
-  );
-  cheese.rotation.y = Math.PI / 4;
-  group.add(
-    pixelPart(MINI_BASE, m.miniBun as THREE.Material, [0, 0.25, 0]),
-    pixelPart(MINI_PATTY, m.miniPatty as THREE.Material, [0, 0.75, 0]),
-    cheese,
-    pixelPart(MINI_TOP, m.miniBun as THREE.Material, [0, 1.15, 0]),
-  );
-  for (let i = 0; i < 5; i++) {
-    const a = (i / 5) * Math.PI * 2;
-    const seed = pixelPart(SEED, m.miniSeed as THREE.Material, [
-      Math.cos(a) * 0.6,
-      2.12,
-      Math.sin(a) * 0.6,
-    ]);
-    seed.rotation.y = a;
-    group.add(seed);
-  }
-  return group;
-}
-
-/** Sesame seeds scattered inside one module. */
-const seeds =
-  (slot: string) =>
-  (m: PixelMaterials, rand: () => number): THREE.Object3D => {
-    const group = new THREE.Group();
-    for (let i = 0; i < 3; i++) {
-      const a = (i / 3) * Math.PI * 2 + rand();
-      const seed = pixelPart(SEED, m[slot] as THREE.Material, [
-        Math.cos(a) * 0.2,
-        0.06,
-        Math.sin(a) * 0.2,
-      ]);
-      seed.rotation.y = rand() * Math.PI;
-      group.add(seed);
-    }
-    return group;
-  };
-
-/** A few fries standing in one module of the carton. */
-const fries =
-  (slot: string) =>
-  (m: PixelMaterials, rand: () => number, size: number): THREE.Object3D => {
-    const group = new THREE.Group();
-    for (const [x, z] of [
-      [-0.2, -0.2],
-      [0.2, -0.18],
-      [0, 0.22],
-    ] as const) {
-      const fry = pixelPart(FRY, m[slot] as THREE.Material, [x, 0, z]);
-      fry.scale.y = (1.6 + rand() * 1.6) * (size / 29) ** 0.8;
-      group.add(fry);
-    }
-    return group;
-  };
-
-const single =
-  (geometry: THREE.BufferGeometry, slot: string, y: number) =>
-  (m: PixelMaterials, rand: () => number) => {
-    const mesh = pixelPart(geometry, m[slot] as THREE.Material, [0, y, 0]);
-    mesh.rotation.y = rand() * Math.PI * 2;
-    return mesh;
-  };
-
-/** The bun's reach, the carton and the heights for a code's size. */
-function layout(size: number) {
-  const half = size / 2;
-  const k = (size / 29) ** 0.8;
-  return {
-    bun: half * 0.56,
-    k,
-    // Where the bun's underside is, over the patty
-    under: 3.4 * k,
-    carton: { at: half * 0.74, reach: half * 0.19 },
-  };
-}
-
-export const burgerSubject: PixelSubject = {
+/** The scene: calm light and one soft shadow, a quick soft turn; nothing else moves. */
+export const burger: SceneDefinition = {
   id: "burger",
-  palettes: PALETTES,
-  lift: 1,
-  motif: discPoints(0.2, 8),
-  slots: {
-    bunDark: "base",
-    bunLight: "pale",
-    bunWall: "free",
-    patty: "free",
-    cheeseDark: "bright",
-    cheeseLight: "pale",
-    lettuceDark: "base",
-    lettuceLight: "pale",
-    seed: "dark",
-    seedDeep: "pale",
-    fryLight: "pale",
-    fryDark: "bright",
-    carton: "free",
-    pickle: "dark",
-    tomato: "light",
-    onion: "light",
-    miniBun: "base",
-    miniPatty: "base",
-    miniCheese: "base",
-    miniSeed: "base",
-  },
-  plan: (size) => {
-    const l = layout(size);
-    return ({ dx, dz, r }) => {
-      if (r <= l.bun) {
-        // The top bun: a dome floating over the patty
-        const dome = Math.sqrt(1 - (r / l.bun) ** 2);
-        return {
-          h: l.under + (1.2 + 2.6 * dome) * l.k,
-          from: l.under,
-          inside: true,
-          peak: 0.14,
-          stem: { slot: "patty", w: r > l.bun - 1.2 ? 0.8 : 1 },
-          t: 0.9,
-          v: 1,
-          wall: "bunWall",
-          zone: "bun",
-        };
-      }
-      const q = Math.max(
-        Math.abs(dx - l.carton.at),
-        Math.abs(dz - l.carton.at),
-      );
-      if (q <= l.carton.reach) {
-        // The carton of fries
-        return {
-          h: 2.2 * l.k,
-          inside: true,
-          peak: 0.06,
-          t: 0.4,
-          v: 0.8,
-          wall: "carton",
-          zone: "fries",
-        };
-      }
-      // The board: planks, deeper under the burger
-      const plank = Math.floor((dz + size) / Math.max(3, size * 0.12)) % 2;
-      return {
-        h: 0.16,
-        t: 0.25 + 0.3 * plank,
-        v: r < l.bun * 1.25 ? 0.72 : 0.8 + 0.1 * plank,
-      };
-    };
-  },
-  inlays: (size) => {
-    const l = layout(size);
-    const frill = starPoints(14, l.bun * 1.2, l.bun * 1.06);
-    const slice = rectPoints(l.bun * 1.62, l.bun * 1.62).map(
-      ([x, y]) => [(x - y) * Math.SQRT1_2, (x + y) * Math.SQRT1_2] as const,
-    );
-    return [
-      // The lettuce: a frill out past the bun, under the cheese
-      {
-        at: [0, 0],
-        light: "lettuceLight",
-        dark: "lettuceDark",
-        outline: frill,
-        height: () => l.under - 0.5 * l.k,
-      },
-      // The slice of cheese, its corners out past the bun
-      {
-        at: [0, 0],
-        dark: "cheeseDark",
-        light: "cheeseLight",
-        outline: slice,
-        height: (r) => l.under - 0.2 * l.k - Math.max(0, r - l.bun) * 0.5,
-      },
-      // The bun
-      {
-        at: [0, 0],
-        dark: "bunDark",
-        light: "bunLight",
-        outline: discPoints(l.bun, 40),
-      },
-    ];
-  },
-  eyePiece: miniBurger,
-  things: [
-    {
-      on: "light",
-      where: "inside",
-      zone: "bun",
-      share: 0,
-      count: (size) => Math.round(size * 0.9),
-      make: seeds("seedDeep"),
-    },
-    {
-      on: "light",
-      where: "inside",
-      zone: "fries",
-      share: 0,
-      count: (size) => size * 2,
-      make: fries("fryLight"),
-    },
-    {
-      on: "dark",
-      where: "inside",
-      zone: "fries",
-      share: 0,
-      count: (size) => size * 2,
-      make: fries("fryDark"),
-    },
-    {
-      on: "dark",
-      where: "inside",
-      zone: "bun",
-      share: 0.8,
-      make: seeds("seed"),
-    },
-    {
-      on: "dark",
-      where: "outside",
-      share: 0.7,
-      make: single(PICKLE, "pickle", 0.07),
-    },
-    {
-      on: "light",
-      where: "outside",
-      share: 0.7,
-      make: single(TOMATO, "tomato", 0.08),
-    },
-    {
-      on: "light",
-      where: "outside",
-      share: 0.5,
-      make: single(ONION, "onion", 0.09),
-    },
-  ],
+  limits: { maxW: 1, maxH: 1 },
+  angled: ORGANIC_VIEW,
+  ...ORGANIC_LIGHT,
+  hero: ORGANIC_HERO,
+  build,
 };
-
-export const burger = pixelScene(burgerSubject);
