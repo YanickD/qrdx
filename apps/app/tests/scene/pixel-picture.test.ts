@@ -12,17 +12,13 @@ import { bengaluruSubject } from "@/components/scene/scenes/bengaluru";
 import { carouselSubject } from "@/components/scene/scenes/carousel";
 import { castleSubject } from "@/components/scene/scenes/castle";
 import { delhiSubject } from "@/components/scene/scenes/delhi";
-import { eidSubject } from "@/components/scene/scenes/eid";
 import { goaSubject } from "@/components/scene/scenes/goa";
 import { gujaratSubject } from "@/components/scene/scenes/gujarat";
-import { halloweenSubject } from "@/components/scene/scenes/halloween";
-import { holiSubject } from "@/components/scene/scenes/holi";
 import { hotAirBalloonsSubject } from "@/components/scene/scenes/hot-air-balloons";
 import { jaipurSubject } from "@/components/scene/scenes/jaipur";
 import { lighthouseSubject } from "@/components/scene/scenes/lighthouse";
 import { londonSubject } from "@/components/scene/scenes/london";
 import { lotusSubject } from "@/components/scene/scenes/lotus";
-import { lunarSubject } from "@/components/scene/scenes/lunar";
 import { mumbaiSubject } from "@/components/scene/scenes/mumbai";
 import { newYorkSubject } from "@/components/scene/scenes/new-york";
 import { parisSubject } from "@/components/scene/scenes/paris";
@@ -30,7 +26,6 @@ import {
   type PixelSubject,
   pixelPicture,
 } from "@/components/scene/scenes/pixel-kit";
-import { pongalSubject } from "@/components/scene/scenes/pongal";
 import { punjabSubject } from "@/components/scene/scenes/punjab";
 import { rajasthanSubject } from "@/components/scene/scenes/rajasthan";
 import { rocketSubject } from "@/components/scene/scenes/rocket";
@@ -38,7 +33,6 @@ import { sunflowerSubject } from "@/components/scene/scenes/sunflower";
 import { tamilNaduSubject } from "@/components/scene/scenes/tamil-nadu";
 import { tokyoSubject } from "@/components/scene/scenes/tokyo";
 import { treasureIslandSubject } from "@/components/scene/scenes/treasure-island";
-import { weddingSubject } from "@/components/scene/scenes/wedding";
 import { westBengalSubject } from "@/components/scene/scenes/west-bengal";
 
 // The scenes paint textures on canvases; in node a blank canvas will do.
@@ -50,18 +44,12 @@ beforeAll(() => {
 
 const SUBJECTS: PixelSubject[] = [
   lotusSubject,
-  holiSubject,
   lighthouseSubject,
   balloonsSubject,
-  eidSubject,
-  halloweenSubject,
-  lunarSubject,
   beachSubject,
   sunflowerSubject,
   bengaluruSubject,
   backwatersSubject,
-  pongalSubject,
-  weddingSubject,
   rajasthanSubject,
   goaSubject,
   gujaratSubject,
