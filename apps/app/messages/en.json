@@ -1976,7 +1976,7 @@
       },
       "halloween": {
         "name": "Halloween pumpkins",
-        "line": "A great pumpkin seen from above, drawn with the code's own squares in one family, its ten lobes light and deep by turns out from a green stalk and a leaf, with small pumpkins, cauldrons, ghosts, bats, candles and sweets round it, and a carved pumpkin in each finder eye. At an angle the pumpkin stands as a round dome ribbed in two oranges and bats fly over it."
+        "line": "A pumpkin patch on Halloween. From above it is a plain code: the squares under the patch in the look's deep colour, the rest a shade apart. At an angle the squares pale to paving with a round patch of dark earth and straw on them, and in it one great pumpkin among pumpkins of every size in orange, cream and green, with no faces, curling vines and broad leaves between them. A shock of dried corn stands in one side finder eye, a hay bale with candles and a pumpkin in the other, and a black cauldron of green brew in the back eye with small pumpkins round it. Candles in purple, black, orange and cream burn at the patch's edge and autumn leaves lie about. With motion on the flames flicker, the brew steams, a few bats fly over and leaves drift down. Pumpkin, midnight or moss."
       },
       "wedding": {
         "name": "Wedding mandap",
@@ -2626,7 +2626,8 @@
           "plain": "Plain floor"
         },
         "halloween": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "wedding": {
           "fine": "Fine border"

@@ -1035,17 +1035,21 @@ export const DIYA_WICK = new THREE.Vector3(0.36, 0.34, 0);
  * A round pumpkin about 1 across and 0.72 tall standing on y = 0, ribbed
  * in `ribs` lobes, with a curled stalk. Two groups: 0 the body (give it the
  * pumpkin's tone; the grooves are shaded per vertex), 1 the stalk
- * (`fixedPieceMaterial`).
+ * (`fixedPieceMaterial`). `rings` up and `around` steps a lobe set how
+ * smooth it is (about 1,100 triangles at the defaults, 500 at 8 and 3).
  */
-export function pumpkinGeometry(ribs = 10): THREE.BufferGeometry {
-  const rings = 12;
+export function pumpkinGeometry(
+  ribs = 10,
+  rings = 12,
+  around = 4,
+): THREE.BufferGeometry {
   const profile: [number, number][] = [[0, 0.04]];
   for (let k = 1; k < rings; k++) {
     const b = (k / rings) * Math.PI;
     profile.push([0.5 * Math.sin(b), 0.36 - 0.34 * Math.cos(b)]);
   }
   profile.push([0.06, 0.66], [0, 0.62]);
-  const body = latheBody(profile, ribs * 4);
+  const body = latheBody(profile, ribs * around);
   const position = body.attributes.position as THREE.BufferAttribute;
   const shade = new Float32Array(position.count * 3);
   for (let i = 0; i < position.count; i++) {

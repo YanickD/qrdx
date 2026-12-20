@@ -128,9 +128,6 @@ export const SWATCHES: Record<
     pumpkin: ["#8a3c08", "#f7f1e3", "#e06a10"],
     midnight: ["#3c2a82", "#f7f1e3", "#e06a10"],
     moss: ["#3e6226", "#f7f1e3", "#e06a10"],
-    blood: ["#8a1a1e", "#f7f1e3", "#e06a10"],
-    plum: ["#662260", "#f7f1e3", "#e06a10"],
-    ink: ["#283652", "#f7f1e3", "#e06a10"],
   },
   wedding: {
     rose: ["#9e1e46", "#f7f1e3", "#ffde72"],

@@ -303,11 +303,11 @@ export const HERO_CHOICES = {
     },
   },
   halloween: {
-    colours: ["pumpkin", "midnight", "moss", "blood", "plum", "ink"],
-    frames: ["fine"],
+    colours: ["pumpkin", "midnight", "moss"],
+    frames: ["plain"],
     defaults: {
       colour: "pumpkin",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -641,7 +641,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "lotus",
   "lighthouse",
   "balloons",
-  "halloween",
   "beach",
   "sunflower",
   "bengaluru",
@@ -698,6 +697,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "pongal",
   "lunar",
   "eid",
+  "halloween",
   "burger",
   "sweets",
 ];
