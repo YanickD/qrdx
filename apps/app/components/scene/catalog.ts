@@ -111,9 +111,9 @@ export const HERO_CHOICES = {
     },
   },
   village: {
-    colours: ["mixed", "slate", "terracotta", "forest", "midnight", "heather"],
-    frames: ["wall", "garland", "moat"],
-    defaults: { colour: "mixed", frame: "wall", light: "day", sky: "snow" },
+    colours: ["mixed", "terracotta", "slate"],
+    frames: ["plain"],
+    defaults: { colour: "mixed", frame: "plain", light: "day", sky: "none" },
   },
   cake: {
     colours: [
@@ -163,11 +163,11 @@ export const HERO_CHOICES = {
     },
   },
   pizza: {
-    colours: ["tomato", "basil", "paprika", "beet", "truffle", "charcoal"],
-    frames: ["fine"],
+    colours: ["tomato", "basil", "truffle"],
+    frames: ["plain"],
     defaults: {
       colour: "tomato",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -681,7 +681,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "tree",
   "lotus",
   "maple",
-  "pizza",
   "flowers",
   "cake",
   "samosa",
@@ -735,10 +734,15 @@ export const PLAIN_HEROES: readonly HeroId[] = [
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 
 /**
- * Scenes that bring their own light and weather (a season's): the stage
+ * Scenes in the organic look, which bring their own light and air (a
+ * season's weather, a pizza's steam, a village's chimney smoke): the stage
  * draws them calm too, so the editor offers neither for them either.
  */
-export const WEATHER_HEROES: readonly HeroId[] = ["seasons"];
+export const WEATHER_HEROES: readonly HeroId[] = [
+  "village",
+  "pizza",
+  "seasons",
+];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 
 /** A scene's default choice. */

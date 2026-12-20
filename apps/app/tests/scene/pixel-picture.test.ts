@@ -46,7 +46,6 @@ import {
   type PixelSubject,
   pixelPicture,
 } from "@/components/scene/scenes/pixel-kit";
-import { pizzaSubject } from "@/components/scene/scenes/pizza";
 import { pongalSubject } from "@/components/scene/scenes/pongal";
 import { punjabSubject } from "@/components/scene/scenes/punjab";
 import { rajasthanSubject } from "@/components/scene/scenes/rajasthan";
@@ -71,7 +70,6 @@ beforeAll(() => {
 });
 
 const SUBJECTS: PixelSubject[] = [
-  pizzaSubject,
   mapleSubject,
   lotusSubject,
   treeSubject,

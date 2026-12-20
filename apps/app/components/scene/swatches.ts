@@ -19,12 +19,9 @@ export const SWATCHES: Record<
     midnight: ["#20336a", "#f7f1e3", "#e08a10"],
   },
   village: {
-    mixed: ["#3a485e", "#f3efe7", "#b02a30"],
-    slate: ["#34425e", "#f3efe7", "#2c4a6e"],
-    terracotta: ["#5e2b22", "#f1e2c4", "#9c3a1f"],
-    forest: ["#1f3a2c", "#f3efe7", "#a82a2a"],
-    midnight: ["#1c2540", "#e6ecf4", "#2f3f7a"],
-    heather: ["#3a2440", "#f1e0ea", "#7c2f6a"],
+    mixed: ["#7c3020", "#f7f1e3", "#3c4a66"],
+    terracotta: ["#7a2e1c", "#f7f1e3", "#24602a"],
+    slate: ["#3c4a66", "#f7f1e3", "#24602a"],
   },
   cake: {
     chocolate: ["#6a3418", "#f7f1e3", "#f8c8d0"],
@@ -61,10 +58,7 @@ export const SWATCHES: Record<
   pizza: {
     tomato: ["#862418", "#f7f1e3", "#2a8a3a"],
     basil: ["#3c5a1c", "#f7f1e3", "#c82a2a"],
-    paprika: ["#8e3a0e", "#f7f1e3", "#3a7a2a"],
-    beet: ["#6c1a40", "#f7f1e3", "#2a7a4a"],
-    truffle: ["#4a2e1e", "#f7f1e3", "#9a2a1e"],
-    charcoal: ["#2e2b2e", "#f7f1e3", "#c82424"],
+    truffle: ["#4a2e1e", "#f7f1e3", "#b07a2a"],
   },
   diwali: {
     kumkum: ["#9a1a2a", "#f7f1e3", "#ffd060"],
