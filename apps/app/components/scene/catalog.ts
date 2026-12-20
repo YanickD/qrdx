@@ -111,9 +111,9 @@ export const HERO_CHOICES = {
     },
   },
   village: {
-    colours: ["mixed", "slate", "terracotta", "forest", "midnight", "heather"],
-    frames: ["wall", "garland", "moat"],
-    defaults: { colour: "mixed", frame: "wall", light: "day", sky: "snow" },
+    colours: ["mixed", "terracotta", "slate"],
+    frames: ["plain"],
+    defaults: { colour: "mixed", frame: "plain", light: "day", sky: "none" },
   },
   cake: {
     colours: [
@@ -163,21 +163,21 @@ export const HERO_CHOICES = {
     },
   },
   pizza: {
-    colours: ["tomato", "basil", "paprika", "beet", "truffle", "charcoal"],
-    frames: ["fine"],
+    colours: ["tomato", "basil", "truffle"],
+    frames: ["plain"],
     defaults: {
       colour: "tomato",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
   diwali: {
-    colours: ["kumkum", "peacock", "marigold", "jewel", "indigo", "emerald"],
-    frames: ["fine"],
+    colours: ["kumkum", "peacock", "marigold"],
+    frames: ["plain"],
     defaults: {
       colour: "kumkum",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -681,10 +681,8 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "tree",
   "lotus",
   "maple",
-  "pizza",
   "cake",
   "samosa",
-  "diwali",
   "holi",
   "lighthouse",
   "balloons",
@@ -731,10 +729,15 @@ export const PLAIN_HEROES: readonly HeroId[] = [
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 
 /**
- * Scenes that bring their own light and weather (a season's): the stage
- * draws them calm too, so the editor offers neither for them either.
+ * Scenes in the organic look, which bring their own light and air (a
+ * season's weather, a pizza's steam, a village's chimney smoke, Diwali's
+ * flames): the stage draws them calm too, so the editor offers neither for
+ * them either.
  */
 export const WEATHER_HEROES: readonly HeroId[] = [
+  "village",
+  "pizza",
+  "diwali",
   "flowers",
   "bonsai",
   "cactus",
