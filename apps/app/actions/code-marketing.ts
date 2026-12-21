@@ -25,13 +25,13 @@ import { codeActionText } from "@/lib/code-actions/messages-server";
 import { snapshotCodeVersion } from "@/lib/code-versions";
 import { HttpError } from "@/lib/error-response";
 import { isFeatureAvailable } from "@/lib/feature-availability";
+import { assertNotFrozen } from "@/lib/freeze/server";
 import {
   type LinkPreview,
   linkPreviewSchema,
   normalizeLinkPreview,
   parseLinkPreview,
 } from "@/lib/link-preview/shared";
-import { assertNotFrozen } from "@/lib/freeze/server";
 import { baseUrl } from "@/lib/metadata";
 import { assertCan } from "@/lib/permissions-server";
 import {

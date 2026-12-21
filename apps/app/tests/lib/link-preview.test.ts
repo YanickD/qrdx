@@ -87,9 +87,9 @@ describe("linkPreviewSchema", () => {
   });
 
   it("stores an empty preview as nothing", () => {
-    expect(normalizeLinkPreview({ title: " ", description: "", image: "" })).toBe(
-      null,
-    );
+    expect(
+      normalizeLinkPreview({ title: " ", description: "", image: "" }),
+    ).toBe(null);
     expect(normalizeLinkPreview(null)).toBe(null);
   });
 
@@ -102,7 +102,9 @@ describe("linkPreviewSchema", () => {
     expect(
       linkPreviewSchema.safeParse({ title: `${title}a` }).error?.issues[0]
         ?.message,
-    ).toBe(`The preview title can be up to ${LINK_PREVIEW_TITLE_MAX} characters`);
+    ).toBe(
+      `The preview title can be up to ${LINK_PREVIEW_TITLE_MAX} characters`,
+    );
     expect(
       linkPreviewSchema.safeParse({ description: `${description}b` }).success,
     ).toBe(false);
@@ -125,9 +127,9 @@ describe("linkPreviewSchema", () => {
   });
 
   it("refuses fields it doesn't know", () => {
-    expect(linkPreviewSchema.safeParse({ url: "https://x.example" }).success).toBe(
-      false,
-    );
+    expect(
+      linkPreviewSchema.safeParse({ url: "https://x.example" }).success,
+    ).toBe(false);
   });
 
   it("reads a broken stored value as no preview", () => {
@@ -173,7 +175,9 @@ describe("the bots' page", () => {
     expect(html).toContain(
       `<meta property="og:url" content="https://qrdx.dev/q/Menu123">`,
     );
-    expect(html).toContain(`<meta property="og:site_name" content="cafe.example">`);
+    expect(html).toContain(
+      `<meta property="og:site_name" content="cafe.example">`,
+    );
     expect(html).toContain(`<meta name="robots" content="noindex">`);
     expect(html).not.toContain("<script");
     expect(html).not.toContain("<b>");

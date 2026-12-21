@@ -1,16 +1,16 @@
 import "server-only";
 
-import {
-  type AppLinks,
-  normalizeAppLinks,
-  parseAppLinks,
-} from "@/lib/app-links/shared";
 import { customDomain, database as db, qrCode } from "@repo/database";
 import cuid from "cuid";
 import { and, asc, count, eq, inArray, isNull, type SQL } from "drizzle-orm";
 import { z } from "zod";
 import { recordAuditEvent } from "@/ee/audit-log/record";
 import { trackDomainVerified } from "@/lib/analytics/domain-verified";
+import {
+  type AppLinks,
+  normalizeAppLinks,
+  parseAppLinks,
+} from "@/lib/app-links/shared";
 import {
   type CustomDomainMode,
   checkManualDomain,

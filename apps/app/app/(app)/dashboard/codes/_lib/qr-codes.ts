@@ -49,6 +49,12 @@ import { assertNotFrozen, resyncFreeze } from "@/lib/freeze/server";
 import { canStillEarnFromInvites } from "@/lib/invites/bonus";
 import { noteDynamicCodesCreated } from "@/lib/invites/qualify";
 import { noteLimitUsage } from "@/lib/limit-notices";
+import {
+  type LinkPreview,
+  linkPreviewSchema,
+  normalizeLinkPreview,
+  parseLinkPreview,
+} from "@/lib/link-preview/shared";
 import { baseUrl } from "@/lib/metadata";
 import { can } from "@/lib/permissions";
 import { assertCan } from "@/lib/permissions-server";
@@ -104,12 +110,6 @@ import {
   uniqueSlugs,
 } from "./bulk";
 import { formatPlanList } from "./code-options";
-import {
-  type LinkPreview,
-  linkPreviewSchema,
-  normalizeLinkPreview,
-  parseLinkPreview,
-} from "@/lib/link-preview/shared";
 
 export const MAX_DESTINATION_LENGTH = 2048;
 export const MAX_TITLE_LENGTH = 100;

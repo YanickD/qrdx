@@ -74,7 +74,6 @@ function PreviewCard({ draft, site }: { draft: Draft; site: string }) {
       </figcaption>
       <div className="bg-background max-w-sm overflow-hidden border">
         {image && (
-          // biome-ignore lint/performance/noImgElement: any https image the owner chose
           <img
             alt=""
             className="bg-muted aspect-[1200/630] w-full border-b object-cover"

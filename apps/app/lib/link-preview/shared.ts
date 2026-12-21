@@ -87,7 +87,9 @@ export type LinkPreviewInput = z.input<typeof linkPreviewSchema>;
 export function hasLinkPreview(
   preview: LinkPreview | null | undefined,
 ): preview is LinkPreview {
-  return Boolean(preview && (preview.title || preview.description || preview.image));
+  return Boolean(
+    preview && (preview.title || preview.description || preview.image),
+  );
 }
 
 /** A parsed preview, or null when it has nothing to show. */

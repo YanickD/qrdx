@@ -1,6 +1,5 @@
 "use server";
 
-import { appLinksSchema } from "@/lib/app-links/shared";
 import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -14,6 +13,7 @@ import {
   setDomainAppLinks,
   verifyDomain,
 } from "@/app/(app)/dashboard/domains/_lib/domains";
+import { appLinksSchema } from "@/lib/app-links/shared";
 import { CODE_ACTION_MESSAGES, ownMessage } from "@/lib/code-actions/messages";
 import { codeActionText } from "@/lib/code-actions/messages-server";
 import { HttpError } from "@/lib/error-response";

@@ -22,7 +22,9 @@ const LINK_PREVIEW_BOTS: readonly RegExp[] = [
 ];
 
 /** Whether a request's user agent is a chat or social app building a link preview. */
-export function isLinkPreviewBot(userAgent: string | null | undefined): boolean {
+export function isLinkPreviewBot(
+  userAgent: string | null | undefined,
+): boolean {
   if (!userAgent) return false;
   return LINK_PREVIEW_BOTS.some((pattern) => pattern.test(userAgent));
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import { AppLinksSection } from "./app-links-section";
 import { toast } from "@repo/design-system";
 import {
   FinderTrace,
@@ -63,6 +62,7 @@ import type {
 import type { ConnectReturn } from "@/lib/domain-connect/return";
 import { dateTimeFormat } from "@/lib/i18n/intl-locale";
 import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
+import { AppLinksSection } from "./app-links-section";
 import { DnsRecords } from "./dns-records";
 
 const NO_OFFERS: DomainConnectOffers = {};

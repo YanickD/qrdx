@@ -64,12 +64,42 @@ describe("app link settings", () => {
   });
 
   it.each([
-    ["an app ID without a team", { ios: { appIds: ["com.brand.app"], paths: [] }, android: [] }],
-    ["a lower-case team", { ios: { appIds: ["abcde12345.com.brand.app"], paths: [] }, android: [] }],
-    ["a path without /", { ios: { appIds: ["ABCDE12345.com.brand.app"], paths: ["menu"] }, android: [] }],
-    ["a one-part package", { ios: null, android: [{ packageName: "brand", fingerprints: [FINGERPRINT] }] }],
-    ["a short fingerprint", { ios: null, android: [{ packageName: "com.brand.app", fingerprints: ["AB:CD"] }] }],
-    ["no fingerprint", { ios: null, android: [{ packageName: "com.brand.app", fingerprints: [] }] }],
+    [
+      "an app ID without a team",
+      { ios: { appIds: ["com.brand.app"], paths: [] }, android: [] },
+    ],
+    [
+      "a lower-case team",
+      { ios: { appIds: ["abcde12345.com.brand.app"], paths: [] }, android: [] },
+    ],
+    [
+      "a path without /",
+      {
+        ios: { appIds: ["ABCDE12345.com.brand.app"], paths: ["menu"] },
+        android: [],
+      },
+    ],
+    [
+      "a one-part package",
+      {
+        ios: null,
+        android: [{ packageName: "brand", fingerprints: [FINGERPRINT] }],
+      },
+    ],
+    [
+      "a short fingerprint",
+      {
+        ios: null,
+        android: [{ packageName: "com.brand.app", fingerprints: ["AB:CD"] }],
+      },
+    ],
+    [
+      "no fingerprint",
+      {
+        ios: null,
+        android: [{ packageName: "com.brand.app", fingerprints: [] }],
+      },
+    ],
   ])("refuses %s", (_name, value) => {
     expect(appLinksSchema.safeParse(value).success).toBe(false);
   });
@@ -79,9 +109,9 @@ describe("app link settings", () => {
       FINGERPRINT,
     );
     expect(normalizeFingerprint("not one")).toBe(null);
-    expect(normalizeAppLinks({ ios: { appIds: [], paths: ["/x"] }, android: [] })).toBe(
-      null,
-    );
+    expect(
+      normalizeAppLinks({ ios: { appIds: [], paths: ["/x"] }, android: [] }),
+    ).toBe(null);
     expect(parseAppLinks({ ios: "nope" })).toBe(null);
   });
 });

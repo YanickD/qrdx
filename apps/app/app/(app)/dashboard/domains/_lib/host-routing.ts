@@ -1,5 +1,6 @@
 import { customDomain, database as db } from "@repo/database";
 import { eq } from "drizzle-orm";
+import { type NextRequest, NextResponse } from "next/server";
 import {
   APPLE_APP_SITE_ASSOCIATION_PATH,
   ASSET_LINKS_PATH,
@@ -7,7 +8,6 @@ import {
   assetLinks,
   parseAppLinks,
 } from "@/lib/app-links/shared";
-import { type NextRequest, NextResponse } from "next/server";
 import { GS1_PATH } from "@/lib/gs1/digital-link";
 import { baseUrl } from "@/lib/metadata";
 import { NFC_PARAM } from "@/lib/nfc/links";

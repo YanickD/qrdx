@@ -30,6 +30,11 @@ import {
 } from "@/app/api/v1/codes/_lib/api";
 import { HttpError } from "@/lib/error-response";
 import { assertAnalyticsUnlocked } from "@/lib/freeze/server";
+import {
+  LINK_PREVIEW_DESCRIPTION_MAX,
+  LINK_PREVIEW_TITLE_MAX,
+  linkPreviewSchema,
+} from "@/lib/link-preview/shared";
 import { baseUrl } from "@/lib/metadata";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
 import { readLogoDataUrl, resolveLogo } from "@/lib/qr-api/logo";
@@ -52,11 +57,6 @@ import { codeScanRange, getScanAnalytics } from "@/lib/scans";
 import type { ActiveScope } from "@/lib/scope";
 import { workspaceLink } from "@/lib/workspace-paths";
 import { findWorkspaceById } from "@/lib/workspaces";
-import {
-  LINK_PREVIEW_DESCRIPTION_MAX,
-  LINK_PREVIEW_TITLE_MAX,
-  linkPreviewSchema,
-} from "@/lib/link-preview/shared";
 import { ValidationError } from "@/types/errors";
 import type { ThemeStyles } from "@/types/theme";
 import {
