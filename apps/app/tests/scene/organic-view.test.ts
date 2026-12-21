@@ -29,7 +29,7 @@ const LINKS = [
 ];
 
 /** The low organic scenes framed closer (`framedClose`). */
-const CLOSE_SCENES = ["diwali", "holi", "pongal", "lunar", "eid", "halloween"] as const;
+const CLOSE_SCENES = ["diwali", "holi", "pongal", "lunar", "eid", "halloween", "wedding"] as const;
 
 /** Builds a scene as the stage does, and the random stream's next number after it. */
 function buildOf(definition: SceneDefinition, link: string) {
