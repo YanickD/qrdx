@@ -8009,6 +8009,127 @@
           "blockedFilesArentServed": "Blocked files aren't served anywhere. They either failed our upload checks or were removed after a report. You can delete them to free the space."
         }
       },
+      "health": {
+        "page": {
+          "title": "Health",
+          "description": "Live codes that won't work for someone scanning them, the worst and most scanned first."
+        },
+        "summary": {
+          "healthy": "Healthy codes",
+          "healthyOf": "{healthy, number} of {codes, plural, one {# live code} other {# live codes}}",
+          "severities": {
+            "critical": "Critical",
+            "warning": "Warning",
+            "review": "Review"
+          },
+          "severityHints": {
+            "critical": "Scanners get an error or the fallback now",
+            "warning": "Will break soon, or may be broken",
+            "review": "Worth a look; may be on purpose"
+          }
+        },
+        "destinations": {
+          "lastChecked": "Destinations were last checked {when}. Each is checked about once a day.",
+          "notYet": "Destinations haven't been checked yet. Each is checked about once a day.",
+          "unchecked": "{count, plural, one {# destination is} other {# destinations are}} waiting for a first check.",
+          "unavailable": "Destination checks start once this server's database is updated. The other checks work already."
+        },
+        "checkNow": {
+          "button": "Check now",
+          "checking": "Checking…",
+          "done": "{checked, plural, =0 {Nothing was due for a check.} one {Checked # destination.} other {Checked # destinations.}}",
+          "doneQueued": "{checked, plural, =0 {The check started.} one {Checked # destination.} other {Checked # destinations.}} The rest follow in a few minutes.",
+          "rateLimited": "Destinations were checked a few times this hour already. Try again later.",
+          "forbidden": "Only members who can edit codes can run a check.",
+          "failed": "The check didn't run. Try again in a minute."
+        },
+        "filters": {
+          "filter": "Filter",
+          "issue": "Issue",
+          "severity": "Severity",
+          "folder": "Folder",
+          "tag": "Tag",
+          "anyIssue": "Every issue",
+          "anySeverity": "Every severity",
+          "anyFolder": "Every folder",
+          "noFolder": "Not in a folder",
+          "anyTag": "Every tag",
+          "noTagsYet": "No tags yet",
+          "removeFilter": "Remove filter",
+          "clearAll": "Clear all"
+        },
+        "types": {
+          "destination": "Destination",
+          "domain": "Custom domain",
+          "page": "Hosted page",
+          "schedule": "Schedule",
+          "scan-limit": "Scan limit",
+          "traffic": "Scans stopped"
+        },
+        "reasons": {
+          "not-found": "The destination page doesn't exist ({status, number}).",
+          "client-error": "The destination answers with an error ({status, number}).",
+          "server-error": "The destination's server fails ({status, number}).",
+          "dns": "The destination's domain name doesn't resolve.",
+          "tls": "The destination's secure connection fails.",
+          "timeout": "The destination doesn't answer in time.",
+          "network": "The destination can't be reached.",
+          "redirect-loop": "The destination redirects in a loop.",
+          "bad-redirect": "The destination redirects to an address that isn't valid.",
+          "refused": "The destination turned the check away ({status, number}). People may still get in.",
+          "not-checkable": "The destination is a private address, uses an unusual port or has a password in it, so it isn't checked.",
+          "long-chain": "The destination redirects {max, number} times or more, and the check stops there.",
+          "qrdx-code-off": "The destination is a QRdx code that's deleted, archived or turned off.",
+          "qrdx-code-ended": "The destination is a QRdx code whose schedule or scan limit ended.",
+          "domain-unverified": "{domain} isn't verified, and this code's link only works on it.",
+          "domain-not-pointing": "{domain} didn't point to QRdx at its last check.",
+          "page-missing": "The code's page was deleted.",
+          "page-unreadable": "The code's page can't be shown: its saved content doesn't load.",
+          "page-not-published": "The code's page was never published. Scans show “This page isn't ready yet”.",
+          "not-started": "Starts {at}, but people already scan it.",
+          "expired": "Ended {at}, but people still scan it.",
+          "expiring": "Ends {at}, and people still scan it.",
+          "limit-reached": "Reached its scan limit ({used, number} of {limit, number}), but people still scan it.",
+          "limit-near": "{used, number} of its {limit, number} scans used.",
+          "scans-stopped": "No scans in the last 7 days, after {before, number} in the 4 weeks before."
+        },
+        "meta": {
+          "endsOn": "Ends on {host}",
+          "checked": "Checked {when}",
+          "failures": "{count, plural, one {Failed once} other {Failed # checks in a row}}"
+        },
+        "fixes": {
+          "edit-destination": "Edit destination",
+          "edit-code": "Edit code",
+          "edit-schedule": "Edit schedule",
+          "edit-limit": "Edit scan limit",
+          "publish-page": "Publish page",
+          "open-page": "Open page",
+          "verify-domain": "Check domain",
+          "view-analytics": "View scans"
+        },
+        "list": {
+          "issues": "Issues",
+          "issueCount": "{count, plural, one {# issue} other {# issues}}",
+          "scans30d": "{count, plural, one {<b>#</b> scan} other {<b>#</b> scans}} in 30 days",
+          "scansLocked": "Scans need an upgrade",
+          "scansLockedTitle": "Frozen over the Free limit: its scans are recorded, and you can see them after an upgrade."
+        },
+        "paused": {
+          "title": "Paused",
+          "description": "Paused by your team: scans go to the fallback URL or a neutral 'paused' page. They aren't counted as issues.",
+          "open": "Open code"
+        },
+        "empty": {
+          "healthyTitle": "Every live code works",
+          "healthyBody": "No issues in {count, plural, one {your # live code} other {your # live codes}}. Destinations are checked again each day by themselves.",
+          "noCodesTitle": "No live codes yet",
+          "noCodesBody": "Health checks your dynamic codes once you have some.",
+          "noCodesAction": "Go to codes",
+          "noMatchTitle": "No issues match these filters",
+          "noMatchBody": "Clear the filters to see every issue."
+        }
+      },
       "loading": {
         "loading": "Loading…"
       },
@@ -10054,6 +10175,7 @@
       "formResponses": "Form responses",
       "themes": "Themes",
       "analytics": "Analytics",
+      "health": "Health",
       "settings": "Settings",
       "authorizedApps": "Authorized apps",
       "inviteFriends": "Invite friends",

@@ -153,9 +153,18 @@ describe("checkDomain", () => {
     expect(checkDomain(code({ domainId: "d1" }), domain)).toBeNull();
   });
 
-  it("calls an unverified domain critical", () => {
+  it("leaves a QRdx slug on an unverified domain alone: it keeps its default link", () => {
     expect(
       checkDomain(code({ domainId: "d1" }), { ...domain, verified: false }),
+    ).toBeNull();
+  });
+
+  it("calls a back-half of an unverified domain critical", () => {
+    expect(
+      checkDomain(code({ domainId: "d1", domainScoped: true }), {
+        ...domain,
+        verified: false,
+      }),
     ).toMatchObject({
       type: "domain",
       reason: "domain-unverified",

@@ -16,7 +16,7 @@ import { readFreezeStatus } from "@/lib/freeze/server";
 import { parseLandingPageContent } from "@/lib/landing/registry";
 import { isUnpublishedTemplate } from "@/lib/landing/template-samples";
 import type { ActiveScope } from "@/lib/scope";
-import { codeLinks } from "@/lib/short-links";
+import { codeLinks, SHARED_SLUG_SCOPE } from "@/lib/short-links";
 import type { LandingPageContent } from "@/types/landing";
 import {
   buildHealthReport,
@@ -237,6 +237,7 @@ export async function loadWorkspaceHealth(
       kind: row.kind,
       destinationUrl: row.destinationUrl,
       domainId: row.domainId,
+      domainScoped: row.slugScope !== SHARED_SLUG_SCOPE,
       pageId: row.pageId,
       startsAt: row.startsAt,
       expiresAt: row.expiresAt,

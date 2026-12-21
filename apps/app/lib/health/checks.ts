@@ -40,6 +40,11 @@ export interface HealthCode {
   kind: "redirect" | "page";
   destinationUrl: string;
   domainId: string | null;
+  /**
+   * The slug is a back-half of the custom domain (not a QRdx slug moved to
+   * it): its only link is the domain's (lib/short-links.ts codeLinks).
+   */
+  domainScoped?: boolean;
   pageId: string | null;
   startsAt: Date | null;
   expiresAt: Date | null;
@@ -173,7 +178,13 @@ export function checkDestination(
   );
 }
 
-/** The custom domain the code's short link uses (null on QRdx's own domain). */
+/**
+ * The custom domain the code's short link uses (null on QRdx's own domain).
+ * Codes only move to verified domains, and a verified domain stays verified
+ * (app/(app)/dashboard/domains/_lib/domains.ts), so "unverified" is a
+ * back-half made on a domain that never was; "not pointing" is what the
+ * Domains page's last check found.
+ */
 export function checkDomain(
   code: HealthCode,
   domain: DomainState | undefined,
@@ -189,6 +200,9 @@ export function checkDomain(
     ...(domain.checkedAt ? { checkedAt: iso(domain.checkedAt) } : {}),
   };
   if (!domain.verified) {
+    // Until the domain is verified a QRdx slug keeps its default link (the
+    // one printed); only a back-half of the domain has no other link.
+    if (!code.domainScoped) return null;
     return {
       ...base,
       reason: "domain-unverified",
