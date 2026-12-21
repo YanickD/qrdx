@@ -2,6 +2,8 @@ package dev.qrdx
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 
 // What the API answers, as immutable classes (https://qrdx.dev/openapi.json).
 // A field the API may leave out or send as null is nullable. Times are the
@@ -44,6 +46,8 @@ public data class Code(
     val organizationId: String? = null,
     /** Whether the code asks scanners for their precise location. */
     val preciseLocation: Boolean,
+    /** The card chat and social apps show when the short link is shared; null when the code has none. */
+    val linkPreview: LinkPreview? = null,
     /** Over a Free limit: it keeps redirecting, but changes other than `archived` answer `402 CODE_FROZEN`. */
     val frozen: Boolean,
 )
@@ -71,6 +75,31 @@ public data class CodeSummary(
     val status: String,
     val createdAt: String,
 )
+
+/**
+ * The card chat and social apps show when a code's short link is shared,
+ * served to their link-preview bots only (people still go straight to the
+ * destination). A field left null is left off the card. Send one with
+ * [CodeInput.linkPreview] or [CodeUpdate.Builder.linkPreview].
+ */
+@Serializable
+public data class LinkPreview
+    @JvmOverloads
+    constructor(
+        /** Up to 70 characters. */
+        val title: String? = null,
+        /** Up to 200 characters. */
+        val description: String? = null,
+        /** A full https:// link to a public image; 1200×630 JPEG or PNG works best. */
+        val image: String? = null,
+    ) {
+        internal fun toJson(): JsonObject =
+            jsonObjectOf(
+                "title" to title?.let(::JsonPrimitive),
+                "description" to description?.let(::JsonPrimitive),
+                "image" to image?.let(::JsonPrimitive),
+            )
+    }
 
 /** A code's custom domain. */
 @Serializable
@@ -190,6 +219,121 @@ public data class ScanEvent(
     val locationAccuracyM: Long? = null,
     /** `gps`, `ip`, or null when the code didn't ask. */
     val locationSource: String? = null,
+)
+
+/**
+ * The workspace's live codes that won't work for someone scanning them
+ * (`GET /health`): what the dashboard's Health page shows.
+ */
+@Serializable
+public data class HealthReport(
+    val generatedAt: String,
+    val summary: HealthSummary,
+    /** Issues matching `type` and `severity`, before `limit`. */
+    val total: Int,
+    /** The worst first, then the most scanned in 30 days. */
+    val issues: List<HealthIssue>,
+    /** Codes paused by their owner: listed, never counted as issues. */
+    val paused: List<PausedCode>,
+    /** The workspace's Health page. */
+    val url: String,
+)
+
+@Serializable
+public data class HealthSummary(
+    /** Live codes, paused ones left out. */
+    val codes: Int,
+    /** Of those, codes without any issue. */
+    val healthy: Int,
+    /** [healthy] / [codes], 1 when there are none. */
+    val healthyShare: Double,
+    /** Issues by severity, before any filter. */
+    val issues: HealthIssueCounts,
+    val paused: Int,
+    val destinations: HealthDestinations,
+)
+
+@Serializable
+public data class HealthIssueCounts(
+    val critical: Int,
+    val warning: Int,
+    val review: Int,
+)
+
+/** How far QRdx's destination checks have got. */
+@Serializable
+public data class HealthDestinations(
+    /** False on a server whose database doesn't have destination checks yet. */
+    val available: Boolean,
+    /** Distinct destinations with a stored check. */
+    val checked: Int,
+    /** Destinations waiting for a first check. */
+    val unchecked: Int,
+    val lastCheckedAt: String? = null,
+)
+
+/** One reason a code won't work for someone scanning it. */
+@Serializable
+public data class HealthIssue(
+    val codeId: String,
+    val title: String? = null,
+    /** The link the printed code holds. */
+    val shortLink: String,
+    /** What the issue is about ([HealthIssueType]). */
+    val type: String,
+    /** The exact reason, such as `not-found`, `dns`, `expired` or `scans-stopped`; [message] says it in a sentence. */
+    val reason: String,
+    /** [HealthSeverity]. */
+    val severity: String,
+    /** The reason in one English sentence. */
+    val message: String,
+    val detail: HealthIssueDetail,
+    /** Scans in the last 30 days; null while the code is frozen over Free's limit (seeing them needs an upgrade). */
+    val scans30d: Long? = null,
+    val fix: HealthFix,
+)
+
+/** The facts behind an issue's reason; which ones are set depends on it. */
+@Serializable
+public data class HealthIssueDetail(
+    /** HTTP status the destination answered. */
+    val status: Int? = null,
+    /** Host the destination's redirects ended on. */
+    val host: String? = null,
+    /** The custom domain the code's link uses. */
+    val domain: String? = null,
+    /** When the destination or domain was last checked. */
+    val checkedAt: String? = null,
+    /** Failed checks in a row. */
+    val failures: Int? = null,
+    /** The schedule's start or end. */
+    val at: String? = null,
+    /** Scans so far. */
+    val used: Long? = null,
+    /** The code's scan limit. */
+    val limit: Long? = null,
+    /** Scans in the 4 weeks before the last 7 days. */
+    val before: Long? = null,
+)
+
+/** Where an issue is fixed in the QRdx dashboard. */
+@Serializable
+public data class HealthFix(
+    /** Such as `edit-destination`, `edit-schedule`, `publish-page` or `verify-domain`. */
+    val action: String,
+    /** What the dashboard's button says. */
+    val label: String,
+    val url: String,
+)
+
+/** A code its owner paused. */
+@Serializable
+public data class PausedCode(
+    val codeId: String,
+    val title: String? = null,
+    val shortLink: String,
+    /** Null while the code is frozen over Free's limit. */
+    val scans30d: Long? = null,
 )
 
 /** An old path on a code's custom domain that also opens the code. */

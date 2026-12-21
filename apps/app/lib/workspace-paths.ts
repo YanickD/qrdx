@@ -37,6 +37,7 @@ const ENTRY_SECTIONS = new Set([
   "codes",
   "pages",
   "analytics",
+  "health",
   "files",
   "themes",
   "settings",

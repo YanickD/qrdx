@@ -11,7 +11,7 @@ import asyncio
 import json
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, get_args
 
 import httpx
 import pytest
@@ -29,7 +29,22 @@ from spec import (
 
 import qrdx
 from qrdx import _http
-from qrdx.types import CodeSummary
+from qrdx.types import (
+    Code,
+    CodeInput,
+    CodeSummary,
+    HealthDestinations,
+    HealthFix,
+    HealthIssue,
+    HealthIssueCounts,
+    HealthIssueDetail,
+    HealthIssueType,
+    HealthReport,
+    HealthSeverity,
+    HealthSummary,
+    LinkPreview,
+    PausedCode,
+)
 
 
 @dataclass(frozen=True)
@@ -113,6 +128,12 @@ CASES = [
         lambda c: c.codes.scans("cm5code", range="30d", limit=5),
         response=_json("getCodeScans"),
         expected=_json("getCodeScans")["data"],
+    ),
+    Case(
+        "getCodeHealth",
+        lambda c: c.codes.health(type="destination", severity="critical", limit=20),
+        response=_json("getCodeHealth"),
+        expected=_json("getCodeHealth")["data"],
     ),
     Case(
         "listCodeAliases",
@@ -294,7 +315,7 @@ def _assert_sent(case: Case, route: respx.Route) -> None:
 
 def test_every_operation_has_a_case() -> None:
     assert sorted(case.operation_id for case in CASES) == sorted(operations())
-    assert len(operations()) == 30
+    assert len(operations()) == 31
 
 
 @pytest.mark.parametrize("case", CASES, ids=[case.operation_id for case in CASES])
@@ -322,6 +343,51 @@ def test_async_client(case: Case, mock: respx.MockRouter) -> None:
 
 def _sent(route: respx.Route) -> httpx.Request:
     return route.calls.last.request
+
+
+def test_health_sends_its_filters(mock: respx.MockRouter) -> None:
+    route = mock.get(f"{BASE_URL}/health").mock(
+        return_value=httpx.Response(200, json=_json("getCodeHealth"))
+    )
+    with qrdx.Client(FAKE_KEY, base_url=BASE_URL) as client:
+        report = client.codes.health(type="scan-limit", severity="warning", limit=500)
+        client.codes.health()
+    filtered, plain = (call.request for call in route.calls)
+    check_request("getCodeHealth", filtered)
+    check_request("getCodeHealth", plain)
+    assert dict(filtered.url.params) == {
+        "type": "scan-limit",
+        "severity": "warning",
+        "limit": "500",
+    }
+    assert dict(plain.url.params) == {}
+    assert report["issues"][0]["fix"]["url"].startswith("https://")
+
+
+def test_health_types_have_the_documents_fields() -> None:
+    schemas = document()["components"]["schemas"]
+
+    def keys(typed: Any) -> set[str]:
+        return set(typed.__required_keys__ | typed.__optional_keys__)
+
+    report = schemas["HealthReport"]["properties"]
+    summary = report["summary"]["properties"]
+    issue = schemas["HealthIssue"]["properties"]
+    assert keys(HealthReport) == set(report)
+    assert keys(HealthSummary) == set(summary)
+    assert keys(HealthIssueCounts) == set(summary["issues"]["properties"])
+    assert keys(HealthDestinations) == set(summary["destinations"]["properties"])
+    assert keys(PausedCode) == set(report["paused"]["items"]["properties"])
+    assert keys(HealthIssue) == set(issue)
+    assert keys(HealthIssueDetail) == set(issue["detail"]["properties"])
+    assert keys(HealthFix) == set(issue["fix"]["properties"])
+    assert set(get_args(HealthIssueType)) == set(issue["type"]["enum"])
+    assert set(get_args(HealthSeverity)) == set(issue["severity"]["enum"])
+    parameters = {
+        p["name"]: p["schema"] for p in document()["paths"]["/health"]["get"]["parameters"]
+    }
+    assert set(get_args(HealthIssueType)) == set(parameters["type"]["enum"])
+    assert set(get_args(HealthSeverity)) == set(parameters["severity"]["enum"])
 
 
 def test_render_sends_the_design_as_style_with_the_engine_defaults(mock: respx.MockRouter) -> None:
@@ -426,6 +492,47 @@ def test_create_converts_snake_case_and_sends_an_idempotency_key(mock: respx.Moc
     assert "prefer" not in first.headers
     assert second.headers["idempotency-key"] == "batch-1"
     assert "prefer" not in second.headers
+
+
+def test_link_preview_on_create_and_update(mock: respx.MockRouter) -> None:
+    preview = {
+        "title": "Spring menu",
+        "description": "Seasonal dishes",
+        "image": "https://example.com/card.png",
+    }
+    created = mock.post(f"{BASE_URL}/codes").mock(
+        return_value=httpx.Response(201, json=_json("createCodes", "201"))
+    )
+    updated = mock.patch(f"{BASE_URL}/codes/c1").mock(
+        return_value=httpx.Response(200, json=_json("updateCode"))
+    )
+    with qrdx.Client(FAKE_KEY, base_url=BASE_URL) as client:
+        client.codes.create("https://example.com", link_preview=preview)
+        client.codes.create_many([{"destination_url": "https://e.com/a", "link_preview": preview}])
+        client.codes.update("c1", link_preview=preview)
+        client.codes.update("c1", link_preview=None)
+    single, batch = (call.request for call in created.calls)
+    check_request("createCodes", single)
+    check_request("createCodes", batch)
+    assert json.loads(single.content)["linkPreview"] == preview
+    assert json.loads(batch.content)[0]["linkPreview"] == preview
+    replace, remove = (call.request for call in updated.calls)
+    check_request("updateCode", replace)
+    check_request("updateCode", remove)
+    assert json.loads(replace.content) == {"linkPreview": preview}
+    assert json.loads(remove.content) == {"linkPreview": None}
+
+
+def test_code_type_has_the_documents_fields() -> None:
+    schemas = document()["components"]["schemas"]
+
+    def keys(typed: Any) -> set[str]:
+        return set(typed.__required_keys__ | typed.__optional_keys__)
+
+    assert keys(Code) == set(schemas["Code"]["properties"])
+    assert keys(CodeInput) == set(schemas["CodeInput"]["properties"])
+    preview = schemas["Code"]["properties"]["linkPreview"]["anyOf"][0]
+    assert keys(LinkPreview) == set(preview["properties"])
 
 
 def test_create_many_sends_an_array(mock: respx.MockRouter) -> None:

@@ -68,6 +68,7 @@ internal sealed record HookInput(
 [JsonSerializable(typeof(DataEnvelope<IReadOnlyList<CodeSummary>>))]
 [JsonSerializable(typeof(DataEnvelope<DeleteResult>))]
 [JsonSerializable(typeof(DataEnvelope<ScanAnalytics>))]
+[JsonSerializable(typeof(DataEnvelope<HealthReport>))]
 [JsonSerializable(typeof(DataEnvelope<PathAlias>))]
 [JsonSerializable(typeof(DataEnvelope<IReadOnlyList<PathAlias>>))]
 [JsonSerializable(typeof(DataEnvelope<Hook>))]

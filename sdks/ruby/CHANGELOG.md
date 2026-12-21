@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `Qrdx::LinkPreview` and `Code#link_preview`: the card chat and social apps show when a code's short link is shared (`title`, `description`, `image`). `codes.create(link_preview:)`, `create_many` rows and `codes.update(link_preview:)` take a `LinkPreview` or a Hash; `nil` in an update removes it.
+- `codes.health(type:, severity:, limit:)` (`GET /health`, `getCodeHealth`) returns a `Qrdx::HealthReport`: the workspace's live codes that won't work for someone scanning them, each `Qrdx::HealthIssue` with its `severity`, `message`, `scans30d`, `detail` and `fix`, the dashboard link that fixes it; paused codes are `Qrdx::PausedCode`. The client now covers 31 operations.
+
 ## 0.0.1
 
 The first version, not yet published.

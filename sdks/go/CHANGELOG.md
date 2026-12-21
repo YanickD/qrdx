@@ -3,6 +3,8 @@
 ## Unreleased
 
 - `Range6Months` (`6m`), six calendar months: all of the Free plan's scan history.
+- `Code.LinkPreview`, `CodeInput.LinkPreview` and `CodeUpdate.LinkPreview`: the card chat and social apps show when a code's short link is shared (`LinkPreview`: title, description, image). In an update, `Clear` removes it.
+- `Codes.Health` (`GET /health`, `getCodeHealth`) returns a `HealthReport`: the workspace's live codes that won't work for someone scanning them, each `HealthIssue` with its `Severity`, `Message`, `Scans30d` and the dashboard link that fixes it. `HealthParams` filters by `HealthIssueType` and `HealthSeverity`. The client now covers 31 operations.
 
 ## 0.0.2
 

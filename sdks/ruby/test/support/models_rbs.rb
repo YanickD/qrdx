@@ -6,6 +6,7 @@ module QrdxTest
   # Each model and where its schema is in the document.
   MODEL_SCHEMAS = {
     Qrdx::CodeDomain => "#{SCHEMAS}/Code/properties/domain",
+    Qrdx::LinkPreview => "#{SCHEMAS}/Code/properties/linkPreview",
     Qrdx::Code => "#{SCHEMAS}/Code",
     Qrdx::CodeSummary => "#{SCHEMAS}/CodeSummary",
     Qrdx::Deleted => "#/paths/~1barcodes~1{id}/delete/responses/200/content/application~1json/schema/properties/data",
@@ -17,6 +18,14 @@ module QrdxTest
     Qrdx::PreciseLocations => "#{SCHEMAS}/ScanAnalytics/properties/preciseLocations",
     Qrdx::ScanEvent => "#{SCHEMAS}/ScanAnalytics/properties/events/items",
     Qrdx::ScanAnalytics => "#{SCHEMAS}/ScanAnalytics",
+    Qrdx::HealthIssueCounts => "#{SCHEMAS}/HealthReport/properties/summary/properties/issues",
+    Qrdx::HealthDestinations => "#{SCHEMAS}/HealthReport/properties/summary/properties/destinations",
+    Qrdx::HealthSummary => "#{SCHEMAS}/HealthReport/properties/summary",
+    Qrdx::HealthIssueDetail => "#{SCHEMAS}/HealthIssue/properties/detail",
+    Qrdx::HealthFix => "#{SCHEMAS}/HealthIssue/properties/fix",
+    Qrdx::HealthIssue => "#{SCHEMAS}/HealthIssue",
+    Qrdx::PausedCode => "#{SCHEMAS}/HealthReport/properties/paused/items",
+    Qrdx::HealthReport => "#{SCHEMAS}/HealthReport",
     Qrdx::PathAlias => "#{SCHEMAS}/PathAlias",
     Qrdx::Conversion => "#/paths/~1conversions/post/responses/201/content/application~1json/schema",
     Qrdx::Hook => "#{SCHEMAS}/Hook",

@@ -30,6 +30,11 @@ import {
 } from "@/lib/events/deliveries";
 import { checkWorkerDue, reseedWorkerDue } from "@/lib/events/worker-due";
 import {
+  HEALTH_RECHECK_INTERVAL_MS,
+  type HealthRunSummary,
+  runScheduledHealthChecks,
+} from "@/lib/health/scheduled";
+import {
   settleWaitingInvites,
   type WaitingInvitesSummary,
 } from "@/lib/invites/qualify";
@@ -55,6 +60,8 @@ const noStore = { "Cache-Control": "no-store" };
  * self-registered OAuth clients nobody ever used, sends the note before
  * a Pro preview ends (lib/email/pro-preview-ending.tsx), and deletes the
  * blog's view salts and dedupe rows of past days (lib/blog/views.ts).
+ * Every full run also checks a batch of live codes' destinations for the
+ * Health view (lib/health/scheduled.ts).
  *
  * Callers: on qrdx.dev an Upstash QStash schedule every 5 minutes with the
  * header `X-QRdx-Cron: frequent` (it can't keep a query string),
@@ -211,6 +218,26 @@ export async function GET(request: Request) {
     );
   }
 
+  // The Health view's destination checks (lib/health): live codes'
+  // destinations not checked for a day, or asked for by Check now, a few
+  // hosts at a time with a gap per host. At most 8 s, ending by 50 s like
+  // the Web Risk re-check; what's left waits for the next run (the daily
+  // run also deletes checks nobody needed for 14 days).
+  let health: HealthRunSummary | null = null;
+  try {
+    health = await runScheduledHealthChecks({
+      deadline: Math.min(Date.now() + 8_000, startedAt + 50_000),
+      prune: trigger === "daily",
+    });
+  } catch (error) {
+    console.error(
+      JSON.stringify({
+        event: "cron.webhooks.health_checks_failed",
+        error: error instanceof Error ? error.message : String(error),
+      }),
+    );
+  }
+
   // Friends' invites whose first code is already there but that nothing
   // settled (the recheck above ran out of time for them, or an
   // after-response task was cut off): lib/invites/qualify.ts. At most 3 s,
@@ -255,6 +282,12 @@ export async function GET(request: Request) {
       invites?.left ? Date.now() : null,
       // Notes left to send: the next call too.
       nudges.left ? Date.now() : null,
+      // Destinations Check now asked for: the next call. Others still due
+      // (or the step failed): in 30 minutes, so the database can sleep.
+      health?.requestedLeft ? Date.now() : null,
+      health === null || health.left > 0 || health.failed > 0 || health.more
+        ? Date.now() + HEALTH_RECHECK_INTERVAL_MS
+        : null,
     ].filter((time): time is number => time !== null);
     nextDueAt = times.length > 0 ? Math.min(...times) : null;
     await reseedWorkerDue(startedAt, nextDueAt);
@@ -282,6 +315,7 @@ export async function GET(request: Request) {
       commissionsReleased,
       integrations,
       webRisk,
+      health,
       invites,
       nudges,
       previewReminders,

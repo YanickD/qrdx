@@ -1269,3 +1269,197 @@ public readonly record struct Plan(string Value)
 
     internal sealed class Converter() : StringValueJsonConverter<Plan>(text => new(text), value => value.Value);
 }
+
+/// <summary>What a health issue is about.</summary>
+/// <param name="Value">The API's text for the value.</param>
+[JsonConverter(typeof(Converter))]
+public readonly record struct HealthIssueType(string Value)
+{
+    /// <summary>The API's text for the value.</summary>
+    public string Value { get; } = Value ?? throw new ArgumentNullException(nameof(Value));
+
+    /// <summary><c>destination</c></summary>
+    public static HealthIssueType Destination { get; } = new("destination");
+
+    /// <summary><c>domain</c></summary>
+    public static HealthIssueType Domain { get; } = new("domain");
+
+    /// <summary><c>page</c></summary>
+    public static HealthIssueType Page { get; } = new("page");
+
+    /// <summary><c>schedule</c></summary>
+    public static HealthIssueType Schedule { get; } = new("schedule");
+
+    /// <summary><c>scan-limit</c></summary>
+    public static HealthIssueType ScanLimit { get; } = new("scan-limit");
+
+    /// <summary><c>traffic</c></summary>
+    public static HealthIssueType Traffic { get; } = new("traffic");
+
+    /// <summary>Wraps any value, including one this version doesn't list.</summary>
+    public static implicit operator HealthIssueType(string value) => new(value);
+
+    /// <inheritdoc/>
+    public override string ToString() => Value;
+
+    internal sealed class Converter() : StringValueJsonConverter<HealthIssueType>(text => new(text), value => value.Value);
+}
+
+/// <summary>How bad a health issue is: <c>critical</c> (scanners get an error or the fallback now), <c>warning</c> (will break soon, or may be broken) or <c>review</c> (worth a look; may be on purpose).</summary>
+/// <param name="Value">The API's text for the value.</param>
+[JsonConverter(typeof(Converter))]
+public readonly record struct HealthSeverity(string Value)
+{
+    /// <summary>The API's text for the value.</summary>
+    public string Value { get; } = Value ?? throw new ArgumentNullException(nameof(Value));
+
+    /// <summary><c>critical</c></summary>
+    public static HealthSeverity Critical { get; } = new("critical");
+
+    /// <summary><c>warning</c></summary>
+    public static HealthSeverity Warning { get; } = new("warning");
+
+    /// <summary><c>review</c></summary>
+    public static HealthSeverity Review { get; } = new("review");
+
+    /// <summary>Wraps any value, including one this version doesn't list.</summary>
+    public static implicit operator HealthSeverity(string value) => new(value);
+
+    /// <inheritdoc/>
+    public override string ToString() => Value;
+
+    internal sealed class Converter() : StringValueJsonConverter<HealthSeverity>(text => new(text), value => value.Value);
+}
+
+/// <summary>The exact reason for a health issue; <see cref="HealthIssue.Message"/> says it in a sentence.</summary>
+/// <param name="Value">The API's text for the value.</param>
+[JsonConverter(typeof(Converter))]
+public readonly record struct HealthReason(string Value)
+{
+    /// <summary>The API's text for the value.</summary>
+    public string Value { get; } = Value ?? throw new ArgumentNullException(nameof(Value));
+
+    /// <summary><c>not-found</c></summary>
+    public static HealthReason NotFound { get; } = new("not-found");
+
+    /// <summary><c>client-error</c></summary>
+    public static HealthReason ClientError { get; } = new("client-error");
+
+    /// <summary><c>server-error</c></summary>
+    public static HealthReason ServerError { get; } = new("server-error");
+
+    /// <summary><c>dns</c></summary>
+    public static HealthReason Dns { get; } = new("dns");
+
+    /// <summary><c>tls</c></summary>
+    public static HealthReason Tls { get; } = new("tls");
+
+    /// <summary><c>timeout</c></summary>
+    public static HealthReason Timeout { get; } = new("timeout");
+
+    /// <summary><c>network</c></summary>
+    public static HealthReason Network { get; } = new("network");
+
+    /// <summary><c>redirect-loop</c></summary>
+    public static HealthReason RedirectLoop { get; } = new("redirect-loop");
+
+    /// <summary><c>bad-redirect</c></summary>
+    public static HealthReason BadRedirect { get; } = new("bad-redirect");
+
+    /// <summary><c>refused</c></summary>
+    public static HealthReason Refused { get; } = new("refused");
+
+    /// <summary><c>not-checkable</c></summary>
+    public static HealthReason NotCheckable { get; } = new("not-checkable");
+
+    /// <summary><c>long-chain</c></summary>
+    public static HealthReason LongChain { get; } = new("long-chain");
+
+    /// <summary><c>qrdx-code-off</c></summary>
+    public static HealthReason QrdxCodeOff { get; } = new("qrdx-code-off");
+
+    /// <summary><c>qrdx-code-ended</c></summary>
+    public static HealthReason QrdxCodeEnded { get; } = new("qrdx-code-ended");
+
+    /// <summary><c>domain-unverified</c></summary>
+    public static HealthReason DomainUnverified { get; } = new("domain-unverified");
+
+    /// <summary><c>domain-not-pointing</c></summary>
+    public static HealthReason DomainNotPointing { get; } = new("domain-not-pointing");
+
+    /// <summary><c>page-missing</c></summary>
+    public static HealthReason PageMissing { get; } = new("page-missing");
+
+    /// <summary><c>page-unreadable</c></summary>
+    public static HealthReason PageUnreadable { get; } = new("page-unreadable");
+
+    /// <summary><c>page-not-published</c></summary>
+    public static HealthReason PageNotPublished { get; } = new("page-not-published");
+
+    /// <summary><c>not-started</c></summary>
+    public static HealthReason NotStarted { get; } = new("not-started");
+
+    /// <summary><c>expired</c></summary>
+    public static HealthReason Expired { get; } = new("expired");
+
+    /// <summary><c>expiring</c></summary>
+    public static HealthReason Expiring { get; } = new("expiring");
+
+    /// <summary><c>limit-reached</c></summary>
+    public static HealthReason LimitReached { get; } = new("limit-reached");
+
+    /// <summary><c>limit-near</c></summary>
+    public static HealthReason LimitNear { get; } = new("limit-near");
+
+    /// <summary><c>scans-stopped</c></summary>
+    public static HealthReason ScansStopped { get; } = new("scans-stopped");
+
+    /// <summary>Wraps any value, including one this version doesn't list.</summary>
+    public static implicit operator HealthReason(string value) => new(value);
+
+    /// <inheritdoc/>
+    public override string ToString() => Value;
+
+    internal sealed class Converter() : StringValueJsonConverter<HealthReason>(text => new(text), value => value.Value);
+}
+
+/// <summary>What fixing a health issue in the dashboard does.</summary>
+/// <param name="Value">The API's text for the value.</param>
+[JsonConverter(typeof(Converter))]
+public readonly record struct HealthFixAction(string Value)
+{
+    /// <summary>The API's text for the value.</summary>
+    public string Value { get; } = Value ?? throw new ArgumentNullException(nameof(Value));
+
+    /// <summary><c>edit-destination</c></summary>
+    public static HealthFixAction EditDestination { get; } = new("edit-destination");
+
+    /// <summary><c>edit-code</c></summary>
+    public static HealthFixAction EditCode { get; } = new("edit-code");
+
+    /// <summary><c>edit-schedule</c></summary>
+    public static HealthFixAction EditSchedule { get; } = new("edit-schedule");
+
+    /// <summary><c>edit-limit</c></summary>
+    public static HealthFixAction EditLimit { get; } = new("edit-limit");
+
+    /// <summary><c>publish-page</c></summary>
+    public static HealthFixAction PublishPage { get; } = new("publish-page");
+
+    /// <summary><c>open-page</c></summary>
+    public static HealthFixAction OpenPage { get; } = new("open-page");
+
+    /// <summary><c>verify-domain</c></summary>
+    public static HealthFixAction VerifyDomain { get; } = new("verify-domain");
+
+    /// <summary><c>view-analytics</c></summary>
+    public static HealthFixAction ViewAnalytics { get; } = new("view-analytics");
+
+    /// <summary>Wraps any value, including one this version doesn't list.</summary>
+    public static implicit operator HealthFixAction(string value) => new(value);
+
+    /// <inheritdoc/>
+    public override string ToString() => Value;
+
+    internal sealed class Converter() : StringValueJsonConverter<HealthFixAction>(text => new(text), value => value.Value);
+}

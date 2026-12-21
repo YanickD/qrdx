@@ -294,7 +294,7 @@ describe("the preview button's events", () => {
     expect(second).toContain("AI art and AI chat stay at Free's allowance");
     expect(second).toContain("If you cancel, you move to Free");
     expect(second).toContain("codes keep redirecting");
-    expect(second).toContain("from 15 December 2026");
+    expect(second).not.toMatch(/from \d+ December/);
     expect(`${first} ${second}`).not.toMatch(/no card|nothing is charged/i);
     expect(lines[1]?.classList.contains("text-muted-foreground/80")).toBe(true);
   });
@@ -340,7 +340,8 @@ describe("the button at the wall (the no-card preview)", () => {
       "AI art and AI chat stay at Free's allowance during the preview.",
     );
     expect(container.textContent).not.toContain("A card is needed");
-    expect(container.textContent).not.toContain("$5");
+    expect(container.textContent).toContain("$5");
+    expect(container.textContent).toContain("$48");
     expect(analytics.trackOncePerPageview).toHaveBeenCalledWith(
       "pro_preview_offer_shown",
       { source: "limit_dialog", offer: "preview" },

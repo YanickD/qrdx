@@ -43,6 +43,8 @@ BarcodeFormat = Literal[
     "dotcode",
 ]
 CommunityItemType = Literal["frame", "theme", "collection", "page-template", "kit"]
+HealthIssueType = Literal["destination", "domain", "page", "schedule", "scan-limit", "traffic"]
+HealthSeverity = Literal["critical", "warning", "review"]
 
 
 class GradientStop(TypedDict):
@@ -109,6 +111,22 @@ class CodeDomain(TypedDict):
     verified: bool
 
 
+class LinkPreview(TypedDict, total=False):
+    """The card chat and social apps show when a code's short link is shared.
+
+    Served to their link-preview bots only: people still go straight to the
+    destination. A key left out or None is left off the card. The API always
+    answers all three keys.
+    """
+
+    title: str | None
+    """Up to 70 characters."""
+    description: str | None
+    """Up to 200 characters."""
+    image: str | None
+    """A full https:// link to a public image; 1200x630 JPEG or PNG works best."""
+
+
 class Code(TypedDict):
     """A dynamic code."""
 
@@ -132,6 +150,7 @@ class Code(TypedDict):
     updatedAt: str
     organizationId: str | None
     preciseLocation: bool
+    linkPreview: LinkPreview | None
     frozen: bool
 
 
@@ -163,6 +182,7 @@ class CodeInput(_CodeInput, total=False):
     style: Style | None
     domainId: str | None
     slug: str | None
+    linkPreview: LinkPreview | None
 
 
 class Deleted(TypedDict):
@@ -228,6 +248,95 @@ class ScanAnalytics(_ScanAnalytics, total=False):
 
     events: list[ScanEvent]
     nextBefore: str | None
+
+
+class HealthIssueCounts(TypedDict):
+    critical: int
+    warning: int
+    review: int
+
+
+class HealthDestinations(TypedDict):
+    """How far QRdx's destination checks have got. ``available`` is False on a
+    server whose database doesn't have destination checks yet."""
+
+    available: bool
+    checked: int
+    unchecked: int
+    lastCheckedAt: str | None
+
+
+class HealthSummary(TypedDict):
+    """``codes`` is the live codes (paused ones left out), ``healthy`` those
+    without any issue; ``issues`` counts them by severity before any filter."""
+
+    codes: int
+    healthy: int
+    healthyShare: float
+    issues: HealthIssueCounts
+    paused: int
+    destinations: HealthDestinations
+
+
+class HealthIssueDetail(TypedDict, total=False):
+    """The facts behind an issue's reason; which ones are there depends on it."""
+
+    status: int
+    host: str
+    domain: str
+    checkedAt: str
+    failures: int
+    at: str
+    used: int
+    limit: int
+    before: int
+
+
+class HealthFix(TypedDict):
+    """Where an issue is fixed in the QRdx dashboard: ``action`` such as
+    ``edit-destination`` or ``publish-page``, the button's ``label`` and ``url``."""
+
+    action: str
+    label: str
+    url: str
+
+
+class HealthIssue(TypedDict):
+    """One reason a code won't work for someone scanning it. ``reason`` is the
+    exact reason (``not-found``, ``dns``, ``expired``…), ``message`` says it in
+    a sentence; ``scans30d`` is None while the code is frozen over Free's limit."""
+
+    codeId: str
+    title: str | None
+    shortLink: str
+    type: HealthIssueType
+    reason: str
+    severity: HealthSeverity
+    message: str
+    detail: HealthIssueDetail
+    scans30d: int | None
+    fix: HealthFix
+
+
+class PausedCode(TypedDict):
+    codeId: str
+    title: str | None
+    shortLink: str
+    scans30d: int | None
+
+
+class HealthReport(TypedDict):
+    """The workspace's live codes that won't work for someone scanning them
+    (``codes.health``): ``issues`` the worst and most scanned first, ``total``
+    those matching the filters before ``limit``, ``paused`` the codes paused by
+    their owner (never counted as issues), ``url`` the Health page."""
+
+    generatedAt: str
+    summary: HealthSummary
+    total: int
+    issues: list[HealthIssue]
+    paused: list[PausedCode]
+    url: str
 
 
 class PathAlias(TypedDict):

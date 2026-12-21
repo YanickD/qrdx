@@ -4,13 +4,18 @@ module Qrdx
   # The custom domain a code lives on.
   CodeDomain = Model.define("id", "hostname", "verified")
 
+  # The card chat and social apps show when a code's short link is shared, served to their
+  # link-preview bots only (people still go straight to the destination). A nil field is left off
+  # the card. +codes.create+ and +codes.update+ take one as +link_preview:+.
+  LinkPreview = Model.define("title", "description", "image")
+
   # A dynamic QR code. +short_link+ is what the QR code encodes; +style+ is its design (a Hash in
   # the API's camelCase shape, which +codes.create+ and +render+ take back as it is).
   Code = Model.define(
     "id", "slug", "shortLink", "defaultShortLink", "nfcLink", "destinationUrl", "title", "contentType",
     "kind", "pageId", "status", "style", "scanCount", "lastScannedAt", "archivedAt", "createdAt", "updatedAt",
     "organizationId", "preciseLocation", "frozen",
-    domain: CodeDomain
+    domain: CodeDomain, linkPreview: LinkPreview
   )
 
   # A created code as +codes.create_many_minimal+ returns it (+Prefer: return=minimal+): these
@@ -53,6 +58,46 @@ module Qrdx
     series: [ScanSeriesPoint], countries: [ScanCount], cities: [ScanCity], devices: [ScanCount],
     os: [ScanCount], browsers: [ScanCount], referrers: [ScanCount], sources: ScanSources,
     preciseLocations: PreciseLocations, events: [ScanEvent]
+  )
+
+  # Issues by severity, before any filter.
+  HealthIssueCounts = Model.define("critical", "warning", "review")
+
+  # How far QRdx's destination checks have got. +available+ is false on a server whose database
+  # doesn't have destination checks yet.
+  HealthDestinations = Model.define("available", "checked", "unchecked", "lastCheckedAt")
+
+  # The counts at the top of a HealthReport: +codes+ is the live codes (paused ones left out),
+  # +healthy+ those without any issue.
+  HealthSummary = Model.define(
+    "codes", "healthy", "healthyShare", "paused",
+    issues: HealthIssueCounts, destinations: HealthDestinations
+  )
+
+  # The facts behind an issue's reason; which ones are set depends on it.
+  HealthIssueDetail = Model.define(
+    "status", "host", "domain", "checkedAt", "failures", "at", "used", "limit", "before"
+  )
+
+  # Where an issue is fixed in the QRdx dashboard: +label+ is what the button says.
+  HealthFix = Model.define("action", "label", "url")
+
+  # One reason a code won't work for someone scanning it. +reason+ is the exact reason
+  # (+not-found+, +dns+, +expired+...), +message+ says it in a sentence; +scans30d+ is nil while
+  # the code is frozen over Free's limit.
+  HealthIssue = Model.define(
+    "codeId", "title", "shortLink", "type", "reason", "severity", "message", "scans30d",
+    detail: HealthIssueDetail, fix: HealthFix
+  )
+
+  # A code its owner paused: listed in a HealthReport, never counted as an issue.
+  PausedCode = Model.define("codeId", "title", "shortLink", "scans30d")
+
+  # The workspace's live codes that won't work for someone scanning them (+codes.health+): +issues+
+  # the worst and most scanned first, +total+ those matching the filters before +limit+.
+  HealthReport = Model.define(
+    "generatedAt", "total", "url",
+    summary: HealthSummary, issues: [HealthIssue], paused: [PausedCode]
   )
 
   # An old link on a code's custom domain that opens the code.

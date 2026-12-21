@@ -15,6 +15,7 @@ module QrdxTest
     "updateCode" => [Qrdx::Code, ->(c) { c.codes.update("cm5code0spring0menu00001", title: "Summer menu") }],
     "deleteCode" => [Qrdx::Deleted, ->(c) { c.codes.delete("cm5code0spring0menu00001") }],
     "getCodeScans" => [Qrdx::ScanAnalytics, ->(c) { c.codes.scans("cm5code0spring0menu00001", range: "30d") }],
+    "getCodeHealth" => [Qrdx::HealthReport, ->(c) { c.codes.health(severity: "critical") }],
     "listCodeAliases" => [Array, ->(c) { c.aliases.list("cm5code0spring0menu00001") }],
     "addCodeAlias" => [Qrdx::PathAlias, ->(c) { c.aliases.add("cm5code0spring0menu00001", path: "/r/menu") }],
     "deleteCodeAlias" => [Qrdx::Deleted, ->(c) { c.aliases.delete("cm5code0spring0menu00001", "pa_1") }],

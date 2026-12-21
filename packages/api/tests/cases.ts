@@ -147,6 +147,15 @@ export const CASES: Case[] = [
     },
   },
   {
+    operationId: "getCodeHealth",
+    auth: "key",
+    run: (qrdx) => qrdx.codes.health({ severity: "critical", limit: 10 }),
+    check: (report, call) => {
+      expect(report).toEqual(exampleData("getCodeHealth", 200));
+      expect(call.query).toEqual({ severity: "critical", limit: "10" });
+    },
+  },
+  {
     operationId: "getCodeScans",
     auth: "key",
     run: (qrdx) =>

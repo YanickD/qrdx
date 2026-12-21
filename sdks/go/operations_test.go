@@ -129,6 +129,16 @@ func TestEveryOperation(t *testing.T) {
 			}
 			wantQuery(t, req, "range=7d&limit=50&before=2026-11-30T12:00:00Z")
 		}},
+		{"getCodeHealth", func() (any, error) {
+			return c.Codes.Health(ctx, &HealthParams{Type: HealthDestination, Severity: SeverityCritical, Limit: 20})
+		}, func(t *testing.T, result any, req recorded) {
+			report := result.(*HealthReport)
+			if len(report.Issues) == 0 || report.Issues[0].Fix.URL == "" || report.Summary.Codes == 0 || report.URL == "" {
+				t.Errorf("report = %+v", report)
+			}
+			wantPath(t, req, "/v1/health")
+			wantQuery(t, req, "type=destination&severity=critical&limit=20")
+		}},
 		{"listCodeAliases", func() (any, error) { return c.Aliases.List(ctx, "c1") },
 			func(t *testing.T, result any, req recorded) {
 				if aliases := result.([]PathAlias); len(aliases) == 0 || aliases[0].Path == "" {
@@ -290,8 +300,8 @@ func TestEveryOperation(t *testing.T) {
 			t.Errorf("no test calls %s (%s %s)", op.id, op.method, op.path)
 		}
 	}
-	if len(m.spec.ops) != 30 {
-		t.Errorf("the document has %d operations; this client was written for 30", len(m.spec.ops))
+	if len(m.spec.ops) != 31 {
+		t.Errorf("the document has %d operations; this client was written for 31", len(m.spec.ops))
 	}
 }
 

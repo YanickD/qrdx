@@ -29,7 +29,7 @@ class OperationsTest {
     @Test
     fun theTableCoversEveryOperation() {
         val ids = Spec.operations.map { it.id }
-        assertEquals(30, ids.size, "openapi.json has ${ids.size} operations")
+        assertEquals(31, ids.size, "openapi.json has ${ids.size} operations")
         assertEquals(ids.toSet(), Calls.operations.keys)
     }
 
@@ -231,6 +231,25 @@ class OperationsTest {
         assertEquals(example.text("total").toLong(), scans.total)
         assertEquals(example.getValue("series").jsonArray.size, scans.series.size)
         assertEquals(listOf("6m", "10", "2026-11-01T00:00:00.000Z"), listOf("range", "limit", "before").map { mock.calls.single().query(it) })
+    }
+
+    @Test
+    fun health() {
+        val report = client.codes.health(HealthIssueType.DESTINATION, HealthSeverity.CRITICAL, limit = 20)
+        val example = data("getCodeHealth")
+        assertEquals(example.text("total").toInt(), report.total)
+        assertEquals(example.getValue("issues").jsonArray.size, report.issues.size)
+        assertTrue(
+            report.issues
+                .first()
+                .fix.url
+                .startsWith("https://"),
+        )
+        assertEquals("getCodeHealth", mock.calls.single().operationId)
+        assertEquals(
+            listOf("destination", "critical", "20"),
+            listOf("type", "severity", "limit").map { mock.calls.single().query(it) },
+        )
     }
 
     @Test

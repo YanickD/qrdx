@@ -10,6 +10,7 @@ import {
   Speedometer as Gauge,
   Gift,
   Global as Globe,
+  HeartTick,
   Home2 as Home,
   KeySquare,
   type Icon as LucideIcon,
@@ -80,6 +81,12 @@ export function mainNav(slug: string): AppNavGroup[] {
           label: "Analytics",
           icon: ChartNoAxesColumn,
           keywords: ["scans", "stats"],
+        },
+        {
+          href: workspaceHref(slug, "/health"),
+          label: "Health",
+          icon: HeartTick,
+          keywords: ["broken", "errors", "404", "expired", "check", "issues"],
         },
         {
           href: workspaceHref(slug, "/barcodes"),

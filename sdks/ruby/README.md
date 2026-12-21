@@ -1,6 +1,6 @@
 # qrdx for Ruby
 
-The [QRdx](https://qrdx.dev) REST API for Ruby: dynamic QR codes, their scans and path aliases, conversions, REST hooks, saved themes and barcodes, the community library, AI QR art, and QR code and barcode images drawn by the API. It covers all 30 operations of the [API](https://qrdx.dev/docs/developers/rest-api), checks webhook signatures, and depends on nothing outside Ruby's standard library (`net/http`, `json`, `openssl`).
+The [QRdx](https://qrdx.dev) REST API for Ruby: dynamic QR codes, their scans and path aliases, conversions, REST hooks, saved themes and barcodes, the community library, AI QR art, and QR code and barcode images drawn by the API. It covers all 31 operations of the [API](https://qrdx.dev/docs/developers/rest-api), checks webhook signatures, and depends on nothing outside Ruby's standard library (`net/http`, `json`, `openssl`).
 
 ```bash
 gem install qrdx
@@ -31,7 +31,7 @@ The resources follow the API's tags. Arguments are keywords in snake_case; ids a
 
 | | |
 | --- | --- |
-| `client.codes` | `list`, `each`, `create`, `create_many`, `create_many_minimal`, `get`, `update`, `delete`, `scans`, `each_scan_event` |
+| `client.codes` | `list`, `each`, `create`, `create_many`, `create_many_minimal`, `get`, `update`, `delete`, `scans`, `each_scan_event`, `health` |
 | `client.aliases` | `list`, `add`, `delete` |
 | `client.conversions` | `create` |
 | `client.hooks` | `list`, `create`, `get`, `delete`, `samples` |

@@ -24,6 +24,8 @@ import type {
   CreateConversionInput,
   CreatedHook,
   Deleted,
+  HealthParams,
+  HealthReport,
   Hook,
   HookEvent,
   ListBarcodesParams,
@@ -369,6 +371,25 @@ export class Codes extends Resource {
       () => ({
         method: "GET",
         path: `/codes/${id(codeId)}/scans`,
+        query: { ...params },
+        read: "data",
+      }),
+      options
+    );
+  }
+
+  /**
+   * The workspace's live codes that won't work for someone scanning them,
+   * the worst first (`GET /health`): the dashboard's Health page as data.
+   */
+  health(
+    params: HealthParams = {},
+    options?: RequestOptions
+  ): Promise<HealthReport> {
+    return this.send(
+      () => ({
+        method: "GET",
+        path: "/health",
         query: { ...params },
         read: "data",
       }),

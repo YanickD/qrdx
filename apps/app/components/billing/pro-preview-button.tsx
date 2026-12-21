@@ -11,7 +11,6 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { type ComponentProps, useEffect, useState } from "react";
 import { useLocaleRouter } from "@/components/i18n/locale-link";
 import type { KnownCheckoutSurface } from "@/lib/checkout-surface";
-import { FREEZE_EFFECTIVE_DATE_LABEL } from "@/lib/freeze/rule";
 import {
   SUBSCRIPTION_STATUS_QUERY_KEY,
   useSubscription,
@@ -248,12 +247,14 @@ export function ProPreviewNote({
 
 function PreviewNote({ className }: { className?: string }) {
   const t = useTranslations("nav.proPreview.preview");
+  const month = useTrialPrice("month");
+  const year = useTrialPrice("year");
   return (
     <div className={cn(NOTE_CLASS, className)}>
-      <p className="text-muted-foreground text-xs">{t("note")}</p>
-      <p className={QUIET_LINE_CLASS}>
-        {t("whenItEnds", { freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL })}
+      <p className="text-muted-foreground text-xs">
+        {month && year ? t("note", { month, year }) : t("noteNoPrice")}
       </p>
+      <p className={QUIET_LINE_CLASS}>{t("whenItEnds")}</p>
     </div>
   );
 }
@@ -281,9 +282,7 @@ function TrialNote({
             })
           : t("noteNoPrice", { reminderDays: PRO_TRIAL_REMINDER_DAYS })}
       </p>
-      <p className={QUIET_LINE_CLASS}>
-        {t("whenItEnds", { freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL })}
-      </p>
+      <p className={QUIET_LINE_CLASS}>{t("whenItEnds")}</p>
     </div>
   );
 }

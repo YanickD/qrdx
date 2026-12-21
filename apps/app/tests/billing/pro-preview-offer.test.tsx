@@ -323,7 +323,7 @@ describe("the copy", () => {
     expect(en.nav.proPreview.note).toContain("{price}");
     expect(en.nav.proPreview.whenItEnds).toContain("you move to Free");
     expect(en.nav.proPreview.whenItEnds).toContain("codes keep redirecting");
-    expect(en.nav.proPreview.whenItEnds).toContain("{freezeFromDate}");
+    expect(en.nav.proPreview.whenItEnds).not.toContain("{freezeFromDate}");
     expect(en.nav.proPreview.whenItEnds).toContain("frozen");
     expect(en.nav.proPreview.whenItEnds).toContain("choose which to keep");
     expect(en.nav.proPreview.whenItEnds).toContain("stay at Free's allowance");
@@ -333,17 +333,23 @@ describe("the copy", () => {
   });
 
   it("the preview at the wall says what it is and promises nothing else", () => {
-    const { note, whenItEnds, started, errors } = en.nav.proPreview.preview;
-    // No card, nothing charged: no price, no cancelling, no reminder.
-    expect(note).toBe("No card needed, and nothing is charged when it ends.");
+    const { note, noteNoPrice, whenItEnds, started, errors } =
+      en.nav.proPreview.preview;
+    // No card, nothing charged during the preview; the price after it is named.
+    expect(note).toContain(
+      "No card needed, and nothing is charged when it ends.",
+    );
+    expect(note).toContain("{month}");
+    expect(note).toContain("{year}");
+    expect(noteNoPrice).toContain("$5 a month or $48 a year");
     for (const text of [note, whenItEnds, started]) {
-      expect(text).not.toMatch(/\{price\}|Manage billing|reminder|trial/i);
+      expect(text).not.toMatch(/Manage billing|reminder|trial/i);
     }
     // How it ends: Free again, codes keep redirecting and recording scans,
     // the ones over Free's limit frozen until an upgrade or a choice.
     expect(whenItEnds).toContain("you move to Free");
     expect(whenItEnds).toContain("codes keep redirecting");
-    expect(whenItEnds).toContain("{freezeFromDate}");
+    expect(whenItEnds).not.toContain("{freezeFromDate}");
     expect(whenItEnds).toContain("codes over Free's limit are frozen");
     expect(whenItEnds).toContain("until you upgrade or choose which to keep");
     expect(whenItEnds).toContain("keep recording scans");

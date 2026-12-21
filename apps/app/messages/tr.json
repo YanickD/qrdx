@@ -236,7 +236,7 @@
       "start": "Pro’yu {days, number} gün ücretsiz deneyin",
       "note": "Kart gereklidir. Deneme süresinden sonra, bitmeden önce Manage billing bölümünden iptal etmezseniz Pro {interval, select, year {yılda {price}} other {ayda {price}}} olarak ücretlendirilir ve bitmesinden {reminderDays, number} gün önce bir hatırlatma e-postası alırsınız.",
       "noteNoPrice": "Kart gereklidir. Deneme süresinden sonra, bitmeden önce Manage billing bölümünden iptal etmezseniz Pro’nun ücreti tahsil edilir ve bitmesinden {reminderDays, number} gün önce bir hatırlatma e-postası alırsınız.",
-      "whenItEnds": "Deneme süresince yapay zeka sanatı ve yapay zeka sohbeti Ücretsiz planın kullanım hakkıyla sınırlı kalır. İptal ederseniz Ücretsiz plana geçersiniz ve kodlarınız yönlendirmeye devam eder; {freezeFromDate} tarihinden itibaren Ücretsiz planın sınırını aşan kodlar, planınızı yükseltene veya hangilerini tutacağınızı seçene kadar dondurulur: taramaları kaydetmeye devam ederler, ancak bu taramaları görmek için yükseltme gerekir.",
+      "whenItEnds": "Deneme süresi boyunca yapay zekâ sanatı ve yapay zekâ sohbeti Ücretsiz plandaki kotada kalır. İptal ederseniz Ücretsiz plana geçersiniz ve kodlarınız yönlendirmeye devam eder; Ücretsiz planın sınırını aşan kodlar, yükseltme yapana ya da hangilerini tutacağınızı seçene kadar dondurulur: taramaları kaydetmeye devam ederler, ancak bu taramaları görmek için yükseltme gerekir.",
       "started": "Pro denemeniz {date} tarihine kadar sürer. Sonrasında, o tarihten önce Manage billing bölümünden iptal etmezseniz {interval, select, year {yılda {price}} other {ayda {price}}} ücretlendirilirsiniz.",
       "errors": {
         "alreadyUsed": "Bu hesap daha önce ücretsiz deneme, Pro önizlemesi ya da abonelik kullandığı için deneme başlatamaz. Yine de Pro’ya yükseltebilirsiniz.",
@@ -247,13 +247,13 @@
         "failed": "Ödeme sayfası açılmadı. Birazdan tekrar deneyin."
       },
       "preview": {
-        "note": "Kart gerekmez ve süre bittiğinde hiçbir ücret alınmaz.",
-        "whenItEnds": "Önizleme sona erdiğinde Ücretsiz plana geçersiniz ve kodlarınız yönlendirmeye devam eder; {freezeFromDate} tarihinden itibaren Ücretsiz planın sınırını aşan kodlar, yükseltme yapana ya da hangilerini tutacağınızı seçene kadar dondurulmuş olur: tarama kaydetmeye devam ederler, ancak bu taramaları görmek için yükseltme gerekir. Önizleme sırasında yapay zekâ ile sanat ve yapay zekâ sohbeti Ücretsiz planın kotasında kalır.",
+        "note": "Kart gerekmez ve süre bitince ücret alınmaz. Sonra Pro’da kalırsanız ayda {month} veya yılda {year} olur.",
+        "whenItEnds": "Önizleme sona erdiğinde Ücretsiz plana geçersiniz ve kodlarınız yönlendirmeye devam eder; Ücretsiz planın sınırını aşan kodlar, yükseltme yapana ya da hangilerini tutacağınızı seçene kadar dondurulur: taramaları kaydetmeye devam ederler, ancak bu taramaları görmek için yükseltme gerekir. Önizleme boyunca yapay zekâ sanatı ve yapay zekâ sohbeti Ücretsiz plandaki kotada kalır.",
         "started": "Pro denemeniz {date} tarihine kadar açık.",
         "errors": {
           "alreadyUsed": "Pro denemenizi zaten kullandınız.",
           "notEligible": "Pro denemesi, daha önce aboneliği olmamış hesaplar içindir.",
-          "notAtLimit": "Pro önizlemesi, ödeme yaptığınız bir çalışma alanı dinamik QR kod sınırına ulaştığında başlar. Hiçbiri ulaşmadığı için hiçbir şey başlatılmadı.",
+          "notAtLimit": "Pro önizlemesi, Ücretsiz hesabın dinamik QR kod sınırına ulaştığında başlar. Henüz ulaşmadığı için hiçbir şey başlatılmadı.",
           "unavailable": "Pro denemesi şu anda burada kullanılamıyor.",
           "signIn": "Pro denemesini başlatmak için giriş yapın.",
           "rateLimited": "Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.",
@@ -1844,9 +1844,9 @@
         "scale": "Ölçek",
         "transparentBackground": "Şeffaf arka plan",
         "makeManyFromACsv": "Bu stille bir CSV’den çok sayıda oluşturun",
-        "nudgeDynamic": "Baskıdan sonra bağlantıyı değiştirmeniz veya taramaları saymanız mı gerekiyor? Ücretsiz bir hesapla dinamik yapın ve yeniden indirin. Planınıza ne olursa olsun çalışmaya devam eder.",
-        "nudgeDynamicCta": "Dinamik yap",
-        "nudgeSave": "Bu tasarımı ücretsiz bir hesaba kaydedin ve her cihazda kullanın.",
+        "nudgeDynamic": "İndirmeniz ücretsiz ve filigransız. Ücretsiz bir hesap bu tasarımı kaydedebilir ve düzenleyip izleyebileceğiniz dinamik bir koda dönüştürebilir. Ücretsiz plan {dynamic, number} dinamik kod, {pages, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} ve sınırsız statik kod içerir.",
+        "nudgeDynamicCta": "Kaydet ve taramaları izle",
+        "nudgeSave": "İndirmeniz ücretsiz ve filigransız. Ücretsiz bir hesap bu tasarımı her cihazda saklar. Ücretsiz plan {dynamic, number} dinamik kod, {pages, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} ve sınırsız statik kod içerir.",
         "nudgeSaveCta": "Tasarımı kaydet",
         "scannedFromAbout": "Yaklaşık şu mesafeden taranır",
         "setsTheCodeWidthBelow": "Aşağıdaki kod genişliğini belirler.",
@@ -7308,7 +7308,7 @@
           "link": "Bağlantı",
           "hostedPage": "Barındırılan sayfa",
           "usedLimitPagesValue": "{used, number} / {limit, number} sayfa ({value})",
-          "yourPlanIncludesLimitHosted": "Planınız {limit, number} barındırılan sayfa içerir. Mevcut sayfalar çalışmaya devam eder.",
+          "yourPlanIncludesLimitHosted": "Planınız {limit, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} içerir. Mevcut sayfalar çalışmaya devam eder.",
           "upgradeForUnlimited": "Sınırsız için yükseltin",
           "nameOptionalOnlyYouSee": "Ad <span>(isteğe bağlı, yalnızca siz görürsünüz)</span>",
           "upgrade": "Yükselt",
@@ -7711,7 +7711,7 @@
           "editPage": "Sayfayı düzenle",
           "shortLinkCopied": "Kısa bağlantı kopyalandı",
           "couldntCopyTheLink": "Bağlantı kopyalanamadı",
-          "meterNote": "Ücretsiz ve Pro sayfalarda küçük bir \"Made with QRdx\" alt bilgisi görünür; Business bunu kaldırır. Mevcut sayfalar her planda çalışmaya devam eder."
+          "meterNote": "Ücretsiz sayfalar küçük bir \"Made with QRdx\" alt bilgisi gösterir; Pro ve Business bunu kaldırır. Mevcut sayfalar her planda çalışmaya devam eder."
         },
         "pagesSelection": {
           "countSelected": "{count, number} seçildi",
@@ -7744,7 +7744,7 @@
           "title": "Marka",
           "footerLabel": "QRdx alt bilgisi yok (Business)",
           "footerHintOff": "Sayfanızda QRdx alt bilgisi yok.",
-          "footerHintBadge": "Ücretsiz ve Pro sayfaların altında küçük bir \"Made with QRdx\" bağlantısı görünür.",
+          "footerHintBadge": "Ücretsiz sayfalar altta küçük bir \"Made with QRdx\" bağlantısı gösterir. Pro ve Business bunu kaldırır.",
           "footerHintKept": "Pro planınızda korunuyor: aboneliğiniz bunun Business kapsamına girmesinden önce başladı.",
           "removeFooter": "Alt bilgiyi Business ile kaldırın"
         },
@@ -8778,7 +8778,7 @@
             "proPreview": {
               "title": "Pro deneme",
               "endsOn": "Bitiş: {date}.",
-              "whenItEnds": "Sona erdiğinde kodlarınız yönlendirmeye devam eder ve yeni öğeler yeniden Ücretsiz plan sınırlarına sayılır. {freezeFromDate} tarihinden itibaren, sona erdiğinde Ücretsiz planın içerdiğinden fazla etkin kodunuz varsa yalnızca o kadarı analizleriyle birlikte düzenlenebilir kalır, kalanlar ücretli bir plan sona erdiğinde olduğu gibi dondurulur: taramaları kaydetmeye devam ederler ve bu taramaları görmek için yükseltme gerekir. Deneme süresince yapay zeka sanatı ve yapay zeka sohbeti Ücretsiz plan kotasında kalır.",
+              "whenItEnds": "Sona erdiğinde kodlarınız yönlendirmeye devam eder ve yeni oluşturduklarınız yeniden Ücretsiz planın sınırlarına sayılır. Sona erdiğinde Ücretsiz planın içerdiğinden daha fazla etkin kodunuz varsa, yalnızca o kadarı analizleriyle birlikte düzenlenebilir kalır; geri kalanlar, ücretli bir plan bittiğinde olduğu gibi dondurulmuş olur: tarama kaydetmeye devam ederler, ancak bu taramaları görmek için yükseltme yapmanız gerekir. Deneme süresince yapay zekâ sanatı ve yapay zekâ sohbeti Ücretsiz planın kullanım hakkıyla sınırlı kalır.",
               "buyToKeep": "Bundan sonra Pro’yu korumak için buradan satın alın."
             },
             "teamPlan": "Bu çalışma alanının planı, bir sahibin veya faturalandırma üyesinin aboneliğinden gelir.",

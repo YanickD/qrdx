@@ -50,6 +50,7 @@ import {
   updateBarcodeSchema,
 } from "@/lib/barcodes/schema";
 import { WEBHOOK_EVENTS, type WebhookEvent } from "@/lib/events/types";
+import { healthQuerySchema } from "@/lib/health/query";
 import { baseUrl } from "@/lib/metadata";
 import { OAUTH_SCOPE_INFO, OAUTH_SCOPES } from "@/lib/oauth-scopes";
 import {
@@ -80,6 +81,7 @@ import {
   communityListResponseSchema,
   conversionResponseSchema,
   errorSchema,
+  healthResponseSchema,
   hookCreatedResponseSchema,
   hookListResponseSchema,
   hookResponseSchema,
@@ -522,6 +524,11 @@ const exampleCode = {
   updatedAt: EXAMPLE_TIME,
   organizationId: null,
   preciseLocation: false,
+  linkPreview: {
+    title: "Spring menu",
+    description: "Seasonal dishes, served until June",
+    image: "https://example.com/spring-menu.png",
+  },
   frozen: false,
 };
 
@@ -1033,7 +1040,9 @@ Send only the fields to change. \`archived: true\` stops redirects and frees a p
 
 To change what a printed code opens, send \`kind\`. \`"kind": "page"\` with \`page\` makes a hosted page from a template (or from the \`content\` you send) and points the code at it; with \`pageId\` it opens a page the workspace already has, such as one it opened before. \`"kind": "redirect"\` with \`destinationUrl\` makes it a website link again. The short link, scans, design and link controls stay. A page the code stops opening stays in the workspace, and counts toward the plan's hosted pages until it's deleted. Routing, A/B tests, UTM parameters and conversion tracking only apply to website links, and tracking pixels only to hosted pages: they're kept and apply again after switching back.
 
-\`preciseLocation: true\` asks scanners for their precise location (Pro and Business), see [Precise location and geofencing](${docs("precise-location")}).`,
+\`preciseLocation: true\` asks scanners for their precise location (Pro and Business), see [Precise location and geofencing](${docs("precise-location")}).
+
+\`linkPreview\` sets the card chat and social apps show when the short link is shared (title up to 70 characters, description up to 200, an https image link); \`null\` clears it. See [Link previews](${docs("link-previews")}).`,
         requestBody: {
           required: true,
           content: {
@@ -1191,6 +1200,76 @@ A code frozen over Free's limit of active codes (\`frozen\` is true on the code)
             "CODE_FROZEN",
             "NOT_FOUND",
           ]),
+        },
+      },
+    },
+
+    "/health": {
+      get: {
+        operationId: "getCodeHealth",
+        summary: "Find codes that won't work",
+        tags: ["Codes"],
+        security: security("codes:read"),
+        description: `The workspace's live codes that won't work for someone scanning them, the worst and most scanned first. On every plan.
+
+The dashboard's Health page as data. The checks: the destination answers an error, can't be reached, loops or lands on a QRdx code that's off (from QRdx's last check of it, about once a day; this request never visits a destination); the custom domain didn't point to QRdx at its last check; the hosted page was deleted or never published; the schedule or scan limit ended while people still scan the code, or ends soon; a code with real traffic got no scans for 7 days. Each issue has a \`severity\`, a \`message\`, its \`scans30d\` and the dashboard link that fixes it. Codes paused by their owner are listed in \`paused\` and never counted as issues; archived and deleted codes aren't checked. More in [Code health](${docs("code-health")}).`,
+        parameters: c.parameters(healthQuerySchema, "query", {
+          type: "Only issues of this type",
+          severity: "Only issues of this severity",
+          limit: "Most issues to return (1–500, default 100)",
+        }),
+        responses: {
+          "200": json(
+            "The workspace's issues",
+            c.schema(healthResponseSchema),
+            {
+              health: {
+                data: {
+                  generatedAt: "2026-01-12T09:30:00.000Z",
+                  summary: {
+                    codes: 14,
+                    healthy: 12,
+                    healthyShare: 0.8571,
+                    issues: { critical: 1, warning: 1, review: 0 },
+                    paused: 1,
+                    destinations: {
+                      available: true,
+                      checked: 11,
+                      unchecked: 0,
+                      lastCheckedAt: "2026-01-12T06:12:40.000Z",
+                    },
+                  },
+                  total: 2,
+                  issues: [
+                    {
+                      codeId: exampleCode.id,
+                      title: "Table menu",
+                      shortLink: "https://qrdx.dev/menu",
+                      type: "destination",
+                      reason: "not-found",
+                      severity: "critical",
+                      message: "The destination page doesn't exist (404).",
+                      detail: {
+                        status: 404,
+                        host: "example.com",
+                        checkedAt: "2026-01-12T06:12:40.000Z",
+                        failures: 1,
+                      },
+                      scans30d: 412,
+                      fix: {
+                        action: "edit-destination",
+                        label: "Edit destination",
+                        url: `${SITE}/dashboard/harbor-lane/codes/${exampleCode.id}`,
+                      },
+                    },
+                  ],
+                  paused: [],
+                  url: `${SITE}/dashboard/harbor-lane/health`,
+                },
+              },
+            },
+          ),
+          ...errorResponses(c, [...AUTH_ERRORS, "VALIDATION_ERROR"]),
         },
       },
     },

@@ -13,10 +13,10 @@ public sealed class OperationsTests
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
     [Fact]
-    public void The_document_has_30_operations_and_each_has_a_call()
+    public void The_document_has_31_operations_and_each_has_a_call()
     {
         var documented = OpenApi.Document.Operations.Select(operation => operation.Id).OrderBy(id => id, StringComparer.Ordinal).ToList();
-        Assert.Equal(30, documented.Count);
+        Assert.Equal(31, documented.Count);
         Assert.Equal(documented, Calls.ByOperation.Keys.OrderBy(id => id, StringComparer.Ordinal).ToList());
     }
 
@@ -149,6 +149,23 @@ public sealed class OperationsTests
     }
 
     [Fact]
+    public async Task Link_previews_are_sent_on_create_and_update_and_null_removes_one()
+    {
+        var mock = new MockApi();
+        using var client = MockApi.Client(mock);
+        var preview = new LinkPreview { Title = "Menu", Image = "https://example.com/card.png" };
+
+        await client.Codes.CreateAsync(new CodeInput { DestinationUrl = "https://example.com", LinkPreview = preview }, cancellationToken: Ct);
+        await client.Codes.UpdateAsync("cmc1code", new CodeUpdate { LinkPreview = preview }, Ct);
+        await client.Codes.UpdateAsync("cmc1code", new CodeUpdate { LinkPreview = null }, Ct);
+
+        var requests = mock.Requests;
+        Assert.Equal("""{"destinationUrl":"https://example.com","linkPreview":{"title":"Menu","image":"https://example.com/card.png"}}""", requests[0].Body);
+        Assert.Equal("""{"linkPreview":{"title":"Menu","description":null,"image":"https://example.com/card.png"}}""", requests[1].Body);
+        Assert.Equal("""{"linkPreview":null}""", requests[2].Body);
+    }
+
+    [Fact]
     public async Task An_update_with_nothing_to_change_fails_before_sending()
     {
         var mock = new MockApi();
@@ -271,5 +288,26 @@ public sealed class OperationsTests
         await client.Community.GetAsync("theme:bistro-ink", Ct);
 
         Assert.Equal("/community/items/theme:bistro-ink", Assert.Single(mock.Requests).Path.Replace("%3A", ":"));
+    }
+
+    [Fact]
+    public async Task Health_sends_its_filters_and_reads_the_typed_values()
+    {
+        var mock = new MockApi();
+        using var client = MockApi.Client(mock);
+
+        var report = await client.Codes.HealthAsync(new HealthOptions { Type = HealthIssueType.ScanLimit, Severity = HealthSeverity.Warning, Limit = 500 }, Ct);
+
+        var request = Assert.Single(mock.Requests);
+        Assert.Equal("scan-limit", request.QueryValue("type"));
+        Assert.Equal("warning", request.QueryValue("severity"));
+        Assert.Equal("500", request.QueryValue("limit"));
+        var issue = Assert.Single(report.Issues);
+        Assert.Equal(HealthReason.NotFound, issue.Reason);
+        Assert.Equal(HealthSeverity.Critical, issue.Severity);
+        Assert.Equal(HealthFixAction.EditDestination, issue.Fix.Action);
+        Assert.Equal(404, issue.Detail.Status);
+        Assert.Null(issue.Detail.Domain);
+        Assert.True(report.Summary.Destinations.Available);
     }
 }

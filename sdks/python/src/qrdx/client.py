@@ -38,8 +38,12 @@ from .types import (
     Conversion,
     CreatedHook,
     Deleted,
+    HealthIssueType,
+    HealthReport,
+    HealthSeverity,
     Hook,
     HookEvent,
+    LinkPreview,
     PathAlias,
     Profile,
     QRImageFormat,
@@ -218,15 +222,20 @@ class Codes(_Resource):
         style: Mapping[str, Any] | None = UNSET,
         domain_id: str | None = UNSET,
         slug: str | None = UNSET,
+        link_preview: LinkPreview | Mapping[str, Any] | None = UNSET,
         idempotency_key: str | None = None,
     ) -> Code:
         """Creates a dynamic code (``POST /codes``). Its ``shortLink`` is what the QR code encodes.
 
-        Each call sends an ``Idempotency-Key`` (``idempotency_key``, or a new
-        UUID), so a retry after a timeout returns the code the first try made.
+        ``link_preview`` is the card chat and social apps show when the short
+        link is shared (``title``, ``description``, ``image``). Each call sends
+        an ``Idempotency-Key`` (``idempotency_key``, or a new UUID), so a retry
+        after a timeout returns the code the first try made.
         """
         return self._send(
-            _api.create_code(destination_url, title, style, domain_id, slug, idempotency_key)
+            _api.create_code(
+                destination_url, title, style, domain_id, slug, idempotency_key, link_preview
+            )
         )
 
     def create_many(
@@ -259,19 +268,24 @@ class Codes(_Resource):
         style: Mapping[str, Any] = UNSET,
         domain_id: str | None = UNSET,
         slug: str = UNSET,
+        link_preview: LinkPreview | Mapping[str, Any] | None = UNSET,
         archived: bool = UNSET,
         kind: str = UNSET,
         page_id: str = UNSET,
         page: Mapping[str, Any] = UNSET,
         precise_location: bool = UNSET,
     ) -> Code:
-        """Changes a code (``PATCH /codes/{id}``): only the fields you pass are sent."""
+        """Changes a code (``PATCH /codes/{id}``): only the fields you pass are sent.
+
+        ``link_preview`` replaces the whole card; None removes it.
+        """
         fields = _api.fields(
             destinationUrl=destination_url,
             title=title,
             style=style,
             domainId=domain_id,
             slug=slug,
+            linkPreview=link_preview,
             archived=archived,
             kind=kind,
             pageId=page_id,
@@ -293,6 +307,18 @@ class Codes(_Resource):
     ) -> ScanAnalytics:
         """Scan analytics for a range (``GET /codes/{id}/scans``); ``limit`` > 0 adds individual scans."""
         return self._send(_api.code_scans(code_id, range, limit, before))
+
+    def health(
+        self,
+        *,
+        type: HealthIssueType | None = None,
+        severity: HealthSeverity | None = None,
+        limit: int | None = None,
+    ) -> HealthReport:
+        """The workspace's live codes that won't work for someone scanning them, the
+        worst and most scanned first (``GET /health``), from QRdx's last checks: the
+        request never visits a destination. ``limit`` is 1 to 500 (100 by default)."""
+        return self._send(_api.code_health(type, severity, limit))
 
     def iter_scan_events(
         self, code_id: str, *, range: ScanRange | None = None, page_size: int = 500

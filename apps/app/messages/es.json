@@ -236,7 +236,7 @@
       "start": "Prueba Pro gratis durante {days, number} días",
       "note": "Se necesita una tarjeta. Después de la prueba, Pro cuesta {interval, select, year {{price} al año} other {{price} al mes}} salvo que canceles en Manage billing antes de que termine, y recibirás un correo de recordatorio {reminderDays, number} días antes.",
       "noteNoPrice": "Se necesita una tarjeta. Después de la prueba, se cobra el precio de Pro salvo que canceles en Manage billing antes de que termine, y recibirás un correo de recordatorio {reminderDays, number} días antes.",
-      "whenItEnds": "El arte con IA y el chat con IA se mantienen en la cuota de Gratis durante la prueba. Si cancelas, pasas a Gratis y tus códigos siguen redirigiendo; desde el {freezeFromDate}, los códigos que superen el límite de Gratis quedan congelados hasta que mejores tu plan o elijas cuáles conservar: siguen registrando escaneos, y para ver esos escaneos necesitas mejorar tu plan.",
+      "whenItEnds": "El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba. Si cancelas, pasas a Gratis y tus códigos siguen redirigiendo; los códigos que superen el límite de Gratis quedan congelados hasta que actualices o elijas cuáles conservar: siguen registrando escaneos, y para ver esos escaneos necesitas actualizar.",
       "started": "Tu prueba de Pro dura hasta el {date}. Después, {interval, select, year {{price} al año} other {{price} al mes}}, salvo que canceles en Manage billing antes.",
       "errors": {
         "alreadyUsed": "Esta cuenta ya ha tenido una prueba gratuita, una vista previa de Pro o una suscripción, así que no puede iniciar una prueba. Aún puedes mejorar a Pro.",
@@ -247,13 +247,13 @@
         "failed": "No se abrió el pago. Inténtalo de nuevo en un momento."
       },
       "preview": {
-        "note": "No necesitas tarjeta y no se cobra nada cuando termina.",
-        "whenItEnds": "Cuando termine la vista previa pasarás al plan Gratis y tus códigos seguirán redirigiendo; a partir del {freezeFromDate}, los códigos que superen el límite del plan Gratis quedarán congelados hasta que mejores el plan o elijas cuáles conservar: seguirán registrando escaneos, y para verlos necesitas mejorar el plan. El arte con IA y el chat con IA se mantienen en el cupo del plan Gratis durante la vista previa.",
+        "note": "No hace falta tarjeta y no se cobra nada cuando termina. Si te quedas en Pro después, son {month} al mes o {year} al año.",
+        "whenItEnds": "Cuando termine la vista previa pasarás a Gratis y tus códigos seguirán redirigiendo; los códigos que superen el límite de Gratis quedan congelados hasta que actualices o elijas cuáles conservar: siguen registrando escaneos, y para ver esos escaneos necesitas actualizar. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la vista previa.",
         "started": "Tu prueba de Pro está activa hasta el {date}.",
         "errors": {
           "alreadyUsed": "Ya usaste tu prueba de Pro.",
           "notEligible": "La prueba de Pro es para cuentas que nunca han tenido una suscripción.",
-          "notAtLimit": "La vista previa de Pro empieza cuando un espacio de trabajo por el que pagas alcanza su límite de códigos QR dinámicos. Ninguno lo ha alcanzado, así que no se inició nada.",
+          "notAtLimit": "La vista previa de Pro empieza cuando tu cuenta gratuita ha alcanzado el límite de códigos QR dinámicos. No lo ha alcanzado, así que no se inició nada.",
           "unavailable": "La prueba de Pro no está disponible aquí en este momento.",
           "signIn": "Inicia sesión para empezar una prueba de Pro.",
           "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
@@ -1844,9 +1844,9 @@
         "scale": "Escala",
         "transparentBackground": "Fondo transparente",
         "makeManyFromACsv": "Crea muchos desde un CSV con este estilo",
-        "nudgeDynamic": "¿Necesitas cambiar el enlace después de imprimir o contar escaneos? Hazlo dinámico con una cuenta gratuita y vuelve a descargarlo. Seguirá funcionando pase lo que pase con tu plan.",
-        "nudgeDynamicCta": "Hazlo dinámico",
-        "nudgeSave": "Guarda este diseño en una cuenta gratuita y úsalo en cualquier dispositivo.",
+        "nudgeDynamic": "Tu descarga es gratis y sin marca de agua. Una cuenta gratuita puede guardar este diseño y convertirlo en un código dinámico que puedes editar y seguir. Gratis incluye {dynamic, number} códigos dinámicos, {pages, plural, one {# página alojada} other {# páginas alojadas}} y códigos estáticos ilimitados.",
+        "nudgeDynamicCta": "Guardar y seguir escaneos",
+        "nudgeSave": "Tu descarga es gratis y sin marca de agua. Una cuenta gratuita guarda este diseño en todos tus dispositivos. Gratis incluye {dynamic, number} códigos dinámicos, {pages, plural, one {# página alojada} other {# páginas alojadas}} y códigos estáticos ilimitados.",
         "nudgeSaveCta": "Guardar diseño",
         "scannedFromAbout": "Se escanea desde unos",
         "setsTheCodeWidthBelow": "Define el ancho del código abajo.",
@@ -7308,7 +7308,7 @@
           "link": "Enlace",
           "hostedPage": "Página alojada",
           "usedLimitPagesValue": "{used, number} / {limit, number} páginas ({value})",
-          "yourPlanIncludesLimitHosted": "Tu plan incluye {limit, number} páginas alojadas. Las páginas existentes siguen funcionando.",
+          "yourPlanIncludesLimitHosted": "Tu plan incluye {limit, plural, one {# página alojada} other {# páginas alojadas}}. Las páginas existentes siguen funcionando.",
           "upgradeForUnlimited": "Mejora para tener ilimitadas",
           "nameOptionalOnlyYouSee": "Nombre <span>(opcional, solo tú lo ves)</span>",
           "upgrade": "Mejorar",
@@ -7711,7 +7711,7 @@
           "editPage": "Editar página",
           "shortLinkCopied": "Enlace corto copiado",
           "couldntCopyTheLink": "No se pudo copiar el enlace",
-          "meterNote": "Las páginas Gratis y Pro muestran un pequeño pie de página «Made with QRdx»; Business lo elimina. Las páginas existentes siguen funcionando en todos los planes."
+          "meterNote": "Las páginas Gratis muestran un pequeño pie «Made with QRdx»; Pro y Business lo quitan. Las páginas existentes siguen funcionando en todos los planes."
         },
         "pagesSelection": {
           "countSelected": "{count, number} seleccionados",
@@ -7744,7 +7744,7 @@
           "title": "Marca",
           "footerLabel": "Sin pie de QRdx (Business)",
           "footerHintOff": "Tu página no tiene el pie de QRdx.",
-          "footerHintBadge": "Las páginas Gratis y Pro muestran un pequeño enlace «Made with QRdx» al final.",
+          "footerHintBadge": "Las páginas Gratis muestran un pequeño enlace «Made with QRdx» al final. Pro y Business lo quitan.",
           "footerHintKept": "Se mantiene en tu plan Pro: tu suscripción empezó antes de que esto pasara a formar parte de Business.",
           "removeFooter": "Quita el pie con Business"
         },
@@ -8778,7 +8778,7 @@
             "proPreview": {
               "title": "Prueba Pro",
               "endsOn": "Termina el {date}.",
-              "whenItEnds": "Cuando termine, tus códigos seguirán redirigiendo y lo nuevo volverá a contar para los límites de Gratis. A partir del {freezeFromDate}, si tienes más códigos activos de los que incluye Gratis cuando termine, solo esa cantidad seguirá siendo editable, con sus analíticas, y el resto quedará congelado, igual que cuando termina un plan de pago: seguirán registrando escaneos, y para ver esos escaneos hay que mejorar el plan. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba.",
+              "whenItEnds": "Cuando termine, tus códigos seguirán redirigiendo y lo nuevo volverá a contar para los límites del plan Gratis. Si al terminar tienes más códigos activos de los que incluye Gratis, solo ese número seguirá siendo editable, con sus analíticas, y el resto quedará congelado, como cuando termina un plan de pago: seguirán registrando escaneos, y para ver esos escaneos hace falta mejorar de plan. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba.",
               "buyToKeep": "Para conservar Pro después, cómpralo aquí."
             },
             "teamPlan": "El plan de este espacio de trabajo procede de la suscripción de un propietario o de un miembro de facturación.",
