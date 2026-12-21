@@ -124,7 +124,7 @@ export type NavMenu =
   | { id: "product"; cards: ProductCard[] }
   | { id: Exclude<MenuId, "product">; columns: NavColumn[]; strip: NavStrip[] };
 
-/** The 3D QR scenes page (/qr-scenes) is new until the end of January 2027. */
+/** The 3D QR scenes page (/playground/scenes) is new until the end of January 2027. */
 const QR_SCENES_NEW_UNTIL: NewUntil = "2027-01-31";
 
 export const PRODUCT_CARDS: ProductCard[] = [
@@ -138,7 +138,7 @@ export const PRODUCT_CARDS: ProductCard[] = [
   { key: "aiArt", href: "/ai/art", icon: MagicStar, art: "art" },
   {
     key: "qrScenes",
-    href: "/qr-scenes",
+    href: "/playground/scenes",
     icon: I3DRotate,
     art: "scenes",
     newUntil: QR_SCENES_NEW_UNTIL,
@@ -387,7 +387,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { key: "aiArt", href: "/ai/art" },
       {
         key: "qrScenes",
-        href: "/qr-scenes",
+        href: "/playground/scenes",
         newUntil: QR_SCENES_NEW_UNTIL,
       },
       { key: "aiThemes", href: "/ai" },

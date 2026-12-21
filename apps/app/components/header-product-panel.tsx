@@ -241,8 +241,8 @@ function ArtArt() {
 
 // ── 3D QR scenes: a still of a scene at an angle ───────────────────────────
 
-/** One of /qr-scenes' example stills (public/images/qr-scenes). */
-const SCENE_STILL = "/images/qr-scenes/towers-example.webp";
+/** One of the 3D scenes' example stills (public/images/qr-scenes). */
+const SCENE_STILL = "/images/qr-scenes/seasons-example.webp";
 
 function ScenesArt() {
   return (
