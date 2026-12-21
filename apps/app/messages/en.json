@@ -2048,7 +2048,7 @@
       },
       "west-bengal": {
         "name": "Bengal courtyard",
-        "line": "A floor painting seen from above, drawn with the code's own squares in one colour family, the light squares pale floor: white on a red round floor, a ring of eight petals with a flower of eight more inside it and a terracotta pavilion at its centre, a tram of two cars on its track along the near edge and hibiscus flowers round the floor; at an angle the pavilion's roof bows up to its ridge and droops to its corners over open eaves."
+        "line": "A Bengal courtyard. From straight above it is a plain code: the squares under the round floor in the look's colour, the rest in the ground's. At an angle it is a grassy yard, and a round red floor a step up in its middle carries a white alpana: a lotus at its heart, a ring of pointed leaves with curls between them, a scalloped edge and a band of the look's colour. Behind it stands a mud hut, cream over a red skirting, its door and shutters in the look's colour, with a bamboo verandah under a tiled roof that bows up to its ridge and droops to its corners, and clay pots on its plinth. At the side a small pond with brick steps down to it holds lotus pads, pink lotuses and three white ducks, a coconut palm leaning over it; banana plants, two trees, hibiscus bushes and grass grow about. Along the near edge a yellow tram of two cars stands on its track under its wire. With motion on the tram rolls along its track and back, the ducks paddle round the pond, the water ripples and the palm sways. As it turns, the palm, the bananas and the trees shrink into their feet, the floor, the hut, the steps and the tram fold down, the grass, the painting and the water fade and every pad, flower, bush, tuft and leaf settles onto its square. Courtyard green, indigo, or pond teal."
       },
       "mumbai": {
         "name": "Mumbai sea front",
@@ -2692,7 +2692,8 @@
           "fine": "Fine border"
         },
         "west-bengal": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "mumbai": {
           "fine": "Fine border"

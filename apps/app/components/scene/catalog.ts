@@ -483,11 +483,11 @@ export const HERO_CHOICES = {
     },
   },
   "west-bengal": {
-    colours: ["leaf", "indigo", "plum", "teal", "mustard", "slate"],
-    frames: ["fine"],
+    colours: ["leaf", "indigo", "teal"],
+    frames: ["plain"],
     defaults: {
       colour: "leaf",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -645,7 +645,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "sunflower",
   "bengaluru",
   "delhi",
-  "west-bengal",
   "mumbai",
   "jaipur",
   "paris",
@@ -700,6 +699,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "gujarat",
   "tamil-nadu",
   "punjab",
+  "west-bengal",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 

@@ -27,7 +27,6 @@ import { rocketSubject } from "@/components/scene/scenes/rocket";
 import { sunflowerSubject } from "@/components/scene/scenes/sunflower";
 import { tokyoSubject } from "@/components/scene/scenes/tokyo";
 import { treasureIslandSubject } from "@/components/scene/scenes/treasure-island";
-import { westBengalSubject } from "@/components/scene/scenes/west-bengal";
 
 // The scenes paint textures on canvases; in node a blank canvas will do.
 beforeAll(() => {
@@ -44,7 +43,6 @@ const SUBJECTS: PixelSubject[] = [
   sunflowerSubject,
   bengaluruSubject,
   delhiSubject,
-  westBengalSubject,
   mumbaiSubject,
   jaipurSubject,
   parisSubject,
