@@ -149,6 +149,27 @@ const TEXT_OPTIONS: Record<string, ProviderOptionValues> = {
   google: { thinkingConfig: { includeThoughts: false, thinkingBudget: 128 } },
 };
 
+/**
+ * Text-call options for one task, by model creator, in place of that
+ * creator's TEXT_OPTIONS. Generate's scene spec on Gemini 3 Flash: the
+ * 128-token thinkingBudget isn't kept to. Most calls reason 0 tokens, but
+ * some reason 900 to 1,440 and reach the 1,500-token output cap, cutting the
+ * spec off after about 180 characters. A thinking level is kept to. On the
+ * same 10 tree descriptions (scripts/ai/scene-generate-eval.ts, 21 Dec
+ * 2026): the budget gave 6 usable first answers and a timeout; "low" gave 7
+ * and a timeout, with a median of 735 reasoning tokens; "minimal" gave 10 of
+ * 10 with 0 reasoning tokens on every call.
+ */
+const TASK_TEXT_OPTIONS: Partial<
+  Record<AITextTask, Record<string, ProviderOptionValues>>
+> = {
+  "scene-generation": {
+    google: {
+      thinkingConfig: { includeThoughts: false, thinkingLevel: "minimal" },
+    },
+  },
+};
+
 /** "anthropic" for "anthropic/claude-haiku-5.5". */
 export function creatorOf(model: string): string {
   const slash = model.indexOf("/");
@@ -186,7 +207,11 @@ export function textProviderOptions(
   task: AITextTask,
 ): Record<string, ProviderOptionValues> {
   const choice = AI_MODELS[task];
-  return providerOptionsFor(choice, TEXT_OPTIONS[creatorOf(choice.model)]);
+  const creator = creatorOf(choice.model);
+  return providerOptionsFor(
+    choice,
+    TASK_TEXT_OPTIONS[task]?.[creator] ?? TEXT_OPTIONS[creator],
+  );
 }
 
 export function artProviderOptions(

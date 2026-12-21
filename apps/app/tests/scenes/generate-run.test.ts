@@ -230,7 +230,7 @@ describe("POST /api/scenes/generate", () => {
     });
   });
 
-  it("asks the gateway for Google only, no prompt training, at most 1,500 output tokens, one call", async () => {
+  it("asks the gateway for Google only, no prompt training, minimal thinking, at most 1,500 output tokens, one call", async () => {
     gateway.respondWith(() => modelAnswer(FIR_ANSWER));
     expect((await generate()).status).toBe(200);
     expect(gateway.calls).toHaveLength(1);
@@ -238,7 +238,7 @@ describe("POST /api/scenes/generate", () => {
     expect(body.providerOptions).toEqual({
       gateway: { disallowPromptTraining: true, only: ["google", "vertex"] },
       google: {
-        thinkingConfig: { includeThoughts: false, thinkingBudget: 128 },
+        thinkingConfig: { includeThoughts: false, thinkingLevel: "minimal" },
       },
     });
     expect(body.maxOutputTokens).toBe(1500);

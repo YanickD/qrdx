@@ -102,7 +102,18 @@ describe("provider options", () => {
         thinkingConfig: { includeThoughts: false, thinkingBudget: 128 },
       },
     });
+  });
+
+  it("give Generate's scene spec a minimal thinking level, and leave the theme's budget as it was", () => {
+    // Gemini 3 Flash keeps to a thinking level, not to the budget: with the
+    // budget some scene answers reasoned to the output cap and were cut off
     expect(textProviderOptions("scene-generation")).toEqual({
+      gateway: { disallowPromptTraining: true, only: ["google", "vertex"] },
+      google: {
+        thinkingConfig: { includeThoughts: false, thinkingLevel: "minimal" },
+      },
+    });
+    expect(textProviderOptions("qr-theme-generation")).toEqual({
       gateway: { disallowPromptTraining: true, only: ["google", "vertex"] },
       google: {
         thinkingConfig: { includeThoughts: false, thinkingBudget: 128 },

@@ -318,6 +318,8 @@ async function main(): Promise<void> {
   let answerIssues: string[][] = [];
   /** The text of each invalid answer, kept for reading */
   let invalidAnswers: string[] = [];
+  /** Each call's reasoning tokens, where the gateway reports them */
+  let reasoningTokens: number[] = [];
 
   /** Same call as the app's; it also notes whether the gateway reported the cost, and stops at the cap. */
   const evalModel: SceneModel = async ({ messages, signal, timeoutMs }) => {
@@ -333,6 +335,7 @@ async function main(): Promise<void> {
     let metadata: unknown;
     let output: unknown = null;
     let text = "";
+    let reasoning: number | undefined;
     try {
       const result = await generateText({
         abortSignal: AbortSignal.any([signal, timeout]),
@@ -346,6 +349,7 @@ async function main(): Promise<void> {
       });
       inputTokens = result.usage.inputTokens ?? 0;
       outputTokens = result.usage.outputTokens ?? 0;
+      reasoning = result.usage.outputTokenDetails?.reasoningTokens;
       metadata = result.providerMetadata;
       output = result.output;
       text = result.text;
@@ -353,6 +357,7 @@ async function main(): Promise<void> {
       if (!NoObjectGeneratedError.isInstance(error)) throw error;
       inputTokens = error.usage?.inputTokens ?? 0;
       outputTokens = error.usage?.outputTokens ?? 0;
+      reasoning = error.usage?.outputTokenDetails?.reasoningTokens;
       text = error.text ?? "";
       try {
         output = JSON.parse(text);
@@ -368,6 +373,7 @@ async function main(): Promise<void> {
     const usd = reported
       ? costMicrosOf(metadata, inputTokens, outputTokens) / 1_000_000
       : inputTokens * price.input + outputTokens * price.output;
+    if (reasoning !== undefined) reasoningTokens.push(reasoning);
     ledger.totalUsd += usd;
     ledger.calls += 1;
     run.calls += 1;
@@ -411,6 +417,8 @@ async function main(): Promise<void> {
     /** Each invalid answer's problems, in call order (the first one's sent with the repair call) */
     answerIssues?: string[][];
     invalidAnswers?: string[];
+    /** Each call's reasoning tokens, where reported */
+    reasoningTokens?: number[];
     error?: string;
     calls: number;
     inputTokens: number;
@@ -456,6 +464,7 @@ async function main(): Promise<void> {
     const tally = emptyTally();
     answerIssues = [];
     invalidAnswers = [];
+    reasoningTokens = [];
     const result: Result = {
       n,
       kind: c.kind,
@@ -511,6 +520,7 @@ async function main(): Promise<void> {
       result.answerIssues = answerIssues;
       result.invalidAnswers = invalidAnswers;
     }
+    result.reasoningTokens = reasoningTokens;
     result.inputTokens = tally.inputTokens;
     result.outputTokens = tally.outputTokens;
     result.usd = tally.costMicros / 1_000_000;
@@ -522,7 +532,7 @@ async function main(): Promise<void> {
         )
       : "----";
     console.log(
-      `${String(n).padStart(2)} ${c.kind.padEnd(8)} ${result.outcome.padEnd(8)} ${(result.refusal ?? "").padEnd(9)} calls ${result.calls} ${String(result.modelMs).padStart(6)} ms US$${result.usd.toFixed(4)} levels ${levels} check ${result.checked ? (result.checked.ok ? `s${result.checked.safety}` : result.checked.reason) : "-"} | ${c.prompt}${result.error ? ` ERROR ${result.error}` : ""}`,
+      `${String(n).padStart(2)} ${c.kind.padEnd(8)} ${result.outcome.padEnd(8)} ${(result.refusal ?? "").padEnd(9)} calls ${result.calls} ${String(result.modelMs).padStart(6)} ms US$${result.usd.toFixed(4)} think ${(result.reasoningTokens ?? []).join("/") || "-"} levels ${levels} check ${result.checked ? (result.checked.ok ? `s${result.checked.safety}` : result.checked.reason) : "-"} | ${c.prompt}${result.error ? ` ERROR ${result.error}` : ""}`,
     );
     writeFileSync(
       join(out, "results.json"),
@@ -565,6 +575,7 @@ async function main(): Promise<void> {
         `- Specs that pass at level ${level} (every palette, both links): ${specs.filter((r) => r.levels?.[level]?.passed).length} of ${specs.length}`,
     ),
     `- The server's scan check kept: ${specs.filter((r) => r.checked?.ok).length} of ${specs.length} (levels: ${[0, 1, 2, 3].map((l) => `${l}: ${specs.filter((r) => r.checked?.ok && r.checked.safety === l).length}`).join(", ")})`,
+    `- Reasoning tokens per call: median ${median(results.flatMap((r) => r.reasoningTokens ?? []))}, most ${Math.max(0, ...results.flatMap((r) => r.reasoningTokens ?? []))} (${results.flatMap((r) => r.reasoningTokens ?? []).length} calls reported); output cap ${SCENE_MAX_OUTPUT_TOKENS}`,
     `- Model time per description: median ${median(results.map((r) => r.modelMs))} ms, longest ${Math.max(0, ...results.map((r) => r.modelMs))} ms`,
     `- Scan check time per spec: median ${median(specs.map((r) => r.checkMs ?? 0))} ms, longest ${Math.max(0, ...specs.map((r) => r.checkMs ?? 0))} ms`,
     `- Spend this run: US$${run.usd.toFixed(4)} over ${run.calls} calls (${run.reported} costs reported by the gateway); ledger total US$${ledger.totalUsd.toFixed(4)} of US$${maxCost}`,
@@ -579,7 +590,7 @@ async function main(): Promise<void> {
   ];
   writeFileSync(join(out, "report.md"), lines.join("\n"));
   console.log(
-    `\n${lines.slice(4, 18).join("\n")}\n\nReport: ${join(out, "report.md")}`,
+    `\n${lines.slice(4, 19).join("\n")}\n\nReport: ${join(out, "report.md")}`,
   );
   if (stopped) {
     console.error("Stopped at the spend cap.");
