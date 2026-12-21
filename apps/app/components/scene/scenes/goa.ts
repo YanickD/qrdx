@@ -1,545 +1,775 @@
 import * as THREE from "three";
 import {
-  discPoints,
-  flatShape,
-  type PixelInlay,
-  type PixelMaterials,
-  type PixelPalette,
-  type PixelSubject,
-  pixelPart,
-  pixelScene,
-  rectPoints,
-  starPoints,
-} from "./pixel-kit";
+  type FestiveLook,
+  type FestiveSetting,
+  festiveScene,
+} from "./organic-festive-kit";
+import { weaveTexture } from "./organic-food-kit";
+import {
+  bladeAtlas,
+  foliageMaterial,
+  grassHedge,
+  type Module,
+  ORGANIC_HERO,
+  ORGANIC_LIGHT,
+  ORGANIC_VIEW,
+} from "./organic-kit";
+import {
+  foldBody,
+  pieceMaterial,
+  shadowed,
+  spacedDarks,
+} from "./organic-solids";
+import {
+  box,
+  clipOutline,
+  foamTexture,
+  hipRoofGeometry,
+  hullGeometry,
+  insideOutline,
+  landBody,
+  liftTufts,
+  mergeParts,
+  type Outline,
+  type Part,
+  type PropPart,
+  Props,
+  palmParts,
+  placed,
+  post,
+  ribbonGeometry,
+  rockGeometry,
+  thatchTexture,
+  turnTo,
+  viewAxes,
+  waterSheet,
+} from "./organic-states-kit";
+import type { SceneDefinition } from "./types";
 
 /**
- * Goa beach: a beach seen from above, drawn with the code's own modules.
- * Every dark module is a tile in one family (sea blues by default) and the
- * light modules of the round picture are pale water on the far side and
- * pale sand on the near side, with the white surf line between them. A
- * fishing boat with an outrigger lies off the beach, three umbrellas stand
- * in a row on the sand, and behind them are a thatched shack, its tiled
- * terrace and the palms. At an angle the palms stand on their trunks, the
- * umbrellas on their poles and the shack under its roof (see pixel-kit.ts).
+ * A Goa beach in the organic look. Seen from straight above it is a plain
+ * code: the dark modules under the sea in its family, the beach's in deep
+ * sand, the finder eyes darker. At an angle the tiles pale to stone; a low
+ * beach of pale sand lies across the back and the sea across the front,
+ * a curving white surf line and paler shallows between them. A wooden
+ * fishing boat with its outrigger float lies in the shallows along the
+ * shore, a small canoe floats further out and dark rocks stand off the
+ * right; coconut palms lean out towards the sea, a thatched shack stands
+ * at the back with striped umbrellas and two loungers on the sand in front
+ * of it, shells, stones and beach grass about. With motion on the surf
+ * washes in and out and a wave rolls in to it, and the palms sway. As it
+ * turns the palms and umbrellas shrink into their feet, the beach, shack,
+ * boats and rocks fold down, the sea and surf fade and every shell, stone
+ * and blade comes down onto its module. The colour choice is the sea's
+ * and the umbrellas' stripes.
  */
 
-const palette = (
-  family: PixelPalette["family"],
-  eye: number,
-  border: number,
-): PixelPalette => ({
-  family,
-  eye,
-  border,
-  things: {
-    water: 0xa8_e4_ec,
-    foam: 0xff_ff_ff,
-    foamDark: 0x1e_56_6a,
-    wetDark: 0x5a_40_12,
-    wetLight: 0xf2_d8_a0,
-    sandDark: 0x62_44_0a,
-    sandLight: 0xff_ec_c0,
-    sandWall: 0xe0_c0_7a,
-    leafDark: 0x1e_52_18,
-    leafLight: 0xd0_f0_a0,
-    leafWall: 0x4a_a0_32,
-    trunk: 0x8a_62_3a,
-    hullDark: 0x4a_2a_14,
-    hullLight: 0xf6_dc_b0,
-    hullWall: 0x1e_6a_b4,
-    deckDark: 0x14_32_6e,
-    deckLight: 0xc8_e0_ff,
-    trimDark: 0x9a_1e_2a,
-    trimLight: 0xff_bc_c0,
-    thatchDark: 0x5a_32_14,
-    thatchLight: 0xf6_dc_a0,
-    thatchWall: 0xc8_9a_4a,
-    shackWall: 0xf0_d0_6a,
-    ridgeDark: 0x3e_22_0e,
-    ridgeLight: 0xff_f0_c8,
-    tileDark: 0x14_32_6e,
-    tileLight: 0xff_ff_ff,
-    tileWall: 0xd8_d0_c0,
-    motifDark: 0x76_5c_06,
-    motifLight: 0xff_e4_62,
-    redDark: 0x9a_1e_2a,
-    redLight: 0xff_b0_b4,
-    yellowDark: 0x76_5c_06,
-    yellowLight: 0xff_e4_62,
-    greenDark: 0x16_5a_4a,
-    greenLight: 0xa8_f0_d8,
-    ribDark: 0x2a_36_54,
-    ribLight: 0xff_ff_ff,
-    pole: 0xf4_f0_e4,
-    starfish: 0xff_9a_6a,
-    fleck: 0xff_ff_ff,
-    buoy: 0xc8_2a_3a,
-    eyeSand: 0x5a_3e_0c,
-    eyeShade: 0xa8_1e_3a,
-    eyeKnob: 0x8a_62_0a,
+export const GOA_IDS = ["sea", "lagoon", "palm"] as const;
+type GoaId = (typeof GOA_IDS)[number];
+
+interface GoaLook extends FestiveLook {
+  /** The sea at an angle */
+  water: number;
+  /** The umbrellas' coloured stripes */
+  umbrella: number;
+}
+
+const SAND = [0x6e_4a_22, 0x76_50_2a, 0x66_44_20, 0x7a_54_2c] as const;
+
+const LOOKS: Record<GoaId, GoaLook> = {
+  sea: {
+    canopy: [0x1a_52_90, 0x1c_58_96, 0x18_4c_88, 0x1e_5c_9c],
+    ground: SAND,
+    eye: 0x3e_2a_16,
+    flecks: [0xff_e4_62, 0xf0_7a_5a],
+    stone: [0xee_e0_c4, 0xe0_d2_b4],
+    water: 0x2e_9c_cc,
+    umbrella: 0xe0_3a_2a,
+  },
+  lagoon: {
+    canopy: [0x10_5a_66, 0x12_60_70, 0x0e_52_5e, 0x14_66_76],
+    ground: SAND,
+    eye: 0x3e_2a_16,
+    flecks: [0xff_9a_6a, 0xff_e4_62],
+    stone: [0xee_e0_c4, 0xe0_d2_b4],
+    water: 0x2e_b0_b0,
+    umbrella: 0xf0_7a_2a,
+  },
+  palm: {
+    canopy: [0x14_5a_3c, 0x16_62_42, 0x12_52_36, 0x18_66_46],
+    ground: SAND,
+    eye: 0x3e_2a_16,
+    flecks: [0xff_e4_62, 0xf0_7a_5a],
+    stone: [0xee_e0_c4, 0xe0_d2_b4],
+    water: 0x3a_a0_84,
+    umbrella: 0xf2_c0_2a,
+  },
+};
+
+const PALM_LOOK = {
+  frond: 0x5a_9a_34,
+  nut: 0x8a_7a_2a,
+  ring: 0x6a_5a_48,
+  trunk: 0xa8_98_80,
+  young: 0x9a_c8_4a,
+};
+
+/** The shore: how far towards the view it runs at each point along it (a curving bay). */
+const shoreAt = (half: number) => (along: number) =>
+  half * (0.24 + 0.13 * Math.sin((along / half) * 1.5 + 0.6));
+
+/** Keeps a ribbon on the slab: every corner pulled inside the square `reach` wide. */
+function clampRibbon(
+  geometry: THREE.BufferGeometry,
+  reach: number,
+): THREE.BufferGeometry {
+  const position = geometry.getAttribute("position") as THREE.BufferAttribute;
+  for (let i = 0; i < position.count; i++) {
+    position.setX(i, THREE.MathUtils.clamp(position.getX(i), -reach, reach));
+    position.setZ(i, THREE.MathUtils.clamp(position.getZ(i), -reach, reach));
+  }
+  return geometry;
+}
+
+/** Fades a ribbon out over its first and last `ends` of its length (white, alpha only). */
+function fadeEnds(
+  geometry: THREE.BufferGeometry,
+  ends: number,
+): THREE.BufferGeometry {
+  const pairs = geometry.getAttribute("position").count / 2;
+  const colours: number[] = [];
+  for (let i = 0; i < pairs; i++) {
+    const u = i / Math.max(1, pairs - 1);
+    const a = Math.min(1, u / ends, (1 - u) / ends);
+    colours.push(1, 1, 1, a, 1, 1, 1, a);
+  }
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colours, 4));
+  return geometry;
+}
+
+/** Fades a ribbon across its width: clear on its right side (the sea side here), solid on its left. */
+function fadeAcross(geometry: THREE.BufferGeometry): THREE.BufferGeometry {
+  const pairs = geometry.getAttribute("position").count / 2;
+  const colours: number[] = [];
+  for (let i = 0; i < pairs; i++) colours.push(1, 1, 1, 1, 1, 1, 1, 0);
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colours, 4));
+  return geometry;
+}
+
+/** The sizes every part shares, for a code `half` wide. */
+function sizes({ grow, half }: FestiveSetting) {
+  const reach = half + 0.25;
+  const shore = shoreAt(half);
+  const span = half * 1.6;
+  const line: [number, number][] = [];
+  for (let i = 0; i <= 48; i++) {
+    const along = -span + (i / 48) * span * 2;
+    line.push(viewAxes.at(along, shore(along)));
+  }
+  const sea: Outline = clipOutline(
+    [...line, viewAxes.at(span, span * 1.6), viewAxes.at(-span, span * 1.6)],
+    reach,
+  );
+  const beach: Outline = clipOutline(
+    [
+      ...line,
+      viewAxes.at(span, -span * 1.6),
+      viewAxes.at(-span, -span * 1.6),
+    ].reverse(),
+    reach,
+  );
+  // The surf's line: just off the sand, the part over the code
+  const surf = line.filter(
+    ([x, z]) => Math.abs(x) < reach + 1 && Math.abs(z) < reach + 1,
+  );
+  return {
+    beach,
+    beachHigh: 0.6 * grow,
+    palm: 12 * grow,
+    sea,
+    shore,
+    surf,
+    surface: 0.34 * grow,
+  };
+}
+
+/** Palms on the beach, leaning out towards the sea: where along and towards, how tall. */
+const PALMS = [
+  { along: -0.86, toward: -0.12, tall: 1.05, side: 0.4 },
+  { along: -0.56, toward: -0.6, tall: 1.15, side: -0.3 },
+  { along: -0.16, toward: -0.86, tall: 0.95, side: 0.2 },
+  { along: 0.86, toward: -0.2, tall: 1, side: -0.6 },
+  { along: 0.3, toward: -0.98, tall: 0.88, side: 0.5 },
+  // Out over the water from near the shore
+  { along: 0.6, toward: 0.18, tall: 0.92, side: 0.1 },
+] as const;
+
+/** The umbrellas on the sand: where, and how they turn */
+const UMBRELLAS = [
+  { along: -0.06, toward: -0.3, turn: 0.2 },
+  { along: 0.26, toward: -0.42, turn: 1.1 },
+  { along: 0.5, toward: -0.16, turn: 2.3 },
+] as const;
+
+/** A beach umbrella about 3 tall: a pole and a striped cone, standing on y = 0. */
+function umbrellaParts(stripe: THREE.Material): PropPart[] {
+  const cone = new THREE.ConeGeometry(1.7, 0.75, 10, 1, true).toNonIndexed();
+  cone.translate(0, 2.9, 0);
+  const position = cone.attributes.position as THREE.BufferAttribute;
+  // Its faces in two sets, every other stripe: coloured and white
+  const sets: [number[], number[]] = [[], []];
+  for (let face = 0; face < position.count / 3; face++) {
+    const x = (position.getX(face * 3) + position.getX(face * 3 + 1)) / 2;
+    const z = (position.getZ(face * 3) + position.getZ(face * 3 + 1)) / 2;
+    const k = Math.floor(((Math.atan2(z, x) + Math.PI) / (Math.PI * 2)) * 10);
+    for (let v = 0; v < 3; v++) {
+      const i = face * 3 + v;
+      sets[k % 2]?.push(position.getX(i), position.getY(i), position.getZ(i));
+    }
+  }
+  const [coloured, white] = sets.map((points) => {
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute(
+      "position",
+      new THREE.Float32BufferAttribute(points, 3),
+    );
+    geometry.computeVertexNormals();
+    return geometry;
+  }) as [THREE.BufferGeometry, THREE.BufferGeometry];
+  return [
+    {
+      geometry: mergeParts([
+        { colour: 0xf0_ea_dc, geometry: post(0.06, 3.3, 6) },
+        {
+          colour: 0xf0_ea_dc,
+          geometry: new THREE.SphereGeometry(0.1, 6, 4),
+          matrix: placed(0, 3.3, 0),
+        },
+      ]),
+      material: new THREE.MeshStandardMaterial({
+        roughness: 0.6,
+        vertexColors: true,
+      }),
+    },
+    { geometry: coloured, material: stripe },
+    {
+      geometry: white,
+      material: new THREE.MeshStandardMaterial({
+        color: 0xf6_f0_e4,
+        roughness: 0.75,
+        side: THREE.DoubleSide,
+      }),
+    },
+  ];
+}
+
+/** The fishing boat: a painted hull along x with an outrigger float on its +z side, its keel's middle at the origin. */
+function fishingBoat(big: number, grow: number): THREE.Group {
+  const group = new THREE.Group();
+  const length = 9.4 * big;
+  const beam = 1.9 * big;
+  const depth = 0.85 * grow;
+  const hull = new THREE.Mesh(
+    hullGeometry({
+      beam,
+      depth,
+      length,
+      look: { band: 0xd8_40_2a, hull: 0x2a_5a_a0, inside: 0xd8_b0_70 },
+      sheer: 0.8 * grow,
+    }),
+    new THREE.MeshStandardMaterial({
+      roughness: 0.6,
+      side: THREE.DoubleSide,
+      vertexColors: true,
+    }),
+  );
+  const wood: Part[] = [
+    // The float: a long slim log out on one side
+    {
+      colour: 0xc8_a0_68,
+      geometry: new THREE.CapsuleGeometry(
+        0.2 * big,
+        length * 0.55,
+        3,
+        8,
+      ).rotateZ(Math.PI / 2),
+      matrix: placed(0, 0.25 * grow, 2.3 * big),
+    },
+  ];
+  // Two bent booms from the gunwale out to the float
+  for (const x of [-length * 0.2, length * 0.2]) {
+    const curve = new THREE.QuadraticBezierCurve3(
+      new THREE.Vector3(x, depth + 0.05, beam * 0.3),
+      new THREE.Vector3(x, depth + 0.55 * grow, 1.3 * big),
+      new THREE.Vector3(x, 0.4 * grow, 2.3 * big),
+    );
+    wood.push({
+      colour: 0x8a_5a_30,
+      geometry: new THREE.TubeGeometry(curve, 8, 0.07, 5, false),
+    });
+  }
+  // A thwart across the middle
+  wood.push({
+    colour: 0x8a_5a_30,
+    geometry: box(0.24, 0.08, beam * 0.8),
+    matrix: placed(0, depth - 0.18, 0),
+  });
+  const frame = new THREE.Mesh(
+    mergeParts(wood),
+    new THREE.MeshStandardMaterial({ roughness: 0.7, vertexColors: true }),
+  );
+  group.add(hull, frame);
+  return shadowed(group);
+}
+
+/** The shack: an open hut on posts under a thatched hipped roof, a woven back wall and a counter, its middle on y = 0. */
+function shack(big: number, grow: number): THREE.Group {
+  const group = new THREE.Group();
+  const width = 4.6 * big;
+  const depth = 3.6 * big;
+  const high = 2.3 * grow;
+  const frame: Part[] = [
+    // A raised plank floor
+    { colour: 0xb8_8a_58, geometry: box(width, 0.3, depth) },
+    // The counter along the front
+    {
+      colour: 0x9a_6a_3a,
+      geometry: box(width * 0.7, 1.05 * grow, 0.4),
+      matrix: placed(0, 0.3, depth / 2 - 0.4),
+    },
+    {
+      colour: 0xd8_b0_78,
+      geometry: box(width * 0.74, 0.1, 0.6),
+      matrix: placed(0, 0.3 + 1.05 * grow, depth / 2 - 0.4),
+    },
+  ];
+  for (const sx of [-1, 1]) {
+    for (const sz of [-1, 1]) {
+      frame.push({
+        colour: 0x7a_4e_2a,
+        geometry: post(0.12, high, 6),
+        matrix: placed(
+          (sx * width) / 2 - sx * 0.15,
+          0.3,
+          (sz * depth) / 2 - sz * 0.15,
+        ),
+      });
+    }
+  }
+  const posts = new THREE.Mesh(
+    mergeParts(frame),
+    new THREE.MeshStandardMaterial({ roughness: 0.8, vertexColors: true }),
+  );
+  const weave = weaveTexture("#d8b878", "#9a7440", 9);
+  weave.wrapS = THREE.RepeatWrapping;
+  weave.wrapT = THREE.RepeatWrapping;
+  weave.repeat.set(3, 2);
+  const back = new THREE.Mesh(
+    box(width - 0.3, high, 0.12),
+    new THREE.MeshStandardMaterial({ map: weave, roughness: 0.9 }),
+  );
+  back.position.set(0, 0.3, -depth / 2 + 0.2);
+  const thatch = thatchTexture("#c8a060", "#7a5a2a", "#e8c888");
+  const roof = new THREE.Mesh(
+    hipRoofGeometry({
+      depth,
+      overhang: 0.7 * big,
+      repeat: 1.6,
+      ridge: width * 0.4,
+      rise: 1.7 * grow,
+      width,
+    }),
+    new THREE.MeshStandardMaterial({
+      map: thatch,
+      roughness: 0.95,
+      side: THREE.DoubleSide,
+    }),
+  );
+  roof.position.y = 0.3 + high;
+  group.add(posts, back, roof);
+  return shadowed(group);
+}
+
+function goaBody(setting: FestiveSetting) {
+  const { big, grow, half, motion } = setting;
+  const size = sizes(setting);
+  const group = new THREE.Group();
+  const folding = new THREE.Group();
+  group.add(folding);
+
+  // ---- The beach: a low bank of pale sand across the back
+  const beach = landBody({
+    colours: [0xc8_a2_6a, 0xe2_c6_92, 0xf0_da_ac, 0xf4_e2_b8],
+    height: size.beachHigh,
+    outline: size.beach,
+    round: 0.28 * grow,
+    seed: 4,
+  });
+  folding.add(beach.mesh);
+  const groundAt = (x: number, z: number) => beach.heightAt(x, z);
+
+  // ---- The sea across the front, the surf along the sand
+  const sea = waterSheet({
+    colour: LOOKS.sea.water,
+    outline: size.sea,
+    repeat: 10,
+    sky: 0.7,
+    y: size.surface,
+  });
+  group.add(sea.mesh);
+  const foam = foamTexture();
+  const surfMaterial = new THREE.MeshStandardMaterial({
+    depthWrite: false,
+    map: foam,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    roughness: 0.5,
+    side: THREE.DoubleSide,
+    transparent: true,
+  });
+  // Lie just off the sand: shift the line a little out to sea
+  const out = viewAxes.at(0, 0.55);
+  const surfLine = size.surf.map(([x, z]) => [x + out[0], z + out[1]] as const);
+  const surf = new THREE.Mesh(
+    clampRibbon(
+      ribbonGeometry(surfLine, 1.9 * big, size.surface + 0.03, 5),
+      half + 0.25,
+    ),
+    surfMaterial,
+  );
+  // Drawn after the sea, whichever is nearer the camera
+  surf.renderOrder = 2;
+  group.add(surf);
+  // Paler shallows: a clear white band out from the surf
+  const shallowMaterial = new THREE.MeshBasicMaterial({
+    color: 0xff_ff_ff,
+    depthWrite: false,
+    opacity: 0.22,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    transparent: true,
+    vertexColors: true,
+  });
+  const shallowOut = viewAxes.at(0, 2.8 * big);
+  const shallows = new THREE.Mesh(
+    clampRibbon(
+      fadeAcross(
+        ribbonGeometry(
+          size.surf.map(
+            ([x, z]) => [x + shallowOut[0], z + shallowOut[1]] as const,
+          ),
+          5 * big,
+          size.surface + 0.01,
+        ),
+      ),
+      half + 0.25,
+    ),
+    shallowMaterial,
+  );
+  shallows.renderOrder = 1;
+  group.add(shallows);
+  // With motion on, a wave further out rolls in to the shore (the middle of the bay only, its ends faded)
+  const waveMaterial = surfMaterial.clone();
+  waveMaterial.vertexColors = true;
+  const waveLine: [number, number][] = [];
+  for (let i = 0; i <= 24; i++) {
+    const along = (-0.62 + (i / 24) * 1.24) * half;
+    const [x, z] = viewAxes.at(along, size.shore(along) + 0.55);
+    waveLine.push([x, z]);
+  }
+  const wave = motion
+    ? new THREE.Mesh(
+        fadeEnds(
+          ribbonGeometry(waveLine, 1.4 * big, size.surface + 0.02, 7),
+          0.3,
+        ),
+        waveMaterial,
+      )
+    : null;
+  if (wave) {
+    wave.renderOrder = 2;
+    group.add(wave);
+  }
+  const [tx, tz] = viewAxes.at(0, 1);
+  const toSea = new THREE.Vector3(tx, 0, tz).normalize();
+
+  // ---- The fishing boat in the shallows along the shore, its float on the beach side
+  const boatAlong = -0.3 * half;
+  const [bx, bz] = viewAxes.at(boatAlong, size.shore(boatAlong) + 2.6 * big);
+  const boat = fishingBoat(big, grow);
+  boat.position.set(bx, size.surface - 0.42 * grow, bz);
+  boat.rotation.y = turnTo(...viewAxes.at(1, -0.12));
+  folding.add(boat);
+
+  // A small rowing canoe further out
+  const canoe = new THREE.Mesh(
+    hullGeometry({
+      beam: 1.2 * big,
+      depth: 0.55 * grow,
+      length: 5.2 * big,
+      look: { band: 0xf0_c0_3a, hull: 0x2a_8a_5a, inside: 0xd8_b0_70 },
+      sheer: 0.5 * grow,
+    }),
+    new THREE.MeshStandardMaterial({
+      roughness: 0.6,
+      side: THREE.DoubleSide,
+      vertexColors: true,
+    }),
+  );
+  const [cx, cz] = viewAxes.at(-0.58 * half, 0.66 * half);
+  canoe.position.set(cx, size.surface - 0.28 * grow, cz);
+  canoe.rotation.y = turnTo(...viewAxes.at(1, 0.5));
+  canoe.castShadow = true;
+  folding.add(canoe);
+
+  // ---- Dark rocks out in the sea at the right
+  const rocks: Part[] = [];
+  for (const [along, toward, k, seed] of [
+    [0.74, 0.62, 2.6, 1],
+    [0.88, 0.5, 1.8, 2],
+    [0.66, 0.76, 1.4, 3],
+    [0.8, 0.72, 1.1, 4],
+  ] as const) {
+    const [rx, rz] = viewAxes.at(along * half, toward * half);
+    rocks.push({
+      colour: 0x6a_5e_54,
+      geometry: rockGeometry(seed),
+      matrix: placed(rx, 0, rz, seed * 1.3, k * big),
+    });
+  }
+  const outcrop = new THREE.Mesh(
+    mergeParts(rocks),
+    new THREE.MeshStandardMaterial({
+      flatShading: true,
+      roughness: 0.9,
+      vertexColors: true,
+    }),
+  );
+  outcrop.castShadow = true;
+  outcrop.receiveShadow = true;
+  folding.add(outcrop);
+
+  // ---- The shack at the back right, facing the sea
+  const [sx, sz] = viewAxes.at(0.52 * half, -0.66 * half);
+  const hut = shack(big, grow);
+  hut.position.set(sx, groundAt(sx, sz) - 0.05, sz);
+  hut.rotation.y = Math.PI / 4;
+  folding.add(hut);
+
+  // Two loungers in front of the umbrellas
+  const loungers: Part[] = [];
+  for (const [along, toward] of [
+    [0.02, -0.18],
+    [0.32, -0.3],
+  ] as const) {
+    const [lx, lz] = viewAxes.at(along * half, toward * half);
+    const turn = turnTo(...viewAxes.at(0, 1));
+    loungers.push(
+      {
+        colour: 0x2a_6a_b0,
+        geometry: box(2.2 * big, 0.12, 0.8 * big),
+        matrix: placed(lx, 0.32, lz, turn),
+      },
+      {
+        colour: 0x2a_6a_b0,
+        geometry: box(0.7 * big, 0.12, 0.8 * big).rotateZ(0.6),
+        matrix: placed(lx - 0.6, 0.6, lz + 0.6, turn),
+      },
+      {
+        colour: 0xe8_e0_d0,
+        geometry: box(2.2 * big, 0.3, 0.12),
+        matrix: placed(lx, 0, lz, turn),
+      },
+    );
+  }
+  const lounge = new THREE.Mesh(
+    mergeParts(loungers),
+    new THREE.MeshStandardMaterial({ roughness: 0.7, vertexColors: true }),
+  );
+  lounge.position.y = size.beachHigh - 0.05;
+  lounge.castShadow = true;
+  lounge.receiveShadow = true;
+  folding.add(lounge);
+
+  // ---- Palms leaning out towards the sea, umbrellas on the sand
+  const palms = new Props(
+    palmParts({
+      lean: 4.2 * grow,
+      look: PALM_LOOK,
+      reach: 5 * grow,
+      seed: 3,
+      tall: size.palm,
+    }),
+    PALMS.map((palm) => {
+      const [x, z] = viewAxes.at(palm.along * half, palm.toward * half);
+      return {
+        scale: palm.tall,
+        turn: turnTo(...viewAxes.at(palm.side, 1)),
+        x,
+        y: groundAt(x, z) - 0.1,
+        z,
+      };
+    }),
+  );
+  const stripe = new THREE.MeshStandardMaterial({
+    color: LOOKS.sea.umbrella,
+    roughness: 0.75,
+    side: THREE.DoubleSide,
+  });
+  const umbrellas = new Props(
+    umbrellaParts(stripe),
+    UMBRELLAS.map((u) => {
+      const [x, z] = viewAxes.at(u.along * half, u.toward * half);
+      return { scale: big, turn: u.turn, x, y: groundAt(x, z) - 0.05, z };
+    }),
+    0.45,
+  );
+  group.add(palms.group, umbrellas.group);
+
+  return {
+    frame(time: number) {
+      sea.frame(time);
+      palms.frame(time);
+      // The surf washes up and back; the wave rolls in, fading at the shore
+      foam.offset.set(time * 0.01, 0);
+      surf.position.copy(toSea).multiplyScalar(0.25 * Math.sin(time * 0.9));
+      if (wave) {
+        const phase = (time * 0.18) % 1;
+        wave.position.copy(toSea).multiplyScalar(4.2 * big * (1 - phase));
+        waveMaterial.opacity =
+          Math.sin(phase * Math.PI) * 0.9 * surfMaterial.opacity;
+      }
+    },
+    group,
+    paint(id: GoaId) {
+      sea.paint(LOOKS[id].water);
+      stripe.color.setHex(LOOKS[id].umbrella);
+    },
+    tallest: size.palm * 1.15 + 1.5 * grow,
+    turn(k: number, t: number) {
+      foldBody(folding, k);
+      palms.turn(k);
+      umbrellas.turn(k);
+      sea.turn(t);
+      surfMaterial.opacity = sea.material.opacity;
+      surf.visible = sea.mesh.visible;
+      shallowMaterial.opacity = 0.22 * sea.material.opacity;
+      shallows.visible = sea.mesh.visible;
+      if (wave) {
+        waveMaterial.opacity = Math.min(
+          waveMaterial.opacity,
+          sea.material.opacity,
+        );
+        wave.visible = sea.mesh.visible;
+      }
+    },
+  };
+}
+
+const build = festiveScene<GoaId, GoaLook>({
+  body: goaBody,
+  canopy: (setting) => {
+    const { sea } = sizes(setting);
+    return (cell) => insideOutline(sea, cell.cx, cell.cz);
+  },
+  ids: GOA_IDS,
+  looks: LOOKS,
+  marks: { kind: (i) => (i % 2 === 0 ? "round" : "blossom") },
+  margin: 0.3,
+  pieces(setting, _look, kit) {
+    const { big, grid, grow, half, state } = setting;
+    const size = sizes(setting);
+    const { random } = kit;
+    const onBeach = (cell: Module) =>
+      !cell.eye && !insideOutline(size.sea, cell.cx, cell.cz);
+    const sand = grid.darks.filter(onBeach);
+    // Shells near the water's edge, stones further up
+    const byWater = sand.filter((cell) => {
+      const along = viewAxes.along(cell.cx, cell.cz);
+      return viewAxes.toward(cell.cx, cell.cz) > size.shore(along) - 4 * big;
+    });
+    const shellCells = spacedDarks(
+      byWater,
+      1.8 * big,
+      random,
+      Math.round(18 * big),
+    );
+    const shell = new THREE.SphereGeometry(
+      0.5,
+      8,
+      3,
+      0,
+      Math.PI * 2,
+      0,
+      Math.PI / 2,
+    ).scale(1, 0.45, 0.85);
+    kit.solid(
+      shellCells.map((cell, i) =>
+        kit.pose(
+          cell,
+          size.beachHigh - 0.02,
+          (0.55 + 0.15 * (i % 3)) * big,
+          0.6 * grow,
+          [0xf6_ee_e2, 0xf2_c4_b0, 0xe8_d8_b8][i % 3] as number,
+          { jitter: 0.25, tip: 0.15 },
+        ),
+      ),
+      shell,
+      pieceMaterial(state, { roughness: 0.5 }),
+    );
+    const stoneCells = spacedDarks(
+      sand.filter((cell) => !shellCells.includes(cell)),
+      3.2 * big,
+      random,
+      Math.round(10 * big),
+    );
+    kit.solid(
+      stoneCells.map((cell, i) =>
+        kit.pose(
+          cell,
+          size.beachHigh - 0.05,
+          (0.7 + 0.25 * (i % 3)) * big,
+          0.7 * grow,
+          [0x9a_8a_78, 0x7e_70_62, 0xae_9c_86][i % 3] as number,
+          { jitter: 0.3, tip: 0.1 },
+        ),
+      ),
+      rockGeometry(5),
+      pieceMaterial(state, { flatShading: true, roughness: 0.95 }),
+    );
+    // Beach grass along the back of the sand
+    const blades = foliageMaterial(bladeAtlas(), state, "blade", 0.7);
+    const tufts = grassHedge({
+      blades,
+      cells: sand.filter(
+        (cell) =>
+          viewAxes.toward(cell.cx, cell.cz) <
+          size.shore(viewAxes.along(cell.cx, cell.cz)) - 0.55 * half,
+      ),
+      colours: [0x9a_b0_4a, 0x86_a0_40, 0xb0_b8_5a, 0x7a_96_3a],
+      grow: grow * 0.42,
+      inner: 0.2,
+      rand: random,
+    });
+    if (tufts) {
+      liftTufts(tufts, (x, z) =>
+        insideOutline(size.beach, x, z) ? size.beachHigh : 0,
+      );
+      kit.group.add(tufts);
+      kit.turn((k) => {
+        tufts.visible = k < 0.985;
+        tufts.scale.y = Math.max(0.001, 1 - Math.min(1, k / 0.6));
+      });
+    }
   },
 });
 
-const PALETTES: Record<string, PixelPalette> = {
-  sea: palette([0x10_32_5e, 0x14_56_96, 0x16_7a_a6], 0x0e_2a_50, 0xa8_c8_dc),
-  sunset: palette([0x5a_26_0a, 0x9a_4a_0e, 0xb2_72_18], 0x50_20_08, 0xe0_c8_a8),
-  palm: palette([0x10_3e_2e, 0x16_62_42, 0x2e_82_4a], 0x0e_36_28, 0xb0_cc_bc),
-  coral: palette([0x5e_14_32, 0x9a_2a_56, 0xb4_4a_6e], 0x52_10_2a, 0xe4_c0_cc),
-  night: palette([0x4a_1e_5e, 0x7a_30_8e, 0x9a_4c_9e], 0x40_1a_52, 0xc8_bc_dc),
-  lagoon: palette([0x10_3a_4a, 0x12_62_6e, 0x1a_80_72], 0x0e_32_40, 0xa8_cc_cc),
-};
-
-const STARFISH = flatShape(starPoints(5, 0.36, 0.15), 0.1);
-const FLECK = flatShape(
-  [
-    [-0.4, -0.06],
-    [-0.14, 0.1],
-    [0.14, 0.1],
-    [0.4, -0.06],
-    [0.14, 0.02],
-    [-0.14, 0.02],
-  ],
-  0.05,
-);
-const BUOY = new THREE.ConeGeometry(0.2, 0.5, 5);
-const EYE_SAND = new THREE.CylinderGeometry(1.42, 1.42, 0.2, 12);
-const EYE_POLE = new THREE.CylinderGeometry(0.14, 0.14, 1.2, 6);
-const EYE_SHADE = new THREE.ConeGeometry(1.3, 0.8, 8);
-const EYE_KNOB = new THREE.CylinderGeometry(0.2, 0.2, 0.3, 6);
-
-/** A beach umbrella on a round of sand, filling the eye's middle. */
-function eyeUmbrella(m: PixelMaterials): THREE.Object3D {
-  const group = new THREE.Group();
-  group.add(
-    pixelPart(EYE_SAND, m.eyeSand as THREE.Material, [0, 0.1, 0]),
-    pixelPart(EYE_POLE, m.eyeSand as THREE.Material, [0, 0.8, 0]),
-    pixelPart(EYE_SHADE, m.eyeShade as THREE.Material, [0, 1.6, 0]),
-    pixelPart(EYE_KNOB, m.eyeKnob as THREE.Material, [0, 2.05, 0]),
-  );
-  return group;
-}
-
-const single =
-  (geometry: THREE.BufferGeometry, slot: string, y: number) =>
-  (m: PixelMaterials, rand: () => number) => {
-    const mesh = pixelPart(geometry, m[slot] as THREE.Material, [0, y, 0]);
-    mesh.rotation.y = rand() * Math.PI * 2;
-    return mesh;
-  };
-
-/** Whether a point lies inside an outline. */
-function within(
-  outline: readonly (readonly [number, number])[],
-  x: number,
-  y: number,
-): boolean {
-  let inside = false;
-  for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) {
-    const [xi, yi] = outline[i] as readonly [number, number];
-    const [xj, yj] = outline[j] as readonly [number, number];
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
-      inside = !inside;
-    }
-  }
-  return inside;
-}
-
-/** A boat's hull from above: full amidships, drawn in to a point at each end. */
-function hullPoints(long: number, wide: number): [number, number][] {
-  const points: [number, number][] = [];
-  const steps = 12;
-  for (let i = 0; i <= steps; i++) {
-    const x = -long + (2 * long * i) / steps;
-    points.push([x, wide * (1 - Math.abs(x / long) ** 2.2) ** 0.8]);
-  }
-  for (let i = steps; i >= 0; i--) {
-    const [x, y] = points[i] as [number, number];
-    points.push([x, -y]);
-  }
-  return points;
-}
-
-/**
- * The part of the round picture between two lines across it (each gives z
- * for an x), as an outline.
- */
-function band(
-  round: number,
-  from: (x: number) => number,
-  to: (x: number) => number,
-): [number, number][] {
-  const far: [number, number][] = [];
-  const near: [number, number][] = [];
-  for (let i = 0; i <= 40; i++) {
-    const x = -round + (2 * round * i) / 40;
-    const rim = Math.sqrt(Math.max(0, round * round - x * x));
-    const clamp = (z: number) => Math.max(-rim, Math.min(rim, z));
-    far.push([x, -clamp(from(x))]);
-    near.unshift([x, -clamp(to(x))]);
-  }
-  return [...far, ...near];
-}
-
-/** The beach for a code's size (x right, z towards you). */
-function layout(size: number) {
-  const half = size / 2;
-  const round = half * 0.72;
-  const reach = half * 0.18;
-  const surf = (dx: number) =>
-    half * (-0.07 + 0.035 * Math.sin((dx / half) * 7 + 1));
-  const boat = {
-    x: -half * 0.04,
-    z: -half * 0.36,
-    long: half * 0.32,
-    wide: Math.max(1.3, half * 0.085),
-  };
-  const shack = {
-    x: half * 0.33,
-    z: half * 0.42,
-    long: half * 0.19,
-    wide: half * 0.12,
-  };
-  const terrace = {
-    x: -half * 0.12,
-    z: half * 0.42,
-    long: half * 0.2,
-    wide: half * 0.13,
-  };
-  const across = Math.max(2, Math.floor(terrace.long));
-  const down = Math.max(2, Math.floor(terrace.wide));
-  const motifs: [number, number][] = [];
-  for (let i = 0; i < across; i++) {
-    for (let j = 0; j < down; j++) {
-      motifs.push([
-        terrace.x - terrace.long + ((i + 0.5) * 2 * terrace.long) / across,
-        terrace.z - terrace.wide + ((j + 0.5) * 2 * terrace.wide) / down,
-      ]);
-    }
-  }
-  return {
-    half,
-    k: (size / 29) ** 0.8,
-    round,
-    reach,
-    surf,
-    boat,
-    hull: hullPoints(boat.long, boat.wide),
-    float: {
-      z: boat.z - boat.wide - half * 0.09,
-      long: boat.long * 0.62,
-      wide: Math.max(0.5, half * 0.03),
-    },
-    shack,
-    terrace,
-    motifs,
-    motif: Math.min(terrace.long / across, terrace.wide / down) * 0.72,
-    // Each umbrella: where it stands and the name of its colour
-    umbrellas: [
-      [-half * 0.42, half * 0.13, "red"],
-      [-half * 0.1, half * 0.11, "yellow"],
-      [half * 0.22, half * 0.14, "green"],
-    ] as [number, number, string][],
-    shade: half * 0.115,
-    // Each palm: where it stands and how tall
-    palms: [
-      [-half * 0.5, half * 0.42, size * 0.24],
-      [half * 0.57, half * 0.12, size * 0.2],
-      [half * 0.02, half * 0.66, size * 0.16],
-    ] as [number, number, number][],
-    fronds: starPoints(6, reach, reach * 0.5),
-  };
-}
-
-export const goaSubject: PixelSubject = {
+/** The scene: bright calm light and one soft shadow, surf and swaying palms with motion on, a quick soft turn. */
+export const goa: SceneDefinition = {
   id: "goa",
-  palettes: PALETTES,
-  lift: 1,
-  side: 0.8,
-  motif: discPoints(0.2, 4),
-  slots: {
-    water: "pale",
-    foam: "pale",
-    foamDark: "bright",
-    wetDark: "bright",
-    wetLight: "pale",
-    sandDark: "bright",
-    sandLight: "pale",
-    sandWall: "free",
-    leafDark: "bright",
-    leafLight: "pale",
-    leafWall: "free",
-    trunk: "free",
-    hullDark: "base",
-    hullLight: "pale",
-    hullWall: "free",
-    deckDark: "bright",
-    deckLight: "pale",
-    trimDark: "bright",
-    trimLight: "pale",
-    thatchDark: "base",
-    thatchLight: "pale",
-    thatchWall: "free",
-    shackWall: "free",
-    ridgeDark: "base",
-    ridgeLight: "pale",
-    tileDark: "bright",
-    tileLight: "pale",
-    tileWall: "free",
-    motifDark: "bright",
-    motifLight: "pale",
-    redDark: "bright",
-    redLight: "pale",
-    yellowDark: "bright",
-    yellowLight: "pale",
-    greenDark: "bright",
-    greenLight: "pale",
-    ribDark: "bright",
-    ribLight: "pale",
-    pole: "free",
-    starfish: "light",
-    fleck: "light",
-    buoy: "dark",
-    eyeSand: "base",
-    eyeShade: "base",
-    eyeKnob: "base",
-  },
-  plan: (size) => {
-    const l = layout(size);
-    return ({ dx, dz, r }) => {
-      for (const [tx, tz, top] of l.palms) {
-        const d = Math.hypot(dx - tx, dz - tz);
-        if (d <= l.reach && within(l.fronds, dx - tx, -(dz - tz))) {
-          // A palm's crown of fronds on its trunk, drooping at the tips
-          const h = top * (1 - 0.22 * (d / l.reach) ** 1.5);
-          return {
-            h,
-            from: h - 0.7,
-            inside: true,
-            peak: 0.35,
-            stem: d < 0.8 ? { slot: "trunk", w: 0.5 } : undefined,
-            t: 0.8,
-            v: 0.9,
-            wall: "leafWall",
-            zone: "palm",
-          };
-        }
-      }
-      const sx = Math.abs(dx - l.shack.x);
-      const sz = Math.abs(dz - l.shack.z);
-      if (sx <= l.shack.long && sz <= l.shack.wide) {
-        // The shack: thatch sloping down from the ridge to both eaves
-        return {
-          h: (2.9 - 1.1 * (sz / l.shack.wide)) * l.k,
-          inside: true,
-          peak: 0.3,
-          t: 0.4,
-          v: 0.75,
-          wall: sz > l.shack.wide - 1 ? "shackWall" : "thatchWall",
-          zone: "shack",
-        };
-      }
-      if (
-        Math.abs(dx - l.terrace.x) <= l.terrace.long &&
-        Math.abs(dz - l.terrace.z) <= l.terrace.wide
-      ) {
-        return {
-          h: 0.5 * l.k,
-          inside: true,
-          peak: 0,
-          t: 0.5,
-          wall: "tileWall",
-          zone: "terrace",
-        };
-      }
-      const ax = Math.abs(dx - l.boat.x);
-      if (within(l.hull, dx - l.boat.x, -(dz - l.boat.z))) {
-        // The boat: low amidships, rising to the bow and the stern
-        const curl = Math.max(
-          0,
-          (ax - l.boat.long * 0.55) / (l.boat.long * 0.45),
-        );
-        return {
-          h: (0.9 + 1.3 * curl ** 2) * l.k,
-          inside: true,
-          peak: 0.1,
-          t: 0.3,
-          v: 0.7,
-          wall: "hullWall",
-          zone: "boat",
-        };
-      }
-      if (r < l.round && dz > l.surf(dx)) {
-        const dune = 0.5 + 0.5 * Math.sin(dx * 0.9 + dz * 1.3);
-        return {
-          h: (0.3 + 0.2 * dune) * l.k,
-          peak: 0.1,
-          t: 0.7,
-          v: 0.85,
-          wall: "sandWall",
-          zone: "sand",
-        };
-      }
-      if (r < l.round) {
-        const ripple = 0.5 + 0.5 * Math.sin(dz * 1.7 + dx * 0.3);
-        return {
-          h: 0.12 + 0.1 * ripple,
-          t: 0.6 + 0.3 * ripple,
-          v: 0.86 + 0.14 * ripple,
-          zone: "sea",
-        };
-      }
-      return { h: 0.16, t: 0.1, v: 0.6, zone: "deep" };
-    };
-  },
-  inlays: (size) => {
-    const l = layout(size);
-    const { boat, shack, terrace, half } = l;
-    const line = Math.max(0.3, size * 0.011);
-    return [
-      { at: [0, 0], light: "water", outline: discPoints(l.round, 48) },
-      // A wave running in, the sand, the wet sand and the surf line
-      {
-        at: [0, 0],
-        light: "foam",
-        outline: band(
-          l.round,
-          (x) => l.surf(x + half * 0.3) - half * 0.2,
-          (x) => l.surf(x + half * 0.3) - half * 0.165,
-        ),
-      },
-      {
-        at: [0, 0],
-        dark: "sandDark",
-        light: "sandLight",
-        outline: band(l.round, l.surf, () => size),
-      },
-      {
-        at: [0, 0],
-        dark: "wetDark",
-        light: "wetLight",
-        outline: band(l.round, l.surf, (x) => l.surf(x) + half * 0.05),
-      },
-      {
-        at: [0, 0],
-        dark: "foamDark",
-        light: "foam",
-        outline: band(l.round, (x) => l.surf(x) - half * 0.07, l.surf),
-      },
-      // The fishing boat, its deck, its painted ends and its outrigger
-      {
-        at: [boat.x, boat.z],
-        dark: "hullDark",
-        light: "hullLight",
-        outline: l.hull,
-      },
-      {
-        at: [boat.x, boat.z],
-        dark: "deckDark",
-        light: "deckLight",
-        outline: hullPoints(boat.long * 0.62, boat.wide * 0.55),
-      },
-      ...[-1, 1].map(
-        (s): PixelInlay => ({
-          at: [boat.x + s * boat.long * 0.7, boat.z],
-          dark: "trimDark",
-          light: "trimLight",
-          outline: rectPoints(line * 1.4, boat.wide * 1.1),
-        }),
-      ),
-      {
-        at: [boat.x, l.float.z],
-        dark: "hullDark",
-        light: "hullLight",
-        outline: hullPoints(l.float.long, l.float.wide),
-      },
-      ...[-1, 1].map(
-        (s): PixelInlay => ({
-          at: [boat.x + s * l.float.long * 0.5, (boat.z + l.float.z) / 2],
-          dark: "hullDark",
-          light: "hullLight",
-          outline: rectPoints(line, boat.z - l.float.z),
-        }),
-      ),
-      // The terrace and its tile pattern
-      {
-        at: [terrace.x, terrace.z],
-        dark: "tileDark",
-        light: "tileLight",
-        outline: rectPoints(terrace.long * 2, terrace.wide * 2),
-      },
-      ...l.motifs.map(
-        ([x, z]): PixelInlay => ({
-          at: [x, z],
-          dark: "motifDark",
-          light: "motifLight",
-          outline: discPoints(l.motif, 4),
-        }),
-      ),
-      // The shack's thatch and its ridge
-      {
-        at: [shack.x, shack.z],
-        dark: "thatchDark",
-        light: "thatchLight",
-        outline: rectPoints(shack.long * 2, shack.wide * 2),
-      },
-      {
-        at: [shack.x, shack.z],
-        dark: "ridgeDark",
-        light: "ridgeLight",
-        outline: rectPoints(shack.long * 2, line * 1.2),
-      },
-      // The umbrellas on their poles, each with its ribs
-      ...l.umbrellas.flatMap(([x, z, name]): PixelInlay[] => [
-        {
-          at: [x, z],
-          dark: `${name}Dark`,
-          light: `${name}Light`,
-          outline: discPoints(l.shade, 8),
-          height: (d) => (2.5 - 0.7 * (d / l.shade) ** 1.5) * l.k,
-          post: "pole",
-        },
-        {
-          at: [x, z],
-          dark: "ribDark",
-          light: "ribLight",
-          outline: starPoints(4, l.shade * 0.98, l.shade * 0.16),
-          height: (d) => (2.56 - 0.7 * (d / l.shade) ** 1.5) * l.k,
-        },
-      ]),
-      ...l.palms.map(
-        ([x, z]): PixelInlay => ({
-          at: [x, z],
-          dark: "leafDark",
-          light: "leafLight",
-          outline: l.fronds,
-        }),
-      ),
-    ];
-  },
-  eyePiece: eyeUmbrella,
-  things: [
-    {
-      on: "light",
-      where: "outside",
-      zone: "sea",
-      share: 0.8,
-      make: single(FLECK, "fleck", 0.02),
-    },
-    {
-      on: "light",
-      where: "outside",
-      zone: "sand",
-      share: 0.7,
-      make: single(STARFISH, "starfish", 0.02),
-    },
-    {
-      on: "dark",
-      where: "outside",
-      zone: "sea",
-      share: 0.3,
-      make: single(BUOY, "buoy", 0.25),
-    },
-  ],
+  limits: { maxW: 1, maxH: 1 },
+  angled: ORGANIC_VIEW,
+  ...ORGANIC_LIGHT,
+  hero: ORGANIC_HERO,
+  build,
 };
-
-export const goa = pixelScene(goaSubject);
