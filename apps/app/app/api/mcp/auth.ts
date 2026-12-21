@@ -34,6 +34,7 @@ export const SIGN_IN_MCP_TOOLS = [
   "create_dynamic_code",
   "list_codes",
   "get_code_stats",
+  "check_code_health",
   "update_code_destination",
 ] as const;
 export type SignInMcpTool = (typeof SIGN_IN_MCP_TOOLS)[number];

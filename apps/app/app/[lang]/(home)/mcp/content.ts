@@ -14,6 +14,7 @@ import {
   DocumentDownload,
   DocumentText,
   Edit2,
+  HeartTick,
   type Icon,
   Link21,
   Location,
@@ -135,6 +136,16 @@ export const MCP_TOOLS: {
     description:
       "Scans and unique visitors for one of your dynamic codes over a range your plan keeps, with the top countries, devices and scans per day. Never single scans or precise locations.",
     icon: Chart2,
+    needsSignIn: true,
+  },
+  {
+    name: "check_code_health",
+    title: "Code health",
+    summary: "Which of your codes won't work when scanned, and where to fix each.",
+    group: "codes",
+    description:
+      "Lists your live dynamic codes that won't work for someone scanning them: a destination that answers an error, a custom domain that stopped pointing to QRdx, a hosted page that was deleted or never published, a schedule or scan limit that ended. Worst and most scanned first, each with a link to where it's fixed. It changes nothing.",
+    icon: HeartTick,
     needsSignIn: true,
   },
   {

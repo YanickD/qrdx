@@ -29,6 +29,8 @@ import {
   optionalBearerCaller,
 } from "@/app/api/v1/codes/_lib/api";
 import { HttpError } from "@/lib/error-response";
+import { healthReportForApi } from "@/lib/health/api";
+import { HEALTH_ISSUE_TYPES, HEALTH_SEVERITIES } from "@/lib/health/types";
 import { assertAnalyticsUnlocked } from "@/lib/freeze/server";
 import { baseUrl } from "@/lib/metadata";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
@@ -64,7 +66,7 @@ import { cardImageUrl, QR_CARD_META_KEY, QR_CARD_TOOL_META } from "./qr-card";
 const FREE_DYNAMIC_CODES = getPlanLimits("free").dynamicCodes;
 
 /** What the server's instructions say about these tools. */
-export const CODE_MCP_INSTRUCTIONS = ` When the person wants to change where a code goes after it's printed, or to count its scans, call create_dynamic_code instead: it makes a dynamic code in their QRdx workspace whose short link can be pointed somewhere else later (update_code_destination), and whose scans get_code_stats reports; list_codes finds their codes. These four need the person to sign in to QRdx: the first call asks them to (new accounts sign up there), and a Free account has ${FREE_DYNAMIC_CODES} active dynamic codes.`;
+export const CODE_MCP_INSTRUCTIONS = ` When the person wants to change where a code goes after it's printed, or to count its scans, call create_dynamic_code instead: it makes a dynamic code in their QRdx workspace whose short link can be pointed somewhere else later (update_code_destination), and whose scans get_code_stats reports; list_codes finds their codes, and check_code_health says which of them won't work when scanned and how to fix each. These five need the person to sign in to QRdx: the first call asks them to (new accounts sign up there), and a Free account has ${FREE_DYNAMIC_CODES} active dynamic codes.`;
 
 const text = (value: string) => ({ type: "text" as const, text: value });
 
@@ -373,6 +375,31 @@ const statsInput = z.object({
     ),
 });
 
+const healthInput = z.object({
+  type: z
+    .enum(HEALTH_ISSUE_TYPES)
+    .optional()
+    .describe(
+      "Only issues of this type: destination (the link answers an error or can't be reached), domain (the custom domain), page (the hosted page), schedule, scan-limit or traffic (scans suddenly stopped)",
+    ),
+  severity: z
+    .enum(HEALTH_SEVERITIES)
+    .optional()
+    .describe(
+      "Only issues of this severity: critical (scanners get an error or the fallback now), warning (will break soon or may be broken) or review (worth a look)",
+    ),
+  limit: z
+    .number()
+    .int()
+    .min(1)
+    .max(100)
+    .default(25)
+    .describe("Most issues to return, the worst and most scanned first"),
+});
+
+/** How many issues the tool's first text block names. */
+const HEALTH_LINES = 10;
+
 const updateInput = z.object({
   id: codeIdInput,
   destinationUrl: z
@@ -630,6 +657,62 @@ export function registerCodeTools(server: McpServer) {
         ].join(" ");
         return {
           content: [text(summary), text(JSON.stringify(stats, null, 2))],
+        };
+      } catch (error) {
+        const failed = errorResult(error);
+        if (failed) return failed;
+        throw error;
+      }
+    },
+  );
+
+  server.registerTool(
+    "check_code_health",
+    {
+      title: "Check which codes won't work",
+      description:
+        "Which of the person's live dynamic QR codes won't work for someone scanning them, the worst and most scanned first: destinations that answer an error or can't be reached (from QRdx's last daily check; this tool never requests them), a custom domain that no longer points to QRdx, a hosted page that was deleted or never published, a schedule or scan limit that ended while people still scan, and codes whose scans suddenly stopped. Each issue has a severity (critical, warning, review), a sentence, its scans in the last 30 days and a link to where it's fixed in the QRdx dashboard. Codes paused on purpose are listed apart. Use it when the person asks whether their codes work, why one doesn't, or what to fix. It changes nothing. Needs the person signed in to QRdx.",
+      inputSchema: healthInput,
+      annotations: { ...readAnnotations, title: "Check which codes won't work" },
+      _meta: signInMeta,
+    },
+    async (input, ctx) => {
+      const auth = await signedIn(ctx, "read");
+      if (!auth.ok) return auth.result;
+      try {
+        const report = await healthReportForApi(auth.caller.scope, input);
+        const { summary } = report;
+        const share = Math.floor(summary.healthyShare * 100);
+        const head =
+          summary.codes === 0
+            ? "No live dynamic codes in this workspace."
+            : `${summary.healthy} of ${summary.codes} live code${summary.codes === 1 ? "" : "s"} have no issues (${share}%): ${summary.issues.critical} critical, ${summary.issues.warning} warning, ${summary.issues.review} review.`;
+        const destinations = summary.destinations.available
+          ? summary.destinations.lastCheckedAt
+            ? `Destinations last checked ${summary.destinations.lastCheckedAt}.`
+            : "Destinations haven't been checked yet."
+          : "Destination checks aren't available on this server yet.";
+        const lines = report.issues
+          .slice(0, HEALTH_LINES)
+          .map(
+            (issue) =>
+              `- [${issue.severity}] ${issue.title ?? issue.shortLink} (${issue.shortLink}): ${issue.message} ${issue.fix.label}: ${issue.fix.url}`,
+          );
+        const more =
+          report.total > lines.length
+            ? [`${report.total - lines.length} more in the JSON below and at ${report.url}`]
+            : [];
+        return {
+          content: [
+            text(
+              [
+                head,
+                destinations,
+                ...(lines.length > 0 ? ["", ...lines, ...more] : []),
+              ].join("\n"),
+            ),
+            text(JSON.stringify(report, null, 2)),
+          ],
         };
       } catch (error) {
         const failed = errorResult(error);

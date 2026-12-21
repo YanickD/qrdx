@@ -48,5 +48,10 @@ describe("dynamic-code tool annotations", () => {
       readOnlyHint: true,
       openWorldHint: false,
     });
+    expect(tools.check_code_health).toMatchObject({
+      readOnlyHint: true,
+      destructiveHint: false,
+      openWorldHint: false,
+    });
   });
 });
