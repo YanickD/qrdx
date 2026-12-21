@@ -7308,7 +7308,7 @@
           "link": "Link",
           "hostedPage": "Gehoste pagina",
           "usedLimitPagesValue": "{used, number} / {limit, number} pagina’s ({value})",
-          "yourPlanIncludesLimitHosted": "Je abonnement bevat {limit, number} gehoste pagina’s. Bestaande pagina’s blijven werken.",
+          "yourPlanIncludesLimitHosted": "Je abonnement bevat {limit, plural, one {# gehoste pagina} other {# gehoste pagina’s}}. Bestaande pagina’s blijven werken.",
           "upgradeForUnlimited": "Upgrade voor onbeperkt",
           "nameOptionalOnlyYouSee": "Naam <span>(optioneel, alleen jij ziet hem)</span>",
           "upgrade": "Upgraden",

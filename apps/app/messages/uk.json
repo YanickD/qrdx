@@ -7308,7 +7308,7 @@
           "link": "Посилання",
           "hostedPage": "Розміщена сторінка",
           "usedLimitPagesValue": "{used, number} / {limit, number} {limit, plural, one {сторінка} few {сторінки} many {сторінок} other {сторінки}} ({value})",
-          "yourPlanIncludesLimitHosted": "Ваш тариф включає розміщені сторінки: {limit, number}. Наявні сторінки продовжують працювати.",
+          "yourPlanIncludesLimitHosted": "Ваш тариф включає {limit, plural, one {# розміщену сторінку} few {# розміщені сторінки} many {# розміщених сторінок} other {# розміщеної сторінки}}. Наявні сторінки продовжують працювати.",
           "upgradeForUnlimited": "Перейдіть на вищий тариф для безлімітного доступу",
           "nameOptionalOnlyYouSee": "Назва <span>(необов’язково, бачите лише ви)</span>",
           "upgrade": "Оновити",

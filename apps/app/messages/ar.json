@@ -7308,7 +7308,7 @@
           "link": "رابط",
           "hostedPage": "صفحة مستضافة",
           "usedLimitPagesValue": "{used, number} / {limit, number} صفحات ({value})",
-          "yourPlanIncludesLimitHosted": "تتضمن خطتك {limit, number} صفحات مستضافة. تواصل الصفحات الحالية عملها.",
+          "yourPlanIncludesLimitHosted": "تتضمن خطتك {limit, plural, zero {# صفحة مستضافة} one {صفحة مستضافة واحدة} two {صفحتين مستضافتين} few {# صفحات مستضافة} many {# صفحة مستضافة} other {# صفحة مستضافة}}. تبقى الصفحات الحالية تعمل كما هي.",
           "upgradeForUnlimited": "رقِّ خطتك للحصول على عدد غير محدود",
           "nameOptionalOnlyYouSee": "الاسم <span>(اختياري، لا يراه غيرك)</span>",
           "upgrade": "ترقية",

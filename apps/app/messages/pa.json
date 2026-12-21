@@ -7310,7 +7310,7 @@
           "link": "ਲਿੰਕ",
           "hostedPage": "ਹੋਸਟ ਕੀਤਾ ਪੇਜ",
           "usedLimitPagesValue": "{used, number} / {limit, number} ਪੇਜ ({value})",
-          "yourPlanIncludesLimitHosted": "ਤੁਹਾਡੇ ਪਲਾਨ ਵਿੱਚ {limit, number} ਹੋਸਟ ਕੀਤੇ ਪੇਜ ਸ਼ਾਮਲ ਹਨ। ਮੌਜੂਦਾ ਪੇਜ ਕੰਮ ਕਰਦੇ ਰਹਿੰਦੇ ਹਨ।",
+          "yourPlanIncludesLimitHosted": "ਤੁਹਾਡੇ ਪਲਾਨ ਵਿੱਚ {limit, plural, one {# ਹੋਸਟ ਕੀਤਾ ਪੰਨਾ} other {# ਹੋਸਟ ਕੀਤੇ ਪੰਨੇ}} ਸ਼ਾਮਲ ਹਨ। ਮੌਜੂਦਾ ਪੰਨੇ ਪਹਿਲਾਂ ਵਾਂਗ ਕੰਮ ਕਰਦੇ ਰਹਿਣਗੇ।",
           "upgradeForUnlimited": "ਅਸੀਮਤ ਲਈ ਅੱਪਗ੍ਰੇਡ ਕਰੋ",
           "nameOptionalOnlyYouSee": "ਨਾਂ <span>(ਮਰਜ਼ੀ ਦਾ, ਸਿਰਫ਼ ਤੁਸੀਂ ਵੇਖਦੇ ਹੋ)</span>",
           "upgrade": "ਅੱਪਗ੍ਰੇਡ ਕਰੋ",

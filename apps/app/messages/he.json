@@ -7308,7 +7308,7 @@
           "link": "קישור",
           "hostedPage": "דף מתארח",
           "usedLimitPagesValue": "{used, number} / {limit, number} דפים ({value})",
-          "yourPlanIncludesLimitHosted": "התוכנית שלך כוללת {limit, number} דפים מתארחים. דפים קיימים ממשיכים לעבוד.",
+          "yourPlanIncludesLimitHosted": "התוכנית שלך כוללת {limit, plural, one {דף מתארח #} other {# דפים מתארחים}}. הדפים הקיימים ממשיכים לעבוד.",
           "upgradeForUnlimited": "שדרוג לשימוש ללא הגבלה",
           "nameOptionalOnlyYouSee": "שם <span>(אופציונלי, רק אתה רואה אותו)</span>",
           "upgrade": "שדרוג",

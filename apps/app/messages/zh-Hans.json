@@ -7308,7 +7308,7 @@
           "link": "链接",
           "hostedPage": "托管页面",
           "usedLimitPagesValue": "{used, number} / {limit, number} 个页面（{value}）",
-          "yourPlanIncludesLimitHosted": "你的套餐包含 {limit, number} 个托管页面。现有页面仍可正常使用。",
+          "yourPlanIncludesLimitHosted": "您的套餐包含 {limit, plural, other {# 个托管页面}}。现有页面可继续使用。",
           "upgradeForUnlimited": "升级以获得无限量",
           "nameOptionalOnlyYouSee": "名称 <span>（可选，仅你可见）</span>",
           "upgrade": "升级",

@@ -7308,7 +7308,7 @@
           "link": "Link",
           "hostedPage": "Página hospedada",
           "usedLimitPagesValue": "{used, number} / {limit, number} páginas ({value})",
-          "yourPlanIncludesLimitHosted": "Seu plano inclui {limit, number} páginas hospedadas. As páginas existentes continuam funcionando.",
+          "yourPlanIncludesLimitHosted": "Seu plano inclui {limit, plural, one {# página hospedada} other {# páginas hospedadas}}. As páginas existentes continuam funcionando.",
           "upgradeForUnlimited": "Faça upgrade para ilimitado",
           "nameOptionalOnlyYouSee": "Nome <span>(opcional, só você vê)</span>",
           "upgrade": "Upgrade",

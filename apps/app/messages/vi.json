@@ -7308,7 +7308,7 @@
           "link": "Liên kết",
           "hostedPage": "Trang được lưu trữ",
           "usedLimitPagesValue": "{used, number} / {limit, number} trang ({value})",
-          "yourPlanIncludesLimitHosted": "Gói của bạn bao gồm {limit, number} trang được lưu trữ. Các trang hiện có vẫn hoạt động bình thường.",
+          "yourPlanIncludesLimitHosted": "Gói của bạn bao gồm {limit, plural, other {# trang được lưu trữ}}. Các trang hiện có vẫn hoạt động bình thường.",
           "upgradeForUnlimited": "Nâng cấp để không giới hạn",
           "nameOptionalOnlyYouSee": "Tên <span>(không bắt buộc, chỉ bạn thấy)</span>",
           "upgrade": "Nâng cấp",

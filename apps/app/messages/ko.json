@@ -7308,7 +7308,7 @@
           "link": "링크",
           "hostedPage": "호스팅 페이지",
           "usedLimitPagesValue": "{used, number} / {limit, number} 페이지 ({value})",
-          "yourPlanIncludesLimitHosted": "요금제에 호스팅 페이지 {limit, number}개가 포함돼요. 기존 페이지는 계속 작동해요.",
+          "yourPlanIncludesLimitHosted": "현재 플랜에는 호스팅 페이지 {limit, plural, one {#개} other {#개}}가 포함돼요. 기존 페이지는 계속 작동해요.",
           "upgradeForUnlimited": "무제한으로 업그레이드",
           "nameOptionalOnlyYouSee": "이름 <span>(선택 사항, 나만 볼 수 있어요)</span>",
           "upgrade": "업그레이드",

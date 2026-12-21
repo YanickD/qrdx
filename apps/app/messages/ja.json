@@ -7308,7 +7308,7 @@
           "link": "リンク",
           "hostedPage": "ホスト型ページ",
           "usedLimitPagesValue": "{used, number} / {limit, number}ページ（{value}）",
-          "yourPlanIncludesLimitHosted": "ご利用のプランにはホスト型ページが{limit, number}件含まれています。既存のページは引き続き動作します。",
+          "yourPlanIncludesLimitHosted": "ご利用中のプランには、{limit, plural, one {# 件のホスト型ページ} other {# 件のホスト型ページ}}が含まれています。既存のページは引き続き動作します。",
           "upgradeForUnlimited": "無制限にアップグレード",
           "nameOptionalOnlyYouSee": "名前 <span>（任意、自分にのみ表示されます）</span>",
           "upgrade": "アップグレード",
