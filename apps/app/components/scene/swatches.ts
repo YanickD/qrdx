@@ -152,11 +152,9 @@ export const SWATCHES: Record<
   sunflower: {
     meadow: ["#1e5622", "#f7f1e3", "#ffdc3a"],
     gold: ["#7a4a0c", "#f7f1e3", "#ffdc3a"],
-    flame: ["#882612", "#f7f1e3", "#ffdc3a"],
-    cocoa: ["#46281a", "#f7f1e3", "#ffdc3a"],
     sky: ["#174474", "#f7f1e3", "#ffdc3a"],
-    dusk: ["#46226a", "#f7f1e3", "#ffdc3a"],
   },
+
   lotus: {
     teal: ["#15606e", "#f7f1e3", "#ffa4c4"],
     jade: ["#1e6a52", "#f7f1e3", "#b82a5a"],

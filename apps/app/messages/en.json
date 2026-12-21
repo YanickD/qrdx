@@ -1996,7 +1996,7 @@
       },
       "sunflower": {
         "name": "Sunflower field",
-        "line": "A field of sunflowers seen from above, drawn with the code's own squares in one colour family laid in rows, with one great sunflower open over the middle, smaller ones all round it, a scarecrow's straw hat among them, leaves and bees between and a straw beehive in each finder eye; at an angle the flowers stand on their stems, the great one highest."
+        "line": "A field of tall sunflowers. From straight above it is a plain code in the look's deep colour. At an angle the field rises over it: rows of sunflowers on green stems with broad drooping leaves, their big heads, a ring of petals round a brown disc of seeds in spirals, turned toward you and taller at the back, over dark soil in rows with grass between. A rustic fence runs along the two near edges with wildflowers in the grass, a straw beehive stands in one finder eye and leafy bushes fill the other two. With motion on, the heads turn a little and bees bumble over the field. As it turns, the field folds down into the code and every leaf, flower and the hive settle onto their squares. Meadow, gold or sky colours."
       },
       "lotus": {
         "name": "Lotus pond",
@@ -2647,7 +2647,8 @@
           "plain": "Plain floor"
         },
         "sunflower": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "lotus": {
           "fine": "Fine border"

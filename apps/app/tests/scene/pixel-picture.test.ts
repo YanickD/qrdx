@@ -22,7 +22,6 @@ import {
 } from "@/components/scene/scenes/pixel-kit";
 import { punjabSubject } from "@/components/scene/scenes/punjab";
 import { rajasthanSubject } from "@/components/scene/scenes/rajasthan";
-import { sunflowerSubject } from "@/components/scene/scenes/sunflower";
 import { tamilNaduSubject } from "@/components/scene/scenes/tamil-nadu";
 import { tokyoSubject } from "@/components/scene/scenes/tokyo";
 import { westBengalSubject } from "@/components/scene/scenes/west-bengal";
@@ -36,7 +35,6 @@ beforeAll(() => {
 
 const SUBJECTS: PixelSubject[] = [
   lotusSubject,
-  sunflowerSubject,
   bengaluruSubject,
   backwatersSubject,
   rajasthanSubject,
