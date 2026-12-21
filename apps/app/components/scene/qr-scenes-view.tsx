@@ -10,6 +10,8 @@ import {
   useState,
 } from "react";
 import { defaultChoice, HERO_IDS, type SceneChoice } from "./catalog";
+import { generatedDefinition } from "./generate/generated-scenes";
+import type { SceneDefinition } from "./scenes/types";
 import type { CodePixels, FrameRect, Stage } from "./stage";
 
 // The 3D scenes' view (qr-scenes-tool.tsx, qr-scenes-embed.tsx): one canvas
@@ -18,7 +20,10 @@ import type { CodePixels, FrameRect, Stage } from "./stage";
 // colour, light, sky and backdrop change in place, so nothing reloads. The
 // turn runs between the scene at an angle (0) and the code facing you (1).
 // three.js and the scenes load here only, through dynamic imports, so no
-// other page's bundle carries them.
+// other page's bundle carries them. A generated scene (`choice.gen`) is
+// built from its spec (generate/generated-scenes.ts): while it loads the
+// scene on screen stays, and if it can't be drawn nothing changes here (the
+// page says so and picks another).
 
 /** A full turn, in seconds, on a cubic in-out ease. */
 const TURN_SECONDS = 1.1;
@@ -32,6 +37,23 @@ const DRAG_SLOP = 6;
 const WHEEL_SPAN = 800;
 /** After the wheel stops (ms), the scene settles at the nearer end. */
 const WHEEL_SETTLE_MS = 350;
+
+/**
+ * The definition a choice draws: a built-in scene, or a generated one at its
+ * safety level (null when that can't be loaded or drawn; logged).
+ */
+async function definitionFor(
+  choice: SceneChoice,
+  scenes: typeof import("./scenes")["SCENES"],
+): Promise<SceneDefinition | null> {
+  if (!choice.gen) return scenes[choice.scene];
+  try {
+    return await generatedDefinition(choice.gen, choice.safety ?? 0);
+  } catch (error) {
+    console.error("qr-scenes: the generated scene can't be drawn", error);
+    return null;
+  }
+}
 
 /** The look that applies in place, carried to the other scenes as they're built. */
 const pickLook = ({ backdrop, light, sky }: SceneChoice) => ({
@@ -300,14 +322,20 @@ export function SceneView({
     let cancelled = false;
     let stage: Stage | null = null;
     Promise.all([import("./stage"), import("./scenes")]).then(
-      ([{ createStage }, { SCENES }]) => {
+      async ([{ createStage }, { SCENES }]) => {
         if (cancelled) return;
         scenesRef.current = SCENES;
+        // A generated scene that can't be drawn: the built-in scene its
+        // choice falls back to, until the page picks one
+        const first =
+          (await definitionFor(choiceRef.current, SCENES)) ??
+          SCENES[choiceRef.current.scene];
+        if (cancelled) return;
         try {
           stage = createStage(canvas, {
             choice: choiceRef.current,
             link: linkRef.current,
-            scene: SCENES[choiceRef.current.scene],
+            scene: first,
             motion: !reduced,
           });
         } catch (error) {
@@ -335,16 +363,19 @@ export function SceneView({
     };
   }, [control, reduced]);
 
-  // A new scene, frame or link: built while the old one stays on screen,
-  // then cross-faded in, keeping the turn
+  // A new scene, frame or link (or a generated scene's safety level): built
+  // while the old one stays on screen, then cross-faded in, keeping the turn
   // biome-ignore lint/correctness/useExhaustiveDependencies: the look is read from a ref (it applies in place below)
   useEffect(() => {
     const stage = stageRef.current;
     const scenes = scenesRef.current;
     if (!(stage && scenes)) return;
     let cancelled = false;
-    stage
-      .show({ scene: scenes[choice.scene], link, choice: choiceRef.current })
+    definitionFor(choiceRef.current, scenes)
+      .then((scene) => {
+        if (cancelled || !scene) return false;
+        return stage.show({ scene, link, choice: choiceRef.current });
+      })
       .then((shown) => {
         control.redraw();
         if (cancelled || !shown) return;
@@ -355,7 +386,7 @@ export function SceneView({
     return () => {
       cancelled = true;
     };
-  }, [control, link, choice.scene, choice.frame]);
+  }, [control, link, choice.scene, choice.frame, choice.gen, choice.safety]);
 
   // Colour, light, sky and backdrop change the scene in place
   useEffect(() => {

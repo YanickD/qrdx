@@ -4,6 +4,7 @@
 
 /** The hero scenes, in the picker's order. */
 export const HERO_IDS = [
+  "seasons",
   "flowers",
   "village",
   "cake",
@@ -55,7 +56,6 @@ export const HERO_IDS = [
   "castle",
   "rocket",
   "treasure-island",
-  "seasons",
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
@@ -625,13 +625,87 @@ export interface SceneChoice {
   backdrop: BackdropId;
   colour: string;
   frame: string;
+  /**
+   * A generated scene's public id (Generate, components/scene/generate):
+   * when set, the scene drawn is that one and `scene` is only the built-in
+   * scene to fall back to when it can't be shown.
+   */
+  gen?: string;
   light: LightId;
+  /** A generated scene's safety level (`gen` only): the picture its scan check settled on */
+  safety?: SafetyLevel;
   scene: HeroId;
   sky: SkyId;
 }
 
+/**
+ * A generated scene's safety levels, the scan check's ladder: 0 as the AI
+ * wrote it, 1 to 3 each plainer than the last (generate spec, section 2).
+ */
+export const SAFETY_LEVELS = [0, 1, 2, 3] as const;
+export type SafetyLevel = (typeof SAFETY_LEVELS)[number];
+export const MAX_SAFETY: SafetyLevel = 3;
+
+/** A whole number in 0..3, else 0. */
+export function toSafetyLevel(value: unknown): SafetyLevel {
+  return (SAFETY_LEVELS as readonly unknown[]).includes(value)
+    ? (value as SafetyLevel)
+    : 0;
+}
+
+/** A generated scene's palettes by their place in its spec: `p0`, `p1`, `p2`. */
+export const GENERATED_COLOURS = ["p0", "p1", "p2"] as const;
+export type GeneratedColour = (typeof GENERATED_COLOURS)[number];
+export const isGeneratedColour = (value: unknown): value is GeneratedColour =>
+  (GENERATED_COLOURS as readonly unknown[]).includes(value);
+
+/**
+ * A generated scene's definition id: the stage seeds its picture from
+ * `${id}:${link}`, so the page and the server's scan check build with this.
+ */
+export const generatedDefinitionId = (publicId: string) => `gen:${publicId}`;
+
+/**
+ * What the stage caches a generated scene's picture under (and the scan
+ * score names it by): one per safety level, since every level has the same
+ * definition id and seed but draws a different picture.
+ */
+export const generatedSceneKey = (publicId: string, safety: SafetyLevel) =>
+  `${generatedDefinitionId(publicId)}:s${safety}`;
+
+/** The picture a choice draws, as the stage names it (stage.ts CodePixels.drawn.scene). */
+export const sceneDrawKey = (choice: SceneChoice): string =>
+  choice.gen ? generatedSceneKey(choice.gen, choice.safety ?? 0) : choice.scene;
+
+/**
+ * A generated scene's choice: its palette (`p0`…), a backdrop, the safety
+ * level; one light (Day), no sky from the stage and the kit's one frame (a
+ * generated scene is calm, like the organic scenes: it brings its own air,
+ * with motion on only). `scene` is the built-in scene the page falls back to.
+ */
+export function generatedChoice(
+  publicId: string,
+  {
+    backdrop,
+    colour = "p0",
+    safety = 0,
+  }: { backdrop?: BackdropId; colour?: string; safety?: SafetyLevel } = {},
+): SceneChoice {
+  const base = defaultChoice(DEFAULT_HERO);
+  return {
+    ...base,
+    backdrop: backdrop ?? base.backdrop,
+    colour: isGeneratedColour(colour) ? colour : "p0",
+    frame: "fine",
+    gen: publicId,
+    light: "day",
+    safety,
+    sky: "none",
+  };
+}
+
 /** The scene a page opens on. */
-export const DEFAULT_HERO: HeroId = "flowers";
+export const DEFAULT_HERO: HeroId = "seasons";
 
 /**
  * The picture-first scenes: one plain light and nothing in the air (the

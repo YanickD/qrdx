@@ -24,6 +24,7 @@ import { type RefObject, useEffect, useState } from "react";
 import { SCENE_PICTURE_SIZE } from "@/lib/scene-link";
 import { soundEvent } from "@/lib/sound/emit";
 import type { SceneChoice } from "./catalog";
+import { generatedDefinition } from "./generate/generated-scenes";
 import {
   TURN_VIDEO,
   TURN_VIDEO_SECONDS,
@@ -139,8 +140,9 @@ export function ShareSheet({
       setBusy(null);
     }
   };
+  // A generated scene's files carry its id (the built-in scene's otherwise)
   const name = (what: string, extension: string) =>
-    `qrdx-scene-${choice.scene}-${what}.${extension}`;
+    `qrdx-scene-${choice.gen ?? choice.scene}-${what}.${extension}`;
   const picture = (
     turn: number,
     size: number,
@@ -168,9 +170,16 @@ export function ShareSheet({
     save("video", async () => {
       const { recordTurn } = await import("./qr-scenes-record");
       setRecorded(0);
+      // A generated scene records the picture the page shows (its safety level)
+      const scene = choice.gen
+        ? await generatedDefinition(choice.gen, choice.safety ?? 0)
+        : undefined;
+      if (scene === null)
+        throw new Error("The generated scene can't be loaded");
       const { blob, format: used } = await recordTurn({
         choice,
         link: drawnLink,
+        scene,
         onProgress: (done) => setRecorded(Math.round(done * 100)),
       });
       const url = URL.createObjectURL(blob);

@@ -2779,7 +2779,58 @@
       "downloadFailed": "The download didn't work. Try again.",
       "fallbackNote": "This browser can't draw 3D scenes (WebGL is off or missing), so here's your plain code and a picture of the scene.",
       "fallbackCode": "Your plain code",
-      "fallbackExample": "Example: this scene drawn for {host}"
+      "fallbackExample": "Example: this scene drawn for {host}",
+      "fallbackNoteGenerated": "{named, select, yes {This browser can't draw 3D scenes (WebGL is off or missing), so here's your plain code instead of “{name}”.} other {This browser can't draw 3D scenes (WebGL is off or missing), so here's your plain code.}}"
+    },
+    "generate": {
+      "title": "Generate a scene",
+      "label": "Describe your scene",
+      "placeholder": "For example: a maple tree in autumn",
+      "examples": {
+        "a": "A snowy fir tree with red baubles",
+        "b": "A three tier strawberry birthday cake",
+        "c": "A margherita pizza fresh from the oven"
+      },
+      "submit": "Generate",
+      "generating": "Building your scene…",
+      "checking": "Checking that it scans…",
+      "cancel": "Cancel",
+      "counter": "{count, number}/{max, number}",
+      "left": "{left, number} of {limit, number} left this month in {workspace}. More on {date}.",
+      "usedUp": "You've used all {limit, number} this month. More on {date}.",
+      "businessHint": "Business includes {business, number} a month.",
+      "madeWithAi": "Made with AI from a description",
+      "paused": "Generate is paused until {date}. The built-in scenes work as always.",
+      "forbidden": "Only owners, admins and members of {workspace} can generate scenes.",
+      "signIn": "Sign in",
+      "gate": {
+        "title": "Generate your own 3D scenes",
+        "body": "Describe a scene and AI builds it for your code. Pro includes {pro, number} a month, Business {business, number}.",
+        "bodyTrial": "It starts with your first payment.",
+        "action": "Upgrade to generate"
+      },
+      "errors": {
+        "content": "We can't build that. Scenes can't show religious figures or places of worship, flags, logos or brand names, text, real people, maps or skulls. Nothing was used from your allowance.",
+        "cantDraw": "We can't draw that yet. Try a tree, a fir, a cake, a pizza or a pie, a flower bed, hedges or a pumpkin patch. Nothing was used from your allowance.",
+        "notScannable": "That one didn't come out right, so it wasn't kept. Nothing was used from your allowance. Try again or describe it another way.",
+        "failed": "That one didn't come out right, so it wasn't kept. Nothing was used from your allowance. Try again or describe it another way.",
+        "timeout": "It took too long, so it wasn't kept. Nothing was used from your allowance. Try again or describe it another way.",
+        "attempts": "That's a lot of tries today. Try again tomorrow.",
+        "rateLimited": "Wait a moment before generating again.",
+        "cantShow": "This scene can't be shown right now. Reload the page to try again.",
+        "missing": "This scene can't be found. It may have been deleted."
+      },
+      "yours": {
+        "title": "Your scenes",
+        "options": "Options for {name}",
+        "delete": "Delete",
+        "deleteTitle": "Delete this scene?",
+        "deleteConfirm": "Share links to it will open a built-in scene with the same link, and embeds of it will show the plain code. It doesn't give back your allowance.",
+        "keep": "Keep it",
+        "deleted": "This scene was deleted.",
+        "deleteFailed": "The scene wasn't deleted. Try again.",
+        "more": "Show more"
+      }
     }
   },
   "ai": {

@@ -6,6 +6,7 @@ import {
   BACKDROP_IDS,
   COMBINATION_COUNT,
   defaultChoice,
+  generatedChoice,
   HERO_CHOICES,
   HERO_IDS,
   hasOwnWeather,
@@ -164,6 +165,7 @@ describe("the scenes' ids", () => {
   it("are the hero scenes, in the picker's order", () => {
     expect([...SCENE_IDS]).toEqual(Object.keys(SCENES));
     expect([...SCENE_IDS]).toEqual([
+      "seasons",
       "flowers",
       "village",
       "cake",
@@ -215,8 +217,9 @@ describe("the scenes' ids", () => {
       "castle",
       "rocket",
       "treasure-island",
-      "seasons",
     ]);
+    // The page opens on the seasons' tree
+    expect(DEFAULT_SCENE).toBe("seasons");
     expect(isSceneId(DEFAULT_SCENE)).toBe(true);
     for (const id of SCENE_IDS) expect(SCENES[id].id).toBe(id);
   });
@@ -368,6 +371,7 @@ describe("the combination in the query", () => {
     // The leafy scenes bring their own light and air
     const weather = HERO_IDS.filter(hasOwnWeather);
     expect(weather).toEqual([
+      "seasons",
       "flowers",
       "village",
       "cake",
@@ -394,11 +398,10 @@ describe("the combination in the query", () => {
       "kashmir",
       "sikkim-tea",
       "himachal",
-      "seasons",
     ]);
-    // Their own looks: 3 each, 4 seasons
+    // Their own looks: 4 seasons, 3 each for the rest
     const choices = weather.map((id) => HERO_CHOICES[id].colours.length);
-    expect(choices).toEqual([...new Array(26).fill(3), 4]);
+    expect(choices).toEqual([4, ...new Array(26).fill(3)]);
     // Every other scene: 6 palettes, 3 frames, 3 lights, 5 skies, 6 backdrops.
     // A plain one: 6 palettes, 1 frame, 6 backdrops.
     // One in the organic look brings its own weather and offers its own
@@ -408,6 +411,76 @@ describe("the combination in the query", () => {
         plain * 6 * 6 +
         (26 * 3 + 4) * 6,
     );
+  });
+});
+
+describe("a generated scene in the query", () => {
+  const id = "a1B2c3D4e5F6";
+
+  it("names it by id, safety level, palette and backdrop, and nothing else", () => {
+    const choice = generatedChoice(id, {
+      backdrop: "sage",
+      colour: "p2",
+      safety: 3,
+    });
+    const query = encodeSceneQuery(choice);
+    expect(query).toBe(`?gen=${id}&s=3&colour=p2&backdrop=sage`);
+    expect(query).not.toMatch(/scene=|light=|frame=|sky=/);
+    expect(decodeSceneQuery(query)).toEqual(choice);
+  });
+
+  it("comes back as it went in, for every level, palette and backdrop", () => {
+    for (const safety of [0, 1, 2, 3] as const) {
+      for (const colour of ["p0", "p1", "p2"]) {
+        for (const backdrop of BACKDROP_IDS) {
+          const choice = generatedChoice(id, { backdrop, colour, safety });
+          expect(decodeSceneQuery(encodeSceneQuery(choice))).toEqual(choice);
+        }
+      }
+    }
+  });
+
+  it("falls back value by value: level 0, the first palette, the default backdrop", () => {
+    const plain = generatedChoice(id);
+    expect(decodeSceneQuery(`?gen=${id}`)).toEqual(plain);
+    expect(plain).toMatchObject({ colour: "p0", gen: id, safety: 0 });
+    expect(decodeSceneQuery(`?gen=${id}&s=4&colour=p3&backdrop=moon`)).toEqual(
+      plain,
+    );
+    expect(decodeSceneQuery(`?gen=${id}&s=-1`).safety).toBe(0);
+    expect(decodeSceneQuery(`?gen=${id}&s=1.5`).safety).toBe(0);
+    expect(decodeSceneQuery(`?gen=${id}&colour=berry`).colour).toBe("p0");
+  });
+
+  it("reads gen only when it is a public id; otherwise the link decodes as before", () => {
+    for (const bad of [
+      "",
+      "a1B2c3D4e5F",
+      "a1B2c3D4e5F6a",
+      "a1B2c3D4e5F-",
+      "../../etc/pas",
+      "a1B2c3D4e5F%",
+    ]) {
+      const query = `?gen=${encodeURIComponent(bad)}&s=2&scene=cake&colour=berry`;
+      const decoded = decodeSceneQuery(query);
+      expect(decoded.gen).toBeUndefined();
+      expect(decoded.safety).toBeUndefined();
+      expect(decoded).toEqual(decodeSceneQuery("?scene=cake&colour=berry"));
+    }
+  });
+
+  it("wins over a built-in scene named next to it", () => {
+    const decoded = decodeSceneQuery(`?scene=cake&gen=${id}&light=night`);
+    expect(decoded.gen).toBe(id);
+    expect(decoded.light).toBe(generatedChoice(id).light);
+  });
+
+  it("leaves a built-in scene's link exactly as it was", () => {
+    const choice = defaultChoice("cake");
+    expect(encodeSceneQuery(choice)).not.toContain("gen=");
+    expect(encodeSceneQuery(choice)).not.toContain("s=");
+    expect(decodeSceneQuery(encodeSceneQuery(choice))).toEqual(choice);
+    expect(decodeSceneQuery(encodeSceneQuery(choice)).gen).toBeUndefined();
   });
 });
 

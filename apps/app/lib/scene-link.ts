@@ -5,16 +5,23 @@
 // never normalised, shortened or sent anywhere. A share link carries the
 // combination in readable query parameters (?scene=cake&colour=berry&…) and
 // the link in the URL hash (#link=…), which browsers never send to a server,
-// so the link reaches no server log; nothing is stored.
+// so the link reaches no server log; nothing is stored. A generated scene's
+// share link names it by its public id instead (?gen=…&s=…), and the page
+// loads its spec (never the link) from the server.
 
 import {
+  BACKDROP_IDS,
+  type BackdropId,
   DEFAULT_HERO,
+  generatedChoice,
   HERO_IDS,
   type HeroId,
   isHeroId,
   resolveChoice,
   type SceneChoice,
+  toSafetyLevel,
 } from "@/components/scene/catalog";
+import { isGeneratedSceneId } from "@/components/scene/generated/spec";
 
 /** The scenes in the picker's order (components/scene/catalog.ts). */
 export const SCENE_IDS = HERO_IDS;
@@ -101,8 +108,21 @@ export function decodeSceneHash(hash: string): {
   return result;
 }
 
-/** The query naming a combination: `?scene=cake&colour=berry&light=night&frame=ribbon&sky=petals&backdrop=night`. */
+/**
+ * The query naming a combination: `?scene=cake&colour=berry&light=night&frame=ribbon&sky=petals&backdrop=night`,
+ * or a generated scene's: `?gen=<id>&s=<safety>&colour=p<k>&backdrop=<id>`
+ * (no scene, light, frame or sky: a generated scene is calm).
+ */
 export function encodeSceneQuery(choice: SceneChoice): string {
+  if (choice.gen) {
+    const params = new URLSearchParams({
+      gen: choice.gen,
+      s: String(choice.safety ?? 0),
+      colour: choice.colour,
+      backdrop: choice.backdrop,
+    });
+    return `?${params.toString()}`;
+  }
   const params = new URLSearchParams({
     scene: choice.scene,
     colour: choice.colour,
@@ -114,9 +134,28 @@ export function encodeSceneQuery(choice: SceneChoice): string {
   return `?${params.toString()}`;
 }
 
-/** A combination from a query (with or without its `?`); unknown values fall back to defaults. */
+/**
+ * A combination from a query (with or without its `?`); unknown values fall
+ * back to defaults. A `gen` that is a public id (12 base62 characters) names
+ * a generated scene: `s` (0 to 3, else 0), `colour` (`p0` to `p2`, else
+ * `p0`) and `backdrop` come with it and the built-in options are ignored. A
+ * `gen` that isn't one is ignored, and the rest reads as before.
+ */
 export function decodeSceneQuery(search: string): SceneChoice {
   const params = new URLSearchParams(search.replace(/^\?/, ""));
+  const gen = params.get("gen");
+  if (isGeneratedSceneId(gen)) {
+    const s = params.get("s");
+    const backdrop = params.get("backdrop");
+    return generatedChoice(gen, {
+      safety: s !== null && /^[0-3]$/.test(s) ? toSafetyLevel(Number(s)) : 0,
+      // A palette that isn't p0 to p2 reads as p0 (generatedChoice)
+      colour: params.get("colour") ?? undefined,
+      backdrop: (BACKDROP_IDS as readonly (string | null)[]).includes(backdrop)
+        ? (backdrop as BackdropId)
+        : undefined,
+    });
+  }
   return resolveChoice({
     scene: params.get("scene"),
     colour: params.get("colour"),

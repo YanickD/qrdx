@@ -1,5 +1,6 @@
 import "server-only";
 
+import { env } from "@/env";
 import { exportAffiliateData } from "@/lib/affiliates/program";
 import { isMissingSchemaError } from "@/lib/community/tables";
 import { isFeatureAvailable } from "@/lib/feature-availability";
@@ -293,6 +294,28 @@ export function exportEntries(userId: string): ExportEntry[] {
         comments: await whenCommunityExists(q.blogComments),
         reports: await whenCommunityExists(q.blogCommentReports),
       }),
+    },
+    {
+      kind: "json",
+      path: "generated-scenes.json",
+      title: "Generated 3D scenes",
+      description:
+        "3D scenes you generated from a description: the description, the name, how it ended and, for each kept scene, its share link. Deleted scenes keep only their status and date.",
+      load: async () => {
+        const rows = await whenCommunityExists(q.generatedScenes);
+        return (
+          rows?.map((row) => ({
+            ...row,
+            link:
+              row.status === "ready"
+                ? new URL(
+                    `/qr-scenes?gen=${row.id}`,
+                    env.NEXT_PUBLIC_APP_URL,
+                  ).toString()
+                : null,
+          })) ?? null
+        );
+      },
     },
     {
       kind: "json",
