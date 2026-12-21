@@ -8,6 +8,7 @@ import { BALLOONS_IDS } from "@/components/scene/scenes/balloons";
 import { BIRYANI_IDS } from "@/components/scene/scenes/biryani";
 import { BURGER_IDS } from "@/components/scene/scenes/burger";
 import { CAKE_IDS } from "@/components/scene/scenes/cake";
+import { CAROUSEL_IDS } from "@/components/scene/scenes/carousel";
 import { CHAI_IDS } from "@/components/scene/scenes/chai";
 import { DIWALI_IDS } from "@/components/scene/scenes/diwali";
 import { DOSA_IDS } from "@/components/scene/scenes/dosa";
@@ -73,6 +74,7 @@ const SCENES_WITH_SOLIDS = [
   { id: "wedding", looks: WEDDING_IDS, fewest: 61 },
   { id: "lighthouse", looks: LIGHTHOUSE_IDS, fewest: 290 },
   { id: "balloons", looks: BALLOONS_IDS, fewest: 70 },
+  { id: "carousel", looks: CAROUSEL_IDS, fewest: 300 },
 ] as const;
 
 for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {

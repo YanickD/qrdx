@@ -8,7 +8,6 @@ import { SCENES } from "@/components/scene/scenes";
 import { backwatersSubject } from "@/components/scene/scenes/backwaters";
 import { beachSubject } from "@/components/scene/scenes/beach";
 import { bengaluruSubject } from "@/components/scene/scenes/bengaluru";
-import { carouselSubject } from "@/components/scene/scenes/carousel";
 import { castleSubject } from "@/components/scene/scenes/castle";
 import { delhiSubject } from "@/components/scene/scenes/delhi";
 import { goaSubject } from "@/components/scene/scenes/goa";
@@ -59,7 +58,6 @@ const SUBJECTS: PixelSubject[] = [
   newYorkSubject,
   tokyoSubject,
   londonSubject,
-  carouselSubject,
   hotAirBalloonsSubject,
   castleSubject,
   rocketSubject,

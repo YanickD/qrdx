@@ -2076,7 +2076,7 @@
       },
       "carousel": {
         "name": "Carousel",
-        "line": "A fairground carousel seen from above, drawn with the code's own squares in one colour family: its round canopy in eight broad stripes, red and aqua by turns, with a scalloped edge, a gold boss and bulbs round the rim, and four large painted horses round it on the platform's boards, each with its saddle; at an angle the canopy is a low cone on a mirrored drum and slim gold poles, the four horses ride round the platform with their heads up and a painted horse stands in each corner square."
+        "line": "A fairground carousel on a lawn. From straight above it is a plain code: the squares under the carousel in the look's deep colour, the lawn's in deep green. At an angle the squares pale to stone under a soft lawn edged with tall grass and flowers, and a carousel stands on a round platform of wooden boards: a striped canopy with a scalloped edge and a ring of lights round its rim, on a turned gold post and a panelled drum, with six painted horses on twisted poles, and a clipped round bush in each finder eye. With motion on, the carousel turns slowly, the horses rise and fall and the lights chase round. As it turns, the carousel folds down into the code and every leaf and flower settles onto its square. Ruby, lagoon or plum colours."
       },
       "hot-air-balloons": {
         "name": "Hot-air balloons",
@@ -2709,7 +2709,8 @@
           "fine": "Fine border"
         },
         "carousel": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "hot-air-balloons": {
           "fine": "Fine border"
