@@ -87,6 +87,8 @@ export function stoneTexture(
   base: string,
   joint: string,
   courses = 4,
+  /** How much one stone's shade differs from the next */
+  variation = 1,
 ): THREE.CanvasTexture {
   return repeating(
     paintTexture(256, 256, (context) => {
@@ -101,7 +103,7 @@ export function stoneTexture(
           context.fillStyle = base;
           context.globalAlpha = 1;
           context.fillRect(x + 1.5, row * h + 1.5, w - 3, h - 3);
-          context.globalAlpha = 0.18 + random() * 0.14;
+          context.globalAlpha = (0.18 + random() * 0.14) * variation;
           context.fillStyle = random() < 0.5 ? "#ffffff" : "#5a4028";
           context.fillRect(x + 1.5, row * h + 1.5, w - 3, h - 3);
           x += w;
@@ -812,15 +814,23 @@ export function smoothOutline(points: Outline, steps = 64): Outline {
  */
 export function waterSheet({
   colour,
+  drift = 1,
+  map = rippleTexture(),
   outline,
   repeat = 9,
+  roughness = 0.18,
   sky = 0.4,
   y,
 }: {
   colour: number;
+  /** How fast the picture drifts with motion on (0 for sand) */
+  drift?: number;
+  /** The sheet's picture: ripples by default, `duneTexture()` for sand */
+  map?: THREE.Texture;
   outline: Outline;
   /** Modules to one repeat of the ripples */
   repeat?: number;
+  roughness?: number;
   /** How far the far side pales towards white */
   sky?: number;
   y: number;
@@ -854,14 +864,13 @@ export function waterSheet({
     shade.set([s, s, s], i * 3);
   }
   geometry.setAttribute("color", new THREE.BufferAttribute(shade, 3));
-  const map = rippleTexture();
   const material = new THREE.MeshStandardMaterial({
     color: colour,
     map,
     metalness: 0.05,
     polygonOffset: true,
     polygonOffsetFactor: -1,
-    roughness: 0.18,
+    roughness,
     transparent: true,
     vertexColors: true,
   });
@@ -870,7 +879,7 @@ export function waterSheet({
   mesh.receiveShadow = true;
   return {
     frame(time) {
-      map.offset.set(time * 0.012, time * 0.007);
+      map.offset.set(time * 0.012 * drift, time * 0.007 * drift);
     },
     material,
     mesh,
@@ -1270,3 +1279,316 @@ export const viewAxes = {
 
 /** The turn round the vertical that points a prop's +x along the floor direction (`dx`, `dz`). */
 export const turnTo = (dx: number, dz: number) => -Math.atan2(dz, dx);
+
+// ---- Sand, rock, forts, palaces and kiosks
+
+/** Wind ripples in sand: long soft crests, a pale side and a shaded side. Grey, to tint with a sheet's colour. */
+export function duneTexture(): THREE.CanvasTexture {
+  return repeating(
+    paintTexture(256, 256, (context) => {
+      const random = painter(23);
+      context.fillStyle = "#d0d0d0";
+      context.fillRect(0, 0, 256, 256);
+      for (let row = 0; row < 14; row++) {
+        const y0 = (row / 14) * 256 + random() * 6;
+        const phase = random() * Math.PI * 2;
+        for (const [dy, style, width] of [
+          [0, "rgba(255,255,255,0.5)", 3],
+          [4, "rgba(120,90,60,0.22)", 4],
+        ] as const) {
+          context.strokeStyle = style;
+          context.lineWidth = width;
+          for (const shift of [-256, 0, 256]) {
+            context.beginPath();
+            for (let x = 0; x <= 256; x += 8) {
+              const y =
+                y0 + dy + shift + 5 * Math.sin((x / 256) * Math.PI * 4 + phase);
+              if (x === 0) context.moveTo(x, y);
+              else context.lineTo(x, y);
+            }
+            context.stroke();
+          }
+        }
+      }
+      context.globalAlpha = 0.18;
+      for (let k = 0; k < 600; k++) {
+        context.fillStyle = random() < 0.5 ? "#ffffff" : "#6a5034";
+        context.fillRect(random() * 256, random() * 256, 1.5, 1.5);
+      }
+      context.globalAlpha = 1;
+    }),
+  );
+}
+
+/** A rough boulder about 1 across, faceted, standing on y = 0 (20 triangles). */
+export function rockGeometry(seed = 1): THREE.BufferGeometry {
+  const random = painter(seed);
+  const geometry = new THREE.IcosahedronGeometry(0.5, 0);
+  const position = geometry.attributes.position as THREE.BufferAttribute;
+  // The same corner appears in several faces: move each place once
+  const moved = new Map<string, [number, number, number]>();
+  for (let i = 0; i < position.count; i++) {
+    const key = `${position.getX(i).toFixed(3)},${position.getY(i).toFixed(3)},${position.getZ(i).toFixed(3)}`;
+    let to = moved.get(key);
+    if (!to) {
+      const k = 0.75 + random() * 0.45;
+      to = [
+        position.getX(i) * k,
+        position.getY(i) * k * 0.72,
+        position.getZ(i) * k,
+      ];
+      moved.set(key, to);
+    }
+    position.setXYZ(i, to[0], to[1], to[2]);
+  }
+  geometry.computeVertexNormals();
+  geometry.computeBoundingBox();
+  geometry.translate(0, -(geometry.boundingBox as THREE.Box3).min.y - 0.08, 0);
+  return geometry;
+}
+
+/**
+ * A merlon `width` across, `tall` high and `thick` through standing on
+ * y = 0: square, or rounded on top (the arched teeth of an Indian fort).
+ */
+export function merlonGeometry(
+  width: number,
+  tall: number,
+  thick: number,
+  round = false,
+): THREE.BufferGeometry {
+  if (!round) return box(width, tall, thick);
+  const r = width / 2;
+  const foot = Math.max(0.01, tall - r);
+  const shape = new THREE.Shape();
+  shape.moveTo(-r, 0);
+  shape.lineTo(r, 0);
+  shape.lineTo(r, foot);
+  shape.absarc(0, foot, r, 0, Math.PI, false);
+  shape.lineTo(-r, 0);
+  return new THREE.ExtrudeGeometry(shape, {
+    bevelEnabled: false,
+    curveSegments: 5,
+    depth: thick,
+  }).translate(0, 0, -thick / 2);
+}
+
+/**
+ * Walls along a closed outline (a fort's curtain, a courtyard's wall):
+ * `height` tall and `thick` through, merlons along the top every `merlon`
+ * (0 for none; `round` arches them). Boxes, for `mergeParts`; give them a
+ * `planar` stone map.
+ */
+export function wallParts({
+  colour,
+  height,
+  merlon = 0,
+  outline,
+  round = false,
+  thick,
+}: {
+  colour: number;
+  height: number;
+  merlon?: number;
+  outline: Outline;
+  round?: boolean;
+  thick: number;
+}): Part[] {
+  const parts: Part[] = [];
+  for (let i = 0; i < outline.length; i++) {
+    const [ax, az] = outline[i] as readonly [number, number];
+    const [bx, bz] = outline[(i + 1) % outline.length] as readonly [
+      number,
+      number,
+    ];
+    const length = Math.hypot(bx - ax, bz - az);
+    if (length < 0.05) continue;
+    const turn = turnTo(bx - ax, bz - az);
+    parts.push({
+      colour,
+      geometry: box(length + thick * 0.5, height, thick),
+      matrix: placed((ax + bx) / 2, 0, (az + bz) / 2, turn),
+    });
+    if (merlon > 0) {
+      const count = Math.max(1, Math.floor(length / merlon));
+      const tooth = merlonGeometry(
+        merlon * 0.55,
+        merlon * 0.7,
+        thick * 1.04,
+        round,
+      );
+      for (let k = 0; k < count; k++) {
+        const f = (k + 0.5) / count;
+        parts.push({
+          colour,
+          geometry: tooth,
+          matrix: placed(ax + (bx - ax) * f, height, az + (bz - az) * f, turn),
+        });
+      }
+    }
+  }
+  return parts;
+}
+
+/**
+ * A round bastion standing on y = 0: a tower `radius` across at its foot,
+ * leaning in a little to `height`, a ledge and a parapet with `teeth`
+ * merlons round the top. Parts for `mergeParts`.
+ */
+export function bastionParts({
+  colour,
+  height,
+  radius,
+  round = false,
+  teeth = 8,
+}: {
+  colour: number;
+  height: number;
+  radius: number;
+  /** Arched merlons */
+  round?: boolean;
+  teeth?: number;
+}): Part[] {
+  const body = latheBody(
+    [
+      [0, 0],
+      [radius, 0],
+      [radius * 0.86, height],
+      [radius * 0.95, height + 0.12],
+      [radius * 0.95, height + 0.55],
+      [0, height + 0.55],
+    ],
+    14,
+  );
+  const parts: Part[] = [{ colour, geometry: body }];
+  const tooth = merlonGeometry(radius * 0.36, 0.5, radius * 0.22, round);
+  for (let k = 0; k < teeth; k++) {
+    const a = (k / teeth) * Math.PI * 2;
+    const r = radius * 0.86;
+    parts.push({
+      colour,
+      geometry: tooth,
+      matrix: placed(
+        Math.cos(a) * r,
+        height + 0.55,
+        Math.sin(a) * r,
+        -a + Math.PI / 2,
+      ),
+    });
+  }
+  return parts;
+}
+
+/**
+ * A kiosk (a chhatri) about `width` across standing on y = 0: a plinth,
+ * four slim pillars `height` tall, a wide eave and a dome with a small
+ * knob on top. Parts for `mergeParts`; `dome` colours the dome.
+ */
+export function kioskParts({
+  colour,
+  dome,
+  height,
+  width,
+}: {
+  colour: number;
+  dome: number;
+  height: number;
+  width: number;
+}): Part[] {
+  const parts: Part[] = [
+    { colour, geometry: box(width, 0.16, width) },
+    {
+      colour,
+      geometry: box(width * 1.22, 0.14, width * 1.22),
+      matrix: placed(0, height + 0.16, 0),
+    },
+    {
+      colour,
+      geometry: box(width * 0.86, 0.22, width * 0.86),
+      matrix: placed(0, height + 0.3, 0),
+    },
+    {
+      colour: dome,
+      geometry: new THREE.SphereGeometry(
+        width * 0.44,
+        10,
+        5,
+        0,
+        Math.PI * 2,
+        0,
+        Math.PI / 2,
+      ).scale(1, 1.15, 1),
+      matrix: placed(0, height + 0.52, 0),
+    },
+    {
+      colour: dome,
+      geometry: new THREE.SphereGeometry(width * 0.08, 6, 4),
+      matrix: placed(0, height + 0.52 + width * 0.5, 0),
+    },
+  ];
+  const pillar = post(width * 0.06, height, 6);
+  for (const sx of [-1, 1]) {
+    for (const sz of [-1, 1]) {
+      parts.push({
+        colour,
+        geometry: pillar,
+        matrix: placed(sx * width * 0.38, 0.16, sz * width * 0.38),
+      });
+    }
+  }
+  return parts;
+}
+
+/**
+ * A stepped tank standing on y = 0 (a step well, a village tank, a
+ * fort's water tank): a square block `width` across and `height`
+ * tall, cut down inside in `steps` square steps to a floor at
+ * `floor`, each step `tread` wide. The water goes in the last square
+ * (`inner` across) at whatever level the scene likes. Parts for
+ * `mergeParts`: give them a `planar` stone map.
+ */
+export function steppedTankParts({
+  colour,
+  floor,
+  height,
+  steps,
+  tread,
+  width,
+}: {
+  colour: number;
+  floor: number;
+  height: number;
+  steps: number;
+  tread: number;
+  width: number;
+}): { inner: number; parts: Part[] } {
+  const parts: Part[] = [];
+  const rise = (height - floor) / steps;
+  for (let k = 0; k <= steps; k++) {
+    const outer = width / 2 - k * tread;
+    const inner = k === steps ? 0 : outer - tread;
+    const top = height - k * rise;
+    // Each step down a shade darker, so the steps read going down
+    const shade = new THREE.Color(colour).multiplyScalar(1 - 0.08 * k);
+    if (k === steps) {
+      // The floor under the water
+      parts.push({ colour: shade, geometry: box(outer * 2, floor, outer * 2) });
+      break;
+    }
+    // A square ring: four boxes, the near and far ones full width
+    const band = outer - inner;
+    for (const side of [-1, 1]) {
+      parts.push({
+        colour: shade,
+        geometry: box(outer * 2, top, band),
+        matrix: placed(0, 0, side * (inner + band / 2)),
+      });
+      parts.push({
+        colour: shade,
+        geometry: box(band, top, inner * 2),
+        matrix: placed(side * (inner + band / 2), 0, 0),
+      });
+    }
+  }
+  return { inner: (width / 2 - steps * tread) * 2, parts };
+}

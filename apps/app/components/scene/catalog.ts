@@ -393,11 +393,11 @@ export const HERO_CHOICES = {
     },
   },
   rajasthan: {
-    colours: ["sandstone", "rose", "indigo", "saffron", "emerald", "dusk"],
-    frames: ["fine"],
+    colours: ["sandstone", "rose", "indigo"],
+    frames: ["plain"],
     defaults: {
       colour: "sandstone",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -644,7 +644,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "beach",
   "sunflower",
   "bengaluru",
-  "rajasthan",
   "goa",
   "gujarat",
   "tamil-nadu",
@@ -700,6 +699,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "burger",
   "sweets",
   "backwaters",
+  "rajasthan",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 

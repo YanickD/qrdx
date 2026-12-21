@@ -2012,7 +2012,7 @@
       },
       "rajasthan": {
         "name": "Rajasthan hill fort",
-        "line": "A desert fort seen from above as a plan, drawn with the code's own squares in one colour family, the light squares its sand, with an eight-sided wall and a gold-capped round bastion at each corner round a courtyard, a palace under a gold dome and a tank of water, dunes rippling round the hill, camels and a tie-dyed cloth spread to dry; at an angle the fort stands on its hill with its bastions, palace towers and dome."
+        "line": "A made-up Rajasthan hill fort. From straight above it is a plain code: the squares under the hill in the fort's stone colour, the rest in the desert's umber. At an angle the squares pale to stone under wind-rippled sand, and a rocky hill rises in two tiers: a golden sandstone wall runs round its top with round bastions, arched merlons and a gatehouse, steps lead down from the gate, and a palace stands inside with rows of small windows, balconies and domed kiosks. A stepped water tank sits at the foot, camels in red saddle cloths walk past, and thorny trees, shrubs and stones stand on the sand. As it turns, the camels shrink into their feet, the hill and the fort fold down and every shrub, stone and leaf settles onto its square. Sandstone, rose stone, or with the palace washed blue."
       },
       "kashmir": {
         "name": "Kashmir chinars",
@@ -2657,7 +2657,8 @@
           "plain": "Plain floor"
         },
         "rajasthan": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "kashmir": {
           "fine": "Fine border",
