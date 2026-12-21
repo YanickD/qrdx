@@ -1,350 +1,559 @@
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { createRandom } from "../random";
 import {
-  flatShape,
-  type PixelInlay,
-  type PixelMaterials,
-  type PixelPalette,
-  type PixelSubject,
-  type PixelThing,
-  pixelPart,
-  pixelScene,
-  rectPoints,
-  starPoints,
-} from "./pixel-kit";
+  type FestiveLook,
+  type FestiveSetting,
+  festiveScene,
+  joinColoured,
+} from "./organic-festive-kit";
+import {
+  bladeAtlas,
+  foliageMaterial,
+  grassFlowers,
+  grassHedge,
+  type Module,
+  ORGANIC_HERO,
+  ORGANIC_LIGHT,
+  ORGANIC_VIEW,
+} from "./organic-kit";
+import { flowerAtlas, shrinkAway, turnGrass } from "./organic-plants-kit";
+import {
+  joinedMaterial,
+  moundBody,
+  part,
+  partyBalloonGeometry,
+  placed,
+} from "./organic-showpiece-kit";
+import {
+  foldBody,
+  pieceMaterial,
+  shadowed,
+  spacedDarks,
+} from "./organic-solids";
+import type { SceneDefinition } from "./types";
 
 /**
- * Birthday balloons: a great wrapped gift seen from above, drawn with the
- * code's own modules. Every dark module is a tile in one family. The gift
- * lies at the middle, its ribbon crossed over it under a bow, and the
- * balloons float in a ring round it over blocks of four modules, deep
- * ones over dark blocks and pastel ones over light blocks; confetti lies
- * between them, party hats and cupcakes stand on the floor and a balloon
- * sits in each finder eye. At an angle the balloons stand on their
- * strings at several heights round the gift (see pixel-kit.ts). No
- * figures, no writing.
+ * Party balloons in the organic look. Seen from straight above it is a
+ * plain code: the dark modules round the gifts in the look's deep colour,
+ * the lawn's in deep greens, the finder eyes in a third colour. At an
+ * angle the tiles pale to stone under a soft lawn edged with tall grass,
+ * and a stack of wrapped gifts with ribbons and bows stands in the middle
+ * with a big bunch of glossy balloons tied to it on ribbons; two small
+ * bunches are tied to gifts in the side finder eyes, more gifts stand in
+ * the back one, and confetti and flowers lie on the grass. With motion
+ * on the balloons bob gently on their ribbons. As the code turns to face
+ * you the balloons sink into the gifts, the lawn and the gifts fold down
+ * into the slab and every piece of confetti comes down onto its module.
+ * No figures, no writing. The colour choice is the balloons' and the
+ * gifts'.
  */
 
-const DEEP = [0xd0_22_3a, 0x24_52_d0, 0x7a_32_c8, 0x1e_8a_4a] as const;
-const PALE = [0xff_c0_c8, 0xc0_d4_ff, 0xff_ec_a0, 0xc4_f0_c8] as const;
+export const BALLOONS_IDS = ["candy", "ocean", "citrus"] as const;
+type BalloonsId = (typeof BALLOONS_IDS)[number];
 
-const palette = (
-  family: PixelPalette["family"],
-  eye: number,
-  border: number,
-  gifts: [number, number, number],
-): PixelPalette => ({
-  family,
-  eye,
-  border,
-  things: {
-    ...Object.fromEntries(DEEP.map((hex, i) => [`deep${i}`, hex])),
-    ...Object.fromEntries(PALE.map((hex, i) => [`pale${i}`, hex])),
-    ...Object.fromEntries(DEEP.map((hex, i) => [`dot${i}`, hex])),
-    ...Object.fromEntries(DEEP.map((hex, i) => [`bit${i}`, hex])),
-    ...Object.fromEntries(DEEP.map((hex, i) => [`eye${i}`, hex])),
-    gift0: gifts[0],
-    gift1: gifts[1],
-    gift2: gifts[2],
-    giftPale0: gifts[0],
-    giftPale1: gifts[1],
-    giftPale2: gifts[2],
-    ribbon: 0xff_dc_70,
-    ribbonDeep: 0xb0_78_0a,
-    bow: 0xff_c4_58,
-    bowDeep: 0xc8_5a_08,
-    string: 0xe8_e0_d0,
-    stringDeep: 0x5a_52_4a,
-    hat: 0xc8_24_5a,
-    pom: 0xc8_8a_0a,
-    cup: 0xff_e4_c0,
-    frosting: 0xff_c0_d8,
-    cherry: 0xff_b0_b0,
-    eyeKnot: 0x4a_42_3a,
-  },
-});
-
-const PALETTES: Record<string, PixelPalette> = {
-  candy: palette(
-    [0x6a_0e_2e, 0xa8_1a_44, 0xc0_40_5a],
-    0x58_0c_26,
-    0xe0_b8_c4,
-    [0xe0_3a_6a, 0x2a_8a_d0, 0xf0_b0_20],
-  ),
-  ocean: palette(
-    [0x12_30_6a, 0x1a_4e_96, 0x1e_72_a0],
-    0x0e_26_56,
-    0xb0_c4_dc,
-    [0x2a_7a_e0, 0xf0_7a_3a, 0x2a_b0_a0],
-  ),
-  citrus: palette(
-    [0x6a_32_06, 0xa0_56_0a, 0xb0_80_0e],
-    0x58_28_04,
-    0xe0_cc_a0,
-    [0xf0_8a_1a, 0x4a_a8_3a, 0xe0_3a_5a],
-  ),
-  grape: palette(
-    [0x34_18_6a, 0x5a_2a_9a, 0x7a_3a_b0],
-    0x2a_12_56,
-    0xcc_bc_e0,
-    [0x8a_4a_e0, 0xe0_3a_8a, 0x2a_a0_c0],
-  ),
-  mint: palette(
-    [0x0e_4a_3e, 0x12_70_5a, 0x2e_8a_66],
-    0x0c_3c_32,
-    0xb0_cc_c0,
-    [0x2a_b0_8a, 0xe0_4a_6a, 0xf0_b0_20],
-  ),
-  midnight: palette(
-    [0x1a_1e_4a, 0x2a_2e_72, 0x3e_44_8e],
-    0x14_18_3c,
-    0xb8_bc_d8,
-    [0x3a_4a_d0, 0xe0_3a_6a, 0xf0_b0_20],
-  ),
-};
-
-const BALLOON = new THREE.IcosahedronGeometry(0.9, 1).scale(1, 1.16, 1);
-const KNOT = new THREE.ConeGeometry(0.17, 0.3, 5);
-const DOT = new THREE.CylinderGeometry(0.3, 0.3, 0.06, 8);
-const BIT = flatShape(starPoints(5, 0.42, 0.18), 0.05);
-const HAT = new THREE.ConeGeometry(0.84, 2.1, 10);
-const POM = new THREE.IcosahedronGeometry(0.26, 0);
-const CUP = new THREE.CylinderGeometry(0.8, 0.56, 0.8, 10);
-const FROSTING = new THREE.ConeGeometry(0.84, 1, 8);
-const CHERRY = new THREE.IcosahedronGeometry(0.22, 0);
-const EYE_BALLOON = new THREE.IcosahedronGeometry(1.4, 1).scale(1, 1.14, 1);
-const EYE_KNOT = new THREE.ConeGeometry(0.3, 0.5, 5);
-const EYE_STRING = new THREE.CylinderGeometry(0.07, 0.07, 0.7, 4);
-
-/** A balloon on a short string, filling a finder eye's middle. */
-function eyeBalloon(m: PixelMaterials, index: number): THREE.Object3D {
-  const group = new THREE.Group();
-  const tone = m[`eye${index % 3}`] as THREE.Material;
-  group.add(
-    pixelPart(EYE_STRING, m.eyeKnot as THREE.Material, [0, 0.35, 0]),
-    pixelPart(EYE_KNOT, tone, [0, 0.86, 0]),
-    pixelPart(EYE_BALLOON, tone, [0, 2.6, 0]),
-  );
-  return group;
+interface BalloonsLook extends FestiveLook {
+  /** The balloons' colours by turns */
+  balloons: readonly number[];
+  /** Gift papers and ribbons, by turns */
+  gifts: readonly (readonly [number, number])[];
 }
 
-/** A kind of balloon: its tone, the tone of module it floats over, and how high. */
-const balloon = (
-  on: "dark" | "light",
-  slot: string,
-  string: string,
-  high: number,
-): PixelThing => ({
-  on,
-  where: "any",
-  zone: "ring",
-  share: 0,
-  span: 2,
-  count: (size) => Math.max(3, Math.round(size * 0.13)),
-  rise: { by: (size) => high * (size / 29) ** 0.7, slot: string },
-  make: (m) => {
-    const group = new THREE.Group();
-    const tone = m[slot] as THREE.Material;
-    group.add(
-      pixelPart(KNOT, tone, [0, 0.1, 0]),
-      pixelPart(BALLOON, tone, [0, 1.2, 0]),
-    );
-    return group;
+const LOOKS: Record<BalloonsId, BalloonsLook> = {
+  // Pinks, reds, yellow and sky blue
+  candy: {
+    canopy: [0x5a_14_30, 0x62_16_36, 0x52_12_2c, 0x68_1a_3a],
+    ground: [0x1e_3c_1e, 0x22_42_22, 0x1a_36_1a, 0x26_46_24],
+    eye: 0x3a_12_3e,
+    flecks: [0xf0_7a_aa, 0xff_c8_3a],
+    stone: [0xda_d4_cc, 0xcc_c6_be],
+    balloons: [
+      0xf2_4a_7a, 0xff_c8_2e, 0x4a_9a_f0, 0xf8_8a_b4, 0xe8_2e_3a, 0xff_f2_e6,
+    ],
+    gifts: [
+      [0xf2_6a_9a, 0xff_f0_e0],
+      [0x4a_9a_e0, 0xff_d2_3a],
+      [0xff_d8_4a, 0xe8_3a_5a],
+    ],
   },
-});
-
-/** The great gift at the middle: its half size and its height, and how far out the ring of balloons reaches. */
-const giftOf = (size: number) => ({
-  half: Math.max(3.5, Math.round(size * 0.16) + 0.5),
-  high: size * 0.2,
-});
-const ringOf = (size: number) => giftOf(size).half + size * 0.28;
-/** A bow's loop: a rounded leaf from the knot out along `angle`. */
-const loop = (reach: number, angle: number) =>
-  Array.from({ length: 14 }, (_, i) => {
-    const f = i / 13;
-    const a = angle + (f - 0.5) * 1.5;
-    const r = reach * Math.sin(Math.PI * f) ** 0.6;
-    return [Math.cos(a) * r, Math.sin(a) * r] as [number, number];
-  });
-
-export const balloonsSubject: PixelSubject = {
-  id: "balloons",
-  palettes: PALETTES,
-  lift: 1,
-  motif: [
-    [0, 0.34],
-    [0.22, -0.22],
-    [-0.22, -0.22],
-  ],
-  slots: {
-    ...Object.fromEntries(DEEP.map((_, i) => [`deep${i}`, "bright"])),
-    ...Object.fromEntries(PALE.map((_, i) => [`pale${i}`, "pale"])),
-    ...Object.fromEntries(DEEP.map((_, i) => [`dot${i}`, "dark"])),
-    ...Object.fromEntries(DEEP.map((_, i) => [`bit${i}`, "light"])),
-    ...Object.fromEntries(DEEP.map((_, i) => [`eye${i}`, "base"])),
-    gift0: "free",
-    gift1: "free",
-    gift2: "free",
-    giftPale0: "pale",
-    giftPale1: "pale",
-    giftPale2: "pale",
-    ribbon: "pale",
-    ribbonDeep: "bright",
-    bow: "pale",
-    bowDeep: "bright",
-    string: "pale",
-    stringDeep: "base",
-    hat: "bright",
-    pom: "bright",
-    cup: "pale",
-    frosting: "pale",
-    cherry: "pale",
-    eyeKnot: "base",
-  } as PixelSubject["slots"],
-  plan: (size) => {
-    const gift = giftOf(size);
-    const ring = ringOf(size);
-    return ({ dx, dz, r }) => {
-      const out = Math.max(Math.abs(dx), Math.abs(dz));
-      if (out <= gift.half) {
-        // The great gift: a flat-topped box in its paper, its lid a step higher at the rim
-        const rim = out > gift.half - 1;
-        return {
-          h: gift.high + (rim ? 0.5 : 0),
-          inside: true,
-          peak: 0.04,
-          t: rim ? 0.55 : 0.95,
-          v: rim ? 0.74 : 1,
-          wall: "gift0",
-        };
-      }
-      // The floor, deeper under the ring of balloons
-      const under = r <= ring;
-      return {
-        h: 0.14,
-        t: 0.05,
-        v: under ? 0.5 : 0.62,
-        zone: under ? "ring" : undefined,
-      };
-    };
+  // Blues, teals and white
+  ocean: {
+    canopy: [0x12_2e_5a, 0x14_34_62, 0x10_2a_52, 0x18_38_6a],
+    ground: [0x1c_3a_26, 0x20_40_2a, 0x18_34_22, 0x24_46_2e],
+    eye: 0x0e_3a_44,
+    flecks: [0x4a_b8_e8, 0xff_ff_ff],
+    stone: [0xd4_d6_d4, 0xc6_c8_c6],
+    balloons: [
+      0x2a_7a_e0, 0x3a_c8_c4, 0xff_ff_ff, 0x7a_b4_f4, 0x1e_4a_b0, 0x9a_e2_d8,
+    ],
+    gifts: [
+      [0x2a_6a_c8, 0xff_ff_ff],
+      [0x3a_b8_b0, 0xff_d2_4a],
+      [0xf4_f0_e8, 0x2a_6a_c8],
+    ],
   },
-  inlays: (size) => {
-    const gift = giftOf(size);
-    const band = Math.max(0.95, size * 0.036);
-    const bow = gift.half * 0.72;
-    const lifted = (r: number) => gift.high + 0.2 + 1.5 * Math.min(1, r / bow);
-    return [
-      // The gift's paper on its light modules, and its lid's rim a shade apart
-      {
-        at: [0, 0],
-        light: "giftPale0",
-        outline: rectPoints(gift.half * 2, gift.half * 2),
-      },
-      {
-        at: [0, 0],
-        light: "giftPale1",
-        outline: rectPoints(gift.half * 2, gift.half * 2),
-        hole: rectPoints(gift.half * 2 - 2, gift.half * 2 - 2),
-      },
-      // Its ribbon, crossed
-      {
-        at: [0, 0],
-        dark: "ribbonDeep",
-        light: "ribbon",
-        outline: rectPoints(band * 2, gift.half * 2),
-      },
-      {
-        at: [0, 0],
-        dark: "ribbonDeep",
-        light: "ribbon",
-        outline: rectPoints(gift.half * 2, band * 2),
-      },
-      // The bow: four loops rising from the knot, two long and two short
-      ...[0.6, 0.6 + Math.PI, 2.2, 2.2 + Math.PI].map(
-        (angle, i): PixelInlay => ({
-          at: [0, 0],
-          dark: "bowDeep",
-          light: "bow",
-          outline: loop(i < 2 ? bow : bow * 0.72, angle),
-          height: lifted,
-        }),
-      ),
-      {
-        at: [0, 0],
-        dark: "ribbonDeep",
-        light: "ribbon",
-        outline: rectPoints(band * 1.7, band * 1.7),
-        height: () => gift.high + 0.5,
-      },
-    ];
+  // Yellow, orange, lime and coral
+  citrus: {
+    canopy: [0x5a_30_08, 0x62_36_0a, 0x52_2c_06, 0x6a_3a_0c],
+    ground: [0x22_3e_16, 0x26_44_18, 0x1e_38_14, 0x2a_48_1a],
+    eye: 0x4a_1a_10,
+    flecks: [0xff_b8_2a, 0xa8_e0_3a],
+    stone: [0xdc_d6_c8, 0xce_c8_ba],
+    balloons: [
+      0xff_c8_1e, 0xff_8a_1e, 0x9a_d8_3a, 0xff_6a_5a, 0xff_e8_7a, 0xf2_5a_2a,
+    ],
+    gifts: [
+      [0xff_9a_2a, 0xff_f4_d8],
+      [0x8a_c8_3a, 0xff_6a_3a],
+      [0xff_e2_5a, 0x2a_8a_5a],
+    ],
   },
-  eyePiece: eyeBalloon,
-  things: [
-    balloon("dark", "deep0", "stringDeep", 8.4),
-    balloon("light", "pale0", "string", 7.2),
-    balloon("dark", "deep1", "stringDeep", 6.2),
-    balloon("light", "pale1", "string", 5.4),
-    balloon("dark", "deep2", "stringDeep", 4.6),
-    balloon("light", "pale2", "string", 9.2),
-    balloon("dark", "deep3", "stringDeep", 7.4),
-    balloon("light", "pale3", "string", 4),
-    {
-      on: "dark",
-      where: "outside",
-      share: 0,
-      span: 2,
-      count: (size) => Math.max(2, Math.round(size * 0.06)),
-      make: (m) => {
-        const group = new THREE.Group();
-        group.add(
-          pixelPart(HAT, m.hat as THREE.Material, [0, 1.05, 0]),
-          pixelPart(POM, m.pom as THREE.Material, [0, 2.2, 0]),
-        );
-        return group;
-      },
-    },
-    {
-      on: "light",
-      where: "outside",
-      share: 0,
-      span: 2,
-      count: (size) => Math.max(2, Math.round(size * 0.06)),
-      make: (m) => {
-        const group = new THREE.Group();
-        group.add(
-          pixelPart(CUP, m.cup as THREE.Material, [0, 0.4, 0]),
-          pixelPart(FROSTING, m.frosting as THREE.Material, [0, 1.3, 0]),
-          pixelPart(CHERRY, m.cherry as THREE.Material, [0, 1.9, 0]),
-        );
-        return group;
-      },
-    },
-    {
-      on: "dark",
-      where: "any",
-      share: 1,
-      make: (m, rand) =>
-        pixelPart(
-          DOT,
-          m[`dot${Math.floor(rand() * 4)}`] as THREE.Material,
-          [0, 0.05, 0],
-        ),
-    },
-    {
-      on: "light",
-      where: "any",
-      share: 1,
-      make: (m, rand) => {
-        const bit = pixelPart(
-          BIT,
-          m[`bit${Math.floor(rand() * 4)}`] as THREE.Material,
-          [0, 0.07, 0],
-        );
-        bit.rotation.y = rand() * Math.PI * 2;
-        return bit;
-      },
-    },
-  ],
 };
 
-export const balloons = pixelScene(balloonsSubject);
+/** The sizes every part shares, for a code `half` wide. */
+function sizes({ big, grow, half }: FestiveSetting) {
+  const s = half / 14.5;
+  const spread = (big / grow) ** 0.8;
+  return {
+    /** The bunch's middle, over the gifts */
+    bunch: new THREE.Vector3(0, 15.5 * s, 0),
+    gifts: 4.6 * s,
+    lawn: half * 0.96,
+    s,
+    spread,
+    tallest: 21.5 * s,
+  };
+}
+
+/** A wrapped gift `width` wide and `height` tall standing on y = 0: soft box, two ribbon bands, a bow. */
+function giftParts(
+  width: number,
+  depth: number,
+  height: number,
+  paper: number,
+  ribbon: number,
+  matrix: THREE.Matrix4,
+): ReturnType<typeof part>[] {
+  const r = Math.min(width, depth, height) * 0.08;
+  const t = Math.min(width, depth) * 0.13;
+  const local = [
+    part(
+      new RoundedBoxGeometry(width, height, depth, 2, r),
+      paper,
+      placed(0, height / 2, 0),
+    ),
+    part(
+      new THREE.BoxGeometry(t, height * 1.004, depth * 1.01),
+      ribbon,
+      placed(0, height / 2, 0),
+    ),
+    part(
+      new THREE.BoxGeometry(width * 1.01, height * 1.004, t),
+      ribbon,
+      placed(0, height / 2, 0),
+    ),
+  ];
+  // The bow: two loops and a knot
+  const loop = new THREE.TorusGeometry(t * 1.35, t * 0.42, 6, 14).scale(
+    1,
+    1,
+    0.45,
+  );
+  for (const side of [-1, 1]) {
+    local.push(
+      part(
+        loop,
+        ribbon,
+        placed(
+          side * t * 1.2,
+          height + t * 1.1,
+          0,
+          1,
+          0,
+          new THREE.Euler(0, 0, side * 0.5),
+        ),
+      ),
+    );
+  }
+  local.push(
+    part(
+      new THREE.SphereGeometry(t * 0.55, 8, 6),
+      ribbon,
+      placed(0, height + t * 0.4, 0),
+    ),
+  );
+  for (const p of local) p.matrix.premultiply(matrix);
+  return local;
+}
+
+/** One gift in a stack: where it stands and its size. */
+interface Gift {
+  depth: number;
+  height: number;
+  turn: number;
+  width: number;
+  x: number;
+  y: number;
+  z: number;
+}
+
+/** One balloon: where its knot is at rest, where it is tied, its size and colour index. */
+interface Balloon {
+  at: THREE.Vector3;
+  phase: number;
+  size: number;
+  tie: THREE.Vector3;
+  tone: number;
+}
+
+function balloonsBody(setting: FestiveSetting) {
+  const { back, motion, sides } = setting;
+  const size = sizes(setting);
+  const { s, spread } = size;
+  const random = createRandom(29);
+  const group = new THREE.Group();
+  const folding = new THREE.Group();
+  group.add(folding);
+
+  // ---- A soft lawn over the code
+  const lawn = moundBody({
+    bands: [
+      { at: 0, colour: 0x7a_ac_42 },
+      { at: 0.5, colour: 0x8c_c0_4c },
+    ],
+    flat: 0.85,
+    height: 0.8 * s,
+    radius: size.lawn,
+    seed: 5,
+  });
+  folding.add(lawn.mesh);
+
+  // ---- The gifts: a stack in the middle, one in each side eye, two in the back eye
+  const g = size.gifts;
+  const stack: Gift[] = [
+    {
+      depth: g * 1.6,
+      height: g * 0.95,
+      turn: 0.1,
+      width: g * 1.6,
+      x: 0,
+      y: 0.7 * s,
+      z: 0,
+    },
+    {
+      depth: g * 1.05,
+      height: g * 0.85,
+      turn: 0.55,
+      width: g * 1.15,
+      x: 0.1 * s,
+      y: 0.7 * s + g * 0.95,
+      z: -0.1 * s,
+    },
+    {
+      depth: g * 0.7,
+      height: g * 0.6,
+      turn: 0.2,
+      width: g * 0.7,
+      x: 0,
+      y: 0.7 * s + g * 1.8,
+      z: 0,
+    },
+    {
+      depth: g * 0.8,
+      height: g * 0.7,
+      turn: -0.3,
+      width: g * 0.8,
+      x: g * 1.45,
+      y: 0.7 * s,
+      z: g * 0.55,
+    },
+    {
+      depth: g * 0.6,
+      height: g * 0.5,
+      turn: 0.6,
+      width: g * 0.65,
+      x: -g * 0.6,
+      y: 0.7 * s,
+      z: g * 1.35,
+    },
+  ];
+  const eyeGifts: Gift[] = [
+    ...sides.map((eye, i) => ({
+      depth: 2.4 * spread * s,
+      height: 2 * spread * s,
+      turn: 0.3 + i,
+      width: 2.4 * spread * s,
+      x: eye.x,
+      y: 0,
+      z: eye.z,
+    })),
+    {
+      depth: 2.6 * spread * s,
+      height: 2.2 * spread * s,
+      turn: 0.2,
+      width: 2.6 * spread * s,
+      x: back.x - 0.6 * s,
+      y: 0,
+      z: back.z,
+    },
+    {
+      depth: 1.8 * spread * s,
+      height: 1.5 * spread * s,
+      turn: 0.9,
+      width: 1.8 * spread * s,
+      x: back.x + 1.4 * s,
+      y: 0,
+      z: back.z + 1.2 * s,
+    },
+  ];
+  const gifts = [...stack, ...eyeGifts];
+  const giftMesh = shadowed(
+    new THREE.Mesh(
+      new THREE.BufferGeometry(),
+      joinedMaterial({ roughness: 0.55 }),
+    ),
+  );
+  folding.add(giftMesh);
+  const paintGifts = (look: BalloonsLook) => {
+    const parts = gifts.flatMap((gift, i) => {
+      const [paper, ribbon] = look.gifts[i % look.gifts.length] as readonly [
+        number,
+        number,
+      ];
+      return giftParts(
+        gift.width,
+        gift.depth,
+        gift.height,
+        paper,
+        ribbon,
+        placed(gift.x, gift.y, gift.z, 1, gift.turn),
+      );
+    });
+    giftMesh.geometry.dispose();
+    giftMesh.geometry = joinColoured(parts);
+  };
+
+  // ---- The balloons: a big bunch over the stack, a small one over each side eye's gift
+  const top = stack[2] as Gift;
+  const mainTie = new THREE.Vector3(top.x, top.y + top.height + 0.4 * s, top.z);
+  const balloons: Balloon[] = [];
+  const bunch = (
+    centre: THREE.Vector3,
+    tie: THREE.Vector3,
+    count: number,
+    reach: number,
+    scale: number,
+  ) => {
+    for (let i = 0; i < count; i++) {
+      // Spread over a squashed ball, more round its upper half
+      const a = i * 2.399 + random() * 0.3;
+      const v = 1 - (2 * (i + 0.5)) / count;
+      const ring = Math.sqrt(1 - v * v);
+      balloons.push({
+        at: new THREE.Vector3(
+          centre.x + Math.cos(a) * ring * reach,
+          centre.y + v * reach * 0.62,
+          centre.z + Math.sin(a) * ring * reach,
+        ),
+        phase: random() * Math.PI * 2,
+        size: scale * (0.85 + 0.3 * random()),
+        tie,
+        tone: balloons.length,
+      });
+    }
+  };
+  bunch(size.bunch, mainTie, 15, 5.2 * s, 3.1 * s);
+  for (const i of sides.keys()) {
+    const gift = eyeGifts[i] as Gift;
+    const tie = new THREE.Vector3(gift.x, gift.height + 0.3 * s, gift.z);
+    bunch(
+      new THREE.Vector3(gift.x, (gift.height + 5.2 * s) * spread, gift.z),
+      tie,
+      4,
+      1.7 * s * spread,
+      2.2 * s * spread,
+    );
+  }
+  const lift = new THREE.Group();
+  group.add(lift);
+  const balloonMesh = new THREE.InstancedMesh(
+    partyBalloonGeometry(20),
+    new THREE.MeshStandardMaterial({ metalness: 0.05, roughness: 0.16 }),
+    balloons.length,
+  );
+  balloonMesh.castShadow = true;
+  balloonMesh.receiveShadow = true;
+  balloonMesh.frustumCulled = false;
+  lift.add(balloonMesh);
+  // The ribbons: each from its balloon's knot down to its tie, a little curved, as thin tubes
+  const steps = 7;
+  const ribbons = new THREE.InstancedMesh(
+    new THREE.CylinderGeometry(1, 1, 1, 5, 1, true).translate(0, 0.5, 0),
+    new THREE.MeshStandardMaterial({ color: 0xe8_dc_c4, roughness: 0.5 }),
+    balloons.length * steps,
+  );
+  ribbons.frustumCulled = false;
+  lift.add(ribbons);
+  const thick = 0.07 * s;
+  const along = new THREE.Vector3();
+  const side = new THREE.Vector3(1, 0, -1).normalize();
+  const m = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const up = new THREE.Vector3(0, 1, 0);
+  const knot = new THREE.Vector3();
+  const dir = new THREE.Vector3();
+  const p0 = new THREE.Vector3();
+  const p1 = new THREE.Vector3();
+  const place = (time: number) => {
+    for (const [i, b] of balloons.entries()) {
+      const bob = motion ? 0.35 * s * Math.sin(time * 0.9 + b.phase) : 0;
+      const sway = motion ? 0.25 * s * Math.sin(time * 0.6 + b.phase * 1.3) : 0;
+      knot.set(b.at.x + sway, b.at.y + bob, b.at.z - sway * 0.5);
+      dir.copy(knot).sub(b.tie).normalize();
+      q.setFromUnitVectors(up, dir.lerp(up, 0.55).normalize());
+      m.compose(knot, q, new THREE.Vector3(b.size, b.size, b.size));
+      balloonMesh.setMatrixAt(i, m);
+      for (let k = 0; k < steps; k++) {
+        const f0 = k / steps;
+        const f1 = (k + 1) / steps;
+        const bend = (f: number) =>
+          Math.sin(f * Math.PI) * 0.4 * s * Math.sin(b.phase);
+        p0.copy(b.tie).lerp(knot, f0).addScaledVector(side, bend(f0));
+        p1.copy(b.tie).lerp(knot, f1).addScaledVector(side, bend(f1));
+        along.copy(p1).sub(p0);
+        const length = along.length();
+        q.setFromUnitVectors(up, along.normalize());
+        m.compose(p0, q, new THREE.Vector3(thick, length, thick));
+        ribbons.setMatrixAt(i * steps + k, m);
+      }
+    }
+    balloonMesh.instanceMatrix.needsUpdate = true;
+    ribbons.instanceMatrix.needsUpdate = true;
+  };
+  place(0);
+  const paintBalloons = (look: BalloonsLook) => {
+    const c = new THREE.Color();
+    for (const [i, b] of balloons.entries()) {
+      balloonMesh.setColorAt(
+        i,
+        c.setHex(look.balloons[b.tone % look.balloons.length] as number),
+      );
+    }
+    if (balloonMesh.instanceColor) balloonMesh.instanceColor.needsUpdate = true;
+  };
+  paintGifts(LOOKS.candy);
+  paintBalloons(LOOKS.candy);
+
+  return {
+    frame: (time: number) => place(time),
+    group,
+    paint(id: BalloonsId) {
+      paintGifts(LOOKS[id]);
+      paintBalloons(LOOKS[id]);
+    },
+    tallest: size.tallest,
+    turn(k: number) {
+      foldBody(folding, k);
+      shrinkAway(lift, k, 0.6);
+    },
+  };
+}
+
+/** A piece of confetti about 1 across lying on y = 0: a thin soft round or a short strip. */
+function confettiGeometry(): THREE.BufferGeometry {
+  return new THREE.CylinderGeometry(0.5, 0.5, 0.06, 10).translate(0, 0.03, 0);
+}
+
+const build = festiveScene<BalloonsId, BalloonsLook>({
+  body: balloonsBody,
+  canopy: (setting) => {
+    const { gifts } = sizes(setting);
+    return (cell) => Math.hypot(cell.cx, cell.cz) < gifts * 2.3;
+  },
+  ids: BALLOONS_IDS,
+  looks: LOOKS,
+  marks: { kind: (i) => (i % 2 === 0 ? "round" : "dot") },
+  margin: 0.3,
+  pieces(setting, look, kit) {
+    const { big, grid, grow, state } = setting;
+    const { gifts, s } = sizes(setting);
+    const { random } = kit;
+    const lawnTop = 0.8 * s;
+    const underGifts = (cell: Module) =>
+      Math.hypot(cell.cx, cell.cz) < gifts * 1.6;
+
+    // ---- Tall grass round the edge and in the eyes
+    const tufts = grassHedge({
+      blades: foliageMaterial(bladeAtlas(), state, "blade", 0.7),
+      cells: grid.darks.filter((cell) => !underGifts(cell)),
+      colours: [0x8e_c4_4e, 0x76_ac_3e, 0xa6_cc_5a],
+      grow: grow * 0.75,
+      inner: 0.12,
+      rand: random,
+      skip: (cell) => cell.eyeCore,
+    });
+    if (tufts) {
+      const m = new THREE.Matrix4();
+      const p = new THREE.Vector3();
+      for (let i = 0; i < tufts.count; i++) {
+        tufts.getMatrixAt(i, m);
+        p.setFromMatrixPosition(m);
+        m.setPosition(p.x, p.y + lawnTop * 0.9, p.z);
+        tufts.setMatrixAt(i, m);
+      }
+      tufts.instanceMatrix.needsUpdate = true;
+      kit.group.add(tufts);
+      kit.turn((k) => turnGrass(tufts, k));
+    }
+
+    // ---- Flowers in the grass
+    const flowers = grassFlowers({
+      cells: grid.darks.filter((cell) => !underGifts(cell) && !cell.eye),
+      colours: [0xff_ff_ff, 0xff_d0_e0, 0xff_e0_6a],
+      grow: grow * 1.1,
+      rand: random,
+      tileOf: kit.tileOf,
+    });
+    for (const pose of flowers) pose.position.y += lawnTop;
+    kit.cards(flowers, foliageMaterial(flowerAtlas(), state, "card", 0.5));
+
+    // ---- Confetti on the lawn, the most round the gifts
+    const free = grid.darks.filter(
+      (cell) => !cell.eye && !underGifts(cell) && cell.edge < 0.9,
+    );
+    const confetti = spacedDarks(
+      free,
+      1.25 * big,
+      random,
+      Math.round(70 * big),
+    ).map((cell, i) => {
+      const pose = kit.pose(
+        cell,
+        lawnTop + 0.02,
+        0.62 * big,
+        1,
+        look.balloons[i % look.balloons.length] as number,
+        {
+          jitter: 0.3,
+          tip: 0.25,
+        },
+      );
+      return pose;
+    });
+    kit.solid(
+      confetti,
+      confettiGeometry(),
+      pieceMaterial(state, { roughness: 0.5 }),
+    );
+  },
+});
+
+/** The scene: calm light, a lawn, gifts and a bunch of balloons that bob with motion on, a quick soft turn. */
+export const balloons: SceneDefinition = {
+  id: "balloons",
+  limits: { maxW: 1, maxH: 1 },
+  angled: ORGANIC_VIEW,
+  ...ORGANIC_LIGHT,
+  hero: ORGANIC_HERO,
+  build,
+};

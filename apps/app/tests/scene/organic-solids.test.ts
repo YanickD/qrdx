@@ -4,6 +4,7 @@ import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
+import { BALLOONS_IDS } from "@/components/scene/scenes/balloons";
 import { BIRYANI_IDS } from "@/components/scene/scenes/biryani";
 import { BURGER_IDS } from "@/components/scene/scenes/burger";
 import { CAKE_IDS } from "@/components/scene/scenes/cake";
@@ -71,6 +72,7 @@ const SCENES_WITH_SOLIDS = [
   { id: "halloween", looks: HALLOWEEN_IDS, fewest: 66 },
   { id: "wedding", looks: WEDDING_IDS, fewest: 61 },
   { id: "lighthouse", looks: LIGHTHOUSE_IDS, fewest: 290 },
+  { id: "balloons", looks: BALLOONS_IDS, fewest: 70 },
 ] as const;
 
 for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {

@@ -1983,8 +1983,8 @@
         "line": "A wedding mandap strung with flowers. From above it is a plain code: the squares under the canopy in the look's deep colour, the rest a shade apart. At an angle the squares pale to paving with a patterned carpet on them, and on it stands a mandap: a cloth canopy on four brass posts wound with marigolds, marigold strings down its ridges, a scalloped band hung with mango leaves round its edge, swags of marigold and jasmine along its sides with strings of them hanging down, and a young banana plant tied to each post. Under it two cushioned seats wait behind a brass plate with two garlands. A tall brass lamp burns in one side finder eye, gift boxes stand in the other, a brass platter heaped with marigolds sits in the back eye, small brass lamps ring the carpet, and rose petals and marigolds lie about. With motion on the flames flicker and rose petals drift down. Rose, marigold, or ivory and gold."
       },
       "balloons": {
-        "name": "Birthday balloons",
-        "line": "A great wrapped gift seen from above, drawn with the code's own squares in one family, its ribbon crossed under a bow at the middle, with balloons in a ring round it over blocks of four squares, confetti, party hats and cupcakes, and a balloon in each finder eye. At an angle the balloons stand on their strings at several heights round the gift."
+        "name": "Party balloons",
+        "line": "Party balloons over a stack of gifts. From straight above it is a plain code: the squares round the gifts in the look's deep colour, the lawn's in deep green. At an angle the squares pale to stone under a soft lawn edged with tall grass, and a stack of wrapped gifts with ribbons and bows stands in the middle with a big bunch of glossy balloons tied to it, with small bunches tied to gifts in two finder eyes, more gifts in the third, and confetti and flowers on the grass. With motion on, the balloons bob gently on their ribbons. As it turns, the balloons sink into the gifts, the lawn and gifts fold down into the code and every piece of confetti settles onto its square. Candy, ocean or citrus colours."
       },
       "monsoon": {
         "name": "Monsoon",
@@ -2635,7 +2635,8 @@
           "plain": "Plain floor"
         },
         "balloons": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "monsoon": {
           "fine": "Fine border",
