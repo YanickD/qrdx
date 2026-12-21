@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `ScanRange.MONTHS_6` (`6m`), six calendar months: all of the Free plan's scan history.
+- `codes().health(type, severity, limit)` (`GET /health`, `getCodeHealth`) returns a `HealthReport`: the workspace's live codes that won't work for someone scanning them, each `HealthIssue` with its `severity`, `message`, `scans30d` and the dashboard link that fixes it. `HealthIssueType` and `HealthSeverity` name the filters' values. The client now covers 31 operations.
 
 ## 0.0.1
 

@@ -50,6 +50,14 @@ class ModelsTest {
             LocationPoint.serializer().descriptor to
                 "/components/schemas/ScanAnalytics/properties/preciseLocations/anyOf/0/properties/points/items",
             ScanEvent.serializer().descriptor to "/components/schemas/ScanAnalytics/properties/events/items",
+            HealthReport.serializer().descriptor to "/components/schemas/HealthReport",
+            HealthSummary.serializer().descriptor to "/components/schemas/HealthReport/properties/summary",
+            HealthIssueCounts.serializer().descriptor to "/components/schemas/HealthReport/properties/summary/properties/issues",
+            HealthDestinations.serializer().descriptor to "/components/schemas/HealthReport/properties/summary/properties/destinations",
+            PausedCode.serializer().descriptor to "/components/schemas/HealthReport/properties/paused/items",
+            HealthIssue.serializer().descriptor to "/components/schemas/HealthIssue",
+            HealthIssueDetail.serializer().descriptor to "/components/schemas/HealthIssue/properties/detail",
+            HealthFix.serializer().descriptor to "/components/schemas/HealthIssue/properties/fix",
             PathAlias.serializer().descriptor to "/components/schemas/PathAlias",
             Conversion.serializer().descriptor to responseSchema("createConversion", "201"),
             Hook.serializer().descriptor to "/components/schemas/Hook",
@@ -260,6 +268,7 @@ class ModelsTest {
         assertEquals(setOf("type", "q", "tag", "limit", "offset"), names("listCommunityItems"))
         assertEquals(setOf("status", "q", "format", "folderId", "limit", "offset"), names("listBarcodes"))
         assertEquals(setOf("range", "limit", "before"), names("getCodeScans"))
+        assertEquals(setOf("type", "severity", "limit"), names("getCodeHealth"))
         assertEquals(setOf("type", "scale"), names("getSavedBarcodeImage"))
         assertEquals(setOf("event"), names("getHookSamples"))
         assertEquals(setOf("format"), names("createArt"))
@@ -290,6 +299,7 @@ class ModelsTest {
             "updateCode" to (Code.serializer() to "data"),
             "deleteCode" to (Deleted.serializer() to "data"),
             "getCodeScans" to (ScanAnalytics.serializer() to "data"),
+            "getCodeHealth" to (HealthReport.serializer() to "data"),
             "listCodeAliases" to (ListSerializer(PathAlias.serializer()) to "data"),
             "addCodeAlias" to (PathAlias.serializer() to "data"),
             "deleteCodeAlias" to (Deleted.serializer() to "data"),
@@ -383,6 +393,20 @@ class ModelsTest {
         assertEquals(enum("/components/schemas/ScanAnalytics/properties/range"), constants(ScanRange))
         assertEquals(enum("/components/schemas/CommunityItem/properties/type"), constants(CommunityItemType))
         assertEquals(enum("/components/schemas/Code/properties/kind"), constants(CodeKind))
+        assertEquals(enum("/components/schemas/HealthIssue/properties/type"), constants(HealthIssueType))
+        assertEquals(enum("/components/schemas/HealthIssue/properties/severity"), constants(HealthSeverity))
+        for (name in listOf("type", "severity")) {
+            val parameter =
+                Spec
+                    .operation("getCodeHealth")
+                    .parameter("query", name)!!
+                    .schema
+                    .getValue("enum")
+                    .jsonArray
+                    .map { it.jsonPrimitive.content }
+                    .toSet()
+            assertEquals(enum("/components/schemas/HealthIssue/properties/$name"), parameter, name)
+        }
         val listStatus =
             Spec
                 .operation(
