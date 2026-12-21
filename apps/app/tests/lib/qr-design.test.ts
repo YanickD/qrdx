@@ -314,6 +314,73 @@ describe("style", () => {
     ).toEqual({ style: "border", text: "Scan", color: "#F8FAFC" });
   });
 
+  it("makes a label read on the background a coloured border sets it on", () => {
+    const white = { bgColor: "#FFFFFF", eyeColor: "#000000" };
+    // A white label on a navy border sits on the white background: the
+    // border's own label colour, navy, reads there
+    expect(
+      withFrameColor(
+        {
+          style: "border",
+          text: "Free WiFi",
+          color: "#00008B",
+          textColor: "#FFFFFF",
+        },
+        white,
+      ),
+    ).toEqual({ style: "border", text: "Free WiFi", color: "#00008B" });
+    // Pink doesn't read on white at 4.5:1 either: black
+    expect(
+      withFrameColor(
+        {
+          style: "rounded-border",
+          text: "Follow us",
+          color: "#E4405F",
+          textColor: "#FFFFFF",
+        },
+        white,
+      ),
+    ).toEqual({
+      style: "rounded-border",
+      text: "Follow us",
+      color: "#E4405F",
+      textColor: "#000000",
+    });
+    // A gradient border's label colour, too
+    expect(
+      withFrameColor(
+        { style: "gradient-border", text: "Hi", textColor: "#FFFFFF" },
+        white,
+      ),
+    ).toEqual({ style: "gradient-border", text: "Hi" });
+    // A label that reads, one on the frame itself, and no label: as they are
+    for (const [frame, bgColor] of [
+      [
+        {
+          style: "border",
+          text: "Scan",
+          color: "#00008B",
+          textColor: "#FFFFFF",
+        },
+        "#0F172A",
+      ],
+      [
+        {
+          style: "banner-bottom",
+          text: "Follow us",
+          color: "#E1306C",
+          textColor: "#B02E77",
+        },
+        "#FFFFFF",
+      ],
+      [{ style: "border", color: "#00008B", textColor: "#FFFFFF" }, "#FFFFFF"],
+    ] as const) {
+      expect(withFrameColor(frame, { bgColor, eyeColor: "#000000" })).toEqual(
+        frame,
+      );
+    }
+  });
+
   it("leaves frames alone that have a colour, colours of their own, or none to set", () => {
     const design = { bgColor: "#FFFFFF", eyeColor: "#991B1B" };
     for (const frame of [

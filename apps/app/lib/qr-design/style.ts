@@ -885,16 +885,22 @@ const keptFrame = (frame: DesignFrame, inherit: DesignStyle | undefined) =>
  * answers in 263 to the labelled-frame requests replayed on 21 Dec 2026,
  * which left every banner black whatever colors the brief named. Frames
  * that draw in colors of their own (gradient-border) keep them, and a frame
- * the style already had keeps what it had (cleanFrame).
+ * the style already had keeps what it had (cleanFrame). A frame with a
+ * color keeps it, and its label is only checked where it sits on the code's
+ * background (readableOnBackground).
  */
 export function withFrameColor(
   frame: DesignFrame,
   { bgColor, eyeColor }: Pick<DesignStyle, "bgColor" | "eyeColor">,
 ): DesignFrame {
-  if (frame.color) return frame;
   const builtIn = getBuiltInFrame(frame.style);
+  if (!builtIn) return frame;
   const black = "#000000";
-  if (builtIn?.spec.colors.frame.toUpperCase() !== black) return frame;
+  if (frame.color || builtIn.spec.colors.frame.toUpperCase() !== black) {
+    return builtIn.labelOn === "background"
+      ? readableOnBackground(frame, builtIn.style, bgColor)
+      : frame;
+  }
   const color = eyeColor.toUpperCase();
   const label = getFrameColors({
     style: builtIn.style,
@@ -906,11 +912,43 @@ export function withFrameColor(
     // Black eyes: the frame's own black, left unset
     return color === black ? frame : { ...frame, color };
   }
-  const textColor =
-    contrastRatio("#FFFFFF", backdrop) >= contrastRatio("#000000", backdrop)
-      ? "#FFFFFF"
-      : "#000000";
-  return { ...frame, color, textColor };
+  return { ...frame, color, textColor: whiteOrBlack(backdrop) };
+}
+
+/** White or black, whichever reads better on `backdrop`. */
+const whiteOrBlack = (backdrop: string) =>
+  contrastRatio("#FFFFFF", backdrop) >= contrastRatio("#000000", backdrop)
+    ? "#FFFFFF"
+    : "#000000";
+
+/**
+ * `frame`, a built-in frame that sets its label on the code's background,
+ * with a label that reads there: its own label color (the frame's color)
+ * when the answer's doesn't, else white or black. The prompt asks for a
+ * label color that contrasts with the frame, and Gemini kept a white label
+ * on a navy border: white on the white background, no label to see (4 of
+ * 45 logo-and-label designs on 21 Dec 2026).
+ */
+function readableOnBackground(
+  frame: DesignFrame,
+  style: NonNullable<ReturnType<typeof getBuiltInFrame>>["style"],
+  bgColor: string,
+): DesignFrame {
+  if (!frame.text) return frame;
+  const color = frame.color ? { color: frame.color } : {};
+  const label = getFrameColors({
+    style,
+    ...color,
+    ...(frame.textColor ? { textColor: frame.textColor } : {}),
+  })?.text;
+  if (!label || contrastRatio(label, bgColor) >= FRAME_TEXT_CONTRAST) {
+    return frame;
+  }
+  const { textColor: _unread, ...rest } = frame;
+  const own = getFrameColors({ style, ...color })?.text;
+  return own && contrastRatio(own, bgColor) >= FRAME_TEXT_CONTRAST
+    ? rest
+    : { ...frame, textColor: whiteOrBlack(bgColor) };
 }
 
 /** A logo choice made valid: a choice, a brand slug, or `fallback`. */
