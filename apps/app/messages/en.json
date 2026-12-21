@@ -2080,7 +2080,7 @@
       },
       "hot-air-balloons": {
         "name": "Hot-air balloons",
-        "line": "Three hot-air balloons seen from above as patterned rounds, drawn with the code's own squares in one colour family: one striped red and yellow from its crown, one ringed blue and white, one striped violet and orange under a ring, over a valley that is a patchwork of meadow, wheat, lavender and ploughed fields with bales, sheep and trees; at an angle the three float over the fields, each on its rope, and a small balloon with its basket stands in each corner square."
+        "line": "Three hot-air balloons over a patchwork of fields. From straight above it is a plain code: the squares under the balloons in the look's deep colour, the fields' in deep green. At an angle the code is a soft rolling patchwork of meadow, pasture, wheat, ploughed earth, crop rows and lavender parted by hedges, with round trees at the field corners, sheep in the pastures, hay bales on the stubble and in two finder eyes, and tall grass and flowers round the edge; over it float three patterned balloons, each with a wicker basket on its ropes. With motion on, the balloons rise and drift a little and their burners flicker. As it turns, the balloons shrink away, the fields fold down into the code and every leaf, sheep and bale settles onto its square. Sky, dawn or harvest colours."
       },
       "castle": {
         "name": "Castle",
@@ -2713,7 +2713,8 @@
           "plain": "Plain floor"
         },
         "hot-air-balloons": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "castle": {
           "fine": "Fine border"

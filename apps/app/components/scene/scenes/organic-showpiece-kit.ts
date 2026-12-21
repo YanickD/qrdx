@@ -441,19 +441,27 @@ export function rocks(
 
 // ---- Stripes, canopies and balloons
 
+/** A band across `stripeTexture`'s stripes: `from` and `to` are shares of `v`; `trim` paints a row of dots along it. */
+export interface StripeBand {
+  colour: string;
+  from: number;
+  to: number;
+  trim?: string;
+}
+
 /**
  * Stripes for a turned body's texture: `count` stripes round it (along
  * `u`) in `colours` by turns, each with a soft pale crown and a deeper
  * seam, so gores of a canopy, a parasol or a balloon read as sewn cloth.
- * `band` paints a band across them (from, to: shares of `v`) in its own
- * colour with small scallops.
+ * `band` paints one band or several across them (from, to: shares of
+ * `v`) in its own colour, with a row of dots in `trim`.
  */
 export function stripeTexture({
   band,
   colours,
   count,
 }: {
-  band?: { colour: string; from: number; to: number; trim?: string };
+  band?: StripeBand | readonly StripeBand[];
   colours: readonly string[];
   count: number;
 }): THREE.CanvasTexture {
@@ -472,13 +480,18 @@ export function stripeTexture({
       context.fillStyle = shade;
       context.fillRect(i * w, 0, w, height);
     }
-    if (band) {
-      const y0 = (1 - band.to) * height;
-      const y1 = (1 - band.from) * height;
-      context.fillStyle = band.colour;
+    const bands: readonly StripeBand[] = band
+      ? "colour" in band
+        ? [band]
+        : band
+      : [];
+    for (const { colour, from, to, trim } of bands) {
+      const y0 = (1 - to) * height;
+      const y1 = (1 - from) * height;
+      context.fillStyle = colour;
       context.fillRect(0, y0, width, y1 - y0);
-      if (band.trim) {
-        context.fillStyle = band.trim;
+      if (trim) {
+        context.fillStyle = trim;
         const r = (y1 - y0) * 0.22;
         for (let x = r; x < width; x += r * 3) {
           context.beginPath();
@@ -584,37 +597,38 @@ export function partyBalloonGeometry(segments = 18): THREE.BufferGeometry {
 }
 
 /**
- * A hot-air balloon's envelope, about 1 across at its widest and 1.25
- * tall, its mouth (0.26 across) at y = 0: round above, rounding in to the
- * mouth below, with a short skirt. Its uv runs round it for
- * `stripeTexture`'s gores, `v` 0 at the mouth and 1 at the crown.
+ * A hot-air balloon's envelope, 1 across at its widest and about 1.22
+ * tall, its open mouth (0.26 across) at y = 0: a round bulb over a
+ * gently swelling taper down to the mouth. Its uv runs round it (`u`, for
+ * `stripeTexture`'s gores) and from the mouth (`v` 0) to the crown (1);
+ * the widest ring is near `v` 0.5, the taper below `v` 0.3.
  */
 export function envelopeGeometry(segments = 40): THREE.BufferGeometry {
-  const profile: [number, number][] = [];
-  const steps = 16;
-  for (let k = 0; k <= steps; k++) {
-    // From the mouth up round the bulb to the crown
-    const f = k / steps;
-    const angle = -Math.PI * 0.5 + f * Math.PI;
-    const bulb = Math.cos(angle);
-    const lower =
-      f < 0.45
-        ? 0.13 + (0.5 - 0.13) * Math.sin((f / 0.45) * Math.PI * 0.5) ** 1.3
-        : (0.5 * bulb ** 0.75) /
-          Math.cos(-Math.PI * 0.5 + 0.45 * Math.PI) ** 0.75;
-    const r = f < 0.45 ? lower : Math.min(0.5, lower);
-    const y =
-      f < 0.45
-        ? 0.62 * (f / 0.45) ** 1.15
-        : 0.62 + 0.63 * Math.sin(((f - 0.45) / 0.55) * Math.PI * 0.5);
-    profile.push([Math.max(0.0001, k === steps ? 0 : r), y]);
+  const centre = 0.72;
+  const radius = 0.5;
+  // Where the taper meets the bulb, below its widest ring
+  const meet = -0.62;
+  const meetR = radius * Math.cos(meet);
+  const meetY = centre + radius * Math.sin(meet);
+  const profile: THREE.Vector2[] = [];
+  const taper = 6;
+  for (let k = 0; k < taper; k++) {
+    const f = k / taper;
+    profile.push(
+      new THREE.Vector2(0.13 + (meetR - 0.13) * f ** 0.85, meetY * f),
+    );
   }
-  const geometry = new THREE.LatheGeometry(
-    profile.map(([r, y]) => new THREE.Vector2(r, y)),
-    segments,
-  );
-  geometry.computeVertexNormals();
-  return geometry;
+  const bulb = 14;
+  for (let k = 0; k <= bulb; k++) {
+    const a = meet + (Math.PI / 2 - meet) * (k / bulb);
+    profile.push(
+      new THREE.Vector2(
+        k === bulb ? 0 : radius * Math.cos(a),
+        centre + radius * Math.sin(a),
+      ),
+    );
+  }
+  return new THREE.LatheGeometry(profile, segments);
 }
 
 // ---- Palms
