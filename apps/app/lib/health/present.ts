@@ -24,7 +24,8 @@ export function fixLabel(issue: Pick<HealthIssue, "fix" | "reason" | "type">): H
 
 /**
  * The fix's path inside the workspace (for workspaceHref): the code's form,
- * its schedule panel (#access opens it, code-options.ts), its analytics,
+ * its schedule panel (#schedule opens it under the Schedule title; every
+ * code kind offers it, code-options.ts codeOptionsFor), its analytics,
  * the page editor or Settings → Domains.
  */
 export function fixPath(
@@ -34,7 +35,7 @@ export function fixPath(
   const codePath = `/codes/${encodeURIComponent(code.id)}`;
   switch (issue.fix) {
     case "edit-schedule":
-      return `${codePath}#access`;
+      return `${codePath}#schedule`;
     case "view-analytics":
       return `${codePath}?tab=analytics`;
     case "publish-page":

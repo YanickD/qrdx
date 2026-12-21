@@ -151,7 +151,7 @@ describe("GET /v1/health", () => {
       fix: {
         action: "edit-schedule",
         label: "Edit schedule",
-        url: "http://localhost:3000/dashboard/acme/codes/poster#access",
+        url: "http://localhost:3000/dashboard/acme/codes/poster#schedule",
       },
     });
     expect(data.issues[1]).toMatchObject({

@@ -61,7 +61,7 @@ export type HealthReason =
 export const HEALTH_FIXES = [
   // The code's form (Overview tab)
   "edit-destination",
-  // The code's schedule and scan limit (Overview tab, #access)
+  // The code's schedule and scan limit (Overview tab, #schedule)
   "edit-schedule",
   // The page editor
   "publish-page",
