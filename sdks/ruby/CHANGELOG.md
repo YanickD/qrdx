@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `codes.health(type:, severity:, limit:)` (`GET /health`, `getCodeHealth`) returns a `Qrdx::HealthReport`: the workspace's live codes that won't work for someone scanning them, each `Qrdx::HealthIssue` with its `severity`, `message`, `scans30d`, `detail` and `fix`, the dashboard link that fixes it; paused codes are `Qrdx::PausedCode`. The client now covers 31 operations.
+
 ## 0.0.1
 
 The first version, not yet published.
