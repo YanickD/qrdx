@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `Model\LinkPreview` and `Code::$linkPreview`: the card chat and social apps show when a code's short link is shared (`title`, `description`, `image`). `codes->create(linkPreview: …)`, `createMany()` rows and `codes->update(linkPreview: …)` send it; `null` in an update removes it.
 - `codes->health(type:, severity:, limit:)` (`GET /health`, `getCodeHealth`) returns a `Model\HealthReport`: the workspace's live codes that won't work for someone scanning them, each `Model\HealthIssue` with its `severity`, `message`, `scans30d`, `detail` (`Model\HealthIssueDetail`) and `fix`, the dashboard link that fixes it; paused codes are `Model\PausedCode`. The client now covers 31 operations.
 
 ## 0.0.1
