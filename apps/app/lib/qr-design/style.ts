@@ -575,6 +575,63 @@ export const designerOutputSchema = styleSchemaOf(loose)
     >,
   );
 
+/**
+ * The keys of a designer answer's colors, each a #RRGGBB (none takes
+ * alpha). No other field of the answer uses these keys (a test checks both
+ * against designerOutputSchema).
+ */
+export const DESIGNER_COLOR_KEYS: ReadonlySet<string> = new Set([
+  "bgColor",
+  "fgColor",
+  "eyeColor",
+  "dotColor",
+  "from",
+  "to",
+  "color",
+  "textColor",
+  "secondaryColor",
+  "backdrop",
+  "plate",
+  ...FLAT_EYE_FIELDS.filter((field) => field.look === "eyeColors").map(
+    (field) => field.key,
+  ),
+]);
+
+/**
+ * How long a designer color may get before the designer stops reading. A
+ * color is #RRGGBB (7 characters), but Gemini writes a note after one in a
+ * third to a half of first designs with a labelled frame. Most notes end
+ * within a few dozen characters and the answer goes on; about 1 answer in
+ * 10 runs on to the output cap, some 5.5 s later. Stopping at the 8th
+ * character lost what came after a short note (a logo, eye shapes) twice as
+ * often as stopping here, for 0.2 s more saved on a runaway (measured 21
+ * Dec, 264 answers).
+ */
+export const DESIGNER_COLOR_STOP = 120;
+
+/**
+ * Where a designer answer, or the part of one streamed so far, has a color
+ * longer than DESIGNER_COLOR_STOP (a dotted path), or undefined. Gemini
+ * writes notes after "#FFFFFF" in frame.textColor, and now and then goes on
+ * until the output cap; the designer stops reading there
+ * (lib/ai/agent/tools.ts).
+ */
+export function overlongColor(answer: unknown, path = ""): string | undefined {
+  if (!answer || typeof answer !== "object") return undefined;
+  for (const [key, value] of Object.entries(answer)) {
+    const at = path ? `${path}.${key}` : key;
+    if (typeof value === "string") {
+      if (DESIGNER_COLOR_KEYS.has(key) && value.length > DESIGNER_COLOR_STOP) {
+        return at;
+      }
+    } else {
+      const inner = overlongColor(value, at);
+      if (inner) return inner;
+    }
+  }
+  return undefined;
+}
+
 export type DesignStyle = z.infer<typeof designStyleSchema>;
 export type DesignFrame = DesignStyle["frame"];
 /** A designer answer (the designer model's structured output). */

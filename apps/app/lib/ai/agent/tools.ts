@@ -44,6 +44,7 @@ import {
   designerOutputSchema,
   designStyleSchema,
   isLogoChoice,
+  overlongColor,
   type StyleSources,
   sanitizeDesignStyle,
   toDesignerView,
@@ -397,12 +398,18 @@ async function designStyle(request: DesignerRequest): Promise<DesignStyle> {
         "Before you answer, check that the style has every choice the brief names. Return the complete style.",
       ].filter(Boolean);
   // A complete style is a few hundred tokens. The cap and the timeout stop a
-  // runaway generation (the model has looped inside a string field before).
+  // runaway generation (the model has looped inside a string field before),
+  // and a color that runs on into a long note stops it as soon as it's seen
+  // (overlongColor): Gemini writes notes after "#FFFFFF" in frame.textColor,
+  // and about 1 answer in 10 goes on to the cap, 5 to 6 s later.
   const timeout = AbortSignal.timeout(DESIGNER_TIMEOUT_MS);
+  const runaway = new AbortController();
   const { partialOutputStream, output } = streamText({
-    abortSignal: request.abortSignal
-      ? AbortSignal.any([request.abortSignal, timeout])
-      : timeout,
+    abortSignal: AbortSignal.any([
+      timeout,
+      runaway.signal,
+      ...(request.abortSignal ? [request.abortSignal] : []),
+    ]),
     maxOutputTokens: DESIGNER_MAX_OUTPUT_TOKENS,
     model: languageModel("qr-theme-generation"),
     providerOptions: textProviderOptions("qr-theme-generation"),
@@ -413,15 +420,25 @@ async function designStyle(request: DesignerRequest): Promise<DesignStyle> {
       { role: "user", content: lines.join("\n") },
     ],
   });
-  if (request.onPartial) {
-    let sent = 0;
-    for await (const partial of partialOutputStream) {
-      // A preview, not a transcript: a few updates a second, strings clipped.
-      if (Date.now() - sent < PARTIAL_INTERVAL_MS) continue;
-      sent = Date.now();
-      request.onPartial(clipPartial(partial as Partial<DesignStyle>));
+  let latest: unknown;
+  let sent = 0;
+  for await (const partial of partialOutputStream) {
+    latest = partial;
+    if (overlongColor(partial)) {
+      runaway.abort();
+      break;
     }
+    // A preview, not a transcript: a few updates a second, strings clipped.
+    if (!request.onPartial || Date.now() - sent < PARTIAL_INTERVAL_MS) continue;
+    sent = Date.now();
+    request.onPartial(clipPartial(partial as Partial<DesignStyle>));
   }
+  // Stopped at a runaway color: the answer is what arrived, read like one
+  // cut off at the cap (sanitizeDesignStyle keeps the color's #RRGGBB and
+  // takes what never came from the style it started from). The stopped
+  // request's own error is expected, not reported.
+  const stopped = runaway.signal.aborted && isAnswer(latest);
+  if (runaway.signal.aborted) Promise.resolve(output).catch(() => undefined);
   // Colors, labels and looks made valid, then checked against the strict
   // schema. A look the answer leaves out stays as it was when changing a
   // code or revising a candidate; a new design starts without it.
@@ -429,7 +446,8 @@ async function designStyle(request: DesignerRequest): Promise<DesignStyle> {
   const inherit =
     revision?.style ??
     (request.startFrom === "current" ? base.style : undefined);
-  const style = sanitizeDesignStyle(await answerOf(output), fallback, {
+  const answer = stopped ? (latest as DesignerOutput) : await answerOf(output);
+  const style = sanitizeDesignStyle(answer, fallback, {
     ...(inherit ? { inherit } : {}),
     isOfficialFrame,
     hasOwnFrame: Boolean(base.sources.ownFrame),
@@ -441,6 +459,10 @@ async function designStyle(request: DesignerRequest): Promise<DesignStyle> {
     onOfficialFrame(withDrawableLogo(complete, fallback), request.frameId),
   );
 }
+
+/** A partial answer worth reading: an object (not an array or nothing). */
+const isAnswer = (value: unknown): value is object =>
+  Boolean(value) && typeof value === "object" && !Array.isArray(value);
 
 /**
  * The designer's answer. One it cut off at the token cap (it has looped

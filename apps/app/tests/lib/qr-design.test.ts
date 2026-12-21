@@ -5,6 +5,7 @@
 // the loop's bounds. No model, database or network.
 import type { ScanScoreResult } from "qrdx";
 import { describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 import {
   CONTENT_FIELDS,
   CONTENT_TYPE_IDS,
@@ -23,9 +24,13 @@ import {
 import { scoreDesign } from "@/lib/qr-design/score";
 import {
   CLASSIC_STYLE,
+  DESIGNER_COLOR_KEYS,
+  DESIGNER_COLOR_STOP,
   type DesignStyle,
+  designerOutputSchema,
   designStyleSchema,
   fromThemeStyles,
+  overlongColor,
   sanitizeDesignStyle,
   styleDiff,
   toThemeStyles,
@@ -319,6 +324,72 @@ describe("style", () => {
     ] as const) {
       expect(withFrameColor(frame, design)).toEqual(frame);
     }
+  });
+
+  it("knows every colour key of the designer's answer, and only those", () => {
+    // From the JSON Schema the model is sent: colours are the strings
+    // described as #RRGGBB
+    const colours = new Set<string>();
+    const others = new Set<string>();
+    const walk = (node: unknown, key?: string): void => {
+      if (Array.isArray(node)) {
+        for (const item of node) walk(item, key);
+        return;
+      }
+      if (!node || typeof node !== "object") return;
+      const schema = node as {
+        type?: unknown;
+        description?: string;
+        properties?: Record<string, unknown>;
+        anyOf?: unknown[];
+      };
+      if (key && schema.type === "string") {
+        (schema.description?.includes("#RRGGBB") ? colours : others).add(key);
+      }
+      for (const [name, value] of Object.entries(schema.properties ?? {})) {
+        walk(value, name);
+      }
+      if (schema.anyOf) walk(schema.anyOf, key);
+    };
+    walk(z.toJSONSchema(designerOutputSchema, { io: "input" }));
+    expect([...DESIGNER_COLOR_KEYS].sort()).toEqual([...colours].sort());
+    expect([...others].filter((key) => colours.has(key))).toEqual([]);
+  });
+
+  it("finds a colour that runs on into a long note, and nothing else", () => {
+    const runOn = (color: string) =>
+      `${color} ${"0 ".repeat(DESIGNER_COLOR_STOP / 2)}`;
+    expect(
+      overlongColor({
+        bgColor: "#FFFFFF",
+        frame: {
+          style: "banner-bottom",
+          text: "#1 coffee in town, scan",
+          textColor: runOn("#FFFFFF"),
+        },
+      }),
+    ).toBe("frame.textColor");
+    expect(
+      overlongColor({
+        gradients: { body: { from: "#052E16", to: runOn("#991B1B") } },
+      }),
+    ).toBe("gradients.body.to");
+    expect(overlongColor({ eyeCenterColorTopLeft: runOn("#991B1B") })).toBe(
+      "eyeCenterColorTopLeft",
+    );
+    // A short note is read to its end (the answer goes on after it); a label
+    // may be long and start with "#"; colours still being written are short
+    expect(
+      overlongColor({
+        fgColor: "#05",
+        eyeColor: "#991B1B (deep red, festive)",
+        frame: {
+          style: "badge",
+          text: `#1 coffee in town, ${"scan me ".repeat(20)}`,
+        },
+        logo: "none",
+      }),
+    ).toBeUndefined();
   });
 
   it("keeps the colours of the frame a style already has", () => {
