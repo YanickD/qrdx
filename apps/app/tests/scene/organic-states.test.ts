@@ -5,6 +5,7 @@ import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
 import { BACKWATERS_IDS } from "@/components/scene/scenes/backwaters";
+import { GOA_IDS } from "@/components/scene/scenes/goa";
 import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
 import { RAJASTHAN_IDS } from "@/components/scene/scenes/rajasthan";
 
@@ -29,12 +30,14 @@ const REACH = 1.5;
  * The Indian states rebuilt in the organic look, each look's choice, and
  * the fewest cards and pieces a look draws: about four fifths of what it
  * draws on the short link (226 pads, flowers, leaves and tufts by the
- * backwaters, 416 shrubs, stones and leaves round the hill fort), so a set
+ * backwaters, 416 shrubs, stones and leaves round the hill fort, 28
+ * shells and stones on the beach), so a set
  * gone missing drops below it.
  */
 const STATES = [
   { id: "backwaters", looks: BACKWATERS_IDS, fewest: 180 },
   { id: "rajasthan", looks: RAJASTHAN_IDS, fewest: 330 },
+  { id: "goa", looks: GOA_IDS, fewest: 22 },
 ] as const;
 
 for (const { id, looks, fewest } of STATES) {

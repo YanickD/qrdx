@@ -1592,3 +1592,184 @@ export function steppedTankParts({
   }
   return { inner: (width / 2 - steps * tread) * 2, parts };
 }
+
+// ---- Roofs, shores and surf
+
+/**
+ * A hipped roof standing on y = 0 over a `width` by `depth` floor (x by
+ * z): four slopes up to a ridge `ridge` long along x at `rise`, eaves
+ * `overhang` out past the walls. `droop` bows the ridge up and pulls the
+ * eaves down towards the corners (a Bengal hut's curved roof); 0 keeps
+ * them straight. u runs along the eaves and v up the slope, both in
+ * modules over `repeat`, for a thatch or tile texture laid across it.
+ * Draw it double-sided.
+ */
+export function hipRoofGeometry({
+  depth,
+  droop = 0,
+  overhang = 0.4,
+  repeat = 2,
+  ridge = 0,
+  rise,
+  width,
+}: {
+  depth: number;
+  droop?: number;
+  overhang?: number;
+  repeat?: number;
+  ridge?: number;
+  rise: number;
+  width: number;
+}): THREE.BufferGeometry {
+  const w = width / 2 + overhang;
+  const d = depth / 2 + overhang;
+  const r = Math.min(ridge, width) / 2;
+  const across = 8;
+  const up = 4;
+  const positions: number[] = [];
+  const uvs: number[] = [];
+  const index: number[] = [];
+  // Each slope: its eave from a to b, its ridge from c to e (c = e at an end)
+  const slopes: [
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+  ][] = [
+    [-w, d, w, d, -r, 0, r, 0],
+    [w, -d, -w, -d, r, 0, -r, 0],
+    [w, d, w, -d, r, 0, r, 0],
+    [-w, -d, -w, d, -r, 0, -r, 0],
+  ];
+  for (const [ax, az, bx, bz, cx, cz, ex, ez] of slopes) {
+    const start = positions.length / 3;
+    const eave = Math.hypot(bx - ax, bz - az);
+    const slope = Math.hypot(
+      (ax + bx) / 2 - (cx + ex) / 2,
+      (az + bz) / 2 - (cz + ez) / 2,
+      rise,
+    );
+    for (let j = 0; j <= up; j++) {
+      const t = j / up;
+      for (let i = 0; i <= across; i++) {
+        const s = i / across;
+        const bow = 1 - (2 * s - 1) ** 2;
+        const lowX = ax + (bx - ax) * s;
+        const lowZ = az + (bz - az) * s;
+        const lowY = -droop * (1 - bow);
+        const highX = cx + (ex - cx) * s;
+        const highZ = cz + (ez - cz) * s;
+        const highY = rise + droop * 0.5 * bow;
+        positions.push(
+          lowX + (highX - lowX) * t,
+          lowY + (highY - lowY) * t,
+          lowZ + (highZ - lowZ) * t,
+        );
+        uvs.push((s * eave) / repeat, (t * slope) / repeat);
+      }
+    }
+    for (let j = 0; j < up; j++) {
+      for (let i = 0; i < across; i++) {
+        const a = start + j * (across + 1) + i;
+        const b = a + 1;
+        const c = a + across + 1;
+        const e = c + 1;
+        index.push(a, b, e, a, e, c);
+      }
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/**
+ * A flat band `width` across following a line of floor points at height
+ * `y` (a surf line, a path, a water channel): u runs along it in modules
+ * over `repeat`, v across it from 0 on its left edge to 1 on its right.
+ */
+export function ribbonGeometry(
+  points: Outline,
+  width: number,
+  y: number,
+  repeat = 4,
+): THREE.BufferGeometry {
+  const positions: number[] = [];
+  const uvs: number[] = [];
+  const index: number[] = [];
+  let run = 0;
+  for (let i = 0; i < points.length; i++) {
+    const [x, z] = points[i] as readonly [number, number];
+    const [px, pz] = points[Math.max(0, i - 1)] as readonly [number, number];
+    const [nx, nz] = points[Math.min(points.length - 1, i + 1)] as readonly [
+      number,
+      number,
+    ];
+    const dx = nx - px;
+    const dz = nz - pz;
+    const length = Math.hypot(dx, dz) || 1;
+    // Left of the way along, on the floor
+    const lx = dz / length;
+    const lz = -dx / length;
+    if (i > 0) run += Math.hypot(x - px, z - pz);
+    positions.push(x + (lx * width) / 2, y, z + (lz * width) / 2);
+    positions.push(x - (lx * width) / 2, y, z - (lz * width) / 2);
+    uvs.push(run / repeat, 0, run / repeat, 1);
+    if (i > 0) {
+      const a = (i - 1) * 2;
+      index.push(a, a + 1, a + 3, a, a + 3, a + 2);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/** Surf: broken white foam lines along u, thinning towards v = 1 (the sea side), on a clear ground. */
+export function foamTexture(): THREE.CanvasTexture {
+  const texture = paintTexture(256, 128, (context) => {
+    const random = painter(29);
+    context.clearRect(0, 0, 256, 128);
+    // The edge of the wash: solid along the top (the sand side)
+    const wash = context.createLinearGradient(0, 0, 0, 128);
+    wash.addColorStop(0, "rgba(255,255,255,0.95)");
+    wash.addColorStop(0.28, "rgba(255,255,255,0.55)");
+    wash.addColorStop(0.5, "rgba(255,255,255,0.12)");
+    wash.addColorStop(1, "rgba(255,255,255,0)");
+    context.fillStyle = wash;
+    context.fillRect(0, 0, 256, 128);
+    context.strokeStyle = "rgba(255,255,255,0.85)";
+    context.lineCap = "round";
+    for (let k = 0; k < 40; k++) {
+      const y = 20 + random() * 90;
+      const x = random() * 256;
+      const w = 18 + random() * 50;
+      context.lineWidth = 2 + random() * 3 * (1 - y / 140);
+      for (const shift of [-256, 0, 256]) {
+        context.beginPath();
+        context.moveTo(x + shift - w / 2, y);
+        context.quadraticCurveTo(x + shift, y - 4, x + shift + w / 2, y);
+        context.stroke();
+      }
+    }
+  });
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  return texture;
+}

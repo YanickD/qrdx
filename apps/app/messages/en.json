@@ -2020,7 +2020,7 @@
       },
       "goa": {
         "name": "Goa beach",
-        "line": "A beach seen from above, drawn with the code's own squares in one colour family, the light squares pale water and pale sand with the white surf line between them, with a fishing boat and its outrigger off the beach, three umbrellas on the sand and a thatched shack, its tiled terrace and the palms behind them; at an angle the palms stand on their trunks and the umbrellas on their poles."
+        "line": "A Goa beach. From straight above it is a plain code: the squares under the sea in the sea's colour, the rest in the sand's brown. At an angle the squares pale to stone, pale sand runs across the back and the sea across the front, with a curving white surf line and paler shallows between them. A wooden fishing boat with its outrigger float lies in the shallows, a small canoe floats further out and dark rocks stand off the right; on the sand are a thatched shack, striped umbrellas over two loungers and coconut palms leaning towards the water, with shells by the water and beach grass at the back. With motion on the sea ripples, the surf washes up and back, a wave rolls in and the palms sway. As it turns, the palms and umbrellas shrink into their feet, the beach, shack and boats fold down and every shell, stone and tuft settles onto its square. Sea blue, lagoon, or palm green."
       },
       "gujarat": {
         "name": "Gujarat stepwell",
@@ -2665,7 +2665,8 @@
           "plain": "Plain floor"
         },
         "goa": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "gujarat": {
           "fine": "Fine border"

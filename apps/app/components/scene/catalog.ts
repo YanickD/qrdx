@@ -413,11 +413,11 @@ export const HERO_CHOICES = {
     },
   },
   goa: {
-    colours: ["sea", "sunset", "palm", "coral", "night", "lagoon"],
-    frames: ["fine"],
+    colours: ["sea", "lagoon", "palm"],
+    frames: ["plain"],
     defaults: {
       colour: "sea",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -644,7 +644,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "beach",
   "sunflower",
   "bengaluru",
-  "goa",
   "gujarat",
   "tamil-nadu",
   "punjab",
@@ -700,6 +699,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "sweets",
   "backwaters",
   "rajasthan",
+  "goa",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 
