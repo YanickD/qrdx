@@ -71,7 +71,7 @@ import {
   registerBarcodeTools,
 } from "./barcodes";
 // Dynamic codes, for a signed-in person: create_dynamic_code, list_codes,
-// get_code_stats, check_code_health, update_code_destination (./codes.ts)
+// get_code_stats, update_code_destination (./codes.ts)
 import { CODE_MCP_INSTRUCTIONS, registerCodeTools } from "./codes";
 import {
   designOptions,

@@ -40,6 +40,6 @@ QRdx checks each distinct destination about once a day, a few at a time, with sh
 - A hosted page's edits that you haven't published stay in your browser, so only pages that were never published are flagged.
 - Whether the printed code itself scans: use [the scan checker](/scan) on a photo of it.
 
-## From the API and AI assistants
+## From the API
 
-The same report is available as [`GET /v1/health`](/docs/developers/api/get-code-health) with a key that has `codes:read`, and as the `check_code_health` tool of the [QRdx MCP server](/docs/developers/mcp) for a signed-in person. Both list the issues with their severity, a sentence, their 30-day scans and a link to the fix.
+The same report is available as [`GET /v1/health`](/docs/developers/api/get-code-health) with a key that has `codes:read`. It lists the issues with their severity, a sentence, their 30-day scans and a link to the fix.

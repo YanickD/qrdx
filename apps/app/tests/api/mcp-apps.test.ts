@@ -45,7 +45,6 @@ const SIGN_IN_TOOLS = [
   "list_codes",
   "get_code_stats",
   "update_code_destination",
-  "check_code_health",
 ];
 
 let rpcId = 0;

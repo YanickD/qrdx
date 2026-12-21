@@ -158,7 +158,6 @@ For the second, it calls `qr_payload_wifi`, which returns `WIFI:T:WPA;S:Office G
 | `update_code_destination` | Points one of your dynamic codes that opens a website at a new URL; the printed code stays the same, and routing rules you set in the dashboard still apply. A code that opens a hosted page is changed in the dashboard. Needs [sign-in](#sign-in) |
 | `get_code_stats` | Scans and unique visitors for one of your dynamic codes over a range your plan shows, with the top countries, devices and operating systems and scans per day. Needs [sign-in](#sign-in) |
 | `list_codes` | Your dynamic codes with their ids, short links, destinations, status and scan counts. Needs [sign-in](#sign-in) |
-| `check_code_health` | Which of your live codes won't work for someone scanning them (a broken destination, an ended schedule, a reached scan limit, a page that was never published, a custom domain that stopped pointing here), the worst and most scanned first, each with where to fix it. Reads only. Needs [sign-in](#sign-in) |
 | `qr_payload_wifi` | Builds a `WIFI:` network payload with special characters escaped: WPA/WPA2 (and WPA2/WPA3 transition), WPA3-only (`T:SAE`), WEP or open, optionally hidden. Not for WPA2/WPA3-Enterprise networks: their codes hold one person's own sign-in, so the MCP tools don't make them (the editor at qrdx.dev does) |
 | `qr_payload_vcard` | Builds a vCard 3.0 contact (RFC 2426): name, organization, title, phones, email, website, address and note |
 | `qr_payload_mecard` | Builds a MeCard contact (`MECARD:`), the compact alternative to a vCard: name, reading, nickname, phone, email, website, birthday, address and note |
@@ -250,7 +249,7 @@ Item text is written by community members. Names, descriptions, handles, tags an
 
 ## Sign in for dynamic codes [#sign-in]
 
-`create_dynamic_code`, `update_code_destination`, `get_code_stats`, `list_codes` and `check_code_health` act on your own QRdx workspace, so they need you signed in. They're listed to every connection, and nothing asks you to sign in until your assistant calls one of them:
+`create_dynamic_code`, `update_code_destination`, `get_code_stats` and `list_codes` act on your own QRdx workspace, so they need you signed in. They're listed to every connection, and nothing asks you to sign in until your assistant calls one of them:
 
 1. You ask for a code you can change later or whose scans you want to count, such as "Make me a QR code for our menu at https://example.com/menu that I can update later".
 2. The assistant calls `create_dynamic_code`. Your app sees you aren't signed in and shows a button to sign in to QRdx.

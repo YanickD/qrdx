@@ -68,7 +68,6 @@ const call = (name: string, args: Record<string, unknown>) =>
   rpc("tools/call", { name, arguments: args });
 
 const SIGN_IN_TOOLS = [
-  "check_code_health",
   "create_dynamic_code",
   "get_code_stats",
   "list_codes",
@@ -143,7 +142,7 @@ describe("MCP over Streamable HTTP", () => {
       name: string;
       annotations?: { readOnlyHint?: boolean; destructiveHint?: boolean };
     }[];
-    expect(tools).toHaveLength(24);
+    expect(tools).toHaveLength(23);
     for (const tool of tools) {
       // save_template and save_barcode write to the API key's workspace;
       // generate_ai_art uses its monthly AI art images.
