@@ -1600,6 +1600,91 @@ export const eyeHeights = (size: number) => {
 };
 
 /**
+ * How high a part on each module may stand and still leave every eye's
+ * ring and core tops in sight of the angled camera (`view`): for each
+ * eye module's top, the line towards the camera climbs `tan(pitch)` per
+ * module of ground it crosses; a part whose plan it crosses stays under
+ * it, by `room`. Infinity where no eye looks across.
+ */
+export function eyeHeadroom(
+  grid: TopGrid,
+  size: number,
+  view: { pitch: number; yaw: number },
+  room = 0.15,
+): (cell: Module) => number {
+  const { core, ring } = eyeHeights(size);
+  const toCamera = new THREE.Vector3(0, 0, 1).applyEuler(
+    new THREE.Euler(
+      (-view.pitch * Math.PI) / 180,
+      (view.yaw * Math.PI) / 180,
+      0,
+      "YXZ",
+    ),
+  );
+  const flat = Math.hypot(toCamera.x, toCamera.z);
+  const ux = toCamera.x / flat;
+  const uz = toCamera.z / flat;
+  const climb = toCamera.y / flat;
+  const sights: { h: number; x: number; z: number }[] = [];
+  for (const eye of grid.eyes) {
+    for (let j = 0; j < 7; j++) {
+      for (let i = 0; i < 7; i++) {
+        const isCore = i >= 2 && i < 5 && j >= 2 && j < 5;
+        const isRing = i === 0 || j === 0 || i === 6 || j === 6;
+        if (!(isCore || isRing)) continue;
+        // Its centre and corners: what a camera sees of the module's top
+        for (const [a, b] of [
+          [0.5, 0.5],
+          [0.15, 0.15],
+          [0.85, 0.15],
+          [0.15, 0.85],
+          [0.85, 0.85],
+        ] as const) {
+          sights.push({
+            h: isCore ? core : ring,
+            x: eye.x + i + a - grid.half,
+            z: eye.y + j + b - grid.half,
+          });
+        }
+      }
+    }
+  }
+  const limits = new Float64Array(grid.cells.length).fill(
+    Number.POSITIVE_INFINITY,
+  );
+  for (const cell of grid.cells) {
+    if (grid.eyeGap(cell) === 0) continue;
+    const x0 = cell.cx - 0.5;
+    const x1 = cell.cx + 0.5;
+    const z0 = cell.cz - 0.5;
+    const z1 = cell.cz + 0.5;
+    let limit = Number.POSITIVE_INFINITY;
+    for (const sight of sights) {
+      // Where the sight line's plan enters and leaves the module's square
+      let near = 0;
+      let far = Number.POSITIVE_INFINITY;
+      for (const [from, dir, lo, hi] of [
+        [sight.x, ux, x0, x1],
+        [sight.z, uz, z0, z1],
+      ] as const) {
+        if (Math.abs(dir) < 1e-9) {
+          if (from < lo || from > hi) far = -1;
+          continue;
+        }
+        const a = (lo - from) / dir;
+        const b = (hi - from) / dir;
+        near = Math.max(near, Math.min(a, b));
+        far = Math.min(far, Math.max(a, b));
+      }
+      if (far < near) continue;
+      limit = Math.min(limit, sight.h + near * climb - room);
+    }
+    limits[cell.index] = limit;
+  }
+  return (cell: Module) => limits[cell.index] ?? Number.POSITIVE_INFINITY;
+}
+
+/**
  * The three finder eyes, raised: the 7 by 7 ring as a low hedge or wall in
  * four runs, the 3 by 3 core as a taller block, all in the eye's tone on
  * top and its lit tone on the sides. Hedges get leaf tufts along their tops
@@ -1706,6 +1791,8 @@ export interface TrueTopKit {
   taken: Set<number>;
   /** The ground under a module: where things on it stand (0 on flat floor) */
   ground: Map<number, number>;
+  /** How high a part on a module may reach and leave the eyes in sight (`eyeHeadroom`) */
+  headroom: (cell: Module) => number;
   seed: number;
   size: number;
   state: FoliageState;
@@ -1753,6 +1840,7 @@ export function trueTopScene<L extends TrueTopLook>({
     const state = foliageState();
     state.uSway.value = motion ? SWAY : 0;
     const sprigs = sprigAtlas();
+    const headroom = eyeHeadroom(grid, size, view);
     const living = new THREE.Group();
     living.userData.keep = true;
     group.add(living);
@@ -1775,6 +1863,7 @@ export function trueTopScene<L extends TrueTopLook>({
         grid,
         ground: new Map(),
         grow,
+        headroom,
         half,
         rand: createRandom(seed + 17),
         seed,

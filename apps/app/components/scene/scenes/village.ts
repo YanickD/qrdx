@@ -101,12 +101,17 @@ function hillHeights(kit: TrueTopKit) {
   const step = 0.42 * grow;
   const heights = new Map<number, number>();
   for (const cell of grid.cells) {
-    if (grid.eyeGap(cell) <= 1) continue;
+    // The eyes keep a flat band round them (the hill fades out first)
+    if (grid.eyeGap(cell) <= 2) continue;
     const r = Math.hypot(cell.cx - cx, cell.cz - cz) / radius;
     if (r >= 1) continue;
     const wobble = 0.06 * Math.sin(cell.x * 1.7 + cell.y * 0.9);
     const h = top * (1 - r * r) ** 0.85 * (1 + wobble);
-    const stepped = Math.round(h / step) * step;
+    // Never so high it hides an eye from the camera
+    const stepped = Math.min(
+      Math.round(h / step) * step,
+      Math.floor(kit.headroom(cell) / step) * step,
+    );
     if (stepped > 0.05) heights.set(cell.index, stepped);
   }
   return { cx, cz, heights, radius };
@@ -118,11 +123,22 @@ function house(
   r: Rect,
   base: number,
   i: number,
-  { grow, roof, chimney }: { grow: number; roof: number; chimney: boolean },
+  {
+    chimney,
+    grow,
+    limit,
+    roof,
+  }: { chimney: boolean; grow: number; limit: number; roof: number },
 ) {
   const plan = rectPlan(r);
   const eave = 0.16;
-  const wall = (1.7 + (i % 3) * 0.3) * grow;
+  const across = r.w >= r.h ? r.h : r.w;
+  const rise = across * 0.62 * Math.min(1, grow);
+  // Under the eyes' line of sight, chimney included
+  const wall = Math.min(
+    (1.7 + (i % 3) * 0.3) * grow,
+    limit - base - rise - (chimney ? 0.35 : 0) + 0.06,
+  );
   const wallTone = new THREE.Color(WALLS[i % WALLS.length]);
   blocks.box({
     bevel: 0.04,
@@ -171,9 +187,8 @@ function house(
       z1: dz + doorW / 2,
     });
   }
-  const across = alongX ? r.h : r.w;
   const eaveY = base + wall - 0.06;
-  const ridge = eaveY + across * 0.62 * Math.min(1, grow);
+  const ridge = eaveY + rise;
   const roofTone = darkTone(roof);
   blocks.gable({
     edge: new THREE.Color(TRIM),
@@ -238,7 +253,8 @@ function roundTree(
   for (let j = -span; j <= span; j++) {
     for (let i = -span; i <= span; i++) {
       const cell = grid.at(trunk.x + i, trunk.y + j);
-      if (!cell?.dark || grid.eyeGap(cell) <= 1) continue;
+      // A clear band round the eyes: nothing tall on the next modules
+      if (!cell?.dark || grid.eyeGap(cell) <= 2) continue;
       const d = Math.hypot(i, j);
       if (d > crown) continue;
       if (cell !== trunk && standing.has(cell.index)) continue;
@@ -250,7 +266,11 @@ function roundTree(
     const d =
       Math.hypot(cell.x - trunk.x, cell.y - trunk.y) / Math.max(1, crown);
     const low = Math.max(base(cell) + 0.7, foot + stem + d * d * height * 0.22);
-    const high = foot + height * (1 - 0.3 * d * d) + rand() * 0.3;
+    // Its tufts included, under the eyes' line of sight
+    const high = Math.min(
+      foot + height * (1 - 0.3 * d * d) + rand() * 0.3,
+      kit.headroom(cell) - 0.65,
+    );
     if (high - low < 0.5) continue;
     const tone = toneOf(tops, cell, 5);
     blocks.box({
@@ -300,7 +320,9 @@ function fir(
   taken.add(cell.index);
   standing.add(cell.index);
   const tiers = 4;
-  const tierH = height / (tiers + 0.6);
+  // Its top tuft included, under the eyes' line of sight
+  const room = Math.min(height, (kit.headroom(cell) - foot) / 1.12);
+  const tierH = room / (tiers + 0.6);
   const sides = lit(FIR);
   const top = darkTones(FIR_TOP);
   // The trunk's foot
@@ -380,6 +402,7 @@ export const village = trueTopScene<VillageLook>({
       taken,
       where: (cell) =>
         grid.eyeGap(cell) >= 3 &&
+        kit.headroom(cell) - heightOf(cell) > 3.6 * grow &&
         Math.hypot(cell.cx - hill.cx, cell.cz - hill.cz) < hill.radius * 0.82,
     });
     const tops: THREE.Vector3[] = [];
@@ -392,6 +415,7 @@ export const village = trueTopScene<VillageLook>({
       const chimney = house(blocks, r, base, i, {
         chimney: i % 2 === 0,
         grow,
+        limit: Math.min(...r.cells.map(kit.headroom)),
         roof: look.roofs[i % look.roofs.length] as number,
       });
       if (chimney) tops.push(chimney);
@@ -432,6 +456,7 @@ export const village = trueTopScene<VillageLook>({
       .filter(
         (cell) =>
           grid.eyeGap(cell) >= 3 &&
+          kit.headroom(cell) - heightOf(cell) > 3.4 * grow &&
           !houses.some((r) => r.cells.includes(cell)) &&
           Math.hypot(cell.cx - hill.cx, cell.cz - hill.cz) < hill.radius * 1.25,
       )
