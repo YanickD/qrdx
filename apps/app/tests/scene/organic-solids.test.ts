@@ -26,6 +26,7 @@ import { RAMEN_IDS } from "@/components/scene/scenes/ramen";
 import { ROCKET_IDS } from "@/components/scene/scenes/rocket";
 import { SAMOSA_IDS } from "@/components/scene/scenes/samosa";
 import { SWEETS_IDS } from "@/components/scene/scenes/sweets";
+import { TREASURE_ISLAND_IDS } from "@/components/scene/scenes/treasure-island";
 import { VILLAGE_IDS } from "@/components/scene/scenes/village";
 import { WEDDING_IDS } from "@/components/scene/scenes/wedding";
 
@@ -81,6 +82,7 @@ const SCENES_WITH_SOLIDS = [
   { id: "hot-air-balloons", looks: HOT_AIR_BALLOONS_IDS, fewest: 1290 },
   { id: "castle", looks: CASTLE_IDS, fewest: 725 },
   { id: "rocket", looks: ROCKET_IDS, fewest: 450 },
+  { id: "treasure-island", looks: TREASURE_ISLAND_IDS, fewest: 310 },
 ] as const;
 
 for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {

@@ -26,7 +26,6 @@ import { rajasthanSubject } from "@/components/scene/scenes/rajasthan";
 import { sunflowerSubject } from "@/components/scene/scenes/sunflower";
 import { tamilNaduSubject } from "@/components/scene/scenes/tamil-nadu";
 import { tokyoSubject } from "@/components/scene/scenes/tokyo";
-import { treasureIslandSubject } from "@/components/scene/scenes/treasure-island";
 import { westBengalSubject } from "@/components/scene/scenes/west-bengal";
 
 // The scenes paint textures on canvases; in node a blank canvas will do.
@@ -55,7 +54,6 @@ const SUBJECTS: PixelSubject[] = [
   newYorkSubject,
   tokyoSubject,
   londonSubject,
-  treasureIslandSubject,
 ];
 
 const LINKS = [

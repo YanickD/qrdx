@@ -323,11 +323,9 @@ export const SWATCHES: Record<
   "treasure-island": {
     lagoon: ["#12626e", "#f7f1e3", "#f6b81a"],
     ocean: ["#243a7e", "#f7f1e3", "#f6b81a"],
-    jungle: ["#166242", "#f7f1e3", "#f6b81a"],
-    rum: ["#9a4a0e", "#f7f1e3", "#b8def8"],
     sunset: ["#9a2a56", "#f7f1e3", "#f6b81a"],
-    dusk: ["#7a308e", "#f7f1e3", "#f6b81a"],
   },
+
   seasons: {
     spring: ["#a02456", "#f7f1e3", "#f4a6c2"],
     summer: ["#1e6e3c", "#f7f1e3", "#86c24a"],

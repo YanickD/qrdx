@@ -2092,7 +2092,7 @@
       },
       "treasure-island": {
         "name": "Treasure island",
-        "line": "A made-up island in a round of sea seen from above, drawn with the code's own squares in one colour family: sand all round a patch of green, an open chest of gold in the middle, palms as green stars, a red X marked on the sand and a ship in the cove with its two white sails; at an angle the chest stands open with a glint over its gold, the palms rise on their trunks and the ship rides beside the shore."
+        "line": "A small made-up island in a gentle sea. From straight above it is a plain code: the squares under the island in warm sandy browns, the sea's in the look's deep colour. At an angle the squares pale under the water, and a sandy island rises from it with a green middle: four leaning palms, broad leaves and round bushes, an open treasure chest heaped with gold coins, gems and pearls at the edge of the grass with coins spilled on the sand, a spade in a sand heap by a fresh hole, a rowing boat pulled up on the beach with its oars inside and a winding path of stepping stones from the boat to the chest. Rocks sit round the shore, a little sandbar with its own palm lies in one finder eye, a barrel floats in each of the other two, and shells and starfish dot the sand. With motion on, the waves roll, the palms sway and gulls circle. As it turns, the sea fades, the island folds down into the code and every shell, starfish, barrel, leaf and flower settles onto its square. Lagoon, ocean or sunset colours."
       },
       "seasons": {
         "name": "Four seasons",
@@ -2725,7 +2725,8 @@
           "plain": "Plain floor"
         },
         "treasure-island": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "seasons": {
           "plain": "Plain floor"
