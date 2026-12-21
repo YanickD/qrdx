@@ -23,6 +23,7 @@ from .types import (
     Conversion,
     CreatedHook,
     Deleted,
+    HealthReport,
     Hook,
     PathAlias,
     Profile,
@@ -221,6 +222,13 @@ def code_scans(
 ) -> Request[ScanAnalytics]:
     params = {"range": range_, "limit": limit, "before": before}
     return request("GET", f"/codes/{_id(code_id)}/scans", data_of, params=params)
+
+
+def code_health(
+    type_: str | None, severity: str | None, limit: int | None
+) -> Request[HealthReport]:
+    params = {"type": type_, "severity": severity, "limit": limit}
+    return request("GET", "/health", data_of, params=params)
 
 
 # Path aliases

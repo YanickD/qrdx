@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `ScanRange` has `"6m"`, six calendar months: all of the Free plan's scan history.
+- `client.codes.health(type=, severity=, limit=)` (`GET /health`, `getCodeHealth`), sync and async, returns a `HealthReport`: the workspace's live codes that won't work for someone scanning them, each `HealthIssue` with its `severity`, `message`, `scans30d` and the dashboard link that fixes it. `HealthIssueType` and `HealthSeverity` type the filters.
 - `ENGINE_VERSION` is `"0.0.70"`: the conformance corpus of engine 0.0.70, whose cases are byte for byte those of 0.0.69's (only the version in `manifest.json` changed).
 
 ## 0.0.1

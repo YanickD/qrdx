@@ -38,6 +38,9 @@ from .types import (
     Conversion,
     CreatedHook,
     Deleted,
+    HealthIssueType,
+    HealthReport,
+    HealthSeverity,
     Hook,
     HookEvent,
     PathAlias,
@@ -293,6 +296,18 @@ class Codes(_Resource):
     ) -> ScanAnalytics:
         """Scan analytics for a range (``GET /codes/{id}/scans``); ``limit`` > 0 adds individual scans."""
         return self._send(_api.code_scans(code_id, range, limit, before))
+
+    def health(
+        self,
+        *,
+        type: HealthIssueType | None = None,
+        severity: HealthSeverity | None = None,
+        limit: int | None = None,
+    ) -> HealthReport:
+        """The workspace's live codes that won't work for someone scanning them, the
+        worst and most scanned first (``GET /health``), from QRdx's last checks: the
+        request never visits a destination. ``limit`` is 1 to 500 (100 by default)."""
+        return self._send(_api.code_health(type, severity, limit))
 
     def iter_scan_events(
         self, code_id: str, *, range: ScanRange | None = None, page_size: int = 500
