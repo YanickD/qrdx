@@ -29,6 +29,7 @@ import {
   sanitizeDesignStyle,
   styleDiff,
   toThemeStyles,
+  withFrameColor,
 } from "@/lib/qr-design/style";
 import { CONTENT_TYPES_METADATA } from "@/types/qr-content";
 
@@ -199,6 +200,7 @@ describe("style", () => {
         frame: {
           style: "badge",
           text: "Save my contact, please, right now",
+          color: "#000080",
           textColor: "#FFFFFFShortened to #FFFFFF since navy is dark",
         },
       },
@@ -212,8 +214,152 @@ describe("style", () => {
     expect(style.frame).toEqual({
       style: "badge",
       text: "Save my contact, please,",
+      color: "#000080",
       textColor: "#FFFFFF",
     });
+  });
+
+  it("colours a new frame the answer left uncoloured with the eyes' colour", () => {
+    // Seen live: the label and its colour, never the frame's colour, so a
+    // "deep green and red" design got a black banner.
+    const holiday = sanitizeDesignStyle(
+      {
+        ...CLASSIC_STYLE,
+        fgColor: "#052E16",
+        eyeColor: "#991B1B",
+        dotColor: "#991B1B",
+        frame: {
+          style: "banner-bottom",
+          text: "Happy holidays",
+          textColor: "#FFFFFF statistics 0 0 0 0",
+        },
+      },
+      CLASSIC_STYLE,
+    );
+    expect(holiday.frame).toEqual({
+      style: "banner-bottom",
+      text: "Happy holidays",
+      color: "#991B1B",
+      textColor: "#FFFFFF",
+    });
+    // No eye colour in the answer: the dots' colour, and the band's default
+    // white label reads on it.
+    const { eyeColor: _eye, dotColor: _dot, ...noEyes } = CLASSIC_STYLE;
+    const slate = sanitizeDesignStyle(
+      {
+        ...noEyes,
+        fgColor: "#334155",
+        frame: { style: "banner-bottom", text: "Free WiFi" },
+      } as Parameters<typeof sanitizeDesignStyle>[0],
+      CLASSIC_STYLE,
+    );
+    expect(slate.frame).toEqual({
+      style: "banner-bottom",
+      text: "Free WiFi",
+      color: "#334155",
+    });
+    expect(designStyleSchema.safeParse(slate).success).toBe(true);
+  });
+
+  it("turns a frame label white or black when it wouldn't read on the colour", () => {
+    // A white label on a pale yellow band, then black
+    expect(
+      withFrameColor(
+        { style: "banner-bottom", text: "Menu", textColor: "#FFFFFF" },
+        { bgColor: "#FFFFFF", eyeColor: "#FDE68A" },
+      ),
+    ).toEqual({
+      style: "banner-bottom",
+      text: "Menu",
+      color: "#FDE68A",
+      textColor: "#000000",
+    });
+    // A dark label on a dark band: white
+    expect(
+      withFrameColor(
+        { style: "badge", text: "Hi", textColor: "#111111" },
+        { bgColor: "#FFFFFF", eyeColor: "#1E3A8A" },
+      ),
+    ).toEqual({
+      style: "badge",
+      text: "Hi",
+      color: "#1E3A8A",
+      textColor: "#FFFFFF",
+    });
+    // A border sets its label on the code's background, in the frame's
+    // colour: amber on white doesn't read, so the label turns black
+    expect(
+      withFrameColor(
+        { style: "border", text: "Scan" },
+        { bgColor: "#FFFFFF", eyeColor: "#FBBF24" },
+      ),
+    ).toEqual({
+      style: "border",
+      text: "Scan",
+      color: "#FBBF24",
+      textColor: "#000000",
+    });
+    // ...and pale on a dark background reads as it is
+    expect(
+      withFrameColor(
+        { style: "border", text: "Scan" },
+        { bgColor: "#0F172A", eyeColor: "#F8FAFC" },
+      ),
+    ).toEqual({ style: "border", text: "Scan", color: "#F8FAFC" });
+  });
+
+  it("leaves frames alone that have a colour, colours of their own, or none to set", () => {
+    const design = { bgColor: "#FFFFFF", eyeColor: "#991B1B" };
+    for (const frame of [
+      { style: "banner-bottom", text: "Hi", color: "#000000" },
+      { style: "gradient-border", text: "Hi" },
+      { style: "official", id: "cafe-cup" },
+      { style: "keep" },
+      { style: "none" },
+    ] as const) {
+      expect(withFrameColor(frame, design)).toEqual(frame);
+    }
+  });
+
+  it("keeps the colours of the frame a style already has", () => {
+    const current: DesignStyle = {
+      ...CLASSIC_STYLE,
+      eyeColor: "#991B1B",
+      frame: {
+        style: "banner-bottom",
+        text: "Scan me",
+        color: "#0051FF",
+        textColor: "#FFFFFF",
+      },
+    };
+    const answer = {
+      ...current,
+      frame: { style: "banner-bottom", text: "Scan for menu" },
+    } as Parameters<typeof sanitizeDesignStyle>[0];
+    expect(
+      sanitizeDesignStyle(answer, current, { inherit: current }).frame,
+    ).toEqual({
+      style: "banner-bottom",
+      text: "Scan for menu",
+      color: "#0051FF",
+      textColor: "#FFFFFF",
+    });
+    // A frame the user left black stays black when it's kept...
+    const black: DesignStyle = {
+      ...current,
+      frame: { style: "banner-bottom", text: "Scan me" },
+    };
+    expect(
+      sanitizeDesignStyle(answer, black, { inherit: black }).frame,
+    ).toEqual({ style: "banner-bottom", text: "Scan for menu" });
+    // ...and a frame the answer changes to is coloured like a new one
+    expect(
+      sanitizeDesignStyle(
+        { ...answer, frame: { style: "badge", text: "Scan for menu" } },
+        black,
+        { inherit: black },
+      ).frame,
+    ).toEqual({ style: "badge", text: "Scan for menu", color: "#991B1B" });
   });
 
   it("lists what changed in plain words", () => {

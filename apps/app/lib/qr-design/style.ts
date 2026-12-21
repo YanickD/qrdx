@@ -12,6 +12,8 @@
 //
 // Safe to import anywhere: official frames are looked up through
 // StyleSources, so the frame catalogue stays on the server.
+
+import { getBuiltInFrame, getFrameColors } from "qrdx";
 import {
   type AnyQRFrame,
   BG_RADIUS_MAX,
@@ -49,6 +51,7 @@ import {
 } from "qrdx/types";
 import { z } from "zod";
 import { withTemplateAsFrame } from "@/lib/qr-design/legacy-template";
+import { contrastRatio, FRAME_TEXT_CONTRAST } from "@/lib/themes/color";
 import type { ThemeStyles } from "@/types/theme";
 
 export const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
@@ -793,16 +796,58 @@ function cleanFrame(
   } else {
     cleaned = { style: frame.style, ...labels };
   }
-  // The same frame as before keeps its accent and label size unless the
-  // answer sets them (the designer never sets the label size)
+  // The same frame as before keeps its colors and label size unless the
+  // answer sets them (the designer never sets the label size, and seldom
+  // the frame's color)
   const before = inherit?.frame;
   if (before && cleaned.style !== "none" && sameFrame(before, cleaned)) {
-    if (!cleaned.secondaryColor && before.secondaryColor) {
-      cleaned.secondaryColor = before.secondaryColor;
+    for (const key of ["color", "textColor", "secondaryColor"] as const) {
+      if (!cleaned[key] && before[key]) cleaned[key] = before[key];
     }
     if (before.fontScale !== undefined) cleaned.fontScale = before.fontScale;
   }
   return cleaned;
+}
+
+/** Whether `frame` is the frame `inherit` already has (same style and id). */
+const keptFrame = (frame: DesignFrame, inherit: DesignStyle | undefined) =>
+  Boolean(inherit && sameFrame(inherit.frame, frame));
+
+/**
+ * A new built-in frame the answer left without a color takes the eyes'
+ * color (the dots' when the answer gave the eyes none), and its label turns
+ * white or black when its color doesn't read on what it sits on (the frame,
+ * or the code's background for the frames that set it there). Gemini writes
+ * a frame's label and label color but almost never the frame's color: 2
+ * answers in 263 to the labelled-frame requests replayed on 21 Dec 2026,
+ * which left every banner black whatever colors the brief named. Frames
+ * that draw in colors of their own (gradient-border) keep them, and a frame
+ * the style already had keeps what it had (cleanFrame).
+ */
+export function withFrameColor(
+  frame: DesignFrame,
+  { bgColor, eyeColor }: Pick<DesignStyle, "bgColor" | "eyeColor">,
+): DesignFrame {
+  if (frame.color) return frame;
+  const builtIn = getBuiltInFrame(frame.style);
+  const black = "#000000";
+  if (builtIn?.spec.colors.frame.toUpperCase() !== black) return frame;
+  const color = eyeColor.toUpperCase();
+  const label = getFrameColors({
+    style: builtIn.style,
+    color,
+    ...(frame.textColor ? { textColor: frame.textColor } : {}),
+  })?.text;
+  const backdrop = builtIn.labelOn === "background" ? bgColor : color;
+  if (label && contrastRatio(label, backdrop) >= FRAME_TEXT_CONTRAST) {
+    // Black eyes: the frame's own black, left unset
+    return color === black ? frame : { ...frame, color };
+  }
+  const textColor =
+    contrastRatio("#FFFFFF", backdrop) >= contrastRatio("#000000", backdrop)
+      ? "#FFFFFF"
+      : "#000000";
+  return { ...frame, color, textColor };
 }
 
 /** A logo choice made valid: a choice, a brand slug, or `fallback`. */
@@ -873,14 +918,18 @@ export function sanitizeDesignStyle(
     (DESIGN_FRAME_STYLES as readonly string[]).includes(raw.frame.style)
       ? raw.frame
       : (fallback.frame as DesignerOutput["frame"]);
+  const eyeColor = cleanHex(raw.eyeColor, fg);
+  const cleanedFrame = cleanFrame(frame, fallback.frame, options);
   return {
     ...cleanCore(core as Record<string, unknown>, fallback),
     bgColor: bg,
     fgColor: fg,
-    eyeColor: cleanHex(raw.eyeColor, fg),
+    eyeColor,
     dotColor: cleanHex(raw.dotColor, fg),
     ...(gradients && Object.keys(gradients).length > 0 ? { gradients } : {}),
-    frame: cleanFrame(frame, fallback.frame, options),
+    frame: keptFrame(cleanedFrame, options.inherit)
+      ? cleanedFrame
+      : withFrameColor(cleanedFrame, { bgColor: bg, eyeColor }),
     logo: cleanLogo(raw.logo, fallback.logo),
     ...cleanLooks(lookInput),
   } as DesignStyle;
