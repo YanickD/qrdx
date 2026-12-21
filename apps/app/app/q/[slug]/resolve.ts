@@ -11,7 +11,7 @@ import { CUSTOM_DOMAIN_HEADER } from "@/app/(app)/dashboard/domains/_lib/hostnam
 import { scanPagesIntlFor } from "@/lib/i18n/scan-pages";
 import { isLinkPreviewBot } from "@/lib/link-preview/bots";
 import { linkPreviewPage } from "@/lib/link-preview/page";
-import { parseLinkPreview } from "@/lib/link-preview/shared";
+import { loadLinkPreview } from "@/lib/link-preview/server";
 // NFC taps: `?nfc` on the short link marks the scan as a tap (lib/nfc/links.ts).
 import { scanSourceOf } from "@/lib/nfc/links";
 import { aliasCode } from "@/lib/path-alias-store";
@@ -166,16 +166,17 @@ function destinationHost(url: string): string | null {
  * (lib/link-preview): only for codes that redirect or ask for a password,
  * and only once a preview is set. A password-protected code's card names
  * nothing about where it goes. Null: the bot gets what everyone gets.
+ * Only bots get as far as the preview's own query; people never wait on it.
  */
-function linkPreviewResponse(
+async function linkPreviewResponse(
   request: NextRequest,
   code: RedirectCode,
   lifecycle: LifecycleResult,
   onCustomDomain: boolean,
-): Response | null {
+): Promise<Response | null> {
   if (request.method === "POST" || lifecycle.action === "ended") return null;
   if (!isLinkPreviewBot(request.headers.get("user-agent"))) return null;
-  const preview = parseLinkPreview(code.linkPreview);
+  const preview = await loadLinkPreview(code.id);
   if (!preview) return null;
   const url = sharedLinkUrl(request, onCustomDomain);
   const shownHost =
@@ -255,8 +256,8 @@ export async function resolveShortLink(
 
   // Chat and social apps' link-preview bots get the owner's card instead of
   // the redirect (never counted as scans: lib/scans.ts skips bots). People
-  // go on below exactly as before.
-  const previewResponse = linkPreviewResponse(
+  // go on below exactly as before, without an extra query.
+  const previewResponse = await linkPreviewResponse(
     request,
     code,
     lifecycle,

@@ -278,3 +278,47 @@ describe("a code without a link preview", () => {
     expect(response.status).toBe(302);
   });
 });
+
+describe("before the link_preview column exists (the SQL not applied)", () => {
+  it("still redirects people and counts the scan: their query never reads it", async () => {
+    seedCode();
+    fakeDb.missingColumn("qrCode", "linkPreview");
+    const response = await visit(PHONE);
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe(
+      "https://www.cafe.example/menu?table=4",
+    );
+    expect(scansRecorded()).toBe(1);
+  });
+
+  it("gives a link-preview bot today's redirect instead of failing", async () => {
+    seedCode();
+    fakeDb.missingColumn("qrCode", "linkPreview");
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const response = await visit(SLACK);
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe(
+      "https://www.cafe.example/menu?table=4",
+    );
+    expect(scansRecorded()).toBe(0);
+    warn.mockRestore();
+  });
+
+  it("keeps the custom-domain short link and the hosted page's code working", async () => {
+    seedCode({ domainId: "dom_1", slugScope: "dom_1", kind: "page" });
+    fakeDb.missingColumn("qrCode", "linkPreview");
+    const response = await visit(PHONE, {
+      url: "https://links.cafe.example/q/Menu123",
+      headers: { "x-qrdx-custom-domain": "dom_1" },
+    });
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe("/p/Menu123");
+  });
+});
+
+describe("the query every scan runs", () => {
+  it("doesn't select link_preview", async () => {
+    const { redirectCodeColumns } = await import("@/lib/redirect/code");
+    expect(Object.keys(redirectCodeColumns)).not.toContain("linkPreview");
+  });
+});

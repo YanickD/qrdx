@@ -25,14 +25,15 @@ export const redirectCodeColumns = {
   routing: qrCode.routing,
   utm: qrCode.utm,
   pixels: qrCode.pixels,
-  // The card link-preview bots get (lib/link-preview); people never see it.
-  linkPreview: qrCode.linkPreview,
   // The owner's plan, read only when the code asks for precise location
   // (lib/scan-location/server.ts canAskPreciseLocation).
   userId: qrCode.userId,
   organizationId: qrCode.organizationId,
 };
 
+// `linkPreview` isn't among the columns: only link-preview bots need it, so
+// they read it in a query of their own (lib/link-preview/server.ts), and no
+// scan depends on the column existing.
 // `frozenAt` isn't among the columns: a code frozen over a Free limit
 // (lib/freeze) redirects and records its scans like any other, so the paths
 // a visitor hits never read it. Optional here, so a row built without it is
