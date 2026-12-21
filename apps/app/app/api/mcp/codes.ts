@@ -52,6 +52,11 @@ import { codeScanRange, getScanAnalytics } from "@/lib/scans";
 import type { ActiveScope } from "@/lib/scope";
 import { workspaceLink } from "@/lib/workspace-paths";
 import { findWorkspaceById } from "@/lib/workspaces";
+import {
+  LINK_PREVIEW_DESCRIPTION_MAX,
+  LINK_PREVIEW_TITLE_MAX,
+  linkPreviewSchema,
+} from "@/lib/link-preview/shared";
 import { ValidationError } from "@/types/errors";
 import type { ThemeStyles } from "@/types/theme";
 import {
@@ -320,6 +325,29 @@ async function enabledRoutingRules(codeId: string): Promise<number> {
   return config?.rules.filter((rule) => rule.enabled).length ?? 0;
 }
 
+// The card chat and social apps show for the short link (lib/link-preview).
+const linkPreviewToolSchema = z
+  .object({
+    title: z
+      .string()
+      .max(LINK_PREVIEW_TITLE_MAX)
+      .nullish()
+      .describe(`Up to ${LINK_PREVIEW_TITLE_MAX} characters`),
+    description: z
+      .string()
+      .max(LINK_PREVIEW_DESCRIPTION_MAX)
+      .nullish()
+      .describe(`Up to ${LINK_PREVIEW_DESCRIPTION_MAX} characters`),
+    image: z
+      .string()
+      .max(2048)
+      .nullish()
+      .describe("A full https:// link to a public image; 1200×630 works best"),
+  })
+  .describe(
+    "The card chat and social apps (Slack, WhatsApp, X, LinkedIn and others) show when the short link is shared. People who open the link still go straight to the destination. null removes it.",
+  );
+
 const createInput = z.object({
   destinationUrl: z
     .string()
@@ -340,6 +368,7 @@ const createInput = z.object({
     .describe(
       "The design: the qrdxStyle that design_qr returns (logoIcon and logoFileId included). Left out, the code gets the workspace's default theme.",
     ),
+  linkPreview: linkPreviewToolSchema.optional(),
 });
 
 const listInput = z.object({
@@ -379,7 +408,11 @@ const updateInput = z.object({
     .string()
     .min(1)
     .max(2048)
-    .describe("The new destination: a full http(s) URL"),
+    .optional()
+    .describe(
+      "The new destination: a full http(s) URL. Leave it out to change only the link preview.",
+    ),
+  linkPreview: linkPreviewToolSchema.nullable().optional(),
 });
 
 // Open world: a dynamic code is a public short link that sends whoever
@@ -442,6 +475,7 @@ export function registerCodeTools(server: McpServer) {
           destinationUrl: input.destinationUrl,
           title: input.title,
           ...(style ? { style } : {}),
+          ...(input.linkPreview ? { linkPreview: input.linkPreview } : {}),
         });
         if (!parsed.success) {
           throw new ValidationError(
@@ -644,7 +678,7 @@ export function registerCodeTools(server: McpServer) {
     {
       title: "Change where a code goes",
       description:
-        "Point an existing dynamic QR code that opens a website at a new destination URL. The printed code stays the same; scans go to the new address from now on (routing rules set in the dashboard still send the scans they match elsewhere). Use it when the person says the link behind a code should change (a new menu, a moved page). Codes that open a hosted page are changed in the dashboard instead. The new destination is screened like a new code's. Needs the person signed in to QRdx.",
+        "Point an existing dynamic QR code that opens a website at a new destination URL, or change its link preview (the card chat and social apps show for its short link; send only linkPreview for that, which works for every code). The printed code stays the same; scans go to the new address from now on (routing rules set in the dashboard still send the scans they match elsewhere). Use it when the person says the link behind a code should change (a new menu, a moved page). Codes that open a hosted page are changed in the dashboard instead. The new destination is screened like a new code's. Needs the person signed in to QRdx.",
       inputSchema: updateInput,
       annotations: {
         readOnlyHint: false,
@@ -661,6 +695,44 @@ export function registerCodeTools(server: McpServer) {
       if (!auth.ok) return auth.result;
       const { scope } = auth.caller;
       try {
+        const preview =
+          input.linkPreview === undefined
+            ? undefined
+            : linkPreviewSchema.nullable().safeParse(input.linkPreview);
+        if (preview && !preview.success) {
+          throw new ValidationError(
+            "Invalid input",
+            preview.error.issues.map((issue) => ({
+              path: ["linkPreview", ...issue.path].join("."),
+              message: issue.message,
+            })),
+          );
+        }
+        const linkPreview = preview?.data;
+        if (input.destinationUrl === undefined) {
+          if (linkPreview === undefined) {
+            throw new ValidationError("Invalid input", [
+              {
+                path: "destinationUrl",
+                message: "Send destinationUrl, linkPreview or both",
+              },
+            ]);
+          }
+          const code = await updateCode(scope, input.id, { linkPreview });
+          return {
+            content: [
+              text(
+                [
+                  code.linkPreview
+                    ? `${code.shortLink} now shows its own link preview in chat and social apps (people who open it still go straight to its destination). Apps keep the card they fetched for a while.`
+                    : `${code.shortLink} has no link preview of its own now: apps show its destination's preview.`,
+                  `Open it in the QRdx dashboard: ${await dashboardUrl(scope, code.id)}`,
+                ].join("\n"),
+              ),
+              text(JSON.stringify(codeSummary(code), null, 2)),
+            ],
+          };
+        }
         const destination = destinationUrlSchema.safeParse(
           input.destinationUrl,
         );
@@ -685,6 +757,7 @@ export function registerCodeTools(server: McpServer) {
         }
         const code = await updateCode(scope, input.id, {
           destinationUrl: destination.data,
+          ...(linkPreview !== undefined ? { linkPreview } : {}),
         });
         const rules = await enabledRoutingRules(code.id);
         const note = statusNote(code);

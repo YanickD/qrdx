@@ -7945,6 +7945,26 @@
         "useOrganizeAction": {
           "upgrade": "Upgrade",
           "undo": "Undo"
+        },
+        "linkPreviewPanel": {
+          "linkPreview": "Link preview",
+          "chooseTheCardChatApps": "Choose the card chat and social apps show when someone shares this code's short link. Leave it empty and they show the destination's own preview. <link>How link previews work</link>",
+          "title": "Title",
+          "description": "Description",
+          "image": "Image",
+          "upload": "Upload",
+          "imageHint": "A full https:// link. 1200×630 JPEG or PNG works best in most apps.",
+          "imageNeedsHttps": "The image needs a full https:// link.",
+          "save": "Save preview",
+          "remove": "Remove preview",
+          "previewSaved": "Link preview saved",
+          "previewRemoved": "Link preview removed",
+          "howItLooks": "How a shared link looks",
+          "yourShortLink": "Your short link",
+          "noPreviewTitle": "No preview yet",
+          "noPreviewDescription": "Apps show the destination's own title, description and image.",
+          "peopleStillGoStraight": "Only the apps' preview bots see this card. People who tap or scan the link still go straight to where it goes, and their visits are counted as before; the bots' visits aren't.",
+          "appsKeepCards": "Each app keeps the card it fetched for a while, so a change can take hours to show in links shared before it. A password-protected code's card never shows where it goes; paused or ended codes show no card."
         }
       },
       "files": {
