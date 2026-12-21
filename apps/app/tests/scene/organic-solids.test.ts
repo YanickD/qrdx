@@ -4,22 +4,32 @@ import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
+import { BALLOONS_IDS } from "@/components/scene/scenes/balloons";
+import { BEACH_IDS } from "@/components/scene/scenes/beach";
 import { BIRYANI_IDS } from "@/components/scene/scenes/biryani";
 import { BURGER_IDS } from "@/components/scene/scenes/burger";
 import { CAKE_IDS } from "@/components/scene/scenes/cake";
+import { CAROUSEL_IDS } from "@/components/scene/scenes/carousel";
+import { CASTLE_IDS } from "@/components/scene/scenes/castle";
 import { CHAI_IDS } from "@/components/scene/scenes/chai";
 import { DIWALI_IDS } from "@/components/scene/scenes/diwali";
 import { DOSA_IDS } from "@/components/scene/scenes/dosa";
 import { EID_IDS } from "@/components/scene/scenes/eid";
 import { HALLOWEEN_IDS } from "@/components/scene/scenes/halloween";
 import { HOLI_IDS } from "@/components/scene/scenes/holi";
+import { HOT_AIR_BALLOONS_IDS } from "@/components/scene/scenes/hot-air-balloons";
+import { LIGHTHOUSE_IDS } from "@/components/scene/scenes/lighthouse";
+import { LOTUS_IDS } from "@/components/scene/scenes/lotus";
 import { LUNAR_IDS } from "@/components/scene/scenes/lunar";
 import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
 import { PIZZA_IDS } from "@/components/scene/scenes/pizza";
 import { PONGAL_IDS } from "@/components/scene/scenes/pongal";
 import { RAMEN_IDS } from "@/components/scene/scenes/ramen";
+import { ROCKET_IDS } from "@/components/scene/scenes/rocket";
 import { SAMOSA_IDS } from "@/components/scene/scenes/samosa";
+import { SUNFLOWER_IDS } from "@/components/scene/scenes/sunflower";
 import { SWEETS_IDS } from "@/components/scene/scenes/sweets";
+import { TREASURE_ISLAND_IDS } from "@/components/scene/scenes/treasure-island";
 import { VILLAGE_IDS } from "@/components/scene/scenes/village";
 import { WEDDING_IDS } from "@/components/scene/scenes/wedding";
 
@@ -49,7 +59,11 @@ const REACH = 1.5;
  * the burger, 48 on and round the thali of sweets, 80 round the Holi
  * plate, 70 round the Pongal pot, 72 round the Lunar New Year table, 34
  * on and round the Eid table, 82 in and round the pumpkin patch, 76 in
- * and round the wedding mandap), so a set gone missing drops below it.
+ * and round the wedding mandap, 364 round the lighthouse, 87 under the
+ * party balloons, 374 round the carousel, 1,616 on the fields under the
+ * hot-air balloons, 907 round the castle, 560 round the rocket, 387 on
+ * the treasure island, 275 on the beach, 325 in the sunflower field and
+ * 262 in and round the lotus pond), so a set gone missing drops below it.
  */
 const SCENES_WITH_SOLIDS = [
   { id: "pizza", looks: PIZZA_IDS, fewest: 200 },
@@ -69,6 +83,16 @@ const SCENES_WITH_SOLIDS = [
   { id: "eid", looks: EID_IDS, fewest: 27 },
   { id: "halloween", looks: HALLOWEEN_IDS, fewest: 66 },
   { id: "wedding", looks: WEDDING_IDS, fewest: 61 },
+  { id: "lighthouse", looks: LIGHTHOUSE_IDS, fewest: 290 },
+  { id: "balloons", looks: BALLOONS_IDS, fewest: 70 },
+  { id: "carousel", looks: CAROUSEL_IDS, fewest: 300 },
+  { id: "hot-air-balloons", looks: HOT_AIR_BALLOONS_IDS, fewest: 1290 },
+  { id: "castle", looks: CASTLE_IDS, fewest: 725 },
+  { id: "rocket", looks: ROCKET_IDS, fewest: 450 },
+  { id: "treasure-island", looks: TREASURE_ISLAND_IDS, fewest: 310 },
+  { id: "beach", looks: BEACH_IDS, fewest: 220 },
+  { id: "sunflower", looks: SUNFLOWER_IDS, fewest: 260 },
+  { id: "lotus", looks: LOTUS_IDS, fewest: 210 },
 ] as const;
 
 for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {

@@ -1950,7 +1950,7 @@
       },
       "lighthouse": {
         "name": "Lighthouse island",
-        "line": "A rocky islet in the sea seen from above, drawn with the code's own squares in one family of sea colours, with the tower's round lamp room and gallery at the middle, its two beams across the rock and the water, rings of foam, the keeper's cottage, pines, boats and gulls, and a buoy in each finder eye. At an angle the tower stands tall in four bands on a wider foot, with its gallery and its lamp on top."
+        "line": "A lighthouse on a rocky islet. From straight above it is a plain code: the squares under the islet in rock and moss tones, the sea's in deep blue. At an angle the squares pale to stone under a gently moving sea, and a striped lighthouse stands on a grassy islet with leafy bushes, sea thrift, a keeper's cottage and rocks round its shore, a wooden jetty with a small sailing boat at its end, and buoys on the water, with one in each of two finder eyes. With motion on, its light turns slowly, gulls circle and the boat rocks. As it turns, the sea fades, the islet folds down into the code and every buoy, bush and flower settles onto its square. Red, teal or coral bands."
       },
       "samosa": {
         "name": "Samosa plate",
@@ -1970,7 +1970,7 @@
       },
       "backwaters": {
         "name": "Kerala backwaters",
-        "line": "A canal seen from above, drawn with the code's own squares in one colour family, the light squares its water, with a long thatched houseboat along the middle, a canoe beside it, coconut palms over two green banks and lily pads between; at an angle the boat stands under its barrel roof and the palms rise on their trunks."
+        "line": "A Kerala backwater. From straight above it is a plain code: the squares under the canal in its water's colour, the rest in the banks' greens. At an angle the squares pale to stone and a canal runs between two raised green banks: a long houseboat under its woven roof with a canoe beside it, lily pads and a few lotus flowers by the banks, coconut palms leaning out over the water, and a tiled house, banana plants and leafy trees on the far bank. With motion on the water ripples and the palms sway. As it turns, the palms shrink into their feet, the banks fold down and every leaf settles onto its square. Monsoon teal, lagoon blue or paddy green."
       },
       "bonsai": {
         "name": "Bonsai",
@@ -2029,8 +2029,8 @@
         "line": "A wedding mandap strung with flowers. From above it is a plain code: the squares under the canopy in the look's deep colour, the rest a shade apart. At an angle the squares pale to paving with a patterned carpet on them, and on it stands a mandap: a cloth canopy on four brass posts wound with marigolds, marigold strings down its ridges, a scalloped band hung with mango leaves round its edge, swags of marigold and jasmine along its sides with strings of them hanging down, and a young banana plant tied to each post. Under it two cushioned seats wait behind a brass plate with two garlands. A tall brass lamp burns in one side finder eye, gift boxes stand in the other, a brass platter heaped with marigolds sits in the back eye, small brass lamps ring the carpet, and rose petals and marigolds lie about. With motion on the flames flicker and rose petals drift down. Rose, marigold, or ivory and gold."
       },
       "balloons": {
-        "name": "Birthday balloons",
-        "line": "A great wrapped gift seen from above, drawn with the code's own squares in one family, its ribbon crossed under a bow at the middle, with balloons in a ring round it over blocks of four squares, confetti, party hats and cupcakes, and a balloon in each finder eye. At an angle the balloons stand on their strings at several heights round the gift."
+        "name": "Party balloons",
+        "line": "Party balloons over a stack of gifts. From straight above it is a plain code: the squares round the gifts in the look's deep colour, the lawn's in deep green. At an angle the squares pale to stone under a soft lawn edged with tall grass, and a stack of wrapped gifts with ribbons and bows stands in the middle with a big bunch of glossy balloons tied to it, with small bunches tied to gifts in two finder eyes, more gifts in the third, and confetti and flowers on the grass. With motion on, the balloons bob gently on their ribbons. As it turns, the balloons sink into the gifts, the lawn and gifts fold down into the code and every piece of confetti settles onto its square. Candy, ocean or citrus colours."
       },
       "monsoon": {
         "name": "Monsoon",
@@ -2038,15 +2038,15 @@
       },
       "beach": {
         "name": "Summer beach",
-        "line": "A beach seen from above, drawn with the code's own squares in one colour family, the light squares its sand and the sea down one side behind a line of foam, with a coconut palm spread over the middle, a striped parasol over a towel, a sandcastle, a surfboard, starfish and shells, and a beach ball in each finder eye; at an angle the palm is a crown of fronds on its trunk and the parasol a canopy on its pole."
+        "line": "A summer beach by a gentle sea. From straight above it is a plain code: the squares under the sand in the look's deep colour, the sea's in deep blue. At an angle soft sand covers it, rising to grassy dunes along two edges and running down to the water along the third: a striped parasol leans over a striped towel with a deckchair beside it, a sandcastle with four bucket towers and a keep stands in its little moat with a bucket and spade by it, an orange surfboard is stuck in the sand, a beach ball lies by the towel, footprints lead up from the water and two palms lean out from the dunes. Shells and starfish dot the sand, shrubs, spiky plants, grass and flowers cover the dunes, a beach ball sits in the finder eye on the dunes and a swim ring floats in each of the two in the sea. With motion on, the waves roll, foam slides up the sand and back, the palms sway and gulls circle over the water. As it turns, the sea fades, the beach folds down into the code and every shell, starfish, ball, ring, leaf and flower settles onto its square. Lagoon, coral or deep sea colours."
       },
       "sunflower": {
         "name": "Sunflower field",
-        "line": "A field of sunflowers seen from above, drawn with the code's own squares in one colour family laid in rows, with one great sunflower open over the middle, smaller ones all round it, a scarecrow's straw hat among them, leaves and bees between and a straw beehive in each finder eye; at an angle the flowers stand on their stems, the great one highest."
+        "line": "A field of tall sunflowers. From straight above it is a plain code in the look's deep colour. At an angle the field rises over it: rows of sunflowers on green stems with broad drooping leaves, their big heads, a ring of petals round a brown disc of seeds in spirals, turned toward you and taller at the back, over dark soil in rows with grass between. A rustic fence runs along the two near edges with wildflowers in the grass, a straw beehive stands in one finder eye and leafy bushes fill the other two. With motion on, the heads turn a little and bees bumble over the field. As it turns, the field folds down into the code and every leaf, flower and the hive settle onto their squares. Meadow, gold or sky colours."
       },
       "lotus": {
         "name": "Lotus pond",
-        "line": "A lily pond seen from above, drawn with the code's own squares in one family of teals, with pale lotus flowers, buds and small fish on top and a lotus in bloom in each finder eye; at an angle the pads stand a little out of the water."
+        "line": "A still lotus pond. From straight above it is a plain code in the look's deep colour. At an angle the pond lies over it, ringed by grassy banks that widen into reed beds along the two far edges: lotus flowers stand open on tall stalks, pale at the foot and coloured at the tips round a yellow seed head, with a few closed buds, wide flat pads and round leaves held up out of the water, a frog sits on a pad and koi swim just under the surface. Bulrushes, mossy stones, bushes, grass and wildflowers line the banks, smaller pads float on the squares, some with a flower, and a lotus in bloom floats on a pad in each finder eye. With motion on, the water ripples, the koi swim and dragonflies dart over the pond. As it turns, the water fades, the banks and plants fold down into the code and every pad settles onto its square. Teal, jade or dusk colours."
       },
       "cactus": {
         "name": "Cactus garden",
@@ -2058,7 +2058,7 @@
       },
       "rajasthan": {
         "name": "Rajasthan hill fort",
-        "line": "A desert fort seen from above as a plan, drawn with the code's own squares in one colour family, the light squares its sand, with an eight-sided wall and a gold-capped round bastion at each corner round a courtyard, a palace under a gold dome and a tank of water, dunes rippling round the hill, camels and a tie-dyed cloth spread to dry; at an angle the fort stands on its hill with its bastions, palace towers and dome."
+        "line": "A made-up Rajasthan hill fort. From straight above it is a plain code: the squares under the hill in the fort's stone colour, the rest in the desert's umber. At an angle the squares pale to stone under wind-rippled sand, and a rocky hill rises in two tiers: a golden sandstone wall runs round its top with round bastions, arched merlons and a gatehouse, steps lead down from the gate, and a palace stands inside with rows of small windows, balconies and domed kiosks. A stepped water tank sits at the foot, camels in red saddle cloths walk past, and thorny trees, shrubs and stones stand on the sand. As it turns, the camels shrink into their feet, the hill and the fort fold down and every shrub, stone and leaf settles onto its square. Sandstone, rose stone, or with the palace washed blue."
       },
       "kashmir": {
         "name": "Kashmir chinars",
@@ -2066,19 +2066,19 @@
       },
       "goa": {
         "name": "Goa beach",
-        "line": "A beach seen from above, drawn with the code's own squares in one colour family, the light squares pale water and pale sand with the white surf line between them, with a fishing boat and its outrigger off the beach, three umbrellas on the sand and a thatched shack, its tiled terrace and the palms behind them; at an angle the palms stand on their trunks and the umbrellas on their poles."
+        "line": "A Goa beach. From straight above it is a plain code: the squares under the sea in the sea's colour, the rest in the sand's brown. At an angle the squares pale to stone, pale sand runs across the back and the sea across the front, with a curving white surf line and paler shallows between them. A wooden fishing boat with its outrigger float lies in the shallows, a small canoe floats further out and dark rocks stand off the right; on the sand are a thatched shack, striped umbrellas over two loungers and coconut palms leaning towards the water, with shells by the water and beach grass at the back. With motion on the sea ripples, the surf washes up and back, a wave rolls in and the palms sway. As it turns, the palms and umbrellas shrink into their feet, the beach, shack and boats fold down and every shell, stone and tuft settles onto its square. Sea blue, lagoon, or palm green."
       },
       "gujarat": {
         "name": "Gujarat stepwell",
-        "line": "A stepwell seen from above, drawn with the code's own squares in one colour family, the light squares its pale stone: square inside square, the steps go down to green water at the middle, inside an embroidered band set with small round mirrors, and kites fly over the ground outside; at an angle the well is a stone block cut down in steps to its water, with a kiosk at each corner and the kites on their strings."
+        "line": "A Gujarat stepwell. From straight above it is a plain code: the squares over the well in its stone colour, the rest in the field's green. At an angle the squares pale to stone under a raised grassy field, and the well is cut down into it, square inside square, in pale stone steps to green water, with small flights of stairs zigzagging down its sides, a low parapet round its mouth and a domed kiosk at each corner; a trodden path crosses the grass to it. At one side a cloth canopy embroidered and set with small round mirrors stands on four posts over a striped rug with brass pots and spools of kite string, and kites fly over the back on long strings, with two neem trees, bougainvillea bushes and grass about. With motion on the kites bob on their strings and the water ripples. As it turns, the kites shrink down their strings, the field, the well and the canopy fold down and every tuft, bush and leaf settles onto its square. Sandstone with a red canopy, indigo, or rose."
       },
       "tamil-nadu": {
-        "name": "Tamil Nadu tank and tower",
-        "line": "A kolam seen from above, drawn with the code's own squares in one colour family, the light squares its swept ground: white lines make an eight-pointed star round a square tank whose steps go down to the water, with a tall gateway tower in plain stone at its head and banana trees at the sides; at an angle the tower rises tier on tier, the tank is cut down in steps and the trees stand on their trunks."
+        "name": "Tamil Nadu kolam and tank",
+        "line": "A Tamil Nadu house and tank. From straight above it is a plain code: the squares under the kolam in its colour, the rest in the ground's. At an angle the squares pale to stone under swept red earth, and a square kolam of white rice-flour loops round a grid of dots lies on it, a coloured band at its edge and a lotus in each corner; a square tank of pale granite stands in its middle, cut down in steps to green water, with brass pots by its edge. Behind it is a Chettinad house front: a raised verandah on a row of dark pillars under a sloping tiled roof, the house behind washed in the look's colour with a carved door and shuttered windows under a hipped tiled roof. Banana plants and coconut palms stand at the sides, marigolds lie on the kolam and grass grows at the edges. With motion on the water ripples and the palms sway. As it turns, the palms and bananas shrink into their feet, the tank and the house fold down and every flower and tuft settles onto its square. Red earth, indigo, or banana leaf."
       },
       "punjab": {
         "name": "Punjab mustard fields",
-        "line": "A round of farmland seen from above, drawn with the code's own squares in one colour family, the light squares mustard in flower: yellow rows and green rows turn about, with a round brick well and its channel of water, a red tractor at work in the rows and embroidered squares on the ground outside; at an angle the mustard stands in ridges, the well has a beam across its two posts and the tractor its cab and big rear wheels."
+        "line": "A Punjab farm in mustard season. From straight above it is a plain code: the squares under the fields in the look's colour, the rest in the lanes' green. At an angle the squares pale to ploughed soil in ridges, and mustard in flower stands along them in rows, yellow heads over green stalks; a round brick well with a beam on two posts and a bucket stands among them, its water running off down a brick-edged channel. A red tractor stands in a cleared patch, a string bed with an embroidered phulkari cloth on it stands beside three haystacks, and a tree grows at the back. With motion on the mustard sways and the water ripples. As it turns, the mustard shrinks into its feet, the well, tractor, haystacks and bed fold down, the soil and water fade and every tuft, stone and leaf settles onto its square. Soil, indigo, or phulkari pink."
       },
       "sikkim-tea": {
         "name": "Sikkim tea hill",
@@ -2094,7 +2094,7 @@
       },
       "west-bengal": {
         "name": "Bengal courtyard",
-        "line": "A floor painting seen from above, drawn with the code's own squares in one colour family, the light squares pale floor: white on a red round floor, a ring of eight petals with a flower of eight more inside it and a terracotta pavilion at its centre, a tram of two cars on its track along the near edge and hibiscus flowers round the floor; at an angle the pavilion's roof bows up to its ridge and droops to its corners over open eaves."
+        "line": "A Bengal courtyard. From straight above it is a plain code: the squares under the round floor in the look's colour, the rest in the ground's. At an angle it is a grassy yard, and a round red floor a step up in its middle carries a white alpana: a lotus at its heart, a ring of pointed leaves with curls between them, a scalloped edge and a band of the look's colour. Behind it stands a mud hut, cream over a red skirting, its door and shutters in the look's colour, with a bamboo verandah under a tiled roof that bows up to its ridge and droops to its corners, and clay pots on its plinth. At the side a small pond with brick steps down to it holds lotus pads, pink lotuses and three white ducks, a coconut palm leaning over it; banana plants, two trees, hibiscus bushes and grass grow about. Along the near edge a yellow tram of two cars stands on its track under its wire. With motion on the tram rolls along its track and back, the ducks paddle round the pond, the water ripples and the palm sways. As it turns, the palm, the bananas and the trees shrink into their feet, the floor, the hut, the steps and the tram fold down, the grass, the painting and the water fade and every pad, flower, bush, tuft and leaf settles onto its square. Courtyard green, indigo, or pond teal."
       },
       "mumbai": {
         "name": "Mumbai sea front",
@@ -2122,23 +2122,23 @@
       },
       "carousel": {
         "name": "Carousel",
-        "line": "A fairground carousel seen from above, drawn with the code's own squares in one colour family: its round canopy in eight broad stripes, red and aqua by turns, with a scalloped edge, a gold boss and bulbs round the rim, and four large painted horses round it on the platform's boards, each with its saddle; at an angle the canopy is a low cone on a mirrored drum and slim gold poles, the four horses ride round the platform with their heads up and a painted horse stands in each corner square."
+        "line": "A fairground carousel on a lawn. From straight above it is a plain code: the squares under the carousel in the look's deep colour, the lawn's in deep green. At an angle the squares pale to stone under a soft lawn edged with tall grass and flowers, and a carousel stands on a round platform of wooden boards: a striped canopy with a scalloped edge and a ring of lights round its rim, on a turned gold post and a panelled drum, with six painted horses on twisted poles, and a clipped round bush in each finder eye. With motion on, the carousel turns slowly, the horses rise and fall and the lights chase round. As it turns, the carousel folds down into the code and every leaf and flower settles onto its square. Ruby, lagoon or plum colours."
       },
       "hot-air-balloons": {
         "name": "Hot-air balloons",
-        "line": "Three hot-air balloons seen from above as patterned rounds, drawn with the code's own squares in one colour family: one striped red and yellow from its crown, one ringed blue and white, one striped violet and orange under a ring, over a valley that is a patchwork of meadow, wheat, lavender and ploughed fields with bales, sheep and trees; at an angle the three float over the fields, each on its rope, and a small balloon with its basket stands in each corner square."
+        "line": "Three hot-air balloons over a patchwork of fields. From straight above it is a plain code: the squares under the balloons in the look's deep colour, the fields' in deep green. At an angle the code is a soft rolling patchwork of meadow, pasture, wheat, ploughed earth, crop rows and lavender parted by hedges, with round trees at the field corners, sheep in the pastures, hay bales on the stubble and in two finder eyes, and tall grass and flowers round the edge; over it float three patterned balloons, each with a wicker basket on its ropes. With motion on, the balloons rise and drift a little and their burners flicker. As it turns, the balloons shrink away, the fields fold down into the code and every leaf, sheep and bale settles onto its square. Sky, dawn or harvest colours."
       },
       "castle": {
         "name": "Castle",
-        "line": "A fairy-tale castle's plan seen from above, drawn with the code's own squares in one colour family: a square wall with a round tower under a pointed roof at each corner, a paved courtyard with the keep in its middle, a ring of water all round and a drawbridge over it; at an angle the towers and the keep rise over the wall, plain banners hang on it and a pennant flies from the keep."
+        "line": "A made-up fairy-tale castle on a green hill in a moat. From straight above it is a plain code: the squares under the hill in the look's deep colour, the meadow's in deep green. At an angle the castle stands on its hill ringed by water: cream stone walls with battlements between four round corner towers, a gatehouse with two turrets and an arched gate, a tall round keep and a slender tower behind, every tower under a tiled cone roof with a plain pennant on its tip, and plain banners by the gate. A wooden bridge crosses the moat to a sandy path up the hill, bushes dot the slopes, two swans float on the water, round trees stand in the finder eyes, and tall grass and flowers edge the meadow. With motion on, the pennants wave, the water ripples and the swans paddle. As it turns, the swans and the water go, the castle and its hill fold down into the code and every leaf and flower settles onto its square. Royal, rose or teal colours."
       },
       "rocket": {
         "name": "Rocket",
-        "line": "A rocket in flight seen in plan, drawn with the code's own squares in one colour family: a coloured nose pointing up the code, a round window in a ring on the white body, a band across it, two swept fins at the tail and the flame streaming behind; at an angle the rocket climbs on a slant, nose highest, with its tail fin standing over the engine and the flame falling away behind."
+        "line": "A stubby rocket on its launch pad in a meadow. From straight above it is a plain code: the squares under the pad in the look's deep colour, the meadow's in deep green. At an angle a round rocket stands on its fins on a round concrete pad: a cream body with a coloured nose, fins and band, two round windows in gold rims and a dark nozzle, beside a lattice gantry with two arms reaching to it and a light on top, soft clouds of steam round its foot. A service road runs to the edge, round trees stand in the meadow, fuel tanks in two finder eyes and a bush in the third, and tall grass and flowers edge it all. No names, logos or flags. With motion on, the steam swells and drifts, the gantry's light blinks, and stars and planets on sticks stand round the meadow and sway. As it turns, the stars and planets go, the rocket, gantry and pad fold down into the code and every leaf, flower and tank settles onto its square. Night, mars or nebula colours."
       },
       "treasure-island": {
         "name": "Treasure island",
-        "line": "A made-up island in a round of sea seen from above, drawn with the code's own squares in one colour family: sand all round a patch of green, an open chest of gold in the middle, palms as green stars, a red X marked on the sand and a ship in the cove with its two white sails; at an angle the chest stands open with a glint over its gold, the palms rise on their trunks and the ship rides beside the shore."
+        "line": "A small made-up island in a gentle sea. From straight above it is a plain code: the squares under the island in warm sandy browns, the sea's in the look's deep colour. At an angle the squares pale under the water, and a sandy island rises from it with a green middle: four leaning palms, broad leaves and round bushes, an open treasure chest heaped with gold coins, gems and pearls at the edge of the grass with coins spilled on the sand, a spade in a sand heap by a fresh hole, a rowing boat pulled up on the beach with its oars inside and a winding path of stepping stones from the boat to the chest. Rocks sit round the shore, a little sandbar with its own palm lies in one finder eye, a barrel floats in each of the other two, and shells and starfish dot the sand. With motion on, the waves roll, the palms sway and gulls circle. As it turns, the sea fades, the island folds down into the code and every shell, starfish, barrel, leaf and flower settles onto its square. Lagoon, ocean or sunset colours."
       },
       "seasons": {
         "name": "Four seasons",
@@ -2604,7 +2604,8 @@
           "plain": "Plain floor"
         },
         "lighthouse": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "samosa": {
           "fine": "Fine border",
@@ -2622,7 +2623,8 @@
           "fine": "Fine border"
         },
         "backwaters": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "bonsai": {
           "plain": "Plain floor"
@@ -2680,20 +2682,24 @@
           "plain": "Plain floor"
         },
         "balloons": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "monsoon": {
           "fine": "Fine border",
           "plain": "Plain floor"
         },
         "beach": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "sunflower": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "lotus": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "cactus": {
           "plain": "Plain floor"
@@ -2702,23 +2708,28 @@
           "plain": "Plain floor"
         },
         "rajasthan": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "kashmir": {
           "fine": "Fine border",
           "plain": "Plain floor"
         },
         "goa": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "gujarat": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "tamil-nadu": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "punjab": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "sikkim-tea": {
           "fine": "Fine border",
@@ -2732,7 +2743,8 @@
           "fine": "Fine border"
         },
         "west-bengal": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "mumbai": {
           "fine": "Fine border"
@@ -2753,19 +2765,24 @@
           "fine": "Fine border"
         },
         "carousel": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "hot-air-balloons": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "castle": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "rocket": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "treasure-island": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "seasons": {
           "plain": "Plain floor"

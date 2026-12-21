@@ -123,15 +123,16 @@ export const HERO_CHOICES = {
     },
   },
   lighthouse: {
-    colours: ["classic", "teal", "navy", "sunset", "sage", "storm"],
-    frames: ["fine"],
+    colours: ["classic", "teal", "sunset"],
+    frames: ["plain"],
     defaults: {
       colour: "classic",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
+
   samosa: {
     colours: ["brass", "chutney", "tamarind"],
     frames: ["plain"],
@@ -173,11 +174,11 @@ export const HERO_CHOICES = {
     },
   },
   backwaters: {
-    colours: ["monsoon", "paddy", "lagoon", "lotus", "dusk", "coir"],
-    frames: ["fine"],
+    colours: ["monsoon", "lagoon", "paddy"],
+    frames: ["plain"],
     defaults: {
       colour: "monsoon",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -323,15 +324,16 @@ export const HERO_CHOICES = {
     },
   },
   balloons: {
-    colours: ["candy", "ocean", "citrus", "grape", "mint", "midnight"],
-    frames: ["fine"],
+    colours: ["candy", "ocean", "citrus"],
+    frames: ["plain"],
     defaults: {
       colour: "candy",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
+
   monsoon: {
     colours: ["rain", "emerald", "slate"],
     frames: ["plain"],
@@ -343,35 +345,38 @@ export const HERO_CHOICES = {
     },
   },
   beach: {
-    colours: ["lagoon", "coral", "sunset", "palm", "deep", "dusk"],
-    frames: ["fine"],
+    colours: ["lagoon", "coral", "deep"],
+    frames: ["plain"],
     defaults: {
       colour: "lagoon",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
+
   sunflower: {
-    colours: ["meadow", "gold", "flame", "cocoa", "sky", "dusk"],
-    frames: ["fine"],
+    colours: ["meadow", "gold", "sky"],
+    frames: ["plain"],
     defaults: {
       colour: "meadow",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
+
   lotus: {
-    colours: ["teal", "jade", "lagoon", "dusk", "moss", "ink"],
-    frames: ["fine"],
+    colours: ["teal", "jade", "dusk"],
+    frames: ["plain"],
     defaults: {
       colour: "teal",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
+
   cactus: {
     colours: ["desert", "sage", "sunset"],
     frames: ["plain"],
@@ -393,11 +398,11 @@ export const HERO_CHOICES = {
     },
   },
   rajasthan: {
-    colours: ["sandstone", "rose", "indigo", "saffron", "emerald", "dusk"],
-    frames: ["fine"],
+    colours: ["sandstone", "rose", "indigo"],
+    frames: ["plain"],
     defaults: {
       colour: "sandstone",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -413,41 +418,41 @@ export const HERO_CHOICES = {
     },
   },
   goa: {
-    colours: ["sea", "sunset", "palm", "coral", "night", "lagoon"],
-    frames: ["fine"],
+    colours: ["sea", "lagoon", "palm"],
+    frames: ["plain"],
     defaults: {
       colour: "sea",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
   gujarat: {
-    colours: ["sandstone", "indigo", "rose", "emerald", "saffron", "dusk"],
-    frames: ["fine"],
+    colours: ["sandstone", "indigo", "rose"],
+    frames: ["plain"],
     defaults: {
       colour: "sandstone",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
   "tamil-nadu": {
-    colours: ["earth", "indigo", "leaf", "plum", "teal", "saffron"],
-    frames: ["fine"],
+    colours: ["earth", "indigo", "leaf"],
+    frames: ["plain"],
     defaults: {
       colour: "earth",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
   punjab: {
-    colours: ["soil", "indigo", "phulkari", "leaf", "brick", "dusk"],
-    frames: ["fine"],
+    colours: ["soil", "indigo", "phulkari"],
+    frames: ["plain"],
     defaults: {
       colour: "soil",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -483,11 +488,11 @@ export const HERO_CHOICES = {
     },
   },
   "west-bengal": {
-    colours: ["leaf", "indigo", "plum", "teal", "mustard", "slate"],
-    frames: ["fine"],
+    colours: ["leaf", "indigo", "teal"],
+    frames: ["plain"],
     defaults: {
       colour: "leaf",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -553,55 +558,60 @@ export const HERO_CHOICES = {
     },
   },
   carousel: {
-    colours: ["plum", "ruby", "night", "meadow", "lagoon", "toffee"],
-    frames: ["fine"],
+    colours: ["ruby", "lagoon", "plum"],
+    frames: ["plain"],
     defaults: {
-      colour: "plum",
-      frame: "fine",
+      colour: "ruby",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
+
   "hot-air-balloons": {
-    colours: ["meadow", "sky", "dawn", "harvest", "dusk", "lake"],
-    frames: ["fine"],
+    colours: ["sky", "dawn", "harvest"],
+    frames: ["plain"],
     defaults: {
-      colour: "meadow",
-      frame: "fine",
+      colour: "sky",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
+
   castle: {
-    colours: ["moss", "royal", "rose", "amber", "plum", "teal"],
-    frames: ["fine"],
+    colours: ["royal", "rose", "teal"],
+    frames: ["plain"],
     defaults: {
-      colour: "moss",
-      frame: "fine",
+      colour: "royal",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
+
   rocket: {
-    colours: ["night", "steel", "mars", "nebula", "ember", "field"],
-    frames: ["fine"],
+    colours: ["night", "mars", "nebula"],
+    frames: ["plain"],
     defaults: {
       colour: "night",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
+
   "treasure-island": {
-    colours: ["lagoon", "ocean", "jungle", "rum", "sunset", "dusk"],
-    frames: ["fine"],
+    colours: ["lagoon", "ocean", "sunset"],
+    frames: ["plain"],
     defaults: {
       colour: "lagoon",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
+
   seasons: {
     colours: ["spring", "summer", "autumn", "winter"],
     frames: ["plain"],
@@ -712,31 +722,14 @@ export const DEFAULT_HERO: HeroId = "seasons";
  * stage draws them calm), so the editor offers neither for them.
  */
 export const PLAIN_HEROES: readonly HeroId[] = [
-  "lotus",
-  "lighthouse",
-  "balloons",
-  "beach",
-  "sunflower",
   "bengaluru",
-  "backwaters",
-  "rajasthan",
-  "goa",
-  "gujarat",
-  "tamil-nadu",
-  "punjab",
   "delhi",
-  "west-bengal",
   "mumbai",
   "jaipur",
   "paris",
   "new-york",
   "tokyo",
   "london",
-  "carousel",
-  "hot-air-balloons",
-  "castle",
-  "rocket",
-  "treasure-island",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
 
@@ -774,6 +767,23 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "wedding",
   "burger",
   "sweets",
+  "backwaters",
+  "rajasthan",
+  "goa",
+  "gujarat",
+  "tamil-nadu",
+  "punjab",
+  "west-bengal",
+  "lighthouse",
+  "balloons",
+  "carousel",
+  "hot-air-balloons",
+  "castle",
+  "rocket",
+  "treasure-island",
+  "beach",
+  "sunflower",
+  "lotus",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 

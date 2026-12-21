@@ -5,20 +5,10 @@ import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
-import { backwatersSubject } from "@/components/scene/scenes/backwaters";
-import { balloonsSubject } from "@/components/scene/scenes/balloons";
-import { beachSubject } from "@/components/scene/scenes/beach";
 import { bengaluruSubject } from "@/components/scene/scenes/bengaluru";
-import { carouselSubject } from "@/components/scene/scenes/carousel";
-import { castleSubject } from "@/components/scene/scenes/castle";
 import { delhiSubject } from "@/components/scene/scenes/delhi";
-import { goaSubject } from "@/components/scene/scenes/goa";
-import { gujaratSubject } from "@/components/scene/scenes/gujarat";
-import { hotAirBalloonsSubject } from "@/components/scene/scenes/hot-air-balloons";
 import { jaipurSubject } from "@/components/scene/scenes/jaipur";
-import { lighthouseSubject } from "@/components/scene/scenes/lighthouse";
 import { londonSubject } from "@/components/scene/scenes/london";
-import { lotusSubject } from "@/components/scene/scenes/lotus";
 import { mumbaiSubject } from "@/components/scene/scenes/mumbai";
 import { newYorkSubject } from "@/components/scene/scenes/new-york";
 import { parisSubject } from "@/components/scene/scenes/paris";
@@ -26,14 +16,7 @@ import {
   type PixelSubject,
   pixelPicture,
 } from "@/components/scene/scenes/pixel-kit";
-import { punjabSubject } from "@/components/scene/scenes/punjab";
-import { rajasthanSubject } from "@/components/scene/scenes/rajasthan";
-import { rocketSubject } from "@/components/scene/scenes/rocket";
-import { sunflowerSubject } from "@/components/scene/scenes/sunflower";
-import { tamilNaduSubject } from "@/components/scene/scenes/tamil-nadu";
 import { tokyoSubject } from "@/components/scene/scenes/tokyo";
-import { treasureIslandSubject } from "@/components/scene/scenes/treasure-island";
-import { westBengalSubject } from "@/components/scene/scenes/west-bengal";
 
 // The scenes paint textures on canvases; in node a blank canvas will do.
 beforeAll(() => {
@@ -43,31 +26,14 @@ beforeAll(() => {
 });
 
 const SUBJECTS: PixelSubject[] = [
-  lotusSubject,
-  lighthouseSubject,
-  balloonsSubject,
-  beachSubject,
-  sunflowerSubject,
   bengaluruSubject,
-  backwatersSubject,
-  rajasthanSubject,
-  goaSubject,
-  gujaratSubject,
-  tamilNaduSubject,
-  punjabSubject,
   delhiSubject,
-  westBengalSubject,
   mumbaiSubject,
   jaipurSubject,
   parisSubject,
   newYorkSubject,
   tokyoSubject,
   londonSubject,
-  carouselSubject,
-  hotAirBalloonsSubject,
-  castleSubject,
-  rocketSubject,
-  treasureIslandSubject,
 ];
 
 const LINKS = [
