@@ -35,6 +35,7 @@ import {
   shadowed,
   spacedDarks,
 } from "./organic-solids";
+import { CLOSE_FRAMING, framedClose } from "./organic-view";
 import { paintTexture } from "./parts";
 import type { SceneDefinition } from "./types";
 
@@ -775,12 +776,16 @@ const build = festiveScene<HalloweenId, FestiveLook>({
   },
 });
 
-/** The scene: calm light and one soft shadow, candle flames, bats and leaves in the air, a quick soft turn. */
-export const halloween: SceneDefinition = {
-  id: "halloween",
-  limits: { maxW: 1, maxH: 1 },
-  angled: ORGANIC_VIEW,
-  ...ORGANIC_LIGHT,
-  hero: ORGANIC_HERO,
-  build,
-};
+/** The scene: calm light and one soft shadow, candle flames, bats and leaves in the air, a quick soft turn, seen closer and from higher than the other organic scenes (organic-view.ts). */
+export const halloween: SceneDefinition = framedClose(
+  {
+    id: "halloween",
+    limits: { maxW: 1, maxH: 1 },
+    angled: ORGANIC_VIEW,
+    ...ORGANIC_LIGHT,
+    hero: ORGANIC_HERO,
+    build,
+  },
+  // The corn, the hay bale and the cauldron stand out in the eyes: more room keeps the scene at about the village's size
+  { ...CLOSE_FRAMING, inner: 1, room: 1.6 },
+);
