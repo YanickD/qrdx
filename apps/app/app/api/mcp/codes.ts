@@ -437,50 +437,50 @@ export async function checkCodeHealthTool(
   input: z.output<typeof healthInput>,
   ctx: ToolContext,
 ): Promise<ToolResult> {
-    const auth = await signedIn(ctx, "read");
-    if (!auth.ok) return auth.result;
-    try {
-      const report = await healthReportForApi(auth.caller.scope, input);
-      const { summary } = report;
-      const share = Math.floor(summary.healthyShare * 100);
-      const head =
-        summary.codes === 0
-          ? "No live dynamic codes in this workspace."
-          : `${summary.healthy} of ${summary.codes} live code${summary.codes === 1 ? "" : "s"} have no issues (${share}%): ${summary.issues.critical} critical, ${summary.issues.warning} warning, ${summary.issues.review} review.`;
-      const destinations = summary.destinations.available
-        ? summary.destinations.lastCheckedAt
-          ? `Destinations last checked ${summary.destinations.lastCheckedAt}.`
-          : "Destinations haven't been checked yet."
-        : "Destination checks aren't available on this server yet.";
-      const lines = report.issues
-        .slice(0, HEALTH_LINES)
-        .map(
-          (issue) =>
-            `- [${issue.severity}] ${issue.title ?? issue.shortLink} (${issue.shortLink}): ${issue.message} ${issue.fix.label}: ${issue.fix.url}`,
-        );
-      const more =
-        report.total > lines.length
-          ? [
-              `${report.total - lines.length} more in the JSON below and at ${report.url}`,
-            ]
-          : [];
-      return {
-        content: [
-          text(
-            [
-              head,
-              destinations,
-              ...(lines.length > 0 ? ["", ...lines, ...more] : []),
-            ].join("\n"),
-          ),
-          text(JSON.stringify(report, null, 2)),
-        ],
-      };
-    } catch (error) {
-      const failed = errorResult(error);
-      if (failed) return failed;
-      throw error;
-    }
+  const auth = await signedIn(ctx, "read");
+  if (!auth.ok) return auth.result;
+  try {
+    const report = await healthReportForApi(auth.caller.scope, input);
+    const { summary } = report;
+    const share = Math.floor(summary.healthyShare * 100);
+    const head =
+      summary.codes === 0
+        ? "No live dynamic codes in this workspace."
+        : `${summary.healthy} of ${summary.codes} live code${summary.codes === 1 ? "" : "s"} have no issues (${share}%): ${summary.issues.critical} critical, ${summary.issues.warning} warning, ${summary.issues.review} review.`;
+    const destinations = summary.destinations.available
+      ? summary.destinations.lastCheckedAt
+        ? `Destinations last checked ${summary.destinations.lastCheckedAt}.`
+        : "Destinations haven't been checked yet."
+      : "Destination checks aren't available on this server yet.";
+    const lines = report.issues
+      .slice(0, HEALTH_LINES)
+      .map(
+        (issue) =>
+          `- [${issue.severity}] ${issue.title ?? issue.shortLink} (${issue.shortLink}): ${issue.message} ${issue.fix.label}: ${issue.fix.url}`,
+      );
+    const more =
+      report.total > lines.length
+        ? [
+            `${report.total - lines.length} more in the JSON below and at ${report.url}`,
+          ]
+        : [];
+    return {
+      content: [
+        text(
+          [
+            head,
+            destinations,
+            ...(lines.length > 0 ? ["", ...lines, ...more] : []),
+          ].join("\n"),
+        ),
+        text(JSON.stringify(report, null, 2)),
+      ],
+    };
+  } catch (error) {
+    const failed = errorResult(error);
+    if (failed) return failed;
+    throw error;
+  }
 }
 
 export function registerCodeTools(server: McpServer) {
