@@ -196,3 +196,24 @@ describe("the files a verified custom domain serves", () => {
     expect(await get(ASSET_LINKS, "qrdx.dev")).toBeNull();
   });
 });
+
+describe("before the app_links column exists", () => {
+  it("answers 404 for both files and keeps the domain's short links working", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    fakeDb.missingColumn("customDomain", "appLinks");
+    const host = domain(null);
+    for (const path of [AASA, ASSET_LINKS]) {
+      const response = await get(path, host);
+      expect(response?.status, path).toBe(404);
+      expect(response?.headers.get("cache-control"), path).toBe("no-store");
+    }
+    expect(error).toHaveBeenCalledWith(
+      "App links lookup failed:",
+      expect.objectContaining({ code: "42703" }),
+    );
+    const link = await get("/Menu123", host);
+    const target = link?.headers.get("x-middleware-rewrite");
+    expect(target ? new URL(target).pathname : null).toBe("/q/Menu123");
+    error.mockRestore();
+  });
+});
