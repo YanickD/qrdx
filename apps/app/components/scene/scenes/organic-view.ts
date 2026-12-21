@@ -37,20 +37,22 @@ export interface CloseFraming {
 }
 
 /**
- * The low scenes' framing as tried on Diwali, Holi and Pongal at a square,
- * a 16:9 and a 9:19.5 frame (21 Dec): a 38 degree view so the floor
- * pictures (rangoli, kolam, powder) read while the lamps and canes still
- * stand; the subject's outline with a quarter's room round it; the slab's
- * corners at four fifths, so its tips may run off. ORGANIC_VIEW's field of
- * view (22): a narrower one changed little. Not used by a scene yet: with
- * the 105-character link, Diwali's side plates touch a phone frame's sides
- * mid-turn at this room, and its subject reads about a third larger than
- * the village's, so the room is still being tuned.
+ * The low scenes' framing, chosen on the seven festival scenes at a square,
+ * a 16:9 and a 9:19.5 frame on both test links (21 Dec): a 38 degree view
+ * so the floor pictures (rangoli, kolam, powder, rugs) read while the lamps,
+ * canes and canopies still stand; the subject's outline with 45% room round
+ * it and the slab's corners at nine tenths. That brings the subject to about
+ * the village's height (0.96 to 1.17 of it) and keeps every part of it, and
+ * the base, inside the frame through the turn on a phone with the long link.
+ * A quarter's room was fuller but made the subject a third larger than the
+ * village's and cut the side props mid-turn on a phone. ORGANIC_VIEW's field
+ * of view (22): a narrower one changed little. A scene with wide side props
+ * (Holi, Halloween) takes more room in its own file.
  */
 export const CLOSE_FRAMING = {
-  inner: 0.8,
+  inner: 0.9,
   pitch: 38,
-  room: 1.25,
+  room: 1.45,
 } as const satisfies CloseFraming;
 
 /** The organic view with its own pitch and field of view; yaw and the rest as `ORGANIC_VIEW`. */
@@ -59,6 +61,20 @@ export function closeView({
   pitch = ORGANIC_VIEW.pitch,
 }: Pick<CloseFraming, "fov" | "pitch">): Angled {
   return { ...ORGANIC_VIEW, fov, pitch };
+}
+
+/** The turn that takes a point in the scene into the angled view's frame (x across, y up the picture). */
+function intoView(angled: Angled): THREE.Quaternion {
+  return new THREE.Quaternion()
+    .setFromEuler(
+      new THREE.Euler(
+        (-angled.pitch * Math.PI) / 180,
+        (angled.yaw * Math.PI) / 180,
+        0,
+        "YXZ",
+      ),
+    )
+    .invert();
 }
 
 /** Points the outline keeps: the furthest along this many directions across the view */
@@ -80,16 +96,7 @@ export function subjectOutline(
   stand = 0.3,
 ): THREE.Vector3[] {
   group.updateMatrixWorld(true);
-  const toView = new THREE.Quaternion()
-    .setFromEuler(
-      new THREE.Euler(
-        (-angled.pitch * Math.PI) / 180,
-        (angled.yaw * Math.PI) / 180,
-        0,
-        "YXZ",
-      ),
-    )
-    .invert();
+  const toView = intoView(angled);
   const best: { at: THREE.Vector3; reach: number }[] = Array.from(
     { length: DIRECTIONS },
     () => ({ at: new THREE.Vector3(), reach: Number.NEGATIVE_INFINITY }),
@@ -153,10 +160,38 @@ export function subjectOutline(
 }
 
 /**
+ * How far down the slab reaches: the lowest point of its sides (the parts
+ * `organicBase` marks `offCode` and `upright`), or 0 when there are none.
+ */
+function slabFoot(group: THREE.Object3D): number {
+  group.updateMatrixWorld(true);
+  const sides = new THREE.Box3();
+  const part = new THREE.Box3();
+  group.traverse((object) => {
+    if (
+      !(object instanceof THREE.Mesh) ||
+      !object.userData.offCode ||
+      !object.userData.upright
+    ) {
+      return;
+    }
+    const geometry = object.geometry as THREE.BufferGeometry;
+    if (!geometry.boundingBox) geometry.computeBoundingBox();
+    part
+      .copy(geometry.boundingBox as THREE.Box3)
+      .applyMatrix4(object.matrixWorld);
+    sides.union(part);
+  });
+  return sides.isEmpty() ? 0 : Math.min(sides.min.y, 0);
+}
+
+/**
  * Sets a low scene's frame points: its subject's outline (`subjectOutline`)
- * scaled out by `room` from the base's middle, and the slab's corners at `inner`
- * of its half width at an angle. Replaces what `frameHero` set; keeps its
- * `radius`, `faceRadius` and `footprint`, so the faced view is unchanged.
+ * scaled out by `room` from the base's middle, the slab's corners at `inner`
+ * of its half width at an angle, and the corner nearest the viewer whole,
+ * down to the slab's foot, so the base never runs off the bottom of a wide
+ * frame. Replaces what `frameHero` set; keeps its `radius`, `faceRadius` and
+ * `footprint`, so the faced view is unchanged.
  */
 export function closeFrame(
   group: THREE.Object3D,
@@ -165,21 +200,30 @@ export function closeFrame(
   const footprint = group.userData.footprint as
     | ((t: number) => number)
     | undefined;
-  const slab = (footprint?.(0) ?? 0) * inner;
-  const outline = subjectOutline(group, closeView(view), stand).map((p) =>
+  const whole = footprint?.(0) ?? 0;
+  const slab = whole * inner;
+  const angled = closeView(view);
+  const outline = subjectOutline(group, angled, stand).map((p) =>
     p.multiplyScalar(room),
   );
+  const signs = [
+    [1, 1],
+    [1, -1],
+    [-1, 1],
+    [-1, -1],
+  ] as const;
+  // The corner nearest the viewer is the one lowest in the view
+  const toView = intoView(angled);
+  const foot = slabFoot(group);
+  const feet = signs.map(
+    ([x, z]) => new THREE.Vector3(x * whole, foot, z * whole),
+  );
+  const lowest = (p: THREE.Vector3) => p.clone().applyQuaternion(toView).y;
+  const near = feet.reduce((a, b) => (lowest(b) < lowest(a) ? b : a));
   group.userData.framePoints = [
     ...outline,
-    ...[
-      [1, 1],
-      [1, -1],
-      [-1, 1],
-      [-1, -1],
-    ].map(
-      ([x, z]) =>
-        new THREE.Vector3((x as number) * slab, 0, (z as number) * slab),
-    ),
+    ...signs.map(([x, z]) => new THREE.Vector3(x * slab, 0, z * slab)),
+    near,
   ];
 }
 

@@ -36,6 +36,7 @@ import {
   spacedDarks,
   teaLightGeometry,
 } from "./organic-solids";
+import { CLOSE_FRAMING, framedClose } from "./organic-view";
 import type { SceneDefinition } from "./types";
 
 /**
@@ -562,12 +563,15 @@ const build = festiveScene<DiwaliId, DiwaliLook>({
   },
 });
 
-/** The scene: calm light and one soft shadow, flames and a few petals, a quick soft turn. */
-export const diwali: SceneDefinition = {
-  id: "diwali",
-  limits: { maxW: 1, maxH: 1 },
-  angled: ORGANIC_VIEW,
-  ...ORGANIC_LIGHT,
-  hero: ORGANIC_HERO,
-  build,
-};
+/** The scene: calm light and one soft shadow, flames and a few petals, a quick soft turn, seen closer and from higher than the other organic scenes (organic-view.ts). */
+export const diwali: SceneDefinition = framedClose(
+  {
+    id: "diwali",
+    limits: { maxW: 1, maxH: 1 },
+    angled: ORGANIC_VIEW,
+    ...ORGANIC_LIGHT,
+    hero: ORGANIC_HERO,
+    build,
+  },
+  CLOSE_FRAMING,
+);
