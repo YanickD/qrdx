@@ -1,6 +1,6 @@
 # qrdx/qrdx
 
-The [QRdx](https://qrdx.dev) REST API for PHP: dynamic QR codes, their scans and path aliases, conversions, REST hooks, saved themes and barcodes, the community library, AI QR art, and QR code and barcode images drawn by the API. It covers all 30 operations of the [API](https://qrdx.dev/docs/developers/rest-api) and checks webhook signatures.
+The [QRdx](https://qrdx.dev) REST API for PHP: dynamic QR codes, their scans and path aliases, conversions, REST hooks, saved themes and barcodes, the community library, AI QR art, and QR code and barcode images drawn by the API. It covers all 31 operations of the [API](https://qrdx.dev/docs/developers/rest-api) and checks webhook signatures.
 
 ```bash
 composer require qrdx/qrdx
@@ -32,7 +32,7 @@ The services follow the API's tags:
 
 | | |
 | --- | --- |
-| `$client->codes` | `list`, `all`, `create`, `createMany`, `createManyMinimal`, `get`, `update`, `delete`, `scans`, `scanEvents` |
+| `$client->codes` | `list`, `all`, `create`, `createMany`, `createManyMinimal`, `get`, `update`, `delete`, `scans`, `scanEvents`, `health` |
 | `$client->aliases` | `list`, `add`, `delete` |
 | `$client->conversions` | `create` |
 | `$client->hooks` | `list`, `create`, `get`, `delete`, `samples` |

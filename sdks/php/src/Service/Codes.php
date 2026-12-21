@@ -12,6 +12,7 @@ use Qrdx\Internal\Transport;
 use Qrdx\Model\Code;
 use Qrdx\Model\CodeSummary;
 use Qrdx\Model\Deleted;
+use Qrdx\Model\HealthReport;
 use Qrdx\Model\ScanAnalytics;
 use Qrdx\Model\ScanEvent;
 use Qrdx\Omit;
@@ -216,6 +217,26 @@ final readonly class Codes
         ]);
 
         return ScanAnalytics::from(Fields::of($this->transport->data($request), 'GET /codes/{id}/scans data'));
+    }
+
+    /**
+     * The workspace's live codes that won't work for someone scanning them,
+     * the worst and most scanned first (GET /health), from QRdx's last
+     * checks: the request never visits a destination.
+     *
+     * @param string|null $type "destination", "domain", "page", "schedule", "scan-limit" or "traffic"
+     * @param string|null $severity "critical", "warning" or "review"
+     * @param int|null $limit 1 to 500 (100 by default)
+     */
+    public function health(?string $type = null, ?string $severity = null, ?int $limit = null): HealthReport
+    {
+        $request = new Request('GET', '/health', [
+            'type' => $type,
+            'severity' => $severity,
+            'limit' => $limit,
+        ]);
+
+        return HealthReport::from(Fields::of($this->transport->data($request), 'GET /health data'));
     }
 
     /**

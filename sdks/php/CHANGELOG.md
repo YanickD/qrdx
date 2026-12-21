@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `codes->health(type:, severity:, limit:)` (`GET /health`, `getCodeHealth`) returns a `Model\HealthReport`: the workspace's live codes that won't work for someone scanning them, each `Model\HealthIssue` with its `severity`, `message`, `scans30d`, `detail` (`Model\HealthIssueDetail`) and `fix`, the dashboard link that fixes it; paused codes are `Model\PausedCode`. The client now covers 31 operations.
+
 ## 0.0.1
 
 The first version, not yet on Packagist.
