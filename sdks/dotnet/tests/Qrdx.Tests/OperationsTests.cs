@@ -13,10 +13,10 @@ public sealed class OperationsTests
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
     [Fact]
-    public void The_document_has_30_operations_and_each_has_a_call()
+    public void The_document_has_31_operations_and_each_has_a_call()
     {
         var documented = OpenApi.Document.Operations.Select(operation => operation.Id).OrderBy(id => id, StringComparer.Ordinal).ToList();
-        Assert.Equal(30, documented.Count);
+        Assert.Equal(31, documented.Count);
         Assert.Equal(documented, Calls.ByOperation.Keys.OrderBy(id => id, StringComparer.Ordinal).ToList());
     }
 
@@ -271,5 +271,26 @@ public sealed class OperationsTests
         await client.Community.GetAsync("theme:bistro-ink", Ct);
 
         Assert.Equal("/community/items/theme:bistro-ink", Assert.Single(mock.Requests).Path.Replace("%3A", ":"));
+    }
+
+    [Fact]
+    public async Task Health_sends_its_filters_and_reads_the_typed_values()
+    {
+        var mock = new MockApi();
+        using var client = MockApi.Client(mock);
+
+        var report = await client.Codes.HealthAsync(new HealthOptions { Type = HealthIssueType.ScanLimit, Severity = HealthSeverity.Warning, Limit = 500 }, Ct);
+
+        var request = Assert.Single(mock.Requests);
+        Assert.Equal("scan-limit", request.QueryValue("type"));
+        Assert.Equal("warning", request.QueryValue("severity"));
+        Assert.Equal("500", request.QueryValue("limit"));
+        var issue = Assert.Single(report.Issues);
+        Assert.Equal(HealthReason.NotFound, issue.Reason);
+        Assert.Equal(HealthSeverity.Critical, issue.Severity);
+        Assert.Equal(HealthFixAction.EditDestination, issue.Fix.Action);
+        Assert.Equal(404, issue.Detail.Status);
+        Assert.Null(issue.Detail.Domain);
+        Assert.True(report.Summary.Destinations.Available);
     }
 }

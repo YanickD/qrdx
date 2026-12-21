@@ -140,6 +140,24 @@ public sealed class CodesService
         return answer.Data;
     }
 
+    /// <summary>
+    /// The workspace's live codes that won't work for someone scanning them, the worst and most scanned first
+    /// (<c>GET /health</c>), from QRdx's last checks: the request never visits a destination.
+    /// </summary>
+    /// <param name="options">Filters by type and severity, and the most issues to return.</param>
+    /// <param name="cancellationToken">Stops the call.</param>
+    /// <returns>The report.</returns>
+    public async Task<HealthReport> HealthAsync(HealthOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        var request = ApiRequest.Get("/health");
+        request.Query
+            .Add("type", options?.Type?.Value)
+            .Add("severity", options?.Severity?.Value)
+            .Add("limit", options?.Limit);
+        var answer = await _api.SendAsync(request, QrdxJsonContext.Default.DataEnvelopeHealthReport, cancellationToken).ConfigureAwait(false);
+        return answer.Data;
+    }
+
     /// <summary>Every individual scan in a range, newest first, following <see cref="ScanAnalytics.NextBefore"/>.</summary>
     /// <param name="id">The code's id.</param>
     /// <param name="range">The range (30 days by default).</param>
