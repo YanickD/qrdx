@@ -143,30 +143,24 @@ export const AI_MODELS: { [T in AITextTask]: AIModelChoice } & {
   art: GPT_IMAGE_2,
 };
 
-/** Text-call options each model creator's provider reads. */
-const TEXT_OPTIONS: Record<string, ProviderOptionValues> = {
-  // A short reasoning budget: the theme tool streams one small JSON object.
-  google: { thinkingConfig: { includeThoughts: false, thinkingBudget: 128 } },
-};
-
 /**
- * Text-call options for one task, by model creator, in place of that
- * creator's TEXT_OPTIONS. Generate's scene spec on Gemini 3 Flash: the
- * 128-token thinkingBudget isn't kept to. Most calls reason 0 tokens, but
- * some reason 900 to 1,440 and reach the 1,500-token output cap, cutting the
- * spec off after about 180 characters. A thinking level is kept to. On the
- * same 10 tree descriptions (scripts/ai/scene-generate-eval.ts, 21 Dec
- * 2026): the budget gave 6 usable first answers and a timeout; "low" gave 7
- * and a timeout, with a median of 735 reasoning tokens; "minimal" gave 10 of
- * 10 with 0 reasoning tokens on every call.
+ * Text-call options each model creator's provider reads.
+ *
+ * Google: every Google text task is on Gemini 3, which takes a thinking
+ * level (a Gemini 2.5 model would need `thinkingBudget` instead). The
+ * 128-token `thinkingBudget` sent before wasn't kept to: now and then a
+ * theme designer call reasoned about 1,440 tokens and stopped at the
+ * 1,500-token output cap with under 50 tokens of answer. Sending the same
+ * captured designer requests 80 times each (21 Dec 2026), the budget was
+ * cut off by its thinking 5 times, "low" 2 times in 40 and "minimal"
+ * never, with no reasoning tokens and the same cost per call. Generate's
+ * scene spec showed the same: on 10 tree descriptions
+ * (scripts/ai/scene-generate-eval.ts) the budget gave 6 usable first
+ * answers, "minimal" 10 with 0 reasoning tokens.
  */
-const TASK_TEXT_OPTIONS: Partial<
-  Record<AITextTask, Record<string, ProviderOptionValues>>
-> = {
-  "scene-generation": {
-    google: {
-      thinkingConfig: { includeThoughts: false, thinkingLevel: "minimal" },
-    },
+const TEXT_OPTIONS: Record<string, ProviderOptionValues> = {
+  google: {
+    thinkingConfig: { includeThoughts: false, thinkingLevel: "minimal" },
   },
 };
 
@@ -207,11 +201,7 @@ export function textProviderOptions(
   task: AITextTask,
 ): Record<string, ProviderOptionValues> {
   const choice = AI_MODELS[task];
-  const creator = creatorOf(choice.model);
-  return providerOptionsFor(
-    choice,
-    TASK_TEXT_OPTIONS[task]?.[creator] ?? TEXT_OPTIONS[creator],
-  );
+  return providerOptionsFor(choice, TEXT_OPTIONS[creatorOf(choice.model)]);
 }
 
 export function artProviderOptions(

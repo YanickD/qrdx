@@ -83,7 +83,7 @@ describe("the model map", () => {
 });
 
 describe("provider options", () => {
-  it("send Google's thinking budget only to Google models", () => {
+  it("send Google's thinking level only to Google models", () => {
     expect(textProviderOptions("base")).toEqual({
       gateway: { disallowPromptTraining: true, only: ["anthropic"] },
     });
@@ -99,26 +99,29 @@ describe("provider options", () => {
     expect(textProviderOptions("qr-theme-generation")).toEqual({
       gateway: { disallowPromptTraining: true, only: ["google", "vertex"] },
       google: {
-        thinkingConfig: { includeThoughts: false, thinkingBudget: 128 },
+        thinkingConfig: { includeThoughts: false, thinkingLevel: "minimal" },
       },
     });
   });
 
-  it("give Generate's scene spec a minimal thinking level, and leave the theme's budget as it was", () => {
-    // Gemini 3 Flash keeps to a thinking level, not to the budget: with the
-    // budget some scene answers reasoned to the output cap and were cut off
-    expect(textProviderOptions("scene-generation")).toEqual({
-      gateway: { disallowPromptTraining: true, only: ["google", "vertex"] },
-      google: {
-        thinkingConfig: { includeThoughts: false, thinkingLevel: "minimal" },
-      },
-    });
-    expect(textProviderOptions("qr-theme-generation")).toEqual({
-      gateway: { disallowPromptTraining: true, only: ["google", "vertex"] },
-      google: {
-        thinkingConfig: { includeThoughts: false, thinkingBudget: 128 },
-      },
-    });
+  it("give every Google text task a Gemini 3 model and a thinking level, never a budget", () => {
+    // Gemini 3 doesn't keep to thinkingBudget (a theme call reasoned 1,437
+    // tokens on a 128 budget and stopped at the output cap); it takes a
+    // level. A Gemini 2.5 model would need the budget instead.
+    const google = TASKS.filter(
+      (task) => task !== "art" && creatorOf(AI_MODELS[task].model) === "google",
+    ) as Exclude<AITask, "art">[];
+    expect(google).toContain("qr-theme-generation");
+    for (const task of google) {
+      expect(AI_MODELS[task].model, task).toMatch(/^google\/gemini-3/);
+      const { thinkingConfig } = textProviderOptions(task).google as {
+        thinkingConfig: Record<string, unknown>;
+      };
+      expect(thinkingConfig, task).toEqual({
+        includeThoughts: false,
+        thinkingLevel: "minimal",
+      });
+    }
   });
 
   it("route the art model to OpenAI only, with no prompt training, and ask Gemini for one square 1K image", () => {
