@@ -1,7 +1,9 @@
 // A dynamic code's link preview: the card chat and social apps show when its
 // short link is shared (qr_code.link_preview). Client-safe and pure: the code
-// page's panel, the server actions, the REST API, the MCP tools and the short
-// link (app/q/[slug]/resolve.ts) all read these rules.
+// page's panel, the server actions, the REST API and the short link
+// (app/q/[slug]/resolve.ts) all read these rules. The MCP tools don't take a
+// link preview yet: their definitions stay as reviewed until the listing
+// review clears (#1183).
 
 import { z } from "zod";
 
@@ -49,7 +51,7 @@ const text = (max: number, label: string) =>
     .transform((value) => value?.replace(/\s+/g, " ") || null);
 
 /**
- * The fields as the API, the MCP tools and the code page send them; empty
+ * The fields as the API and the code page send them; empty
  * strings and null clear a field. The whole object as null clears the preview.
  */
 export const linkPreviewSchema = z
