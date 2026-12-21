@@ -7308,7 +7308,7 @@
           "link": "Lien",
           "hostedPage": "Page hébergée",
           "usedLimitPagesValue": "{used, number} / {limit, number} pages ({value})",
-          "yourPlanIncludesLimitHosted": "Votre offre inclut {limit, number} pages hébergées. Les pages existantes continuent de fonctionner.",
+          "yourPlanIncludesLimitHosted": "Votre offre inclut {limit, plural, one {# page hébergée} other {# pages hébergées}}. Les pages existantes continuent de fonctionner.",
           "upgradeForUnlimited": "Passer à l’illimité",
           "nameOptionalOnlyYouSee": "Nom <span>(facultatif, visible par vous seul)</span>",
           "upgrade": "Passer à Pro",

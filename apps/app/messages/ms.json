@@ -7308,7 +7308,7 @@
           "link": "Pautan",
           "hostedPage": "Halaman dihoskan",
           "usedLimitPagesValue": "{used, number} / {limit, number} halaman ({value})",
-          "yourPlanIncludesLimitHosted": "Pelan anda termasuk {limit, number} halaman dihoskan. Halaman sedia ada akan terus berfungsi.",
+          "yourPlanIncludesLimitHosted": "Pelan anda termasuk {limit, plural, one {# halaman dihoskan} other {# halaman dihoskan}}. Halaman sedia ada akan terus berfungsi.",
           "upgradeForUnlimited": "Naik taraf untuk tanpa had",
           "nameOptionalOnlyYouSee": "Nama <span>(pilihan, hanya anda yang nampak)</span>",
           "upgrade": "Naik taraf",

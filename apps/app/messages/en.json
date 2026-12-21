@@ -7718,7 +7718,7 @@
           "link": "Link",
           "hostedPage": "Hosted page",
           "usedLimitPagesValue": "{used, number} / {limit, number} pages ({value})",
-          "yourPlanIncludesLimitHosted": "Your plan includes {limit, number} hosted pages. Existing pages keep working.",
+          "yourPlanIncludesLimitHosted": "Your plan includes {limit, plural, one {# hosted page} other {# hosted pages}}. Existing pages keep working.",
           "upgradeForUnlimited": "Upgrade for unlimited",
           "nameOptionalOnlyYouSee": "Name <span>(optional, only you see it)</span>",
           "upgrade": "Upgrade",

@@ -7308,7 +7308,7 @@
           "link": "Ссылка",
           "hostedPage": "Размещённая страница",
           "usedLimitPagesValue": "{used, number} / {limit, number} страниц ({value})",
-          "yourPlanIncludesLimitHosted": "В вашем тарифе доступно размещённых страниц: {limit, number}. Существующие страницы продолжат работать.",
+          "yourPlanIncludesLimitHosted": "Ваш тариф включает {limit, plural, one {# размещённую страницу} few {# размещённые страницы} many {# размещённых страниц} other {# размещённой страницы}}. Существующие страницы продолжают работать.",
           "upgradeForUnlimited": "Перейти на безлимитный тариф",
           "nameOptionalOnlyYouSee": "Название <span>(необязательно, видно только вам)</span>",
           "upgrade": "Улучшить",

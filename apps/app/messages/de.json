@@ -7308,7 +7308,7 @@
           "link": "Link",
           "hostedPage": "Gehostete Seite",
           "usedLimitPagesValue": "{used, number} / {limit, number} Seiten ({value})",
-          "yourPlanIncludesLimitHosted": "Dein Tarif enthält {limit, number} gehostete Seiten. Bestehende Seiten funktionieren weiter.",
+          "yourPlanIncludesLimitHosted": "Dein Tarif enthält {limit, plural, one {# gehostete Seite} other {# gehostete Seiten}}. Bestehende Seiten funktionieren weiterhin.",
           "upgradeForUnlimited": "Upgrade für unbegrenzt",
           "nameOptionalOnlyYouSee": "Name <span>(optional, nur für dich sichtbar)</span>",
           "upgrade": "Upgrade",

@@ -7308,7 +7308,7 @@
           "link": "ลิงก์",
           "hostedPage": "หน้าเว็บที่โฮสต์",
           "usedLimitPagesValue": "{used, number} / {limit, number} หน้า ({value})",
-          "yourPlanIncludesLimitHosted": "แพ็กเกจของคุณมีหน้าเว็บที่โฮสต์ได้ {limit, number} หน้า หน้าเดิมยังใช้งานได้ตามปกติ",
+          "yourPlanIncludesLimitHosted": "แพ็กเกจของคุณรวมหน้าเว็บที่โฮสต์ได้ {limit, plural, one {# หน้า} other {# หน้า}} หน้าที่มีอยู่แล้วยังใช้งานได้ตามปกติ",
           "upgradeForUnlimited": "อัปเกรดเพื่อใช้ไม่จำกัด",
           "nameOptionalOnlyYouSee": "ชื่อ <span>(ไม่บังคับ เห็นได้เฉพาะคุณ)</span>",
           "upgrade": "อัปเกรด",
