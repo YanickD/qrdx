@@ -173,11 +173,11 @@ export const HERO_CHOICES = {
     },
   },
   backwaters: {
-    colours: ["monsoon", "paddy", "lagoon", "lotus", "dusk", "coir"],
-    frames: ["fine"],
+    colours: ["monsoon", "lagoon", "paddy"],
+    frames: ["plain"],
     defaults: {
       colour: "monsoon",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
@@ -644,7 +644,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "beach",
   "sunflower",
   "bengaluru",
-  "backwaters",
   "rajasthan",
   "goa",
   "gujarat",
@@ -700,6 +699,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "wedding",
   "burger",
   "sweets",
+  "backwaters",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 

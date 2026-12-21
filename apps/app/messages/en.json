@@ -1924,7 +1924,7 @@
       },
       "backwaters": {
         "name": "Kerala backwaters",
-        "line": "A canal seen from above, drawn with the code's own squares in one colour family, the light squares its water, with a long thatched houseboat along the middle, a canoe beside it, coconut palms over two green banks and lily pads between; at an angle the boat stands under its barrel roof and the palms rise on their trunks."
+        "line": "A Kerala backwater. From straight above it is a plain code: the squares under the canal in its water's colour, the rest in the banks' greens. At an angle the squares pale to stone and a canal runs between two raised green banks: a long houseboat under its woven roof with a canoe beside it, lily pads and a few lotus flowers by the banks, coconut palms leaning out over the water, and a tiled house, banana plants and leafy trees on the far bank. With motion on the water ripples and the palms sway. As it turns, the palms shrink into their feet, the banks fold down and every leaf settles onto its square. Monsoon teal, lagoon blue or paddy green."
       },
       "bonsai": {
         "name": "Bonsai",
@@ -2576,7 +2576,8 @@
           "fine": "Fine border"
         },
         "backwaters": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "bonsai": {
           "plain": "Plain floor"
