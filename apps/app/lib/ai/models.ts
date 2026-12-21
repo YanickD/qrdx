@@ -140,12 +140,17 @@ export const AI_MODELS: { [T in AITextTask]: AIModelChoice } & {
  *
  * Google: every Google text task is on Gemini 3, which takes a thinking
  * level (a Gemini 2.5 model would need `thinkingBudget` instead). The
- * 128-token `thinkingBudget` sent before wasn't kept to: most theme designer
- * calls reasoned 0 tokens, but one reasoned 1,437 and stopped at the
- * 1,500-token output cap with 47 tokens of answer.
+ * 128-token `thinkingBudget` sent before wasn't kept to: now and then a
+ * theme designer call reasoned about 1,440 tokens and stopped at the
+ * 1,500-token output cap with under 50 tokens of answer. Sending the same
+ * captured designer requests 80 times each (21 Dec 2026), the budget was
+ * cut off by its thinking 5 times, "low" 2 times in 40 and "minimal"
+ * never, with no reasoning tokens and the same cost per call.
  */
 const TEXT_OPTIONS: Record<string, ProviderOptionValues> = {
-  google: { thinkingConfig: { includeThoughts: false, thinkingLevel: "minimal" } },
+  google: {
+    thinkingConfig: { includeThoughts: false, thinkingLevel: "minimal" },
+  },
 };
 
 /** "anthropic" for "anthropic/claude-haiku-5.5". */
