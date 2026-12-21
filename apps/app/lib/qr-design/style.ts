@@ -814,13 +814,19 @@ export interface SanitizeOptions {
   isOfficialFrame?: (id: string) => boolean;
   /** The code has a custom frame of its own ("keep") */
   hasOwnFrame?: boolean;
+  /**
+   * Give a new built-in frame left uncolored a color from the design
+   * (withFrameColor). Off when the frame is to be swapped for an official
+   * one, which has its own colors.
+   */
+  frameColor?: boolean;
 }
 
-/** The frame of a designer answer made valid, or `fallback`'s. */
 /** The same frame: its style, and its id for an official one. */
 const sameFrame = (a: DesignFrame, b: DesignFrame) =>
   a.style === b.style && (a.style !== "official" || a.id === b.id);
 
+/** The frame of a designer answer made valid, or `fallback`'s. */
 function cleanFrame(
   frame: DesignerOutput["frame"],
   fallback: DesignFrame,
@@ -984,9 +990,10 @@ export function sanitizeDesignStyle(
     eyeColor,
     dotColor: cleanHex(raw.dotColor, fg),
     ...(gradients && Object.keys(gradients).length > 0 ? { gradients } : {}),
-    frame: keptFrame(cleanedFrame, options.inherit)
-      ? cleanedFrame
-      : withFrameColor(cleanedFrame, { bgColor: bg, eyeColor }),
+    frame:
+      options.frameColor === false || keptFrame(cleanedFrame, options.inherit)
+        ? cleanedFrame
+        : withFrameColor(cleanedFrame, { bgColor: bg, eyeColor }),
     logo: cleanLogo(raw.logo, fallback.logo),
     ...cleanLooks(lookInput),
   } as DesignStyle;

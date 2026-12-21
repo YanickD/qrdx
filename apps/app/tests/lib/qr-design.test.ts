@@ -324,6 +324,19 @@ describe("style", () => {
     ] as const) {
       expect(withFrameColor(frame, design)).toEqual(frame);
     }
+    // Nor one about to be swapped for an official frame, which has colours
+    // of its own
+    expect(
+      sanitizeDesignStyle(
+        {
+          ...CLASSIC_STYLE,
+          eyeColor: "#991B1B",
+          frame: { style: "banner-bottom", text: "Coffee time" },
+        },
+        CLASSIC_STYLE,
+        { frameColor: false },
+      ).frame,
+    ).toEqual({ style: "banner-bottom", text: "Coffee time" });
   });
 
   it("knows every colour key of the designer's answer, and only those", () => {

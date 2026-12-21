@@ -451,6 +451,8 @@ async function designStyle(request: DesignerRequest): Promise<DesignStyle> {
     ...(inherit ? { inherit } : {}),
     isOfficialFrame,
     hasOwnFrame: Boolean(base.sources.ownFrame),
+    // An official frame keeps its own colors (onOfficialFrame below)
+    frameColor: !(request.frameId && isOfficialFrame(request.frameId)),
   });
   // A first candidate gets every look the user named; a revision may drop
   // one to fix a scan.
