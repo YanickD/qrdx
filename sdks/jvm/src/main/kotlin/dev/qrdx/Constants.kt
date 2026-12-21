@@ -47,6 +47,30 @@ public object ScanRange {
     public const val ALL: String = "all"
 }
 
+/** What a health issue is about, for `codes().health(…)`. */
+public object HealthIssueType {
+    public const val DESTINATION: String = "destination"
+    public const val DOMAIN: String = "domain"
+    public const val PAGE: String = "page"
+    public const val SCHEDULE: String = "schedule"
+    public const val SCAN_LIMIT: String = "scan-limit"
+
+    /** A code with real traffic that got no scans for 7 days. */
+    public const val TRAFFIC: String = "traffic"
+}
+
+/** How bad a health issue is, for `codes().health(…)`. */
+public object HealthSeverity {
+    /** Scanners get an error or the fallback now. */
+    public const val CRITICAL: String = "critical"
+
+    /** Will break soon, or may be broken (one failed check). */
+    public const val WARNING: String = "warning"
+
+    /** Worth a look; may be on purpose. */
+    public const val REVIEW: String = "review"
+}
+
 /** Image formats for `render(…)` (`GET /qr`). */
 public object ImageFormat {
     public const val SVG: String = "svg"

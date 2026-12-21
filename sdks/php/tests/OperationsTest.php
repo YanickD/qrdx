@@ -40,6 +40,7 @@ final class OperationsTest extends TestCase
             'updateCode' => [static fn(Client $c) => $c->codes->update('cm5code0spring0menu00001', destinationUrl: 'https://example.com/summer-menu')],
             'deleteCode' => [static fn(Client $c) => $c->codes->delete('cm5code0spring0menu00001')],
             'getCodeScans' => [static fn(Client $c) => $c->codes->scans('cm5code0spring0menu00001', range: '7d')],
+            'getCodeHealth' => [static fn(Client $c) => $c->codes->health(severity: 'critical')],
             'listCodeAliases' => [static fn(Client $c) => $c->aliases->list('cm5code0spring0menu00001')],
             'addCodeAlias' => [static fn(Client $c) => $c->aliases->add('cm5code0spring0menu00001', '/r/abc')],
             'deleteCodeAlias' => [static fn(Client $c) => $c->aliases->delete('cm5code0spring0menu00001', 'cm5alias0old0flyer0link01')],
@@ -83,7 +84,7 @@ final class OperationsTest extends TestCase
         $covered = array_keys(self::operations());
         sort($covered);
 
-        self::assertCount(30, $documented, 'The document should have 30 operations');
+        self::assertCount(31, $documented, 'The document should have 31 operations');
         self::assertSame($documented, $covered);
     }
 
@@ -204,6 +205,32 @@ final class OperationsTest extends TestCase
         self::assertSame(52.52, $analytics->preciseLocations['points'][0]['latitude'] ?? null);
         self::assertSame([], $analytics->events);
         self::assertNull($analytics->nextBefore);
+    }
+
+    public function testHealth(): void
+    {
+        $report = $this->client()->codes->health(type: 'destination', severity: 'critical', limit: 20);
+
+        self::assertSame(['type' => 'destination', 'severity' => 'critical', 'limit' => '20'], $this->lastQuery());
+        self::assertSame('2026-01-12T09:30:00+00:00', $report->generatedAt->format(\DATE_ATOM));
+        self::assertSame(14, $report->summary->codes);
+        self::assertSame(0.8571, $report->summary->healthyShare);
+        self::assertSame(['critical' => 1, 'warning' => 1, 'review' => 0], $report->summary->issues);
+        self::assertTrue($report->summary->destinations['available']);
+        self::assertSame(2, $report->total);
+        self::assertCount(1, $report->issues);
+        $issue = $report->issues[0];
+        self::assertSame('Table menu', $issue->title);
+        self::assertSame('not-found', $issue->reason);
+        self::assertSame('critical', $issue->severity);
+        self::assertSame(404, $issue->detail->status);
+        self::assertSame('example.com', $issue->detail->host);
+        self::assertNull($issue->detail->domain);
+        self::assertSame(412, $issue->scans30d);
+        self::assertSame('edit-destination', $issue->fix['action']);
+        self::assertStringStartsWith('https://', $issue->fix['url']);
+        self::assertSame([], $report->paused);
+        self::assertStringEndsWith('/health', $report->url);
     }
 
     public function testAliases(): void

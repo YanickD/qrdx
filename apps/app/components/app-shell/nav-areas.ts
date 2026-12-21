@@ -13,6 +13,7 @@ import {
   DocumentUpload,
   Element2,
   FolderOpen,
+  HeartTick,
   Home2,
   type Icon,
   ScanBarcode,
@@ -197,6 +198,12 @@ export function navAreas(
               label: "Analytics",
               icon: Chart,
             }),
+            // Which live codes won't work when scanned (lib/health).
+            link({
+              href: workspaceHref(slug, "/health"),
+              label: "Health",
+              icon: HeartTick,
+            }),
             ...(canWrite
               ? [
                   link({
@@ -260,7 +267,7 @@ export function navAreas(
 export function areaForPath(pathname: string, slug: string | null): NavAreaId {
   if (isSettingsPath(pathname) || !slug) return "settings";
   const at = (path: string) => isAtOrBelow(pathname, workspaceHref(slug, path));
-  if (at("/codes") || at("/analytics")) return "codes";
+  if (at("/codes") || at("/analytics") || at("/health")) return "codes";
   if (at("/pages")) return "pages";
   return "dashboard";
 }

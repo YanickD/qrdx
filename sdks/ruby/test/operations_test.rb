@@ -7,10 +7,10 @@ require_relative "test_helper"
 class OperationsTest < Minitest::Test
   include QrdxTest
 
-  def test_the_document_has_30_operations_and_each_has_a_call
+  def test_the_document_has_31_operations_and_each_has_a_call
     ids = MockAPI.operations.map(&:id)
 
-    assert_equal 30, ids.size
+    assert_equal 31, ids.size
     assert_equal ids.sort, CALLS.keys.sort
   end
 
@@ -64,6 +64,31 @@ class OperationsTest < Minitest::Test
     assert_equal example["countries"].map { |row| row["value"] }, scans.countries.map(&:value)
     assert_equal example.dig("sources", "qr"), scans.sources&.qr
     assert_equal example, scans.raw
+  end
+
+  def test_health_reads_the_report
+    report = client.codes.health(type: "destination", severity: "critical", limit: 20)
+    example = example_data("getCodeHealth")
+
+    assert_equal({ "type" => "destination", "severity" => "critical", "limit" => "20" }, mock.last.query)
+    assert_equal example["total"], report.total
+    assert_equal example.dig("summary", "codes"), report.summary.codes
+    assert_equal example.dig("summary", "issues", "critical"), report.summary.issues.critical
+    assert_equal example.dig("summary", "destinations", "available"), report.summary.destinations.available
+    assert_equal [], report.paused
+    assert_equal example, report.raw
+  end
+
+  def test_health_reads_each_issue
+    issue = client.codes.health.issues.first
+    example = example_data("getCodeHealth")
+
+    assert_empty mock.last.query
+
+    assert_equal example.dig("issues", 0, "reason"), issue.reason
+    assert_equal example.dig("issues", 0, "detail", "status"), issue.detail.status
+    assert_equal example.dig("issues", 0, "scans30d"), issue.scans30d
+    assert_equal example.dig("issues", 0, "fix", "url"), issue.fix.url
   end
 
   def test_create_many_returns_every_code

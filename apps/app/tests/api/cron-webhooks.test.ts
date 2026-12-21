@@ -95,6 +95,30 @@ vi.mock("@/lib/email/activation-nudge", () => ({
   },
 }));
 
+// The Health view's destination checks (lib/health/scheduled.ts).
+const health = vi.hoisted(() => ({
+  calls: [] as { prune: boolean }[],
+  left: 0,
+  requestedLeft: 0,
+  fail: false,
+}));
+vi.mock("@/lib/health/scheduled", () => ({
+  HEALTH_RECHECK_INTERVAL_MS: 30 * 60_000,
+  runScheduledHealthChecks: async (options: { prune: boolean }) => {
+    health.calls.push({ prune: options.prune });
+    if (health.fail) throw new Error("health down");
+    return {
+      picked: 0,
+      checked: 0,
+      failed: 0,
+      left: health.left,
+      requestedLeft: health.requestedLeft,
+      more: false,
+      pruned: 0,
+    };
+  },
+}));
+
 const { GET } = await import("@/app/api/cron/webhooks/route");
 const { WORKER_DUE_KEY, forgetScheduledRunsForTests, scheduleWorkerRun } =
   await import("@/lib/events/worker-due");
@@ -140,6 +164,10 @@ beforeEach(() => {
   invites.left = false;
   nudges.calls = 0;
   nudges.left = 0;
+  health.calls = [];
+  health.left = 0;
+  health.requestedLeft = 0;
+  health.fail = false;
 });
 
 afterEach(() => {
@@ -388,6 +416,42 @@ describe("the daily call", () => {
     await json(await call("github"));
     expect(ranWorker()).toBe(true);
     expect(nudges.calls).toBe(3);
+  });
+
+  it("checks destinations on full runs, pruning old checks on the daily one", async () => {
+    await call();
+    expect(health.calls).toEqual([{ prune: true }]);
+    vi.setSystemTime(T0 + 5 * MINUTE);
+    expect((await json(await call("github"))).skipped).toBe(true);
+    expect(health.calls).toHaveLength(1);
+  });
+
+  it("runs again at the next call while Check now's destinations are left", async () => {
+    health.requestedLeft = 4;
+    await call();
+    vi.setSystemTime(T0 + 5 * MINUTE);
+    state.dbCalls = [];
+    await json(await call("github"));
+    expect(ranWorker()).toBe(true);
+    expect(health.calls).toEqual([{ prune: true }, { prune: false }]);
+  });
+
+  it("waits 30 minutes, not 5, while other destinations are due or the step failed", async () => {
+    for (const set of [() => (health.left = 12), () => (health.fail = true)]) {
+      redis().reset();
+      forgetScheduledRunsForTests();
+      health.left = 0;
+      health.fail = false;
+      vi.setSystemTime(T0);
+      set();
+      await call();
+      vi.setSystemTime(T0 + 25 * MINUTE);
+      expect((await json(await call("github"))).skipped).toBe(true);
+      vi.setSystemTime(T0 + 31 * MINUTE);
+      state.dbCalls = [];
+      await json(await call("github"));
+      expect(ranWorker()).toBe(true);
+    }
   });
 
   it("doesn't touch the database outside production", async () => {

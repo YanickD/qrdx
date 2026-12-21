@@ -495,7 +495,7 @@ describe("the key", () => {
       (entry) =>
         entry.auth === "key" && entry.operationId !== "createConversion"
     );
-    expect(needsKey).toHaveLength(24);
+    expect(needsKey).toHaveLength(25);
     for (const entry of needsKey) {
       const { qrdx, mock } = setup({ apiKey: undefined });
       const error = await failure(entry.run(qrdx));

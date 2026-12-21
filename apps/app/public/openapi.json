@@ -1865,6 +1865,159 @@
         }
       }
     },
+    "/health": {
+      "get": {
+        "operationId": "getCodeHealth",
+        "summary": "Find codes that won't work",
+        "tags": ["Codes"],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "oauth2": ["codes:read"]
+          }
+        ],
+        "description": "The workspace's live codes that won't work for someone scanning them, the worst and most scanned first. On every plan.\n\nThe dashboard's Health page as data. The checks: the destination answers an error, can't be reached, loops or lands on a QRdx code that's off (from QRdx's last check of it, about once a day; this request never visits a destination); the custom domain didn't point to QRdx at its last check; the hosted page was deleted or never published; the schedule or scan limit ended while people still scan the code, or ends soon; a code with real traffic got no scans for 7 days. Each issue has a `severity`, a `message`, its `scans30d` and the dashboard link that fixes it. Codes paused by their owner are listed in `paused` and never counted as issues; archived and deleted codes aren't checked. More in [Code health](https://qrdx.dev/docs/code-health).\n\n**Scope:** `codes:read` or `codes:write`, for API keys and OAuth tokens alike.",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "Only issues of this type",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "destination",
+                "domain",
+                "page",
+                "schedule",
+                "scan-limit",
+                "traffic"
+              ]
+            }
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "required": false,
+            "description": "Only issues of this severity",
+            "schema": {
+              "type": "string",
+              "enum": ["critical", "warning", "review"]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Most issues to return (1–500, default 100)",
+            "schema": {
+              "default": 100,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The workspace's issues",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/HealthReport"
+                    }
+                  },
+                  "required": ["data"]
+                },
+                "examples": {
+                  "health": {
+                    "value": {
+                      "data": {
+                        "generatedAt": "2026-01-12T09:30:00.000Z",
+                        "summary": {
+                          "codes": 14,
+                          "healthy": 12,
+                          "healthyShare": 0.8571,
+                          "issues": {
+                            "critical": 1,
+                            "warning": 1,
+                            "review": 0
+                          },
+                          "paused": 1,
+                          "destinations": {
+                            "available": true,
+                            "checked": 11,
+                            "unchecked": 0,
+                            "lastCheckedAt": "2026-01-12T06:12:40.000Z"
+                          }
+                        },
+                        "total": 2,
+                        "issues": [
+                          {
+                            "codeId": "cm5code0spring0menu00001",
+                            "title": "Table menu",
+                            "shortLink": "https://qrdx.dev/menu",
+                            "type": "destination",
+                            "reason": "not-found",
+                            "severity": "critical",
+                            "message": "The destination page doesn't exist (404).",
+                            "detail": {
+                              "status": 404,
+                              "host": "example.com",
+                              "checkedAt": "2026-01-12T06:12:40.000Z",
+                              "failures": 1
+                            },
+                            "scans30d": 412,
+                            "fix": {
+                              "action": "edit-destination",
+                              "label": "Edit destination",
+                              "url": "https://qrdx.dev/dashboard/harbor-lane/codes/cm5code0spring0menu00001"
+                            }
+                          }
+                        ],
+                        "paused": [],
+                        "url": "https://qrdx.dev/dashboard/harbor-lane/health"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400_ValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401_Unauthorized_InvalidToken"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403_InsufficientScope_CodesRead"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429_RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500_InternalError"
+          }
+        }
+      }
+    },
     "/codes/{id}/aliases": {
       "parameters": [
         {
@@ -9086,6 +9239,330 @@
         },
         "required": ["color", "offset"],
         "description": "A gradient color at an offset."
+      },
+      "HealthIssue": {
+        "type": "object",
+        "properties": {
+          "codeId": {
+            "type": "string",
+            "description": "The code's `id`"
+          },
+          "title": {
+            "type": ["string", "null"]
+          },
+          "shortLink": {
+            "type": "string",
+            "description": "The link the printed code holds"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "destination",
+              "domain",
+              "page",
+              "schedule",
+              "scan-limit",
+              "traffic"
+            ],
+            "description": "What the issue is about: the destination, the custom domain, the hosted page, the schedule, the scan limit, or scans that suddenly stopped (`traffic`)"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "not-found",
+              "client-error",
+              "server-error",
+              "dns",
+              "tls",
+              "timeout",
+              "network",
+              "redirect-loop",
+              "bad-redirect",
+              "refused",
+              "not-checkable",
+              "long-chain",
+              "qrdx-code-off",
+              "qrdx-code-ended",
+              "domain-unverified",
+              "domain-not-pointing",
+              "page-missing",
+              "page-unreadable",
+              "page-not-published",
+              "not-started",
+              "expired",
+              "expiring",
+              "limit-reached",
+              "limit-near",
+              "scans-stopped"
+            ],
+            "description": "The exact reason; `message` says it in a sentence"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "warning", "review"],
+            "description": "`critical`: scanners get an error or the fallback now. `warning`: will break soon, or may be broken (one failed check). `review`: worth a look; may be on purpose"
+          },
+          "message": {
+            "type": "string",
+            "description": "The reason in one English sentence"
+          },
+          "detail": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "description": "HTTP status the destination answered",
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "host": {
+                "description": "Host the destination's redirects ended on",
+                "type": "string"
+              },
+              "domain": {
+                "description": "The custom domain the code's link uses",
+                "type": "string"
+              },
+              "checkedAt": {
+                "description": "When the destination or domain was last checked",
+                "type": "string"
+              },
+              "failures": {
+                "description": "Failed checks in a row",
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "at": {
+                "description": "The schedule's start or end",
+                "type": "string"
+              },
+              "used": {
+                "description": "Scans so far",
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "limit": {
+                "description": "The code's scan limit",
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "before": {
+                "description": "Scans in the 4 weeks before the last 7 days",
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "description": "The facts behind the reason; which ones depend on it"
+          },
+          "scans30d": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Scans in the last 30 days; null while the code is frozen over Free's limit (its scans are recorded, seeing them needs an upgrade)"
+          },
+          "fix": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "edit-destination",
+                  "edit-code",
+                  "edit-schedule",
+                  "edit-limit",
+                  "publish-page",
+                  "open-page",
+                  "verify-domain",
+                  "view-analytics"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "description": "What the dashboard's button says"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "Where it's fixed in the QRdx dashboard"
+              }
+            },
+            "required": ["action", "label", "url"]
+          }
+        },
+        "required": [
+          "codeId",
+          "title",
+          "shortLink",
+          "type",
+          "reason",
+          "severity",
+          "message",
+          "detail",
+          "scans30d",
+          "fix"
+        ]
+      },
+      "HealthReport": {
+        "type": "object",
+        "properties": {
+          "generatedAt": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "codes": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Live codes, paused ones left out"
+              },
+              "healthy": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Of those, codes without any issue"
+              },
+              "healthyShare": {
+                "type": "number",
+                "description": "`healthy` / `codes`, 1 when there are none"
+              },
+              "issues": {
+                "type": "object",
+                "properties": {
+                  "critical": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "warning": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "review": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": ["critical", "warning", "review"],
+                "description": "Issues by severity, before any filter"
+              },
+              "paused": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "destinations": {
+                "type": "object",
+                "properties": {
+                  "available": {
+                    "type": "boolean",
+                    "description": "False on a server whose database doesn't have destination checks yet"
+                  },
+                  "checked": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "Distinct destinations with a stored check"
+                  },
+                  "unchecked": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "Destinations waiting for a first check"
+                  },
+                  "lastCheckedAt": {
+                    "type": ["string", "null"]
+                  }
+                },
+                "required": [
+                  "available",
+                  "checked",
+                  "unchecked",
+                  "lastCheckedAt"
+                ]
+              }
+            },
+            "required": [
+              "codes",
+              "healthy",
+              "healthyShare",
+              "issues",
+              "paused",
+              "destinations"
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Issues matching `type` and `severity`, before `limit`"
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HealthIssue"
+            },
+            "description": "The worst first, then the most scanned in 30 days"
+          },
+          "paused": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "codeId": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": ["string", "null"]
+                },
+                "shortLink": {
+                  "type": "string"
+                },
+                "scans30d": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": ["codeId", "title", "shortLink", "scans30d"]
+            },
+            "description": "Codes paused by their owner: listed, never counted as issues"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The workspace's Health page"
+          }
+        },
+        "required": [
+          "generatedAt",
+          "summary",
+          "total",
+          "issues",
+          "paused",
+          "url"
+        ]
       },
       "Hook": {
         "type": "object",

@@ -24,6 +24,7 @@ internal static class Calls
             ["updateCode"] = async (c, ct) => await c.Codes.UpdateAsync("cmc1code", new CodeUpdate { Title = "Spring menu", Archived = false }, ct),
             ["deleteCode"] = async (c, ct) => await c.Codes.DeleteAsync("cmc1code", ct),
             ["getCodeScans"] = async (c, ct) => await c.Codes.ScansAsync("cmc1code", new ScanOptions { Range = ScanRange.Last90Days, Limit = 10, Before = "2026-12-01T00:00:00.000Z" }, ct),
+            ["getCodeHealth"] = async (c, ct) => await c.Codes.HealthAsync(new HealthOptions { Type = HealthIssueType.Destination, Severity = HealthSeverity.Critical, Limit = 20 }, ct),
             ["listCodeAliases"] = async (c, ct) => await c.Aliases.ListAsync("cmc1code", ct),
             ["addCodeAlias"] = async (c, ct) => await c.Aliases.AddAsync("cmc1code", "/r/abc", ct),
             ["deleteCodeAlias"] = async (c, ct) => await c.Aliases.DeleteAsync("cmc1code", "alias1", ct),

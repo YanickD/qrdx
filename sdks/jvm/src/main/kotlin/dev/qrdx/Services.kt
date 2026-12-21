@@ -150,6 +150,32 @@ public class CodesService internal constructor(
         }
     }
 
+    /**
+     * The workspace's live codes that won't work for someone scanning them, the
+     * worst and most scanned first (`GET /health`), from QRdx's last checks: the
+     * request never visits a destination. [type] ([HealthIssueType]) and
+     * [severity] ([HealthSeverity]) filter the issues; [limit] is 1 to 500 (100
+     * by default).
+     */
+    @JvmOverloads
+    public fun health(
+        type: String? = null,
+        severity: String? = null,
+        limit: Int? = null,
+    ): HealthReport =
+        transport.data(
+            ApiRequest(
+                "GET",
+                listOf("health"),
+                query(
+                    "type" to type,
+                    "severity" to severity,
+                    "limit" to limit,
+                ),
+            ),
+            HealthReport.serializer(),
+        )
+
     private companion object {
         const val ITERATE_PAGE_SIZE = 100
         const val SCAN_PAGE_SIZE = 500

@@ -128,6 +128,14 @@ module Qrdx
       perform("GET", "/codes/#{segment(id)}/scans", Parse.data(ScanAnalytics), query: { range:, limit:, before: })
     end
 
+    # The workspace's live codes that won't work for someone scanning them, the worst and most
+    # scanned first (+GET /health+), from QRdx's last checks: the request never visits a
+    # destination. +type+ is +destination+, +domain+, +page+, +schedule+, +scan-limit+ or
+    # +traffic+; +severity+ is +critical+, +warning+ or +review+; +limit+ is 1 to 500 (100 by default).
+    def health(type: nil, severity: nil, limit: nil)
+      perform("GET", "/health", Parse.data(HealthReport), query: { type:, severity:, limit: })
+    end
+
     # Every individual scan in the range, newest first, following +next_before+.
     def each_scan_event(id, range: nil, page_size: 500, &block)
       events = Enumerator.new do |yielder|

@@ -4,6 +4,7 @@
 
 - `ScanRange.Last6Months` (`6m`): all of the Free plan's scan history.
 - `LinkPreview`, `Code.LinkPreview`, `CodeInput.LinkPreview` and `CodeUpdate.LinkPreview` (an `Omittable<LinkPreview?>`; `null` removes it): the card chat and social apps show when a code's short link is shared.
+- `Codes.HealthAsync(HealthOptions)` (`GET /health`, `getCodeHealth`) returns a `HealthReport`: the workspace's live codes that won't work for someone scanning them, each `HealthIssue` with its `Severity`, `Reason`, `Message`, `Scans30d`, `Detail` and `Fix`, the dashboard link that fixes it; paused codes are `PausedCode`. `HealthIssueType`, `HealthSeverity`, `HealthReason` and `HealthFixAction` list the document's values. The client now covers 31 operations.
 - System.Text.Json, Microsoft.Bcl.AsyncInterfaces and Microsoft.Bcl.TimeProvider 10.0.16 (netstandard2.0): 10.0.15 has two high-severity advisories, GHSA-jhxf-6qff-p2jg and GHSA-mr7c-36pq-2g89.
 - Tests: JsonSchema.Net 9.7.2, whose chain takes System.Text.Json 11.0.1 on .NET Framework (9.7.1 took 11.0.0, which has the same advisories).
 

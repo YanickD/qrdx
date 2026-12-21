@@ -24,6 +24,8 @@ final class SchemaCoverageTest extends TestCase
     public static function models(): array
     {
         $scans = '#/components/schemas/ScanAnalytics';
+        $health = '#/components/schemas/HealthReport';
+        $issue = '#/components/schemas/HealthIssue';
 
         return [
             'Code' => [Model\Code::class, '#/components/schemas/Code', []],
@@ -41,6 +43,11 @@ final class SchemaCoverageTest extends TestCase
             'Deleted' => [Model\Deleted::class, '#/paths/~1barcodes~1{id}/delete/responses/200/content/application~1json/schema/properties/data', []],
             'ScanAnalytics' => [Model\ScanAnalytics::class, $scans, []],
             'ScanEvent' => [Model\ScanEvent::class, "$scans/properties/events/items", []],
+            'HealthReport' => [Model\HealthReport::class, $health, []],
+            'HealthSummary' => [Model\HealthSummary::class, "$health/properties/summary", []],
+            'PausedCode' => [Model\PausedCode::class, "$health/properties/paused/items", []],
+            'HealthIssue' => [Model\HealthIssue::class, $issue, []],
+            'HealthIssueDetail' => [Model\HealthIssueDetail::class, "$issue/properties/detail", []],
             'CommunityItem' => [Model\CommunityItem::class, '#/components/schemas/CommunityItem', []],
             'CommunityCreator' => [Model\CommunityCreator::class, '#/components/schemas/CommunityItem/properties/creator', []],
             'CommunityItemDetail' => [Model\CommunityItemDetail::class, '#/components/schemas/CommunityItemDetail', []],
@@ -92,6 +99,7 @@ final class SchemaCoverageTest extends TestCase
             'createCodes' => ['createCodes', static fn(Client $c) => $c->codes->create('https://example.com', 'Menu', $style, 'dom_1', 'menu', 'key-1', new Model\LinkPreview('Menu')), ['Prefer']],
             'updateCode' => ['updateCode', static fn(Client $c) => $c->codes->update('c1', 'https://example.com', 'Menu', $style, 'dom_1', 'menu', false, 'page', 'page_1', ['type' => 'links'], true, new Model\LinkPreview('Menu')), []],
             'getCodeScans' => ['getCodeScans', static fn(Client $c) => $c->codes->scans('c1', '30d', 10, '2026-01-12T17:00:00.000Z'), []],
+            'getCodeHealth' => ['getCodeHealth', static fn(Client $c) => $c->codes->health('schedule', 'warning', 500), []],
             'addCodeAlias' => ['addCodeAlias', static fn(Client $c) => $c->aliases->add('c1', '/r/abc'), []],
             'createConversion' => ['createConversion', static fn(Client $c) => $c->conversions->create('sid', 'c1', 'purchase', '19.99', 'EUR', 'order_1', ['plan' => 'pro']), []],
             // The other names are aliases of target_url and events

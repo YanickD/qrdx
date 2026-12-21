@@ -11,6 +11,7 @@
     "get-code",
     "update-code",
     "delete-code",
+    "get-code-health",
     "---Barcodes---",
     "get-barcode-image",
     "create-barcode-image",

@@ -44,6 +44,14 @@ public sealed class ModelsTests
         { nameof(PreciseLocations), Schemas + "ScanAnalytics/properties/preciseLocations/anyOf/0", "", "" },
         { nameof(LocationPoint), Schemas + "ScanAnalytics/properties/preciseLocations/anyOf/0/properties/points/items", "", "" },
         { nameof(ScanEvent), Schemas + "ScanAnalytics/properties/events/items", "", "" },
+        { nameof(HealthReport), Schemas + "HealthReport", "", "" },
+        { nameof(HealthSummary), Schemas + "HealthReport/properties/summary", "", "" },
+        { nameof(HealthIssueCounts), Schemas + "HealthReport/properties/summary/properties/issues", "", "" },
+        { nameof(HealthDestinations), Schemas + "HealthReport/properties/summary/properties/destinations", "", "" },
+        { nameof(PausedCode), Schemas + "HealthReport/properties/paused/items", "", "" },
+        { nameof(HealthIssue), Schemas + "HealthIssue", "", "" },
+        { nameof(HealthIssueDetail), Schemas + "HealthIssue/properties/detail", "", "" },
+        { nameof(HealthFix), Schemas + "HealthIssue/properties/fix", "", "" },
         { nameof(PathAlias), Schemas + "PathAlias", "", "" },
         { nameof(PathAliasInput), Schemas + "PathAliasInput", "", "" },
         { nameof(Conversion), "/paths/~1conversions/post/responses/201/content/application~1json/schema", "", "" },
@@ -83,6 +91,8 @@ public sealed class ModelsTests
         nameof(Conversion), nameof(Hook), nameof(CreatedHook), nameof(WebhookEvent), nameof(Profile), nameof(Theme), nameof(Barcode),
         nameof(BarcodeOptions), nameof(CommunityItem), nameof(CommunityItemDetail), nameof(CommunityCreator), nameof(ArtResult),
         nameof(ArtImage), nameof(ArtCode), nameof(ArtCredits), "ListEnvelope`1", nameof(Pagination),
+        nameof(HealthReport), nameof(HealthSummary), nameof(HealthIssueCounts), nameof(HealthDestinations), nameof(PausedCode),
+        nameof(HealthIssue), nameof(HealthIssueDetail), nameof(HealthFix),
     ];
 
     private static readonly string[] CodeUpdateExamples = ["archive", "destination", "preciseLocation", "toPage", "toRedirect"];
@@ -164,6 +174,12 @@ public sealed class ModelsTests
         { typeof(DeviceType), Schemas + "ScanAnalytics/properties/events/items/properties/deviceType/anyOf/0" },
         { typeof(ScanSource), Schemas + "ScanAnalytics/properties/events/items/properties/source" },
         { typeof(LocationSource), Schemas + "ScanAnalytics/properties/events/items/properties/locationSource/anyOf/0" },
+        { typeof(HealthIssueType), Schemas + "HealthIssue/properties/type" },
+        { typeof(HealthReason), Schemas + "HealthIssue/properties/reason" },
+        { typeof(HealthSeverity), Schemas + "HealthIssue/properties/severity" },
+        { typeof(HealthFixAction), Schemas + "HealthIssue/properties/fix/properties/action" },
+        { typeof(HealthIssueType), "/paths/~1health/get/parameters/0/schema" },
+        { typeof(HealthSeverity), "/paths/~1health/get/parameters/1/schema" },
         { typeof(HookEvent), Schemas + "Hook/properties/events/items" },
         { typeof(BarcodeFormat), Schemas + "Barcode/properties/format" },
         { typeof(CommunityItemType), Schemas + "CommunityItem/properties/type" },
@@ -377,6 +393,7 @@ public sealed class ModelsTests
         yield return (Response("~1codes~1{id}", "patch", "200", "code"), "DataEnvelope`1:Code");
         yield return (Response("~1codes~1{id}", "delete", "200", "deleted"), "DataEnvelope`1:DeleteResult");
         yield return (Response("~1codes~1{id}~1scans", "get", "200", "analytics"), "DataEnvelope`1:ScanAnalytics");
+        yield return (Response("~1health", "get", "200", "health"), "DataEnvelope`1:HealthReport");
         yield return (Response("~1codes~1{id}~1aliases", "get", "200", "aliases"), "DataEnvelope`1:IReadOnlyList`1:PathAlias");
         yield return (Request("~1codes~1{id}~1aliases", "post", "link"), "PathAliasInput");
         yield return (Request("~1codes~1{id}~1aliases", "post", "path"), "PathAliasInput");

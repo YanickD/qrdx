@@ -50,6 +50,8 @@ func TestTypesCoverTheSchemas(t *testing.T) {
 		{"CommunityItem", schemaOf(spec, "#/components/schemas/CommunityItem"), CommunityItem{}},
 		{"CommunityItemDetail", schemaOf(spec, "#/components/schemas/CommunityItemDetail"), CommunityItemDetail{}},
 		{"ScanAnalytics", schemaOf(spec, "#/components/schemas/ScanAnalytics"), ScanAnalytics{}},
+		{"HealthReport", schemaOf(spec, "#/components/schemas/HealthReport"), HealthReport{}},
+		{"HealthIssue", schemaOf(spec, "#/components/schemas/HealthIssue"), HealthIssue{}},
 		{"ArtImage", schemaOf(spec, "#/components/schemas/AIArtImage"), ArtImage{}},
 		{"ArtCredits", schemaOf(spec, "#/components/schemas/AIArtCredits"), ArtCredits{}},
 		{"GradientStop", schemaOf(spec, "#/components/schemas/GradientStop"), GradientStop{}},
@@ -227,6 +229,7 @@ func TestExamplesRoundTrip(t *testing.T) {
 		"updateCode":         data[Code],
 		"deleteCode":         data[Deleted],
 		"getCodeScans":       data[ScanAnalytics],
+		"getCodeHealth":      data[HealthReport],
 		"listCodeAliases":    data[[]PathAlias],
 		"addCodeAlias":       data[PathAlias],
 		"deleteCodeAlias":    data[Deleted],
@@ -432,6 +435,10 @@ func TestConstantsMatchTheEnums(t *testing.T) {
 		{"BarcodeImageType", param("getBarcodeImage", "type"), strs(BarcodePNG, BarcodeJPG, BarcodeWebP, BarcodeAVIF, BarcodeBMP, BarcodeSVG, BarcodePDF, BarcodeEPS)},
 		{"HookEvent", property("#/components/schemas/Hook", "events"), strs(EventScanCreated, EventScanMilestone, EventCodeCreated, EventCodeUpdated, EventFormSubmitted)},
 		{"ScanRange", param("getCodeScans", "range"), strs(Range7Days, Range30Days, Range90Days, Range6Months, Range365Days, Range3Years, RangeAll)},
+		{"HealthIssueType", param("getCodeHealth", "type"), strs(HealthDestination, HealthDomain, HealthPage, HealthSchedule, HealthScanLimit, HealthTraffic)},
+		{"HealthIssue.type", property("#/components/schemas/HealthIssue", "type"), strs(HealthDestination, HealthDomain, HealthPage, HealthSchedule, HealthScanLimit, HealthTraffic)},
+		{"HealthSeverity", param("getCodeHealth", "severity"), strs(SeverityCritical, SeverityWarning, SeverityReview)},
+		{"HealthIssue.severity", property("#/components/schemas/HealthIssue", "severity"), strs(SeverityCritical, SeverityWarning, SeverityReview)},
 		{"CommunityItemType", param("listCommunityItems", "type"), strs(CommunityFrame, CommunityTheme, CommunityCollection, CommunityPageTemplate, CommunityKit)},
 	}
 	for _, tc := range cases {

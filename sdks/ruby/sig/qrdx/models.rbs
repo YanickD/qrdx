@@ -271,6 +271,163 @@ module Qrdx
     attr_reader events: Array[ScanEvent]?
   end
 
+  class HealthIssueCounts < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> HealthIssueCounts
+    def self.new: (critical: Integer, warning: Integer, review: Integer, ?raw: Hash[String, untyped]?) -> HealthIssueCounts
+    def initialize: (critical: Integer, warning: Integer, review: Integer, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> HealthIssueCounts
+
+    attr_reader critical: Integer
+    attr_reader warning: Integer
+    attr_reader review: Integer
+  end
+
+  class HealthDestinations < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> HealthDestinations
+    def self.new: (available: bool, checked: Integer, unchecked: Integer, last_checked_at: String?, ?raw: Hash[String, untyped]?) -> HealthDestinations
+    def initialize: (available: bool, checked: Integer, unchecked: Integer, last_checked_at: String?, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> HealthDestinations
+
+    attr_reader available: bool
+    attr_reader checked: Integer
+    attr_reader unchecked: Integer
+    attr_reader last_checked_at: String?
+  end
+
+  class HealthSummary < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> HealthSummary
+    def self.new: (codes: Integer, healthy: Integer, healthy_share: Numeric, paused: Integer, issues: HealthIssueCounts, destinations: HealthDestinations, ?raw: Hash[String, untyped]?) -> HealthSummary
+    def initialize: (codes: Integer, healthy: Integer, healthy_share: Numeric, paused: Integer, issues: HealthIssueCounts, destinations: HealthDestinations, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> HealthSummary
+
+    attr_reader codes: Integer
+    attr_reader healthy: Integer
+    attr_reader healthy_share: Numeric
+    attr_reader paused: Integer
+    attr_reader issues: HealthIssueCounts
+    attr_reader destinations: HealthDestinations
+  end
+
+  class HealthIssueDetail < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> HealthIssueDetail
+    def self.new: (status: Integer?, host: String?, domain: String?, checked_at: String?, failures: Integer?, at: String?, used: Integer?, limit: Integer?, before: Integer?, ?raw: Hash[String, untyped]?) -> HealthIssueDetail
+    def initialize: (status: Integer?, host: String?, domain: String?, checked_at: String?, failures: Integer?, at: String?, used: Integer?, limit: Integer?, before: Integer?, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> HealthIssueDetail
+
+    attr_reader status: Integer?
+    attr_reader host: String?
+    attr_reader domain: String?
+    attr_reader checked_at: String?
+    attr_reader failures: Integer?
+    attr_reader at: String?
+    attr_reader used: Integer?
+    attr_reader limit: Integer?
+    attr_reader before: Integer?
+  end
+
+  class HealthFix < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> HealthFix
+    def self.new: (action: String, label: String, url: String, ?raw: Hash[String, untyped]?) -> HealthFix
+    def initialize: (action: String, label: String, url: String, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> HealthFix
+
+    attr_reader action: String
+    attr_reader label: String
+    attr_reader url: String
+  end
+
+  class HealthIssue < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> HealthIssue
+    def self.new: (code_id: String, title: String?, short_link: String, type: String, reason: String, severity: String, message: String, scans30d: Integer?, detail: HealthIssueDetail, fix: HealthFix, ?raw: Hash[String, untyped]?) -> HealthIssue
+    def initialize: (code_id: String, title: String?, short_link: String, type: String, reason: String, severity: String, message: String, scans30d: Integer?, detail: HealthIssueDetail, fix: HealthFix, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> HealthIssue
+
+    attr_reader code_id: String
+    attr_reader title: String?
+    attr_reader short_link: String
+    attr_reader type: String
+    attr_reader reason: String
+    attr_reader severity: String
+    attr_reader message: String
+    attr_reader scans30d: Integer?
+    attr_reader detail: HealthIssueDetail
+    attr_reader fix: HealthFix
+  end
+
+  class PausedCode < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> PausedCode
+    def self.new: (code_id: String, title: String?, short_link: String, scans30d: Integer?, ?raw: Hash[String, untyped]?) -> PausedCode
+    def initialize: (code_id: String, title: String?, short_link: String, scans30d: Integer?, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> PausedCode
+
+    attr_reader code_id: String
+    attr_reader title: String?
+    attr_reader short_link: String
+    attr_reader scans30d: Integer?
+  end
+
+  class HealthReport < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> HealthReport
+    def self.new: (generated_at: String, total: Integer, url: String, summary: HealthSummary, issues: Array[HealthIssue], paused: Array[PausedCode], ?raw: Hash[String, untyped]?) -> HealthReport
+    def initialize: (generated_at: String, total: Integer, url: String, summary: HealthSummary, issues: Array[HealthIssue], paused: Array[PausedCode], ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> HealthReport
+
+    attr_reader generated_at: String
+    attr_reader total: Integer
+    attr_reader url: String
+    attr_reader summary: HealthSummary
+    attr_reader issues: Array[HealthIssue]
+    attr_reader paused: Array[PausedCode]
+  end
+
   class PathAlias < Data
     include Model
     extend Model::ClassMethods

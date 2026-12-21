@@ -28,12 +28,15 @@ import {
   mcpResourceFor,
   resourceMetadataUrl,
 } from "@/lib/oauth-metadata";
+import { CHECK_CODE_HEALTH_LISTED } from "./held";
 
 /** The tools that act on the signed-in person's workspace. */
 export const SIGN_IN_MCP_TOOLS = [
   "create_dynamic_code",
   "list_codes",
   "get_code_stats",
+  // Held until the MCP listing review clears (./held.ts).
+  ...(CHECK_CODE_HEALTH_LISTED ? (["check_code_health"] as const) : []),
   "update_code_destination",
 ] as const;
 export type SignInMcpTool = (typeof SIGN_IN_MCP_TOOLS)[number];

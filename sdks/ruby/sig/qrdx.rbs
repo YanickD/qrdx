@@ -333,6 +333,8 @@ module Qrdx
 
     def scans: (String id, ?range: String?, ?limit: Integer?, ?before: String?) -> ScanAnalytics
 
+    def health: (?type: String?, ?severity: String?, ?limit: Integer?) -> HealthReport
+
     def each_scan_event: (String id, ?range: String?, ?page_size: Integer) { (ScanEvent) -> void } -> void
                        | (String id, ?range: String?, ?page_size: Integer) -> Enumerator[ScanEvent, void]
 
