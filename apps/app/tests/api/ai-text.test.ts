@@ -243,7 +243,7 @@ describe("POST /api/generate-qr-theme", () => {
     expect(design?.body.providerOptions).toEqual({
       gateway: { disallowPromptTraining: true, only: ["google", "vertex"] },
       google: {
-        thinkingConfig: { includeThoughts: false, thinkingBudget: 128 },
+        thinkingConfig: { includeThoughts: false, thinkingLevel: "minimal" },
       },
     });
     expect(design?.body.responseFormat).toMatchObject({ type: "json" });
