@@ -261,6 +261,27 @@ describe("a code with a link preview", () => {
   });
 });
 
+describe("the shared link behind a rewrite", () => {
+  it("names the custom domain the visitor asked for, from the forwarded host", async () => {
+    seedCode({ domainId: "dom_1", slugScope: "dom_1", passwordHash: "$2a$10$abcdefghijklmnopqrstuv" });
+    const response = await visit(SLACK, {
+      url: "http://localhost:3000/q/Menu123",
+      headers: {
+        "x-qrdx-custom-domain": "dom_1",
+        "x-forwarded-host": "links.cafe.example",
+        "x-forwarded-proto": "https",
+      },
+    });
+    const html = await response.text();
+    expect(html).toContain(
+      `<meta property="og:url" content="https://links.cafe.example/Menu123">`,
+    );
+    expect(html).toContain(
+      `<meta property="og:site_name" content="links.cafe.example">`,
+    );
+  });
+});
+
 describe("a code without a link preview", () => {
   it("redirects link-preview bots as before, without a scan", async () => {
     seedCode({ linkPreview: null });

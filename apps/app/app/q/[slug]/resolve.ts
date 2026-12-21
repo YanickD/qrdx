@@ -145,11 +145,27 @@ async function scanStatusPage(
  * rewrites (proxy.ts) added /q, /gs1 or /path-alias in front of its path.
  */
 function sharedLinkUrl(request: NextRequest, onCustomDomain: boolean): string {
-  const { origin, pathname } = request.nextUrl;
+  const { pathname } = request.nextUrl;
   const path = onCustomDomain
     ? pathname.replace(/^\/(?:q|gs1|path-alias)(?=\/)/, "")
     : pathname;
-  return `${origin}${path}`;
+  return `${sharedOrigin(request)}${path}`;
+}
+
+/**
+ * The origin the visitor asked for. After proxy.ts rewrites a custom
+ * domain's link, `nextUrl` may carry the app's own host, so the request's
+ * host header (as forwarded) wins.
+ */
+function sharedOrigin(request: NextRequest): string {
+  const host =
+    request.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
+    request.headers.get("host") ||
+    request.nextUrl.host;
+  const protocol =
+    request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ||
+    request.nextUrl.protocol.replace(/:$/, "");
+  return `${protocol}://${host}`;
 }
 
 /** The destination's host without "www.", or null when it isn't a URL. */
@@ -186,7 +202,7 @@ async function linkPreviewResponse(
   return linkPreviewPage({
     preview,
     url,
-    siteName: shownHost ?? request.nextUrl.host,
+    siteName: shownHost ?? new URL(url).host,
   });
 }
 
