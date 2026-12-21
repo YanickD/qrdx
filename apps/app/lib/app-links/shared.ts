@@ -39,7 +39,7 @@ const fingerprintSchema = z
     if (!normalized) {
       ctx.addIssue({
         code: "custom",
-        message: `${value.slice(0, 20)}… isn't a SHA-256 certificate fingerprint (64 hex digits)`,
+        message: `${value.length > 20 ? `${value.slice(0, 20)}…` : value} isn't a SHA-256 certificate fingerprint (64 hex digits)`,
       });
       return z.NEVER;
     }
