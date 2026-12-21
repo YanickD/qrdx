@@ -35,6 +35,7 @@ import {
   smoothLathe,
   spacedDarks,
 } from "./organic-solids";
+import { CLOSE_FRAMING, framedClose } from "./organic-view";
 import { paintTexture } from "./parts";
 import type { SceneDefinition } from "./types";
 
@@ -737,12 +738,15 @@ const build = festiveScene<PongalId, PongalLook>({
   },
 });
 
-/** The scene: calm light and one soft shadow, a fire and steam, a quick soft turn. */
-export const pongal: SceneDefinition = {
-  id: "pongal",
-  limits: { maxW: 1, maxH: 1 },
-  angled: ORGANIC_VIEW,
-  ...ORGANIC_LIGHT,
-  hero: ORGANIC_HERO,
-  build,
-};
+/** The scene: calm light and one soft shadow, a fire and steam, a quick soft turn, seen closer and from higher than the other organic scenes (organic-view.ts). */
+export const pongal: SceneDefinition = framedClose(
+  {
+    id: "pongal",
+    limits: { maxW: 1, maxH: 1 },
+    angled: ORGANIC_VIEW,
+    ...ORGANIC_LIGHT,
+    hero: ORGANIC_HERO,
+    build,
+  },
+  CLOSE_FRAMING,
+);
