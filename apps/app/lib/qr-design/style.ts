@@ -152,13 +152,24 @@ const strict: Builders = {
 /*
  * Models don't reliably keep to regex patterns or length limits in
  * structured output (Gemini once wrote an explanation inside a color). The
- * designer gets plain strings and numbers, and sanitizeDesignStyle makes its
- * answer valid before the strict schema checks it. Its look numbers are
- * whole percents (a dot size of 90, an opacity of 25): asked for a fraction,
- * Gemini repeated digits until it ran out of tokens (0.2522564478…).
+ * designer's answer is checked as plain strings and numbers, and
+ * sanitizeDesignStyle makes it valid before the strict schema checks it. Its
+ * look numbers are whole percents (a dot size of 90, an opacity of 25):
+ * asked for a fraction, Gemini repeated digits until it ran out of tokens
+ * (0.2522564478…).
+ *
+ * Colors also carry a pattern and a length in the JSON Schema the model is
+ * sent (metadata, so the answer's own check stays as loose): Gemini 3 Flash
+ * decodes to them. Without them, about 1 in 4 first designs with a frame
+ * label went on writing its checklist inside frame.textColor after
+ * "#FFFFFF" until the output cap.
  */
 const loose: Builders = {
-  hex: (description) => z.string().describe(`${description}, exactly #RRGGBB`),
+  hex: (description) =>
+    z
+      .string()
+      .describe(`${description}, exactly #RRGGBB`)
+      .meta({ pattern: HEX_COLOR.source, maxLength: 7 }),
   label: (description) => z.string().describe(description),
   num: (min, max, description) =>
     z
