@@ -135,10 +135,17 @@ export const AI_MODELS: { [T in AITextTask]: AIModelChoice } & {
   art: GPT_IMAGE_2,
 };
 
-/** Text-call options each model creator's provider reads. */
+/**
+ * Text-call options each model creator's provider reads.
+ *
+ * Google: every Google text task is on Gemini 3, which takes a thinking
+ * level (a Gemini 2.5 model would need `thinkingBudget` instead). The
+ * 128-token `thinkingBudget` sent before wasn't kept to: most theme designer
+ * calls reasoned 0 tokens, but one reasoned 1,437 and stopped at the
+ * 1,500-token output cap with 47 tokens of answer.
+ */
 const TEXT_OPTIONS: Record<string, ProviderOptionValues> = {
-  // A short reasoning budget: the theme tool streams one small JSON object.
-  google: { thinkingConfig: { includeThoughts: false, thinkingBudget: 128 } },
+  google: { thinkingConfig: { includeThoughts: false, thinkingLevel: "minimal" } },
 };
 
 /** "anthropic" for "anthropic/claude-haiku-5.5". */
