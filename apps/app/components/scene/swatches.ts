@@ -202,9 +202,6 @@ export const SWATCHES: Record<
     earth: ["#9e3a16", "#f7f1e3", "#ffffff"],
     indigo: ["#263e92", "#f7f1e3", "#f4c82a"],
     leaf: ["#1a6636", "#f7f1e3", "#f4c82a"],
-    plum: ["#7e2672", "#f7f1e3", "#f4c82a"],
-    teal: ["#12626e", "#f7f1e3", "#f29a1e"],
-    saffron: ["#a4420e", "#f7f1e3", "#ffffff"],
   },
   punjab: {
     soil: ["#864e12", "#f7f1e3", "#ffe03a"],

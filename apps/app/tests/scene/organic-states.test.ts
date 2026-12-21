@@ -9,6 +9,7 @@ import { GOA_IDS } from "@/components/scene/scenes/goa";
 import { GUJARAT_IDS } from "@/components/scene/scenes/gujarat";
 import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
 import { RAJASTHAN_IDS } from "@/components/scene/scenes/rajasthan";
+import { TAMIL_NADU_IDS } from "@/components/scene/scenes/tamil-nadu";
 
 // The scenes paint their textures on canvases; in node a blank one will do,
 // since this test only reads where the cards and pieces are.
@@ -33,7 +34,7 @@ const REACH = 1.5;
  * draws on the short link (226 pads, flowers, leaves and tufts by the
  * backwaters, 416 shrubs, stones and leaves round the hill fort, 28
  * shells and stones on the beach, 574 tufts, bushes and leaves round the
- * stepwell), so a set
+ * stepwell, 16 marigolds on the kolam), so a set
  * gone missing drops below it.
  */
 const STATES = [
@@ -41,6 +42,7 @@ const STATES = [
   { id: "rajasthan", looks: RAJASTHAN_IDS, fewest: 330 },
   { id: "goa", looks: GOA_IDS, fewest: 22 },
   { id: "gujarat", looks: GUJARAT_IDS, fewest: 460 },
+  { id: "tamil-nadu", looks: TAMIL_NADU_IDS, fewest: 13 },
 ] as const;
 
 for (const { id, looks, fewest } of STATES) {

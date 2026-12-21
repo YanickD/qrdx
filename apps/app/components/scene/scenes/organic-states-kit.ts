@@ -1825,3 +1825,56 @@ export function soilTexture(): THREE.CanvasTexture {
     }),
   );
 }
+
+// ---- Floor pictures
+
+/**
+ * A picture lying flat on the floor (a kolam, an alpana): a square (or
+ * `width` by `depth`) at (`x`, `y`, `z`) with `map` stretched over it once,
+ * drawn after the sheets under it. It lies over light modules too, so it
+ * fades as the code turns (`turn(t)`), the way the water sheets do.
+ */
+export function floorPicture({
+  depth,
+  map,
+  width,
+  x,
+  y,
+  z,
+}: {
+  depth?: number;
+  map: THREE.Texture;
+  width: number;
+  x: number;
+  y: number;
+  z: number;
+}): {
+  material: THREE.MeshStandardMaterial;
+  mesh: THREE.Mesh;
+  turn: (t: number) => void;
+} {
+  const material = new THREE.MeshStandardMaterial({
+    depthWrite: false,
+    map,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    roughness: 0.9,
+    transparent: true,
+  });
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(width, depth ?? width).rotateX(-Math.PI / 2),
+    material,
+  );
+  mesh.position.set(x, y, z);
+  mesh.receiveShadow = true;
+  mesh.renderOrder = 1;
+  return {
+    material,
+    mesh,
+    turn(t) {
+      const left = 1 - smoothStep(0.08, 0.45, t);
+      material.opacity = left;
+      mesh.visible = left > 0.01;
+    },
+  };
+}
