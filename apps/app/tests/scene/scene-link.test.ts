@@ -371,6 +371,7 @@ describe("the combination in the query", () => {
       "flowers",
       "village",
       "cake",
+      "lighthouse",
       "samosa",
       "pizza",
       "diwali",
@@ -389,7 +390,11 @@ describe("the combination in the query", () => {
       "lunar",
       "halloween",
       "wedding",
+      "balloons",
       "monsoon",
+      "beach",
+      "sunflower",
+      "lotus",
       "cactus",
       "banyan",
       "rajasthan",
@@ -401,11 +406,16 @@ describe("the combination in the query", () => {
       "sikkim-tea",
       "himachal",
       "west-bengal",
+      "carousel",
+      "hot-air-balloons",
+      "castle",
+      "rocket",
+      "treasure-island",
       "seasons",
     ]);
     // Their own looks: 3 each, 4 seasons
     const choices = weather.map((id) => HERO_CHOICES[id].colours.length);
-    expect(choices).toEqual([...new Array(33).fill(3), 4]);
+    expect(choices).toEqual([...new Array(43).fill(3), 4]);
     // Every other scene: 6 palettes, 3 frames, 3 lights, 5 skies, 6 backdrops.
     // A plain one: 6 palettes, 1 frame, 6 backdrops.
     // One in the organic look brings its own weather and offers its own
@@ -413,7 +423,7 @@ describe("the combination in the query", () => {
     expect(COMBINATION_COUNT).toBe(
       (HERO_IDS.length - plain - weather.length) * 6 * 3 * 3 * 5 * 6 +
         plain * 6 * 6 +
-        (33 * 3 + 4) * 6,
+        (43 * 3 + 4) * 6,
     );
   });
 });

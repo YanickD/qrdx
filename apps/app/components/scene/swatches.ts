@@ -27,12 +27,10 @@ export const SWATCHES: Record<
   },
   lighthouse: {
     classic: ["#1c4882", "#f7f1e3", "#c82428"],
-    teal: ["#125e6a", "#f7f1e3", "#c82a24"],
-    navy: ["#2a327a", "#f7f1e3", "#1e368a"],
-    sunset: ["#7a2a5a", "#f7f1e3", "#d85a14"],
-    sage: ["#2e6048", "#f7f1e3", "#2a5e3e"],
-    storm: ["#2c3a5c", "#f7f1e3", "#2a2c36"],
+    teal: ["#125e6a", "#f7f1e3", "#1c8684"],
+    sunset: ["#2a2a62", "#f7f1e3", "#e4683c"],
   },
+
   samosa: {
     brass: ["#66420f", "#f7f1e3", "#1f4a1c"],
     chutney: ["#24461f", "#f7f1e3", "#5a1c10"],
@@ -132,13 +130,11 @@ export const SWATCHES: Record<
     ivory: ["#866216", "#f7f1e3", "#e8c870"],
   },
   balloons: {
-    candy: ["#a81a44", "#f7f1e3", "#2452d0"],
-    ocean: ["#1a4e96", "#f7f1e3", "#d0223a"],
-    citrus: ["#a0560a", "#f7f1e3", "#7a32c8"],
-    grape: ["#5a2a9a", "#f7f1e3", "#ffeca0"],
-    mint: ["#12705a", "#f7f1e3", "#d0223a"],
-    midnight: ["#2a2e72", "#f7f1e3", "#ffeca0"],
+    candy: ["#a81a44", "#f7f1e3", "#ffc82e"],
+    ocean: ["#1a4e96", "#f7f1e3", "#3ac8c4"],
+    citrus: ["#a0560a", "#f7f1e3", "#9ad83a"],
   },
+
   monsoon: {
     rain: ["#1a5236", "#f7f1e3", "#8ea8ba"],
     emerald: ["#0e5a3e", "#f7f1e3", "#52bc52"],
@@ -147,27 +143,21 @@ export const SWATCHES: Record<
   beach: {
     lagoon: ["#12566c", "#f7f1e3", "#c82424"],
     coral: ["#862828", "#f7f1e3", "#1a5a8a"],
-    sunset: ["#863a10", "#f7f1e3", "#8a1e5a"],
-    palm: ["#1a562e", "#f7f1e3", "#c82424"],
     deep: ["#172e74", "#f7f1e3", "#f0c01e"],
-    dusk: ["#482266", "#f7f1e3", "#b0520a"],
   },
+
   sunflower: {
     meadow: ["#1e5622", "#f7f1e3", "#ffdc3a"],
     gold: ["#7a4a0c", "#f7f1e3", "#ffdc3a"],
-    flame: ["#882612", "#f7f1e3", "#ffdc3a"],
-    cocoa: ["#46281a", "#f7f1e3", "#ffdc3a"],
     sky: ["#174474", "#f7f1e3", "#ffdc3a"],
-    dusk: ["#46226a", "#f7f1e3", "#ffdc3a"],
   },
+
   lotus: {
-    teal: ["#15606e", "#f7f1e3", "#ffa4c4"],
-    jade: ["#1e6a52", "#f7f1e3", "#b82a5a"],
-    lagoon: ["#1b4f8c", "#f7f1e3", "#ffb4a4"],
-    dusk: ["#44388a", "#f7f1e3", "#ffb0d8"],
-    moss: ["#465e2c", "#f7f1e3", "#ffc8a0"],
-    ink: ["#222f44", "#f7f1e3", "#ff9cb8"],
+    teal: ["#15606e", "#f7f1e3", "#f26a9c"],
+    jade: ["#1e6a52", "#f7f1e3", "#c82a5e"],
+    dusk: ["#44388a", "#f7f1e3", "#e07ac8"],
   },
+
   cactus: {
     desert: ["#7a3c18", "#f7f1e3", "#2e8a42"],
     sage: ["#2c5236", "#f7f1e3", "#ff7ab0"],
@@ -280,45 +270,35 @@ export const SWATCHES: Record<
     dusk: ["#7a308e", "#f7f1e3", "#ffe26a"],
   },
   carousel: {
-    plum: ["#7a308e", "#f7f1e3", "#d82622"],
-    ruby: ["#a2263a", "#f7f1e3", "#2ec0b4"],
-    night: ["#243a7e", "#f7f1e3", "#d82622"],
-    meadow: ["#166242", "#f7f1e3", "#d82622"],
-    lagoon: ["#12626e", "#f7f1e3", "#d82622"],
-    toffee: ["#9a4a0e", "#f7f1e3", "#2ec0b4"],
+    ruby: ["#b02a30", "#f7f1e3", "#f0c040"],
+    lagoon: ["#12626e", "#f7f1e3", "#f0c040"],
+    plum: ["#7a308e", "#f7f1e3", "#f0c040"],
   },
+
   "hot-air-balloons": {
-    meadow: ["#166242", "#f7f1e3", "#e02a22"],
-    sky: ["#243a7e", "#f7f1e3", "#ffc81e"],
-    dawn: ["#9a2a56", "#f7f1e3", "#ffc81e"],
-    harvest: ["#9a4a0e", "#f7f1e3", "#2e7ae0"],
-    dusk: ["#7a308e", "#f7f1e3", "#ffc81e"],
-    lake: ["#12626e", "#f7f1e3", "#e02a22"],
+    sky: ["#1e4a96", "#f7f1e3", "#ffc82e"],
+    dawn: ["#a8224e", "#f7f1e3", "#ffa83a"],
+    harvest: ["#9a4a0e", "#f7f1e3", "#3a8a4a"],
   },
+
   castle: {
-    moss: ["#166242", "#f7f1e3", "#d83a2e"],
     royal: ["#243a7e", "#f7f1e3", "#d83a2e"],
     rose: ["#9a2a56", "#f7f1e3", "#3a62d0"],
-    amber: ["#9a4a0e", "#f7f1e3", "#3a62d0"],
-    plum: ["#7a308e", "#f7f1e3", "#d83a2e"],
     teal: ["#12626e", "#f7f1e3", "#8e4ad0"],
   },
+
   rocket: {
     night: ["#243a7e", "#f7f1e3", "#dc3228"],
-    steel: ["#12626e", "#f7f1e3", "#f27a1e"],
     mars: ["#9a4a0e", "#f7f1e3", "#3262d8"],
     nebula: ["#7a308e", "#f7f1e3", "#f27a1e"],
-    ember: ["#a2263a", "#f7f1e3", "#3262d8"],
-    field: ["#166242", "#f7f1e3", "#dc3228"],
   },
+
   "treasure-island": {
     lagoon: ["#12626e", "#f7f1e3", "#f6b81a"],
     ocean: ["#243a7e", "#f7f1e3", "#f6b81a"],
-    jungle: ["#166242", "#f7f1e3", "#f6b81a"],
-    rum: ["#9a4a0e", "#f7f1e3", "#b8def8"],
     sunset: ["#9a2a56", "#f7f1e3", "#f6b81a"],
-    dusk: ["#7a308e", "#f7f1e3", "#f6b81a"],
   },
+
   seasons: {
     spring: ["#a02456", "#f7f1e3", "#f4a6c2"],
     summer: ["#1e6e3c", "#f7f1e3", "#86c24a"],

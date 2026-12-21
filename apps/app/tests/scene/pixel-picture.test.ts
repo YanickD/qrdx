@@ -5,17 +5,10 @@ import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
-import { balloonsSubject } from "@/components/scene/scenes/balloons";
-import { beachSubject } from "@/components/scene/scenes/beach";
 import { bengaluruSubject } from "@/components/scene/scenes/bengaluru";
-import { carouselSubject } from "@/components/scene/scenes/carousel";
-import { castleSubject } from "@/components/scene/scenes/castle";
 import { delhiSubject } from "@/components/scene/scenes/delhi";
-import { hotAirBalloonsSubject } from "@/components/scene/scenes/hot-air-balloons";
 import { jaipurSubject } from "@/components/scene/scenes/jaipur";
-import { lighthouseSubject } from "@/components/scene/scenes/lighthouse";
 import { londonSubject } from "@/components/scene/scenes/london";
-import { lotusSubject } from "@/components/scene/scenes/lotus";
 import { mumbaiSubject } from "@/components/scene/scenes/mumbai";
 import { newYorkSubject } from "@/components/scene/scenes/new-york";
 import { parisSubject } from "@/components/scene/scenes/paris";
@@ -23,10 +16,7 @@ import {
   type PixelSubject,
   pixelPicture,
 } from "@/components/scene/scenes/pixel-kit";
-import { rocketSubject } from "@/components/scene/scenes/rocket";
-import { sunflowerSubject } from "@/components/scene/scenes/sunflower";
 import { tokyoSubject } from "@/components/scene/scenes/tokyo";
-import { treasureIslandSubject } from "@/components/scene/scenes/treasure-island";
 
 // The scenes paint textures on canvases; in node a blank canvas will do.
 beforeAll(() => {
@@ -36,11 +26,6 @@ beforeAll(() => {
 });
 
 const SUBJECTS: PixelSubject[] = [
-  lotusSubject,
-  lighthouseSubject,
-  balloonsSubject,
-  beachSubject,
-  sunflowerSubject,
   bengaluruSubject,
   delhiSubject,
   mumbaiSubject,
@@ -49,11 +34,6 @@ const SUBJECTS: PixelSubject[] = [
   newYorkSubject,
   tokyoSubject,
   londonSubject,
-  carouselSubject,
-  hotAirBalloonsSubject,
-  castleSubject,
-  rocketSubject,
-  treasureIslandSubject,
 ];
 
 const LINKS = [
