@@ -45,7 +45,7 @@ describe("runBatch", () => {
       check: async (item) => {
         running += 1;
         most = Math.max(most, running);
-        log.push(`${item.url}@${time.now()}`);
+        log.push(`${new URL(item.url).host}@${time.now()}`);
         await Promise.resolve();
         running -= 1;
         return ok;
@@ -54,7 +54,7 @@ describe("runBatch", () => {
     });
     expect(summary).toEqual({ checked: 3, failed: 0, left: 0 });
     const aTimes = log
-      .filter((line) => line.startsWith("https://a.test"))
+      .filter((line) => line.split("@")[0] === "a.test")
       .map((line) => Number(line.split("@")[1]));
     expect(
       (aTimes[1] as number) - (aTimes[0] as number),
