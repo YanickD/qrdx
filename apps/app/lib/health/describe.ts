@@ -65,7 +65,6 @@ export function describeIssue(
     iso ? relativeTime(iso, now, locale) : "";
   const reason = t(`reasons.${issue.reason}`, {
     status: detail.status ?? 0,
-    host: detail.host ?? "",
     domain: detail.domain ?? "",
     at: when(detail.at),
     used: detail.used ?? 0,
