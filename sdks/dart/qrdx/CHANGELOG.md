@@ -1,3 +1,7 @@
+## Unreleased
+
+- `QrdxClient.getCodeHealth` (`GET /health`): the workspace's live codes that won't work for someone scanning them, as a `QrdxHealthReport` (`summary`, `total`, `issues` as `QrdxHealthIssue`, `paused` as `QrdxPausedCode`, `url`). Each issue has its `type`, `reason`, `severity`, `message`, `scans30d` and `fix`, the dashboard link that fixes it. `QrdxClient` now covers 31 operations.
+
 ## 0.0.1
 
 First release.

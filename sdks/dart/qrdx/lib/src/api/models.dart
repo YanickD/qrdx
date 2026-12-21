@@ -277,6 +277,133 @@ class QrdxScanAnalytics extends QrdxModel {
       ];
 }
 
+/// The workspace's live codes that won't work for someone scanning them
+/// ([QrdxClient.getCodeHealth], `GET /health`): what the dashboard's Health
+/// page shows.
+class QrdxHealthReport extends QrdxModel {
+  /// A report from its JSON.
+  QrdxHealthReport(super.json);
+
+  /// When the report was made.
+  DateTime get generatedAt => _date('generatedAt')!;
+
+  /// The workspace's codes and issues, counted.
+  QrdxHealthSummary get summary =>
+      QrdxHealthSummary((json['summary']! as Map).cast<String, Object?>());
+
+  /// Issues matching `type` and `severity`, before `limit`.
+  int get total => _int('total');
+
+  /// The issues, the worst first, then the most scanned in 30 days.
+  List<QrdxHealthIssue> get issues => [
+        for (final item in json['issues']! as List)
+          QrdxHealthIssue((item as Map).cast<String, Object?>()),
+      ];
+
+  /// Codes paused by their owner: listed, never counted as issues.
+  List<QrdxPausedCode> get paused => [
+        for (final item in json['paused']! as List)
+          QrdxPausedCode((item as Map).cast<String, Object?>()),
+      ];
+
+  /// The workspace's Health page.
+  String get url => _string('url');
+}
+
+/// The counts at the top of a [QrdxHealthReport].
+class QrdxHealthSummary extends QrdxModel {
+  /// A summary from its JSON.
+  QrdxHealthSummary(super.json);
+
+  /// Live codes, paused ones left out.
+  int get codes => _int('codes');
+
+  /// Of those, codes without any issue.
+  int get healthy => _int('healthy');
+
+  /// [healthy] / [codes], 1 when there are none.
+  double get healthyShare => (json['healthyShare']! as num).toDouble();
+
+  /// Issues by severity (`critical`, `warning`, `review`), before any filter.
+  Map<String, int> get issues => {
+        for (final entry in (json['issues']! as Map).entries)
+          entry.key as String: (entry.value as num).toInt(),
+      };
+
+  /// Codes paused by their owner.
+  int get paused => _int('paused');
+
+  /// How far QRdx's destination checks have got: `available` (false on a
+  /// server whose database doesn't have them yet), `checked`, `unchecked`
+  /// and `lastCheckedAt`.
+  Map<String, Object?> get destinations =>
+      (json['destinations']! as Map).cast<String, Object?>();
+}
+
+/// One reason a code won't work for someone scanning it.
+class QrdxHealthIssue extends QrdxModel {
+  /// An issue from its JSON.
+  QrdxHealthIssue(super.json);
+
+  /// The code's id.
+  String get codeId => _string('codeId');
+
+  /// The code's title, or null.
+  String? get title => _stringOrNull('title');
+
+  /// The link the printed code holds.
+  String get shortLink => _string('shortLink');
+
+  /// What the issue is about: `destination`, `domain`, `page`, `schedule`,
+  /// `scan-limit` or `traffic` (scans that suddenly stopped).
+  String get type => _string('type');
+
+  /// The exact reason, such as `not-found`, `dns`, `expired` or
+  /// `scans-stopped`; [message] says it in a sentence.
+  String get reason => _string('reason');
+
+  /// `critical` (scanners get an error or the fallback now), `warning` (will
+  /// break soon, or may be broken) or `review` (worth a look).
+  String get severity => _string('severity');
+
+  /// The reason in one English sentence.
+  String get message => _string('message');
+
+  /// The facts behind the reason (`status`, `host`, `domain`, `checkedAt`,
+  /// `failures`, `at`, `used`, `limit`, `before`); which ones depends on it.
+  Map<String, Object?> get detail =>
+      (json['detail']! as Map).cast<String, Object?>();
+
+  /// Scans in the last 30 days, or null while the code is frozen over Free's
+  /// limit (its scans are recorded, seeing them needs an upgrade).
+  int? get scans30d => (json['scans30d'] as num?)?.toInt();
+
+  /// Where it's fixed in the QRdx dashboard: `action`, `label` (the button's
+  /// words) and `url`.
+  Map<String, Object?> get fix => (json['fix']! as Map).cast<String, Object?>();
+
+  /// The dashboard link that fixes it.
+  String get fixUrl => fix['url']! as String;
+}
+
+/// A code its owner paused, in [QrdxHealthReport.paused].
+class QrdxPausedCode extends QrdxModel {
+  /// A paused code from its JSON.
+  QrdxPausedCode(super.json);
+
+  /// The code's id.
+  String get codeId => _string('codeId');
+
+  /// The code's title, or null.
+  String? get title => _stringOrNull('title');
+
+  /// The link the printed code holds.
+  String get shortLink => _string('shortLink');
+
+  /// Scans in the last 30 days, or null while the code is frozen.
+  int? get scans30d => (json['scans30d'] as num?)?.toInt();
+}
+
 /// An old link that keeps working for a code on a custom domain.
 class QrdxPathAlias extends QrdxModel {
   /// A path alias from its JSON.

@@ -78,6 +78,13 @@ void main() {
     expect(scans.total, greaterThanOrEqualTo(0));
     expect(log.last.request.url.queryParameters['range'], '30d');
 
+    final health = await client.getCodeHealth(
+        type: 'destination', severity: 'critical', limit: 20);
+    expect(health.issues.first.fixUrl, startsWith('https://'));
+    expect(log.last.request.url.path, '/v1/health');
+    expect(log.last.request.url.queryParameters,
+        {'type': 'destination', 'severity': 'critical', 'limit': '20'});
+
     final aliases = await client.listCodeAliases(created.id);
     expect(aliases.first.path, startsWith('/'));
     final alias = await client.addCodeAlias(created.id, '/r/abc');
@@ -149,7 +156,7 @@ void main() {
 
     final called = {for (final r in log) r.operation.id};
     final all = {for (final op in operations) op.id};
-    expect(all, hasLength(30));
+    expect(all, hasLength(31));
     expect(called, all,
         reason: 'operations not called: ${all.difference(called)}');
     for (final r in log) {
@@ -257,6 +264,56 @@ void main() {
     final ids = await paged.listAllCodes(pageSize: 2).map((c) => c.id).toList();
     expect(ids, ['c0', 'c1', 'c2', 'c3', 'c4']);
     expect(served, 3);
+  });
+
+  test('getCodeHealth reads the report with every getter', () async {
+    final report = await client.getCodeHealth();
+    expect(log.last.request.url.queryParameters, isEmpty);
+    final schemas =
+        (openApi['components']! as Map)['schemas']! as Map<String, Object?>;
+    Set<String> keys(Object? schema) =>
+        ((schema! as Map)['properties']! as Map).keys.cast<String>().toSet();
+    final reportSchema = schemas['HealthReport']! as Map;
+    final reportProperties = reportSchema['properties']! as Map;
+    // The example the mock answers with has every field of the schema
+    expect(report.json.keys.toSet(), keys(reportSchema));
+    expect(report.summary.json.keys.toSet(), keys(reportProperties['summary']));
+    expect(report.issues.first.json.keys.toSet(), keys(schemas['HealthIssue']));
+    expect(report.generatedAt.isUtc, isTrue);
+    expect(report.total, greaterThanOrEqualTo(report.issues.length));
+    expect(report.paused, isA<List<QrdxPausedCode>>());
+    expect(report.url, endsWith('/health'));
+    final summary = report.summary;
+    expect(summary.healthy, lessThanOrEqualTo(summary.codes));
+    expect(summary.healthyShare, inInclusiveRange(0, 1));
+    expect(summary.issues.keys.toSet(), {'critical', 'warning', 'review'});
+    expect(summary.paused, isA<int>());
+    expect(summary.destinations['available'], isA<bool>());
+    final issue = report.issues.first;
+    expect(issue.codeId, isNotEmpty);
+    expect(issue.title, anyOf(isNull, isA<String>()));
+    expect(issue.shortLink, startsWith('https://'));
+    final issueSchema =
+        (schemas['HealthIssue']! as Map)['properties']! as Map<String, Object?>;
+    List<Object?> enumOf(String name) =>
+        (issueSchema[name]! as Map)['enum']! as List<Object?>;
+    expect(enumOf('type'), contains(issue.type));
+    expect(enumOf('reason'), contains(issue.reason));
+    expect(enumOf('severity'), contains(issue.severity));
+    expect(issue.message, isNotEmpty);
+    expect(issue.detail, isA<Map<String, Object?>>());
+    expect(issue.scans30d, anyOf(isNull, isA<int>()));
+    expect(issue.fix['label'], isNotEmpty);
+    final paused = QrdxPausedCode(const {
+      'codeId': 'c1',
+      'title': null,
+      'shortLink': 'https://qrdx.dev/p1',
+      'scans30d': null,
+    });
+    expect(paused.json.keys.toSet(),
+        keys(((reportProperties['paused']! as Map)['items'])));
+    expect([paused.codeId, paused.title, paused.shortLink, paused.scans30d],
+        ['c1', null, 'https://qrdx.dev/p1', null]);
   });
 
   test('keyed operations without a key get a typed 401', () async {
