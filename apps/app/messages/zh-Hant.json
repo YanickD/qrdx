@@ -7308,7 +7308,7 @@
           "link": "連結",
           "hostedPage": "託管頁面",
           "usedLimitPagesValue": "{used, number} / {limit, number} 個頁面（{value}）",
-          "yourPlanIncludesLimitHosted": "你的方案包含 {limit, number} 個託管頁面。現有頁面仍可正常使用。",
+          "yourPlanIncludesLimitHosted": "您的方案包含 {limit, plural, one {# 個託管頁面} other {# 個託管頁面}}。既有頁面仍可正常運作。",
           "upgradeForUnlimited": "升級即可無限使用",
           "nameOptionalOnlyYouSee": "名稱 <span>（選填，僅你自己看得到）</span>",
           "upgrade": "升級",

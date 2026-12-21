@@ -7308,7 +7308,7 @@
           "link": "Tautan",
           "hostedPage": "Halaman yang di-hosting",
           "usedLimitPagesValue": "{used, number} / {limit, number} halaman ({value})",
-          "yourPlanIncludesLimitHosted": "Paket Anda mencakup {limit, number} halaman yang di-hosting. Halaman yang ada tetap berfungsi.",
+          "yourPlanIncludesLimitHosted": "Paket Anda mencakup {limit, plural, other {# halaman yang di-hosting}}. Halaman yang sudah ada tetap berfungsi.",
           "upgradeForUnlimited": "Upgrade untuk tanpa batas",
           "nameOptionalOnlyYouSee": "Nama <span>(opsional, hanya Anda yang melihatnya)</span>",
           "upgrade": "Upgrade",

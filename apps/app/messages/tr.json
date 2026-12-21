@@ -7308,7 +7308,7 @@
           "link": "Bağlantı",
           "hostedPage": "Barındırılan sayfa",
           "usedLimitPagesValue": "{used, number} / {limit, number} sayfa ({value})",
-          "yourPlanIncludesLimitHosted": "Planınız {limit, number} barındırılan sayfa içerir. Mevcut sayfalar çalışmaya devam eder.",
+          "yourPlanIncludesLimitHosted": "Planınız {limit, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} içerir. Mevcut sayfalar çalışmaya devam eder.",
           "upgradeForUnlimited": "Sınırsız için yükseltin",
           "nameOptionalOnlyYouSee": "Ad <span>(isteğe bağlı, yalnızca siz görürsünüz)</span>",
           "upgrade": "Yükselt",
