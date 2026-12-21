@@ -1,5 +1,10 @@
 import "server-only";
 
+import {
+  type AppLinks,
+  normalizeAppLinks,
+  parseAppLinks,
+} from "@/lib/app-links/shared";
 import { customDomain, database as db, qrCode } from "@repo/database";
 import cuid from "cuid";
 import { and, asc, count, eq, inArray, isNull, type SQL } from "drizzle-orm";
@@ -79,6 +84,8 @@ export interface CustomDomainView {
   createdAt: Date;
   /** Dynamic codes that use this domain */
   codeCount: number;
+  /** iOS and Android apps that may open its links (lib/app-links); null = none */
+  appLinks: AppLinks | null;
 }
 
 type DomainRow = typeof customDomain.$inferSelect;
@@ -95,6 +102,7 @@ function toView(row: DomainRow, codeCount: number): CustomDomainView {
     checkedAt: state.checkedAt ? new Date(state.checkedAt) : null,
     createdAt: row.createdAt,
     codeCount,
+    appLinks: parseAppLinks(row.appLinks),
   };
 }
 
@@ -217,6 +225,26 @@ async function findInScope(scope: ActiveScope, id: string): Promise<DomainRow> {
   // Domains outside the scope look exactly like missing ones.
   if (!(row && isInScope(scope, row))) throw notFound();
   return row;
+}
+
+/**
+ * Saves a domain's app links (owners and admins). Served within about a
+ * minute as /.well-known/apple-app-site-association and assetlinks.json.
+ */
+export async function setDomainAppLinks(
+  scope: ActiveScope,
+  id: string,
+  appLinks: AppLinks | null,
+): Promise<CustomDomainView> {
+  assertCanManage(scope);
+  const row = await findInScope(scope, id);
+  const [saved] = await db
+    .update(customDomain)
+    .set({ appLinks: normalizeAppLinks(appLinks) })
+    .where(eq(customDomain.id, row.id))
+    .returning();
+  if (!saved) throw notFound();
+  return toView(saved, (await codeCounts([saved.id])).get(saved.id) ?? 0);
 }
 
 async function deleteRow(id: string) {
