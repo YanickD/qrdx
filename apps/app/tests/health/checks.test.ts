@@ -283,8 +283,12 @@ describe("checkTraffic", () => {
   });
 
   it("leaves quiet codes and codes still scanned alone", () => {
-    expect(checkTraffic(code(), { last7: 0, last30: 3, prior28: 10 })).toBeNull();
-    expect(checkTraffic(code(), { last7: 1, last30: 60, prior28: 60 })).toBeNull();
+    expect(
+      checkTraffic(code(), { last7: 0, last30: 3, prior28: 10 }),
+    ).toBeNull();
+    expect(
+      checkTraffic(code(), { last7: 1, last30: 60, prior28: 60 }),
+    ).toBeNull();
   });
 });
 
@@ -324,9 +328,21 @@ describe("buildHealthReport", () => {
       code({ id: "ok", title: "Fine" }),
       code({ id: "warn", title: "Slow", destinationUrl: "https://slow.test/" }),
       code({ id: "busy", title: "Busy", destinationUrl: "https://gone.test/" }),
-      code({ id: "quiet", title: "Quiet", destinationUrl: "https://gone.test/" }),
-      code({ id: "locked", analyticsLocked: true, destinationUrl: "https://gone.test/" }),
-      code({ id: "paused", pausedAt: NOW, destinationUrl: "https://gone.test/" }),
+      code({
+        id: "quiet",
+        title: "Quiet",
+        destinationUrl: "https://gone.test/",
+      }),
+      code({
+        id: "locked",
+        analyticsLocked: true,
+        destinationUrl: "https://gone.test/",
+      }),
+      code({
+        id: "paused",
+        pausedAt: NOW,
+        destinationUrl: "https://gone.test/",
+      }),
       code({ id: "app", destinationUrl: "tel:+15550100" }),
     ];
     const report = buildHealthReport(
@@ -334,7 +350,10 @@ describe("buildHealthReport", () => {
       context({
         destinations: new Map([
           ["https://example.org/menu", check()],
-          ["https://slow.test/", check({ httpStatus: null, errorKind: "timeout", failures: 1 })],
+          [
+            "https://slow.test/",
+            check({ httpStatus: null, errorKind: "timeout", failures: 1 }),
+          ],
           ["https://gone.test/", check({ httpStatus: 404, failures: 1 })],
         ]),
         scans: new Map([

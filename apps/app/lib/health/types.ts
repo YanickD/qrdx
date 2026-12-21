@@ -54,8 +54,7 @@ export const HEALTH_REASONS = {
   traffic: ["scans-stopped"],
 } as const satisfies Record<HealthIssueType, readonly string[]>;
 
-export type HealthReason =
-  (typeof HEALTH_REASONS)[HealthIssueType][number];
+export type HealthReason = (typeof HEALTH_REASONS)[HealthIssueType][number];
 
 /** Where the fix is: a place that already exists in the app. */
 export const HEALTH_FIXES = [

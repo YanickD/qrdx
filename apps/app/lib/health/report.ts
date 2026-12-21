@@ -60,9 +60,18 @@ async function scanWindows(
   const rows = await db
     .select({
       codeId: qrScan.qrCodeId,
-      last7: sql<number>`count(*) filter (where ${qrScan.scannedAt} >= ${d7})`.mapWith(Number),
-      last30: sql<number>`count(*) filter (where ${qrScan.scannedAt} >= ${d30})`.mapWith(Number),
-      prior28: sql<number>`count(*) filter (where ${qrScan.scannedAt} < ${d7})`.mapWith(Number),
+      last7:
+        sql<number>`count(*) filter (where ${qrScan.scannedAt} >= ${d7})`.mapWith(
+          Number,
+        ),
+      last30:
+        sql<number>`count(*) filter (where ${qrScan.scannedAt} >= ${d30})`.mapWith(
+          Number,
+        ),
+      prior28:
+        sql<number>`count(*) filter (where ${qrScan.scannedAt} < ${d7})`.mapWith(
+          Number,
+        ),
     })
     .from(qrScan)
     .innerJoin(qrCode, eq(qrCode.id, qrScan.qrCodeId))
@@ -178,48 +187,56 @@ export async function loadWorkspaceHealth(
     ),
   ];
 
-  const [scans, pages, domainRows, destinations, tagRows, folders, tags, freeze] =
-    await Promise.all([
-      scanWindows(scope, now),
-      pageStates(pageIds),
-      domainIds.length > 0
-        ? db
-            .select({
-              id: customDomain.id,
-              hostname: customDomain.hostname,
-              verified: customDomain.verified,
-              verification: customDomain.verification,
-            })
-            .from(customDomain)
-            .where(inArray(customDomain.id, domainIds))
-        : Promise.resolve([]),
-      loadDestinationChecks(healthScopeKey(scope)),
-      ids.length > 0
-        ? db
-            .select({ codeId: qrCodeTag.qrCodeId, tagId: qrCodeTag.tagId })
-            .from(qrCodeTag)
-            .where(inArray(qrCodeTag.qrCodeId, ids))
-        : Promise.resolve([]),
-      db
-        .select({ id: folder.id, name: folder.name })
-        .from(folder)
-        .where(
-          scope.organizationId
-            ? eq(folder.organizationId, scope.organizationId)
-            : and(eq(folder.userId, scope.userId), isNull(folder.organizationId)),
-        )
-        .orderBy(asc(folder.name)),
-      db
-        .select({ id: tag.id, name: tag.name, color: tag.color })
-        .from(tag)
-        .where(
-          scope.organizationId
-            ? eq(tag.organizationId, scope.organizationId)
-            : and(eq(tag.userId, scope.userId), isNull(tag.organizationId)),
-        )
-        .orderBy(asc(tag.name)),
-      readFreezeStatus(scope),
-    ]);
+  const [
+    scans,
+    pages,
+    domainRows,
+    destinations,
+    tagRows,
+    folders,
+    tags,
+    freeze,
+  ] = await Promise.all([
+    scanWindows(scope, now),
+    pageStates(pageIds),
+    domainIds.length > 0
+      ? db
+          .select({
+            id: customDomain.id,
+            hostname: customDomain.hostname,
+            verified: customDomain.verified,
+            verification: customDomain.verification,
+          })
+          .from(customDomain)
+          .where(inArray(customDomain.id, domainIds))
+      : Promise.resolve([]),
+    loadDestinationChecks(healthScopeKey(scope)),
+    ids.length > 0
+      ? db
+          .select({ codeId: qrCodeTag.qrCodeId, tagId: qrCodeTag.tagId })
+          .from(qrCodeTag)
+          .where(inArray(qrCodeTag.qrCodeId, ids))
+      : Promise.resolve([]),
+    db
+      .select({ id: folder.id, name: folder.name })
+      .from(folder)
+      .where(
+        scope.organizationId
+          ? eq(folder.organizationId, scope.organizationId)
+          : and(eq(folder.userId, scope.userId), isNull(folder.organizationId)),
+      )
+      .orderBy(asc(folder.name)),
+    db
+      .select({ id: tag.id, name: tag.name, color: tag.color })
+      .from(tag)
+      .where(
+        scope.organizationId
+          ? eq(tag.organizationId, scope.organizationId)
+          : and(eq(tag.userId, scope.userId), isNull(tag.organizationId)),
+      )
+      .orderBy(asc(tag.name)),
+    readFreezeStatus(scope),
+  ]);
 
   const domains = new Map(domainRows.map((row) => [row.id, row]));
   const tagsByCode = new Map<string, string[]>();

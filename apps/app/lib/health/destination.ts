@@ -6,9 +6,9 @@
 
 import { fetchHop as httpFetchHop } from "@/app/api/scan/check/_lib/hop";
 import {
+  type ChainDeps,
   type ChainResult,
   type ChainStop,
-  type ChainDeps,
   resolveChain,
 } from "@/app/api/scan/check/_lib/resolve";
 
@@ -100,7 +100,10 @@ export async function checkDestinationUrl(
     deps.fetchHop = async (hopUrl, timeoutMs) => {
       const left = deadline - now();
       if (left < timeoutMs) clamped = true;
-      return (inner ?? httpFetchHop)(hopUrl, Math.max(1, Math.min(timeoutMs, left)));
+      return (inner ?? httpFetchHop)(
+        hopUrl,
+        Math.max(1, Math.min(timeoutMs, left)),
+      );
     };
   }
   const chain = await resolveChain(start, deps);

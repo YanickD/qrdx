@@ -360,11 +360,15 @@ export function checkCode(code: HealthCode, ctx: HealthContext): HealthIssue[] {
   const schedule = checkSchedule(code, scans, ctx.now);
   const limit = checkScanLimit(code, scans, ctx.now);
   const ended = [schedule, limit].some(
-    (issue) => issue && issue.reason !== "expiring" && issue.reason !== "limit-near",
+    (issue) =>
+      issue && issue.reason !== "expiring" && issue.reason !== "limit-near",
   );
   return [
     checkPage(code, code.pageId ? ctx.pages.get(code.pageId) : undefined),
-    checkDomain(code, code.domainId ? ctx.domains.get(code.domainId) : undefined),
+    checkDomain(
+      code,
+      code.domainId ? ctx.domains.get(code.domainId) : undefined,
+    ),
     checkDestination(code, ctx.destinations?.get(code.destinationUrl)),
     schedule,
     limit,
@@ -445,7 +449,10 @@ export function buildHealthReport<C extends HealthCode>(
       continue;
     }
     live += 1;
-    if (code.kind === "redirect" && isCheckableDestination(code.destinationUrl)) {
+    if (
+      code.kind === "redirect" &&
+      isCheckableDestination(code.destinationUrl)
+    ) {
       destinations.set(
         code.destinationUrl,
         ctx.destinations?.get(code.destinationUrl) ?? null,

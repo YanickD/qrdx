@@ -1,8 +1,8 @@
 "use server";
 
 import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
-import { scheduleWorkerRun } from "@/lib/events/worker-due";
 import { HttpError } from "@/lib/error-response";
+import { scheduleWorkerRun } from "@/lib/events/worker-due";
 import { runWorkspaceHealthChecks } from "@/lib/health/scheduled";
 import { healthScopeKey, requestDestinationChecks } from "@/lib/health/store";
 import { assertCan } from "@/lib/permissions-server";

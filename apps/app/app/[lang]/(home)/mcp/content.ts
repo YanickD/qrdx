@@ -141,7 +141,8 @@ export const MCP_TOOLS: {
   {
     name: "check_code_health",
     title: "Code health",
-    summary: "Which of your codes won't work when scanned, and where to fix each.",
+    summary:
+      "Which of your codes won't work when scanned, and where to fix each.",
     group: "codes",
     description:
       "Lists your live dynamic codes that won't work for someone scanning them: a destination that answers an error, a custom domain that stopped pointing to QRdx, a hosted page that was deleted or never published, a schedule or scan limit that ended. Worst and most scanned first, each with a link to where it's fixed. It changes nothing.",

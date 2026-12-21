@@ -24,7 +24,10 @@ function missingTable(error: unknown): boolean {
   if (!warned) {
     warned = true;
     console.warn(
-      JSON.stringify({ event: "health.table_missing", table: "code_health_check" }),
+      JSON.stringify({
+        event: "health.table_missing",
+        table: "code_health_check",
+      }),
     );
   }
   return true;
@@ -108,9 +111,7 @@ export async function pickDueDestinations({
   now?: Date;
 }): Promise<DueDestination[]> {
   const stale = new Date(now.getTime() - RECHECK_AFTER_MS);
-  const scopeFilter = scopeKey
-    ? sql`and k.scope_key = ${scopeKey}`
-    : sql``;
+  const scopeFilter = scopeKey ? sql`and k.scope_key = ${scopeKey}` : sql``;
   try {
     const result = await db.execute(sql`
       select scope_key, organization_id, user_id, url, requested

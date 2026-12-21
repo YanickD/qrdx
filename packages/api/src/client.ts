@@ -24,6 +24,8 @@ import type {
   CreateConversionInput,
   CreatedHook,
   Deleted,
+  HealthParams,
+  HealthReport,
   Hook,
   HookEvent,
   ListBarcodesParams,
@@ -33,8 +35,6 @@ import type {
   Profile,
   QRImageQueryParams,
   RenderBarcodeBody,
-  HealthParams,
-  HealthReport,
   ScanAnalytics,
   ScanEvent,
   ScanRange,
@@ -387,7 +387,12 @@ export class Codes extends Resource {
     options?: RequestOptions
   ): Promise<HealthReport> {
     return this.send(
-      () => ({ method: "GET", path: "/health", query: { ...params }, read: "data" }),
+      () => ({
+        method: "GET",
+        path: "/health",
+        query: { ...params },
+        read: "data",
+      }),
       options
     );
   }

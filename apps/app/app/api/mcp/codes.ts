@@ -29,9 +29,9 @@ import {
   optionalBearerCaller,
 } from "@/app/api/v1/codes/_lib/api";
 import { HttpError } from "@/lib/error-response";
+import { assertAnalyticsUnlocked } from "@/lib/freeze/server";
 import { healthReportForApi } from "@/lib/health/api";
 import { HEALTH_ISSUE_TYPES, HEALTH_SEVERITIES } from "@/lib/health/types";
-import { assertAnalyticsUnlocked } from "@/lib/freeze/server";
 import { baseUrl } from "@/lib/metadata";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
 import { readLogoDataUrl, resolveLogo } from "@/lib/qr-api/logo";
@@ -673,7 +673,10 @@ export function registerCodeTools(server: McpServer) {
       description:
         "Which of the person's live dynamic QR codes won't work for someone scanning them, the worst and most scanned first: destinations that answer an error or can't be reached (from QRdx's last daily check; this tool never requests them), a custom domain that no longer points to QRdx, a hosted page that was deleted or never published, a schedule or scan limit that ended while people still scan, and codes whose scans suddenly stopped. Each issue has a severity (critical, warning, review), a sentence, its scans in the last 30 days and a link to where it's fixed in the QRdx dashboard. Codes paused on purpose are listed apart. Use it when the person asks whether their codes work, why one doesn't, or what to fix. It changes nothing. Needs the person signed in to QRdx.",
       inputSchema: healthInput,
-      annotations: { ...readAnnotations, title: "Check which codes won't work" },
+      annotations: {
+        ...readAnnotations,
+        title: "Check which codes won't work",
+      },
       _meta: signInMeta,
     },
     async (input, ctx) => {
@@ -700,7 +703,9 @@ export function registerCodeTools(server: McpServer) {
           );
         const more =
           report.total > lines.length
-            ? [`${report.total - lines.length} more in the JSON below and at ${report.url}`]
+            ? [
+                `${report.total - lines.length} more in the JSON below and at ${report.url}`,
+              ]
             : [];
         return {
           content: [

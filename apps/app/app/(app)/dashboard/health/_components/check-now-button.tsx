@@ -41,7 +41,10 @@ export function CheckNowButton() {
 
   return (
     <Button disabled={pending} onClick={run} variant="outline">
-      <Refresh2 aria-hidden className={pending ? "motion-safe:animate-spin" : undefined} />
+      <Refresh2
+        aria-hidden
+        className={pending ? "motion-safe:animate-spin" : undefined}
+      />
       {pending ? t("checking") : t("button")}
     </Button>
   );

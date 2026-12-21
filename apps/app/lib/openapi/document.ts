@@ -25,7 +25,6 @@ import {
   subscribeSchema,
 } from "@/app/api/v1/hooks/_lib/hooks";
 import { qrImageQuerySchema } from "@/app/api/v1/qr/_lib/query";
-import { healthQuerySchema } from "@/lib/health/query";
 import {
   ART_CREATIVITY,
   ART_QR_VISIBILITY,
@@ -51,6 +50,7 @@ import {
   updateBarcodeSchema,
 } from "@/lib/barcodes/schema";
 import { WEBHOOK_EVENTS, type WebhookEvent } from "@/lib/events/types";
+import { healthQuerySchema } from "@/lib/health/query";
 import { baseUrl } from "@/lib/metadata";
 import { OAUTH_SCOPE_INFO, OAUTH_SCOPES } from "@/lib/oauth-scopes";
 import {
@@ -81,6 +81,7 @@ import {
   communityListResponseSchema,
   conversionResponseSchema,
   errorSchema,
+  healthResponseSchema,
   hookCreatedResponseSchema,
   hookListResponseSchema,
   hookResponseSchema,
@@ -90,7 +91,6 @@ import {
   pathAliasListResponseSchema,
   pathAliasResponseSchema,
   profileResponseSchema,
-  healthResponseSchema,
   scanAnalyticsResponseSchema,
   themeListResponseSchema,
   themeResponseSchema,
@@ -1212,52 +1212,56 @@ The dashboard's Health page as data. The checks: the destination answers an erro
           limit: "Most issues to return (1–500, default 100)",
         }),
         responses: {
-          "200": json("The workspace's issues", c.schema(healthResponseSchema), {
-            health: {
-              data: {
-                generatedAt: "2026-01-12T09:30:00.000Z",
-                summary: {
-                  codes: 14,
-                  healthy: 12,
-                  healthyShare: 0.8571,
-                  issues: { critical: 1, warning: 1, review: 0 },
-                  paused: 1,
-                  destinations: {
-                    available: true,
-                    checked: 11,
-                    unchecked: 0,
-                    lastCheckedAt: "2026-01-12T06:12:40.000Z",
+          "200": json(
+            "The workspace's issues",
+            c.schema(healthResponseSchema),
+            {
+              health: {
+                data: {
+                  generatedAt: "2026-01-12T09:30:00.000Z",
+                  summary: {
+                    codes: 14,
+                    healthy: 12,
+                    healthyShare: 0.8571,
+                    issues: { critical: 1, warning: 1, review: 0 },
+                    paused: 1,
+                    destinations: {
+                      available: true,
+                      checked: 11,
+                      unchecked: 0,
+                      lastCheckedAt: "2026-01-12T06:12:40.000Z",
+                    },
                   },
+                  total: 2,
+                  issues: [
+                    {
+                      codeId: exampleCode.id,
+                      title: "Table menu",
+                      shortLink: "https://qrdx.dev/menu",
+                      type: "destination",
+                      reason: "not-found",
+                      severity: "critical",
+                      message: "The destination page doesn't exist (404).",
+                      detail: {
+                        status: 404,
+                        host: "example.com",
+                        checkedAt: "2026-01-12T06:12:40.000Z",
+                        failures: 1,
+                      },
+                      scans30d: 412,
+                      fix: {
+                        action: "edit-destination",
+                        label: "Edit destination",
+                        url: `${SITE}/dashboard/harbor-lane/codes/${exampleCode.id}`,
+                      },
+                    },
+                  ],
+                  paused: [],
+                  url: `${SITE}/dashboard/harbor-lane/health`,
                 },
-                total: 2,
-                issues: [
-                  {
-                    codeId: exampleCode.id,
-                    title: "Table menu",
-                    shortLink: "https://qrdx.dev/menu",
-                    type: "destination",
-                    reason: "not-found",
-                    severity: "critical",
-                    message: "The destination page doesn't exist (404).",
-                    detail: {
-                      status: 404,
-                      host: "example.com",
-                      checkedAt: "2026-01-12T06:12:40.000Z",
-                      failures: 1,
-                    },
-                    scans30d: 412,
-                    fix: {
-                      action: "edit-destination",
-                      label: "Edit destination",
-                      url: `${SITE}/dashboard/harbor-lane/codes/${exampleCode.id}`,
-                    },
-                  },
-                ],
-                paused: [],
-                url: `${SITE}/dashboard/harbor-lane/health`,
               },
             },
-          }),
+          ),
           ...errorResponses(c, [...AUTH_ERRORS, "VALIDATION_ERROR"]),
         },
       },

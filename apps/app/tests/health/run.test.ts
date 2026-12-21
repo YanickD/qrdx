@@ -56,9 +56,9 @@ describe("runBatch", () => {
     const aTimes = log
       .filter((line) => line.startsWith("https://a.test"))
       .map((line) => Number(line.split("@")[1]));
-    expect((aTimes[1] as number) - (aTimes[0] as number)).toBeGreaterThanOrEqual(
-      HOST_GAP_MS,
-    );
+    expect(
+      (aTimes[1] as number) - (aTimes[0] as number),
+    ).toBeGreaterThanOrEqual(HOST_GAP_MS);
     expect(most).toBe(2);
   });
 

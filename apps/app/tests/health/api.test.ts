@@ -41,7 +41,10 @@ vi.mock("@/lib/health/report", () => ({
   loadWorkspaceHealth: async (): Promise<WorkspaceHealth> => workspace(),
 }));
 
-function code(id: string, over: Partial<HealthReportCode> = {}): HealthReportCode {
+function code(
+  id: string,
+  over: Partial<HealthReportCode> = {},
+): HealthReportCode {
   return {
     id,
     title: id,
@@ -138,10 +141,9 @@ describe("GET /v1/health", () => {
     });
     expect(data.total).toBe(2);
     // Both critical: the more scanned first.
-    expect(data.issues.map((issue: { codeId: string }) => issue.codeId)).toEqual([
-      "poster",
-      "menu",
-    ]);
+    expect(
+      data.issues.map((issue: { codeId: string }) => issue.codeId),
+    ).toEqual(["poster", "menu"]);
     expect(data.issues[0]).toMatchObject({
       type: "schedule",
       reason: "expired",
@@ -176,7 +178,9 @@ describe("GET /v1/health", () => {
 
   it("filters by type and severity and cuts to limit", async () => {
     const byType = await (await get("?type=destination")).json();
-    expect(byType.data.issues.map((i: { codeId: string }) => i.codeId)).toEqual(["menu"]);
+    expect(byType.data.issues.map((i: { codeId: string }) => i.codeId)).toEqual(
+      ["menu"],
+    );
     expect(byType.data.total).toBe(1);
 
     const none = await (await get("?severity=review")).json();

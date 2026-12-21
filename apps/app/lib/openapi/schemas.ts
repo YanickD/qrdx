@@ -450,15 +450,36 @@ const healthIssueSchema = named(
     message: z.string().describe("The reason in one English sentence"),
     detail: z
       .object({
-        status: z.number().int().optional().describe("HTTP status the destination answered"),
-        host: z.string().optional().describe("Host the destination's redirects ended on"),
-        domain: z.string().optional().describe("The custom domain the code's link uses"),
-        checkedAt: z.string().optional().describe("When the destination or domain was last checked"),
-        failures: z.number().int().optional().describe("Failed checks in a row"),
+        status: z
+          .number()
+          .int()
+          .optional()
+          .describe("HTTP status the destination answered"),
+        host: z
+          .string()
+          .optional()
+          .describe("Host the destination's redirects ended on"),
+        domain: z
+          .string()
+          .optional()
+          .describe("The custom domain the code's link uses"),
+        checkedAt: z
+          .string()
+          .optional()
+          .describe("When the destination or domain was last checked"),
+        failures: z
+          .number()
+          .int()
+          .optional()
+          .describe("Failed checks in a row"),
         at: z.string().optional().describe("The schedule's start or end"),
         used: z.number().int().optional().describe("Scans so far"),
         limit: z.number().int().optional().describe("The code's scan limit"),
-        before: z.number().int().optional().describe("Scans in the 4 weeks before the last 7 days"),
+        before: z
+          .number()
+          .int()
+          .optional()
+          .describe("Scans in the 4 weeks before the last 7 days"),
       })
       .describe("The facts behind the reason; which ones depend on it"),
     scans30d: z
@@ -484,7 +505,9 @@ export const healthResponseSchema = z.object({
       summary: z.object({
         codes: z.number().int().describe("Live codes, paused ones left out"),
         healthy: z.number().int().describe("Of those, codes without any issue"),
-        healthyShare: z.number().describe("`healthy` / `codes`, 1 when there are none"),
+        healthyShare: z
+          .number()
+          .describe("`healthy` / `codes`, 1 when there are none"),
         issues: z
           .object({
             critical: z.number().int(),
@@ -496,14 +519,27 @@ export const healthResponseSchema = z.object({
         destinations: z.object({
           available: z
             .boolean()
-            .describe("False on a server whose database doesn't have destination checks yet"),
-          checked: z.number().int().describe("Distinct destinations with a stored check"),
-          unchecked: z.number().int().describe("Destinations waiting for a first check"),
+            .describe(
+              "False on a server whose database doesn't have destination checks yet",
+            ),
+          checked: z
+            .number()
+            .int()
+            .describe("Distinct destinations with a stored check"),
+          unchecked: z
+            .number()
+            .int()
+            .describe("Destinations waiting for a first check"),
           lastCheckedAt: z.string().nullable(),
         }),
       }),
-      total: z.number().int().describe("Issues matching `type` and `severity`, before `limit`"),
-      issues: z.array(healthIssueSchema).describe("The worst first, then the most scanned in 30 days"),
+      total: z
+        .number()
+        .int()
+        .describe("Issues matching `type` and `severity`, before `limit`"),
+      issues: z
+        .array(healthIssueSchema)
+        .describe("The worst first, then the most scanned in 30 days"),
       paused: z
         .array(
           z.object({
@@ -513,7 +549,9 @@ export const healthResponseSchema = z.object({
             scans30d: z.number().int().nullable(),
           }),
         )
-        .describe("Codes paused by their owner: listed, never counted as issues"),
+        .describe(
+          "Codes paused by their owner: listed, never counted as issues",
+        ),
       url: z.url().describe("The workspace's Health page"),
     }),
   ),

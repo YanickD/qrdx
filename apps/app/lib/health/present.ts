@@ -15,7 +15,9 @@ export type HealthFixLabel =
   | "verify-domain"
   | "view-analytics";
 
-export function fixLabel(issue: Pick<HealthIssue, "fix" | "reason" | "type">): HealthFixLabel {
+export function fixLabel(
+  issue: Pick<HealthIssue, "fix" | "reason" | "type">,
+): HealthFixLabel {
   if (issue.reason === "page-missing") return "edit-code";
   if (issue.reason === "page-unreadable") return "open-page";
   if (issue.type === "scan-limit") return "edit-limit";
