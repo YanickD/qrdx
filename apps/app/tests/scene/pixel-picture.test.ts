@@ -6,7 +6,6 @@ import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
 import { backwatersSubject } from "@/components/scene/scenes/backwaters";
-import { beachSubject } from "@/components/scene/scenes/beach";
 import { bengaluruSubject } from "@/components/scene/scenes/bengaluru";
 import { delhiSubject } from "@/components/scene/scenes/delhi";
 import { goaSubject } from "@/components/scene/scenes/goa";
@@ -37,7 +36,6 @@ beforeAll(() => {
 
 const SUBJECTS: PixelSubject[] = [
   lotusSubject,
-  beachSubject,
   sunflowerSubject,
   bengaluruSubject,
   backwatersSubject,

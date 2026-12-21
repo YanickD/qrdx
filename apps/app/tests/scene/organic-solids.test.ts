@@ -5,6 +5,7 @@ import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
 import { BALLOONS_IDS } from "@/components/scene/scenes/balloons";
+import { BEACH_IDS } from "@/components/scene/scenes/beach";
 import { BIRYANI_IDS } from "@/components/scene/scenes/biryani";
 import { BURGER_IDS } from "@/components/scene/scenes/burger";
 import { CAKE_IDS } from "@/components/scene/scenes/cake";
@@ -83,6 +84,7 @@ const SCENES_WITH_SOLIDS = [
   { id: "castle", looks: CASTLE_IDS, fewest: 725 },
   { id: "rocket", looks: ROCKET_IDS, fewest: 450 },
   { id: "treasure-island", looks: TREASURE_ISLAND_IDS, fewest: 310 },
+  { id: "beach", looks: BEACH_IDS, fewest: 220 },
 ] as const;
 
 for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {

@@ -32,7 +32,9 @@ import {
   placed,
   rocks,
   type Stone,
+  shellGeometry,
   shoreColour,
+  starfishGeometry,
   unevenShore,
   type WaterTones,
   waterSheet,
@@ -530,82 +532,6 @@ function rowingBoat(L: number, look: IslandLook) {
 }
 
 // ---- Pieces on the modules
-
-/** A scallop shell about 1 across lying on y = 0, ribbed, white for its tone. */
-function shellGeometry(): THREE.BufferGeometry {
-  const ring = new THREE.RingGeometry(
-    0.06,
-    0.55,
-    16,
-    4,
-    Math.PI * 0.2,
-    Math.PI * 0.6,
-  );
-  const p = ring.attributes.position as THREE.BufferAttribute;
-  const shade = new Float32Array(p.count * 3);
-  for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i);
-    const y = p.getY(i);
-    const r = Math.hypot(x, y) / 0.55;
-    const a = Math.atan2(y, x);
-    const rib = Math.abs(Math.cos(a * 9));
-    p.setZ(i, 0.26 * (1 - r * r) + 0.05 * r * rib);
-    const k = 0.82 + 0.18 * rib;
-    shade.set([k, k, k], i * 3);
-  }
-  ring.setAttribute("color", new THREE.BufferAttribute(shade, 3));
-  ring.rotateX(-Math.PI / 2).translate(0, 0, 0.3);
-  ring.computeVertexNormals();
-  const hinge = new THREE.BoxGeometry(0.22, 0.08, 0.12).translate(
-    0,
-    0.04,
-    0.32,
-  );
-  const white = new Float32Array(hinge.attributes.position.count * 3).fill(
-    0.85,
-  );
-  hinge.setAttribute("color", new THREE.BufferAttribute(white, 3));
-  return joinColoured([
-    {
-      colour: new THREE.Color(0xff_ff_ff),
-      geometry: ring,
-      matrix: new THREE.Matrix4(),
-    },
-    {
-      colour: new THREE.Color(0xff_ff_ff),
-      geometry: hinge,
-      matrix: new THREE.Matrix4(),
-    },
-  ]);
-}
-
-/** A starfish about 1 across lying on y = 0: five soft arms, white for its tone. */
-function starfishGeometry(): THREE.BufferGeometry {
-  const shape = new THREE.Shape();
-  for (let i = 0; i <= 10; i++) {
-    const a = (i / 10) * Math.PI * 2 + Math.PI / 2;
-    const r = i % 2 === 0 ? 0.5 : 0.19;
-    const x = Math.cos(a) * r;
-    const y = Math.sin(a) * r;
-    if (i === 0) shape.moveTo(x, y);
-    else shape.lineTo(x, y);
-  }
-  const star = new THREE.ExtrudeGeometry(shape, {
-    bevelEnabled: true,
-    bevelSegments: 2,
-    bevelSize: 0.06,
-    bevelThickness: 0.06,
-    depth: 0.04,
-  });
-  star.rotateX(-Math.PI / 2).translate(0, 0.06, 0);
-  return joinColoured([
-    {
-      colour: new THREE.Color(0xff_ff_ff),
-      geometry: star,
-      matrix: new THREE.Matrix4(),
-    },
-  ]);
-}
 
 /** A barrel about 0.8 across and 1 tall standing on y = 0: bulged staves, two dark hoops, a lid. */
 function barrelGeometry(): THREE.BufferGeometry {

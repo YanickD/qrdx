@@ -391,6 +391,7 @@ describe("the combination in the query", () => {
       "wedding",
       "balloons",
       "monsoon",
+      "beach",
       "cactus",
       "banyan",
       "kashmir",
@@ -405,7 +406,7 @@ describe("the combination in the query", () => {
     ]);
     // Their own looks: 3 each, 4 seasons
     const choices = weather.map((id) => HERO_CHOICES[id].colours.length);
-    expect(choices).toEqual([...new Array(33).fill(3), 4]);
+    expect(choices).toEqual([...new Array(34).fill(3), 4]);
     // Every other scene: 6 palettes, 3 frames, 3 lights, 5 skies, 6 backdrops.
     // A plain one: 6 palettes, 1 frame, 6 backdrops.
     // One in the organic look brings its own weather and offers its own
@@ -413,7 +414,7 @@ describe("the combination in the query", () => {
     expect(COMBINATION_COUNT).toBe(
       (HERO_IDS.length - plain - weather.length) * 6 * 3 * 3 * 5 * 6 +
         plain * 6 * 6 +
-        (33 * 3 + 4) * 6,
+        (34 * 3 + 4) * 6,
     );
   });
 });

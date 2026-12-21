@@ -345,15 +345,16 @@ export const HERO_CHOICES = {
     },
   },
   beach: {
-    colours: ["lagoon", "coral", "sunset", "palm", "deep", "dusk"],
-    frames: ["fine"],
+    colours: ["lagoon", "coral", "deep"],
+    frames: ["plain"],
     defaults: {
       colour: "lagoon",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
+
   sunflower: {
     colours: ["meadow", "gold", "flame", "cocoa", "sky", "dusk"],
     frames: ["fine"],
@@ -646,7 +647,6 @@ export const DEFAULT_HERO: HeroId = "flowers";
  */
 export const PLAIN_HEROES: readonly HeroId[] = [
   "lotus",
-  "beach",
   "sunflower",
   "bengaluru",
   "backwaters",
@@ -707,6 +707,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "castle",
   "rocket",
   "treasure-island",
+  "beach",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 

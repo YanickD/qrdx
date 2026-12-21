@@ -1992,7 +1992,7 @@
       },
       "beach": {
         "name": "Summer beach",
-        "line": "A beach seen from above, drawn with the code's own squares in one colour family, the light squares its sand and the sea down one side behind a line of foam, with a coconut palm spread over the middle, a striped parasol over a towel, a sandcastle, a surfboard, starfish and shells, and a beach ball in each finder eye; at an angle the palm is a crown of fronds on its trunk and the parasol a canopy on its pole."
+        "line": "A summer beach by a gentle sea. From straight above it is a plain code: the squares under the sand in the look's deep colour, the sea's in deep blue. At an angle soft sand covers it, rising to grassy dunes along two edges and running down to the water along the third: a striped parasol leans over a striped towel with a deckchair beside it, a sandcastle with four bucket towers and a keep stands in its little moat with a bucket and spade by it, an orange surfboard is stuck in the sand, a beach ball lies by the towel, footprints lead up from the water and two palms lean out from the dunes. Shells and starfish dot the sand, shrubs, spiky plants, grass and flowers cover the dunes, a beach ball sits in the finder eye on the dunes and a swim ring floats in each of the two in the sea. With motion on, the waves roll, foam slides up the sand and back, the palms sway and gulls circle over the water. As it turns, the sea fades, the beach folds down into the code and every shell, starfish, ball, ring, leaf and flower settles onto its square. Lagoon, coral or deep sea colours."
       },
       "sunflower": {
         "name": "Sunflower field",
@@ -2643,7 +2643,8 @@
           "plain": "Plain floor"
         },
         "beach": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "sunflower": {
           "fine": "Fine border"

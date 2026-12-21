@@ -146,11 +146,9 @@ export const SWATCHES: Record<
   beach: {
     lagoon: ["#12566c", "#f7f1e3", "#c82424"],
     coral: ["#862828", "#f7f1e3", "#1a5a8a"],
-    sunset: ["#863a10", "#f7f1e3", "#8a1e5a"],
-    palm: ["#1a562e", "#f7f1e3", "#c82424"],
     deep: ["#172e74", "#f7f1e3", "#f0c01e"],
-    dusk: ["#482266", "#f7f1e3", "#b0520a"],
   },
+
   sunflower: {
     meadow: ["#1e5622", "#f7f1e3", "#ffdc3a"],
     gold: ["#7a4a0c", "#f7f1e3", "#ffdc3a"],
