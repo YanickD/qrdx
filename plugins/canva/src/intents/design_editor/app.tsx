@@ -12,12 +12,7 @@ import {
 import { openColorSelector } from "@canva/asset";
 import { addElementAtCursor, addElementAtPoint } from "@canva/design";
 import { requestOpenExternalUrl } from "@canva/platform";
-import type {
-  BodyPattern,
-  CornerEyeDotPattern,
-  CornerEyePattern,
-  ErrorLevel,
-} from "qrdx";
+import type { ErrorLevel } from "qrdx";
 import {
   BODY_PATTERN,
   CORNER_EYE_DOT_PATTERNS,
@@ -27,11 +22,19 @@ import {
   QRCode,
 } from "qrdx";
 import type { ReactNode } from "react";
-import { useRef, useState } from "react";
+import { Component, useId, useMemo, useRef, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 // biome-ignore lint/correctness/noUndeclaredDependencies: "styles/" is a tsconfig/webpack path alias
 import * as styles from "styles/components.css";
+import { fitsInQRCode, type LogoStatus, useLogoStatus } from "../../checks";
 import { playgroundLink } from "../../playground-link";
+import {
+  type OfferedBodyPattern,
+  type OfferedEyeDotPattern,
+  type OfferedEyePattern,
+  PATTERN_NAMES,
+  type PatternId,
+} from "./pattern-names";
 
 // The brand name, URLs, hex colors and the L/M/Q/H levels stay as they are
 // in every language; everything else the user reads is a react-intl message
@@ -47,28 +50,40 @@ const PICKER_SCROLL_STEP = 160;
 const isRtl = (element: Element) =>
   getComputedStyle(element).direction === "rtl";
 
-const BODY_PATTERNS = [...BODY_PATTERN] as BodyPattern[];
-const EYE_PATTERNS: CornerEyePattern[] = [...CORNER_EYE_PATTERNS];
-const EYE_DOT_PATTERNS: CornerEyeDotPattern[] = [...CORNER_EYE_DOT_PATTERNS];
 const ERROR_LEVELS: ErrorLevel[] = ["L", "M", "Q", "H"];
 const PREVIEW_VALUE = "https://qrdx.dev";
 
-interface HorizontalPickerProps<T extends string> {
-  label: ReactNode;
-  options: T[];
+/** Logo states that keep the code out of the design until they change. */
+const LOGO_BLOCKS_ADD: ReadonlySet<LogoStatus> = new Set([
+  "invalid",
+  "checking",
+  "unusable",
+]);
+
+interface PatternPickerProps<T extends PatternId> {
+  /** Plain text: it names both the field and its group of choices. */
+  label: string;
+  options: readonly T[];
   value: T;
-  onChange: (v: T) => void;
-  renderCard: (option: T) => React.ReactNode;
+  onChange: (value: T) => void;
+  /** A picture of the pattern; screen readers get its name instead. */
+  renderCard: (option: T) => ReactNode;
 }
 
-function HorizontalPicker<T extends string>({
+/**
+ * A labelled row of pattern choices. Each choice is a radio button (hidden,
+ * drawn as its card), so screen readers announce the pattern's name and
+ * whether it's chosen, and the arrow keys move between choices.
+ */
+function PatternPicker<T extends PatternId>({
   label,
   options,
   value,
   onChange,
   renderCard,
-}: HorizontalPickerProps<T>) {
+}: PatternPickerProps<T>) {
   const intl = useIntl();
+  const groupName = useId();
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // Scrolls toward the end of the row: right in left-to-right languages,
@@ -83,41 +98,78 @@ function HorizontalPicker<T extends string>({
   };
 
   return (
-    <div>
-      <div className={styles.pickerLabel}>
-        <Text size="small">{label}</Text>
-      </div>
-      <div className={styles.pickerRow}>
-        <div className={styles.pickerScroll} ref={scrollRef}>
-          {options.map((option) => (
-            <button
-              className={`${styles.pickerCard} ${option === value ? styles.pickerCardSelected : ""}`}
-              key={option}
-              onClick={() => onChange(option)}
-              type="button"
-            >
-              {renderCard(option)}
-            </button>
-          ))}
+    <FormField
+      control={({ id }) => (
+        <div className={styles.pickerRow}>
+          <div
+            aria-label={label}
+            className={styles.pickerScroll}
+            id={id}
+            ref={scrollRef}
+            role="radiogroup"
+          >
+            {options.map((option) => (
+              <label
+                className={`${styles.pickerCard} ${option === value ? styles.pickerCardSelected : ""}`}
+                key={option}
+              >
+                <input
+                  aria-label={intl.formatMessage(PATTERN_NAMES[option])}
+                  checked={option === value}
+                  className={styles.pickerInput}
+                  name={groupName}
+                  onChange={() => onChange(option)}
+                  type="radio"
+                  value={option}
+                />
+                {renderCard(option)}
+              </label>
+            ))}
+          </div>
+          <button
+            aria-label={intl.formatMessage({
+              defaultMessage: "Show more patterns",
+              description:
+                "Screen reader label for the arrow button at the end of a row of QR code pattern choices. Clicking it scrolls the row to show more patterns.",
+            })}
+            className={styles.pickerScrollBtn}
+            onClick={scrollForward}
+            type="button"
+          >
+            {/* In right-to-left languages the browser draws "›" as "‹" (Unicode
+                bidi mirroring), so it points toward the end of the row without
+                a flip. */}
+            ›
+          </button>
         </div>
-        <button
-          aria-label={intl.formatMessage({
-            defaultMessage: "Show more patterns",
-            description:
-              "Screen reader label for the arrow button at the end of a row of QR code pattern choices. Clicking it scrolls the row to show more patterns.",
-          })}
-          className={styles.pickerScrollBtn}
-          onClick={scrollForward}
-          type="button"
-        >
-          {/* In right-to-left languages the browser draws "›" as "‹" (Unicode
-              bidi mirroring), so it points toward the end of the row without
-              a flip. */}
-          ›
-        </button>
-      </div>
-    </div>
+      )}
+      label={label}
+    />
   );
+}
+
+/**
+ * Shows `fallback` instead of its children when drawing them throws, so a
+ * code the engine can't draw never takes the rest of the app down with it.
+ * Give it a `key` that changes with the input to try again.
+ */
+class PreviewBoundary extends Component<
+  { children: ReactNode; fallback: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch(error: unknown) {
+    console.error(error);
+  }
+
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
 }
 
 export const App = () => {
@@ -132,19 +184,85 @@ export const App = () => {
   const [bgColor, setBgColor] = useState("#ffffff");
   const [eyeColor, setEyeColor] = useState("#000000");
   const [dotColor, setDotColor] = useState("#000000");
-  const [bodyPattern, setBodyPattern] = useState<BodyPattern>("circle");
+  const [bodyPattern, setBodyPattern] = useState<OfferedBodyPattern>("circle");
   const [cornerEyePattern, setCornerEyePattern] =
-    useState<CornerEyePattern>("gear");
+    useState<OfferedEyePattern>("gear");
   const [cornerEyeDotPattern, setCornerEyeDotPattern] =
-    useState<CornerEyeDotPattern>("circle");
+    useState<OfferedEyeDotPattern>("circle");
   const [errorLevel, setErrorLevel] = useState<ErrorLevel>("Q");
   const [showLogo, setShowLogo] = useState(false);
   const [logoUrl, setLogoUrl] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [addFailed, setAddFailed] = useState(false);
 
+  // A QR code holds a limited amount of text, less at higher error
+  // correction levels: past it the engine can't draw the code at all.
+  const fits = useMemo(
+    () => url === "" || fitsInQRCode(url, errorLevel),
+    [url, errorLevel]
+  );
+  const fitsAtLowestLevel = useMemo(
+    () => fits || fitsInQRCode(url, "L"),
+    [fits, url]
+  );
+
+  // The logo address is checked as the user types (that it's a web address
+  // and that the image loads into the export); until it passes, the preview
+  // shows our logo and the code can't be added.
+  const logoAddress = showLogo ? logoUrl.trim() : "";
+  const logoStatus = useLogoStatus(logoAddress);
+  const logo = logoStatus === "ok" ? logoAddress : QRDX_LOGO;
+
+  const canAdd =
+    addElement !== undefined &&
+    url.trim() !== "" &&
+    fits &&
+    !LOGO_BLOCKS_ADD.has(logoStatus);
+
+  let urlError: string | undefined;
+  if (!fits) {
+    urlError = fitsAtLowestLevel
+      ? intl.formatMessage(
+          {
+            defaultMessage:
+              "This is too long for a QR code at error correction {level}. Shorten it or choose a lower level.",
+            description:
+              "Error under the URL or text field when the text doesn't fit in a QR code at the chosen error correction level but would fit at a lower one. {level} is one of the letters L, M, Q or H (not translated).",
+          },
+          { level: errorLevel }
+        )
+      : intl.formatMessage({
+          defaultMessage: "This is too long for a QR code. Shorten it.",
+          description:
+            "Error under the URL or text field when the text is longer than any QR code can hold, at every error correction level.",
+        });
+  }
+
+  let logoError: string | undefined;
+  if (logoStatus === "invalid") {
+    logoError = intl.formatMessage(
+      {
+        defaultMessage:
+          "Enter an image address that starts with https://, like {example}.",
+        description:
+          "Error under the Logo URL field when what the user typed isn't a web address starting with https:// (the only kind Canva can load). {example} is a sample image address (not translated).",
+      },
+      { example: LOGO_URL_EXAMPLE }
+    );
+  } else if (logoStatus === "unusable") {
+    logoError = intl.formatMessage(
+      {
+        defaultMessage:
+          "Couldn't use the image at this address. Check the link, or leave the field empty to use the {brand} logo.",
+        description:
+          "Error under the Logo URL field when the image at the address doesn't load, or its website doesn't allow other sites to use it. {brand} is the product name QRdx, which is not translated.",
+      },
+      { brand: BRAND }
+    );
+  }
+
   const addToDesign = async () => {
-    if (!(addElement && url)) return;
+    if (!(canAdd && addElement)) return;
     setIsLoading(true);
     setAddFailed(false);
 
@@ -161,42 +279,10 @@ export const App = () => {
         cornerEyeDotPattern,
         level: errorLevel,
         hideLogo: !showLogo,
-        logo: logoUrl || QRDX_LOGO,
+        logo,
       });
 
       const dataUrl = (await getQRAsCanvas(qrData, "image/png")) as string;
-
-      // const thumbData = getQRData({
-      //   value: url,
-      //   size: 200,
-      //   fgColor,
-      //   bgColor,
-      //   eyeColor,
-      //   dotColor,
-      //   bodyPattern,
-      //   cornerEyePattern,
-      //   cornerEyeDotPattern,
-      //   level: errorLevel,
-      //   hideLogo: true,
-      // });
-      // const thumbnailUrl = (await getQRAsCanvas(
-      //   thumbData,
-      //   "image/png"
-      // )) as string;
-
-      // const asset = await upload({
-      //   type: "image",
-      //   url: dataUrl,
-      //   mimeType: "image/png",
-      //   thumbnailUrl,
-      //   aiDisclosure: "none",
-      //   width: 1024,
-      //   height: 1024,
-      //   name: `QRdx - ${url.slice(0, 40)}`,
-      // });
-
-      // const { ref } = asset;
-      // await asset.whenUploaded();
 
       await addElement({
         type: "image",
@@ -223,6 +309,12 @@ export const App = () => {
     }
   };
 
+  const previewMessage = (message: ReactNode) => (
+    <Text alignment="center" size="small" tone="tertiary">
+      {message}
+    </Text>
+  );
+
   return (
     <div className={styles.scrollContainer}>
       <Rows spacing="2u">
@@ -235,53 +327,76 @@ export const App = () => {
               value={url}
             />
           )}
+          error={urlError}
           label={
             <FormattedMessage
-              defaultMessage="URL or Text"
+              defaultMessage="URL or text"
               description="Label for the text field at the top of the app where the user types the web address or text that the QR code will contain."
             />
           }
         />
 
-        {/* Live Preview */}
+        {/* Live preview */}
         <div className={styles.previewContainer}>
-          {url ? (
-            <QRCode
-              bgColor={bgColor}
-              bodyPattern={bodyPattern}
-              cornerEyeDotPattern={cornerEyeDotPattern}
-              cornerEyePattern={cornerEyePattern}
-              dotColor={dotColor}
-              eyeColor={eyeColor}
-              fgColor={fgColor}
-              hideLogo={!showLogo}
-              level={errorLevel}
-              logo={logoUrl || QRDX_LOGO}
-              size={220}
-              value={url}
-            />
-          ) : (
-            <Text size="small" tone="tertiary">
-              <FormattedMessage
-                defaultMessage="Enter a URL to preview your QR code"
-                description="Shown in the empty preview box when the URL or Text field is empty. Asks the user to type an address so the QR code preview appears."
+          {url && fits ? (
+            <PreviewBoundary
+              fallback={previewMessage(
+                <FormattedMessage
+                  defaultMessage="Couldn't show a preview of this QR code."
+                  description="Shown in the preview box when drawing the QR code preview fails."
+                />
+              )}
+              key={`${errorLevel}:${url}`}
+            >
+              <QRCode
+                aria-label={intl.formatMessage({
+                  defaultMessage: "QR code preview",
+                  description:
+                    "Screen reader name for the live preview of the QR code the user is designing, shown under the URL or text field.",
+                })}
+                bgColor={bgColor}
+                bodyPattern={bodyPattern}
+                cornerEyeDotPattern={cornerEyeDotPattern}
+                cornerEyePattern={cornerEyePattern}
+                dotColor={dotColor}
+                eyeColor={eyeColor}
+                fgColor={fgColor}
+                hideLogo={!showLogo}
+                level={errorLevel}
+                logo={logo}
+                role="img"
+                size={220}
+                value={url}
               />
-            </Text>
+            </PreviewBoundary>
+          ) : (
+            previewMessage(
+              url ? (
+                <FormattedMessage
+                  defaultMessage="Shorten the text to see a preview"
+                  description="Shown in the preview box when the text in the URL or text field is too long for a QR code."
+                />
+              ) : (
+                <FormattedMessage
+                  defaultMessage="Enter a URL to preview your QR code"
+                  description="Shown in the empty preview box when the URL or text field is empty. Asks the user to type an address so the QR code preview appears."
+                />
+              )
+            )
           )}
         </div>
 
-        {/* Dot Patterns */}
-        <HorizontalPicker
-          label={
-            <FormattedMessage
-              defaultMessage="Dot Pattern"
-              description="Label above a row of choices for the shape of the small dots that make up the body of the QR code."
-            />
-          }
-          onChange={(v) => setBodyPattern(v as BodyPattern)}
-          options={BODY_PATTERNS}
+        <PatternPicker
+          label={intl.formatMessage({
+            defaultMessage: "Dot pattern",
+            description:
+              "Label above a row of choices for the shape of the small dots that make up the body of the QR code.",
+          })}
+          onChange={setBodyPattern}
+          options={BODY_PATTERN}
           renderCard={(p) => (
             <QRCode
+              aria-hidden
               bodyPattern={p}
               hideLogo
               level="Q"
@@ -292,18 +407,17 @@ export const App = () => {
           value={bodyPattern}
         />
 
-        {/* Eye Patterns */}
-        <HorizontalPicker
-          label={
-            <FormattedMessage
-              defaultMessage="Eye Pattern"
-              description="Label above a row of choices for the shape of the three large square markers (the eyes) in the corners of the QR code."
-            />
-          }
-          onChange={(v) => setCornerEyePattern(v as CornerEyePattern)}
-          options={EYE_PATTERNS}
+        <PatternPicker
+          label={intl.formatMessage({
+            defaultMessage: "Eye pattern",
+            description:
+              "Label above a row of choices for the shape of the three large square markers (the eyes) in the corners of the QR code.",
+          })}
+          onChange={setCornerEyePattern}
+          options={CORNER_EYE_PATTERNS}
           renderCard={(p) => (
             <QRCode
+              aria-hidden
               cornerEyePattern={p}
               hideLogo
               level="Q"
@@ -314,18 +428,17 @@ export const App = () => {
           value={cornerEyePattern}
         />
 
-        {/* Eye Dot Patterns */}
-        <HorizontalPicker
-          label={
-            <FormattedMessage
-              defaultMessage="Eye Dot Pattern"
-              description="Label above a row of choices for the shape of the solid center inside each of the three corner markers (the eyes) of the QR code."
-            />
-          }
-          onChange={(v) => setCornerEyeDotPattern(v as CornerEyeDotPattern)}
-          options={EYE_DOT_PATTERNS}
+        <PatternPicker
+          label={intl.formatMessage({
+            defaultMessage: "Eye dot pattern",
+            description:
+              "Label above a row of choices for the shape of the solid center inside each of the three corner markers (the eyes) of the QR code.",
+          })}
+          onChange={setCornerEyeDotPattern}
+          options={CORNER_EYE_DOT_PATTERNS}
           renderCard={(p) => (
             <QRCode
+              aria-hidden
               cornerEyeDotPattern={p}
               hideLogo
               level="Q"
@@ -424,7 +537,7 @@ export const App = () => {
           )}
           label={
             <FormattedMessage
-              defaultMessage="Eye Color"
+              defaultMessage="Eye color"
               description="Label for the color swatch that sets the color of the three large square markers (the eyes) in the corners of the QR code."
             />
           }
@@ -455,13 +568,13 @@ export const App = () => {
           )}
           label={
             <FormattedMessage
-              defaultMessage="Dot Color"
+              defaultMessage="Eye dot color"
               description="Label for the color swatch that sets the color of the solid dot inside each of the three corner markers (the eyes) of the QR code."
             />
           }
         />
 
-        {/* Error Correction */}
+        {/* Error correction */}
         <FormField
           control={(props) => (
             <SegmentedControl
@@ -473,7 +586,7 @@ export const App = () => {
           )}
           label={
             <FormattedMessage
-              defaultMessage="Error Correction"
+              defaultMessage="Error correction"
               description="Label for the choice of QR code error correction level, shown as the letters L, M, Q and H (not translated). A higher level lets the code still scan when part of it is covered or damaged."
             />
           }
@@ -526,14 +639,23 @@ export const App = () => {
                 value={logoUrl}
               />
             )}
-            description={intl.formatMessage(
-              {
-                defaultMessage: "Leave empty to use the {brand} logo.",
-                description:
-                  "Help text under the Logo URL field. If the user doesn't enter an image address, the app's own logo goes in the middle of the QR code. {brand} is the product name QRdx, which is not translated.",
-              },
-              { brand: BRAND }
-            )}
+            description={
+              logoStatus === "checking"
+                ? intl.formatMessage({
+                    defaultMessage: "Checking the image…",
+                    description:
+                      "Help text under the Logo URL field while the app loads the image at the address the user typed, to check that it can be used.",
+                  })
+                : intl.formatMessage(
+                    {
+                      defaultMessage: "Leave empty to use the {brand} logo.",
+                      description:
+                        "Help text under the Logo URL field. If the user doesn't enter an image address, the app's own logo goes in the middle of the QR code. {brand} is the product name QRdx, which is not translated.",
+                    },
+                    { brand: BRAND }
+                  )
+            }
+            error={logoError}
             label={
               <FormattedMessage
                 defaultMessage="Logo URL"
@@ -547,25 +669,25 @@ export const App = () => {
           <Text size="small" tone="critical">
             <FormattedMessage
               defaultMessage="Couldn't add the QR code to your design. Please try again."
-              description="Error shown above the Add to Design button when adding the QR code image to the user's Canva design fails."
+              description="Error shown above the Add to design button when adding the QR code image to the user's Canva design fails."
             />
           </Text>
         )}
 
         <Button
-          disabled={!(url.trim() && addElement) || isLoading}
+          disabled={!canAdd || isLoading}
           onClick={addToDesign}
           stretch
           variant="primary"
         >
           {isLoading
             ? intl.formatMessage({
-                defaultMessage: "Adding to Design...",
+                defaultMessage: "Adding to design…",
                 description:
                   "Text of the main button while the QR code image is being added to the user's Canva design.",
               })
             : intl.formatMessage({
-                defaultMessage: "Add to Design",
+                defaultMessage: "Add to design",
                 description:
                   "Text of the main button (a verb phrase) that adds the QR code as an image to the user's Canva design.",
               })}
