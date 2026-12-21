@@ -59,7 +59,11 @@ const REACH = 1.5;
  * the burger, 48 on and round the thali of sweets, 80 round the Holi
  * plate, 70 round the Pongal pot, 72 round the Lunar New Year table, 34
  * on and round the Eid table, 82 in and round the pumpkin patch, 76 in
- * and round the wedding mandap), so a set gone missing drops below it.
+ * and round the wedding mandap, 364 round the lighthouse, 87 under the
+ * party balloons, 374 round the carousel, 1,616 on the fields under the
+ * hot-air balloons, 907 round the castle, 560 round the rocket, 387 on
+ * the treasure island, 275 on the beach, 325 in the sunflower field and
+ * 262 in and round the lotus pond), so a set gone missing drops below it.
  */
 const SCENES_WITH_SOLIDS = [
   { id: "pizza", looks: PIZZA_IDS, fewest: 200 },
