@@ -75,7 +75,7 @@ export function describeIssue(
   });
   const meta: string[] = [];
   if (issue.type === "destination" && detail.host) {
-    meta.push(t("meta.endsOn", { host: detail.host }));
+    meta.push(t("meta.landsOn", { host: detail.host }));
   }
   if (
     (issue.type === "destination" || issue.type === "domain") &&

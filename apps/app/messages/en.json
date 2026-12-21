@@ -8094,7 +8094,7 @@
           "scans-stopped": "No scans in the last 7 days, after {before, number} in the 4 weeks before."
         },
         "meta": {
-          "endsOn": "Ends on {host}",
+          "landsOn": "Lands on {host}",
           "checked": "Checked {when}",
           "failures": "{count, plural, one {Failed once} other {Failed # checks in a row}}"
         },
