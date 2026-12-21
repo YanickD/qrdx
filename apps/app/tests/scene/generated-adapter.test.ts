@@ -40,9 +40,17 @@ import {
   foliageState,
   moduleGrid,
 } from "@/components/scene/scenes/organic-kit";
-import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
+import {
+  Pieces,
+  type PlacedSet,
+} from "@/components/scene/scenes/organic-solids";
 import type { SceneDefinition } from "@/components/scene/scenes/types";
-import { FORM_SPECS, formSpec, topViewBreaks } from "./generated-support";
+import {
+  FORM_SPECS,
+  formSpec,
+  thing,
+  topViewBreaks,
+} from "./generated-support";
 
 // The kit paints textures on canvases; in node a blank one will do, since
 // these tests read geometry and flat colours only.
@@ -193,35 +201,48 @@ describe("the organic adapter's weak forms, made good", () => {
     expect([...shared.values()]).toContain(5);
   });
 
-  it("puts soft dollops on a crust dish, each on its own dark module, and no thing on theirs", () => {
-    for (const link of [SHORT_LINK, LONG_LINK]) {
-      const spec = formSpec("dish");
-      const { dark, group, size } = build(
-        generatedScene("TestCrust", spec, 0),
-        link,
-      );
-      const sets: PlacedSet[] = group.userData.pieceSets("p0");
-      const homes = new Map<string, number>();
-      for (const set of sets) {
-        for (const pose of set.poses) {
-          const key = `${pose.home[0]},${pose.home[1]}`;
-          homes.set(key, (homes.get(key) ?? 0) + 1);
-          const x = Math.floor(pose.home[0] + size / 2);
-          const y = Math.floor(pose.home[1] + size / 2);
-          expect(dark[y]?.[x]).toBe(true);
+  it("puts dollops (savoury) or rosettes (sweet) on a crust dish, each on its own dark module, and no thing on theirs", () => {
+    const savoury = {
+      ...formSpec("dish"),
+      things: [
+        ...formSpec("dish").things,
+        thing({ thing: "tomato", amount: 0.2 }),
+      ],
+    };
+    for (const [taste, spec] of [
+      ["savoury", savoury],
+      ["sweet", formSpec("dish")],
+    ] as const) {
+      for (const link of [SHORT_LINK, LONG_LINK]) {
+        const { dark, group, size } = build(
+          generatedScene("TestCrust", spec, 0),
+          link,
+        );
+        const sets: PlacedSet[] = group.userData.pieceSets("p0");
+        const homes = new Map<string, number>();
+        for (const set of sets) {
+          for (const pose of set.poses) {
+            const key = `${pose.home[0]},${pose.home[1]}`;
+            homes.set(key, (homes.get(key) ?? 0) + 1);
+            const x = Math.floor(pose.home[0] + size / 2);
+            const y = Math.floor(pose.home[1] + size / 2);
+            expect(dark[y]?.[x]).toBe(true);
+          }
         }
-      }
-      // The dollops are the subject's own pieces: the first solid set
-      const dollops = sets.find(
-        (set) =>
-          (set as { mesh?: THREE.Mesh }).mesh?.geometry.type ===
-          "SphereGeometry",
-      );
-      expect(dollops, link.length.toString()).toBeDefined();
-      expect(dollops?.poses.length ?? 0).toBeGreaterThanOrEqual(4);
-      for (const pose of dollops?.poses ?? []) {
-        // Only the dollop stands there (things keep off reserved modules)
-        expect(homes.get(`${pose.home[0]},${pose.home[1]}`)).toBe(1);
+        // The subject's own pieces come first among the solids
+        const own = sets.find((set) => set instanceof Pieces) as
+          | Pieces
+          | undefined;
+        const label = `${taste} ${link.length}`;
+        expect(own, label).toBeDefined();
+        expect(own?.mesh.geometry.type === "SphereGeometry", label).toBe(
+          taste === "savoury",
+        );
+        expect(own?.poses.length ?? 0, label).toBeGreaterThanOrEqual(4);
+        for (const pose of own?.poses ?? []) {
+          // Only the dollop or rosette stands there (things keep off reserved modules)
+          expect(homes.get(`${pose.home[0]},${pose.home[1]}`), label).toBe(1);
+        }
       }
     }
   });

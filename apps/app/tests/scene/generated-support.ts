@@ -9,7 +9,7 @@ import {
 import type { TopViewPixels } from "@/components/scene/generated/top-raster";
 
 type Thing = SceneSpec["things"][number];
-const thing = (patch: Partial<Thing> & Pick<Thing, "thing">): Thing => ({
+export const thing = (patch: Partial<Thing> & Pick<Thing, "thing">): Thing => ({
   on: "dark",
   where: "inside",
   zone: null,
@@ -101,6 +101,18 @@ export function formSpec(form: SpecForm): SceneSpec {
 
 export const FORM_SPECS: readonly (readonly [string, SceneSpec])[] = [
   ...SPEC_FORMS.map((form) => [form, formSpec(form)] as const),
+  // A savoury crust: the pizza's cheese and dollops
+  [
+    "pizza",
+    {
+      ...formSpec("dish"),
+      things: [
+        ...formSpec("dish").things.slice(0, 1),
+        thing({ thing: "tomato", amount: 0.2 }),
+        thing({ thing: "leaf", amount: 0.2 }),
+      ],
+    },
+  ],
   // A cluster with clay walls is a patch of pumpkins
   [
     "pumpkins",
