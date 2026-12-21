@@ -23,7 +23,7 @@ import {
   describeContent,
   validateDesignContent,
 } from "@/lib/qr-design/content";
-import { isDrawableLogo, resolveLogo } from "@/lib/qr-design/logo";
+import { isDrawableLogo, logoNamedIn, resolveLogo } from "@/lib/qr-design/logo";
 import {
   isOfficialFrame,
   OFFICIAL_FRAME_COUNT,
@@ -458,8 +458,16 @@ async function designStyle(request: DesignerRequest): Promise<DesignStyle> {
     frameColor: !(request.frameId && isOfficialFrame(request.frameId)),
   });
   // A first candidate gets every look the user named; a revision may drop
-  // one to fix a scan.
-  const complete = revision ? style : withAskedLooks(style, request.asked);
+  // one to fix a scan. A stop comes inside the frame, before the logo the
+  // model writes after it: a logo the brief names is put back (a revision's
+  // missing logo is already the candidate's).
+  const named =
+    stopped && !revision && !("logo" in (latest as object))
+      ? logoNamedIn(request.brief)
+      : undefined;
+  const complete = revision
+    ? style
+    : withAskedLooks(named ? { ...style, logo: named } : style, request.asked);
   return designStyleSchema.parse(
     onOfficialFrame(withDrawableLogo(complete, fallback), request.frameId),
   );

@@ -251,10 +251,14 @@ describe("POST /api/generate-qr-theme", () => {
     expect(usage.released).toEqual([]);
   });
 
-  it("stops the designer at a colour that runs on and still designs the code", async () => {
+  /**
+   * A design whose designer reply runs on in frame.textColor and never ends
+   * on its own: only stopping the request ends it (or 2,000 deltas later,
+   * the cap).
+   */
+  async function designStoppedAtRunOn(brief: string) {
     // Seen live: notes written after "#FFFFFF" in frame.textColor, now and
-    // then until the output cap. This reply never ends on its own: only
-    // stopping the request ends it (or 2,000 deltas later, the cap).
+    // then until the output cap.
     const answer = JSON.stringify({
       ...generatedTheme,
       frame: {
@@ -324,7 +328,7 @@ describe("POST /api/generate-qr-theme", () => {
             toolCallId: "call_1",
             toolName: "design_qr",
             input: JSON.stringify({
-              brief: "Blue and red, frame saying Happy holidays",
+              brief,
               start_from: "new",
             }),
           },
@@ -353,7 +357,13 @@ describe("POST /api/generate-qr-theme", () => {
       ],
     });
     expect(response.status).toBe(200);
-    const events = await response.text();
+    return { events: await response.text(), notes, stopped };
+  }
+
+  it("stops the designer at a colour that runs on and still designs the code", async () => {
+    const { events, notes, stopped } = await designStoppedAtRunOn(
+      "Blue and red, frame saying Happy holidays",
+    );
     expect(stopped).toBe(true);
     // Stopped near the 57th delta, when textColor passed 120 characters,
     // not at the 2,000th
@@ -372,6 +382,19 @@ describe("POST /api/generate-qr-theme", () => {
     expect(events).toContain('"textColor":"#FFFFFF"');
     expect(events).toContain('"color":"#1D4ED8"');
     expect(events).not.toContain("#FFFFFF 0");
+    // The brief names no logo, so none is put back
+    expect(events).toContain('"logo":"none"');
+  });
+
+  it("keeps the logo the brief names when the stop comes before it", async () => {
+    // Seen live: "WiFi icon in the middle" asked for, the answer stopped in
+    // the frame's label colour, and the code came back without the icon
+    const { events, stopped } = await designStoppedAtRunOn(
+      "Blue and red with the WiFi icon in the middle, frame saying Happy holidays",
+    );
+    expect(stopped).toBe(true);
+    expect(events).toContain('"grade":"great"');
+    expect(events).toContain('"logo":"wifi"');
   });
 
   it("refunds the request when the gateway rejects the key", async () => {

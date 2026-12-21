@@ -14,6 +14,7 @@ import {
   describeContent,
   validateDesignContent,
 } from "@/lib/qr-design/content";
+import { logoNamedIn } from "@/lib/qr-design/logo";
 import {
   GREAT_SCORE,
   MAX_REPAIRS,
@@ -337,6 +338,42 @@ describe("style", () => {
         { frameColor: false },
       ).frame,
     ).toEqual({ style: "banner-bottom", text: "Coffee time" });
+  });
+
+  it("reads the logo a brief names, for a designer answer stopped before it", () => {
+    expect(
+      logoNamedIn(
+        "Guest WiFi code with the WiFi icon in the middle and a dark blue frame whose label says 'Free WiFi'.",
+      ),
+    ).toBe("wifi");
+    expect(
+      logoNamedIn("Instagram look with the Instagram logo in the middle"),
+    ).toBe("instagram");
+    expect(logoNamedIn("A Wi-Fi icon on a slate frame")).toBe("wifi");
+    expect(logoNamedIn("Clean look with the Google Maps logo")).toBe(
+      "googlemaps",
+    );
+    expect(logoNamedIn("Spotify green with the white Spotify logo")).toBe(
+      "spotify",
+    );
+    expect(logoNamedIn("the QRdx logo in the middle")).toBe("qrdx");
+    // A "no" earlier in the brief rules out only its own phrase
+    expect(
+      logoNamedIn(
+        "Pink with no gradient, and the Instagram logo in the middle",
+      ),
+    ).toBe("instagram");
+    // None named, one ruled out, or none QRdx can draw
+    for (const brief of [
+      "Guest WiFi code in a dark slate look with a frame saying 'Free WiFi'",
+      "Festive look, no logo, frame saying Happy holidays",
+      "Navy dots without the WiFi icon",
+      "with our brand logo",
+      "Logo in the middle",
+      "the qwzxvbn logo",
+    ]) {
+      expect(logoNamedIn(brief)).toBeUndefined();
+    }
   });
 
   it("knows every colour key of the designer's answer, and only those", () => {
