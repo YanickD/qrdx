@@ -29,7 +29,7 @@
  *     scripts/ai/scene-generate-eval.ts --max-cost 3 \
  *     [--ledger /private/tmp/art-gaps/generate/spend.json] \
  *     [--out /private/tmp/art-gaps/generate/eval] [--only ordinary|refuse] \
- *     [--limit 5] [--id HarnessScene]
+ *     [--limit 5] [--pick 1,18,45] [--id HarnessScene]
  *   bun x tsx --conditions=react-server scripts/ai/scene-generate-eval.ts --dry-run
  *
  * --dry-run lists the descriptions and the worst case the run could spend,
@@ -166,12 +166,18 @@ const { values } = parseArgs({
     limit: { type: "string" },
     "max-cost": { type: "string" },
     only: { type: "string" },
+    pick: { type: "string" },
     out: { type: "string", default: "/private/tmp/art-gaps/generate/eval" },
   },
 });
 
+// --pick 1,18,45: only those descriptions, numbered as --dry-run lists them
+const picked = values.pick
+  ? new Set(values.pick.split(",").map((n) => Number(n.trim())))
+  : null;
 const chosen = CASES.filter(
-  (c) => !values.only || c.kind === values.only,
+  (c, i) =>
+    (!values.only || c.kind === values.only) && (!picked || picked.has(i + 1)),
 ).slice(0, values.limit ? Number(values.limit) : undefined);
 
 /** The worst a call can cost at the fallback price: the system prompt in, the cap out. */
