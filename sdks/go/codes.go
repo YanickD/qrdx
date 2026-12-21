@@ -189,6 +189,28 @@ func (s *CodesService) ScanEvents(ctx context.Context, id string, scanRange Scan
 	}
 }
 
+// HealthParams filters [CodesService.Health].
+type HealthParams struct {
+	// Type keeps only issues of this type (all by default).
+	Type HealthIssueType
+	// Severity keeps only issues of this severity (all by default).
+	Severity HealthSeverity
+	// Limit is the most issues to return, 1 to 500 (100 by default).
+	Limit int
+}
+
+// Health returns the workspace's live codes that won't work for someone
+// scanning them, the worst and most scanned first (GET /health). It reads
+// QRdx's last checks: the request never visits a destination.
+func (s *CodesService) Health(ctx context.Context, params *HealthParams) (*HealthReport, error) {
+	if params == nil {
+		params = &HealthParams{}
+	}
+	req := newRequest(http.MethodGet, "/health")
+	req.query = query("type", string(params.Type), "severity", string(params.Severity), "limit", count(params.Limit))
+	return getData[HealthReport](ctx, s.c, req)
+}
+
 // AliasesService manages path aliases, a code's old links on its custom
 // domain: client.Aliases.
 type AliasesService struct{ c *Client }
