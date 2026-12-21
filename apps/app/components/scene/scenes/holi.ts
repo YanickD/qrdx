@@ -37,6 +37,7 @@ import {
   shadowed,
   spacedDarks,
 } from "./organic-solids";
+import { CLOSE_FRAMING, framedClose } from "./organic-view";
 import type { SceneDefinition } from "./types";
 
 /**
@@ -530,12 +531,16 @@ function balloonGeometry(): THREE.BufferGeometry {
   return geometry;
 }
 
-/** The scene: calm light and one soft shadow, puffs of colour in the air, a quick soft turn. */
-export const holi: SceneDefinition = {
-  id: "holi",
-  limits: { maxW: 1, maxH: 1 },
-  angled: ORGANIC_VIEW,
-  ...ORGANIC_LIGHT,
-  hero: ORGANIC_HERO,
-  build,
-};
+/** The scene: calm light and one soft shadow, puffs of colour in the air, a quick soft turn, seen closer and from higher than the other organic scenes (organic-view.ts). */
+export const holi: SceneDefinition = framedClose(
+  {
+    id: "holi",
+    limits: { maxW: 1, maxH: 1 },
+    angled: ORGANIC_VIEW,
+    ...ORGANIC_LIGHT,
+    hero: ORGANIC_HERO,
+    build,
+  },
+  // The clay bowl and the bucket with its water gun stand out in the eyes: more room keeps the scene at about the village's size
+  { ...CLOSE_FRAMING, inner: 1, room: 1.6 },
+);

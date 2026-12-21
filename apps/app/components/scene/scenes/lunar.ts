@@ -35,6 +35,7 @@ import {
   spacedDarks,
   woodTexture,
 } from "./organic-solids";
+import { CLOSE_FRAMING, framedClose } from "./organic-view";
 import { paintTexture } from "./parts";
 import type { SceneDefinition } from "./types";
 
@@ -1115,12 +1116,15 @@ const build = festiveScene<LunarId, FestiveLook>({
   },
 });
 
-/** The scene: calm light and one soft shadow, glowing lanterns and falling blossom, a quick soft turn. */
-export const lunar: SceneDefinition = {
-  id: "lunar",
-  limits: { maxW: 1, maxH: 1 },
-  angled: ORGANIC_VIEW,
-  ...ORGANIC_LIGHT,
-  hero: ORGANIC_HERO,
-  build,
-};
+/** The scene: calm light and one soft shadow, glowing lanterns and falling blossom, a quick soft turn, seen closer and from higher than the other organic scenes (organic-view.ts). */
+export const lunar: SceneDefinition = framedClose(
+  {
+    id: "lunar",
+    limits: { maxW: 1, maxH: 1 },
+    angled: ORGANIC_VIEW,
+    ...ORGANIC_LIGHT,
+    hero: ORGANIC_HERO,
+    build,
+  },
+  CLOSE_FRAMING,
+);

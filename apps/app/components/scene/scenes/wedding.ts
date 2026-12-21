@@ -40,6 +40,7 @@ import {
   shadowed,
   spacedDarks,
 } from "./organic-solids";
+import { CLOSE_FRAMING, framedClose } from "./organic-view";
 import { paintTexture } from "./parts";
 import type { SceneDefinition } from "./types";
 
@@ -896,12 +897,15 @@ const build = festiveScene<WeddingId, WeddingLook>({
   },
 });
 
-/** The scene: calm light and one soft shadow, lamp flames and falling rose petals, a quick soft turn. */
-export const wedding: SceneDefinition = {
-  id: "wedding",
-  limits: { maxW: 1, maxH: 1 },
-  angled: ORGANIC_VIEW,
-  ...ORGANIC_LIGHT,
-  hero: ORGANIC_HERO,
-  build,
-};
+/** The scene: calm light and one soft shadow, lamp flames and falling rose petals, a quick soft turn, seen closer and from higher than the other organic scenes (organic-view.ts). */
+export const wedding: SceneDefinition = framedClose(
+  {
+    id: "wedding",
+    limits: { maxW: 1, maxH: 1 },
+    angled: ORGANIC_VIEW,
+    ...ORGANIC_LIGHT,
+    hero: ORGANIC_HERO,
+    build,
+  },
+  CLOSE_FRAMING,
+);
