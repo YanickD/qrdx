@@ -23,7 +23,6 @@ import {
   type PixelSubject,
   pixelPicture,
 } from "@/components/scene/scenes/pixel-kit";
-import { punjabSubject } from "@/components/scene/scenes/punjab";
 import { rocketSubject } from "@/components/scene/scenes/rocket";
 import { sunflowerSubject } from "@/components/scene/scenes/sunflower";
 import { tokyoSubject } from "@/components/scene/scenes/tokyo";
@@ -44,7 +43,6 @@ const SUBJECTS: PixelSubject[] = [
   beachSubject,
   sunflowerSubject,
   bengaluruSubject,
-  punjabSubject,
   delhiSubject,
   westBengalSubject,
   mumbaiSubject,

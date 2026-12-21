@@ -207,9 +207,6 @@ export const SWATCHES: Record<
     soil: ["#864e12", "#f7f1e3", "#ffe03a"],
     indigo: ["#263e92", "#f7f1e3", "#ffe03a"],
     phulkari: ["#9a1e62", "#f7f1e3", "#ffe03a"],
-    leaf: ["#1a6636", "#f7f1e3", "#ffe03a"],
-    brick: ["#9e3214", "#f7f1e3", "#ffe03a"],
-    dusk: ["#662686", "#f7f1e3", "#ffe03a"],
   },
   "sikkim-tea": {
     tea: ["#1e5a28", "#f7f1e3", "#94cc5a"],
