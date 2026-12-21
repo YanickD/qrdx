@@ -1904,7 +1904,7 @@
       },
       "lighthouse": {
         "name": "Lighthouse island",
-        "line": "A rocky islet in the sea seen from above, drawn with the code's own squares in one family of sea colours, with the tower's round lamp room and gallery at the middle, its two beams across the rock and the water, rings of foam, the keeper's cottage, pines, boats and gulls, and a buoy in each finder eye. At an angle the tower stands tall in four bands on a wider foot, with its gallery and its lamp on top."
+        "line": "A lighthouse on a rocky islet. From straight above it is a plain code: the squares under the islet in rock and moss tones, the sea's in deep blue. At an angle the squares pale to stone under a gently moving sea, and a striped lighthouse stands on a grassy islet with leafy bushes, sea thrift, a keeper's cottage and rocks round its shore, a wooden jetty with a small sailing boat at its end, and buoys on the water, with one in each of two finder eyes. With motion on, its light turns slowly, gulls circle and the boat rocks. As it turns, the sea fades, the islet folds down into the code and every buoy, bush and flower settles onto its square. Red, teal or coral bands."
       },
       "samosa": {
         "name": "Samosa plate",
@@ -2558,7 +2558,8 @@
           "plain": "Plain floor"
         },
         "lighthouse": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "samosa": {
           "fine": "Fine border",

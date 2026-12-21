@@ -123,15 +123,16 @@ export const HERO_CHOICES = {
     },
   },
   lighthouse: {
-    colours: ["classic", "teal", "navy", "sunset", "sage", "storm"],
-    frames: ["fine"],
+    colours: ["classic", "teal", "sunset"],
+    frames: ["plain"],
     defaults: {
       colour: "classic",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
+
   samosa: {
     colours: ["brass", "chutney", "tamarind"],
     frames: ["plain"],
@@ -639,7 +640,6 @@ export const DEFAULT_HERO: HeroId = "flowers";
  */
 export const PLAIN_HEROES: readonly HeroId[] = [
   "lotus",
-  "lighthouse",
   "balloons",
   "beach",
   "sunflower",
@@ -700,6 +700,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "wedding",
   "burger",
   "sweets",
+  "lighthouse",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 

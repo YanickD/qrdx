@@ -13,6 +13,7 @@ import { DOSA_IDS } from "@/components/scene/scenes/dosa";
 import { EID_IDS } from "@/components/scene/scenes/eid";
 import { HALLOWEEN_IDS } from "@/components/scene/scenes/halloween";
 import { HOLI_IDS } from "@/components/scene/scenes/holi";
+import { LIGHTHOUSE_IDS } from "@/components/scene/scenes/lighthouse";
 import { LUNAR_IDS } from "@/components/scene/scenes/lunar";
 import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
 import { PIZZA_IDS } from "@/components/scene/scenes/pizza";
@@ -69,6 +70,7 @@ const SCENES_WITH_SOLIDS = [
   { id: "eid", looks: EID_IDS, fewest: 27 },
   { id: "halloween", looks: HALLOWEEN_IDS, fewest: 66 },
   { id: "wedding", looks: WEDDING_IDS, fewest: 61 },
+  { id: "lighthouse", looks: LIGHTHOUSE_IDS, fewest: 290 },
 ] as const;
 
 for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {

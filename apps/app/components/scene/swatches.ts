@@ -27,12 +27,10 @@ export const SWATCHES: Record<
   },
   lighthouse: {
     classic: ["#1c4882", "#f7f1e3", "#c82428"],
-    teal: ["#125e6a", "#f7f1e3", "#c82a24"],
-    navy: ["#2a327a", "#f7f1e3", "#1e368a"],
-    sunset: ["#7a2a5a", "#f7f1e3", "#d85a14"],
-    sage: ["#2e6048", "#f7f1e3", "#2a5e3e"],
-    storm: ["#2c3a5c", "#f7f1e3", "#2a2c36"],
+    teal: ["#125e6a", "#f7f1e3", "#1c8684"],
+    sunset: ["#2a2a62", "#f7f1e3", "#e4683c"],
   },
+
   samosa: {
     brass: ["#66420f", "#f7f1e3", "#1f4a1c"],
     chutney: ["#24461f", "#f7f1e3", "#5a1c10"],
