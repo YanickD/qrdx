@@ -1792,6 +1792,54 @@ export const qrCode = pgTable(
 );
 
 /**
+ * The workspace Health view's destination checks (apps/app/lib/health):
+ * the last time each distinct destination of a workspace's live codes was
+ * requested by the scheduled check (the webhook worker) or Check now, and
+ * how it answered. One row per workspace and destination URL, so a
+ * workspace's Check now only touches its own rows and they go with it.
+ * Report only: nothing here ever changes a code. Rows not checked for 14
+ * days (destination changed, code archived) are pruned by the worker.
+ */
+export const codeHealthCheck = pgTable(
+  "code_health_check",
+  {
+    id: text("id").primaryKey(),
+    // "org:<organization id>", or "user:<user id>" for codes made before
+    // workspaces (organization_id null)
+    scopeKey: text("scope_key").notNull(),
+    organizationId: text("organization_id").references(() => organization.id, {
+      onDelete: "cascade",
+    }),
+    userId: text("user_id").references(() => user.id, { onDelete: "cascade" }),
+    // sha256 hex of url (qr_code.destination_url as stored)
+    urlHash: text("url_hash").notNull(),
+    url: text("url").notNull(),
+    // Final HTTP status; null when the walk stopped before an answer
+    httpStatus: integer("http_status"),
+    // Why it stopped (lib/health/destination.ts DestinationErrorKind)
+    errorKind: text("error_kind"),
+    finalHost: text("final_host"),
+    hops: integer("hops").notNull().default(0),
+    checkedAt: timestamp("checked_at"),
+    // Failed checks in a row (0 after one that worked)
+    failures: integer("failures").notNull().default(0),
+    lastOkAt: timestamp("last_ok_at"),
+    // Check now asked for it while the worker had it queued
+    requestedAt: timestamp("requested_at"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("code_health_check_scope_url_unique").on(
+      table.scopeKey,
+      table.urlHash
+    ),
+    index("code_health_check_checked_at_idx").on(table.checkedAt),
+    index("code_health_check_organization_id_idx").on(table.organizationId),
+    index("code_health_check_user_id_idx").on(table.userId),
+  ]
+);
+
+/**
  * Path aliases: an exact legacy
  * path on a custom domain (`/r/abc`, `/s/<uuid>/code_batch-1/<uuid>`) that
  * opens a code on that domain, for codes printed by another provider before
