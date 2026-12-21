@@ -9,6 +9,9 @@ import { and, asc, eq, isNull } from "drizzle-orm";
 import { after, type NextRequest } from "next/server";
 import { CUSTOM_DOMAIN_HEADER } from "@/app/(app)/dashboard/domains/_lib/hostname";
 import { scanPagesIntlFor } from "@/lib/i18n/scan-pages";
+import { isLinkPreviewBot } from "@/lib/link-preview/bots";
+import { linkPreviewPage } from "@/lib/link-preview/page";
+import { parseLinkPreview } from "@/lib/link-preview/shared";
 // NFC taps: `?nfc` on the short link marks the scan as a tap (lib/nfc/links.ts).
 import { scanSourceOf } from "@/lib/nfc/links";
 import { aliasCode } from "@/lib/path-alias-store";
@@ -138,6 +141,55 @@ async function scanStatusPage(
 }
 
 /**
+ * The link that was shared, as the visitor sent it: on a custom domain the
+ * rewrites (proxy.ts) added /q, /gs1 or /path-alias in front of its path.
+ */
+function sharedLinkUrl(request: NextRequest, onCustomDomain: boolean): string {
+  const { origin, pathname } = request.nextUrl;
+  const path = onCustomDomain
+    ? pathname.replace(/^\/(?:q|gs1|path-alias)(?=\/)/, "")
+    : pathname;
+  return `${origin}${path}`;
+}
+
+/** The destination's host without "www.", or null when it isn't a URL. */
+function destinationHost(url: string): string | null {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "") || null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The owner's link preview, for a chat or social app's link-preview bot
+ * (lib/link-preview): only for codes that redirect or ask for a password,
+ * and only once a preview is set. A password-protected code's card names
+ * nothing about where it goes. Null: the bot gets what everyone gets.
+ */
+function linkPreviewResponse(
+  request: NextRequest,
+  code: RedirectCode,
+  lifecycle: LifecycleResult,
+  onCustomDomain: boolean,
+): Response | null {
+  if (request.method === "POST" || lifecycle.action === "ended") return null;
+  if (!isLinkPreviewBot(request.headers.get("user-agent"))) return null;
+  const preview = parseLinkPreview(code.linkPreview);
+  if (!preview) return null;
+  const url = sharedLinkUrl(request, onCustomDomain);
+  const shownHost =
+    lifecycle.action === "allow" && code.kind === "redirect"
+      ? destinationHost(code.destinationUrl)
+      : null;
+  return linkPreviewPage({
+    preview,
+    url,
+    siteName: shownHost ?? request.nextUrl.host,
+  });
+}
+
+/**
  * The redirect pipeline: lookup → on/off checks → lifecycle
  * (lib/redirect/lifecycle.ts) → page or routing (lib/redirect/routing.ts).
  */
@@ -200,6 +252,17 @@ export async function resolveShortLink(
     console.error("Short link lifecycle check failed:", error);
     return scanStatusPage(request, "unavailable");
   }
+
+  // Chat and social apps' link-preview bots get the owner's card instead of
+  // the redirect (never counted as scans: lib/scans.ts skips bots). People
+  // go on below exactly as before.
+  const previewResponse = linkPreviewResponse(
+    request,
+    code,
+    lifecycle,
+    Boolean(customDomainId),
+  );
+  if (previewResponse) return previewResponse;
 
   const now = new Date();
   const scanId = createScanId();

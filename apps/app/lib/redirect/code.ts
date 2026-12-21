@@ -25,6 +25,8 @@ export const redirectCodeColumns = {
   routing: qrCode.routing,
   utm: qrCode.utm,
   pixels: qrCode.pixels,
+  // The card link-preview bots get (lib/link-preview); people never see it.
+  linkPreview: qrCode.linkPreview,
   // The owner's plan, read only when the code asks for precise location
   // (lib/scan-location/server.ts canAskPreciseLocation).
   userId: qrCode.userId,
