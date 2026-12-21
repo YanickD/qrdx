@@ -156,13 +156,11 @@ export const SWATCHES: Record<
   },
 
   lotus: {
-    teal: ["#15606e", "#f7f1e3", "#ffa4c4"],
-    jade: ["#1e6a52", "#f7f1e3", "#b82a5a"],
-    lagoon: ["#1b4f8c", "#f7f1e3", "#ffb4a4"],
-    dusk: ["#44388a", "#f7f1e3", "#ffb0d8"],
-    moss: ["#465e2c", "#f7f1e3", "#ffc8a0"],
-    ink: ["#222f44", "#f7f1e3", "#ff9cb8"],
+    teal: ["#15606e", "#f7f1e3", "#f26a9c"],
+    jade: ["#1e6a52", "#f7f1e3", "#c82a5e"],
+    dusk: ["#44388a", "#f7f1e3", "#e07ac8"],
   },
+
   cactus: {
     desert: ["#7a3c18", "#f7f1e3", "#2e8a42"],
     sage: ["#2c5236", "#f7f1e3", "#ff7ab0"],

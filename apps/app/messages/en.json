@@ -2000,7 +2000,7 @@
       },
       "lotus": {
         "name": "Lotus pond",
-        "line": "A lily pond seen from above, drawn with the code's own squares in one family of teals, with pale lotus flowers, buds and small fish on top and a lotus in bloom in each finder eye; at an angle the pads stand a little out of the water."
+        "line": "A still lotus pond. From straight above it is a plain code in the look's deep colour. At an angle the pond lies over it, ringed by grassy banks that widen into reed beds along the two far edges: lotus flowers stand open on tall stalks, pale at the foot and coloured at the tips round a yellow seed head, with a few closed buds, wide flat pads and round leaves held up out of the water, a frog sits on a pad and koi swim just under the surface. Bulrushes, mossy stones, bushes, grass and wildflowers line the banks, smaller pads float on the squares, some with a flower, and a lotus in bloom floats on a pad in each finder eye. With motion on, the water ripples, the koi swim and dragonflies dart over the pond. As it turns, the water fades, the banks and plants fold down into the code and every pad settles onto its square. Teal, jade or dusk colours."
       },
       "cactus": {
         "name": "Cactus garden",
@@ -2651,7 +2651,8 @@
           "plain": "Plain floor"
         },
         "lotus": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "cactus": {
           "plain": "Plain floor"

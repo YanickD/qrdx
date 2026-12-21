@@ -19,6 +19,7 @@ import { HALLOWEEN_IDS } from "@/components/scene/scenes/halloween";
 import { HOLI_IDS } from "@/components/scene/scenes/holi";
 import { HOT_AIR_BALLOONS_IDS } from "@/components/scene/scenes/hot-air-balloons";
 import { LIGHTHOUSE_IDS } from "@/components/scene/scenes/lighthouse";
+import { LOTUS_IDS } from "@/components/scene/scenes/lotus";
 import { LUNAR_IDS } from "@/components/scene/scenes/lunar";
 import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
 import { PIZZA_IDS } from "@/components/scene/scenes/pizza";
@@ -87,6 +88,7 @@ const SCENES_WITH_SOLIDS = [
   { id: "treasure-island", looks: TREASURE_ISLAND_IDS, fewest: 310 },
   { id: "beach", looks: BEACH_IDS, fewest: 220 },
   { id: "sunflower", looks: SUNFLOWER_IDS, fewest: 260 },
+  { id: "lotus", looks: LOTUS_IDS, fewest: 210 },
 ] as const;
 
 for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {

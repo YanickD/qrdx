@@ -1,5 +1,8 @@
 import * as THREE from "three";
-import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import {
+  mergeGeometries,
+  mergeVertices,
+} from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { createRandom } from "../random";
 import {
   type ColouredPart,
@@ -17,7 +20,8 @@ import { paintTexture } from "./parts";
  * festive scaffold (`festiveScene`). Everything here is general: water
  * with gentle waves, a mound with an uneven shore, rocks, striped
  * canopies, a balloon of any size and colours, a hot-air balloon, a palm,
- * and small flyers for the air.
+ * shells and starfish, pond pieces (cupped petals, pads, a bowl leaf, a
+ * koi) and small flyers for the air.
  *
  * The kit's rules hold: bodies fold, shrink or fade as the code turns to
  * face you; anything that lies over light modules (water) fades before
@@ -113,11 +117,13 @@ export function shoreColour(
  * (or a disc `width` across with `disc`) at height `level`, coloured per
  * vertex by `colourAt` (foam, shallows, deep), glossy and see-through
  * enough to fade. With `motion` its `frame(time)` rolls slow waves across
- * it (about `wave` modules high) and the foam breathes; without, it is
- * still. It lies over light modules, so it must fade before the code
+ * it (about `wave` modules high) and the foam breathes (the colour
+ * brightens by up to `breathe` as a wave rises: keep it low for still
+ * water, or it shows as bands on a big code); without, it is still. It lies over light modules, so it must fade before the code
  * faces you: call `fade(t)` each turn (gone by `to`).
  */
 export function waterSheet({
+  breathe = 0.06,
   colourAt,
   depth,
   disc = false,
@@ -127,6 +133,7 @@ export function waterSheet({
   wave = 0.08,
   width,
 }: {
+  breathe?: number;
   colourAt: WaterColour;
   depth: number;
   disc?: boolean;
@@ -185,7 +192,7 @@ export function waterSheet({
       const z = position.getZ(i);
       position.setY(i, lift(x, z, time));
       // The foam breathes: whiter as a wave rises
-      const k = 0.06 * Math.sin(x * 0.55 + z * 0.25 + time * 0.9);
+      const k = breathe * Math.sin(x * 0.55 + z * 0.25 + time * 0.9);
       colours[i * 3] = Math.min(1, (base[i * 3] as number) + k);
       colours[i * 3 + 1] = Math.min(1, (base[i * 3 + 1] as number) + k);
       colours[i * 3 + 2] = Math.min(1, (base[i * 3 + 2] as number) + k);
@@ -854,6 +861,297 @@ export function starfishGeometry(): THREE.BufferGeometry {
       geometry: star,
       matrix: new THREE.Matrix4(),
     },
+  ]);
+}
+
+// ---- Pond pieces
+
+/** One ring of petals for `petalRings`. */
+export interface PetalRing {
+  /** How far out from the middle the petals' feet stand */
+  at: number;
+  /** How much the petal's back bows out along its length (see `cuppedPetal`) */
+  bow?: number;
+  count: number;
+  /** How much the petal's sides curl in (see `cuppedPetal`) */
+  cup?: number;
+  /** How far each petal leans out from upright, in radians */
+  lean: number;
+  length: number;
+  /** A turn for the whole ring, in radians */
+  turn?: number;
+  width: number;
+}
+
+/**
+ * A cupped, pointed petal `length` long and `width` across, its foot at
+ * the origin, rising along +y with its inside toward +z: narrow at the
+ * foot, widest past the middle and pointed at the tip, its sides curled in
+ * by `cup` and its back bowed out by `bow`, on a grid `along` by `across`
+ * each side. A `tip` attribute runs from 0 at the foot to 1 at the tip,
+ * for `paintTips`; no uv.
+ */
+export function cuppedPetal({
+  across = 2,
+  along = 4,
+  bow = 0.12,
+  cup = 0.5,
+  length,
+  width,
+}: {
+  across?: number;
+  along?: number;
+  bow?: number;
+  cup?: number;
+  length: number;
+  width: number;
+}): THREE.BufferGeometry {
+  const positions: number[] = [];
+  const tips: number[] = [];
+  const index: number[] = [];
+  const row = across * 2 + 1;
+  for (let i = 0; i <= along; i++) {
+    const u = i / along;
+    const half = (width / 2) * Math.sin(Math.PI * (0.12 + 0.88 * u)) ** 0.8;
+    const back = -bow * length * Math.sin(Math.PI * u);
+    for (let j = -across; j <= across; j++) {
+      const v = j / across;
+      positions.push(v * half, u * length, back + cup * v * v * half);
+      tips.push(u);
+    }
+    if (i > 0) {
+      for (let j = 0; j < row - 1; j++) {
+        const a = (i - 1) * row + j;
+        const b = a + row;
+        index.push(a, b, a + 1, a + 1, b, b + 1);
+      }
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute("tip", new THREE.Float32BufferAttribute(tips, 1));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/**
+ * Rings of cupped petals round the origin, each petal's foot `at` out and
+ * leaning out by `lean`, its inside toward the middle: a lotus, a water
+ * lily or any cupped flower (the middle is left for its heart). One
+ * geometry with the `tip` attribute, for `paintTips`.
+ */
+export function petalRings(
+  rings: readonly PetalRing[],
+  grid: { across?: number; along?: number } = {},
+): THREE.BufferGeometry {
+  const petals: THREE.BufferGeometry[] = [];
+  const one = new THREE.Vector3(1, 1, 1);
+  for (const ring of rings) {
+    const petal = cuppedPetal({ ...grid, ...ring });
+    for (let i = 0; i < ring.count; i++) {
+      const a = (ring.turn ?? 0) + (i / ring.count) * Math.PI * 2;
+      petals.push(
+        petal
+          .clone()
+          .applyMatrix4(
+            new THREE.Matrix4().compose(
+              new THREE.Vector3(
+                Math.sin(a) * ring.at,
+                0,
+                Math.cos(a) * ring.at,
+              ),
+              new THREE.Quaternion().setFromEuler(
+                new THREE.Euler(-ring.lean, a + Math.PI, 0, "YXZ"),
+              ),
+              one,
+            ),
+          ),
+      );
+    }
+    petal.dispose();
+  }
+  const joined = mergeGeometries(petals) as THREE.BufferGeometry;
+  for (const petal of petals) petal.dispose();
+  return joined;
+}
+
+/**
+ * Paints a geometry's `color` from its `tip` attribute: `base` at the
+ * foot easing to `tip` toward the tips, a little darker right at the foot.
+ * Call it again to repaint (a look's colours).
+ */
+export function paintTips(
+  geometry: THREE.BufferGeometry,
+  base: number,
+  tip: number,
+): void {
+  const tips = geometry.getAttribute("tip") as THREE.BufferAttribute;
+  let colour = geometry.getAttribute("color") as
+    | THREE.BufferAttribute
+    | undefined;
+  if (!colour) {
+    colour = new THREE.BufferAttribute(new Float32Array(tips.count * 3), 3);
+    geometry.setAttribute("color", colour);
+  }
+  const from = new THREE.Color(base);
+  const to = new THREE.Color(tip);
+  const c = new THREE.Color();
+  for (let i = 0; i < tips.count; i++) {
+    const u = tips.getX(i);
+    c.copy(from)
+      .lerp(to, smoothStep(0.15, 0.95, u))
+      .multiplyScalar(0.8 + 0.2 * Math.min(1, u * 1.8));
+    colour.setXYZ(i, c.r, c.g, c.b);
+  }
+  colour.needsUpdate = true;
+}
+
+/**
+ * A floating pad `radius` across lying on y = 0, its face up: a round leaf
+ * with a notch `notch` radians wide, its rim turned up a little by `rim`,
+ * radial veins and a paler middle as vertex greys (for `joinColoured`, or
+ * a piece's tone with `vertexColors`).
+ */
+export function lilyPadGeometry({
+  notch = 0.45,
+  radius = 0.5,
+  rim = 0.08,
+  segments = 20,
+}: {
+  notch?: number;
+  radius?: number;
+  rim?: number;
+  segments?: number;
+} = {}): THREE.BufferGeometry {
+  const geometry = new THREE.RingGeometry(
+    0.03 * radius,
+    radius,
+    segments,
+    2,
+    notch / 2,
+    Math.PI * 2 - notch,
+  ).rotateX(-Math.PI / 2);
+  geometry.deleteAttribute("uv");
+  const p = geometry.attributes.position as THREE.BufferAttribute;
+  const shade = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) {
+    const d = Math.hypot(p.getX(i), p.getZ(i)) / radius;
+    p.setY(i, rim * radius * d ** 3);
+    const vein = (i % (segments + 1)) % 2 === 0 ? 1 : 0.9;
+    const s = (0.8 + 0.2 * (1 - d)) * (d > 0.2 ? vein : 1);
+    shade.set([s, s, s], i * 3);
+  }
+  geometry.setAttribute("color", new THREE.BufferAttribute(shade, 3));
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/**
+ * A leaf held up out of the water (a lotus leaf): a shallow bowl `radius`
+ * across, `depth` deep at its rim, the rim rippled by `wave` in five
+ * lobes, its middle on y = 0 (stand it on a stalk), with radial veins and
+ * a paler middle as vertex greys. Seen from either side.
+ */
+export function bowlLeafGeometry({
+  depth = 0.16,
+  radius = 0.5,
+  rings = 4,
+  segments = 18,
+  wave = 0.05,
+}: {
+  depth?: number;
+  radius?: number;
+  rings?: number;
+  segments?: number;
+  wave?: number;
+} = {}): THREE.BufferGeometry {
+  const positions: number[] = [0, 0, 0];
+  const shades: number[] = [1, 1, 1];
+  const index: number[] = [];
+  for (let r = 1; r <= rings; r++) {
+    const d = r / rings;
+    for (let j = 0; j < segments; j++) {
+      const a = (j / segments) * Math.PI * 2;
+      const y =
+        depth * radius * d ** 1.6 +
+        wave * radius * d * d * Math.sin(5 * a + 0.4);
+      positions.push(Math.cos(a) * radius * d, y, Math.sin(a) * radius * d);
+      const s = (0.78 + 0.22 * (1 - d)) * (j % 2 === 0 ? 1 : 0.9);
+      shades.push(s, s, s);
+      const at = 1 + (r - 1) * segments + j;
+      const next = 1 + (r - 1) * segments + ((j + 1) % segments);
+      if (r === 1) index.push(0, next, at);
+      else
+        index.push(
+          at - segments,
+          next - segments,
+          at,
+          at,
+          next - segments,
+          next,
+        );
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(shades, 3));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+/**
+ * A koi about 1 long lying along +z on y = 0 (its back about 0.1 up): a
+ * body in `body`, a patch over its head in `patch`, a forked tail and two
+ * fins in `fin`, as one geometry with vertex colours (`joinColoured`).
+ */
+export function koiGeometry({
+  body = 0xf0_6a_1e,
+  fin = 0xf6_dc_c8,
+  patch = 0xf8_f4_ec,
+}: {
+  body?: number;
+  fin?: number;
+  patch?: number;
+} = {}): THREE.BufferGeometry {
+  const tail = new THREE.Shape([
+    new THREE.Vector2(0, 0.04),
+    new THREE.Vector2(-0.17, -0.26),
+    new THREE.Vector2(0, -0.16),
+    new THREE.Vector2(0.17, -0.26),
+  ]);
+  const finShape = new THREE.Shape([
+    new THREE.Vector2(0, 0),
+    new THREE.Vector2(0.2, -0.08),
+    new THREE.Vector2(0.05, -0.15),
+  ]);
+  const flat = (shape: THREE.Shape) =>
+    new THREE.ShapeGeometry(shape).rotateX(Math.PI / 2);
+  return joinColoured([
+    part(
+      new THREE.SphereGeometry(1, 10, 6),
+      body,
+      placed(0, 0, 0, new THREE.Vector3(0.15, 0.09, 0.42)),
+    ),
+    part(
+      new THREE.SphereGeometry(1, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2),
+      patch,
+      placed(0, 0.004, 0.2, new THREE.Vector3(0.145, 0.092, 0.22)),
+    ),
+    part(flat(tail), fin, placed(0, 0.02, -0.38)),
+    part(flat(finShape), fin, placed(0.1, 0, 0.12)),
+    part(
+      flat(finShape),
+      fin,
+      placed(-0.1, 0, 0.12, new THREE.Vector3(-1, 1, 1)),
+    ),
   ]);
 }
 

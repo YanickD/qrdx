@@ -12,7 +12,6 @@ import { goaSubject } from "@/components/scene/scenes/goa";
 import { gujaratSubject } from "@/components/scene/scenes/gujarat";
 import { jaipurSubject } from "@/components/scene/scenes/jaipur";
 import { londonSubject } from "@/components/scene/scenes/london";
-import { lotusSubject } from "@/components/scene/scenes/lotus";
 import { mumbaiSubject } from "@/components/scene/scenes/mumbai";
 import { newYorkSubject } from "@/components/scene/scenes/new-york";
 import { parisSubject } from "@/components/scene/scenes/paris";
@@ -34,7 +33,6 @@ beforeAll(() => {
 });
 
 const SUBJECTS: PixelSubject[] = [
-  lotusSubject,
   bengaluruSubject,
   backwatersSubject,
   rajasthanSubject,

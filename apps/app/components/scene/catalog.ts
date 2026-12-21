@@ -367,15 +367,16 @@ export const HERO_CHOICES = {
   },
 
   lotus: {
-    colours: ["teal", "jade", "lagoon", "dusk", "moss", "ink"],
-    frames: ["fine"],
+    colours: ["teal", "jade", "dusk"],
+    frames: ["plain"],
     defaults: {
       colour: "teal",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
+
   cactus: {
     colours: ["desert", "sage", "sunset"],
     frames: ["plain"],
@@ -647,7 +648,6 @@ export const DEFAULT_HERO: HeroId = "flowers";
  * stage draws them calm), so the editor offers neither for them.
  */
 export const PLAIN_HEROES: readonly HeroId[] = [
-  "lotus",
   "bengaluru",
   "backwaters",
   "rajasthan",
@@ -709,6 +709,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "treasure-island",
   "beach",
   "sunflower",
+  "lotus",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 
