@@ -33,6 +33,8 @@ import type {
   Profile,
   QRImageQueryParams,
   RenderBarcodeBody,
+  HealthParams,
+  HealthReport,
   ScanAnalytics,
   ScanEvent,
   ScanRange,
@@ -372,6 +374,20 @@ export class Codes extends Resource {
         query: { ...params },
         read: "data",
       }),
+      options
+    );
+  }
+
+  /**
+   * The workspace's live codes that won't work for someone scanning them,
+   * the worst first (`GET /health`): the dashboard's Health page as data.
+   */
+  health(
+    params: HealthParams = {},
+    options?: RequestOptions
+  ): Promise<HealthReport> {
+    return this.send(
+      () => ({ method: "GET", path: "/health", query: { ...params }, read: "data" }),
       options
     );
   }

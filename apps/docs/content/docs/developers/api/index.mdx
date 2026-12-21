@@ -41,6 +41,7 @@ Dynamic QR codes: a short link you can point anywhere after printing.
 | [Get a code](/docs/developers/api/get-code) | `GET /codes/{id}` | `codes:read` | One dynamic code of the workspace the key or token acts on, active or archived. |
 | [Update a code](/docs/developers/api/update-code) | `PATCH /codes/{id}` | `codes:write` | Changes a code's destination, title, design, domain or back-half, switches what it opens, or archives it. |
 | [Delete a code](/docs/developers/api/delete-code) | `DELETE /codes/{id}` | `codes:write` | Permanently deletes a code and its scan history. |
+| [Find codes that won't work](/docs/developers/api/get-code-health) | `GET /health` | `codes:read` | The workspace's live codes that won't work for someone scanning them, the worst and most scanned first. |
 
 ### Barcodes
 

@@ -1,0 +1,45 @@
+---
+title: Code health
+description: See which of your live dynamic QR codes won't work for someone scanning them, how many scans each costs, and where to fix it.
+---
+
+Code health answers one question: which of your printed codes would fail someone scanning them right now? It checks every live [dynamic QR code](/docs/dynamic-qr-codes) in the workspace and lists the problems, the worst first and, among equals, the most scanned first, each with a link to the place in the app that fixes it. It works on every plan.
+
+Open it from **Health** in the Codes part of the sidebar ([open Health](/dashboard?to=health)). Everyone who can see the workspace's codes can see it.
+
+## What it checks
+
+| Check | What it finds |
+| --- | --- |
+| Destination | The website a code sends people to answers an error (404, 500 and the like), its domain doesn't resolve, its secure connection fails, it doesn't answer in time, it redirects in a loop, or it ends on a QRdx code that's deleted, archived, turned off or ended |
+| Custom domain | The code's [custom domain](/docs/custom-domains) didn't point to QRdx when it was last checked on the Domains page |
+| Hosted page | The code's [page](/docs/landing-pages) was deleted, can't be shown, or was never published (scans see "This page isn't ready yet") |
+| Schedule | The code hasn't started or has ended while people still scan it, or it ends within 7 days |
+| Scan limit | The code reached its scan limit while people still scan it, or has used 90% of it |
+| Scans stopped | A code that had at least 28 scans in four weeks got none in the last 7 days: the printed code may be covered, torn down or replaced |
+
+Codes you paused are listed apart under **Paused** and never count as problems. Archived codes and codes in the trash aren't checked.
+
+## Severity
+
+- **Critical**: people scanning the code get an error or your fallback now. A missing page (404 or 410), a redirect loop, a destination that's a QRdx code that's off or ended, a deleted or unpublished page, or an ended schedule or scan limit with scans in the last 7 days.
+- **Warning**: the code will break soon, or may be broken. On the first failed check: a server error, a domain that doesn't resolve, a failed secure connection, a timeout or a broken redirect (it turns critical when the next daily check fails too). Also a schedule ending within 7 days, a scan limit 90% used, or a custom domain whose last check failed.
+- **Review**: worth a look, and may be on purpose. A site that turned the check away (401, 403 or 429; people may still get in), a chain of 5 or more redirects, a private address the check doesn't visit, a code that ended with scans only earlier in the month, or scans that stopped.
+
+The page leads with the share of healthy codes and the number of issues of each severity; click a severity to see only those. You can also filter by issue, folder and tag. Each row shows the reason, its scans in the last 30 days, and a button to the fix: the code's destination, its schedule and scan limit, the page editor, Settings → Domains, or the code's analytics.
+
+## How destinations are checked
+
+QRdx checks each distinct destination about once a day, a few at a time, with short timeouts and a pause between requests to the same site. The check asks for the headers only (HEAD, then GET when a site refuses HEAD) and follows up to 5 redirects. Requests go to the destination's own site and nowhere else; QRdx short links in the chain are read from QRdx's own records, so a check never counts as a scan. Addresses on private networks, links with a port number and links with a password in them aren't visited.
+
+**Check now** re-checks the workspace's destinations right away: about 20 at once, the rest within a few minutes. Members who can edit codes see the button, and it runs a few times an hour per workspace. Checks only report: nothing is ever changed for you.
+
+## What it doesn't check
+
+- The main destination is checked, not the extra ones in [smart routing](/docs/smart-routing) (device, country, language or A/B test destinations).
+- A hosted page's edits that you haven't published stay in your browser, so only pages that were never published are flagged.
+- Whether the printed code itself scans: use [the scan checker](/scan) on a photo of it.
+
+## From the API and AI assistants
+
+The same report is available as [`GET /v1/health`](/docs/developers/api/get-code-health) with a key that has `codes:read`, and as the `check_code_health` tool of the [QRdx MCP server](/docs/developers/mcp) for a signed-in person. Both list the issues with their severity, a sentence, their 30-day scans and a link to the fix.
