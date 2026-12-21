@@ -2084,7 +2084,7 @@
       },
       "castle": {
         "name": "Castle",
-        "line": "A fairy-tale castle's plan seen from above, drawn with the code's own squares in one colour family: a square wall with a round tower under a pointed roof at each corner, a paved courtyard with the keep in its middle, a ring of water all round and a drawbridge over it; at an angle the towers and the keep rise over the wall, plain banners hang on it and a pennant flies from the keep."
+        "line": "A made-up fairy-tale castle on a green hill in a moat. From straight above it is a plain code: the squares under the hill in the look's deep colour, the meadow's in deep green. At an angle the castle stands on its hill ringed by water: cream stone walls with battlements between four round corner towers, a gatehouse with two turrets and an arched gate, a tall round keep and a slender tower behind, every tower under a tiled cone roof with a plain pennant on its tip, and plain banners by the gate. A wooden bridge crosses the moat to a sandy path up the hill, bushes dot the slopes, two swans float on the water, round trees stand in the finder eyes, and tall grass and flowers edge the meadow. With motion on, the pennants wave, the water ripples and the swans paddle. As it turns, the swans and the water go, the castle and its hill fold down into the code and every leaf and flower settles onto its square. Royal, rose or teal colours."
       },
       "rocket": {
         "name": "Rocket",
@@ -2717,7 +2717,8 @@
           "plain": "Plain floor"
         },
         "castle": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "rocket": {
           "fine": "Fine border"

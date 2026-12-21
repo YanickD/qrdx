@@ -439,6 +439,51 @@ export function rocks(
   return joinColoured(parts);
 }
 
+// ---- Stone
+
+/**
+ * Dressed stone in courses (a castle's walls, a tower, a harbour wall):
+ * `rows` courses of blocks of uneven length, each a little lighter or
+ * darker than `base`, lit along its top and shaded along its foot, in
+ * `mortar`. Repeats both ways; set `repeat` to the wall's size.
+ */
+export function stoneTexture(
+  base: string,
+  mortar: string,
+  { rows = 6, seed = 3 }: { rows?: number; seed?: number } = {},
+): THREE.CanvasTexture {
+  const size = 256;
+  return paintTexture(size, size, (context) => {
+    const random = createRandom(seed);
+    context.fillStyle = mortar;
+    context.fillRect(0, 0, size, size);
+    const h = size / rows;
+    const tone = new THREE.Color();
+    const lit = new THREE.Color(base);
+    for (let row = 0; row < rows; row++) {
+      let x = -random() * 40;
+      while (x < size) {
+        const w = 34 + random() * 40;
+        tone.set(base).offsetHSL(0, 0, (random() - 0.5) * 0.08);
+        context.fillStyle = `#${tone.getHexString()}`;
+        const top = row * h + 2;
+        const draw = (dx: number) => {
+          context.fillRect(x + dx + 2, top, w - 4, h - 4);
+          context.fillStyle = `#${lit.clone().offsetHSL(0, 0, 0.06).getHexString()}`;
+          context.fillRect(x + dx + 2, top, w - 4, 3);
+          context.fillStyle = "rgba(0,0,0,0.12)";
+          context.fillRect(x + dx + 2, top + h - 8, w - 4, 4);
+          context.fillStyle = `#${tone.getHexString()}`;
+        };
+        draw(0);
+        // Wrap the last block round so the texture repeats
+        if (x + w > size) draw(-size);
+        x += w;
+      }
+    }
+  });
+}
+
 // ---- Stripes, canopies and balloons
 
 /** A band across `stripeTexture`'s stripes: `from` and `to` are shares of `v`; `trim` paints a row of dots along it. */

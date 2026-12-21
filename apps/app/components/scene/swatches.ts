@@ -309,13 +309,11 @@ export const SWATCHES: Record<
   },
 
   castle: {
-    moss: ["#166242", "#f7f1e3", "#d83a2e"],
     royal: ["#243a7e", "#f7f1e3", "#d83a2e"],
     rose: ["#9a2a56", "#f7f1e3", "#3a62d0"],
-    amber: ["#9a4a0e", "#f7f1e3", "#3a62d0"],
-    plum: ["#7a308e", "#f7f1e3", "#d83a2e"],
     teal: ["#12626e", "#f7f1e3", "#8e4ad0"],
   },
+
   rocket: {
     night: ["#243a7e", "#f7f1e3", "#dc3228"],
     steel: ["#12626e", "#f7f1e3", "#f27a1e"],
