@@ -39,6 +39,8 @@ const WIDGETS = {
   BarcodeGenerator: "components/sections/tools/barcode-generator.tsx",
   // /tools/bulk
   BulkGenerator: "components/sections/tools/bulk-generator.tsx",
+  // /print-studio
+  PrintStudio: "components/sections/tools/print-studio.tsx",
   // The home page's feature rows
   McpTerminal: "components/mockups/mcp-terminal.tsx",
   // What marketing pages read limits, prices and URLs from

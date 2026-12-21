@@ -31,7 +31,17 @@ import {
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import Papa from "papaparse";
-import { DOWNLOAD_FORMATS, getQRCodeDataUrl, QRCode } from "qrdx";
+import {
+  computeLabelSheetLayout,
+  DOWNLOAD_FORMATS,
+  getLabelSheetPDFBuffer,
+  getQRCodeDataUrl,
+  LABEL_SHEET_PRESETS,
+  type LabelSheetItem,
+  type LabelSheetPresetId,
+  QRCode,
+  validatePrintPreflight,
+} from "qrdx";
 import {
   useCallback,
   useEffect,
@@ -94,7 +104,8 @@ type Format =
   | "ico"
   | "tiff"
   | "tiff-cmyk"
-  | "svg";
+  | "svg"
+  | "label-sheet-cmyk";
 
 /** The raster formats' names for the size label. */
 const RASTER_NAMES = {
@@ -234,6 +245,9 @@ export function BulkGenerator({
   const [filenameColumn, setFilenameColumn] = useState(-1);
   const [styleId, setStyleId] = useState(DEFAULT_STYLE_ID);
   const [format, setFormat] = useState<Format>("png");
+  const [labelPreset, setLabelPreset] =
+    useState<LabelSheetPresetId>("avery-5160");
+  const [labelCutGrid, setLabelCutGrid] = useState(false);
   const [pngSize, setPngSize] = useState<number>(512);
   const [level, setLevel] = useState<LevelChoice>("style");
   const [quietZone, setQuietZone] = useState(true);
@@ -440,6 +454,97 @@ export function BulkGenerator({
         style = { ...style, showLogo: false };
         warning = t("logoFailed");
       }
+    }
+
+    // Multi-page CMYK label sheet PDF (Variable Data Printing)
+    if (format === "label-sheet-cmyk") {
+      const failures: Failure[] = [];
+      const items: LabelSheetItem[] = [];
+      for (let i = 0; i < total; i++) {
+        const row = rows[i];
+        const value = row[valueColumn]?.trim() ?? "";
+        if (!value) {
+          failures.push({
+            row: i + lineOffset,
+            value,
+            error: t("errorEmptyValue"),
+          });
+          continue;
+        }
+        const title =
+          filenameColumn >= 0 ? row[filenameColumn]?.trim() : undefined;
+        items.push({
+          qrProps: buildQrProps(value, style, { quietZone, logo }),
+          title,
+        });
+      }
+
+      if (items.length === 0) {
+        setStatus({
+          phase: "error",
+          message: t("errorNone"),
+          failures,
+        });
+        return;
+      }
+
+      try {
+        const layout = computeLabelSheetLayout(labelPreset, {
+          showCaptions: filenameColumn >= 0,
+        });
+        const preflight = await validatePrintPreflight({
+          qrProps: items[0].qrProps,
+          qrWidthMm: layout.qrWidthMm,
+          expectedScanDistanceMm: layout.preset.defaultScanDistanceMm,
+        });
+        if (preflight.issues.length > 0 && !warning) {
+          warning = preflight.issues[0].message;
+        }
+
+        const pdfBuffer = await getLabelSheetPDFBuffer({
+          presetId: labelPreset,
+          items,
+          showCaptions: filenameColumn >= 0,
+          showCutGrid: labelCutGrid,
+          colorMode: "cmyk",
+        });
+        if (run.cancelled) {
+          setStatus({ phase: "idle" });
+          return;
+        }
+        const base =
+          sanitizeFilename(fileName?.replace(/\.[^.]+$/, "") ?? "") ||
+          "qr-codes";
+        const pdfFilename = `${base}-${labelPreset}-cmyk.pdf`;
+        const blob = new Blob([pdfBuffer], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        saveBlob(url, pdfFilename);
+        track("qr_generated", {
+          content_type: "bulk",
+          source: "bulk_tool",
+          count: items.length,
+        });
+        track("qr_downloaded", {
+          format: "pdf-label-sheet-cmyk",
+          source: "bulk_tool",
+        });
+        setStatus({
+          phase: "done",
+          url,
+          filename: pdfFilename,
+          parts: 1,
+          generated: items.length,
+          failures,
+          warning,
+        });
+      } catch (error) {
+        setStatus({
+          phase: "error",
+          message: readableError(error),
+          failures,
+        });
+      }
+      return;
     }
 
     // Each file goes into the ZIP as soon as it's drawn, and the archive's
@@ -856,32 +961,80 @@ export function BulkGenerator({
                     {t("formatTiffCmyk")}
                   </SelectItem>
                   <SelectItem value="svg">{t("formatSvg")}</SelectItem>
+                  <SelectItem value="label-sheet-cmyk">
+                    {t("formatLabelSheetCmyk")}
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
-            {format !== "svg" && format !== "ico" && (
-              <div className="flex flex-col gap-1.5">
-                <Label className="text-xs" htmlFor="bulk-png-size">
-                  {t("size", { format: RASTER_NAMES[format] })}
-                </Label>
-                <Select
-                  value={String(pngSize)}
-                  onValueChange={(value) => setPngSize(Number(value))}
-                  disabled={running}
-                >
-                  <SelectTrigger className="w-full" id="bulk-png-size">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {PNG_SIZES.map((size) => (
-                      <SelectItem key={size} value={String(size)}>
-                        {size} × {size} px
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+            {format === "label-sheet-cmyk" && (
+              <>
+                <div className="flex flex-col gap-1.5">
+                  <Label className="text-xs" htmlFor="bulk-label-preset">
+                    {t("labelSheetPreset")}
+                  </Label>
+                  <Select
+                    disabled={running}
+                    onValueChange={(value) =>
+                      setLabelPreset(value as LabelSheetPresetId)
+                    }
+                    value={labelPreset}
+                  >
+                    <SelectTrigger className="w-full" id="bulk-label-preset">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {LABEL_SHEET_PRESETS.map((preset) => (
+                        <SelectItem key={preset.id} value={preset.id}>
+                          {preset.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="flex items-center gap-2 sm:col-span-2">
+                  <Checkbox
+                    checked={labelCutGrid}
+                    disabled={running}
+                    id="bulk-label-cut-grid"
+                    onCheckedChange={(checked) =>
+                      setLabelCutGrid(checked === true)
+                    }
+                  />
+                  <Label
+                    className="text-xs font-normal"
+                    htmlFor="bulk-label-cut-grid"
+                  >
+                    {t("labelCutGrid")}
+                  </Label>
+                </div>
+              </>
             )}
+            {format !== "svg" &&
+              format !== "ico" &&
+              format !== "label-sheet-cmyk" && (
+                <div className="flex flex-col gap-1.5">
+                  <Label className="text-xs" htmlFor="bulk-png-size">
+                    {t("size", { format: RASTER_NAMES[format] })}
+                  </Label>
+                  <Select
+                    value={String(pngSize)}
+                    onValueChange={(value) => setPngSize(Number(value))}
+                    disabled={running}
+                  >
+                    <SelectTrigger className="w-full" id="bulk-png-size">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {PNG_SIZES.map((size) => (
+                        <SelectItem key={size} value={String(size)}>
+                          {size} × {size} px
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
           </div>
           <div className="flex items-center justify-between gap-3 rounded-lg border border-border px-3 py-2">
             <Label htmlFor="bulk-quiet-zone" className="text-sm font-normal">
