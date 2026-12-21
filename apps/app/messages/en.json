@@ -2024,7 +2024,7 @@
       },
       "gujarat": {
         "name": "Gujarat stepwell",
-        "line": "A stepwell seen from above, drawn with the code's own squares in one colour family, the light squares its pale stone: square inside square, the steps go down to green water at the middle, inside an embroidered band set with small round mirrors, and kites fly over the ground outside; at an angle the well is a stone block cut down in steps to its water, with a kiosk at each corner and the kites on their strings."
+        "line": "A Gujarat stepwell. From straight above it is a plain code: the squares over the well in its stone colour, the rest in the field's green. At an angle the squares pale to stone under a raised grassy field, and the well is cut down into it, square inside square, in pale stone steps to green water, with small flights of stairs zigzagging down its sides, a low parapet round its mouth and a domed kiosk at each corner; a trodden path crosses the grass to it. At one side a cloth canopy embroidered and set with small round mirrors stands on four posts over a striped rug with brass pots and spools of kite string, and kites fly over the back on long strings, with two neem trees, bougainvillea bushes and grass about. With motion on the kites bob on their strings and the water ripples. As it turns, the kites shrink down their strings, the field, the well and the canopy fold down and every tuft, bush and leaf settles onto its square. Sandstone with a red canopy, indigo, or rose."
       },
       "tamil-nadu": {
         "name": "Tamil Nadu tank and tower",
@@ -2669,7 +2669,8 @@
           "plain": "Plain floor"
         },
         "gujarat": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "tamil-nadu": {
           "fine": "Fine border"

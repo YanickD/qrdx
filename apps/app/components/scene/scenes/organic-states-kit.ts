@@ -1773,3 +1773,55 @@ export function foamTexture(): THREE.CanvasTexture {
   texture.wrapT = THREE.ClampToEdgeWrapping;
   return texture;
 }
+
+// ---- Brass
+
+/**
+ * A round brass water pot (a lota or a matka shape) about 0.9 across and
+ * 0.95 tall on y = 0: a low foot, a full round belly, a narrow neck and a
+ * turned-out lip. One geometry; draw it with a warm metal.
+ */
+export function brassPotGeometry(): THREE.BufferGeometry {
+  return latheBody(
+    [
+      [0, 0],
+      [0.26, 0],
+      [0.3, 0.06],
+      [0.42, 0.22],
+      [0.46, 0.4],
+      [0.4, 0.6],
+      [0.22, 0.74],
+      [0.17, 0.82],
+      [0.24, 0.92],
+      [0.22, 0.95],
+      [0.14, 0.86],
+      [0, 0.84],
+    ],
+    14,
+  );
+}
+
+// ---- Soil
+
+/**
+ * Soil for a raised field's block (white, so a vertex colour tints it):
+ * fine dark and light speckle all over, so a block's sides read as earth
+ * and its top as grass or soil. Repeat it by world size
+ * (`mergeParts(parts, planar)`).
+ */
+export function soilTexture(): THREE.CanvasTexture {
+  return repeating(
+    paintTexture(256, 256, (context) => {
+      const random = painter(41);
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, 256, 256);
+      for (let k = 0; k < 1600; k++) {
+        context.globalAlpha = 0.1 + random() * 0.14;
+        context.fillStyle = random() < 0.6 ? "#4a3a28" : "#ffffff";
+        const r = 0.8 + random() * 1.6;
+        context.fillRect(random() * 256, random() * 256, r, r);
+      }
+      context.globalAlpha = 1;
+    }),
+  );
+}

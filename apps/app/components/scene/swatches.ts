@@ -197,9 +197,6 @@ export const SWATCHES: Record<
     sandstone: ["#92540e", "#f7f1e3", "#e83a8a"],
     indigo: ["#263e92", "#f7f1e3", "#e83a8a"],
     rose: ["#9e2642", "#f7f1e3", "#4a7ad0"],
-    emerald: ["#1a6636", "#f7f1e3", "#e83a8a"],
-    saffron: ["#a4420e", "#f7f1e3", "#8a4ad0"],
-    dusk: ["#662686", "#f7f1e3", "#e83a8a"],
   },
   "tamil-nadu": {
     earth: ["#9e3a16", "#f7f1e3", "#ffffff"],

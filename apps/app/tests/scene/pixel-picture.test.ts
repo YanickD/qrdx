@@ -11,7 +11,6 @@ import { bengaluruSubject } from "@/components/scene/scenes/bengaluru";
 import { carouselSubject } from "@/components/scene/scenes/carousel";
 import { castleSubject } from "@/components/scene/scenes/castle";
 import { delhiSubject } from "@/components/scene/scenes/delhi";
-import { gujaratSubject } from "@/components/scene/scenes/gujarat";
 import { hotAirBalloonsSubject } from "@/components/scene/scenes/hot-air-balloons";
 import { jaipurSubject } from "@/components/scene/scenes/jaipur";
 import { lighthouseSubject } from "@/components/scene/scenes/lighthouse";
@@ -46,7 +45,6 @@ const SUBJECTS: PixelSubject[] = [
   beachSubject,
   sunflowerSubject,
   bengaluruSubject,
-  gujaratSubject,
   tamilNaduSubject,
   punjabSubject,
   delhiSubject,

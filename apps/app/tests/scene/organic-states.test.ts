@@ -6,6 +6,7 @@ import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
 import { BACKWATERS_IDS } from "@/components/scene/scenes/backwaters";
 import { GOA_IDS } from "@/components/scene/scenes/goa";
+import { GUJARAT_IDS } from "@/components/scene/scenes/gujarat";
 import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
 import { RAJASTHAN_IDS } from "@/components/scene/scenes/rajasthan";
 
@@ -31,13 +32,15 @@ const REACH = 1.5;
  * the fewest cards and pieces a look draws: about four fifths of what it
  * draws on the short link (226 pads, flowers, leaves and tufts by the
  * backwaters, 416 shrubs, stones and leaves round the hill fort, 28
- * shells and stones on the beach), so a set
+ * shells and stones on the beach, 574 tufts, bushes and leaves round the
+ * stepwell), so a set
  * gone missing drops below it.
  */
 const STATES = [
   { id: "backwaters", looks: BACKWATERS_IDS, fewest: 180 },
   { id: "rajasthan", looks: RAJASTHAN_IDS, fewest: 330 },
   { id: "goa", looks: GOA_IDS, fewest: 22 },
+  { id: "gujarat", looks: GUJARAT_IDS, fewest: 460 },
 ] as const;
 
 for (const { id, looks, fewest } of STATES) {
