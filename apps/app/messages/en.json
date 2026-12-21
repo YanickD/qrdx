@@ -8069,6 +8069,26 @@
         "useOrganizeAction": {
           "upgrade": "Upgrade",
           "undo": "Undo"
+        },
+        "linkPreviewPanel": {
+          "linkPreview": "Link preview",
+          "chooseTheCardChatApps": "Choose the card chat and social apps show when someone shares this code's short link. Leave it empty and they show the destination's own preview. <link>How link previews work</link>",
+          "title": "Title",
+          "description": "Description",
+          "image": "Image",
+          "upload": "Upload",
+          "imageHint": "A full https:// link. 1200×630 JPEG or PNG works best in most apps.",
+          "imageNeedsHttps": "The image needs a full https:// link.",
+          "save": "Save preview",
+          "remove": "Remove preview",
+          "previewSaved": "Link preview saved",
+          "previewRemoved": "Link preview removed",
+          "howItLooks": "How a shared link looks",
+          "yourShortLink": "Your short link",
+          "noPreviewTitle": "No preview yet",
+          "noPreviewDescription": "Apps show the destination's own title, description and image.",
+          "peopleStillGoStraight": "Only the apps' preview bots see this card. People who tap or scan the link still go straight to where it goes, and their visits are counted as before; the bots' visits aren't.",
+          "appsKeepCards": "Each app keeps the card it fetched for a while, so a change can take hours to show in links shared before it. A password-protected code's card never shows where it goes; paused or ended codes show no card."
         }
       },
       "files": {
@@ -9579,6 +9599,25 @@
           "yourDnsProviderDidntAdd": "Your DNS provider didn't add the records",
           "checkingDnsForHostname": "Checking DNS for {hostname}...",
           "removedHostname": "Removed {hostname}"
+        },
+        "appLinks": {
+          "appLinks": "App links",
+          "onSummary": "Your iOS or Android app opens this domain's links on phones that have it.",
+          "offSummary": "Let your own iOS or Android app open this domain's links.",
+          "setUp": "Set up",
+          "edit": "Edit",
+          "close": "Close",
+          "whatHappens": "On a phone with your app installed, tapping or scanning a link your app claims opens the app directly, without reaching QRdx, so that visit isn't counted as a scan. Without the app, the link opens in the browser and redirects to the code's destination as always. To send people without the app to the App Store or Google Play, point the code at your store page. <link>How app links work</link>",
+          "appleAppIds": "Apple app IDs",
+          "appleAppIdsHint": "One per line: your Team ID, a dot, then the bundle ID.",
+          "paths": "Paths to open in the app",
+          "pathsHint": "One per line, * matches anything. Empty: every short link on this domain (not hosted pages).",
+          "packageNames": "Android package names",
+          "packageNamesHint": "One per line, such as com.example.app.",
+          "fingerprints": "SHA-256 certificate fingerprints",
+          "fingerprintsHint": "One per line, from your app signing key (Google Play Console, App integrity). Every package above gets each one.",
+          "save": "Save app links",
+          "saved": "App links saved. Phones pick them up when your app is installed or updated."
         }
       },
       "team": {
