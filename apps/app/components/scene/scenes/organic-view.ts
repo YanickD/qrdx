@@ -42,12 +42,13 @@ export interface CloseFraming {
  * so the floor pictures (rangoli, kolam, powder, rugs) read while the lamps,
  * canes and canopies still stand; the subject's outline with 45% room round
  * it and the slab's corners at nine tenths. That brings the subject to about
- * the village's height (0.96 to 1.17 of it) and keeps every part of it, and
- * the base, inside the frame through the turn on a phone with the long link.
- * A quarter's room was fuller but made the subject a third larger than the
- * village's and cut the side props mid-turn on a phone. ORGANIC_VIEW's field
- * of view (22): a narrower one changed little. A scene with wide side props
- * (Holi, Halloween) takes more room in its own file.
+ * the village's height (0.93 to 1.17 of it on the short link) and keeps every
+ * part of it inside a square and a phone frame through the turn on both
+ * links. The slab's corners run past the edges mid-turn, earlier than with
+ * `frameHero`'s room. A quarter's room was fuller but made the subject a
+ * third larger than the village's and cut the side props mid-turn on a
+ * phone. ORGANIC_VIEW's field of view (22) is kept. A scene with wide side
+ * props (Holi, Halloween) takes more room in its own file.
  */
 export const CLOSE_FRAMING = {
   inner: 0.9,
@@ -189,8 +190,8 @@ function slabFoot(group: THREE.Object3D): number {
  * Sets a low scene's frame points: its subject's outline (`subjectOutline`)
  * scaled out by `room` from the base's middle, the slab's corners at `inner`
  * of its half width at an angle, and the corner nearest the viewer whole,
- * down to the slab's foot, so the base never runs off the bottom of a wide
- * frame. Replaces what `frameHero` set; keeps its `radius`, `faceRadius` and
+ * down to the slab's foot, so the base stays off the bottom of a wide frame
+ * at the angled view. Replaces what `frameHero` set; keeps its `radius`, `faceRadius` and
  * `footprint`, so the faced view is unchanged.
  */
 export function closeFrame(
