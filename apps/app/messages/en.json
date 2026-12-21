@@ -2088,7 +2088,7 @@
       },
       "rocket": {
         "name": "Rocket",
-        "line": "A rocket in flight seen in plan, drawn with the code's own squares in one colour family: a coloured nose pointing up the code, a round window in a ring on the white body, a band across it, two swept fins at the tail and the flame streaming behind; at an angle the rocket climbs on a slant, nose highest, with its tail fin standing over the engine and the flame falling away behind."
+        "line": "A stubby rocket on its launch pad in a meadow. From straight above it is a plain code: the squares under the pad in the look's deep colour, the meadow's in deep green. At an angle a round rocket stands on its fins on a round concrete pad: a cream body with a coloured nose, fins and band, two round windows in gold rims and a dark nozzle, beside a lattice gantry with two arms reaching to it and a light on top, soft clouds of steam round its foot. A service road runs to the edge, round trees stand in the meadow, fuel tanks in two finder eyes and a bush in the third, and tall grass and flowers edge it all. No names, logos or flags. With motion on, the steam swells and drifts, the gantry's light blinks, and stars and planets on sticks stand round the meadow and sway. As it turns, the stars and planets go, the rocket, gantry and pad fold down into the code and every leaf, flower and tank settles onto its square. Night, mars or nebula colours."
       },
       "treasure-island": {
         "name": "Treasure island",
@@ -2721,7 +2721,8 @@
           "plain": "Plain floor"
         },
         "rocket": {
-          "fine": "Fine border"
+          "fine": "Fine border",
+          "plain": "Plain floor"
         },
         "treasure-island": {
           "fine": "Fine border"

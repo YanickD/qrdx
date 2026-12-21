@@ -23,6 +23,7 @@ import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
 import { PIZZA_IDS } from "@/components/scene/scenes/pizza";
 import { PONGAL_IDS } from "@/components/scene/scenes/pongal";
 import { RAMEN_IDS } from "@/components/scene/scenes/ramen";
+import { ROCKET_IDS } from "@/components/scene/scenes/rocket";
 import { SAMOSA_IDS } from "@/components/scene/scenes/samosa";
 import { SWEETS_IDS } from "@/components/scene/scenes/sweets";
 import { VILLAGE_IDS } from "@/components/scene/scenes/village";
@@ -79,6 +80,7 @@ const SCENES_WITH_SOLIDS = [
   { id: "carousel", looks: CAROUSEL_IDS, fewest: 300 },
   { id: "hot-air-balloons", looks: HOT_AIR_BALLOONS_IDS, fewest: 1290 },
   { id: "castle", looks: CASTLE_IDS, fewest: 725 },
+  { id: "rocket", looks: ROCKET_IDS, fewest: 450 },
 ] as const;
 
 for (const { id, looks, fewest } of SCENES_WITH_SOLIDS) {

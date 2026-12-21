@@ -588,15 +588,16 @@ export const HERO_CHOICES = {
   },
 
   rocket: {
-    colours: ["night", "steel", "mars", "nebula", "ember", "field"],
-    frames: ["fine"],
+    colours: ["night", "mars", "nebula"],
+    frames: ["plain"],
     defaults: {
       colour: "night",
-      frame: "fine",
+      frame: "plain",
       light: "day",
       sky: "none",
     },
   },
+
   "treasure-island": {
     colours: ["lagoon", "ocean", "jungle", "rum", "sunset", "dusk"],
     frames: ["fine"],
@@ -661,7 +662,6 @@ export const PLAIN_HEROES: readonly HeroId[] = [
   "new-york",
   "tokyo",
   "london",
-  "rocket",
   "treasure-island",
 ];
 export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
@@ -705,6 +705,7 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "carousel",
   "hot-air-balloons",
   "castle",
+  "rocket",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
 

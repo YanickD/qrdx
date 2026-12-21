@@ -316,12 +316,10 @@ export const SWATCHES: Record<
 
   rocket: {
     night: ["#243a7e", "#f7f1e3", "#dc3228"],
-    steel: ["#12626e", "#f7f1e3", "#f27a1e"],
     mars: ["#9a4a0e", "#f7f1e3", "#3262d8"],
     nebula: ["#7a308e", "#f7f1e3", "#f27a1e"],
-    ember: ["#a2263a", "#f7f1e3", "#3262d8"],
-    field: ["#166242", "#f7f1e3", "#dc3228"],
   },
+
   "treasure-island": {
     lagoon: ["#12626e", "#f7f1e3", "#f6b81a"],
     ocean: ["#243a7e", "#f7f1e3", "#f6b81a"],
