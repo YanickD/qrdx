@@ -395,6 +395,9 @@ async function designStyle(request: DesignerRequest): Promise<DesignStyle> {
           ? `Start from the current style and change only what is asked: ${JSON.stringify(toDesignerView(base.style))}`
           : `This is a new design. The current style, for reference only: ${JSON.stringify(toDesignerView(base.style))}`,
         `The code ${base.hasLogo ? "shows a logo now (logo keep keeps it)" : "has no logo now"}.`,
+        // Reworded as a rule ("The style must include every choice the brief
+        // names."), notes after a color and runaways both rose: 42 and 16 in
+        // 75 answers, against 34 and 11 (21 Dec). Kept as a check.
         "Before you answer, check that the style has every choice the brief names. Return the complete style.",
       ].filter(Boolean);
   // A complete style is a few hundred tokens. The cap and the timeout stop a
