@@ -390,6 +390,7 @@
     "banner": {
       "title": "Pliki cookie w QRdx",
       "description": "Odwiedziny liczymy bez plików cookie; PostHog i widżet opinii czekają na Twoją zgodę.",
+      "descriptionWithGoogle": "Liczymy odwiedziny bez plików cookie; PostHog, Google i widżet opinii czekają na Twoją zgodę.",
       "privacyPolicy": "Polityka prywatności"
     },
     "actions": {
@@ -418,6 +419,10 @@
       "measurement": {
         "title": "Analityka",
         "description": "Mierzy, które strony i funkcje są używane, abyśmy wiedzieli, co poprawić. Liczenie odwiedzin bez plików cookie (Umami) działa bez tej zgody."
+      },
+      "marketing": {
+        "title": "Marketing",
+        "description": "Informuje Google Ads, kiedy wizyta z jednej z naszych reklam kończy się rejestracją lub zakupem, dzięki czemu wiemy, które reklamy działają. Nigdy nie służy do wyświetlania Ci reklam."
       }
     },
     "settingsButton": "Ustawienia cookie"

@@ -390,6 +390,7 @@
     "banner": {
       "title": "QRdx 的 Cookie 使用說明",
       "description": "我們不使用 Cookie 計算訪客數；PostHog 與意見回饋小工具會等您同意後才啟用。",
+      "descriptionWithGoogle": "我們不使用 Cookie 統計造訪次數；PostHog、Google 與意見回饋小工具會等你同意後才啟用。",
       "privacyPolicy": "隱私權政策"
     },
     "actions": {
@@ -418,6 +419,10 @@
       "measurement": {
         "title": "分析",
         "description": "統計哪些頁面和功能被使用，讓我們知道該改進什麼。不使用 Cookie 的訪客數統計（Umami）不受此項影響。"
+      },
+      "marketing": {
+        "title": "行銷",
+        "description": "當有人透過我們的廣告造訪並完成註冊或購買時，會通知 Google Ads，讓我們知道哪些廣告有效。絕不會用來向你顯示廣告。"
       }
     },
     "settingsButton": "Cookie 設定"

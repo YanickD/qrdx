@@ -390,6 +390,7 @@
     "banner": {
       "title": "QRdxのCookie",
       "description": "訪問数はCookieを使わずに集計しています。PostHogとフィードバックウィジェットは、同意をいただくまで動作しません。",
+      "descriptionWithGoogle": "当サイトではCookieを使わずに訪問数を集計しています。PostHog、Google、フィードバックウィジェットは、ご同意いただいてから動作します。",
       "privacyPolicy": "プライバシーポリシー"
     },
     "actions": {
@@ -418,6 +419,10 @@
       "measurement": {
         "title": "分析",
         "description": "どのページや機能が使われているかを計測し、改善に役立てます。Cookieを使わない訪問数の集計（Umami）は、この設定がなくても動作します。"
+      },
+      "marketing": {
+        "title": "マーケティング",
+        "description": "当社の広告からの訪問が登録や購入につながったときにGoogle広告へ通知し、どの広告が効果的かを把握するために使います。広告の表示には使用しません。"
       }
     },
     "settingsButton": "Cookie設定"

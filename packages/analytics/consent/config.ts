@@ -5,6 +5,7 @@ export const CONSENT_CATEGORIES = [
   "necessary",
   "functionality",
   "measurement",
+  "marketing",
 ] as const;
 
 /**
@@ -27,19 +28,23 @@ export const consentConfig = defineConsentConfig({
         match: { isDefault: true, fallback: true },
         model: "opt-in",
         prompt: "choice",
-        categories: ["functionality", "measurement"],
+        categories: ["functionality", "measurement", "marketing"],
         scopeMode: "strict",
         actions: ["accept", "reject", "customize"],
       },
     ],
   }),
-  // PostHog cookies and storage keys (ph_<token>_posthog, …), and the
-  // analytics-consent mirror for server-side events (../config.ts).
+  // PostHog cookies and storage keys (ph_<token>_posthog, …), the
+  // analytics-consent mirror for server-side events (../config.ts), and
+  // Google Analytics' _ga cookies; Google Ads' _gcl_* cookies (../google-tag.ts).
   clearOnRevocation: {
     measurement: {
-      cookies: ["ph_*", "qrdx_analytics"],
+      cookies: ["ph_*", "qrdx_analytics", "_ga", "_ga_*"],
       localStorage: ["ph_*"],
       sessionStorage: ["ph_*"],
+    },
+    marketing: {
+      cookies: ["_gcl_*"],
     },
   },
   options: {

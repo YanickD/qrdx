@@ -8,6 +8,7 @@ import {
   resolveCheckoutOutcome,
   resolveVisitOutcome,
   type SubscriptionView,
+  successConversionOf,
 } from "@/app/(app)/(home)/success/_lib/outcome";
 import { formatChargedAmount, type PaidPlan } from "@/lib/pricing";
 import en from "@/messages/en.json";
@@ -440,5 +441,80 @@ describe("a Pro trial (Polar's trialing)", () => {
     expect(t("app.success.trialTitle", { plan: "Pro" })).toBe(
       "Your Pro trial has started",
     );
+  });
+});
+
+// The Google Ads conversion a visit records: only for the subscription the
+// link names, once it grants the plan, with its id as the transaction id.
+describe("successConversionOf", () => {
+  const PRO_ACTIVE = { kind: "active", plan: "pro" } as const;
+
+  it("records a purchase with what the subscription charges", () => {
+    expect(
+      successConversionOf({
+        checkoutId: CHECKOUT,
+        outcome: PRO_ACTIVE,
+        subscriptions: [
+          row({ status: "active", amount: 500, currency: "usd" }),
+        ],
+      }),
+    ).toEqual({
+      kind: "purchase",
+      transactionId: CHECKOUT,
+      amount: 500,
+      currency: "usd",
+    });
+  });
+
+  it("records a trial without a value", () => {
+    expect(
+      successConversionOf({
+        checkoutId: CHECKOUT,
+        outcome: PRO_ACTIVE,
+        subscriptions: [
+          row({ status: "trialing", amount: 500, currency: "usd" }),
+        ],
+      }),
+    ).toEqual({ kind: "trial", transactionId: CHECKOUT });
+  });
+
+  it("names Dodo's subscription by its id", () => {
+    expect(
+      successConversionOf({
+        checkoutId: null,
+        dodoSubscriptionId: "sub_dodo_1",
+        outcome: PRO_ACTIVE,
+        subscriptions: [row({ id: "sub_dodo_1", status: "active" })],
+      }),
+    ).toMatchObject({ kind: "purchase", transactionId: "sub_dodo_1" });
+  });
+
+  it("records nothing for a plan that's on from another subscription", () => {
+    expect(
+      successConversionOf({
+        checkoutId: CHECKOUT,
+        outcome: PRO_ACTIVE,
+        subscriptions: [
+          row({ checkoutId: "other-checkout", status: "active" }),
+        ],
+      }),
+    ).toBeNull();
+  });
+
+  it("records nothing before the plan is on, or without a link", () => {
+    expect(
+      successConversionOf({
+        checkoutId: CHECKOUT,
+        outcome: { kind: "processing" },
+        subscriptions: [row({ status: "incomplete" })],
+      }),
+    ).toBeNull();
+    expect(
+      successConversionOf({
+        checkoutId: null,
+        outcome: PRO_ACTIVE,
+        subscriptions: [row({ status: "active" })],
+      }),
+    ).toBeNull();
   });
 });

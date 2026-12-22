@@ -1,6 +1,7 @@
 import { takeAuthPrompt } from "./auth-prompt";
 import { classifyEmailDomain } from "./email-domain";
 import type { SignInMethod, SignupMethod } from "./events";
+import { trackAdsConversion } from "./google-tag";
 import { setPostHogUser } from "./posthog";
 import { resetAnalytics, track } from "./track";
 
@@ -125,6 +126,7 @@ export function syncAnalyticsSession(
         signup_method: toSignupMethod(rawMethod),
         ...promptProps,
       });
+      trackAdsConversion("sign_up");
     } else {
       track("sign_in", {
         method,

@@ -1,7 +1,7 @@
 ---
 title: Cookie Policy
 description: Every cookie and browser storage item QRdx uses, what it is for, how long it lasts, and how to change your choices.
-lastUpdated: 2026-12-04
+lastUpdated: 2026-12-22
 ---
 
 import { CookieSettingsButton } from "@repo/analytics/consent/cookie-settings-button";
@@ -9,9 +9,9 @@ import { CookieSettingsButton } from "@repo/analytics/consent/cookie-settings-bu
 <Callout title="Summary">
 
 - QRdx uses a few necessary cookies to keep you signed in and secure, and browser storage to remember settings like your theme and editor state.
-- Two optional tools load only if you allow them: **PostHog** for product analytics and **Featurebase** for the feedback widget.
+- Optional tools load only if you allow them: **PostHog** and **Google Analytics** for analytics, **Google Ads** to measure our ads, and **Featurebase** for the feedback widget.
 - We count visits with **Umami**, which sets no cookies and stores nothing in your browser, so it needs no consent. It stays off if your browser sends Do Not Track or Global Privacy Control.
-- We use no advertising cookies.
+- Google Ads cookies, only with your **Marketing** choice, record whether a visit from one of our ads ended in a sign-up or a purchase. We don't use them to show you ads, here or anywhere else.
 - Your choice is stored in your browser only. Change it any time with **Cookie settings** in the footer or the button below.
 
 </Callout>
@@ -26,10 +26,12 @@ On your first visit to qrdx.dev we ask which optional categories you allow. Noth
 | --- | --- | --- | --- |
 | **Necessary** | Keeps you signed in, blocks form spam and remembers settings such as your theme and your cookie choice | QRdx, Cloudflare Turnstile | Always on |
 | **Functionality** | Shows the feedback and support widget | Featurebase | Off until you allow it |
-| **Analytics** | Measures which pages and features get used, so we know what to improve | PostHog | Off until you allow it |
+| **Analytics** | Measures which pages and features get used, so we know what to improve | PostHog, Google Analytics | Off until you allow it |
+| **Marketing** | Tells Google Ads when a visit from one of our ads ends in a sign-up, a checkout, a free trial or a purchase, so we know which ads work. Never used to show you ads | Google Ads | Off until you allow it |
 
 - Your choice is saved in your browser in a first-party `c15t` cookie and localStorage entry for up to 12 months. We don't keep a copy on our servers, so you'll be asked again on a new browser or device.
-- PostHog starts the moment you allow **Analytics** and stops the moment you turn it off. The page then reloads without it, and its cookies and storage are deleted.
+- PostHog and Google Analytics start the moment you allow **Analytics** and stop the moment you turn it off. The page then reloads without them, and their cookies and storage are deleted.
+- Google Ads measurement starts when you allow **Marketing**, and works the same way when you turn it off. It stays off if your browser sends Do Not Track or Global Privacy Control, and we tell Google not to use it to personalise ads. Until you choose, nothing is sent to Google.
 - The booking window behind a **Book a demo** button is Cal.com's page. It loads only when you click the button to book a call, so it isn't in these categories, and Cal.com's own cookies apply inside it.
 - Umami isn't in these categories because it doesn't use cookies or storage and keeps no profile. It counts page views and a few actions, such as a download and its format, and never runs when your browser sends Do Not Track or Global Privacy Control.
 
@@ -49,9 +51,15 @@ On your first visit to qrdx.dev we ask which optional categories you allow. Noth
 | `qrdx_currency` | QRdx | Remembers the currency you chose on the pricing page | 1 year | Necessary |
 | `c15t` | QRdx | Remembers your cookie choices | Up to 12 months | Necessary |
 | `ph_<project key>_posthog` | PostHog | Recognises your browser across visits for analytics | 1 year | Analytics |
+| `_ga` | Google Analytics | Tells visits from the same browser apart | 2 years | Analytics |
+| `_ga_<property ID>` | Google Analytics | Keeps the pages of one visit together | 2 years | Analytics |
+| `_gcl_au` | Google Ads | Links a sign-up or purchase on QRdx to the ad click that started the visit | 90 days | Marketing |
+| `_gcl_aw`, `_gcl_gb` | Google Ads | Hold the ad-click ID from the link you followed from one of our ads | 90 days | Marketing |
 | `qrdx_analytics` | QRdx | Tells our server you allowed Analytics, so events it sends (such as a subscription starting, an import finishing or a custom domain passing its check) can be linked to your account. Removed when you turn Analytics off. | 1 year | Analytics |
 | Featurebase cookies | Featurebase | Keep the feedback widget's conversation going | Set by Featurebase | Functionality |
 | Cal.com cookies | Cal.com | Set inside the booking window when you open a **Book a demo** button, such as Cloudflare's `__cf_bm` bot check | Set by Cal.com (`__cf_bm`: 30 minutes) | Necessary, only once you open the booking window |
+
+With **Marketing** on, Google may also read and set its own cookies on google.com and doubleclick.net when it records a conversion, as described in [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).
 
 Cloudflare Turnstile runs in a Cloudflare frame on the abuse report form and on hosted-page forms. Cloudflare may use its own storage there to tell people from bots, as described in its [Turnstile privacy policy](https://www.cloudflare.com/turnstile-privacy-policy/).
 
@@ -104,4 +112,4 @@ Related pages: [Privacy Policy](/legal/privacy-policy), [Subprocessors](/legal/s
 
 ---
 
-**Changes:** 4 December 2026. `better-auth.last_used_login_method` also remembers sign-ins with an email code, a passkey or single sign-on, not only Google or GitHub. 30 November 2026. Added the cookies Cal.com sets inside the booking window of the **Book a demo** buttons. 18 November 2026. The `qrdx_analytics` cookie's examples now include imports and custom domains. 11 November 2026. Added the `qrdx_loc` cookie for hosted pages of codes that ask for precise location. 1 November 2026. First version, listing every cookie and storage item in the current app. Added Umami (no cookies), the `qrdx_analytics` cookie and the `qrdx:analytics-auth` item.
+**Changes:** 22 December 2026. Added Google Analytics (under **Analytics**) and Google Ads conversion measurement (a new **Marketing** category) with their cookies. Both load only after you allow them, and neither is used to show you ads. 4 December 2026. `better-auth.last_used_login_method` also remembers sign-ins with an email code, a passkey or single sign-on, not only Google or GitHub. 30 November 2026. Added the cookies Cal.com sets inside the booking window of the **Book a demo** buttons. 18 November 2026. The `qrdx_analytics` cookie's examples now include imports and custom domains. 11 November 2026. Added the `qrdx_loc` cookie for hosted pages of codes that ask for precise location. 1 November 2026. First version, listing every cookie and storage item in the current app. Added Umami (no cookies), the `qrdx_analytics` cookie and the `qrdx:analytics-auth` item.

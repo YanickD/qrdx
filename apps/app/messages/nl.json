@@ -390,6 +390,7 @@
     "banner": {
       "title": "Cookies op QRdx",
       "description": "We tellen bezoeken zonder cookies; PostHog en de feedbackwidget wachten op jouw akkoord.",
+      "descriptionWithGoogle": "We tellen bezoeken zonder cookies; PostHog, Google en de feedbackwidget wachten op jouw akkoord.",
       "privacyPolicy": "Privacybeleid"
     },
     "actions": {
@@ -418,6 +419,10 @@
       "measurement": {
         "title": "Analytics",
         "description": "Meet welke pagina’s en functies worden gebruikt, zodat we weten wat we kunnen verbeteren. Cookieloze bezoekersaantallen (Umami) werken ook zonder."
+      },
+      "marketing": {
+        "title": "Marketing",
+        "description": "Laat Google Ads weten wanneer een bezoek via een van onze advertenties eindigt in een aanmelding of aankoop, zodat we weten welke advertenties werken. Wordt nooit gebruikt om je advertenties te tonen."
       }
     },
     "settingsButton": "Cookie-instellingen"

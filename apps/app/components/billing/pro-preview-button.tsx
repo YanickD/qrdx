@@ -1,6 +1,10 @@
 "use client";
 
-import { track, trackOncePerPageview } from "@repo/analytics";
+import {
+  track,
+  trackAdsConversion,
+  trackOncePerPageview,
+} from "@repo/analytics";
 import { PRO_PREVIEW_DAYS, PRO_TRIAL_REMINDER_DAYS } from "@repo/config";
 import { toast } from "@repo/design-system";
 import { ModuleOrbit } from "@repo/design-system/components/loaders";
@@ -171,6 +175,8 @@ export function ProPreviewButton({
         trial: true,
       });
       if ("url" in result) {
+        // The trial's checkout counts as a checkout started (Google Ads).
+        trackAdsConversion("checkout");
         onStarted?.();
         window.location.assign(result.url);
         return;

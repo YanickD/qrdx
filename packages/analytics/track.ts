@@ -1,5 +1,6 @@
 import { debugLog, isAnalyticsRuntime } from "./config";
 import type { AnalyticsEventName, AnalyticsPropsArg } from "./events";
+import { sendGooglePageview } from "./google-tag";
 import {
   capturePostHog,
   capturePostHogPageview,
@@ -79,6 +80,7 @@ export function trackPageview(): void {
     if (!canTrackHere()) return;
     sendUmamiPageview();
     capturePostHogPageview();
+    sendGooglePageview();
   } catch (error) {
     console.error("Analytics pageview failed:", error);
   }

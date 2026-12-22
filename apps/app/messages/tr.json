@@ -390,6 +390,7 @@
     "banner": {
       "title": "QRdx’te çerezler",
       "description": "Ziyaretleri çerez kullanmadan sayıyoruz; PostHog ve geri bildirim aracı onayınızı bekler.",
+      "descriptionWithGoogle": "Ziyaretleri çerez kullanmadan sayıyoruz; PostHog, Google ve geri bildirim aracı onayınızı bekler.",
       "privacyPolicy": "Gizlilik politikası"
     },
     "actions": {
@@ -418,6 +419,10 @@
       "measurement": {
         "title": "Analiz",
         "description": "Hangi sayfaların ve özelliklerin kullanıldığını ölçer, böylece neyi geliştireceğimizi biliriz. Çerezsiz ziyaret sayımları (Umami) bu olmadan da çalışır."
+      },
+      "marketing": {
+        "title": "Pazarlama",
+        "description": "Reklamlarımızdan birine tıklayan bir ziyaretin kayıtla veya satın alma ile sonuçlandığını Google Ads’e bildirir; böylece hangi reklamların işe yaradığını biliriz. Size reklam göstermek için asla kullanılmaz."
       }
     },
     "settingsButton": "Çerez ayarları"

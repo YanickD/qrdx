@@ -12,6 +12,7 @@ import { cn } from "@repo/design-system/lib/utils";
 import { Setting4, ShieldTick } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { getGoogleTagConfig } from "../google-tag";
 import { setConsentBannerInset } from "./banner-inset";
 import {
   type ConsentLink,
@@ -111,7 +112,11 @@ export function CookieBanner({ link: Link }: { link: ConsentLink }) {
               id="cookie-banner-description"
               className="text-sm text-pretty text-muted-foreground"
             >
-              {t("banner.description")}{" "}
+              {t(
+                getGoogleTagConfig()
+                  ? "banner.descriptionWithGoogle"
+                  : "banner.description"
+              )}{" "}
               <Link
                 href={PRIVACY_POLICY_URL}
                 className={TEXT_LINK}

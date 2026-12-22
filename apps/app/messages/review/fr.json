@@ -1075,6 +1075,10 @@
     "source": "ab1c9ed59e6d",
     "status": "machine"
   },
+  "consent.banner.descriptionWithGoogle": {
+    "source": "217e88940c8c",
+    "status": "machine"
+  },
   "consent.banner.privacyPolicy": {
     "source": "ba445cff3898",
     "status": "machine"
@@ -1141,6 +1145,14 @@
   },
   "consent.categories.measurement.description": {
     "source": "4479b7d98a9e",
+    "status": "machine"
+  },
+  "consent.categories.marketing.title": {
+    "source": "f5904cf7a123",
+    "status": "machine"
+  },
+  "consent.categories.marketing.description": {
+    "source": "e387596d0194",
     "status": "machine"
   },
   "consent.settingsButton": {
