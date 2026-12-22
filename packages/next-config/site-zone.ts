@@ -64,7 +64,7 @@ export const SITE_GROUPS = {
   legal: ["/legal"],
   /** The changelog: /changelogs (its pictures stay here, at /changelog/…). */
   changelog: ["/changelogs"],
-  /** The free tools: /tools and its tools (bulk, print size, scan checker). */
+  /** The free tools: /tools and its tools (bulk, print size, scan checker, migrate, decoder, Wi-Fi poster, UTM builder). */
   tools: ["/tools"],
   /** The product pages. */
   products: [
@@ -75,6 +75,11 @@ export const SITE_GROUPS = {
     "/open-source-qr-code-generator",
     "/custom-domain-qr-codes",
     "/white-label-qr-code-generator",
+    "/qr-code-with-logo",
+    "/qr-code-frames",
+    "/custom-qr-code",
+    "/qr-code-no-expiration",
+    "/static-qr-code",
     "/qr-code-tracking",
   ],
   /** /enterprise and its contact form (which posts to this app's API). */
