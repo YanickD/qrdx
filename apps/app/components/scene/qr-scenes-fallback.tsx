@@ -10,7 +10,7 @@ export const sceneExampleSrc = (scene: SceneId) =>
   `/images/qr-scenes/${scene}-example.webp`;
 
 /**
- * The /qr-scenes stage without WebGL: the visitor's own plain code (an SVG
+ * The /sekai stage without WebGL: the visitor's own plain code (an SVG
  * of their link, from the engine) and a still picture of the scene, which
  * is an example drawn for qrdx.dev and says so. Side by side on the stage,
  * one above the other on phones. A generated scene (`scene` null) has no

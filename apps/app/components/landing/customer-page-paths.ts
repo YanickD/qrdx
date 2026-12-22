@@ -13,7 +13,7 @@ import { localeFromSegment } from "@repo/i18n/config";
  *   token in the path is the page's only key;
  * - client portals (/portal/<workspace>, agency tools): a workspace's
  *   white-label view for its clients;
- * - the 3D scenes' embed (/playground/scenes/embed), framed on other sites.
+ * - QR Sekai's embed (/sekai/embed), framed on other sites.
  */
 const UNTRACKED_PATHS = [
   "/p",
@@ -22,7 +22,7 @@ const UNTRACKED_PATHS = [
   "/scan",
   "/stats",
   "/portal",
-  "/playground/scenes/embed",
+  "/sekai/embed",
 ];
 
 const TEMPLATE_DEMO_PATH = /^\/templates\/[^/]+\/[^/]+\/?$/;

@@ -10,7 +10,8 @@
     "/ai/art/styles/[style]",
     "/ai/art/styles/category/[category]",
     "/playground",
-    "/playground/scenes"
+    "/sekai",
+    "/sekai/embed"
   ],
   "englishOnly": [],
   "siteTranslated": [

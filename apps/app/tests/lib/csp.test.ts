@@ -2,6 +2,7 @@
 // @repo/next-config/csp): what each policy allows, which paths get which policy
 // (next.config.ts headers, proxy.ts nonces) and the violation report parser.
 
+import { TRANSLATED_SEGMENT } from "@repo/i18n/routing";
 import {
   appCsp,
   appCspDirectives,
@@ -350,30 +351,49 @@ describe("next.config.ts headers", () => {
     expect(valueFor("/:path*", "Strict-Transport-Security")).toBe(
       "max-age=63072000",
     );
+    // The one page any site may frame, QR Sekai's embed in every language:
+    // no X-Frame-Options rule covers it
+    const frameRule = rules.find((rule) =>
+      rule.headers.some((header) => header.key === "X-Frame-Options"),
+    );
     expect(
-      valueFor(
-        "/:path((?!p/|q/|api/|playground/scenes/embed$).*)",
-        "X-Frame-Options",
-      ),
+      frameRule?.headers.find((header) => header.key === "X-Frame-Options")
+        ?.value,
     ).toBe("SAMEORIGIN");
-    // The one page any site may frame: no X-Frame-Options rule covers it
-    const covering = /^\/(?!p\/|q\/|api\/|playground\/scenes\/embed$).*$/;
-    expect(covering.test("/playground/scenes/embed")).toBe(false);
-    expect(covering.test("/playground/scenes")).toBe(true);
-    expect(covering.test("/playground")).toBe(true);
-    expect(covering.test("/playground/scenes/embedded")).toBe(true);
+    const covering = pathToRegexp(frameRule?.source ?? "", [], {
+      strict: true,
+    });
+    for (const path of [
+      "/sekai/embed",
+      "/es/sekai/embed",
+      "/zh-hans/sekai/embed",
+    ]) {
+      expect(covering.test(path), path).toBe(false);
+    }
+    for (const path of [
+      "/sekai",
+      "/es/sekai",
+      "/sekai/embedded",
+      "/xx/sekai/embed",
+      "/playground",
+      "/playground/scenes/embed",
+    ]) {
+      expect(covering.test(path), path).toBe(true);
+    }
     // Its own policy, after the prerendered pages' rule so it wins: any
     // site may frame it, everything else as the app's
-    const embedPolicy = valueFor(
-      "/playground/scenes/embed",
-      "Content-Security-Policy",
-    );
-    expect(embedPolicy).toContain("frame-ancestors *");
-    expect(embedPolicy).toContain("object-src 'none'");
     const order = rules.map((rule) => rule.source);
-    expect(order.lastIndexOf("/playground/scenes/embed")).toBeGreaterThan(
-      order.indexOf(prerenderedPagesSource()),
-    );
+    for (const source of [
+      "/sekai/embed",
+      `/${TRANSLATED_SEGMENT}/sekai/embed`,
+    ]) {
+      const embedPolicy = valueFor(source, "Content-Security-Policy");
+      expect(embedPolicy, source).toContain("frame-ancestors *");
+      expect(embedPolicy, source).toContain("object-src 'none'");
+      expect(order.lastIndexOf(source), source).toBeGreaterThan(
+        order.indexOf(prerenderedPagesSource()),
+      );
+    }
     expect(valueFor("/oauth/:path*", "X-Frame-Options")).toBe("DENY");
   });
 });

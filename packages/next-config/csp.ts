@@ -151,7 +151,7 @@ export interface AppCspOptions {
   nonce?: string;
   /** The OAuth consent page: never framed; its form redirects to the app */
   oauth?: boolean;
-  /** The 3D scenes' embed (/playground/scenes/embed): the one page any site may frame */
+  /** QR Sekai's embed (/sekai/embed, and /<lang>/sekai/embed): the one page any site may frame */
   embed?: boolean;
 }
 

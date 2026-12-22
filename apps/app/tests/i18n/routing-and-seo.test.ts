@@ -112,7 +112,7 @@ describe("locales", () => {
 });
 
 describe("paths", () => {
-  it("translate the playground, its 3D scenes, AI, AI art gallery and style, MCP and scanner pages only", () => {
+  it("translate the playground, QR Sekai and its embed, AI, AI art gallery and style, MCP and scanner pages only", () => {
     expect([...LOCALIZED_PATHS].sort()).toEqual([
       "/ai",
       "/ai/art",
@@ -122,8 +122,9 @@ describe("paths", () => {
       "/ai/art/styles/category/[category]",
       "/mcp",
       "/playground",
-      "/playground/scenes",
       "/scan",
+      "/sekai",
+      "/sekai/embed",
     ]);
     // The marketing pages the owner made English only (17 Nov 2026) are the
     // site's now (englishOnlyOutside): none is left under app/[lang]. Not

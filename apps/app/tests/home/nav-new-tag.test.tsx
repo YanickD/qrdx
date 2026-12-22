@@ -43,7 +43,7 @@ describe("QR Sekai in the chrome", () => {
     const keys = PRODUCT_CARDS.map((card) => card.key);
     expect(keys.indexOf("qrScenes")).toBe(keys.indexOf("aiArt") + 1);
     expect(PRODUCT_CARDS[keys.indexOf("qrScenes")]).toMatchObject({
-      href: "/playground/scenes",
+      href: "/sekai",
       art: "scenes",
       newUntil: UNTIL,
     });
@@ -53,10 +53,10 @@ describe("QR Sekai in the chrome", () => {
     const product = mobileGroups().find((group) => group.id === "product");
     expect(
       product?.links.find((link) => link.key === "qrScenes"),
-    ).toMatchObject({ href: "/playground/scenes", newUntil: UNTIL });
+    ).toMatchObject({ href: "/sekai", newUntil: UNTIL });
     const footer = FOOTER_COLUMNS.find((column) => column.key === "product");
     expect(footer?.links.find((link) => link.key === "qrScenes")).toMatchObject(
-      { href: "/playground/scenes", newUntil: UNTIL },
+      { href: "/sekai", newUntil: UNTIL },
     );
   });
 

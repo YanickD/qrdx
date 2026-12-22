@@ -148,7 +148,7 @@ describe("the framed scene", () => {
     window.history.replaceState(
       null,
       "",
-      "/playground/scenes/embed?scene=village&colour=mixed&light=night#link=https%3A%2F%2Fexample.com%2Fmenu",
+      "/sekai/embed?scene=village&colour=mixed&light=night#link=https%3A%2F%2Fexample.com%2Fmenu",
     );
     try {
       const canvas = await draw();
@@ -169,7 +169,7 @@ describe("the framed scene", () => {
     window.history.replaceState(
       null,
       "",
-      "/playground/scenes/embed?scene=diwali&colour=peacock&light=night",
+      "/sekai/embed?scene=diwali&colour=peacock&light=night",
     );
     try {
       const canvas = await draw();
@@ -186,7 +186,7 @@ describe("the framed scene", () => {
     expect(container.querySelectorAll("header, nav, footer")).toHaveLength(0);
     const links = [...container.querySelectorAll("a")];
     expect(links).toHaveLength(1);
-    expect(links[0]?.getAttribute("href")).toContain("/playground/scenes?");
+    expect(links[0]?.getAttribute("href")).toContain("https://qrdx.dev/sekai?");
     expect(links[0]?.getAttribute("target")).toBe("_blank");
   });
 });

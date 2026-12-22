@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 // A generated scene's spec: what the AI writes for Generate on the scenes
-// page (/qr-scenes) from a few words. It picks a form, sizes, tones,
+// page (/sekai) from a few words. It picks a form, sizes, tones,
 // a few shapes and things from fixed lists, a finder-eye piece and up to
 // three palettes. It has no free geometry and no field that is drawn as text:
 // only `name`, `line` and the palette names are free text, and they are shown

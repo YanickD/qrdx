@@ -334,7 +334,7 @@ function PixelMist({
 }
 
 /**
- * The way to the 3D scenes (/playground/scenes), with the New tag: at the
+ * The way to QR Sekai, the 3D scenes (/sekai), with the New tag: at the
  * end of the season's chips, or alone in their place the rest of the year.
  * A code that's a plain web link goes with it (#link=…, kept in the browser).
  */
@@ -342,7 +342,7 @@ function ScenesChip() {
   const t = useTranslations("playground");
   const value = useQREditorStore((state) => state.value);
   const parsed = parseSceneLink(value);
-  const href = `/playground/scenes${parsed.ok ? encodeSceneHash({ link: parsed.link }) : ""}`;
+  const href = `/sekai${parsed.ok ? encodeSceneHash({ link: parsed.link }) : ""}`;
   return (
     <LocaleLink className={styles.chip} data-try-scenes="" href={href}>
       <Cube aria-hidden className="size-3.5" />

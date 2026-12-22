@@ -1,4 +1,4 @@
-// The /qr-scenes page's link rules (lib/scene-link.ts): which links a scene
+// QR Sekai's (/sekai) link rules (lib/scene-link.ts): which links a scene
 // takes, and the share link's hash, which carries the link so it never
 // reaches a server.
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";

@@ -194,7 +194,7 @@ describe("llms.txt", () => {
     for (const path of [
       "/playground",
       "/scan",
-      "/playground/scenes",
+      "/sekai",
       "/ai",
       "/ai/art",
       "/community",

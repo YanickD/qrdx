@@ -10,6 +10,7 @@ import {
   MCP_HOST,
 } from "@repo/config";
 import { OG_FONT_GLOB } from "@repo/design-system/og/font-files";
+import { LOCALE_INFO, TRANSLATED_LOCALES } from "@repo/i18n/config";
 import {
   docsOriginRedirects,
   docsZoneRewrites,
@@ -265,6 +266,13 @@ const cspHeaders = cspEnabled
     ]
   : [];
 
+// QR Sekai's embed, the one page any site may frame: /sekai/embed and the
+// same page in the other languages (/es/sekai/embed), packages/i18n.
+const SCENES_EMBED = "sekai/embed";
+const EMBED_LANGUAGES = TRANSLATED_LOCALES.map(
+  (locale) => LOCALE_INFO[locale].segment,
+).join("|");
+
 // Builds that run once on a fixed memory budget and never reuse a cache:
 // Vercel (2 cores, 8 GB) and the Docker image build, whose build stage sets
 // QRDX_BUILD_WITHOUT_DATABASE (Dockerfile; lib/build-without-database.ts).
@@ -388,11 +396,12 @@ let nextConfig: NextConfig = {
       },
       // App pages can't be framed by other sites (clickjacking), except by
       // PostHog's heatmap viewer. Hosted pages (/p), short links (/q), the API
-      // and the 3D scenes' embed (/playground/scenes/embed, a scene for any site to
-      // frame; it has no account or form) stay frameable. With the CSP on,
-      // its frame-ancestors carries the same rule (@repo/next-config/csp).
+      // and QR Sekai's embed (/sekai/embed and /<lang>/sekai/embed, a scene
+      // for any site to frame; it has no account or form) stay frameable.
+      // With the CSP on, its frame-ancestors carries the same rule
+      // (@repo/next-config/csp).
       {
-        source: "/:path((?!p/|q/|api/|playground/scenes/embed$).*)",
+        source: `/:path((?!p/|q/|api/|(?:(?:${EMBED_LANGUAGES})/)?${SCENES_EMBED}$).*)`,
         headers: [
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           ...(cspEnabled
@@ -422,17 +431,18 @@ let nextConfig: NextConfig = {
         ],
       },
       ...cspHeaders,
-      // The embed's policy: the app's, framable by any site (after the
-      // prerendered-page rule above, so this one wins for its path)
+      // The embed's policy, in every language: the app's, framable by any
+      // site (after the prerendered-page rule above, so this one wins for
+      // its path)
       ...(cspEnabled
-        ? [
-            {
-              source: "/playground/scenes/embed",
+        ? [`/${SCENES_EMBED}`, `/${TRANSLATED_SEGMENT}/${SCENES_EMBED}`].map(
+            (source) => ({
+              source,
               headers: [
                 { key: cspHeader, value: appCsp(cspOptions, { embed: true }) },
               ],
-            },
-          ]
+            }),
+          )
         : []),
       // The API and MCP hosts serve machine endpoints, never pages to index.
       ...[API_HOST, MCP_HOST].map((host) => ({
@@ -558,7 +568,7 @@ let nextConfig: NextConfig = {
         ...redirect,
         has: [{ type: "host" as const, value: `(?:${PLATFORM_HOSTS})` }],
       })),
-      // And their translated URLs, language kept: /es/qr-scenes → /es/playground/scenes
+      // And their translated URLs, language kept: /es/playground/scenes → /es/sekai
       ...MOVED_TRANSLATED_PAGES.map((redirect) => ({
         source: `/${TRANSLATED_SEGMENT}${redirect.source}`,
         destination: `/:locale${redirect.destination}`,

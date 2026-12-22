@@ -46,6 +46,7 @@ import {
 } from "react";
 import { toggleTileClass } from "@/components/editor/control-sections/toggle-tile";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import { useLocalizeHref } from "@/lib/i18n/use-localize-href";
 import { playgroundHref } from "@/lib/playground-links";
 import {
   decodeSceneHash,
@@ -97,7 +98,7 @@ import { SceneScorePill } from "./scene-score-pill";
 import type { FrameRect } from "./stage";
 import { SWATCHES } from "./swatches";
 
-// The 3D scenes page (/playground/scenes) in the playground's shell: its top
+// QR Sekai (/sekai), the 3D scenes in the playground's shell: its top
 // bar (the brand, the way back to the editor, Share and Download), its left
 // panel of tabs (Link, Scene, Style) and the stage filling the rest, with
 // the hint, the turn button and the scan score. On phones, the playground's
@@ -251,6 +252,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
     [scenesCopy],
   );
   const u = useTranslations("editor.actionBar.undoRedoButtons");
+  const localize = useLocalizeHref();
   const ids = {
     input: useId(),
     message: useId(),
@@ -632,11 +634,12 @@ export function QrScenesTool({ heading }: { heading: string }) {
   const genPalettes = genScene?.spec.palettes ?? [];
   // A sky island offers the light, and draws its own sky
   const island = !choice.gen && isIslandHero(choice.scene);
-  // The iframe snippet for "Embed on your site" (app/(app)/(embed)/playground/scenes/embed)
+  // The iframe snippet for "Embed on your site": the embed in this page's
+  // language (app/[lang]/(stage)/sekai/embed, /sekai/embed in English)
   const embedCode =
     typeof window === "undefined"
       ? null
-      : `<iframe src="${window.location.origin}/playground/scenes/embed${encodeSceneQuery(choice)}${encodeSceneHash({ link: link ?? undefined })}" width="600" height="600" title="${s("embedTitle")}" style="border:0" loading="lazy"></iframe>`;
+      : `<iframe src="${window.location.origin}${localize("/sekai/embed")}${encodeSceneQuery(choice)}${encodeSceneHash({ link: link ?? undefined })}" width="600" height="600" title="${s("embedTitle")}" style="border:0" loading="lazy"></iframe>`;
   // Back to the editor with this link in it (the playground reads #url=)
   const editorHref = link ? playgroundHref({ url: link }) : "/playground";
   const segment = <T extends string>(

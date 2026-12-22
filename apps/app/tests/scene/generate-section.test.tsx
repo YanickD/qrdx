@@ -278,13 +278,13 @@ describe("the Generate section's states", () => {
     await show(answer({ signedIn: false, allowance: null }));
     // It came back from storage and left it
     expect(sessionStorage.getItem(PROMPT_STORAGE_KEY)).toBeNull();
-    window.history.replaceState(null, "", "/playground/scenes?gen=x#link=y");
+    window.history.replaceState(null, "", "/sekai?gen=x#link=y");
     act(() => button(/^Sign in$/)?.click());
     expect(sessionStorage.getItem(PROMPT_STORAGE_KEY)).toBe(
       "A lantern on a pier",
     );
     expect(open).toHaveBeenCalledWith("nav", {
-      callbackURL: "/playground/scenes?gen=x#link=y",
+      callbackURL: "/sekai?gen=x#link=y",
     });
     useAuthStore.setState({ openAuthDialog: real });
   });

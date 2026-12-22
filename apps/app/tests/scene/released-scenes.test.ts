@@ -62,11 +62,8 @@ describe("the released scenes", () => {
       expect(list).not.toContain("qrScenes.scenes");
     }
     for (const [file, list] of [
-      ["app/[lang]/(stage)/playground/scenes/page.tsx", "SCENES_PAGE_MESSAGES"],
-      [
-        "app/(app)/(embed)/playground/scenes/embed/page.tsx",
-        "SCENES_EMBED_MESSAGES",
-      ],
+      ["app/[lang]/(stage)/sekai/page.tsx", "SCENES_PAGE_MESSAGES"],
+      ["app/[lang]/(stage)/sekai/embed/page.tsx", "SCENES_EMBED_MESSAGES"],
     ] as const) {
       const source = read(file);
       expect(source, file).toContain(`namespaces={${list}}`);
@@ -102,11 +99,14 @@ describe("the released scenes", () => {
   it("are the only scenes in the sitemap: one page, no scene in its address", async () => {
     const { default: sitemap } = await import("@/app/sitemap");
     const urls = (await sitemap()).map((entry) => new URL(entry.url));
-    const scenes = urls.filter((url) => url.pathname.includes("scene"));
+    const scenes = urls.filter(
+      (url) => url.pathname.includes("scene") || url.pathname.includes("sekai"),
+    );
     expect(scenes.length).toBeGreaterThan(0);
     for (const url of scenes) {
+      // QR Sekai's one page (/sekai), never its embed or an old address
       expect(url.pathname, url.href).toMatch(
-        /^(\/[a-z]{2}(-[A-Za-z]+)?)?\/playground\/scenes$/,
+        /^(\/[a-z]{2}(-[A-Za-z]+)?)?\/sekai$/,
       );
       expect(url.search, url.href).toBe("");
     }

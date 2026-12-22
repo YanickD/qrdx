@@ -232,7 +232,7 @@ function resolves(href: string): string | true {
   });
   const routed = routes.length > 0;
   // Next serves a page whose path is all static segments before a dynamic
-  // one that also fits (/playground/scenes before /playground/[...qrId])
+  // one that also fits (/playground/new before /playground/[...qrId], say)
   if (routes.some(({ params }) => params.length === 0)) return true;
   for (const { route, params } of routes) {
     const check = DYNAMIC[route.pattern];

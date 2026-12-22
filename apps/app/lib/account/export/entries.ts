@@ -323,7 +323,7 @@ export function exportEntries(userId: string): ExportEntry[] {
                   link:
                     row.status === "ready"
                       ? new URL(
-                          `/qr-scenes?gen=${row.id}`,
+                          `/sekai?gen=${row.id}`,
                           env.NEXT_PUBLIC_APP_URL,
                         ).toString()
                       : null,

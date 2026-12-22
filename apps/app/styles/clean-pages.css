@@ -1919,7 +1919,7 @@
   }
 }
 
-/* ---------- The 3D scenes (/playground/scenes) without WebGL: the plain code and a still, side by side ---------- */
+/* ---------- The 3D scenes (/sekai) without WebGL: the plain code and a still, side by side ---------- */
 .qx-clean .qs-fallback-frame {
   display: block;
   height: calc(100% - 26px);
@@ -1988,7 +1988,7 @@
     height: auto;
   }
 }
-/* The framed scene (/playground/scenes/embed): the stage filling the frame, a small link back */
+/* The framed scene (/sekai/embed): the stage filling the frame, a small link back */
 .qs-embed {
   position: fixed;
   inset: 0;

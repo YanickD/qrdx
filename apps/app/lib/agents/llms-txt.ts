@@ -122,7 +122,7 @@ export function buildLlmsTxt(input: LlmsTxtInput): string {
     },
     {
       title: "QR Sekai (3D QR code scenes)",
-      url: "/playground/scenes",
+      url: "/sekai",
       description:
         "A small 3D scene that turns to face you as a static QR code for your link, exactly as typed; no account, nothing stored",
     },

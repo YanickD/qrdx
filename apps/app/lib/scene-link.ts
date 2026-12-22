@@ -1,4 +1,4 @@
-// The 3D scenes page's link rules (app/[lang]/(stage)/playground/scenes,
+// The 3D scenes page's link rules (app/[lang]/(stage)/sekai,
 // components/scene/qr-scenes-tool.tsx). Pure: no DOM, no three.js.
 //
 // The scene is a plain static code for the link exactly as typed (trimmed):

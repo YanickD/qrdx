@@ -3,6 +3,7 @@
 import { CANONICAL_ORIGIN } from "@repo/config";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useLocalizeHref } from "@/lib/i18n/use-localize-href";
 import {
   decodeSceneHash,
   decodeSceneQuery,
@@ -18,8 +19,8 @@ import {
 } from "./qr-scenes-view";
 import type { FrameRect } from "./stage";
 
-// The framed scene (app/(app)/(embed)/playground/scenes/embed): the stage filling the frame,
-// a click or Space turns it, and a small link back to the editor. A
+// The framed scene (app/[lang]/(stage)/sekai/embed): the stage filling the
+// frame, a click or Space turns it, and a small link back to the editor. A
 // generated scene that's gone (deleted) or can't be drawn here shows the
 // plain code of the link instead: the frame still scans.
 
@@ -58,6 +59,7 @@ export function SceneEmbed() {
   const t = useTranslations("qrScenes.tool");
   const s = useTranslations("qrScenes.share");
   const names = useTranslations("qrScenes.scenes");
+  const localize = useLocalizeHref();
   const hintId = useId();
   const [choice, setChoice] = useState<SceneChoice>(defaultChoice());
   const [link, setLink] = useState<string>(CANONICAL_ORIGIN);
@@ -119,7 +121,8 @@ export function SceneEmbed() {
       : ""
     : names(`${choice.scene}.name`);
   const onUnavailable = useCallback(() => undefined, []);
-  const editor = `${CANONICAL_ORIGIN}/playground/scenes${encodeSceneQuery(choice)}${encodeSceneHash({ link })}`;
+  // Back to QR Sekai, in the embed's language
+  const editor = `${CANONICAL_ORIGIN}${localize("/sekai")}${encodeSceneQuery(choice)}${encodeSceneHash({ link })}`;
 
   return (
     <div className="qs-embed" data-turn-phase={phase} ref={stageRef}>

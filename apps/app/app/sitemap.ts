@@ -165,8 +165,8 @@ function entries(docs: Entry[]): Entry[] {
       priority: 0.8,
     },
     {
-      url: url("/playground/scenes"),
-      lastModified: pageDate("/playground/scenes"),
+      url: url("/sekai"),
+      lastModified: pageDate("/sekai"),
       changeFrequency: "monthly",
       priority: 0.6,
     },

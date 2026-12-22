@@ -14,18 +14,19 @@ import { requireLocale } from "@/lib/i18n/server";
 import { baseUrl } from "@/lib/metadata";
 import { organizationId, organizationSchema } from "@/lib/seo-schema";
 
-// /playground/scenes in every language (packages/i18n/localized-paths.json):
+// QR Sekai at /sekai, in every language (packages/i18n/localized-paths.json):
 // the 3D scenes in the playground's own shell and nothing else (owner
-// decision, 16 Dec 2026), outside app/[lang]/playground's layout so it
-// carries none of the editor's code. /qr-scenes, its old address, redirects
-// here with its query (lib/moved-pages.ts); the link rides in the hash.
+// decisions, 16 and 23 Dec 2026), outside app/[lang]/playground's layout so
+// it carries none of the editor's code. Its old addresses, /playground/scenes
+// and /qr-scenes, redirect here with their query (lib/moved-pages.ts); the
+// link rides in the hash.
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await requireLocale();
   const t = await getTranslations({ locale, namespace: "qrScenes" });
   return localizedMetadata({
     locale,
-    path: "/playground/scenes",
+    path: "/sekai",
     title: t("metaTitle"),
     description: t("metaDescription"),
     ownOgImage: true,
@@ -39,7 +40,7 @@ export default async function QrScenesPage() {
     getTranslations({ locale, namespace: "common" }),
     getTranslations({ locale, namespace: "playground" }),
   ]);
-  const path = localizeHref("/playground/scenes", locale);
+  const path = localizeHref("/sekai", locale);
   // Generate is named only where this server offers it (released, its key
   // and switch, and the scenes' kit adapter built); the built-in scenes stay
   // free

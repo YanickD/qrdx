@@ -68,7 +68,7 @@ describe("Generate's routes in next.config.ts while it's off", () => {
       "/api/v1/qr",
       "/api/mcp",
       "/api/scenes-elsewhere",
-      "/playground/scenes",
+      "/sekai",
     ]) {
       const target = await rewrittenTo(`https://qrdx.dev${url}`);
       const pathname = target

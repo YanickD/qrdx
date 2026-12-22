@@ -1,4 +1,4 @@
-// The engine's download helpers on their own, for the /qr-scenes page's
+// The engine's download helpers on their own, for the /sekai page's
 // dynamic import (components/scene/qr-scenes-tool.tsx): a dynamic import of
 // "qrdx" itself would load the whole package namespace, the official frame
 // library included (lib/qrdx-lazy/* follow the same pattern).
