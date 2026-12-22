@@ -814,10 +814,13 @@ export interface PDFQRPlacement {
  * as vector paths (logos stay raster images), using RGB or CMYK colors.
  */
 export async function drawQRCodeOnPDF(
-  pdf: JsPDF,
+  // Typed as object so the published declarations don't import the optional
+  // "jspdf" package; callers pass a jsPDF document.
+  pdf: object,
   props: QRProps,
   placement: PDFQRPlacement
 ): Promise<void> {
+  const doc = pdf as JsPDF;
   const markup = await renderPrintSVG(props);
   const root = parseSvgMarkup(markup);
   if (!root) {
@@ -835,9 +838,9 @@ export async function drawQRCodeOnPDF(
   }
 
   const gradients = collectGradients(root);
-  const resources = gradients.size > 0 ? PdfShadings.attach(pdf) : null;
+  const resources = gradients.size > 0 ? PdfShadings.attach(doc) : null;
   const painter = new PdfPainter(
-    pdf,
+    doc,
     placement.colorMode === "cmyk",
     collectGradientColors(root, new Map()),
     resources ? { gradients, resources } : null,
