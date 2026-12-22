@@ -9,6 +9,7 @@ import {
   unpaidPlan,
 } from "@/lib/scenes/allowance";
 import { offeredSceneCheck } from "@/lib/scenes/availability";
+import { closedUntilReleased } from "@/lib/scenes/release-gate";
 import type { SceneAllowanceResponse } from "@/lib/scenes/types";
 import { getActiveWorkspace } from "@/lib/scope";
 import { UnauthorizedError } from "@/types/errors";
@@ -23,6 +24,7 @@ const answer = (body: SceneAllowanceResponse) =>
  * active workspace. Never 401: signed out is an answer.
  */
 export async function GET(req: NextRequest) {
+  closedUntilReleased();
   try {
     if (!(await offeredSceneCheck())) {
       return answer({

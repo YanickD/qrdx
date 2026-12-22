@@ -19,6 +19,12 @@ import en from "@/messages/en.json";
 
 const sounds = vi.hoisted(() => [] as string[]);
 
+// Generate as built, with its release switch on (packages/availability/
+// releases.ts SCENE_GENERATE_RELEASED; off in this release, which
+// tests/scenes/generate-off.test.ts holds)
+vi.mock("@repo/availability/releases", () => ({
+  SCENE_GENERATE_RELEASED: true,
+}));
 vi.mock("@repo/design-system/components/hairline/hairline", () => ({
   HairlineFigure: ({ figure }: { figure: string }) => (
     <span data-figure={figure} />

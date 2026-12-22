@@ -1,7 +1,7 @@
 // The /qr-scenes page's link rules (lib/scene-link.ts): which links a scene
 // takes, and the share link's hash, which carries the link so it never
 // reaches a server.
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   BACKDROP_IDS,
   COMBINATION_COUNT,
@@ -35,6 +35,15 @@ import {
   SCENE_IDS,
   SCENE_LINK_MAX,
 } from "@/lib/scene-link";
+
+// Generate's release switch (packages/availability/releases.ts): off, as
+// this release ships it, except where a test reads a generated scene's link
+const release = vi.hoisted(() => ({ generate: false }));
+vi.mock("@repo/availability/releases", () => ({
+  get SCENE_GENERATE_RELEASED() {
+    return release.generate;
+  },
+}));
 
 /** An https link of exactly `length` characters. */
 const linkOf = (length: number) => {
@@ -518,8 +527,14 @@ describe("the combination in the query", () => {
   });
 });
 
-describe("a generated scene in the query", () => {
+describe("a generated scene in the query, once Generate is released", () => {
   const id = "a1B2c3D4e5F6";
+  beforeAll(() => {
+    release.generate = true;
+  });
+  afterAll(() => {
+    release.generate = false;
+  });
 
   it("names it by id, safety level, palette and backdrop, and nothing else", () => {
     const choice = generatedChoice(id, {

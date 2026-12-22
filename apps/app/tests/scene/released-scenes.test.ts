@@ -12,9 +12,12 @@ import {
   DEFAULT_HERO,
   HERO_IDS,
   isReleasedScene,
-  RELEASED_SCENE_MESSAGES,
   RELEASED_SCENES,
 } from "@/components/scene/catalog";
+import {
+  SCENES_EMBED_MESSAGES,
+  SCENES_PAGE_MESSAGES,
+} from "@/components/scene/page-messages";
 import en from "@/messages/en.json";
 
 vi.mock("@/lib/site-zone-on", () => ({ siteServes: () => false }));
@@ -45,19 +48,23 @@ describe("the released scenes", () => {
   });
 
   it("are the only scenes' copy the page and the embed send the browser", () => {
-    const sent = pickMessages(en, [
-      "qrScenes.tool",
-      ...RELEASED_SCENE_MESSAGES,
-      "qrScenes.share",
-    ]) as { qrScenes: { scenes: Record<string, unknown> } };
-    expect(Object.keys(sent.qrScenes.scenes)).toEqual([...RELEASED_SCENES]);
-    for (const file of [
-      "app/[lang]/(stage)/playground/scenes/page.tsx",
-      "app/(app)/(embed)/playground/scenes/embed/page.tsx",
-    ]) {
-      const source = read(file);
-      expect(source, file).toContain("...RELEASED_SCENE_MESSAGES");
+    for (const list of [SCENES_PAGE_MESSAGES, SCENES_EMBED_MESSAGES]) {
+      const sent = pickMessages(en, list) as {
+        qrScenes: { scenes: Record<string, unknown> };
+      };
+      expect(Object.keys(sent.qrScenes.scenes)).toEqual([...RELEASED_SCENES]);
       // Not the whole namespace, which names every scene
+      expect(list).not.toContain("qrScenes.scenes");
+    }
+    for (const [file, list] of [
+      ["app/[lang]/(stage)/playground/scenes/page.tsx", "SCENES_PAGE_MESSAGES"],
+      [
+        "app/(app)/(embed)/playground/scenes/embed/page.tsx",
+        "SCENES_EMBED_MESSAGES",
+      ],
+    ] as const) {
+      const source = read(file);
+      expect(source, file).toContain(`namespaces={${list}}`);
       expect(source, file).not.toContain('"qrScenes.scenes"');
     }
   });

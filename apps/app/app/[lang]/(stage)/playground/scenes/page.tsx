@@ -3,12 +3,9 @@ import { localizeHref } from "@repo/i18n/paths";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ClientMessages } from "@/components/i18n/client-messages";
-import {
-  COMBINATION_COUNT,
-  RELEASED_SCENE_MESSAGES,
-  RELEASED_SCENES,
-} from "@/components/scene/catalog";
+import { COMBINATION_COUNT, RELEASED_SCENES } from "@/components/scene/catalog";
 import { generatedScenesBuilt } from "@/components/scene/generated/adapter";
+import { SCENES_PAGE_MESSAGES } from "@/components/scene/page-messages";
 import { QrScenesTool } from "@/components/scene/qr-scenes-tool";
 import { breadcrumbSchema } from "@/components/sections/tools/json-ld";
 import { isFeatureAvailable } from "@/lib/feature-availability";
@@ -35,24 +32,6 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-/**
- * The client components' catalog parts (components/scene/qr-scenes-*.tsx),
- * the playground's own wording for the scan score (scene-score-pill.tsx)
- * and for undo and redo, and Generate's (components/scene/generate: its
- * section, the faded upgrade gate and the upgrade button).
- */
-const TOOL_MESSAGES = [
-  "qrScenes.tool",
-  ...RELEASED_SCENE_MESSAGES,
-  "qrScenes.editor",
-  "qrScenes.share",
-  "qrScenes.generate",
-  "editor.scanScore",
-  "editor.actionBar.undoRedoButtons",
-  "limits.upgradeGate",
-  "limits.meters",
-];
-
 export default async function QrScenesPage() {
   const locale = await requireLocale();
   const [t, common, playground] = await Promise.all([
@@ -61,8 +40,9 @@ export default async function QrScenesPage() {
     getTranslations({ locale, namespace: "playground" }),
   ]);
   const path = localizeHref("/playground/scenes", locale);
-  // Generate is named only where this server offers it (its key and switch,
-  // and the scenes' kit adapter built); the built-in scenes stay free
+  // Generate is named only where this server offers it (released, its key
+  // and switch, and the scenes' kit adapter built); the built-in scenes stay
+  // free
   const generateOffered =
     isFeatureAvailable("sceneGenerate") && generatedScenesBuilt();
   return (
@@ -105,7 +85,7 @@ export default async function QrScenesPage() {
           { name: t("title"), path },
         ])}
       />
-      <ClientMessages namespaces={TOOL_MESSAGES}>
+      <ClientMessages namespaces={SCENES_PAGE_MESSAGES}>
         <QrScenesTool heading={t("title")} />
       </ClientMessages>
     </>

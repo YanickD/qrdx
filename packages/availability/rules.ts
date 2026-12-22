@@ -19,6 +19,7 @@ import { EE_LICENSE_ENV, type EeFeature } from "@repo/auth/ee-license";
 import { passkeyRelyingParty } from "@repo/auth/passkey-rp";
 import { isQrdxDeployment } from "./deployment";
 import { isFlagOn } from "./flags";
+import { SCENE_GENERATE_RELEASED } from "./releases";
 import {
   WORKSPACE_PATTERN_PREFIX,
   workspacePattern,
@@ -162,13 +163,17 @@ export const FEATURE_RULES: Record<FeatureId, FeatureRule> = {
   sceneGenerate: {
     // Generate on the scenes page (apps/app/lib/scenes): one text-model call
     // through the gateway writes a scene spec, checked for scanning before
-    // it's kept; paid plans only. Off when SCENE_GENERATE_ENABLED says "0"
-    // or "false" (the kill switch; unset means on). Scenes already made
-    // still open without it: viewing one needs no AI. No page goes with it:
-    // the scenes page itself stays.
+    // it's kept; paid plans only. Off everywhere until it's released
+    // (SCENE_GENERATE_RELEASED, ./releases.ts); then off where
+    // SCENE_GENERATE_ENABLED says "0" or "false" (the kill switch; unset
+    // means on). No page goes with it: the scenes page itself stays.
     name: "Generate 3D scenes (Vercel AI Gateway)",
     requires: () => ["AI_GATEWAY_API_KEY"],
-    usable: (ctx) => isSceneGenerateSwitchedOn(ctx.env.SCENE_GENERATE_ENABLED),
+    usable: (ctx) =>
+      SCENE_GENERATE_RELEASED &&
+      isSceneGenerateSwitchedOn(ctx.env.SCENE_GENERATE_ENABLED),
+    unusableReason:
+      "Off in code until it's released (SCENE_GENERATE_RELEASED in packages/availability/releases.ts), or switched off here with SCENE_GENERATE_ENABLED=0 or false.",
   },
   customDomains: {
     // Serving domains already verified never depends on this: proxy.ts reads

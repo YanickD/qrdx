@@ -19,6 +19,12 @@ const state = vi.hoisted(() => {
   };
 });
 
+// Generate as built, with its release switch on (packages/availability/
+// releases.ts SCENE_GENERATE_RELEASED; off in this release, which
+// tests/scenes/generate-off.test.ts holds)
+vi.mock("@repo/availability/releases", () => ({
+  SCENE_GENERATE_RELEASED: true,
+}));
 vi.mock(
   "drizzle-orm",
   async () => (await import("../support/fake-db")).drizzle,

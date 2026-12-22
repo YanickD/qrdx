@@ -9,6 +9,7 @@ import {
   SCENE_REQUEST_MAX_BYTES,
 } from "@/lib/scenes/config";
 import { runSceneGenerate } from "@/lib/scenes/generate-run";
+import { closedUntilReleased } from "@/lib/scenes/release-gate";
 import { getActiveScope } from "@/lib/scope";
 
 // The model call and the scan check give up (and nothing is counted) before
@@ -21,6 +22,7 @@ const bodySchema = z.object({
 
 /** One generated 3D scene from a description, for the active workspace. */
 export async function POST(req: NextRequest) {
+  closedUntilReleased();
   const startedAt = Date.now();
   try {
     // Before the session or the body: a server without it says so first.

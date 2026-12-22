@@ -26,7 +26,7 @@ import {
   initializeIntegrations,
 } from "@repo/integrations";
 import { getCatalogBySurface } from "@repo/integrations/src/catalog";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { canDeliverSignInCodes } from "@/lib/account/deletion";
 import {
   type AvailabilityContext,
@@ -34,6 +34,13 @@ import {
   isVisible,
 } from "@/lib/integration-availability-rules";
 import { toAvailabilityView } from "@/lib/integration-availability-view";
+
+// The rules as built, with Generate's release switch on (packages/
+// availability/releases.ts SCENE_GENERATE_RELEASED; off in this release,
+// which tests/scenes/generate-off.test.ts holds)
+vi.mock("@repo/availability/releases", () => ({
+  SCENE_GENERATE_RELEASED: true,
+}));
 
 const FAKE = "set";
 

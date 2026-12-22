@@ -1,5 +1,6 @@
 "use client";
 
+import { SCENE_GENERATE_RELEASED } from "@repo/availability/releases";
 import { useEffect, useState } from "react";
 import type { GeneratedSceneView } from "@/lib/scenes/types";
 import type { SafetyLevel } from "../catalog";
@@ -10,7 +11,9 @@ import type { SceneDefinition } from "../scenes/types";
 // request per scene for its spec (GET /api/scenes/{id}, public, no link
 // sent), kept for the page's life, and each safety level's definition built
 // once through the adapter (components/scene/generated/adapter.ts). A scene
-// just generated or picked from "Your scenes" goes straight in.
+// just generated or picked from "Your scenes" goes straight in. Until
+// Generate is released (SCENE_GENERATE_RELEASED) none is asked for: each
+// reads as missing, and the page shows a built-in scene.
 
 export type GeneratedSceneLoad =
   | { status: "ready"; scene: GeneratedSceneView }
@@ -24,6 +27,7 @@ const definitions = new Map<string, SceneDefinition>();
 
 /** A generated scene's public view, loaded once. */
 export function loadGeneratedScene(id: string): Promise<GeneratedSceneLoad> {
+  if (!SCENE_GENERATE_RELEASED) return Promise.resolve({ status: "missing" });
   const cached = loads.get(id);
   if (cached) return cached;
   const load = (async (): Promise<GeneratedSceneLoad> => {

@@ -1,5 +1,6 @@
 "use client";
 
+import { SCENE_GENERATE_RELEASED } from "@repo/availability/releases";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SCENE_PROMPT_MAX, SCENE_PROMPT_MIN } from "@/lib/scenes/config";
 import type {
@@ -21,7 +22,8 @@ import {
 // server then counts nothing), the page's local check and the reveal (the
 // `reveal` it's given), and "Your scenes" (GET /api/scenes/mine, DELETE
 // /api/scenes/{id}). A description typed before a sign-in is kept in this
-// tab's session storage and put back after it.
+// tab's session storage and put back after it. Until Generate is released
+// (SCENE_GENERATE_RELEASED) it asks the server nothing and stays not offered.
 
 /** Where a description waits for a sign-in (this tab only). */
 export const PROMPT_STORAGE_KEY = "qrdx:scene-prompt";
@@ -181,6 +183,7 @@ export function useGenerate({
 
   // The allowance on load; a description kept for a sign-in comes back
   useEffect(() => {
+    if (!SCENE_GENERATE_RELEASED) return;
     refresh();
     const store = sessionStore();
     const kept = store?.getItem(PROMPT_STORAGE_KEY);

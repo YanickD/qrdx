@@ -6,7 +6,9 @@ import { HttpError } from "@/lib/error-response";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import { loadServerSceneCheck } from "@/lib/scenes/scene-check";
 
-// Whether Generate is offered here: the gateway key is set, its switch
+// Whether Generate is offered here: it's released (SCENE_GENERATE_RELEASED,
+// packages/availability/releases.ts; until then its routes answer 404 before
+// this, release-gate.ts), the gateway key is set, its switch
 // (SCENE_GENERATE_ENABLED) isn't off, the server has its scan check, and the
 // generated_scene table exists (readers treat a missing table as "not
 // offered", and a missing scene as not found). Viewing scenes already made

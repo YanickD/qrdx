@@ -50,8 +50,10 @@ export const env = validateTogether(() =>
         .string()
         .regex(/^[1-9]\d*$/)
         .optional(),
-      // Generate on the scenes page (lib/scenes): "0" or "false" switches it
-      // off without touching the key; unset means on. The month's spend cap
+      // Generate on the scenes page (lib/scenes), once it's released
+      // (SCENE_GENERATE_RELEASED, packages/availability/releases.ts; off
+      // until then whatever these say): "0" or "false" switches it off
+      // without touching the key; unset means on. The month's spend cap
       // for it across every workspace, in US dollars (default 20,
       // lib/scenes/config.ts): past it, Generate pauses until the 1st.
       SCENE_GENERATE_ENABLED: z.string().min(1).optional(),

@@ -242,7 +242,14 @@ export function QrScenesTool({ heading }: { heading: string }) {
   const optionName = e as unknown as (key: string) => string;
   const names = useTranslations("qrScenes.scenes");
   const s = useTranslations("qrScenes.share");
-  const g = useTranslations("qrScenes.generate");
+  // Generate's words, read only on its own paths: the page sends them to
+  // the browser only once Generate is released (page.tsx)
+  const scenesCopy = useTranslations("qrScenes");
+  const g = useCallback(
+    (key: "errors.cantShow" | "errors.missing" | "yours.deleted") =>
+      scenesCopy(`generate.${key}`),
+    [scenesCopy],
+  );
   const u = useTranslations("editor.actionBar.undoRedoButtons");
   const ids = {
     input: useId(),

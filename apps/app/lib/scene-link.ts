@@ -7,8 +7,10 @@
 // the link in the URL hash (#link=…), which browsers never send to a server,
 // so the link reaches no server log; nothing is stored. A generated scene's
 // share link names it by its public id instead (?gen=…&s=…), and the page
-// loads its spec (never the link) from the server.
+// loads its spec (never the link) from the server; until Generate is
+// released (SCENE_GENERATE_RELEASED) `gen` is ignored.
 
+import { SCENE_GENERATE_RELEASED } from "@repo/availability/releases";
 import {
   BACKDROP_IDS,
   type BackdropId,
@@ -142,12 +144,13 @@ export function encodeSceneQuery(choice: SceneChoice): string {
  * back to defaults. A `gen` that is a public id (12 base62 characters) names
  * a generated scene: `s` (0 to 3, else 0), `colour` (`p0` to `p2`, else
  * `p0`) and `backdrop` come with it and the built-in options are ignored. A
- * `gen` that isn't one is ignored, and the rest reads as before.
+ * `gen` that isn't one is ignored, and the rest reads as before; so is any
+ * `gen` while Generate isn't released.
  */
 export function decodeSceneQuery(search: string): SceneChoice {
   const params = new URLSearchParams(search.replace(/^\?/, ""));
   const gen = params.get("gen");
-  if (isGeneratedSceneId(gen)) {
+  if (SCENE_GENERATE_RELEASED && isGeneratedSceneId(gen)) {
     const s = params.get("s");
     const backdrop = params.get("backdrop");
     return generatedChoice(gen, {
