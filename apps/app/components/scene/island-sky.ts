@@ -206,7 +206,7 @@ export const ISLAND_VIEW = {
    * a frame narrower than this backs the camera off so the island's
    * corners stay in it (a square card, a phone held upright)
    */
-  wide: [1.3, 1],
+  wide: [1.45, 1],
   /** Where the view aims, in spans of the top under it */
   targetY: -0.12,
   /** The focus blur's band round the island, as a share of the frame */
