@@ -222,9 +222,9 @@ export interface Counter {
  * and two shelves. Palette keys: `woodBoard`, `woodBoardSide`,
  * `woodBoardGrain`, `worktop` (a list), `worktopSide`, `worktopGrain`,
  * `flour` (a list), `tile` (a list), `grout`, `shelf`, `shelfSide`,
- * `shelfJar`, `shelfJarIn` (a list), `plate`, `windowFrame`, `windowPane`.
- * Backdrops pick the wall, the worktop and the board (the theme's
- * `backdrops`), so the pizza stands out from both.
+ * `shelfJar`, `shelfJarIn` (a list), `plate`, `windowFrame`, `windowPane`
+ * (defaults in `ISLAND_PALETTE`). Backdrops pick the wall, the worktop and
+ * the board (the theme's `backdrops`), so the dish stands out from both.
  */
 export function counterSetting(
   k: Kit,
