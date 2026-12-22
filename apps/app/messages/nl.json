@@ -67,6 +67,10 @@
         "description": "Programma’s, badges en feedback op sessies",
         "short": "Programma’s en badges"
       },
+      "teams": {
+        "description": "Workspaces, klantportalen, SSO en eigen domeinen",
+        "short": "Bureaus, drukkerijen, teams"
+      },
       "enterprise": {
         "description": "Single sign-on, auditlog en een contract",
         "short": "SSO, auditlog, contract"
@@ -192,6 +196,7 @@
     "getProDialog": {
       "upgradeToValue": "Upgrade naar {value}",
       "unlocksThis": "Ontgrendelt dit",
+      "teamsLink": "Koop je voor een bureau, drukkerij of team? Bekijk QRdx voor teams →",
       "staticQrCodesStayFree": "Statische QR-codes blijven gratis en je codes blijven werken als je ooit opzegt. <link>Onze garantie</link>",
       "comparePlansAndPrices": "Vergelijk abonnementen en prijzen",
       "maybeLater": "Misschien later",
@@ -222,8 +227,14 @@
     "checkoutButtons": {
       "month": "{plan} · {price} per maand",
       "year": "{plan} · {price} per jaar",
+      "yearSave": "{price} per jaar",
+      "savePercent": "Bespaar {percent, number}%",
+      "saleMonth": "{price} per maand",
+      "saleYear": "{price} per jaar",
       "monthNoPrice": "{plan} maandelijks",
       "yearNoPrice": "{plan} jaarlijks",
+      "winter30Badge": "{code} · {percent, number}% korting op de eerste periode",
+      "winter30Note": "Alleen voor de eerste factuurperiode, t/m 31 december 2026.",
       "note": "Afrekenen gaat via Polar; er kunnen lokale belastingen bijkomen. Altijd opzegbaar.",
       "switchTo": "Overstappen naar {plan}",
       "openPortal": "Portaal openen",
@@ -246,14 +257,20 @@
         "rateLimited": "Te veel pogingen. Probeer het over een paar minuten opnieuw.",
         "failed": "De checkout kon niet worden geopend. Probeer het zo opnieuw."
       },
+      "intent": {
+        "codeCreated": "Je hebt {used, number} van de {limit, number} dynamische codes op je Gratis-account gemaakt. Probeer Pro 14 dagen gratis, zonder creditcard.",
+        "pagePublished": "Je pagina staat live. Een Gratis-account bevat 1 gehoste pagina. Probeer Pro 14 dagen gratis, zonder creditcard, voor onbeperkt aantal pagina’s.",
+        "nearLimit": "Je zit bijna aan een limiet van je Gratis-account. Probeer Pro 14 dagen gratis, zonder creditcard."
+      },
       "preview": {
-        "note": "Geen kaart nodig, en er wordt niets afgeschreven als het eindigt. Als je daarna op Pro blijft, is het {month} per maand of {year} per jaar.",
+        "note": "Geen creditcard nodig en er wordt niets afgeschreven als de proefperiode afloopt. Blijf je daarna op Pro, dan betaal je {month} per maand of {year} per jaar.",
+        "noteNoPrice": "Geen creditcard nodig en er wordt niets afgeschreven als de proefperiode afloopt. Blijf je daarna op Pro, dan betaal je $7 per maand of $69 per jaar.",
         "whenItEnds": "Als de preview afloopt, ga je terug naar Gratis en blijven je codes doorsturen; codes boven de limiet van Gratis zijn bevroren totdat je upgradet of kiest welke je houdt: ze blijven scans registreren, en om die scans te bekijken heb je een upgrade nodig. AI-kunst en AI-chat blijven tijdens de preview op de limiet van Gratis.",
         "started": "Je Pro-preview loopt tot {date}.",
         "errors": {
           "alreadyUsed": "Je hebt je Pro-preview al gebruikt.",
           "notEligible": "De Pro-preview is voor accounts die nog geen abonnement hebben gehad.",
-          "notAtLimit": "De Pro-preview start wanneer je gratis account de limiet voor dynamische QR-codes heeft bereikt. Dat is niet zo, dus er is niets gestart.",
+          "notAtLimit": "De Pro-preview start zodra je Gratis-account de limiet voor dynamische QR-codes heeft bereikt. Dat is niet het geval, dus er is niets gestart.",
           "unavailable": "De Pro-preview is hier nu niet beschikbaar.",
           "signIn": "Log in om een Pro-preview te starten.",
           "rateLimited": "Te veel pogingen. Probeer het over een paar minuten opnieuw.",
@@ -306,6 +323,7 @@
       "typeWifi": "Wi-Fi",
       "typeVcard": "vCard",
       "typePdf": "PDF",
+      "teams": "Bureaus & teams",
       "enterprise": "Enterprise",
       "agencies": "Bureaus",
       "openSource": "Open source",
@@ -675,6 +693,11 @@
       "payment": "Betaling",
       "gs1": "GS1-productdata",
       "product": "Productbarcode",
+      "esim": "eSIM",
+      "otp": "2FA-account",
+      "matter": "Matter-apparaat",
+      "dpp": "Wi-Fi Easy Connect",
+      "audio": "Bluetooth-audiobroadcast",
       "text": "Tekst"
     },
     "main": {
@@ -822,7 +845,43 @@
       "wifiEnterpriseNote": "Dit is een bedrijfsnetwerk: telefoons maken verbinding met een gebruikersnaam en wachtwoord, niet via deze pagina. Open je Wi-Fi-instellingen, kies “{ssid}” en vul deze gegevens in. Kopieer het wachtwoord vanaf hier.",
       "nameReading": "Uitspraak van naam",
       "nickname": "Bijnaam",
-      "birthday": "Verjaardag"
+      "birthday": "Verjaardag",
+      "smdpAddress": "SM-DP+-adres",
+      "matchingId": "Matching ID",
+      "smdpOid": "SM-DP+ OID",
+      "confirmationCode": "Bevestigingscode",
+      "confirmationCodeAsked": "Gevraagd tijdens het downloaden",
+      "esimHow": "Om het abonnement te installeren, voeg je een eSIM toe in de instellingen voor mobiel netwerk van je telefoon en scan je daar deze code.",
+      "copyActivationCode": "Activeringscode kopiëren",
+      "service": "Dienst",
+      "account": "Account",
+      "otpCodes": "Codes",
+      "otpTimed": "{digits} cijfers, elke {period} seconden nieuw ({algorithm})",
+      "otpCounted": "{digits} cijfers, op basis van een teller vanaf {counter} ({algorithm})",
+      "otpHow": "Scan deze code met je authenticator-app om het account toe te voegen. De geheime sleutel wordt hier niet getoond.",
+      "vendorProduct": "Fabrikant en product",
+      "discriminator": "Discriminator",
+      "foundOver": "Gevonden via",
+      "manualCode": "Handmatige koppelcode",
+      "matterHow": "Voeg het apparaat toe met je smarthome-app: scan daar deze code of typ de handmatige koppelcode.",
+      "copyManualCode": "Koppelcode kopiëren",
+      "macAddress": "MAC-adres",
+      "channels": "Kanalen",
+      "information": "Informatie",
+      "dppVersion": "Versie",
+      "ipAddress": "IP-adres",
+      "publicKey": "Openbare sleutel",
+      "dppHow": "Een telefoon of router die Wi-Fi Easy Connect ondersteunt, scant deze code om je Wi-Fi-gegevens naar het apparaat te sturen.",
+      "broadcastName": "Naam van uitzending",
+      "broadcastCode": "Code van uitzending",
+      "transmitter": "Zender",
+      "broadcastId": "Uitzending-ID",
+      "quality": "Kwaliteit",
+      "audioHow": "Telefoons en gehoorapparaten die Bluetooth LE Audio-uitzendingen ondersteunen, sluiten via deze code aan op de stream.",
+      "ipNetwork": "IP-netwerk",
+      "qualityStandard": "Standaard",
+      "qualityHigh": "Hoog",
+      "notSavedCredential": "Niet opgeslagen in je scangeschiedenis: het is een inlogGegeven."
     },
     "link": {
       "verdicts": {
@@ -1708,6 +1767,7 @@
     "aiArtStudio": {
       "linkOrText": "Link of tekst",
       "shorterContentMeansFewerLarger": "Kortere content betekent minder, grotere modules: schonere art en betrouwbaardere scans.",
+      "noArtForSecrets": "2FA-sleutels en eSIM-codes kun je niet laten schilderen: ze zouden naar de servers van QRdx worden gestuurd. Maak ze in de editor, waar ze in je browser blijven.",
       "style": "Stijl",
       "variations": "Variaties",
       "eachVariationIsItsOwn": "Elke variatie is een eigen afbeelding en kost 1 tegoed. Elke afbeelding wordt gecontroleerd op scanbaarheid voordat je hem ziet, en de beste wordt voor je gekozen.",
@@ -1844,9 +1904,9 @@
         "scale": "Schaal",
         "transparentBackground": "Transparante achtergrond",
         "makeManyFromACsv": "Maak er veel van een CSV met deze stijl",
-        "nudgeDynamic": "Je download is gratis en zonder watermerk. Met een gratis account kun je dit ontwerp bewaren en er een dynamische code van maken die je kunt bewerken en volgen. Gratis omvat {dynamic, number} dynamische codes, {pages, plural, one {# gehoste pagina} other {# gehoste pagina's}} en onbeperkt statische codes.",
-        "nudgeDynamicCta": "Opslaan en scans volgen",
-        "nudgeSave": "Je download is gratis en zonder watermerk. Een gratis account bewaart dit ontwerp op elk apparaat. Gratis omvat {dynamic, number} dynamische codes, {pages, plural, one {# gehoste pagina} other {# gehoste pagina's}} en onbeperkt statische codes.",
+        "nudgeDynamic": "Je download is gratis en zonder watermerk. Met een gratis account kun je dit ontwerp bewaren en omzetten naar een dynamische QR-code die je kunt bewerken en volgen. Gratis bevat {dynamic, number} dynamische codes, {pages, plural, one {# gehoste pagina} other {# gehoste pagina’s}} en onbeperkt statische codes.",
+        "nudgeDynamicCta": "Bewaar en volg scans",
+        "nudgeSave": "Je download is gratis en zonder watermerk. Met een gratis account staat dit ontwerp op al je apparaten. Gratis bevat {dynamic, number} dynamische codes, {pages, plural, one {# gehoste pagina} other {# gehoste pagina’s}} en onbeperkt statische codes.",
         "nudgeSaveCta": "Ontwerp opslaan",
         "scannedFromAbout": "Scanbaar vanaf ongeveer",
         "setsTheCodeWidthBelow": "Bepaalt hieronder de breedte van de code.",
@@ -2349,6 +2409,7 @@
         "addYourContentFirstAi": "Voeg eerst je content toe: AI-art schildert de code die je bewerkt.",
         "addContent": "Content toevoegen",
         "aiArtFitsUpTo": "AI-art past tot {ART_TEXT_MAX_LENGTH, number} tekens, en deze code heeft er {length, number}. Een kortere link of de korte link van een dynamische code past wel.",
+        "aiArtSkipsSecrets": "AI-art is niet beschikbaar voor 2FA-sleutels en eSIM-codes: bij het schilderen zou de code naar de servers van QRdx worden gestuurd. Maak de code zonder art; die wordt in je browser getekend.",
         "encodesYourDynamicLinkValue": "Codeert je dynamische link <span>{value}</span>, zodat je na het printen kunt wijzigen waarnaar hij verwijst.",
         "encodesValueFixedOncePrinted": "Codeert <span>{value}</span>, vast zodra het geprint is. Maak de code dynamisch bij Content om dit later te wijzigen.",
         "encodesYourLabelDetailsFixed": "Codeert je gegevens voor {label}, vast zodra het geprint is.",
@@ -3134,7 +3195,80 @@
           "kpghiva": "Locatie",
           "kv2raw1": "Zaal 3, Hoofdstraat 1, Springfield",
           "khkxto5": "Deuren open om 7 uur. Neem een vriend mee.",
-          "k1wxsxh4": "Webpagina"
+          "k1wxsxh4": "Webpagina",
+          "kkjh6l1": "SM-DP+-adres",
+          "kirrpm5": "De server die je provider noemt in de eSIM-gegevens.",
+          "k18kt80j": "Matching-ID",
+          "k2ypp1": "Hoofdletters, cijfers en streepjes. Sommige providers laten dit leeg.",
+          "kg9n4at": "SM-DP+ OID",
+          "k1mnont9": "Optioneel, zoals 1.3.6.1.4.1.31746",
+          "k1uej138": "Om een bevestigingscode vragen",
+          "k1c36jdi": "Zet dit aan als de provider er een geeft: de telefoon vraagt erom tijdens het downloaden van het abonnement. De code zelf zit niet in de QR-code.",
+          "k1ydmsee": "Activatiecode",
+          "k195kd6a": "De volledige code, die begint met LPA:1$ of 1$.",
+          "k1j2ormv": "Naam van de dienst",
+          "kx5zz2d": "Bloom Café",
+          "k16x4x6z": "Wordt in de authenticator-app boven het account getoond.",
+          "k69n973": "Accountnaam",
+          "kjqne62": "Geheime sleutel",
+          "kxaibmz": "Base32 (A t/m Z, 2 t/m 7), van de 2FA-instelpagina van de dienst.",
+          "k66iuc5": "Nieuwe sleutel maken",
+          "k1mqb2rf": "Codes wijzigen",
+          "k10ub2nt": "Om de paar seconden (TOTP)",
+          "k10xioo": "Bij elk gebruik (HOTP)",
+          "k16iyz9m": "Algoritme",
+          "k1t4xr33": "Cijfers",
+          "k1llv3ly": "Seconden per code",
+          "kyh2w6c": "Houd SHA1, 6 cijfers en 30 seconden aan tenzij de dienst anders aangeeft: sommige apps lezen niets anders.",
+          "k1pkai2l": "Begintelling",
+          "k1kl9c7c": "Vendor-ID (hex)",
+          "k13fdrn9": "Product-ID (hex)",
+          "ksuwrij": "Discriminator",
+          "kt2tg5m": "Installatiecode",
+          "k1b9rrb0": "Koppelen begint",
+          "kdksbs5": "Wanneer het apparaat wordt aangezet",
+          "kzc9ub6": "Na een actie op het apparaat, zoals een knop",
+          "kddjl3u": "Volgens de instructies van de fabrikant",
+          "k1y5jqxo": "Gevonden via Bluetooth LE",
+          "k1yshdp1": "Gevonden via een eigen Wi-Fi-toegangspunt",
+          "kszizsx": "Al op het netwerk",
+          "kd9fd7r": "Gebruik de eigen gegevens van het apparaat, van het label of de fabrikant: een code met andere waarden koppelt niet.",
+          "k1huz7cf": "Installatiecode",
+          "k15w69m": "De MT:-tekst in de QR-code van een apparaat. De handmatige code van 11 cijfers kan geen QR-code worden: er ontbreekt een deel van de gegevens van het apparaat.",
+          "k1iyoq33": "Publieke sleutel (K)",
+          "k115llb1": "Base64, van het apparaat of de fabrikant. Alleen het apparaat heeft de bijbehorende privésleutel.",
+          "k1hlpex6": "MAC-adres (M)",
+          "k7l214x": "Kanalen (C)",
+          "k12qnjhj": "Klasse/kanaal waarop het luistert: 81/1 is 2,4 GHz-kanaal 1.",
+          "k8z8vsn": "Informatie (I)",
+          "k1i7cejz": "Bijvoorbeeld een serienummer",
+          "k1cvi8ou": "Versie (V)",
+          "k56jsa2": "1, 2 of 3",
+          "k138oufj": "IP-adres (H)",
+          "k1388561": "DPP-URI",
+          "kibb7yw": "De hele URI, van DPP: tot de afsluitende ;;",
+          "k1selpo7": "Uitzendnaam",
+          "k2m8945": "Bloom Café TV",
+          "kj5nww": "4 tot 32 tekens, zoals de zender zijn uitzending noemt.",
+          "keua57d": "Uitzendcode",
+          "k16yesga": "Alleen voor een beveiligde uitzending",
+          "k1kvbe8a": "Het wachtwoord van de stream, 4 tot 16 tekens. Iedereen die de code scant, kan meeluisteren.",
+          "krkj15g": "Adres van de zender",
+          "k16cqeau": "Optioneel. Alleen een openbaar of statisch willekeurig adres: andere soorten veranderen.",
+          "k13g41t": "Adrestype",
+          "k1kufgkg": "Openbaar",
+          "k1jlbf9g": "Willekeurig statisch",
+          "k5giiy9": "Broadcast-ID",
+          "kv2pfqo": "Optioneel, 6 hexcijfers.",
+          "k1y1wqz8": "Stream in standaardkwaliteit",
+          "kepthx7": "Stream in hoge kwaliteit",
+          "k7fm5jx": "Hoe je het invoert",
+          "k1mbfpzg": "Voer de gegevens in",
+          "k1rpydlq": "Plak een activeringscode",
+          "k1lker6s": "Voer de gegevens van het apparaat in",
+          "kr7wk2z": "Plak een setupcode",
+          "k1vcei5v": "Vul de velden in",
+          "k1stfdsd": "Plak een DPP-URI"
         }
       },
       "contactForms": {
@@ -3143,6 +3277,14 @@
       "calendarEventForm": {
         "note": "Bij het scannen krijg je de optie om het evenement toe te voegen aan de agenda van de telefoon. Het evenement staat in de code zelf, dus een nieuwe tijd of plaats betekent een nieuwe code.",
         "longEvent": "Zoveel tekst maakt een dichte code die groter geprint moet worden om te scannen. Met een kortere beschrijving scant de code makkelijker."
+      },
+      "deviceForms": {
+        "staysInBrowser": "Gemaakt in je browser, nooit naar QRdx verstuurd.",
+        "esimNote": "Telefoons met eSIM scannen dit in de instellingen van het mobiele netwerk om het abonnement te downloaden. De meeste activeringscodes werken maar één keer, dus print er één per telefoon.",
+        "totpNote": "Als je met een authenticator-app scant, wordt het account toegevoegd. Iedereen die de code scant, kan de inlogcodes ervan genereren: deel de code alleen met de eigenaar van het account.",
+        "matterNote": "Smarthome-apps die Matter ondersteunen, scannen dit om het apparaat toe te voegen. Fabrikanten printen de code op het apparaat; zelf een code maken helpt als dat label kwijt of versleten is.",
+        "wifiDppNote": "Wi-Fi Easy Connect-codes worden meestal met het apparaat meegeleverd, op het apparaat geprint of op het scherm getoond, omdat ze de publieke sleutel bevatten. Zelf een code maken helpt om een beschadigd label opnieuw te printen of om apparaten te labelen vanuit een lijst met hun URI’s. Een telefoon of router die Easy Connect ondersteunt, scant de code om je Wi-Fi-gegevens naar het apparaat te sturen.",
+        "bluetoothAudioNote": "Telefoons en gehoorapparaten die Bluetooth LE Audio-broadcasts ondersteunen, scannen dit om de stream te volgen. Voer de naam en de code precies in zoals de zender ze instelt."
       },
       "swissQrBill": {
         "designApplied": "De QR-bill-richtlijnen van SIX vragen om foutcorrectie M, zwarte stippen op wit, niets om de code heen geprint en het Zwitserse kruis in het midden, dus dit ontwerp gebruikt ze. Stippen en ogen mogen elke vorm hebben; als het ontwerp de rest wijzigt, kun je dat met deze melding terugzetten. Print de code zelf, zonder marge, op 46 × 46 mm met 5 mm wit eromheen.",
@@ -4521,7 +4663,9 @@
       "typePage": "Pagina",
       "typeKit": "Kit",
       "typeCollection": "Collectie",
-      "typeCollectionCount": "Collectie · {count, number}"
+      "typeCollectionCount": "Collectie · {count, number}",
+      "typeReadyArt": "Kant-en-klare AI-kunst",
+      "readyMade": "Kant-en-klaar"
     },
     "itemPreviews": {
       "onATableTent": "Op een tafelaanzetter",
@@ -7064,7 +7208,9 @@
           "codesKeepTheDomainThey": "Codes behouden het domein dat ze al gebruiken.",
           "manageDomainsOnTheDomains": "Beheer domeinen op de pagina <link>Domeinen</link>.",
           "movingCodesToACustom": "Om codes naar een eigen domein te verplaatsen heb je {value} nodig. ",
-          "yourPlanDoesntIncludeCustom": "Je abonnement bevat geen eigen domeinen. "
+          "yourPlanDoesntIncludeCustom": "Je abonnement bevat geen eigen domeinen. ",
+          "useOwnDomain": "Gebruik je eigen domein ({plan})",
+          "upgradeForDomains": "Upgrade naar {plan}"
         },
         "folderDialogs": {
           "foldersOnlyOrganizeYourList": "Mappen ordenen alleen je lijst. Als je een code verplaatst, verandert de link nooit.",
@@ -7535,6 +7681,26 @@
         "useOrganizeAction": {
           "upgrade": "Upgraden",
           "undo": "Ongedaan maken"
+        },
+        "linkPreviewPanel": {
+          "linkPreview": "Linkpreview",
+          "chooseTheCardChatApps": "Kies welke kaart chat- en social-apps tonen wanneer iemand de korte link van deze code deelt. Laat je dit leeg, dan tonen ze de eigen preview van de bestemming. <link>Zo werken linkpreviews</link>",
+          "title": "Titel",
+          "description": "Beschrijving",
+          "image": "Afbeelding",
+          "upload": "Uploaden",
+          "imageHint": "Een volledige https://-link. 1200×630 JPEG of PNG werkt in de meeste apps het best.",
+          "imageNeedsHttps": "De afbeelding heeft een volledige https://-link nodig.",
+          "save": "Preview opslaan",
+          "remove": "Preview verwijderen",
+          "previewSaved": "Linkpreview opgeslagen",
+          "previewRemoved": "Linkpreview verwijderd",
+          "howItLooks": "Zo ziet een gedeelde link eruit",
+          "yourShortLink": "Je korte link",
+          "noPreviewTitle": "Nog geen preview",
+          "noPreviewDescription": "Apps tonen de eigen titel, beschrijving en afbeelding van de bestemming.",
+          "peopleStillGoStraight": "Alleen de previewbots van de apps zien deze kaart. Mensen die op de link tikken of hem scannen gaan nog steeds direct naar de bestemming en hun bezoeken worden geteld zoals voorheen; die van de bots niet.",
+          "appsKeepCards": "Elke app bewaart de kaart die ze heeft opgehaald een tijdje, dus een wijziging kan uren duren voordat ze zichtbaar is in links die eerder zijn gedeeld. De kaart van een code met wachtwoord laat nooit zien waar de code naartoe gaat; gepauzeerde of beëindigde codes tonen geen kaart."
         }
       },
       "files": {
@@ -7597,6 +7763,127 @@
           "couldntLoadMoreFiles": "Meer bestanden laden is niet gelukt. Probeer het opnieuw.",
           "allFilesShown": "Dat zijn alle bestanden.",
           "blockedFilesArentServed": "Geblokkeerde bestanden worden nergens getoond. Ze zijn afgekeurd bij onze uploadcontroles of verwijderd na een melding. Je kunt ze verwijderen om ruimte vrij te maken."
+        }
+      },
+      "health": {
+        "page": {
+          "title": "Status",
+          "description": "Live codes die niet werken voor iemand die ze scant, de ergste en meest gescande eerst."
+        },
+        "summary": {
+          "healthy": "Gezonde codes",
+          "healthyOf": "{healthy, number} van {codes, plural, one {# live code} other {# live codes}}",
+          "severities": {
+            "critical": "Kritiek",
+            "warning": "Waarschuwing",
+            "review": "Controleren"
+          },
+          "severityHints": {
+            "critical": "Scanners krijgen nu een fout of de terugvaloptie",
+            "warning": "Gaat binnenkort stuk, of is mogelijk stuk",
+            "review": "Even bekijken; kan met opzet zijn"
+          }
+        },
+        "destinations": {
+          "lastChecked": "De bestemmingen zijn voor het laatst gecontroleerd {when}. Elke bestemming wordt ongeveer eens per dag gecontroleerd.",
+          "notYet": "De bestemmingen zijn nog niet gecontroleerd. Elke bestemming wordt ongeveer eens per dag gecontroleerd.",
+          "unchecked": "{count, plural, one {# bestemming wacht} other {# bestemmingen wachten}} op een eerste controle.",
+          "unavailable": "Bestemmingscontroles starten zodra de database van deze server is bijgewerkt. De andere controles werken al."
+        },
+        "checkNow": {
+          "button": "Nu controleren",
+          "checking": "Controleren…",
+          "done": "{checked, plural, =0 {Er hoefde niets gecontroleerd te worden.} one {# bestemming gecontroleerd.} other {# bestemmingen gecontroleerd.}}",
+          "doneQueued": "{checked, plural, =0 {De controle is gestart.} one {# bestemming gecontroleerd.} other {# bestemmingen gecontroleerd.}} De rest volgt over een paar minuten.",
+          "rateLimited": "De bestemmingen zijn dit uur al een paar keer gecontroleerd. Probeer het later opnieuw.",
+          "forbidden": "Alleen leden die codes mogen bewerken, kunnen een controle uitvoeren.",
+          "failed": "De controle is niet uitgevoerd. Probeer het over een minuut opnieuw."
+        },
+        "filters": {
+          "filter": "Filter",
+          "issue": "Probleem",
+          "severity": "Ernst",
+          "folder": "Map",
+          "tag": "Tag",
+          "anyIssue": "Alle problemen",
+          "anySeverity": "Alle ernstniveaus",
+          "anyFolder": "Alle mappen",
+          "noFolder": "Niet in een map",
+          "anyTag": "Alle tags",
+          "noTagsYet": "Nog geen tags",
+          "removeFilter": "Filter wissen",
+          "clearAll": "Alles wissen"
+        },
+        "types": {
+          "destination": "Bestemming",
+          "domain": "Eigen domein",
+          "page": "Gehoste pagina",
+          "schedule": "Planning",
+          "scan-limit": "Scanlimiet",
+          "traffic": "Scans gestopt"
+        },
+        "reasons": {
+          "not-found": "De bestemmingspagina bestaat niet ({status, number}).",
+          "client-error": "De bestemming geeft een foutmelding ({status, number}).",
+          "server-error": "De server van de bestemming geeft een fout ({status, number}).",
+          "dns": "De domeinnaam van de bestemming wordt niet gevonden.",
+          "tls": "De beveiligde verbinding van de bestemming mislukt.",
+          "timeout": "De bestemming reageert niet op tijd.",
+          "network": "De bestemming is niet bereikbaar.",
+          "redirect-loop": "De bestemming verwijst in een lus door.",
+          "bad-redirect": "De bestemming verwijst door naar een ongeldig adres.",
+          "refused": "De bestemming heeft de controle geweigerd ({status, number}). Mensen kunnen er mogelijk nog wel op.",
+          "not-checkable": "De bestemming is een privéadres, gebruikt een ongebruikelijke poort of bevat een wachtwoord, dus wordt niet gecontroleerd.",
+          "long-chain": "De bestemming verwijst {max, number} keer of vaker door, en de controle stopt daar.",
+          "qrdx-code-off": "De bestemming is een QRdx-code die is verwijderd, gearchiveerd of uitgezet.",
+          "qrdx-code-ended": "De bestemming is een QRdx-code waarvan het schema of de scanlimiet is afgelopen.",
+          "domain-unverified": "{domain} is niet geverifieerd, en de link van deze code werkt alleen daarop.",
+          "domain-not-pointing": "{domain} wees bij de laatste controle niet naar QRdx.",
+          "page-missing": "De pagina van de code is verwijderd.",
+          "page-unreadable": "De pagina van de code kan niet worden getoond: de opgeslagen inhoud wordt niet geladen.",
+          "page-not-published": "De pagina van de code is nooit gepubliceerd. Bij een scan zien mensen “Deze pagina is nog niet klaar”.",
+          "not-started": "Begint {at}, maar mensen scannen de code al.",
+          "expired": "Afgelopen {at}, maar mensen scannen de code nog steeds.",
+          "expiring": "Eindigt {at}, en mensen scannen de code nog steeds.",
+          "limit-reached": "Scanlimiet bereikt ({used, number} van {limit, number}), maar mensen scannen de code nog steeds.",
+          "limit-near": "{used, number} van de {limit, number} scans gebruikt.",
+          "scans-stopped": "Geen scans in de afgelopen 7 dagen, na {before, number} in de 4 weken daarvoor."
+        },
+        "meta": {
+          "landsOn": "Komt uit op {host}",
+          "checked": "Gecontroleerd {when}",
+          "failures": "{count, plural, one {Een keer mislukt} other {# controles op rij mislukt}}"
+        },
+        "fixes": {
+          "edit-destination": "Bestemming bewerken",
+          "edit-code": "Code bewerken",
+          "edit-schedule": "Schema bewerken",
+          "edit-limit": "Scanlimiet bewerken",
+          "publish-page": "Pagina publiceren",
+          "open-page": "Pagina openen",
+          "verify-domain": "Domein controleren",
+          "view-analytics": "Scans bekijken"
+        },
+        "list": {
+          "issues": "Problemen",
+          "issueCount": "{count, plural, one {# probleem} other {# problemen}}",
+          "scans30d": "{count, plural, one {<b>#</b> scan} other {<b>#</b> scans}} in 30 dagen",
+          "scansLocked": "Upgrade nodig voor scans",
+          "scansLockedTitle": "Bevroren boven de limiet van Gratis: de scans worden geregistreerd en zie je na een upgrade."
+        },
+        "paused": {
+          "title": "Gepauzeerd",
+          "description": "Gepauzeerd door je team: scans gaan naar de fallback-URL of een neutrale pagina „gepauzeerd”. Ze tellen niet mee als problemen.",
+          "open": "Code openen"
+        },
+        "empty": {
+          "healthyTitle": "Elke live code werkt",
+          "healthyBody": "Geen problemen in {count, plural, one {je # live code} other {je # live codes}}. Bestemmingen worden elke dag automatisch opnieuw gecontroleerd.",
+          "noCodesTitle": "Nog geen live codes",
+          "noCodesBody": "De gezondheidscheck controleert je dynamische codes zodra je er hebt.",
+          "noCodesAction": "Naar codes",
+          "noMatchTitle": "Geen problemen voor deze filters",
+          "noMatchBody": "Wis de filters om alle problemen te zien."
         }
       },
       "loading": {
@@ -7711,7 +7998,7 @@
           "editPage": "Pagina bewerken",
           "shortLinkCopied": "Korte link gekopieerd",
           "couldntCopyTheLink": "Link kopiëren mislukt",
-          "meterNote": "Gratis pagina's tonen een kleine voettekst \"Made with QRdx\"; Pro en Business halen die weg. Bestaande pagina's blijven op elk abonnement werken."
+          "meterNote": "Pagina’s op Gratis tonen een kleine voettekst „Made with QRdx”; Pro en Business verwijderen die. Bestaande pagina’s blijven werken op elk abonnement."
         },
         "pagesSelection": {
           "countSelected": "{count, number} geselecteerd",
@@ -7742,11 +8029,11 @@
         },
         "brandingSection": {
           "title": "Branding",
-          "footerLabel": "Geen QRdx-voettekst (Business)",
+          "footerLabel": "Geen QRdx-voettekst (Pro en Business)",
           "footerHintOff": "Je pagina heeft geen QRdx-voettekst.",
-          "footerHintBadge": "Gratis pagina's tonen onderaan een kleine link \"Made with QRdx\". Pro en Business halen die weg.",
+          "footerHintBadge": "Pagina’s op Gratis tonen onderaan een kleine link „Made with QRdx”. Pro en Business verwijderen die.",
           "footerHintKept": "Behouden op je Pro-abonnement: je abonnement is gestart voordat dit onderdeel werd van Business.",
-          "removeFooter": "Verwijder de voettekst met Business"
+          "removeFooter": "Verwijder de voettekst met Pro"
         },
         "whiteLabel": {
           "label": "White-label (Business)",
@@ -8779,7 +9066,8 @@
               "title": "Pro-proefperiode",
               "endsOn": "Eindigt op {date}.",
               "whenItEnds": "Als het afloopt, blijven je codes doorverwijzen en tellen nieuwe dingen weer mee voor de limieten van Gratis. Heb je dan meer actieve codes dan Gratis bevat, dan blijven alleen zoveel codes bewerkbaar, met hun analytics, en wordt de rest bevroren, net als wanneer een betaald abonnement afloopt: ze blijven scans registreren, maar om die scans te zien heb je een upgrade nodig. AI-kunst en AI-chat blijven tijdens de proefperiode binnen het tegoed van Gratis.",
-              "buyToKeep": "Wil je Pro daarna houden? Koop het hier."
+              "buyToKeep": "Wil je Pro daarna houden? Koop het hier.",
+              "endsInDays": "Nog {days, plural, one {# dag} other {# dagen}} — eindigt op {date}."
             },
             "teamPlan": "Het abonnement van deze workspace komt van het abonnement van een eigenaar of factureringslid.",
             "askToUpgrade": "Vraag een eigenaar of factureringslid van de workspace om te upgraden.",
@@ -8905,12 +9193,16 @@
         "codeLiveCard": {
           "title": "Je code is live",
           "body": "Hij blijft werken op Gratis, zonder einddatum. Gaat hij voor een bedrijf in de print, dan voegt Pro toe:",
+          "milestoneTitle": "Je codes hebben {count, number}+ scans bereikt",
+          "milestoneBody": "Je geprinte codes krijgen echte scans. Upgrade naar Pro voor eigen domeinen, scanmeldingen en de volledige geschiedenis:",
           "customDomain": "Je eigen domein op de korte link",
           "customSlug": "Een zelfgekozen achterste deel van de link in plaats van een willekeurig deel",
           "scanEmails": "E-mails bij de eerste scan van een code en bij {first, number}, {second, number} en {third, number} scans, plus een wekelijks overzicht",
           "linkControls": "Wachtwoorden, begin- en einddatums en scanlimieten",
           "fullHistory": "Kijk terug op elke scan, niet alleen op de afgelopen {months, plural, one {maand} other {# maanden}}",
           "price": "Pro kost {month} per maand of {year} per jaar.",
+          "priceSale": "Pro kost {saleMonth} per maand of {saleYear} per jaar voor de eerste periode met WINTER30 (daarna {month} per maand of {year} per jaar).",
+          "upgradeToPro": "Upgrade naar Pro",
           "seePro": "Bekijk Pro",
           "hide": "Verbergen",
           "invite": "Of <link>nodig een vriend uit</link>: als die zijn eerste dynamische QR-code maakt, krijgen jullie allebei {count, number} extra."
@@ -8931,6 +9223,13 @@
           "downloadHint": "SVG blijft scherp op elk printformaat.",
           "downloadAction": "Downloaden",
           "makeFirstCode": "Maak je eerste dynamische code"
+        },
+        "teamInviteCard": {
+          "title": "Nodig je team uit",
+          "body": "Deel dynamische QR-codes, mappen en scananalyses met teamgenoten in deze werkruimte.",
+          "bodyAfterScan": "Je QR-codes worden gescand. Nodig teamgenoten uit om analyses te delen en codes samen te beheren.",
+          "cta": "Teamgenoten uitnodigen",
+          "hide": "Verberg"
         },
         "inviteCard": {
           "title": "Ken je iemand die QR-codes print?",
@@ -9034,6 +9333,25 @@
           "yourDnsProviderDidntAdd": "Je DNS-provider heeft de records niet toegevoegd",
           "checkingDnsForHostname": "DNS controleren voor {hostname}...",
           "removedHostname": "{hostname} verwijderd"
+        },
+        "appLinks": {
+          "appLinks": "App-links",
+          "onSummary": "Je iOS- of Android-app opent de links van dit domein op telefoons waar de app op staat.",
+          "offSummary": "Laat je eigen iOS- of Android-app de links van dit domein openen.",
+          "setUp": "Instellen",
+          "edit": "Bewerken",
+          "close": "Sluiten",
+          "whatHappens": "Op een telefoon met je app geïnstalleerd opent het tikken op of scannen van een link die je app opeist direct de app, zonder QRdx te bereiken, dus dat bezoek telt niet als scan. Zonder de app opent de link in de browser en stuurt die zoals altijd door naar de bestemming van de code. Wil je mensen zonder de app naar de App Store of Google Play sturen, laat de code dan naar je winkelpagina verwijzen. <link>Zo werken app-links</link>",
+          "appleAppIds": "Apple-app-ID’s",
+          "appleAppIdsHint": "Eén per regel: je Team ID, een punt en dan de bundle-ID.",
+          "paths": "Paden om in de app te openen",
+          "pathsHint": "Eén per regel, * komt overeen met alles. Leeg: elke korte link op dit domein (geen gehoste pagina’s).",
+          "packageNames": "Android-pakketnamen",
+          "packageNamesHint": "Eén per regel, zoals com.example.app.",
+          "fingerprints": "SHA-256-certificaatvingerafdrukken",
+          "fingerprintsHint": "Eén per regel, van je app-ondertekeningssleutel (Google Play Console, App integrity). Elk pakket hierboven krijgt ze allemaal.",
+          "save": "App-links opslaan",
+          "saved": "App-links opgeslagen. Telefoons nemen ze over zodra je app is geïnstalleerd of bijgewerkt."
         }
       },
       "team": {
@@ -9373,6 +9691,12 @@
         "backupCodes": "Je krijgt back-upcodes voor de dag dat je telefoon of passkey er niet bij is.",
         "notNow": "Niet nu",
         "setUp": "Stel tweestaps in"
+      },
+      "proPreviewBanner": {
+        "titleDaysLeft": "Pro-proefperiode: nog {days, plural, one {# dag} other {# dagen}}",
+        "titleLastDay": "Pro-proef: eindigt vandaag",
+        "body": "Je hebt geen kaart nodig gehad en er wordt niets in rekening gebracht als de proefperiode op {date} eindigt. Upgrade op elk moment naar Pro om je Pro-functies en -limieten te houden.",
+        "upgrade": "Upgrade naar Pro"
       }
     },
     "workspaces": {
@@ -9627,6 +9951,7 @@
       "formResponses": "Formulierreacties",
       "themes": "Thema’s",
       "analytics": "Analyses",
+      "health": "Status",
       "settings": "Instellingen",
       "authorizedApps": "Geautoriseerde apps",
       "inviteFriends": "Vrienden uitnodigen",

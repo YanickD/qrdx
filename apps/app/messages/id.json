@@ -67,6 +67,10 @@
         "description": "Agenda, badge, dan umpan balik sesi",
         "short": "Agenda dan badge"
       },
+      "teams": {
+        "description": "Ruang kerja, portal klien, SSO, dan domain kustom",
+        "short": "Agensi, studio cetak, tim"
+      },
       "enterprise": {
         "description": "Single sign-on, log audit, dan kontrak",
         "short": "SSO, log audit, kontrak"
@@ -192,6 +196,7 @@
     "getProDialog": {
       "upgradeToValue": "Upgrade ke {value}",
       "unlocksThis": "Membuka fitur ini",
+      "teamsLink": "Membeli untuk agensi, studio cetak, atau tim? Lihat QRdx untuk Tim →",
       "staticQrCodesStayFree": "Kode QR statis tetap gratis, dan kode Anda tetap berfungsi jika Anda berhenti berlangganan. <link>Jaminan kami</link>",
       "comparePlansAndPrices": "Bandingkan paket dan harga",
       "maybeLater": "Nanti saja",
@@ -222,8 +227,14 @@
     "checkoutButtons": {
       "month": "{plan} · {price} per bulan",
       "year": "{plan} · {price} per tahun",
+      "yearSave": "{price} setahun",
+      "savePercent": "Hemat {percent, number}%",
+      "saleMonth": "{price} sebulan",
+      "saleYear": "{price} setahun",
       "monthNoPrice": "{plan} bulanan",
       "yearNoPrice": "{plan} tahunan",
+      "winter30Badge": "{code} · diskon {percent, number}% untuk siklus pertama",
+      "winter30Note": "Hanya untuk siklus penagihan pertama, hingga 31 Desember 2026.",
       "note": "Pembayaran dilakukan di Polar; pajak lokal mungkin ditambahkan. Batalkan kapan saja.",
       "switchTo": "Beralih ke {plan}",
       "openPortal": "Buka portal",
@@ -246,8 +257,14 @@
         "rateLimited": "Terlalu banyak percobaan. Coba lagi dalam beberapa menit.",
         "failed": "Checkout tidak terbuka. Coba lagi sebentar lagi."
       },
+      "intent": {
+        "codeCreated": "Anda sudah membuat {used, number} dari {limit, number} kode dinamis di akun Gratis Anda. Coba Pro gratis selama 14 hari, tanpa kartu.",
+        "pagePublished": "Halaman Anda sudah tayang. Akun Gratis mencakup 1 halaman yang di-hosting. Coba Pro gratis selama 14 hari, tanpa kartu, untuk halaman tanpa batas.",
+        "nearLimit": "Anda hampir mencapai batas di akun Gratis Anda. Coba Pro gratis selama 14 hari, tanpa kartu."
+      },
       "preview": {
-        "note": "Tidak perlu kartu, dan tidak ada biaya saat berakhir. Jika Anda tetap di Pro setelahnya, biayanya {month} per bulan atau {year} per tahun.",
+        "note": "Tanpa kartu, dan tidak ada biaya saat masa percobaan berakhir. Jika Anda tetap memakai Pro setelahnya, biayanya {month} per bulan atau {year} per tahun.",
+        "noteNoPrice": "Tanpa kartu, dan tidak ada biaya saat masa percobaan berakhir. Jika Anda tetap memakai Pro setelahnya, biayanya $7 per bulan atau $69 per tahun.",
         "whenItEnds": "Saat masa pratinjau berakhir, Anda beralih ke Gratis dan kode Anda tetap dialihkan; kode yang melebihi batas Gratis dibekukan sampai Anda meningkatkan paket atau memilih kode yang dipertahankan: kode tersebut tetap merekam pemindaian, dan untuk melihat pemindaian itu Anda perlu meningkatkan paket. Seni AI dan obrolan AI tetap pada jatah paket Gratis selama masa pratinjau.",
         "started": "Pratinjau Pro Anda aktif hingga {date}.",
         "errors": {
@@ -306,6 +323,7 @@
       "typeWifi": "Wi-Fi",
       "typeVcard": "vCard",
       "typePdf": "PDF",
+      "teams": "Agensi & Tim",
       "enterprise": "Enterprise",
       "agencies": "Agensi",
       "openSource": "Sumber terbuka",
@@ -675,6 +693,11 @@
       "payment": "Pembayaran",
       "gs1": "Data produk GS1",
       "product": "Barcode produk",
+      "esim": "eSIM",
+      "otp": "Akun 2FA",
+      "matter": "Perangkat Matter",
+      "dpp": "Wi-Fi Easy Connect",
+      "audio": "Siaran audio Bluetooth",
       "text": "Teks"
     },
     "main": {
@@ -822,7 +845,43 @@
       "wifiEnterpriseNote": "Ini adalah jaringan enterprise: ponsel terhubung dengan nama pengguna dan kata sandi, bukan dari halaman ini. Buka pengaturan Wi-Fi, pilih “{ssid}”, lalu masukkan detail ini. Salin kata sandinya dari sini.",
       "nameReading": "Cara baca nama",
       "nickname": "Nama panggilan",
-      "birthday": "Tanggal lahir"
+      "birthday": "Tanggal lahir",
+      "smdpAddress": "Alamat SM-DP+",
+      "matchingId": "Matching ID",
+      "smdpOid": "OID SM-DP+",
+      "confirmationCode": "Kode konfirmasi",
+      "confirmationCodeAsked": "Diminta saat pengunduhan",
+      "esimHow": "Untuk memasang paket ini, tambahkan eSIM di pengaturan jaringan seluler ponsel Anda, lalu lakukan pemindaian kode ini di sana.",
+      "copyActivationCode": "Salin kode aktivasi",
+      "service": "Layanan",
+      "account": "Akun",
+      "otpCodes": "Kode",
+      "otpTimed": "{digits} digit, berganti setiap {period} detik ({algorithm})",
+      "otpCounted": "{digits} digit, berbasis penghitung mulai dari {counter} ({algorithm})",
+      "otpHow": "Lakukan pemindaian kode ini dengan aplikasi autentikator Anda untuk menambahkan akun. Kunci rahasia tidak ditampilkan di sini.",
+      "vendorProduct": "Vendor dan produk",
+      "discriminator": "Discriminator",
+      "foundOver": "Ditemukan melalui",
+      "manualCode": "Kode pairing manual",
+      "matterHow": "Tambahkan perangkat dengan aplikasi rumah pintar Anda: lakukan pemindaian kode ini di sana, atau ketik kode pairing manual.",
+      "copyManualCode": "Salin kode pairing",
+      "macAddress": "Alamat MAC",
+      "channels": "Kanal",
+      "information": "Informasi",
+      "dppVersion": "Versi",
+      "ipAddress": "Alamat IP",
+      "publicKey": "Kunci publik",
+      "dppHow": "Ponsel atau router yang mendukung Wi-Fi Easy Connect memindai kode ini untuk mengirim detail Wi-Fi Anda ke perangkat.",
+      "broadcastName": "Nama siaran",
+      "broadcastCode": "Kode siaran",
+      "transmitter": "Pemancar",
+      "broadcastId": "ID siaran",
+      "quality": "Kualitas",
+      "audioHow": "Ponsel dan alat bantu dengar yang mendukung siaran Bluetooth LE Audio dapat bergabung ke aliran dari kode ini.",
+      "ipNetwork": "Jaringan IP",
+      "qualityStandard": "Standar",
+      "qualityHigh": "Tinggi",
+      "notSavedCredential": "Tidak disimpan di riwayat pemindaian Anda: ini adalah kredensial."
     },
     "link": {
       "verdicts": {
@@ -1708,6 +1767,7 @@
     "aiArtStudio": {
       "linkOrText": "Tautan atau teks",
       "shorterContentMeansFewerLarger": "Konten yang lebih singkat berarti modul yang lebih sedikit dan lebih besar: karya lebih bersih dan pemindaian lebih andal.",
+      "noArtForSecrets": "Kunci 2FA dan kode eSIM tidak dapat dilukis: keduanya akan dikirim ke server QRdx. Buatlah di editor, tempat data tetap berada di browser Anda.",
       "style": "Gaya",
       "variations": "Variasi",
       "eachVariationIsItsOwn": "Setiap variasi adalah gambar tersendiri dan memakai 1 kredit. Setiap gambar diverifikasi dapat dipindai sebelum Anda melihatnya, dan yang terbaik dipilihkan untuk Anda.",
@@ -1844,9 +1904,9 @@
         "scale": "Skala",
         "transparentBackground": "Latar belakang transparan",
         "makeManyFromACsv": "Buat banyak kode dari CSV dengan gaya ini",
-        "nudgeDynamic": "Unduhan Anda gratis dan tanpa watermark. Akun gratis dapat menyimpan desain ini dan mengubahnya menjadi kode dinamis yang bisa diedit dan dilacak. Paket gratis mencakup {dynamic, number} kode dinamis, {pages, plural, one {# halaman yang dihosting} other {# halaman yang dihosting}}, dan kode statis tanpa batas.",
+        "nudgeDynamic": "Unduhan Anda gratis, tanpa watermark. Akun gratis dapat menyimpan desain ini dan mengubahnya menjadi kode dinamis yang bisa Anda edit dan lacak. Paket Gratis mencakup {dynamic, number} kode QR dinamis, {pages, plural, other {# halaman yang di-hosting}}, dan kode statis tanpa batas.",
         "nudgeDynamicCta": "Simpan dan lacak pemindaian",
-        "nudgeSave": "Unduhan Anda gratis dan tanpa watermark. Akun gratis menyimpan desain ini di setiap perangkat. Paket gratis mencakup {dynamic, number} kode dinamis, {pages, plural, one {# halaman yang dihosting} other {# halaman yang dihosting}}, dan kode statis tanpa batas.",
+        "nudgeSave": "Unduhan Anda gratis, tanpa watermark. Akun gratis menyimpan desain ini di semua perangkat. Paket Gratis mencakup {dynamic, number} kode QR dinamis, {pages, plural, other {# halaman yang di-hosting}}, dan kode statis tanpa batas.",
         "nudgeSaveCta": "Simpan desain",
         "scannedFromAbout": "Dipindai dari sekitar",
         "setsTheCodeWidthBelow": "Menentukan lebar kode di bawah.",
@@ -2349,6 +2409,7 @@
         "addYourContentFirstAi": "Tambahkan konten Anda terlebih dahulu: AI art melukis kode yang sedang Anda edit.",
         "addContent": "Tambah konten",
         "aiArtFitsUpTo": "AI art mendukung hingga {ART_TEXT_MAX_LENGTH, number} karakter, sedangkan kode ini memiliki {length, number}. Tautan yang lebih pendek, atau tautan pendek dari kode dinamis, bisa digunakan.",
+        "aiArtSkipsSecrets": "Seni AI tidak tersedia untuk kunci 2FA dan kode eSIM: melukisnya berarti mengirimkannya ke server QRdx. Buat kode tanpa seni; kode digambar di browser Anda.",
         "encodesYourDynamicLinkValue": "Menyandikan tautan dinamis Anda <span>{value}</span>, sehingga Anda bisa mengubah tujuannya setelah dicetak.",
         "encodesValueFixedOncePrinted": "Menyandikan <span>{value}</span>, tidak dapat diubah setelah dicetak. Jadikan dinamis di Konten untuk mengubahnya nanti.",
         "encodesYourLabelDetailsFixed": "Menyandikan detail {label} Anda, tidak dapat diubah setelah dicetak.",
@@ -3134,7 +3195,80 @@
           "kpghiva": "Lokasi",
           "kv2raw1": "Aula 3, Jl. Utama No. 1, Springfield",
           "khkxto5": "Pintu dibuka pukul 7. Ajak seorang teman.",
-          "k1wxsxh4": "Halaman web"
+          "k1wxsxh4": "Halaman web",
+          "kkjh6l1": "Alamat SM-DP+",
+          "kirrpm5": "Server yang disebutkan operator Anda di detail eSIM.",
+          "k18kt80j": "Matching ID",
+          "k2ypp1": "Huruf kapital, angka, dan tanda hubung. Beberapa operator membiarkannya kosong.",
+          "kg9n4at": "OID SM-DP+",
+          "k1mnont9": "Opsional, misalnya 1.3.6.1.4.1.31746",
+          "k1uej138": "Minta kode konfirmasi",
+          "k1c36jdi": "Aktifkan jika operator memberikannya: ponsel akan memintanya saat mengunduh paket. Kode itu sendiri tidak ada di kode QR.",
+          "k1ydmsee": "Kode aktivasi",
+          "k195kd6a": "Seluruh kode, diawali LPA:1$ atau 1$.",
+          "k1j2ormv": "Nama layanan",
+          "kx5zz2d": "Bloom Café",
+          "k16x4x6z": "Ditampilkan di aplikasi autentikator di atas nama akun.",
+          "k69n973": "Nama akun",
+          "kjqne62": "Kunci rahasia",
+          "kxaibmz": "Base32 (A sampai Z, 2 sampai 7), dari halaman pengaturan 2FA layanan.",
+          "k66iuc5": "Buat kunci baru",
+          "k1mqb2rf": "Kode berubah",
+          "k10ub2nt": "Setiap beberapa detik (TOTP)",
+          "k10xioo": "Setiap kali dipakai (HOTP)",
+          "k16iyz9m": "Algoritma",
+          "k1t4xr33": "Digit",
+          "k1llv3ly": "Detik per kode",
+          "kyh2w6c": "Gunakan SHA1, 6 digit, dan 30 detik kecuali layanan menyebutkan lain: beberapa aplikasi tidak membaca yang lain.",
+          "k1pkai2l": "Penghitung awal",
+          "k1kl9c7c": "ID vendor (hex)",
+          "k13fdrn9": "ID produk (hex)",
+          "ksuwrij": "Discriminator",
+          "kt2tg5m": "Kode sandi penyiapan",
+          "k1b9rrb0": "Pemasangan dimulai",
+          "kdksbs5": "Saat perangkat dinyalakan",
+          "kzc9ub6": "Setelah ada tindakan pada perangkat, misalnya menekan tombol",
+          "kddjl3u": "Sesuai petunjuk dari pembuatnya",
+          "k1y5jqxo": "Ditemukan lewat Bluetooth LE",
+          "k1yshdp1": "Ditemukan lewat titik akses Wi-Fi miliknya sendiri",
+          "kszizsx": "Sudah ada di jaringan",
+          "kd9fd7r": "Gunakan detail milik perangkat itu sendiri dari label atau pembuatnya: kode dengan nilai lain tidak akan terpasang.",
+          "k1huz7cf": "Kode penyiapan",
+          "k15w69m": "Teks MT: yang disimpan dalam kode QR perangkat. Kode manual 11 digit tidak dapat dijadikan kode QR karena tidak memuat sebagian detail perangkat.",
+          "k1iyoq33": "Kunci publik (K)",
+          "k115llb1": "Base64, dari perangkat atau pembuatnya. Hanya perangkat yang memegang kunci privat pasangannya.",
+          "k1hlpex6": "Alamat MAC (M)",
+          "k7l214x": "Kanal (C)",
+          "k12qnjhj": "Kelas/kanal yang digunakan untuk mendengarkan: 81/1 adalah kanal 1 pada 2.4 GHz.",
+          "k8z8vsn": "Informasi (I)",
+          "k1i7cejz": "Misalnya nomor seri",
+          "k1cvi8ou": "Versi (V)",
+          "k56jsa2": "1, 2 atau 3",
+          "k138oufj": "Alamat IP (H)",
+          "k1388561": "URI DPP",
+          "kibb7yw": "Seluruh URI, dari DPP: sampai ;; penutup",
+          "k1selpo7": "Nama siaran",
+          "k2m8945": "Bloom Café TV",
+          "kj5nww": "4 hingga 32 karakter, sesuai nama siaran yang diberikan pemancar.",
+          "keua57d": "Kode siaran",
+          "k16yesga": "Hanya untuk siaran yang dilindungi",
+          "k1kvbe8a": "Kata sandi siaran, 4 hingga 16 karakter. Siapa pun yang memindai kode ini dapat mendengarkan.",
+          "krkj15g": "Alamat pemancar",
+          "k16cqeau": "Opsional. Hanya alamat acak publik atau statis: jenis lain akan berubah.",
+          "k13g41t": "Jenis alamat",
+          "k1kufgkg": "Publik",
+          "k1jlbf9g": "Acak statis",
+          "k5giiy9": "ID siaran",
+          "kv2pfqo": "Opsional, 6 digit heksadesimal.",
+          "k1y1wqz8": "Siaran kualitas standar",
+          "kepthx7": "Siaran kualitas tinggi",
+          "k7fm5jx": "Cara memasukkan",
+          "k1mbfpzg": "Masukkan detailnya",
+          "k1rpydlq": "Tempel kode aktivasi",
+          "k1lker6s": "Masukkan detail perangkat",
+          "kr7wk2z": "Tempel kode penyiapan",
+          "k1vcei5v": "Isi kolomnya",
+          "k1stfdsd": "Tempel DPP URI"
         }
       },
       "contactForms": {
@@ -3143,6 +3277,14 @@
       "calendarEventForm": {
         "note": "Pemindaian akan menawarkan untuk menambahkan acara ke kalender ponsel. Acara ditulis langsung di dalam kode, jadi waktu atau tempat yang baru berarti kode yang baru.",
         "longEvent": "Teks sebanyak ini menghasilkan kode yang padat dan harus dicetak lebih besar agar bisa dipindai. Deskripsi yang lebih singkat membuat kode tetap mudah dipindai."
+      },
+      "deviceForms": {
+        "staysInBrowser": "Dibuat di browser Anda, tidak pernah dikirim ke QRdx.",
+        "esimNote": "Ponsel dengan eSIM memindai kode ini di pengaturan jaringan seluler untuk mengunduh paketnya. Kebanyakan kode aktivasi hanya berfungsi sekali, jadi cetak satu untuk setiap ponsel.",
+        "totpNote": "Pemindaian dengan aplikasi autentikator akan menambahkan akun. Siapa pun yang memindai kode ini dapat membuat kode masuknya: bagikan hanya kepada pemilik akun.",
+        "matterNote": "Aplikasi rumah pintar yang mendukung Matter memindai kode ini untuk menambahkan perangkat. Pembuat perangkat mencetaknya pada perangkat; membuatnya di sini berguna saat label itu hilang atau aus.",
+        "wifiDppNote": "Kode Wi-Fi Easy Connect biasanya sudah disertakan bersama perangkat, tercetak di perangkat atau tampil di layarnya, karena berisi kunci publiknya. Membuatnya berguna untuk mencetak ulang label yang rusak atau memberi label pada perangkat dari daftar URI-nya. Ponsel atau router yang mendukung Easy Connect memindainya untuk mengirim detail Wi-Fi Anda ke perangkat.",
+        "bluetoothAudioNote": "Ponsel dan alat bantu dengar yang mendukung siaran Bluetooth LE Audio memindai kode ini untuk bergabung ke siaran. Masukkan nama dan kode persis seperti yang diatur pada pemancar."
       },
       "swissQrBill": {
         "designApplied": "Pedoman QR-bill dari SIX mensyaratkan koreksi kesalahan M, titik hitam di atas latar putih, tanpa cetakan apa pun di sekeliling kode, dan salib Swiss di tengah, sehingga desain ini menggunakannya. Titik dan mata sudut boleh berbentuk apa saja; jika desain mengubah sisanya, catatan ini menawarkan untuk mengembalikannya. Cetak kodenya saja, tanpa margin, dengan ukuran 46 × 46 mm dan ruang putih 5 mm di sekelilingnya.",
@@ -4521,7 +4663,9 @@
       "typePage": "Halaman",
       "typeKit": "Kit",
       "typeCollection": "Koleksi",
-      "typeCollectionCount": "Koleksi · {count, number}"
+      "typeCollectionCount": "Koleksi · {count, number}",
+      "typeReadyArt": "Seni AI siap pakai",
+      "readyMade": "Siap pakai"
     },
     "itemPreviews": {
       "onATableTent": "Di tent card meja",
@@ -7064,7 +7208,9 @@
           "codesKeepTheDomainThey": "Kode tetap memakai domain yang sudah digunakannya.",
           "manageDomainsOnTheDomains": "Kelola domain di halaman <link>Domain</link>.",
           "movingCodesToACustom": "Memindahkan kode ke domain kustom memerlukan {value}. ",
-          "yourPlanDoesntIncludeCustom": "Paket Anda tidak menyertakan domain kustom. "
+          "yourPlanDoesntIncludeCustom": "Paket Anda tidak menyertakan domain kustom. ",
+          "useOwnDomain": "Gunakan domain Anda sendiri ({plan})",
+          "upgradeForDomains": "Upgrade ke {plan}"
         },
         "folderDialogs": {
           "foldersOnlyOrganizeYourList": "Folder hanya mengatur daftar Anda. Memindahkan kode tidak pernah mengubah tautannya.",
@@ -7535,6 +7681,26 @@
         "useOrganizeAction": {
           "upgrade": "Upgrade",
           "undo": "Urungkan"
+        },
+        "linkPreviewPanel": {
+          "linkPreview": "Pratinjau tautan",
+          "chooseTheCardChatApps": "Pilih kartu yang ditampilkan aplikasi chat dan media sosial saat seseorang membagikan tautan pendek kode ini. Biarkan kosong dan aplikasi akan menampilkan pratinjau bawaan dari tujuannya. <link>Cara kerja pratinjau tautan</link>",
+          "title": "Judul",
+          "description": "Deskripsi",
+          "image": "Gambar",
+          "upload": "Unggah",
+          "imageHint": "Tautan https:// lengkap. JPEG atau PNG 1200×630 paling cocok di sebagian besar aplikasi.",
+          "imageNeedsHttps": "Gambar memerlukan tautan https:// lengkap.",
+          "save": "Simpan pratinjau",
+          "remove": "Hapus pratinjau",
+          "previewSaved": "Pratinjau tautan disimpan",
+          "previewRemoved": "Pratinjau tautan dihapus",
+          "howItLooks": "Tampilan tautan yang dibagikan",
+          "yourShortLink": "Tautan pendek Anda",
+          "noPreviewTitle": "Belum ada pratinjau",
+          "noPreviewDescription": "Aplikasi menampilkan judul, deskripsi, dan gambar bawaan dari tujuannya.",
+          "peopleStillGoStraight": "Hanya bot pratinjau aplikasi yang melihat kartu ini. Orang yang mengetuk atau memindai tautan tetap langsung menuju tujuannya, dan kunjungan mereka dihitung seperti sebelumnya; kunjungan bot tidak dihitung.",
+          "appsKeepCards": "Setiap aplikasi menyimpan kartu yang diambilnya untuk sementara waktu, sehingga perubahan bisa memerlukan waktu berjam-jam untuk muncul di tautan yang dibagikan sebelumnya. Kartu kode yang dilindungi kata sandi tidak pernah menampilkan tujuannya; kode yang dijeda atau berakhir tidak menampilkan kartu."
         }
       },
       "files": {
@@ -7597,6 +7763,127 @@
           "couldntLoadMoreFiles": "Tidak dapat memuat file lainnya. Coba lagi.",
           "allFilesShown": "Itulah semua file.",
           "blockedFilesArentServed": "File yang diblokir tidak ditampilkan di mana pun. File ini gagal dalam pemeriksaan unggahan kami atau dihapus setelah ada laporan. Anda dapat menghapusnya untuk mengosongkan ruang."
+        }
+      },
+      "health": {
+        "page": {
+          "title": "Kesehatan",
+          "description": "Kode aktif yang tidak akan berfungsi bagi orang yang memindainya, dengan yang terburuk dan paling banyak dipindai di urutan teratas."
+        },
+        "summary": {
+          "healthy": "Kode sehat",
+          "healthyOf": "{healthy, number} dari {codes, plural, other {# kode aktif}}",
+          "severities": {
+            "critical": "Kritis",
+            "warning": "Peringatan",
+            "review": "Tinjau"
+          },
+          "severityHints": {
+            "critical": "Pemindai kini mendapat error atau halaman cadangan",
+            "warning": "Akan segera rusak, atau mungkin sudah rusak",
+            "review": "Perlu dicek; mungkin disengaja"
+          }
+        },
+        "destinations": {
+          "lastChecked": "Tujuan terakhir diperiksa {when}. Setiap tujuan diperiksa sekitar sekali sehari.",
+          "notYet": "Tujuan belum pernah diperiksa. Setiap tujuan diperiksa sekitar sekali sehari.",
+          "unchecked": "{count, plural, other {# tujuan menunggu}} pemeriksaan pertama.",
+          "unavailable": "Pemeriksaan tujuan dimulai setelah database server ini diperbarui. Pemeriksaan lainnya sudah berjalan."
+        },
+        "checkNow": {
+          "button": "Periksa sekarang",
+          "checking": "Memeriksa…",
+          "done": "{checked, plural, =0 {Tidak ada yang perlu diperiksa.} other {# tujuan diperiksa.}}",
+          "doneQueued": "{checked, plural, =0 {Pemeriksaan dimulai.} other {# tujuan diperiksa.}} Sisanya menyusul dalam beberapa menit.",
+          "rateLimited": "Tujuan sudah diperiksa beberapa kali dalam jam ini. Coba lagi nanti.",
+          "forbidden": "Hanya anggota yang dapat mengedit kode yang dapat menjalankan pemeriksaan.",
+          "failed": "Pemeriksaan tidak berjalan. Coba lagi dalam semenit."
+        },
+        "filters": {
+          "filter": "Filter",
+          "issue": "Masalah",
+          "severity": "Tingkat",
+          "folder": "Folder",
+          "tag": "Tag",
+          "anyIssue": "Semua masalah",
+          "anySeverity": "Semua tingkat",
+          "anyFolder": "Semua folder",
+          "noFolder": "Tanpa folder",
+          "anyTag": "Semua tag",
+          "noTagsYet": "Belum ada tag",
+          "removeFilter": "Hapus filter",
+          "clearAll": "Hapus semua"
+        },
+        "types": {
+          "destination": "Tujuan",
+          "domain": "Domain kustom",
+          "page": "Halaman yang di-hosting",
+          "schedule": "Jadwal",
+          "scan-limit": "Batas pemindaian",
+          "traffic": "Pemindaian berhenti"
+        },
+        "reasons": {
+          "not-found": "Halaman tujuan tidak ada ({status, number}).",
+          "client-error": "Tujuan merespons dengan error ({status, number}).",
+          "server-error": "Server tujuan mengalami kegagalan ({status, number}).",
+          "dns": "Nama domain tujuan tidak dapat ditemukan.",
+          "tls": "Koneksi aman ke tujuan gagal.",
+          "timeout": "Tujuan tidak merespons tepat waktu.",
+          "network": "Tujuan tidak dapat dijangkau.",
+          "redirect-loop": "Tujuan mengalihkan secara berulang.",
+          "bad-redirect": "Tujuan mengalihkan ke alamat yang tidak valid.",
+          "refused": "Tujuan menolak pengecekan ({status, number}). Orang mungkin tetap bisa masuk.",
+          "not-checkable": "Tujuan berupa alamat privat, memakai port tidak lazim, atau memuat kata sandi, sehingga tidak dicek.",
+          "long-chain": "Tujuan mengalihkan sebanyak {max, number} kali atau lebih, dan pengecekan berhenti di situ.",
+          "qrdx-code-off": "Tujuan adalah kode QRdx yang dihapus, diarsipkan, atau dinonaktifkan.",
+          "qrdx-code-ended": "Tujuan adalah kode QRdx yang jadwal atau batas pemindaiannya sudah berakhir.",
+          "domain-unverified": "{domain} belum diverifikasi, dan tautan kode ini hanya berfungsi di domain tersebut.",
+          "domain-not-pointing": "{domain} tidak mengarah ke QRdx pada pengecekan terakhir.",
+          "page-missing": "Halaman kode ini sudah dihapus.",
+          "page-unreadable": "Halaman kode tidak dapat ditampilkan: konten tersimpannya gagal dimuat.",
+          "page-not-published": "Halaman kode belum pernah dipublikasikan. Pemindaian menampilkan “Halaman ini belum siap”.",
+          "not-started": "Dimulai {at}, tetapi orang sudah memindainya.",
+          "expired": "Berakhir {at}, tetapi orang masih memindainya.",
+          "expiring": "Berakhir {at}, dan orang masih memindainya.",
+          "limit-reached": "Batas pemindaian tercapai ({used, number} dari {limit, number}), tetapi orang masih memindainya.",
+          "limit-near": "{used, number} dari {limit, number} pemindaian sudah terpakai.",
+          "scans-stopped": "Tidak ada pemindaian dalam 7 hari terakhir, setelah {before, number} dalam 4 minggu sebelumnya."
+        },
+        "meta": {
+          "landsOn": "Berakhir di {host}",
+          "checked": "Dicek {when}",
+          "failures": "{count, plural, other {Gagal # kali pengecekan berturut-turut}}"
+        },
+        "fixes": {
+          "edit-destination": "Ubah tujuan",
+          "edit-code": "Ubah kode",
+          "edit-schedule": "Ubah jadwal",
+          "edit-limit": "Ubah batas pemindaian",
+          "publish-page": "Terbitkan halaman",
+          "open-page": "Buka halaman",
+          "verify-domain": "Periksa domain",
+          "view-analytics": "Lihat pemindaian"
+        },
+        "list": {
+          "issues": "Masalah",
+          "issueCount": "{count, plural, other {# masalah}}",
+          "scans30d": "{count, plural, other {<b>#</b> pemindaian}} dalam 30 hari",
+          "scansLocked": "Pemindaian perlu upgrade",
+          "scansLockedTitle": "Dibekukan karena melebihi batas Gratis: pemindaiannya tetap dicatat, dan Anda dapat melihatnya setelah upgrade."
+        },
+        "paused": {
+          "title": "Dijeda",
+          "description": "Dijeda oleh tim Anda: pemindaian diarahkan ke URL cadangan atau halaman “dijeda” yang netral. Kode ini tidak dihitung sebagai masalah.",
+          "open": "Buka kode"
+        },
+        "empty": {
+          "healthyTitle": "Setiap kode aktif berfungsi",
+          "healthyBody": "Tidak ada masalah pada {count, plural, other {# kode aktif Anda}}. Tujuan diperiksa ulang setiap hari secara otomatis.",
+          "noCodesTitle": "Belum ada kode aktif",
+          "noCodesBody": "Pemeriksaan kesehatan berjalan setelah Anda memiliki kode dinamis.",
+          "noCodesAction": "Ke daftar kode",
+          "noMatchTitle": "Tidak ada masalah yang cocok dengan filter ini",
+          "noMatchBody": "Hapus filter untuk melihat semua masalah."
         }
       },
       "loading": {
@@ -7711,7 +7998,7 @@
           "editPage": "Edit halaman",
           "shortLinkCopied": "Tautan singkat disalin",
           "couldntCopyTheLink": "Tidak dapat menyalin tautan",
-          "meterNote": "Halaman gratis menampilkan footer kecil \"Made with QRdx\"; Pro dan Business menghapusnya. Halaman yang ada tetap berfungsi di setiap paket."
+          "meterNote": "Halaman Gratis menampilkan footer kecil “Made with QRdx”; Pro dan Business menghapusnya. Halaman yang sudah ada tetap berfungsi di semua paket."
         },
         "pagesSelection": {
           "countSelected": "{count, number} dipilih",
@@ -7742,11 +8029,11 @@
         },
         "brandingSection": {
           "title": "Branding",
-          "footerLabel": "Tanpa footer QRdx (Business)",
+          "footerLabel": "Tanpa footer QRdx (Pro dan Business)",
           "footerHintOff": "Halaman Anda tidak memiliki footer QRdx.",
-          "footerHintBadge": "Halaman gratis menampilkan tautan kecil \"Made with QRdx\" di bagian bawah. Pro dan Business menghapusnya.",
+          "footerHintBadge": "Halaman Gratis menampilkan tautan kecil “Made with QRdx” di bagian bawah. Pro dan Business menghapusnya.",
           "footerHintKept": "Dipertahankan di paket Pro Anda: langganan Anda dimulai sebelum fitur ini menjadi bagian dari Business.",
-          "removeFooter": "Hapus footer dengan Business"
+          "removeFooter": "Hapus footer dengan Pro"
         },
         "whiteLabel": {
           "label": "White-label (Business)",
@@ -8779,7 +9066,8 @@
               "title": "Uji coba Pro",
               "endsOn": "Berakhir pada {date}.",
               "whenItEnds": "Setelah berakhir, kode Anda tetap mengalihkan dan hal-hal baru kembali dihitung terhadap batas paket Gratis. Jika saat itu Anda memiliki lebih banyak kode aktif daripada yang disertakan paket Gratis, hanya sejumlah itu yang tetap dapat diedit, lengkap dengan analitiknya, dan sisanya dibekukan, seperti saat paket berbayar berakhir: kode tersebut tetap merekam pemindaian, tetapi untuk melihat pemindaian itu Anda perlu upgrade. Seni AI dan obrolan AI tetap mengikuti jatah paket Gratis selama masa uji coba.",
-              "buyToKeep": "Untuk tetap menggunakan Pro setelah itu, beli di sini."
+              "buyToKeep": "Untuk tetap menggunakan Pro setelah itu, beli di sini.",
+              "endsInDays": "Sisa {days, plural, other {# hari}} — berakhir pada {date}."
             },
             "teamPlan": "Paket workspace ini berasal dari langganan pemilik atau anggota penagihan.",
             "askToUpgrade": "Minta pemilik workspace atau anggota penagihan untuk melakukan upgrade.",
@@ -8905,12 +9193,16 @@
         "codeLiveCard": {
           "title": "Kode Anda sudah aktif",
           "body": "Kode ini tetap berfungsi di paket Gratis, tanpa tanggal berakhir. Jika dicetak untuk bisnis, Pro menambahkan:",
+          "milestoneTitle": "Kode Anda mencapai {count, number}+ pemindaian",
+          "milestoneBody": "Kode cetak Anda mendapatkan pemindaian nyata. Upgrade ke Pro untuk membuka domain kustom, notifikasi pemindaian, dan riwayat lengkap:",
           "customDomain": "Domain Anda sendiri pada tautan pendek",
           "customSlug": "Bagian akhir tautan yang Anda pilih sendiri, bukan yang acak",
           "scanEmails": "Email saat pemindaian pertama kode dan pada pemindaian ke-{first, number}, ke-{second, number} dan ke-{third, number}, plus ringkasan mingguan",
           "linkControls": "Kata sandi, tanggal mulai dan berakhir, serta batas pemindaian",
           "fullHistory": "Tinjau setiap pemindaian, bukan hanya {months, plural, other {# bulan}} terakhir",
           "price": "Pro seharga {month} per bulan atau {year} per tahun.",
+          "priceSale": "Pro seharga {saleMonth} per bulan atau {saleYear} per tahun untuk siklus pertama dengan WINTER30 (selanjutnya {month} per bulan atau {year} per tahun).",
+          "upgradeToPro": "Upgrade ke Pro",
           "seePro": "Lihat Pro",
           "hide": "Sembunyikan",
           "invite": "Atau <link>undang teman</link>: saat mereka membuat kode dinamis pertamanya, Anda berdua mendapat {count, number} lagi."
@@ -8931,6 +9223,13 @@
           "downloadHint": "SVG tetap tajam di ukuran cetak berapa pun.",
           "downloadAction": "Unduh",
           "makeFirstCode": "Buat kode dinamis pertama Anda"
+        },
+        "teamInviteCard": {
+          "title": "Undang tim Anda",
+          "body": "Bagikan kode QR dinamis, folder, dan analitik pemindaian bersama rekan tim di workspace ini.",
+          "bodyAfterScan": "Kode QR Anda mulai dipindai. Undang rekan tim untuk berbagi analitik dan mengelola kode bersama.",
+          "cta": "Undang rekan tim",
+          "hide": "Sembunyikan"
         },
         "inviteCard": {
           "title": "Kenal orang yang mencetak kode QR?",
@@ -9034,6 +9333,25 @@
           "yourDnsProviderDidntAdd": "Penyedia DNS Anda tidak menambahkan record tersebut",
           "checkingDnsForHostname": "Memeriksa DNS untuk {hostname}...",
           "removedHostname": "{hostname} dihapus"
+        },
+        "appLinks": {
+          "appLinks": "Tautan aplikasi",
+          "onSummary": "Aplikasi iOS atau Android Anda membuka tautan domain ini di ponsel yang sudah memasangnya.",
+          "offSummary": "Izinkan aplikasi iOS atau Android Anda sendiri membuka tautan domain ini.",
+          "setUp": "Siapkan",
+          "edit": "Ubah",
+          "close": "Tutup",
+          "whatHappens": "Di ponsel yang sudah terpasang aplikasi Anda, mengetuk atau memindai tautan yang diklaim aplikasi Anda akan langsung membuka aplikasi tanpa melewati QRdx, sehingga kunjungan itu tidak dihitung sebagai pemindaian. Tanpa aplikasi, tautan terbuka di browser dan dialihkan ke tujuan kode seperti biasa. Untuk mengarahkan orang yang belum memiliki aplikasi ke App Store atau Google Play, arahkan kode ke halaman toko Anda. <link>Cara kerja tautan aplikasi</link>",
+          "appleAppIds": "ID aplikasi Apple",
+          "appleAppIdsHint": "Satu per baris: Team ID Anda, titik, lalu bundle ID.",
+          "paths": "Jalur yang dibuka di aplikasi",
+          "pathsHint": "Satu per baris, * cocok dengan apa pun. Kosong: semua tautan pendek di domain ini (bukan halaman yang di-hosting).",
+          "packageNames": "Nama paket Android",
+          "packageNamesHint": "Satu per baris, misalnya com.example.app.",
+          "fingerprints": "Sidik jari sertifikat SHA-256",
+          "fingerprintsHint": "Satu per baris, dari kunci penandatanganan aplikasi Anda (Google Play Console, App integrity). Setiap paket di atas memakai semuanya.",
+          "save": "Simpan tautan aplikasi",
+          "saved": "Tautan aplikasi disimpan. Ponsel akan mengambilnya saat aplikasi Anda dipasang atau diperbarui."
         }
       },
       "team": {
@@ -9373,6 +9691,12 @@
         "backupCodes": "Anda mendapatkan kode cadangan untuk saat ponsel atau passkey Anda tidak ada bersama Anda.",
         "notNow": "Nanti saja",
         "setUp": "Siapkan dua langkah"
+      },
+      "proPreviewBanner": {
+        "titleDaysLeft": "Uji coba Pro: sisa {days, plural, other {# hari}}",
+        "titleLastDay": "Uji coba Pro: berakhir hari ini",
+        "body": "Tidak perlu kartu dan tidak ada biaya yang dikenakan saat uji coba berakhir pada {date}. Upgrade ke Pro kapan saja untuk mempertahankan fitur dan batas Pro Anda.",
+        "upgrade": "Upgrade ke Pro"
       }
     },
     "workspaces": {
@@ -9627,6 +9951,7 @@
       "formResponses": "Respons formulir",
       "themes": "Tema",
       "analytics": "Analitik",
+      "health": "Kesehatan",
       "settings": "Pengaturan",
       "authorizedApps": "Aplikasi berizin",
       "inviteFriends": "Undang teman",

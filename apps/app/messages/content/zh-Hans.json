@@ -23,6 +23,12 @@
     "status": "machine",
     "context": "appNav.main.main.items.3.label"
   },
+  "55898449eb74": {
+    "source": "Health",
+    "text": "健康状态",
+    "status": "machine",
+    "context": "appNav.main.main.items.4.label"
+  },
   "eb409b2f71a8": {
     "source": "Barcodes",
     "text": "条形码",
@@ -1547,6 +1553,66 @@
     "status": "machine",
     "context": "contentTypes.list.calendar-event.description"
   },
+  "7407f0ba7643": {
+    "source": "eSIM",
+    "text": "eSIM",
+    "status": "machine",
+    "context": "contentTypes.list.esim.label"
+  },
+  "f57e04dc0cd8": {
+    "source": "Install a mobile plan on a phone",
+    "text": "在手机上安装移动套餐",
+    "status": "machine",
+    "context": "contentTypes.list.esim.description"
+  },
+  "58e60a34510e": {
+    "source": "2FA authenticator",
+    "text": "2FA 验证器",
+    "status": "machine",
+    "context": "contentTypes.list.totp.label"
+  },
+  "293d2e2a56a2": {
+    "source": "Add an account to an authenticator app",
+    "text": "将账号添加到验证器应用",
+    "status": "machine",
+    "context": "contentTypes.list.totp.description"
+  },
+  "6762bbf81441": {
+    "source": "Matter",
+    "text": "Matter",
+    "status": "machine",
+    "context": "contentTypes.list.matter.label"
+  },
+  "71abcbef6e3c": {
+    "source": "Set up a Matter smart-home device",
+    "text": "设置 Matter 智能家居设备",
+    "status": "machine",
+    "context": "contentTypes.list.matter.description"
+  },
+  "858a571a5fdc": {
+    "source": "Wi-Fi Easy Connect",
+    "text": "Wi-Fi Easy Connect",
+    "status": "machine",
+    "context": "contentTypes.list.wifi-dpp.label"
+  },
+  "9cb644bf2165": {
+    "source": "Connect a device to Wi-Fi with its DPP code",
+    "text": "通过 DPP 二维码将设备连接到 Wi-Fi",
+    "status": "machine",
+    "context": "contentTypes.list.wifi-dpp.description"
+  },
+  "db0a712d1907": {
+    "source": "Bluetooth audio",
+    "text": "蓝牙音频",
+    "status": "machine",
+    "context": "contentTypes.list.bluetooth-audio.label"
+  },
+  "42c7fd84b43e": {
+    "source": "Join a Bluetooth audio broadcast",
+    "text": "加入蓝牙音频广播",
+    "status": "machine",
+    "context": "contentTypes.list.bluetooth-audio.description"
+  },
   "76327dec9ae3": {
     "source": "Popular",
     "text": "热门",
@@ -1600,6 +1666,12 @@
     "text": "购物",
     "status": "machine",
     "context": "qrTypes.groups.shopping.title"
+  },
+  "b3c85ea62487": {
+    "source": "Devices & security",
+    "text": "设备与安全",
+    "status": "machine",
+    "context": "contentTypes.groups.devices.label"
   },
   "4a9d8bf8bbf2": {
     "source": "MCP (Model Context Protocol) lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image in the chat.",
@@ -2819,9 +2891,9 @@
     "status": "machine",
     "context": "aiArt.faqs.9.question"
   },
-  "6ae28ea3daea": {
-    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 171 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
-    "text": "使用 OpenAI 的 GPT Image 2，通过 Vercel AI Gateway 调用，提供 171 种风格预设。QRdx 先在服务器上绘制一个普通的黑白二维码，再由模型按你的场景重新绘制，随后 QRdx 自带的扫描检测会确认结果可以被解码，只在必要时才增强二维码。在场景和照片模式下，先生成画面（根据你的描述生成，或使用你的照片），再以同样的方式把二维码绘制到画面中央。",
+  "d07e7288a367": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "使用 OpenAI 的 GPT Image 2，通过 Vercel AI Gateway 调用，提供 189 种风格预设。QRdx 先在服务器上绘制一个普通的黑白二维码，再由模型按你的场景重新绘制，随后 QRdx 自带的扫描检测会确认结果可以被解码，只在必要时才增强二维码。在场景和照片模式下，先生成画面（根据你的描述生成，或使用你的照片），再以同样的方式把二维码绘制到画面中央。",
     "status": "machine",
     "context": "aiArt.faqs.9.answer"
   },
@@ -3983,6 +4055,12 @@
     "status": "machine",
     "context": "integrations.zoho-crm.capabilities.0.description"
   },
+  "6ae28ea3daea": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 171 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "使用 OpenAI 的 GPT Image 2，通过 Vercel AI Gateway 调用，提供 171 种风格预设。QRdx 先在服务器上绘制一个普通的黑白二维码，再由模型按你的场景重新绘制，随后 QRdx 自带的扫描检测会确认结果可以被解码，只在必要时才增强二维码。在场景和照片模式下，先生成画面（根据你的描述生成，或使用你的照片），再以同样的方式把二维码绘制到画面中央。",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
+  },
   "66077a227143": {
     "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
     "text": "MCP（Model Context Protocol）是让 AI 助手使用外部工具的开放标准。只需连接一次 QRdx，用日常的话说出想要的二维码，图片就会直接返回到聊天中。",
@@ -4036,11 +4114,5 @@
     "text": "QRdx 会在服务器上解码每一张图片。如果模型生成的版本无法扫描，QRdx 只会在必要的范围内加强其角上的定位点、边框和模块，仅在万不得已时才将其重绘为 Image QR，未通过验证的图片不会交付，也不会扣费。",
     "status": "machine",
     "context": "aiArt.steps.2.description"
-  },
-  "d07e7288a367": {
-    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
-    "text": "使用 OpenAI 的 GPT Image 2，通过 Vercel AI Gateway 调用，提供 189 种风格预设。QRdx 先在服务器上绘制一个普通的黑白二维码，再由模型按你的场景重新绘制，随后 QRdx 自带的扫描检测会确认结果可以被解码，只在必要时才增强二维码。在场景和照片模式下，先生成画面（根据你的描述生成，或使用你的照片），再以同样的方式把二维码绘制到画面中央。",
-    "status": "machine",
-    "context": "aiArt.faqs.9.answer"
   }
 }

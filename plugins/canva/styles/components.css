@@ -41,30 +41,14 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  box-sizing: border-box;
   width: 100%;
   aspect-ratio: 1;
-  background-color: var(--ui-kit-color-surface-default-default);
+  padding: var(--ui-kit-space-200);
+  background-color: var(--ui-kit-color-control-bg);
   border-radius: var(--ui-kit-radius-element-standard);
-  border: 1px solid var(--ui-kit-color-border-default);
+  border: 1px solid var(--ui-kit-color-ui-border);
   overflow: hidden;
-}
-
-.previewImage {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.previewEmpty {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  aspect-ratio: 1;
-  background-color: var(--ui-kit-color-surface-default-default);
-  border-radius: var(--ui-kit-radius-element-standard);
-  border: 1px solid var(--ui-kit-color-border-default);
 }
 
 /* Color picker row */
@@ -74,24 +58,22 @@
   gap: var(--ui-kit-space-150);
 }
 
-/* Horizontal pattern picker */
-.pickerLabel {
-  margin-bottom: 4px;
-}
-
+/* Pattern picker: a row of radio buttons drawn as cards */
 .pickerRow {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--ui-kit-space-050);
 }
 
 .pickerScroll {
   display: flex;
-  gap: 8px;
+  gap: var(--ui-kit-space-100);
   overflow-x: auto;
   scrollbar-width: none;
   flex: 1;
-  padding-bottom: 2px;
+  /* The scroll area clips what's outside it: leave room for the focus ring
+     (a 2px gap and a 2px ring) around every card */
+  padding: 4px;
 }
 
 .pickerScroll::-webkit-scrollbar {
@@ -99,12 +81,13 @@
 }
 
 .pickerCard {
+  position: relative;
   flex-shrink: 0;
   width: 76px;
   height: 76px;
   border-radius: var(--ui-kit-radius-element-standard);
-  border: 2px solid var(--ui-kit-color-border-default);
-  background: var(--ui-kit-color-surface-default-default);
+  border: 2px solid var(--ui-kit-color-control-border);
+  background: var(--ui-kit-color-control-bg);
   cursor: pointer;
   overflow: hidden;
   display: flex;
@@ -116,31 +99,60 @@
 }
 
 .pickerCard:hover {
-  border-color: var(--ui-kit-color-content-primary);
+  border-color: var(--ui-kit-color-control-border-hovered);
 }
 
-.pickerCardSelected {
-  border-color: var(--ui-kit-color-brand, #7b5ea7);
-  border-width: 2px;
+.pickerCardSelected,
+.pickerCardSelected:hover {
+  border-color: var(--ui-kit-color-control-selected-border);
+}
+
+/* Keyboard focus lands on the hidden radio button; ring its card. The ring is
+   the UI kit's focus ring: its blue, outside the card's border. Keyboard focus
+   usually lands on the selected card, whose border is purple, and a focused
+   control's purple is the same color, so a ring drawn on the border wouldn't
+   show. */
+.pickerCard:has(.pickerInput:focus-visible) {
+  outline: 2px solid var(--ui-kit-color-ui-border-focused);
+  outline-offset: 2px;
+}
+
+/* The radio button itself: hidden, still focusable and announced */
+.pickerInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  /* When a card scrolls into view, keep its ring in view too: the input sits
+     inside the card's 2px border, then the 2px gap and the 2px ring */
+  scroll-margin: 6px;
 }
 
 .pickerScrollBtn {
   flex-shrink: 0;
   width: 28px;
   height: 76px;
-  border: 1px solid var(--ui-kit-color-border-default);
+  border: 1px solid var(--ui-kit-color-action-secondary-border);
   border-radius: var(--ui-kit-radius-element-standard);
-  background: var(--ui-kit-color-surface-default-default);
+  background: var(--ui-kit-color-action-secondary-bg);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 18px;
-  color: var(--ui-kit-color-content-secondary);
+  color: var(--ui-kit-color-action-secondary-fg);
   padding: 0;
   line-height: 1;
 }
 
 .pickerScrollBtn:hover {
-  background: var(--ui-kit-color-surface-default-hover);
+  background: var(--ui-kit-color-action-secondary-bg-hovered);
+}
+
+.pickerScrollBtn:focus-visible {
+  outline: 2px solid var(--ui-kit-color-ui-border-focused);
+  outline-offset: 2px;
 }

@@ -23,6 +23,12 @@
     "status": "machine",
     "context": "appNav.main.main.items.3.label"
   },
+  "55898449eb74": {
+    "source": "Health",
+    "text": "الحالة",
+    "status": "machine",
+    "context": "appNav.main.main.items.4.label"
+  },
   "eb409b2f71a8": {
     "source": "Barcodes",
     "text": "الباركود",
@@ -1547,6 +1553,66 @@
     "status": "machine",
     "context": "contentTypes.list.calendar-event.description"
   },
+  "7407f0ba7643": {
+    "source": "eSIM",
+    "text": "eSIM",
+    "status": "machine",
+    "context": "contentTypes.list.esim.label"
+  },
+  "f57e04dc0cd8": {
+    "source": "Install a mobile plan on a phone",
+    "text": "تثبيت باقة جوال على الهاتف",
+    "status": "machine",
+    "context": "contentTypes.list.esim.description"
+  },
+  "58e60a34510e": {
+    "source": "2FA authenticator",
+    "text": "مصادقة ثنائية 2FA",
+    "status": "machine",
+    "context": "contentTypes.list.totp.label"
+  },
+  "293d2e2a56a2": {
+    "source": "Add an account to an authenticator app",
+    "text": "إضافة حساب إلى تطبيق مصادقة",
+    "status": "machine",
+    "context": "contentTypes.list.totp.description"
+  },
+  "6762bbf81441": {
+    "source": "Matter",
+    "text": "Matter",
+    "status": "machine",
+    "context": "contentTypes.list.matter.label"
+  },
+  "71abcbef6e3c": {
+    "source": "Set up a Matter smart-home device",
+    "text": "إعداد جهاز منزل ذكي بتقنية Matter",
+    "status": "machine",
+    "context": "contentTypes.list.matter.description"
+  },
+  "858a571a5fdc": {
+    "source": "Wi-Fi Easy Connect",
+    "text": "Wi-Fi Easy Connect",
+    "status": "machine",
+    "context": "contentTypes.list.wifi-dpp.label"
+  },
+  "9cb644bf2165": {
+    "source": "Connect a device to Wi-Fi with its DPP code",
+    "text": "ربط جهاز بشبكة Wi-Fi عبر رمز DPP الخاص به",
+    "status": "machine",
+    "context": "contentTypes.list.wifi-dpp.description"
+  },
+  "db0a712d1907": {
+    "source": "Bluetooth audio",
+    "text": "صوت Bluetooth",
+    "status": "machine",
+    "context": "contentTypes.list.bluetooth-audio.label"
+  },
+  "42c7fd84b43e": {
+    "source": "Join a Bluetooth audio broadcast",
+    "text": "الانضمام إلى بث صوتي عبر Bluetooth",
+    "status": "machine",
+    "context": "contentTypes.list.bluetooth-audio.description"
+  },
   "76327dec9ae3": {
     "source": "Popular",
     "text": "الأكثر شيوعًا",
@@ -1600,6 +1666,12 @@
     "text": "التسوق",
     "status": "machine",
     "context": "contentTypes.groups.shopping.label"
+  },
+  "b3c85ea62487": {
+    "source": "Devices & security",
+    "text": "الأجهزة والأمان",
+    "status": "machine",
+    "context": "contentTypes.groups.devices.label"
   },
   "4a9d8bf8bbf2": {
     "source": "MCP (Model Context Protocol) lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image in the chat.",
@@ -2819,9 +2891,9 @@
     "status": "machine",
     "context": "aiArt.faqs.9.question"
   },
-  "6ae28ea3daea": {
-    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 171 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
-    "text": "نموذج GPT Image 2 من OpenAI، عبر Vercel AI Gateway، مع 171 نمطًا جاهزًا. يرسم QRdx على الخادم رمز QR بسيطًا بالأبيض والأسود، ثم يعيد النموذج رسمه على هيئة مشهدك، ويتأكد فحص المسح الخاص بـ QRdx من أن النتيجة قابلة للقراءة، فيقوّي الرمز بالقدر الذي يحتاجه فقط. في وضعَي المشهد والصورة تأتي الصورة أولًا (صورة مُنشأة من وصفك، أو صورتك أنت) ويُرسم الرمز في وسطها بالطريقة نفسها.",
+  "d07e7288a367": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "نموذج GPT Image 2 من OpenAI، عبر Vercel AI Gateway، مع 189 نمطًا جاهزًا. يرسم QRdx على الخادم رمز QR بسيطًا بالأبيض والأسود، ثم يعيد النموذج رسمه على هيئة مشهدك، ويتأكد فحص المسح الخاص بـ QRdx من أن النتيجة قابلة للقراءة، فيقوّي الرمز بالقدر الذي يحتاجه فقط. في وضعَي المشهد والصورة تأتي الصورة أولًا (صورة مُنشأة من وصفك، أو صورتك أنت) ويُرسم الرمز في وسطها بالطريقة نفسها.",
     "status": "machine",
     "context": "aiArt.faqs.9.answer"
   },
@@ -3983,6 +4055,12 @@
     "status": "machine",
     "context": "integrations.zoho-crm.capabilities.0.description"
   },
+  "6ae28ea3daea": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 171 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "نموذج GPT Image 2 من OpenAI، عبر Vercel AI Gateway، مع 171 نمطًا جاهزًا. يرسم QRdx على الخادم رمز QR بسيطًا بالأبيض والأسود، ثم يعيد النموذج رسمه على هيئة مشهدك، ويتأكد فحص المسح الخاص بـ QRdx من أن النتيجة قابلة للقراءة، فيقوّي الرمز بالقدر الذي يحتاجه فقط. في وضعَي المشهد والصورة تأتي الصورة أولًا (صورة مُنشأة من وصفك، أو صورتك أنت) ويُرسم الرمز في وسطها بالطريقة نفسها.",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
+  },
   "66077a227143": {
     "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
     "text": "MCP (Model Context Protocol) هو المعيار المفتوح الذي يتيح لمساعدي الذكاء الاصطناعي استخدام أدوات خارجية. اربط QRdx مرة واحدة، واطلب رمز QR بكلمات بسيطة، واستلم الصورة في المحادثة.",
@@ -4036,11 +4114,5 @@
     "text": "يفك QRdx ترميز كل صورة على الخادم. وإذا لم تُمسح النسخة التي أنتجها النموذج، يعزّز QRdx العيون الركنية والإطار والوحدات بالقدر اللازم فقط، ولا يعيد رسمها كرمز Image QR إلا كحل أخير. ولا تُسلَّم أي صورة تفشل في الفحص ولا يُحتسب مقابلها شيء.",
     "status": "machine",
     "context": "aiArt.steps.2.description"
-  },
-  "d07e7288a367": {
-    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
-    "text": "نموذج GPT Image 2 من OpenAI، عبر Vercel AI Gateway، مع 189 نمطًا جاهزًا. يرسم QRdx على الخادم رمز QR بسيطًا بالأبيض والأسود، ثم يعيد النموذج رسمه على هيئة مشهدك، ويتأكد فحص المسح الخاص بـ QRdx من أن النتيجة قابلة للقراءة، فيقوّي الرمز بالقدر الذي يحتاجه فقط. في وضعَي المشهد والصورة تأتي الصورة أولًا (صورة مُنشأة من وصفك، أو صورتك أنت) ويُرسم الرمز في وسطها بالطريقة نفسها.",
-    "status": "machine",
-    "context": "aiArt.faqs.9.answer"
   }
 }
