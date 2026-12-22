@@ -74,6 +74,31 @@ describe("the released scenes", () => {
     }
   });
 
+  it("are the only scenes whose colour and frame names the page sends, with every other editor word", () => {
+    const sent = pickMessages(en, SCENES_PAGE_MESSAGES) as {
+      qrScenes: { editor: Record<string, unknown> };
+    };
+    const editor = en.qrScenes.editor as unknown as Record<
+      string,
+      Record<string, unknown>
+    >;
+    expect(Object.keys(sent.qrScenes.editor).sort()).toEqual(
+      Object.keys(editor).sort(),
+    );
+    for (const part of ["colours", "frames"]) {
+      expect(
+        Object.keys(sent.qrScenes.editor[part] as Record<string, unknown>),
+        part,
+      ).toEqual(RELEASED_SCENES.filter((id) => id in (editor[part] ?? {})));
+    }
+    // No hidden scene's id or name anywhere in what the page sends
+    const json = JSON.stringify(pickMessages(en, SCENES_PAGE_MESSAGES));
+    for (const id of HIDDEN) {
+      expect(json, id).not.toContain(`"${id}":`);
+      expect(json, id).not.toContain(names[id]?.name ?? id);
+    }
+  });
+
   it("are the only scenes in the sitemap: one page, no scene in its address", async () => {
     const { default: sitemap } = await import("@/app/sitemap");
     const urls = (await sitemap()).map((entry) => new URL(entry.url));
