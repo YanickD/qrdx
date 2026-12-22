@@ -13,10 +13,10 @@ public sealed class OperationsTests
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
     [Fact]
-    public void The_document_has_30_operations_and_each_has_a_call()
+    public void The_document_has_31_operations_and_each_has_a_call()
     {
         var documented = OpenApi.Document.Operations.Select(operation => operation.Id).OrderBy(id => id, StringComparer.Ordinal).ToList();
-        Assert.Equal(30, documented.Count);
+        Assert.Equal(31, documented.Count);
         Assert.Equal(documented, Calls.ByOperation.Keys.OrderBy(id => id, StringComparer.Ordinal).ToList());
     }
 
@@ -146,6 +146,33 @@ public sealed class OperationsTests
         Assert.Equal("""{"title":null,"domainId":"dom2","preciseLocation":true}""", requests[0].Body);
         Assert.Equal("""{"kind":"page","page":{"type":"links","variantId":null,"content":{"version":1}}}""", requests[1].Body);
         Assert.Equal("""{"title":"Milk","folderId":null}""", requests[2].Body);
+    }
+
+    [Fact]
+    public async Task Age_gates_are_sent_on_create_and_update_and_null_removes_one()
+    {
+        var mock = new MockApi();
+        using var client = MockApi.Client(mock);
+        var gate = new AgeGate
+        {
+            Age = new AgeGateAge { Minimum = 21, Answer = AgeGateAge.BirthDate },
+            Notice = new AgeGateNotice
+            {
+                Message = "Contains alcohol",
+                Checkbox = new AgeGateCheckbox { Label = "I agree" },
+                Leave = new AgeGateLeave { Label = "Back", Url = "https://example.com" },
+            },
+        };
+
+        await client.Codes.CreateAsync(new CodeInput { DestinationUrl = "https://example.com", AgeGate = gate }, cancellationToken: Ct);
+        await client.Codes.UpdateAsync("cmc1code", new CodeUpdate { AgeGate = gate }, Ct);
+        await client.Codes.UpdateAsync("cmc1code", new CodeUpdate { AgeGate = null }, Ct);
+
+        var requests = mock.Requests;
+        const string Sent = """{"age":{"minimum":21,"answer":"birth-date"},"notice":{"message":"Contains alcohol","checkbox":{"label":"I agree"},"leave":{"label":"Back","url":"https://example.com"}}}""";
+        Assert.Equal("""{"destinationUrl":"https://example.com","ageGate":""" + Sent + "}", requests[0].Body);
+        Assert.Equal("""{"ageGate":""" + Sent + "}", requests[1].Body);
+        Assert.Equal("""{"ageGate":null}""", requests[2].Body);
     }
 
     [Fact]
@@ -288,5 +315,26 @@ public sealed class OperationsTests
         await client.Community.GetAsync("theme:bistro-ink", Ct);
 
         Assert.Equal("/community/items/theme:bistro-ink", Assert.Single(mock.Requests).Path.Replace("%3A", ":"));
+    }
+
+    [Fact]
+    public async Task Health_sends_its_filters_and_reads_the_typed_values()
+    {
+        var mock = new MockApi();
+        using var client = MockApi.Client(mock);
+
+        var report = await client.Codes.HealthAsync(new HealthOptions { Type = HealthIssueType.ScanLimit, Severity = HealthSeverity.Warning, Limit = 500 }, Ct);
+
+        var request = Assert.Single(mock.Requests);
+        Assert.Equal("scan-limit", request.QueryValue("type"));
+        Assert.Equal("warning", request.QueryValue("severity"));
+        Assert.Equal("500", request.QueryValue("limit"));
+        var issue = Assert.Single(report.Issues);
+        Assert.Equal(HealthReason.NotFound, issue.Reason);
+        Assert.Equal(HealthSeverity.Critical, issue.Severity);
+        Assert.Equal(HealthFixAction.EditDestination, issue.Fix.Action);
+        Assert.Equal(404, issue.Detail.Status);
+        Assert.Null(issue.Detail.Domain);
+        Assert.True(report.Summary.Destinations.Available);
     }
 }

@@ -424,6 +424,7 @@ describe("GET /v1/codes", () => {
         "kind",
         "lastScannedAt",
         "linkPreview",
+        "ageGate",
         "nfcLink",
         "organizationId",
         "pageId",
@@ -445,6 +446,7 @@ describe("GET /v1/codes", () => {
       nfcLink: `${ORIGIN}/q/Code001?nfc`,
       domain: null,
       linkPreview: null,
+      ageGate: null,
       status: "active",
       createdAt: new Date(NOW.getTime() - 1000).toISOString(),
     });
@@ -863,6 +865,65 @@ describe("PATCH and DELETE /v1/codes/{id}", () => {
   it("rejects ids that can't be code ids", async () => {
     const response = await getOne("x".repeat(65), read);
     expect(response.status).toBe(400);
+  });
+
+  // Age gate (#1180): a link control, like the password and the schedule.
+  const gate = {
+    age: { minimum: 18, answer: "yes-no", underAgeUrl: null },
+    notice: null,
+    logo: null,
+  };
+
+  it("needs Pro to set an age gate (402) and stores it on Pro", async () => {
+    const denied = await create(
+      { destinationUrl: "https://a.example", ageGate: gate },
+      write,
+    );
+    expect(denied.status).toBe(402);
+    expect((await errorOf(denied)).code).toBe("PLAN_REQUIRED");
+    expect(fakeDb.rows("qrCode")).toHaveLength(0);
+
+    state.plan = "pro";
+    const created = await create(
+      { destinationUrl: "https://a.example", ageGate: gate },
+      write,
+    );
+    expect(created.status).toBe(201);
+    const { data } = (await created.json()) as {
+      data: { id: string; ageGate: unknown };
+    };
+    expect(data.ageGate).toEqual(gate);
+
+    const cleared = await patch(data.id, { ageGate: null }, write);
+    expect(cleared.status).toBe(200);
+    expect(
+      ((await cleared.json()) as { data: { ageGate: unknown } }).data.ageGate,
+    ).toBeNull();
+  });
+
+  it("turns a gate that asks nothing off and rejects a plain-http link", async () => {
+    state.plan = "pro";
+    fakeDb.seed("qrCode", [code()]);
+    const empty = await patch(
+      "code_1",
+      { ageGate: { age: null, notice: null, logo: null } },
+      write,
+    );
+    expect(empty.status).toBe(200);
+    expect(
+      ((await empty.json()) as { data: { ageGate: unknown } }).data.ageGate,
+    ).toBeNull();
+    const http = await patch(
+      "code_1",
+      {
+        ageGate: {
+          ...gate,
+          age: { ...gate.age, underAgeUrl: "http://example.com" },
+        },
+      },
+      write,
+    );
+    expect(http.status).toBe(400);
   });
 });
 

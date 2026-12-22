@@ -51,6 +51,7 @@ export interface CheckoutClient {
 
 /** A `subscription` row of the signed-in person, as the webhook wrote it. */
 export interface SubscriptionView {
+  id?: string;
   checkoutId: string;
   customerId: string;
   productId: string;
@@ -116,6 +117,8 @@ const isNotFound = (error: unknown) =>
 
 export interface ResolveOutcomeOptions {
   checkoutId: string | null;
+  /** Dodo's return URL names the subscription (`subscription_id`). */
+  dodoSubscriptionId?: string | null;
   /** Null when signed out */
   userId: string | null;
   /** Null when this deployment has no Polar access token */
@@ -146,6 +149,7 @@ export interface PolarLookupFailure {
 /** Never throws, except when `allowLookup` does. */
 export async function resolveCheckoutOutcome({
   checkoutId,
+  dodoSubscriptionId = null,
   userId,
   client,
   subscriptions,
@@ -168,6 +172,16 @@ export async function resolveCheckoutOutcome({
   const otherwise = (outcome: CheckoutOutcome) =>
     current ? active(current) : outcome;
 
+  if (dodoSubscriptionId) {
+    const row = subscriptions.find((item) => item.id === dodoSubscriptionId);
+    if (row) {
+      if (entitled(row)) return active(row);
+      return otherwise(
+        STARTING.has(row.status) ? { kind: "processing" } : { kind: "ended" },
+      );
+    }
+    return otherwise({ kind: "processing" });
+  }
   if (checkoutId) {
     // The webhook has written this checkout's subscription: it's the answer.
     const row = subscriptions.find((item) => item.checkoutId === checkoutId);
@@ -250,6 +264,54 @@ async function ownedBy(
     });
     return "unknown";
   }
+}
+
+/**
+ * The Google Ads conversion this visit to /success records, if any: only for
+ * the subscription the link names (Polar's ?checkout_id= or Dodo's
+ * ?subscription_id=), once its row grants the plan. A running trial is a
+ * "trial" (no value: nothing is charged yet); an active subscription is a
+ * "purchase" with what it charges (`amount` in minor units, as the row holds
+ * it). The checkout or subscription id is the transaction id, so a reload or
+ * a second visit isn't counted twice. A plan that's on from an earlier
+ * subscription, or a link to someone else's checkout, records nothing.
+ */
+export type SuccessConversion =
+  | { kind: "trial"; transactionId: string }
+  | {
+      kind: "purchase";
+      transactionId: string;
+      amount?: number;
+      currency?: string;
+    };
+
+export function successConversionOf({
+  checkoutId,
+  dodoSubscriptionId = null,
+  outcome,
+  subscriptions,
+}: {
+  checkoutId: string | null;
+  dodoSubscriptionId?: string | null;
+  outcome: CheckoutOutcome;
+  subscriptions: SubscriptionView[];
+}): SuccessConversion | null {
+  if (outcome.kind !== "active") return null;
+  const transactionId = dodoSubscriptionId ?? checkoutId;
+  if (!transactionId) return null;
+  const row = subscriptions.find((item) =>
+    dodoSubscriptionId
+      ? item.id === dodoSubscriptionId
+      : item.checkoutId === checkoutId,
+  );
+  if (!(row && entitled(row))) return null;
+  if (row.status === "trialing") return { kind: "trial", transactionId };
+  return {
+    kind: "purchase",
+    transactionId,
+    ...(row.amount !== undefined &&
+      row.currency && { amount: row.amount, currency: row.currency }),
+  };
 }
 
 /**

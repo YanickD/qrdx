@@ -37,6 +37,9 @@ type Code struct {
 	// LinkPreview is the card chat and social apps show when the short link
 	// is shared; nil when the code has none.
 	LinkPreview *LinkPreview `json:"linkPreview"`
+	// AgeGate is the screen shown before the code opens; nil when it has
+	// none.
+	AgeGate *AgeGate `json:"ageGate"`
 	// Frozen codes are over the plan's limit and don't redirect.
 	Frozen bool `json:"frozen"`
 }
@@ -77,6 +80,8 @@ type CodeInput struct {
 	Slug string `json:"slug,omitempty"`
 	// LinkPreview sets the card chat and social apps show for the short link.
 	LinkPreview *LinkPreview `json:"linkPreview,omitempty"`
+	// AgeGate adds a screen before the code opens (Pro and Business).
+	AgeGate *AgeGate `json:"ageGate,omitempty"`
 }
 
 // LinkPreview is the card chat and social apps show when a code's short
@@ -112,6 +117,76 @@ type CodeUpdate struct {
 	PreciseLocation *bool     `json:"preciseLocation,omitempty"`
 	// LinkPreview: [Set] a new card, or [Clear] it.
 	LinkPreview Nullable[LinkPreview] `json:"linkPreview,omitzero"`
+	// AgeGate: [Set] a new gate (Pro and Business), or [Clear] it.
+	AgeGate Nullable[AgeGate] `json:"ageGate,omitzero"`
+}
+
+// AgeGate is a screen shown before a code opens: a question about the
+// visitor's age, a notice they accept, or both. Visitors answer for
+// themselves: it isn't an ID check. A gate with neither part is stored as
+// none.
+type AgeGate struct {
+	// Age asks the visitor's age; nil for none.
+	Age *AgeGateAge `json:"age"`
+	// Notice is a notice the visitor accepts; nil for none.
+	Notice *AgeGateNotice `json:"notice"`
+	// Logo is an https link to an image shown at the top; nil for none.
+	Logo *string `json:"logo"`
+}
+
+// AgeGateAge is an age gate's question.
+type AgeGateAge struct {
+	// Minimum is the youngest age that may continue, 13 to 99.
+	Minimum int `json:"minimum"`
+	// Answer is how visitors answer: [AnswerYesNo] (the default) or
+	// [AnswerBirthDate].
+	Answer AgeGateAnswer `json:"answer,omitempty"`
+	// UnderAgeURL is where an under-age visitor goes (https); nil shows a
+	// "This content isn't available" screen.
+	UnderAgeURL *string `json:"underAgeUrl"`
+}
+
+// AgeGateAnswer is how visitors answer an age gate's question.
+type AgeGateAnswer string
+
+// The ways to answer an age gate.
+const (
+	// AnswerYesNo: Yes and No buttons.
+	AnswerYesNo AgeGateAnswer = "yes-no"
+	// AnswerBirthDate: a date of birth, worked out in the visitor's browser
+	// and never sent. Browsers without JavaScript get the Yes and No
+	// buttons.
+	AnswerBirthDate AgeGateAnswer = "birth-date"
+)
+
+// AgeGateNotice is a notice the visitor accepts before the code opens.
+type AgeGateNotice struct {
+	// Title is up to 80 characters; nil for "Before you continue" in the
+	// visitor's language.
+	Title *string `json:"title"`
+	// Message is plain text (line breaks kept), up to 600 characters.
+	Message string `json:"message"`
+	// Checkbox is a box the visitor must tick; nil for none.
+	Checkbox *AgeGateCheckbox `json:"checkbox"`
+	// ContinueLabel is up to 30 characters; nil for "Continue".
+	ContinueLabel *string `json:"continueLabel"`
+	// Leave is a second button that sends the visitor elsewhere; nil for
+	// none.
+	Leave *AgeGateLeave `json:"leave"`
+}
+
+// AgeGateCheckbox is a box the visitor must tick before continuing.
+type AgeGateCheckbox struct {
+	// Label is up to 120 characters; nil for "I agree".
+	Label *string `json:"label"`
+}
+
+// AgeGateLeave is a notice's second button.
+type AgeGateLeave struct {
+	// Label is up to 30 characters; nil for "Leave".
+	Label *string `json:"label"`
+	// URL is where the button goes (https).
+	URL string `json:"url"`
 }
 
 // CodePage is a hosted page to create for a code.
@@ -182,6 +257,147 @@ type ScanAnalytics struct {
 	// NextBefore is where the next page of events starts (nil: no more).
 	NextBefore *time.Time `json:"nextBefore,omitempty"`
 }
+
+// HealthReport is the workspace's code health: what the dashboard's Health
+// page shows.
+type HealthReport struct {
+	GeneratedAt time.Time     `json:"generatedAt"`
+	Summary     HealthSummary `json:"summary"`
+	// Total is the issues matching Type and Severity, before Limit.
+	Total int `json:"total"`
+	// Issues are the worst first, then the most scanned in 30 days.
+	Issues []HealthIssue `json:"issues"`
+	// Paused are the codes paused by their owner: listed, never counted as
+	// issues.
+	Paused []PausedCode `json:"paused"`
+	// URL is the workspace's Health page.
+	URL string `json:"url"`
+}
+
+// HealthSummary counts the workspace's live codes and their issues.
+type HealthSummary struct {
+	// Codes is the live codes, paused ones left out.
+	Codes int `json:"codes"`
+	// Healthy is the codes without any issue.
+	Healthy int `json:"healthy"`
+	// HealthyShare is Healthy / Codes, 1 when there are none.
+	HealthyShare float64 `json:"healthyShare"`
+	// Issues counts the issues by severity, before any filter.
+	Issues       HealthIssueCounts  `json:"issues"`
+	Paused       int                `json:"paused"`
+	Destinations HealthDestinations `json:"destinations"`
+}
+
+// HealthIssueCounts counts issues by severity.
+type HealthIssueCounts struct {
+	Critical int `json:"critical"`
+	Warning  int `json:"warning"`
+	Review   int `json:"review"`
+}
+
+// HealthDestinations says how far QRdx's destination checks have got.
+type HealthDestinations struct {
+	// Available is false on a server whose database doesn't have
+	// destination checks yet.
+	Available bool `json:"available"`
+	// Checked is the distinct destinations with a stored check.
+	Checked int `json:"checked"`
+	// Unchecked is the destinations waiting for a first check.
+	Unchecked     int        `json:"unchecked"`
+	LastCheckedAt *time.Time `json:"lastCheckedAt"`
+}
+
+// HealthIssue is one reason a code won't work for someone scanning it.
+type HealthIssue struct {
+	// CodeID is the code's ID.
+	CodeID string  `json:"codeId"`
+	Title  *string `json:"title"`
+	// ShortLink is the link the printed code holds.
+	ShortLink string          `json:"shortLink"`
+	Type      HealthIssueType `json:"type"`
+	// Reason is the exact reason, such as "not-found", "dns", "expired" or
+	// "scans-stopped"; Message says it in a sentence.
+	Reason   string         `json:"reason"`
+	Severity HealthSeverity `json:"severity"`
+	// Message is the reason in one English sentence.
+	Message string            `json:"message"`
+	Detail  HealthIssueDetail `json:"detail"`
+	// Scans30d is the scans in the last 30 days; nil while the code is
+	// frozen over Free's limit (its scans are recorded, seeing them needs an
+	// upgrade).
+	Scans30d *int64    `json:"scans30d"`
+	Fix      HealthFix `json:"fix"`
+}
+
+// HealthIssueDetail is the facts behind an issue's reason; which ones are
+// set depends on it.
+type HealthIssueDetail struct {
+	// Status is the HTTP status the destination answered.
+	Status int `json:"status,omitempty"`
+	// Host is the host the destination's redirects ended on.
+	Host string `json:"host,omitempty"`
+	// Domain is the custom domain the code's link uses.
+	Domain string `json:"domain,omitempty"`
+	// CheckedAt is when the destination or domain was last checked.
+	CheckedAt *time.Time `json:"checkedAt,omitempty"`
+	// Failures is the failed checks in a row.
+	Failures int `json:"failures,omitempty"`
+	// At is the schedule's start or end.
+	At *time.Time `json:"at,omitempty"`
+	// Used is the scans so far.
+	Used int64 `json:"used,omitempty"`
+	// Limit is the code's scan limit.
+	Limit int64 `json:"limit,omitempty"`
+	// Before is the scans in the 4 weeks before the last 7 days.
+	Before int64 `json:"before,omitempty"`
+}
+
+// HealthFix is where an issue is fixed in the QRdx dashboard.
+type HealthFix struct {
+	// Action is what the fix does, such as "edit-destination",
+	// "edit-schedule", "publish-page" or "verify-domain".
+	Action string `json:"action"`
+	// Label is what the dashboard's button says.
+	Label string `json:"label"`
+	// URL is where it's fixed in the QRdx dashboard.
+	URL string `json:"url"`
+}
+
+// PausedCode is a code its owner paused.
+type PausedCode struct {
+	CodeID    string  `json:"codeId"`
+	Title     *string `json:"title"`
+	ShortLink string  `json:"shortLink"`
+	// Scans30d is nil while the code is frozen over Free's limit.
+	Scans30d *int64 `json:"scans30d"`
+}
+
+// HealthIssueType is what a health issue is about.
+type HealthIssueType string
+
+// The health issue types.
+const (
+	HealthDestination HealthIssueType = "destination"
+	HealthDomain      HealthIssueType = "domain"
+	HealthPage        HealthIssueType = "page"
+	HealthSchedule    HealthIssueType = "schedule"
+	HealthScanLimit   HealthIssueType = "scan-limit"
+	// HealthTraffic is a code with real traffic that got no scans for 7 days.
+	HealthTraffic HealthIssueType = "traffic"
+)
+
+// HealthSeverity is how bad a health issue is.
+type HealthSeverity string
+
+// The health severities.
+const (
+	// SeverityCritical: scanners get an error or the fallback now.
+	SeverityCritical HealthSeverity = "critical"
+	// SeverityWarning: will break soon, or may be broken (one failed check).
+	SeverityWarning HealthSeverity = "warning"
+	// SeverityReview: worth a look; may be on purpose.
+	SeverityReview HealthSeverity = "review"
+)
 
 // ScanCount is the scans of one step of the series.
 type ScanCount struct {

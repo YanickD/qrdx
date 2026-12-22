@@ -43,6 +43,8 @@ BarcodeFormat = Literal[
     "dotcode",
 ]
 CommunityItemType = Literal["frame", "theme", "collection", "page-template", "kit"]
+HealthIssueType = Literal["destination", "domain", "page", "schedule", "scan-limit", "traffic"]
+HealthSeverity = Literal["critical", "warning", "review"]
 
 
 class GradientStop(TypedDict):
@@ -125,6 +127,80 @@ class LinkPreview(TypedDict, total=False):
     """A full https:// link to a public image; 1200x630 JPEG or PNG works best."""
 
 
+AgeGateAnswer = Literal["yes-no", "birth-date"]
+"""How visitors answer an age gate: Yes and No buttons, or a date of birth
+(worked out in their browser and never sent; browsers without JavaScript get
+the Yes and No buttons)."""
+
+
+class _AgeGateAge(TypedDict):
+    minimum: int
+    """The youngest age that may continue, 13 to 99."""
+
+
+class AgeGateAge(_AgeGateAge, total=False):
+    """An age gate's question. The API always answers all three keys."""
+
+    answer: AgeGateAnswer
+    """``"yes-no"`` (the default when you send none) or ``"birth-date"``."""
+    underAgeUrl: str | None
+    """Where an under-age visitor goes (https); None shows a "This content
+    isn't available" screen."""
+
+
+class AgeGateCheckbox(TypedDict, total=False):
+    """A box the visitor must tick before continuing."""
+
+    label: str | None
+    """Up to 120 characters; None for "I agree" in the visitor's language."""
+
+
+class _AgeGateLeave(TypedDict):
+    url: str
+    """Where the button goes (https)."""
+
+
+class AgeGateLeave(_AgeGateLeave, total=False):
+    """A notice's second button, which sends the visitor elsewhere."""
+
+    label: str | None
+    """Up to 30 characters; None for "Leave" in the visitor's language."""
+
+
+class _AgeGateNotice(TypedDict):
+    message: str
+    """Plain text (line breaks kept), up to 600 characters."""
+
+
+class AgeGateNotice(_AgeGateNotice, total=False):
+    """A notice the visitor accepts before the code opens."""
+
+    title: str | None
+    """Up to 80 characters; None for "Before you continue"."""
+    checkbox: AgeGateCheckbox | None
+    """A box the visitor must tick; None for none."""
+    continueLabel: str | None
+    """Up to 30 characters; None for "Continue"."""
+    leave: AgeGateLeave | None
+    """A second button that sends the visitor elsewhere; None for none."""
+
+
+class AgeGate(TypedDict, total=False):
+    """A screen shown before a code opens (Pro and Business).
+
+    It asks the visitor's age, shows a notice they accept, or both. Visitors
+    answer for themselves: it isn't an ID check. A gate with neither part is
+    stored as none. The API always answers all three keys.
+    """
+
+    age: AgeGateAge | None
+    """The age question; None for none."""
+    notice: AgeGateNotice | None
+    """A notice the visitor accepts; None for none."""
+    logo: str | None
+    """A full https:// link to an image shown at the top; None for none."""
+
+
 class Code(TypedDict):
     """A dynamic code."""
 
@@ -149,6 +225,7 @@ class Code(TypedDict):
     organizationId: str | None
     preciseLocation: bool
     linkPreview: LinkPreview | None
+    ageGate: AgeGate | None
     frozen: bool
 
 
@@ -181,6 +258,7 @@ class CodeInput(_CodeInput, total=False):
     domainId: str | None
     slug: str | None
     linkPreview: LinkPreview | None
+    ageGate: AgeGate | None
 
 
 class Deleted(TypedDict):
@@ -246,6 +324,95 @@ class ScanAnalytics(_ScanAnalytics, total=False):
 
     events: list[ScanEvent]
     nextBefore: str | None
+
+
+class HealthIssueCounts(TypedDict):
+    critical: int
+    warning: int
+    review: int
+
+
+class HealthDestinations(TypedDict):
+    """How far QRdx's destination checks have got. ``available`` is False on a
+    server whose database doesn't have destination checks yet."""
+
+    available: bool
+    checked: int
+    unchecked: int
+    lastCheckedAt: str | None
+
+
+class HealthSummary(TypedDict):
+    """``codes`` is the live codes (paused ones left out), ``healthy`` those
+    without any issue; ``issues`` counts them by severity before any filter."""
+
+    codes: int
+    healthy: int
+    healthyShare: float
+    issues: HealthIssueCounts
+    paused: int
+    destinations: HealthDestinations
+
+
+class HealthIssueDetail(TypedDict, total=False):
+    """The facts behind an issue's reason; which ones are there depends on it."""
+
+    status: int
+    host: str
+    domain: str
+    checkedAt: str
+    failures: int
+    at: str
+    used: int
+    limit: int
+    before: int
+
+
+class HealthFix(TypedDict):
+    """Where an issue is fixed in the QRdx dashboard: ``action`` such as
+    ``edit-destination`` or ``publish-page``, the button's ``label`` and ``url``."""
+
+    action: str
+    label: str
+    url: str
+
+
+class HealthIssue(TypedDict):
+    """One reason a code won't work for someone scanning it. ``reason`` is the
+    exact reason (``not-found``, ``dns``, ``expired``…), ``message`` says it in
+    a sentence; ``scans30d`` is None while the code is frozen over Free's limit."""
+
+    codeId: str
+    title: str | None
+    shortLink: str
+    type: HealthIssueType
+    reason: str
+    severity: HealthSeverity
+    message: str
+    detail: HealthIssueDetail
+    scans30d: int | None
+    fix: HealthFix
+
+
+class PausedCode(TypedDict):
+    codeId: str
+    title: str | None
+    shortLink: str
+    scans30d: int | None
+
+
+class HealthReport(TypedDict):
+    """The workspace's live codes that won't work for someone scanning them
+    (``codes.health``): ``issues`` the worst and most scanned first, ``total``
+    those matching the filters before ``limit``, ``paused`` the codes paused by
+    their owner (never counted as issues), ``url`` the Health page."""
+
+    generatedAt: str
+    summary: HealthSummary
+    total: int
+    issues: list[HealthIssue]
+    paused: list[PausedCode]
+    url: str
 
 
 class PathAlias(TypedDict):

@@ -39,6 +39,15 @@ class ModelsTest {
             CodeSummary.serializer().descriptor to "/components/schemas/CodeSummary",
             CodeDomain.serializer().descriptor to "/components/schemas/Code/properties/domain/anyOf/0",
             LinkPreview.serializer().descriptor to "/components/schemas/Code/properties/linkPreview/anyOf/0",
+            AgeGate.serializer().descriptor to "/components/schemas/Code/properties/ageGate/anyOf/0",
+            AgeGateAge.serializer().descriptor to
+                "/components/schemas/Code/properties/ageGate/anyOf/0/properties/age/anyOf/0",
+            AgeGateNotice.serializer().descriptor to
+                "/components/schemas/Code/properties/ageGate/anyOf/0/properties/notice/anyOf/0",
+            AgeGateCheckbox.serializer().descriptor to
+                "/components/schemas/Code/properties/ageGate/anyOf/0/properties/notice/anyOf/0/properties/checkbox/anyOf/0",
+            AgeGateLeave.serializer().descriptor to
+                "/components/schemas/Code/properties/ageGate/anyOf/0/properties/notice/anyOf/0/properties/leave/anyOf/0",
             Deleted.serializer().descriptor to responseSchema("deleteCode", "200", "properties", "data"),
             BarcodeDeleted.serializer().descriptor to responseSchema("deleteBarcode", "200", "properties", "data"),
             ScanAnalytics.serializer().descriptor to "/components/schemas/ScanAnalytics",
@@ -51,6 +60,14 @@ class ModelsTest {
             LocationPoint.serializer().descriptor to
                 "/components/schemas/ScanAnalytics/properties/preciseLocations/anyOf/0/properties/points/items",
             ScanEvent.serializer().descriptor to "/components/schemas/ScanAnalytics/properties/events/items",
+            HealthReport.serializer().descriptor to "/components/schemas/HealthReport",
+            HealthSummary.serializer().descriptor to "/components/schemas/HealthReport/properties/summary",
+            HealthIssueCounts.serializer().descriptor to "/components/schemas/HealthReport/properties/summary/properties/issues",
+            HealthDestinations.serializer().descriptor to "/components/schemas/HealthReport/properties/summary/properties/destinations",
+            PausedCode.serializer().descriptor to "/components/schemas/HealthReport/properties/paused/items",
+            HealthIssue.serializer().descriptor to "/components/schemas/HealthIssue",
+            HealthIssueDetail.serializer().descriptor to "/components/schemas/HealthIssue/properties/detail",
+            HealthFix.serializer().descriptor to "/components/schemas/HealthIssue/properties/fix",
             PathAlias.serializer().descriptor to "/components/schemas/PathAlias",
             Conversion.serializer().descriptor to responseSchema("createConversion", "201"),
             Hook.serializer().descriptor to "/components/schemas/Hook",
@@ -191,8 +208,52 @@ class ModelsTest {
             }
 
         val preview = LinkPreview("Spring menu", "Seasonal dishes", "https://example.com/card.png")
-        val code = CodeInput("https://example.com", "Menu", style, "dom_1", "menu", preview).toJson()
+        val gate =
+            AgeGate(
+                AgeGateAge(18, AgeGateAge.BIRTH_DATE, "https://example.com/young"),
+                AgeGateNotice("Contains alcohol", "Notice", AgeGateCheckbox("I agree"), "Go on", AgeGateLeave("https://example.com", "Back")),
+                "https://example.com/logo.png",
+            )
+        val code = CodeInput("https://example.com", "Menu", style, "dom_1", "menu", preview, gate).toJson()
         assertEquals(body("createCodes"), code.keys)
+
+        // The gate and each of its parts send every field their input schema has
+        fun gateSchema(vararg path: String): Set<String> {
+            var node =
+                Spec.resolve(schema("/components/schemas/CodeInput/properties/ageGate").getValue("anyOf").jsonArray[0].jsonObject, "").first
+            for (name in path) {
+                node =
+                    node
+                        .getValue("properties")
+                        .jsonObject
+                        .getValue(name)
+                        .jsonObject
+                        .getValue("anyOf")
+                        .jsonArray[0]
+                        .jsonObject
+            }
+            return node.getValue("properties").jsonObject.keys
+        }
+        val gateJson = gate.toJson()
+        assertEquals(gateSchema(), gateJson.keys)
+        assertEquals(gateSchema("age"), gateJson.getValue("age").jsonObject.keys)
+        assertEquals(gateSchema("notice"), gateJson.getValue("notice").jsonObject.keys)
+        assertEquals(
+            gateSchema("notice", "checkbox"),
+            gateJson
+                .getValue("notice")
+                .jsonObject
+                .getValue("checkbox")
+                .jsonObject.keys,
+        )
+        assertEquals(
+            gateSchema("notice", "leave"),
+            gateJson
+                .getValue("notice")
+                .jsonObject
+                .getValue("leave")
+                .jsonObject.keys,
+        )
         val previewSchema =
             Spec
                 .resolve(
@@ -212,6 +273,7 @@ class ModelsTest {
                 .domainId("d")
                 .slug("s")
                 .linkPreview(preview)
+                .ageGate(gate)
                 .archived(true)
                 .kind("page")
                 .pageId("p")
@@ -272,6 +334,7 @@ class ModelsTest {
         assertEquals(setOf("type", "q", "tag", "limit", "offset"), names("listCommunityItems"))
         assertEquals(setOf("status", "q", "format", "folderId", "limit", "offset"), names("listBarcodes"))
         assertEquals(setOf("range", "limit", "before"), names("getCodeScans"))
+        assertEquals(setOf("type", "severity", "limit"), names("getCodeHealth"))
         assertEquals(setOf("type", "scale"), names("getSavedBarcodeImage"))
         assertEquals(setOf("event"), names("getHookSamples"))
         assertEquals(setOf("format"), names("createArt"))
@@ -302,6 +365,7 @@ class ModelsTest {
             "updateCode" to (Code.serializer() to "data"),
             "deleteCode" to (Deleted.serializer() to "data"),
             "getCodeScans" to (ScanAnalytics.serializer() to "data"),
+            "getCodeHealth" to (HealthReport.serializer() to "data"),
             "listCodeAliases" to (ListSerializer(PathAlias.serializer()) to "data"),
             "addCodeAlias" to (PathAlias.serializer() to "data"),
             "deleteCodeAlias" to (Deleted.serializer() to "data"),
@@ -395,6 +459,20 @@ class ModelsTest {
         assertEquals(enum("/components/schemas/ScanAnalytics/properties/range"), constants(ScanRange))
         assertEquals(enum("/components/schemas/CommunityItem/properties/type"), constants(CommunityItemType))
         assertEquals(enum("/components/schemas/Code/properties/kind"), constants(CodeKind))
+        assertEquals(enum("/components/schemas/HealthIssue/properties/type"), constants(HealthIssueType))
+        assertEquals(enum("/components/schemas/HealthIssue/properties/severity"), constants(HealthSeverity))
+        for (name in listOf("type", "severity")) {
+            val parameter =
+                Spec
+                    .operation("getCodeHealth")
+                    .parameter("query", name)!!
+                    .schema
+                    .getValue("enum")
+                    .jsonArray
+                    .map { it.jsonPrimitive.content }
+                    .toSet()
+            assertEquals(enum("/components/schemas/HealthIssue/properties/$name"), parameter, name)
+        }
         val listStatus =
             Spec
                 .operation(

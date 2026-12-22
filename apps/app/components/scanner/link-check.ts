@@ -19,6 +19,7 @@ export interface LinkHop {
 export type QrdxCodeStatus =
   | "active"
   | "password"
+  | "gated"
   | "ended"
   | "inactive"
   | "not-found";
@@ -35,7 +36,7 @@ export interface QrdxCodeInfo {
 
 export interface LinkCheckResult {
   url: string;
-  /** Where the link ends up; null when it can't be shown (password-protected code). */
+  /** Where the link ends up; null when it can't be shown (password-protected or age-gated code). */
   finalUrl: string | null;
   hops: LinkHop[];
   /** False when the chain could not be followed to the end. */

@@ -1,6 +1,6 @@
 # dev.qrdx:qrdx
 
-The [QRdx](https://qrdx.dev) REST API for Java and Kotlin: dynamic QR codes, their scans and path aliases, conversions, REST hooks, saved themes and barcodes, the community library, AI QR art, and QR code and barcode images drawn by the API. It covers all 30 operations of the [API](https://qrdx.dev/docs/developers/rest-api) and checks webhook signatures.
+The [QRdx](https://qrdx.dev) REST API for Java and Kotlin: dynamic QR codes, their scans and path aliases, conversions, REST hooks, saved themes and barcodes, the community library, AI QR art, and QR code and barcode images drawn by the API. It covers all 31 operations of the [API](https://qrdx.dev/docs/developers/rest-api) and checks webhook signatures.
 
 Gradle (Kotlin DSL):
 
@@ -74,7 +74,7 @@ The services follow the API's tags. Java calls `client.codes()`, Kotlin reads `c
 
 | | |
 | --- | --- |
-| `codes` | `list`, `iterate`, `create`, `createMany`, `createManyMinimal`, `get`, `update`, `delete`, `scans`, `scanEvents` |
+| `codes` | `list`, `iterate`, `create`, `createMany`, `createManyMinimal`, `get`, `update`, `delete`, `scans`, `scanEvents`, `health` |
 | `aliases` | `list`, `add`, `delete` |
 | `conversions` | `create` |
 | `hooks` | `list`, `create`, `get`, `delete`, `samples` |

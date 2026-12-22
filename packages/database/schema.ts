@@ -456,11 +456,15 @@ export const subscription = pgTable(
     customerCancellationComment: text("customer_cancellation_comment"),
     metadata: text("metadata"), // JSON string
     customFieldData: text("custom_field_data"), // JSON string
+    // The paying user account. Plans are per person, never per workspace.
     userId: text("user_id").references(() => user.id),
     // When the subscription last changed to past_due (a payment failed),
     // from the webhook (app/api/webhook/polar); null otherwise. Paid
     // features keep working for 7 days from it (apps/app/lib/subscription.ts).
     pastDueSince: timestamp("past_due_since"),
+    // Who bills this row: "polar" (existing subscriptions) or "dodo".
+    // Defaulted so Polar rows already stored keep working without a backfill.
+    provider: text("provider").notNull().default("polar"),
   },
   (table) => [
     index("subscription_status_idx").on(table.status),
@@ -491,6 +495,9 @@ export const checkoutSession = pgTable(
     surface: text("surface").notNull(),
     currency: text("currency"),
     createdAt: timestamp("created_at").notNull().defaultNow(),
+    // Who opened the checkout: "polar" or "dodo". Defaulted for rows
+    // written before Dodo checkouts existed.
+    provider: text("provider").notNull().default("polar"),
   },
   (table) => [
     index("checkout_session_user_id_idx").on(table.userId),
@@ -1738,6 +1745,11 @@ export const qrCode = pgTable(
     // NULL = none: the bots follow the redirect as before (every code before
     // 21 Dec 2026).
     linkPreview: json("link_preview").$type<unknown>(),
+    // The age gate: one screen before the code opens, with an age question,
+    // a notice to accept, or both (apps/app/lib/age-gate). Validated by the
+    // app on read and write. NULL = none (every code before 22 Dec 2026);
+    // a database without the column redirects as if every code had none.
+    ageGate: json("age_gate").$type<unknown>(),
     // Moved to the trash (restorable)
     deletedAt: timestamp("deleted_at"),
     // Large batches: set when the
@@ -1800,6 +1812,80 @@ export const qrCode = pgTable(
     index("qr_code_web_risk_recheck_at_idx")
       .on(table.webRiskRecheckAt)
       .where(sql`"web_risk_recheck_at" IS NOT NULL`),
+  ]
+);
+
+/**
+ * A gated code's screen counts per UTC day (apps/app/lib/age-gate/counts.ts):
+ * how many recorded scans were shown the screen, and how many passed it or
+ * declined it (under age, or the owner's "leave" button). Only counts: never
+ * an IP, a user agent, a birth date or an answer. Bots aren't counted.
+ */
+export const ageGateDaily = pgTable(
+  "age_gate_daily",
+  {
+    id: text("id").primaryKey(),
+    qrCodeId: text("qr_code_id")
+      .notNull()
+      .references(() => qrCode.id, { onDelete: "cascade" }),
+    day: date("day").notNull(),
+    shown: integer("shown").notNull().default(0),
+    passed: integer("passed").notNull().default(0),
+    declined: integer("declined").notNull().default(0),
+  },
+  (table) => [
+    uniqueIndex("age_gate_daily_qr_code_id_day_unique").on(
+      table.qrCodeId,
+      table.day
+    ),
+  ]
+);
+
+/**
+ * The workspace Health view's destination checks (apps/app/lib/health):
+ * the last time each distinct destination of a workspace's live codes was
+ * requested by the scheduled check (the webhook worker) or Check now, and
+ * how it answered. One row per workspace and destination URL, so a
+ * workspace's Check now only touches its own rows and they go with it.
+ * Report only: nothing here ever changes a code. Rows not checked for 14
+ * days (destination changed, code archived) are pruned by the worker.
+ */
+export const codeHealthCheck = pgTable(
+  "code_health_check",
+  {
+    id: text("id").primaryKey(),
+    // "org:<organization id>", or "user:<user id>" for codes made before
+    // workspaces (organization_id null)
+    scopeKey: text("scope_key").notNull(),
+    organizationId: text("organization_id").references(() => organization.id, {
+      onDelete: "cascade",
+    }),
+    userId: text("user_id").references(() => user.id, { onDelete: "cascade" }),
+    // sha256 hex of url (qr_code.destination_url as stored)
+    urlHash: text("url_hash").notNull(),
+    url: text("url").notNull(),
+    // Final HTTP status; null when the walk stopped before an answer
+    httpStatus: integer("http_status"),
+    // Why it stopped (lib/health/destination.ts DestinationErrorKind)
+    errorKind: text("error_kind"),
+    finalHost: text("final_host"),
+    hops: integer("hops").notNull().default(0),
+    checkedAt: timestamp("checked_at"),
+    // Failed checks in a row (0 after one that worked)
+    failures: integer("failures").notNull().default(0),
+    lastOkAt: timestamp("last_ok_at"),
+    // Check now asked for it while the worker had it queued
+    requestedAt: timestamp("requested_at"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("code_health_check_scope_url_unique").on(
+      table.scopeKey,
+      table.urlHash
+    ),
+    index("code_health_check_checked_at_idx").on(table.checkedAt),
+    index("code_health_check_organization_id_idx").on(table.organizationId),
+    index("code_health_check_user_id_idx").on(table.userId),
   ]
 );
 

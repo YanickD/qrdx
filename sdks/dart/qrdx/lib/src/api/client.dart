@@ -1,5 +1,5 @@
 // A client for the QRdx REST API (https://api.qrdx.dev/v1, described by
-// apps/app/public/openapi.json): all 30 operations, with an API key or
+// apps/app/public/openapi.json): all 31 operations, with an API key or
 // OAuth token, retries on 429 and 5xx, typed models and typed errors.
 
 import 'dart:async';
@@ -219,7 +219,8 @@ class QrdxClient {
 
   /// Changes a dynamic code (`PATCH /codes/{id}`): `destinationUrl`,
   /// `title`, `style`, `domainId`, `slug`, `linkPreview` (a
-  /// [QrdxLinkPreview.toJson], or null to remove it), `archived`, `kind`,
+  /// [QrdxLinkPreview.toJson], or null to remove it), `ageGate` (a
+  /// [QrdxAgeGate.toJson], or null to remove it), `archived`, `kind`,
   /// `pageId`, `page` or `preciseLocation`.
   Future<QrdxDynamicCode> updateCode(
           String id, Map<String, Object?> changes) async =>
@@ -240,6 +241,20 @@ class QrdxClient {
         if (range != null) 'range': range,
         if (limit != null) 'limit': '$limit',
         if (before != null) 'before': before,
+      })));
+
+  /// The workspace's live codes that won't work for someone scanning them,
+  /// the worst and most scanned first (`GET /health`), from QRdx's last
+  /// checks: the request never visits a destination. `type` is
+  /// `destination`, `domain`, `page`, `schedule`, `scan-limit` or `traffic`;
+  /// `severity` is `critical`, `warning` or `review`; `limit` is 1 to 500
+  /// (100 by default).
+  Future<QrdxHealthReport> getCodeHealth(
+          {String? type, String? severity, int? limit}) async =>
+      QrdxHealthReport(_data(await _json('GET', '/health', query: {
+        if (type != null) 'type': type,
+        if (severity != null) 'severity': severity,
+        if (limit != null) 'limit': '$limit',
       })));
 
   /// A code's path aliases (`GET /codes/{id}/aliases`).

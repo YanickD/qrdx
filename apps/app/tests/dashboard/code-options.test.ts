@@ -118,9 +118,15 @@ describe("options per code kind", () => {
       "ab",
       "password",
       "schedule",
+      "gate",
       "conversions",
     ]);
-    expect(codeOptionsFor("page")).toEqual(["password", "schedule", "pixels"]);
+    expect(codeOptionsFor("page")).toEqual([
+      "password",
+      "schedule",
+      "gate",
+      "pixels",
+    ]);
   });
 
   it("links every option to a Settings tab anchor", () => {

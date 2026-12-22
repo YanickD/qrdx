@@ -21,12 +21,16 @@ const {
 const { useGetProDialogStore } = await import("@/store/get-pro-dialog-store");
 const { parseBillingInterval } = await import("@/lib/pricing");
 
+const duringSale = new Date("2026-12-21T12:00:00Z");
+const afterSale = new Date("2027-01-01T00:00:00Z");
+
 const base = {
   plan: "pro" as const,
   billing: true,
   signedIn: true,
   currentPlan: "free" as const,
   currency: "USD" as const,
+  now: duringSale,
 };
 
 describe("checkoutChoice", () => {
@@ -34,20 +38,78 @@ describe("checkoutChoice", () => {
     expect(checkoutChoice(base)).toEqual({
       kind: "checkout",
       options: [
-        { interval: "month", price: "$5" },
-        { interval: "year", price: "$48" },
+        {
+          interval: "month",
+          price: "$7",
+          salePrice: "$4.90",
+          compareAt: null,
+          savingsPercent: null,
+        },
+        {
+          interval: "year",
+          price: "$69",
+          salePrice: "$48.30",
+          compareAt: "$84",
+          savingsPercent: 18,
+        },
       ],
     });
     expect(checkoutChoice({ ...base, currency: "INR" })).toMatchObject({
       options: [
-        { interval: "month", price: "₹199" },
-        { interval: "year", price: "₹1,499" },
+        {
+          interval: "month",
+          price: "₹299",
+          salePrice: "₹209",
+          compareAt: null,
+          savingsPercent: null,
+        },
+        {
+          interval: "year",
+          price: "₹2,149",
+          salePrice: "₹1,504",
+          compareAt: "₹3,588",
+          savingsPercent: 40,
+        },
       ],
     });
     expect(checkoutChoice({ ...base, currency: "EUR" })).toMatchObject({
       options: [
-        { interval: "month", price: "€5" },
-        { interval: "year", price: "€48" },
+        {
+          interval: "month",
+          price: "€7",
+          salePrice: "€4.90",
+          compareAt: null,
+          savingsPercent: null,
+        },
+        {
+          interval: "year",
+          price: "€69",
+          salePrice: "€48.30",
+          compareAt: "€84",
+          savingsPercent: 18,
+        },
+      ],
+    });
+  });
+
+  it("drops WINTER30 after 31 December 2026", () => {
+    expect(checkoutChoice({ ...base, now: afterSale })).toEqual({
+      kind: "checkout",
+      options: [
+        {
+          interval: "month",
+          price: "$7",
+          salePrice: null,
+          compareAt: null,
+          savingsPercent: null,
+        },
+        {
+          interval: "year",
+          price: "$69",
+          salePrice: null,
+          compareAt: "$84",
+          savingsPercent: 18,
+        },
       ],
     });
   });
@@ -58,8 +120,20 @@ describe("checkoutChoice", () => {
     ).toEqual({
       kind: "checkout",
       options: [
-        { interval: "month", price: null },
-        { interval: "year", price: null },
+        {
+          interval: "month",
+          price: null,
+          salePrice: null,
+          compareAt: null,
+          savingsPercent: null,
+        },
+        {
+          interval: "year",
+          price: null,
+          salePrice: null,
+          compareAt: null,
+          savingsPercent: null,
+        },
       ],
     });
   });
@@ -67,7 +141,15 @@ describe("checkoutChoice", () => {
   it("leaves out a billing period checkout can't sell", () => {
     expect(checkoutChoice({ ...base, plan: "business" })).toEqual({
       kind: "checkout",
-      options: [{ interval: "month", price: "$15" }],
+      options: [
+        {
+          interval: "month",
+          price: "$22",
+          salePrice: "$15.40",
+          compareAt: null,
+          savingsPercent: null,
+        },
+      ],
     });
   });
 

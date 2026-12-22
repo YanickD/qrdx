@@ -14,6 +14,7 @@ export const CODE_BUILDER_NAMESPACES = [
   "codeBuilder",
   "app.dashboard.codes.newCodeDialog",
   "app.dashboard.codes.codeOptions",
+  "app.dashboard.codes.ageGatePanel",
   "app.dashboard.codes.codeQr",
   "app.dashboard.codes.domainPicker",
   "app.dashboard.codes.lifecyclePanelForm",
@@ -36,6 +37,8 @@ export const CODE_BUILDER_NAMESPACES = [
   "app.dashboard.pages.fields",
   // Each block's own editor panel (lib/landing/blocks/*-editor.tsx).
   "app.dashboard.pages.blockEditors",
+  // The no-card Pro preview after the 2nd or 3rd dynamic code.
+  "nav.proPreview",
 ] as const;
 
 /** The whole editor: /playground, shared theme links, the dashboard. */

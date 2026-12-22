@@ -7,6 +7,11 @@ namespace Qrdx\Tests;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Qrdx\Client;
 use Qrdx\Image;
+use Qrdx\Model\AgeGate;
+use Qrdx\Model\AgeGateAge;
+use Qrdx\Model\AgeGateCheckbox;
+use Qrdx\Model\AgeGateLeave;
+use Qrdx\Model\AgeGateNotice;
 use Qrdx\Model\ArtResult;
 use Qrdx\Model\Code;
 use Qrdx\Model\CodeSummary;
@@ -40,6 +45,7 @@ final class OperationsTest extends TestCase
             'updateCode' => [static fn(Client $c) => $c->codes->update('cm5code0spring0menu00001', destinationUrl: 'https://example.com/summer-menu')],
             'deleteCode' => [static fn(Client $c) => $c->codes->delete('cm5code0spring0menu00001')],
             'getCodeScans' => [static fn(Client $c) => $c->codes->scans('cm5code0spring0menu00001', range: '7d')],
+            'getCodeHealth' => [static fn(Client $c) => $c->codes->health(severity: 'critical')],
             'listCodeAliases' => [static fn(Client $c) => $c->aliases->list('cm5code0spring0menu00001')],
             'addCodeAlias' => [static fn(Client $c) => $c->aliases->add('cm5code0spring0menu00001', '/r/abc')],
             'deleteCodeAlias' => [static fn(Client $c) => $c->aliases->delete('cm5code0spring0menu00001', 'cm5alias0old0flyer0link01')],
@@ -83,7 +89,7 @@ final class OperationsTest extends TestCase
         $covered = array_keys(self::operations());
         sort($covered);
 
-        self::assertCount(30, $documented, 'The document should have 30 operations');
+        self::assertCount(31, $documented, 'The document should have 31 operations');
         self::assertSame($documented, $covered);
     }
 
@@ -130,6 +136,28 @@ final class OperationsTest extends TestCase
         self::assertSame(['linkPreview' => $preview->toArray()], $this->lastBody());
         $client->codes->update('cm5code0spring0menu00001', linkPreview: null);
         self::assertSame(['linkPreview' => null], $this->lastBody(), 'null removes the preview');
+
+        self::assertNull($created->ageGate);
+        $gate = new AgeGate(
+            new AgeGateAge(21, AgeGateAge::BIRTH_DATE, 'https://example.com/young'),
+            new AgeGateNotice('Contains alcohol', 'Notice', new AgeGateCheckbox('I agree'), 'Go on', new AgeGateLeave('https://example.com', 'Back')),
+            'https://example.com/logo.png',
+        );
+        $gateJson = [
+            'age' => ['minimum' => 21, 'answer' => 'birth-date', 'underAgeUrl' => 'https://example.com/young'],
+            'notice' => ['title' => 'Notice', 'message' => 'Contains alcohol', 'checkbox' => ['label' => 'I agree'], 'continueLabel' => 'Go on', 'leave' => ['label' => 'Back', 'url' => 'https://example.com']],
+            'logo' => 'https://example.com/logo.png',
+        ];
+        self::assertSame($gateJson, $gate->toArray());
+        self::assertEquals($gate, AgeGate::from(\Qrdx\Internal\Fields::of($gateJson, 'ageGate')));
+        $client->codes->create('https://example.com/menu', ageGate: $gate);
+        self::assertSame(['destinationUrl' => 'https://example.com/menu', 'ageGate' => $gateJson], $this->lastBody());
+        $client->codes->createMany([['destinationUrl' => 'https://example.com/a', 'ageGate' => $gate]]);
+        self::assertSame([['destinationUrl' => 'https://example.com/a', 'ageGate' => $gateJson]], $this->lastBody());
+        $client->codes->update('cm5code0spring0menu00001', ageGate: $gate);
+        self::assertSame(['ageGate' => $gateJson], $this->lastBody());
+        $client->codes->update('cm5code0spring0menu00001', ageGate: null);
+        self::assertSame(['ageGate' => null], $this->lastBody(), 'null removes the gate');
 
         $deleted = $client->codes->delete('cm5code0spring0menu00001');
         self::assertEquals(new Deleted('cm5code0spring0menu00001', true), $deleted);
@@ -204,6 +232,32 @@ final class OperationsTest extends TestCase
         self::assertSame(52.52, $analytics->preciseLocations['points'][0]['latitude'] ?? null);
         self::assertSame([], $analytics->events);
         self::assertNull($analytics->nextBefore);
+    }
+
+    public function testHealth(): void
+    {
+        $report = $this->client()->codes->health(type: 'destination', severity: 'critical', limit: 20);
+
+        self::assertSame(['type' => 'destination', 'severity' => 'critical', 'limit' => '20'], $this->lastQuery());
+        self::assertSame('2026-01-12T09:30:00+00:00', $report->generatedAt->format(\DATE_ATOM));
+        self::assertSame(14, $report->summary->codes);
+        self::assertSame(0.8571, $report->summary->healthyShare);
+        self::assertSame(['critical' => 1, 'warning' => 1, 'review' => 0], $report->summary->issues);
+        self::assertTrue($report->summary->destinations['available']);
+        self::assertSame(2, $report->total);
+        self::assertCount(1, $report->issues);
+        $issue = $report->issues[0];
+        self::assertSame('Table menu', $issue->title);
+        self::assertSame('not-found', $issue->reason);
+        self::assertSame('critical', $issue->severity);
+        self::assertSame(404, $issue->detail->status);
+        self::assertSame('example.com', $issue->detail->host);
+        self::assertNull($issue->detail->domain);
+        self::assertSame(412, $issue->scans30d);
+        self::assertSame('edit-destination', $issue->fix['action']);
+        self::assertStringStartsWith('https://', $issue->fix['url']);
+        self::assertSame([], $report->paused);
+        self::assertStringEndsWith('/health', $report->url);
     }
 
     public function testAliases(): void

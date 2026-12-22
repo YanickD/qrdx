@@ -13,6 +13,7 @@ object Calls {
             "updateCode" to { it.codes.update("cm5abc123", CodeUpdate { destinationUrl("https://example.com/new") }) },
             "deleteCode" to { it.codes.delete("cm5abc123") },
             "getCodeScans" to { it.codes.scans("cm5abc123") },
+            "getCodeHealth" to { it.codes.health() },
             "listCodeAliases" to { it.aliases.list("cm5abc123") },
             "addCodeAlias" to { it.aliases.add("cm5abc123", "/r/abc") },
             "deleteCodeAlias" to { it.aliases.delete("cm5abc123", "cm5alias1") },

@@ -8,6 +8,7 @@ import {
   resolveCheckoutOutcome,
   resolveVisitOutcome,
   type SubscriptionView,
+  successConversionOf,
 } from "@/app/(app)/(home)/success/_lib/outcome";
 import { formatChargedAmount, type PaidPlan } from "@/lib/pricing";
 import en from "@/messages/en.json";
@@ -81,6 +82,40 @@ const resolve = (
     planOf,
     ...options,
   });
+
+describe("Dodo return", () => {
+  it("shows processing until the webhook writes the subscription", async () => {
+    const outcome = await resolveCheckoutOutcome({
+      checkoutId: null,
+      dodoSubscriptionId: "sub_dodo_1",
+      userId: USER,
+      client: null,
+      subscriptions: [],
+      planOf,
+    });
+    expect(outcome).toEqual({ kind: "processing" });
+  });
+
+  it("shows the plan once the Dodo subscription row is entitled", async () => {
+    const outcome = await resolveCheckoutOutcome({
+      checkoutId: null,
+      dodoSubscriptionId: "sub_dodo_1",
+      userId: USER,
+      client: null,
+      subscriptions: [
+        {
+          id: "sub_dodo_1",
+          checkoutId: "cks_1",
+          customerId: "cus_dodo_1",
+          productId: PRO_PRODUCT,
+          status: "active",
+        },
+      ],
+      planOf,
+    });
+    expect(outcome).toEqual({ kind: "active", plan: "pro" });
+  });
+});
 
 describe("checkoutIdFrom", () => {
   it("takes a Polar checkout id (a UUID) and nothing else", () => {
@@ -397,14 +432,89 @@ describe("a Pro trial (Polar's trialing)", () => {
         price: formatChargedAmount(amount, currency, "en"),
         interval,
       });
-    expect(line(500, "usd", "month")).toBe(
-      "Your Pro trial runs until December 27, 2026. Then $5 a month, unless you cancel in Manage billing before then.",
+    expect(line(700, "usd", "month")).toBe(
+      "Your Pro trial runs until December 27, 2026. Then $7 a month, unless you cancel in Manage billing before then.",
     );
-    expect(line(149_900, "inr", "year")).toBe(
-      "Your Pro trial runs until December 27, 2026. Then ₹1,499 a year, unless you cancel in Manage billing before then.",
+    expect(line(214_900, "inr", "year")).toBe(
+      "Your Pro trial runs until December 27, 2026. Then ₹2,149 a year, unless you cancel in Manage billing before then.",
     );
     expect(t("app.success.trialTitle", { plan: "Pro" })).toBe(
       "Your Pro trial has started",
     );
+  });
+});
+
+// The Google Ads conversion a visit records: only for the subscription the
+// link names, once it grants the plan, with its id as the transaction id.
+describe("successConversionOf", () => {
+  const PRO_ACTIVE = { kind: "active", plan: "pro" } as const;
+
+  it("records a purchase with what the subscription charges", () => {
+    expect(
+      successConversionOf({
+        checkoutId: CHECKOUT,
+        outcome: PRO_ACTIVE,
+        subscriptions: [
+          row({ status: "active", amount: 500, currency: "usd" }),
+        ],
+      }),
+    ).toEqual({
+      kind: "purchase",
+      transactionId: CHECKOUT,
+      amount: 500,
+      currency: "usd",
+    });
+  });
+
+  it("records a trial without a value", () => {
+    expect(
+      successConversionOf({
+        checkoutId: CHECKOUT,
+        outcome: PRO_ACTIVE,
+        subscriptions: [
+          row({ status: "trialing", amount: 500, currency: "usd" }),
+        ],
+      }),
+    ).toEqual({ kind: "trial", transactionId: CHECKOUT });
+  });
+
+  it("names Dodo's subscription by its id", () => {
+    expect(
+      successConversionOf({
+        checkoutId: null,
+        dodoSubscriptionId: "sub_dodo_1",
+        outcome: PRO_ACTIVE,
+        subscriptions: [row({ id: "sub_dodo_1", status: "active" })],
+      }),
+    ).toMatchObject({ kind: "purchase", transactionId: "sub_dodo_1" });
+  });
+
+  it("records nothing for a plan that's on from another subscription", () => {
+    expect(
+      successConversionOf({
+        checkoutId: CHECKOUT,
+        outcome: PRO_ACTIVE,
+        subscriptions: [
+          row({ checkoutId: "other-checkout", status: "active" }),
+        ],
+      }),
+    ).toBeNull();
+  });
+
+  it("records nothing before the plan is on, or without a link", () => {
+    expect(
+      successConversionOf({
+        checkoutId: CHECKOUT,
+        outcome: { kind: "processing" },
+        subscriptions: [row({ status: "incomplete" })],
+      }),
+    ).toBeNull();
+    expect(
+      successConversionOf({
+        checkoutId: null,
+        outcome: PRO_ACTIVE,
+        subscriptions: [row({ status: "active" })],
+      }),
+    ).toBeNull();
   });
 });

@@ -67,6 +67,10 @@
         "description": "Agendas, acreditaciones y opiniones de sesiones",
         "short": "Agendas y acreditaciones"
       },
+      "teams": {
+        "description": "Espacios de trabajo, portales de clientes, SSO y dominios personalizados",
+        "short": "Agencias, estudios de impresión, equipos"
+      },
       "enterprise": {
         "description": "Inicio de sesión único, registro de auditoría y contrato",
         "short": "SSO, auditoría, contrato"
@@ -192,6 +196,7 @@
     "getProDialog": {
       "upgradeToValue": "Mejorar a {value}",
       "unlocksThis": "Desbloquea esto",
+      "teamsLink": "¿Compras para una agencia, un estudio de impresión o un equipo? Descubre QRdx for Teams →",
       "staticQrCodesStayFree": "Los códigos QR estáticos siguen siendo gratis y tus códigos seguirán funcionando si alguna vez cancelas. <link>Nuestra garantía</link>",
       "comparePlansAndPrices": "Comparar planes y precios",
       "maybeLater": "Quizá más tarde",
@@ -222,8 +227,14 @@
     "checkoutButtons": {
       "month": "{plan} · {price} al mes",
       "year": "{plan} · {price} al año",
+      "yearSave": "{price} al año",
+      "savePercent": "Ahorra un {percent, number}%",
+      "saleMonth": "{price} al mes",
+      "saleYear": "{price} al año",
       "monthNoPrice": "{plan} mensual",
       "yearNoPrice": "{plan} anual",
+      "winter30Badge": "{code} · {percent, number}% de descuento en el primer ciclo",
+      "winter30Note": "Solo el primer ciclo de facturación, hasta el 31 de diciembre de 2026.",
       "note": "El pago se realiza en Polar; pueden añadirse impuestos locales. Cancela cuando quieras.",
       "switchTo": "Cambiar a {plan}",
       "openPortal": "Abrir portal",
@@ -246,14 +257,20 @@
         "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
         "failed": "No se abrió el pago. Inténtalo de nuevo en un momento."
       },
+      "intent": {
+        "codeCreated": "Has creado {used, number} de {limit, number} códigos dinámicos en tu cuenta Gratis. Prueba Pro gratis durante 14 días, sin tarjeta.",
+        "pagePublished": "Tu página ya está activa. Una cuenta Gratis incluye 1 página alojada. Prueba Pro gratis durante 14 días, sin tarjeta, para tener páginas ilimitadas.",
+        "nearLimit": "Estás cerca de un límite de tu cuenta Gratis. Prueba Pro gratis durante 14 días, sin tarjeta."
+      },
       "preview": {
-        "note": "No necesitas tarjeta y no se cobra nada cuando termina.",
+        "note": "No necesitas tarjeta y no se cobra nada cuando termine. Si después continúas con Pro, son {month} al mes o {year} al año.",
+        "noteNoPrice": "No necesitas tarjeta y no se cobra nada cuando termine. Si después continúas con Pro, son $7 al mes o $69 al año.",
         "whenItEnds": "Cuando termine la vista previa pasarás a Gratis y tus códigos seguirán redirigiendo; los códigos que superen el límite de Gratis quedan congelados hasta que actualices o elijas cuáles conservar: siguen registrando escaneos, y para ver esos escaneos necesitas actualizar. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la vista previa.",
         "started": "Tu prueba de Pro está activa hasta el {date}.",
         "errors": {
           "alreadyUsed": "Ya usaste tu prueba de Pro.",
           "notEligible": "La prueba de Pro es para cuentas que nunca han tenido una suscripción.",
-          "notAtLimit": "La vista previa de Pro empieza cuando un espacio de trabajo por el que pagas alcanza su límite de códigos QR dinámicos. Ninguno lo ha alcanzado, así que no se inició nada.",
+          "notAtLimit": "La prueba de Pro empieza cuando tu cuenta Gratis alcanza su límite de códigos QR dinámicos. Aún no lo ha alcanzado, así que no se inició nada.",
           "unavailable": "La prueba de Pro no está disponible aquí en este momento.",
           "signIn": "Inicia sesión para empezar una prueba de Pro.",
           "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
@@ -306,6 +323,7 @@
       "typeWifi": "Wi-Fi",
       "typeVcard": "vCard",
       "typePdf": "PDF",
+      "teams": "Agencias y equipos",
       "enterprise": "Empresas",
       "agencies": "Agencias",
       "openSource": "Código abierto",
@@ -372,6 +390,7 @@
     "banner": {
       "title": "Cookies en QRdx",
       "description": "Contamos las visitas sin cookies; PostHog y el widget de comentarios esperan tu aprobación.",
+      "descriptionWithGoogle": "Contamos las visitas sin cookies; PostHog, Google y el widget de comentarios esperan tu consentimiento.",
       "privacyPolicy": "Política de privacidad"
     },
     "actions": {
@@ -400,6 +419,10 @@
       "measurement": {
         "title": "Analítica",
         "description": "Mide qué páginas y funciones se usan, para saber qué mejorar. El recuento de visitas sin cookies (Umami) funciona sin esto."
+      },
+      "marketing": {
+        "title": "Marketing",
+        "description": "Avisa a Google Ads cuando una visita procedente de uno de nuestros anuncios termina en un registro o una compra, para saber qué anuncios funcionan. Nunca se usa para mostrarte anuncios."
       }
     },
     "settingsButton": "Ajustes de cookies"
@@ -675,6 +698,11 @@
       "payment": "Pago",
       "gs1": "Datos de producto GS1",
       "product": "Código de producto",
+      "esim": "eSIM",
+      "otp": "Cuenta 2FA",
+      "matter": "Dispositivo Matter",
+      "dpp": "Wi-Fi Easy Connect",
+      "audio": "Emisión de audio Bluetooth",
       "text": "Texto"
     },
     "main": {
@@ -822,7 +850,43 @@
       "wifiEnterpriseNote": "Esta es una red empresarial: los teléfonos se conectan con un nombre de usuario y una contraseña, no desde esta página. Abre los ajustes de Wi-Fi, elige «{ssid}» e introduce estos datos. Copia la contraseña desde aquí.",
       "nameReading": "Lectura del nombre",
       "nickname": "Apodo",
-      "birthday": "Cumpleaños"
+      "birthday": "Cumpleaños",
+      "smdpAddress": "Dirección SM-DP+",
+      "matchingId": "ID de coincidencia",
+      "smdpOid": "OID de SM-DP+",
+      "confirmationCode": "Código de confirmación",
+      "confirmationCodeAsked": "Se pide durante la descarga",
+      "esimHow": "Para instalar el plan, añade una eSIM en los ajustes de red móvil de tu teléfono y escanea este código allí.",
+      "copyActivationCode": "Copiar código de activación",
+      "service": "Servicio",
+      "account": "Cuenta",
+      "otpCodes": "Códigos",
+      "otpTimed": "{digits} dígitos, uno nuevo cada {period} segundos ({algorithm})",
+      "otpCounted": "{digits} dígitos, basado en contador desde {counter} ({algorithm})",
+      "otpHow": "Escanea este código con tu app de autenticación para añadir la cuenta. La clave secreta no se muestra aquí.",
+      "vendorProduct": "Fabricante y producto",
+      "discriminator": "Discriminador",
+      "foundOver": "Encontrado por",
+      "manualCode": "Código de vinculación manual",
+      "matterHow": "Añade el dispositivo con tu app de hogar inteligente: escanea este código allí o escribe el código de vinculación manual.",
+      "copyManualCode": "Copiar código vinculación",
+      "macAddress": "Dirección MAC",
+      "channels": "Canales",
+      "information": "Información",
+      "dppVersion": "Versión",
+      "ipAddress": "Dirección IP",
+      "publicKey": "Clave pública",
+      "dppHow": "Un teléfono o router compatible con Wi-Fi Easy Connect escanea este código para enviar al dispositivo los datos de tu Wi-Fi.",
+      "broadcastName": "Nombre de emisión",
+      "broadcastCode": "Código de emisión",
+      "transmitter": "Transmisor",
+      "broadcastId": "ID de emisión",
+      "quality": "Calidad",
+      "audioHow": "Los teléfonos y dispositivos auditivos compatibles con las emisiones Bluetooth LE Audio se unen a la transmisión desde este código.",
+      "ipNetwork": "Red IP",
+      "qualityStandard": "Estándar",
+      "qualityHigh": "Alta",
+      "notSavedCredential": "No se guarda en tu historial de escaneos: es una credencial."
     },
     "link": {
       "verdicts": {
@@ -857,6 +921,7 @@
       "checking": "Comprobando adónde lleva este enlace…",
       "checkingBody": "Seguimos las redirecciones y comprobamos la dirección. No se abre nada hasta que tú lo decidas.",
       "passwordHidden": "El destino permanece oculto hasta que introduzcas la contraseña del código.",
+      "gatedHidden": "El destino permanece oculto hasta que respondas a la pregunta de edad o al aviso del código.",
       "endsUpAt": "Termina en",
       "redirects": "{count, plural, one {# redirección} other {# redirecciones}}",
       "redirectsIncomplete": "{count, plural, one {# redirección} other {# redirecciones}} (sin seguir hasta el final)",
@@ -946,6 +1011,24 @@
       "waiting": "Esperando a tu navegador…",
       "opening": "Gracias. Abriendo la página…",
       "locating": "Obteniendo tu ubicación…"
+    },
+    "ageGate": {
+      "noticeTitle": "Antes de continuar",
+      "ageTitle": "¿Tienes {age, number} años o más?",
+      "ageIntro": "Debes tener {age, number} años o más para abrir esto.",
+      "question": "¿Tienes {age, number} años o más?",
+      "yes": "Sí, tengo {age, number} años o más",
+      "no": "No",
+      "birthDate": "Fecha de nacimiento",
+      "birthDateHint": "Tu edad se calcula en este dispositivo. Tu fecha de nacimiento no se envía ni se guarda.",
+      "birthDateInvalid": "Introduce tu fecha de nacimiento.",
+      "continue": "Continuar",
+      "leave": "Salir",
+      "agree": "Acepto",
+      "agreeMissing": "Marca la casilla para continuar.",
+      "tooManyAttempts": "Demasiados intentos. Espera un minuto e inténtalo de nuevo.",
+      "unavailableTitle": "Este contenido no está disponible",
+      "unavailableMessage": "El propietario de este código QR limita quién puede abrirlo."
     },
     "hosted": {
       "notFoundTitle": "Página no encontrada",
@@ -1640,6 +1723,7 @@
     "aiArtStudio": {
       "linkOrText": "Enlace o texto",
       "shorterContentMeansFewerLarger": "Un contenido más corto significa módulos más grandes y menos numerosos: un arte más limpio y escaneos más fiables.",
+      "noArtForSecrets": "Las claves 2FA y los códigos eSIM no se pueden convertir en arte: se enviarían a los servidores de QRdx. Créalos en el editor, donde se quedan en tu navegador.",
       "style": "Estilo",
       "variations": "Variaciones",
       "eachVariationIsItsOwn": "Cada variación es una imagen independiente y usa 1 crédito. Cada imagen se verifica para comprobar que se escanea antes de que la veas, y se elige la mejor para ti.",
@@ -1776,9 +1860,9 @@
         "scale": "Escala",
         "transparentBackground": "Fondo transparente",
         "makeManyFromACsv": "Crea muchos desde un CSV con este estilo",
-        "nudgeDynamic": "¿Necesitas cambiar el enlace después de imprimir o contar escaneos? Hazlo dinámico con una cuenta gratuita y vuelve a descargarlo. Seguirá funcionando pase lo que pase con tu plan.",
-        "nudgeDynamicCta": "Hazlo dinámico",
-        "nudgeSave": "Guarda este diseño en una cuenta gratuita y úsalo en cualquier dispositivo.",
+        "nudgeDynamic": "Tu descarga es gratis, sin marca de agua. Una cuenta gratuita puede guardar este diseño y convertirlo en un código QR dinámico que puedes editar y rastrear. Gratis incluye {dynamic, number} códigos QR dinámicos, {pages, plural, one {# página alojada} other {# páginas alojadas}} y códigos QR estáticos ilimitados.",
+        "nudgeDynamicCta": "Guardar y rastrear escaneos",
+        "nudgeSave": "Tu descarga es gratis, sin marca de agua. Una cuenta gratuita guarda este diseño en todos tus dispositivos. Gratis incluye {dynamic, number} códigos QR dinámicos, {pages, plural, one {# página alojada} other {# páginas alojadas}} y códigos QR estáticos ilimitados.",
         "nudgeSaveCta": "Guardar diseño",
         "scannedFromAbout": "Se escanea desde unos",
         "setsTheCodeWidthBelow": "Define el ancho del código abajo.",
@@ -2281,6 +2365,7 @@
         "addYourContentFirstAi": "Primero añade tu contenido: el arte con IA pinta el código que estás editando.",
         "addContent": "Añadir contenido",
         "aiArtFitsUpTo": "El arte con IA admite hasta {ART_TEXT_MAX_LENGTH, number} caracteres y este código tiene {length, number}. Un enlace más corto, o el enlace corto de un código dinámico, sí cabe.",
+        "aiArtSkipsSecrets": "El arte con IA no está disponible para claves 2FA ni códigos eSIM: pintar uno enviaría el código a los servidores de QRdx. Crea el código sin arte; se dibuja en tu navegador.",
         "encodesYourDynamicLinkValue": "Codifica tu enlace dinámico <span>{value}</span>, así puedes cambiar a dónde apunta después de imprimirlo.",
         "encodesValueFixedOncePrinted": "Codifica <span>{value}</span>, que queda fijo una vez impreso. Hazlo dinámico en Contenido para cambiarlo más adelante.",
         "encodesYourLabelDetailsFixed": "Codifica los datos de tu {label}, que quedan fijos una vez impreso.",
@@ -3066,7 +3151,80 @@
           "kpghiva": "Ubicación",
           "kv2raw1": "Sala 3, Calle Mayor 1, Springfield",
           "khkxto5": "Las puertas abren a las 7. Trae a un amigo.",
-          "k1wxsxh4": "Página web"
+          "k1wxsxh4": "Página web",
+          "kkjh6l1": "Dirección SM-DP+",
+          "kirrpm5": "El servidor que tu operador indica en los datos de su eSIM.",
+          "k18kt80j": "ID coincidente",
+          "k2ypp1": "Letras mayúsculas, dígitos y guiones. Algunos operadores lo dejan vacío.",
+          "kg9n4at": "OID de SM-DP+",
+          "k1mnont9": "Opcional, como 1.3.6.1.4.1.31746",
+          "k1uej138": "Pedir un código de confirmación",
+          "k1c36jdi": "Actívalo cuando el operador te dé uno: el teléfono lo pide mientras descarga el plan. El código en sí no está en el código QR.",
+          "k1ydmsee": "Código de activación",
+          "k195kd6a": "El código completo, que empieza por LPA:1$ o 1$.",
+          "k1j2ormv": "Nombre de servicio",
+          "kx5zz2d": "Bloom Café",
+          "k16x4x6z": "Se muestra en la app de autenticación sobre la cuenta.",
+          "k69n973": "Nombre de cuenta",
+          "kjqne62": "Clave secreta",
+          "kxaibmz": "Base32 (de la A a la Z, del 2 al 7), de la página de configuración de 2FA del servicio.",
+          "k66iuc5": "Crear clave nueva",
+          "k1mqb2rf": "Cambio de códigos",
+          "k10ub2nt": "Cada pocos segundos (TOTP)",
+          "k10xioo": "Cada vez que se usa uno (HOTP)",
+          "k16iyz9m": "Algoritmo",
+          "k1t4xr33": "Dígitos",
+          "k1llv3ly": "Segundos por código",
+          "kyh2w6c": "Mantén SHA1, 6 dígitos y 30 segundos salvo que el servicio indique otra cosa: algunas apps no leen nada más.",
+          "k1pkai2l": "Contador inicial",
+          "k1kl9c7c": "ID de proveedor (hex)",
+          "k13fdrn9": "ID de producto (hex)",
+          "ksuwrij": "Discriminador",
+          "kt2tg5m": "Código de configuración",
+          "k1b9rrb0": "El emparejamiento empieza",
+          "kdksbs5": "Al encender el dispositivo",
+          "kzc9ub6": "Tras una acción en el dispositivo, como pulsar un botón",
+          "kddjl3u": "Según las instrucciones del fabricante",
+          "k1y5jqxo": "Se encuentra por Bluetooth LE",
+          "k1yshdp1": "Se encuentra a través de su propio punto de acceso Wi-Fi",
+          "kszizsx": "Ya está en la red",
+          "kd9fd7r": "Usa los datos propios del dispositivo, de su etiqueta o de su fabricante: un código con otros valores no se emparejará.",
+          "k1huz7cf": "Código de config.",
+          "k15w69m": "El texto MT: que contiene el código QR de un dispositivo. El código manual de 11 dígitos no puede convertirse en un código QR: omite parte de los datos del dispositivo.",
+          "k1iyoq33": "Clave pública (K)",
+          "k115llb1": "Base64, del dispositivo o de su fabricante. Solo el dispositivo guarda la clave privada correspondiente.",
+          "k1hlpex6": "Dirección MAC (M)",
+          "k7l214x": "Canales (C)",
+          "k12qnjhj": "Clase/canal en el que escucha: 81/1 es el canal 1 de 2.4 GHz.",
+          "k8z8vsn": "Información (I)",
+          "k1i7cejz": "Por ejemplo, el número de serie",
+          "k1cvi8ou": "Versión (V)",
+          "k56jsa2": "1, 2 o 3",
+          "k138oufj": "Dirección IP (H)",
+          "k1388561": "URI de DPP",
+          "kibb7yw": "La URI completa, desde DPP: hasta el ;; final",
+          "k1selpo7": "Nombre de emisión",
+          "k2m8945": "Bloom Café TV",
+          "kj5nww": "De 4 a 32 caracteres, tal como el transmisor nombra su emisión.",
+          "keua57d": "Código de emisión",
+          "k16yesga": "Solo para una emisión protegida",
+          "k1kvbe8a": "La contraseña de la transmisión, de 4 a 16 caracteres. Cualquiera que escanee el código puede escucharla.",
+          "krkj15g": "Dirección del transmisor",
+          "k16cqeau": "Opcional. Solo una dirección pública o aleatoria estática: otros tipos cambian.",
+          "k13g41t": "Tipo de dirección",
+          "k1kufgkg": "Pública",
+          "k1jlbf9g": "Aleatoria estática",
+          "k5giiy9": "ID de difusión",
+          "kv2pfqo": "Opcional, 6 dígitos hex.",
+          "k1y1wqz8": "Transmisión de calidad estándar",
+          "kepthx7": "Transmisión de alta calidad",
+          "k7fm5jx": "Cómo introducirlo",
+          "k1mbfpzg": "Introduce los datos",
+          "k1rpydlq": "Pega un código de activación",
+          "k1lker6s": "Introduce los datos del dispositivo",
+          "kr7wk2z": "Pega un código de configuración",
+          "k1vcei5v": "Introduce los campos",
+          "k1stfdsd": "Pega un URI de DPP"
         }
       },
       "contactForms": {
@@ -3075,6 +3233,14 @@
       "calendarEventForm": {
         "note": "Al hacer el escaneo, se ofrece añadir el evento al calendario del teléfono. El evento se escribe en el propio código, así que una nueva hora o un nuevo lugar requieren un código nuevo.",
         "longEvent": "Tanto texto genera un código denso que hay que imprimir más grande para poder escanearlo. Una descripción más corta facilita el escaneo."
+      },
+      "deviceForms": {
+        "staysInBrowser": "Se genera en tu navegador y nunca se envía a QRdx.",
+        "esimNote": "Los teléfonos con eSIM lo escanean en los ajustes de red móvil para descargar el plan. La mayoría de los códigos de activación funcionan una sola vez, así que imprime uno por teléfono.",
+        "totpNote": "Al escanearlo con una app de autenticación se añade la cuenta. Cualquiera que escanee el código puede generar sus códigos de inicio de sesión: compártelo solo con el titular de la cuenta.",
+        "matterNote": "Las apps de hogar inteligente compatibles con Matter lo escanean para añadir el dispositivo. Los fabricantes lo imprimen en el dispositivo; crear uno aquí sirve cuando esa etiqueta se pierde o se desgasta.",
+        "wifiDppNote": "Los códigos de Wi-Fi Easy Connect suelen venir con el dispositivo, impresos en él o mostrados en su pantalla, porque contienen su clave pública. Crear uno ayuda a reimprimir una etiqueta dañada o a etiquetar dispositivos a partir de una lista de sus URI. Un teléfono o router compatible con Easy Connect lo escanea para enviar al dispositivo los datos de tu Wi-Fi.",
+        "bluetoothAudioNote": "Los teléfonos y dispositivos auditivos compatibles con las transmisiones Bluetooth LE Audio lo escanean para unirse a la transmisión. Introduce el nombre y el código exactamente como los define el transmisor."
       },
       "swissQrBill": {
         "designApplied": "Las directrices de QR-bill de SIX piden corrección de errores M, puntos negros sobre fondo blanco, nada impreso alrededor del código y la cruz suiza en el centro, así que este diseño las aplica. Los puntos y los ojos pueden tener cualquier forma; si el diseño cambia el resto, esta nota ofrece restaurarlo. Imprime el código en sí, sin su margen, a 46 × 46 mm con 5 mm de blanco alrededor.",
@@ -4453,7 +4619,9 @@
       "typePage": "Página",
       "typeKit": "Kit",
       "typeCollection": "Colección",
-      "typeCollectionCount": "Colección · {count, number}"
+      "typeCollectionCount": "Colección · {count, number}",
+      "typeReadyArt": "Arte con IA listo para usar",
+      "readyMade": "Listo para usar"
     },
     "itemPreviews": {
       "onATableTent": "En un display de mesa",
@@ -6306,7 +6474,8 @@
             "hasPassword": "Contraseña",
             "routing": "Reglas de redirección",
             "utm": "Parámetros UTM",
-            "pixels": "Píxeles de seguimiento"
+            "pixels": "Píxeles de seguimiento",
+            "ageGate": "Control de edad"
           },
           "empty": {
             "title": "sin título",
@@ -6741,6 +6910,11 @@
               "blurb": "Fechas de inicio y fin",
               "summary": "Una programación activa y desactiva el código en las fechas que elijas."
             },
+            "gate": {
+              "label": "Control de edad",
+              "blurb": "Verificación de edad o aviso",
+              "summary": "Un control de edad pregunta la edad a los visitantes, o les pide aceptar un aviso, antes de que se abra el código."
+            },
             "pixels": {
               "label": "Píxeles",
               "blurb": "Carga tus píxeles de anuncios",
@@ -6996,7 +7170,9 @@
           "codesKeepTheDomainThey": "Los códigos conservan el dominio que ya usan.",
           "manageDomainsOnTheDomains": "Gestiona los dominios en la página <link>Dominios</link>.",
           "movingCodesToACustom": "Mover códigos a un dominio personalizado requiere {value}. ",
-          "yourPlanDoesntIncludeCustom": "Tu plan no incluye dominios personalizados. "
+          "yourPlanDoesntIncludeCustom": "Tu plan no incluye dominios personalizados. ",
+          "useOwnDomain": "Usa tu propio dominio ({plan})",
+          "upgradeForDomains": "Mejora a {plan}"
         },
         "folderDialogs": {
           "foldersOnlyOrganizeYourList": "Las carpetas solo organizan tu lista. Mover un código nunca cambia su enlace.",
@@ -7467,6 +7643,92 @@
         "useOrganizeAction": {
           "upgrade": "Mejorar plan",
           "undo": "Deshacer"
+        },
+        "linkPreviewPanel": {
+          "linkPreview": "Vista previa del enlace",
+          "chooseTheCardChatApps": "Elige la tarjeta que las apps de chat y redes sociales muestran cuando alguien comparte el enlace corto de este código. Si lo dejas vacío, mostrarán la vista previa propia del destino. <link>Cómo funcionan las vistas previas de enlaces</link>",
+          "title": "Título",
+          "description": "Descripción",
+          "image": "Imagen",
+          "upload": "Subir",
+          "imageHint": "Un enlace https:// completo. Una imagen JPEG o PNG de 1200×630 funciona mejor en la mayoría de las apps.",
+          "imageNeedsHttps": "La imagen necesita un enlace https:// completo.",
+          "save": "Guardar vista previa",
+          "remove": "Quitar vista previa",
+          "previewSaved": "Vista previa del enlace guardada",
+          "previewRemoved": "Vista previa del enlace eliminada",
+          "howItLooks": "Así se ve un enlace compartido",
+          "yourShortLink": "Tu enlace corto",
+          "noPreviewTitle": "Aún sin vista previa",
+          "noPreviewDescription": "Las apps muestran el título, la descripción y la imagen propios del destino.",
+          "peopleStillGoStraight": "Solo los bots de vista previa de las apps ven esta tarjeta. Quienes tocan o escanean el enlace siguen yendo directamente a su destino y sus visitas se cuentan como antes; las de los bots no.",
+          "appsKeepCards": "Cada app conserva durante un tiempo la tarjeta que obtuvo, así que un cambio puede tardar horas en verse en los enlaces compartidos antes. La tarjeta de un código protegido con contraseña nunca muestra su destino; los códigos pausados o finalizados no muestran tarjeta."
+        },
+        "ageGateCard": {
+          "title": "Control de edad",
+          "shown": "Mostrado",
+          "shownHint": "Escaneos que vieron la pantalla",
+          "passed": "Superado",
+          "passedHint": "Continuaron al destino",
+          "declined": "Rechazado",
+          "declinedHint": "Menores, o decidieron salir",
+          "privacy": "Solo se guardan estos recuentos: sin respuestas, fechas de nacimiento ni datos de los visitantes. Los bots no se cuentan."
+        },
+        "ageGatePanel": {
+          "title": "Control de edad",
+          "description": "Una pantalla antes de que se abra el código: una pregunta sobre la edad, un aviso que aceptar, o ambos. Todos los escaneos la muestran; no se guarda nada en el navegador del visitante.",
+          "onPlan": "El control de edad está en {plan}.",
+          "onPaidPlan": "El control de edad está en los planes de pago.",
+          "keepsWorking": "Tu control actual sigue funcionando.",
+          "age": "Preguntar la edad",
+          "ageDescription": "Los visitantes confirman que tienen edad suficiente antes de continuar.",
+          "minimum": "Edad mínima",
+          "minimumHint": "18, 21 o cualquier número entero de {min, number} a {max, number}.",
+          "agePlus": "{age, number}+",
+          "answer": "Cómo responden",
+          "yesNo": "Sí o No",
+          "birthDate": "Fecha de nacimiento",
+          "yesNoHint": "Dos botones: \"Sí, tengo 18 años o más\" y \"No\".",
+          "birthDateHint": "La edad se calcula en su navegador; la fecha no se envía ni se guarda. Los navegadores sin JavaScript reciben Sí o No.",
+          "underAge": "Enlace para menores",
+          "underAgeHint": "Adónde van las personas menores de la edad mínima (https://). Vacío: una pantalla sencilla con \"Este contenido no está disponible\".",
+          "notice": "Mostrar un aviso",
+          "noticeDescription": "Tus propias palabras, que los visitantes aceptan antes de continuar.",
+          "noticeTitle": "Título",
+          "message": "Aviso",
+          "messageHint": "Texto sin formato, hasta {max, number} caracteres. Se conservan los saltos de línea.",
+          "checkbox": "Pedir que marquen una casilla",
+          "checkboxDescription": "No pueden continuar hasta que la marquen.",
+          "checkboxLabel": "Texto de la casilla",
+          "continueLabel": "Botón de continuar",
+          "leave": "Añadir un botón de salida",
+          "leaveDescription": "Un segundo botón que envía a los visitantes a otro sitio.",
+          "leaveLabel": "Texto del botón de salida",
+          "leaveUrl": "Enlace del botón de salida",
+          "logo": "Logotipo",
+          "logoHint": "Una imagen que se muestra en la parte superior de la pantalla: un enlace https:// completo, o sube una (se guarda en los archivos de tu espacio de trabajo, con los mismos límites de tamaño y tipo).",
+          "upload": "Subir",
+          "limits": "La pregunta de edad es una autodeclaración, no una verificación de edad ni de identidad, y por sí sola no hace que un código cumpla ninguna ley ni norma de plataforma. Solo se guardan recuentos: mostrados, superados y rechazados.",
+          "remove": "Quitar la barrera",
+          "save": "Guardar barrera",
+          "saving": "Guardando…",
+          "saved": "Barrera de edad guardada",
+          "savedHeld": "Guardado. El código queda retenido para una revisión de seguridad de su nuevo enlace.",
+          "preview": {
+            "caption": "En un móvil",
+            "noticeTitle": "Antes de continuar",
+            "ageTitle": "¿Tienes {age, number} años o más?",
+            "ageIntro": "Debes tener {age, number} años o más para abrir esto.",
+            "question": "¿Tienes {age, number} años o más?",
+            "yes": "Sí, tengo {age, number} años o más",
+            "no": "No",
+            "continue": "Continuar",
+            "leave": "Salir",
+            "agree": "Acepto",
+            "birthDate": "Fecha de nacimiento",
+            "datePlaceholder": "dd / mm / aaaa",
+            "messagePlaceholder": "Tu aviso aparece aquí."
+          }
         }
       },
       "files": {
@@ -7529,6 +7791,127 @@
           "couldntLoadMoreFiles": "No se pudieron cargar más archivos. Inténtalo de nuevo.",
           "allFilesShown": "Esos son todos los archivos.",
           "blockedFilesArentServed": "Los archivos bloqueados no se sirven en ningún sitio. O no superaron nuestras comprobaciones de subida o se eliminaron tras una denuncia. Puedes borrarlos para liberar espacio."
+        }
+      },
+      "health": {
+        "page": {
+          "title": "Estado",
+          "description": "Códigos activos que no funcionarán para quien los escanee, empezando por los más graves y más escaneados."
+        },
+        "summary": {
+          "healthy": "Códigos sanos",
+          "healthyOf": "{healthy, number} de {codes, plural, one {# código activo} other {# códigos activos}}",
+          "severities": {
+            "critical": "Crítico",
+            "warning": "Advertencia",
+            "review": "Revisar"
+          },
+          "severityHints": {
+            "critical": "Quien escanea recibe ahora un error o la alternativa",
+            "warning": "Fallará pronto, o puede que ya esté roto",
+            "review": "Conviene revisarlo; puede ser intencionado"
+          }
+        },
+        "destinations": {
+          "lastChecked": "Los destinos se comprobaron por última vez {when}. Cada uno se comprueba aproximadamente una vez al día.",
+          "notYet": "Aún no se han comprobado los destinos. Cada uno se comprueba aproximadamente una vez al día.",
+          "unchecked": "{count, plural, one {# destino está esperando} other {# destinos están esperando}} una primera comprobación.",
+          "unavailable": "Las comprobaciones de destinos empiezan cuando se actualiza la base de datos de este servidor. Las demás comprobaciones ya funcionan."
+        },
+        "checkNow": {
+          "button": "Comprobar ahora",
+          "checking": "Comprobando…",
+          "done": "{checked, plural, =0 {No había nada pendiente de comprobar.} one {Se comprobó # destino.} other {Se comprobaron # destinos.}}",
+          "doneQueued": "{checked, plural, =0 {La comprobación se ha iniciado.} one {Se comprobó # destino.} other {Se comprobaron # destinos.}} El resto continúa en unos minutos.",
+          "rateLimited": "Los destinos ya se comprobaron varias veces esta hora. Inténtalo de nuevo más tarde.",
+          "forbidden": "Solo los miembros que pueden editar códigos pueden iniciar una comprobación.",
+          "failed": "La comprobación no se ejecutó. Inténtalo de nuevo en un minuto."
+        },
+        "filters": {
+          "filter": "Filtrar",
+          "issue": "Problema",
+          "severity": "Gravedad",
+          "folder": "Carpeta",
+          "tag": "Etiqueta",
+          "anyIssue": "Todos los problemas",
+          "anySeverity": "Todas las gravedades",
+          "anyFolder": "Todas las carpetas",
+          "noFolder": "Sin carpeta",
+          "anyTag": "Todas las etiquetas",
+          "noTagsYet": "Aún no hay etiquetas",
+          "removeFilter": "Quitar filtro",
+          "clearAll": "Borrar todo"
+        },
+        "types": {
+          "destination": "Destino",
+          "domain": "Dominio propio",
+          "page": "Página alojada",
+          "schedule": "Programación",
+          "scan-limit": "Límite de escaneos",
+          "traffic": "Escaneos detenidos"
+        },
+        "reasons": {
+          "not-found": "La página de destino no existe ({status, number}).",
+          "client-error": "El destino responde con un error ({status, number}).",
+          "server-error": "El servidor del destino falla ({status, number}).",
+          "dns": "El nombre de dominio del destino no se resuelve.",
+          "tls": "La conexión segura del destino falla.",
+          "timeout": "El destino no responde a tiempo.",
+          "network": "No se puede acceder al destino.",
+          "redirect-loop": "El destino redirige en bucle.",
+          "bad-redirect": "El destino redirige a una dirección no válida.",
+          "refused": "El destino rechazó la comprobación ({status, number}). Es posible que la gente aún pueda entrar.",
+          "not-checkable": "El destino es una dirección privada, usa un puerto poco habitual o incluye una contraseña, así que no se comprueba.",
+          "long-chain": "El destino redirige {max, number} veces o más, y la comprobación se detiene ahí.",
+          "qrdx-code-off": "El destino es un código QRdx eliminado, archivado o desactivado.",
+          "qrdx-code-ended": "El destino es un código QRdx cuya programación o límite de escaneos terminó.",
+          "domain-unverified": "{domain} no está verificado, y el enlace de este código solo funciona en él.",
+          "domain-not-pointing": "{domain} no apuntaba a QRdx en su última comprobación.",
+          "page-missing": "La página del código se eliminó.",
+          "page-unreadable": "La página del código no se puede mostrar: su contenido guardado no se carga.",
+          "page-not-published": "La página del código nunca se publicó. Los escaneos muestran “Esta página aún no está lista”.",
+          "not-started": "Empieza {at}, pero la gente ya lo escanea.",
+          "expired": "Terminó {at}, pero la gente todavía lo escanea.",
+          "expiring": "Termina {at}, y la gente todavía lo escanea.",
+          "limit-reached": "Alcanzó su límite de escaneos ({used, number} de {limit, number}), pero la gente todavía lo escanea.",
+          "limit-near": "{used, number} de sus {limit, number} escaneos usados.",
+          "scans-stopped": "Sin escaneos en los últimos 7 días, tras {before, number} en las 4 semanas anteriores."
+        },
+        "meta": {
+          "landsOn": "Lleva a {host}",
+          "checked": "Comprobado {when}",
+          "failures": "{count, plural, one {Falló una vez} other {Falló en # comprobaciones seguidas}}"
+        },
+        "fixes": {
+          "edit-destination": "Editar destino",
+          "edit-code": "Editar código",
+          "edit-schedule": "Editar programación",
+          "edit-limit": "Editar límite de escaneos",
+          "publish-page": "Publicar página",
+          "open-page": "Abrir página",
+          "verify-domain": "Comprobar dominio",
+          "view-analytics": "Ver escaneos"
+        },
+        "list": {
+          "issues": "Problemas",
+          "issueCount": "{count, plural, one {# problema} other {# problemas}}",
+          "scans30d": "{count, plural, one {<b>#</b> escaneo} other {<b>#</b> escaneos}} en 30 días",
+          "scansLocked": "Los escaneos requieren un plan superior",
+          "scansLockedTitle": "Congelado por superar el límite de Gratis: sus escaneos se registran y podrás verlos después de actualizar tu plan."
+        },
+        "paused": {
+          "title": "En pausa",
+          "description": "En pausa por tu equipo: los escaneos van a la URL alternativa o a una página neutra de «pausa». No se cuentan como problemas.",
+          "open": "Abrir código"
+        },
+        "empty": {
+          "healthyTitle": "Todos los códigos activos funcionan",
+          "healthyBody": "No hay problemas en {count, plural, one {tu # código activo} other {tus # códigos activos}}. Los destinos se vuelven a comprobar cada día de forma automática.",
+          "noCodesTitle": "Aún no hay códigos activos",
+          "noCodesBody": "El estado se comprueba en tus códigos dinámicos en cuanto tengas alguno.",
+          "noCodesAction": "Ir a códigos",
+          "noMatchTitle": "Ningún problema coincide con estos filtros",
+          "noMatchBody": "Borra los filtros para ver todos los problemas."
         }
       },
       "loading": {
@@ -7643,7 +8026,7 @@
           "editPage": "Editar página",
           "shortLinkCopied": "Enlace corto copiado",
           "couldntCopyTheLink": "No se pudo copiar el enlace",
-          "meterNote": "Las páginas Gratis y Pro muestran un pequeño pie de página «Made with QRdx»; Business lo elimina. Las páginas existentes siguen funcionando en todos los planes."
+          "meterNote": "Las páginas Gratis muestran un pequeño pie de página «Made with QRdx»; Pro y Business lo quitan. Las páginas existentes siguen funcionando en todos los planes."
         },
         "pagesSelection": {
           "countSelected": "{count, number} seleccionados",
@@ -7674,11 +8057,11 @@
         },
         "brandingSection": {
           "title": "Marca",
-          "footerLabel": "Sin pie de QRdx (Business)",
+          "footerLabel": "Sin pie de página de QRdx (Pro y Business)",
           "footerHintOff": "Tu página no tiene el pie de QRdx.",
-          "footerHintBadge": "Las páginas Gratis y Pro muestran un pequeño enlace «Made with QRdx» al final.",
+          "footerHintBadge": "Las páginas Gratis muestran un pequeño enlace «Made with QRdx» al final. Pro y Business lo quitan.",
           "footerHintKept": "Se mantiene en tu plan Pro: tu suscripción empezó antes de que esto pasara a formar parte de Business.",
-          "removeFooter": "Quita el pie con Business"
+          "removeFooter": "Quita el pie con Pro"
         },
         "whiteLabel": {
           "label": "Marca blanca (Business)",
@@ -8711,7 +9094,8 @@
               "title": "Prueba Pro",
               "endsOn": "Termina el {date}.",
               "whenItEnds": "Cuando termine, tus códigos seguirán redirigiendo y lo nuevo volverá a contar para los límites del plan Gratis. Si al terminar tienes más códigos activos de los que incluye Gratis, solo ese número seguirá siendo editable, con sus analíticas, y el resto quedará congelado, como cuando termina un plan de pago: seguirán registrando escaneos, y para ver esos escaneos hace falta mejorar de plan. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba.",
-              "buyToKeep": "Para conservar Pro después, cómpralo aquí."
+              "buyToKeep": "Para conservar Pro después, cómpralo aquí.",
+              "endsInDays": "{days, plural, one {Queda # día} other {Quedan # días}}: termina el {date}."
             },
             "teamPlan": "El plan de este espacio de trabajo procede de la suscripción de un propietario o de un miembro de facturación.",
             "askToUpgrade": "Pide a un propietario del espacio de trabajo o a un miembro de facturación que mejore el plan.",
@@ -8837,12 +9221,16 @@
         "codeLiveCard": {
           "title": "Tu código está activo",
           "body": "Sigue funcionando en Gratis, sin fecha de fin. Si se va a imprimir para un negocio, Pro añade:",
+          "milestoneTitle": "Tus códigos superan los {count, number} escaneos",
+          "milestoneBody": "Tus códigos impresos reciben escaneos reales. Actualiza a Pro para desbloquear dominios personalizados, alertas de escaneo e historial completo:",
           "customDomain": "Tu propio dominio en el enlace corto",
           "customSlug": "Un final de enlace que eliges tú en vez de uno aleatorio",
           "scanEmails": "Correos en el primer escaneo de un código y en los escaneos {first, number}, {second, number} y {third, number}, además de un resumen semanal",
           "linkControls": "Contraseñas, fechas de inicio y fin, y límites de escaneo",
           "fullHistory": "Consulta todos los escaneos, no solo los del {months, plural, one {último mes} other {últimos # meses}}",
           "price": "Pro cuesta {month} al mes o {year} al año.",
+          "priceSale": "Pro cuesta {saleMonth} al mes o {saleYear} al año en el primer ciclo con WINTER30 (después, {month} al mes o {year} al año).",
+          "upgradeToPro": "Actualizar a Pro",
           "seePro": "Ver Pro",
           "hide": "Ocultar",
           "invite": "O <link>invita a un amigo</link>: cuando haga su primer código dinámico, los dos recibiréis {count, number} más."
@@ -8863,6 +9251,13 @@
           "downloadHint": "El SVG se ve nítido en cualquier tamaño de impresión.",
           "downloadAction": "Descargar",
           "makeFirstCode": "Crea tu primer código dinámico"
+        },
+        "teamInviteCard": {
+          "title": "Invita a tu equipo",
+          "body": "Comparte códigos dinámicos, carpetas y analíticas de escaneos con tu equipo en este espacio de trabajo.",
+          "bodyAfterScan": "Tus códigos QR ya reciben escaneos: invita a tu equipo para compartir analíticas y gestionar los códigos juntos.",
+          "cta": "Invitar al equipo",
+          "hide": "Ocultar"
         },
         "inviteCard": {
           "title": "¿Conoces a alguien que imprime códigos QR?",
@@ -8966,6 +9361,25 @@
           "yourDnsProviderDidntAdd": "Tu proveedor de DNS no agregó los registros",
           "checkingDnsForHostname": "Comprobando DNS de {hostname}...",
           "removedHostname": "Se eliminó {hostname}"
+        },
+        "appLinks": {
+          "appLinks": "Enlaces de app",
+          "onSummary": "Tu app de iOS o Android abre los enlaces de este dominio en los teléfonos que la tienen.",
+          "offSummary": "Haz que tu propia app de iOS o Android abra los enlaces de este dominio.",
+          "setUp": "Configurar",
+          "edit": "Editar",
+          "close": "Cerrar",
+          "whatHappens": "En un teléfono con tu app instalada, al tocar o escanear un enlace que tu app reclama, se abre la app directamente, sin pasar por QRdx, por lo que esa visita no se cuenta como escaneo. Sin la app, el enlace se abre en el navegador y redirige al destino del código como siempre. Para enviar a las personas que no tienen la app a App Store o Google Play, dirige el código a la página de tu tienda. <link>Cómo funcionan los enlaces de app</link>",
+          "appleAppIds": "IDs de app de Apple",
+          "appleAppIdsHint": "Uno por línea: tu Team ID, un punto y después el bundle ID.",
+          "paths": "Rutas que abrir en la app",
+          "pathsHint": "Una por línea; * coincide con cualquier cosa. Vacío: todos los enlaces cortos de este dominio (no las páginas alojadas).",
+          "packageNames": "Nombres de paquete de Android",
+          "packageNamesHint": "Uno por línea, como com.example.app.",
+          "fingerprints": "Huellas del certificado SHA-256",
+          "fingerprintsHint": "Una por línea, de la clave de firma de tu app (Google Play Console, Integridad de la app). Cada paquete de arriba recibe todas.",
+          "save": "Guardar enlaces de app",
+          "saved": "Enlaces de app guardados. Los teléfonos los detectan cuando tu app se instala o se actualiza."
         }
       },
       "team": {
@@ -9305,6 +9719,12 @@
         "backupCodes": "Recibes códigos de respaldo para el día en que no tengas contigo el teléfono o la passkey.",
         "notNow": "Ahora no",
         "setUp": "Configurar verificación en dos pasos"
+      },
+      "proPreviewBanner": {
+        "titleDaysLeft": "Prueba de Pro: {days, plural, one {queda # día} other {quedan # días}}",
+        "titleLastDay": "Prueba de Pro: termina hoy",
+        "body": "No hizo falta tarjeta y no se cobra nada cuando termine el {date}. Mejora a Pro cuando quieras para conservar tus funciones y límites de Pro.",
+        "upgrade": "Mejorar a Pro"
       }
     },
     "workspaces": {
@@ -9559,6 +9979,7 @@
       "formResponses": "Respuestas del formulario",
       "themes": "Temas",
       "analytics": "Analíticas",
+      "health": "Estado",
       "settings": "Ajustes",
       "authorizedApps": "Apps autorizadas",
       "inviteFriends": "Invitar a amigos",

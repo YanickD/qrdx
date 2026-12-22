@@ -3,14 +3,21 @@
 import { isIP } from "node:net";
 import { PRO_PREVIEW_DAYS } from "@repo/config";
 import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
+import type { CountryCode } from "dodopayments/resources/misc";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { recordCheckout } from "@/lib/analytics/checkouts";
 import { hasAnalyticsConsent } from "@/lib/analytics/server";
 import {
+  checkoutBillingProvider,
+  checkoutProductId,
+} from "@/lib/billing-provider";
+import {
   type CheckoutSurface,
   parseCheckoutSurface,
 } from "@/lib/checkout-surface";
+import { dodo } from "@/lib/dodo";
+import { getOrCreateDodoCustomer } from "@/lib/dodo-customer";
 import { baseUrl } from "@/lib/metadata";
 import {
   BILLING_NOT_CONFIGURED_MESSAGE,
@@ -18,11 +25,15 @@ import {
   polar,
 } from "@/lib/polar";
 import { isTrialAlreadyRedeemed } from "@/lib/polar-trial";
-import { type BillingInterval, type PaidPlan, PRICING } from "@/lib/pricing";
+import type { BillingInterval, PaidPlan } from "@/lib/pricing";
 import { getProPreviewState } from "@/lib/pro-preview";
-import { checkoutCurrency } from "@/lib/region";
+import { checkoutCurrency, countryFromHeaders } from "@/lib/region";
 import { getCurrentUser, logError } from "@/lib/shared";
 import { getMyActiveSubscription } from "@/lib/subscription";
+import {
+  polarWinter30DiscountId,
+  winter30DodoCodes,
+} from "@/lib/winter30-checkout";
 import type { CheckoutResult } from "@/types/action-results";
 import { UnauthorizedError } from "@/types/errors";
 import { getOrCreateCustomer } from "./customer";
@@ -43,10 +54,62 @@ const checkoutSchema = z.object({
 const TRIAL_USED =
   "Your account has had a free trial, a Pro preview or a subscription before, so there's no free trial for it. You can still upgrade to Pro.";
 
+/** ISO-3166 alpha-2 the geo header (or the currency fallback) named. */
+function dodoBillingCountry(
+  visitorCountry: string | null,
+  currency: string,
+): CountryCode {
+  if (visitorCountry && /^[A-Z]{2}$/.test(visitorCountry)) {
+    return visitorCountry as CountryCode;
+  }
+  return currency === "inr" ? "IN" : "US";
+}
+
 // Each attempt creates a Polar checkout session.
 const checkoutLimiter = createRateLimiter({
   limiter: slidingWindow(10, "10 m"),
 });
+
+/**
+ * Creates a Polar checkout. If WINTER30's discount id is rejected, retries
+ * without it so a missing sale never blocks the list-price checkout.
+ */
+async function createPolarCheckout(
+  body: Parameters<typeof polar.checkouts.create>[0],
+): Promise<{ id: string; url: string }> {
+  try {
+    return await polar.checkouts.create(body);
+  } catch (error) {
+    if (!body.discount_id) throw error;
+    logError(error as Error, {
+      action: "createCheckout",
+      discount: "WINTER30",
+    });
+    const { discount_id: _discountId, ...withoutDiscount } = body;
+    return await polar.checkouts.create(withoutDiscount);
+  }
+}
+
+/**
+ * Creates a Dodo checkout. If WINTER30 isn't set up there, retries without
+ * the code so a missing sale never blocks the list-price checkout.
+ */
+async function createDodoSession(
+  body: Parameters<typeof dodo.checkoutSessions.create>[0],
+): Promise<{ session_id: string; checkout_url?: string | null }> {
+  try {
+    return await dodo.checkoutSessions.create(body);
+  } catch (error) {
+    if (!body.discount_codes?.length) throw error;
+    logError(error as Error, {
+      action: "createCheckout",
+      provider: "dodo",
+      discount: "WINTER30",
+    });
+    const { discount_codes: _discountCodes, ...withoutDiscount } = body;
+    return await dodo.checkoutSessions.create(withoutDiscount);
+  }
+}
 
 /** The visitor's IP address as the host reports it, or undefined. */
 function visitorIp(requestHeaders: Pick<Headers, "get">): string | undefined {
@@ -91,8 +154,9 @@ export async function createCheckout(input: {
   const surface = parseCheckoutSurface(input.surface);
 
   // The same product for every region: each one has a USD and an INR price
-  // (and a EUR one once euro prices are on).
-  const productId = PRICING[plan][interval].productId;
+  // (and a EUR one once euro prices are on). Dodo products carry those
+  // prices too; BILLING_PROVIDER picks which catalogue checkout sells.
+  const productId = checkoutProductId(plan, interval);
   if (!(isBillingConfigured && productId)) {
     return { error: BILLING_NOT_CONFIGURED_MESSAGE, reason: "unavailable" };
   }
@@ -132,8 +196,96 @@ export async function createCheckout(input: {
       }
     }
 
-    const customer = await getOrCreateCustomer(user);
     const requestHeaders = await headers();
+    const metadata = {
+      plan,
+      interval,
+      // Which button or page led here; the webhook stores it
+      // (subscription.metadata).
+      surface,
+      // A trial's subscription says so, with no schema change.
+      ...(trial ? { trial: "1" } : {}),
+      // Lets the webhook attribute subscription_activated to this user in
+      // PostHog; without analytics consent it is an anonymous count.
+      ...((await hasAnalyticsConsent()) ? { analytics_consent: "1" } : {}),
+    };
+    // And the currency the pricing page showed for their country
+    // (lib/region.ts), which the provider then charges.
+    const currency = checkoutCurrency(requestHeaders);
+
+    if (checkoutBillingProvider() === "dodo") {
+      const customer = await getOrCreateDodoCustomer(user);
+      if (!customer) {
+        return { error: "Failed to create checkout", reason: "failed" };
+      }
+      // Our id, stored on the checkout row and in Dodo metadata, so the
+      // webhook can write subscription.checkout_id to the same value.
+      const checkoutSessionId = crypto.randomUUID();
+      const billingCurrency = currency.toUpperCase() as "USD" | "INR" | "EUR";
+      // Dodo would otherwise pick currency from this server's IP. Pass the
+      // visitor's country (geo header) and the currency the pricing page
+      // showed. One product id per plan carries USD, INR and EUR prices.
+      const billingCountry = dodoBillingCountry(
+        countryFromHeaders(requestHeaders),
+        currency,
+      );
+      let session: { session_id: string; checkout_url?: string | null };
+      let charged: string | undefined = currency;
+      const dodoCodes = winter30DodoCodes();
+      const dodoSession = {
+        product_cart: [{ product_id: productId, quantity: 1 }],
+        customer: { customer_id: customer.customer_id },
+        // Dodo has no Polar-style customer external_id. The user account
+        // id travels in metadata so the webhook writes subscription.user_id.
+        metadata: {
+          ...metadata,
+          user_id: user.id,
+          checkout_session_id: checkoutSessionId,
+        },
+        return_url: `${baseUrl.origin}/success`,
+        billing_currency: billingCurrency,
+        billing_address: { country: billingCountry },
+        // Product-level trial is 0 days. Only a Pro trial checkout asks
+        // for 14; every other checkout sends 0 so a product default
+        // cannot start a trial.
+        subscription_data: {
+          trial_period_days: trial ? PRO_PREVIEW_DAYS : 0,
+        },
+        ...(dodoCodes ? { discount_codes: dodoCodes } : {}),
+      };
+      try {
+        session = await createDodoSession(dodoSession);
+      } catch (error) {
+        if (currency === "usd") throw error;
+        logError(error as Error, {
+          action: "createCheckout",
+          plan,
+          interval,
+          currency,
+          provider: "dodo",
+        });
+        session = await createDodoSession({
+          ...dodoSession,
+          billing_currency: "USD",
+        });
+        charged = "usd";
+      }
+      if (!session.checkout_url) {
+        return { error: "Failed to create checkout", reason: "failed" };
+      }
+      recordCheckout({
+        id: checkoutSessionId,
+        userId: user.id,
+        plan,
+        interval,
+        surface,
+        currency: charged,
+        provider: "dodo",
+      });
+      return { url: session.checkout_url };
+    }
+
+    const customer = await getOrCreateCustomer(user);
     const session = {
       products: [productId],
       customer_id: customer?.id,
@@ -141,18 +293,7 @@ export async function createCheckout(input: {
       // IP address that creates the session, which is this server's. So pass
       // the visitor's IP.
       customer_ip_address: visitorIp(requestHeaders),
-      metadata: {
-        plan,
-        interval,
-        // Which button or page led here; Polar copies the metadata onto the
-        // subscription and the webhook stores it (subscription.metadata).
-        surface,
-        // A trial's subscription says so, with no schema change.
-        ...(trial ? { trial: "1" } : {}),
-        // Lets the webhook attribute subscription_activated to this user in
-        // PostHog; without analytics consent it is an anonymous count.
-        ...((await hasAnalyticsConsent()) ? { analytics_consent: "1" } : {}),
-      },
+      metadata,
       success_url: `${baseUrl.origin}/success?checkout_id={CHECKOUT_ID}`,
       return_url: `${baseUrl.origin}/pricing`,
       // Set on the checkout, it overrides any trial on the product. Polar
@@ -162,13 +303,14 @@ export async function createCheckout(input: {
         trial_interval_count: PRO_PREVIEW_DAYS,
       }),
     };
-    // And the currency the pricing page showed for their country
-    // (lib/region.ts), which Polar then charges.
-    const currency = checkoutCurrency(requestHeaders);
     let checkout: { id: string; url: string };
     let charged: string | undefined = currency;
+    const discountId = await polarWinter30DiscountId();
+    const polarSession = discountId
+      ? { ...session, discount_id: discountId }
+      : session;
     try {
-      checkout = await polar.checkouts.create({ ...session, currency });
+      checkout = await createPolarCheckout({ ...polarSession, currency });
     } catch (error) {
       if (currency === "usd" || isTrialAlreadyRedeemed(error)) throw error;
       // A product without a price in that currency (a self-hosted setup, or
@@ -181,7 +323,7 @@ export async function createCheckout(input: {
         interval,
         currency,
       });
-      checkout = await polar.checkouts.create(session);
+      checkout = await createPolarCheckout(polarSession);
       charged = undefined;
     }
 
@@ -194,6 +336,7 @@ export async function createCheckout(input: {
       interval,
       surface,
       currency: charged,
+      provider: "polar",
     });
     return { url: checkout.url };
   } catch (error) {

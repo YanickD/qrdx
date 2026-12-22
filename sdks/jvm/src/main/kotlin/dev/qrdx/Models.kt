@@ -2,6 +2,7 @@ package dev.qrdx
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
@@ -48,6 +49,8 @@ public data class Code(
     val preciseLocation: Boolean,
     /** The card chat and social apps show when the short link is shared; null when the code has none. */
     val linkPreview: LinkPreview? = null,
+    /** The screen shown before the code opens; null when it has none. */
+    val ageGate: AgeGate? = null,
     /** Over a Free limit: it keeps redirecting, but changes other than `archived` answer `402 CODE_FROZEN`. */
     val frozen: Boolean,
 )
@@ -98,6 +101,113 @@ public data class LinkPreview
                 "title" to title?.let(::JsonPrimitive),
                 "description" to description?.let(::JsonPrimitive),
                 "image" to image?.let(::JsonPrimitive),
+            )
+    }
+
+/**
+ * A screen shown before a code opens (Pro and Business): a question about the
+ * visitor's age, a notice they accept, or both. Visitors answer for themselves:
+ * it isn't an ID check. A gate with neither part is stored as none. Send one
+ * with [CodeInput.ageGate] or [CodeUpdate.Builder.ageGate].
+ */
+@Serializable
+public data class AgeGate
+    @JvmOverloads
+    constructor(
+        /** The age question; null for none. */
+        val age: AgeGateAge? = null,
+        /** A notice the visitor accepts; null for none. */
+        val notice: AgeGateNotice? = null,
+        /** A full https:// link to an image shown at the top; null for none. */
+        val logo: String? = null,
+    ) {
+        internal fun toJson(): JsonObject =
+            jsonObjectOf(
+                "age" to (age?.toJson() ?: JsonNull),
+                "notice" to (notice?.toJson() ?: JsonNull),
+                "logo" to (logo?.let(::JsonPrimitive) ?: JsonNull),
+            )
+    }
+
+/** An age gate's question. */
+@Serializable
+public data class AgeGateAge
+    @JvmOverloads
+    constructor(
+        /** The youngest age that may continue, 13 to 99. */
+        val minimum: Int,
+        /** How visitors answer: [YES_NO] (Yes and No buttons) or [BIRTH_DATE] (worked out in their browser and never sent). */
+        val answer: String,
+        /** Where an under-age visitor goes (https); null shows a "This content isn't available" screen. */
+        val underAgeUrl: String? = null,
+    ) {
+        internal fun toJson(): JsonObject =
+            jsonObjectOf(
+                "minimum" to JsonPrimitive(minimum),
+                "answer" to JsonPrimitive(answer),
+                "underAgeUrl" to (underAgeUrl?.let(::JsonPrimitive) ?: JsonNull),
+            )
+
+        public companion object {
+            /** Yes and No buttons. */
+            public const val YES_NO: String = "yes-no"
+
+            /** A date of birth; browsers without JavaScript get the Yes and No buttons. */
+            public const val BIRTH_DATE: String = "birth-date"
+        }
+    }
+
+/** A notice the visitor accepts before the code opens. */
+@Serializable
+public data class AgeGateNotice
+    @JvmOverloads
+    constructor(
+        /** Plain text (line breaks kept), up to 600 characters. */
+        val message: String,
+        /** Up to 80 characters; null for "Before you continue" in the visitor's language. */
+        val title: String? = null,
+        /** A box the visitor must tick; null for none. */
+        val checkbox: AgeGateCheckbox? = null,
+        /** Up to 30 characters; null for "Continue". */
+        val continueLabel: String? = null,
+        /** A second button that sends the visitor elsewhere; null for none. */
+        val leave: AgeGateLeave? = null,
+    ) {
+        internal fun toJson(): JsonObject =
+            jsonObjectOf(
+                "title" to (title?.let(::JsonPrimitive) ?: JsonNull),
+                "message" to JsonPrimitive(message),
+                "checkbox" to (checkbox?.toJson() ?: JsonNull),
+                "continueLabel" to (continueLabel?.let(::JsonPrimitive) ?: JsonNull),
+                "leave" to (leave?.toJson() ?: JsonNull),
+            )
+    }
+
+/** A box the visitor must tick before continuing. */
+@Serializable
+public data class AgeGateCheckbox
+    @JvmOverloads
+    constructor(
+        /** Up to 120 characters; null for "I agree". */
+        val label: String? = null,
+    ) {
+        internal fun toJson(): JsonObject = jsonObjectOf("label" to (label?.let(::JsonPrimitive) ?: JsonNull))
+    }
+
+/** A notice's second button. */
+@Serializable
+public data class AgeGateLeave
+    @JvmOverloads
+    constructor(
+        /** Where the button goes (https). */
+        val url: String,
+        /** Up to 30 characters; null for "Leave". */
+        val label: String? = null,
+    ) {
+        internal fun toJson(): JsonObject =
+            jsonObjectOf(
+                "label" to (label?.let(::JsonPrimitive) ?: JsonNull),
+                "url" to JsonPrimitive(url),
             )
     }
 
@@ -219,6 +329,121 @@ public data class ScanEvent(
     val locationAccuracyM: Long? = null,
     /** `gps`, `ip`, or null when the code didn't ask. */
     val locationSource: String? = null,
+)
+
+/**
+ * The workspace's live codes that won't work for someone scanning them
+ * (`GET /health`): what the dashboard's Health page shows.
+ */
+@Serializable
+public data class HealthReport(
+    val generatedAt: String,
+    val summary: HealthSummary,
+    /** Issues matching `type` and `severity`, before `limit`. */
+    val total: Int,
+    /** The worst first, then the most scanned in 30 days. */
+    val issues: List<HealthIssue>,
+    /** Codes paused by their owner: listed, never counted as issues. */
+    val paused: List<PausedCode>,
+    /** The workspace's Health page. */
+    val url: String,
+)
+
+@Serializable
+public data class HealthSummary(
+    /** Live codes, paused ones left out. */
+    val codes: Int,
+    /** Of those, codes without any issue. */
+    val healthy: Int,
+    /** [healthy] / [codes], 1 when there are none. */
+    val healthyShare: Double,
+    /** Issues by severity, before any filter. */
+    val issues: HealthIssueCounts,
+    val paused: Int,
+    val destinations: HealthDestinations,
+)
+
+@Serializable
+public data class HealthIssueCounts(
+    val critical: Int,
+    val warning: Int,
+    val review: Int,
+)
+
+/** How far QRdx's destination checks have got. */
+@Serializable
+public data class HealthDestinations(
+    /** False on a server whose database doesn't have destination checks yet. */
+    val available: Boolean,
+    /** Distinct destinations with a stored check. */
+    val checked: Int,
+    /** Destinations waiting for a first check. */
+    val unchecked: Int,
+    val lastCheckedAt: String? = null,
+)
+
+/** One reason a code won't work for someone scanning it. */
+@Serializable
+public data class HealthIssue(
+    val codeId: String,
+    val title: String? = null,
+    /** The link the printed code holds. */
+    val shortLink: String,
+    /** What the issue is about ([HealthIssueType]). */
+    val type: String,
+    /** The exact reason, such as `not-found`, `dns`, `expired` or `scans-stopped`; [message] says it in a sentence. */
+    val reason: String,
+    /** [HealthSeverity]. */
+    val severity: String,
+    /** The reason in one English sentence. */
+    val message: String,
+    val detail: HealthIssueDetail,
+    /** Scans in the last 30 days; null while the code is frozen over Free's limit (seeing them needs an upgrade). */
+    val scans30d: Long? = null,
+    val fix: HealthFix,
+)
+
+/** The facts behind an issue's reason; which ones are set depends on it. */
+@Serializable
+public data class HealthIssueDetail(
+    /** HTTP status the destination answered. */
+    val status: Int? = null,
+    /** Host the destination's redirects ended on. */
+    val host: String? = null,
+    /** The custom domain the code's link uses. */
+    val domain: String? = null,
+    /** When the destination or domain was last checked. */
+    val checkedAt: String? = null,
+    /** Failed checks in a row. */
+    val failures: Int? = null,
+    /** The schedule's start or end. */
+    val at: String? = null,
+    /** Scans so far. */
+    val used: Long? = null,
+    /** The code's scan limit. */
+    val limit: Long? = null,
+    /** Scans in the 4 weeks before the last 7 days. */
+    val before: Long? = null,
+)
+
+/** Where an issue is fixed in the QRdx dashboard. */
+@Serializable
+public data class HealthFix(
+    /** Such as `edit-destination`, `edit-schedule`, `publish-page` or `verify-domain`. */
+    val action: String,
+    /** What the dashboard's button says. */
+    val label: String,
+    val url: String,
+)
+
+/** A code its owner paused. */
+@Serializable
+public data class PausedCode(
+    val codeId: String,
+    val title: String? = null,
+    val shortLink: String,
+    /** Null while the code is frozen over Free's limit. */
+    val scans30d: Long? = null,
 )
 
 /** An old path on a code's custom domain that also opens the code. */

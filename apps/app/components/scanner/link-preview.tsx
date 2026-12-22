@@ -215,6 +215,11 @@ export function LinkPreview({
         result.finalUrl === null && (
           <p className="text-muted-foreground text-sm">{t("passwordHidden")}</p>
         )}
+      {result &&
+        result.qrdx?.status === "gated" &&
+        result.finalUrl === null && (
+          <p className="text-muted-foreground text-sm">{t("gatedHidden")}</p>
+        )}
 
       {result?.finalUrl && result.finalUrl !== result.url && (
         <div className="space-y-1">

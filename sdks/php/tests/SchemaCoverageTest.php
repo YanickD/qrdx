@@ -24,12 +24,19 @@ final class SchemaCoverageTest extends TestCase
     public static function models(): array
     {
         $scans = '#/components/schemas/ScanAnalytics';
+        $health = '#/components/schemas/HealthReport';
+        $issue = '#/components/schemas/HealthIssue';
 
         return [
             'Code' => [Model\Code::class, '#/components/schemas/Code', []],
             'CodeSummary' => [Model\CodeSummary::class, '#/components/schemas/CodeSummary', []],
             'CodeDomain' => [Model\CodeDomain::class, '#/components/schemas/Code/properties/domain/anyOf/0', []],
             'LinkPreview' => [Model\LinkPreview::class, '#/components/schemas/Code/properties/linkPreview/anyOf/0', []],
+            'AgeGate' => [Model\AgeGate::class, '#/components/schemas/Code/properties/ageGate/anyOf/0', []],
+            'AgeGateAge' => [Model\AgeGateAge::class, '#/components/schemas/Code/properties/ageGate/anyOf/0/properties/age/anyOf/0', []],
+            'AgeGateNotice' => [Model\AgeGateNotice::class, '#/components/schemas/Code/properties/ageGate/anyOf/0/properties/notice/anyOf/0', []],
+            'AgeGateCheckbox' => [Model\AgeGateCheckbox::class, '#/components/schemas/Code/properties/ageGate/anyOf/0/properties/notice/anyOf/0/properties/checkbox/anyOf/0', []],
+            'AgeGateLeave' => [Model\AgeGateLeave::class, '#/components/schemas/Code/properties/ageGate/anyOf/0/properties/notice/anyOf/0/properties/leave/anyOf/0', []],
             'Barcode' => [Model\Barcode::class, '#/components/schemas/Barcode', []],
             'BarcodeOptions' => [Model\BarcodeOptions::class, '#/components/schemas/BarcodeOptions', []],
             'Hook' => [Model\Hook::class, '#/components/schemas/Hook', []],
@@ -41,6 +48,11 @@ final class SchemaCoverageTest extends TestCase
             'Deleted' => [Model\Deleted::class, '#/paths/~1barcodes~1{id}/delete/responses/200/content/application~1json/schema/properties/data', []],
             'ScanAnalytics' => [Model\ScanAnalytics::class, $scans, []],
             'ScanEvent' => [Model\ScanEvent::class, "$scans/properties/events/items", []],
+            'HealthReport' => [Model\HealthReport::class, $health, []],
+            'HealthSummary' => [Model\HealthSummary::class, "$health/properties/summary", []],
+            'PausedCode' => [Model\PausedCode::class, "$health/properties/paused/items", []],
+            'HealthIssue' => [Model\HealthIssue::class, $issue, []],
+            'HealthIssueDetail' => [Model\HealthIssueDetail::class, "$issue/properties/detail", []],
             'CommunityItem' => [Model\CommunityItem::class, '#/components/schemas/CommunityItem', []],
             'CommunityCreator' => [Model\CommunityCreator::class, '#/components/schemas/CommunityItem/properties/creator', []],
             'CommunityItemDetail' => [Model\CommunityItemDetail::class, '#/components/schemas/CommunityItemDetail', []],
@@ -89,9 +101,10 @@ final class SchemaCoverageTest extends TestCase
             'listCommunityItems' => ['listCommunityItems', static fn(Client $c) => $c->community->list('frame', 'wifi', 'cafe', 10, 0), []],
             'listCodes' => ['listCodes', static fn(Client $c) => $c->codes->list('all', 'menu', 10, 0), []],
             // Prefer is createManyMinimal()'s (OperationsTest::testCreateManyMinimal)
-            'createCodes' => ['createCodes', static fn(Client $c) => $c->codes->create('https://example.com', 'Menu', $style, 'dom_1', 'menu', 'key-1', new Model\LinkPreview('Menu')), ['Prefer']],
-            'updateCode' => ['updateCode', static fn(Client $c) => $c->codes->update('c1', 'https://example.com', 'Menu', $style, 'dom_1', 'menu', false, 'page', 'page_1', ['type' => 'links'], true, new Model\LinkPreview('Menu')), []],
+            'createCodes' => ['createCodes', static fn(Client $c) => $c->codes->create('https://example.com', 'Menu', $style, 'dom_1', 'menu', 'key-1', new Model\LinkPreview('Menu'), new Model\AgeGate(new Model\AgeGateAge(18))), ['Prefer']],
+            'updateCode' => ['updateCode', static fn(Client $c) => $c->codes->update('c1', 'https://example.com', 'Menu', $style, 'dom_1', 'menu', false, 'page', 'page_1', ['type' => 'links'], true, new Model\LinkPreview('Menu'), new Model\AgeGate(new Model\AgeGateAge(18))), []],
             'getCodeScans' => ['getCodeScans', static fn(Client $c) => $c->codes->scans('c1', '30d', 10, '2026-01-12T17:00:00.000Z'), []],
+            'getCodeHealth' => ['getCodeHealth', static fn(Client $c) => $c->codes->health('schedule', 'warning', 500), []],
             'addCodeAlias' => ['addCodeAlias', static fn(Client $c) => $c->aliases->add('c1', '/r/abc'), []],
             'createConversion' => ['createConversion', static fn(Client $c) => $c->conversions->create('sid', 'c1', 'purchase', '19.99', 'EUR', 'order_1', ['plan' => 'pro']), []],
             // The other names are aliases of target_url and events

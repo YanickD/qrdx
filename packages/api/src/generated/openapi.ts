@@ -177,6 +177,8 @@ export interface paths {
          *
          *     `linkPreview` sets the card chat and social apps show when the short link is shared (title up to 70 characters, description up to 200, an https image link); `null` clears it. See [Link previews](https://qrdx.dev/docs/link-previews).
          *
+         *     `ageGate` puts a screen before the code opens (Pro and Business): an age question (`minimum` 13 to 99, answered `yes-no` or `birth-date`, with an optional under-age link), a notice the visitor accepts (with an optional checkbox and leave button), or both. Visitors answer for themselves; it isn't an ID check. `null` removes it, and a gate with neither part is stored as none. See [Age gate](https://qrdx.dev/docs/age-gate).
+         *
          *     **Scope:** `codes:write`, for API keys and OAuth tokens alike.
          */
         patch: operations["updateCode"];
@@ -208,6 +210,30 @@ export interface paths {
          *     **Scope:** `codes:read` or `codes:write`, for API keys and OAuth tokens alike.
          */
         get: operations["getCodeScans"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find codes that won't work
+         * @description The workspace's live codes that won't work for someone scanning them, the worst and most scanned first. On every plan.
+         *
+         *     The dashboard's Health page as data. The checks: the destination answers an error, can't be reached, loops or lands on a QRdx code that's off (from QRdx's last check of it, about once a day; this request never visits a destination); the custom domain didn't point to QRdx at its last check; the hosted page was deleted or never published; the schedule or scan limit ended while people still scan the code, or ends soon; a code with real traffic got no scans for 7 days. Each issue has a `severity`, a `message`, its `scans30d` and the dashboard link that fixes it. Codes paused by their owner are listed in `paused` and never counted as issues; archived and deleted codes aren't checked. More in [Code health](https://qrdx.dev/docs/code-health).
+         *
+         *     **Scope:** `codes:read` or `codes:write`, for API keys and OAuth tokens alike.
+         */
+        get: operations["getCodeHealth"];
         put?: never;
         post?: never;
         delete?: never;
@@ -861,6 +887,41 @@ export interface components {
                 /** @description The card's image link */
                 image: string | null;
             } | null;
+            /** @description The age gate: one screen before the code opens (an age question, a notice, or both); null when the code has none */
+            ageGate: {
+                /** @description The age question; null for none */
+                age: {
+                    /** @description The youngest age that may continue (13 to 99) */
+                    minimum: number;
+                    /**
+                     * @description How visitors answer
+                     * @enum {string}
+                     */
+                    answer: "yes-no" | "birth-date";
+                    /** @description Where an under-age visitor goes; null: a "This content isn't available" screen */
+                    underAgeUrl: string | null;
+                } | null;
+                /** @description A notice the visitor accepts; null for none */
+                notice: {
+                    /** @description The screen's title; null: the default, in the visitor's language */
+                    title: string | null;
+                    /** @description The notice, plain text with line breaks */
+                    message: string;
+                    /** @description A box the visitor must tick; null for none */
+                    checkbox: {
+                        label: string | null;
+                    } | null;
+                    /** @description The continue button's label; null: the default */
+                    continueLabel: string | null;
+                    /** @description A second button that leaves; null for none */
+                    leave: {
+                        label: string | null;
+                        url: string;
+                    } | null;
+                } | null;
+                /** @description An image link shown at the top */
+                logo: string | null;
+            } | null;
             /** @description Frozen over a Free limit: the code keeps redirecting and recording scans (`scanCount` and `lastScannedAt` stay current), but PATCH answers `402 CODE_FROZEN` for every change except `archived` (pausing and resuming in the dashboard still work), and so does `GET /v1/codes/{id}/scans`, until the workspace upgrades, archives down to the limit or keeps this code instead of another */
             frozen: boolean;
         };
@@ -885,6 +946,43 @@ export interface components {
                 description?: string | null;
                 /** @description The card's image: a full https:// link to a public image, such as an uploaded file's link. 1200×630 JPEG or PNG works best. */
                 image?: string | null;
+            } | null;
+            ageGate?: {
+                /** @description The age question; null for none */
+                age?: {
+                    /** @description The youngest age that may continue: 18, 21 or any whole number from 13 to 99 */
+                    minimum: number;
+                    /**
+                     * @description How visitors answer: yes-no (Yes and No buttons) or birth-date (a date of birth, worked out in their browser and never sent; browsers without JavaScript get the Yes and No buttons)
+                     * @default yes-no
+                     * @enum {string}
+                     */
+                    answer?: "yes-no" | "birth-date";
+                    /** @description Where an under-age visitor goes: a full https:// link. Empty or null: a plain "This content isn't available" screen */
+                    underAgeUrl?: string | null;
+                } | null;
+                /** @description A notice the visitor accepts; null for none */
+                notice?: {
+                    /** @description The screen's title, up to 80 characters. Empty: "Before you continue" in the visitor's language */
+                    title?: string | null;
+                    /** @description The notice, as plain text (no HTML or Markdown; line breaks are kept), up to 600 characters */
+                    message: string;
+                    /** @description A box the visitor must tick before continuing; null for none */
+                    checkbox?: {
+                        /** @description The box's label, up to 120 characters. Empty: "I agree" in the visitor's language */
+                        label?: string | null;
+                    } | null;
+                    /** @description The continue button's label, up to 30 characters. Empty: "Continue" in the visitor's language */
+                    continueLabel?: string | null;
+                    /** @description A second button that sends the visitor elsewhere; null for none */
+                    leave?: {
+                        /** @description Its label, up to 30 characters. Empty: "Leave" in the visitor's language */
+                        label?: string | null;
+                        url: string;
+                    } | null;
+                } | null;
+                /** @description An image shown at the top of the screen: a full https:// link, such as an uploaded file's link */
+                logo?: string | null;
             } | null;
         };
         /** @description A created code as `POST /codes` returns it with `Prefer: return=minimal`: its id, links, destination, title, status and creation time. It has none of a `Code`'s other fields (no `style`, `scanCount` or `updatedAt`); `GET /codes/{id}` returns the full code */
@@ -945,6 +1043,43 @@ export interface components {
                 description?: string | null;
                 /** @description The card's image: a full https:// link to a public image, such as an uploaded file's link. 1200×630 JPEG or PNG works best. */
                 image?: string | null;
+            } | null;
+            ageGate?: {
+                /** @description The age question; null for none */
+                age?: {
+                    /** @description The youngest age that may continue: 18, 21 or any whole number from 13 to 99 */
+                    minimum: number;
+                    /**
+                     * @description How visitors answer: yes-no (Yes and No buttons) or birth-date (a date of birth, worked out in their browser and never sent; browsers without JavaScript get the Yes and No buttons)
+                     * @default yes-no
+                     * @enum {string}
+                     */
+                    answer?: "yes-no" | "birth-date";
+                    /** @description Where an under-age visitor goes: a full https:// link. Empty or null: a plain "This content isn't available" screen */
+                    underAgeUrl?: string | null;
+                } | null;
+                /** @description A notice the visitor accepts; null for none */
+                notice?: {
+                    /** @description The screen's title, up to 80 characters. Empty: "Before you continue" in the visitor's language */
+                    title?: string | null;
+                    /** @description The notice, as plain text (no HTML or Markdown; line breaks are kept), up to 600 characters */
+                    message: string;
+                    /** @description A box the visitor must tick before continuing; null for none */
+                    checkbox?: {
+                        /** @description The box's label, up to 120 characters. Empty: "I agree" in the visitor's language */
+                        label?: string | null;
+                    } | null;
+                    /** @description The continue button's label, up to 30 characters. Empty: "Continue" in the visitor's language */
+                    continueLabel?: string | null;
+                    /** @description A second button that sends the visitor elsewhere; null for none */
+                    leave?: {
+                        /** @description Its label, up to 30 characters. Empty: "Leave" in the visitor's language */
+                        label?: string | null;
+                        url: string;
+                    } | null;
+                } | null;
+                /** @description An image shown at the top of the screen: a full https:// link, such as an uploaded file's link */
+                logo?: string | null;
             } | null;
             archived?: boolean;
             /**
@@ -1446,6 +1581,107 @@ export interface components {
         GradientStop: {
             color: string;
             offset: number;
+        };
+        HealthIssue: {
+            /** @description The code's `id` */
+            codeId: string;
+            title: string | null;
+            /** @description The link the printed code holds */
+            shortLink: string;
+            /**
+             * @description What the issue is about: the destination, the custom domain, the hosted page, the schedule, the scan limit, or scans that suddenly stopped (`traffic`)
+             * @enum {string}
+             */
+            type: "destination" | "domain" | "page" | "schedule" | "scan-limit" | "traffic";
+            /**
+             * @description The exact reason; `message` says it in a sentence
+             * @enum {string}
+             */
+            reason: "not-found" | "client-error" | "server-error" | "dns" | "tls" | "timeout" | "network" | "redirect-loop" | "bad-redirect" | "refused" | "not-checkable" | "long-chain" | "qrdx-code-off" | "qrdx-code-ended" | "domain-unverified" | "domain-not-pointing" | "page-missing" | "page-unreadable" | "page-not-published" | "not-started" | "expired" | "expiring" | "limit-reached" | "limit-near" | "scans-stopped";
+            /**
+             * @description `critical`: scanners get an error or the fallback now. `warning`: will break soon, or may be broken (one failed check). `review`: worth a look; may be on purpose
+             * @enum {string}
+             */
+            severity: "critical" | "warning" | "review";
+            /** @description The reason in one English sentence */
+            message: string;
+            /** @description The facts behind the reason; which ones depend on it */
+            detail: {
+                /** @description HTTP status the destination answered */
+                status?: number;
+                /** @description Host the destination's redirects ended on */
+                host?: string;
+                /** @description The custom domain the code's link uses */
+                domain?: string;
+                /** @description When the destination or domain was last checked */
+                checkedAt?: string;
+                /** @description Failed checks in a row */
+                failures?: number;
+                /** @description The schedule's start or end */
+                at?: string;
+                /** @description Scans so far */
+                used?: number;
+                /** @description The code's scan limit */
+                limit?: number;
+                /** @description Scans in the 4 weeks before the last 7 days */
+                before?: number;
+            };
+            /** @description Scans in the last 30 days; null while the code is frozen over Free's limit (its scans are recorded, seeing them needs an upgrade) */
+            scans30d: number | null;
+            fix: {
+                /** @enum {string} */
+                action: "edit-destination" | "edit-code" | "edit-schedule" | "edit-limit" | "publish-page" | "open-page" | "verify-domain" | "view-analytics";
+                /** @description What the dashboard's button says */
+                label: string;
+                /**
+                 * Format: uri
+                 * @description Where it's fixed in the QRdx dashboard
+                 */
+                url: string;
+            };
+        };
+        HealthReport: {
+            generatedAt: string;
+            summary: {
+                /** @description Live codes, paused ones left out */
+                codes: number;
+                /** @description Of those, codes without any issue */
+                healthy: number;
+                /** @description `healthy` / `codes`, 1 when there are none */
+                healthyShare: number;
+                /** @description Issues by severity, before any filter */
+                issues: {
+                    critical: number;
+                    warning: number;
+                    review: number;
+                };
+                paused: number;
+                destinations: {
+                    /** @description False on a server whose database doesn't have destination checks yet */
+                    available: boolean;
+                    /** @description Distinct destinations with a stored check */
+                    checked: number;
+                    /** @description Destinations waiting for a first check */
+                    unchecked: number;
+                    lastCheckedAt: string | null;
+                };
+            };
+            /** @description Issues matching `type` and `severity`, before `limit` */
+            total: number;
+            /** @description The worst first, then the most scanned in 30 days */
+            issues: components["schemas"]["HealthIssue"][];
+            /** @description Codes paused by their owner: listed, never counted as issues */
+            paused: {
+                codeId: string;
+                title: string | null;
+                shortLink: string;
+                scans30d: number | null;
+            }[];
+            /**
+             * Format: uri
+             * @description The workspace's Health page
+             */
+            url: string;
         };
         Hook: {
             id: string;
@@ -2891,6 +3127,43 @@ export interface operations {
             402: components["responses"]["Error402_CodeFrozen"];
             403: components["responses"]["Error403_InsufficientScope_CodesRead"];
             404: components["responses"]["Error404_NotFound"];
+            429: components["responses"]["Error429_RateLimited"];
+            500: components["responses"]["Error500_InternalError"];
+        };
+    };
+    getCodeHealth: {
+        parameters: {
+            query?: {
+                /** @description Only issues of this type */
+                type?: "destination" | "domain" | "page" | "schedule" | "scan-limit" | "traffic";
+                /** @description Only issues of this severity */
+                severity?: "critical" | "warning" | "review";
+                /** @description Most issues to return (1–500, default 100) */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The workspace's issues */
+            200: {
+                headers: {
+                    "X-RateLimit-Limit": components["headers"]["X-RateLimit-Limit"];
+                    "X-RateLimit-Remaining": components["headers"]["X-RateLimit-Remaining"];
+                    "X-RateLimit-Reset": components["headers"]["X-RateLimit-Reset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["HealthReport"];
+                    };
+                };
+            };
+            400: components["responses"]["Error400_ValidationError"];
+            401: components["responses"]["Error401_Unauthorized_InvalidToken"];
+            403: components["responses"]["Error403_InsufficientScope_CodesRead"];
             429: components["responses"]["Error429_RateLimited"];
             500: components["responses"]["Error500_InternalError"];
         };

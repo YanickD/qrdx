@@ -1,6 +1,8 @@
 ## Unreleased
 
 - `QrdxDynamicCode.linkPreview` and `QrdxCodeInput.linkPreview`: the card chat and social apps show when a code's short link is shared (`QrdxLinkPreview`: `title`, `description`, `image`). `updateCode` takes it as `{'linkPreview': preview.toJson()}`, or `null` to remove it.
+- `QrdxDynamicCode.ageGate` and `QrdxCodeInput.ageGate` (Pro and Business): a screen before a code opens that asks the visitor's age (`QrdxAgeGateAge`, answered `QrdxAgeGateAge.yesNo` or `QrdxAgeGateAge.birthDate`), shows a notice they accept (`QrdxAgeGateNotice`, with `QrdxAgeGateCheckbox` and `QrdxAgeGateLeave`), or both (`QrdxAgeGate`). `updateCode` takes it as `{'ageGate': gate.toJson()}`, or `null` to remove it.
+- `QrdxClient.getCodeHealth` (`GET /health`): the workspace's live codes that won't work for someone scanning them, as a `QrdxHealthReport` (`summary`, `total`, `issues` as `QrdxHealthIssue`, `paused` as `QrdxPausedCode`, `url`). Each issue has its `type`, `reason`, `severity`, `message`, `scans30d` and `fix`, the dashboard link that fixes it. `QrdxClient` now covers 31 operations.
 
 ## 0.0.1
 

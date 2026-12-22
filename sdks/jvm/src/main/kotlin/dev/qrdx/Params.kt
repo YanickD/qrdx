@@ -117,6 +117,8 @@ public data class CodeInput
         val slug: String? = null,
         /** The card chat and social apps show when the short link is shared. */
         val linkPreview: LinkPreview? = null,
+        /** A screen before the code opens: an age question, a notice, or both (Pro and Business). */
+        val ageGate: AgeGate? = null,
     ) {
         internal fun toJson(): JsonObject =
             jsonObjectOf(
@@ -126,6 +128,7 @@ public data class CodeInput
                 "domainId" to domainId?.let(::JsonPrimitive),
                 "slug" to slug?.let(::JsonPrimitive),
                 "linkPreview" to linkPreview?.toJson(),
+                "ageGate" to ageGate?.toJson(),
             )
 
         public class Builder internal constructor(
@@ -144,6 +147,8 @@ public data class CodeInput
             public fun linkPreview(linkPreview: LinkPreview?): Builder =
                 apply { input = input.copy(linkPreview = linkPreview) }
 
+            public fun ageGate(ageGate: AgeGate?): Builder = apply { input = input.copy(ageGate = ageGate) }
+
             public fun build(): CodeInput = input
         }
 
@@ -155,7 +160,7 @@ public data class CodeInput
 
 /**
  * Changes to a code (`codes().update(…)`): only what you set is sent. Passing
- * null to [Builder.title], [Builder.domainId] or [Builder.linkPreview] clears the field.
+ * null to [Builder.title], [Builder.domainId], [Builder.linkPreview] or [Builder.ageGate] clears the field.
  *
  * Java: `CodeUpdate.builder().destinationUrl("https://example.com/new").build()`.
  * Kotlin: `CodeUpdate { destinationUrl("https://example.com/new"); title(null) }`.
@@ -190,6 +195,9 @@ public class CodeUpdate private constructor(
         /** The card chat and social apps show for the short link; it replaces the whole card. Null removes it. */
         public fun linkPreview(linkPreview: LinkPreview?): Builder =
             put("linkPreview", linkPreview?.toJson() ?: JsonNull)
+
+        /** The screen before the code opens (Pro and Business); it replaces the whole gate. Null removes it. */
+        public fun ageGate(ageGate: AgeGate?): Builder = put("ageGate", ageGate?.toJson() ?: JsonNull)
 
         /** True archives the code (it stops redirecting and frees a plan slot); false restores it. */
         public fun archived(archived: Boolean): Builder = put("archived", JsonPrimitive(archived))

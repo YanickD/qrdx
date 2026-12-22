@@ -16,13 +16,14 @@ import { paletteFilter } from "@/components/app-shell/palette-filter";
 const SLUG = "acme";
 
 describe("app nav", () => {
-  it("has Home, Codes, Pages & forms, Analytics, Barcodes and a Library", () => {
+  it("has Home, Codes, Pages & forms, Analytics, Health, Barcodes and a Library", () => {
     const nav = mainNav(SLUG);
     expect(nav.flatMap((g) => g.items.map((i) => i.label))).toEqual([
       "Home",
       "Codes",
       "Pages & forms",
       "Analytics",
+      "Health",
       "Barcodes",
       "Files",
       "Themes",
@@ -33,6 +34,7 @@ describe("app nav", () => {
       "/dashboard/acme/codes",
       "/dashboard/acme/pages",
       "/dashboard/acme/analytics",
+      "/dashboard/acme/health",
       "/dashboard/acme/barcodes",
       "/dashboard/acme/files",
       "/dashboard/acme/themes",

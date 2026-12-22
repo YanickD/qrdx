@@ -11,6 +11,8 @@ import { Pixels } from "@/components/landing/pixels";
 import { PreciseLocationPrompt } from "@/components/landing/precise-location";
 import { LandingRender } from "@/components/landing/render";
 import { hostedPageCss } from "@/ee/white-label/access";
+import { AGE_GATE_PASS_PARAM, verifyAgeGatePass } from "@/lib/age-gate/pass";
+import { parseAgeGate } from "@/lib/age-gate/shared";
 import { negotiateLocale } from "@/lib/i18n/accept-language";
 import { requestAppLocale } from "@/lib/i18n/request-locale";
 import { scanPagesIntl } from "@/lib/i18n/scan-pages";
@@ -68,7 +70,10 @@ async function aliasTarget(slug: string, nfc: boolean): Promise<string | null> {
   }
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+  searchParams,
+}: Props): Promise<Metadata> {
   const page = await load((await params).slug);
   if (!page) {
     const { t } = await scanPagesIntl(await scannerLocale());
@@ -89,8 +94,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  // Never leak a password-protected page's details into its share preview.
-  if (page.code.passwordHash) {
+  // Never leak a password-protected page's details into its share preview,
+  // nor an age-gated one's before its screen (lib/age-gate).
+  const pass = (await searchParams)[AGE_GATE_PASS_PARAM];
+  const gated =
+    parseAgeGate(page.code.ageGate) !== null &&
+    !verifyAgeGatePass(page.code, typeof pass === "string" ? pass : null);
+  if (page.code.passwordHash || gated) {
     const { t } = await scanPagesIntl(await scannerLocale());
     return {
       title: { absolute: t("hosted.passwordProtected") },
@@ -148,8 +158,12 @@ export default async function LandingPage({ params, searchParams }: Props) {
     if (target) redirect(target);
     notFound();
   }
-  // Password gate, schedule, scan limit and pause apply to direct visits too.
-  await enforcePageLifecycle(page.code);
+  // Password gate, schedule, scan limit, pause and the age gate apply to
+  // direct visits too (the age gate's pass comes as ?pass=, lib/age-gate/pass.ts).
+  const pass = (await searchParams)[AGE_GATE_PASS_PARAM];
+  await enforcePageLifecycle(page.code, {
+    pass: typeof pass === "string" ? pass : null,
+  });
 
   // Never published: the template's samples would read as the owner's page
   // (a stranger's name, a product they don't sell). Say it isn't ready, and
@@ -184,7 +198,7 @@ export default async function LandingPage({ params, searchParams }: Props) {
     `/report-abuse?slug=${encodeURIComponent(slug)}`,
     baseUrl,
   ).href;
-  // The page templates, open at this page's type (lib/landing/demo-paths.ts).
+  // QRdx's home, tagged as the hosted-page badge (lib/landing/demo-paths.ts).
   const badgeHref = new URL(madeWithQrdxPath(page.page.type), baseUrl).href;
 
   return (

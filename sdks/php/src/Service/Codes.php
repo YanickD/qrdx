@@ -9,9 +9,11 @@ use Qrdx\Internal\Decode;
 use Qrdx\Internal\Fields;
 use Qrdx\Internal\Request;
 use Qrdx\Internal\Transport;
+use Qrdx\Model\AgeGate;
 use Qrdx\Model\Code;
 use Qrdx\Model\CodeSummary;
 use Qrdx\Model\Deleted;
+use Qrdx\Model\HealthReport;
 use Qrdx\Model\LinkPreview;
 use Qrdx\Model\ScanAnalytics;
 use Qrdx\Model\ScanEvent;
@@ -71,6 +73,7 @@ final readonly class Codes
      *
      * @param array<string, mixed>|null $style the design, in the API's JSON shape (a theme's or the editor's style)
      * @param LinkPreview|null $linkPreview the card chat and social apps show when the short link is shared
+     * @param AgeGate|null $ageGate a screen before the code opens: an age question, a notice, or both (Pro and Business)
      */
     public function create(
         string $destinationUrl,
@@ -80,6 +83,7 @@ final readonly class Codes
         ?string $slug = null,
         ?string $idempotencyKey = null,
         ?LinkPreview $linkPreview = null,
+        ?AgeGate $ageGate = null,
     ): Code {
         $body = array_filter(
             [
@@ -89,6 +93,7 @@ final readonly class Codes
                 'domainId' => $domainId,
                 'slug' => $slug,
                 'linkPreview' => $linkPreview?->toArray(),
+                'ageGate' => $ageGate?->toArray(),
             ],
             static fn(mixed $value): bool => $value !== null,
         );
@@ -100,7 +105,7 @@ final readonly class Codes
      * Creates up to 1,000 codes in one request, all or nothing (Pro). The
      * codes come back in the order sent.
      *
-     * @param list<array{destinationUrl: string, title?: string|null, style?: array<string, mixed>|null, domainId?: string|null, slug?: string|null, linkPreview?: LinkPreview|array<string, string|null>|null}> $codes
+     * @param list<array{destinationUrl: string, title?: string|null, style?: array<string, mixed>|null, domainId?: string|null, slug?: string|null, linkPreview?: LinkPreview|array<string, string|null>|null, ageGate?: AgeGate|array<string, mixed>|null}> $codes
      *
      * @return list<Code>
      */
@@ -115,7 +120,7 @@ final readonly class Codes
      * instead of a full Code, so a large batch answers faster and stays under
      * the 4 MB a response can carry. get() returns a code in full.
      *
-     * @param list<array{destinationUrl: string, title?: string|null, style?: array<string, mixed>|null, domainId?: string|null, slug?: string|null, linkPreview?: LinkPreview|array<string, string|null>|null}> $codes
+     * @param list<array{destinationUrl: string, title?: string|null, style?: array<string, mixed>|null, domainId?: string|null, slug?: string|null, linkPreview?: LinkPreview|array<string, string|null>|null, ageGate?: AgeGate|array<string, mixed>|null}> $codes
      *
      * @return list<CodeSummary>
      */
@@ -125,7 +130,7 @@ final readonly class Codes
     }
 
     /**
-     * @param list<array{destinationUrl: string, title?: string|null, style?: array<string, mixed>|null, domainId?: string|null, slug?: string|null, linkPreview?: LinkPreview|array<string, string|null>|null}> $codes
+     * @param list<array{destinationUrl: string, title?: string|null, style?: array<string, mixed>|null, domainId?: string|null, slug?: string|null, linkPreview?: LinkPreview|array<string, string|null>|null, ageGate?: AgeGate|array<string, mixed>|null}> $codes
      *
      * @return list<array<string, mixed>>
      */
@@ -142,6 +147,9 @@ final readonly class Codes
             if (($row['linkPreview'] ?? null) instanceof LinkPreview) {
                 $row['linkPreview'] = $row['linkPreview']->toArray();
             }
+            if (($row['ageGate'] ?? null) instanceof AgeGate) {
+                $row['ageGate'] = $row['ageGate']->toArray();
+            }
             $rows[] = $row;
         }
 
@@ -157,13 +165,15 @@ final readonly class Codes
 
     /**
      * Changes a code (PATCH /codes/{id}). Only the arguments you pass are
-     * sent; null clears the title, the custom domain or the link preview.
+     * sent; null clears the title, the custom domain, the link preview or the
+     * age gate.
      *
      * @param array<string, mixed>|Omit $style the whole new design
      * @param string|Omit $kind "redirect" or "page"
      * @param string|Omit $pageId with kind "page": one of the workspace's hosted pages
      * @param array{type: string, variantId?: string|null, title?: string|null, content?: mixed}|Omit $page with kind "page": a new hosted page from a template
      * @param LinkPreview|Omit|null $linkPreview the card chat and social apps show when the short link is shared: replaces the whole card
+     * @param AgeGate|Omit|null $ageGate a screen before the code opens (Pro and Business): replaces the whole gate
      */
     public function update(
         string $id,
@@ -178,6 +188,7 @@ final readonly class Codes
         array|Omit $page = Omit::Field,
         bool|Omit $preciseLocation = Omit::Field,
         LinkPreview|Omit|null $linkPreview = Omit::Field,
+        AgeGate|Omit|null $ageGate = Omit::Field,
     ): Code {
         $fields = array_filter(
             [
@@ -192,6 +203,7 @@ final readonly class Codes
                 'page' => $page,
                 'preciseLocation' => $preciseLocation,
                 'linkPreview' => $linkPreview instanceof LinkPreview ? $linkPreview->toArray() : $linkPreview,
+                'ageGate' => $ageGate instanceof AgeGate ? $ageGate->toArray() : $ageGate,
             ],
             static fn(mixed $value): bool => $value !== Omit::Field,
         );
@@ -226,6 +238,26 @@ final readonly class Codes
         ]);
 
         return ScanAnalytics::from(Fields::of($this->transport->data($request), 'GET /codes/{id}/scans data'));
+    }
+
+    /**
+     * The workspace's live codes that won't work for someone scanning them,
+     * the worst and most scanned first (GET /health), from QRdx's last
+     * checks: the request never visits a destination.
+     *
+     * @param string|null $type "destination", "domain", "page", "schedule", "scan-limit" or "traffic"
+     * @param string|null $severity "critical", "warning" or "review"
+     * @param int|null $limit 1 to 500 (100 by default)
+     */
+    public function health(?string $type = null, ?string $severity = null, ?int $limit = null): HealthReport
+    {
+        $request = new Request('GET', '/health', [
+            'type' => $type,
+            'severity' => $severity,
+            'limit' => $limit,
+        ]);
+
+        return HealthReport::from(Fields::of($this->transport->data($request), 'GET /health data'));
     }
 
     /**

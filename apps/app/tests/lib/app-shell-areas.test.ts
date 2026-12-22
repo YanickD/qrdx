@@ -35,6 +35,7 @@ describe("sidebar areas", () => {
       [`${W}/codes/abc123`, "codes"],
       [`${W}/codes/import`, "codes"],
       [`${W}/analytics`, "codes"],
+      [`${W}/health`, "codes"],
       [`${W}/pages`, "pages"],
       [`${W}/pages/p1`, "pages"],
       [`${W}/pages/p1/responses`, "pages"],
@@ -84,7 +85,12 @@ describe("sidebar areas", () => {
       "Themes",
       "Settings ›",
     ]);
-    expect(labels(areas.codes)).toEqual(["All codes", "Analytics", "Import"]);
+    expect(labels(areas.codes)).toEqual([
+      "All codes",
+      "Analytics",
+      "Health",
+      "Import",
+    ]);
     expect(labels(areas.pages)).toEqual([
       "All pages",
       "Page templates (action)",

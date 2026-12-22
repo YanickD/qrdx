@@ -137,6 +137,7 @@ class ModelsTest < Minitest::Test
   def each_success_example
     by_operation = {
       "getCode" => Qrdx::Code, "updateCode" => Qrdx::Code, "getCodeScans" => Qrdx::ScanAnalytics,
+      "getCodeHealth" => Qrdx::HealthReport,
       "addCodeAlias" => Qrdx::PathAlias, "getHook" => Qrdx::Hook, "getProfile" => Qrdx::Profile,
       "getTheme" => Qrdx::Theme, "createBarcode" => Qrdx::Barcode, "getBarcode" => Qrdx::Barcode,
       "updateBarcode" => Qrdx::Barcode, "getCommunityItem" => Qrdx::CommunityItemDetail,

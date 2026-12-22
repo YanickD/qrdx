@@ -95,6 +95,30 @@ export const SOURCES = {
    * it frames. The site sends no data to it until then.
    */
   calEmbed: "https://app.cal.com",
+  /**
+   * Google's tag (gtag.js): Google Analytics 4 after the "Analytics" choice
+   * and Google Ads conversion measurement after "Marketing"
+   * (@repo/analytics google-tag.ts). Nothing loads before that choice.
+   */
+  googleTagScripts: [
+    "https://www.googletagmanager.com",
+    "https://www.googleadservices.com",
+    "https://googleads.g.doubleclick.net",
+    "https://www.google.com",
+  ],
+  googleTagConnect: [
+    "https://www.googletagmanager.com",
+    "https://*.google-analytics.com",
+    "https://*.analytics.google.com",
+    "https://www.googleadservices.com",
+    "https://googleads.g.doubleclick.net",
+    "https://www.google.com",
+  ],
+  /** Google Ads' conversion frame */
+  googleTagFrames: [
+    "https://td.doubleclick.net",
+    "https://www.googletagmanager.com",
+  ],
   /** PostHog's heatmap viewer may frame QRdx pages */
   posthogApp: "https://us.posthog.com",
   /** Vercel's toolbar, on preview deployments only */
@@ -182,6 +206,7 @@ export function appCspDirectives(
     ...SOURCES.featurebaseAssets,
     SOURCES.turnstile,
     SOURCES.calEmbed,
+    ...SOURCES.googleTagScripts,
     ...vercel,
   ];
   const script = nonce
@@ -220,6 +245,7 @@ export function appCspDirectives(
       ...storageOrigins,
       SOURCES.zxingWasm,
       SOURCES.qrdxApi,
+      ...SOURCES.googleTagConnect,
       ...(preview ? [SOURCES.vercelLive, "wss://ws-us3.pusher.com"] : []),
       ...(dev ? ["ws:", "wss:"] : []),
     ]),
@@ -231,6 +257,7 @@ export function appCspDirectives(
       SOURCES.turnstile,
       SOURCES.calEmbed,
       "https://*.featurebase.app",
+      ...SOURCES.googleTagFrames,
       ...vercel,
     ]),
     "worker-src": ["'self'", "blob:"],

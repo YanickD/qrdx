@@ -61,6 +61,11 @@ export type ScanAnalytics = Schemas["ScanAnalytics"];
 export type ScanEvent = NonNullable<ScanAnalytics["events"]>[number];
 export type ScanRange = NonNullable<Query<"getCodeScans">["range"]>;
 export type ScansParams = Query<"getCodeScans">;
+/** The workspace's codes that won't work when scanned (`GET /health`). */
+export type HealthReport = Schemas["HealthReport"];
+/** One issue in `HealthReport.issues`. */
+export type HealthIssue = Schemas["HealthIssue"];
+export type HealthParams = Query<"getCodeHealth">;
 
 // Path aliases
 

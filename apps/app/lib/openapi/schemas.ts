@@ -29,6 +29,11 @@ import { BARCODE_ROTATIONS } from "@/lib/barcode/style";
 import type { CommunityApiItem } from "@/lib/community/api";
 import { WEBHOOK_EVENTS } from "@/lib/events/types";
 import {
+  HEALTH_ISSUE_TYPES,
+  HEALTH_REASONS,
+  HEALTH_SEVERITIES,
+} from "@/lib/health/types";
+import {
   savedColorConfigSchema,
   savedEyeColorsSchema,
 } from "@/lib/paint/saved-paint";
@@ -208,6 +213,58 @@ export const codeSchema = named(
       .nullable()
       .describe(
         "The card chat and social apps show when the short link is shared, served to their link-preview bots only; null when the code has none (the apps then show the destination's own preview)",
+      ),
+    ageGate: z
+      .object({
+        age: z
+          .object({
+            minimum: z
+              .number()
+              .int()
+              .describe("The youngest age that may continue (13 to 99)"),
+            answer: z
+              .enum(["yes-no", "birth-date"])
+              .describe("How visitors answer"),
+            underAgeUrl: z
+              .string()
+              .nullable()
+              .describe(
+                'Where an under-age visitor goes; null: a "This content isn\'t available" screen',
+              ),
+          })
+          .nullable()
+          .describe("The age question; null for none"),
+        notice: z
+          .object({
+            title: z
+              .string()
+              .nullable()
+              .describe(
+                "The screen's title; null: the default, in the visitor's language",
+              ),
+            message: z
+              .string()
+              .describe("The notice, plain text with line breaks"),
+            checkbox: z
+              .object({ label: z.string().nullable() })
+              .nullable()
+              .describe("A box the visitor must tick; null for none"),
+            continueLabel: z
+              .string()
+              .nullable()
+              .describe("The continue button's label; null: the default"),
+            leave: z
+              .object({ label: z.string().nullable(), url: z.string() })
+              .nullable()
+              .describe("A second button that leaves; null for none"),
+          })
+          .nullable()
+          .describe("A notice the visitor accepts; null for none"),
+        logo: z.string().nullable().describe("An image link shown at the top"),
+      })
+      .nullable()
+      .describe(
+        "The age gate: one screen before the code opens (an age question, a notice, or both); null when the code has none",
       ),
     frozen: z
       .boolean()
@@ -420,6 +477,146 @@ export const scanAnalyticsSchema = named(
 
 export const scanAnalyticsResponseSchema = z.object({
   data: scanAnalyticsSchema,
+});
+
+const HEALTH_FIX_ACTIONS = [
+  "edit-destination",
+  "edit-code",
+  "edit-schedule",
+  "edit-limit",
+  "publish-page",
+  "open-page",
+  "verify-domain",
+  "view-analytics",
+] as const;
+
+const healthIssueSchema = named(
+  "HealthIssue",
+  z.object({
+    codeId: z.string().describe("The code's `id`"),
+    title: z.string().nullable(),
+    shortLink: z.string().describe("The link the printed code holds"),
+    type: z
+      .enum(HEALTH_ISSUE_TYPES)
+      .describe(
+        "What the issue is about: the destination, the custom domain, the hosted page, the schedule, the scan limit, or scans that suddenly stopped (`traffic`)",
+      ),
+    reason: z
+      .enum(Object.values(HEALTH_REASONS).flat() as [string, ...string[]])
+      .describe("The exact reason; `message` says it in a sentence"),
+    severity: z
+      .enum(HEALTH_SEVERITIES)
+      .describe(
+        "`critical`: scanners get an error or the fallback now. `warning`: will break soon, or may be broken (one failed check). `review`: worth a look; may be on purpose",
+      ),
+    message: z.string().describe("The reason in one English sentence"),
+    detail: z
+      .object({
+        status: z
+          .number()
+          .int()
+          .optional()
+          .describe("HTTP status the destination answered"),
+        host: z
+          .string()
+          .optional()
+          .describe("Host the destination's redirects ended on"),
+        domain: z
+          .string()
+          .optional()
+          .describe("The custom domain the code's link uses"),
+        checkedAt: z
+          .string()
+          .optional()
+          .describe("When the destination or domain was last checked"),
+        failures: z
+          .number()
+          .int()
+          .optional()
+          .describe("Failed checks in a row"),
+        at: z.string().optional().describe("The schedule's start or end"),
+        used: z.number().int().optional().describe("Scans so far"),
+        limit: z.number().int().optional().describe("The code's scan limit"),
+        before: z
+          .number()
+          .int()
+          .optional()
+          .describe("Scans in the 4 weeks before the last 7 days"),
+      })
+      .describe("The facts behind the reason; which ones depend on it"),
+    scans30d: z
+      .number()
+      .int()
+      .nullable()
+      .describe(
+        "Scans in the last 30 days; null while the code is frozen over Free's limit (its scans are recorded, seeing them needs an upgrade)",
+      ),
+    fix: z.object({
+      action: z.enum(HEALTH_FIX_ACTIONS),
+      label: z.string().describe("What the dashboard's button says"),
+      url: z.url().describe("Where it's fixed in the QRdx dashboard"),
+    }),
+  }),
+);
+
+export const healthResponseSchema = z.object({
+  data: named(
+    "HealthReport",
+    z.object({
+      generatedAt: z.string(),
+      summary: z.object({
+        codes: z.number().int().describe("Live codes, paused ones left out"),
+        healthy: z.number().int().describe("Of those, codes without any issue"),
+        healthyShare: z
+          .number()
+          .describe("`healthy` / `codes`, 1 when there are none"),
+        issues: z
+          .object({
+            critical: z.number().int(),
+            warning: z.number().int(),
+            review: z.number().int(),
+          })
+          .describe("Issues by severity, before any filter"),
+        paused: z.number().int(),
+        destinations: z.object({
+          available: z
+            .boolean()
+            .describe(
+              "False on a server whose database doesn't have destination checks yet",
+            ),
+          checked: z
+            .number()
+            .int()
+            .describe("Distinct destinations with a stored check"),
+          unchecked: z
+            .number()
+            .int()
+            .describe("Destinations waiting for a first check"),
+          lastCheckedAt: z.string().nullable(),
+        }),
+      }),
+      total: z
+        .number()
+        .int()
+        .describe("Issues matching `type` and `severity`, before `limit`"),
+      issues: z
+        .array(healthIssueSchema)
+        .describe("The worst first, then the most scanned in 30 days"),
+      paused: z
+        .array(
+          z.object({
+            codeId: z.string(),
+            title: z.string().nullable(),
+            shortLink: z.string(),
+            scans30d: z.number().int().nullable(),
+          }),
+        )
+        .describe(
+          "Codes paused by their owner: listed, never counted as issues",
+        ),
+      url: z.url().describe("The workspace's Health page"),
+    }),
+  ),
 });
 
 export const pathAliasSchema = named(

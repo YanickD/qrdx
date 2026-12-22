@@ -67,6 +67,10 @@
         "description": "Lịch trình, thẻ tên và phản hồi về phiên họp",
         "short": "Lịch trình và thẻ tên"
       },
+      "teams": {
+        "description": "Không gian làm việc, cổng khách hàng, SSO và tên miền tùy chỉnh",
+        "short": "Agency, xưởng in, nhóm làm việc"
+      },
       "enterprise": {
         "description": "Đăng nhập một lần, nhật ký kiểm tra và hợp đồng",
         "short": "SSO, nhật ký kiểm tra, hợp đồng"
@@ -192,6 +196,7 @@
     "getProDialog": {
       "upgradeToValue": "Nâng cấp lên {value}",
       "unlocksThis": "Mở khóa tính năng này",
+      "teamsLink": "Bạn mua cho agency, xưởng in hay nhóm làm việc? Xem QRdx for Teams →",
       "staticQrCodesStayFree": "Mã QR tĩnh luôn miễn phí và các mã của bạn vẫn hoạt động nếu bạn hủy gói. <link>Cam kết của chúng tôi</link>",
       "comparePlansAndPrices": "So sánh gói và giá",
       "maybeLater": "Để sau",
@@ -222,8 +227,14 @@
     "checkoutButtons": {
       "month": "{plan} · {price}/tháng",
       "year": "{plan} · {price}/năm",
+      "yearSave": "{price} một năm",
+      "savePercent": "Tiết kiệm {percent, number}%",
+      "saleMonth": "{price} một tháng",
+      "saleYear": "{price} một năm",
       "monthNoPrice": "{plan} theo tháng",
       "yearNoPrice": "{plan} theo năm",
+      "winter30Badge": "{code} · Giảm {percent, number}% chu kỳ đầu tiên",
+      "winter30Note": "Chỉ áp dụng cho chu kỳ thanh toán đầu tiên, đến hết ngày 31 tháng 12 năm 2026.",
       "note": "Thanh toán được thực hiện trên Polar; có thể phát sinh thuế địa phương. Hủy bất cứ lúc nào.",
       "switchTo": "Chuyển sang {plan}",
       "openPortal": "Mở cổng thanh toán",
@@ -246,14 +257,20 @@
         "rateLimited": "Bạn đã thử quá nhiều lần. Vui lòng thử lại sau vài phút.",
         "failed": "Trang thanh toán chưa mở được. Bạn hãy thử lại sau giây lát."
       },
+      "intent": {
+        "codeCreated": "Bạn đã tạo {used, number}/{limit, number} mã QR động trên tài khoản Miễn phí. Dùng thử Pro miễn phí trong 14 ngày, không cần thẻ.",
+        "pagePublished": "Trang của bạn đã hoạt động. Tài khoản Miễn phí có 1 trang được lưu trữ. Dùng thử Pro miễn phí trong 14 ngày, không cần thẻ, để có số trang không giới hạn.",
+        "nearLimit": "Bạn sắp chạm giới hạn trên tài khoản Miễn phí. Dùng thử Pro miễn phí trong 14 ngày, không cần thẻ."
+      },
       "preview": {
-        "note": "Không cần thẻ, và sẽ không bị tính phí khi kết thúc.",
+        "note": "Không cần thẻ và sẽ không bị tính phí khi kết thúc dùng thử. Nếu bạn tiếp tục dùng Pro, giá là {month} một tháng hoặc {year} một năm.",
+        "noteNoPrice": "Không cần thẻ và sẽ không bị tính phí khi kết thúc dùng thử. Nếu bạn tiếp tục dùng Pro, giá là $7 một tháng hoặc $69 một năm.",
         "whenItEnds": "Khi bản xem trước kết thúc, bạn sẽ chuyển sang gói Miễn phí và các mã của bạn vẫn tiếp tục chuyển hướng; các mã vượt quá giới hạn của gói Miễn phí sẽ bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã muốn giữ: các mã này vẫn tiếp tục ghi nhận lượt quét, và để xem các lượt quét đó bạn cần nâng cấp. Tính năng nghệ thuật AI và trò chuyện AI giữ nguyên hạn mức của gói Miễn phí trong thời gian xem trước.",
         "started": "Bạn đang dùng thử Pro đến {date}.",
         "errors": {
           "alreadyUsed": "Bạn đã dùng thử Pro rồi.",
           "notEligible": "Dùng thử Pro dành cho các tài khoản chưa từng có gói đăng ký.",
-          "notAtLimit": "Bản xem trước Pro bắt đầu khi một không gian làm việc bạn trả phí đạt giới hạn mã QR động. Hiện chưa có không gian nào đạt giới hạn, nên chưa có gì được bắt đầu.",
+          "notAtLimit": "Bản dùng thử Pro bắt đầu khi tài khoản Miễn phí của bạn đạt giới hạn mã QR động. Hiện bạn chưa đạt giới hạn nên chưa có gì được bắt đầu.",
           "unavailable": "Hiện chưa thể dùng thử Pro tại đây.",
           "signIn": "Hãy đăng nhập để bắt đầu dùng thử Pro.",
           "rateLimited": "Bạn đã thử quá nhiều lần. Vui lòng thử lại sau vài phút.",
@@ -306,6 +323,7 @@
       "typeWifi": "Wi-Fi",
       "typeVcard": "vCard",
       "typePdf": "PDF",
+      "teams": "Agency & nhóm",
       "enterprise": "Doanh nghiệp lớn",
       "agencies": "Agency",
       "openSource": "Mã nguồn mở",
@@ -372,6 +390,7 @@
     "banner": {
       "title": "Cookie trên QRdx",
       "description": "Chúng tôi đếm lượt truy cập mà không dùng cookie; PostHog và tiện ích phản hồi sẽ chờ bạn đồng ý.",
+      "descriptionWithGoogle": "Chúng tôi đếm lượt truy cập mà không dùng cookie; PostHog, Google và tiện ích phản hồi sẽ chờ bạn đồng ý.",
       "privacyPolicy": "Chính sách quyền riêng tư"
     },
     "actions": {
@@ -400,6 +419,10 @@
       "measurement": {
         "title": "Phân tích",
         "description": "Đo lường những trang và tính năng nào được sử dụng, để chúng tôi biết cần cải thiện điều gì. Việc đếm lượt truy cập không dùng cookie (Umami) vẫn chạy mà không cần mục này."
+      },
+      "marketing": {
+        "title": "Tiếp thị",
+        "description": "Cho Google Ads biết khi một lượt truy cập từ quảng cáo của chúng tôi dẫn đến đăng ký hoặc mua hàng, để chúng tôi biết quảng cáo nào hiệu quả. Không bao giờ dùng để hiển thị quảng cáo cho bạn."
       }
     },
     "settingsButton": "Cài đặt cookie"
@@ -675,6 +698,11 @@
       "payment": "Thanh toán",
       "gs1": "Dữ liệu sản phẩm GS1",
       "product": "Mã vạch sản phẩm",
+      "esim": "eSIM",
+      "otp": "Tài khoản 2FA",
+      "matter": "Thiết bị Matter",
+      "dpp": "Wi-Fi Easy Connect",
+      "audio": "Phát âm thanh Bluetooth",
       "text": "Văn bản"
     },
     "main": {
@@ -822,7 +850,43 @@
       "wifiEnterpriseNote": "Đây là mạng doanh nghiệp: điện thoại tham gia bằng tên người dùng và mật khẩu, không thực hiện từ trang này. Hãy mở cài đặt Wi-Fi, chọn “{ssid}” và nhập các thông tin này. Sao chép mật khẩu từ đây.",
       "nameReading": "Cách đọc tên",
       "nickname": "Biệt danh",
-      "birthday": "Sinh nhật"
+      "birthday": "Sinh nhật",
+      "smdpAddress": "Địa chỉ SM-DP+",
+      "matchingId": "Matching ID",
+      "smdpOid": "SM-DP+ OID",
+      "confirmationCode": "Mã xác nhận",
+      "confirmationCodeAsked": "Được hỏi khi tải xuống",
+      "esimHow": "Để cài đặt gói cước, hãy thêm eSIM trong phần cài đặt mạng di động của điện thoại và quét mã này tại đó.",
+      "copyActivationCode": "Sao chép mã kích hoạt",
+      "service": "Dịch vụ",
+      "account": "Tài khoản",
+      "otpCodes": "Mã",
+      "otpTimed": "{digits} chữ số, đổi mới sau mỗi {period} giây ({algorithm})",
+      "otpCounted": "{digits} chữ số, dựa trên bộ đếm từ {counter} ({algorithm})",
+      "otpHow": "Hãy quét mã này bằng ứng dụng xác thực của bạn để thêm tài khoản. Khóa bí mật không được hiển thị ở đây.",
+      "vendorProduct": "Nhà cung cấp và sản phẩm",
+      "discriminator": "Discriminator",
+      "foundOver": "Tìm thấy qua",
+      "manualCode": "Mã ghép nối thủ công",
+      "matterHow": "Hãy thêm thiết bị bằng ứng dụng nhà thông minh của bạn: quét mã này tại đó hoặc nhập mã ghép nối thủ công.",
+      "copyManualCode": "Sao chép mã ghép nối",
+      "macAddress": "Địa chỉ MAC",
+      "channels": "Kênh",
+      "information": "Thông tin",
+      "dppVersion": "Phiên bản",
+      "ipAddress": "Địa chỉ IP",
+      "publicKey": "Khóa công khai",
+      "dppHow": "Điện thoại hoặc bộ định tuyến hỗ trợ Wi-Fi Easy Connect sẽ quét mã này để gửi thông tin Wi-Fi của bạn đến thiết bị.",
+      "broadcastName": "Tên phát sóng",
+      "broadcastCode": "Mã phát sóng",
+      "transmitter": "Thiết bị phát",
+      "broadcastId": "ID phát sóng",
+      "quality": "Chất lượng",
+      "audioHow": "Điện thoại và thiết bị trợ thính hỗ trợ phát sóng Bluetooth LE Audio sẽ tham gia luồng âm thanh từ mã này.",
+      "ipNetwork": "Mạng IP",
+      "qualityStandard": "Tiêu chuẩn",
+      "qualityHigh": "Cao",
+      "notSavedCredential": "Không được lưu vào lịch sử lượt quét của bạn: đây là thông tin xác thực."
     },
     "link": {
       "verdicts": {
@@ -857,6 +921,7 @@
       "checking": "Đang kiểm tra nơi liên kết dẫn đến…",
       "checkingBody": "Đang theo dõi các chuyển hướng và kiểm tra địa chỉ. Sẽ không có gì được mở cho đến khi bạn chọn.",
       "passwordHidden": "Đích đến được ẩn cho đến khi bạn nhập mật khẩu của mã.",
+      "gatedHidden": "Đích đến sẽ được ẩn cho đến khi bạn trả lời câu hỏi về độ tuổi hoặc xem thông báo của mã.",
       "endsUpAt": "Kết thúc tại",
       "redirects": "{count, plural, other {# lần chuyển hướng}}",
       "redirectsIncomplete": "{count, plural, other {# lần chuyển hướng}} (chưa theo dõi đến cuối)",
@@ -946,6 +1011,24 @@
       "waiting": "Đang chờ trình duyệt của bạn…",
       "opening": "Cảm ơn bạn. Đang mở trang…",
       "locating": "Đang lấy vị trí của bạn…"
+    },
+    "ageGate": {
+      "noticeTitle": "Trước khi tiếp tục",
+      "ageTitle": "Bạn từ {age, number} tuổi trở lên chưa?",
+      "ageIntro": "Bạn cần từ {age, number} tuổi trở lên để mở nội dung này.",
+      "question": "Bạn từ {age, number} tuổi trở lên chưa?",
+      "yes": "Rồi, tôi từ {age, number} tuổi trở lên",
+      "no": "Không",
+      "birthDate": "Ngày sinh",
+      "birthDateHint": "Tuổi của bạn được tính ngay trên thiết bị này. Ngày sinh của bạn không được gửi đi hay lưu lại.",
+      "birthDateInvalid": "Hãy nhập ngày sinh của bạn.",
+      "continue": "Tiếp tục",
+      "leave": "Rời đi",
+      "agree": "Tôi đồng ý",
+      "agreeMissing": "Hãy đánh dấu vào ô để tiếp tục.",
+      "tooManyAttempts": "Bạn đã thử quá nhiều lần. Vui lòng đợi một phút rồi thử lại.",
+      "unavailableTitle": "Nội dung này không khả dụng",
+      "unavailableMessage": "Chủ sở hữu mã QR này giới hạn những người có thể mở mã."
     },
     "hosted": {
       "notFoundTitle": "Không tìm thấy trang",
@@ -1640,6 +1723,7 @@
     "aiArtStudio": {
       "linkOrText": "Liên kết hoặc văn bản",
       "shorterContentMeansFewerLarger": "Nội dung càng ngắn thì mô-đun càng ít và lớn hơn: hình nghệ thuật gọn gàng hơn và quét đáng tin cậy hơn.",
+      "noArtForSecrets": "Không thể vẽ nghệ thuật cho khóa 2FA và mã eSIM vì chúng sẽ được gửi đến máy chủ của QRdx. Hãy tạo chúng trong trình chỉnh sửa, nơi dữ liệu vẫn nằm trong trình duyệt của bạn.",
       "style": "Phong cách",
       "variations": "Biến thể",
       "eachVariationIsItsOwn": "Mỗi biến thể là một ảnh riêng và tốn 1 tín dụng. Mọi ảnh đều được xác minh là quét được trước khi bạn nhìn thấy, và ảnh tốt nhất sẽ được chọn cho bạn.",
@@ -1776,9 +1860,9 @@
         "scale": "Tỷ lệ",
         "transparentBackground": "Nền trong suốt",
         "makeManyFromACsv": "Tạo hàng loạt từ tệp CSV với kiểu này",
-        "nudgeDynamic": "Cần đổi liên kết sau khi in hoặc đếm lượt quét? Hãy chuyển thành mã động bằng tài khoản miễn phí rồi tải xuống lại. Mã vẫn hoạt động dù gói của bạn thay đổi thế nào.",
-        "nudgeDynamicCta": "Chuyển thành mã động",
-        "nudgeSave": "Lưu thiết kế này vào tài khoản miễn phí và dùng trên mọi thiết bị.",
+        "nudgeDynamic": "Bản tải xuống của bạn miễn phí và không có hình mờ. Tài khoản miễn phí có thể lưu thiết kế này và biến nó thành mã động để bạn chỉnh sửa và theo dõi. Gói Miễn phí gồm {dynamic, number} mã QR động, {pages, plural, one {# trang được lưu trữ} other {# trang được lưu trữ}} và không giới hạn mã QR tĩnh.",
+        "nudgeDynamicCta": "Lưu và theo dõi lượt quét",
+        "nudgeSave": "Bản tải xuống của bạn miễn phí và không có hình mờ. Tài khoản miễn phí lưu thiết kế này trên mọi thiết bị của bạn. Gói Miễn phí gồm {dynamic, number} mã QR động, {pages, plural, one {# trang được lưu trữ} other {# trang được lưu trữ}} và không giới hạn mã QR tĩnh.",
         "nudgeSaveCta": "Lưu thiết kế",
         "scannedFromAbout": "Quét được từ khoảng",
         "setsTheCodeWidthBelow": "Đặt chiều rộng mã bên dưới.",
@@ -2281,6 +2365,7 @@
         "addYourContentFirstAi": "Hãy thêm nội dung trước: AI art sẽ vẽ mã bạn đang chỉnh sửa.",
         "addContent": "Thêm nội dung",
         "aiArtFitsUpTo": "AI art chứa được tối đa {ART_TEXT_MAX_LENGTH, number} ký tự, còn mã này có {length, number}. Liên kết ngắn hơn, hoặc liên kết ngắn của mã động, sẽ phù hợp.",
+        "aiArtSkipsSecrets": "Không có AI art cho khóa 2FA và mã eSIM: vẽ nghệ thuật sẽ phải gửi mã đến máy chủ của QRdx. Hãy tạo mã không có hình nghệ thuật; mã được vẽ ngay trong trình duyệt của bạn.",
         "encodesYourDynamicLinkValue": "Mã hóa liên kết động <span>{value}</span> của bạn, nên bạn có thể đổi đích đến sau khi in.",
         "encodesValueFixedOncePrinted": "Mã hóa <span>{value}</span>, cố định sau khi in. Hãy chuyển thành động trong Nội dung để đổi sau này.",
         "encodesYourLabelDetailsFixed": "Mã hóa thông tin {label} của bạn, cố định sau khi in.",
@@ -3066,7 +3151,80 @@
           "kpghiva": "Địa điểm",
           "kv2raw1": "Hội trường 3, 1 Main St, Springfield",
           "khkxto5": "Cửa mở lúc 7 giờ. Hãy rủ thêm một người bạn.",
-          "k1wxsxh4": "Trang web"
+          "k1wxsxh4": "Trang web",
+          "kkjh6l1": "Địa chỉ SM-DP+",
+          "kirrpm5": "Máy chủ mà nhà mạng của bạn nêu trong thông tin eSIM.",
+          "k18kt80j": "Matching ID",
+          "k2ypp1": "Chữ in hoa, chữ số và dấu gạch ngang. Một số nhà mạng để trống.",
+          "kg9n4at": "SM-DP+ OID",
+          "k1mnont9": "Không bắt buộc, ví dụ 1.3.6.1.4.1.31746",
+          "k1uej138": "Yêu cầu mã xác nhận",
+          "k1c36jdi": "Hãy bật khi nhà mạng cung cấp mã: điện thoại sẽ hỏi mã này khi tải gói về. Bản thân mã không nằm trong mã QR.",
+          "k1ydmsee": "Mã kích hoạt",
+          "k195kd6a": "Toàn bộ mã, bắt đầu bằng LPA:1$ hoặc 1$.",
+          "k1j2ormv": "Tên dịch vụ",
+          "kx5zz2d": "Bloom Café",
+          "k16x4x6z": "Hiển thị trong ứng dụng xác thực, phía trên tên tài khoản.",
+          "k69n973": "Tên tài khoản",
+          "kjqne62": "Khóa bí mật",
+          "kxaibmz": "Base32 (A đến Z, 2 đến 7), lấy từ trang thiết lập 2FA của dịch vụ.",
+          "k66iuc5": "Tạo khóa mới",
+          "k1mqb2rf": "Mã thay đổi",
+          "k10ub2nt": "Sau vài giây (TOTP)",
+          "k10xioo": "Sau mỗi lần dùng (HOTP)",
+          "k16iyz9m": "Thuật toán",
+          "k1t4xr33": "Số chữ số",
+          "k1llv3ly": "Số giây mỗi mã",
+          "kyh2w6c": "Hãy giữ SHA1, 6 chữ số và 30 giây trừ khi dịch vụ yêu cầu khác: một số ứng dụng không đọc được cấu hình nào khác.",
+          "k1pkai2l": "Bộ đếm ban đầu",
+          "k1kl9c7c": "Vendor ID (hex)",
+          "k13fdrn9": "ID sản phẩm (hex)",
+          "ksuwrij": "Bộ phân biệt",
+          "kt2tg5m": "Mã thiết lập",
+          "k1b9rrb0": "Ghép đôi bắt đầu",
+          "kdksbs5": "Khi thiết bị được bật nguồn",
+          "kzc9ub6": "Sau một thao tác trên thiết bị, như nhấn nút",
+          "kddjl3u": "Theo hướng dẫn của nhà sản xuất",
+          "k1y5jqxo": "Tìm thấy qua Bluetooth LE",
+          "k1yshdp1": "Tìm thấy qua điểm truy cập Wi-Fi riêng của thiết bị",
+          "kszizsx": "Đã có trong mạng",
+          "kd9fd7r": "Hãy dùng thông tin riêng của thiết bị trên nhãn hoặc từ nhà sản xuất: mã có giá trị khác sẽ không ghép đôi được.",
+          "k1huz7cf": "Mã thiết lập",
+          "k15w69m": "Văn bản MT: nằm trong mã QR của thiết bị. Mã thủ công gồm 11 chữ số không thể trở thành mã QR vì thiếu một phần thông tin của thiết bị.",
+          "k1iyoq33": "Khóa công khai (K)",
+          "k115llb1": "Base64, lấy từ thiết bị hoặc nhà sản xuất. Chỉ thiết bị mới giữ khóa riêng tương ứng.",
+          "k1hlpex6": "Địa chỉ MAC (M)",
+          "k7l214x": "Kênh (C)",
+          "k12qnjhj": "Lớp/kênh mà thiết bị lắng nghe: 81/1 là kênh 1 của băng tần 2.4 GHz.",
+          "k8z8vsn": "Thông tin (I)",
+          "k1i7cejz": "Ví dụ: số sê-ri",
+          "k1cvi8ou": "Phiên bản (V)",
+          "k56jsa2": "1, 2 hoặc 3",
+          "k138oufj": "Địa chỉ IP (H)",
+          "k1388561": "DPP URI",
+          "kibb7yw": "Toàn bộ URI, từ DPP: đến dấu ;; kết thúc",
+          "k1selpo7": "Tên phát sóng",
+          "k2m8945": "Bloom Café TV",
+          "kj5nww": "Từ 4 đến 32 ký tự, theo cách bộ phát đặt tên cho buổi phát sóng.",
+          "keua57d": "Mã phát sóng",
+          "k16yesga": "Chỉ dùng cho phát sóng được bảo vệ",
+          "k1kvbe8a": "Mật khẩu của luồng phát, từ 4 đến 16 ký tự. Bất kỳ ai quét mã đều có thể nghe.",
+          "krkj15g": "Địa chỉ thiết bị phát",
+          "k16cqeau": "Không bắt buộc. Chỉ dùng địa chỉ công khai hoặc địa chỉ ngẫu nhiên tĩnh: các loại khác sẽ thay đổi.",
+          "k13g41t": "Loại địa chỉ",
+          "k1kufgkg": "Công khai",
+          "k1jlbf9g": "Ngẫu nhiên tĩnh",
+          "k5giiy9": "ID phát sóng",
+          "kv2pfqo": "Không bắt buộc, 6 chữ số hex.",
+          "k1y1wqz8": "Luồng phát chất lượng tiêu chuẩn",
+          "kepthx7": "Luồng phát chất lượng cao",
+          "k7fm5jx": "Cách nhập",
+          "k1mbfpzg": "Nhập thông tin chi tiết",
+          "k1rpydlq": "Dán mã kích hoạt",
+          "k1lker6s": "Nhập thông tin của thiết bị",
+          "kr7wk2z": "Dán mã thiết lập",
+          "k1vcei5v": "Nhập các trường",
+          "k1stfdsd": "Dán một DPP URI"
         }
       },
       "contactForms": {
@@ -3075,6 +3233,14 @@
       "calendarEventForm": {
         "note": "Khi quét, bạn sẽ được đề xuất thêm sự kiện vào lịch của điện thoại. Sự kiện được ghi trực tiếp vào mã, nên đổi thời gian hoặc địa điểm đồng nghĩa với việc tạo mã mới.",
         "longEvent": "Lượng văn bản này tạo ra một mã dày đặc, cần in lớn hơn mới quét được. Phần mô tả ngắn hơn sẽ giúp mã dễ quét hơn."
+      },
+      "deviceForms": {
+        "staysInBrowser": "Được tạo ngay trong trình duyệt của bạn, không bao giờ gửi đến QRdx.",
+        "esimNote": "Điện thoại có eSIM quét mã này trong phần cài đặt mạng di động để tải gói cước. Hầu hết mã kích hoạt chỉ dùng được một lần, vì vậy hãy in một mã cho mỗi điện thoại.",
+        "totpNote": "Quét bằng ứng dụng xác thực sẽ thêm tài khoản. Bất kỳ ai quét mã đều có thể tạo mã đăng nhập của tài khoản đó: chỉ chia sẻ mã với chủ tài khoản.",
+        "matterNote": "Các ứng dụng nhà thông minh hỗ trợ Matter quét mã này để thêm thiết bị. Nhà sản xuất thường in mã trên thiết bị; tạo mã tại đây sẽ hữu ích khi nhãn bị mất hoặc bị mòn.",
+        "wifiDppNote": "Mã Wi-Fi Easy Connect thường đi kèm thiết bị, được in trên thiết bị hoặc hiển thị trên màn hình, vì mã chứa khóa công khai của thiết bị. Tạo mã giúp in lại nhãn bị hỏng hoặc dán nhãn cho các thiết bị từ danh sách URI của chúng. Điện thoại hoặc bộ định tuyến hỗ trợ Easy Connect sẽ quét mã để gửi thông tin Wi-Fi của bạn cho thiết bị.",
+        "bluetoothAudioNote": "Điện thoại và thiết bị trợ thính hỗ trợ phát sóng Bluetooth LE Audio quét mã này để tham gia luồng phát. Hãy nhập tên và mã đúng như thiết bị phát đã đặt."
       },
       "swissQrBill": {
         "designApplied": "Hướng dẫn QR-bill của SIX yêu cầu mức sửa lỗi M, chấm đen trên nền trắng, không in gì xung quanh mã và có chữ thập Thụy Sĩ ở giữa, nên thiết kế này áp dụng các yêu cầu đó. Chấm và mắt có thể mang bất kỳ hình dạng nào; nếu thiết kế thay đổi các phần còn lại, ghi chú này sẽ đề xuất khôi phục. Hãy in chính mã, không kèm phần lề, với kích thước 46 × 46 mm và chừa 5 mm màu trắng xung quanh.",
@@ -4453,7 +4619,9 @@
       "typePage": "Trang",
       "typeKit": "Bộ",
       "typeCollection": "Bộ sưu tập",
-      "typeCollectionCount": "Bộ sưu tập · {count, number}"
+      "typeCollectionCount": "Bộ sưu tập · {count, number}",
+      "typeReadyArt": "Nghệ thuật AI dựng sẵn",
+      "readyMade": "Dựng sẵn"
     },
     "itemPreviews": {
       "onATableTent": "Trên standee bàn",
@@ -6306,7 +6474,8 @@
             "hasPassword": "Mật khẩu",
             "routing": "Quy tắc định tuyến",
             "utm": "Tham số UTM",
-            "pixels": "Pixel theo dõi"
+            "pixels": "Pixel theo dõi",
+            "ageGate": "Giới hạn tuổi"
           },
           "empty": {
             "title": "không có tiêu đề",
@@ -6741,6 +6910,11 @@
               "blurb": "Ngày bắt đầu và kết thúc",
               "summary": "Lịch sẽ bật và tắt mã vào những ngày bạn chọn."
             },
+            "gate": {
+              "label": "Giới hạn tuổi",
+              "blurb": "Kiểm tra tuổi hoặc thông báo",
+              "summary": "Giới hạn tuổi sẽ hỏi tuổi của khách truy cập, hoặc yêu cầu họ chấp nhận một thông báo, trước khi mã được mở."
+            },
             "pixels": {
               "label": "Pixel",
               "blurb": "Tải pixel quảng cáo của bạn",
@@ -6996,7 +7170,9 @@
           "codesKeepTheDomainThey": "Các mã giữ nguyên tên miền mà chúng đang dùng.",
           "manageDomainsOnTheDomains": "Quản lý tên miền tại trang <link>Domains</link>.",
           "movingCodesToACustom": "Chuyển mã sang tên miền tùy chỉnh cần có {value}. ",
-          "yourPlanDoesntIncludeCustom": "Gói của bạn không bao gồm tên miền tùy chỉnh. "
+          "yourPlanDoesntIncludeCustom": "Gói của bạn không bao gồm tên miền tùy chỉnh. ",
+          "useOwnDomain": "Dùng tên miền riêng ({plan})",
+          "upgradeForDomains": "Nâng cấp lên {plan}"
         },
         "folderDialogs": {
           "foldersOnlyOrganizeYourList": "Thư mục chỉ giúp sắp xếp danh sách của bạn. Việc di chuyển mã không bao giờ thay đổi liên kết của mã.",
@@ -7467,6 +7643,92 @@
         "useOrganizeAction": {
           "upgrade": "Nâng cấp",
           "undo": "Hoàn tác"
+        },
+        "linkPreviewPanel": {
+          "linkPreview": "Xem trước liên kết",
+          "chooseTheCardChatApps": "Chọn thẻ mà các ứng dụng trò chuyện và mạng xã hội hiển thị khi ai đó chia sẻ liên kết ngắn của mã này. Nếu để trống, các ứng dụng sẽ hiển thị bản xem trước của chính trang đích. <link>Cách xem trước liên kết hoạt động</link>",
+          "title": "Tiêu đề",
+          "description": "Mô tả",
+          "image": "Hình ảnh",
+          "upload": "Tải lên",
+          "imageHint": "Một liên kết https:// đầy đủ. Ảnh JPEG hoặc PNG 1200×630 cho kết quả tốt nhất trên hầu hết các ứng dụng.",
+          "imageNeedsHttps": "Hình ảnh cần có liên kết https:// đầy đủ.",
+          "save": "Lưu bản xem trước",
+          "remove": "Xóa bản xem trước",
+          "previewSaved": "Đã lưu bản xem trước liên kết",
+          "previewRemoved": "Đã xóa bản xem trước liên kết",
+          "howItLooks": "Liên kết được chia sẻ sẽ trông thế này",
+          "yourShortLink": "Liên kết ngắn của bạn",
+          "noPreviewTitle": "Chưa có bản xem trước",
+          "noPreviewDescription": "Các ứng dụng sẽ hiển thị tiêu đề, mô tả và hình ảnh của chính trang đích.",
+          "peopleStillGoStraight": "Chỉ các bot xem trước của ứng dụng mới thấy thẻ này. Những người nhấn hoặc quét liên kết vẫn được chuyển thẳng đến đích như trước, và lượt truy cập của họ vẫn được tính như trước; lượt truy cập của bot thì không.",
+          "appsKeepCards": "Mỗi ứng dụng sẽ giữ thẻ mà nó đã lấy trong một thời gian, nên thay đổi có thể mất vài giờ mới hiển thị ở các liên kết đã chia sẻ trước đó. Thẻ của mã được bảo vệ bằng mật khẩu không bao giờ hiển thị đích đến; mã bị tạm dừng hoặc đã kết thúc sẽ không hiển thị thẻ."
+        },
+        "ageGateCard": {
+          "title": "Giới hạn tuổi",
+          "shown": "Đã hiển thị",
+          "shownHint": "Lượt quét đã thấy màn hình này",
+          "passed": "Đã qua",
+          "passedHint": "Đã tiếp tục đến đích",
+          "declined": "Từ chối",
+          "declinedHint": "Chưa đủ tuổi hoặc chọn rời đi",
+          "privacy": "Chỉ lưu các số liệu này: không lưu câu trả lời, ngày sinh hay thông tin khách truy cập. Bot không được tính."
+        },
+        "ageGatePanel": {
+          "title": "Giới hạn tuổi",
+          "description": "Một màn hình trước khi mã được mở: câu hỏi về độ tuổi, thông báo cần chấp nhận, hoặc cả hai. Mỗi lượt quét đều hiển thị màn hình này; không có gì được lưu trong trình duyệt của khách truy cập.",
+          "onPlan": "Giới hạn tuổi có trong {plan}.",
+          "onPaidPlan": "Giới hạn tuổi có trong các gói trả phí.",
+          "keepsWorking": "Giới hạn tuổi hiện tại vẫn hoạt động.",
+          "age": "Hỏi tuổi",
+          "ageDescription": "Khách truy cập xác nhận mình đủ tuổi trước khi tiếp tục.",
+          "minimum": "Tuổi tối thiểu",
+          "minimumHint": "18, 21 hoặc bất kỳ số nguyên nào từ {min, number} đến {max, number}.",
+          "agePlus": "{age, number}+",
+          "answer": "Cách trả lời",
+          "yesNo": "Có hoặc Không",
+          "birthDate": "Ngày sinh",
+          "yesNoHint": "Hai nút: \"Có, tôi từ 18 tuổi trở lên\" và \"Không\".",
+          "birthDateHint": "Tuổi được tính ngay trong trình duyệt của khách; ngày sinh không được gửi đi hay lưu lại. Trình duyệt không có JavaScript sẽ hiển thị Có hoặc Không.",
+          "underAge": "Liên kết dưới tuổi",
+          "underAgeHint": "Nơi người chưa đủ tuổi được chuyển đến (https://). Để trống: hiển thị màn hình đơn giản \"Nội dung này không khả dụng\".",
+          "notice": "Hiện thông báo",
+          "noticeDescription": "Nội dung do chính bạn viết, khách truy cập chấp nhận trước khi tiếp tục.",
+          "noticeTitle": "Tiêu đề",
+          "message": "Thông báo",
+          "messageHint": "Văn bản thuần, tối đa {max, number} ký tự. Dấu xuống dòng được giữ nguyên.",
+          "checkbox": "Yêu cầu họ đánh dấu ô chọn",
+          "checkboxDescription": "Họ không thể tiếp tục nếu chưa đánh dấu ô này.",
+          "checkboxLabel": "Nhãn ô chọn",
+          "continueLabel": "Nút tiếp tục",
+          "leave": "Thêm nút rời đi",
+          "leaveDescription": "Một nút thứ hai đưa khách truy cập đến nơi khác.",
+          "leaveLabel": "Nhãn nút rời đi",
+          "leaveUrl": "Liên kết nút rời đi",
+          "logo": "Logo",
+          "logoHint": "Hình ảnh hiển thị ở đầu màn hình: một liên kết https:// đầy đủ, hoặc tải lên một ảnh (ảnh sẽ nằm trong tệp của không gian làm việc của bạn, với cùng giới hạn về kích thước và loại tệp).",
+          "upload": "Tải lên",
+          "limits": "Câu hỏi về độ tuổi chỉ là tự khai báo, không phải xác minh tuổi hay giấy tờ tùy thân, và tự nó không giúp mã tuân thủ bất kỳ luật hay quy định nền tảng nào. Chỉ số lượt được lưu lại: đã hiển thị, đã qua và đã từ chối.",
+          "remove": "Gỡ cổng xác nhận",
+          "save": "Lưu cổng xác nhận",
+          "saving": "Đang lưu…",
+          "saved": "Đã lưu cổng tuổi",
+          "savedHeld": "Đã lưu. Mã đang được giữ lại để xem xét an toàn cho liên kết mới.",
+          "preview": {
+            "caption": "Trên điện thoại",
+            "noticeTitle": "Trước khi tiếp tục",
+            "ageTitle": "Bạn từ {age, number} tuổi trở lên chứ?",
+            "ageIntro": "Bạn cần từ {age, number} tuổi trở lên để mở nội dung này.",
+            "question": "Bạn từ {age, number} tuổi trở lên chứ?",
+            "yes": "Có, tôi từ {age, number} tuổi trở lên",
+            "no": "Không",
+            "continue": "Tiếp tục",
+            "leave": "Rời đi",
+            "agree": "Tôi đồng ý",
+            "birthDate": "Ngày sinh",
+            "datePlaceholder": "dd / mm / yyyy",
+            "messagePlaceholder": "Thông báo của bạn hiển thị ở đây."
+          }
         }
       },
       "files": {
@@ -7529,6 +7791,127 @@
           "couldntLoadMoreFiles": "Không thể tải thêm tệp. Hãy thử lại.",
           "allFilesShown": "Đó là tất cả các tệp.",
           "blockedFilesArentServed": "Các tệp bị chặn sẽ không được phân phát ở bất kỳ đâu. Chúng không vượt qua bước kiểm tra tải lên của chúng tôi hoặc đã bị gỡ sau một báo cáo. Bạn có thể xóa chúng để giải phóng dung lượng."
+        }
+      },
+      "health": {
+        "page": {
+          "title": "Tình trạng",
+          "description": "Các mã đang hoạt động nhưng sẽ không dùng được với người quét, ưu tiên mã nghiêm trọng nhất và được quét nhiều nhất."
+        },
+        "summary": {
+          "healthy": "Mã hoạt động tốt",
+          "healthyOf": "{healthy, number} trên {codes, plural, other {# mã đang hoạt động}}",
+          "severities": {
+            "critical": "Nghiêm trọng",
+            "warning": "Cảnh báo",
+            "review": "Cần xem"
+          },
+          "severityHints": {
+            "critical": "Người quét hiện gặp lỗi hoặc bị chuyển đến liên kết dự phòng",
+            "warning": "Sắp hỏng, hoặc có thể đã hỏng",
+            "review": "Nên xem qua; có thể là chủ ý"
+          }
+        },
+        "destinations": {
+          "lastChecked": "Các đích đến được kiểm tra lần gần nhất vào {when}. Mỗi đích đến được kiểm tra khoảng một lần mỗi ngày.",
+          "notYet": "Các đích đến chưa được kiểm tra. Mỗi đích đến được kiểm tra khoảng một lần mỗi ngày.",
+          "unchecked": "{count, plural, other {# đích đến đang chờ kiểm tra lần đầu.}}",
+          "unavailable": "Việc kiểm tra đích đến sẽ bắt đầu sau khi cơ sở dữ liệu của máy chủ này được cập nhật. Các kiểm tra khác đã hoạt động."
+        },
+        "checkNow": {
+          "button": "Kiểm tra ngay",
+          "checking": "Đang kiểm tra…",
+          "done": "{checked, plural, =0 {Không có đích đến nào cần kiểm tra.} other {Đã kiểm tra # đích đến.}}",
+          "doneQueued": "{checked, plural, =0 {Đã bắt đầu kiểm tra.} other {Đã kiểm tra # đích đến.}} Phần còn lại sẽ được kiểm tra trong vài phút tới.",
+          "rateLimited": "Các đích đến đã được kiểm tra vài lần trong giờ này rồi. Vui lòng thử lại sau.",
+          "forbidden": "Chỉ những thành viên có quyền chỉnh sửa mã mới có thể chạy kiểm tra.",
+          "failed": "Lần kiểm tra chưa được thực hiện. Hãy thử lại sau một phút."
+        },
+        "filters": {
+          "filter": "Bộ lọc",
+          "issue": "Vấn đề",
+          "severity": "Mức độ",
+          "folder": "Thư mục",
+          "tag": "Thẻ",
+          "anyIssue": "Mọi vấn đề",
+          "anySeverity": "Mọi mức độ",
+          "anyFolder": "Mọi thư mục",
+          "noFolder": "Không thuộc thư mục",
+          "anyTag": "Mọi thẻ",
+          "noTagsYet": "Chưa có thẻ nào",
+          "removeFilter": "Xóa bộ lọc",
+          "clearAll": "Xóa tất cả"
+        },
+        "types": {
+          "destination": "Đích đến",
+          "domain": "Tên miền tùy chỉnh",
+          "page": "Trang được lưu trữ",
+          "schedule": "Lịch",
+          "scan-limit": "Giới hạn quét",
+          "traffic": "Lượt quét đã dừng"
+        },
+        "reasons": {
+          "not-found": "Trang đích không tồn tại ({status, number}).",
+          "client-error": "Đích đến phản hồi bằng một lỗi ({status, number}).",
+          "server-error": "Máy chủ của đích đến bị lỗi ({status, number}).",
+          "dns": "Tên miền của đích đến không phân giải được.",
+          "tls": "Kết nối bảo mật của đích đến bị lỗi.",
+          "timeout": "Đích đến không phản hồi kịp thời.",
+          "network": "Không thể truy cập đích đến.",
+          "redirect-loop": "Đích đến chuyển hướng lặp vòng.",
+          "bad-redirect": "Đích đến chuyển hướng tới một địa chỉ không hợp lệ.",
+          "refused": "Đích đến đã từ chối lần kiểm tra ({status, number}). Mọi người vẫn có thể truy cập được.",
+          "not-checkable": "Đích đến là địa chỉ riêng tư, dùng cổng bất thường hoặc có mật khẩu trong đó nên không được kiểm tra.",
+          "long-chain": "Đích đến chuyển hướng {max, number} lần trở lên và quá trình kiểm tra dừng tại đó.",
+          "qrdx-code-off": "Đích đến là một mã QRdx đã bị xóa, lưu trữ hoặc tắt.",
+          "qrdx-code-ended": "Đích đến là một mã QRdx đã hết lịch hoạt động hoặc hết giới hạn lượt quét.",
+          "domain-unverified": "{domain} chưa được xác minh, và liên kết của mã này chỉ hoạt động trên tên miền đó.",
+          "domain-not-pointing": "{domain} không trỏ tới QRdx ở lần kiểm tra gần nhất.",
+          "page-missing": "Trang của mã đã bị xóa.",
+          "page-unreadable": "Không thể hiển thị trang của mã: nội dung đã lưu không tải được.",
+          "page-not-published": "Trang của mã chưa từng được xuất bản. Khi quét sẽ hiện “Trang này chưa sẵn sàng”.",
+          "not-started": "Bắt đầu {at}, nhưng mọi người đã quét rồi.",
+          "expired": "Đã kết thúc {at}, nhưng mọi người vẫn quét.",
+          "expiring": "Kết thúc {at}, và mọi người vẫn đang quét.",
+          "limit-reached": "Đã đạt giới hạn lượt quét ({used, number} trên {limit, number}), nhưng mọi người vẫn quét.",
+          "limit-near": "Đã dùng {used, number} trên {limit, number} lượt quét.",
+          "scans-stopped": "Không có lượt quét nào trong 7 ngày qua, sau {before, number} lượt trong 4 tuần trước đó."
+        },
+        "meta": {
+          "landsOn": "Dẫn đến {host}",
+          "checked": "Đã kiểm tra {when}",
+          "failures": "{count, plural, =1 {Lỗi 1 lần} other {Lỗi # lần kiểm tra liên tiếp}}"
+        },
+        "fixes": {
+          "edit-destination": "Sửa đích đến",
+          "edit-code": "Sửa mã",
+          "edit-schedule": "Sửa lịch",
+          "edit-limit": "Sửa giới hạn quét",
+          "publish-page": "Xuất bản trang",
+          "open-page": "Mở trang",
+          "verify-domain": "Kiểm tra tên miền",
+          "view-analytics": "Xem lượt quét"
+        },
+        "list": {
+          "issues": "Sự cố",
+          "issueCount": "{count, plural, other {# sự cố}}",
+          "scans30d": "{count, plural, other {<b>#</b> lượt quét}} trong 30 ngày",
+          "scansLocked": "Cần nâng cấp để xem lượt quét",
+          "scansLockedTitle": "Bị đóng băng do vượt giới hạn Miễn phí: các lượt quét vẫn được ghi lại và bạn có thể xem sau khi nâng cấp."
+        },
+        "paused": {
+          "title": "Tạm dừng",
+          "description": "Do nhóm của bạn tạm dừng: các lượt quét sẽ chuyển đến URL dự phòng hoặc một trang “tạm dừng” trung tính. Chúng không được tính là sự cố.",
+          "open": "Mở mã"
+        },
+        "empty": {
+          "healthyTitle": "Mọi mã đang hoạt động đều ổn",
+          "healthyBody": "Không có sự cố nào trong {count, plural, other {# mã đang hoạt động của bạn}}. Các đích đến được tự động kiểm tra lại mỗi ngày.",
+          "noCodesTitle": "Chưa có mã đang hoạt động",
+          "noCodesBody": "Tình trạng sẽ kiểm tra các mã QR động của bạn khi bạn có mã.",
+          "noCodesAction": "Đến trang mã",
+          "noMatchTitle": "Không có sự cố khớp với bộ lọc",
+          "noMatchBody": "Hãy xóa bộ lọc để xem mọi sự cố."
         }
       },
       "loading": {
@@ -7643,7 +8026,7 @@
           "editPage": "Sửa trang",
           "shortLinkCopied": "Đã sao chép liên kết rút gọn",
           "couldntCopyTheLink": "Không thể sao chép liên kết",
-          "meterNote": "Các trang Miễn phí và Pro hiển thị một chân trang nhỏ \"Made with QRdx\"; Business sẽ gỡ bỏ chân trang này. Các trang hiện có vẫn hoạt động trên mọi gói."
+          "meterNote": "Các trang Miễn phí hiển thị chân trang nhỏ “Made with QRdx”; Pro và Business sẽ gỡ bỏ chân trang này. Các trang hiện có vẫn hoạt động trên mọi gói."
         },
         "pagesSelection": {
           "countSelected": "Đã chọn {count, number}",
@@ -7674,11 +8057,11 @@
         },
         "brandingSection": {
           "title": "Thương hiệu",
-          "footerLabel": "Không có chân trang QRdx (Business)",
+          "footerLabel": "Không có chân trang QRdx (Pro và Business)",
           "footerHintOff": "Trang của bạn không có chân trang QRdx.",
-          "footerHintBadge": "Các trang Miễn phí và Pro hiển thị một liên kết nhỏ \"Made with QRdx\" ở cuối trang.",
+          "footerHintBadge": "Các trang Miễn phí hiển thị liên kết nhỏ “Made with QRdx” ở cuối trang. Pro và Business sẽ gỡ bỏ liên kết này.",
           "footerHintKept": "Được giữ lại trên gói Pro của bạn: gói đăng ký của bạn đã bắt đầu trước khi tính năng này thuộc về Business.",
-          "removeFooter": "Gỡ chân trang với Business"
+          "removeFooter": "Gỡ chân trang với Pro"
         },
         "whiteLabel": {
           "label": "White-label (Business)",
@@ -8711,7 +9094,8 @@
               "title": "Dùng thử Pro",
               "endsOn": "Kết thúc vào {date}.",
               "whenItEnds": "Khi kết thúc, các mã của bạn vẫn tiếp tục chuyển hướng và những thứ mới sẽ lại được tính vào giới hạn của gói Miễn phí. Nếu khi đó bạn có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép, chỉ đúng số mã đó vẫn có thể chỉnh sửa, cùng với dữ liệu phân tích của chúng, còn các mã còn lại sẽ bị đóng băng, giống như khi một gói trả phí kết thúc: chúng vẫn ghi nhận lượt quét, nhưng muốn xem các lượt quét đó thì cần nâng cấp. Tranh AI và trò chuyện AI vẫn ở mức cho phép của gói Miễn phí trong thời gian dùng thử.",
-              "buyToKeep": "Để tiếp tục dùng Pro sau đó, hãy mua tại đây."
+              "buyToKeep": "Để tiếp tục dùng Pro sau đó, hãy mua tại đây.",
+              "endsInDays": "Còn {days, plural, other {# ngày}} — kết thúc vào {date}."
             },
             "teamPlan": "Gói của không gian làm việc này lấy từ gói đăng ký của chủ sở hữu hoặc thành viên phụ trách thanh toán.",
             "askToUpgrade": "Hãy nhờ chủ sở hữu không gian làm việc hoặc thành viên phụ trách thanh toán nâng cấp.",
@@ -8837,12 +9221,16 @@
         "codeLiveCard": {
           "title": "Mã của bạn đã hoạt động",
           "body": "Mã vẫn hoạt động trên gói Miễn phí, không có ngày hết hạn. Nếu mã được in cho doanh nghiệp, Pro bổ sung:",
+          "milestoneTitle": "Mã của bạn đạt hơn {count, number} lượt quét",
+          "milestoneBody": "Các mã đã in của bạn đang nhận được lượt quét thực tế. Hãy nâng cấp lên Pro để mở khóa tên miền tùy chỉnh, cảnh báo lượt quét và toàn bộ lịch sử:",
           "customDomain": "Tên miền riêng cho liên kết rút gọn",
           "customSlug": "Phần cuối liên kết do bạn chọn thay vì ngẫu nhiên",
           "scanEmails": "Email khi mã có lượt quét đầu tiên và ở lượt quét thứ {first, number}, {second, number} và {third, number}, cùng bản tóm tắt hằng tuần",
           "linkControls": "Mật khẩu, ngày bắt đầu và kết thúc, cùng giới hạn lượt quét",
           "fullHistory": "Xem lại mọi lượt quét, không chỉ {months, plural, other {# tháng gần nhất}}",
           "price": "Pro có giá {month} một tháng hoặc {year} một năm.",
+          "priceSale": "Pro có giá {saleMonth} mỗi tháng hoặc {saleYear} mỗi năm cho chu kỳ đầu tiên với mã WINTER30 (sau đó là {month} mỗi tháng hoặc {year} mỗi năm).",
+          "upgradeToPro": "Nâng cấp lên Pro",
           "seePro": "Xem Pro",
           "hide": "Ẩn",
           "invite": "Hoặc <link>mời một người bạn</link>: khi họ tạo mã động đầu tiên, cả hai bạn đều nhận thêm {count, number}."
@@ -8863,6 +9251,13 @@
           "downloadHint": "SVG luôn sắc nét ở mọi kích thước in.",
           "downloadAction": "Tải xuống",
           "makeFirstCode": "Tạo mã QR động đầu tiên của bạn"
+        },
+        "teamInviteCard": {
+          "title": "Mời nhóm của bạn",
+          "body": "Chia sẻ mã QR động, thư mục và số liệu phân tích lượt quét với đồng đội trong không gian làm việc này.",
+          "bodyAfterScan": "Mã QR của bạn đang có lượt quét — hãy mời đồng đội để cùng xem số liệu phân tích và quản lý mã.",
+          "cta": "Mời đồng đội",
+          "hide": "Ẩn"
         },
         "inviteCard": {
           "title": "Bạn biết ai hay in mã QR không?",
@@ -8966,6 +9361,25 @@
           "yourDnsProviderDidntAdd": "Nhà cung cấp DNS của bạn chưa thêm các bản ghi",
           "checkingDnsForHostname": "Đang kiểm tra DNS cho {hostname}...",
           "removedHostname": "Đã xóa {hostname}"
+        },
+        "appLinks": {
+          "appLinks": "Liên kết ứng dụng",
+          "onSummary": "Ứng dụng iOS hoặc Android của bạn sẽ mở các liên kết của tên miền này trên những điện thoại đã cài ứng dụng.",
+          "offSummary": "Cho phép ứng dụng iOS hoặc Android của riêng bạn mở các liên kết của tên miền này.",
+          "setUp": "Thiết lập",
+          "edit": "Sửa",
+          "close": "Đóng",
+          "whatHappens": "Trên điện thoại đã cài ứng dụng của bạn, khi chạm hoặc quét một liên kết mà ứng dụng đã đăng ký, ứng dụng sẽ mở trực tiếp mà không qua QRdx, nên lượt truy cập đó không được tính là lượt quét. Nếu chưa cài ứng dụng, liên kết sẽ mở trong trình duyệt và chuyển hướng đến đích của mã như bình thường. Để đưa người chưa có ứng dụng đến App Store hoặc Google Play, hãy trỏ mã tới trang cửa hàng của bạn. <link>Cách hoạt động của liên kết ứng dụng</link>",
+          "appleAppIds": "ID ứng dụng Apple",
+          "appleAppIdsHint": "Mỗi dòng một mục: Team ID, dấu chấm, rồi đến bundle ID.",
+          "paths": "Đường dẫn mở trong ứng dụng",
+          "pathsHint": "Mỗi dòng một mục, * khớp với mọi nội dung. Để trống: mọi liên kết ngắn trên tên miền này (không gồm trang được lưu trữ).",
+          "packageNames": "Tên gói Android",
+          "packageNamesHint": "Mỗi dòng một mục, ví dụ com.example.app.",
+          "fingerprints": "Dấu vân tay chứng chỉ SHA-256",
+          "fingerprintsHint": "Mỗi dòng một mục, lấy từ khóa ký ứng dụng của bạn (Google Play Console, App integrity). Mỗi gói ở trên đều nhận từng dấu vân tay này.",
+          "save": "Lưu liên kết ứng dụng",
+          "saved": "Đã lưu liên kết ứng dụng. Điện thoại sẽ cập nhật khi ứng dụng của bạn được cài đặt hoặc cập nhật."
         }
       },
       "team": {
@@ -9305,6 +9719,12 @@
         "backupCodes": "Bạn sẽ nhận được mã dự phòng cho những lúc không có điện thoại hoặc khóa truy cập bên mình.",
         "notNow": "Để sau",
         "setUp": "Thiết lập xác minh 2 bước"
+      },
+      "proPreviewBanner": {
+        "titleDaysLeft": "Dùng thử Pro: còn {days, plural, other {# ngày}}",
+        "titleLastDay": "Dùng thử Pro: kết thúc hôm nay",
+        "body": "Bạn không cần nhập thẻ và sẽ không bị tính phí khi bản dùng thử kết thúc vào {date}. Hãy nâng cấp lên Pro bất cứ lúc nào để giữ các tính năng và giới hạn của Pro.",
+        "upgrade": "Nâng cấp lên Pro"
       }
     },
     "workspaces": {
@@ -9559,6 +9979,7 @@
       "formResponses": "Phản hồi biểu mẫu",
       "themes": "Giao diện",
       "analytics": "Phân tích",
+      "health": "Tình trạng",
       "settings": "Cài đặt",
       "authorizedApps": "Ứng dụng được ủy quyền",
       "inviteFriends": "Mời bạn bè",
