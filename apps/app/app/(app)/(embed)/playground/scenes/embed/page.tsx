@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ClientMessages } from "@/components/i18n/client-messages";
+import { RELEASED_SCENE_MESSAGES } from "@/components/scene/catalog";
 import { SceneEmbed } from "@/components/scene/qr-scenes-embed";
 
 // A scene for other sites to frame (the share sheet's "Embed on your site"):
@@ -18,7 +19,11 @@ export const metadata: Metadata = {
 export default function QrScenesEmbedPage() {
   return (
     <ClientMessages
-      namespaces={["qrScenes.tool", "qrScenes.scenes", "qrScenes.share"]}
+      namespaces={[
+        "qrScenes.tool",
+        ...RELEASED_SCENE_MESSAGES,
+        "qrScenes.share",
+      ]}
     >
       {/* Nothing here is tracked, so there's nothing to ask consent for */}
       <style>{`section[aria-labelledby="cookie-banner-title"]{display:none!important}`}</style>

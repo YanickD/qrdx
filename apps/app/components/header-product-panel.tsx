@@ -241,8 +241,12 @@ function ArtArt() {
 
 // ── 3D QR scenes: a still of a scene at an angle ───────────────────────────
 
-/** One of the 3D scenes' example stills (public/images/qr-scenes). */
-const SCENE_STILL = "/images/qr-scenes/seasons-example.webp";
+/**
+ * One of the 3D scenes' example stills (public/images/qr-scenes): the
+ * castle, the page's default and one of the scenes it shows
+ * (components/scene/catalog.ts RELEASED_SCENES).
+ */
+export const SCENE_STILL = "/images/qr-scenes/castle-example.webp";
 
 function ScenesArt() {
   return (

@@ -19,6 +19,9 @@ const calls = vi.hoisted(() => ({
 
 vi.mock("@/components/scene/scenes", () => ({
   SCENES: {
+    castle: { id: "castle" },
+    pizza: { id: "pizza" },
+    diwali: { id: "diwali" },
     flowers: { id: "flowers" },
     tree: { id: "tree" },
     village: { id: "village" },
@@ -136,6 +139,46 @@ describe("the framed scene", () => {
     if (!link) throw new Error("no link back");
     press(link, " ");
     expect(canvas.getAttribute("aria-pressed")).toBe("false");
+  });
+
+  it("opens the default scene for a scene that isn't on the page, with no error", async () => {
+    const errors = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+    window.history.replaceState(
+      null,
+      "",
+      "/playground/scenes/embed?scene=village&colour=mixed&light=night#link=https%3A%2F%2Fexample.com%2Fmenu",
+    );
+    try {
+      const canvas = await draw();
+      expect(canvas.getAttribute("aria-label")).toContain("Castle");
+      const back = container.querySelector("a")?.getAttribute("href") ?? "";
+      expect(back).toContain("?scene=castle&");
+      expect(back).not.toContain("village");
+      // The link still comes through
+      expect(back).toContain("#link=https%3A%2F%2Fexample.com%2Fmenu");
+      expect(errors).not.toHaveBeenCalled();
+    } finally {
+      window.history.replaceState(null, "", "/");
+      errors.mockRestore();
+    }
+  });
+
+  it("opens a released scene as its link says", async () => {
+    window.history.replaceState(
+      null,
+      "",
+      "/playground/scenes/embed?scene=diwali&colour=peacock&light=night",
+    );
+    try {
+      const canvas = await draw();
+      expect(canvas.getAttribute("aria-label")).toContain("Diwali");
+      const back = container.querySelector("a")?.getAttribute("href") ?? "";
+      expect(back).toContain("?scene=diwali&colour=peacock&light=night");
+    } finally {
+      window.history.replaceState(null, "", "/");
+    }
   });
 
   it("has nothing but the scene and the link back", async () => {

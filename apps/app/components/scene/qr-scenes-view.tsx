@@ -9,7 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { defaultChoice, HERO_IDS, type SceneChoice } from "./catalog";
+import { defaultChoice, RELEASED_SCENES, type SceneChoice } from "./catalog";
 import { generatedDefinition } from "./generate/generated-scenes";
 import type { SceneDefinition } from "./scenes/types";
 import type { CodePixels, FrameRect, Stage } from "./stage";
@@ -298,11 +298,11 @@ export function SceneView({
     control.redraw();
   }, [control, frame, faced]);
 
-  /** Builds the other scenes for the link on screen, one at a time when idle */
+  /** Builds the page's other scenes for the link on screen, one at a time when idle */
   const prebuildOthers = (stage: Stage) => {
     const scenes = scenesRef.current;
     if (!(prebuild && scenes)) return;
-    for (const id of HERO_IDS) {
+    for (const id of RELEASED_SCENES) {
       if (id === choiceRef.current.scene) continue;
       stage.prebuild({
         scene: scenes[id],

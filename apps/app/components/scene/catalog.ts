@@ -59,6 +59,32 @@ export const HERO_IDS = [
 ] as const;
 export type HeroId = (typeof HERO_IDS)[number];
 
+/**
+ * The scenes on the page in this release, in the picker's order. The
+ * picker, the page's default, share links and the embed, Shuffle, the
+ * page's counts and the copy the browser gets read this list; every other
+ * scene stays in code and in its tests, and a link to one opens the default
+ * scene. A later release adds an id here and nothing else.
+ */
+export const RELEASED_SCENES = [
+  "castle",
+  "pizza",
+  "diwali",
+] as const satisfies readonly HeroId[];
+export type ReleasedSceneId = (typeof RELEASED_SCENES)[number];
+
+/** Whether `value` is a scene on the page in this release. */
+export const isReleasedScene = (value: unknown): value is ReleasedSceneId =>
+  (RELEASED_SCENES as readonly unknown[]).includes(value);
+
+/**
+ * The released scenes' names and lines (`qrScenes.scenes.<id>`), the only
+ * scenes' copy a page sends the browser.
+ */
+export const RELEASED_SCENE_MESSAGES = RELEASED_SCENES.map(
+  (id) => `qrScenes.scenes.${id}`,
+);
+
 /** Light: the scene's mood at an angle; it eases to a readable top light as it faces you. */
 export const LIGHT_IDS = ["day", "golden", "night"] as const;
 export type LightId = (typeof LIGHT_IDS)[number];
@@ -714,8 +740,8 @@ export function generatedChoice(
   };
 }
 
-/** The scene a page opens on. */
-export const DEFAULT_HERO: HeroId = "seasons";
+/** The scene a page opens on (one of RELEASED_SCENES). */
+export const DEFAULT_HERO: ReleasedSceneId = "castle";
 
 /**
  * The picture-first scenes: one plain light and nothing in the air (the
@@ -798,20 +824,24 @@ export function defaultChoice(scene: HeroId = DEFAULT_HERO): SceneChoice {
   return { scene, ...defaults, backdrop: LIGHT_BACKDROPS[defaults.light] };
 }
 
-/** Every combination the editor offers (scenes × their palettes × frames × lights × skies × backdrops). */
-export const COMBINATION_COUNT = HERO_IDS.reduce(
-  (total, id) =>
-    total +
-    HERO_CHOICES[id].colours.length *
-      HERO_CHOICES[id].frames.length *
-      (isPlainHero(id) || hasOwnWeather(id)
-        ? 1
-        : isIslandHero(id)
-          ? LIGHT_IDS.length
-          : LIGHT_IDS.length * SKY_IDS.length) *
-      BACKDROP_IDS.length,
-  0,
-);
+/** The combinations `ids` offer (scenes × their palettes × frames × lights × skies × backdrops). */
+export const countCombinations = (ids: readonly HeroId[]) =>
+  ids.reduce(
+    (total, id) =>
+      total +
+      HERO_CHOICES[id].colours.length *
+        HERO_CHOICES[id].frames.length *
+        (isPlainHero(id) || hasOwnWeather(id)
+          ? 1
+          : isIslandHero(id)
+            ? LIGHT_IDS.length
+            : LIGHT_IDS.length * SKY_IDS.length) *
+        BACKDROP_IDS.length,
+    0,
+  );
+
+/** Every combination the editor offers: the released scenes' (countCombinations). */
+export const COMBINATION_COUNT = countCombinations(RELEASED_SCENES);
 
 export const isHeroId = (value: unknown): value is HeroId =>
   (HERO_IDS as readonly unknown[]).includes(value);
@@ -828,7 +858,8 @@ export function resolveChoice(values: {
   scene?: string | null;
   sky?: string | null;
 }): SceneChoice {
-  const scene = isHeroId(values.scene) ? values.scene : DEFAULT_HERO;
+  // A scene that isn't released (or isn't one) opens the default
+  const scene = isReleasedScene(values.scene) ? values.scene : DEFAULT_HERO;
   const base = defaultChoice(scene);
   const { colours, frames } = HERO_CHOICES[scene];
   const pick = <T extends string>(
@@ -852,7 +883,7 @@ export function resolveChoice(values: {
 export function shuffleChoice(rand: () => number = Math.random): SceneChoice {
   const one = <T>(list: readonly T[]) =>
     list[Math.floor(rand() * list.length)] as T;
-  const scene = one(HERO_IDS);
+  const scene = one(RELEASED_SCENES);
   const { colours, frames } = HERO_CHOICES[scene];
   return {
     scene,

@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 import {
   BACKDROP_IDS,
   COMBINATION_COUNT,
+  countCombinations,
+  DEFAULT_HERO,
   defaultChoice,
   generatedChoice,
   HERO_CHOICES,
@@ -13,9 +15,13 @@ import {
   ISLAND_HEROES,
   isIslandHero,
   isPlainHero,
+  isReleasedScene,
   LIGHT_IDS,
   PLAIN_HEROES,
+  RELEASED_SCENE_MESSAGES,
+  RELEASED_SCENES,
   SKY_IDS,
+  shuffleChoice,
 } from "@/components/scene/catalog";
 import { SCENES } from "@/components/scene/scenes";
 import {
@@ -164,9 +170,9 @@ describe("parseSceneLink", () => {
 });
 
 describe("the scenes' ids", () => {
-  it("are the hero scenes, in the picker's order", () => {
-    expect([...SCENE_IDS]).toEqual(Object.keys(SCENES));
-    expect([...SCENE_IDS]).toEqual([
+  it("are every scene in code, in their order", () => {
+    expect([...HERO_IDS]).toEqual(Object.keys(SCENES));
+    expect([...HERO_IDS]).toEqual([
       "seasons",
       "flowers",
       "village",
@@ -220,15 +226,33 @@ describe("the scenes' ids", () => {
       "rocket",
       "treasure-island",
     ]);
-    // The page opens on the seasons' tree
-    expect(DEFAULT_SCENE).toBe("seasons");
-    expect(isSceneId(DEFAULT_SCENE)).toBe(true);
-    for (const id of SCENE_IDS) expect(SCENES[id].id).toBe(id);
+    for (const id of HERO_IDS) expect(SCENES[id].id).toBe(id);
+  });
+
+  it("on the page are the released ones: the castle first, then pizza and Diwali", () => {
+    expect([...RELEASED_SCENES]).toEqual(["castle", "pizza", "diwali"]);
+    expect([...SCENE_IDS]).toEqual([...RELEASED_SCENES]);
+    for (const id of SCENE_IDS) {
+      expect(HERO_IDS).toContain(id);
+      expect(isSceneId(id)).toBe(true);
+    }
+    // The page opens on the castle
+    expect(DEFAULT_SCENE).toBe("castle");
+    expect(DEFAULT_HERO).toBe("castle");
+    expect(defaultChoice().scene).toBe("castle");
+  });
+
+  it("send the browser only the released scenes' copy", () => {
+    expect(RELEASED_SCENE_MESSAGES).toEqual([
+      "qrScenes.scenes.castle",
+      "qrScenes.scenes.pizza",
+      "qrScenes.scenes.diwali",
+    ]);
   });
 
   it("refuse anything else", () => {
-    // The first round's scenes are gone; their share links open the village.
-    // So are the pixel tree, maple and blossom, which seasons covers
+    // The first round's scenes are gone; so are the pixel tree, maple and
+    // blossom, which seasons covers
     for (const value of [
       "",
       "rooftops",
@@ -236,12 +260,19 @@ describe("the scenes' ids", () => {
       "maple",
       "blossom",
       "Village",
+      "Castle",
       "toString",
       null,
       1,
     ]) {
       expect(isSceneId(value), String(value)).toBe(false);
     }
+  });
+
+  it("refuse every scene that's in code but not released", () => {
+    const hidden = HERO_IDS.filter((id) => !isReleasedScene(id));
+    expect(hidden.length).toBe(HERO_IDS.length - RELEASED_SCENES.length);
+    for (const id of hidden) expect(isSceneId(id), id).toBe(false);
   });
 });
 
@@ -268,15 +299,20 @@ describe("the share link's hash", () => {
   });
 
   it("still reads a scene from an older share link's hash", () => {
-    expect(decodeSceneHash("#scene=cake&link=https%3A%2F%2Fqrdx.dev")).toEqual({
-      scene: "cake",
-      link: "https://qrdx.dev",
-    });
-    expect(
-      decodeSceneHash("#scene=rooftops&link=https%3A%2F%2Fqrdx.dev"),
-    ).toEqual({
-      link: "https://qrdx.dev",
-    });
+    expect(decodeSceneHash("#scene=pizza&link=https%3A%2F%2Fqrdx.dev")).toEqual(
+      {
+        scene: "pizza",
+        link: "https://qrdx.dev",
+      },
+    );
+    // A scene that's gone, or hidden in this release: the link alone
+    for (const scene of ["rooftops", "cake", "village"]) {
+      expect(
+        decodeSceneHash(`#scene=${scene}&link=https%3A%2F%2Fqrdx.dev`),
+      ).toEqual({
+        link: "https://qrdx.dev",
+      });
+    }
   });
 
   it("reads nothing from an empty or foreign hash", () => {
@@ -309,9 +345,9 @@ describe("the share link's hash", () => {
 });
 
 describe("the combination in the query", () => {
-  it("is readable and comes back as it went in, for every combination", () => {
+  it("is readable and comes back as it went in, for every combination the page offers", () => {
     let count = 0;
-    for (const scene of HERO_IDS) {
+    for (const scene of RELEASED_SCENES) {
       for (const colour of HERO_CHOICES[scene].colours) {
         for (const frame of HERO_CHOICES[scene].frames) {
           // A plain hero offers no light or sky: only its own; so does one
@@ -357,9 +393,9 @@ describe("the combination in the query", () => {
     expect(decodeSceneQuery("")).toEqual(defaultChoice());
     expect(
       decodeSceneQuery(
-        "?scene=cake&colour=moss&light=dusk&frame=wall&sky=hail",
+        "?scene=pizza&colour=moss&light=dusk&frame=wall&sky=hail",
       ),
-    ).toEqual(defaultChoice("cake"));
+    ).toEqual(defaultChoice("pizza"));
     expect(decodeSceneQuery("scene=rooftops&light=night")).toEqual({
       ...defaultChoice(),
       light: "night",
@@ -367,11 +403,48 @@ describe("the combination in the query", () => {
       backdrop: "night",
     });
     expect(
-      decodeSceneQuery("?scene=cake&light=night&backdrop=sage").backdrop,
+      decodeSceneQuery("?scene=pizza&light=night&backdrop=sage").backdrop,
     ).toBe("sage");
   });
 
-  it("counts its combinations from the lists", () => {
+  it("opens the default scene for a scene that's in code but not released", () => {
+    const hidden = HERO_IDS.filter((id) => !isReleasedScene(id));
+    for (const scene of hidden) {
+      const { colours, frames, defaults } = HERO_CHOICES[scene];
+      const decoded = decodeSceneQuery(
+        `?scene=${scene}&colour=${colours[0]}&light=night&frame=${frames[0]}&sky=${defaults.sky}&backdrop=sage`,
+      );
+      expect(decoded.scene, scene).toBe(DEFAULT_SCENE);
+      // Its other values stay only where the default scene has them
+      expect(HERO_CHOICES[DEFAULT_SCENE].colours).toContain(decoded.colour);
+      expect(HERO_CHOICES[DEFAULT_SCENE].frames).toContain(decoded.frame);
+      expect(decoded.light).toBe("night");
+      expect(decoded.backdrop).toBe("sage");
+    }
+    expect(decodeSceneQuery("?scene=village")).toEqual(defaultChoice());
+  });
+
+  it("shuffles only among the released scenes", () => {
+    const seen = new Set<string>();
+    for (let k = 0; k < 300; k++) {
+      let n = k;
+      // A spread of values in [0, 1), without Math.random
+      const rand = () => {
+        n = (n * 9301 + 49_297) % 233_280;
+        return n / 233_280;
+      };
+      seen.add(shuffleChoice(rand).scene);
+    }
+    expect([...seen].sort()).toEqual([...RELEASED_SCENES].sort());
+  });
+
+  it("counts the page's combinations from the released scenes", () => {
+    // Three islands: 3 looks, 1 frame, 3 lights and 6 backdrops each
+    expect(COMBINATION_COUNT).toBe(countCombinations(RELEASED_SCENES));
+    expect(COMBINATION_COUNT).toBe(3 * 3 * 1 * 3 * 6);
+  });
+
+  it("counts every scene's combinations from the lists", () => {
     const plain = HERO_IDS.filter(isPlainHero).length;
     expect(plain).toBe(PLAIN_HEROES.length);
     // The leafy scenes bring their own light and air
@@ -431,7 +504,7 @@ describe("the combination in the query", () => {
     // One in the organic look brings its own weather and offers its own
     // looks, 1 frame and 6 backdrops.
     // An island: its 3 looks, 1 frame, 3 lights and 6 backdrops.
-    expect(COMBINATION_COUNT).toBe(
+    expect(countCombinations(HERO_IDS)).toBe(
       (HERO_IDS.length - plain - weather.length - islands.length) *
         6 *
         3 *
@@ -507,7 +580,7 @@ describe("a generated scene in the query", () => {
   });
 
   it("leaves a built-in scene's link exactly as it was", () => {
-    const choice = defaultChoice("cake");
+    const choice = defaultChoice("pizza");
     expect(encodeSceneQuery(choice)).not.toContain("gen=");
     expect(encodeSceneQuery(choice)).not.toContain("s=");
     expect(decodeSceneQuery(encodeSceneQuery(choice))).toEqual(choice);

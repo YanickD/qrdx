@@ -1972,7 +1972,7 @@
   },
   "qrScenes": {
     "metaTitle": "3D QR Code Scenes",
-    "metaDescription": "Paste a link and pick a 3D scene: a dome of flowers, a snowy winter tree, a hill village, a celebration cake or a lighthouse island. Turn it to face you and it lines up into a working QR code for your link. Free, with no account, and nothing is stored.",
+    "metaDescription": "Paste a link and pick a 3D scene. Turn it to face you and it lines up into a working QR code for your link. Free, with no account, and nothing is stored.",
     "title": "3D QR code scenes",
     "scenes": {
       "village": {

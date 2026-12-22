@@ -14,17 +14,20 @@ import {
   type BackdropId,
   DEFAULT_HERO,
   generatedChoice,
-  HERO_IDS,
   type HeroId,
-  isHeroId,
+  isReleasedScene,
+  RELEASED_SCENES,
   resolveChoice,
   type SceneChoice,
   toSafetyLevel,
 } from "@/components/scene/catalog";
 import { isGeneratedSceneId } from "@/components/scene/generated/spec";
 
-/** The scenes in the picker's order (components/scene/catalog.ts). */
-export const SCENE_IDS = HERO_IDS;
+/**
+ * The scenes on the page, in the picker's order (components/scene/catalog.ts
+ * RELEASED_SCENES). A link to any other scene opens the default one.
+ */
+export const SCENE_IDS = RELEASED_SCENES;
 
 /** The scene a page opens on without one in its address. */
 export const DEFAULT_SCENE: HeroId = DEFAULT_HERO;
@@ -45,9 +48,9 @@ export type SceneLinkResult =
   | { ok: true; link: string }
   | { ok: false; reason: SceneLinkError };
 
-/** Whether `value` is one of the scenes' ids. */
+/** Whether `value` is the id of a scene on the page (a released one). */
 export function isSceneId(value: unknown): value is HeroId {
-  return isHeroId(value);
+  return isReleasedScene(value);
 }
 
 /**

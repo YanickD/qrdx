@@ -65,7 +65,6 @@ import {
   defaultChoice,
   generatedChoice,
   HERO_CHOICES,
-  HERO_IDS,
   type HeroId,
   hasOwnWeather,
   isIslandHero,
@@ -73,6 +72,7 @@ import {
   LIGHT_BACKDROPS,
   LIGHT_IDS,
   type LightId,
+  RELEASED_SCENES,
   type SceneChoice,
   SKY_IDS,
   type SkyId,
@@ -759,7 +759,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
             />
           )}
           <section className="grid grid-cols-2 gap-2 px-4 py-4">
-            {HERO_IDS.map((id) => (
+            {RELEASED_SCENES.map((id) => (
               <button
                 aria-pressed={!choice.gen && choice.scene === id}
                 className="qp-look flex flex-col items-stretch text-start"

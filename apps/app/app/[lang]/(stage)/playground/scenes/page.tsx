@@ -3,7 +3,11 @@ import { localizeHref } from "@repo/i18n/paths";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ClientMessages } from "@/components/i18n/client-messages";
-import { COMBINATION_COUNT, HERO_IDS } from "@/components/scene/catalog";
+import {
+  COMBINATION_COUNT,
+  RELEASED_SCENE_MESSAGES,
+  RELEASED_SCENES,
+} from "@/components/scene/catalog";
 import { generatedScenesBuilt } from "@/components/scene/generated/adapter";
 import { QrScenesTool } from "@/components/scene/qr-scenes-tool";
 import { breadcrumbSchema } from "@/components/sections/tools/json-ld";
@@ -39,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 const TOOL_MESSAGES = [
   "qrScenes.tool",
-  "qrScenes.scenes",
+  ...RELEASED_SCENE_MESSAGES,
   "qrScenes.editor",
   "qrScenes.share",
   "qrScenes.generate",
@@ -77,7 +81,7 @@ export default async function QrScenesPage() {
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           provider: { "@id": organizationId },
           featureList: [
-            `${HERO_IDS.length} 3D scenes that turn to face you as a QR code for your link, in ${COMBINATION_COUNT} combinations of colour, light, frame, sky and backdrop`,
+            `${RELEASED_SCENES.length} 3D scenes that turn to face you as a QR code for your link, in ${COMBINATION_COUNT} combinations of colour, light and backdrop`,
             "A plain static QR code for the link exactly as typed",
             "Scan score of the scene facing you",
             "Download the scene as a PNG facing you or at an angle, a short video of the turn, and the plain code as a PNG or SVG",
