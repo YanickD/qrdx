@@ -199,9 +199,12 @@ export class Geo {
   tri(a: V3, b: V3, c: V3, ids: readonly [number, number, number]) {
     const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
     const w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
-    const nx = (u[1] as number) * (w[2] as number) - (u[2] as number) * (w[1] as number);
-    const ny = (u[2] as number) * (w[0] as number) - (u[0] as number) * (w[2] as number);
-    const nz = (u[0] as number) * (w[1] as number) - (u[1] as number) * (w[0] as number);
+    const nx =
+      (u[1] as number) * (w[2] as number) - (u[2] as number) * (w[1] as number);
+    const ny =
+      (u[2] as number) * (w[0] as number) - (u[0] as number) * (w[2] as number);
+    const nz =
+      (u[0] as number) * (w[1] as number) - (u[1] as number) * (w[0] as number);
     const len = Math.hypot(nx, ny, nz) || 1;
     const normal: V3 = [nx / len, ny / len, nz / len];
     this.vertex(a, normal, ids[0], 0);
@@ -372,11 +375,12 @@ export class Geo {
         [Math.cos(mid), 0, Math.sin(mid)],
         [low, side, side, low],
       );
-      this.tri([x + c1[0], y1, z + c1[1]], [x + c0[0], y1, z + c0[1]], [x, y1, z], [
-        top,
-        top,
-        top,
-      ]);
+      this.tri(
+        [x + c1[0], y1, z + c1[1]],
+        [x + c0[0], y1, z + c0[1]],
+        [x, y1, z],
+        [top, top, top],
+      );
     }
   }
 
@@ -391,10 +395,16 @@ export class Geo {
       "position",
       new THREE.Float32BufferAttribute(this.p, 3),
     );
-    geometry.setAttribute("normal", new THREE.Float32BufferAttribute(this.n, 3));
+    geometry.setAttribute(
+      "normal",
+      new THREE.Float32BufferAttribute(this.n, 3),
+    );
     geometry.setAttribute(
       "color",
-      new THREE.Float32BufferAttribute(new Float32Array(this.ids.length * 3), 3),
+      new THREE.Float32BufferAttribute(
+        new Float32Array(this.ids.length * 3),
+        3,
+      ),
     );
     geometry.setAttribute("sway", new THREE.Float32BufferAttribute(this.s, 1));
     geometry.computeBoundingSphere();
@@ -426,7 +436,9 @@ export class Geo {
 // ------------------------------------------------------------------ noise
 
 function hash2(x: number, y: number) {
-  let h = (Math.imul(x | 0, 374_761_393) + Math.imul(y | 0, 668_265_263)) ^ 0x5b_d1_e9_95;
+  let h =
+    (Math.imul(x | 0, 374_761_393) + Math.imul(y | 0, 668_265_263)) ^
+    0x5b_d1_e9_95;
   h = Math.imul(h ^ (h >>> 13), 1_274_126_177);
   return ((h ^ (h >>> 16)) >>> 0) / 4_294_967_295;
 }
@@ -567,7 +579,11 @@ export interface Kit {
   pmix: (a: number, b: number, w: number) => number;
   pick: <T>(list: readonly T[]) => T;
   /** Builds a thing for a rectangle and records its plan (the rule's footprint check) */
-  place: (rect: readonly [number, number, number, number], what: string, build: () => void) => void;
+  place: (
+    rect: readonly [number, number, number, number],
+    what: string,
+    build: () => void,
+  ) => void;
   R: (a: number, b: number) => number;
   rand: () => number;
   role: (r: number, c: number) => Role;
@@ -803,8 +819,13 @@ export interface IslandData {
   ground: (r: number, c: number) => number;
   half: number;
   movers: Mover[];
-  paints: { colourOf: (id: number, colour: string, light: LightId) => THREE.Color };
-  sails: { object: THREE.Object3D; rect: readonly [number, number, number, number] }[];
+  paints: {
+    colourOf: (id: number, colour: string, light: LightId) => THREE.Color;
+  };
+  sails: {
+    object: THREE.Object3D;
+    rect: readonly [number, number, number, number];
+  }[];
   span: number;
   triangles: number;
 }
@@ -813,7 +834,10 @@ export interface IslandData {
  * Builds a sky island for a code. `spec` gives the look (palettes, the
  * hill, the underside, what pours off) and the scene's own parts.
  */
-export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Group {
+export function buildIsland(
+  context: BuildContext,
+  spec: IslandSpec,
+): THREE.Group {
   const { dark: matrix, size: N, rand } = context;
   const motion = context.motion !== false;
   const { theme } = spec;
@@ -822,7 +846,8 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
   const HALF = S / 2;
   const K = Math.sqrt(S / 37);
   const R = (a: number, b: number) => a + (b - a) * rand();
-  const pick = <T>(list: readonly T[]) => list[Math.floor(rand() * list.length)] as T;
+  const pick = <T>(list: readonly T[]) =>
+    list[Math.floor(rand() * list.length)] as T;
   const weighted = <T>(list: readonly (readonly [T, number])[]): T => {
     let sum = 0;
     for (const [, w] of list) sum += w;
@@ -848,7 +873,12 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
     const pickIndex =
       options.pick ??
       (Array.isArray(value) ? Math.floor(rand() * value.length) : 0);
-    return paints.id(key, pickIndex, (options.k ?? 1) * jit, options.lit ?? null);
+    return paints.id(
+      key,
+      pickIndex,
+      (options.k ?? 1) * jit,
+      options.lit ?? null,
+    );
   };
 
   // Footprints: every vertex while a thing is being placed widens its plan
@@ -862,7 +892,12 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
   };
   const footprints: Footprint[] = [];
   const place: Kit["place"] = (rect, what, build) => {
-    plan = [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY, Number.NEGATIVE_INFINITY];
+    plan = [
+      Number.POSITIVE_INFINITY,
+      Number.POSITIVE_INFINITY,
+      Number.NEGATIVE_INFINITY,
+      Number.NEGATIVE_INFINITY,
+    ];
     build();
     if (Number.isFinite(plan[0])) {
       footprints.push({ plan, rect: [...rect] as Footprint["rect"], what });
@@ -883,8 +918,8 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
   const glow = geoOf();
 
   // ---------------------------------------------------------------- the code's layout
-  const X0 = (c: number) => c - N / 2;
-  const Z0 = (r: number) => r - N / 2;
+  const xOf = (c: number) => c - N / 2;
+  const zOf = (r: number) => r - N / 2;
   const EYES = [
     [0, 0],
     [0, N - 7],
@@ -896,7 +931,9 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
   for (const ar of centres) {
     for (const ac of centres) {
       const nearEye =
-        (ar < 9 && ac < 9) || (ar < 9 && ac > N - 10) || (ar > N - 10 && ac < 9);
+        (ar < 9 && ac < 9) ||
+        (ar < 9 && ac > N - 10) ||
+        (ar > N - 10 && ac < 9);
       if (!nearEye) aligns.push([ar, ac]);
     }
   }
@@ -915,14 +952,18 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
     for (const [ar, ac] of aligns) {
       if (Math.abs(r - ar) <= 2 && Math.abs(c - ac) <= 2) return "align";
     }
-    if ((r === 6 && c >= 8 && c <= N - 9) || (c === 6 && r >= 8 && r <= N - 9)) {
+    if (
+      (r === 6 && c >= 8 && c <= N - 9) ||
+      (c === 6 && r >= 8 && r <= N - 9)
+    ) {
       return "timing";
     }
     return "data";
   };
   const isDark = (r: number, c: number) =>
     r >= 0 && c >= 0 && r < N && c < N && matrix[r]?.[c] === true;
-  const inCode = (r: number, c: number) => r >= -Q && c >= -Q && r < N + Q && c < N + Q;
+  const inCode = (r: number, c: number) =>
+    r >= -Q && c >= -Q && r < N + Q && c < N + Q;
 
   // ---------------------------------------------------------------- the island's shape and ground
   const RIM = theme.rim;
@@ -930,23 +971,28 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
   const reachOut = round ? Math.ceil(HALF * 0.5) + RIM : RIM;
   const LO = -Q - reachOut;
   const HI = N + Q + reachOut - 1;
-  const cx = (c: number) => X0(c) + 0.5;
-  const cz = (r: number) => Z0(r) + 0.5;
+  const cx = (c: number) => xOf(c) + 0.5;
+  const cz = (r: number) => zOf(r) + 0.5;
   const inIsland = (r: number, c: number) => {
     const x = cx(c);
     const z = cz(r);
     if (round) {
       if (inCode(r, c)) return true;
-      const edge = HALF * Math.SQRT2 + RIM * 0.55 + 0.9 * vnoise(x * 0.3 + 4, z * 0.3);
+      const edge =
+        HALF * Math.SQRT2 + RIM * 0.55 + 0.9 * vnoise(x * 0.3 + 4, z * 0.3);
       return Math.hypot(x, z) <= edge;
     }
     const d = Math.max(Math.abs(x), Math.abs(z)) - (HALF - 0.5);
     if (d <= 0) return true;
     const corner = Math.abs(x) > HALF - 0.5 && Math.abs(z) > HALF - 0.5;
     if (corner) return d <= 1 && vnoise(x * 0.3 + 11, z * 0.3) > 0.35;
-    return d - 0.5 <= (RIM / 3) * (0.6 + 2.2 * vnoise(x * 0.22 + 5, z * 0.22 + 9));
+    return (
+      d - 0.5 <= (RIM / 3) * (0.6 + 2.2 * vnoise(x * 0.22 + 5, z * 0.22 + 9))
+    );
   };
-  const eyeCentre = EYES.map(([er, ec]) => [X0(ec) + 3.5, Z0(er) + 3.5] as const);
+  const eyeCentre = EYES.map(
+    ([er, ec]) => [xOf(ec) + 3.5, zOf(er) + 3.5] as const,
+  );
   const { hill } = theme;
   const rawGround = (x: number, z: number) => {
     const u = (x + z) / (2 * HALF);
@@ -1009,8 +1055,8 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
     glow,
     p,
     pmix: (a, b, w) => paints.mix(a, b, w),
-    X0,
-    Z0,
+    X0: xOf,
+    Z0: zOf,
     G,
     isDark,
     role,
@@ -1020,8 +1066,8 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
       c,
       index,
       g: G(r + 3, c + 3),
-      x0: X0(c),
-      z0: Z0(r),
+      x0: xOf(c),
+      z0: zOf(r),
     })),
     aligns,
     add,
@@ -1054,13 +1100,13 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
   for (let r = 0; r < N; r++) {
     for (let c = 0; c < N; c++) {
       if (role(r, c) !== "timing") continue;
-      place([X0(c), Z0(r), X0(c) + 1, Z0(r) + 1], "timing", () =>
+      place([xOf(c), zOf(r), xOf(c) + 1, zOf(r) + 1], "timing", () =>
         (spec.timing ?? timingPiece)(k, r, c, G(r, c), isDark(r, c)),
       );
     }
   }
   for (const [ar, ac] of aligns) {
-    place([X0(ac - 2), Z0(ar - 2), X0(ac + 3), Z0(ar + 3)], "align", () =>
+    place([xOf(ac - 2), zOf(ar - 2), xOf(ac + 3), zOf(ar + 3)], "align", () =>
       (spec.align ?? hedgeGarden)(k, ar, ac, G(ar, ac)),
     );
   }
@@ -1103,8 +1149,8 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
       for (let y = r; y < r + h; y++) {
         for (let x = c; x < c + w; x++) used.add(gkey(y, x));
       }
-      const x0 = X0(c);
-      const z0 = Z0(r);
+      const x0 = xOf(c);
+      const z0 = zOf(r);
       const u = (x0 + x0 + w + z0 + z0 + h) / 2 / (2 * HALF);
       slots.push({
         r,
@@ -1128,7 +1174,11 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
     const part = weighted(row[slot.zone]);
     place([slot.x0, slot.z0, slot.x1, slot.z1], part.name || "part", () => {
       if (!slot.dark) {
-        (spec.lightGround ?? meadowGround)(k, slot, part === meadow || part === flock);
+        (spec.lightGround ?? meadowGround)(
+          k,
+          slot,
+          part === meadow || part === flock,
+        );
       }
       part(k, slot);
     });
@@ -1137,11 +1187,14 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
   // ---------------------------------------------------------------- the quiet zone and the rim
   // The eyes' separators run on into the quiet zone: kept bare there too
   const byEye = (r: number, c: number) =>
-    EYES.some(([er, ec]) => r >= er - 1 && r <= er + 7 && c >= ec - 1 && c <= ec + 7);
+    EYES.some(
+      ([er, ec]) => r >= er - 1 && r <= er + 7 && c >= ec - 1 && c <= ec + 7,
+    );
   for (let r = -Q; r < N + Q; r++) {
     for (let c = -Q; c < N + Q; c++) {
-      if (role(r, c) !== "quiet" || !ground.has(gkey(r, c)) || byEye(r, c)) continue;
-      place([X0(c), Z0(r), X0(c) + 1, Z0(r) + 1], "quiet", () =>
+      if (role(r, c) !== "quiet" || !ground.has(gkey(r, c)) || byEye(r, c))
+        continue;
+      place([xOf(c), zOf(r), xOf(c) + 1, zOf(r) + 1], "quiet", () =>
         (spec.quiet ?? quietMeadow)(k, r, c, G(r, c)),
       );
     }
@@ -1196,7 +1249,8 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
     span: S,
     triangles,
     paints: {
-      colourOf: (id, colour, light) => paints.colourOf(id, paletteOf(colour), light),
+      colourOf: (id, colour, light) =>
+        paints.colourOf(id, paletteOf(colour), light),
     },
   };
   group.userData.island = data;
@@ -1261,11 +1315,18 @@ function buildColumns(
   theme: IslandTheme,
   spec: IslandSpec,
 ) {
-  const { N, Q, S, HALF, K, rand, p, X0, Z0, role, isDark, solid, glow, leaf } = k;
-  const inCode = (r: number, c: number) => r >= -Q && c >= -Q && r < N + Q && c < N + Q;
+  const { N, Q, S, HALF, K, rand, p, X0, Z0, role, isDark, solid, glow, leaf } =
+    k;
+  const inCode = (r: number, c: number) =>
+    r >= -Q && c >= -Q && r < N + Q && c < N + Q;
   const strata = (x: number, z: number) => {
     const j = (vnoise(x * 0.5, z * 0.5) - 0.5) * 1.2;
-    return [-1.1 + j, -3.6 + j, -8.5 * K * theme.depth + j, -14 * K * theme.depth + j];
+    return [
+      -1.1 + j,
+      -3.6 + j,
+      -8.5 * K * theme.depth + j,
+      -14 * K * theme.depth + j,
+    ];
   };
   const depthAt = (x: number, z: number) => {
     const rho = Math.min(1, Math.hypot(x, z) / (HALF * 1.38));
@@ -1349,8 +1410,11 @@ function buildColumns(
     const z = z0 + 0.5;
     const [s1, s2, s3, s4] = strata(x, z) as [number, number, number, number];
     // Segments down the column: [from, to, colour at the top, at the foot]
-    const segments: [number, number, number, number][] = [[topY - 0.12, topY, lip, lip]];
-    if (topY - 0.12 > 0) segments.push([0, topY - 0.12, bands.bank, bands.bankLow]);
+    const segments: [number, number, number, number][] = [
+      [topY - 0.12, topY, lip, lip],
+    ];
+    if (topY - 0.12 > 0)
+      segments.push([0, topY - 0.12, bands.bank, bands.bankLow]);
     const under: [number, number, number, number][] = [
       [Math.min(0, topY - 0.12), s1, bands.soil, bands.soil],
       [s1, s2, bands.earth, bands.earth],
@@ -1449,7 +1513,11 @@ function buildColumns(
       }
     }
     // Glowing crystals under the deepest tips
-    if (theme.crystals && bottom < -S * 0.35 * theme.depth && hash2(r * 7 + 1, c * 13 + 5) > 0.82) {
+    if (
+      theme.crystals &&
+      bottom < -S * 0.35 * theme.depth &&
+      hash2(r * 7 + 1, c * 13 + 5) > 0.82
+    ) {
       const which = hash2(r, c) > 0.5 ? 0 : 1;
       const n = 2 + Math.floor(hash2(c, r * 3) * 3);
       for (let i = 0; i < n; i++) {
@@ -1567,7 +1635,12 @@ function buildFlow(
     const string = p("drip");
     const deep = p("dripLow");
     for (let i = 0; i < want && edges.length > 0; i++) {
-      const [r, c, dx, dz] = edges[Math.floor(rand() * edges.length)] as [number, number, number, number];
+      const [r, c, dx, dz] = edges[Math.floor(rand() * edges.length)] as [
+        number,
+        number,
+        number,
+        number,
+      ];
       const g = G(r, c) + 0.02;
       const x = X0(c) + 0.5 + dx * 0.52 + (dx ? 0 : (rand() - 0.5) * 0.5);
       const z = Z0(r) + 0.5 + dz * 0.52 + (dz ? 0 : (rand() - 0.5) * 0.5);
@@ -1581,23 +1654,39 @@ function buildFlow(
       ] as const;
       for (const [f, a, b] of steps) {
         const ww = w * f;
-        leaf.cbox(x, z, dx ? 0.12 : ww, dz ? 0.12 : ww, g - len * b, g + (a === 0 ? 0.06 : -len * a), {
-          top: string,
-          side: string,
-          low: b === 1 ? deep : string,
-          skipBottom: b !== 1,
-          bottom: deep,
-          sway: [g, -len],
-        });
+        leaf.cbox(
+          x,
+          z,
+          dx ? 0.12 : ww,
+          dz ? 0.12 : ww,
+          g - len * b,
+          g + (a === 0 ? 0.06 : -len * a),
+          {
+            top: string,
+            side: string,
+            low: b === 1 ? deep : string,
+            skipBottom: b !== 1,
+            bottom: deep,
+            sway: [g, -len],
+          },
+        );
       }
       // A drop forming at its end
-      leaf.cbox(x, z, Math.max(0.12, w * 0.42), Math.max(0.12, w * 0.42), g - len - 0.18, g - len + 0.02, {
-        top: deep,
-        side: deep,
-        skipBottom: false,
-        bottom: deep,
-        sway: [g, -len],
-      });
+      leaf.cbox(
+        x,
+        z,
+        Math.max(0.12, w * 0.42),
+        Math.max(0.12, w * 0.42),
+        g - len - 0.18,
+        g - len + 0.02,
+        {
+          top: deep,
+          side: deep,
+          skipBottom: false,
+          bottom: deep,
+          sway: [g, -len],
+        },
+      );
     }
     return [];
   }
@@ -1616,7 +1705,8 @@ function buildFlow(
     fragmentShader: FALL_FRAGMENT,
   });
   k.onLight((light) => {
-    (material.uniforms.uNight as { value: number }).value = light === "night" ? 1 : 0;
+    (material.uniforms.uNight as { value: number }).value =
+      light === "night" ? 1 : 0;
   });
   const meshes: THREE.Mesh[] = [];
   const stream = { top: p("stream"), side: p("streamSide") };
@@ -1634,9 +1724,25 @@ function buildFlow(
       const z0 = Z0(r);
       const g = G(r, c);
       if (axis === "z") {
-        solid.box(x0 + 0.5 - width / 2, g, z0 - 0.01, x0 + 0.5 + width / 2, g + 0.03, z0 + 1.01, stream);
+        solid.box(
+          x0 + 0.5 - width / 2,
+          g,
+          z0 - 0.01,
+          x0 + 0.5 + width / 2,
+          g + 0.03,
+          z0 + 1.01,
+          stream,
+        );
       } else {
-        solid.box(x0 - 0.01, g, z0 + 0.5 - width / 2, x0 + 1.01, g + 0.03, z0 + 0.5 + width / 2, stream);
+        solid.box(
+          x0 - 0.01,
+          g,
+          z0 + 0.5 - width / 2,
+          x0 + 1.01,
+          g + 0.03,
+          z0 + 0.5 + width / 2,
+          stream,
+        );
       }
     }
     const H = S * 1.15;
@@ -1699,8 +1805,12 @@ export function islandProps(
     const n = 2 + Math.floor(rand() * 2);
     for (let x = 0; x < n; x++) {
       for (let z = 0; z < n; z++) {
-        const dd = R(1.5, 3.2) * (1 - Math.hypot(x - (n - 1) / 2, z - (n - 1) / 2) / n);
-        geo.box(x, -0.2, z, x + 1, 0, z + 1, { top: p("rim"), side: p("rimSide") });
+        const dd =
+          R(1.5, 3.2) * (1 - Math.hypot(x - (n - 1) / 2, z - (n - 1) / 2) / n);
+        geo.box(x, -0.2, z, x + 1, 0, z + 1, {
+          top: p("rim"),
+          side: p("rimSide"),
+        });
         geo.box(x, -dd - 0.6, z, x + 1, -0.2, z + 1, {
           top: p("earth"),
           side: p("earth"),
@@ -1714,7 +1824,11 @@ export function islandProps(
     const t = n / 2;
     if (i % 2) {
       geo.cbox(t, t, 0.16, 0.16, 0, 0.5, { top: p("trunk") });
-      const bloom = { top: p("bloomTop", { pick: 0 }), side: p("bloomSide"), low: p("bloomLow") };
+      const bloom = {
+        top: p("bloomTop", { pick: 0 }),
+        side: p("bloomSide"),
+        low: p("bloomLow"),
+      };
       geo.cbox(t, t, 0.9, 0.9, 0.4, 0.95, bloom);
       geo.cbox(t, t, 0.5, 0.5, 0.95, 1.2, bloom);
     } else {
@@ -1736,7 +1850,8 @@ export function islandProps(
     k.mover({
       object: holder,
       update: (time) => {
-        holder.position.y = y0 + (k.motion ? Math.sin(time * 0.5 + phase) * 0.35 : 0);
+        holder.position.y =
+          y0 + (k.motion ? Math.sin(time * 0.5 + phase) * 0.35 : 0);
       },
     });
   }
@@ -1762,17 +1877,23 @@ export function islandProps(
       });
       y += 0.24;
     }
-    geo.cbox(0, 0, 0.36, 0.36, -0.75, -0.45, { top: p("basket"), side: p("basketSide") });
+    geo.cbox(0, 0, 0.36, 0.36, -0.75, -0.45, {
+      top: p("basket"),
+      side: p("basketSide"),
+    });
     for (const [a, b] of [
       [-1, -1],
       [1, -1],
       [-1, 1],
       [1, 1],
     ] as const) {
-      geo.cbox(a * 0.15, b * 0.15, 0.025, 0.025, -0.45, 0.05, { top: p("rope") });
+      geo.cbox(a * 0.15, b * 0.15, 0.025, 0.025, -0.45, 0.05, {
+        top: p("rope"),
+      });
     }
     holder.scale.setScalar(1.25 * K);
-    const a0 = (BALLOON_ANGLES[i % BALLOON_ANGLES.length] as number) + R(-0.1, 0.1);
+    const a0 =
+      (BALLOON_ANGLES[i % BALLOON_ANGLES.length] as number) + R(-0.1, 0.1);
     const rad = HALF * R(1.65, 1.9);
     const y0 = R(2, 8) * K;
     const phase = rand() * 6;
@@ -1781,7 +1902,12 @@ export function islandProps(
       object: holder,
       update: (time) => {
         const a = a0 + time * speed;
-        const [x, z] = outside(k, Math.cos(a) * rad, Math.sin(a) * rad, 1.6 * K);
+        const [x, z] = outside(
+          k,
+          Math.cos(a) * rad,
+          Math.sin(a) * rad,
+          1.6 * K,
+        );
         holder.position.set(x, y0 + Math.sin(time * 0.4 + phase) * 0.5, z);
       },
     });
@@ -1796,7 +1922,9 @@ export function islandProps(
     );
     flock.castShadow = true;
     const material = flock.material as THREE.MeshStandardMaterial;
-    k.onLight((light) => material.color.setHex(light === "night" ? 0x22_24_3a : 0x3b_36_40));
+    k.onLight((light) =>
+      material.color.setHex(light === "night" ? 0x22_24_3a : 0x3b_36_40),
+    );
     const list = Array.from({ length: birds }, () => ({
       rad: HALF * R(1.6, 1.85),
       y: R(4, 9) * K,
@@ -1816,20 +1944,33 @@ export function islandProps(
       update: (time) => {
         for (const [i, b] of list.entries()) {
           const a = b.ph + time * b.sp;
-          const [x, z] = outside(k, Math.cos(a) * b.rad, Math.sin(a) * b.rad, scale);
+          const [x, z] = outside(
+            k,
+            Math.cos(a) * b.rad,
+            Math.sin(a) * b.rad,
+            scale,
+          );
           const f = Math.sin(time * b.flap + b.ph) * 0.6;
           const body = m.compose(
             at.set(x, b.y + Math.sin(time * 0.7 + b.ph) * 0.6, z),
             q.setFromEuler(e.set(0, -a, 0)),
             sc.set(scale, scale, scale),
           );
-          flock.setMatrixAt(i * 3, part.copy(body).multiply(new THREE.Matrix4().makeScale(0.1, 0.08, 0.24)));
+          flock.setMatrixAt(
+            i * 3,
+            part
+              .copy(body)
+              .multiply(new THREE.Matrix4().makeScale(0.1, 0.08, 0.24)),
+          );
           for (const side of [-1, 1] as const) {
             const wing = new THREE.Matrix4()
               .makeRotationZ(side * f)
               .multiply(new THREE.Matrix4().makeTranslation(side * 0.17, 0, 0))
               .multiply(new THREE.Matrix4().makeScale(0.34, 0.03, 0.12));
-            flock.setMatrixAt(i * 3 + (side === -1 ? 1 : 2), part.copy(body).multiply(wing));
+            flock.setMatrixAt(
+              i * 3 + (side === -1 ? 1 : 2),
+              part.copy(body).multiply(wing),
+            );
           }
         }
         flock.instanceMatrix.needsUpdate = true;
@@ -1855,8 +1996,17 @@ export function islandProps(
       swarm.setColorAt(i, colour);
       const a = rand() * Math.PI * 2;
       // Never over the code: at least a module past its square's corner
-      const rad = Math.max(HALF * R(1.15, 2.6), (HALF + 1.2) * Math.SQRT2 * 1.02);
-      return { a, rad, y0: R(-S * 0.6, S * 0.2), sp: R(0.25, 0.6), ph: rand() * 10 };
+      const rad = Math.max(
+        HALF * R(1.15, 2.6),
+        (HALF + 1.2) * Math.SQRT2 * 1.02,
+      );
+      return {
+        a,
+        rad,
+        y0: R(-S * 0.6, S * 0.2),
+        sp: R(0.25, 0.6),
+        ph: rand() * 10,
+      };
     });
     const m = new THREE.Matrix4();
     k.mover({
@@ -1865,7 +2015,12 @@ export function islandProps(
         for (const [i, l] of list.entries()) {
           const y = l.y0 + ((time * l.sp + l.ph * 3) % (S * 0.9));
           const a = l.a + time * 0.02;
-          const [x, z] = outside(k, Math.cos(a) * l.rad, Math.sin(a) * l.rad, 1.2);
+          const [x, z] = outside(
+            k,
+            Math.cos(a) * l.rad,
+            Math.sin(a) * l.rad,
+            1.2,
+          );
           swarm.setMatrixAt(i, m.makeTranslation(x, y, z));
         }
         swarm.instanceMatrix.needsUpdate = true;
@@ -1890,7 +2045,12 @@ export const pine = (k: Kit, s: Slot, scale = k.R(0.85, 1.5)) => {
   const H = 0.3 * scale;
   let y = s.g + 0.22;
   for (const width of [0.86, 0.68, 0.5, 0.3]) {
-    k.leaf.cbox(x, z, width * w, width * w, y, y + H, { top, side, low, sway: [s.g, 2.2 * scale] });
+    k.leaf.cbox(x, z, width * w, width * w, y, y + H, {
+      top,
+      side,
+      low,
+      sway: [s.g, 2.2 * scale],
+    });
     y += H * 0.78;
   }
 };
@@ -1899,7 +2059,21 @@ export const pine = (k: Kit, s: Slot, scale = k.R(0.85, 1.5)) => {
 export const pines: Part = (k, s) => {
   for (let r = s.r; r < s.r + s.h; r++) {
     for (let c = s.c; c < s.c + s.w; c++) {
-      pine(k, { ...s, r, c, h: 1, w: 1, x0: k.X0(c), z0: k.Z0(r), x1: k.X0(c) + 1, z1: k.Z0(r) + 1 }, k.R(0.85, 1.6));
+      pine(
+        k,
+        {
+          ...s,
+          r,
+          c,
+          h: 1,
+          w: 1,
+          x0: k.X0(c),
+          z0: k.Z0(r),
+          x1: k.X0(c) + 1,
+          z1: k.Z0(r) + 1,
+        },
+        k.R(0.85, 1.6),
+      );
     }
   }
 };
@@ -1907,30 +2081,61 @@ export const pines: Part = (k, s) => {
 /** A round bush. */
 export const bush: Part = (k, s) => {
   const [x, z] = centre(s);
-  const o = { top: k.p("oakTop"), side: k.p("oakSide"), low: k.p("oakLow"), sway: [s.g, 2] as const };
+  const o = {
+    top: k.p("oakTop"),
+    side: k.p("oakSide"),
+    low: k.p("oakLow"),
+    sway: [s.g, 2] as const,
+  };
   k.leaf.cbox(x, z, 0.7, 0.7, s.g, s.g + 0.34, o);
-  k.leaf.cbox(x + k.R(-0.08, 0.08), z + k.R(-0.08, 0.08), 0.42, 0.42, s.g + 0.34, s.g + 0.52, o);
+  k.leaf.cbox(
+    x + k.R(-0.08, 0.08),
+    z + k.R(-0.08, 0.08),
+    0.42,
+    0.42,
+    s.g + 0.34,
+    s.g + 0.52,
+    o,
+  );
 };
 
 /** A boulder. */
 export const boulder: Part = (k, s) => {
   const [x, z] = centre(s);
-  const o = { top: k.p("stoneTop"), side: k.p("stoneSide"), low: k.p("stoneLow") };
+  const o = {
+    top: k.p("stoneTop"),
+    side: k.p("stoneSide"),
+    low: k.p("stoneLow"),
+  };
   k.solid.cbox(x, z, 0.72, 0.6, s.g, s.g + 0.32, o);
   k.solid.cbox(x + 0.1, z - 0.06, 0.42, 0.36, s.g + 0.32, s.g + 0.5, o);
 };
 
 /** A few tufts: flowers on a light module, dark grass on a dark one. */
-export const tufts = (k: Kit, x0: number, z0: number, g: number, light: boolean) => {
+export const tufts = (
+  k: Kit,
+  x0: number,
+  z0: number,
+  g: number,
+  light: boolean,
+) => {
   const n = light ? 3 : 2;
   for (let i = 0; i < n; i++) {
     const x = x0 + k.R(0.15, 0.85);
     const z = z0 + k.R(0.15, 0.85);
     if (light) {
       const f = k.p("flower");
-      k.leaf.cbox(x, z, 0.09, 0.09, g, g + k.R(0.12, 0.2), { top: f, side: f, low: k.p("tuft"), sway: [g, 0.6] });
+      k.leaf.cbox(x, z, 0.09, 0.09, g, g + k.R(0.12, 0.2), {
+        top: f,
+        side: f,
+        low: k.p("tuft"),
+        sway: [g, 0.6],
+      });
     } else {
-      k.leaf.cbox(x, z, 0.12, 0.12, g, g + 0.08, { top: k.p("darkTuft"), side: k.p("darkTuftSide") });
+      k.leaf.cbox(x, z, 0.12, 0.12, g, g + 0.08, {
+        top: k.p("darkTuft"),
+        side: k.p("darkTuftSide"),
+      });
     }
   }
 };
@@ -1954,30 +2159,91 @@ export const oak: Part = (k, s) => {
   const w = s.x1 - s.x0;
   const d = s.z1 - s.z0;
   k.solid.cbox(x, z, 0.28, 0.28, s.g, s.g + 0.8, { top: k.p("trunk") });
-  const o = { top: k.p("oakTop"), side: k.p("oakSide"), low: k.p("oakLow"), sway: [s.g, 3] as const };
-  k.leaf.box(s.x0 + 0.12, s.g + 0.62, s.z0 + 0.12, s.x1 - 0.12, s.g + 1.45, s.z1 - 0.12, o);
-  k.leaf.box(s.x0 + 0.32, s.g + 1.45, s.z0 + 0.32, s.x1 - 0.32, s.g + 1.85, s.z1 - 0.32, o);
-  k.leaf.cbox(x + w * 0.18, z - d * 0.16, w * 0.4, d * 0.4, s.g + 1.85, s.g + 2.05, o);
+  const o = {
+    top: k.p("oakTop"),
+    side: k.p("oakSide"),
+    low: k.p("oakLow"),
+    sway: [s.g, 3] as const,
+  };
+  k.leaf.box(
+    s.x0 + 0.12,
+    s.g + 0.62,
+    s.z0 + 0.12,
+    s.x1 - 0.12,
+    s.g + 1.45,
+    s.z1 - 0.12,
+    o,
+  );
+  k.leaf.box(
+    s.x0 + 0.32,
+    s.g + 1.45,
+    s.z0 + 0.32,
+    s.x1 - 0.32,
+    s.g + 1.85,
+    s.z1 - 0.32,
+    o,
+  );
+  k.leaf.cbox(
+    x + w * 0.18,
+    z - d * 0.16,
+    w * 0.4,
+    d * 0.4,
+    s.g + 1.85,
+    s.g + 2.05,
+    o,
+  );
 };
 
 /** A dark pond in a stone kerb, lilies on it. */
 export const pond: Part = (k, s) => {
-  k.solid.box(s.x0 + 0.08, s.g, s.z0 + 0.08, s.x1 - 0.08, s.g + 0.07, s.z1 - 0.08, {
-    top: k.p("stoneTop"),
-    side: k.p("stoneSide"),
-  });
-  k.solid.box(s.x0 + 0.2, s.g + 0.07, s.z0 + 0.2, s.x1 - 0.2, s.g + 0.075, s.z1 - 0.2, { top: k.p("water") });
+  k.solid.box(
+    s.x0 + 0.08,
+    s.g,
+    s.z0 + 0.08,
+    s.x1 - 0.08,
+    s.g + 0.07,
+    s.z1 - 0.08,
+    {
+      top: k.p("stoneTop"),
+      side: k.p("stoneSide"),
+    },
+  );
+  k.solid.box(
+    s.x0 + 0.2,
+    s.g + 0.07,
+    s.z0 + 0.2,
+    s.x1 - 0.2,
+    s.g + 0.075,
+    s.z1 - 0.2,
+    { top: k.p("water") },
+  );
   for (let i = 0; i < 3; i++) {
-    k.solid.cbox(k.R(s.x0 + 0.4, s.x1 - 0.4), k.R(s.z0 + 0.4, s.z1 - 0.4), 0.2, 0.2, s.g + 0.075, s.g + 0.09, {
-      top: k.p("lily"),
-    });
+    k.solid.cbox(
+      k.R(s.x0 + 0.4, s.x1 - 0.4),
+      k.R(s.z0 + 0.4, s.z1 - 0.4),
+      0.2,
+      0.2,
+      s.g + 0.075,
+      s.g + 0.09,
+      {
+        top: k.p("lily"),
+      },
+    );
   }
 };
 
 /** A blossom tree: pale crown, small or big. */
 export const blossom = (k: Kit, s: Slot, big = false) => {
   const [x, z] = centre(s);
-  k.solid.cbox(x, z, big ? 0.24 : 0.13, big ? 0.24 : 0.13, s.g, s.g + (big ? 0.9 : 0.5), { top: k.p("trunk") });
+  k.solid.cbox(
+    x,
+    z,
+    big ? 0.24 : 0.13,
+    big ? 0.24 : 0.13,
+    s.g,
+    s.g + (big ? 0.9 : 0.5),
+    { top: k.p("trunk") },
+  );
   const o = {
     top: k.p("bloomTop"),
     side: k.p("bloomSide"),
@@ -1985,17 +2251,42 @@ export const blossom = (k: Kit, s: Slot, big = false) => {
     sway: [s.g, big ? 3 : 1.6] as const,
   };
   if (big) {
-    k.leaf.box(s.x0 + 0.14, s.g + 0.72, s.z0 + 0.14, s.x1 - 0.14, s.g + 1.5, s.z1 - 0.14, o);
-    k.leaf.box(s.x0 + 0.36, s.g + 1.5, s.z0 + 0.36, s.x1 - 0.36, s.g + 1.92, s.z1 - 0.36, o);
+    k.leaf.box(
+      s.x0 + 0.14,
+      s.g + 0.72,
+      s.z0 + 0.14,
+      s.x1 - 0.14,
+      s.g + 1.5,
+      s.z1 - 0.14,
+      o,
+    );
+    k.leaf.box(
+      s.x0 + 0.36,
+      s.g + 1.5,
+      s.z0 + 0.36,
+      s.x1 - 0.36,
+      s.g + 1.92,
+      s.z1 - 0.36,
+      o,
+    );
   } else {
     k.leaf.cbox(x, z, 0.8, 0.8, s.g + 0.42, s.g + 0.86, o);
-    k.leaf.cbox(x + k.R(-0.06, 0.06), z + k.R(-0.06, 0.06), 0.5, 0.5, s.g + 0.86, s.g + 1.08, o);
+    k.leaf.cbox(
+      x + k.R(-0.06, 0.06),
+      z + k.R(-0.06, 0.06),
+      0.5,
+      0.5,
+      s.g + 0.86,
+      s.g + 1.08,
+      o,
+    );
   }
 };
 export const smallBlossom: Part = (k, s) => blossom(k, s, false);
 export const bigBlossom: Part = (k, s) => blossom(k, s, true);
 /** A small blossom tree in every module. */
-export const blossoms: Part = (k, s) => eachModule(k, s, (cell) => blossom(k, cell));
+export const blossoms: Part = (k, s) =>
+  eachModule(k, s, (cell) => blossom(k, cell));
 
 /** Calls `fn` for every module of a rectangle, as a 1×1 slot. */
 export function eachModule(k: Kit, s: Slot, fn: (cell: Slot) => void) {
@@ -2023,9 +2314,20 @@ export const sheep = (k: Kit, x0: number, z0: number, g: number) => {
     [-1, 1],
     [1, 1],
   ] as const) {
-    k.solid.cbox(x + lx * (w / 2 - 0.07), z + lz * (d / 2 - 0.07), 0.06, 0.06, g, g + 0.16, { top: legs });
+    k.solid.cbox(
+      x + lx * (w / 2 - 0.07),
+      z + lz * (d / 2 - 0.07),
+      0.06,
+      0.06,
+      g,
+      g + 0.16,
+      { top: legs },
+    );
   }
-  k.solid.cbox(x, z, w, d, g + 0.14, g + 0.42, { top: k.p("wool"), side: k.p("woolSide") });
+  k.solid.cbox(x, z, w, d, g + 0.14, g + 0.42, {
+    top: k.p("wool"),
+    side: k.p("woolSide"),
+  });
   const f = k.rand() > 0.5 ? 1 : -1;
   const hx = alongX ? x + f * (L / 2 + 0.03) : x;
   const hz = alongX ? z : z + f * (L / 2 + 0.03);
@@ -2075,9 +2377,15 @@ export const house = (k: Kit, s: Slot, light: boolean) => {
   const wallLow = k.pmix(wall, k.p("windowTop"), 0.08);
   const pickRoof = Math.floor(k.rand() * 4);
   const roof = k.p(light ? "paleRoof" : "darkRoof", { pick: pickRoof });
-  const roofSide = k.p(light ? "paleRoofSide" : "darkRoofSide", { pick: pickRoof });
+  const roofSide = k.p(light ? "paleRoofSide" : "darkRoofSide", {
+    pick: pickRoof,
+  });
   const H = k.R(0.6, 0.95) * (x1 - x0 > 1.5 || z1 - z0 > 1.5 ? 1.25 : 1);
-  k.solid.box(x0 + ins, g, z0 + ins, x1 - ins, g + H, z1 - ins, { top: wall, side: wall, low: wallLow });
+  k.solid.box(x0 + ins, g, z0 + ins, x1 - ins, g + H, z1 - ins, {
+    top: wall,
+    side: wall,
+    low: wallLow,
+  });
   windowsOn(
     k,
     x0 + ins,
@@ -2090,8 +2398,14 @@ export const house = (k: Kit, s: Slot, light: boolean) => {
     light ? wall : k.p("windowTop"),
   );
   const door = k.p("door");
-  if (k.rand() > 0.5) k.solid.cbox((x0 + x1) / 2, z1 - ins + 0.01, 0.18, 0.04, g, g + 0.34, { top: door });
-  else k.solid.cbox(x1 - ins + 0.01, (z0 + z1) / 2, 0.04, 0.18, g, g + 0.34, { top: door });
+  if (k.rand() > 0.5)
+    k.solid.cbox((x0 + x1) / 2, z1 - ins + 0.01, 0.18, 0.04, g, g + 0.34, {
+      top: door,
+    });
+  else
+    k.solid.cbox(x1 - ins + 0.01, (z0 + z1) / 2, 0.04, 0.18, g, g + 0.34, {
+      top: door,
+    });
   const alongX = x1 - x0 >= z1 - z0;
   const layers = 4;
   const lh = 0.15;
@@ -2120,7 +2434,10 @@ export const house = (k: Kit, s: Slot, light: boolean) => {
   if (k.rand() > 0.45) {
     const chx = alongX ? x0 + 0.3 : (x0 + x1) / 2 + 0.18;
     const chz = alongX ? (z0 + z1) / 2 + 0.16 : z0 + 0.3;
-    k.solid.cbox(chx, chz, 0.16, 0.16, g + H, y + 0.12, { top: roof, side: roofSide });
+    k.solid.cbox(chx, chz, 0.16, 0.16, g + H, y + 0.12, {
+      top: roof,
+      side: roofSide,
+    });
   }
 };
 export const darkHouse: Part = (k, s) => house(k, s, false);
@@ -2130,7 +2447,11 @@ export const paleHouse: Part = (k, s) => house(k, s, true);
 export const windmill: Part = (k, s) => {
   const [x, z] = centre(s);
   const size = Math.min(s.x1 - s.x0, s.z1 - s.z0);
-  const wall = { top: k.p("millWall"), side: k.p("millWall"), low: k.p("millWallLow") };
+  const wall = {
+    top: k.p("millWall"),
+    side: k.p("millWall"),
+    low: k.p("millWallLow"),
+  };
   let y = s.g;
   let w = 0.62 * size;
   for (let i = 0; i < 4; i++) {
@@ -2149,11 +2470,33 @@ export const windmill: Part = (k, s) => {
   const cloth = k.p("sail");
   for (let i = 0; i < 4; i++) {
     const a = (i * Math.PI) / 2;
-    const rot = (px: number, py: number) => [Math.cos(a) * px - Math.sin(a) * py, Math.sin(a) * px + Math.cos(a) * py] as const;
+    const rot = (px: number, py: number) =>
+      [
+        Math.cos(a) * px - Math.sin(a) * py,
+        Math.sin(a) * px + Math.cos(a) * py,
+      ] as const;
     // Each arm as a thin box in its own frame, its corners turned about the hub
-    const arm = (ax0: number, ay0: number, ax1: number, ay1: number, z0: number, z1: number, paint: number) => {
-      const corners = [rot(ax0, ay0), rot(ax1, ay0), rot(ax1, ay1), rot(ax0, ay1)];
-      const [c0, c1, c2, c3] = corners as [readonly [number, number], readonly [number, number], readonly [number, number], readonly [number, number]];
+    const arm = (
+      ax0: number,
+      ay0: number,
+      ax1: number,
+      ay1: number,
+      z0: number,
+      z1: number,
+      paint: number,
+    ) => {
+      const corners = [
+        rot(ax0, ay0),
+        rot(ax1, ay0),
+        rot(ax1, ay1),
+        rot(ax0, ay1),
+      ];
+      const [c0, c1, c2, c3] = corners as [
+        readonly [number, number],
+        readonly [number, number],
+        readonly [number, number],
+        readonly [number, number],
+      ];
       const f: [number, number, number][] = [
         [c0[0], c0[1], z1],
         [c1[0], c1[1], z1],
@@ -2167,11 +2510,23 @@ export const windmill: Part = (k, s) => {
         [c3[0], c3[1], z0],
       ];
       const ids = [paint, paint, paint, paint] as const;
-      sails.quad([f[0] as V3, f[1] as V3, f[2] as V3, f[3] as V3], [0, 0, 1], ids);
-      sails.quad([b[3] as V3, b[2] as V3, b[1] as V3, b[0] as V3], [0, 0, -1], ids);
+      sails.quad(
+        [f[0] as V3, f[1] as V3, f[2] as V3, f[3] as V3],
+        [0, 0, 1],
+        ids,
+      );
+      sails.quad(
+        [b[3] as V3, b[2] as V3, b[1] as V3, b[0] as V3],
+        [0, 0, -1],
+        ids,
+      );
       for (let j = 0; j < 4; j++) {
         const j1 = (j + 1) % 4;
-        sails.quad([b[j] as V3, b[j1] as V3, f[j1] as V3, f[j] as V3], [0, 1, 0], ids);
+        sails.quad(
+          [b[j] as V3, b[j1] as V3, f[j1] as V3, f[j] as V3],
+          [0, 1, 0],
+          ids,
+        );
       }
     };
     arm(-0.02, 0, 0.02, L, -0.015, 0.015, frame);
@@ -2183,10 +2538,18 @@ export const windmill: Part = (k, s) => {
   });
   // A lit window on the face under the sails (its top as pale as the wall)
   const half0 = 0.31 * size;
-  k.glow.box(x - 0.07, s.g + 0.16 * size, z + half0, x + 0.07, s.g + 0.3 * size, z + half0 + 0.02, {
-    top: k.p("millWall"),
-    side: k.p("window", { lit: LIT.window }),
-  });
+  k.glow.box(
+    x - 0.07,
+    s.g + 0.16 * size,
+    z + half0,
+    x + 0.07,
+    s.g + 0.3 * size,
+    z + half0 + 0.02,
+    {
+      top: k.p("millWall"),
+      side: k.p("window", { lit: LIT.window }),
+    },
+  );
 };
 
 /** A market stall under a striped pale awning. */
@@ -2202,16 +2565,35 @@ export const stall: Part = (k, s) => {
   ] as const) {
     k.solid.cbox(px, pz, 0.05, 0.05, g, g + 0.62, { top: trunk });
   }
-  k.solid.box(x0 + 0.2, g, z0 + 0.25, x1 - 0.2, g + 0.3, z1 - 0.25, { top: k.p("counter"), side: k.p("counterSide") });
+  k.solid.box(x0 + 0.2, g, z0 + 0.25, x1 - 0.2, g + 0.3, z1 - 0.25, {
+    top: k.p("counter"),
+    side: k.p("counterSide"),
+  });
   const n = 6;
   for (let i = 0; i < n; i++) {
     const c = k.p("awning", { pick: i % 2 });
     if (alongX) {
       const a = x0 + 0.08 + (i * (x1 - x0 - 0.16)) / n;
-      k.solid.box(a, g + 0.62, z0 + 0.08, a + (x1 - x0 - 0.16) / n, g + 0.7, z1 - 0.08, { top: c });
+      k.solid.box(
+        a,
+        g + 0.62,
+        z0 + 0.08,
+        a + (x1 - x0 - 0.16) / n,
+        g + 0.7,
+        z1 - 0.08,
+        { top: c },
+      );
     } else {
       const a = z0 + 0.08 + (i * (z1 - z0 - 0.16)) / n;
-      k.solid.box(x0 + 0.08, g + 0.62, a, x1 - 0.08, g + 0.7, a + (z1 - z0 - 0.16) / n, { top: c });
+      k.solid.box(
+        x0 + 0.08,
+        g + 0.62,
+        a,
+        x1 - 0.08,
+        g + 0.7,
+        a + (z1 - z0 - 0.16) / n,
+        { top: c },
+      );
     }
   }
 };
@@ -2251,7 +2633,11 @@ export const castleEye = (k: Kit, eye: EyeSlot) => {
   const x1 = x0 + 7;
   const z1 = z0 + 7;
   const tall = index === 0 ? 1.25 : 1;
-  const wo = { top: k.p("castleTop"), side: k.p("castleSide"), low: k.p("castleLow") };
+  const wo = {
+    top: k.p("castleTop"),
+    side: k.p("castleSide"),
+    low: k.p("castleLow"),
+  };
   const spireSide = k.p("spireSide");
   const spireTop = k.p("spireTop");
   const WH = 1.35 * tall;
@@ -2271,7 +2657,16 @@ export const castleEye = (k: Kit, eye: EyeSlot) => {
   const spire = (x: number, z: number, y: number, r: number, h: number) => {
     k.solid.prism(x, z, y, y + 0.06, r, 8, spireTop, spireSide);
     k.solid.cone(x, z, y + 0.06, r, h, 8, spireSide);
-    k.solid.prism(x, z, y + h * 0.95, y + h * 1.28, 0.035, 6, spireTop, spireTop);
+    k.solid.prism(
+      x,
+      z,
+      y + h * 0.95,
+      y + h * 1.28,
+      0.035,
+      6,
+      spireTop,
+      spireTop,
+    );
   };
   for (const [tx, tz] of [
     [x0, z0],
@@ -2282,13 +2677,39 @@ export const castleEye = (k: Kit, eye: EyeSlot) => {
     const TH = 2.3 * tall;
     k.solid.box(tx + i, g, tz + i, tx + 1 - i, g + TH, tz + 1 - i, wo);
     windowsOn(k, tx + i, tz + i, tx + 1 - i, tz + 1 - i, g + TH * 0.62, 0.2);
-    k.solid.box(tx + i, g + TH, tz + i, tx + 1 - i, g + TH + 0.1, tz + 1 - i, wo);
+    k.solid.box(
+      tx + i,
+      g + TH,
+      tz + i,
+      tx + 1 - i,
+      g + TH + 0.1,
+      tz + 1 - i,
+      wo,
+    );
     spire(tx + 0.5, tz + 0.5, g + TH + 0.1, 0.47, 1.5 * tall);
   }
   // The gate, flush with the wall that faces the camera
   const door = k.p("door");
-  if (index === 1) k.solid.box(x0 + 3.15, g, z1 - i - 0.01, x0 + 3.85, g + 0.8, z1 - i + 0.005, { top: door });
-  else k.solid.box(x1 - i - 0.01, g, z0 + 3.15, x1 - i + 0.005, g + 0.8, z0 + 3.85, { top: door });
+  if (index === 1)
+    k.solid.box(
+      x0 + 3.15,
+      g,
+      z1 - i - 0.01,
+      x0 + 3.85,
+      g + 0.8,
+      z1 - i + 0.005,
+      { top: door },
+    );
+  else
+    k.solid.box(
+      x1 - i - 0.01,
+      g,
+      z0 + 3.15,
+      x1 - i + 0.005,
+      g + 0.8,
+      z0 + 3.85,
+      { top: door },
+    );
   // The keep on the core
   const KH = 3.7 * tall;
   const kx0 = x0 + 2 + i;
@@ -2296,7 +2717,8 @@ export const castleEye = (k: Kit, eye: EyeSlot) => {
   const kx1 = x0 + 5 - i;
   const kz1 = z0 + 5 - i;
   k.solid.box(kx0, g, kz0, kx1, g + KH, kz1, wo);
-  for (let f = 0; f < 2; f++) windowsOn(k, kx0, kz0, kx1, kz1, g + 1 + f * 1.35 * tall, 0.3);
+  for (let f = 0; f < 2; f++)
+    windowsOn(k, kx0, kz0, kx1, kz1, g + 1 + f * 1.35 * tall, 0.3);
   let y = g + KH;
   for (let a = kx0 + 0.2; a < kx1 - 0.1; a += 0.45) {
     k.solid.cbox(a, kz0 + 0.12, 0.22, 0.24, y, y + 0.26, wo);
@@ -2308,7 +2730,15 @@ export const castleEye = (k: Kit, eye: EyeSlot) => {
   }
   const w = 1.6;
   k.solid.cbox(x0 + 3.5, z0 + 3.5, w, w, y, y + 1.1 * tall, wo);
-  windowsOn(k, x0 + 3.5 - w / 2, z0 + 3.5 - w / 2, x0 + 3.5 + w / 2, z0 + 3.5 + w / 2, y + 0.45 * tall, 0.26);
+  windowsOn(
+    k,
+    x0 + 3.5 - w / 2,
+    z0 + 3.5 - w / 2,
+    x0 + 3.5 + w / 2,
+    z0 + 3.5 + w / 2,
+    y + 0.45 * tall,
+    0.26,
+  );
   y += 1.1 * tall;
   spire(x0 + 3.5, z0 + 3.5, y, 1.02, 3.2 * tall);
   y += 3.2 * tall;
@@ -2319,7 +2749,13 @@ export const castleEye = (k: Kit, eye: EyeSlot) => {
 };
 
 /** The timing rows: dark posts and pale low walls linking the eyes. */
-export const timingPiece = (k: Kit, r: number, c: number, g: number, dark: boolean) => {
+export const timingPiece = (
+  k: Kit,
+  r: number,
+  c: number,
+  g: number,
+  dark: boolean,
+) => {
   const x0 = k.X0(c);
   const z0 = k.Z0(r);
   if (dark) {
@@ -2331,21 +2767,76 @@ export const timingPiece = (k: Kit, r: number, c: number, g: number, dark: boole
     return;
   }
   const o = { top: k.p("wallTop"), side: k.p("wallSide") };
-  if (r === 6) k.solid.box(x0 + MARGIN, g, z0 + 0.22, x0 + 1 - MARGIN, g + 0.5, z0 + 0.78, o);
-  else k.solid.box(x0 + 0.22, g, z0 + MARGIN, x0 + 0.78, g + 0.5, z0 + 1 - MARGIN, o);
+  if (r === 6)
+    k.solid.box(
+      x0 + MARGIN,
+      g,
+      z0 + 0.22,
+      x0 + 1 - MARGIN,
+      g + 0.5,
+      z0 + 0.78,
+      o,
+    );
+  else
+    k.solid.box(
+      x0 + 0.22,
+      g,
+      z0 + MARGIN,
+      x0 + 0.78,
+      g + 0.5,
+      z0 + 1 - MARGIN,
+      o,
+    );
 };
 
 /** An alignment pattern as a hedge garden: a hedge ring, a flower ring, a round tree. */
 export const hedgeGarden = (k: Kit, ar: number, ac: number, g: number) => {
-  const o = { top: k.p("oakTop"), side: k.p("oakSide"), low: k.p("oakLow"), sway: [g, 4] as const };
+  const o = {
+    top: k.p("oakTop"),
+    side: k.p("oakSide"),
+    low: k.p("oakLow"),
+    sway: [g, 4] as const,
+  };
   const X0 = k.X0;
   const Z0 = k.Z0;
   const t = 0.1;
   // The ring's four sides, joined at the corners, a hedge's width in from every edge
-  k.leaf.box(X0(ac - 2) + t, g, Z0(ar - 2) + t, X0(ac + 3) - t, g + 0.55, Z0(ar - 1) - t, o);
-  k.leaf.box(X0(ac - 2) + t, g, Z0(ar + 2) + t, X0(ac + 3) - t, g + 0.55, Z0(ar + 3) - t, o);
-  k.leaf.box(X0(ac - 2) + t, g, Z0(ar - 1) - t, X0(ac - 1) - t, g + 0.55, Z0(ar + 2) + t, o);
-  k.leaf.box(X0(ac + 2) + t, g, Z0(ar - 1) - t, X0(ac + 3) - t, g + 0.55, Z0(ar + 2) + t, o);
+  k.leaf.box(
+    X0(ac - 2) + t,
+    g,
+    Z0(ar - 2) + t,
+    X0(ac + 3) - t,
+    g + 0.55,
+    Z0(ar - 1) - t,
+    o,
+  );
+  k.leaf.box(
+    X0(ac - 2) + t,
+    g,
+    Z0(ar + 2) + t,
+    X0(ac + 3) - t,
+    g + 0.55,
+    Z0(ar + 3) - t,
+    o,
+  );
+  k.leaf.box(
+    X0(ac - 2) + t,
+    g,
+    Z0(ar - 1) - t,
+    X0(ac - 1) - t,
+    g + 0.55,
+    Z0(ar + 2) + t,
+    o,
+  );
+  k.leaf.box(
+    X0(ac + 2) + t,
+    g,
+    Z0(ar - 1) - t,
+    X0(ac + 3) - t,
+    g + 0.55,
+    Z0(ar + 2) + t,
+    o,
+  );
   for (let r = ar - 1; r <= ar + 1; r++) {
     for (let c = ac - 1; c <= ac + 1; c++) {
       if (r === ar && c === ac) continue;
@@ -2355,7 +2846,12 @@ export const hedgeGarden = (k: Kit, ar: number, ac: number, g: number) => {
   const x = X0(ac) + 0.5;
   const z = Z0(ar) + 0.5;
   k.solid.cbox(x, z, 0.12, 0.12, g, g + 0.4, { top: k.p("trunk") });
-  const crown = { top: k.p("oakTop"), side: k.p("oakSide"), low: k.p("oakLow"), sway: [g, 2] as const };
+  const crown = {
+    top: k.p("oakTop"),
+    side: k.p("oakSide"),
+    low: k.p("oakLow"),
+    sway: [g, 2] as const,
+  };
   k.leaf.cbox(x, z, 0.82, 0.82, g + 0.3, g + 0.95, crown);
   k.leaf.cbox(x, z, 0.5, 0.5, g + 0.95, g + 1.25, crown);
 };
@@ -2365,7 +2861,20 @@ export const quietMeadow = (k: Kit, r: number, c: number, g: number) => {
   const x0 = k.X0(c);
   const z0 = k.Z0(r);
   const h = hash2(r * 31 + 7, c * 17 + 3);
-  const cell: Slot = { r, c, h: 1, w: 1, area: 1, dark: false, g, x0, z0, x1: x0 + 1, z1: z0 + 1, zone: "middle" };
+  const cell: Slot = {
+    r,
+    c,
+    h: 1,
+    w: 1,
+    area: 1,
+    dark: false,
+    g,
+    x0,
+    z0,
+    x1: x0 + 1,
+    z1: z0 + 1,
+    zone: "middle",
+  };
   if (h > 0.93) blossom(k, cell);
   else if (h > 0.88) sheep(k, x0, z0, g);
   else if (h > 0.86) house(k, cell, true);
@@ -2381,18 +2890,31 @@ export const greenRim = (k: Kit, r: number, c: number, g: number) => {
     const x = x0 + 0.5;
     const z = z0 + 0.5;
     k.solid.cbox(x, z, 0.13, 0.13, g, g + 0.4, { top: k.p("trunk") });
-    const o = { top: k.p("rimLeaf"), side: k.p("rimLeafSide"), low: k.p("rimLeafLow"), sway: [g, 1.6] as const };
+    const o = {
+      top: k.p("rimLeaf"),
+      side: k.p("rimLeafSide"),
+      low: k.p("rimLeafLow"),
+      sway: [g, 1.6] as const,
+    };
     k.leaf.cbox(x, z, 0.78, 0.78, g + 0.3, g + 0.85, o);
     k.leaf.cbox(x, z, 0.46, 0.46, g + 0.85, g + 1.08, o);
   } else if (h > 0.5) {
     for (let i = 0; i < 3; i++) {
       const f = k.p("rimFlower");
-      k.leaf.cbox(x0 + k.R(0.15, 0.85), z0 + k.R(0.15, 0.85), 0.09, 0.09, g, g + 0.16, {
-        top: f,
-        side: f,
-        low: k.p("rimLeafLow"),
-        sway: [g, 0.6],
-      });
+      k.leaf.cbox(
+        x0 + k.R(0.15, 0.85),
+        z0 + k.R(0.15, 0.85),
+        0.09,
+        0.09,
+        g,
+        g + 0.16,
+        {
+          top: f,
+          side: f,
+          low: k.p("rimLeafLow"),
+          sway: [g, 0.6],
+        },
+      );
     }
   }
 };

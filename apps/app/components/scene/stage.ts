@@ -1066,9 +1066,7 @@ export function createStage(
     const pitch = lerp(view.pitch[0], view.pitch[1], t);
     const yaw =
       lerp(view.yaw[0], view.yaw[1], t) + drift * 4 * Math.sin(clock * 0.18);
-    const fov = Math.exp(
-      lerp(Math.log(view.fov[0]), Math.log(view.fov[1]), t),
-    );
+    const fov = Math.exp(lerp(Math.log(view.fov[0]), Math.log(view.fov[1]), t));
     const radius =
       (span * lerp(view.span[0], view.span[1], t)) /
       lerp(view.fit[0], view.fit[1], t) /
@@ -1123,12 +1121,12 @@ export function createStage(
     skyUniforms.uSunDir.value.copy(islandSun);
     sun.position.copy(islandSun).multiplyScalar(span * 3);
     sun.target.position.set(0, 0, 0);
-    fill.position
-      .set(-islandSun.x, 0.6, -islandSun.z)
-      .multiplyScalar(span * 3);
+    fill.position.set(-islandSun.x, 0.6, -islandSun.z).multiplyScalar(span * 3);
     fill.intensity = look.fill.intensity;
     sun.color.copy(
-      colourA.setHex(look.sun.colour[0]).lerp(colourB.setHex(look.sun.colour[1]), t),
+      colourA
+        .setHex(look.sun.colour[0])
+        .lerp(colourB.setHex(look.sun.colour[1]), t),
     );
     sun.intensity = lerp(look.sun.intensity[0], look.sun.intensity[1], t);
     hemisphere.intensity = lerp(
@@ -1150,7 +1148,10 @@ export function createStage(
     const centre = (place.ty + 1) / 2;
     for (const [i, pass] of tilt.entries()) {
       pass.uniforms.amount.value = fade * pixelRatio;
-      pass.uniforms.dir.value.set(i === 0 ? texel[0] : 0, i === 0 ? 0 : texel[1]);
+      pass.uniforms.dir.value.set(
+        i === 0 ? texel[0] : 0,
+        i === 0 ? 0 : texel[1],
+      );
       pass.uniforms.focus.value = centre - 0.03 * place.sy;
       pass.uniforms.band.value = view.focusBand * place.sy;
       pass.enabled = fade > 0.01;
@@ -1192,9 +1193,7 @@ export function createStage(
     // From the far side (hero.back) the view comes round 135 degrees, not 45
     const yaw = lerp(angledYaw(shown), 0, t);
     const tanV = Math.tan((fov / 2) * DEG);
-    // Fit the top's height, and the island's width in a narrow frame
-    const wide = lerp(view.wide[0], view.wide[1], t);
-    const distance = Math.max(radius / tanV, (radius * wide) / (tanV * aspect));
+    const distance = radius / Math.min(tanV, tanV * aspect);
     camera.fov = fov;
     camera.aspect = aspect;
     // A scene's small spin: the picture rolls in its plane and comes back
@@ -1920,7 +1919,11 @@ function createCloudSea(
   const scale = new THREE.Vector3();
   const turn = new THREE.Quaternion();
   for (const [i, [x, y, z, r]] of puffs.entries()) {
-    matrix.compose(at.set(x, y, z), turn, scale.set(r * 1.15, r * 0.82, r * 1.15));
+    matrix.compose(
+      at.set(x, y, z),
+      turn,
+      scale.set(r * 1.15, r * 0.82, r * 1.15),
+    );
     mesh.setMatrixAt(i, matrix);
   }
   mesh.receiveShadow = true;

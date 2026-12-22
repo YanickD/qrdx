@@ -7,8 +7,8 @@ import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
 import {
-  type IslandData,
   ISLAND_QUIET,
+  type IslandData,
   MARGIN,
   SWAY,
   TOP_DARK,
@@ -414,7 +414,12 @@ function eyeChecks(
     let near = 0;
     for (let r = eye.r - 5; r <= eye.r + 11; r++) {
       for (let c = eye.c - 5; c <= eye.c + 11; c++) {
-        if (r >= eye.r - 1 && r <= eye.r + 7 && c >= eye.c - 1 && c <= eye.c + 7) {
+        if (
+          r >= eye.r - 1 &&
+          r <= eye.r + 7 &&
+          c >= eye.c - 1 &&
+          c <= eye.c + 7
+        ) {
           continue;
         }
         for (const s of [0.1, 0.5, 0.9]) {
@@ -444,9 +449,16 @@ function eyeChecks(
       const x = eye.c - half + i + (Number.isInteger(i) ? 0.5 : 0);
       const z = eye.r - half + j + (Number.isInteger(j) ? 0.5 : 0);
       const height = down(x, z)?.height ?? 0;
-      const by = blocked(tris, new THREE.Vector3(x, height + 0.01, z), toCamera, box);
+      const by = blocked(
+        tris,
+        new THREE.Vector3(x, height + 0.01, z),
+        toCamera,
+        box,
+      );
       if (by) {
-        say(`the eye at (${eye.c},${eye.r}): its spire at (${i},${j}) hidden by ${by}`);
+        say(
+          `the eye at (${eye.c},${eye.r}): its spire at (${i},${j}) hidden by ${by}`,
+        );
       }
     }
   }
@@ -532,7 +544,8 @@ describe("islands: the turn is the camera's, and from above the island is the co
         let seen0: string | null = null;
         for (const time of TIMES) {
           motionChecks(group, data, time, say);
-          if (stillState(group) !== first) say(`at ${time}s a still part moved`);
+          if (stillState(group) !== first)
+            say(`at ${time}s a still part moved`);
           const seen = codeTops(
             topCaster(trianglesOf(group), reach),
             dark,
@@ -592,12 +605,21 @@ describe("islands: the check itself", () => {
     box(lightAt, 0x22_22_22);
     const problems: string[] = [];
     const say = (text: string) => problems.push(text);
-    codeTops(topCaster(trianglesOf(group), data.half * 2.4), dark, "check", say);
+    codeTops(
+      topCaster(trianglesOf(group), data.half * 2.4),
+      dark,
+      "check",
+      say,
+    );
     expect(
-      problems.some((p) => p.includes(`on dark check (${darkAt.x},${darkAt.y})`)),
+      problems.some((p) =>
+        p.includes(`on dark check (${darkAt.x},${darkAt.y})`),
+      ),
     ).toBe(true);
     expect(
-      problems.some((p) => p.includes(`on light check (${lightAt.x},${lightAt.y})`)),
+      problems.some((p) =>
+        p.includes(`on light check (${lightAt.x},${lightAt.y})`),
+      ),
     ).toBe(true);
     // A bird that strays over the code
     const bird = box({ x: 3, y: 3 }, 0x33_33_33, 20);

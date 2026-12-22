@@ -225,9 +225,17 @@ const pepperoni: Part = (k, s) =>
     disc(k, cx, cz, m.g + 0.06, m.g + 0.1, 0.32, top, side);
     const spot = k.p("pepSpot");
     for (let i = 0; i < 3; i++) {
-      k.solid.cbox(cx + k.R(-0.15, 0.15), cz + k.R(-0.15, 0.15), 0.07, 0.07, m.g + 0.1, m.g + 0.11, {
-        top: spot,
-      });
+      k.solid.cbox(
+        cx + k.R(-0.15, 0.15),
+        cz + k.R(-0.15, 0.15),
+        0.07,
+        0.07,
+        m.g + 0.1,
+        m.g + 0.11,
+        {
+          top: spot,
+        },
+      );
     }
   });
 
@@ -237,7 +245,15 @@ function oliveRing(k: Kit, x: number, z: number, g: number, r = 0.2) {
   const side = k.p("oliveSide");
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * Math.PI * 2;
-    k.solid.cbox(x + Math.cos(a) * r, z + Math.sin(a) * r, 0.13, 0.13, g, g + 0.13, { top, side });
+    k.solid.cbox(
+      x + Math.cos(a) * r,
+      z + Math.sin(a) * r,
+      0.13,
+      0.13,
+      g,
+      g + 0.13,
+      { top, side },
+    );
   }
 }
 
@@ -257,7 +273,16 @@ const basil: Part = (k, s) =>
     const alongX = k.rand() > 0.5;
     leafAt(k, x, z, m.g, 0.84, alongX, k.p("basil"), k.p("basilSide"));
     if (k.rand() > 0.4) {
-      leafAt(k, x + (alongX ? 0 : 0.16), z + (alongX ? 0.16 : 0), m.g + 0.05, 0.5, !alongX, k.p("basil"), k.p("basilSide"));
+      leafAt(
+        k,
+        x + (alongX ? 0 : 0.16),
+        z + (alongX ? 0.16 : 0),
+        m.g + 0.05,
+        0.5,
+        !alongX,
+        k.p("basil"),
+        k.p("basilSide"),
+      );
     }
   });
 
@@ -267,10 +292,18 @@ const sausage: Part = (k, s) =>
     const side = k.p("sausageSide");
     for (let i = 0; i < 6; i++) {
       const w = k.R(0.12, 0.2);
-      k.solid.cbox(k.R(m.x0 + 0.16, m.x1 - 0.16), k.R(m.z0 + 0.16, m.z1 - 0.16), w, w * k.R(0.8, 1.2), m.g, m.g + k.R(0.08, 0.16), {
-        top,
-        side,
-      });
+      k.solid.cbox(
+        k.R(m.x0 + 0.16, m.x1 - 0.16),
+        k.R(m.z0 + 0.16, m.z1 - 0.16),
+        w,
+        w * k.R(0.8, 1.2),
+        m.g,
+        m.g + k.R(0.08, 0.16),
+        {
+          top,
+          side,
+        },
+      );
     }
   });
 
@@ -279,10 +312,18 @@ const sauce: Part = (k, s) =>
   eachModule(k, s, (m) => {
     if (k.rand() > 0.5) return;
     const [x, z] = centre(m);
-    k.solid.cbox(x + k.R(-0.15, 0.15), z + k.R(-0.15, 0.15), 0.3, 0.26, m.g, m.g + 0.05, {
-      top: k.p("lawn"),
-      side: k.p("lawnSide"),
-    });
+    k.solid.cbox(
+      x + k.R(-0.15, 0.15),
+      z + k.R(-0.15, 0.15),
+      0.3,
+      0.26,
+      m.g,
+      m.g + 0.05,
+      {
+        top: k.p("lawn"),
+        side: k.p("lawnSide"),
+      },
+    );
   });
 
 /** A whole tomato, stepped round, its stem on top. */
@@ -299,29 +340,42 @@ const tomato: Part = (k, s) => {
     [1, 1.12, 0.5],
   ] as const;
   const tall = r * 1.2;
-  for (const [a, b, w] of tiers) disc(k, x, z, s.g + a * tall, s.g + b * tall, w * r, top, side);
+  for (const [a, b, w] of tiers)
+    disc(k, x, z, s.g + a * tall, s.g + b * tall, w * r, top, side);
   const stem = k.p("stem");
-  k.solid.cbox(x, z, 0.08, 0.08, s.g + 1.12 * tall, s.g + 1.12 * tall + 0.16, { top: stem });
+  k.solid.cbox(x, z, 0.08, 0.08, s.g + 1.12 * tall, s.g + 1.12 * tall + 0.16, {
+    top: stem,
+  });
   for (const [dx, dz] of [
     [1, 0],
     [-1, 0],
     [0, 1],
     [0, -1],
   ] as const) {
-    k.solid.cbox(x + dx * 0.12, z + dz * 0.12, dx ? 0.2 : 0.06, dz ? 0.2 : 0.06, s.g + 1.12 * tall, s.g + 1.12 * tall + 0.03, {
-      top: stem,
-    });
+    k.solid.cbox(
+      x + dx * 0.12,
+      z + dz * 0.12,
+      dx ? 0.2 : 0.06,
+      dz ? 0.2 : 0.06,
+      s.g + 1.12 * tall,
+      s.g + 1.12 * tall + 0.03,
+      {
+        top: stem,
+      },
+    );
   }
 };
 
 /** A pepperoni stack and basil on a bigger patch of sauce. */
 const toppingMix: Part = (k, s) =>
-  eachModule(k, s, (m) => k.weighted<Part>([
-    [pepperoni, 3],
-    [olives, 2],
-    [basil, 2],
-    [sausage, 1.5],
-  ])(k, m));
+  eachModule(k, s, (m) =>
+    k.weighted<Part>([
+      [pepperoni, 3],
+      [olives, 2],
+      [basil, 2],
+      [sausage, 1.5],
+    ])(k, m),
+  );
 
 // ---------------------------------------------------------------- on the cheese
 
@@ -331,7 +385,15 @@ function bubbles(k: Kit, m: Slot, n = 3) {
   const side = k.p("pathSide");
   for (let i = 0; i < n; i++) {
     const w = k.R(0.14, 0.26);
-    k.solid.cbox(k.R(m.x0 + 0.2, m.x1 - 0.2), k.R(m.z0 + 0.2, m.z1 - 0.2), w, w, m.g, m.g + k.R(0.03, 0.07), { top, side });
+    k.solid.cbox(
+      k.R(m.x0 + 0.2, m.x1 - 0.2),
+      k.R(m.z0 + 0.2, m.z1 - 0.2),
+      w,
+      w,
+      m.g,
+      m.g + k.R(0.03, 0.07),
+      { top, side },
+    );
   }
 }
 
@@ -358,7 +420,10 @@ const mushrooms: Part = (k, s) =>
     const side = k.p("mushroomSide");
     // A slice: the cap's half round and its stem
     const flip = k.rand() > 0.5 ? 1 : -1;
-    k.solid.cbox(x, z - 0.08 * flip, 0.62, 0.24, m.g, m.g + 0.07, { top, side });
+    k.solid.cbox(x, z - 0.08 * flip, 0.62, 0.24, m.g, m.g + 0.07, {
+      top,
+      side,
+    });
     k.solid.cbox(x, z - 0.2 * flip, 0.42, 0.14, m.g, m.g + 0.07, { top, side });
     k.solid.cbox(x, z + 0.14 * flip, 0.2, 0.26, m.g, m.g + 0.07, { top, side });
   });
@@ -370,7 +435,15 @@ const onions: Part = (k, s) =>
     const side = k.p("onionSide");
     for (let i = 0; i < 10; i++) {
       const a = (i / 10) * Math.PI * 2;
-      k.solid.cbox(x + Math.cos(a) * 0.3, z + Math.sin(a) * 0.3, 0.1, 0.1, m.g, m.g + 0.05, { top, side });
+      k.solid.cbox(
+        x + Math.cos(a) * 0.3,
+        z + Math.sin(a) * 0.3,
+        0.1,
+        0.1,
+        m.g,
+        m.g + 0.05,
+        { top, side },
+      );
     }
   });
 
@@ -399,7 +472,10 @@ const boxes: Part = (k, s) => {
   const side = k.p("boxSide");
   for (let i = 0; i < n; i++) {
     const t = k.R(-0.03, 0.03);
-    k.solid.cbox(x + t, z - t, w, d, s.g + i * 0.13, s.g + i * 0.13 + 0.12, { top, side });
+    k.solid.cbox(x + t, z - t, w, d, s.g + i * 0.13, s.g + i * 0.13 + 0.12, {
+      top,
+      side,
+    });
   }
 };
 
@@ -411,17 +487,63 @@ const cook: Part = (k, s) => {
   const jacketSide = k.p("jacketSide");
   const alongX = k.rand() > 0.5;
   k.solid.cbox(x, z, 0.1, 0.1, g, g + 0.22, { top: k.p("trousers") });
-  k.solid.cbox(x, z, alongX ? 0.18 : 0.26, alongX ? 0.26 : 0.18, g + 0.2, g + 0.5, { top: jacket, side: jacketSide });
-  k.solid.cbox(x, z, 0.14, 0.14, g + 0.5, g + 0.64, { top: jacket, side: k.p("skin") });
-  k.solid.cbox(x, z, 0.16, 0.16, g + 0.64, g + 0.8, { top: jacket, side: jacketSide });
+  k.solid.cbox(
+    x,
+    z,
+    alongX ? 0.18 : 0.26,
+    alongX ? 0.26 : 0.18,
+    g + 0.2,
+    g + 0.5,
+    { top: jacket, side: jacketSide },
+  );
+  k.solid.cbox(x, z, 0.14, 0.14, g + 0.5, g + 0.64, {
+    top: jacket,
+    side: k.p("skin"),
+  });
+  k.solid.cbox(x, z, 0.16, 0.16, g + 0.64, g + 0.8, {
+    top: jacket,
+    side: jacketSide,
+  });
   // The peel, held out to one side, its blade pale
   const peel = { top: k.p("peel"), side: k.p("peelSide") };
   if (alongX) {
-    k.solid.box(x + 0.09, g + 0.36, z - 0.03, x + 0.3, g + 0.39, z + 0.03, peel);
-    k.solid.box(x + 0.22, g + 0.34, z - 0.14, x + 0.42, g + 0.38, z + 0.14, peel);
+    k.solid.box(
+      x + 0.09,
+      g + 0.36,
+      z - 0.03,
+      x + 0.3,
+      g + 0.39,
+      z + 0.03,
+      peel,
+    );
+    k.solid.box(
+      x + 0.22,
+      g + 0.34,
+      z - 0.14,
+      x + 0.42,
+      g + 0.38,
+      z + 0.14,
+      peel,
+    );
   } else {
-    k.solid.box(x - 0.03, g + 0.36, z + 0.09, x + 0.03, g + 0.39, z + 0.3, peel);
-    k.solid.box(x - 0.14, g + 0.34, z + 0.22, x + 0.14, g + 0.38, z + 0.42, peel);
+    k.solid.box(
+      x - 0.03,
+      g + 0.36,
+      z + 0.09,
+      x + 0.03,
+      g + 0.39,
+      z + 0.3,
+      peel,
+    );
+    k.solid.box(
+      x - 0.14,
+      g + 0.34,
+      z + 0.22,
+      x + 0.14,
+      g + 0.38,
+      z + 0.42,
+      peel,
+    );
   }
 };
 
@@ -429,8 +551,26 @@ const cook: Part = (k, s) => {
 const cheeseWheel: Part = (k, s) => {
   const [x, z] = centre(s);
   const r = Math.min(s.x1 - s.x0, s.z1 - s.z0) / 2 - 0.12;
-  disc(k, x, z, s.g, s.g + 0.5, r, k.p("cheeseBright", { pick: 2 }), k.p("pathSide"));
-  disc(k, x, z, s.g + 0.5, s.g + 0.56, r * 0.92, k.p("cheeseBright", { pick: 2 }), k.p("pathSide"));
+  disc(
+    k,
+    x,
+    z,
+    s.g,
+    s.g + 0.5,
+    r,
+    k.p("cheeseBright", { pick: 2 }),
+    k.p("pathSide"),
+  );
+  disc(
+    k,
+    x,
+    z,
+    s.g + 0.5,
+    s.g + 0.56,
+    r * 0.92,
+    k.p("cheeseBright", { pick: 2 }),
+    k.p("pathSide"),
+  );
 };
 
 // ---------------------------------------------------------------- the ovens, timing and alignment
@@ -442,12 +582,19 @@ const oven = (k: Kit, eye: EyeSlot) => {
   const z1 = z0 + 7;
   const tall = index === 0 ? 1.2 : 1;
   const i = 0.07;
-  const wall = { top: k.p("brickTop"), side: k.p("brick"), low: k.p("brickLow") };
+  const wall = {
+    top: k.p("brickTop"),
+    side: k.p("brick"),
+    low: k.p("brickLow"),
+  };
   const WH = 0.9 * tall;
   // The hearth wall on the ring, with a coping course
   const ring = (ax0: number, az0: number, ax1: number, az1: number) => {
     k.solid.box(ax0, g, az0, ax1, g + WH, az1, wall);
-    k.solid.box(ax0, g + WH, az0, ax1, g + WH + 0.12, az1, { top: k.p("soot"), side: k.p("sootSide") });
+    k.solid.box(ax0, g + WH, az0, ax1, g + WH + 0.12, az1, {
+      top: k.p("soot"),
+      side: k.p("sootSide"),
+    });
   };
   ring(x0 + i, z0 + i, x1 - i, z0 + 1 - i);
   ring(x0 + i, z1 - 1 + i, x1 - i, z1 - i);
@@ -462,7 +609,15 @@ const oven = (k: Kit, eye: EyeSlot) => {
     [x1 - 1, z1 - 1],
   ] as const) {
     k.solid.box(tx + i, g, tz + i, tx + 1 - i, g + PH, tz + 1 - i, wall);
-    k.solid.box(tx + 0.12, g + PH, tz + 0.12, tx + 0.88, g + PH + 0.14, tz + 0.88, { top: k.p("soot"), side: k.p("sootSide") });
+    k.solid.box(
+      tx + 0.12,
+      g + PH,
+      tz + 0.12,
+      tx + 0.88,
+      g + PH + 0.14,
+      tz + 0.88,
+      { top: k.p("soot"), side: k.p("sootSide") },
+    );
     flame(k, tx + 0.5, tz + 0.5, g + PH + 0.14, 0.5, 0.3);
   }
   // The oven on the core: a plinth, a round dome of brick (a squat
@@ -480,24 +635,84 @@ const oven = (k: Kit, eye: EyeSlot) => {
     const a = t / tiers;
     const b = (t + 1) / tiers;
     const r = R * Math.sqrt(1 - a * a * 0.92);
-    k.solid.prism(cx, cz, g + PL + a * H, g + PL + b * H, Math.max(0.2, r), 12, top, side);
+    k.solid.prism(
+      cx,
+      cz,
+      g + PL + a * H,
+      g + PL + b * H,
+      Math.max(0.2, r),
+      12,
+      top,
+      side,
+    );
   }
   // The flue: on the dome's front shoulder, over the mouth
   const front = index === 1 ? ([0, 0.78] as const) : ([0.78, 0] as const);
   const fx = cx + front[0];
   const fz = cz + front[1];
   const soot = { top: k.p("soot"), side: k.p("sootSide") };
-  k.solid.box(fx - 0.2, g + PL + H * 0.5, fz - 0.2, fx + 0.2, g + PL + H + 1.3 * tall, fz + 0.2, soot);
-  k.solid.box(fx - 0.27, g + PL + H + 1.3 * tall, fz - 0.27, fx + 0.27, g + PL + H + 1.42 * tall, fz + 0.27, soot);
+  k.solid.box(
+    fx - 0.2,
+    g + PL + H * 0.5,
+    fz - 0.2,
+    fx + 0.2,
+    g + PL + H + 1.3 * tall,
+    fz + 0.2,
+    soot,
+  );
+  k.solid.box(
+    fx - 0.27,
+    g + PL + H + 1.3 * tall,
+    fz - 0.27,
+    fx + 0.27,
+    g + PL + H + 1.42 * tall,
+    fz + 0.27,
+    soot,
+  );
   // The glowing mouth on the face towards the camera, under an arch
-  const mouth = { top: k.p("windowTop"), side: k.p("window", { lit: LIT.keep }) };
+  const mouth = {
+    top: k.p("windowTop"),
+    side: k.p("window", { lit: LIT.keep }),
+  };
   const arch = { top: k.p("soot"), side: k.p("soot") };
   if (index === 1) {
-    k.glow.box(cx - 0.5, g + 0.12, z0 + 5 - i, cx + 0.5, g + PL + 0.5, z0 + 5 - i + 0.02, mouth);
-    k.solid.box(cx - 0.62, g + PL + 0.5, z0 + 5 - i, cx + 0.62, g + PL + 0.62, z0 + 5 - i + 0.02, arch);
+    k.glow.box(
+      cx - 0.5,
+      g + 0.12,
+      z0 + 5 - i,
+      cx + 0.5,
+      g + PL + 0.5,
+      z0 + 5 - i + 0.02,
+      mouth,
+    );
+    k.solid.box(
+      cx - 0.62,
+      g + PL + 0.5,
+      z0 + 5 - i,
+      cx + 0.62,
+      g + PL + 0.62,
+      z0 + 5 - i + 0.02,
+      arch,
+    );
   } else {
-    k.glow.box(x0 + 5 - i, g + 0.12, cz - 0.5, x0 + 5 - i + 0.02, g + PL + 0.5, cz + 0.5, mouth);
-    k.solid.box(x0 + 5 - i, g + PL + 0.5, cz - 0.62, x0 + 5 - i + 0.02, g + PL + 0.62, cz + 0.62, arch);
+    k.glow.box(
+      x0 + 5 - i,
+      g + 0.12,
+      cz - 0.5,
+      x0 + 5 - i + 0.02,
+      g + PL + 0.5,
+      cz + 0.5,
+      mouth,
+    );
+    k.solid.box(
+      x0 + 5 - i,
+      g + PL + 0.5,
+      cz - 0.62,
+      x0 + 5 - i + 0.02,
+      g + PL + 0.62,
+      cz + 0.62,
+      arch,
+    );
   }
 };
 
@@ -507,14 +722,56 @@ function flame(k: Kit, x: number, z: number, y: number, h: number, w: number) {
   const tip = k.p("window", { lit: [1.6, 2, 3] });
   const ids = [id, tip, tip, id] as const;
   const a = w / 2;
-  k.glow.quad([[x - a, y, z], [x - a * 0.2, y + h, z], [x + a * 0.2, y + h, z], [x + a, y, z]], [0, 0, 1], ids);
-  k.glow.quad([[x + a, y, z], [x + a * 0.2, y + h, z], [x - a * 0.2, y + h, z], [x - a, y, z]], [0, 0, -1], ids);
-  k.glow.quad([[x, y, z - a], [x, y + h, z - a * 0.2], [x, y + h, z + a * 0.2], [x, y, z + a]], [1, 0, 0], ids);
-  k.glow.quad([[x, y, z + a], [x, y + h, z + a * 0.2], [x, y + h, z - a * 0.2], [x, y, z - a]], [-1, 0, 0], ids);
+  k.glow.quad(
+    [
+      [x - a, y, z],
+      [x - a * 0.2, y + h, z],
+      [x + a * 0.2, y + h, z],
+      [x + a, y, z],
+    ],
+    [0, 0, 1],
+    ids,
+  );
+  k.glow.quad(
+    [
+      [x + a, y, z],
+      [x + a * 0.2, y + h, z],
+      [x - a * 0.2, y + h, z],
+      [x - a, y, z],
+    ],
+    [0, 0, -1],
+    ids,
+  );
+  k.glow.quad(
+    [
+      [x, y, z - a],
+      [x, y + h, z - a * 0.2],
+      [x, y + h, z + a * 0.2],
+      [x, y, z + a],
+    ],
+    [1, 0, 0],
+    ids,
+  );
+  k.glow.quad(
+    [
+      [x, y, z + a],
+      [x, y + h, z + a * 0.2],
+      [x, y + h, z - a * 0.2],
+      [x, y, z - a],
+    ],
+    [-1, 0, 0],
+    ids,
+  );
 }
 
 /** The timing rows: stacked firewood on the dark modules, flour sacks on the light. */
-const woodAndFlour = (k: Kit, r: number, c: number, g: number, dark: boolean) => {
+const woodAndFlour = (
+  k: Kit,
+  r: number,
+  c: number,
+  g: number,
+  dark: boolean,
+) => {
   const x0 = k.X0(c);
   const z0 = k.Z0(r);
   const alongX = r === 6;
@@ -530,16 +787,34 @@ const woodAndFlour = (k: Kit, r: number, c: number, g: number, dark: boolean) =>
     const o = { top: k.p("logTop"), side: k.p("logSide"), sx: k.p("logEnd") };
     for (const [a, b, row] of logs) {
       const y0 = g + row * 0.24;
-      if (alongX) k.solid.box(x0 + 0.1, y0, z0 + a, x0 + 0.9, y0 + 0.24, z0 + b, { ...o, sx: k.p("logEnd") });
-      else k.solid.box(x0 + a, y0, z0 + 0.1, x0 + b, y0 + 0.24, z0 + 0.9, { top: o.top, side: k.p("logEnd"), sx: o.side });
+      if (alongX)
+        k.solid.box(x0 + 0.1, y0, z0 + a, x0 + 0.9, y0 + 0.24, z0 + b, {
+          ...o,
+          sx: k.p("logEnd"),
+        });
+      else
+        k.solid.box(x0 + a, y0, z0 + 0.1, x0 + b, y0 + 0.24, z0 + 0.9, {
+          top: o.top,
+          side: k.p("logEnd"),
+          sx: o.side,
+        });
     }
     return;
   }
   const top = k.p("sack");
   const side = k.p("sackSide");
-  k.solid.box(x0 + 0.2, g, z0 + 0.2, x0 + 0.8, g + 0.42, z0 + 0.8, { top, side });
-  k.solid.box(x0 + 0.3, g + 0.42, z0 + 0.3, x0 + 0.7, g + 0.5, z0 + 0.7, { top, side });
-  k.solid.box(x0 + 0.42, g + 0.5, z0 + 0.42, x0 + 0.58, g + 0.6, z0 + 0.58, { top: k.p("sackTie"), side: k.p("sackTie") });
+  k.solid.box(x0 + 0.2, g, z0 + 0.2, x0 + 0.8, g + 0.42, z0 + 0.8, {
+    top,
+    side,
+  });
+  k.solid.box(x0 + 0.3, g + 0.42, z0 + 0.3, x0 + 0.7, g + 0.5, z0 + 0.7, {
+    top,
+    side,
+  });
+  k.solid.box(x0 + 0.42, g + 0.5, z0 + 0.42, x0 + 0.58, g + 0.6, z0 + 0.58, {
+    top: k.p("sackTie"),
+    side: k.p("sackTie"),
+  });
 };
 
 /** An alignment square: a basil wreath, mozzarella pearls inside, a jar of olives in the middle. */
@@ -551,13 +826,40 @@ const basilWreath = (k: Kit, ar: number, ac: number, g: number) => {
       const ringModule = Math.abs(r - ar) === 2 || Math.abs(c - ac) === 2;
       if (ringModule) {
         const alongX = Math.abs(r - ar) === 2;
-        leafAt(k, x0 + 0.5, z0 + 0.5, g, 0.88, alongX, k.p("basil"), k.p("basilSide"));
-        leafAt(k, x0 + 0.5, z0 + 0.5, g + 0.04, 0.6, !alongX, k.p("basil"), k.p("basilSide"));
+        leafAt(
+          k,
+          x0 + 0.5,
+          z0 + 0.5,
+          g,
+          0.88,
+          alongX,
+          k.p("basil"),
+          k.p("basilSide"),
+        );
+        leafAt(
+          k,
+          x0 + 0.5,
+          z0 + 0.5,
+          g + 0.04,
+          0.6,
+          !alongX,
+          k.p("basil"),
+          k.p("basilSide"),
+        );
       } else if (r === ar && c === ac) {
         const top = k.p("jar");
         const side = k.p("jarSide");
         disc(k, x0 + 0.5, z0 + 0.5, g, g + 0.7, 0.42, top, side);
-        disc(k, x0 + 0.5, z0 + 0.5, g + 0.7, g + 0.82, 0.3, k.p("olive"), k.p("oliveSide"));
+        disc(
+          k,
+          x0 + 0.5,
+          z0 + 0.5,
+          g + 0.7,
+          g + 0.82,
+          0.3,
+          k.p("olive"),
+          k.p("oliveSide"),
+        );
       } else {
         const top = k.p("mozz");
         const side = k.p("mozzSide");
@@ -572,7 +874,20 @@ const basilWreath = (k: Kit, ar: number, ac: number, g: number) => {
 const quietCheese = (k: Kit, r: number, c: number, g: number) => {
   const x0 = k.X0(c);
   const z0 = k.Z0(r);
-  const m: Slot = { r, c, h: 1, w: 1, area: 1, dark: false, g, x0, z0, x1: x0 + 1, z1: z0 + 1, zone: "middle" };
+  const m: Slot = {
+    r,
+    c,
+    h: 1,
+    w: 1,
+    area: 1,
+    dark: false,
+    g,
+    x0,
+    z0,
+    x1: x0 + 1,
+    z1: z0 + 1,
+    zone: "middle",
+  };
   const h = k.hash(r * 31 + 7, c * 17 + 3);
   if (h > 0.95) mozzarella(k, m);
   else if (h > 0.92) mushrooms(k, m);
@@ -611,16 +926,23 @@ const pizzaRim = (k: Kit, r: number, c: number, g: number) => {
     // The crust: puffed up at the edge, a little charred
     const h = (edge === 1 ? 0.75 : 0.42) + 0.25 * k.hash(r * 5 + 1, c * 3 + 2);
     const top = k.hash(r * 11, c * 7) > 0.85 ? k.p("char") : k.p("crust");
-    k.solid.box(x0, g, z0, x0 + 1, g + h, z0 + 1, { top, side: k.p("crustSide") });
+    k.solid.box(x0, g, z0, x0 + 1, g + h, z0 + 1, {
+      top,
+      side: k.p("crustSide"),
+    });
     if (k.hash(r * 3, c * 13) > 0.8) {
-      k.solid.cbox(x0 + 0.5, z0 + 0.5, 0.4, 0.4, g + h, g + h + 0.1, { top: k.p("char"), side: k.p("crustSide") });
+      k.solid.cbox(x0 + 0.5, z0 + 0.5, 0.4, 0.4, g + h, g + h + 0.1, {
+        top: k.p("char"),
+        side: k.p("crustSide"),
+      });
     }
     return;
   }
   // The pizza, free of the code: sauce or cheese, toppings on it
   // Sauce and cheese in patches, not a checkerboard
   const cheesy =
-    Math.sin(c * 0.55 + Math.sin(r * 0.4) * 1.6) * Math.cos(r * 0.47 - c * 0.18) +
+    Math.sin(c * 0.55 + Math.sin(r * 0.4) * 1.6) *
+      Math.cos(r * 0.47 - c * 0.18) +
       (k.hash(r * 17 + 3, c * 19 + 5) - 0.5) * 0.5 >
     0;
   const base = cheesy ? k.p("cheeseBright") : k.p("sauceBright");
@@ -628,13 +950,40 @@ const pizzaRim = (k: Kit, r: number, c: number, g: number) => {
   const h = k.hash(r * 23 + 1, c * 29 + 7);
   const y = g + 0.05;
   if (h > 0.7) {
-    disc(k, x0 + 0.5, z0 + 0.5, y, y + 0.08, 0.4, k.p("pepBright"), k.p("pepBright"));
+    disc(
+      k,
+      x0 + 0.5,
+      z0 + 0.5,
+      y,
+      y + 0.08,
+      0.4,
+      k.p("pepBright"),
+      k.p("pepBright"),
+    );
   } else if (h > 0.55) {
-    leafAt(k, x0 + 0.5, z0 + 0.5, y, 0.8, h > 0.62, k.p("basilBright"), k.p("basilBright"));
+    leafAt(
+      k,
+      x0 + 0.5,
+      z0 + 0.5,
+      y,
+      0.8,
+      h > 0.62,
+      k.p("basilBright"),
+      k.p("basilBright"),
+    );
   } else if (h > 0.45) {
     oliveRing(k, x0 + 0.5, z0 + 0.5, y, 0.2);
   } else if (h > 0.38) {
-    disc(k, x0 + 0.5, z0 + 0.5, y, y + 0.06, 0.36, k.p("tomatoBright"), k.p("tomatoBright"));
+    disc(
+      k,
+      x0 + 0.5,
+      z0 + 0.5,
+      y,
+      y + 0.06,
+      0.36,
+      k.p("tomatoBright"),
+      k.p("tomatoBright"),
+    );
   }
 };
 
@@ -801,7 +1150,9 @@ export const pizza: SceneDefinition = islandScene("pizza", (context) =>
     align: basilWreath,
     quiet: quietCheese,
     apron: pizzaRim,
-    lightGround: (k, s) => eachModule(k, s, (m) => (k.rand() > 0.5 ? bubbles(k, m, 2) : undefined)),
-    props: (k) => islandProps(k, { balloons: 4, birds: 7, rocks: 5, lanterns: 30 }),
+    lightGround: (k, s) =>
+      eachModule(k, s, (m) => (k.rand() > 0.5 ? bubbles(k, m, 2) : undefined)),
+    props: (k) =>
+      islandProps(k, { balloons: 4, birds: 7, rocks: 5, lanterns: 30 }),
   }),
 );

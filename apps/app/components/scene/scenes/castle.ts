@@ -2,6 +2,7 @@ import {
   bigBlossom,
   blossoms,
   boulder,
+  buildIsland,
   bush,
   darkHouse,
   flock,
@@ -20,7 +21,6 @@ import {
   type SlotTable,
   smallBlossom,
   stall,
-  buildIsland,
   windmill,
 } from "./island-kit";
 import type { SceneDefinition } from "./types";

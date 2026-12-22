@@ -92,7 +92,11 @@ export const ISLAND_LIGHTS: Record<LightId, IslandLight> = {
     fill: { colour: 0xa8_c0_ff, intensity: 0.55 },
     exposure: [0.9, 1],
     bloom: { strength: 0.5, radius: 0.6, threshold: 2.2 },
-    cloud: { colour: 0xff_ff_ff, emissive: 0xe9_ee_fc, emissiveIntensity: 0.28 },
+    cloud: {
+      colour: 0xff_ff_ff,
+      emissive: 0xe9_ee_fc,
+      emissiveIntensity: 0.28,
+    },
     fog: 0xdd_e4_f4,
     night: 0,
   },
