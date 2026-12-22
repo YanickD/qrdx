@@ -40,6 +40,8 @@ final readonly class Code
         public bool $preciseLocation,
         /** The card chat and social apps show when the short link is shared; null when the code has none */
         public ?LinkPreview $linkPreview,
+        /** The screen shown before the code opens; null when it has none */
+        public ?AgeGate $ageGate,
         public bool $frozen,
     ) {}
 
@@ -48,6 +50,7 @@ final readonly class Code
     {
         $domain = $f->nullableFields('domain');
         $linkPreview = $f->nullableFields('linkPreview');
+        $ageGate = $f->nullableFields('ageGate');
 
         return new self(
             id: $f->string('id'),
@@ -71,6 +74,7 @@ final readonly class Code
             organizationId: $f->nullableString('organizationId'),
             preciseLocation: $f->bool('preciseLocation'),
             linkPreview: $linkPreview === null ? null : LinkPreview::from($linkPreview),
+            ageGate: $ageGate === null ? null : AgeGate::from($ageGate),
             frozen: $f->bool('frozen'),
         );
     }
