@@ -239,7 +239,7 @@ function ArtArt() {
   );
 }
 
-// ── 3D QR scenes: a still of a scene at an angle ───────────────────────────
+// ── QR Sekai: a still of a 3D scene at an angle ────────────────────────────
 
 /**
  * One of the 3D scenes' example stills (public/images/qr-scenes): the

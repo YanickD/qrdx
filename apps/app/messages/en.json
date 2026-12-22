@@ -308,7 +308,7 @@
       "playground": "QR code generator",
       "dynamicCodes": "Dynamic QR codes",
       "aiArt": "AI QR art",
-      "qrScenes": "3D QR scenes",
+      "qrScenes": "QR Sekai",
       "aiThemes": "AI themes",
       "barcode": "Barcodes",
       "bulk": "Bulk generator",
@@ -1990,9 +1990,9 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "3D QR Code Scenes",
+    "metaTitle": "QR Sekai: 3D QR Code Scenes",
     "metaDescription": "Paste a link and pick a 3D scene. Turn it to face you and it lines up into a working QR code for your link. Free, with no account, and nothing is stored.",
-    "title": "3D QR code scenes",
+    "title": "QR Sekai",
     "scenes": {
       "village": {
         "name": "Hill village",
@@ -12902,7 +12902,7 @@
       "footer": "Free · Open source · No account or API key"
     },
     "qrScenes": {
-      "label": "QR scenes",
+      "label": "QR Sekai",
       "title": "A 3D scene that turns into your QR code",
       "description": "Paste a link, pick a scene and turn it to face you: its parts line up into a working QR code.",
       "footer": "Free · No account · Nothing stored"

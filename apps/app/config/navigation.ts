@@ -124,7 +124,7 @@ export type NavMenu =
   | { id: "product"; cards: ProductCard[] }
   | { id: Exclude<MenuId, "product">; columns: NavColumn[]; strip: NavStrip[] };
 
-/** The 3D QR scenes page (/playground/scenes) is new until the end of January 2027. */
+/** QR Sekai, the 3D QR scenes page (/playground/scenes), is new until the end of January 2027. */
 const QR_SCENES_NEW_UNTIL: NewUntil = "2027-01-31";
 
 export const PRODUCT_CARDS: ProductCard[] = [

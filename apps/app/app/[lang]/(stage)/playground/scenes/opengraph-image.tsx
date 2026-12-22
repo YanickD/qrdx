@@ -4,7 +4,7 @@ import { ogTextLocale } from "@/lib/i18n/og-locale";
 import { requireLocaleParam } from "@/lib/i18n/static-params";
 import { onDemandParams } from "@/lib/static-params";
 
-export const alt = "QRdx 3D QR code scenes";
+export const alt = "QR Sekai: 3D QR code scenes from QRdx";
 export const size = ogSize;
 export const contentType = "image/png";
 

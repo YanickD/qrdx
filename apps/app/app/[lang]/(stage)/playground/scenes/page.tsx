@@ -52,7 +52,8 @@ export default async function QrScenesPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "WebApplication",
-          name: "QRdx 3D QR code scenes",
+          name: "QR Sekai",
+          alternateName: "QRdx 3D QR code scenes",
           url: new URL(path, baseUrl).toString(),
           applicationCategory: "DesignApplication",
           operatingSystem: "Any (web browser)",

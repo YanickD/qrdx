@@ -96,7 +96,7 @@ async function openPage(address: string) {
           missing.push(error.message);
         }}
       >
-        <QrScenesTool heading="3D QR code scenes" />
+        <QrScenesTool heading="QR Sekai" />
       </NextIntlClientProvider>,
     );
     await new Promise((resolve) => setTimeout(resolve, 50));

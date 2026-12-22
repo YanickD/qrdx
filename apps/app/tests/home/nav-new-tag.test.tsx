@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-// The "New" tag on the site's chrome (config/navigation.ts `newUntil`): 3D QR
-// scenes wear it in the Product menu, the mobile menu and the footer until
+// The "New" tag on the site's chrome (config/navigation.ts `newUntil`): QR
+// Sekai wears it in the Product menu, the mobile menu and the footer until
 // the end of its date (UTC) and never after, and the tag shows only in the
 // browser after hydration (never in server markup, so a static page that
 // outlives the date can't show a stale tag or mismatch).
@@ -38,7 +38,7 @@ describe("isNewUntil", () => {
   });
 });
 
-describe("3D QR scenes in the chrome", () => {
+describe("QR Sekai in the chrome", () => {
   it("is a Product card right after AI QR art, new until the end of January 2027", () => {
     const keys = PRODUCT_CARDS.map((card) => card.key);
     expect(keys.indexOf("qrScenes")).toBe(keys.indexOf("aiArt") + 1);
@@ -60,8 +60,8 @@ describe("3D QR scenes in the chrome", () => {
     );
   });
 
-  it("has a name and a promise", () => {
-    expect(en.footer.links.qrScenes).toBe("3D QR scenes");
+  it("has its name, QR Sekai, and a promise in plain words", () => {
+    expect(en.footer.links.qrScenes).toBe("QR Sekai");
     expect(en.nav.items.qrScenes.description).toBeTruthy();
     expect(en.nav.items.qrScenes.short).toBeTruthy();
   });
