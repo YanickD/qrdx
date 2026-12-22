@@ -796,7 +796,11 @@ const SHAPES: readonly (readonly [number, number, number])[] = [
 
 /** What the island's group carries for the stage and the tests. */
 export interface IslandData {
+  /** The finder eyes' landmarks */
+  eyes: readonly EyeSlot[];
   footprints: Footprint[];
+  /** The ground's height at a module (0 off the island) */
+  ground: (r: number, c: number) => number;
   half: number;
   movers: Mover[];
   paints: { colourOf: (id: number, colour: string, light: LightId) => THREE.Color };
@@ -1131,9 +1135,12 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
   }
 
   // ---------------------------------------------------------------- the quiet zone and the rim
+  // The eyes' separators run on into the quiet zone: kept bare there too
+  const byEye = (r: number, c: number) =>
+    EYES.some(([er, ec]) => r >= er - 1 && r <= er + 7 && c >= ec - 1 && c <= ec + 7);
   for (let r = -Q; r < N + Q; r++) {
     for (let c = -Q; c < N + Q; c++) {
-      if (role(r, c) !== "quiet" || !ground.has(gkey(r, c))) continue;
+      if (role(r, c) !== "quiet" || !ground.has(gkey(r, c)) || byEye(r, c)) continue;
       place([X0(c), Z0(r), X0(c) + 1, Z0(r) + 1], "quiet", () =>
         (spec.quiet ?? quietMeadow)(k, r, c, G(r, c)),
       );
@@ -1184,7 +1191,9 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
   let triangles = 0;
   for (const geo of geos) triangles += geo.triangles;
   const data: IslandData = {
+    eyes: k.eyes,
     footprints,
+    ground: G,
     half: HALF,
     movers,
     sails: sailList,
