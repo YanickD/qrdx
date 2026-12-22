@@ -99,10 +99,10 @@ function PatternPicker<T extends PatternId>({
 
   return (
     <FormField
-      control={({ id }) => (
+      control={({ id, ariaLabelledBy }) => (
         <div className={styles.pickerRow}>
           <div
-            aria-label={label}
+            aria-labelledby={ariaLabelledBy}
             className={styles.pickerScroll}
             id={id}
             ref={scrollRef}
@@ -119,6 +119,15 @@ function PatternPicker<T extends PatternId>({
                   className={styles.pickerInput}
                   name={groupName}
                   onChange={() => onChange(option)}
+                  // Browsers scroll a focused element into view only when
+                  // it's entirely hidden: bring a partly hidden card fully
+                  // into view, with its focus ring (the input's scroll-margin).
+                  onFocus={(e) =>
+                    e.currentTarget.scrollIntoView({
+                      block: "nearest",
+                      inline: "nearest",
+                    })
+                  }
                   type="radio"
                   value={option}
                 />
