@@ -127,6 +127,80 @@ class LinkPreview(TypedDict, total=False):
     """A full https:// link to a public image; 1200x630 JPEG or PNG works best."""
 
 
+AgeGateAnswer = Literal["yes-no", "birth-date"]
+"""How visitors answer an age gate: Yes and No buttons, or a date of birth
+(worked out in their browser and never sent; browsers without JavaScript get
+the Yes and No buttons)."""
+
+
+class _AgeGateAge(TypedDict):
+    minimum: int
+    """The youngest age that may continue, 13 to 99."""
+
+
+class AgeGateAge(_AgeGateAge, total=False):
+    """An age gate's question. The API always answers all three keys."""
+
+    answer: AgeGateAnswer
+    """``"yes-no"`` (the default when you send none) or ``"birth-date"``."""
+    underAgeUrl: str | None
+    """Where an under-age visitor goes (https); None shows a "This content
+    isn't available" screen."""
+
+
+class AgeGateCheckbox(TypedDict, total=False):
+    """A box the visitor must tick before continuing."""
+
+    label: str | None
+    """Up to 120 characters; None for "I agree" in the visitor's language."""
+
+
+class _AgeGateLeave(TypedDict):
+    url: str
+    """Where the button goes (https)."""
+
+
+class AgeGateLeave(_AgeGateLeave, total=False):
+    """A notice's second button, which sends the visitor elsewhere."""
+
+    label: str | None
+    """Up to 30 characters; None for "Leave" in the visitor's language."""
+
+
+class _AgeGateNotice(TypedDict):
+    message: str
+    """Plain text (line breaks kept), up to 600 characters."""
+
+
+class AgeGateNotice(_AgeGateNotice, total=False):
+    """A notice the visitor accepts before the code opens."""
+
+    title: str | None
+    """Up to 80 characters; None for "Before you continue"."""
+    checkbox: AgeGateCheckbox | None
+    """A box the visitor must tick; None for none."""
+    continueLabel: str | None
+    """Up to 30 characters; None for "Continue"."""
+    leave: AgeGateLeave | None
+    """A second button that sends the visitor elsewhere; None for none."""
+
+
+class AgeGate(TypedDict, total=False):
+    """A screen shown before a code opens (Pro and Business).
+
+    It asks the visitor's age, shows a notice they accept, or both. Visitors
+    answer for themselves: it isn't an ID check. A gate with neither part is
+    stored as none. The API always answers all three keys.
+    """
+
+    age: AgeGateAge | None
+    """The age question; None for none."""
+    notice: AgeGateNotice | None
+    """A notice the visitor accepts; None for none."""
+    logo: str | None
+    """A full https:// link to an image shown at the top; None for none."""
+
+
 class Code(TypedDict):
     """A dynamic code."""
 
@@ -151,6 +225,7 @@ class Code(TypedDict):
     organizationId: str | None
     preciseLocation: bool
     linkPreview: LinkPreview | None
+    ageGate: AgeGate | None
     frozen: bool
 
 
@@ -183,6 +258,7 @@ class CodeInput(_CodeInput, total=False):
     domainId: str | None
     slug: str | None
     linkPreview: LinkPreview | None
+    ageGate: AgeGate | None
 
 
 class Deleted(TypedDict):
