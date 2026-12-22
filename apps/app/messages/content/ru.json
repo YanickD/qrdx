@@ -23,6 +23,12 @@
     "status": "machine",
     "context": "appNav.main.main.items.3.label"
   },
+  "55898449eb74": {
+    "source": "Health",
+    "text": "Состояние",
+    "status": "machine",
+    "context": "appNav.main.main.items.4.label"
+  },
   "eb409b2f71a8": {
     "source": "Barcodes",
     "text": "Штрихкоды",
@@ -1547,6 +1553,66 @@
     "status": "machine",
     "context": "contentTypes.list.calendar-event.description"
   },
+  "7407f0ba7643": {
+    "source": "eSIM",
+    "text": "eSIM",
+    "status": "machine",
+    "context": "contentTypes.list.esim.label"
+  },
+  "f57e04dc0cd8": {
+    "source": "Install a mobile plan on a phone",
+    "text": "Установите мобильный тариф на телефон",
+    "status": "machine",
+    "context": "contentTypes.list.esim.description"
+  },
+  "58e60a34510e": {
+    "source": "2FA authenticator",
+    "text": "2FA-аутентификатор",
+    "status": "machine",
+    "context": "contentTypes.list.totp.label"
+  },
+  "293d2e2a56a2": {
+    "source": "Add an account to an authenticator app",
+    "text": "Добавьте аккаунт в приложение-аутентификатор",
+    "status": "machine",
+    "context": "contentTypes.list.totp.description"
+  },
+  "6762bbf81441": {
+    "source": "Matter",
+    "text": "Matter",
+    "status": "machine",
+    "context": "contentTypes.list.matter.label"
+  },
+  "71abcbef6e3c": {
+    "source": "Set up a Matter smart-home device",
+    "text": "Настройте устройство умного дома Matter",
+    "status": "machine",
+    "context": "contentTypes.list.matter.description"
+  },
+  "858a571a5fdc": {
+    "source": "Wi-Fi Easy Connect",
+    "text": "Wi-Fi Easy Connect",
+    "status": "machine",
+    "context": "contentTypes.list.wifi-dpp.label"
+  },
+  "9cb644bf2165": {
+    "source": "Connect a device to Wi-Fi with its DPP code",
+    "text": "Подключите устройство к Wi-Fi по коду DPP",
+    "status": "machine",
+    "context": "contentTypes.list.wifi-dpp.description"
+  },
+  "db0a712d1907": {
+    "source": "Bluetooth audio",
+    "text": "Bluetooth-аудио",
+    "status": "machine",
+    "context": "contentTypes.list.bluetooth-audio.label"
+  },
+  "42c7fd84b43e": {
+    "source": "Join a Bluetooth audio broadcast",
+    "text": "Подключитесь к аудиотрансляции Bluetooth",
+    "status": "machine",
+    "context": "contentTypes.list.bluetooth-audio.description"
+  },
   "76327dec9ae3": {
     "source": "Popular",
     "text": "Популярные",
@@ -1600,6 +1666,12 @@
     "text": "Покупки",
     "status": "machine",
     "context": "contentTypes.groups.shopping.label"
+  },
+  "b3c85ea62487": {
+    "source": "Devices & security",
+    "text": "Устройства и безопасность",
+    "status": "machine",
+    "context": "contentTypes.groups.devices.label"
   },
   "4a9d8bf8bbf2": {
     "source": "MCP (Model Context Protocol) lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image in the chat.",
@@ -2819,9 +2891,9 @@
     "status": "machine",
     "context": "aiArt.faqs.9.question"
   },
-  "6ae28ea3daea": {
-    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 171 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
-    "text": "GPT Image 2 от OpenAI через Vercel AI Gateway, с 171 готовым стилем. QRdx рисует на сервере простой чёрно-белый QR-код, модель перерисовывает его как вашу сцену, а собственная проверка сканирования в QRdx убеждается, что результат считывается, усиливая код лишь настолько, насколько нужно. В режимах сцены и фото сначала создаётся изображение (по вашему описанию или из вашего фото), а код так же рисуется в его центре.",
+  "d07e7288a367": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "GPT Image 2 от OpenAI через Vercel AI Gateway, с 189 готовым стилем. QRdx рисует на сервере простой чёрно-белый QR-код, модель перерисовывает его как вашу сцену, а собственная проверка сканирования в QRdx убеждается, что результат считывается, усиливая код лишь настолько, насколько нужно. В режимах сцены и фото сначала создаётся изображение (по вашему описанию или из вашего фото), а код так же рисуется в его центре.",
     "status": "machine",
     "context": "aiArt.faqs.9.answer"
   },
@@ -3983,6 +4055,12 @@
     "status": "machine",
     "context": "integrations.zoho-crm.capabilities.0.description"
   },
+  "6ae28ea3daea": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 171 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "GPT Image 2 от OpenAI через Vercel AI Gateway, с 171 готовым стилем. QRdx рисует на сервере простой чёрно-белый QR-код, модель перерисовывает его как вашу сцену, а собственная проверка сканирования в QRdx убеждается, что результат считывается, усиливая код лишь настолько, насколько нужно. В режимах сцены и фото сначала создаётся изображение (по вашему описанию или из вашего фото), а код так же рисуется в его центре.",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
+  },
   "66077a227143": {
     "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
     "text": "MCP (Model Context Protocol) — открытый стандарт, который позволяет ИИ-ассистентам пользоваться внешними инструментами. Подключите QRdx один раз, попросите QR-код обычными словами и получите изображение прямо в чате.",
@@ -4036,11 +4114,5 @@
     "text": "QRdx декодирует каждое изображение на сервере. Если версия модели не сканируется, QRdx усиливает её угловые глазки, рамку и модули лишь настолько, насколько нужно, и только в крайнем случае перерисовывает её как Image QR. Всё, что не прошло проверку, не выдаётся и не оплачивается.",
     "status": "machine",
     "context": "aiArt.steps.2.description"
-  },
-  "d07e7288a367": {
-    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
-    "text": "GPT Image 2 от OpenAI через Vercel AI Gateway, с 189 готовым стилем. QRdx рисует на сервере простой чёрно-белый QR-код, модель перерисовывает его как вашу сцену, а собственная проверка сканирования в QRdx убеждается, что результат считывается, усиливая код лишь настолько, насколько нужно. В режимах сцены и фото сначала создаётся изображение (по вашему описанию или из вашего фото), а код так же рисуется в его центре.",
-    "status": "machine",
-    "context": "aiArt.faqs.9.answer"
   }
 }

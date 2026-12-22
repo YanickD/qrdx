@@ -67,6 +67,10 @@
         "description": "Programlar, yaka kartları ve oturum geri bildirimi",
         "short": "Program ve yaka kartı"
       },
+      "teams": {
+        "description": "Çalışma alanları, müşteri portalları, SSO ve özel alan adları",
+        "short": "Ajanslar, baskı stüdyoları, ekipler"
+      },
       "enterprise": {
         "description": "Tek oturum açma, denetim günlüğü ve sözleşme",
         "short": "SSO, denetim günlüğü, sözleşme"
@@ -192,6 +196,7 @@
     "getProDialog": {
       "upgradeToValue": "{value} planına yükseltin",
       "unlocksThis": "Bunun kilidini açar",
+      "teamsLink": "Bir ajans, baskı stüdyosu veya ekip için mi satın alıyorsunuz? QRdx for Teams’e göz atın →",
       "staticQrCodesStayFree": "Statik QR kodlar ücretsiz kalır ve iptal etseniz bile kodlarınız çalışmaya devam eder. <link>Garantimiz</link>",
       "comparePlansAndPrices": "Planları ve fiyatları karşılaştırın",
       "maybeLater": "Belki sonra",
@@ -222,8 +227,14 @@
     "checkoutButtons": {
       "month": "{plan} · ayda {price}",
       "year": "{plan} · yılda {price}",
+      "yearSave": "Yıllık {price}",
+      "savePercent": "%{percent, number} tasarruf edin",
+      "saleMonth": "Aylık {price}",
+      "saleYear": "Yıllık {price}",
       "monthNoPrice": "{plan} aylık",
       "yearNoPrice": "{plan} yıllık",
+      "winter30Badge": "{code} · İlk dönemde %{percent, number} indirim",
+      "winter30Note": "Yalnızca ilk faturalandırma dönemi için geçerlidir, 31 Aralık 2026’ya kadar.",
       "note": "Ödeme Polar üzerinden yapılır; yerel vergiler eklenebilir. İstediğiniz zaman iptal edebilirsiniz.",
       "switchTo": "{plan} planına geç",
       "openPortal": "Portalı aç",
@@ -246,14 +257,20 @@
         "rateLimited": "Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.",
         "failed": "Ödeme sayfası açılmadı. Birazdan tekrar deneyin."
       },
+      "intent": {
+        "codeCreated": "Ücretsiz hesabınızda {limit, number} dinamik koddan {used, number} tanesini oluşturdunuz. Pro’yu 14 gün boyunca ücretsiz deneyin, kart gerekmez.",
+        "pagePublished": "Sayfanız yayında. Ücretsiz hesap 1 barındırılan sayfa içerir. Sınırsız sayfa için Pro’yu 14 gün boyunca ücretsiz deneyin, kart gerekmez.",
+        "nearLimit": "Ücretsiz hesabınızdaki bir sınıra yaklaştınız. Pro’yu 14 gün boyunca ücretsiz deneyin, kart gerekmez."
+      },
       "preview": {
-        "note": "Kart gerekmez ve süre bitince ücret alınmaz. Sonra Pro’da kalırsanız ayda {month} veya yılda {year} olur.",
+        "note": "Kart gerekmez ve deneme bittiğinde ücret alınmaz. Sonrasında Pro’da kalırsanız aylık {month} veya yıllık {year} olur.",
+        "noteNoPrice": "Kart gerekmez ve deneme bittiğinde ücret alınmaz. Sonrasında Pro’da kalırsanız aylık $7 veya yıllık $69 olur.",
         "whenItEnds": "Önizleme sona erdiğinde Ücretsiz plana geçersiniz ve kodlarınız yönlendirmeye devam eder; Ücretsiz planın sınırını aşan kodlar, yükseltme yapana ya da hangilerini tutacağınızı seçene kadar dondurulur: taramaları kaydetmeye devam ederler, ancak bu taramaları görmek için yükseltme gerekir. Önizleme boyunca yapay zekâ sanatı ve yapay zekâ sohbeti Ücretsiz plandaki kotada kalır.",
         "started": "Pro denemeniz {date} tarihine kadar açık.",
         "errors": {
           "alreadyUsed": "Pro denemenizi zaten kullandınız.",
           "notEligible": "Pro denemesi, daha önce aboneliği olmamış hesaplar içindir.",
-          "notAtLimit": "Pro önizlemesi, Ücretsiz hesabın dinamik QR kod sınırına ulaştığında başlar. Henüz ulaşmadığı için hiçbir şey başlatılmadı.",
+          "notAtLimit": "Pro önizlemesi, Ücretsiz hesabınız dinamik QR kod sınırına ulaştığında başlar. Henüz ulaşmadığınız için hiçbir şey başlatılmadı.",
           "unavailable": "Pro denemesi şu anda burada kullanılamıyor.",
           "signIn": "Pro denemesini başlatmak için giriş yapın.",
           "rateLimited": "Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.",
@@ -306,6 +323,7 @@
       "typeWifi": "Wi-Fi",
       "typeVcard": "vCard",
       "typePdf": "PDF",
+      "teams": "Ajanslar ve Ekipler",
       "enterprise": "Kurumsal",
       "agencies": "Ajanslar",
       "openSource": "Açık kaynak",
@@ -675,6 +693,11 @@
       "payment": "Ödeme",
       "gs1": "GS1 ürün verileri",
       "product": "Ürün barkodu",
+      "esim": "eSIM",
+      "otp": "2FA hesabı",
+      "matter": "Matter cihazı",
+      "dpp": "Wi-Fi Easy Connect",
+      "audio": "Bluetooth ses yayını",
       "text": "Metin"
     },
     "main": {
@@ -822,7 +845,43 @@
       "wifiEnterpriseNote": "Bu bir kurumsal ağdır: telefonlar bu sayfadan değil, kullanıcı adı ve parolayla bağlanır. Wi-Fi ayarlarınızı açın, “{ssid}” ağını seçin ve bu bilgileri girin. Parolayı buradan kopyalayabilirsiniz.",
       "nameReading": "Okunuşu",
       "nickname": "Takma ad",
-      "birthday": "Doğum günü"
+      "birthday": "Doğum günü",
+      "smdpAddress": "SM-DP+ adresi",
+      "matchingId": "Eşleşme kimliği",
+      "smdpOid": "SM-DP+ OID",
+      "confirmationCode": "Onay kodu",
+      "confirmationCodeAsked": "İndirme sırasında istenir",
+      "esimHow": "Planı yüklemek için telefonunuzun mobil ağ ayarlarından bir eSIM ekleyin ve bu kodu orada tarayın.",
+      "copyActivationCode": "Etkinleştirme kodunu kopyala",
+      "service": "Hizmet",
+      "account": "Hesap",
+      "otpCodes": "Kodlar",
+      "otpTimed": "{digits} hane, her {period} saniyede yenilenir ({algorithm})",
+      "otpCounted": "{digits} hane, {counter} değerinden başlayan sayaç tabanlı ({algorithm})",
+      "otpHow": "Hesabı eklemek için bu kodu kimlik doğrulayıcı uygulamanızla tarayın. Gizli anahtar burada gösterilmez.",
+      "vendorProduct": "Üretici ve ürün",
+      "discriminator": "Ayırt edici",
+      "foundOver": "Bulunduğu bağlantı",
+      "manualCode": "Manuel eşleştirme kodu",
+      "matterHow": "Cihazı akıllı ev uygulamanızla ekleyin: bu kodu orada tarayın veya manuel eşleştirme kodunu girin.",
+      "copyManualCode": "Eşleştirme kodunu kopyala",
+      "macAddress": "MAC adresi",
+      "channels": "Kanallar",
+      "information": "Bilgi",
+      "dppVersion": "Sürüm",
+      "ipAddress": "IP adresi",
+      "publicKey": "Genel anahtar",
+      "dppHow": "Wi-Fi Easy Connect destekleyen bir telefon veya yönlendirici, Wi-Fi bilgilerinizi cihaza göndermek için bu kodu tarar.",
+      "broadcastName": "Yayın adı",
+      "broadcastCode": "Yayın kodu",
+      "transmitter": "Verici",
+      "broadcastId": "Yayın kimliği",
+      "quality": "Kalite",
+      "audioHow": "Bluetooth LE Audio yayınlarını destekleyen telefonlar ve işitme cihazları bu koddan yayına katılır.",
+      "ipNetwork": "IP ağı",
+      "qualityStandard": "Standart",
+      "qualityHigh": "Yüksek",
+      "notSavedCredential": "Tarama geçmişinize kaydedilmedi: bu bir kimlik bilgisidir."
     },
     "link": {
       "verdicts": {
@@ -1708,6 +1767,7 @@
     "aiArtStudio": {
       "linkOrText": "Bağlantı veya metin",
       "shorterContentMeansFewerLarger": "Daha kısa içerik, daha az ve daha büyük modül demektir: daha temiz görsel ve daha güvenilir taramalar.",
+      "noArtForSecrets": "2FA anahtarları ve eSIM kodları boyanamaz: QRdx sunucularına gönderilirler. Bunları tarayıcınızda kalacakları düzenleyicide oluşturun.",
       "style": "Stil",
       "variations": "Varyasyonlar",
       "eachVariationIsItsOwn": "Her varyasyon ayrı bir görseldir ve 1 kredi kullanır. Her görselin taramasının çalıştığı siz görmeden önce doğrulanır ve en iyisi sizin için seçilir.",
@@ -1844,9 +1904,9 @@
         "scale": "Ölçek",
         "transparentBackground": "Şeffaf arka plan",
         "makeManyFromACsv": "Bu stille bir CSV’den çok sayıda oluşturun",
-        "nudgeDynamic": "İndirmeniz ücretsiz ve filigransız. Ücretsiz bir hesap bu tasarımı kaydedebilir ve düzenleyip izleyebileceğiniz dinamik bir koda dönüştürebilir. Ücretsiz plan {dynamic, number} dinamik kod, {pages, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} ve sınırsız statik kod içerir.",
+        "nudgeDynamic": "İndirmeniz ücretsizdir ve filigran içermez. Ücretsiz bir hesap bu tasarımı kaydedebilir ve düzenleyip takip edebileceğiniz dinamik bir QR koda dönüştürebilir. Ücretsiz planda {dynamic, number} dinamik kod, {pages, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} ve sınırsız statik kod bulunur.",
         "nudgeDynamicCta": "Kaydet ve taramaları izle",
-        "nudgeSave": "İndirmeniz ücretsiz ve filigransız. Ücretsiz bir hesap bu tasarımı her cihazda saklar. Ücretsiz plan {dynamic, number} dinamik kod, {pages, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} ve sınırsız statik kod içerir.",
+        "nudgeSave": "İndirmeniz ücretsizdir ve filigran içermez. Ücretsiz bir hesap bu tasarımı tüm cihazlarınızda kaydeder. Ücretsiz planda {dynamic, number} dinamik kod, {pages, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} ve sınırsız statik kod bulunur.",
         "nudgeSaveCta": "Tasarımı kaydet",
         "scannedFromAbout": "Yaklaşık şu mesafeden taranır",
         "setsTheCodeWidthBelow": "Aşağıdaki kod genişliğini belirler.",
@@ -2349,6 +2409,7 @@
         "addYourContentFirstAi": "Önce içeriğinizi ekleyin: Yapay zekâ sanatı, düzenlediğiniz kodu boyar.",
         "addContent": "İçerik ekle",
         "aiArtFitsUpTo": "Yapay zekâ sanatı en fazla {ART_TEXT_MAX_LENGTH, number} karaktere sığar, bu kodda ise {length, number} karakter var. Daha kısa bir bağlantı ya da dinamik QR kodun kısa bağlantısı sığar.",
+        "aiArtSkipsSecrets": "2FA anahtarları ve eSIM kodları için yapay zekâ sanatı sunulmaz: boyamak, kodu QRdx sunucularına göndermek anlamına gelir. Kodu sanatsız oluşturun; tarayıcınızda çizilir.",
         "encodesYourDynamicLinkValue": "Dinamik bağlantınızı <span>{value}</span> kodlar; böylece baskıdan sonra yönlendirdiği yeri değiştirebilirsiniz.",
         "encodesValueFixedOncePrinted": "<span>{value}</span> içeriğini kodlar, basıldıktan sonra sabittir. Daha sonra değiştirmek için İçerik bölümünde dinamik yapın.",
         "encodesYourLabelDetailsFixed": "{label} bilgilerinizi kodlar, basıldıktan sonra sabittir.",
@@ -3134,7 +3195,80 @@
           "kpghiva": "Konum",
           "kv2raw1": "3. Salon, Ana Cad. 1, Springfield",
           "khkxto5": "Kapılar 7’de açılır. Bir arkadaşınızı getirin.",
-          "k1wxsxh4": "Web sayfası"
+          "k1wxsxh4": "Web sayfası",
+          "kkjh6l1": "SM-DP+ adresi",
+          "kirrpm5": "Operatörünüzün eSIM ayrıntılarında belirttiği sunucu.",
+          "k18kt80j": "Eşleşme kimliği",
+          "k2ypp1": "Büyük harfler, rakamlar ve tireler. Bazı operatörler bunu boş bırakır.",
+          "kg9n4at": "SM-DP+ OID",
+          "k1mnont9": "İsteğe bağlı, örneğin 1.3.6.1.4.1.31746",
+          "k1uej138": "Onay kodu iste",
+          "k1c36jdi": "Operatör bir onay kodu verdiyse açın: telefon, planı indirirken bu kodu sorar. Kodun kendisi QR kodun içinde yer almaz.",
+          "k1ydmsee": "Etkinleştirme kodu",
+          "k195kd6a": "Kodun tamamı, LPA:1$ veya 1$ ile başlayan hâliyle.",
+          "k1j2ormv": "Hizmet adı",
+          "kx5zz2d": "Bloom Café",
+          "k16x4x6z": "Kimlik doğrulayıcı uygulamasında hesabın üstünde gösterilir.",
+          "k69n973": "Hesap adı",
+          "kjqne62": "Gizli anahtar",
+          "kxaibmz": "Base32 (A'dan Z'ye, 2'den 7'ye), hizmetin 2FA kurulum sayfasından.",
+          "k66iuc5": "Yeni anahtar oluştur",
+          "k1mqb2rf": "Kodlar değişir",
+          "k10ub2nt": "Birkaç saniyede bir (TOTP)",
+          "k10xioo": "Her kullanıldığında (HOTP)",
+          "k16iyz9m": "Algoritma",
+          "k1t4xr33": "Hane",
+          "k1llv3ly": "Kod başına saniye",
+          "kyh2w6c": "Hizmet aksini belirtmedikçe SHA1, 6 hane ve 30 saniyeyi koruyun: bazı uygulamalar başka bir şeyi okumaz.",
+          "k1pkai2l": "Başlangıç sayacı",
+          "k1kl9c7c": "Üretici kimliği (hex)",
+          "k13fdrn9": "Ürün kimliği (hex)",
+          "ksuwrij": "Ayırıcı",
+          "kt2tg5m": "Kurulum parolası",
+          "k1b9rrb0": "Eşleştirme başlangıcı",
+          "kdksbs5": "Cihaz açıldığında",
+          "kzc9ub6": "Cihazda düğme gibi bir eylemden sonra",
+          "kddjl3u": "Üreticinin talimatlarına göre",
+          "k1y5jqxo": "Bluetooth LE ile bulunur",
+          "k1yshdp1": "Kendi Wi-Fi erişim noktası üzerinden bulunur",
+          "kszizsx": "Zaten ağda",
+          "kd9fd7r": "Cihazın etiketindeki veya üreticisinden aldığınız kendi bilgilerini kullanın: farklı değerler içeren bir kod eşleşmez.",
+          "k1huz7cf": "Kurulum kodu",
+          "k15w69m": "Cihazın QR kodunun içerdiği MT: metni. 11 haneli manuel kod QR koda dönüştürülemez: cihaz bilgilerinin bir kısmını içermez.",
+          "k1iyoq33": "Genel anahtar (K)",
+          "k115llb1": "Base64, cihazdan veya üreticisinden alınır. Eşleşen özel anahtar yalnızca cihazdadır.",
+          "k1hlpex6": "MAC adresi (M)",
+          "k7l214x": "Kanallar (C)",
+          "k12qnjhj": "Dinlediği sınıf/kanal: 81/1, 2.4 GHz kanal 1 demektir.",
+          "k8z8vsn": "Bilgi (I)",
+          "k1i7cejz": "Örneğin seri numarası",
+          "k1cvi8ou": "Sürüm (V)",
+          "k56jsa2": "1, 2 veya 3",
+          "k138oufj": "IP adresi (H)",
+          "k1388561": "DPP URI",
+          "kibb7yw": "URI’nin tamamı, DPP: ifadesinden kapanıştaki ;; işaretine kadar",
+          "k1selpo7": "Yayın adı",
+          "k2m8945": "Bloom Café TV",
+          "kj5nww": "4 ila 32 karakter, vericinin yayına verdiği adla aynı.",
+          "keua57d": "Yayın kodu",
+          "k16yesga": "Yalnızca korumalı yayın için",
+          "k1kvbe8a": "Yayının parolası, 4 ila 16 karakter. Kodu tarayan herkes yayını dinleyebilir.",
+          "krkj15g": "Verici adresi",
+          "k16cqeau": "İsteğe bağlı. Yalnızca genel veya statik rastgele adres: diğer türler değişir.",
+          "k13g41t": "Adres türü",
+          "k1kufgkg": "Genel",
+          "k1jlbf9g": "Rastgele statik",
+          "k5giiy9": "Yayın kimliği",
+          "kv2pfqo": "İsteğe bağlı, 6 onaltılık hane.",
+          "k1y1wqz8": "Standart kaliteli yayın",
+          "kepthx7": "Yüksek kaliteli yayın",
+          "k7fm5jx": "Nasıl girilir",
+          "k1mbfpzg": "Bilgileri girin",
+          "k1rpydlq": "Etkinleştirme kodu yapıştırın",
+          "k1lker6s": "Cihaz bilgilerini girin",
+          "kr7wk2z": "Kurulum kodu yapıştırın",
+          "k1vcei5v": "Alanları doldurun",
+          "k1stfdsd": "DPP URI yapıştırın"
         }
       },
       "contactForms": {
@@ -3143,6 +3277,14 @@
       "calendarEventForm": {
         "note": "Tarama, etkinliği telefonun takvimine eklemeyi önerir. Etkinlik kodun içine yazılır, bu yüzden yeni bir saat veya yer yeni bir kod demektir.",
         "longEvent": "Bu kadar metin yoğun bir kod oluşturur ve taranabilmesi için daha büyük yazdırılması gerekir. Daha kısa bir açıklama taramayı kolay tutar."
+      },
+      "deviceForms": {
+        "staysInBrowser": "Tarayıcınızda oluşturulur, QRdx’e hiçbir zaman gönderilmez.",
+        "esimNote": "eSIM destekleyen telefonlar, planı indirmek için bunu mobil ağ ayarlarında tarar. Çoğu etkinleştirme kodu yalnızca bir kez çalışır, bu yüzden her telefon için bir tane yazdırın.",
+        "totpNote": "Bir kimlik doğrulayıcı uygulamayla tarama yapmak hesabı ekler. Kodu tarayan herkes hesabın giriş kodlarını üretebilir: kodu yalnızca hesabın sahibiyle paylaşın.",
+        "matterNote": "Matter destekleyen akıllı ev uygulamaları cihazı eklemek için bunu tarar. Üreticiler bunu cihazın üzerine basar; etiket kaybolduğunda veya aşındığında burada bir tane oluşturmak işe yarar.",
+        "wifiDppNote": "Wi-Fi Easy Connect kodları, cihazın açık anahtarını içerdiği için genellikle cihazla birlikte gelir; cihazın üzerine basılır veya ekranında gösterilir. Kod oluşturmak, hasar görmüş bir etiketi yeniden basmanıza veya cihazları URI listelerinden etiketlemenize yardımcı olur. Easy Connect destekleyen bir telefon veya yönlendirici bunu tarayarak cihaza Wi-Fi bilgilerinizi gönderir.",
+        "bluetoothAudioNote": "Bluetooth LE Audio yayınlarını destekleyen telefonlar ve işitme cihazları, yayına katılmak için bunu tarar. Adı ve parolayı verici üzerinde ayarlandığı gibi girin."
       },
       "swissQrBill": {
         "designApplied": "SIX’in QR-bill yönergeleri M hata düzeltme, beyaz üzerine siyah noktalar, kodun çevresinde hiçbir baskı olmaması ve ortada İsviçre haçı ister; bu tasarım bunları kullanıyor. Noktalar ve gözler istenen şekilde olabilir; tasarım geri kalanı değiştirirse bu not onları eski haline getirmeyi önerir. Kodun kendisini kenar boşluğu olmadan 46 × 46 mm boyutunda, çevresinde 5 mm beyaz alan bırakarak yazdırın.",
@@ -4521,7 +4663,9 @@
       "typePage": "Sayfa",
       "typeKit": "Set",
       "typeCollection": "Koleksiyon",
-      "typeCollectionCount": "Koleksiyon · {count, number}"
+      "typeCollectionCount": "Koleksiyon · {count, number}",
+      "typeReadyArt": "Hazır yapay zeka sanatı",
+      "readyMade": "Hazır"
     },
     "itemPreviews": {
       "onATableTent": "Masa üstü standında",
@@ -7064,7 +7208,9 @@
           "codesKeepTheDomainThey": "Kodlar şu an kullandıkları alan adını korur.",
           "manageDomainsOnTheDomains": "Alan adlarını <link>Alan Adları</link> sayfasında yönetin.",
           "movingCodesToACustom": "Kodları özel bir alan adına taşımak için {value} gerekir. ",
-          "yourPlanDoesntIncludeCustom": "Planınız özel alan adlarını içermiyor. "
+          "yourPlanDoesntIncludeCustom": "Planınız özel alan adlarını içermiyor. ",
+          "useOwnDomain": "Kendi alan adınızı kullanın ({plan})",
+          "upgradeForDomains": "{plan} planına geçin"
         },
         "folderDialogs": {
           "foldersOnlyOrganizeYourList": "Klasörler yalnızca listenizi düzenler. Bir kodu taşımak bağlantısını asla değiştirmez.",
@@ -7535,6 +7681,26 @@
         "useOrganizeAction": {
           "upgrade": "Yükselt",
           "undo": "Geri al"
+        },
+        "linkPreviewPanel": {
+          "linkPreview": "Bağlantı önizlemesi",
+          "chooseTheCardChatApps": "Bu kodun kısa bağlantısı paylaşıldığında sohbet ve sosyal uygulamaların göstereceği kartı seçin. Boş bırakırsanız hedefin kendi önizlemesi gösterilir. <link>Bağlantı önizlemeleri nasıl çalışır?</link>",
+          "title": "Başlık",
+          "description": "Açıklama",
+          "image": "Görsel",
+          "upload": "Yükle",
+          "imageHint": "Tam bir https:// bağlantısı. Çoğu uygulamada 1200×630 JPEG veya PNG en iyi sonucu verir.",
+          "imageNeedsHttps": "Görsel için tam bir https:// bağlantısı gerekir.",
+          "save": "Önizlemeyi kaydet",
+          "remove": "Önizlemeyi kaldır",
+          "previewSaved": "Bağlantı önizlemesi kaydedildi",
+          "previewRemoved": "Bağlantı önizlemesi kaldırıldı",
+          "howItLooks": "Paylaşılan bağlantı nasıl görünür",
+          "yourShortLink": "Kısa bağlantınız",
+          "noPreviewTitle": "Henüz önizleme yok",
+          "noPreviewDescription": "Uygulamalar hedefin kendi başlığını, açıklamasını ve görselini gösterir.",
+          "peopleStillGoStraight": "Bu kartı yalnızca uygulamaların önizleme botları görür. Bağlantıya dokunan veya bağlantıyı tarayan kişiler yine doğrudan gitmesi gereken yere ulaşır ve ziyaretleri eskisi gibi sayılır; botların ziyaretleri sayılmaz.",
+          "appsKeepCards": "Her uygulama aldığı kartı bir süre saklar; bu yüzden bir değişikliğin, öncesinde paylaşılan bağlantılarda görünmesi saatler sürebilir. Parola korumalı bir kodun kartı hedefini asla göstermez; duraklatılmış veya sona ermiş kodlarda kart gösterilmez."
         }
       },
       "files": {
@@ -7597,6 +7763,127 @@
           "couldntLoadMoreFiles": "Daha fazla dosya yüklenemedi. Tekrar deneyin.",
           "allFilesShown": "Tüm dosyalar bu kadar.",
           "blockedFilesArentServed": "Engellenen dosyalar hiçbir yerde sunulmaz. Yükleme kontrollerimizden geçemediler ya da bir bildirim üzerine kaldırıldılar. Alanı boşaltmak için bunları silebilirsiniz."
+        }
+      },
+      "health": {
+        "page": {
+          "title": "Sağlık",
+          "description": "Tarayan biri için çalışmayacak canlı kodlar; en kötü durumdaki ve en çok taranan kodlar önce gelir."
+        },
+        "summary": {
+          "healthy": "Sağlıklı kodlar",
+          "healthyOf": "{codes, plural, one {# canlı koddan} other {# canlı koddan}} {healthy, number} tanesi",
+          "severities": {
+            "critical": "Kritik",
+            "warning": "Uyarı",
+            "review": "İnceleyin"
+          },
+          "severityHints": {
+            "critical": "Tarayıcılar şu anda hata veya yedek sayfayı görüyor",
+            "warning": "Yakında bozulacak veya bozuk olabilir",
+            "review": "Göz atmaya değer; kasıtlı olabilir"
+          }
+        },
+        "destinations": {
+          "lastChecked": "Hedefler en son {when} kontrol edildi. Her hedef yaklaşık günde bir kez kontrol edilir.",
+          "notYet": "Hedefler henüz kontrol edilmedi. Her hedef yaklaşık günde bir kez kontrol edilir.",
+          "unchecked": "{count, plural, one {# hedef} other {# hedef}} ilk kontrolü bekliyor.",
+          "unavailable": "Hedef kontrolleri, bu sunucunun veritabanı güncellendikten sonra başlar. Diğer kontroller şimdiden çalışıyor."
+        },
+        "checkNow": {
+          "button": "Şimdi kontrol et",
+          "checking": "Kontrol ediliyor…",
+          "done": "{checked, plural, =0 {Kontrol edilmesi gereken bir şey yoktu.} one {# hedef kontrol edildi.} other {# hedef kontrol edildi.}}",
+          "doneQueued": "{checked, plural, =0 {Kontrol başladı.} one {# hedef kontrol edildi.} other {# hedef kontrol edildi.}} Kalanlar birkaç dakika içinde takip eder.",
+          "rateLimited": "Hedefler bu saat içinde zaten birkaç kez kontrol edildi. Lütfen daha sonra tekrar deneyin.",
+          "forbidden": "Kontrolü yalnızca kodları düzenleyebilen üyeler çalıştırabilir.",
+          "failed": "Kontrol çalışmadı. Bir dakika sonra tekrar deneyin."
+        },
+        "filters": {
+          "filter": "Filtre",
+          "issue": "Sorun",
+          "severity": "Önem",
+          "folder": "Klasör",
+          "tag": "Etiket",
+          "anyIssue": "Tüm sorunlar",
+          "anySeverity": "Tüm önem düzeyleri",
+          "anyFolder": "Tüm klasörler",
+          "noFolder": "Klasörde değil",
+          "anyTag": "Tüm etiketler",
+          "noTagsYet": "Henüz etiket yok",
+          "removeFilter": "Filtreyi kaldır",
+          "clearAll": "Tümünü temizle"
+        },
+        "types": {
+          "destination": "Hedef",
+          "domain": "Özel alan adı",
+          "page": "Barındırılan sayfa",
+          "schedule": "Zamanlama",
+          "scan-limit": "Tarama sınırı",
+          "traffic": "Taramalar durdu"
+        },
+        "reasons": {
+          "not-found": "Hedef sayfa mevcut değil ({status, number}).",
+          "client-error": "Hedef bir hatayla yanıt veriyor ({status, number}).",
+          "server-error": "Hedefin sunucusu hata veriyor ({status, number}).",
+          "dns": "Hedefin alan adı çözümlenemiyor.",
+          "tls": "Hedefin güvenli bağlantısı başarısız oluyor.",
+          "timeout": "Hedef zamanında yanıt vermiyor.",
+          "network": "Hedefe ulaşılamıyor.",
+          "redirect-loop": "Hedef döngü halinde yönlendiriyor.",
+          "bad-redirect": "Hedef, geçerli olmayan bir adrese yönlendiriyor.",
+          "refused": "Hedef denetimi reddetti ({status, number}). İnsanlar yine de girebilir.",
+          "not-checkable": "Hedef özel bir adres, olağan dışı bir bağlantı noktası kullanıyor veya içinde parola var; bu yüzden denetlenmiyor.",
+          "long-chain": "Hedef {max, number} kez veya daha fazla yönlendiriyor ve denetim burada duruyor.",
+          "qrdx-code-off": "Hedef, silinmiş, arşivlenmiş veya kapatılmış bir QRdx kodu.",
+          "qrdx-code-ended": "Hedef, zamanlaması veya tarama sınırı sona ermiş bir QRdx kodu.",
+          "domain-unverified": "{domain} doğrulanmadı ve bu kodun bağlantısı yalnızca bu alan adında çalışır.",
+          "domain-not-pointing": "{domain}, son denetimde QRdx’i göstermiyordu.",
+          "page-missing": "Kodun sayfası silindi.",
+          "page-unreadable": "Kodun sayfası gösterilemiyor: kayıtlı içeriği yüklenmiyor.",
+          "page-not-published": "Kodun sayfası hiç yayımlanmadı. Taramalarda “Bu sayfa henüz hazır değil” görünür.",
+          "not-started": "Başlangıç: {at}, ancak kod şimdiden taranıyor.",
+          "expired": "Sona erdi: {at}, ancak kod hâlâ taranıyor.",
+          "expiring": "Sona erecek: {at}; kod hâlâ taranıyor.",
+          "limit-reached": "Tarama sınırına ulaşıldı ({used, number} / {limit, number}), ancak kod hâlâ taranıyor.",
+          "limit-near": "{limit, number} taramanın {used, number} tanesi kullanıldı.",
+          "scans-stopped": "Son 7 günde tarama yok; önceki 4 haftada {before, number} tarama vardı."
+        },
+        "meta": {
+          "landsOn": "Varış: {host}",
+          "checked": "Denetim: {when}",
+          "failures": "{count, plural, one {Bir kez başarısız oldu} other {Art arda # denetimde başarısız oldu}}"
+        },
+        "fixes": {
+          "edit-destination": "Hedefi düzenle",
+          "edit-code": "Kodu düzenle",
+          "edit-schedule": "Zamanlamayı düzenle",
+          "edit-limit": "Tarama sınırını düzenle",
+          "publish-page": "Sayfayı yayınla",
+          "open-page": "Sayfayı aç",
+          "verify-domain": "Alan adını kontrol et",
+          "view-analytics": "Taramaları gör"
+        },
+        "list": {
+          "issues": "Sorunlar",
+          "issueCount": "{count, plural, one {# sorun} other {# sorun}}",
+          "scans30d": "30 günde {count, plural, one {<b>#</b> tarama} other {<b>#</b> tarama}}",
+          "scansLocked": "Taramalar için yükseltme gerekir",
+          "scansLockedTitle": "Ücretsiz sınırı aştığı için dondurulmuş: taramaları kaydediliyor ve yükseltme sonrasında görebilirsiniz."
+        },
+        "paused": {
+          "title": "Duraklatıldı",
+          "description": "Ekibiniz tarafından duraklatıldı: taramalar yedek URL’ye veya tarafsız bir “duraklatıldı” sayfasına gider. Sorun olarak sayılmazlar.",
+          "open": "Kodu aç"
+        },
+        "empty": {
+          "healthyTitle": "Tüm canlı kodlar çalışıyor",
+          "healthyBody": "{count, plural, one {# canlı kodunuzda} other {# canlı kodunuzda}} sorun yok. Hedefler her gün otomatik olarak yeniden kontrol edilir.",
+          "noCodesTitle": "Henüz canlı kod yok",
+          "noCodesBody": "Sağlık, dinamik QR kodlarınız olduğunda onları kontrol eder.",
+          "noCodesAction": "Kodlara git",
+          "noMatchTitle": "Bu filtrelere uyan sorun yok",
+          "noMatchBody": "Tüm sorunları görmek için filtreleri temizleyin."
         }
       },
       "loading": {
@@ -7711,7 +7998,7 @@
           "editPage": "Sayfayı düzenle",
           "shortLinkCopied": "Kısa bağlantı kopyalandı",
           "couldntCopyTheLink": "Bağlantı kopyalanamadı",
-          "meterNote": "Ücretsiz sayfalar küçük bir \"Made with QRdx\" alt bilgisi gösterir; Pro ve Business bunu kaldırır. Mevcut sayfalar her planda çalışmaya devam eder."
+          "meterNote": "Ücretsiz sayfalarda küçük bir “Made with QRdx” alt bilgisi görünür; Pro ve Business bunu kaldırır. Mevcut sayfalar her planda çalışmaya devam eder."
         },
         "pagesSelection": {
           "countSelected": "{count, number} seçildi",
@@ -7742,11 +8029,11 @@
         },
         "brandingSection": {
           "title": "Marka",
-          "footerLabel": "QRdx alt bilgisi yok (Business)",
+          "footerLabel": "QRdx alt bilgisi yok (Pro ve Business)",
           "footerHintOff": "Sayfanızda QRdx alt bilgisi yok.",
-          "footerHintBadge": "Ücretsiz sayfalar altta küçük bir \"Made with QRdx\" bağlantısı gösterir. Pro ve Business bunu kaldırır.",
+          "footerHintBadge": "Ücretsiz sayfaların altında küçük bir “Made with QRdx” bağlantısı görünür. Pro ve Business bunu kaldırır.",
           "footerHintKept": "Pro planınızda korunuyor: aboneliğiniz bunun Business kapsamına girmesinden önce başladı.",
-          "removeFooter": "Alt bilgiyi Business ile kaldırın"
+          "removeFooter": "Alt bilgiyi Pro ile kaldırın"
         },
         "whiteLabel": {
           "label": "Beyaz etiket (Business)",
@@ -8779,7 +9066,8 @@
               "title": "Pro deneme",
               "endsOn": "Bitiş: {date}.",
               "whenItEnds": "Sona erdiğinde kodlarınız yönlendirmeye devam eder ve yeni oluşturduklarınız yeniden Ücretsiz planın sınırlarına sayılır. Sona erdiğinde Ücretsiz planın içerdiğinden daha fazla etkin kodunuz varsa, yalnızca o kadarı analizleriyle birlikte düzenlenebilir kalır; geri kalanlar, ücretli bir plan bittiğinde olduğu gibi dondurulmuş olur: tarama kaydetmeye devam ederler, ancak bu taramaları görmek için yükseltme yapmanız gerekir. Deneme süresince yapay zekâ sanatı ve yapay zekâ sohbeti Ücretsiz planın kullanım hakkıyla sınırlı kalır.",
-              "buyToKeep": "Bundan sonra Pro’yu korumak için buradan satın alın."
+              "buyToKeep": "Bundan sonra Pro’yu korumak için buradan satın alın.",
+              "endsInDays": "{days, plural, one {# gün} other {# gün}} kaldı — {date} tarihinde bitiyor."
             },
             "teamPlan": "Bu çalışma alanının planı, bir sahibin veya faturalandırma üyesinin aboneliğinden gelir.",
             "askToUpgrade": "Bir çalışma alanı sahibinden veya faturalandırma üyesinden planı yükseltmesini isteyin.",
@@ -8905,12 +9193,16 @@
         "codeLiveCard": {
           "title": "Kodunuz yayında",
           "body": "Ücretsiz planda bitiş tarihi olmadan çalışmaya devam eder. Bir işletme için basılacaksa Pro şunları ekler:",
+          "milestoneTitle": "Kodlarınız {count, number}+ taramaya ulaştı",
+          "milestoneBody": "Basılı kodlarınız gerçek taramalar alıyor. Özel alan adlarının, tarama uyarılarının ve tam geçmişin kilidini açmak için Pro’ya yükseltin:",
           "customDomain": "Kısa bağlantıda kendi alan adınız",
           "customSlug": "Rastgele olanın yerine sizin seçtiğiniz bir bağlantı sonu",
           "scanEmails": "Bir kodun ilk taramasında ve {first, number}, {second, number} ve {third, number}. taramalarda e-postalar, ayrıca haftalık özet",
           "linkControls": "Parolalar, başlangıç ve bitiş tarihleri ile tarama limitleri",
           "fullHistory": "Yalnızca son {months, plural, one {ayı} other {# ayı}} değil, tüm taramalara geri dönüp bakın",
           "price": "Pro, ayda {month} veya yılda {year}.",
+          "priceSale": "Pro, WINTER30 ile ilk dönem için ayda {saleMonth} veya yılda {saleYear} (sonrasında ayda {month} veya yılda {year}).",
+          "upgradeToPro": "Pro’ya yükselt",
           "seePro": "Pro’yu gör",
           "hide": "Gizle",
           "invite": "Ya da <link>bir arkadaşınızı davet edin</link>: ilk dinamik QR kodunu oluşturduğunda ikinizin de hesabına {count, number} kod daha eklenir."
@@ -8931,6 +9223,13 @@
           "downloadHint": "SVG, her baskı boyutunda net kalır.",
           "downloadAction": "İndir",
           "makeFirstCode": "İlk dinamik QR kodunuzu oluşturun"
+        },
+        "teamInviteCard": {
+          "title": "Ekibinizi davet edin",
+          "body": "Bu çalışma alanında dinamik QR kodları, klasörleri ve tarama analizlerini ekip arkadaşlarınızla paylaşın.",
+          "bodyAfterScan": "QR kodlarınız tarama alıyor. Analizleri paylaşmak ve kodları birlikte yönetmek için ekip arkadaşlarınızı davet edin.",
+          "cta": "Ekip arkadaşı davet et",
+          "hide": "Gizle"
         },
         "inviteCard": {
           "title": "QR kod yazdıran birini tanıyor musunuz?",
@@ -9034,6 +9333,25 @@
           "yourDnsProviderDidntAdd": "DNS sağlayıcınız kayıtları eklemedi",
           "checkingDnsForHostname": "{hostname} için DNS kontrol ediliyor...",
           "removedHostname": "{hostname} kaldırıldı"
+        },
+        "appLinks": {
+          "appLinks": "Uygulama bağlantıları",
+          "onSummary": "iOS veya Android uygulamanız, yüklü olduğu telefonlarda bu alan adının bağlantılarını açar.",
+          "offSummary": "Bu alan adının bağlantılarını kendi iOS veya Android uygulamanızın açmasını sağlayın.",
+          "setUp": "Kur",
+          "edit": "Düzenle",
+          "close": "Kapat",
+          "whatHappens": "Uygulamanızın yüklü olduğu bir telefonda, uygulamanızın sahiplendiği bir bağlantıya dokunmak veya onu taramak uygulamayı doğrudan açar. QRdx'e ulaşılmaz, bu yüzden o ziyaret tarama olarak sayılmaz. Uygulama yoksa bağlantı tarayıcıda açılır ve her zamanki gibi kodun hedefine yönlendirir. Uygulaması olmayanları App Store'a veya Google Play'e yönlendirmek için kodu mağaza sayfanıza yönlendirin. <link>Uygulama bağlantıları nasıl çalışır</link>",
+          "appleAppIds": "Apple uygulama kimlikleri",
+          "appleAppIdsHint": "Her satıra bir tane: Team ID, bir nokta, ardından bundle ID.",
+          "paths": "Uygulamada açılacak yollar",
+          "pathsHint": "Her satıra bir tane, * her şeyle eşleşir. Boşsa: bu alan adındaki tüm kısa bağlantılar (barındırılan sayfalar hariç).",
+          "packageNames": "Android paket adları",
+          "packageNamesHint": "Her satıra bir tane, örneğin com.example.app.",
+          "fingerprints": "SHA-256 sertifika parmak izleri",
+          "fingerprintsHint": "Her satıra bir tane, uygulama imzalama anahtarınızdan (Google Play Console, Uygulama bütünlüğü). Yukarıdaki her paket bunların hepsini alır.",
+          "save": "Bağlantıları kaydet",
+          "saved": "Uygulama bağlantıları kaydedildi. Telefonlar, uygulamanız yüklendiğinde veya güncellendiğinde bunları alır."
         }
       },
       "team": {
@@ -9373,6 +9691,12 @@
         "backupCodes": "Telefonunuz veya geçiş anahtarınız yanınızda olmadığı gün için yedek kodlar alırsınız.",
         "notNow": "Şimdi değil",
         "setUp": "İki adımlı doğrulamayı kur"
+      },
+      "proPreviewBanner": {
+        "titleDaysLeft": "Pro deneme: {days, plural, one {# gün} other {# gün}} kaldı",
+        "titleLastDay": "Pro deneme: bugün bitiyor",
+        "body": "Kart gerekmedi ve deneme {date} tarihinde bittiğinde hiçbir ücret alınmaz. Pro özelliklerinizi ve limitlerinizi korumak için istediğiniz zaman Pro’ya yükseltebilirsiniz.",
+        "upgrade": "Pro’ya yükselt"
       }
     },
     "workspaces": {
@@ -9627,6 +9951,7 @@
       "formResponses": "Form yanıtları",
       "themes": "Temalar",
       "analytics": "Analitik",
+      "health": "Durum",
       "settings": "Ayarlar",
       "authorizedApps": "Yetkili uygulamalar",
       "inviteFriends": "Arkadaş davet et",
