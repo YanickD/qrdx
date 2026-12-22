@@ -1180,13 +1180,9 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
   }
   for (const mesh of flowMeshes) group.add(mesh);
 
-  // Warm lights in the eyes at night (always there, so a light change compiles nothing)
-  const eyeLights = k.eyes.map((eye) => {
-    const lamp = new THREE.PointLight(0xff_b3_66, 0, 14 * K, 1.6);
-    lamp.position.set(eye.x0 + 3.5, eye.g + 2.5, eye.z0 + 3.5);
-    group.add(lamp);
-    return lamp;
-  });
+  // No lamps in the eyes: the prototype's warm point lights tinted the eyes'
+  // pale rings from above and cost the long link its read at 160 px at night
+  // (measured: 65 with them, 75 without, every colour). Lit windows carry it.
 
   let triangles = 0;
   for (const geo of geos) triangles += geo.triangles;
@@ -1212,7 +1208,6 @@ export function buildIsland(context: BuildContext, spec: IslandSpec): THREE.Grou
     palette = paletteOf(shown.colour);
     rgb = paints.resolve(palette, shown.light);
     for (const geo of geos) geo.recolour(rgb);
-    for (const lamp of eyeLights) lamp.intensity = shown.light === "night" ? 18 : 0;
     for (const hook of lightHooks) hook(shown.light);
   };
   applyOptions(shown);

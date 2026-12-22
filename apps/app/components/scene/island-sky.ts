@@ -114,7 +114,9 @@ export const ISLAND_LIGHTS: Record<LightId, IslandLight> = {
     },
     fill: { colour: 0x6b_5c_cf, intensity: 0.35 },
     exposure: [1, 2.6],
-    bloom: { strength: 0.9, radius: 0.6, threshold: 1.4 },
+    // A little more glow than the prototype's 0.9: it carries the warmth the
+    // eyes' lamps gave (the lamps are gone, see island-kit.ts); none faced
+    bloom: { strength: 1.1, radius: 0.6, threshold: 1.4 },
     cloud: { colour: 0x8d_8f_c0, emissive: 0x1a_1d_40, emissiveIntensity: 0.6 },
     fog: 0x6b_5b_8e,
     night: 1,
