@@ -29,6 +29,7 @@ import { codeTabHref } from "@/app/(app)/dashboard/codes/_lib/code-tabs";
 import { nfcPageHref } from "@/app/(app)/dashboard/codes/_lib/nfc";
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { AnalyticsExtra } from "@/app/(app)/dashboard/codes/[id]/_components/analytics-extra";
+import { AgeGateCard } from "@/app/(app)/dashboard/codes/[id]/_components/age-gate-card";
 import { PreciseLocationsCard } from "@/app/(app)/dashboard/codes/[id]/_components/precise-locations-card";
 import { PageSection } from "@/components/app-shell/page-section";
 import { SheetsExport } from "@/components/data-connections/sheets-export";
@@ -439,6 +440,19 @@ export async function AnalyticsTab({
           total={analytics.total}
         />
       </div>
+      {/* The age gate's counts (lib/age-gate), for codes with a gate. */}
+      <AgeGateCard
+        codeId={code.id}
+        description={
+          since
+            ? t("sinceDateUtc", { date: since })
+            : months
+              ? labels.t("lastMonthsUtc", { months })
+              : labels.t("lastDaysUtc", { days })
+        }
+        from={analytics.from}
+        gated={Boolean(code.ageGate)}
+      />
       {/* Precise scan locations (lib/scan-location), apart from IP-based ones. */}
       <PreciseLocationsCard
         code={code}

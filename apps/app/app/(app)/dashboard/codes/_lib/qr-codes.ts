@@ -55,6 +55,12 @@ import {
   normalizeLinkPreview,
   parseLinkPreview,
 } from "@/lib/link-preview/shared";
+import {
+  type AgeGate,
+  ageGateSchema,
+  normalizeAgeGate,
+  parseAgeGate,
+} from "@/lib/age-gate/shared";
 import { baseUrl } from "@/lib/metadata";
 import { can } from "@/lib/permissions";
 import { assertCan } from "@/lib/permissions-server";
@@ -292,6 +298,8 @@ export interface QrCodeView {
   preciseLocation?: boolean;
   /** The card link-preview bots get (lib/link-preview); null = none */
   linkPreview?: LinkPreview | null;
+  /** The screen before the code opens (lib/age-gate); null = none */
+  ageGate?: AgeGate | null;
   /**
    * Paused by its owner (lib/redirect/lifecycle.ts): status stays "active",
    * but scans go to the fallback URL or a "paused" page until it's resumed.
@@ -358,6 +366,7 @@ export function toCodeView(
     createdBy: row.userId,
     preciseLocation: asksPreciseLocation(row.pixels),
     linkPreview: parseLinkPreview(row.linkPreview),
+    ageGate: parseAgeGate(row.ageGate),
     paused: row.pausedAt !== null,
     ended: endedReason({ ...row, pausedAt: null }) as EndedState | null,
     frozen: Boolean(row.frozenAt),

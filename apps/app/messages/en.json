@@ -8120,6 +8120,16 @@
           "noPreviewDescription": "Apps show the destination's own title, description and image.",
           "peopleStillGoStraight": "Only the apps' preview bots see this card. People who tap or scan the link still go straight to where it goes, and their visits are counted as before; the bots' visits aren't.",
           "appsKeepCards": "Each app keeps the card it fetched for a while, so a change can take hours to show in links shared before it. A password-protected code's card never shows where it goes; paused or ended codes show no card."
+        },
+        "ageGateCard": {
+          "title": "Age gate",
+          "shown": "Shown",
+          "shownHint": "Scans that saw the screen",
+          "passed": "Passed",
+          "passedHint": "Went on to the destination",
+          "declined": "Declined",
+          "declinedHint": "Under age, or chose to leave",
+          "privacy": "Only these counts are kept: no answers, birth dates or visitor details. Bots aren't counted."
         }
       },
       "files": {
