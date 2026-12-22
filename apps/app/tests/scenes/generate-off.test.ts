@@ -98,7 +98,9 @@ vi.mock("@/lib/scenes/scene-check", () => ({
 const { SCENE_GENERATE_RELEASED } = await import("@repo/availability/releases");
 const availability = await import("@repo/availability");
 const { decodeSceneQuery } = await import("@/lib/scene-link");
-const { defaultChoice } = await import("@/components/scene/catalog");
+const { DEFAULT_HERO, defaultChoice, RELEASED_SCENES } = await import(
+  "@/components/scene/catalog"
+);
 const { loadGeneratedScene } = await import(
   "@/components/scene/generate/generated-scenes"
 );
@@ -255,8 +257,9 @@ describe("a generated scene's share link", () => {
     expect(opened.safety).toBeUndefined();
     expect(opened).toEqual({ ...defaultChoice(), backdrop: "sage" });
     // With a released scene beside it, that scene
-    expect(decodeSceneQuery(`?scene=pizza&gen=${ID}`)).toEqual(
-      defaultChoice("pizza"),
+    const other = RELEASED_SCENES.at(-1) ?? DEFAULT_HERO;
+    expect(decodeSceneQuery(`?scene=${other}&gen=${ID}`)).toEqual(
+      defaultChoice(other),
     );
   });
 

@@ -64,7 +64,9 @@ export type HeroId = (typeof HERO_IDS)[number];
  * picker, the page's default, share links and the embed, Shuffle, the
  * page's counts and the copy the browser gets read this list; every other
  * scene stays in code and in its tests, and a link to one opens the default
- * scene. A later release adds an id here and nothing else.
+ * scene. A later release adds an id here and nothing else; taking one out
+ * (pizza, if it isn't ready) is the same one edit, and the tests follow.
+ * The castle stays first: it's the default.
  */
 export const RELEASED_SCENES = [
   "castle",

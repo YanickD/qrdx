@@ -11,6 +11,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { isReleasedScene, RELEASED_SCENES } from "@/components/scene/catalog";
 import { SCENES_PAGE_MESSAGES } from "@/components/scene/page-messages";
 import en from "@/messages/en.json";
 
@@ -39,10 +40,12 @@ const { QrScenesTool } = await import("@/components/scene/qr-scenes-tool");
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
-const HIDDEN_NAMES = Object.entries(
-  en.qrScenes.scenes as unknown as Record<string, { name: string }>,
-)
-  .filter(([id]) => !["castle", "pizza", "diwali"].includes(id))
+const SCENE_NAMES = en.qrScenes.scenes as unknown as Record<
+  string,
+  { name: string }
+>;
+const HIDDEN_NAMES = Object.entries(SCENE_NAMES)
+  .filter(([id]) => !isReleasedScene(id))
   .map(([, scene]) => scene.name);
 
 let host: HTMLDivElement;
@@ -136,11 +139,11 @@ describe("the scenes page with Generate off", () => {
     expect(fetches).toEqual([]);
     const text = host.textContent ?? "";
     expect(text).not.toMatch(/generat/i);
-    expect(picker()).toEqual([
-      expect.stringContaining(en.qrScenes.scenes.castle.name),
-      expect.stringContaining(en.qrScenes.scenes.pizza.name),
-      expect.stringContaining(en.qrScenes.scenes.diwali.name),
-    ]);
+    expect(picker()).toEqual(
+      RELEASED_SCENES.map((id) =>
+        expect.stringContaining(SCENE_NAMES[id]?.name ?? id),
+      ),
+    );
     for (const name of HIDDEN_NAMES) expect(text, name).not.toContain(name);
     expect(missing).toEqual([]);
   });
@@ -151,7 +154,7 @@ describe("the scenes page with Generate off", () => {
     expect(fetches).toEqual([]);
     const pressed = [...host.querySelectorAll("button[aria-pressed='true']")];
     expect(pressed.map((button) => button.textContent)).toEqual([
-      expect.stringContaining(en.qrScenes.scenes.castle.name),
+      expect.stringContaining(SCENE_NAMES.castle?.name ?? "castle"),
     ]);
     expect(host.textContent ?? "").not.toMatch(/generat/i);
     expect(missing).toEqual([]);

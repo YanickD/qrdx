@@ -45,6 +45,13 @@ vi.mock("@repo/availability/releases", () => ({
   },
 }));
 
+/**
+ * A released scene other than the default: the last on the list. (The list
+ * may shrink to the castle and Diwali for a release; these tests take
+ * whatever it holds.)
+ */
+const OTHER_SCENE = RELEASED_SCENES.at(-1) ?? DEFAULT_HERO;
+
 /** An https link of exactly `length` characters. */
 const linkOf = (length: number) => {
   const head = "https://example.com/";
@@ -238,8 +245,12 @@ describe("the scenes' ids", () => {
     for (const id of HERO_IDS) expect(SCENES[id].id).toBe(id);
   });
 
-  it("on the page are the released ones: the castle first, then pizza and Diwali", () => {
-    expect([...RELEASED_SCENES]).toEqual(["castle", "pizza", "diwali"]);
+  it("on the page are the released ones: the castle first, then those ready of pizza and Diwali", () => {
+    expect(RELEASED_SCENES[0]).toBe("castle");
+    expect(new Set(RELEASED_SCENES).size).toBe(RELEASED_SCENES.length);
+    for (const id of RELEASED_SCENES) {
+      expect(["castle", "pizza", "diwali"], id).toContain(id);
+    }
     expect([...SCENE_IDS]).toEqual([...RELEASED_SCENES]);
     for (const id of SCENE_IDS) {
       expect(HERO_IDS).toContain(id);
@@ -252,11 +263,10 @@ describe("the scenes' ids", () => {
   });
 
   it("send the browser only the released scenes' copy", () => {
-    expect(RELEASED_SCENE_MESSAGES).toEqual([
-      "qrScenes.scenes.castle",
-      "qrScenes.scenes.pizza",
-      "qrScenes.scenes.diwali",
-    ]);
+    expect(RELEASED_SCENE_MESSAGES).toEqual(
+      RELEASED_SCENES.map((id) => `qrScenes.scenes.${id}`),
+    );
+    expect(RELEASED_SCENE_MESSAGES[0]).toBe("qrScenes.scenes.castle");
   });
 
   it("refuse anything else", () => {
@@ -308,12 +318,12 @@ describe("the share link's hash", () => {
   });
 
   it("still reads a scene from an older share link's hash", () => {
-    expect(decodeSceneHash("#scene=pizza&link=https%3A%2F%2Fqrdx.dev")).toEqual(
-      {
-        scene: "pizza",
-        link: "https://qrdx.dev",
-      },
-    );
+    expect(
+      decodeSceneHash(`#scene=${OTHER_SCENE}&link=https%3A%2F%2Fqrdx.dev`),
+    ).toEqual({
+      scene: OTHER_SCENE,
+      link: "https://qrdx.dev",
+    });
     // A scene that's gone, or hidden in this release: the link alone
     for (const scene of ["rooftops", "cake", "village"]) {
       expect(
@@ -402,9 +412,9 @@ describe("the combination in the query", () => {
     expect(decodeSceneQuery("")).toEqual(defaultChoice());
     expect(
       decodeSceneQuery(
-        "?scene=pizza&colour=moss&light=dusk&frame=wall&sky=hail",
+        `?scene=${OTHER_SCENE}&colour=moss&light=dusk&frame=wall&sky=hail`,
       ),
-    ).toEqual(defaultChoice("pizza"));
+    ).toEqual(defaultChoice(OTHER_SCENE));
     expect(decodeSceneQuery("scene=rooftops&light=night")).toEqual({
       ...defaultChoice(),
       light: "night",
@@ -412,7 +422,8 @@ describe("the combination in the query", () => {
       backdrop: "night",
     });
     expect(
-      decodeSceneQuery("?scene=pizza&light=night&backdrop=sage").backdrop,
+      decodeSceneQuery(`?scene=${OTHER_SCENE}&light=night&backdrop=sage`)
+        .backdrop,
     ).toBe("sage");
   });
 
@@ -448,9 +459,10 @@ describe("the combination in the query", () => {
   });
 
   it("counts the page's combinations from the released scenes", () => {
-    // Three islands: 3 looks, 1 frame, 3 lights and 6 backdrops each
+    // Every released scene is an island: 3 looks, 1 frame, 3 lights and 6
+    // backdrops each
     expect(COMBINATION_COUNT).toBe(countCombinations(RELEASED_SCENES));
-    expect(COMBINATION_COUNT).toBe(3 * 3 * 1 * 3 * 6);
+    expect(COMBINATION_COUNT).toBe(RELEASED_SCENES.length * 3 * 1 * 3 * 6);
   });
 
   it("counts every scene's combinations from the lists", () => {
@@ -595,7 +607,7 @@ describe("a generated scene in the query, once Generate is released", () => {
   });
 
   it("leaves a built-in scene's link exactly as it was", () => {
-    const choice = defaultChoice("pizza");
+    const choice = defaultChoice(OTHER_SCENE);
     expect(encodeSceneQuery(choice)).not.toContain("gen=");
     expect(encodeSceneQuery(choice)).not.toContain("s=");
     expect(decodeSceneQuery(encodeSceneQuery(choice))).toEqual(choice);

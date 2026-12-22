@@ -39,8 +39,13 @@ const names = en.qrScenes.scenes as unknown as Record<
 >;
 
 describe("the released scenes", () => {
-  it("are the castle, pizza and Diwali, and the default is the castle", () => {
-    expect([...RELEASED_SCENES]).toEqual(["castle", "pizza", "diwali"]);
+  it("are the castle and those ready of pizza and Diwali, and the default is the castle", () => {
+    // The release may go out with the castle and Diwali only: one edit to
+    // RELEASED_SCENES, and these tests take whatever it holds
+    expect(RELEASED_SCENES[0]).toBe("castle");
+    for (const id of RELEASED_SCENES) {
+      expect(["castle", "pizza", "diwali"], id).toContain(id);
+    }
     expect(DEFAULT_HERO).toBe("castle");
     expect(HIDDEN.length).toBeGreaterThan(0);
     // Every scene, hidden or not, keeps its English copy in code
