@@ -19,7 +19,8 @@ export type PatternId =
 
 // Each pattern's name, read by screen readers on its choice in a picker (the
 // picker's own label says which part of the code it shapes). The words
-// follow the names in the qrdx.dev editor, in sentence case. A pattern that
+// follow the names in the qrdx.dev editor, in sentence case, except
+// "pacman", which is a game's trademark: here it's "Bite". A pattern that
 // several pickers offer has one name. The engine adds patterns over time:
 // the Record makes TypeScript ask for a name for each new one.
 export const PATTERN_NAMES: Record<PatternId, MessageDescriptor> =
@@ -105,9 +106,9 @@ export const PATTERN_NAMES: Record<PatternId, MessageDescriptor> =
         "Name of a QR code pattern (a diamond shape), read by screen readers on its choice in a pattern picker.",
     },
     pacman: {
-      defaultMessage: "Pacman",
+      defaultMessage: "Bite",
       description:
-        "Name of a QR code pattern (a circle with a wedge-shaped mouth cut out), read by screen readers on its choice in a pattern picker.",
+        "Name of a QR code pattern (a circle with a wedge-shaped bite cut out of it), read by screen readers on its choice in a pattern picker.",
     },
     leaf: {
       defaultMessage: "Leaf",
