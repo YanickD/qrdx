@@ -133,6 +133,7 @@ const MARKETING_PATHS = [
   "/dynamic-qr-code",
   "/open-source-qr-code-generator",
   "/custom-domain-qr-codes",
+  "/white-label-qr-code-generator",
   "/qr-code-tracking",
   "/integrations",
   "/plugins",
