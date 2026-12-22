@@ -67,6 +67,10 @@
         "description": "Agenda, lencana dan maklum balas sesi",
         "short": "Agenda dan lencana"
       },
+      "teams": {
+        "description": "Ruang kerja, portal pelanggan, SSO dan domain tersuai",
+        "short": "Agensi, studio cetakan, pasukan"
+      },
       "enterprise": {
         "description": "Log masuk tunggal, log audit dan kontrak",
         "short": "SSO, log audit, kontrak"
@@ -192,6 +196,7 @@
     "getProDialog": {
       "upgradeToValue": "Naik taraf ke {value}",
       "unlocksThis": "Membuka ciri ini",
+      "teamsLink": "Membeli untuk agensi, studio cetakan atau pasukan? Lihat QRdx untuk Teams →",
       "staticQrCodesStayFree": "Kod QR statik kekal percuma, dan kod anda terus berfungsi jika anda membatalkan langganan. <link>Jaminan kami</link>",
       "comparePlansAndPrices": "Bandingkan pelan dan harga",
       "maybeLater": "Mungkin nanti",
@@ -222,8 +227,14 @@
     "checkoutButtons": {
       "month": "{plan} · {price} sebulan",
       "year": "{plan} · {price} setahun",
+      "yearSave": "{price} setahun",
+      "savePercent": "Jimat {percent, number}%",
+      "saleMonth": "{price} sebulan",
+      "saleYear": "{price} setahun",
       "monthNoPrice": "{plan} bulanan",
       "yearNoPrice": "{plan} tahunan",
+      "winter30Badge": "{code} · diskaun {percent, number}% untuk kitaran pertama",
+      "winter30Note": "Kitaran pengebilan pertama sahaja, sehingga 31 Disember 2026.",
       "note": "Pembayaran dibuat di Polar; cukai tempatan mungkin dikenakan. Batalkan pada bila-bila masa.",
       "switchTo": "Tukar ke {plan}",
       "openPortal": "Buka portal",
@@ -246,14 +257,20 @@
         "rateLimited": "Terlalu banyak percubaan. Cuba lagi dalam beberapa minit.",
         "failed": "Pembayaran tidak dibuka. Cuba lagi sebentar nanti."
       },
+      "intent": {
+        "codeCreated": "Anda telah membuat {used, number} daripada {limit, number} kod dinamik pada akaun Percuma anda. Cuba Pro percuma selama 14 hari, tanpa kad.",
+        "pagePublished": "Halaman anda sudah disiarkan. Akaun Percuma termasuk 1 halaman dihoskan. Cuba Pro percuma selama 14 hari, tanpa kad, untuk halaman tanpa had.",
+        "nearLimit": "Anda hampir mencapai had pada akaun Percuma anda. Cuba Pro percuma selama 14 hari, tanpa kad."
+      },
       "preview": {
-        "note": "Kad tidak diperlukan, dan tiada caj apabila ia tamat. Jika anda kekal pada Pro selepas itu, harganya {month} sebulan atau {year} setahun.",
+        "note": "Tanpa kad, dan tiada caj dikenakan apabila tempoh ini tamat. Jika anda kekal dengan Pro selepas itu, harganya {month} sebulan atau {year} setahun.",
+        "noteNoPrice": "Tanpa kad, dan tiada caj dikenakan apabila tempoh ini tamat. Jika anda kekal dengan Pro selepas itu, harganya $7 sebulan atau $69 setahun.",
         "whenItEnds": "Apabila pratonton tamat, anda beralih ke Percuma dan kod anda terus mengubah hala; kod yang melebihi had Percuma dibekukan sehingga anda menaik taraf atau memilih kod yang ingin dikekalkan: kod itu terus merekodkan imbasan, dan untuk melihat imbasan tersebut anda perlu menaik taraf. Seni AI dan sembang AI kekal pada peruntukan Percuma semasa pratonton.",
         "started": "Pratonton Pro anda aktif sehingga {date}.",
         "errors": {
           "alreadyUsed": "Anda sudah menggunakan pratonton Pro anda.",
           "notEligible": "Pratonton Pro adalah untuk akaun yang belum pernah melanggan.",
-          "notAtLimit": "Pratonton Pro bermula apabila akaun Percuma anda mencapai had kod QR dinamik. Had itu belum dicapai, jadi tiada apa yang dimulakan.",
+          "notAtLimit": "Pratonton Pro bermula apabila akaun Percuma anda telah mencapai had kod QR dinamik. Had itu belum dicapai, jadi tiada apa yang dimulakan.",
           "unavailable": "Pratonton Pro tidak tersedia di sini buat masa ini.",
           "signIn": "Log masuk untuk memulakan pratonton Pro.",
           "rateLimited": "Terlalu banyak percubaan. Cuba lagi dalam beberapa minit.",
@@ -306,6 +323,7 @@
       "typeWifi": "Wi-Fi",
       "typeVcard": "vCard",
       "typePdf": "PDF",
+      "teams": "Agensi & Pasukan",
       "enterprise": "Enterprise",
       "agencies": "Agensi",
       "openSource": "Sumber terbuka",
@@ -675,6 +693,11 @@
       "payment": "Pembayaran",
       "gs1": "Data produk GS1",
       "product": "Kod bar produk",
+      "esim": "eSIM",
+      "otp": "Akaun 2FA",
+      "matter": "Peranti Matter",
+      "dpp": "Wi-Fi Easy Connect",
+      "audio": "Siaran audio Bluetooth",
       "text": "Teks"
     },
     "main": {
@@ -822,7 +845,43 @@
       "wifiEnterpriseNote": "Ini ialah rangkaian perusahaan: telefon menyambung kepadanya menggunakan nama pengguna dan kata laluan, bukan dari halaman ini. Buka tetapan Wi-Fi anda, pilih “{ssid}” dan masukkan butiran ini. Salin kata laluan dari sini.",
       "nameReading": "Sebutan nama",
       "nickname": "Nama panggilan",
-      "birthday": "Hari lahir"
+      "birthday": "Hari lahir",
+      "smdpAddress": "Alamat SM-DP+",
+      "matchingId": "ID padanan",
+      "smdpOid": "OID SM-DP+",
+      "confirmationCode": "Kod pengesahan",
+      "confirmationCodeAsked": "Diminta semasa muat turun",
+      "esimHow": "Untuk memasang pelan ini, tambah eSIM dalam tetapan rangkaian mudah alih telefon anda dan imbas kod ini di situ.",
+      "copyActivationCode": "Salin kod pengaktifan",
+      "service": "Perkhidmatan",
+      "account": "Akaun",
+      "otpCodes": "Kod",
+      "otpTimed": "{digits} digit, baharu setiap {period} saat ({algorithm})",
+      "otpCounted": "{digits} digit, berasaskan pembilang bermula dari {counter} ({algorithm})",
+      "otpHow": "Imbas kod ini dengan aplikasi pengesah anda untuk menambah akaun. Kunci rahsia tidak dipaparkan di sini.",
+      "vendorProduct": "Vendor dan produk",
+      "discriminator": "Pembeza",
+      "foundOver": "Ditemui melalui",
+      "manualCode": "Kod pemasangan manual",
+      "matterHow": "Tambah peranti dengan aplikasi rumah pintar anda: imbas kod ini di situ, atau taip kod pemasangan manual.",
+      "copyManualCode": "Salin kod pemasangan",
+      "macAddress": "Alamat MAC",
+      "channels": "Saluran",
+      "information": "Maklumat",
+      "dppVersion": "Versi",
+      "ipAddress": "Alamat IP",
+      "publicKey": "Kunci awam",
+      "dppHow": "Telefon atau penghala yang menyokong Wi-Fi Easy Connect mengimbas kod ini untuk menghantar butiran Wi-Fi anda kepada peranti tersebut.",
+      "broadcastName": "Nama siaran",
+      "broadcastCode": "Kod siaran",
+      "transmitter": "Pemancar",
+      "broadcastId": "ID siaran",
+      "quality": "Kualiti",
+      "audioHow": "Telefon dan alat bantu pendengaran yang menyokong siaran Bluetooth LE Audio menyertai strim daripada kod ini.",
+      "ipNetwork": "Rangkaian IP",
+      "qualityStandard": "Standard",
+      "qualityHigh": "Tinggi",
+      "notSavedCredential": "Tidak disimpan dalam sejarah imbasan anda: ia ialah bukti kelayakan."
     },
     "link": {
       "verdicts": {
@@ -1708,6 +1767,7 @@
     "aiArtStudio": {
       "linkOrText": "Pautan atau teks",
       "shorterContentMeansFewerLarger": "Kandungan yang lebih pendek bermaksud modul yang lebih sedikit dan lebih besar: seni yang lebih kemas dan imbasan yang lebih boleh dipercayai.",
+      "noArtForSecrets": "Kunci 2FA dan kod eSIM tidak boleh dilukis: ia akan dihantar ke pelayan QRdx. Buatnya dalam editor, di mana ia kekal dalam pelayar anda.",
       "style": "Gaya",
       "variations": "Variasi",
       "eachVariationIsItsOwn": "Setiap variasi ialah imej tersendiri dan menggunakan 1 kredit. Setiap imej disahkan boleh diimbas sebelum anda melihatnya, dan yang terbaik dipilih untuk anda.",
@@ -1844,9 +1904,9 @@
         "scale": "Skala",
         "transparentBackground": "Latar belakang telus",
         "makeManyFromACsv": "Hasilkan banyak kod daripada CSV dengan gaya ini",
-        "nudgeDynamic": "Muat turun anda percuma dan tanpa tera air. Akaun percuma boleh menyimpan reka bentuk ini dan menukarnya menjadi kod dinamik yang boleh diedit dan dijejak. Pelan percuma merangkumi {dynamic, number} kod dinamik, {pages, plural, one {# halaman dihoskan} other {# halaman dihoskan}} dan kod statik tanpa had.",
+        "nudgeDynamic": "Muat turun anda percuma, tanpa tera air. Akaun Percuma boleh menyimpan reka bentuk ini dan menukarnya menjadi kod dinamik yang boleh anda edit dan jejak. Percuma termasuk {dynamic, number} kod QR dinamik, {pages, plural, other {# halaman dihoskan}} dan kod QR statik tanpa had.",
         "nudgeDynamicCta": "Simpan dan jejak imbasan",
-        "nudgeSave": "Muat turun anda percuma dan tanpa tera air. Akaun percuma menyimpan reka bentuk ini pada setiap peranti. Pelan percuma merangkumi {dynamic, number} kod dinamik, {pages, plural, one {# halaman dihoskan} other {# halaman dihoskan}} dan kod statik tanpa had.",
+        "nudgeSave": "Muat turun anda percuma, tanpa tera air. Akaun Percuma menyimpan reka bentuk ini pada setiap peranti. Percuma termasuk {dynamic, number} kod QR dinamik, {pages, plural, other {# halaman dihoskan}} dan kod QR statik tanpa had.",
         "nudgeSaveCta": "Simpan reka bentuk",
         "scannedFromAbout": "Diimbas dari sekitar",
         "setsTheCodeWidthBelow": "Menetapkan lebar kod di bawah.",
@@ -2349,6 +2409,7 @@
         "addYourContentFirstAi": "Tambah kandungan anda dahulu: seni AI melukis kod yang sedang anda sunting.",
         "addContent": "Tambah kandungan",
         "aiArtFitsUpTo": "Seni AI muat sehingga {ART_TEXT_MAX_LENGTH, number} aksara, dan kod ini mempunyai {length, number}. Pautan yang lebih pendek, atau pautan pendek kod dinamik, akan muat.",
+        "aiArtSkipsSecrets": "Seni AI tidak disediakan untuk kunci 2FA dan kod eSIM: melukisnya akan menghantarnya ke pelayan QRdx. Buat kod tanpa seni; kod itu dilukis dalam pelayar anda.",
         "encodesYourDynamicLinkValue": "Mengekodkan pautan dinamik anda <span>{value}</span>, jadi anda boleh menukar destinasinya selepas dicetak.",
         "encodesValueFixedOncePrinted": "Mengekodkan <span>{value}</span>, tetap sebaik sahaja dicetak. Jadikan dinamik dalam Kandungan untuk mengubahnya kemudian.",
         "encodesYourLabelDetailsFixed": "Mengekodkan butiran {label} anda, tetap sebaik sahaja dicetak.",
@@ -3134,7 +3195,80 @@
           "kpghiva": "Lokasi",
           "kv2raw1": "Dewan 3, 1 Jalan Utama, Springfield",
           "khkxto5": "Pintu dibuka pada pukul 7. Bawa seorang kawan.",
-          "k1wxsxh4": "Halaman web"
+          "k1wxsxh4": "Halaman web",
+          "kkjh6l1": "Alamat SM-DP+",
+          "kirrpm5": "Pelayan yang dinyatakan oleh operator anda dalam butiran eSIM.",
+          "k18kt80j": "ID padanan",
+          "k2ypp1": "Huruf besar, digit dan sengkang. Sesetengah operator membiarkannya kosong.",
+          "kg9n4at": "OID SM-DP+",
+          "k1mnont9": "Pilihan, seperti 1.3.6.1.4.1.31746",
+          "k1uej138": "Minta kod pengesahan",
+          "k1c36jdi": "Hidupkan apabila operator memberikannya: telefon akan memintanya semasa memuat turun pelan. Kod itu sendiri tiada dalam kod QR.",
+          "k1ydmsee": "Kod pengaktifan",
+          "k195kd6a": "Kod penuh, bermula dengan LPA:1$ atau 1$.",
+          "k1j2ormv": "Nama perkhidmatan",
+          "kx5zz2d": "Bloom Café",
+          "k16x4x6z": "Dipaparkan dalam apl pengesah di atas akaun.",
+          "k69n973": "Nama akaun",
+          "kjqne62": "Kunci rahsia",
+          "kxaibmz": "Base32 (A hingga Z, 2 hingga 7), daripada halaman tetapan 2FA perkhidmatan itu.",
+          "k66iuc5": "Jana kunci baharu",
+          "k1mqb2rf": "Kod berubah",
+          "k10ub2nt": "Setiap beberapa saat (TOTP)",
+          "k10xioo": "Setiap kali digunakan (HOTP)",
+          "k16iyz9m": "Algoritma",
+          "k1t4xr33": "Digit",
+          "k1llv3ly": "Saat setiap kod",
+          "kyh2w6c": "Kekalkan SHA1, 6 digit dan 30 saat melainkan perkhidmatan menyatakan sebaliknya: sesetengah apl tidak membaca yang lain.",
+          "k1pkai2l": "Pembilang permulaan",
+          "k1kl9c7c": "ID vendor (hex)",
+          "k13fdrn9": "ID produk (hex)",
+          "ksuwrij": "Pembeza",
+          "kt2tg5m": "Kod laluan persediaan",
+          "k1b9rrb0": "Pemasangan bermula",
+          "kdksbs5": "Apabila peranti dihidupkan",
+          "kzc9ub6": "Selepas tindakan pada peranti, seperti butang",
+          "kddjl3u": "Seperti arahan pengeluar",
+          "k1y5jqxo": "Ditemui melalui Bluetooth LE",
+          "k1yshdp1": "Ditemui melalui titik akses Wi-Fi miliknya sendiri",
+          "kszizsx": "Sudah ada dalam rangkaian",
+          "kd9fd7r": "Gunakan butiran peranti itu sendiri daripada labelnya atau pengeluarnya: kod dengan nilai lain tidak akan berpasangan.",
+          "k1huz7cf": "Kod persediaan",
+          "k15w69m": "Teks MT: yang dipegang oleh kod QR peranti. Kod manual 11 digit tidak boleh dijadikan kod QR: ia tidak merangkumi sebahagian butiran peranti.",
+          "k1iyoq33": "Kunci awam (K)",
+          "k115llb1": "Base64, daripada peranti atau pengeluarnya. Hanya peranti memegang kunci persendirian yang sepadan.",
+          "k1hlpex6": "Alamat MAC (M)",
+          "k7l214x": "Saluran (C)",
+          "k12qnjhj": "Kelas/saluran yang didengarinya: 81/1 ialah saluran 1 pada 2.4 GHz.",
+          "k8z8vsn": "Maklumat (I)",
+          "k1i7cejz": "Contohnya, nombor siri",
+          "k1cvi8ou": "Versi (V)",
+          "k56jsa2": "1, 2 atau 3",
+          "k138oufj": "Alamat IP (H)",
+          "k1388561": "URI DPP",
+          "kibb7yw": "Keseluruhan URI, daripada DPP: hingga ;; penutup",
+          "k1selpo7": "Nama siaran",
+          "k2m8945": "Bloom Café TV",
+          "kj5nww": "4 hingga 32 aksara, seperti yang dinamakan oleh pemancar untuk siarannya.",
+          "keua57d": "Kod siaran",
+          "k16yesga": "Hanya untuk siaran yang dilindungi",
+          "k1kvbe8a": "Kata laluan strim, 4 hingga 16 aksara. Sesiapa yang mengimbas kod ini boleh mendengar.",
+          "krkj15g": "Alamat pemancar",
+          "k16cqeau": "Pilihan. Hanya alamat awam atau alamat rawak statik: jenis lain berubah.",
+          "k13g41t": "Jenis alamat",
+          "k1kufgkg": "Awam",
+          "k1jlbf9g": "Rawak statik",
+          "k5giiy9": "ID siaran",
+          "kv2pfqo": "Pilihan, 6 digit heks.",
+          "k1y1wqz8": "Strim kualiti standard",
+          "kepthx7": "Strim kualiti tinggi",
+          "k7fm5jx": "Cara memasukkannya",
+          "k1mbfpzg": "Masukkan butiran",
+          "k1rpydlq": "Tampal kod pengaktifan",
+          "k1lker6s": "Masukkan butiran peranti",
+          "kr7wk2z": "Tampal kod persediaan",
+          "k1vcei5v": "Masukkan medan",
+          "k1stfdsd": "Tampal URI DPP"
         }
       },
       "contactForms": {
@@ -3143,6 +3277,14 @@
       "calendarEventForm": {
         "note": "Imbasan akan menawarkan untuk menambah acara ke kalendar telefon. Acara ditulis terus dalam kod itu sendiri, jadi masa atau tempat baharu bermakna kod baharu.",
         "longEvent": "Teks sebanyak ini menghasilkan kod yang padat dan perlu dicetak lebih besar untuk diimbas. Penerangan yang lebih pendek memudahkan imbasan."
+      },
+      "deviceForms": {
+        "staysInBrowser": "Dibuat dalam pelayar anda, tidak pernah dihantar kepada QRdx.",
+        "esimNote": "Telefon dengan eSIM mengimbas kod ini dalam tetapan rangkaian mudah alih untuk memuat turun pelan. Kebanyakan kod pengaktifan hanya berfungsi sekali, jadi cetak satu untuk setiap telefon.",
+        "totpNote": "Mengimbas dengan aplikasi pengesah akan menambah akaun. Sesiapa yang mengimbas kod ini boleh menjana kod log masuknya: kongsikan hanya dengan pemilik akaun.",
+        "matterNote": "Aplikasi rumah pintar yang menyokong Matter mengimbas kod ini untuk menambah peranti. Pembuat mencetaknya pada peranti; membuat satu di sini membantu apabila label itu hilang atau haus.",
+        "wifiDppNote": "Kod Wi-Fi Easy Connect biasanya disertakan bersama peranti, dicetak padanya atau dipaparkan pada skrinnya, kerana kod ini mengandungi kunci awamnya. Membuat satu membantu untuk mencetak semula label yang rosak atau melabel peranti daripada senarai URI mereka. Telefon atau penghala yang menyokong Easy Connect mengimbasnya untuk menghantar butiran Wi-Fi anda kepada peranti.",
+        "bluetoothAudioNote": "Telefon dan alat bantu pendengaran yang menyokong siaran Bluetooth LE Audio mengimbas kod ini untuk menyertai strim. Masukkan nama dan kod tepat seperti yang ditetapkan oleh pemancar."
       },
       "swissQrBill": {
         "designApplied": "Garis panduan QR-bill SIX meminta pembetulan ralat M, titik hitam pada latar putih, tiada apa-apa dicetak di sekeliling kod dan palang Switzerland di tengah, jadi reka bentuk ini menggunakannya. Titik dan mata boleh berbentuk apa-apa; jika reka bentuk mengubah selebihnya, nota ini menawarkan untuk memulihkannya. Cetak kod itu sendiri, tanpa marginnya, pada 46 × 46 mm dengan 5 mm ruang putih di sekelilingnya.",
@@ -4521,7 +4663,9 @@
       "typePage": "Halaman",
       "typeKit": "Kit",
       "typeCollection": "Koleksi",
-      "typeCollectionCount": "Koleksi · {count, number}"
+      "typeCollectionCount": "Koleksi · {count, number}",
+      "typeReadyArt": "Seni AI sedia dibuat",
+      "readyMade": "Sedia dibuat"
     },
     "itemPreviews": {
       "onATableTent": "Pada kad meja",
@@ -7064,7 +7208,9 @@
           "codesKeepTheDomainThey": "Kod mengekalkan domain yang sedang digunakannya.",
           "manageDomainsOnTheDomains": "Urus domain di halaman <link>Domain</link>.",
           "movingCodesToACustom": "Memindahkan kod ke domain tersuai memerlukan {value}. ",
-          "yourPlanDoesntIncludeCustom": "Pelan anda tidak termasuk domain tersuai. "
+          "yourPlanDoesntIncludeCustom": "Pelan anda tidak termasuk domain tersuai. ",
+          "useOwnDomain": "Guna domain anda sendiri ({plan})",
+          "upgradeForDomains": "Naik taraf ke {plan}"
         },
         "folderDialogs": {
           "foldersOnlyOrganizeYourList": "Folder hanya menyusun senarai anda. Memindahkan kod tidak pernah mengubah pautannya.",
@@ -7535,6 +7681,26 @@
         "useOrganizeAction": {
           "upgrade": "Naik taraf",
           "undo": "Buat asal"
+        },
+        "linkPreviewPanel": {
+          "linkPreview": "Pratonton pautan",
+          "chooseTheCardChatApps": "Pilih kad yang dipaparkan oleh apl sembang dan sosial apabila seseorang berkongsi pautan pendek kod ini. Biarkan kosong dan apl akan memaparkan pratonton asal destinasi. <link>Cara pratonton pautan berfungsi</link>",
+          "title": "Tajuk",
+          "description": "Penerangan",
+          "image": "Imej",
+          "upload": "Muat naik",
+          "imageHint": "Pautan https:// penuh. JPEG atau PNG 1200×630 paling sesuai untuk kebanyakan apl.",
+          "imageNeedsHttps": "Imej memerlukan pautan https:// penuh.",
+          "save": "Simpan pratonton",
+          "remove": "Alih keluar pratonton",
+          "previewSaved": "Pratonton pautan disimpan",
+          "previewRemoved": "Pratonton pautan dialih keluar",
+          "howItLooks": "Rupa pautan yang dikongsi",
+          "yourShortLink": "Pautan pendek anda",
+          "noPreviewTitle": "Belum ada pratonton",
+          "noPreviewDescription": "Apl memaparkan tajuk, penerangan dan imej asal destinasi.",
+          "peopleStillGoStraight": "Hanya bot pratonton apl melihat kad ini. Orang yang mengetik atau mengimbas pautan tetap terus ke destinasinya, dan lawatan mereka dikira seperti biasa; lawatan bot tidak dikira.",
+          "appsKeepCards": "Setiap apl menyimpan kad yang diambilnya untuk seketika, jadi perubahan mungkin mengambil masa beberapa jam untuk dipaparkan pada pautan yang dikongsi sebelumnya. Kad kod yang dilindungi kata laluan tidak pernah menunjukkan destinasinya; kod yang dijeda atau ditamatkan tidak memaparkan kad."
         }
       },
       "files": {
@@ -7597,6 +7763,127 @@
           "couldntLoadMoreFiles": "Tidak dapat memuatkan lagi fail. Cuba lagi.",
           "allFilesShown": "Itulah semua fail.",
           "blockedFilesArentServed": "Fail yang disekat tidak dihidangkan di mana-mana. Fail ini sama ada gagal dalam semakan muat naik kami atau dialih keluar selepas laporan. Anda boleh memadamkannya untuk mengosongkan ruang."
+        }
+      },
+      "health": {
+        "page": {
+          "title": "Kesihatan",
+          "description": "Kod aktif yang tidak akan berfungsi untuk orang yang mengimbasnya, dengan yang paling teruk dan paling banyak diimbas dahulu."
+        },
+        "summary": {
+          "healthy": "Kod yang sihat",
+          "healthyOf": "{healthy, number} daripada {codes, plural, other {# kod aktif}}",
+          "severities": {
+            "critical": "Kritikal",
+            "warning": "Amaran",
+            "review": "Semak"
+          },
+          "severityHints": {
+            "critical": "Pengimbas kini mendapat ralat atau halaman sandaran",
+            "warning": "Akan rosak tidak lama lagi, atau mungkin sudah rosak",
+            "review": "Patut disemak; mungkin disengajakan"
+          }
+        },
+        "destinations": {
+          "lastChecked": "Destinasi disemak kali terakhir {when}. Setiap satu disemak kira-kira sekali sehari.",
+          "notYet": "Destinasi belum disemak lagi. Setiap satu disemak kira-kira sekali sehari.",
+          "unchecked": "{count, plural, one {# destinasi} other {# destinasi}} sedang menunggu semakan pertama.",
+          "unavailable": "Semakan destinasi bermula setelah pangkalan data pelayan ini dikemas kini. Semakan yang lain sudah berfungsi."
+        },
+        "checkNow": {
+          "button": "Semak sekarang",
+          "checking": "Menyemak…",
+          "done": "{checked, plural, =0 {Tiada yang perlu disemak.} one {# destinasi telah disemak.} other {# destinasi telah disemak.}}",
+          "doneQueued": "{checked, plural, =0 {Semakan telah bermula.} one {# destinasi telah disemak.} other {# destinasi telah disemak.}} Selebihnya menyusul dalam beberapa minit.",
+          "rateLimited": "Destinasi sudah disemak beberapa kali dalam jam ini. Cuba lagi nanti.",
+          "forbidden": "Hanya ahli yang boleh mengedit kod boleh menjalankan semakan.",
+          "failed": "Semakan tidak dijalankan. Cuba lagi dalam seminit."
+        },
+        "filters": {
+          "filter": "Tapis",
+          "issue": "Isu",
+          "severity": "Tahap isu",
+          "folder": "Folder",
+          "tag": "Tag",
+          "anyIssue": "Semua isu",
+          "anySeverity": "Semua tahap",
+          "anyFolder": "Semua folder",
+          "noFolder": "Tiada dalam folder",
+          "anyTag": "Semua tag",
+          "noTagsYet": "Belum ada tag",
+          "removeFilter": "Alih keluar tapis",
+          "clearAll": "Kosongkan semua"
+        },
+        "types": {
+          "destination": "Destinasi",
+          "domain": "Domain tersuai",
+          "page": "Halaman dihoskan",
+          "schedule": "Jadual",
+          "scan-limit": "Had imbasan",
+          "traffic": "Imbasan terhenti"
+        },
+        "reasons": {
+          "not-found": "Halaman destinasi tidak wujud ({status, number}).",
+          "client-error": "Destinasi memberi respons ralat ({status, number}).",
+          "server-error": "Pelayan destinasi mengalami kegagalan ({status, number}).",
+          "dns": "Nama domain destinasi tidak dapat diselesaikan.",
+          "tls": "Sambungan selamat destinasi gagal.",
+          "timeout": "Destinasi tidak membalas dalam masa yang sesuai.",
+          "network": "Destinasi tidak dapat dihubungi.",
+          "redirect-loop": "Destinasi mengubah hala secara berulang-ulang.",
+          "bad-redirect": "Destinasi mengubah hala ke alamat yang tidak sah.",
+          "refused": "Destinasi menolak semakan ({status, number}). Orang ramai mungkin masih boleh masuk.",
+          "not-checkable": "Destinasi ialah alamat persendirian, menggunakan port yang luar biasa atau mengandungi kata laluan, jadi ia tidak disemak.",
+          "long-chain": "Destinasi mengubah hala sebanyak {max, number} kali atau lebih, dan semakan berhenti di situ.",
+          "qrdx-code-off": "Destinasi ialah kod QRdx yang telah dipadam, diarkibkan atau dimatikan.",
+          "qrdx-code-ended": "Destinasi ialah kod QRdx yang jadual atau had imbasannya telah tamat.",
+          "domain-unverified": "{domain} belum disahkan, dan pautan kod ini hanya berfungsi padanya.",
+          "domain-not-pointing": "{domain} tidak menuju ke QRdx pada semakan terakhirnya.",
+          "page-missing": "Halaman kod ini telah dipadam.",
+          "page-unreadable": "Halaman kod ini tidak dapat dipaparkan: kandungan tersimpannya tidak dapat dimuatkan.",
+          "page-not-published": "Halaman kod ini belum pernah diterbitkan. Imbasan memaparkan “This page isn’t ready yet”.",
+          "not-started": "Bermula {at}, tetapi orang ramai sudah mengimbasnya.",
+          "expired": "Tamat {at}, tetapi orang ramai masih mengimbasnya.",
+          "expiring": "Tamat {at}, dan orang ramai masih mengimbasnya.",
+          "limit-reached": "Had imbasan dicapai ({used, number} daripada {limit, number}), tetapi orang ramai masih mengimbasnya.",
+          "limit-near": "{used, number} daripada {limit, number} imbasan telah digunakan.",
+          "scans-stopped": "Tiada imbasan dalam 7 hari lepas, selepas {before, number} dalam 4 minggu sebelumnya."
+        },
+        "meta": {
+          "landsOn": "Menuju ke {host}",
+          "checked": "Disemak {when}",
+          "failures": "{count, plural, other {Gagal # semakan berturut-turut}}"
+        },
+        "fixes": {
+          "edit-destination": "Edit destinasi",
+          "edit-code": "Edit kod",
+          "edit-schedule": "Edit jadual",
+          "edit-limit": "Edit had imbasan",
+          "publish-page": "Terbitkan halaman",
+          "open-page": "Buka halaman",
+          "verify-domain": "Semak domain",
+          "view-analytics": "Lihat imbasan"
+        },
+        "list": {
+          "issues": "Isu",
+          "issueCount": "{count, plural, one {# isu} other {# isu}}",
+          "scans30d": "{count, plural, one {<b>#</b> imbasan} other {<b>#</b> imbasan}} dalam 30 hari",
+          "scansLocked": "Imbasan perlu naik taraf",
+          "scansLockedTitle": "Dibekukan kerana melebihi had Percuma: imbasannya direkodkan dan anda boleh melihatnya selepas naik taraf."
+        },
+        "paused": {
+          "title": "Dijeda",
+          "description": "Dijeda oleh pasukan anda: imbasan dihantar ke URL sandaran atau halaman 'dijeda' yang neutral. Ia tidak dikira sebagai isu.",
+          "open": "Buka kod"
+        },
+        "empty": {
+          "healthyTitle": "Setiap kod aktif berfungsi",
+          "healthyBody": "Tiada isu dalam {count, plural, one {# kod aktif anda} other {# kod aktif anda}}. Destinasi disemak semula setiap hari secara automatik.",
+          "noCodesTitle": "Belum ada kod aktif",
+          "noCodesBody": "Kesihatan menyemak kod dinamik anda sebaik sahaja anda mempunyainya.",
+          "noCodesAction": "Pergi ke kod",
+          "noMatchTitle": "Tiada isu sepadan dengan penapis ini",
+          "noMatchBody": "Kosongkan penapis untuk melihat semua isu."
         }
       },
       "loading": {
@@ -7711,7 +7998,7 @@
           "editPage": "Edit halaman",
           "shortLinkCopied": "Pautan pendek disalin",
           "couldntCopyTheLink": "Tidak dapat menyalin pautan",
-          "meterNote": "Halaman percuma menunjukkan pengaki kecil \"Made with QRdx\"; Pro dan Business membuangnya. Halaman sedia ada terus berfungsi pada setiap pelan."
+          "meterNote": "Halaman Percuma memaparkan pijakan kecil \"Made with QRdx\"; Pro dan Business membuangnya. Halaman sedia ada terus berfungsi pada setiap pelan."
         },
         "pagesSelection": {
           "countSelected": "{count, number} dipilih",
@@ -7742,11 +8029,11 @@
         },
         "brandingSection": {
           "title": "Penjenamaan",
-          "footerLabel": "Tiada pengaki QRdx (Business)",
+          "footerLabel": "Tiada pijakan QRdx (Pro dan Business)",
           "footerHintOff": "Halaman anda tiada pengaki QRdx.",
-          "footerHintBadge": "Halaman percuma menunjukkan pautan kecil \"Made with QRdx\" di bahagian bawah. Pro dan Business membuangnya.",
+          "footerHintBadge": "Halaman Percuma memaparkan pautan kecil \"Made with QRdx\" di bahagian bawah. Pro dan Business membuangnya.",
           "footerHintKept": "Dikekalkan pada pelan Pro anda: langganan anda bermula sebelum ciri ini menjadi sebahagian daripada Business.",
-          "removeFooter": "Buang pengaki dengan Business"
+          "removeFooter": "Buang pijakan dengan Pro"
         },
         "whiteLabel": {
           "label": "Label putih (Business)",
@@ -8779,7 +9066,8 @@
               "title": "Percubaan Pro",
               "endsOn": "Tamat pada {date}.",
               "whenItEnds": "Apabila tamat, kod anda terus mengubah hala dan item baharu dikira semula dalam had pelan Percuma. Jika anda mempunyai lebih banyak kod aktif daripada yang disertakan dalam pelan Percuma pada ketika itu, hanya sejumlah itu kekal boleh diedit, bersama analitiknya, dan selebihnya dibekukan, seperti apabila pelan berbayar tamat: kod tersebut terus merekod imbasan, dan untuk melihat imbasan itu anda perlu naik taraf. Seni AI dan sembang AI kekal pada peruntukan pelan Percuma sepanjang percubaan.",
-              "buyToKeep": "Untuk terus menggunakan Pro selepas itu, beli di sini."
+              "buyToKeep": "Untuk terus menggunakan Pro selepas itu, beli di sini.",
+              "endsInDays": "{days, plural, one {# hari} other {# hari}} lagi — tamat pada {date}."
             },
             "teamPlan": "Pelan ruang kerja ini datang daripada langganan pemilik atau ahli pengebilan.",
             "askToUpgrade": "Minta pemilik ruang kerja atau ahli pengebilan untuk naik taraf.",
@@ -8905,12 +9193,16 @@
         "codeLiveCard": {
           "title": "Kod anda sudah aktif",
           "body": "Kod ini terus berfungsi pada pelan Percuma, tanpa tarikh tamat. Jika ia dicetak untuk perniagaan, Pro menambah:",
+          "milestoneTitle": "Kod anda mencapai {count, number}+ imbasan",
+          "milestoneBody": "Kod bercetak anda mendapat imbasan sebenar. Naik taraf ke Pro untuk membuka domain tersuai, makluman imbasan dan sejarah penuh:",
           "customDomain": "Domain anda sendiri pada pautan pendek",
           "customSlug": "Bahagian belakang pautan yang anda pilih, bukannya yang rawak",
           "scanEmails": "E-mel pada imbasan pertama sesuatu kod dan pada imbasan ke-{first, number}, {second, number} dan {third, number}, serta ringkasan mingguan",
           "linkControls": "Kata laluan, tarikh mula dan tamat, serta had imbasan",
           "fullHistory": "Lihat semula setiap imbasan, bukan sahaja {months, plural, other {# bulan}} lepas",
           "price": "Pro berharga {month} sebulan atau {year} setahun.",
+          "priceSale": "Pro ialah {saleMonth} sebulan atau {saleYear} setahun untuk kitaran pertama dengan WINTER30 (kemudian {month} sebulan atau {year} setahun).",
+          "upgradeToPro": "Naik taraf ke Pro",
           "seePro": "Lihat Pro",
           "hide": "Sembunyi",
           "invite": "Atau <link>jemput rakan</link>: apabila mereka membuat kod dinamik pertama mereka, anda berdua mendapat {count, number} lagi."
@@ -8931,6 +9223,13 @@
           "downloadHint": "SVG kekal tajam pada mana-mana saiz cetakan.",
           "downloadAction": "Muat turun",
           "makeFirstCode": "Buat kod dinamik pertama anda"
+        },
+        "teamInviteCard": {
+          "title": "Jemput pasukan anda",
+          "body": "Kongsi kod dinamik, folder dan analitik imbasan dengan rakan sepasukan dalam ruang kerja ini.",
+          "bodyAfterScan": "Kod QR anda mendapat imbasan — jemput rakan sepasukan untuk berkongsi analitik dan mengurus kod bersama-sama.",
+          "cta": "Jemput rakan sepasukan",
+          "hide": "Sembunyi"
         },
         "inviteCard": {
           "title": "Kenal sesiapa yang mencetak kod QR?",
@@ -9034,6 +9333,25 @@
           "yourDnsProviderDidntAdd": "Penyedia DNS anda tidak menambah rekod tersebut",
           "checkingDnsForHostname": "Menyemak DNS untuk {hostname}...",
           "removedHostname": "{hostname} dialih keluar"
+        },
+        "appLinks": {
+          "appLinks": "Pautan apl",
+          "onSummary": "Apl iOS atau Android anda membuka pautan domain ini pada telefon yang memasangnya.",
+          "offSummary": "Benarkan apl iOS atau Android anda sendiri membuka pautan domain ini.",
+          "setUp": "Sediakan",
+          "edit": "Edit",
+          "close": "Tutup",
+          "whatHappens": "Pada telefon yang telah memasang apl anda, mengetik atau mengimbas pautan yang dituntut oleh apl anda akan membuka apl terus, tanpa melalui QRdx, jadi lawatan itu tidak dikira sebagai imbasan. Tanpa apl, pautan dibuka dalam pelayar dan dialihkan ke destinasi kod seperti biasa. Untuk menghantar orang yang tiada apl ke App Store atau Google Play, halakan kod ke halaman kedai anda. <link>Cara pautan apl berfungsi</link>",
+          "appleAppIds": "ID apl Apple",
+          "appleAppIdsHint": "Satu setiap baris: Team ID anda, satu titik, kemudian bundle ID.",
+          "paths": "Laluan untuk dibuka dalam apl",
+          "pathsHint": "Satu setiap baris, * sepadan dengan apa-apa sahaja. Kosong: setiap pautan pendek pada domain ini (bukan halaman dihoskan).",
+          "packageNames": "Nama pakej Android",
+          "packageNamesHint": "Satu setiap baris, contohnya com.example.app.",
+          "fingerprints": "Cap jari sijil SHA-256",
+          "fingerprintsHint": "Satu setiap baris, daripada kunci penandatanganan apl anda (Google Play Console, App integrity). Setiap pakej di atas mendapat kesemuanya.",
+          "save": "Simpan pautan apl",
+          "saved": "Pautan apl disimpan. Telefon akan mengambilnya apabila apl anda dipasang atau dikemas kini."
         }
       },
       "team": {
@@ -9373,6 +9691,12 @@
         "backupCodes": "Anda akan mendapat kod sandaran untuk hari apabila telefon atau passkey anda tiada bersama anda.",
         "notNow": "Bukan sekarang",
         "setUp": "Sediakan dua langkah"
+      },
+      "proPreviewBanner": {
+        "titleDaysLeft": "Percubaan Pro: {days, plural, other {# hari}} lagi",
+        "titleLastDay": "Percubaan Pro: tamat hari ini",
+        "body": "Tiada kad diperlukan dan tiada caj dikenakan apabila ia tamat pada {date}. Naik taraf ke Pro pada bila-bila masa untuk mengekalkan ciri dan had Pro anda.",
+        "upgrade": "Naik taraf ke Pro"
       }
     },
     "workspaces": {
@@ -9627,6 +9951,7 @@
       "formResponses": "Maklum balas borang",
       "themes": "Tema",
       "analytics": "Analitik",
+      "health": "Kesihatan",
       "settings": "Tetapan",
       "authorizedApps": "Apl dibenarkan",
       "inviteFriends": "Jemput rakan",

@@ -23,6 +23,12 @@
     "status": "machine",
     "context": "appNav.main.main.items.3.label"
   },
+  "55898449eb74": {
+    "source": "Health",
+    "text": "상태 점검",
+    "status": "machine",
+    "context": "appNav.main.main.items.4.label"
+  },
   "eb409b2f71a8": {
     "source": "Barcodes",
     "text": "바코드",
@@ -1547,6 +1553,66 @@
     "status": "machine",
     "context": "contentTypes.list.calendar-event.description"
   },
+  "7407f0ba7643": {
+    "source": "eSIM",
+    "text": "eSIM",
+    "status": "machine",
+    "context": "contentTypes.list.esim.label"
+  },
+  "f57e04dc0cd8": {
+    "source": "Install a mobile plan on a phone",
+    "text": "휴대폰에 모바일 요금제 설치",
+    "status": "machine",
+    "context": "contentTypes.list.esim.description"
+  },
+  "58e60a34510e": {
+    "source": "2FA authenticator",
+    "text": "2FA 인증 앱",
+    "status": "machine",
+    "context": "contentTypes.list.totp.label"
+  },
+  "293d2e2a56a2": {
+    "source": "Add an account to an authenticator app",
+    "text": "인증 앱에 계정 추가",
+    "status": "machine",
+    "context": "contentTypes.list.totp.description"
+  },
+  "6762bbf81441": {
+    "source": "Matter",
+    "text": "Matter",
+    "status": "machine",
+    "context": "contentTypes.list.matter.label"
+  },
+  "71abcbef6e3c": {
+    "source": "Set up a Matter smart-home device",
+    "text": "Matter 스마트홈 기기 설정",
+    "status": "machine",
+    "context": "contentTypes.list.matter.description"
+  },
+  "858a571a5fdc": {
+    "source": "Wi-Fi Easy Connect",
+    "text": "Wi-Fi Easy Connect",
+    "status": "machine",
+    "context": "contentTypes.list.wifi-dpp.label"
+  },
+  "9cb644bf2165": {
+    "source": "Connect a device to Wi-Fi with its DPP code",
+    "text": "DPP 코드로 기기를 Wi-Fi에 연결",
+    "status": "machine",
+    "context": "contentTypes.list.wifi-dpp.description"
+  },
+  "db0a712d1907": {
+    "source": "Bluetooth audio",
+    "text": "블루투스 오디오",
+    "status": "machine",
+    "context": "contentTypes.list.bluetooth-audio.label"
+  },
+  "42c7fd84b43e": {
+    "source": "Join a Bluetooth audio broadcast",
+    "text": "블루투스 오디오 방송에 참여",
+    "status": "machine",
+    "context": "contentTypes.list.bluetooth-audio.description"
+  },
   "76327dec9ae3": {
     "source": "Popular",
     "text": "인기",
@@ -1600,6 +1666,12 @@
     "text": "쇼핑",
     "status": "machine",
     "context": "qrTypes.groups.shopping.title"
+  },
+  "b3c85ea62487": {
+    "source": "Devices & security",
+    "text": "기기 및 보안",
+    "status": "machine",
+    "context": "contentTypes.groups.devices.label"
   },
   "4a9d8bf8bbf2": {
     "source": "MCP (Model Context Protocol) lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image in the chat.",
@@ -2819,9 +2891,9 @@
     "status": "machine",
     "context": "aiArt.faqs.9.question"
   },
-  "6ae28ea3daea": {
-    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 171 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
-    "text": "OpenAI의 GPT Image 2를 Vercel AI Gateway를 통해 사용하며, 171가지 스타일 프리셋을 제공해요. QRdx가 서버에서 흑백의 기본 QR 코드를 그리면, 모델이 이를 원하는 장면으로 다시 그리고, QRdx 자체 스캔 검사로 결과가 제대로 인식되는지 확인해요. 코드는 필요한 만큼만 보강해요. 장면 모드와 사진 모드에서는 그림이 먼저 만들어지고(설명으로 만든 그림 또는 내 사진), 코드는 같은 방식으로 그 중앙에 그려져요.",
+  "d07e7288a367": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "OpenAI의 GPT Image 2를 Vercel AI Gateway를 통해 사용하며, 189가지 스타일 프리셋을 제공해요. QRdx가 서버에서 흑백의 기본 QR 코드를 그리면, 모델이 이를 원하는 장면으로 다시 그리고, QRdx 자체 스캔 검사로 결과가 제대로 인식되는지 확인해요. 코드는 필요한 만큼만 보강해요. 장면 모드와 사진 모드에서는 그림이 먼저 만들어지고(설명으로 만든 그림 또는 내 사진), 코드는 같은 방식으로 그 중앙에 그려져요.",
     "status": "machine",
     "context": "aiArt.faqs.9.answer"
   },
@@ -3983,6 +4055,12 @@
     "status": "machine",
     "context": "integrations.zoho-crm.capabilities.0.description"
   },
+  "6ae28ea3daea": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 171 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "OpenAI의 GPT Image 2를 Vercel AI Gateway를 통해 사용하며, 171가지 스타일 프리셋을 제공해요. QRdx가 서버에서 흑백의 기본 QR 코드를 그리면, 모델이 이를 원하는 장면으로 다시 그리고, QRdx 자체 스캔 검사로 결과가 제대로 인식되는지 확인해요. 코드는 필요한 만큼만 보강해요. 장면 모드와 사진 모드에서는 그림이 먼저 만들어지고(설명으로 만든 그림 또는 내 사진), 코드는 같은 방식으로 그 중앙에 그려져요.",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
+  },
   "66077a227143": {
     "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
     "text": "MCP(Model Context Protocol)는 AI 어시스턴트가 외부 도구를 사용할 수 있게 해 주는 개방형 표준입니다. QRdx를 한 번만 연결하면 평범한 말로 QR 코드를 요청하고, 채팅에서 바로 이미지를 받을 수 있습니다.",
@@ -4036,11 +4114,5 @@
     "text": "QRdx는 서버에서 모든 이미지를 디코딩해요. 모델이 만든 이미지가 스캔되지 않으면 모서리 눈, 테두리, 모듈을 필요한 만큼만 강화하고, 최후의 수단으로만 Image QR로 다시 그려요. 실패한 이미지는 전달되지도, 요금이 청구되지도 않아요.",
     "status": "machine",
     "context": "aiArt.steps.2.description"
-  },
-  "d07e7288a367": {
-    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
-    "text": "OpenAI의 GPT Image 2를 Vercel AI Gateway를 통해 사용하며, 189가지 스타일 프리셋을 제공해요. QRdx가 서버에서 흑백의 기본 QR 코드를 그리면, 모델이 이를 원하는 장면으로 다시 그리고, QRdx 자체 스캔 검사로 결과가 제대로 인식되는지 확인해요. 코드는 필요한 만큼만 보강해요. 장면 모드와 사진 모드에서는 그림이 먼저 만들어지고(설명으로 만든 그림 또는 내 사진), 코드는 같은 방식으로 그 중앙에 그려져요.",
-    "status": "machine",
-    "context": "aiArt.faqs.9.answer"
   }
 }
