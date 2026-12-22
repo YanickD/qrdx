@@ -390,6 +390,7 @@
     "banner": {
       "title": "Cookie di QRdx",
       "description": "Kami menghitung kunjungan tanpa cookie; PostHog dan widget masukan baru aktif setelah Anda menyetujui.",
+      "descriptionWithGoogle": "Kami menghitung kunjungan tanpa cookie; PostHog, Google, dan widget masukan menunggu persetujuan Anda.",
       "privacyPolicy": "Kebijakan privasi"
     },
     "actions": {
@@ -418,6 +419,10 @@
       "measurement": {
         "title": "Analitik",
         "description": "Mengukur halaman dan fitur mana yang digunakan, agar kami tahu apa yang perlu ditingkatkan. Penghitungan kunjungan tanpa cookie (Umami) tetap berjalan tanpa ini."
+      },
+      "marketing": {
+        "title": "Pemasaran",
+        "description": "Memberi tahu Google Ads saat kunjungan dari salah satu iklan kami berakhir dengan pendaftaran atau pembelian, sehingga kami tahu iklan mana yang efektif. Tidak pernah digunakan untuk menampilkan iklan kepada Anda."
       }
     },
     "settingsButton": "Pengaturan cookie"

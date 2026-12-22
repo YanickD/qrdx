@@ -390,6 +390,7 @@
     "banner": {
       "title": "QRdx 쿠키 안내",
       "description": "방문 수는 쿠키 없이 집계해요. PostHog와 피드백 위젯은 동의해 주신 후에 작동해요.",
+      "descriptionWithGoogle": "저희는 쿠키 없이 방문 수를 집계하며, PostHog, Google, 피드백 위젯은 동의해 주실 때까지 기다려요.",
       "privacyPolicy": "개인정보 처리방침"
     },
     "actions": {
@@ -418,6 +419,10 @@
       "measurement": {
         "title": "분석",
         "description": "어떤 페이지와 기능이 사용되는지 측정해서 무엇을 개선할지 파악해요. 쿠키를 쓰지 않는 방문 수 집계(Umami)는 이 설정과 상관없이 작동해요."
+      },
+      "marketing": {
+        "title": "마케팅",
+        "description": "저희 광고를 보고 방문한 분이 가입이나 구매를 완료하면 Google Ads에 알려 주어, 어떤 광고가 효과가 있는지 파악해요. 광고를 보여 주는 데에는 사용하지 않아요."
       }
     },
     "settingsButton": "쿠키 설정"

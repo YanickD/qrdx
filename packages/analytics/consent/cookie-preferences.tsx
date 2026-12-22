@@ -19,9 +19,16 @@ import {
   DialogTitle,
 } from "@repo/design-system/components/ui/dialog";
 import { Switch } from "@repo/design-system/components/ui/switch";
-import { Chart2, type Icon, Lock1, MessageQuestion } from "iconsax-reactjs";
+import {
+  Chart2,
+  type Icon,
+  Lock1,
+  MessageQuestion,
+  MouseCircle,
+} from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { getGoogleTagConfig } from "../google-tag";
 import {
   type ConsentLink,
   PRIVACY_POLICY_URL,
@@ -31,28 +38,42 @@ import { OPEN_COOKIE_SETTINGS_EVENT } from "./open-cookie-settings";
 
 /** Title and description: messages (consent.categories). Tool names stay as is. */
 interface CategoryCopy {
-  key: "necessary" | "functionality" | "measurement";
+  key: "necessary" | "functionality" | "measurement" | "marketing";
   tools: string;
   icon: Icon;
 }
 
-const CATEGORY_COPY: Partial<Record<AllConsentNames, CategoryCopy>> = {
-  necessary: {
-    key: "necessary",
-    tools: "QRdx, Cloudflare Turnstile",
-    icon: Lock1,
-  },
-  functionality: {
-    key: "functionality",
-    tools: "Featurebase",
-    icon: MessageQuestion,
-  },
-  measurement: {
-    key: "measurement",
-    tools: "PostHog",
-    icon: Chart2,
-  },
-};
+/**
+ * The rows, with the tools this deployment runs: Google Analytics and the
+ * Marketing row (Google Ads) only where their ids are set (../google-tag.ts).
+ */
+function categoryCopy(): Partial<Record<AllConsentNames, CategoryCopy>> {
+  const google = getGoogleTagConfig();
+  return {
+    necessary: {
+      key: "necessary",
+      tools: "QRdx, Cloudflare Turnstile",
+      icon: Lock1,
+    },
+    functionality: {
+      key: "functionality",
+      tools: "Featurebase",
+      icon: MessageQuestion,
+    },
+    measurement: {
+      key: "measurement",
+      tools: google?.measurementId ? "PostHog, Google Analytics" : "PostHog",
+      icon: Chart2,
+    },
+    ...(google?.adsId && {
+      marketing: {
+        key: "marketing",
+        tools: "Google Ads",
+        icon: MouseCircle,
+      },
+    }),
+  };
+}
 
 /** Preference center: opened from the banner or any Cookie settings trigger. */
 export function CookiePreferences({ link }: { link: ConsentLink }) {
@@ -121,12 +142,13 @@ function PreferencesForm({ link: Link }: { link: ConsentLink }) {
   const actions = dialog.orderedActions.filter(
     (action) => action === "accept" || action === "reject" || action === "save"
   );
+  const copyOf = categoryCopy();
 
   return (
     <>
       <ul className="divide-y rounded-lg border">
         {draft.displayedCategories.map((category) => {
-          const copy = CATEGORY_COPY[category];
+          const copy = copyOf[category];
           if (!copy) return null;
           return (
             <CategoryRow

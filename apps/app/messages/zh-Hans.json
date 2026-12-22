@@ -390,6 +390,7 @@
     "banner": {
       "title": "QRdx 的 Cookie",
       "description": "我们统计访问量时不使用 Cookie；PostHog 和反馈组件会等您同意后再启用。",
+      "descriptionWithGoogle": "我们不使用 Cookie 统计访问量；PostHog、Google 和反馈小组件会等您同意后再启用。",
       "privacyPolicy": "隐私政策"
     },
     "actions": {
@@ -418,6 +419,10 @@
       "measurement": {
         "title": "分析",
         "description": "统计哪些页面和功能被使用，帮助我们了解该改进什么。不使用 Cookie 的访问统计（Umami）无需此项即可运行。"
+      },
+      "marketing": {
+        "title": "营销",
+        "description": "当访客点击我们的广告后完成注册或购买时，会通知 Google Ads，让我们了解哪些广告有效。绝不会用于向您展示广告。"
       }
     },
     "settingsButton": "Cookie 设置"

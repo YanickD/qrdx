@@ -9,6 +9,7 @@ QRdx's browser-side analytics and cookie consent: the cookie banner and preferen
 | `track.ts` | Sends an event to Umami and (with consent) PostHog, after `privacy.ts` strips it; `trackOncePerPageview` sends one at most once per page view (an offer that re-renders counts once) |
 | `automation.ts` | `isLikelyAutomation`: whether the browser is driven by a script, so none of the tools load (see below) |
 | `privacy.ts` | PII guards for properties, URLs and titles; `registerUntrackedPaths` and `isUntrackedAnalyticsPath`; Do Not Track and Global Privacy Control |
+| `google-tag.ts` | Google's tag: Google Analytics 4 page views after the "Analytics" choice, Google Ads conversions (`trackAdsConversion`: sign-up, checkout, trial, purchase) after "Marketing". Nothing loads before a choice; ad personalisation is always denied, and Ads stays off under Do Not Track or Global Privacy Control |
 | `posthog.ts` | PostHog, loaded only after the "Analytics" choice, through the same-origin `/ingest` proxy (`@repo/next-config` rewrites it) |
 | `umami.ts` | Umami: cookieless, no consent needed, off under Do Not Track or Global Privacy Control |
 | `identity.ts` | Keeps PostHog in step with the Better Auth session (user id, never email), and sends `sign_up` / `sign_in` with the dialog they came from |
@@ -16,7 +17,7 @@ QRdx's browser-side analytics and cookie consent: the cookie banner and preferen
 | `analytics.tsx` | `<Analytics>`: the Umami script, pageviews on App Router navigations, identity |
 | `featurebase.tsx`, `featurebase-launcher.ts` | The Featurebase widget (after the "Functionality" choice) and the hook that moves its launcher aside |
 | `config.ts` | Where analytics may run (the app's own host; local development only with the debug switch; never in an automated browser), and the consent mirror cookie |
-| `keys.ts` | The public ids it reads: `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_UMAMI_WEBSITE_ID`, `NEXT_PUBLIC_UMAMI_SCRIPT_URL`, `NEXT_PUBLIC_FEATUREBASE_APP_ID` (the app's `env.ts` extends it) |
+| `keys.ts` | The public ids it reads: `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_UMAMI_WEBSITE_ID`, `NEXT_PUBLIC_UMAMI_SCRIPT_URL`, `NEXT_PUBLIC_FEATUREBASE_APP_ID`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_GOOGLE_ADS_ID` and the four `NEXT_PUBLIC_GOOGLE_ADS_*_LABEL`s (the app's `env.ts` extends it) |
 | `consent/*` | `<ConsentManager>` (banner, preferences, the tools above), `<CookieSettingsButton>`, the early banner script, the banner inset the editor's popovers keep clear of |
 
 ## Automated browsers

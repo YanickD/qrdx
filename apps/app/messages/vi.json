@@ -390,6 +390,7 @@
     "banner": {
       "title": "Cookie trên QRdx",
       "description": "Chúng tôi đếm lượt truy cập mà không dùng cookie; PostHog và tiện ích phản hồi sẽ chờ bạn đồng ý.",
+      "descriptionWithGoogle": "Chúng tôi đếm lượt truy cập mà không dùng cookie; PostHog, Google và tiện ích phản hồi sẽ chờ bạn đồng ý.",
       "privacyPolicy": "Chính sách quyền riêng tư"
     },
     "actions": {
@@ -418,6 +419,10 @@
       "measurement": {
         "title": "Phân tích",
         "description": "Đo lường những trang và tính năng nào được sử dụng, để chúng tôi biết cần cải thiện điều gì. Việc đếm lượt truy cập không dùng cookie (Umami) vẫn chạy mà không cần mục này."
+      },
+      "marketing": {
+        "title": "Tiếp thị",
+        "description": "Cho Google Ads biết khi một lượt truy cập từ quảng cáo của chúng tôi dẫn đến đăng ký hoặc mua hàng, để chúng tôi biết quảng cáo nào hiệu quả. Không bao giờ dùng để hiển thị quảng cáo cho bạn."
       }
     },
     "settingsButton": "Cài đặt cookie"

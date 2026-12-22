@@ -1,6 +1,6 @@
 "use client";
 
-import { track } from "@repo/analytics";
+import { track, trackAdsConversion } from "@repo/analytics";
 import { authClient } from "@repo/auth/client";
 import { toast } from "@repo/design-system";
 import { ModuleOrbit } from "@repo/design-system/components/loaders";
@@ -162,6 +162,7 @@ export function CheckoutButtons({
       const result = await startCheckout({ plan, interval, surface });
       if ("url" in result) {
         track("checkout_started", { plan, interval, surface });
+        trackAdsConversion("checkout");
         onNavigate?.();
         window.location.assign(result.url);
         return;

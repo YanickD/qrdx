@@ -390,6 +390,7 @@
     "banner": {
       "title": "Kuki di QRdx",
       "description": "Kami mengira lawatan tanpa kuki; PostHog dan widget maklum balas menunggu persetujuan anda.",
+      "descriptionWithGoogle": "Kami mengira lawatan tanpa kuki; PostHog, Google dan widget maklum balas menunggu persetujuan anda.",
       "privacyPolicy": "Dasar privasi"
     },
     "actions": {
@@ -418,6 +419,10 @@
       "measurement": {
         "title": "Analitik",
         "description": "Mengukur halaman dan ciri yang digunakan, supaya kami tahu apa yang perlu dipertingkatkan. Kiraan lawatan tanpa kuki (Umami) berjalan tanpanya."
+      },
+      "marketing": {
+        "title": "Pemasaran",
+        "description": "Memberitahu Google Ads apabila lawatan daripada salah satu iklan kami berakhir dengan pendaftaran atau pembelian, supaya kami tahu iklan mana yang berkesan. Tidak pernah digunakan untuk menunjukkan iklan kepada anda."
       }
     },
     "settingsButton": "Tetapan kuki"
