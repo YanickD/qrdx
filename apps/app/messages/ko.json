@@ -1006,6 +1006,24 @@
       "opening": "감사합니다. 페이지를 여는 중…",
       "locating": "위치를 가져오는 중…"
     },
+    "ageGate": {
+      "noticeTitle": "Before you continue",
+      "ageTitle": "Are you {age, number} or older?",
+      "ageIntro": "You need to be {age, number} or older to open this.",
+      "question": "Are you {age, number} or older?",
+      "yes": "Yes, I'm {age, number} or older",
+      "no": "No",
+      "birthDate": "Date of birth",
+      "birthDateHint": "Your age is worked out on this device. Your date of birth isn't sent or saved.",
+      "birthDateInvalid": "Enter your date of birth.",
+      "continue": "Continue",
+      "leave": "Leave",
+      "agree": "I agree",
+      "agreeMissing": "Tick the box to continue.",
+      "tooManyAttempts": "Too many attempts. Please wait a minute and try again.",
+      "unavailableTitle": "This content isn't available",
+      "unavailableMessage": "The owner of this QR code limits who can open it."
+    },
     "hosted": {
       "notFoundTitle": "페이지를 찾을 수 없어요",
       "notFoundMessage": "이 링크는 페이지로 연결되지 않아요. 소유자가 삭제했거나 링크가 잘못 입력되었을 수 있어요.",

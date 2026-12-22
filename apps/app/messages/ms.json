@@ -1006,6 +1006,24 @@
       "opening": "Terima kasih. Membuka halaman…",
       "locating": "Mendapatkan lokasi anda…"
     },
+    "ageGate": {
+      "noticeTitle": "Before you continue",
+      "ageTitle": "Are you {age, number} or older?",
+      "ageIntro": "You need to be {age, number} or older to open this.",
+      "question": "Are you {age, number} or older?",
+      "yes": "Yes, I'm {age, number} or older",
+      "no": "No",
+      "birthDate": "Date of birth",
+      "birthDateHint": "Your age is worked out on this device. Your date of birth isn't sent or saved.",
+      "birthDateInvalid": "Enter your date of birth.",
+      "continue": "Continue",
+      "leave": "Leave",
+      "agree": "I agree",
+      "agreeMissing": "Tick the box to continue.",
+      "tooManyAttempts": "Too many attempts. Please wait a minute and try again.",
+      "unavailableTitle": "This content isn't available",
+      "unavailableMessage": "The owner of this QR code limits who can open it."
+    },
     "hosted": {
       "notFoundTitle": "Halaman tidak ditemui",
       "notFoundMessage": "Pautan ini tidak membawa ke mana-mana halaman. Pemiliknya mungkin telah mengalihkannya, atau pautan itu tersalah taip.",

@@ -299,7 +299,7 @@ export function AgeGatePanel({
             onChange={(value) => set("ageOn", value)}
           />
           {draft.ageOn && (
-            <div className="space-y-4 border-l pl-4">
+            <div className="space-y-4 border-s ps-4">
               <Field
                 hint={t("minimumHint", {
                   min: AGE_GATE_MIN_AGE,
@@ -387,7 +387,7 @@ export function AgeGatePanel({
             onChange={(value) => set("noticeOn", value)}
           />
           {draft.noticeOn && (
-            <div className="space-y-4 border-l pl-4">
+            <div className="space-y-4 border-s ps-4">
               <Field id="age-gate-title" label={t("noticeTitle")}>
                 <Input
                   disabled={disabled}
