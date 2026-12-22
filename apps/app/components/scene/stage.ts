@@ -7,8 +7,20 @@ import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { BACKDROP_LOOKS } from "./backdrops";
-import type { BackdropId, LightId, SkyId } from "./catalog";
+import {
+  type BackdropId,
+  LIGHT_BACKDROPS,
+  type LightId,
+  type SkyId,
+} from "./catalog";
 import { createSky, createSnowfall, type Effect } from "./effects";
+import {
+  ISLAND_BACKDROP_MIX,
+  ISLAND_BACKDROP_SKIES,
+  ISLAND_LIGHTS,
+  ISLAND_VIEW,
+  type IslandSkyColours,
+} from "./island-sky";
 import { LIGHT_PRESETS } from "./lights";
 import { getSceneMatrix, QUIET_ZONE } from "./matrix";
 import { mergeByMaterial } from "./merge";
@@ -161,7 +173,40 @@ export interface Stage {
 export interface StageOptions extends StageContent {
   /** False for reduced motion: no falling snow, smoke, twinkle or blur */
   motion?: boolean;
+  /**
+   * How much a sky island draws (islandQuality): "high" is everything,
+   * "low" (phones, few cores) has no ambient occlusion, no bloom, a smaller
+   * shadow map, half the clouds and a lower pixel ratio. "auto" decides.
+   */
+  quality?: "auto" | IslandQuality;
 }
+
+export type IslandQuality = "high" | "low";
+
+/**
+ * The island tier for this device: low on a touch screen with a dense
+ * display (a phone or tablet) and on four cores or fewer, else high.
+ */
+export function islandQuality(): IslandQuality {
+  if (typeof navigator === "undefined" || typeof window === "undefined") {
+    return "high";
+  }
+  const cores = navigator.hardwareConcurrency || 8;
+  const coarse =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(pointer: coarse)").matches;
+  const dense = (window.devicePixelRatio || 1) >= 2;
+  return cores <= 4 || (coarse && dense) ? "low" : "high";
+}
+
+/** Per island tier: the shadow map, the most pixels per CSS pixel, the cloud sea. */
+const ISLAND_TIERS: Record<
+  IslandQuality,
+  { clouds: number; detail: number; pixelRatio: number; shadow: number }
+> = {
+  high: { clouds: 1, detail: 3, pixelRatio: MAX_PIXEL_RATIO, shadow: 4096 },
+  low: { clouds: 0.5, detail: 2, pixelRatio: 1.5, shadow: 2048 },
+};
 
 /** A soft 9-tap blur, `uAmount` texels wide (0 draws the frame as it is). */
 const SWING_BLUR = {
@@ -287,6 +332,89 @@ const FINISH = {
     }
   `,
 };
+
+/**
+ * A sky island's focus blur (a miniature's look): one direction of a
+ * blur that grows with the distance from a band across the frame
+ * (`focus`, `band`, in the frame's height from its foot), `amount` texels
+ * a step at its widest.
+ */
+const TILT_BLUR = {
+  uniforms: {
+    tDiffuse: { value: null },
+    amount: { value: 0 },
+    band: { value: 0.2 },
+    dir: { value: new THREE.Vector2(1 / 1024, 0) },
+    focus: { value: 0.47 },
+  },
+  vertexShader: /* glsl */ `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: /* glsl */ `
+    uniform sampler2D tDiffuse;
+    uniform vec2 dir;
+    uniform float amount;
+    uniform float focus;
+    uniform float band;
+    varying vec2 vUv;
+    void main() {
+      float d = max(0.0, abs(vUv.y - focus) - band);
+      vec2 st = dir * amount * d * 8.0;
+      vec4 s = texture2D(tDiffuse, vUv) * 0.1633;
+      s += (texture2D(tDiffuse, vUv + st) + texture2D(tDiffuse, vUv - st)) * 0.1531;
+      s += (texture2D(tDiffuse, vUv + 2.0 * st) + texture2D(tDiffuse, vUv - 2.0 * st)) * 0.12245;
+      s += (texture2D(tDiffuse, vUv + 3.0 * st) + texture2D(tDiffuse, vUv - 3.0 * st)) * 0.0918;
+      s += (texture2D(tDiffuse, vUv + 4.0 * st) + texture2D(tDiffuse, vUv - 4.0 * st)) * 0.051;
+      gl_FragColor = s;
+    }
+  `,
+};
+
+/**
+ * A sky island's sky: a sphere round the camera, overhead to horizon to
+ * below in a gradient, the sun's glow, and stars at night.
+ */
+const ISLAND_SKY_VERTEX = /* glsl */ `
+  varying vec3 vDir;
+  void main() {
+    vDir = normalize(position);
+    vec4 p = modelViewMatrix * vec4(position, 1.0);
+    gl_Position = projectionMatrix * p;
+    gl_Position.z = gl_Position.w * 0.9999;
+  }
+`;
+const ISLAND_SKY_FRAGMENT = /* glsl */ `
+  uniform vec3 uTop;
+  uniform vec3 uMid;
+  uniform vec3 uHorizon;
+  uniform vec3 uBelow;
+  uniform vec3 uSun;
+  uniform vec3 uSunDir;
+  uniform float uNight;
+  varying vec3 vDir;
+  float hash(vec3 p) {
+    return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+  }
+  void main() {
+    vec3 d = normalize(vDir);
+    float y = d.y;
+    vec3 c = y > 0.0
+      ? mix(uHorizon, mix(uMid, uTop, smoothstep(0.12, 0.6, y)), smoothstep(0.0, 0.1, y))
+      : mix(uHorizon, uBelow, smoothstep(0.0, 0.3, -y));
+    float s = max(dot(d, normalize(uSunDir)), 0.0);
+    c += uSun * (pow(s, 60.0) * 0.9 + pow(s, 6.0) * 0.18) * (1.0 - uNight * 0.6);
+    if (uNight > 0.0 && y > 0.02) {
+      vec3 q = floor(d * 380.0);
+      float star = step(0.9965, hash(q));
+      c += vec3(star) * smoothstep(0.02, 0.3, y) * 0.9 * uNight;
+    }
+    gl_FragColor = vec4(c, 1.0);
+  }
+`;
 
 /**
  * The studio wall, drawn first and behind everything: a radial gradient
@@ -420,6 +548,12 @@ interface Content {
   reach: number;
   /** Modules across the code */
   size: number;
+  /** A sky island's own: its top's span and the cloud sea under it */
+  island?: {
+    clouds: THREE.InstancedMesh;
+    /** The code and its quiet zone, in modules across */
+    span: number;
+  };
 }
 
 const contentKey = ({ choice, link, scene }: StageContent, motion: boolean) =>
@@ -428,14 +562,16 @@ const contentKey = ({ choice, link, scene }: StageContent, motion: boolean) =>
 function buildContent(
   { choice, link, scene: definition }: StageContent,
   motion: boolean,
+  quality: IslandQuality = "high",
 ): Content {
   const matrix = getSceneMatrix(link);
   const rand = createRandom(seedFrom(`${definition.id}:${link}`));
   const blocks = partitionDark(matrix.dark, definition.limits, rand);
   const half = matrix.size / 2 + QUIET_ZONE;
   const hero = definition.hero;
+  const isIsland = definition.island !== undefined;
   const group = new THREE.Group();
-  if (!hero) {
+  if (!(hero || isIsland)) {
     group.add(createGround(definition.ground, half));
     if (definition.bed !== undefined) {
       group.add(createBed(matrix.dark, definition.bed));
@@ -453,9 +589,17 @@ function buildContent(
     rand,
     size: matrix.size,
   });
-  // Many small parts draw as one mesh per material
-  const parts = hero ? mergeByMaterial(built) : built;
+  // Many small parts draw as one mesh per material (an island's kit
+  // merges its own)
+  const parts = hero && !isIsland ? mergeByMaterial(built) : built;
   group.add(parts);
+  let island: Content["island"];
+  if (isIsland) {
+    const span = matrix.size + 2 * QUIET_ZONE;
+    const clouds = createCloudSea(span, ISLAND_TIERS[quality]);
+    group.add(clouds);
+    island = { clouds, span };
+  }
   const effects: Effect[] = [
     ...((parts.userData.effects as Effect[] | undefined) ?? []),
   ];
@@ -482,7 +626,10 @@ function buildContent(
     blocks: blocks.length,
     definition,
     effects,
-    faceRadius: (parts.userData.faceRadius as number | undefined) ?? half,
+    faceRadius: island
+      ? island.span / 2 / ISLAND_VIEW.fit[1]
+      : ((parts.userData.faceRadius as number | undefined) ?? half),
+    island,
     floorY: Number.isFinite(bounds.min.y) ? bounds.min.y : 0,
     footprint: parts.userData.footprint as Content["footprint"],
     frame: choice?.frame ?? "",
@@ -493,7 +640,7 @@ function buildContent(
     layers: parts.userData.layers as Content["layers"],
     link,
     onFrame: parts.userData.onFrame as Content["onFrame"],
-    quiet: hero ? QUIET : QUIET_ZONE,
+    quiet: hero && !isIsland ? QUIET : QUIET_ZONE,
     onTurn: parts.userData.onTurn as Content["onTurn"],
     reach,
     size: matrix.size,
@@ -542,8 +689,16 @@ let stageCount = 0;
 
 export function createStage(
   canvas: HTMLCanvasElement,
-  { choice: firstChoice, link, motion = true, scene: definition }: StageOptions,
+  {
+    choice: firstChoice,
+    link,
+    motion = true,
+    quality: askedQuality = "auto",
+    scene: definition,
+  }: StageOptions,
 ): Stage {
+  const quality = askedQuality === "auto" ? islandQuality() : askedQuality;
+  const tier = ISLAND_TIERS[quality];
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: false,
@@ -581,6 +736,11 @@ export function createStage(
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.025;
   scene.add(sun, sun.target);
+  // A sky island's cool light from the side away from the sun (off otherwise)
+  const fill = new THREE.DirectionalLight(0xff_ff_ff, 0);
+  scene.add(fill);
+  // A sky island's haze far off (no fog otherwise)
+  const islandFog = new THREE.Fog(0xff_ff_ff, 100, 400);
 
   // The studio: its wall in a scene of its own, drawn first; its floor
   // under the tile, in the scene, so the tile stands on it
@@ -608,6 +768,30 @@ export function createStage(
   wall.frustumCulled = false;
   studio.add(wall);
   const studioCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  // A sky island's sky, drawn in place of the studio wall, from the view
+  const skyScene = new THREE.Scene();
+  const skyUniforms = {
+    uTop: { value: new THREE.Color() },
+    uMid: { value: new THREE.Color() },
+    uHorizon: { value: new THREE.Color() },
+    uBelow: { value: new THREE.Color() },
+    uSun: { value: new THREE.Color() },
+    uSunDir: { value: new THREE.Vector3(0, 1, 0) },
+    uNight: { value: 0 },
+  };
+  const skySphere = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 48, 24),
+    new THREE.ShaderMaterial({
+      uniforms: skyUniforms,
+      vertexShader: ISLAND_SKY_VERTEX,
+      fragmentShader: ISLAND_SKY_FRAGMENT,
+      side: THREE.BackSide,
+      depthTest: false,
+      depthWrite: false,
+    }),
+  );
+  skySphere.frustumCulled = false;
+  skyScene.add(skySphere);
   const floorUniforms = {
     uFloor: { value: new THREE.Color() },
     uGlow: { value: new THREE.Color() },
@@ -634,7 +818,9 @@ export function createStage(
     samples: 4,
   });
   const composer = new EffectComposer(renderer, target);
-  composer.addPass(new RenderPass(studio, studioCamera));
+  // The studio wall, or a sky island's sky
+  const backdropPass = new RenderPass(studio, studioCamera);
+  composer.addPass(backdropPass);
   const renderPass = new RenderPass(scene, camera);
   renderPass.clear = false;
   composer.addPass(renderPass);
@@ -648,6 +834,19 @@ export function createStage(
     1, 0.55, 0.22, 0.06, 0.015,
   ];
   composer.addPass(bloom);
+  const tightBloom = [1, 0.55, 0.22, 0.06, 0.015];
+  // A sky island's bloom is the pass's own, wide and soft
+  const softBloom = [1, 0.8, 0.6, 0.4, 0.2];
+  // A sky island's focus blur: across, then down (off otherwise)
+  const tilt = [new THREE.Vector2(1, 0), new THREE.Vector2(0, 1)].map(
+    (direction) => {
+      const pass = new ShaderPass(TILT_BLUR);
+      pass.uniforms.dir.value = direction;
+      pass.enabled = false;
+      composer.addPass(pass);
+      return pass;
+    },
+  );
   // A soft blur in the middle of a turn (none at rest; off with reduced
   // motion), so the swing reads as motion and lands crisp
   let blur: ShaderPass | null = null;
@@ -782,7 +981,7 @@ export function createStage(
       disposeObject(skyEffect.object);
       skyEffect = null;
     }
-    if (!(motion && current) || sky === "none" || calm()) {
+    if (!(motion && current) || sky === "none" || calm() || current.island) {
       return;
     }
     skyEffect = createSky(sky, {
@@ -799,9 +998,175 @@ export function createStage(
         : current.effects
       : [];
 
+  /** The time the frame being drawn shows, in seconds (a sky island's idle drift reads it) */
+  let clock = 0;
+  const islandSun = new THREE.Vector3();
+  const colourA = new THREE.Color();
+  const colourB = new THREE.Color();
+  /** Two hex colours, `k` of the way from one to the other, into `out` */
+  const mixHex = (out: THREE.Color, a: number, b: number, k: number) =>
+    out.setHex(a).lerp(colourB.setHex(b), k);
+
+  /** A sky island's light and sky for the chosen light and backdrop (in place). */
+  const applyIslandLook = () => {
+    const look = ISLAND_LIGHTS[options.light];
+    const own = LIGHT_BACKDROPS[options.light] === options.backdrop;
+    const backdrop = ISLAND_BACKDROP_SKIES[options.backdrop];
+    // A light's own backdrop leaves its sky; another tints it, less at night
+    const k = own ? 0 : ISLAND_BACKDROP_MIX * (look.night ? 0.6 : 1);
+    for (const key of ["top", "mid", "horizon", "below", "sun"] as const) {
+      const uniform = {
+        top: skyUniforms.uTop,
+        mid: skyUniforms.uMid,
+        horizon: skyUniforms.uHorizon,
+        below: skyUniforms.uBelow,
+        sun: skyUniforms.uSun,
+      }[key];
+      mixHex(
+        uniform.value,
+        look.sky[key as keyof IslandSkyColours],
+        backdrop[key],
+        k,
+      );
+    }
+    skyUniforms.uNight.value = Math.max(look.night, backdrop.stars * k);
+    mixHex(islandFog.color, look.fog, backdrop.horizon, k);
+    hemisphere.color.setHex(look.hemisphere.sky);
+    hemisphere.groundColor.setHex(look.hemisphere.ground);
+    fill.color.setHex(look.fill.colour);
+    bloom.threshold = look.bloom.threshold;
+    bloom.radius = look.bloom.radius;
+    sun.shadow.radius = 1;
+    const clouds = current?.island?.clouds.material as
+      | THREE.MeshStandardMaterial
+      | undefined;
+    if (clouds) {
+      mixHex(clouds.color, look.cloud.colour, backdrop.below, k * 0.5);
+      clouds.emissive.setHex(look.cloud.emissive);
+      clouds.emissiveIntensity = look.cloud.emissiveIntensity;
+    }
+  };
+
+  /**
+   * A sky island's view at the turn: only the camera moves (and the sun,
+   * the sky light and the camera's exposure with it, and the post effects
+   * fade). From a low angle at golden hour it rises to straight above, its
+   * field of view narrowing to almost none, the sun climbing overhead and
+   * whitening so no shadow lies on a pale square, the exposure opening.
+   */
+  const applyIslandTurn = (content: Content, span: number) => {
+    const t = turn;
+    const place = placeOf();
+    const { aspect } = place;
+    const look = ISLAND_LIGHTS[options.light];
+    const view = ISLAND_VIEW;
+    const fade = 1 - t;
+    // With motion, the view drifts a little while it's at an angle
+    const drift = motion ? fade : 0;
+    const pitch = lerp(view.pitch[0], view.pitch[1], t);
+    const yaw =
+      lerp(view.yaw[0], view.yaw[1], t) + drift * 4 * Math.sin(clock * 0.18);
+    const fov = Math.exp(
+      lerp(Math.log(view.fov[0]), Math.log(view.fov[1]), t),
+    );
+    const radius =
+      (span * lerp(view.span[0], view.span[1], t)) /
+      lerp(view.fit[0], view.fit[1], t) /
+      2;
+    const tanV = Math.tan((fov / 2) * DEG);
+    const distance = radius / Math.min(tanV, tanV * aspect);
+    camera.fov = fov;
+    camera.aspect = aspect;
+    camera.rotation.set(-pitch * DEG, yaw * DEG, 0, "YXZ");
+    const ahead = new THREE.Vector3(0, 0, -1).applyEuler(camera.rotation);
+    const aimAt = new THREE.Vector3(
+      0,
+      lerp(view.targetY * span, 0, t) + drift * 0.4 * Math.sin(clock * 0.3),
+      0,
+    );
+    camera.position.copy(aimAt).addScaledVector(ahead, -distance);
+    camera.near = Math.max(0.1, distance - span * 9);
+    camera.far = distance + span * 12;
+    camera.updateProjectionMatrix();
+    // The lens shift: the island sits lower in its frame at an angle
+    aim(camera, { ...place, ty: place.ty - 2 * view.shift * fade * place.sy });
+    if (t >= 0.999) {
+      const w = aspect >= 1 ? radius * aspect : radius;
+      const h = aspect >= 1 ? radius : radius / aspect;
+      Object.assign(flat, { left: -w, right: w, top: h, bottom: -h });
+      flat.near = camera.near;
+      flat.far = camera.far;
+      flat.position.copy(camera.position);
+      flat.quaternion.copy(camera.quaternion);
+      flat.updateProjectionMatrix();
+      aim(flat, place);
+      eye = flat;
+    } else {
+      eye = camera;
+    }
+    renderPass.camera = eye;
+    backdropPass.camera = eye;
+    skySphere.position.copy(camera.position);
+    skySphere.scale.setScalar(camera.far * 0.9);
+    islandFog.near = distance + span * 0.6;
+    islandFog.far = distance + span * 7;
+    // The sun climbs overhead and whitens as the view rises
+    const elevation = lerp(look.sun.elevation, 89.4, t) * DEG;
+    const azimuth = lerp(look.sun.azimuth, 0, t) * DEG;
+    islandSun.set(
+      Math.cos(elevation) * Math.sin(azimuth),
+      Math.sin(elevation),
+      Math.cos(elevation) * Math.cos(azimuth),
+    );
+    skyUniforms.uSunDir.value.copy(islandSun);
+    sun.position.copy(islandSun).multiplyScalar(span * 3);
+    sun.target.position.set(0, 0, 0);
+    fill.position
+      .set(-islandSun.x, 0.6, -islandSun.z)
+      .multiplyScalar(span * 3);
+    fill.intensity = look.fill.intensity;
+    sun.color.copy(
+      colourA.setHex(look.sun.colour[0]).lerp(colourB.setHex(look.sun.colour[1]), t),
+    );
+    sun.intensity = lerp(look.sun.intensity[0], look.sun.intensity[1], t);
+    hemisphere.intensity = lerp(
+      look.hemisphere.intensity[0],
+      look.hemisphere.intensity[1],
+      t,
+    );
+    scene.environmentIntensity = 0;
+    renderer.toneMappingExposure = lerp(look.exposure[0], look.exposure[1], t);
+    // Ambient occlusion, bloom and the focus blur fade to nothing faced
+    ao.blendIntensity = quality === "high" ? fade : 0;
+    ao.enabled = ao.blendIntensity > 0.01;
+    bloom.strength = quality === "high" ? look.bloom.strength * fade : 0;
+    bloom.enabled = bloom.strength > 0.001;
+    const texel = [
+      1 / Math.max(1, viewport.width * pixelRatio),
+      1 / Math.max(1, viewport.height * pixelRatio),
+    ] as const;
+    const centre = (place.ty + 1) / 2;
+    for (const [i, pass] of tilt.entries()) {
+      pass.uniforms.amount.value = fade * pixelRatio;
+      pass.uniforms.dir.value.set(i === 0 ? texel[0] : 0, i === 0 ? 0 : texel[1]);
+      pass.uniforms.focus.value = centre - 0.03 * place.sy;
+      pass.uniforms.band.value = view.focusBand * place.sy;
+      pass.enabled = fade > 0.01;
+    }
+    if (blur) blur.enabled = false;
+    for (const pass of strongBlur) pass.enabled = false;
+    finish.uniforms.uLift.value = FACED_LIFT * smooth(0.6, 1, t);
+    content.onTurn?.(t, content.layers);
+  };
+
   const applyTurn = () => {
     if (!current) return;
     const content = current;
+    if (content.island) {
+      applyIslandTurn(content, content.island.span);
+      return;
+    }
+    for (const pass of tilt) pass.enabled = false;
     const { definition: shown, angledView, faceRadius, reach } = content;
     const hero = shown.hero;
     const t = turn;
@@ -901,6 +1266,8 @@ export function createStage(
     // The sun climbs overhead, so no shadow falls on a light module
     const elevation =
       lerp(hero ? preset.sun.elevation : shown.sun.elevation, 90, t) * DEG;
+    renderer.toneMappingExposure = preset.exposure;
+    fill.intensity = 0;
     if (hero) {
       // The mood eases into a top light bright enough to read the code
       const k = smooth(0.2, 0.95, t);
@@ -1016,8 +1383,21 @@ export function createStage(
     finish.uniforms.uMix.value = mix;
   };
 
+  /** The most pixels per CSS pixel for what's on the stage (a sky island's tier may draw fewer) */
+  const ratioCap = () =>
+    Math.min(
+      window.devicePixelRatio || 1,
+      current?.island ? tier.pixelRatio : MAX_PIXEL_RATIO,
+    );
+  const setShadowSize = (size: number) => {
+    if (sun.shadow.mapSize.x === size) return;
+    sun.shadow.mapSize.set(size, size);
+    sun.shadow.map?.dispose();
+    sun.shadow.map = null;
+  };
+
   const resize = () => {
-    pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
+    pixelRatio = ratioCap();
     setSize(
       Math.max(1, canvas.clientWidth),
       Math.max(1, canvas.clientHeight),
@@ -1027,6 +1407,13 @@ export function createStage(
   };
 
   const tick = (time: number) => {
+    clock = time;
+    const island = current?.island;
+    if (island) {
+      // The cloud sea turns slowly, and the view drifts while at an angle
+      island.clouds.rotation.y = motion ? time * 0.006 : 0;
+      if (motion && turn < 0.999) applyTurn();
+    }
     if (motion) {
       current?.onFrame?.(time);
     }
@@ -1045,7 +1432,29 @@ export function createStage(
     current = content;
     scene.add(content.group);
     const hero = content.definition.hero;
-    if (hero?.ao) {
+    const island = content.island;
+    wall.visible = !island;
+    floor.visible = !island;
+    backdropPass.scene = island ? skyScene : studio;
+    backdropPass.camera = island ? camera : studioCamera;
+    scene.fog = island ? islandFog : null;
+    bloom.compositeMaterial.uniforms.bloomFactors.value = island
+      ? softBloom
+      : tightBloom;
+    setShadowSize(island ? tier.shadow : 2048);
+    if (ratioCap() !== pixelRatio) {
+      pixelRatio = ratioCap();
+      setSize(viewport.width, viewport.height, pixelRatio);
+    }
+    if (island) {
+      ao.updateGtaoMaterial({
+        radius: 0.9,
+        distanceExponent: 1.4,
+        thickness: 1.2,
+        scale: 1.1,
+        samples: 16,
+      });
+    } else if (hero?.ao) {
       ao.updateGtaoMaterial({
         radius: hero.ao.radius,
         distanceExponent: 1.6,
@@ -1054,13 +1463,15 @@ export function createStage(
         samples: 12,
       });
     }
+    // A sky island's shadows reach its rocks and balloons and the clouds below
+    const shadowHalf = island ? island.span * 1.6 : content.reach * 1.05;
     Object.assign(sun.shadow.camera, {
-      left: -content.reach * 1.05,
-      right: content.reach * 1.05,
-      top: content.reach * 1.05,
-      bottom: -content.reach * 1.05,
+      left: -shadowHalf,
+      right: shadowHalf,
+      top: shadowHalf,
+      bottom: -shadowHalf,
       near: 1,
-      far: 260,
+      far: island ? island.span * 8 : 260,
     });
     sun.shadow.camera.updateProjectionMatrix();
     // The floor just under the tile, wide enough to fade out before its edge
@@ -1070,6 +1481,7 @@ export function createStage(
     choosePreset();
     applyPreset();
     applyBackdrop();
+    if (island) applyIslandLook();
     content.applyOptions?.({ colour: options.colour, light: options.light });
     setSky(options.sky);
     scaleEffects(viewport.height * pixelRatio);
@@ -1114,7 +1526,7 @@ export function createStage(
       if (!next) break;
       const key = contentKey(next, motion);
       if (cache.has(key)) continue;
-      const content = buildContent(next, motion);
+      const content = buildContent(next, motion, quality);
       cache.set(key, content);
       await compile(content);
       evict();
@@ -1128,6 +1540,7 @@ export function createStage(
     const first = buildContent(
       { choice: firstChoice, link, scene: definition },
       motion,
+      quality,
     );
     cache.set(first.key, first);
     swapTo(first);
@@ -1152,7 +1565,10 @@ export function createStage(
       return calm();
     },
     get turnSeconds() {
-      return current?.definition.hero?.turnSeconds;
+      return (
+        current?.definition.island?.turnSeconds ??
+        current?.definition.hero?.turnSeconds
+      );
     },
     snapshot(width, height, time = 0, at?: number) {
       const previous = { ...viewport };
@@ -1237,6 +1653,7 @@ export function createStage(
       choosePreset();
       applyPreset();
       applyBackdrop();
+      if (current?.island) applyIslandLook();
       current?.applyOptions?.({
         colour: options.colour,
         light: options.light,
@@ -1260,7 +1677,7 @@ export function createStage(
         // The old scene stays on screen; the new one builds when the page is idle
         await whenIdle();
         if (disposed || id !== wanted) return false;
-        const content = buildContent(next, motion);
+        const content = buildContent(next, motion, quality);
         cache.set(key, content);
         await compile(content);
         if (disposed) return false;
@@ -1320,6 +1737,7 @@ export function createStage(
       cache.clear();
       current = null;
       disposeObject(studio);
+      disposeObject(skyScene);
       disposeObject(floor);
       scene.environment?.dispose();
       pmrem.dispose();
@@ -1436,4 +1854,73 @@ function createBed(
   bed.position.y = 0.004;
   bed.receiveShadow = true;
   return bed;
+}
+
+/**
+ * The sea of clouds under a sky island: puffy clusters of round puffs,
+ * flat-bottomed and round on top, near and far, one instanced mesh. Seeded
+ * from the island's size, so the same code always gets the same sky.
+ */
+function createCloudSea(
+  span: number,
+  tier: { clouds: number; detail: number },
+): THREE.InstancedMesh {
+  const rand = createRandom(seedFrom(`clouds:${span}`));
+  const range = (a: number, b: number) => a + (b - a) * rand();
+  const grow = Math.sqrt(span / 37);
+  const seaY = -span * 1.05;
+  const puffs: [number, number, number, number][] = [];
+  const cloud = (x: number, y: number, z: number, size: number) => {
+    const n = 5 + Math.floor(rand() * 5);
+    for (let i = 0; i < n; i++) {
+      const a = rand() * Math.PI * 2;
+      const d = Math.sqrt(rand()) * size * 1.3;
+      const r = size * range(0.45, 0.9) * (1 - d / (size * 2.2));
+      puffs.push([
+        x + Math.cos(a) * d,
+        y + r * range(0.1, 0.45),
+        z + Math.sin(a) * d,
+        r,
+      ]);
+    }
+  };
+  const near = Math.round(300 * tier.clouds);
+  const far = Math.round(40 * tier.clouds);
+  for (let i = 0; i < near; i++) {
+    const a = rand() * Math.PI * 2;
+    const rad = Math.sqrt(rand()) * span * 3.8;
+    cloud(
+      Math.cos(a) * rad,
+      seaY + range(-1.5, 1.5) * grow,
+      Math.sin(a) * rad,
+      range(3, 7) * grow,
+    );
+  }
+  for (let i = 0; i < far; i++) {
+    const a = rand() * Math.PI * 2;
+    const rad = range(span * 3.4, span * 5.5);
+    cloud(
+      Math.cos(a) * rad,
+      seaY + range(2, 14) * grow,
+      Math.sin(a) * rad,
+      range(8, 16) * grow,
+    );
+  }
+  const mesh = new THREE.InstancedMesh(
+    new THREE.IcosahedronGeometry(1, tier.detail),
+    new THREE.MeshStandardMaterial({ color: 0xff_ff_ff, roughness: 1 }),
+    puffs.length,
+  );
+  const matrix = new THREE.Matrix4();
+  const at = new THREE.Vector3();
+  const scale = new THREE.Vector3();
+  const turn = new THREE.Quaternion();
+  for (const [i, [x, y, z, r]] of puffs.entries()) {
+    matrix.compose(at.set(x, y, z), turn, scale.set(r * 1.15, r * 0.82, r * 1.15));
+    mesh.setMatrixAt(i, matrix);
+  }
+  mesh.receiveShadow = true;
+  mesh.frustumCulled = false;
+  mesh.userData.offCode = true;
+  return mesh;
 }

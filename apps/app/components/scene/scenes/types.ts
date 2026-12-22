@@ -101,6 +101,19 @@ export interface SceneDefinition {
   };
   /** Hemisphere light: sky and bounce colours, intensity */
   hemisphere: { bounce: number; intensity: number; sky: number };
+  /**
+   * A sky island (island-kit.ts): the code is the island's top, with a
+   * quiet zone of 4 modules, and the stage draws it in its island mode
+   * (island-sky.ts): a sky sphere and a sea of clouds for the light and
+   * backdrop, a camera that rises from a low angle to straight above
+   * (the only thing the turn moves), and focus blur, ambient occlusion and
+   * bloom that fade out as it faces you. tests/scene/island.test.ts
+   * checks the island rule.
+   */
+  island?: {
+    /** A full turn in seconds */
+    turnSeconds: number;
+  };
   id: string;
   limits: BlockLimits;
   /** How many flakes fall at an angle (0 for none) */
