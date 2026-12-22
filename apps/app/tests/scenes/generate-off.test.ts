@@ -145,11 +145,12 @@ describe("availability", () => {
   });
 
   it("offers it on no deployment, whatever its variables say", () => {
-    for (const env of [
+    const envs: Record<string, string>[] = [
       { AI_GATEWAY_API_KEY: "x" },
       { AI_GATEWAY_API_KEY: "x", SCENE_GENERATE_ENABLED: "1" },
       { AI_GATEWAY_API_KEY: "x", SCENE_GENERATE_ENABLED: "true" },
-    ]) {
+    ];
+    for (const env of envs) {
       const features = availability.computeFeatures(
         ctx(env) as Parameters<typeof availability.computeFeatures>[0],
       );
