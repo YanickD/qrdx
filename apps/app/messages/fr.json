@@ -308,7 +308,7 @@
       "playground": "Générateur de QR code",
       "dynamicCodes": "QR codes dynamiques",
       "aiArt": "QR art par IA",
-      "qrScenes": "Scènes QR 3D",
+      "qrScenes": "QR Sekai",
       "aiThemes": "Thèmes IA",
       "barcode": "Codes-barres",
       "bulk": "Générateur en masse",
@@ -1590,9 +1590,9 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "Scènes QR code en 3D",
+    "metaTitle": "QR Sekai : scènes de QR code en 3D",
     "metaDescription": "Collez un lien et choisissez une scène 3D. Tournez-la face à vous et elle s’aligne en un QR code fonctionnel pour votre lien. Gratuit, sans compte, et rien n’est stocké.",
-    "title": "Scènes QR code en 3D",
+    "title": "QR Sekai",
     "scenes": {
       "village": {
         "name": "Village perché",
@@ -12404,7 +12404,7 @@
       "footer": "Gratuit · Open source · Sans compte ni clé API"
     },
     "qrScenes": {
-      "label": "Scènes QR",
+      "label": "QR Sekai",
       "title": "Une scène 3D qui se transforme en votre QR code",
       "description": "Collez un lien, choisissez une scène et tournez-la face à vous : ses éléments s’alignent pour former un QR code fonctionnel.",
       "footer": "Gratuit · Sans compte · Rien n’est stocké"

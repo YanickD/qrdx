@@ -308,7 +308,7 @@
       "playground": "二维码生成器",
       "dynamicCodes": "动态二维码",
       "aiArt": "AI 二维码艺术",
-      "qrScenes": "3D 二维码场景",
+      "qrScenes": "QR Sekai",
       "aiThemes": "AI 主题",
       "barcode": "条形码",
       "bulk": "批量生成器",
@@ -1590,9 +1590,9 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "3D 二维码场景",
+    "metaTitle": "QR Sekai：3D 二维码场景",
     "metaDescription": "粘贴链接，选择一个 3D 场景。把它转到正对你的角度，场景就会排列成一个可用的二维码，指向你的链接。免费，无需账号，不会存储任何内容。",
-    "title": "3D 二维码场景",
+    "title": "QR Sekai",
     "scenes": {
       "village": {
         "name": "山丘村庄",
@@ -12404,7 +12404,7 @@
       "footer": "免费 · 开源 · 无需账户或 API 密钥"
     },
     "qrScenes": {
-      "label": "二维码场景",
+      "label": "QR Sekai",
       "title": "能变成你的二维码的 3D 场景",
       "description": "粘贴链接，选择一个场景，把它转向自己：各个部分会对齐，组成一个可用的二维码。",
       "footer": "免费 · 无需账号 · 不存储任何内容"

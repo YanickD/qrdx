@@ -308,7 +308,7 @@
       "playground": "QR-codegenerator",
       "dynamicCodes": "Dynamische QR-codes",
       "aiArt": "AI QR-kunst",
-      "qrScenes": "3D QR-scènes",
+      "qrScenes": "QR Sekai",
       "aiThemes": "AI-thema’s",
       "barcode": "Barcodes",
       "bulk": "Bulkgenerator",
@@ -1590,9 +1590,9 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "3D QR-codescènes",
+    "metaTitle": "QR Sekai: 3D QR-codescènes",
     "metaDescription": "Plak een link en kies een 3D-scène. Draai hem naar je toe en hij vormt zich tot een werkende QR-code voor je link. Gratis, zonder account en er wordt niets opgeslagen.",
-    "title": "3D QR-codescènes",
+    "title": "QR Sekai",
     "scenes": {
       "village": {
         "name": "Dorp op de heuvel",
@@ -12404,7 +12404,7 @@
       "footer": "Gratis · Open source · Geen account of API-sleutel"
     },
     "qrScenes": {
-      "label": "QR-scènes",
+      "label": "QR Sekai",
       "title": "Een 3D-scène die verandert in je QR-code",
       "description": "Plak een link, kies een scène en draai hem naar je toe: de onderdelen vormen samen een werkende QR-code.",
       "footer": "Gratis · Geen account · Niets opgeslagen"

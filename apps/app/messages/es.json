@@ -308,7 +308,7 @@
       "playground": "Generador de códigos QR",
       "dynamicCodes": "Códigos QR dinámicos",
       "aiArt": "Arte QR con IA",
-      "qrScenes": "Escenas QR en 3D",
+      "qrScenes": "QR Sekai",
       "aiThemes": "Temas con IA",
       "barcode": "Códigos de barras",
       "bulk": "Generador masivo",
@@ -1590,9 +1590,9 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "Escenas QR en 3D",
+    "metaTitle": "QR Sekai: escenas 3D de códigos QR",
     "metaDescription": "Pega un enlace y elige una escena 3D. Gírala hacia ti y se alinea hasta formar un código QR que funciona para tu enlace. Gratis, sin cuenta y sin guardar nada.",
-    "title": "Escenas de código QR 3D",
+    "title": "QR Sekai",
     "scenes": {
       "village": {
         "name": "Aldea en la colina",
@@ -12404,7 +12404,7 @@
       "footer": "Gratis · Código abierto · Sin cuenta ni clave de API"
     },
     "qrScenes": {
-      "label": "Escenas QR",
+      "label": "QR Sekai",
       "title": "Una escena 3D que se convierte en tu código QR",
       "description": "Pega un enlace, elige una escena y gírala hacia ti: sus piezas se alinean y forman un código QR que funciona.",
       "footer": "Gratis · Sin cuenta · No se guarda nada"

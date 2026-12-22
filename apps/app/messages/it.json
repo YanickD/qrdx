@@ -308,7 +308,7 @@
       "playground": "Generatore di QR code",
       "dynamicCodes": "QR code dinamici",
       "aiArt": "QR art con IA",
-      "qrScenes": "Scene QR 3D",
+      "qrScenes": "QR Sekai",
       "aiThemes": "Temi con IA",
       "barcode": "Codici a barre",
       "bulk": "Generatore in blocco",
@@ -1590,9 +1590,9 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "Scene QR code in 3D",
+    "metaTitle": "QR Sekai: scene QR code in 3D",
     "metaDescription": "Incolla un link e scegli una scena 3D. Ruotala verso di te e si allinea in un QR code funzionante per il tuo link. Gratuito, senza account e senza salvare nulla.",
-    "title": "Scene QR code in 3D",
+    "title": "QR Sekai",
     "scenes": {
       "village": {
         "name": "Villaggio in collina",
@@ -12404,7 +12404,7 @@
       "footer": "Gratuito · Open source · Nessun account né chiave API"
     },
     "qrScenes": {
-      "label": "Scene QR",
+      "label": "QR Sekai",
       "title": "Una scena 3D che diventa il tuo QR code",
       "description": "Incolla un link, scegli una scena e ruotala verso di te: le sue parti si allineano in un QR code funzionante.",
       "footer": "Gratuito · Senza account · Nessun dato salvato"

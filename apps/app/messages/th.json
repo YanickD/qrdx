@@ -308,7 +308,7 @@
       "playground": "ตัวสร้าง QR Code",
       "dynamicCodes": "QR Code แบบไดนามิก",
       "aiArt": "QR Code ศิลปะ AI",
-      "qrScenes": "QR Code ฉาก 3D",
+      "qrScenes": "QR Sekai",
       "aiThemes": "ธีม AI",
       "barcode": "บาร์โค้ด",
       "bulk": "สร้างจำนวนมาก",
@@ -1590,9 +1590,9 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "ฉาก QR Code 3 มิติ",
+    "metaTitle": "QR Sekai: ฉาก QR Code แบบ 3 มิติ",
     "metaDescription": "วางลิงก์แล้วเลือกฉาก 3D หมุนให้หันมาทางคุณ ฉากจะเรียงตัวเป็น QR Code ที่ใช้งานได้สำหรับลิงก์ของคุณ ฟรี ไม่ต้องมีบัญชี และไม่มีการจัดเก็บข้อมูลใดๆ",
-    "title": "ฉาก QR Code 3 มิติ",
+    "title": "QR Sekai",
     "scenes": {
       "village": {
         "name": "หมู่บ้านบนเนินเขา",
@@ -12404,7 +12404,7 @@
       "footer": "ฟรี · โอเพนซอร์ส · ไม่ต้องมีบัญชีหรือ API key"
     },
     "qrScenes": {
-      "label": "ฉาก QR",
+      "label": "QR Sekai",
       "title": "ฉาก 3 มิติที่กลายเป็น QR Code ของคุณ",
       "description": "วางลิงก์ เลือกฉาก แล้วหมุนให้หันมาทางคุณ ชิ้นส่วนต่าง ๆ จะเรียงกันเป็น QR Code ที่สแกนได้จริง",
       "footer": "ฟรี · ไม่ต้องมีบัญชี · ไม่เก็บข้อมูลใด ๆ"

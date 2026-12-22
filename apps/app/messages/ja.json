@@ -308,7 +308,7 @@
       "playground": "QRコードジェネレーター",
       "dynamicCodes": "動的QRコード",
       "aiArt": "AI QRアート",
-      "qrScenes": "3D QRシーン",
+      "qrScenes": "QR Sekai",
       "aiThemes": "AIテーマ",
       "barcode": "バーコード",
       "bulk": "一括ジェネレーター",
@@ -1590,9 +1590,9 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "3D QRコードシーン",
+    "metaTitle": "QR Sekai：3D QRコードシーン",
     "metaDescription": "リンクを貼り付けて、3Dシーンを選んでください。正面に向けて回すと、リンク用の使えるQRコードに並びます。フリーで、アカウントは不要、何も保存されません。",
-    "title": "3D QRコードシーン",
+    "title": "QR Sekai",
     "scenes": {
       "village": {
         "name": "丘の上の村",
@@ -12404,7 +12404,7 @@
       "footer": "無料 · オープンソース · アカウントもAPIキーも不要"
     },
     "qrScenes": {
-      "label": "QRシーン",
+      "label": "QR Sekai",
       "title": "QRコードに変わる3Dシーン",
       "description": "リンクを貼り付けてシーンを選び、こちらに向けて回すと、パーツが並んで使えるQRコードになります。",
       "footer": "フリー · アカウント不要 · 何も保存しません"

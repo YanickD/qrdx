@@ -308,7 +308,7 @@
       "playground": "Penjana kod QR",
       "dynamicCodes": "Kod QR dinamik",
       "aiArt": "Seni QR AI",
-      "qrScenes": "Babak QR 3D",
+      "qrScenes": "QR Sekai",
       "aiThemes": "Tema AI",
       "barcode": "Kod bar",
       "bulk": "Penjana pukal",
@@ -1590,9 +1590,9 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "Babak Kod QR 3D",
+    "metaTitle": "QR Sekai: Babak Kod QR 3D",
     "metaDescription": "Tampal pautan dan pilih babak 3D. Pusingkannya menghadap anda dan ia tersusun menjadi kod QR yang berfungsi untuk pautan anda. Percuma, tanpa akaun, dan tiada apa-apa disimpan.",
-    "title": "Babak kod QR 3D",
+    "title": "QR Sekai",
     "scenes": {
       "village": {
         "name": "Kampung bukit",
@@ -12404,7 +12404,7 @@
       "footer": "Percuma · Sumber terbuka · Tanpa akaun atau kunci API"
     },
     "qrScenes": {
-      "label": "Babak QR",
+      "label": "QR Sekai",
       "title": "Babak 3D yang bertukar menjadi kod QR anda",
       "description": "Tampal pautan, pilih babak dan putarkannya menghadap anda: bahagian-bahagiannya tersusun menjadi kod QR yang berfungsi.",
       "footer": "Percuma · Tanpa akaun · Tiada apa disimpan"

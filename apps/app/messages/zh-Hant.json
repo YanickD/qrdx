@@ -308,7 +308,7 @@
       "playground": "QR 碼產生器",
       "dynamicCodes": "動態 QR 碼",
       "aiArt": "AI QR 藝術",
-      "qrScenes": "3D QR 碼場景",
+      "qrScenes": "QR Sekai",
       "aiThemes": "AI 主題",
       "barcode": "條碼",
       "bulk": "批次產生器",
@@ -1590,9 +1590,9 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "3D QR 碼場景",
+    "metaTitle": "QR Sekai：3D QR 碼場景",
     "metaDescription": "貼上連結，選一個 3D 場景。把它轉向面對你，就會排列成可正常使用、指向你連結的 QR 碼。免費，不需要帳號，也不會儲存任何內容。",
-    "title": "3D QR 碼場景",
+    "title": "QR Sekai",
     "scenes": {
       "village": {
         "name": "山丘小村",
@@ -12404,7 +12404,7 @@
       "footer": "免費 · 開放原始碼 · 無需帳號或 API 金鑰"
     },
     "qrScenes": {
-      "label": "QR 碼場景",
+      "label": "QR Sekai",
       "title": "可變成你的 QR 碼的 3D 場景",
       "description": "貼上連結、選一個場景，再轉向面對你：場景的各個部分會排列成可用的 QR 碼。",
       "footer": "免費 · 免帳號 · 不儲存任何資料"

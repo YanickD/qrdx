@@ -308,7 +308,7 @@
       "playground": "QR kod oluşturucu",
       "dynamicCodes": "Dinamik QR kodlar",
       "aiArt": "Yapay zeka QR sanatı",
-      "qrScenes": "3D QR sahneleri",
+      "qrScenes": "QR Sekai",
       "aiThemes": "Yapay zeka temaları",
       "barcode": "Barkodlar",
       "bulk": "Toplu oluşturucu",
@@ -1590,9 +1590,9 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "3D QR Kod Sahneleri",
+    "metaTitle": "QR Sekai: 3D QR Kod Sahneleri",
     "metaDescription": "Bir bağlantı yapıştırın ve 3B bir sahne seçin. Sahneyi size doğru çevirdiğinizde bağlantınız için çalışan bir QR koda dönüşür. Ücretsiz, hesap gerektirmez ve hiçbir şey saklanmaz.",
-    "title": "3D QR kod sahneleri",
+    "title": "QR Sekai",
     "scenes": {
       "village": {
         "name": "Tepe köyü",
@@ -12404,7 +12404,7 @@
       "footer": "Ücretsiz · Açık kaynak · Hesap veya API anahtarı yok"
     },
     "qrScenes": {
-      "label": "QR sahneleri",
+      "label": "QR Sekai",
       "title": "QR kodunuza dönüşen 3D bir sahne",
       "description": "Bir bağlantı yapıştırın, bir sahne seçin ve kendinize doğru çevirin: parçaları hizalanarak çalışan bir QR koda dönüşür.",
       "footer": "Ücretsiz · Hesap gerekmez · Hiçbir şey saklanmaz"

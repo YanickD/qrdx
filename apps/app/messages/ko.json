@@ -308,7 +308,7 @@
       "playground": "QR 코드 생성기",
       "dynamicCodes": "동적 QR 코드",
       "aiArt": "AI QR 아트",
-      "qrScenes": "3D QR 장면",
+      "qrScenes": "QR Sekai",
       "aiThemes": "AI 테마",
       "barcode": "바코드",
       "bulk": "대량 생성기",
@@ -1590,9 +1590,9 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "3D QR 코드 장면",
+    "metaTitle": "QR Sekai: 3D QR 코드 장면",
     "metaDescription": "링크를 붙여 넣고 3D 장면을 골라 보세요. 장면을 돌려 정면으로 맞추면 내 링크로 연결되는 QR 코드로 정렬돼요. 무료이고 계정이 필요 없으며 아무것도 저장되지 않아요.",
-    "title": "3D QR 코드 장면",
+    "title": "QR Sekai",
     "scenes": {
       "village": {
         "name": "언덕 마을",
@@ -12404,7 +12404,7 @@
       "footer": "무료 · 오픈 소스 · 계정이나 API 키 없음"
     },
     "qrScenes": {
-      "label": "QR 장면",
+      "label": "QR Sekai",
       "title": "내 QR 코드로 변하는 3D 장면",
       "description": "링크를 붙여넣고 장면을 고른 뒤 내 쪽으로 돌려 보세요. 장면의 구성 요소가 맞춰지면서 작동하는 QR 코드가 됩니다.",
       "footer": "무료 · 계정 없음 · 저장되는 정보 없음"

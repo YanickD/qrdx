@@ -308,7 +308,7 @@
       "playground": "Trình tạo mã QR",
       "dynamicCodes": "Mã QR động",
       "aiArt": "Nghệ thuật QR AI",
-      "qrScenes": "Cảnh QR 3D",
+      "qrScenes": "QR Sekai",
       "aiThemes": "Chủ đề AI",
       "barcode": "Mã vạch",
       "bulk": "Tạo hàng loạt",
@@ -1590,9 +1590,9 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "Cảnh mã QR 3D",
+    "metaTitle": "QR Sekai: Cảnh mã QR 3D",
     "metaDescription": "Dán một liên kết và chọn một cảnh 3D. Xoay cảnh về phía bạn, nó sẽ xếp thành một mã QR hoạt động được cho liên kết của bạn. Miễn phí, không cần tài khoản và không lưu trữ gì cả.",
-    "title": "Cảnh mã QR 3D",
+    "title": "QR Sekai",
     "scenes": {
       "village": {
         "name": "Làng trên đồi",
@@ -12404,7 +12404,7 @@
       "footer": "Miễn phí · Mã nguồn mở · Không cần tài khoản hay khóa API"
     },
     "qrScenes": {
-      "label": "Cảnh QR",
+      "label": "QR Sekai",
       "title": "Một cảnh 3D biến thành mã QR của bạn",
       "description": "Dán một liên kết, chọn một cảnh rồi xoay về phía bạn: các phần của cảnh sẽ khớp lại thành một mã QR dùng được.",
       "footer": "Miễn phí · Không cần tài khoản · Không lưu trữ gì"

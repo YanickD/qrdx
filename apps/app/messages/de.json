@@ -308,7 +308,7 @@
       "playground": "QR-Code-Generator",
       "dynamicCodes": "Dynamische QR-Codes",
       "aiArt": "KI-QR-Art",
-      "qrScenes": "3D-QR-Szenen",
+      "qrScenes": "QR Sekai",
       "aiThemes": "KI-Themes",
       "barcode": "Barcodes",
       "bulk": "Bulk-Generator",
@@ -1590,9 +1590,9 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "3D-QR-Code-Szenen",
+    "metaTitle": "QR Sekai: 3D-QR-Code-Szenen",
     "metaDescription": "Füge einen Link ein und wähle eine 3D-Szene. Dreh sie zu dir, und sie ordnet sich zu einem funktionierenden QR-Code für deinen Link. Kostenlos, ohne Konto, und nichts wird gespeichert.",
-    "title": "3D-QR-Code-Szenen",
+    "title": "QR Sekai",
     "scenes": {
       "village": {
         "name": "Bergdorf",
@@ -12404,7 +12404,7 @@
       "footer": "Kostenlos · Open Source · Ohne Konto oder API-Schlüssel"
     },
     "qrScenes": {
-      "label": "QR-Szenen",
+      "label": "QR Sekai",
       "title": "Eine 3D-Szene, die zu deinem QR-Code wird",
       "description": "Füge einen Link ein, wähle eine Szene und dreh sie zu dir: Ihre Teile fügen sich zu einem funktionierenden QR-Code zusammen.",
       "footer": "Kostenlos · Ohne Konto · Nichts wird gespeichert"

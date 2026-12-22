@@ -308,7 +308,7 @@
       "playground": "Generator kode QR",
       "dynamicCodes": "Kode QR dinamis",
       "aiArt": "Seni QR AI",
-      "qrScenes": "Scene QR 3D",
+      "qrScenes": "QR Sekai",
       "aiThemes": "Tema AI",
       "barcode": "Barcode",
       "bulk": "Generator massal",
@@ -1590,9 +1590,9 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "Adegan Kode QR 3D",
+    "metaTitle": "QR Sekai: Adegan Kode QR 3D",
     "metaDescription": "Tempel tautan dan pilih adegan 3D. Putar hingga menghadap Anda, lalu adegan tersusun menjadi kode QR yang berfungsi untuk tautan Anda. Gratis, tanpa akun, dan tidak ada yang disimpan.",
-    "title": "Adegan kode QR 3D",
+    "title": "QR Sekai",
     "scenes": {
       "village": {
         "name": "Desa perbukitan",
@@ -12404,7 +12404,7 @@
       "footer": "Gratis · Open source · Tanpa akun atau kunci API"
     },
     "qrScenes": {
-      "label": "Scene QR",
+      "label": "QR Sekai",
       "title": "Scene 3D yang berubah menjadi kode QR Anda",
       "description": "Tempel tautan, pilih scene, lalu putar ke arah Anda: bagian-bagiannya akan sejajar menjadi kode QR yang berfungsi.",
       "footer": "Gratis · Tanpa akun · Tidak ada yang disimpan"
