@@ -2,6 +2,7 @@ package dev.qrdx
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
@@ -48,6 +49,8 @@ public data class Code(
     val preciseLocation: Boolean,
     /** The card chat and social apps show when the short link is shared; null when the code has none. */
     val linkPreview: LinkPreview? = null,
+    /** The screen shown before the code opens; null when it has none. */
+    val ageGate: AgeGate? = null,
     /** Over a Free limit: it keeps redirecting, but changes other than `archived` answer `402 CODE_FROZEN`. */
     val frozen: Boolean,
 )
@@ -98,6 +101,113 @@ public data class LinkPreview
                 "title" to title?.let(::JsonPrimitive),
                 "description" to description?.let(::JsonPrimitive),
                 "image" to image?.let(::JsonPrimitive),
+            )
+    }
+
+/**
+ * A screen shown before a code opens (Pro and Business): a question about the
+ * visitor's age, a notice they accept, or both. Visitors answer for themselves:
+ * it isn't an ID check. A gate with neither part is stored as none. Send one
+ * with [CodeInput.ageGate] or [CodeUpdate.Builder.ageGate].
+ */
+@Serializable
+public data class AgeGate
+    @JvmOverloads
+    constructor(
+        /** The age question; null for none. */
+        val age: AgeGateAge? = null,
+        /** A notice the visitor accepts; null for none. */
+        val notice: AgeGateNotice? = null,
+        /** A full https:// link to an image shown at the top; null for none. */
+        val logo: String? = null,
+    ) {
+        internal fun toJson(): JsonObject =
+            jsonObjectOf(
+                "age" to (age?.toJson() ?: JsonNull),
+                "notice" to (notice?.toJson() ?: JsonNull),
+                "logo" to (logo?.let(::JsonPrimitive) ?: JsonNull),
+            )
+    }
+
+/** An age gate's question. */
+@Serializable
+public data class AgeGateAge
+    @JvmOverloads
+    constructor(
+        /** The youngest age that may continue, 13 to 99. */
+        val minimum: Int,
+        /** How visitors answer: [YES_NO] (Yes and No buttons) or [BIRTH_DATE] (worked out in their browser and never sent). */
+        val answer: String,
+        /** Where an under-age visitor goes (https); null shows a "This content isn't available" screen. */
+        val underAgeUrl: String? = null,
+    ) {
+        internal fun toJson(): JsonObject =
+            jsonObjectOf(
+                "minimum" to JsonPrimitive(minimum),
+                "answer" to JsonPrimitive(answer),
+                "underAgeUrl" to (underAgeUrl?.let(::JsonPrimitive) ?: JsonNull),
+            )
+
+        public companion object {
+            /** Yes and No buttons. */
+            public const val YES_NO: String = "yes-no"
+
+            /** A date of birth; browsers without JavaScript get the Yes and No buttons. */
+            public const val BIRTH_DATE: String = "birth-date"
+        }
+    }
+
+/** A notice the visitor accepts before the code opens. */
+@Serializable
+public data class AgeGateNotice
+    @JvmOverloads
+    constructor(
+        /** Plain text (line breaks kept), up to 600 characters. */
+        val message: String,
+        /** Up to 80 characters; null for "Before you continue" in the visitor's language. */
+        val title: String? = null,
+        /** A box the visitor must tick; null for none. */
+        val checkbox: AgeGateCheckbox? = null,
+        /** Up to 30 characters; null for "Continue". */
+        val continueLabel: String? = null,
+        /** A second button that sends the visitor elsewhere; null for none. */
+        val leave: AgeGateLeave? = null,
+    ) {
+        internal fun toJson(): JsonObject =
+            jsonObjectOf(
+                "title" to (title?.let(::JsonPrimitive) ?: JsonNull),
+                "message" to JsonPrimitive(message),
+                "checkbox" to (checkbox?.toJson() ?: JsonNull),
+                "continueLabel" to (continueLabel?.let(::JsonPrimitive) ?: JsonNull),
+                "leave" to (leave?.toJson() ?: JsonNull),
+            )
+    }
+
+/** A box the visitor must tick before continuing. */
+@Serializable
+public data class AgeGateCheckbox
+    @JvmOverloads
+    constructor(
+        /** Up to 120 characters; null for "I agree". */
+        val label: String? = null,
+    ) {
+        internal fun toJson(): JsonObject = jsonObjectOf("label" to (label?.let(::JsonPrimitive) ?: JsonNull))
+    }
+
+/** A notice's second button. */
+@Serializable
+public data class AgeGateLeave
+    @JvmOverloads
+    constructor(
+        /** Where the button goes (https). */
+        val url: String,
+        /** Up to 30 characters; null for "Leave". */
+        val label: String? = null,
+    ) {
+        internal fun toJson(): JsonObject =
+            jsonObjectOf(
+                "label" to (label?.let(::JsonPrimitive) ?: JsonNull),
+                "url" to JsonPrimitive(url),
             )
     }
 

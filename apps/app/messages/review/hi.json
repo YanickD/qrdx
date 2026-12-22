@@ -2819,6 +2819,10 @@
     "source": "3e5c38f97129",
     "status": "machine"
   },
+  "scanner.link.gatedHidden": {
+    "source": "241a13f75995",
+    "status": "machine"
+  },
   "scanner.link.endsUpAt": {
     "source": "bae351d0ce49",
     "status": "machine"
@@ -3053,6 +3057,70 @@
   },
   "scanPages.location.locating": {
     "source": "bc10131c29a8",
+    "status": "machine"
+  },
+  "scanPages.ageGate.noticeTitle": {
+    "source": "a79a71b58afe",
+    "status": "machine"
+  },
+  "scanPages.ageGate.ageTitle": {
+    "source": "c9c61019b1d1",
+    "status": "machine"
+  },
+  "scanPages.ageGate.ageIntro": {
+    "source": "2df904551958",
+    "status": "machine"
+  },
+  "scanPages.ageGate.question": {
+    "source": "c9c61019b1d1",
+    "status": "machine"
+  },
+  "scanPages.ageGate.yes": {
+    "source": "3391575e106c",
+    "status": "machine"
+  },
+  "scanPages.ageGate.no": {
+    "source": "1ea442a134b2",
+    "status": "machine"
+  },
+  "scanPages.ageGate.birthDate": {
+    "source": "eb4c4e239122",
+    "status": "machine"
+  },
+  "scanPages.ageGate.birthDateHint": {
+    "source": "9ae8630fc4c1",
+    "status": "machine"
+  },
+  "scanPages.ageGate.birthDateInvalid": {
+    "source": "ee33db126790",
+    "status": "machine"
+  },
+  "scanPages.ageGate.continue": {
+    "source": "31fbef162594",
+    "status": "machine"
+  },
+  "scanPages.ageGate.leave": {
+    "source": "fc6e4a408d56",
+    "status": "machine"
+  },
+  "scanPages.ageGate.agree": {
+    "source": "99955b75e054",
+    "status": "machine"
+  },
+  "scanPages.ageGate.agreeMissing": {
+    "source": "9df6a65f8cb3",
+    "status": "machine"
+  },
+  "scanPages.ageGate.tooManyAttempts": {
+    "source": "d1d138542325",
+    "status": "machine"
+  },
+  "scanPages.ageGate.unavailableTitle": {
+    "source": "4165c6189c34",
+    "status": "machine"
+  },
+  "scanPages.ageGate.unavailableMessage": {
+    "source": "a866ca7eb88e",
     "status": "machine"
   },
   "scanPages.hosted.notFoundTitle": {
@@ -20995,6 +21063,10 @@
     "source": "50e6d33f524b",
     "status": "machine"
   },
+  "app.dashboard.codes.historyPanel.fields.ageGate": {
+    "source": "a2231e6c4592",
+    "status": "machine"
+  },
   "app.dashboard.codes.historyPanel.empty.title": {
     "source": "8cb9a5c65bfe",
     "status": "machine"
@@ -22489,6 +22561,18 @@
   },
   "app.dashboard.codes.codeOptions.copy.schedule.summary": {
     "source": "ee8ac7ada3c7",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeOptions.copy.gate.label": {
+    "source": "a2231e6c4592",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeOptions.copy.gate.blurb": {
+    "source": "458f5eaed2a4",
+    "status": "machine"
+  },
+  "app.dashboard.codes.codeOptions.copy.gate.summary": {
+    "source": "55c6a624e864",
     "status": "machine"
   },
   "app.dashboard.codes.codeOptions.copy.pixels.label": {
@@ -25109,6 +25193,246 @@
   },
   "app.dashboard.codes.linkPreviewPanel.appsKeepCards": {
     "source": "45f96f37edcb",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGateCard.title": {
+    "source": "a2231e6c4592",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGateCard.shown": {
+    "source": "6ba2a0e0afd0",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGateCard.shownHint": {
+    "source": "174e9342e17f",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGateCard.passed": {
+    "source": "436fe71bb956",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGateCard.passedHint": {
+    "source": "7e1017eede32",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGateCard.declined": {
+    "source": "dce083a2c47f",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGateCard.declinedHint": {
+    "source": "f784cd5561d0",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGateCard.privacy": {
+    "source": "9c0872102891",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.title": {
+    "source": "a2231e6c4592",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.description": {
+    "source": "e47622e05a39",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.onPlan": {
+    "source": "35453b008bb3",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.onPaidPlan": {
+    "source": "4f52bfc759c7",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.keepsWorking": {
+    "source": "dc1f76793607",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.age": {
+    "source": "f9f62c645f69",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.ageDescription": {
+    "source": "9a7717e20ec0",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.minimum": {
+    "source": "08017753e0ad",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.minimumHint": {
+    "source": "1313c3667fce",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.agePlus": {
+    "source": "318b4314a3ed",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.answer": {
+    "source": "6fe87c0ce5c6",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.yesNo": {
+    "source": "afb832d988fa",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.birthDate": {
+    "source": "eb4c4e239122",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.yesNoHint": {
+    "source": "49b63bc25966",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.birthDateHint": {
+    "source": "0166d167a7ce",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.underAge": {
+    "source": "bc5fb7554ac7",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.underAgeHint": {
+    "source": "597e7f8b202f",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.notice": {
+    "source": "25e69a04cb64",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.noticeDescription": {
+    "source": "14168c373c09",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.noticeTitle": {
+    "source": "7e8cd2056da7",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.message": {
+    "source": "65659145569b",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.messageHint": {
+    "source": "4a949dde7e5c",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.checkbox": {
+    "source": "0e40f2e6ce8f",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.checkboxDescription": {
+    "source": "68a4073f8de9",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.checkboxLabel": {
+    "source": "55d2e5d54cb3",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.continueLabel": {
+    "source": "5d7839f422c7",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.leave": {
+    "source": "7f2e415f04bc",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.leaveDescription": {
+    "source": "9642ba906a3a",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.leaveLabel": {
+    "source": "9863e1b89f66",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.leaveUrl": {
+    "source": "fbcd408aafb7",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.logo": {
+    "source": "d707dc2f1936",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.logoHint": {
+    "source": "7545786ef798",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.upload": {
+    "source": "865e89de78d9",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.limits": {
+    "source": "6866cee629bf",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.remove": {
+    "source": "d31297db70ae",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.save": {
+    "source": "d500c3cbb48d",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.saving": {
+    "source": "23e39291d613",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.saved": {
+    "source": "57648220bd5b",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.savedHeld": {
+    "source": "346e970c5f28",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.preview.caption": {
+    "source": "7f4ad3d6d6d2",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.preview.noticeTitle": {
+    "source": "a79a71b58afe",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.preview.ageTitle": {
+    "source": "c9c61019b1d1",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.preview.ageIntro": {
+    "source": "2df904551958",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.preview.question": {
+    "source": "c9c61019b1d1",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.preview.yes": {
+    "source": "3391575e106c",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.preview.no": {
+    "source": "1ea442a134b2",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.preview.continue": {
+    "source": "31fbef162594",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.preview.leave": {
+    "source": "fc6e4a408d56",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.preview.agree": {
+    "source": "99955b75e054",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.preview.birthDate": {
+    "source": "eb4c4e239122",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.preview.datePlaceholder": {
+    "source": "a3430d21be89",
+    "status": "machine"
+  },
+  "app.dashboard.codes.ageGatePanel.preview.messagePlaceholder": {
+    "source": "42c6e020342f",
     "status": "machine"
   },
   "app.dashboard.files.page.fileUploadsArentAvailableYet": {

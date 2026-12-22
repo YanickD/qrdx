@@ -174,8 +174,17 @@ export function exportEntries(userId: string): ExportEntry[] {
       path: "codes.json",
       title: "Dynamic codes",
       description:
-        "Every dynamic code you created: short link (slug), destination and fallback URLs, title, notes, design, folder, routing rules, UTM and pixel settings, schedule and scan limit. A code's password is never exported, only whether it has one. team_id is set for codes in a team.",
+        "Every dynamic code you created: short link (slug), destination and fallback URLs, title, notes, design, folder, routing rules, UTM and pixel settings, schedule, scan limit and age gate. A code's password is never exported, only whether it has one. team_id is set for codes in a team.",
       load: () => q.codes,
+    },
+    {
+      kind: "json",
+      path: "age-gate-daily.json",
+      title: "Age gate counts",
+      description:
+        "For codes with an age gate: how many scans saw its screen, passed it and declined it, per code per day (UTC). Only these counts are kept; answers and birth dates never are.",
+      // Empty before the table exists (lib/age-gate/counts.ts).
+      load: () => Promise.resolve(q.ageGateDaily).catch(() => []),
     },
     {
       kind: "json",

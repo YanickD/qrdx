@@ -7,6 +7,11 @@ namespace Qrdx\Tests;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Qrdx\Client;
 use Qrdx\Image;
+use Qrdx\Model\AgeGate;
+use Qrdx\Model\AgeGateAge;
+use Qrdx\Model\AgeGateCheckbox;
+use Qrdx\Model\AgeGateLeave;
+use Qrdx\Model\AgeGateNotice;
 use Qrdx\Model\ArtResult;
 use Qrdx\Model\Code;
 use Qrdx\Model\CodeSummary;
@@ -131,6 +136,28 @@ final class OperationsTest extends TestCase
         self::assertSame(['linkPreview' => $preview->toArray()], $this->lastBody());
         $client->codes->update('cm5code0spring0menu00001', linkPreview: null);
         self::assertSame(['linkPreview' => null], $this->lastBody(), 'null removes the preview');
+
+        self::assertNull($created->ageGate);
+        $gate = new AgeGate(
+            new AgeGateAge(21, AgeGateAge::BIRTH_DATE, 'https://example.com/young'),
+            new AgeGateNotice('Contains alcohol', 'Notice', new AgeGateCheckbox('I agree'), 'Go on', new AgeGateLeave('https://example.com', 'Back')),
+            'https://example.com/logo.png',
+        );
+        $gateJson = [
+            'age' => ['minimum' => 21, 'answer' => 'birth-date', 'underAgeUrl' => 'https://example.com/young'],
+            'notice' => ['title' => 'Notice', 'message' => 'Contains alcohol', 'checkbox' => ['label' => 'I agree'], 'continueLabel' => 'Go on', 'leave' => ['label' => 'Back', 'url' => 'https://example.com']],
+            'logo' => 'https://example.com/logo.png',
+        ];
+        self::assertSame($gateJson, $gate->toArray());
+        self::assertEquals($gate, AgeGate::from(\Qrdx\Internal\Fields::of($gateJson, 'ageGate')));
+        $client->codes->create('https://example.com/menu', ageGate: $gate);
+        self::assertSame(['destinationUrl' => 'https://example.com/menu', 'ageGate' => $gateJson], $this->lastBody());
+        $client->codes->createMany([['destinationUrl' => 'https://example.com/a', 'ageGate' => $gate]]);
+        self::assertSame([['destinationUrl' => 'https://example.com/a', 'ageGate' => $gateJson]], $this->lastBody());
+        $client->codes->update('cm5code0spring0menu00001', ageGate: $gate);
+        self::assertSame(['ageGate' => $gateJson], $this->lastBody());
+        $client->codes->update('cm5code0spring0menu00001', ageGate: null);
+        self::assertSame(['ageGate' => null], $this->lastBody(), 'null removes the gate');
 
         $deleted = $client->codes->delete('cm5code0spring0menu00001');
         self::assertEquals(new Deleted('cm5code0spring0menu00001', true), $deleted);

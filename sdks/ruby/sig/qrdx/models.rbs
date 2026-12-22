@@ -34,6 +34,90 @@ module Qrdx
     attr_reader image: String?
   end
 
+  class AgeGate < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> AgeGate
+    def self.new: (logo: String?, age: AgeGateAge?, notice: AgeGateNotice?, ?raw: Hash[String, untyped]?) -> AgeGate
+    def initialize: (logo: String?, age: AgeGateAge?, notice: AgeGateNotice?, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> AgeGate
+
+    attr_reader logo: String?
+    attr_reader age: AgeGateAge?
+    attr_reader notice: AgeGateNotice?
+  end
+
+  class AgeGateAge < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> AgeGateAge
+    def self.new: (minimum: Integer, answer: String, under_age_url: String?, ?raw: Hash[String, untyped]?) -> AgeGateAge
+    def initialize: (minimum: Integer, answer: String, under_age_url: String?, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> AgeGateAge
+
+    attr_reader minimum: Integer
+    attr_reader answer: String
+    attr_reader under_age_url: String?
+  end
+
+  class AgeGateNotice < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> AgeGateNotice
+    def self.new: (title: String?, message: String, continue_label: String?, checkbox: AgeGateCheckbox?, leave: AgeGateLeave?, ?raw: Hash[String, untyped]?) -> AgeGateNotice
+    def initialize: (title: String?, message: String, continue_label: String?, checkbox: AgeGateCheckbox?, leave: AgeGateLeave?, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> AgeGateNotice
+
+    attr_reader title: String?
+    attr_reader message: String
+    attr_reader continue_label: String?
+    attr_reader checkbox: AgeGateCheckbox?
+    attr_reader leave: AgeGateLeave?
+  end
+
+  class AgeGateCheckbox < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> AgeGateCheckbox
+    def self.new: (label: String?, ?raw: Hash[String, untyped]?) -> AgeGateCheckbox
+    def initialize: (label: String?, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> AgeGateCheckbox
+
+    attr_reader label: String?
+  end
+
+  class AgeGateLeave < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> AgeGateLeave
+    def self.new: (label: String?, url: String, ?raw: Hash[String, untyped]?) -> AgeGateLeave
+    def initialize: (label: String?, url: String, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> AgeGateLeave
+
+    attr_reader label: String?
+    attr_reader url: String
+  end
+
   class Code < Data
     include Model
     extend Model::ClassMethods
@@ -42,8 +126,8 @@ module Qrdx
     TYPES: Hash[Symbol, untyped]
 
     def self.from_api: (Hash[String, untyped] hash) -> Code
-    def self.new: (id: String, slug: String, short_link: String, default_short_link: String?, nfc_link: String, destination_url: String, title: String?, content_type: String, kind: String, page_id: String?, status: String, style: Hash[String, untyped]?, scan_count: Integer, last_scanned_at: String?, archived_at: String?, created_at: String, updated_at: String, organization_id: String?, precise_location: bool, frozen: bool, domain: CodeDomain?, link_preview: LinkPreview?, ?raw: Hash[String, untyped]?) -> Code
-    def initialize: (id: String, slug: String, short_link: String, default_short_link: String?, nfc_link: String, destination_url: String, title: String?, content_type: String, kind: String, page_id: String?, status: String, style: Hash[String, untyped]?, scan_count: Integer, last_scanned_at: String?, archived_at: String?, created_at: String, updated_at: String, organization_id: String?, precise_location: bool, frozen: bool, domain: CodeDomain?, link_preview: LinkPreview?, ?raw: Hash[String, untyped]?) -> void
+    def self.new: (id: String, slug: String, short_link: String, default_short_link: String?, nfc_link: String, destination_url: String, title: String?, content_type: String, kind: String, page_id: String?, status: String, style: Hash[String, untyped]?, scan_count: Integer, last_scanned_at: String?, archived_at: String?, created_at: String, updated_at: String, organization_id: String?, precise_location: bool, frozen: bool, domain: CodeDomain?, link_preview: LinkPreview?, age_gate: AgeGate?, ?raw: Hash[String, untyped]?) -> Code
+    def initialize: (id: String, slug: String, short_link: String, default_short_link: String?, nfc_link: String, destination_url: String, title: String?, content_type: String, kind: String, page_id: String?, status: String, style: Hash[String, untyped]?, scan_count: Integer, last_scanned_at: String?, archived_at: String?, created_at: String, updated_at: String, organization_id: String?, precise_location: bool, frozen: bool, domain: CodeDomain?, link_preview: LinkPreview?, age_gate: AgeGate?, ?raw: Hash[String, untyped]?) -> void
     def with: (**untyped changes) -> Code
 
     attr_reader id: String
@@ -68,6 +152,7 @@ module Qrdx
     attr_reader frozen: bool
     attr_reader domain: CodeDomain?
     attr_reader link_preview: LinkPreview?
+    attr_reader age_gate: AgeGate?
   end
 
   class CodeSummary < Data

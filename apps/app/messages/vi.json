@@ -916,6 +916,7 @@
       "checking": "Đang kiểm tra nơi liên kết dẫn đến…",
       "checkingBody": "Đang theo dõi các chuyển hướng và kiểm tra địa chỉ. Sẽ không có gì được mở cho đến khi bạn chọn.",
       "passwordHidden": "Đích đến được ẩn cho đến khi bạn nhập mật khẩu của mã.",
+      "gatedHidden": "Đích đến sẽ được ẩn cho đến khi bạn trả lời câu hỏi về độ tuổi hoặc xem thông báo của mã.",
       "endsUpAt": "Kết thúc tại",
       "redirects": "{count, plural, other {# lần chuyển hướng}}",
       "redirectsIncomplete": "{count, plural, other {# lần chuyển hướng}} (chưa theo dõi đến cuối)",
@@ -1005,6 +1006,24 @@
       "waiting": "Đang chờ trình duyệt của bạn…",
       "opening": "Cảm ơn bạn. Đang mở trang…",
       "locating": "Đang lấy vị trí của bạn…"
+    },
+    "ageGate": {
+      "noticeTitle": "Trước khi tiếp tục",
+      "ageTitle": "Bạn từ {age, number} tuổi trở lên chưa?",
+      "ageIntro": "Bạn cần từ {age, number} tuổi trở lên để mở nội dung này.",
+      "question": "Bạn từ {age, number} tuổi trở lên chưa?",
+      "yes": "Rồi, tôi từ {age, number} tuổi trở lên",
+      "no": "Không",
+      "birthDate": "Ngày sinh",
+      "birthDateHint": "Tuổi của bạn được tính ngay trên thiết bị này. Ngày sinh của bạn không được gửi đi hay lưu lại.",
+      "birthDateInvalid": "Hãy nhập ngày sinh của bạn.",
+      "continue": "Tiếp tục",
+      "leave": "Rời đi",
+      "agree": "Tôi đồng ý",
+      "agreeMissing": "Hãy đánh dấu vào ô để tiếp tục.",
+      "tooManyAttempts": "Bạn đã thử quá nhiều lần. Vui lòng đợi một phút rồi thử lại.",
+      "unavailableTitle": "Nội dung này không khả dụng",
+      "unavailableMessage": "Chủ sở hữu mã QR này giới hạn những người có thể mở mã."
     },
     "hosted": {
       "notFoundTitle": "Không tìm thấy trang",
@@ -6518,7 +6537,8 @@
             "hasPassword": "Mật khẩu",
             "routing": "Quy tắc định tuyến",
             "utm": "Tham số UTM",
-            "pixels": "Pixel theo dõi"
+            "pixels": "Pixel theo dõi",
+            "ageGate": "Giới hạn tuổi"
           },
           "empty": {
             "title": "không có tiêu đề",
@@ -6952,6 +6972,11 @@
               "label": "Lịch",
               "blurb": "Ngày bắt đầu và kết thúc",
               "summary": "Lịch sẽ bật và tắt mã vào những ngày bạn chọn."
+            },
+            "gate": {
+              "label": "Giới hạn tuổi",
+              "blurb": "Kiểm tra tuổi hoặc thông báo",
+              "summary": "Giới hạn tuổi sẽ hỏi tuổi của khách truy cập, hoặc yêu cầu họ chấp nhận một thông báo, trước khi mã được mở."
             },
             "pixels": {
               "label": "Pixel",
@@ -7701,6 +7726,72 @@
           "noPreviewDescription": "Các ứng dụng sẽ hiển thị tiêu đề, mô tả và hình ảnh của chính trang đích.",
           "peopleStillGoStraight": "Chỉ các bot xem trước của ứng dụng mới thấy thẻ này. Những người nhấn hoặc quét liên kết vẫn được chuyển thẳng đến đích như trước, và lượt truy cập của họ vẫn được tính như trước; lượt truy cập của bot thì không.",
           "appsKeepCards": "Mỗi ứng dụng sẽ giữ thẻ mà nó đã lấy trong một thời gian, nên thay đổi có thể mất vài giờ mới hiển thị ở các liên kết đã chia sẻ trước đó. Thẻ của mã được bảo vệ bằng mật khẩu không bao giờ hiển thị đích đến; mã bị tạm dừng hoặc đã kết thúc sẽ không hiển thị thẻ."
+        },
+        "ageGateCard": {
+          "title": "Giới hạn tuổi",
+          "shown": "Đã hiển thị",
+          "shownHint": "Lượt quét đã thấy màn hình này",
+          "passed": "Đã qua",
+          "passedHint": "Đã tiếp tục đến đích",
+          "declined": "Từ chối",
+          "declinedHint": "Chưa đủ tuổi hoặc chọn rời đi",
+          "privacy": "Chỉ lưu các số liệu này: không lưu câu trả lời, ngày sinh hay thông tin khách truy cập. Bot không được tính."
+        },
+        "ageGatePanel": {
+          "title": "Giới hạn tuổi",
+          "description": "Một màn hình trước khi mã được mở: câu hỏi về độ tuổi, thông báo cần chấp nhận, hoặc cả hai. Mỗi lượt quét đều hiển thị màn hình này; không có gì được lưu trong trình duyệt của khách truy cập.",
+          "onPlan": "Giới hạn tuổi có trong {plan}.",
+          "onPaidPlan": "Giới hạn tuổi có trong các gói trả phí.",
+          "keepsWorking": "Giới hạn tuổi hiện tại vẫn hoạt động.",
+          "age": "Hỏi tuổi",
+          "ageDescription": "Khách truy cập xác nhận mình đủ tuổi trước khi tiếp tục.",
+          "minimum": "Tuổi tối thiểu",
+          "minimumHint": "18, 21 hoặc bất kỳ số nguyên nào từ {min, number} đến {max, number}.",
+          "agePlus": "{age, number}+",
+          "answer": "Cách trả lời",
+          "yesNo": "Có hoặc Không",
+          "birthDate": "Ngày sinh",
+          "yesNoHint": "Hai nút: \"Có, tôi từ 18 tuổi trở lên\" và \"Không\".",
+          "birthDateHint": "Tuổi được tính ngay trong trình duyệt của khách; ngày sinh không được gửi đi hay lưu lại. Trình duyệt không có JavaScript sẽ hiển thị Có hoặc Không.",
+          "underAge": "Liên kết dưới tuổi",
+          "underAgeHint": "Nơi người chưa đủ tuổi được chuyển đến (https://). Để trống: hiển thị màn hình đơn giản \"Nội dung này không khả dụng\".",
+          "notice": "Hiện thông báo",
+          "noticeDescription": "Nội dung do chính bạn viết, khách truy cập chấp nhận trước khi tiếp tục.",
+          "noticeTitle": "Tiêu đề",
+          "message": "Thông báo",
+          "messageHint": "Văn bản thuần, tối đa {max, number} ký tự. Dấu xuống dòng được giữ nguyên.",
+          "checkbox": "Yêu cầu họ đánh dấu ô chọn",
+          "checkboxDescription": "Họ không thể tiếp tục nếu chưa đánh dấu ô này.",
+          "checkboxLabel": "Nhãn ô chọn",
+          "continueLabel": "Nút tiếp tục",
+          "leave": "Thêm nút rời đi",
+          "leaveDescription": "Một nút thứ hai đưa khách truy cập đến nơi khác.",
+          "leaveLabel": "Nhãn nút rời đi",
+          "leaveUrl": "Liên kết nút rời đi",
+          "logo": "Logo",
+          "logoHint": "Hình ảnh hiển thị ở đầu màn hình: một liên kết https:// đầy đủ, hoặc tải lên một ảnh (ảnh sẽ nằm trong tệp của không gian làm việc của bạn, với cùng giới hạn về kích thước và loại tệp).",
+          "upload": "Tải lên",
+          "limits": "Câu hỏi về độ tuổi chỉ là tự khai báo, không phải xác minh tuổi hay giấy tờ tùy thân, và tự nó không giúp mã tuân thủ bất kỳ luật hay quy định nền tảng nào. Chỉ số lượt được lưu lại: đã hiển thị, đã qua và đã từ chối.",
+          "remove": "Gỡ cổng xác nhận",
+          "save": "Lưu cổng xác nhận",
+          "saving": "Đang lưu…",
+          "saved": "Đã lưu cổng tuổi",
+          "savedHeld": "Đã lưu. Mã đang được giữ lại để xem xét an toàn cho liên kết mới.",
+          "preview": {
+            "caption": "Trên điện thoại",
+            "noticeTitle": "Trước khi tiếp tục",
+            "ageTitle": "Bạn từ {age, number} tuổi trở lên chứ?",
+            "ageIntro": "Bạn cần từ {age, number} tuổi trở lên để mở nội dung này.",
+            "question": "Bạn từ {age, number} tuổi trở lên chứ?",
+            "yes": "Có, tôi từ {age, number} tuổi trở lên",
+            "no": "Không",
+            "continue": "Tiếp tục",
+            "leave": "Rời đi",
+            "agree": "Tôi đồng ý",
+            "birthDate": "Ngày sinh",
+            "datePlaceholder": "dd / mm / yyyy",
+            "messagePlaceholder": "Thông báo của bạn hiển thị ở đây."
+          }
         }
       },
       "files": {

@@ -916,6 +916,7 @@
       "checking": "Memeriksa tujuan tautan ini…",
       "checkingBody": "Mengikuti pengalihan dan memeriksa alamat. Tidak ada yang dibuka sampai Anda memilihnya.",
       "passwordHidden": "Tujuan disembunyikan sampai Anda memasukkan kata sandi kode ini.",
+      "gatedHidden": "Tujuan tautan disembunyikan sampai Anda menjawab pertanyaan usia atau pemberitahuan dari kode ini.",
       "endsUpAt": "Berakhir di",
       "redirects": "{count, plural, one {# pengalihan} other {# pengalihan}}",
       "redirectsIncomplete": "{count, plural, one {# pengalihan} other {# pengalihan}} (tidak diikuti sampai akhir)",
@@ -1005,6 +1006,24 @@
       "waiting": "Menunggu browser Anda…",
       "opening": "Terima kasih. Membuka halaman…",
       "locating": "Mendapatkan lokasi Anda…"
+    },
+    "ageGate": {
+      "noticeTitle": "Sebelum melanjutkan",
+      "ageTitle": "Apakah usia Anda {age, number} tahun atau lebih?",
+      "ageIntro": "Anda harus berusia {age, number} tahun atau lebih untuk membukanya.",
+      "question": "Apakah usia Anda {age, number} tahun atau lebih?",
+      "yes": "Ya, usia saya {age, number} tahun atau lebih",
+      "no": "Tidak",
+      "birthDate": "Tanggal lahir",
+      "birthDateHint": "Usia Anda dihitung di perangkat ini. Tanggal lahir Anda tidak dikirim atau disimpan.",
+      "birthDateInvalid": "Masukkan tanggal lahir Anda.",
+      "continue": "Lanjutkan",
+      "leave": "Keluar",
+      "agree": "Saya setuju",
+      "agreeMissing": "Centang kotak untuk melanjutkan.",
+      "tooManyAttempts": "Terlalu banyak percobaan. Harap tunggu satu menit lalu coba lagi.",
+      "unavailableTitle": "Konten ini tidak tersedia",
+      "unavailableMessage": "Pemilik kode QR ini membatasi siapa yang dapat membukanya."
     },
     "hosted": {
       "notFoundTitle": "Halaman tidak ditemukan",
@@ -6518,7 +6537,8 @@
             "hasPassword": "Kata sandi",
             "routing": "Aturan pengalihan",
             "utm": "Parameter UTM",
-            "pixels": "Piksel pelacakan"
+            "pixels": "Piksel pelacakan",
+            "ageGate": "Gerbang usia"
           },
           "empty": {
             "title": "tanpa judul",
@@ -6952,6 +6972,11 @@
               "label": "Jadwal",
               "blurb": "Tanggal mulai dan akhir",
               "summary": "Jadwal mengaktifkan dan menonaktifkan kode pada tanggal yang Anda pilih."
+            },
+            "gate": {
+              "label": "Gerbang usia",
+              "blurb": "Cek usia atau pemberitahuan",
+              "summary": "Gerbang usia menanyakan usia pengunjung, atau meminta mereka menyetujui pemberitahuan, sebelum kode dibuka."
             },
             "pixels": {
               "label": "Piksel",
@@ -7701,6 +7726,72 @@
           "noPreviewDescription": "Aplikasi menampilkan judul, deskripsi, dan gambar bawaan dari tujuannya.",
           "peopleStillGoStraight": "Hanya bot pratinjau aplikasi yang melihat kartu ini. Orang yang mengetuk atau memindai tautan tetap langsung menuju tujuannya, dan kunjungan mereka dihitung seperti sebelumnya; kunjungan bot tidak dihitung.",
           "appsKeepCards": "Setiap aplikasi menyimpan kartu yang diambilnya untuk sementara waktu, sehingga perubahan bisa memerlukan waktu berjam-jam untuk muncul di tautan yang dibagikan sebelumnya. Kartu kode yang dilindungi kata sandi tidak pernah menampilkan tujuannya; kode yang dijeda atau berakhir tidak menampilkan kartu."
+        },
+        "ageGateCard": {
+          "title": "Gerbang usia",
+          "shown": "Ditampilkan",
+          "shownHint": "Pemindaian yang melihat layar ini",
+          "passed": "Lolos",
+          "passedHint": "Lanjut ke tujuan",
+          "declined": "Ditolak",
+          "declinedHint": "Di bawah umur, atau memilih keluar",
+          "privacy": "Hanya jumlah ini yang disimpan: tanpa jawaban, tanggal lahir, atau data pengunjung. Bot tidak dihitung."
+        },
+        "ageGatePanel": {
+          "title": "Gerbang usia",
+          "description": "Satu layar sebelum kode dibuka: pertanyaan usia, pemberitahuan yang harus disetujui, atau keduanya. Setiap pemindaian menampilkannya; tidak ada yang disimpan di browser pengunjung.",
+          "onPlan": "Gerbang usia ada di paket {plan}.",
+          "onPaidPlan": "Gerbang usia tersedia di paket berbayar.",
+          "keepsWorking": "Gerbang Anda saat ini tetap berfungsi.",
+          "age": "Tanyakan usia",
+          "ageDescription": "Pengunjung memastikan bahwa usia mereka cukup sebelum melanjutkan.",
+          "minimum": "Usia minimum",
+          "minimumHint": "18, 21, atau bilangan bulat apa pun dari {min, number} sampai {max, number}.",
+          "agePlus": "{age, number}+",
+          "answer": "Cara menjawab",
+          "yesNo": "Ya atau Tidak",
+          "birthDate": "Tanggal lahir",
+          "yesNoHint": "Dua tombol: \"Ya, usia saya 18 tahun atau lebih\" dan \"Tidak\".",
+          "birthDateHint": "Usia dihitung di browser pengunjung; tanggalnya tidak dikirim atau disimpan. Browser tanpa JavaScript akan mendapat pilihan Ya atau Tidak.",
+          "underAge": "Tautan di bawah umur",
+          "underAgeHint": "Tujuan bagi orang di bawah usia minimum (https://). Jika kosong: layar sederhana \"Konten ini tidak tersedia\".",
+          "notice": "Tampilkan pemberitahuan",
+          "noticeDescription": "Kata-kata Anda sendiri, yang harus disetujui pengunjung sebelum melanjutkan.",
+          "noticeTitle": "Judul",
+          "message": "Pemberitahuan",
+          "messageHint": "Teks biasa, maksimal {max, number} karakter. Jeda baris dipertahankan.",
+          "checkbox": "Minta mereka mencentang kotak",
+          "checkboxDescription": "Mereka tidak bisa melanjutkan sebelum mencentangnya.",
+          "checkboxLabel": "Label kotak centang",
+          "continueLabel": "Tombol lanjutkan",
+          "leave": "Tambahkan tombol keluar",
+          "leaveDescription": "Tombol kedua yang mengarahkan pengunjung ke tempat lain.",
+          "leaveLabel": "Label tombol keluar",
+          "leaveUrl": "Tautan tombol keluar",
+          "logo": "Logo",
+          "logoHint": "Gambar yang ditampilkan di bagian atas layar: tautan https:// lengkap, atau unggah sendiri (disimpan di file ruang kerja Anda, dengan batas ukuran dan jenis yang sama).",
+          "upload": "Unggah",
+          "limits": "Pertanyaan usia hanyalah pernyataan mandiri, bukan verifikasi usia atau identitas, dan dengan sendirinya tidak membuat kode memenuhi hukum atau aturan platform mana pun. Hanya jumlah yang disimpan: ditampilkan, lolos, dan menolak.",
+          "remove": "Hapus gerbang",
+          "save": "Simpan gerbang",
+          "saving": "Menyimpan…",
+          "saved": "Gerbang usia disimpan",
+          "savedHeld": "Tersimpan. Kode ditahan untuk peninjauan keamanan atas tautan barunya.",
+          "preview": {
+            "caption": "Di ponsel",
+            "noticeTitle": "Sebelum Anda melanjutkan",
+            "ageTitle": "Apakah usia Anda {age, number} tahun atau lebih?",
+            "ageIntro": "Anda harus berusia {age, number} tahun atau lebih untuk membukanya.",
+            "question": "Apakah usia Anda {age, number} tahun atau lebih?",
+            "yes": "Ya, usia saya {age, number} tahun atau lebih",
+            "no": "Tidak",
+            "continue": "Lanjutkan",
+            "leave": "Keluar",
+            "agree": "Saya setuju",
+            "birthDate": "Tanggal lahir",
+            "datePlaceholder": "hh / bb / tttt",
+            "messagePlaceholder": "Pemberitahuan Anda muncul di sini."
+          }
         }
       },
       "files": {

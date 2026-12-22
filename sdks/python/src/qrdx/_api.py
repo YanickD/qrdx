@@ -146,6 +146,7 @@ def create_code(
     slug: str | Unset | None,
     idempotency_key: str | None,
     link_preview: Mapping[str, Any] | Unset | None = UNSET,
+    age_gate: Mapping[str, Any] | Unset | None = UNSET,
 ) -> Request[Code]:
     body = fields(
         destinationUrl=destination_url,
@@ -154,6 +155,7 @@ def create_code(
         domainId=domain_id,
         slug=slug,
         linkPreview=link_preview,
+        ageGate=age_gate,
     )
     return request(
         "POST",

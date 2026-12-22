@@ -971,6 +971,7 @@
                             "description": "Seasonal dishes, served until June",
                             "image": "https://example.com/spring-menu.png"
                           },
+                          "ageGate": null,
                           "frozen": false
                         }
                       ],
@@ -1188,6 +1189,7 @@
                           "description": "Seasonal dishes, served until June",
                           "image": "https://example.com/spring-menu.png"
                         },
+                        "ageGate": null,
                         "frozen": false
                       }
                     }
@@ -1227,6 +1229,7 @@
                             "description": "Seasonal dishes, served until June",
                             "image": "https://example.com/spring-menu.png"
                           },
+                          "ageGate": null,
                           "frozen": false
                         }
                       ]
@@ -1395,6 +1398,7 @@
                           "description": "Seasonal dishes, served until June",
                           "image": "https://example.com/spring-menu.png"
                         },
+                        "ageGate": null,
                         "frozen": false
                       }
                     }
@@ -1435,7 +1439,7 @@
             "oauth2": ["codes:write"]
           }
         ],
-        "description": "Changes a code's destination, title, design, domain or back-half, switches what it opens, or archives it.\n\nSend only the fields to change. `archived: true` stops redirects and frees a plan slot; `false` restores the code. The destination, title and design stay editable on every plan, with one exception: a code whose `frozen` is true (its workspace moved to Free with more active codes than Free includes) answers `402 CODE_FROZEN` to every change but `archived` (pausing and resuming in the dashboard still work), until the workspace upgrades, archives down to the limit or keeps this code instead of another.\n\nTo change what a printed code opens, send `kind`. `\"kind\": \"page\"` with `page` makes a hosted page from a template (or from the `content` you send) and points the code at it; with `pageId` it opens a page the workspace already has, such as one it opened before. `\"kind\": \"redirect\"` with `destinationUrl` makes it a website link again. The short link, scans, design and link controls stay. A page the code stops opening stays in the workspace, and counts toward the plan's hosted pages until it's deleted. Routing, A/B tests, UTM parameters and conversion tracking only apply to website links, and tracking pixels only to hosted pages: they're kept and apply again after switching back.\n\n`preciseLocation: true` asks scanners for their precise location (Pro and Business), see [Precise location and geofencing](https://qrdx.dev/docs/precise-location).\n\n`linkPreview` sets the card chat and social apps show when the short link is shared (title up to 70 characters, description up to 200, an https image link); `null` clears it. See [Link previews](https://qrdx.dev/docs/link-previews).\n\n**Scope:** `codes:write`, for API keys and OAuth tokens alike.",
+        "description": "Changes a code's destination, title, design, domain or back-half, switches what it opens, or archives it.\n\nSend only the fields to change. `archived: true` stops redirects and frees a plan slot; `false` restores the code. The destination, title and design stay editable on every plan, with one exception: a code whose `frozen` is true (its workspace moved to Free with more active codes than Free includes) answers `402 CODE_FROZEN` to every change but `archived` (pausing and resuming in the dashboard still work), until the workspace upgrades, archives down to the limit or keeps this code instead of another.\n\nTo change what a printed code opens, send `kind`. `\"kind\": \"page\"` with `page` makes a hosted page from a template (or from the `content` you send) and points the code at it; with `pageId` it opens a page the workspace already has, such as one it opened before. `\"kind\": \"redirect\"` with `destinationUrl` makes it a website link again. The short link, scans, design and link controls stay. A page the code stops opening stays in the workspace, and counts toward the plan's hosted pages until it's deleted. Routing, A/B tests, UTM parameters and conversion tracking only apply to website links, and tracking pixels only to hosted pages: they're kept and apply again after switching back.\n\n`preciseLocation: true` asks scanners for their precise location (Pro and Business), see [Precise location and geofencing](https://qrdx.dev/docs/precise-location).\n\n`linkPreview` sets the card chat and social apps show when the short link is shared (title up to 70 characters, description up to 200, an https image link); `null` clears it. See [Link previews](https://qrdx.dev/docs/link-previews).\n\n`ageGate` puts a screen before the code opens (Pro and Business): an age question (`minimum` 13 to 99, answered `yes-no` or `birth-date`, with an optional under-age link), a notice the visitor accepts (with an optional checkbox and leave button), or both. Visitors answer for themselves; it isn't an ID check. `null` removes it, and a gate with neither part is stored as none. See [Age gate](https://qrdx.dev/docs/age-gate).\n\n**Scope:** `codes:write`, for API keys and OAuth tokens alike.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1543,6 +1547,7 @@
                           "description": "Seasonal dishes, served until June",
                           "image": "https://example.com/spring-menu.png"
                         },
+                        "ageGate": null,
                         "frozen": false
                       }
                     }
@@ -6982,6 +6987,122 @@
             ],
             "description": "The card chat and social apps show when the short link is shared, served to their link-preview bots only; null when the code has none (the apps then show the destination's own preview)"
           },
+          "ageGate": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "age": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "minimum": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991,
+                            "description": "The youngest age that may continue (13 to 99)"
+                          },
+                          "answer": {
+                            "type": "string",
+                            "enum": ["yes-no", "birth-date"],
+                            "description": "How visitors answer"
+                          },
+                          "underAgeUrl": {
+                            "description": "Where an under-age visitor goes; null: a \"This content isn't available\" screen",
+                            "type": ["string", "null"]
+                          }
+                        },
+                        "required": ["minimum", "answer", "underAgeUrl"]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The age question; null for none"
+                  },
+                  "notice": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "description": "The screen's title; null: the default, in the visitor's language",
+                            "type": ["string", "null"]
+                          },
+                          "message": {
+                            "type": "string",
+                            "description": "The notice, plain text with line breaks"
+                          },
+                          "checkbox": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "label": {
+                                    "type": ["string", "null"]
+                                  }
+                                },
+                                "required": ["label"]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "A box the visitor must tick; null for none"
+                          },
+                          "continueLabel": {
+                            "description": "The continue button's label; null: the default",
+                            "type": ["string", "null"]
+                          },
+                          "leave": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "label": {
+                                    "type": ["string", "null"]
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": ["label", "url"]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "A second button that leaves; null for none"
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "message",
+                          "checkbox",
+                          "continueLabel",
+                          "leave"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "A notice the visitor accepts; null for none"
+                  },
+                  "logo": {
+                    "description": "An image link shown at the top",
+                    "type": ["string", "null"]
+                  }
+                },
+                "required": ["age", "notice", "logo"]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The age gate: one screen before the code opens (an age question, a notice, or both); null when the code has none"
+          },
           "frozen": {
             "type": "boolean",
             "description": "Frozen over a Free limit: the code keeps redirecting and recording scans (`scanCount` and `lastScannedAt` stay current), but PATCH answers `402 CODE_FROZEN` for every change except `archived` (pausing and resuming in the dashboard still work), and so does `GET /v1/codes/{id}/scans`, until the workspace upgrades, archives down to the limit or keeps this code instead of another"
@@ -7009,6 +7130,7 @@
           "organizationId",
           "preciseLocation",
           "linkPreview",
+          "ageGate",
           "frozen"
         ],
         "description": "A dynamic QR code"
@@ -7132,6 +7254,173 @@
                 },
                 "additionalProperties": false,
                 "description": "The card chat and social apps (Slack, WhatsApp, X, LinkedIn and others) show when the short link is shared: title, description and image. People who open the link still go straight to the destination. null clears it."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ageGate": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "age": {
+                    "description": "The age question; null for none",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "minimum": {
+                            "type": "integer",
+                            "minimum": 13,
+                            "maximum": 99,
+                            "description": "The youngest age that may continue: 18, 21 or any whole number from 13 to 99"
+                          },
+                          "answer": {
+                            "default": "yes-no",
+                            "description": "How visitors answer: yes-no (Yes and No buttons) or birth-date (a date of birth, worked out in their browser and never sent; browsers without JavaScript get the Yes and No buttons)",
+                            "type": "string",
+                            "enum": ["yes-no", "birth-date"]
+                          },
+                          "underAgeUrl": {
+                            "description": "Where an under-age visitor goes: a full https:// link. Empty or null: a plain \"This content isn't available\" screen",
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 2048
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": ["minimum"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "notice": {
+                    "description": "A notice the visitor accepts; null for none",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "description": "The screen's title, up to 80 characters. Empty: \"Before you continue\" in the visitor's language",
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 80
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "message": {
+                            "description": "The notice, as plain text (no HTML or Markdown; line breaks are kept), up to 600 characters",
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 600
+                          },
+                          "checkbox": {
+                            "description": "A box the visitor must tick before continuing; null for none",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "label": {
+                                    "description": "The box's label, up to 120 characters. Empty: \"I agree\" in the visitor's language",
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "maxLength": 120
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "continueLabel": {
+                            "description": "The continue button's label, up to 30 characters. Empty: \"Continue\" in the visitor's language",
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 30
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "leave": {
+                            "description": "A second button that sends the visitor elsewhere; null for none",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "label": {
+                                    "description": "Its label, up to 30 characters. Empty: \"Leave\" in the visitor's language",
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "maxLength": 30
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "url": {
+                                    "type": "string",
+                                    "maxLength": 2048
+                                  }
+                                },
+                                "required": ["url"],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": ["message"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "logo": {
+                    "description": "An image shown at the top of the screen: a full https:// link, such as an uploaded file's link",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 2048
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "An age gate: one screen before the code opens, with an age question, a notice the visitor accepts, or both. Every scan shows it (no cookies). Needs the plan that includes the password and schedule. null removes it."
               },
               {
                 "type": "null"
@@ -7313,6 +7602,173 @@
                 },
                 "additionalProperties": false,
                 "description": "The card chat and social apps (Slack, WhatsApp, X, LinkedIn and others) show when the short link is shared: title, description and image. People who open the link still go straight to the destination. null clears it."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ageGate": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "age": {
+                    "description": "The age question; null for none",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "minimum": {
+                            "type": "integer",
+                            "minimum": 13,
+                            "maximum": 99,
+                            "description": "The youngest age that may continue: 18, 21 or any whole number from 13 to 99"
+                          },
+                          "answer": {
+                            "default": "yes-no",
+                            "description": "How visitors answer: yes-no (Yes and No buttons) or birth-date (a date of birth, worked out in their browser and never sent; browsers without JavaScript get the Yes and No buttons)",
+                            "type": "string",
+                            "enum": ["yes-no", "birth-date"]
+                          },
+                          "underAgeUrl": {
+                            "description": "Where an under-age visitor goes: a full https:// link. Empty or null: a plain \"This content isn't available\" screen",
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 2048
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": ["minimum"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "notice": {
+                    "description": "A notice the visitor accepts; null for none",
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "description": "The screen's title, up to 80 characters. Empty: \"Before you continue\" in the visitor's language",
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 80
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "message": {
+                            "description": "The notice, as plain text (no HTML or Markdown; line breaks are kept), up to 600 characters",
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 600
+                          },
+                          "checkbox": {
+                            "description": "A box the visitor must tick before continuing; null for none",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "label": {
+                                    "description": "The box's label, up to 120 characters. Empty: \"I agree\" in the visitor's language",
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "maxLength": 120
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "continueLabel": {
+                            "description": "The continue button's label, up to 30 characters. Empty: \"Continue\" in the visitor's language",
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 30
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "leave": {
+                            "description": "A second button that sends the visitor elsewhere; null for none",
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "label": {
+                                    "description": "Its label, up to 30 characters. Empty: \"Leave\" in the visitor's language",
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "maxLength": 30
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "url": {
+                                    "type": "string",
+                                    "maxLength": 2048
+                                  }
+                                },
+                                "required": ["url"],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": ["message"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "logo": {
+                    "description": "An image shown at the top of the screen: a full https:// link, such as an uploaded file's link",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 2048
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "An age gate: one screen before the code opens, with an age question, a notice the visitor accepts, or both. Every scan shows it (no cookies). Needs the plan that includes the password and schedule. null removes it."
               },
               {
                 "type": "null"

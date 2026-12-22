@@ -313,6 +313,7 @@ describe("exportQueries", () => {
       [
         "blogCommentReports",
         "blogComments",
+        "ageGateDaily",
         "aiUsage",
         "barcodes",
         "brandKits",

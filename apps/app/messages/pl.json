@@ -916,6 +916,7 @@
       "checking": "Sprawdzamy, dokąd prowadzi link…",
       "checkingBody": "Śledzimy przekierowania i sprawdzamy adres. Nic się nie otworzy, dopóki nie zdecydujesz.",
       "passwordHidden": "Miejsce docelowe jest ukryte, dopóki nie wpiszesz hasła do kodu.",
+      "gatedHidden": "Miejsce docelowe jest ukryte, dopóki nie odpowiesz na pytanie o wiek lub nie potwierdzisz informacji dołączonej do kodu.",
       "endsUpAt": "Prowadzi do",
       "redirects": "{count, plural, one {# przekierowanie} few {# przekierowania} many {# przekierowań} other {# przekierowania}}",
       "redirectsIncomplete": "{count, plural, one {# przekierowanie} few {# przekierowania} many {# przekierowań} other {# przekierowania}} (nie śledzono do końca)",
@@ -1005,6 +1006,24 @@
       "waiting": "Czekamy na przeglądarkę…",
       "opening": "Dziękujemy. Otwieramy stronę…",
       "locating": "Pobieramy Twoją lokalizację…"
+    },
+    "ageGate": {
+      "noticeTitle": "Zanim przejdziesz dalej",
+      "ageTitle": "Masz co najmniej {age, number} lat?",
+      "ageIntro": "Aby to otworzyć, musisz mieć co najmniej {age, number} lat.",
+      "question": "Masz co najmniej {age, number} lat?",
+      "yes": "Tak, mam co najmniej {age, number} lat",
+      "no": "Nie",
+      "birthDate": "Data urodzenia",
+      "birthDateHint": "Twój wiek jest obliczany na tym urządzeniu. Data urodzenia nie jest wysyłana ani zapisywana.",
+      "birthDateInvalid": "Podaj datę urodzenia.",
+      "continue": "Dalej",
+      "leave": "Wyjdź",
+      "agree": "Zgadzam się",
+      "agreeMissing": "Zaznacz pole, aby kontynuować.",
+      "tooManyAttempts": "Zbyt wiele prób. Poczekaj minutę i spróbuj ponownie.",
+      "unavailableTitle": "Ta treść jest niedostępna",
+      "unavailableMessage": "Właściciel tego kodu QR ogranicza, kto może go otworzyć."
     },
     "hosted": {
       "notFoundTitle": "Nie znaleziono strony",
@@ -6518,7 +6537,8 @@
             "hasPassword": "Hasło",
             "routing": "Reguły routingu",
             "utm": "Parametry UTM",
-            "pixels": "Piksele śledzące"
+            "pixels": "Piksele śledzące",
+            "ageGate": "Bramka wieku"
           },
           "empty": {
             "title": "bez tytułu",
@@ -6952,6 +6972,11 @@
               "label": "Harmonogram",
               "blurb": "Daty rozpoczęcia i końca",
               "summary": "Harmonogram włącza i wyłącza kod w wybranych przez Ciebie datach."
+            },
+            "gate": {
+              "label": "Bramka wieku",
+              "blurb": "Pytanie o wiek lub komunikat",
+              "summary": "Bramka wieku pyta odwiedzających o wiek lub prosi o zaakceptowanie komunikatu, zanim kod się otworzy."
             },
             "pixels": {
               "label": "Piksele",
@@ -7701,6 +7726,72 @@
           "noPreviewDescription": "Aplikacje pokazują własny tytuł, opis i obraz miejsca docelowego.",
           "peopleStillGoStraight": "Tę kartę widzą tylko boty podglądu w aplikacjach. Osoby, które klikną lub zeskanują link, nadal trafiają prosto do celu, a ich wizyty są liczone jak dotąd; wizyty botów nie są.",
           "appsKeepCards": "Każda aplikacja przez jakiś czas przechowuje pobraną kartę, więc zmiana może pojawić się w linkach udostępnionych wcześniej dopiero po wielu godzinach. Karta kodu chronionego hasłem nigdy nie pokazuje, dokąd prowadzi; wstrzymane lub zakończone kody nie mają karty."
+        },
+        "ageGateCard": {
+          "title": "Bramka wieku",
+          "shown": "Pokazane",
+          "shownHint": "Skany, które zobaczyły ekran",
+          "passed": "Przeszły",
+          "passedHint": "Przeszły do celu",
+          "declined": "Odrzucone",
+          "declinedHint": "Poniżej wieku lub wybrano wyjście",
+          "privacy": "Zapisywane są tylko te liczby: bez odpowiedzi, dat urodzenia ani danych odwiedzających. Boty nie są liczone."
+        },
+        "ageGatePanel": {
+          "title": "Bramka wieku",
+          "description": "Jeden ekran przed otwarciem kodu: pytanie o wiek, komunikat do zaakceptowania lub jedno i drugie. Pokazuje się przy każdym skanie; nic nie jest zapisywane w przeglądarce odwiedzającego.",
+          "onPlan": "Bramka wieku jest w planie {plan}.",
+          "onPaidPlan": "Bramka wieku jest dostępna w płatnych planach.",
+          "keepsWorking": "Obecna bramka nadal działa.",
+          "age": "Zapytaj o wiek",
+          "ageDescription": "Odwiedzający potwierdzają, że mają odpowiedni wiek, zanim przejdą dalej.",
+          "minimum": "Minimalny wiek",
+          "minimumHint": "18, 21 lub dowolna liczba całkowita od {min, number} do {max, number}.",
+          "agePlus": "{age, number}+",
+          "answer": "Sposób odpowiedzi",
+          "yesNo": "Tak lub Nie",
+          "birthDate": "Data urodzenia",
+          "yesNoHint": "Dwa przyciski: „Tak, mam 18 lat lub więcej” i „Nie”.",
+          "birthDateHint": "Wiek jest obliczany w przeglądarce odwiedzającego; data nie jest wysyłana ani zapisywana. Przeglądarki bez JavaScript dostaną wybór Tak lub Nie.",
+          "underAge": "Link dla młodszych",
+          "underAgeHint": "Dokąd trafiają osoby poniżej wymaganego wieku (https://). Puste: zwykły ekran „Ta treść jest niedostępna”.",
+          "notice": "Pokaż komunikat",
+          "noticeDescription": "Twoje własne słowa, które odwiedzający akceptują, zanim przejdą dalej.",
+          "noticeTitle": "Tytuł",
+          "message": "Komunikat",
+          "messageHint": "Zwykły tekst, do {max, number} znaków. Podziały wierszy są zachowywane.",
+          "checkbox": "Poproś o zaznaczenie pola",
+          "checkboxDescription": "Nie przejdą dalej, dopóki go nie zaznaczą.",
+          "checkboxLabel": "Etykieta pola wyboru",
+          "continueLabel": "Przycisk dalej",
+          "leave": "Dodaj przycisk wyjścia",
+          "leaveDescription": "Drugi przycisk, który kieruje odwiedzających gdzie indziej.",
+          "leaveLabel": "Etykieta przycisku wyjścia",
+          "leaveUrl": "Link przycisku wyjścia",
+          "logo": "Logo",
+          "logoHint": "Obraz wyświetlany u góry ekranu: pełny link https:// lub przesłany plik (trafia do plików Twojego workspace’u, z tymi samymi limitami rozmiaru i typu).",
+          "upload": "Prześlij",
+          "limits": "Pytanie o wiek to samodzielna deklaracja, a nie weryfikacja wieku ani tożsamości, i samo w sobie nie sprawia, że kod spełnia jakiekolwiek przepisy czy zasady platform. Zapisywane są tylko liczby: wyświetlenia, zaakceptowania i odmowy.",
+          "remove": "Usuń bramkę",
+          "save": "Zapisz bramkę",
+          "saving": "Zapisywanie…",
+          "saved": "Bramka wieku zapisana",
+          "savedHeld": "Zapisano. Kod jest wstrzymany do czasu kontroli bezpieczeństwa jego nowego linku.",
+          "preview": {
+            "caption": "Na telefonie",
+            "noticeTitle": "Zanim przejdziesz dalej",
+            "ageTitle": "Czy masz co najmniej {age, number} lat?",
+            "ageIntro": "Aby to otworzyć, musisz mieć co najmniej {age, number} lat.",
+            "question": "Czy masz co najmniej {age, number} lat?",
+            "yes": "Tak, mam co najmniej {age, number} lat",
+            "no": "Nie",
+            "continue": "Dalej",
+            "leave": "Wyjdź",
+            "agree": "Zgadzam się",
+            "birthDate": "Data urodzenia",
+            "datePlaceholder": "dd / mm / rrrr",
+            "messagePlaceholder": "Tutaj pojawi się Twoja informacja."
+          }
         }
       },
       "files": {

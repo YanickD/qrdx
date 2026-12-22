@@ -916,6 +916,7 @@
       "checking": "Wir prüfen, wohin dieser Link führt…",
       "checkingBody": "Weiterleitungen werden verfolgt und die Adresse wird geprüft. Es öffnet sich nichts, bis du dich entscheidest.",
       "passwordHidden": "Das Ziel bleibt verborgen, bis du das Passwort des Codes eingibst.",
+      "gatedHidden": "Das Ziel bleibt verborgen, bis du die Altersabfrage oder den Hinweis des Codes beantwortest.",
       "endsUpAt": "Endet bei",
       "redirects": "{count, plural, one {# Weiterleitung} other {# Weiterleitungen}}",
       "redirectsIncomplete": "{count, plural, one {# Weiterleitung} other {# Weiterleitungen}} (nicht bis zum Ende verfolgt)",
@@ -1005,6 +1006,24 @@
       "waiting": "Warten auf deinen Browser …",
       "opening": "Danke. Seite wird geöffnet …",
       "locating": "Dein Standort wird ermittelt …"
+    },
+    "ageGate": {
+      "noticeTitle": "Bevor es weitergeht",
+      "ageTitle": "Bist du {age, number} oder älter?",
+      "ageIntro": "Du musst {age, number} oder älter sein, um das zu öffnen.",
+      "question": "Bist du {age, number} oder älter?",
+      "yes": "Ja, ich bin {age, number} oder älter",
+      "no": "Nein",
+      "birthDate": "Geburtsdatum",
+      "birthDateHint": "Dein Alter wird auf diesem Gerät berechnet. Dein Geburtsdatum wird weder gesendet noch gespeichert.",
+      "birthDateInvalid": "Gib dein Geburtsdatum ein.",
+      "continue": "Weiter",
+      "leave": "Verlassen",
+      "agree": "Ich stimme zu",
+      "agreeMissing": "Setze das Häkchen, um fortzufahren.",
+      "tooManyAttempts": "Zu viele Versuche. Bitte warte eine Minute und versuche es erneut.",
+      "unavailableTitle": "Dieser Inhalt ist nicht verfügbar",
+      "unavailableMessage": "Der Inhaber dieses QR-Codes schränkt ein, wer ihn öffnen kann."
     },
     "hosted": {
       "notFoundTitle": "Seite nicht gefunden",
@@ -6518,7 +6537,8 @@
             "hasPassword": "Passwort",
             "routing": "Routing-Regeln",
             "utm": "UTM-Parameter",
-            "pixels": "Tracking-Pixel"
+            "pixels": "Tracking-Pixel",
+            "ageGate": "Alterscheck"
           },
           "empty": {
             "title": "kein Titel",
@@ -6952,6 +6972,11 @@
               "label": "Zeitplan",
               "blurb": "Start- und Enddatum",
               "summary": "Ein Zeitplan schaltet den Code an den Daten, die du wählst, ein und aus."
+            },
+            "gate": {
+              "label": "Alterscheck",
+              "blurb": "Altersprüfung oder Hinweis",
+              "summary": "Ein Alterscheck fragt Besucher nach ihrem Alter oder bittet sie, einen Hinweis zu akzeptieren, bevor sich der Code öffnet."
             },
             "pixels": {
               "label": "Pixel",
@@ -7701,6 +7726,72 @@
           "noPreviewDescription": "Apps zeigen den eigenen Titel, die Beschreibung und das Bild des Ziels.",
           "peopleStillGoStraight": "Nur die Vorschau-Bots der Apps sehen diese Karte. Menschen, die auf den Link tippen oder ihn scannen, landen weiterhin direkt am Ziel, und ihre Besuche werden wie bisher gezählt; die Besuche der Bots nicht.",
           "appsKeepCards": "Jede App behält die abgerufene Karte eine Weile, daher kann es Stunden dauern, bis sich eine Änderung in zuvor geteilten Links zeigt. Die Karte eines passwortgeschützten Codes verrät nie, wohin er führt; pausierte oder beendete Codes zeigen keine Karte."
+        },
+        "ageGateCard": {
+          "title": "Alterscheck",
+          "shown": "Angezeigt",
+          "shownHint": "Scans, die den Bildschirm sahen",
+          "passed": "Bestanden",
+          "passedHint": "Weiter zum Ziel gegangen",
+          "declined": "Abgelehnt",
+          "declinedHint": "Minderjährig oder abgebrochen",
+          "privacy": "Nur diese Zahlen werden gespeichert: keine Antworten, Geburtsdaten oder Besucherdaten. Bots werden nicht gezählt."
+        },
+        "ageGatePanel": {
+          "title": "Alterscheck",
+          "description": "Ein Bildschirm, bevor sich der Code öffnet: eine Altersfrage, ein Hinweis zum Akzeptieren oder beides. Jeder Scan zeigt ihn; im Browser der Besucher wird nichts gespeichert.",
+          "onPlan": "Der Alterscheck ist in {plan} enthalten.",
+          "onPaidPlan": "Der Alterscheck ist in kostenpflichtigen Plänen enthalten.",
+          "keepsWorking": "Dein aktueller Alterscheck funktioniert weiter.",
+          "age": "Alter abfragen",
+          "ageDescription": "Besucher bestätigen, dass sie alt genug sind, bevor sie weitergehen.",
+          "minimum": "Mindestalter",
+          "minimumHint": "18, 21 oder eine beliebige ganze Zahl von {min, number} bis {max, number}.",
+          "agePlus": "{age, number}+",
+          "answer": "So antworten sie",
+          "yesNo": "Ja oder Nein",
+          "birthDate": "Geburtsdatum",
+          "yesNoHint": "Zwei Buttons: „Ja, ich bin 18 oder älter“ und „Nein“.",
+          "birthDateHint": "Das Alter wird im Browser berechnet; das Datum wird weder gesendet noch gespeichert. Browser ohne JavaScript zeigen Ja oder Nein.",
+          "underAge": "Link für Jüngere",
+          "underAgeHint": "Wohin Personen unter dem Mindestalter weitergeleitet werden (https://). Leer: ein einfacher Bildschirm „Dieser Inhalt ist nicht verfügbar“.",
+          "notice": "Hinweis anzeigen",
+          "noticeDescription": "Deine eigenen Worte, die Besucher bestätigen, bevor sie weitergehen.",
+          "noticeTitle": "Titel",
+          "message": "Hinweis",
+          "messageHint": "Nur Text, bis zu {max, number} Zeichen. Zeilenumbrüche bleiben erhalten.",
+          "checkbox": "Kontrollkästchen anzeigen",
+          "checkboxDescription": "Ohne Häkchen geht es nicht weiter.",
+          "checkboxLabel": "Text am Kästchen",
+          "continueLabel": "Weiter-Button",
+          "leave": "Verlassen-Button hinzufügen",
+          "leaveDescription": "Ein zweiter Button, der Besucher woandershin schickt.",
+          "leaveLabel": "Text Verlassen-Button",
+          "leaveUrl": "Link Verlassen-Button",
+          "logo": "Logo",
+          "logoHint": "Ein Bild oben auf dem Bildschirm: ein vollständiger https://-Link oder ein Upload (es landet in den Dateien deines Workspace, mit denselben Größen- und Typlimits).",
+          "upload": "Hochladen",
+          "limits": "Die Altersabfrage ist eine Selbstauskunft, keine Alters- oder Ausweisprüfung, und sie sorgt allein nicht dafür, dass ein Code ein Gesetz oder eine Plattformregel erfüllt. Gespeichert werden nur Zahlen: angezeigt, bestanden und abgelehnt.",
+          "remove": "Sperre entfernen",
+          "save": "Sperre speichern",
+          "saving": "Speichern…",
+          "saved": "Altersabfrage gespeichert",
+          "savedHeld": "Gespeichert. Der Code wird wegen seines neuen Links zur Sicherheitsprüfung zurückgehalten.",
+          "preview": {
+            "caption": "Auf dem Handy",
+            "noticeTitle": "Bevor du weitergehst",
+            "ageTitle": "Bist du {age, number} oder älter?",
+            "ageIntro": "Du musst {age, number} oder älter sein, um dies zu öffnen.",
+            "question": "Bist du {age, number} oder älter?",
+            "yes": "Ja, ich bin {age, number} oder älter",
+            "no": "Nein",
+            "continue": "Weiter",
+            "leave": "Verlassen",
+            "agree": "Ich stimme zu",
+            "birthDate": "Geburtsdatum",
+            "datePlaceholder": "TT / MM / JJJJ",
+            "messagePlaceholder": "Hier erscheint dein Hinweis."
+          }
         }
       },
       "files": {
