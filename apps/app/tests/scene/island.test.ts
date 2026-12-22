@@ -32,8 +32,9 @@ import { lightnessOf } from "@/components/scene/scenes/organic-kit";
 //    or rectangle; leaves sway less than that.
 // 3. Nothing that moves (birds, balloons, rocks, lanterns) is ever over the
 //    code or its quiet zone; sails turn inside their own rectangle.
-// 4. The eyes are landmarks: well above everything near them, their pale
-//    moat and courtyard bare, their spires in sight from the angled view.
+// 4. The eyes are landmarks: well above everything near them (a food scene
+//    piles them only a little higher, `eyeRise`), their pale moat and
+//    courtyard bare, their spires in sight from the angled view.
 
 beforeAll(() => {
   // Some kits paint on canvases; in node a blank canvas will do
@@ -416,6 +417,11 @@ function eyeChecks(
         }
       }
     }
+    // A scene whose eyes are piled only a little higher than the rest (the
+    // pizza's food) gives its own rise, measured on the code and its quiet
+    // zone (the pizza's crust, past the quiet zone, stands taller)
+    const rise = data.eyeRise ?? 2.5;
+    const codeOnly = data.eyeRise !== undefined;
     let near = 0;
     for (let r = eye.r - 5; r <= eye.r + 11; r++) {
       for (let c = eye.c - 5; c <= eye.c + 11; c++) {
@@ -427,12 +433,18 @@ function eyeChecks(
         ) {
           continue;
         }
+        const offCode =
+          r < -ISLAND_QUIET ||
+          c < -ISLAND_QUIET ||
+          r >= size + ISLAND_QUIET ||
+          c >= size + ISLAND_QUIET;
+        if (codeOnly && offCode) continue;
         for (const s of [0.1, 0.5, 0.9]) {
           near = Math.max(near, at(r, c, s, s)?.height ?? 0);
         }
       }
     }
-    if (top - near < 2.5) {
+    if (top - near < rise) {
       say(
         `the eye at (${eye.c},${eye.r}) tops ${top.toFixed(2)}, only ${(top - near).toFixed(2)} over what's near`,
       );

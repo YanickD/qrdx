@@ -666,6 +666,13 @@ export interface IslandTheme {
   crystals: boolean;
   /** How deep the hanging cliff is (1 = the prototype's) */
   depth: number;
+  /**
+   * How far each eye's core tops what's near it on the code and its quiet
+   * zone, for a scene whose eyes are piled only a little higher than the
+   * rest (food on a dish); left out, the eyes are landmarks well above
+   * everything near them, the rim included
+   */
+  eyeRise?: number;
   flow: IslandFlow | null;
   /**
    * Off the sky, how far the island's ground goes down under its top (a
@@ -887,6 +894,8 @@ const SHAPES: readonly (readonly [number, number, number])[] = [
 export interface IslandData {
   /** The finder eyes' landmarks */
   eyes: readonly EyeSlot[];
+  /** The theme's `eyeRise`, when it gives one */
+  eyeRise?: number;
   footprints: Footprint[];
   /** The ground's height at a module (0 off the island) */
   ground: (r: number, c: number) => number;
@@ -1322,6 +1331,7 @@ export function buildIsland(
   for (const geo of geos) triangles += geo.triangles;
   const data: IslandData = {
     eyes: k.eyes,
+    ...(theme.eyeRise === undefined ? {} : { eyeRise: theme.eyeRise }),
     footprints,
     ground: G,
     half: HALF,
