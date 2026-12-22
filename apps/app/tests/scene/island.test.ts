@@ -1,7 +1,12 @@
 import * as THREE from "three";
 import { beforeAll, describe, expect, it } from "vitest";
-import { HERO_CHOICES, HERO_IDS, LIGHT_IDS } from "@/components/scene/catalog";
-import { ISLAND_VIEW } from "@/components/scene/island-sky";
+import {
+  BACKDROP_IDS,
+  HERO_CHOICES,
+  HERO_IDS,
+  LIGHT_IDS,
+} from "@/components/scene/catalog";
+import { ISLAND_SETTINGS, ISLAND_VIEW } from "@/components/scene/island-sky";
 import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
@@ -574,6 +579,94 @@ describe("islands: the turn is the camera's, and from above the island is the co
         expect(problems).toEqual([]);
         // Long builds and many rays: slow on a loaded machine
       }, 240_000);
+    }
+  }
+});
+
+// Settings (island-sky.ts, `ISLAND_SETTINGS`; island-settings.ts): an
+// island off the sky stands on a counter or in a town. The setting is the
+// scene's own ground, so the same rule holds: straight down the code's
+// square is the code at every colour, light and backdrop, with motion on
+// (the oven's fire, the steam, the lanterns), at the angle and faced. The
+// turn is the camera's (no `onTurn`), so the geometry the rays meet at
+// t = 0 and t = 1 is the same; the faced light equals the sky island's.
+const SETTING_IDS = ISLAND_IDS.filter(
+  (id) => (SCENES[id].island?.setting ?? "sky") !== "sky",
+);
+
+describe("islands: settings", () => {
+  it("has the settings, and pizza and Diwali stand in them", () => {
+    expect(Object.keys(ISLAND_SETTINGS).sort()).toEqual([
+      "counter",
+      "sky",
+      "town",
+    ]);
+    expect(SCENES.castle.island?.setting ?? "sky").toBe("sky");
+    expect(SCENES.pizza.island?.setting).toBe("counter");
+    expect(SCENES.diwali.island?.setting).toBe("town");
+  });
+
+  it("lights every setting faced as the sky island is lit faced", () => {
+    const sky = ISLAND_SETTINGS.sky.lights;
+    for (const [name, setting] of Object.entries(ISLAND_SETTINGS)) {
+      for (const light of LIGHT_IDS) {
+        const a = setting.lights[light];
+        const b = sky[light];
+        const at = `${name} ${light}`;
+        expect(a.sun.colour[1], at).toBe(b.sun.colour[1]);
+        expect(a.sun.intensity[1], at).toBe(b.sun.intensity[1]);
+        expect(a.exposure[1], at).toBe(b.exposure[1]);
+        expect(a.hemisphere.intensity[1], at).toBe(b.hemisphere.intensity[1]);
+        expect(a.hemisphere.faced ?? a.hemisphere, at).toMatchObject({
+          ground: b.hemisphere.faced?.ground ?? b.hemisphere.ground,
+          sky: b.hemisphere.faced?.sky ?? b.hemisphere.sky,
+        });
+        expect(a.fill, at).toEqual(b.fill);
+      }
+      // Faced, every setting frames the code the same; only the angle comes closer
+      expect(setting.view.closer).toBeGreaterThanOrEqual(1);
+      expect(setting.view.wide).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  for (const id of SETTING_IDS) {
+    for (const link of LINKS) {
+      it(`${id}: straight down at t = 0 and t = 1, motion on, every colour, light and backdrop (${link.length} chars)`, () => {
+        const { dark, group, data } = build(id, link, true);
+        // The turn moves only the camera: nothing in the scene for t to change
+        expect(group.userData.onTurn).toBeUndefined();
+        expect(group.userData.onFrame).toBeTypeOf("function");
+        const problems: string[] = [];
+        const say = (text: string) => {
+          if (problems.length < 16) problems.push(text);
+        };
+        const reach = data.half * 2.4;
+        const { colours } = HERO_CHOICES[id];
+        const seen = new Map<string, string>();
+        for (const turn of [0, 1]) {
+          for (const colour of colours) {
+            for (const light of LIGHT_IDS) {
+              for (const backdrop of BACKDROP_IDS) {
+                group.userData.applyOptions({ backdrop, colour, light });
+                group.userData.onFrame?.(TIMES[turn === 0 ? 1 : 2]);
+                const key = `${colour} ${light} ${backdrop}`;
+                const tops = codeTops(
+                  topCaster(trianglesOf(group), reach),
+                  dark,
+                  `t ${turn}, ${key}`,
+                  say,
+                ).join();
+                const before = seen.get(key);
+                if (before !== undefined && before !== tops) {
+                  say(`${key}: straight down differs at t 0 and t 1`);
+                }
+                seen.set(key, tops);
+              }
+            }
+          }
+        }
+        expect(problems).toEqual([]);
+      }, 600_000);
     }
   }
 });

@@ -12,7 +12,6 @@ import {
   MARGIN,
   type Part,
   paleHouse,
-  pine,
   type Slot,
   type SlotTable,
   stall,
@@ -33,11 +32,15 @@ import type { SceneDefinition } from "./types";
  * low pale walls lined with lamps; the small alignment squares are rings
  * of lamps round a tiered lamp stand. Round the code a paved edge with
  * lamp posts and pots of marigolds. The square is the middle of an old
- * town on the ground (island-settings.ts, `townSetting`): a street round
- * it, more havelis' roofs and terraces every way, lights strung on the
- * houses facing the square, the town going on up the hill into the
- * evening haze; paper lanterns rise from its roofs and fireworks burst
- * far behind it, never over the code. No figures, no places of worship,
+ * town on the ground (island-settings.ts, `townSetting`, dressed for the
+ * festival): a street round it, bending lanes, houses of every width and
+ * height with arched windows, balconies, roof terraces, water tanks and
+ * now and then a domed pavilion; marigold torans over the doors, paper
+ * lanterns from the balconies, lamps on the parapets, rangoli before the
+ * doors, strings of lights across the street; neem trees in courtyards;
+ * the town going on up the hill into the haze. Paper lanterns rise from
+ * its roofs at night and fireworks burst far behind it, never over the
+ * code. No figures, no places of worship,
  * no writing. The colour is the rangoli's and the houses'.
  */
 
@@ -52,25 +55,30 @@ const theme: IslandTheme = {
   hill: { bumps: 0.6, height: 1.4, noise: 0.5 },
   palettes: {
     kumkum: {
-      // The code: a deep floor, a pale one
       lawn: [0x3a_1c_1c, 0x40_1e_1e, 0x36_1a_1a],
       lawnSide: 0x6a_34_2c,
-      path: [0xf4_e8_d4, 0xf6_ec_da, 0xf2_e4_ce],
-      pathSide: 0xd8_c0_9a,
-      quiet: [0xf5_ea_d8, 0xf7_ee_de],
-      moat: 0xd2_e8_ee,
-      moatSide: 0xa4_c8_d2,
-      court: 0xf4_ea_d8,
+      // The code: a deep floor, a warm pale sandstone one
+      path: [0xf0_d8_b4, 0xf2_dc_ba, 0xee_d4_ae],
+      pathSide: 0xd4_b0_86,
+      quiet: [0xf2_dc_bc, 0xf4_e0_c2],
+      moat: 0xf0_dc_c0,
+      moatSide: 0xd8_bc_94,
+      court: 0xf4_e2_c6,
       // The square's paved edge, and the town's streets
       rim: 0xd8_b8_92,
       rimSide: 0xb0_8a_64,
-      street: [0xb8_96_74, 0xc4_a2_7e, 0xae_8c_6a],
+      street: [0xc8_a2_7c, 0xd0_aa_84, 0xc0_9a_76],
+      lane: [0xc0_9c_78, 0xc6_a2_7e, 0xb8_94_70],
       streetSide: 0x8a_6a_4e,
-      // The town's houses: limewash in old, softened colours
+      // The town's houses: limewash in old, softened colours, pale terraces
       townWalls: [
-        0xd8_9a_7a, 0xe2_b8_8a, 0xc8_8a_6e, 0xe8_c8_a4, 0xd0_a2_70, 0xb8_86_7a,
+        0xe4_9a_84, 0xf4_e8_d4, 0x8a_b2_d4, 0xf0_c8_8a, 0xe8_b2_b8, 0xa6_c8_a2,
       ],
-      terrace: 0x9a_6a_52,
+      terrace: 0xe2_c4_a2,
+      coping: 0xf4_e6_d0,
+      plinth: 0xb0_80_5e,
+      townDome: 0xf6_ea_d8,
+      townDomeSide: 0xe0_c8_a8,
       windowDark: 0x3a_26_22,
       bank: 0xc8_7a_4a,
       bankLow: 0xa8_60_3a,
@@ -128,10 +136,10 @@ const theme: IslandTheme = {
       domeTop: 0x2e_1c_20,
       domeSide: 0x6a_3a_3a,
       door: 0x3a_22_18,
-      // Trees: dark-crowned, tall and narrow
-      pineTop: [0x1a_36_22, 0x1e_3c_24],
-      pineSide: 0x2e_5a_34,
-      pineLow: 0x24_4a_2a,
+      // Neem trees: broad crowns in a deep green
+      neemTop: [0x1a_40_20, 0x1e_46_24, 0x18_3c_1e],
+      neemSide: 0x2c_64_2c,
+      neemLow: 0x22_52_26,
       balloon: [
         0xe8_4a_5a, 0xf6_c0_30, 0xf0_a0_20, 0xfb_f4_e4, 0xc8_3a_6a, 0xff_d0_80,
         0x8a_3a_8a, 0xf6_e6_a8,
@@ -151,6 +159,19 @@ const theme: IslandTheme = {
       haveliTop: 0x1a_28_30,
       domeTop: 0x12_24_2e,
       domeSide: 0x2a_4e_5e,
+      // The town: a blue city, its lanterns in peacock colours
+      townWalls: [
+        0x7a_a8_d0, 0x9a_c4_e0, 0x6a_98_c4, 0xe8_ee_f0, 0x5e_8c_bc, 0xb0_d0_e8,
+      ],
+      terrace: 0xd4_dc_e0,
+      coping: 0xee_f2_f4,
+      plinth: 0x9a_a4_ac,
+      townDome: 0xf0_f4_f6,
+      townDomeSide: 0xcc_d8_e2,
+      kandil: [0x2a_9d_8f, 0x3a_8a_d8, 0xf6_c0_30, 0x8a_6a_e0],
+      neemTop: [0x16_3e_30, 0x1a_44_34, 0x14_3a_2c],
+      neemSide: 0x26_62_4a,
+      neemLow: 0x1e_50_3c,
       crystal: [0x8f_f3_ff, 0x8a_ff_c8],
       balloon: [
         0x2a_9a_8a, 0x3a_8a_b8, 0xf6_c0_30, 0xfb_f4_e4, 0x6a_5a_c8, 0x8a_c8_d8,
@@ -171,6 +192,19 @@ const theme: IslandTheme = {
       haveliTop: 0x3a_26_16,
       domeTop: 0x30_20_12,
       domeSide: 0x6e_46_22,
+      // The town: a golden sandstone city
+      street: [0xd4_ac_74, 0xdc_b4_7e, 0xcc_a4_6c],
+      lane: [0xcc_a4_6c, 0xd2_aa_72, 0xc4_9c_64],
+      streetSide: 0xa8_80_50,
+      townWalls: [
+        0xe8_c0_7a, 0xf6_ea_d0, 0xdc_b0_6a, 0xf4_e2_b8, 0xd8_a8_62, 0xfa_f0_dc,
+      ],
+      terrace: 0xe6_c8_90,
+      coping: 0xf6_e4_b8,
+      plinth: 0xc0_94_5a,
+      townDome: 0xf4_e0_b0,
+      townDomeSide: 0xd8_b8_7a,
+      kandil: [0xff_6a_3d, 0xe8_45_7a, 0xff_d0_5a, 0xd8_3a_3a],
       crystal: [0xff_c0_40, 0xff_e0_90],
       balloon: [
         0xf0_a0_20, 0xf6_c0_30, 0xe0_70_10, 0xfb_f4_e4, 0xd8_6a_3a, 0xff_d0_80,
@@ -333,7 +367,45 @@ const potted: Part = (k, s) =>
     k.leaf.cbox(x, z, 0.36, 0.36, m.g + 0.7, m.g + 0.86, o);
   });
 
-const trees: Part = (k, s) => eachModule(k, s, (m) => pine(k, m, k.R(1, 1.5)));
+/** A neem in a module: a short trunk under a broad, rounded crown of deep green clumps. */
+const neemTree = (k: Kit, s: Slot, scale: number) => {
+  const [x, z] = centre(s);
+  const w = Math.min(s.x1 - s.x0, s.z1 - s.z0);
+  k.solid.cbox(x, z, 0.12, 0.12, s.g, s.g + 0.42 * scale, {
+    top: k.p("trunk"),
+  });
+  const o = {
+    top: k.p("neemTop"),
+    side: k.p("neemSide"),
+    low: k.p("neemLow"),
+    sway: [s.g, 1.6 * scale] as const,
+  };
+  const y = s.g + 0.34 * scale;
+  k.leaf.cbox(x, z, 0.6 * w, 0.6 * w, y, y + 0.16 * scale, o);
+  k.leaf.cbox(x, z, 0.86 * w, 0.86 * w, y + 0.1 * scale, y + 0.36 * scale, o);
+  k.leaf.cbox(x, z, 0.74 * w, 0.74 * w, y + 0.36 * scale, y + 0.5 * scale, o);
+  // Clumps on top, each its own height
+  for (const [dx, dz, ww, hh] of [
+    [-0.17, -0.15, 0.36, 0.62],
+    [0.18, -0.12, 0.32, 0.58],
+    [-0.12, 0.18, 0.34, 0.6],
+    [0.16, 0.17, 0.3, 0.56],
+    [0, 0, 0.4, 0.7],
+  ] as const) {
+    k.leaf.cbox(
+      x + dx * w,
+      z + dz * w,
+      ww * w,
+      ww * w,
+      y + 0.4 * scale,
+      y + hh * scale * k.R(0.94, 1.06),
+      o,
+    );
+  }
+};
+
+const trees: Part = (k, s) =>
+  eachModule(k, s, (m) => neemTree(k, m, k.R(1, 1.4)));
 
 // ---------------------------------------------------------------- on the pale floor
 
@@ -1081,6 +1153,7 @@ export const diwali: SceneDefinition = islandScene(
           rim: theme.rim,
           windows: [0.6, 1.4, 2.2],
           lights: [0.9, 1.4, 2.2],
+          festival: true,
         });
         fireworks(k);
       },
