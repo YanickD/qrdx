@@ -309,11 +309,12 @@ export function AgeGatePanel({
                 <div className="flex flex-wrap gap-2">
                   {AGE_GATE_PRESETS.map((age) => (
                     <Button
+                      aria-pressed={draft.minimum === String(age)}
                       disabled={disabled}
                       key={age}
                       onClick={() => set("minimum", String(age))}
                       type="button"
-                      variant={draft.minimum === String(age) ? "secondary" : "outline"}
+                      variant={draft.minimum === String(age) ? "default" : "outline"}
                     >
                       {t("agePlus", { age })}
                     </Button>
@@ -348,7 +349,7 @@ export function AgeGatePanel({
                       key={answer}
                       onClick={() => set("answer", answer)}
                       type="button"
-                      variant={draft.answer === answer ? "secondary" : "outline"}
+                      variant={draft.answer === answer ? "default" : "outline"}
                     >
                       {answer === "yes-no" ? t("yesNo") : t("birthDate")}
                     </Button>
