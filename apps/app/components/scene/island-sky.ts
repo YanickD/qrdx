@@ -245,12 +245,12 @@ export const COUNTER_LIGHTS: Record<LightId, IslandLight> = {
       elevation: 34,
       intensity: [3, 2.8],
     },
-    fill: { colour: 0xff_e0_c0, intensity: 0.35 },
     exposure: [0.95, 1],
     bloom: { strength: 0.3, radius: 0.6, threshold: 2.2 },
     fog: 0xe8_dc_c8,
   },
-  // Late afternoon: a low warm sun through the window, the oven glowing
+  // Late afternoon: a low warm sun through the window on the pizza, the
+  // room's light cooler round it, the oven glowing
   golden: {
     ...ISLAND_LIGHTS.golden,
     sky: {
@@ -261,23 +261,22 @@ export const COUNTER_LIGHTS: Record<LightId, IslandLight> = {
       sun: 0xff_d8_a0,
     },
     hemisphere: {
-      sky: 0xff_d8_b4,
-      ground: 0xa0_6a_4a,
-      intensity: [1.05, 1.5],
+      sky: 0xe8_e0_dc,
+      ground: 0x6a_4e_40,
+      intensity: [1, 1.5],
       faced: { sky: 0xac_cb_ff, ground: 0xe9_d6_cf },
     },
     sun: {
       azimuth: -24,
-      colour: [0xff_c0_80, 0xff_f6_ea],
+      colour: [0xff_c8_8c, 0xff_f6_ea],
       elevation: 22,
-      intensity: [3.3, 2.8],
+      intensity: [3.4, 2.8],
     },
-    fill: { colour: 0xff_b0_80, intensity: 0.3 },
     exposure: [0.9, 1],
-    bloom: { strength: 0.55, radius: 0.6, threshold: 2 },
-    fog: 0xd4_a4_7c,
+    bloom: { strength: 0.5, radius: 0.6, threshold: 2 },
+    fog: 0xc8_aa_94,
   },
-  // A late-night kitchen: the room dark, the oven and the lamps lit
+  // A late-night kitchen: the room dark and moonlit, the oven glowing
   night: {
     ...ISLAND_LIGHTS.night,
     sky: {
@@ -288,8 +287,8 @@ export const COUNTER_LIGHTS: Record<LightId, IslandLight> = {
       sun: 0x2a_1a_10,
     },
     hemisphere: {
-      sky: 0x7a_56_42,
-      ground: 0x2a_1a_14,
+      sky: 0x52_5e_8a,
+      ground: 0x2a_1e_18,
       intensity: [0.6, 0.8],
       faced: { sky: 0x5a_6b_b0, ground: 0x2a_24_40 },
     },
@@ -299,7 +298,6 @@ export const COUNTER_LIGHTS: Record<LightId, IslandLight> = {
       elevation: 38,
       intensity: [1.5, 1.6],
     },
-    fill: { colour: 0xff_9a_50, intensity: 0.3 },
     exposure: [1, 2.6],
     bloom: { strength: 0.9, radius: 0.6, threshold: 1.5 },
     fog: 0x2a_1c_14,
@@ -314,20 +312,39 @@ export const COUNTER_LIGHTS: Record<LightId, IslandLight> = {
  * island's, so the houses' shapes read through it on small canvases.
  */
 export const TOWN_LIGHTS: Record<LightId, IslandLight> = {
+  // A clear festival morning, the haze pale over the far roofs
   day: {
     ...ISLAND_LIGHTS.day,
     sky: { ...ISLAND_LIGHTS.day.sky, horizon: 0xf2_e8_d8, below: 0xe8_e0_d0 },
     fog: 0xe8_e0_d0,
   },
+  // A low sun turning the town gold, the sky amber at the horizon
   golden: {
     ...ISLAND_LIGHTS.golden,
     sky: {
-      ...ISLAND_LIGHTS.golden.sky,
-      horizon: 0xf6_d6_b8,
-      below: 0xe6_c8_b0,
+      top: 0x5a_78_c0,
+      mid: 0xd8_b0_98,
+      horizon: 0xff_c4_84,
+      below: 0xf0_b0_7c,
+      sun: 0xff_d0_8a,
     },
-    fog: 0xe6_c8_b0,
+    hemisphere: {
+      sky: 0xff_d4_a8,
+      ground: 0xb8_7a_50,
+      intensity: [1.1, 1.5],
+      faced: { sky: 0xac_cb_ff, ground: 0xe9_d6_cf },
+    },
+    sun: {
+      azimuth: -24,
+      colour: [0xff_a8_58, 0xff_f6_ea],
+      elevation: 13,
+      intensity: [3.8, 2.8],
+    },
+    exposure: [0.88, 1],
+    bloom: { strength: 0.45, radius: 0.6, threshold: 2 },
+    fog: 0xf0_b8_86,
   },
+  // Evening: the sky deep blue, the lamps' warmth on the walls
   night: {
     ...ISLAND_LIGHTS.night,
     sky: {
@@ -337,7 +354,13 @@ export const TOWN_LIGHTS: Record<LightId, IslandLight> = {
       below: 0x40_32_52,
       sun: 0x9f_b3_ff,
     },
-    bloom: { strength: 0.55, radius: 0.5, threshold: 1.8 },
+    hemisphere: {
+      sky: 0x6a_5c_9a,
+      ground: 0x6a_44_30,
+      intensity: [0.6, 0.8],
+      faced: { sky: 0x5a_6b_b0, ground: 0x2a_24_40 },
+    },
+    bloom: { strength: 0.5, radius: 0.5, threshold: 1.9 },
     fog: 0x40_32_52,
   },
 };
@@ -353,6 +376,14 @@ export interface IslandSettingLook {
   lights: Record<LightId, IslandLight>;
   /** How far round the island the sun's shadows reach, in spans of its top */
   shadow: number;
+  /**
+   * The angled view: `closer` brings the camera nearer than the sky
+   * island's (a town's square fills the frame, the town round it is the
+   * backdrop); `wide` replaces `ISLAND_VIEW.wide`'s angled value (how much
+   * wider than tall the top looks, for narrow frames). Faced, every
+   * setting frames the code the same.
+   */
+  view: { closer: number; wide: number };
 }
 
 export const ISLAND_SETTINGS: Record<IslandSetting, IslandSettingLook> = {
@@ -362,6 +393,7 @@ export const ISLAND_SETTINGS: Record<IslandSetting, IslandSettingLook> = {
     fog: [0.6, 7],
     lights: ISLAND_LIGHTS,
     shadow: 1.6,
+    view: { closer: 1, wide: ISLAND_VIEW.wide[0] },
   },
   counter: {
     backdropMix: 0,
@@ -369,6 +401,7 @@ export const ISLAND_SETTINGS: Record<IslandSetting, IslandSettingLook> = {
     fog: [0.8, 9],
     lights: COUNTER_LIGHTS,
     shadow: 2.4,
+    view: { closer: 1, wide: ISLAND_VIEW.wide[0] },
   },
   town: {
     backdropMix: ISLAND_BACKDROP_MIX * 0.7,
@@ -376,5 +409,6 @@ export const ISLAND_SETTINGS: Record<IslandSetting, IslandSettingLook> = {
     fog: [0.4, 4.5],
     lights: TOWN_LIGHTS,
     shadow: 1.8,
+    view: { closer: 1.3, wide: 1.25 },
   },
 };

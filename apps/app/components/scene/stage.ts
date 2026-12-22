@@ -1079,14 +1079,15 @@ export function createStage(
     const yaw =
       lerp(view.yaw[0], view.yaw[1], t) + drift * 4 * Math.sin(clock * 0.18);
     const fov = Math.exp(lerp(Math.log(view.fov[0]), Math.log(view.fov[1]), t));
-    const radius =
-      (span * lerp(view.span[0], view.span[1], t)) /
-      lerp(view.fit[0], view.fit[1], t) /
-      2;
+    const across = span * lerp(view.span[0], view.span[1], t);
+    const radius = across / lerp(view.fit[0], view.fit[1], t) / 2;
+    // A setting may come closer at an angle (the town's square fills the frame)
+    const near =
+      across / lerp(view.fit[0] * setting.view.closer, view.fit[1], t) / 2;
     const tanV = Math.tan((fov / 2) * DEG);
     // Fit the top's height, and the island's width in a narrow frame
-    const wide = lerp(view.wide[0], view.wide[1], t);
-    const distance = Math.max(radius / tanV, (radius * wide) / (tanV * aspect));
+    const wide = lerp(setting.view.wide, view.wide[1], t);
+    const distance = Math.max(near / tanV, (radius * wide) / (tanV * aspect));
     camera.fov = fov;
     camera.aspect = aspect;
     camera.rotation.set(-pitch * DEG, yaw * DEG, 0, "YXZ");

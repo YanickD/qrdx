@@ -12,18 +12,13 @@ import {
   type Slot,
   type SlotTable,
 } from "./island-kit";
-import {
-  ball,
-  type Counter,
-  counterSetting,
-  rod,
-  turned,
-  turnToView,
-} from "./island-settings";
+import { quadToward } from "./island-settings";
+import { leaf, pizzaKitchen } from "./pizza-kitchen";
 import type { SceneDefinition } from "./types";
 
 /**
- * A giant pizza floating over the clouds. Its top is the code: the dark
+ * A pizza on its board on a pizzeria's counter, a wood-fired oven glowing
+ * behind it (pizza-kitchen.ts). Its top is the code: the dark
  * modules are sauce with toppings on them (pepperoni, olive rings, basil
  * leaves, sausage, a few whole tomatoes), the light modules are pale
  * melted cheese with mozzarella, mushroom slices, onion rings, dough balls,
@@ -32,9 +27,9 @@ import type { SceneDefinition } from "./types";
  * mouth, on a hearth whose corner pillars carry little flames; the timing
  * rows are firewood and flour sacks, the small alignment squares basil
  * wreaths round a jar of olives. Round the code the pizza runs on freely
- * to a puffed, blistered crust; under it hangs dough and crust in strata,
- * and melted cheese drips off the edge in strings. The colour is the
- * sauce's: tomato, pesto or a dark truffle cream.
+ * to a puffed crust, golden to browned and charred in spots, steam rising
+ * off it. The colour is the sauce's: tomato, pesto or a dark truffle
+ * cream; the backdrop picks the counter, the board and the wall.
  */
 
 export const PIZZA_IDS = ["tomato", "basil", "truffle"] as const;
@@ -48,43 +43,74 @@ const theme: IslandTheme = {
   // A pizza's top: the cheese bulges a little round the ovens, otherwise calm
   hill: { bumps: 0.45, height: 0.8, noise: 0.25 },
   setting: "counter",
-  // The backdrop picks the kitchen's wall and its worktop
+  // The backdrop picks the kitchen: its wall, its counter and the board,
+  // each a different tone so the pizza stands out as the brightest, warmest thing
   backdrops: {
+    // White tiles, a dark slate counter, a pale ash board
     paper: {
-      tile: [0xf4_f0_e8, 0xee_ea_e0, 0xf8_f4_ee, 0xe8_e2_d6],
-      grout: 0xc8_c0_b0,
-      worktop: [0xe6_e0_d6, 0xde_d8_cc, 0xea_e4_da],
-      worktopSide: 0xb8_b0_a2,
+      tile: [0xf6_f4_f0, 0xee_ec_e6, 0xfa_f8_f4, 0xe6_e2_da],
+      grout: 0xc4_c0_b8,
+      worktop: [0x4a_4e_54, 0x44_48_4e, 0x50_54_5a],
+      worktopSide: 0x2a_2c_30,
+      worktopGrain: 0x5a_5e_64,
+      woodBoard: 0xec_e2_d2,
+      woodBoardSide: 0xc8_b8_a0,
+      woodBoardGrain: 0xdc_ce_b8,
     },
+    // Blue-grey tiles, grey stone, an oak board
     mist: {
       tile: [0xc8_d2_d8, 0xbc_c8_d0, 0xd2_da_de, 0xb0_be_c8],
       grout: 0x8a_96_a0,
-      worktop: [0x9a_a0_a4, 0x92_98_9c, 0xa2_a8_ac],
-      worktopSide: 0x6a_70_74,
+      worktop: [0x8e_94_98, 0x86_8c_90, 0x96_9c_a0],
+      worktopSide: 0x5e_64_68,
+      worktopGrain: 0x7a_80_84,
+      woodBoard: 0xc8_9a_62,
+      woodBoardSide: 0x9a_6e_40,
+      woodBoardGrain: 0xb0_82_4e,
     },
+    // Rose and cream tiles, pale veined marble, a dark walnut board
     blush: {
-      tile: [0xd8_8a_6a, 0xcc_7c_5e, 0xe0_98_78, 0xc0_70_54],
-      grout: 0xe8_d6_c4,
-      worktop: [0xc8_96_62, 0xbe_8c_5a, 0xd0_9e_6a],
-      worktopSide: 0x8a_5e_38,
+      tile: [0xf2_d8_c8, 0xea_c8_b4, 0xf6_e4_d8, 0xe2_bc_a8],
+      grout: 0xf6_ee_e4,
+      worktop: [0xec_ea_e8, 0xe4_e2_e0, 0xf0_ee_ec],
+      worktopSide: 0xb8_b4_b0,
+      worktopGrain: 0xc0_bc_bc,
+      woodBoard: 0x6a_42_2a,
+      woodBoardSide: 0x4a_2e_1c,
+      woodBoardGrain: 0x58_36_22,
     },
+    // Green tiles, pale limestone, a walnut board
     sage: {
       tile: [0x6a_9a_7a, 0x5e_8e_6e, 0x78_a6_86, 0x52_82_64],
       grout: 0xe6_e2_d4,
-      worktop: [0xd8_d0_c0, 0xd0_c8_b6, 0xe0_d8_c8],
-      worktopSide: 0x9a_92_80,
+      worktop: [0xe8_e4_d8, 0xe0_dc_d0, 0xec_e8_de],
+      worktopSide: 0xa8_a2_94,
+      worktopGrain: 0xcc_c6_b8,
+      woodBoard: 0x6e_46_2c,
+      woodBoardSide: 0x4e_30_1c,
+      woodBoardGrain: 0x5a_38_22,
     },
+    // Red brick, a dark walnut counter, a pale ash board
     dusk: {
       tile: [0xa0_4a_36, 0x94_42_30, 0xac_54_3e, 0x86_3a_2a],
       grout: 0x6a_5a_50,
-      worktop: [0x6a_44_2c, 0x62_3e_28, 0x72_4a_30],
-      worktopSide: 0x3e_26_18,
+      worktop: [0x4a_30_20, 0x44_2c_1c, 0x52_36_24],
+      worktopSide: 0x2a_1a_10,
+      worktopGrain: 0x3a_24_16,
+      woodBoard: 0xec_e2_d2,
+      woodBoardSide: 0xc8_b8_a0,
+      woodBoardGrain: 0xdc_ce_b8,
     },
+    // Dark brick, slate, an oak board
     night: {
       tile: [0x4a_2a_24, 0x42_26_20, 0x52_30_28, 0x3a_22_1c],
       grout: 0x24_1a_16,
-      worktop: [0x3a_36_34, 0x34_30_2e, 0x40_3c_3a],
-      worktopSide: 0x1e_1c_1a,
+      worktop: [0x3a_3e_44, 0x34_38_3e, 0x40_44_4a],
+      worktopSide: 0x1e_20_24,
+      worktopGrain: 0x4a_4e_54,
+      woodBoard: 0xc8_9a_62,
+      woodBoardSide: 0x9a_6e_40,
+      woodBoardGrain: 0xb0_82_4e,
     },
   },
   palettes: {
@@ -119,14 +145,20 @@ const theme: IslandTheme = {
       pepSpot: 0x40_0e_0a,
       olive: 0x22_1c_20,
       oliveSide: 0x3a_32_38,
-      basil: [0x1f_4a_24, 0x23_50_26, 0x1c_44_20],
-      basilSide: 0x2f_6a_2c,
+      // Fresh basil, as bright a green as a dark top may be
+      basil: [0x1e_5a_1e, 0x20_5e_20, 0x1c_56_1c],
+      basilSide: 0x2f_7a_2c,
+      basilTip: 0x26_62_22,
       sausage: 0x3e_24_16,
       sausageSide: 0x6a_42_2a,
       tomato: 0x6e_16_0e,
       tomatoSide: 0xc0_34_1e,
       stem: 0x1c_3a_1a,
       // On the cheese (pale tops)
+      // Bubbles of cheese toasted golden, still pale enough to read as light
+      toast: [0xf3_dc_aa, 0xf0_d4_9c],
+      toastHigh: 0xee_d2_9c,
+      toastSide: 0xd8_a8_60,
       mozz: [0xfb_f8_f0, 0xfa_f6_ec],
       mozzSide: 0xef_e6_d4,
       mushroom: [0xf0_e4_cc, 0xee_e0_c6],
@@ -168,63 +200,89 @@ const theme: IslandTheme = {
       basilBright: [0x3a_8a_30, 0x46_9a_38],
       tomatoBright: 0xe0_4a_2a,
       oliveBright: 0x2a_24_2a,
-      crust: [0xe0_a0_50, 0xd8_94_44, 0xe6_aa_5c],
-      crustSide: 0xb8_72_30,
-      char: 0x6a_3a_1c,
-      // Basil on the floating crust bits, mozzarella blossom
+      // The crust: pale gold at its lip, browned to its foot, charred in spots
+      crustLip: 0xf2_c8_7c,
+      crustGold: 0xe2_a2_4e,
+      crustBrown: 0xc0_78_32,
+      crustFoot: 0x8a_50_22,
+      char: 0x5a_30_16,
+      // Where the kit plants trees: basil, mozzarella blossom
       pineTop: [0x1f_4a_24, 0x23_50_26],
       pineSide: 0x3a_8a_30,
       pineLow: 0x2f_6a_2c,
       bloomTop: [0xfb_f8_f0],
       bloomSide: 0xef_e6_d4,
       bloomLow: 0xe2_d4_b4,
-      // The kitchen round the board (real size)
-      woodBoard: 0xc8_92_5a,
-      woodBoardSide: 0x9a_6a_3c,
-      woodBoardGrain: 0xae_7a_46,
-      worktop: [0xc8_96_62, 0xbe_8c_5a, 0xd0_9e_6a],
-      worktopSide: 0x8a_5e_38,
+      // The kitchen round the board (real size); the backdrop picks the
+      // counter, the board and the wall (the golden hour's own look here)
+      woodBoard: 0x6a_42_2a,
+      woodBoardSide: 0x4a_2e_1c,
+      woodBoardGrain: 0x58_36_22,
+      worktop: [0xec_ea_e8, 0xe4_e2_e0, 0xf0_ee_ec],
+      worktopSide: 0xb8_b4_b0,
+      worktopGrain: 0xc0_bc_bc,
       flour: [0xfb_f8_f2, 0xf6_f2_ea],
-      tile: [0xd8_8a_6a, 0xcc_7c_5e, 0xe0_98_78, 0xc0_70_54],
-      grout: 0xe8_d6_c4,
+      tile: [0xf2_d8_c8, 0xea_c8_b4, 0xf6_e4_d8, 0xe2_bc_a8],
+      grout: 0xf6_ee_e4,
       shelf: 0x8a_5a_36,
       shelfSide: 0x6a_42_26,
       shelfJar: 0xe8_ee_e4,
       shelfJarIn: [0xc8_3a_22, 0xe8_c0_5a, 0x6a_8a_3a, 0xd8_a0_3a],
       plate: 0xf4_f0_e6,
-      lampShade: 0x3a_3a_3c,
-      lampInside: 0xff_d8_9a,
-      bulb: 0xff_e6_b8,
-      cord: 0x22_20_20,
-      // The oven, the fire
-      ovenBrick: [0xa8_56_3a, 0x9a_4c_32, 0xb4_62_44, 0x8e_44_2c],
-      ovenTop: 0x8a_44_2c,
-      ovenMouth: 0x1a_10_0c,
-      ovenFloor: 0x3a_22_18,
-      ember: 0xff_6a_20,
-      fire: [0xff_9a_30, 0xff_c8_50, 0xff_7a_20],
-      wood: 0x6a_44_2a,
-      woodEnd: 0xc8_9a_64,
-      // Real tomatoes, basil, cheese, dough, a rolling pin, oil, boxes
-      tomatoReal: 0xd8_3a_22,
-      tomatoRealLow: 0xa8_2a_18,
+      windowFrame: 0xf2_ee_e6,
+      windowPane: 0xff_f2_da,
+      // The oven: a brick dome, a plaster face, a brick arch, the fire
+      ovenBrick: [0xb0_5a_3c, 0xa2_4e_34, 0xbc_66_46, 0x94_46_2e],
+      ovenMortar: 0xd8_c8_b0,
+      ovenFace: 0xf0_e6_d6,
+      ovenArch: 0xa0_4c_32,
+      ovenLedge: 0xd0_c4_b0,
+      ovenSoot: 0x2a_1e_1a,
+      ovenMouth: 0x14_0c_0a,
+      ovenFloor: 0x6a_2a_10,
+      ember: [0xff_5a_1a, 0xff_7a_28, 0xe8_3a_10],
+      fire: [0xe8_4a_14, 0xff_7a_20, 0xff_a8_34, 0xff_dc_6a],
+      wood: 0x5a_3a_24,
+      woodEnd: 0xc0_92_5e,
+      // On the counter
+      tomatoReal: 0xd8_2e_1c,
+      tomatoRealLow: 0x9a_1e_12,
+      tomatoSheen: 0xff_d2_c4,
       calyx: 0x3a_7a_2a,
+      crateWood: 0xd0_aa_74,
+      crateWoodSide: 0xa8_80_50,
+      cheeseCut: 0xf4_dc_8a,
+      cheeseFleck: 0xfa_ee_bc,
+      rind: 0xb8_88_3a,
+      slate: 0x3a_3e_44,
+      bowl: 0xf4_f0_e6,
+      bowlSide: 0x3a_6a_9a,
+      oliveGreen: 0x6a_7a_2a,
+      oliveBlack: 0x2a_22_2a,
+      burlap: 0xc8_b0_86,
+      burlapSide: 0xb0_98_6e,
+      steel: 0xd8_dc_e0,
+      steelSide: 0x9a_a0_a8,
+      handle: 0x8a_5a_36,
+      chilli: [0xb0_2a_16, 0xd8_4a_22, 0x8a_1e_10],
+      lid: 0xc8_cc_d0,
+      glassSheen: 0xf8_fa_fc,
       pot: 0xc0_6a_40,
       potSide: 0xa8_5a_34,
       potSoil: 0x3a_28_1c,
       basilLeaf: [0x3a_8a_30, 0x46_9a_38, 0x2f_7a_2a],
-      basilLeafSide: 0x2a_6a_24,
-      cheeseBlock: 0xf4_dc_8a,
-      cheeseBlockSide: 0xec_d0_76,
-      rind: 0xd8_b0_5a,
+      basilLeafTip: 0x5a_aa_44,
+      basilStem: 0x4a_7a_2a,
       doughReal: 0xf2_e2_c4,
       doughRealLow: 0xe0_cc_a8,
+      garlic: 0xf4_ee_e2,
+      garlicSide: 0xd8_c8_b4,
       pin: 0xd8_b0_7a,
       pinEnd: 0xb8_8a_52,
-      oil: 0x8a_8a_2a,
+      oil: 0x9a_96_2a,
       oilLow: 0x6a_6a_1a,
       oilCap: 0x2a_2a_2a,
-      pizzaBox: 0xe8_dc_c4,
+      pizzaBox: 0xec_e2_cc,
       pizzaBoxSide: 0xd8_c8_a8,
       pizzaBoxEdge: 0xc4_b0_8a,
     },
@@ -268,29 +326,47 @@ const theme: IslandTheme = {
 
 const centre = (s: Slot) => [(s.x0 + s.x1) / 2, (s.z0 + s.z1) / 2] as const;
 
-/** A flat leaf as a few thin boxes, along x or z. */
-function leafAt(
+/**
+ * A sprig of basil lying on the pizza: three or four pointed leaves round
+ * a stem's end, each with its midrib, tilted up a little. `size` is how far
+ * across (a module's is 1); it stays inside its own square.
+ */
+function basilSprig(
   k: Kit,
   x: number,
   z: number,
   y: number,
-  length: number,
-  alongX: boolean,
-  top: number,
-  side: number,
+  size: number,
+  keys: { leaf: string; side: string; tip: string } = {
+    leaf: "basil",
+    side: "basilSide",
+    tip: "basilTip",
+  },
 ) {
-  const steps = [
-    [1, 0.22],
-    [0.74, 0.36],
-    [0.42, 0.44],
-  ] as const;
-  for (const [i, [l, w]] of steps.entries()) {
-    const a = (length * l) / 2;
-    const b = (length * w) / 2;
-    const h = y + 0.05 + i * 0.02;
-    if (alongX) k.leaf.box(x - a, y, z - b, x + a, h, z + b, { top, side });
-    else k.leaf.box(x - b, y, z - a, x + b, h, z + a, { top, side });
+  const n = size > 1.5 ? 4 : 3;
+  const a0 = k.rand() * Math.PI * 2;
+  for (let i = 0; i < n; i++) {
+    const a = a0 + (i / n) * Math.PI * 2 + k.R(-0.25, 0.25);
+    const length = size * k.R(0.37, 0.41);
+    leaf(
+      k.solid,
+      [
+        x + Math.cos(a) * 0.02 * size,
+        y + i * 0.012,
+        z + Math.sin(a) * 0.02 * size,
+      ],
+      a,
+      length,
+      length * 0.62,
+      k.R(0.1, 0.26),
+      k.p(keys.leaf),
+      k.p(keys.tip),
+    );
   }
+  k.solid.cbox(x, z, 0.08 * size, 0.08 * size, y - 0.06, y + 0.05, {
+    top: k.p(keys.leaf),
+    side: k.p(keys.side),
+  });
 }
 
 /** A disc (an eight-sided prism). */
@@ -378,24 +454,15 @@ const olives: Part = (k, s) =>
 const basil: Part = (k, s) =>
   eachModule(k, s, (m) => {
     const [x, z] = centre(m);
-    const alongX = k.rand() > 0.5;
-    // A sprig standing up: a stem, a big leaf and a smaller one crossing over it
-    k.leaf.cbox(x, z, 0.08, 0.08, m.g, m.g + 0.22, {
-      top: k.p("basil"),
-      side: k.p("basilSide"),
-    });
-    leafAt(k, x, z, m.g + 0.12, 0.84, alongX, k.p("basil"), k.p("basilSide"));
-    leafAt(
-      k,
-      x + (alongX ? 0 : 0.1),
-      z + (alongX ? 0.1 : 0),
-      m.g + 0.22,
-      0.56,
-      !alongX,
-      k.p("basil"),
-      k.p("basilSide"),
-    );
+    basilSprig(k, x, z, m.g + 0.06, 1);
   });
+
+/** One big sprig over a joined patch of sauce (2×2 and up). */
+const bigBasil: Part = (k, s) => {
+  const [x, z] = centre(s);
+  const size = Math.min(s.x1 - s.x0, s.z1 - s.z0) - 0.1;
+  basilSprig(k, x, z, s.g + 0.06, size);
+};
 
 const sausage: Part = (k, s) =>
   eachModule(k, s, (m) => {
@@ -490,20 +557,33 @@ const toppingMix: Part = (k, s) =>
 
 // ---------------------------------------------------------------- on the cheese
 
-/** Little cheese bubbles on a pale module. */
+/** A bubble of cheese, toasted golden on top, browned round its sides. */
+function blister(k: Kit, x: number, z: number, y: number, r: number) {
+  const top = k.p("toast");
+  const side = k.p("toastSide");
+  k.solid.prism(x, z, y, y + r * 0.35, r, 8, top, side);
+  k.solid.prism(x, z, y + r * 0.35, y + r * 0.6, r * 0.72, 8, top, side);
+  k.solid.prism(
+    x,
+    z,
+    y + r * 0.6,
+    y + r * 0.7,
+    r * 0.4,
+    8,
+    k.p("toastHigh"),
+    side,
+  );
+}
+
+/** Little toasted bubbles on a pale module. */
 function bubbles(k: Kit, m: Slot, n = 3) {
-  const top = k.p("path");
-  const side = k.p("pathSide");
   for (let i = 0; i < n; i++) {
-    const w = k.R(0.14, 0.26);
-    k.solid.cbox(
-      k.R(m.x0 + 0.2, m.x1 - 0.2),
-      k.R(m.z0 + 0.2, m.z1 - 0.2),
-      w,
-      w,
+    blister(
+      k,
+      k.R(m.x0 + 0.24, m.x1 - 0.24),
+      k.R(m.z0 + 0.24, m.z1 - 0.24),
       m.g,
-      m.g + k.R(0.03, 0.07),
-      { top, side },
+      k.R(0.11, 0.18),
     );
   }
 }
@@ -938,27 +1018,7 @@ const basilWreath = (k: Kit, ar: number, ac: number, g: number) => {
       const z0 = k.Z0(r);
       const ringModule = Math.abs(r - ar) === 2 || Math.abs(c - ac) === 2;
       if (ringModule) {
-        const alongX = Math.abs(r - ar) === 2;
-        leafAt(
-          k,
-          x0 + 0.5,
-          z0 + 0.5,
-          g,
-          0.88,
-          alongX,
-          k.p("basil"),
-          k.p("basilSide"),
-        );
-        leafAt(
-          k,
-          x0 + 0.5,
-          z0 + 0.5,
-          g + 0.04,
-          0.6,
-          !alongX,
-          k.p("basil"),
-          k.p("basilSide"),
-        );
+        basilSprig(k, x0 + 0.5, z0 + 0.5, g + 0.06, 1);
       } else if (r === ar && c === ac) {
         const top = k.p("jar");
         const side = k.p("jarSide");
@@ -1007,49 +1067,26 @@ const quietCheese = (k: Kit, r: number, c: number, g: number) => {
   else if (h > 0.8) bubbles(k, m, 1);
 };
 
+/** The crust's inside: just past the code and quiet zone's corners. */
+const crustInside = (k: Kit) => k.HALF * Math.SQRT2 + 0.15;
+
 /**
- * Round the code the pizza runs on to its crust: free of the code's
- * colours, bright sauce and cheese with toppings, then the crust puffing
- * up at the edge.
+ * Round the code the pizza runs on to its crust (`crustRing`): free of the
+ * code's colours, bright sauce and cheese with toppings on them, the
+ * toppings clear of the crust.
  */
 const pizzaRim = (k: Kit, r: number, c: number, g: number) => {
   const x0 = k.X0(c);
   const z0 = k.Z0(r);
-  let edge = 4;
-  for (let d = 1; d <= 3 && edge === 4; d++) {
-    for (const [dr, dc] of [
-      [d, 0],
-      [-d, 0],
-      [0, d],
-      [0, -d],
-      [d, d],
-      [-d, -d],
-      [d, -d],
-      [-d, d],
-    ] as const) {
-      if (!k.inIsland(r + dr, c + dc)) {
-        edge = d;
-        break;
-      }
-    }
-  }
-  if (edge <= 2) {
-    // The crust: puffed up at the edge, a little charred
-    const h = (edge === 1 ? 0.75 : 0.42) + 0.25 * k.hash(r * 5 + 1, c * 3 + 2);
-    const top = k.hash(r * 11, c * 7) > 0.85 ? k.p("char") : k.p("crust");
-    k.solid.box(x0, g, z0, x0 + 1, g + h, z0 + 1, {
-      top,
-      side: k.p("crustSide"),
-    });
-    if (k.hash(r * 3, c * 13) > 0.8) {
-      k.solid.cbox(x0 + 0.5, z0 + 0.5, 0.4, 0.4, g + h, g + h + 0.1, {
-        top: k.p("char"),
-        side: k.p("crustSide"),
-      });
-    }
-    return;
-  }
-  // The pizza, free of the code: sauce or cheese, toppings on it
+  const corners = [
+    Math.hypot(x0, z0),
+    Math.hypot(x0 + 1, z0),
+    Math.hypot(x0, z0 + 1),
+    Math.hypot(x0 + 1, z0 + 1),
+  ];
+  const inside = crustInside(k);
+  // Under the crust: nothing to draw
+  if (Math.min(...corners) >= inside) return;
   // Sauce and cheese in patches, not a checkerboard
   const cheesy =
     Math.sin(c * 0.55 + Math.sin(r * 0.4) * 1.6) *
@@ -1058,6 +1095,7 @@ const pizzaRim = (k: Kit, r: number, c: number, g: number) => {
     0;
   const base = cheesy ? k.p("cheeseBright") : k.p("sauceBright");
   k.solid.box(x0, g, z0, x0 + 1, g + 0.05, z0 + 1, { top: base, side: base });
+  if (Math.max(...corners) > inside - 0.35) return;
   const h = k.hash(r * 23 + 1, c * 29 + 7);
   const y = g + 0.05;
   if (h > 0.7) {
@@ -1072,16 +1110,11 @@ const pizzaRim = (k: Kit, r: number, c: number, g: number) => {
       k.p("pepBright"),
     );
   } else if (h > 0.55) {
-    leafAt(
-      k,
-      x0 + 0.5,
-      z0 + 0.5,
-      y,
-      0.8,
-      h > 0.62,
-      k.p("basilBright"),
-      k.p("basilBright"),
-    );
+    basilSprig(k, x0 + 0.5, z0 + 0.5, y + 0.02, 1, {
+      leaf: "basilBright",
+      side: "basilBright",
+      tip: "basilBright",
+    });
   } else if (h > 0.45) {
     oliveRing(k, x0 + 0.5, z0 + 0.5, y, 0.2);
   } else if (h > 0.38) {
@@ -1095,6 +1128,8 @@ const pizzaRim = (k: Kit, r: number, c: number, g: number) => {
       k.p("tomatoBright"),
       k.p("tomatoBright"),
     );
+  } else if (cheesy && h > 0.26) {
+    blister(k, x0 + 0.5, z0 + 0.5, y, 0.16);
   }
 };
 
@@ -1157,15 +1192,18 @@ const dark: SlotTable = {
   4: {
     back: [
       [bigPepperoni, 5],
+      [bigBasil, 1.5],
       [tomato, 1],
       [toppingMix, 1],
     ],
     middle: [
       [bigPepperoni, 5],
+      [bigBasil, 1.5],
       [toppingMix, 1],
     ],
     front: [
       [bigPepperoni, 5],
+      [bigBasil, 1.5],
       [toppingMix, 1],
     ],
   },
@@ -1247,389 +1285,273 @@ const light: SlotTable = {
   },
 };
 
-// ---------------------------------------------------------------- the kitchen round it (real size)
+// ---------------------------------------------------------------- the crust, the steam, the kitchen
+
+/** Where the crust runs, for the steam. */
+interface Crust {
+  /** Its top's height at an angle round the pizza */
+  heightAt: (a: number) => number;
+  inside: number;
+  outside: number;
+}
 
 /**
- * A wood-fired oven at the back of the counter: a brick dome on its
- * plinth, a facade with an arched mouth, the fire inside flickering (with
- * motion; still with reduced motion).
+ * The crust: a puffed ring round the pizza, past the code's corners and
+ * over the island's own edge down to the board. Pale gold at its lip,
+ * golden over its top, browned to its foot, charred in soft spots and
+ * blistered here and there.
  */
-function woodOven(k: Kit, room: Counter) {
-  const { frame, u, counter } = room;
-  const { solid } = frame;
-  const { p } = k;
-  // The oven stands on the counter behind the board, its mouth to the view
-  const ox = -2 * u;
-  const fz = -44 * u;
-  const floor = counter + 3 * u;
-  const brick = (i: number) => p("ovenBrick", { pick: i % 4 });
-  // The dome, in courses of brick, behind the facade
-  const R = 26 * u;
-  const H = 36 * u;
-  const dz = fz - 4 * u - R;
-  const tiers = 18;
-  for (let t = 0; t < tiers; t++) {
-    const a = t / tiers;
-    const b = (t + 1) / tiers;
-    const r = R * Math.sqrt(1 - a * a * 0.97);
-    solid.prism(
-      ox,
-      dz,
-      floor + a * H,
-      floor + b * H,
-      Math.max(2 * u, r),
-      24,
-      brick(t + 1),
-      brick(t),
-    );
+function crustRing(k: Kit): Crust {
+  const { p, R } = k;
+  const inside = crustInside(k);
+  // Past every corner of the island's cells
+  let far = inside + 1;
+  for (let r = -k.Q - 12; r < k.N + k.Q + 12; r++) {
+    for (let c = -k.Q - 12; c < k.N + k.Q + 12; c++) {
+      if (!k.inIsland(r, c)) continue;
+      const x0 = k.X0(c);
+      const z0 = k.Z0(r);
+      far = Math.max(
+        far,
+        Math.hypot(x0, z0),
+        Math.hypot(x0 + 1, z0),
+        Math.hypot(x0, z0 + 1),
+        Math.hypot(x0 + 1, z0 + 1),
+      );
+    }
   }
-  // The hearth: a low slab under the dome, a ledge in front of the mouth
-  solid.box(ox - 30 * u, counter, dz - R, ox + 30 * u, floor, fz + 4 * u, {
-    top: p("ovenTop"),
-    side: brick(0),
+  const outside = Math.max(far + 0.3, inside + 2.4);
+  const width = outside - inside;
+  const foot = -k.foot;
+  const segments = 160;
+  // The cheese's height under the crust, highest across its width, smoothed round
+  const raw = Array.from({ length: segments }, (_, i) => {
+    const a = (i / segments) * Math.PI * 2;
+    let top = 0;
+    for (let d = inside - 0.6; d <= outside; d += 0.5) {
+      top = Math.max(top, k.groundAt(Math.cos(a) * d, Math.sin(a) * d));
+    }
+    return top;
   });
-  // The facade and its arched mouth
-  const mw = 12 * u;
-  const mh = 14 * u;
-  const tall = 30 * u;
-  const face = (x0: number, y0: number, x1: number, y1: number, i: number) =>
-    solid.box(ox + x0, floor + y0, fz - 4 * u, ox + x1, floor + y1, fz, {
-      top: p("ovenTop"),
-      side: brick(i),
-    });
-  face(-28 * u, 0, -mw, tall, 1);
-  face(mw, 0, 28 * u, tall, 2);
-  face(-mw, mh + 4 * u, mw, tall, 3);
-  // The arch: steps closing the mouth's top corners
-  const steps = [
-    [0.55, 4],
-    [0.78, 2.6],
-    [0.92, 1.3],
-  ] as const;
-  for (const [i, [w, h]] of steps.entries()) {
-    const inner = mw * w;
-    face(-mw, mh + 4 * u - h * u, -inner, mh + 4 * u, i);
-    face(inner, mh + 4 * u - h * u, mw, mh + 4 * u, i + 1);
+  const around = (list: number[], i: number) =>
+    list[((i % segments) + segments) % segments] as number;
+  const highest = raw.map((_, i) => {
+    let v = 0;
+    for (let d = -6; d <= 6; d++) v = Math.max(v, around(raw, i + d));
+    return v;
+  });
+  const base = highest.map((_, i) => {
+    let v = 0;
+    for (let d = -4; d <= 4; d++) v += around(highest, i + d);
+    return v / 9;
+  });
+  // Its puff, its wobble and its charred spots, round the ring
+  const phase = [R(0, 6.3), R(0, 6.3), R(0, 6.3)];
+  const puff = (a: number) =>
+    1.15 +
+    0.16 * Math.sin(a * 3 + (phase[0] as number)) +
+    0.1 * Math.sin(a * 7 + (phase[1] as number)) +
+    0.06 * Math.sin(a * 13 + (phase[2] as number));
+  const charred = Array.from({ length: segments }, () => k.rand() < 0.14);
+  const lip = p("crustLip");
+  const gold = p("crustGold");
+  const brown = p("crustBrown");
+  const footPaint = p("crustFoot");
+  const char = p("char");
+  const lipGold = k.pmix(lip, gold, 0.5);
+  const goldBrown = k.pmix(gold, brown, 0.5);
+  const charBrown = k.pmix(char, brown, 0.5);
+  const brownFoot = k.pmix(brown, footPaint, 0.5);
+  // The profile, from the inside out: [how far across, how high, the paint]
+  // (-1: down into the pizza, -2: down to the board)
+  const profiles = charred.map(
+    (spot) =>
+      [
+        [0, -1, lip],
+        [0, 0.12, lip],
+        [0.12, 0.55, lipGold],
+        [0.3, 0.92, gold],
+        [0.5, 1, spot ? char : gold],
+        [0.7, 0.9, spot ? charBrown : goldBrown],
+        [0.86, 0.62, brown],
+        [0.97, 0.25, brownFoot],
+        [1, -2, footPaint],
+      ] as const,
+  );
+  const point = (i: number, j: number): [number, number, number] => {
+    const at = ((i % segments) + segments) % segments;
+    const a = (i / segments) * Math.PI * 2;
+    const [f, h] = (profiles[at] as (typeof profiles)[number])[j] as readonly [
+      number,
+      number,
+      number,
+    ];
+    const d = inside + f * width;
+    const y =
+      h === -1 ? -0.02 : h === -2 ? foot : around(base, i) + h * puff(a);
+    return [Math.cos(a) * d, y, Math.sin(a) * d];
+  };
+  const paintOf = (i: number, j: number) =>
+    (
+      (profiles[i % segments] as (typeof profiles)[number])[
+        j
+      ] as readonly number[]
+    )[2] as number;
+  const rows = (profiles[0] as (typeof profiles)[number]).length;
+  for (let i = 0; i < segments; i++) {
+    const a = ((i + 0.5) / segments) * Math.PI * 2;
+    for (let j = 0; j + 1 < rows; j++) {
+      const a0 = point(i, j);
+      const b0 = point(i, j + 1);
+      const a1 = point(i + 1, j);
+      const b1 = point(i + 1, j + 1);
+      // Outward: the profile's segment turned a quarter, up and away from its inside
+      const dr = Math.hypot(b0[0], b0[2]) - Math.hypot(a0[0], a0[2]);
+      const dy = b0[1] - a0[1];
+      const toward: readonly [number, number, number] = [
+        Math.cos(a) * -dy,
+        dr,
+        Math.sin(a) * -dy,
+      ];
+      quadToward(k.solid, [a0, b0, b1, a1], toward, [
+        paintOf(i, j),
+        paintOf(i, j + 1),
+        paintOf(i + 1, j + 1),
+        paintOf(i + 1, j),
+      ]);
+    }
   }
-  // Inside: dark, the floor glowing, logs, the fire
-  solid.quad(
-    [
-      [ox - mw, floor, fz - 3.6 * u],
-      [ox + mw, floor, fz - 3.6 * u],
-      [ox + mw, floor + mh + 4 * u, fz - 3.6 * u],
-      [ox - mw, floor + mh + 4 * u, fz - 3.6 * u],
-    ],
-    [0, 0, 1],
-    [p("ovenMouth"), p("ovenMouth"), p("ovenMouth"), p("ovenMouth")],
-  );
-  const holder = turnToView(new THREE.Group());
-  const material = new THREE.MeshBasicMaterial({ vertexColors: true });
-  const fire = k.geoOf({ holder, untracked: true, material });
-  const ember = p("ember", { lit: [1.4, 1.8, 2.6] });
-  fire.box(
-    ox - mw + 0.5 * u,
-    floor,
-    fz - 3.5 * u,
-    ox + mw - 0.5 * u,
-    floor + 1.2 * u,
-    fz - 2.2 * u,
-    {
-      top: ember,
-      side: ember,
-    },
-  );
-  // The glow spilling out over the ledge
-  const spill = p("ovenFloor", { lit: [1.6, 2, 3] });
-  fire.box(
-    ox - mw + 1 * u,
-    floor,
-    fz - 0.5 * u,
-    ox + mw - 1 * u,
-    floor + 0.05 * u,
-    fz + 3.6 * u,
-    {
-      top: spill,
-      side: spill,
-    },
-  );
-  for (const [x, y, z] of [
-    [-6, 1.5, -3],
-    [2, 1.4, -2.9],
-    [-1, 3.6, -3],
-  ] as const) {
-    rod(
-      solid,
-      ox + (x - 4) * u,
-      ox + (x + 5) * u,
-      floor + y * u,
-      fz + z * u,
-      1.3 * u,
-      p("wood"),
-      p("woodEnd"),
+  const heightAt = (a: number) => {
+    const i = Math.round((a / (Math.PI * 2)) * segments);
+    return around(base, i) + puff(a);
+  };
+  // Blisters on its top, a few charred
+  for (let n = 0; n < 34; n++) {
+    const a = R(0, Math.PI * 2);
+    const d = inside + R(0.32, 0.62) * width;
+    const r = R(0.22, 0.42);
+    const y = heightAt(a) * 0.98 - r * 0.2;
+    const top = k.rand() < 0.35 ? char : gold;
+    k.solid.prism(
+      Math.cos(a) * d,
+      Math.sin(a) * d,
+      y,
+      y + r * 0.45,
+      r,
       8,
+      top,
+      brown,
+    );
+    k.solid.prism(
+      Math.cos(a) * d,
+      Math.sin(a) * d,
+      y + r * 0.45,
+      y + r * 0.7,
+      r * 0.6,
+      8,
+      top,
+      gold,
     );
   }
-  // Flames: upright tongues across the mouth, unlit by the scene's light
-  for (let i = 0; i < 9; i++) {
-    const x = ox + (-9 + i * 2.25 + k.R(-0.5, 0.5)) * u;
-    const h = k.R(5, 11) * u * (1 - Math.abs(i - 4) / 7);
-    const w = k.R(2, 3) * u;
-    const z = fz - k.R(2.4, 3.2) * u;
-    const base = p("fire", { pick: i % 3, lit: [2, 2.4, 3.4] });
-    const tip = p("fire", { pick: 1, lit: [2.4, 3, 4.2] });
-    fire.quad(
-      [
-        [x - w / 2, floor + 1 * u, z],
-        [x + w / 2, floor + 1 * u, z],
-        [x + w * 0.12, floor + 1 * u + h, z],
-        [x - w * 0.12, floor + 1 * u + h, z],
-      ],
-      [0, 0, 1],
-      [base, base, tip, tip],
-    );
-  }
-  // The fire flickers (with motion): its glow rises and falls a little
+  return { heightAt, inside, outside };
+}
+
+/** A see-through white that fades out towards its edges, so a puff has no outline. */
+function softPuffs() {
+  const material = new THREE.MeshBasicMaterial({
+    color: 0xff_ff_ff,
+    transparent: true,
+    opacity: 0.2,
+    depthWrite: false,
+  });
+  material.onBeforeCompile = (shader) => {
+    shader.vertexShader =
+      `varying float vFacing;\n${shader.vertexShader}`.replace(
+        "#include <project_vertex>",
+        `#include <project_vertex>
+      vec3 facingNormal = normal;
+      #ifdef USE_INSTANCING
+        facingNormal = mat3( instanceMatrix ) * facingNormal;
+      #endif
+      vFacing = abs( normalize( normalMatrix * facingNormal ).z );`,
+      );
+    shader.fragmentShader =
+      `varying float vFacing;\n${shader.fragmentShader}`.replace(
+        "#include <color_fragment>",
+        "#include <color_fragment>\n  diffuseColor.a *= vFacing * vFacing;",
+      );
+  };
+  return material;
+}
+
+/**
+ * Steam rising off the hot crust in soft puffs, drifting out and away: only
+ * where the crust is well clear of the code, so no puff ever crosses it.
+ */
+function steam(k: Kit, crust: Crust) {
+  const columns = [-170, -150, -110, -85, -20, 100].map((deg) => {
+    const a = (deg * Math.PI) / 180;
+    const d = (crust.inside + crust.outside) / 2;
+    return { a, d, y: crust.heightAt(a) };
+  });
+  const each = 8;
+  const geometry = new THREE.IcosahedronGeometry(1, 2);
+  const material = softPuffs();
+  const count = columns.length * each;
+  const puffs = new THREE.InstancedMesh(geometry, material, count);
+  puffs.userData.offCode = true;
+  puffs.frustumCulled = false;
+  // Steam isn't solid: the shading's depth pass (an override material) leaves it out
+  puffs.onBeforeRender = (_renderer, scene) => {
+    if (scene.overrideMaterial) puffs.count = 0;
+  };
+  puffs.onAfterRender = () => {
+    puffs.count = count;
+  };
+  const LOOK = {
+    day: [0xff_ff_ff, 0.16],
+    golden: [0xff_f4_e8, 0.18],
+    night: [0x9a_a2_b8, 0.1],
+  } as const;
+  k.onLight((id) => {
+    material.color.setHex(LOOK[id][0]);
+    material.opacity = LOOK[id][1];
+  });
+  const m = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const at = new THREE.Vector3();
+  const scale = new THREE.Vector3();
+  const half = k.HALF;
   k.mover({
-    object: holder,
+    object: puffs,
     update: (time) => {
-      const f =
-        0.86 +
-        0.09 * Math.sin(time * 9.3) +
-        0.06 * Math.sin(time * 14.7 + 1.3) +
-        0.04 * Math.sin(time * 23.1 + 0.4);
-      material.color.setScalar(k.motion ? f : 0.9);
+      for (const [i, col] of columns.entries()) {
+        for (let j = 0; j < each; j++) {
+          const t = (((time * 0.16 + j / each + i * 0.37) % 1) + 1) % 1;
+          const out = col.d + t * 1.2;
+          const sway = Math.sin(time * 0.8 + i * 2 + t * 5) * 0.35 * t;
+          const x = Math.cos(col.a) * out - Math.sin(col.a) * sway;
+          const z = Math.sin(col.a) * out + Math.cos(col.a) * sway;
+          const s = (0.3 + 0.9 * t) * Math.sin(Math.PI * t) ** 0.5 + 0.01;
+          // Never over the code and its quiet zone
+          const clear = Math.max(Math.abs(x), Math.abs(z)) - s;
+          const r = clear > half + 0.3 ? s : 0.01;
+          at.set(x, col.y + 0.2 + t * 5.5, z);
+          scale.set(r, r * 1.3, r);
+          puffs.setMatrixAt(i * each + j, m.compose(at, q, scale));
+        }
+      }
+      puffs.instanceMatrix.needsUpdate = true;
     },
   });
 }
 
-/** Real things on the counter round the board: tomatoes, basil, cheese, dough, a rolling pin, oil, boxes. */
-function onTheCounter(k: Kit, room: Counter) {
-  const { frame, u, counter } = room;
-  const { solid } = frame;
-  const { p } = k;
-  // Whole tomatoes, to the left at the back
-  for (const [x, z, r] of [
-    [-40, -26, 5.6],
-    [-33, -33, 5.2],
-    [-46, -34, 5.4],
-  ] as const) {
-    ball(
-      solid,
-      x * u,
-      counter + r * 0.88 * u,
-      z * u,
-      r * u,
-      {
-        top: p("tomatoReal"),
-        side: p("tomatoReal"),
-        low: p("tomatoRealLow"),
-      },
-      { squash: 0.88 },
-    );
-    const y = counter + r * 1.76 * u;
-    for (const [dx, dz] of [
-      [1, 0],
-      [-1, 0],
-      [0, 1],
-      [0, -1],
-    ] as const) {
-      solid.cbox(
-        x * u + dx * 0.9 * u,
-        z * u + dz * 0.9 * u,
-        (dx ? 2.2 : 0.7) * u,
-        (dz ? 2.2 : 0.7) * u,
-        y - 0.2 * u,
-        y + 0.3 * u,
-        {
-          top: p("calyx"),
-        },
-      );
-    }
-    solid.cbox(x * u, z * u, 0.6 * u, 0.6 * u, y, y + 1.4 * u, {
-      top: p("calyx"),
-    });
-  }
-  // A pot of basil, to the right at the back
-  {
-    const x = 40 * u;
-    const z = -34 * u;
-    const rim = turned(
-      solid,
-      x,
-      z,
-      counter,
-      [
-        [7.2 * u, 2 * u],
-        [7.8 * u, 4 * u],
-        [8.4 * u, 4 * u],
-        [9 * u, 2.4 * u],
-        [9.8 * u, 2 * u],
-      ],
-      p("pot"),
-      p("potSide"),
-      18,
-    );
-    solid.prism(
-      x,
-      z,
-      rim - 1 * u,
-      rim - 0.6 * u,
-      8.6 * u,
-      18,
-      p("potSoil"),
-      p("potSoil"),
-    );
-    for (let i = 0; i < 46; i++) {
-      const a = k.rand() * Math.PI * 2;
-      const up = k.rand();
-      const d = (1 - up * 0.7) * k.R(2, 10) * u;
-      const y = rim + up * 16 * u;
-      const lx = x + Math.cos(a) * d;
-      const lz = z + Math.sin(a) * d;
-      const w = k.R(2.4, 4.2) * u;
-      const along = k.rand() > 0.5;
-      solid.cbox(
-        lx,
-        lz,
-        along ? w : w * 0.6,
-        along ? w * 0.6 : w,
-        y,
-        y + 0.7 * u,
-        {
-          top: p("basilLeaf"),
-          side: p("basilLeafSide"),
-        },
-      );
-    }
-    solid.cbox(x, z, 1 * u, 1 * u, rim - 1 * u, rim + 13 * u, {
-      top: p("basilLeafSide"),
-    });
-  }
-  // A block of cheese, right of the oven's mouth
-  solid.box(12 * u, counter, -39 * u, 24 * u, counter + 8 * u, -32 * u, {
-    top: p("cheeseBlock"),
-    side: p("cheeseBlockSide"),
-    sx: p("rind"),
-  });
-  // Dough balls, floured, to the left at the front
-  for (const [x, z, r] of [
-    [-31, -13, 5.4],
-    [-38, -4, 5],
-    [-43, -14, 5.2],
-  ] as const) {
-    ball(
-      solid,
-      x * u,
-      counter + r * 0.62 * u,
-      z * u,
-      r * u,
-      {
-        top: p("doughReal"),
-        side: p("doughReal"),
-        low: p("doughRealLow"),
-      },
-      { squash: 0.62 },
-    );
-  }
-  // A rolling pin, to the right behind the board's handle
-  rod(
-    solid,
-    31 * u,
-    55 * u,
-    counter + 3 * u,
-    -15 * u,
-    3 * u,
-    p("pin"),
-    p("pinEnd"),
-    12,
-  );
-  rod(
-    solid,
-    25 * u,
-    31 * u,
-    counter + 3 * u,
-    -15 * u,
-    1.3 * u,
-    p("pin"),
-    p("pinEnd"),
-    8,
-  );
-  rod(
-    solid,
-    55 * u,
-    61 * u,
-    counter + 3 * u,
-    -15 * u,
-    1.3 * u,
-    p("pin"),
-    p("pinEnd"),
-    8,
-  );
-  // A bottle of olive oil, no label, at the back on the left
-  turned(
-    solid,
-    -50 * u,
-    -44 * u,
-    counter,
-    [
-      [5 * u, 20 * u],
-      [4.2 * u, 1.6 * u],
-      [3 * u, 1.6 * u],
-      [1.8 * u, 1.8 * u],
-      [1.4 * u, 7 * u],
-    ],
-    p("oil"),
-    p("oil"),
-    16,
-  );
-  turned(
-    solid,
-    -50 * u,
-    -44 * u,
-    counter + 32 * u,
-    [[1.8 * u, 2.4 * u]],
-    p("oilCap"),
-    p("oilCap"),
-    12,
-  );
-  // A stack of plain pizza boxes, at the back on the right
-  let y = counter;
-  for (let i = 0; i < 6; i++) {
-    const dx = k.R(-1.2, 1.2) * u;
-    const dz = k.R(-1.2, 1.2) * u;
-    const x0 = 46 * u + dx;
-    const z0 = -92 * u + dz;
-    solid.box(x0, y, z0, x0 + 44 * u, y + 2.2 * u, z0 + 44 * u, {
-      top: p("pizzaBox"),
-      side: p("pizzaBoxSide"),
-    });
-    solid.box(
-      x0 + 0.3 * u,
-      y + 2.2 * u,
-      z0 + 0.3 * u,
-      x0 + 43.7 * u,
-      y + 2.6 * u,
-      z0 + 43.7 * u,
-      {
-        top: p("pizzaBox"),
-        side: p("pizzaBoxEdge"),
-      },
-    );
-    solid.box(x0, y + 2.6 * u, z0, x0 + 44 * u, y + 4.8 * u, z0 + 44 * u, {
-      top: p("pizzaBox"),
-      side: p("pizzaBoxSide"),
-    });
-    y += 4.8 * u;
-  }
-}
-
-/** The kitchen: the board, the counter and its wall, the oven, the real things on the counter. */
+/** The kitchen (pizza-kitchen.ts), the crust and its steam. */
 function kitchen(k: Kit) {
   // The island's round edge (island-kit.ts), the noise at its widest
   const radius = k.HALF * Math.SQRT2 + theme.rim * 0.55 + 0.9;
-  const room = counterSetting(k, { radius });
-  woodOven(k, room);
-  onTheCounter(k, room);
+  pizzaKitchen(k, radius);
+  steam(k, crustRing(k));
 }
 
 export const pizza: SceneDefinition = islandScene(

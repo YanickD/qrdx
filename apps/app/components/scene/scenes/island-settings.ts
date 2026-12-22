@@ -11,9 +11,9 @@ import type { Geo, Kit } from "./island-kit";
  * the setting's sky, haze and light (island-sky.ts, `ISLAND_SETTINGS`).
  *
  * - `counterSetting`: the island is a dish on a round wooden board on a
- *   real-size counter, a tiled wall behind with shelves, lamps hanging
- *   low. The scene adds its own real-size things (a pizza's oven, its
- *   tomatoes) in the frame it returns.
+ *   real-size counter, a tiled wall behind with a window and shelves. The
+ *   scene adds its own real-size things (a pizza's oven, its tomatoes) in
+ *   the frame it returns.
  * - `townSetting`: the island is a square on the ground of a town that
  *   goes on in every direction, houses on the hill round it, strings of
  *   lights, lanterns rising. The scene gives the town's houses their look.
@@ -50,6 +50,62 @@ export function viewFrame(k: Kit): ViewFrame {
 }
 
 // ------------------------------------------------------------------ real-size shapes
+
+type V3 = readonly [number, number, number];
+
+/** A face's normal from its first three corners (unit length). */
+function normalOf(a: V3, b: V3, c: V3): [number, number, number] {
+  const ux = b[0] - a[0];
+  const uy = b[1] - a[1];
+  const uz = b[2] - a[2];
+  const wx = c[0] - a[0];
+  const wy = c[1] - a[1];
+  const wz = c[2] - a[2];
+  const nx = uy * wz - uz * wy;
+  const ny = uz * wx - ux * wz;
+  const nz = ux * wy - uy * wx;
+  const len = Math.hypot(nx, ny, nz) || 1;
+  return [nx / len, ny / len, nz / len];
+}
+
+/**
+ * A quad facing `toward` (its outside), its corners in either order: the
+ * winding and the flat normal follow, so the face is never culled.
+ */
+export function quadToward(
+  geo: Geo,
+  corners: readonly [V3, V3, V3, V3],
+  toward: V3,
+  ids: readonly [number, number, number, number],
+) {
+  const n = normalOf(corners[0], corners[1], corners[2]);
+  if (n[0] * toward[0] + n[1] * toward[1] + n[2] * toward[2] >= 0) {
+    geo.quad(corners, n, ids);
+    return;
+  }
+  geo.quad(
+    [corners[3], corners[2], corners[1], corners[0]],
+    [-n[0], -n[1], -n[2]],
+    [ids[3], ids[2], ids[1], ids[0]],
+  );
+}
+
+/** A triangle facing `toward`, its corners in either order. */
+export function triToward(
+  geo: Geo,
+  a: V3,
+  b: V3,
+  c: V3,
+  toward: V3,
+  ids: readonly [number, number, number],
+) {
+  const n = normalOf(a, b, c);
+  if (n[0] * toward[0] + n[1] * toward[1] + n[2] * toward[2] >= 0) {
+    geo.tri(a, b, c, ids);
+  } else {
+    geo.tri(c, b, a, [ids[2], ids[1], ids[0]]);
+  }
+}
 
 /** A ball of `tiers` stacked prisms (`segments` round), its middle at y. */
 export function ball(
@@ -149,6 +205,8 @@ export interface Counter {
   counter: number;
   /** The frame turned to the view, for the scene's own things */
   frame: ViewFrame;
+  /** The board's radius */
+  rb: number;
   /** Real-size units: 1 for a short link's island, growing with it */
   u: number;
   /** How far behind the island the wall stands, in the frame's z */
@@ -157,12 +215,13 @@ export interface Counter {
 
 /**
  * A round wooden board under the island, on a counter of long planks with
- * flour on it, a wall of tiles behind with two shelves, and lamps hanging
- * low between. Palette keys: `woodBoard`, `woodBoardSide`, `woodBoardGrain`,
- * `worktop` (a list), `worktopSide`, `flour` (a list), `tile` (a list),
- * `grout`, `shelf`, `shelfSide`, `shelfJar`, `shelfJarIn` (a list), `plate`,
- * `lampShade`, `lampInside`, `bulb`, `cord`. Backdrops pick the wall and
- * the worktop (the theme's `backdrops`).
+ * their grain and a dusting of flour, a wall of tiles behind with a window
+ * and two shelves. Palette keys: `woodBoard`, `woodBoardSide`,
+ * `woodBoardGrain`, `worktop` (a list), `worktopSide`, `worktopGrain`,
+ * `flour` (a list), `tile` (a list), `grout`, `shelf`, `shelfSide`,
+ * `shelfJar`, `shelfJarIn` (a list), `plate`, `windowFrame`, `windowPane`.
+ * Backdrops pick the wall, the worktop and the board (the theme's
+ * `backdrops`), so the pizza stands out from both.
  */
 export function counterSetting(
   k: Kit,
@@ -181,69 +240,82 @@ export function counterSetting(
     0,
     0,
     counter,
-    board,
+    board - 0.4 * u,
     rb,
-    48,
+    64,
     p("woodBoard"),
     p("woodBoardSide"),
   );
-  // A few darker rings in the board's grain, round the island
-  for (const f of [0.985, 0.955]) {
-    k.solid.prism(
-      0,
-      0,
-      board,
-      board + 0.03,
-      rb * f,
-      48,
-      p("woodBoardGrain"),
-      p("woodBoardGrain"),
-    );
-    k.solid.prism(
-      0,
-      0,
-      board + 0.03,
-      board + 0.035,
-      rb * f - 0.5 * u,
-      48,
-      p("woodBoard"),
-      p("woodBoard"),
-    );
-  }
-  solid.box(rb - 2 * u, counter, -3.6 * u, rb + 15 * u, board, 3.6 * u, {
-    top: p("woodBoard"),
-    side: p("woodBoardSide"),
-  });
-  solid.prism(
-    rb + 10.5 * u,
+  // Its edge rounded over, a little paler
+  k.solid.prism(
     0,
+    0,
+    board - 0.4 * u,
     board,
-    board + 0.05,
-    1.6 * u,
-    12,
-    p("grout"),
-    p("grout"),
+    rb - 0.35 * u,
+    64,
+    p("woodBoard"),
+    k.pmix(p("woodBoardSide"), p("woodBoard"), 0.5),
   );
-  // The counter: long planks across the view, from the wall to past the camera
+  solid.box(
+    rb - 2 * u,
+    counter,
+    -3.2 * u,
+    rb + 14 * u,
+    board - 0.3 * u,
+    3.2 * u,
+    {
+      top: p("woodBoard"),
+      side: p("woodBoardSide"),
+    },
+  );
+  solid.prism(
+    rb + 10 * u,
+    0,
+    board - 0.3 * u,
+    board - 0.25 * u,
+    1.4 * u,
+    12,
+    p("worktop", { pick: 0 }),
+    p("worktop", { pick: 0 }),
+  );
+  // The counter: long planks across the view, from the wall to past the camera, their grain
   const wall = 95 * u;
   const front = 150 * u;
   const half = 280 * u;
   const plank = 17 * u;
   let i = 0;
   for (let z = -wall; z < front; z += plank, i++) {
-    const top = p("worktop", { pick: i % 3, jit: 0.025 });
-    solid.box(
-      -half,
-      counter - 8 * u,
-      z,
-      half,
-      counter,
-      Math.min(front, z + plank - 0.25 * u),
-      {
-        top,
-        side: p("worktopSide"),
-      },
-    );
+    const top = p("worktop", { pick: i % 3, jit: 0.02 });
+    const z1 = Math.min(front, z + plank - 0.25 * u);
+    solid.box(-half, counter - 8 * u, z, half, counter, z1, {
+      top,
+      side: p("worktopSide"),
+    });
+    // Grain: long, slightly wavering lines along the plank
+    if (z > -wall + plank && z < 40 * u) {
+      for (let g = 0; g < 5; g++) {
+        const gz = z + R(1.5, plank / u - 1.5) * u;
+        const grain = p("worktopGrain", { jit: 0.02 });
+        let x = -120 * u + R(0, 20) * u;
+        while (x < 120 * u) {
+          const len = R(10, 26) * u;
+          const w = R(0.12, 0.3) * u;
+          const dz = R(-0.5, 0.5) * u;
+          solid.quad(
+            [
+              [x, counter + 0.02 * u, gz + dz - w],
+              [x, counter + 0.02 * u, gz + dz + w],
+              [x + len, counter + 0.02 * u, gz + dz * 0.4 + w],
+              [x + len, counter + 0.02 * u, gz + dz * 0.4 - w],
+            ],
+            [0, 1, 0],
+            [grain, grain, grain, grain],
+          );
+          x += len + R(2, 10) * u;
+        }
+      }
+    }
   }
   // Flour dusted on the counter: drifts of fine specks round the board
   const drifts = Array.from({ length: 9 }, () => {
@@ -268,7 +340,7 @@ export function counterSetting(
       counter,
       z - s / 2,
       x + s / 2,
-      counter + 0.02 * u,
+      counter + 0.03 * u,
       z + s / 2,
       {
         top: p("flour", { jit: 0.03 }),
@@ -287,12 +359,23 @@ export function counterSetting(
     [0, 0, 1],
     [p("grout"), p("grout"), p("grout"), p("grout")],
   );
+  // A window in the wall to the right: its light is the room's soft daylight
+  const wx0 = 26 * u;
+  const wx1 = 58 * u;
+  const wy0 = counter + 12 * u;
+  const wy1 = counter + 40 * u;
+  const inWindow = (x0: number, x1: number, y0: number, y1: number) =>
+    x1 > wx0 - 1.5 * u &&
+    x0 < wx1 + 1.5 * u &&
+    y1 > wy0 - 1.5 * u &&
+    y0 < wy1 + 1.5 * u;
   const tw = 12 * u;
   const th = 5.2 * u;
   const gap = 0.55 * u;
   for (let row = 0, y = counter; y < top; row++, y += th) {
     const shift = row % 2 ? tw / 2 : 0;
     for (let x = -half - shift; x < half; x += tw) {
+      if (inWindow(x, x + tw, y, y + th)) continue;
       const tile = p("tile", {
         pick: Math.floor(k.hash(row * 7 + 3, Math.round(x / tw) * 13) * 4),
       });
@@ -308,7 +391,54 @@ export function counterSetting(
       );
     }
   }
-  // Two shelves on the wall, jars and plates on them
+  // The window: a deep frame, a sill, four panes of light
+  const frameWood = { top: p("windowFrame"), side: p("windowFrame") };
+  const f = 1.4 * u;
+  solid.box(wx0 - f, wy0 - f, -wall, wx0, wy1 + f, -wall + 2 * u, frameWood);
+  solid.box(wx1, wy0 - f, -wall, wx1 + f, wy1 + f, -wall + 2 * u, frameWood);
+  solid.box(wx0, wy1, -wall, wx1, wy1 + f, -wall + 2 * u, frameWood);
+  solid.box(
+    wx0 - 3 * u,
+    wy0 - 2 * u,
+    -wall,
+    wx1 + 3 * u,
+    wy0,
+    -wall + 5 * u,
+    frameWood,
+  );
+  const mx = (wx0 + wx1) / 2;
+  const my = (wy0 + wy1) / 2;
+  solid.box(
+    mx - 0.5 * u,
+    wy0,
+    -wall + 0.6 * u,
+    mx + 0.5 * u,
+    wy1,
+    -wall + 1.4 * u,
+    frameWood,
+  );
+  solid.box(
+    wx0,
+    my - 0.5 * u,
+    -wall + 0.6 * u,
+    wx1,
+    my + 0.5 * u,
+    -wall + 1.4 * u,
+    frameWood,
+  );
+  const pane = p("windowPane", { lit: [1.25, 1.1, 0.3] });
+  const paneHigh = p("windowPane", { lit: [1.45, 1.3, 0.38] });
+  glow.quad(
+    [
+      [wx0, wy0, -wall + 0.2 * u],
+      [wx1, wy0, -wall + 0.2 * u],
+      [wx1, wy1, -wall + 0.2 * u],
+      [wx0, wy1, -wall + 0.2 * u],
+    ],
+    [0, 0, 1],
+    [pane, pane, paneHigh, paneHigh],
+  );
+  // Two shelves on the wall, high up, jars and plates on them
   const jars = [
     p("shelfJarIn", { pick: 0 }),
     p("shelfJarIn", { pick: 1 }),
@@ -317,9 +447,9 @@ export function counterSetting(
   ];
   for (const [x0, x1, y] of [
     [-150 * u, -60 * u, counter + 36 * u],
-    [40 * u, 140 * u, counter + 40 * u],
+    [70 * u, 160 * u, counter + 40 * u],
     [-120 * u, -20 * u, counter + 64 * u],
-    [60 * u, 170 * u, counter + 68 * u],
+    [20 * u, 120 * u, counter + 66 * u],
   ] as const) {
     solid.box(x0, y - 1.6 * u, -wall, x1, y, -wall + 11 * u, {
       top: p("shelf"),
@@ -395,65 +525,7 @@ export function counterSetting(
       }
     }
   }
-  // Lamps hanging low between the camera and the wall, behind the island
-  for (const [x, z, h] of [
-    [-32, -30, 17],
-    [20, -24, 21],
-  ] as const) {
-    const lx = x * u;
-    const lz = z * u;
-    const y0 = counter + h * u;
-    solid.box(
-      lx - 0.25 * u,
-      y0 + 9 * u,
-      lz - 0.25 * u,
-      lx + 0.25 * u,
-      top,
-      lz + 0.25 * u,
-      {
-        top: p("cord"),
-      },
-    );
-    turned(
-      solid,
-      lx,
-      lz,
-      y0,
-      [
-        [9 * u, 1.2 * u],
-        [7.4 * u, 2.4 * u],
-        [5.4 * u, 2.6 * u],
-        [3.2 * u, 2 * u],
-        [1.2 * u, 1 * u],
-      ],
-      p("lampShade"),
-      p("lampShade"),
-      20,
-    );
-    glow.prism(
-      lx,
-      lz,
-      y0 - 0.2 * u,
-      y0 + 0.2 * u,
-      8.4 * u,
-      20,
-      p("lampInside", { lit: [1.2, 1.6, 2.6] }),
-      p("lampInside", { lit: [1.2, 1.6, 2.6] }),
-    );
-    ball(
-      glow,
-      lx,
-      y0 - 1.2 * u,
-      lz,
-      2.6 * u,
-      {
-        top: p("bulb", { lit: [1.6, 2.2, 3.4] }),
-        side: p("bulb", { lit: [1.6, 2.2, 3.4] }),
-      },
-      { tiers: 6, segments: 12 },
-    );
-  }
-  return { board, counter, frame, u, wall };
+  return { board, counter, frame, rb, u, wall };
 }
 
 // ------------------------------------------------------------------ the town
@@ -491,7 +563,7 @@ function windowQuad(
   h: number,
   paint: number,
 ) {
-  const c = [paint, paint, paint, paint];
+  const c = [paint, paint, paint, paint] as const;
   if (face === "z") {
     geo.quad(
       [
