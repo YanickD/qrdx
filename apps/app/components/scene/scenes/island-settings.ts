@@ -455,3 +455,396 @@ export function counterSetting(
   }
   return { board, counter, frame, u, wall };
 }
+
+// ------------------------------------------------------------------ the town
+
+/** A round palace dome in tiers on (x, z) from y, a small finial on top; returns its top. */
+export function roundDome(
+  geo: Geo,
+  x: number,
+  z: number,
+  y: number,
+  r: number,
+  h: number,
+  top: number,
+  side: number,
+  tiers = 6,
+) {
+  for (let t = 0; t < tiers; t++) {
+    const a = t / tiers;
+    const b = (t + 1) / tiers;
+    const rr = Math.max(0.04, r * Math.sqrt(1 - a * a * 0.94));
+    geo.prism(x, z, y + a * h, y + b * h, rr, 12, top, side);
+  }
+  geo.prism(x, z, y + h, y + h * 1.18, Math.max(0.03, r * 0.07), 6, top, side);
+  return y + h * 1.18;
+}
+
+/** A window on a house's +x or +z face: a quad just off the wall. */
+function windowQuad(
+  geo: Geo,
+  face: "x" | "z",
+  at: number,
+  along: number,
+  y: number,
+  w: number,
+  h: number,
+  paint: number,
+) {
+  const c = [paint, paint, paint, paint];
+  if (face === "z") {
+    geo.quad(
+      [
+        [along - w / 2, y, at],
+        [along + w / 2, y, at],
+        [along + w / 2, y + h, at],
+        [along - w / 2, y + h, at],
+      ],
+      [0, 0, 1],
+      c,
+    );
+  } else {
+    geo.quad(
+      [
+        [at, y, along + w / 2],
+        [at, y, along - w / 2],
+        [at, y + h, along - w / 2],
+        [at, y + h, along + w / 2],
+      ],
+      [1, 0, 0],
+      c,
+    );
+  }
+}
+
+/** Where the town's houses look and glow. */
+export interface TownLook {
+  /** The island's rim, round its code and quiet zone (the theme's `rim`) */
+  rim: number;
+  /** How bright the lit windows are by day, at golden hour and at night */
+  windows: readonly [number, number, number];
+  /** The strings of lights and the lanterns on the houses */
+  lights: readonly [number, number, number];
+}
+
+/**
+ * An old town round the island's square, on the hill's ground: a street
+ * round the square, then lanes and streets between houses with flat roof
+ * terraces, upper storeys set back, round-domed pavilions on some roofs and
+ * lit windows; strings of lights and lanterns on the houses facing the
+ * square; behind, the town goes on up the hill into the haze. Paper
+ * lanterns rise from its roofs at night. Palette keys: `street` (a list),
+ * `streetSide`, `townWalls` (a list), `terrace`, `domeTop`, `domeSide`,
+ * `window`, `windowDark`, `lantern`, `windowTop`, `skyLantern`.
+ */
+export function townSetting(k: Kit, look: TownLook) {
+  const { p, solid, glow, S } = k;
+  // The island's square ends at its rim; a street goes round it
+  const edge = k.HALF + look.rim;
+  const inner = edge + 2;
+  const lot = 4;
+  const reach = S * 3;
+  const ground = (x: number, z: number) => Math.min(6, k.groundAt(x, z));
+  // Seen from the angled camera's side (the view's yaw): the town behind the
+  // square goes on to the haze, in front of it only what the views can see
+  const yaw = 38 * DEG;
+  const toCamera = [Math.sin(yaw), Math.cos(yaw)] as const;
+  const streetPaint = (x: number, z: number) =>
+    p("street", {
+      pick: Math.floor(k.hash(Math.round(x * 3), Math.round(z * 5)) * 3),
+      jit: 0.03,
+    });
+  // The street round the square, in cells on the hill's ground
+  for (let x = -inner; x < inner; x += 1) {
+    for (let z = -inner; z < inner; z += 1) {
+      if (Math.max(Math.abs(x + 0.5), Math.abs(z + 0.5)) < edge) continue;
+      const g = ground(x + 0.5, z + 0.5);
+      solid.box(x, g - 3, z, x + 1, g, z + 1, {
+        top: streetPaint(x, z),
+        side: p("streetSide"),
+      });
+    }
+  }
+  // Lots: the band across the square split evenly, then rings outwards
+  const spans: [number, number, number][] = [];
+  const n = Math.max(1, Math.round((2 * inner) / lot));
+  const w = (2 * inner) / n;
+  for (let i = 0; i < n; i++)
+    spans.push([-inner + i * w, -inner + (i + 1) * w, 0]);
+  for (let a = inner, i = 1; a < reach; a += lot, i++) {
+    spans.push([a, a + lot, i]);
+    spans.push([-a - lot, -a, i]);
+  }
+  const winLit = p("window", { lit: look.windows });
+  const winDark = p("windowDark");
+  const bulbs = {
+    top: p("windowTop"),
+    side: p("lantern", { lit: look.lights }),
+  };
+  const lantern = {
+    top: p("lantern", { lit: look.lights }),
+    side: p("lantern", { lit: look.lights }),
+  };
+  for (const [x0, x1, ix] of spans) {
+    for (const [z0, z1, iz] of spans) {
+      if (ix === 0 && iz === 0) continue;
+      const cx = (x0 + x1) / 2;
+      const cz = (z0 + z1) / 2;
+      const out = Math.max(Math.abs(cx), Math.abs(cz)) - edge;
+      const ahead = cx * toCamera[0] + cz * toCamera[1];
+      // All round as far as a facing view's frame reaches; past it, only what the angle sees
+      if (out > 34 && (ahead > 12 || Math.hypot(cx, cz) > reach)) continue;
+      const g = ground(cx, cz);
+      const streetLot = (ix > 0 && ix % 4 === 3) || (iz > 0 && iz % 4 === 3);
+      solid.box(x0, g - 3, z0, x1, g, z1, {
+        top: streetPaint(cx, cz),
+        side: p("streetSide"),
+      });
+      if (streetLot) continue;
+      const h = k.hash(Math.round(cx * 7 + 11), Math.round(cz * 13 + 5));
+      // Now and then a garden: a tree with a round crown
+      if (
+        out > 4 &&
+        k.hash(Math.round(cx * 3 + 1), Math.round(cz * 3 + 2)) > 0.88
+      ) {
+        const tx = cx + (h - 0.5);
+        const tz = cz - (h - 0.5);
+        const crown = {
+          top: p("rimLeaf"),
+          side: p("rimLeafSide"),
+          low: p("rimLeafLow"),
+        };
+        solid.cbox(tx, tz, 0.22, 0.22, g, g + 1.1, { top: p("trunk") });
+        solid.cbox(tx, tz, 2.2, 2.2, g + 0.9, g + 1.9, crown);
+        solid.cbox(tx, tz, 1.5, 1.5, g + 1.9, g + 2.5, crown);
+        continue;
+      }
+      // A house on the lot, narrow lanes round it
+      const ins = 0.28 + h * 0.12;
+      const hx0 = x0 + ins;
+      const hx1 = x1 - ins;
+      const hz0 = z0 + ins;
+      const hz1 = z1 - ins;
+      // Low in front of the square (they stand between it and the camera), low round it, taller behind
+      const front = ahead > edge * 0.4;
+      const near = out < 6;
+      const floors = front
+        ? 1
+        : near
+          ? 1 + (h > 0.4 ? 1 : 0)
+          : 2 + Math.floor(h * (out < 20 ? 2 : 3));
+      const H = floors * 1.05 + 0.15;
+      const wall = p("townWalls", { pick: Math.floor(h * 997) % 6, jit: 0.04 });
+      solid.box(hx0, g, hz0, hx1, g + H, hz1, {
+        top: p("terrace"),
+        side: wall,
+      });
+      // The parapet round the terrace
+      const t = 0.12;
+      const y0 = g + H;
+      const y1 = y0 + 0.24;
+      const parapet = { top: p("windowTop"), side: wall };
+      solid.box(hx0, y0, hz0, hx1, y1, hz0 + t, parapet);
+      solid.box(hx0, y0, hz1 - t, hx1, y1, hz1, parapet);
+      solid.box(hx0, y0, hz0 + t, hx0 + t, y1, hz1 - t, parapet);
+      solid.box(hx1 - t, y0, hz0 + t, hx1, y1, hz1 - t, parapet);
+      // Windows on the faces the views see, some lit
+      for (let f = 0; f < floors; f++) {
+        const y = g + 0.38 + f * 1.05;
+        for (const face of ["x", "z"] as const) {
+          const a0 = face === "x" ? hz0 : hx0;
+          const a1 = face === "x" ? hz1 : hx1;
+          const at = (face === "x" ? hx1 : hz1) + 0.01;
+          const count = Math.max(2, Math.floor((a1 - a0) / 0.7));
+          for (let i = 0; i < count; i++) {
+            const along = a0 + ((i + 0.5) * (a1 - a0)) / count;
+            const on =
+              k.hash(
+                Math.round(along * 17 + f * 3),
+                Math.round(cx * 5 + cz * 7),
+              ) < 0.62;
+            windowQuad(
+              on ? glow : solid,
+              face,
+              at,
+              along,
+              y,
+              0.17,
+              0.34,
+              on ? winLit : winDark,
+            );
+          }
+        }
+      }
+      // An upper storey set back on some, a domed pavilion on others
+      const mx = (hx0 + hx1) / 2;
+      const mz = (hz0 + hz1) / 2;
+      if (h > 0.62 && out < 40 && !front) {
+        const sx0 = hx0 + 0.5;
+        const sz0 = hz0 + 0.5;
+        const sx1 = mx + 0.6;
+        const sz1 = mz + 0.6;
+        solid.box(sx0, y0, sz0, sx1, y0 + 1, sz1, {
+          top: p("terrace"),
+          side: wall,
+        });
+        windowQuad(
+          k.hash(Math.round(cx), Math.round(cz)) < 0.6 ? glow : solid,
+          "z",
+          sz1 + 0.01,
+          (sx0 + sx1) / 2,
+          y0 + 0.36,
+          0.17,
+          0.34,
+          winLit,
+        );
+      } else if (h < 0.16 && out < 40 && !front) {
+        const r = 0.55;
+        for (const [px, pz] of [
+          [mx - r, mz - r],
+          [mx + r, mz - r],
+          [mx - r, mz + r],
+          [mx + r, mz + r],
+        ] as const) {
+          solid.cbox(px, pz, 0.1, 0.1, y0, y0 + 0.6, { top: wall, side: wall });
+        }
+        solid.box(
+          mx - r - 0.12,
+          y0 + 0.6,
+          mz - r - 0.12,
+          mx + r + 0.12,
+          y0 + 0.7,
+          mz + r + 0.12,
+          { top: p("windowTop"), side: wall },
+        );
+        roundDome(
+          solid,
+          mx,
+          mz,
+          y0 + 0.7,
+          0.62,
+          0.55,
+          p("domeTop"),
+          p("domeSide"),
+        );
+      }
+      // Facing the square: a string of lights under the parapet, a lantern at each end
+      if (out < lot + 2.5) {
+        const faceZ = Math.abs(cz) > Math.abs(cx) || ix === 0;
+        const sign = faceZ ? -Math.sign(cz) : -Math.sign(cx);
+        const y = y0 - 0.12;
+        const step = 0.24;
+        if (faceZ) {
+          const z = sign > 0 ? hz1 : hz0;
+          for (let x = hx0 + 0.12; x < hx1 - 0.08; x += step) {
+            const sag = 0.06 * Math.sin(((x - hx0) / (hx1 - hx0)) * Math.PI);
+            glow.box(
+              x - 0.03,
+              y - sag - 0.06,
+              z + (sign > 0 ? 0 : -0.02),
+              x + 0.03,
+              y - sag,
+              z + (sign > 0 ? 0.02 : 0),
+              bulbs,
+            );
+          }
+          for (const x of [hx0 + 0.25, hx1 - 0.25]) {
+            solid.cbox(x, z + sign * 0.12, 0.03, 0.24, y - 0.04, y, {
+              top: p("windowDark"),
+            });
+            glow.cbox(
+              x,
+              z + sign * 0.24,
+              0.16,
+              0.16,
+              y - 0.42,
+              y - 0.12,
+              lantern,
+            );
+          }
+        } else {
+          const x = sign > 0 ? hx1 : hx0;
+          for (let z = hz0 + 0.12; z < hz1 - 0.08; z += step) {
+            const sag = 0.06 * Math.sin(((z - hz0) / (hz1 - hz0)) * Math.PI);
+            glow.box(
+              x + (sign > 0 ? 0 : -0.02),
+              y - sag - 0.06,
+              z - 0.03,
+              x + (sign > 0 ? 0.02 : 0),
+              y - sag,
+              z + 0.03,
+              bulbs,
+            );
+          }
+          for (const z of [hz0 + 0.25, hz1 - 0.25]) {
+            solid.cbox(x + sign * 0.12, z, 0.24, 0.03, y - 0.04, y, {
+              top: p("windowDark"),
+            });
+            glow.cbox(
+              x + sign * 0.24,
+              z,
+              0.16,
+              0.16,
+              y - 0.42,
+              y - 0.12,
+              lantern,
+            );
+          }
+        }
+      }
+    }
+  }
+  townLanterns(k, edge);
+}
+
+/** Paper lanterns rising from the town's roofs at night, behind and round the square, never over the code. */
+function townLanterns(k: Kit, edge: number) {
+  const { R, rand, S } = k;
+  const count = 60;
+  const swarm = new THREE.InstancedMesh(
+    new THREE.BoxGeometry(0.3, 0.42, 0.3),
+    new THREE.MeshBasicMaterial({ color: 0xff_ff_ff, fog: false }),
+    count,
+  );
+  swarm.visible = false;
+  swarm.frustumCulled = false;
+  const colour = new THREE.Color();
+  const yaw = 38 * DEG;
+  const back = yaw + Math.PI;
+  const list = Array.from({ length: count }, (_, i) => {
+    colour.setHex(0xff_b1_5a).multiplyScalar(R(1.6, 2.4));
+    swarm.setColorAt(i, colour);
+    return {
+      a: back + R(-1.3, 1.3),
+      // Past the square's corners all round, so never over the code
+      rad: Math.max(
+        (k.HALF + 1.2) * Math.SQRT2 * 1.02,
+        R(edge + 3, edge + S * 1.6),
+      ),
+      y0: R(2.5, 5),
+      sp: R(0.2, 0.45),
+      ph: rand() * 10,
+    };
+  });
+  let night = false;
+  k.onLight((light) => {
+    night = light === "night";
+    swarm.visible = night;
+  });
+  const m = new THREE.Matrix4();
+  k.mover({
+    object: swarm,
+    update: (time) => {
+      for (const [i, l] of list.entries()) {
+        const y = l.y0 + ((time * l.sp + l.ph * 3) % (S * 0.8));
+        const a = l.a + time * 0.01;
+        swarm.setMatrixAt(
+          i,
+          m.makeTranslation(Math.sin(a) * l.rad, y, Math.cos(a) * l.rad),
+        );
+      }
+      swarm.instanceMatrix.needsUpdate = true;
+      swarm.visible = night;
+    },
+  });
+}

@@ -5,9 +5,7 @@ import {
   darkHouse,
   type EyeSlot,
   eachModule,
-  greenRim,
   type IslandTheme,
-  islandProps,
   islandScene,
   type Kit,
   lamp,
@@ -20,6 +18,7 @@ import {
   stall,
   windowsOn,
 } from "./island-kit";
+import { townSetting } from "./island-settings";
 import type { SceneDefinition } from "./types";
 
 /**
@@ -32,27 +31,25 @@ import type { SceneDefinition } from "./types";
  * and strings of lights, corner towers under small domes, and a tall
  * central hall under a domed pavilion. The timing rows are lanterns and
  * low pale walls lined with lamps; the small alignment squares are rings
- * of lamps round a tiered lamp stand. Round the code a garden of
- * marigolds; under the island sandstone strata with warm lights glowing
- * under it and marigold garlands hanging off the rim; sky lanterns rise
- * round it and fireworks burst far behind it, never over the code. No
- * figures, no places of worship, no writing. The colour is the rangoli's
- * and the houses'.
+ * of lamps round a tiered lamp stand. Round the code a paved edge with
+ * lamp posts and pots of marigolds. The square is the middle of an old
+ * town on the ground (island-settings.ts, `townSetting`): a street round
+ * it, more havelis' roofs and terraces every way, lights strung on the
+ * houses facing the square, the town going on up the hill into the
+ * evening haze; paper lanterns rise from its roofs and fireworks burst
+ * far behind it, never over the code. No figures, no places of worship,
+ * no writing. The colour is the rangoli's and the houses'.
  */
 
 export const DIWALI_IDS = ["kumkum", "peacock", "marigold"] as const;
 
 const theme: IslandTheme = {
   base: "kumkum",
-  crystals: true,
+  crystals: false,
   depth: 0.9,
-  flow: {
-    kind: "fall",
-    deep: [0.32, 0.55, 0.78],
-    night: [0.12, 0.14, 0.34],
-    foam: [1, 0.93, 0.82],
-  },
-  hill: { bumps: 0.8, height: 2.4, noise: 0.7 },
+  flow: null,
+  foot: 1.5,
+  hill: { bumps: 0.6, height: 1.4, noise: 0.5 },
   palettes: {
     kumkum: {
       // The code: a deep floor, a pale one
@@ -64,9 +61,17 @@ const theme: IslandTheme = {
       moat: 0xd2_e8_ee,
       moatSide: 0xa4_c8_d2,
       court: 0xf4_ea_d8,
-      // The rim's garden
-      rim: 0x6f_9a_48,
-      rimSide: 0x5a_82_3a,
+      // The square's paved edge, and the town's streets
+      rim: 0xd8_b8_92,
+      rimSide: 0xb0_8a_64,
+      street: [0xb8_96_74, 0xc4_a2_7e, 0xae_8c_6a],
+      streetSide: 0x8a_6a_4e,
+      // The town's houses: limewash in old, softened colours
+      townWalls: [
+        0xd8_9a_7a, 0xe2_b8_8a, 0xc8_8a_6e, 0xe8_c8_a4, 0xd0_a2_70, 0xb8_86_7a,
+      ],
+      terrace: 0x9a_6a_52,
+      windowDark: 0x3a_26_22,
       bank: 0xc8_7a_4a,
       bankLow: 0xa8_60_3a,
       rimLeaf: 0x4f_8a_3a,
@@ -174,11 +179,15 @@ const theme: IslandTheme = {
     },
   },
   rim: 3,
+  setting: "town",
   shape: "square",
-  vines: true,
+  vines: false,
 };
 
 const centre = (s: Slot) => [(s.x0 + s.x1) / 2, (s.z0 + s.z1) / 2] as const;
+
+/** The havelis' windows, calmer at night than the kit's so their shapes read small. */
+const CALM = [1.5, 2.6, 3] as const;
 
 /** A flame: two crossed upright planes of glow (nothing of it seen from straight above). */
 function flame(k: Kit, x: number, z: number, y: number, h: number, w: number) {
@@ -430,7 +439,18 @@ const haveli = (k: Kit, eye: EyeSlot) => {
   const WH = 1.5 * tall;
   const ring = (ax0: number, az0: number, ax1: number, az1: number) => {
     k.solid.box(ax0, g, az0, ax1, g + WH, az1, wall);
-    windowsOn(k, ax0, az0, ax1, az1, g + 0.6 * tall, 0.26);
+    windowsOn(
+      k,
+      ax0,
+      az0,
+      ax1,
+      az1,
+      g + 0.6 * tall,
+      0.26,
+      true,
+      undefined,
+      CALM,
+    );
     lightsOn(k, ax0, az0, ax1, az1, g + WH - 0.08);
   };
   ring(x0 + i, z0 + i, x1 - i, z0 + 1 - i);
@@ -477,7 +497,18 @@ const haveli = (k: Kit, eye: EyeSlot) => {
     [x1 - 1, z1 - 1],
   ] as const) {
     k.solid.box(tx + i, g, tz + i, tx + 1 - i, g + TH, tz + 1 - i, wall);
-    windowsOn(k, tx + i, tz + i, tx + 1 - i, tz + 1 - i, g + TH * 0.66, 0.22);
+    windowsOn(
+      k,
+      tx + i,
+      tz + i,
+      tx + 1 - i,
+      tz + 1 - i,
+      g + TH * 0.66,
+      0.22,
+      true,
+      undefined,
+      CALM,
+    );
     lightsOn(k, tx + i, tz + i, tx + 1 - i, tz + 1 - i, g + TH - 0.08);
     dome(tx + 0.5, tz + 0.5, g + TH, 0.46, 0.55 * tall);
   }
@@ -511,7 +542,18 @@ const haveli = (k: Kit, eye: EyeSlot) => {
   const kz1 = z0 + 5 - i;
   k.solid.box(kx0, g, kz0, kx1, g + HH, kz1, wall);
   for (let f = 0; f < 2; f++)
-    windowsOn(k, kx0, kz0, kx1, kz1, g + 0.7 + f * 1.4 * tall, 0.3);
+    windowsOn(
+      k,
+      kx0,
+      kz0,
+      kx1,
+      kz1,
+      g + 0.7 + f * 1.4 * tall,
+      0.3,
+      true,
+      undefined,
+      CALM,
+    );
   lightsOn(k, kx0, kz0, kx1, kz1, g + HH - 0.1);
   // Its terrace: a parapet, four slim pillars and a dome on them
   const pillar = { top: k.p("haveliTop"), side: k.p("haveli") };
@@ -569,7 +611,7 @@ function lightsOn(
 ) {
   const bulb = {
     top: k.p("windowTop"),
-    side: k.p("lantern", { lit: [1.2, 2, 3] }),
+    side: k.p("lantern", { lit: [1.1, 1.6, 2.2] }),
   };
   const step = 0.25;
   for (let x = x0 + 0.12; x < x1 - 0.08; x += step) {
@@ -756,12 +798,12 @@ const quietFloor = (k: Kit, r: number, c: number, g: number) => {
   else if (h > 0.7) rangoliOn(k, m);
 };
 
-/** The garden round the code, a lamp post here and there. */
-const garden = (k: Kit, r: number, c: number, g: number) => {
+/** The square's paved edge round the code: a lamp post here and there, pots of marigolds. */
+const pavedEdge = (k: Kit, r: number, c: number, g: number) => {
   const h = k.hash(r * 7 + 5, c * 11 + 3);
+  const x0 = k.X0(c);
+  const z0 = k.Z0(r);
   if (h > 0.93) {
-    const x0 = k.X0(c);
-    const z0 = k.Z0(r);
     lanternPost(k, {
       r,
       c,
@@ -778,7 +820,28 @@ const garden = (k: Kit, r: number, c: number, g: number) => {
     });
     return;
   }
-  greenRim(k, r, c, g);
+  if (h > 0.84) {
+    const x = x0 + 0.5;
+    const z = z0 + 0.5;
+    k.solid.prism(x, z, g, g + 0.3, 0.28, 8, k.p("pot"), k.p("potSide"));
+    for (let i = 0; i < 5; i++) {
+      const f = k.p("rimFlower");
+      k.leaf.cbox(
+        x + k.R(-0.16, 0.16),
+        z + k.R(-0.16, 0.16),
+        0.14,
+        0.14,
+        g + 0.28,
+        g + 0.42,
+        {
+          top: f,
+          side: f,
+          low: k.p("rimLeafLow"),
+          sway: [g, 0.6],
+        },
+      );
+    }
+  }
 };
 
 /**
@@ -792,7 +855,7 @@ function fireworks(k: Kit) {
   const sparks = 36;
   const swarm = new THREE.InstancedMesh(
     new THREE.BoxGeometry(0.22, 0.22, 0.22),
-    new THREE.MeshBasicMaterial({ color: 0xff_ff_ff }),
+    new THREE.MeshBasicMaterial({ color: 0xff_ff_ff, fog: false }),
     bursts * sparks,
   );
   swarm.frustumCulled = false;
@@ -1000,20 +1063,28 @@ const light: SlotTable = {
   },
 };
 
-export const diwali: SceneDefinition = islandScene("diwali", (context) =>
-  buildIsland(context, {
-    theme,
-    dark,
-    light,
-    eye: haveli,
-    timing: lanternsAndWalls,
-    align: lampRing,
-    quiet: quietFloor,
-    apron: garden,
-    lightGround: () => undefined,
-    props: (k) => {
-      islandProps(k, { balloons: 3, birds: 4, rocks: 4, lanterns: 70 });
-      fireworks(k);
-    },
-  }),
+export const diwali: SceneDefinition = islandScene(
+  "diwali",
+  (context) =>
+    buildIsland(context, {
+      theme,
+      dark,
+      light,
+      eye: haveli,
+      timing: lanternsAndWalls,
+      align: lampRing,
+      quiet: quietFloor,
+      apron: pavedEdge,
+      lightGround: () => undefined,
+      props: (k) => {
+        townSetting(k, {
+          rim: theme.rim,
+          windows: [0.6, 1.4, 2.2],
+          lights: [0.9, 1.4, 2.2],
+        });
+        fireworks(k);
+      },
+    }),
+  2.2,
+  "town",
 );

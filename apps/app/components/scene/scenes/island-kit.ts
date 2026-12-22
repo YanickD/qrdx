@@ -2407,8 +2407,9 @@ export function windowsOn(
   h: number,
   both = true,
   top = k.p("windowTop"),
+  glass: readonly [number, number, number] = LIT.window,
 ) {
-  const lit = k.p("window", { lit: LIT.window });
+  const lit = k.p("window", { lit: glass });
   const o = { top, side: lit };
   const nx = Math.max(1, Math.floor((x1 - x0) / 0.42));
   const nz = Math.max(1, Math.floor((z1 - z0) / 0.42));
