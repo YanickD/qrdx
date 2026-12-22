@@ -118,12 +118,6 @@ export interface SceneDefinition {
   limits: BlockLimits;
   /** How many flakes fall at an angle (0 for none) */
   snow: number;
-  /**
-   * Built with true-top-kit.ts: the turn is the camera alone and the scene
-   * seen from straight above is the code. tests/scene/true-top.test.ts
-   * checks these (and top-view.test.ts leaves them to it).
-   */
-  trueTop?: boolean;
   /** The low sun at an angle; it climbs overhead as the scene faces you */
   sun: {
     azimuth: number;

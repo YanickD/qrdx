@@ -141,7 +141,9 @@ interface Hit {
 }
 
 describe("every combination seen from straight above, as it faces you", () => {
-  for (const id of HERO_IDS) {
+  // The sky islands keep their own rule (island.test.ts): their top is the
+  // code with a quiet zone of 4 and a free rim round it
+  for (const id of HERO_IDS.filter((hero) => !SCENES[hero].island)) {
     const scene = SCENES[id];
     const { colours, frames } = HERO_CHOICES[id];
     for (const frame of frames) {
