@@ -10,9 +10,7 @@ import { BIRYANI_IDS } from "@/components/scene/scenes/biryani";
 import { BURGER_IDS } from "@/components/scene/scenes/burger";
 import { CAKE_IDS } from "@/components/scene/scenes/cake";
 import { CAROUSEL_IDS } from "@/components/scene/scenes/carousel";
-import { CASTLE_IDS } from "@/components/scene/scenes/castle";
 import { CHAI_IDS } from "@/components/scene/scenes/chai";
-import { DIWALI_IDS } from "@/components/scene/scenes/diwali";
 import { DOSA_IDS } from "@/components/scene/scenes/dosa";
 import { EID_IDS } from "@/components/scene/scenes/eid";
 import { HALLOWEEN_IDS } from "@/components/scene/scenes/halloween";
@@ -22,7 +20,6 @@ import { LIGHTHOUSE_IDS } from "@/components/scene/scenes/lighthouse";
 import { LOTUS_IDS } from "@/components/scene/scenes/lotus";
 import { LUNAR_IDS } from "@/components/scene/scenes/lunar";
 import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
-import { PIZZA_IDS } from "@/components/scene/scenes/pizza";
 import { PONGAL_IDS } from "@/components/scene/scenes/pongal";
 import { RAMEN_IDS } from "@/components/scene/scenes/ramen";
 import { ROCKET_IDS } from "@/components/scene/scenes/rocket";
@@ -53,22 +50,21 @@ const REACH = 1.5;
 /**
  * The organic scenes with solid subjects, each look's choice, and the
  * fewest cards and pieces a look draws: about four fifths of what it draws
- * on the short link (249 on the pizza, 971 in the village, 90 at Diwali,
- * 27 on the samosa tray, 86 round the cake, 36 round the chai, 37 round
- * the biryani, 27 on the dosa's leaf, 34 in and round the ramen, 26 round
- * the burger, 48 on and round the thali of sweets, 80 round the Holi
- * plate, 70 round the Pongal pot, 72 round the Lunar New Year table, 34
- * on and round the Eid table, 82 in and round the pumpkin patch, 76 in
- * and round the wedding mandap, 364 round the lighthouse, 87 under the
- * party balloons, 374 round the carousel, 1,616 on the fields under the
- * hot-air balloons, 907 round the castle, 560 round the rocket, 387 on
- * the treasure island, 275 on the beach, 325 in the sunflower field and
- * 262 in and round the lotus pond), so a set gone missing drops below it.
+ * on the short link (971 in the village, 27 on the samosa tray, 86 round
+ * the cake, 36 round the chai, 37 round the biryani, 27 on the dosa's
+ * leaf, 34 in and round the ramen, 26 round the burger, 48 on and round
+ * the thali of sweets, 80 round the Holi plate, 70 round the Pongal pot,
+ * 72 round the Lunar New Year table, 34 on and round the Eid table, 82 in
+ * and round the pumpkin patch, 76 in and round the wedding mandap, 364
+ * round the lighthouse, 87 under the party balloons, 374 round the
+ * carousel, 1,616 on the fields under the hot-air balloons, 560 round the
+ * rocket, 387 on the treasure island, 275 on the beach, 325 in the
+ * sunflower field and 262 in and round the lotus pond), so a set gone
+ * missing drops below it. The sky islands (castle, pizza, Diwali) keep
+ * their own rule (island.test.ts).
  */
 const SCENES_WITH_SOLIDS = [
-  { id: "pizza", looks: PIZZA_IDS, fewest: 200 },
   { id: "village", looks: VILLAGE_IDS, fewest: 780 },
-  { id: "diwali", looks: DIWALI_IDS, fewest: 72 },
   { id: "samosa", looks: SAMOSA_IDS, fewest: 21 },
   { id: "cake", looks: CAKE_IDS, fewest: 68 },
   { id: "chai", looks: CHAI_IDS, fewest: 28 },
@@ -87,7 +83,6 @@ const SCENES_WITH_SOLIDS = [
   { id: "balloons", looks: BALLOONS_IDS, fewest: 70 },
   { id: "carousel", looks: CAROUSEL_IDS, fewest: 300 },
   { id: "hot-air-balloons", looks: HOT_AIR_BALLOONS_IDS, fewest: 1290 },
-  { id: "castle", looks: CASTLE_IDS, fewest: 725 },
   { id: "rocket", looks: ROCKET_IDS, fewest: 450 },
   { id: "treasure-island", looks: TREASURE_ISLAND_IDS, fewest: 310 },
   { id: "beach", looks: BEACH_IDS, fewest: 220 },

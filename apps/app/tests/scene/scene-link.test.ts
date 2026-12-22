@@ -10,6 +10,8 @@ import {
   HERO_CHOICES,
   HERO_IDS,
   hasOwnWeather,
+  ISLAND_HEROES,
+  isIslandHero,
   isPlainHero,
   LIGHT_IDS,
   PLAIN_HEROES,
@@ -318,7 +320,11 @@ describe("the combination in the query", () => {
           const lights = plain
             ? [HERO_CHOICES[scene].defaults.light]
             : LIGHT_IDS;
-          const skies = plain ? [HERO_CHOICES[scene].defaults.sky] : SKY_IDS;
+          // A sky island offers the light but no sky
+          const skies =
+            plain || isIslandHero(scene)
+              ? [HERO_CHOICES[scene].defaults.sky]
+              : SKY_IDS;
           for (const light of lights) {
             for (const sky of skies) {
               for (const backdrop of BACKDROP_IDS) {
@@ -377,8 +383,6 @@ describe("the combination in the query", () => {
       "cake",
       "lighthouse",
       "samosa",
-      "pizza",
-      "diwali",
       "backwaters",
       "bonsai",
       "biryani",
@@ -412,21 +416,31 @@ describe("the combination in the query", () => {
       "west-bengal",
       "carousel",
       "hot-air-balloons",
-      "castle",
       "rocket",
       "treasure-island",
     ]);
+    // The sky islands offer the light, and no sky
+    const islands = HERO_IDS.filter(isIslandHero);
+    expect(islands).toEqual(["pizza", "diwali", "castle"]);
+    expect(islands.length).toBe(ISLAND_HEROES.length);
     // Their own looks: 4 seasons, 3 each for the rest
     const choices = weather.map((id) => HERO_CHOICES[id].colours.length);
-    expect(choices).toEqual([4, ...new Array(43).fill(3)]);
+    expect(choices).toEqual([4, ...new Array(40).fill(3)]);
     // Every other scene: 6 palettes, 3 frames, 3 lights, 5 skies, 6 backdrops.
     // A plain one: 6 palettes, 1 frame, 6 backdrops.
     // One in the organic look brings its own weather and offers its own
     // looks, 1 frame and 6 backdrops.
+    // An island: its 3 looks, 1 frame, 3 lights and 6 backdrops.
     expect(COMBINATION_COUNT).toBe(
-      (HERO_IDS.length - plain - weather.length) * 6 * 3 * 3 * 5 * 6 +
+      (HERO_IDS.length - plain - weather.length - islands.length) *
+        6 *
+        3 *
+        3 *
+        5 *
+        6 +
         plain * 6 * 6 +
-        (43 * 3 + 4) * 6,
+        (40 * 3 + 4) * 6 +
+        islands.length * 3 * 3 * 6,
     );
   });
 });

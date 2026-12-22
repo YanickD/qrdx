@@ -30,7 +30,6 @@ const LINKS = [
 
 /** The low organic scenes framed closer (`framedClose`). */
 const CLOSE_SCENES = [
-  "diwali",
   "holi",
   "pongal",
   "lunar",

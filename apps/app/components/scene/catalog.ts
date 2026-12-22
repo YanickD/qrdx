@@ -149,7 +149,7 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "tomato",
       frame: "plain",
-      light: "day",
+      light: "golden",
       sky: "none",
     },
   },
@@ -159,7 +159,7 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "kumkum",
       frame: "plain",
-      light: "day",
+      light: "night",
       sky: "none",
     },
   },
@@ -585,7 +585,7 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "royal",
       frame: "plain",
-      light: "day",
+      light: "golden",
       sky: "none",
     },
   },
@@ -741,8 +741,6 @@ export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
  */
 export const WEATHER_HEROES: readonly HeroId[] = [
   "village",
-  "pizza",
-  "diwali",
   "flowers",
   "bonsai",
   "cactus",
@@ -778,7 +776,6 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "balloons",
   "carousel",
   "hot-air-balloons",
-  "castle",
   "rocket",
   "treasure-island",
   "beach",
@@ -786,6 +783,14 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "lotus",
 ];
 export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
+
+/**
+ * Sky islands (scenes/island-kit.ts): the stage draws their sky and
+ * clouds from the light and the backdrop, so the editor offers the light
+ * (day, golden hour, night) and no sky of falling things.
+ */
+export const ISLAND_HEROES: readonly HeroId[] = ["pizza", "diwali", "castle"];
+export const isIslandHero = (scene: HeroId) => ISLAND_HEROES.includes(scene);
 
 /** A scene's default choice. */
 export function defaultChoice(scene: HeroId = DEFAULT_HERO): SceneChoice {
@@ -801,7 +806,9 @@ export const COMBINATION_COUNT = HERO_IDS.reduce(
       HERO_CHOICES[id].frames.length *
       (isPlainHero(id) || hasOwnWeather(id)
         ? 1
-        : LIGHT_IDS.length * SKY_IDS.length) *
+        : isIslandHero(id)
+          ? LIGHT_IDS.length
+          : LIGHT_IDS.length * SKY_IDS.length) *
       BACKDROP_IDS.length,
   0,
 );

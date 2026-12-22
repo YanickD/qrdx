@@ -61,7 +61,6 @@ import {
   spacedDarks,
   woodTexture,
 } from "../scenes/organic-solids";
-import { pizzaProfile } from "../scenes/pizza";
 import {
   type GeneratedLook,
   lifted,
@@ -70,6 +69,36 @@ import {
   type TonePlan,
 } from "./organic-look";
 import type { SceneSpec } from "./spec";
+
+/**
+ * A crust's body: a thin base and a puffed crust round it, turned from one
+ * profile. The organic pizza's own profile, kept here when the pizza moved
+ * to its pizzeria (scenes/pizza.ts) so a generated pie or tart draws as before.
+ */
+function pizzaProfile(radius: number, crust: number, height: number) {
+  const r = radius;
+  const w = crust;
+  const h = height;
+  const floor = 0.42 * h;
+  return {
+    floor,
+    profile: [
+      [0, 0],
+      [r - 0.6, 0],
+      [r - 0.2, 0.06],
+      [r - 0.02, 0.3 * h],
+      [r, 0.55 * h],
+      [r - 0.12, 0.82 * h],
+      [r - 0.4, 0.98 * h],
+      [r - w * 0.5, h],
+      [r - w * 0.78, 0.9 * h],
+      [r - w, 0.62 * h],
+      [r - w - 0.2, floor + 0.04],
+      [r - w - 0.6, floor],
+      [0, floor],
+    ] as [number, number][],
+  };
+}
 
 // The seven forms of a generated scene in the organic look, each drawn the
 // way a built-in organic scene draws its subject (./organic-adapter.ts puts
