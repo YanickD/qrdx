@@ -15,9 +15,8 @@ import {
 } from "./catalog";
 import { createSky, createSnowfall, type Effect } from "./effects";
 import {
-  ISLAND_BACKDROP_MIX,
   ISLAND_BACKDROP_SKIES,
-  ISLAND_LIGHTS,
+  ISLAND_SETTINGS,
   ISLAND_VIEW,
   type IslandSkyColours,
 } from "./island-sky";
@@ -27,7 +26,7 @@ import { mergeByMaterial } from "./merge";
 import { partitionDark } from "./partition";
 import { createRandom, seedFrom } from "./random";
 import { QUIET } from "./scenes/tile";
-import type { SceneDefinition } from "./scenes/types";
+import type { IslandSetting, SceneDefinition } from "./scenes/types";
 
 // One stage per canvas for the canvas's whole life: the renderer, its
 // camera and the post chain stay; a scene (built from the link, the scene
@@ -520,7 +519,11 @@ const easeOut = (t: number) => 1 - (1 - t) ** 3;
 /** A scene built for the stage: its parts and what the view needs to frame it. */
 interface Content {
   angledView: ReturnType<typeof angledFit>;
-  applyOptions?: (options: { colour: string; light: LightId }) => void;
+  applyOptions?: (options: {
+    backdrop: BackdropId;
+    colour: string;
+    light: LightId;
+  }) => void;
   blocks: number;
   definition: SceneDefinition;
   /** The scene's own effects (smoke, an older scene's snow) */
@@ -548,9 +551,10 @@ interface Content {
   reach: number;
   /** Modules across the code */
   size: number;
-  /** A sky island's own: its top's span and the cloud sea under it */
+  /** A sky island's own: its top's span, its setting and the cloud sea under it (the sky's only) */
   island?: {
-    clouds: THREE.InstancedMesh;
+    clouds: THREE.InstancedMesh | null;
+    setting: IslandSetting;
     /** The code and its quiet zone, in modules across */
     span: number;
   };
@@ -596,9 +600,12 @@ function buildContent(
   let island: Content["island"];
   if (isIsland) {
     const span = matrix.size + 2 * QUIET_ZONE;
-    const clouds = createCloudSea(span, ISLAND_TIERS[quality]);
-    group.add(clouds);
-    island = { clouds, span };
+    const setting = definition.island?.setting ?? "sky";
+    const clouds = ISLAND_SETTINGS[setting].clouds
+      ? createCloudSea(span, ISLAND_TIERS[quality])
+      : null;
+    if (clouds) group.add(clouds);
+    island = { clouds, setting, span };
   }
   const effects: Effect[] = [
     ...((parts.userData.effects as Effect[] | undefined) ?? []),
@@ -1007,13 +1014,17 @@ export function createStage(
   const mixHex = (out: THREE.Color, a: number, b: number, k: number) =>
     out.setHex(a).lerp(colourB.setHex(b), k);
 
+  /** The island's setting (the sky's when there's no island on the stage) */
+  const settingOf = () => ISLAND_SETTINGS[current?.island?.setting ?? "sky"];
+
   /** A sky island's light and sky for the chosen light and backdrop (in place). */
   const applyIslandLook = () => {
-    const look = ISLAND_LIGHTS[options.light];
+    const setting = settingOf();
+    const look = setting.lights[options.light];
     const own = LIGHT_BACKDROPS[options.light] === options.backdrop;
     const backdrop = ISLAND_BACKDROP_SKIES[options.backdrop];
     // A light's own backdrop leaves its sky; another tints it, less at night
-    const k = own ? 0 : ISLAND_BACKDROP_MIX * (look.night ? 0.6 : 1);
+    const k = own ? 0 : setting.backdropMix * (look.night ? 0.6 : 1);
     for (const key of ["top", "mid", "horizon", "below", "sun"] as const) {
       const uniform = {
         top: skyUniforms.uTop,
@@ -1037,7 +1048,7 @@ export function createStage(
     bloom.threshold = look.bloom.threshold;
     bloom.radius = look.bloom.radius;
     sun.shadow.radius = 1;
-    const clouds = current?.island?.clouds.material as
+    const clouds = current?.island?.clouds?.material as
       | THREE.MeshStandardMaterial
       | undefined;
     if (clouds) {
@@ -1058,7 +1069,8 @@ export function createStage(
     const t = turn;
     const place = placeOf();
     const { aspect } = place;
-    const look = ISLAND_LIGHTS[options.light];
+    const setting = settingOf();
+    const look = setting.lights[options.light];
     const view = ISLAND_VIEW;
     const fade = 1 - t;
     // With motion, the view drifts a little while it's at an angle
@@ -1108,8 +1120,8 @@ export function createStage(
     backdropPass.camera = eye;
     skySphere.position.copy(camera.position);
     skySphere.scale.setScalar(camera.far * 0.9);
-    islandFog.near = distance + span * 0.6;
-    islandFog.far = distance + span * 7;
+    islandFog.near = distance + span * setting.fog[0];
+    islandFog.far = distance + span * setting.fog[1];
     // The sun climbs overhead and whitens as the view rises
     const elevation = lerp(look.sun.elevation, 89.4, t) * DEG;
     const azimuth = lerp(look.sun.azimuth, 0, t) * DEG;
@@ -1134,6 +1146,16 @@ export function createStage(
       look.hemisphere.intensity[1],
       t,
     );
+    // A setting whose sky light is a room's at an angle turns to the sky's faced
+    const facedSky = look.hemisphere.faced;
+    if (facedSky) {
+      hemisphere.color
+        .setHex(look.hemisphere.sky)
+        .lerp(colourB.setHex(facedSky.sky), t);
+      hemisphere.groundColor
+        .setHex(look.hemisphere.ground)
+        .lerp(colourB.setHex(facedSky.ground), t);
+    }
     scene.environmentIntensity = 0;
     renderer.toneMappingExposure = lerp(look.exposure[0], look.exposure[1], t);
     // Ambient occlusion, bloom and the focus blur fade to nothing faced
@@ -1414,7 +1436,7 @@ export function createStage(
     const island = current?.island;
     if (island) {
       // The cloud sea turns slowly, and the view drifts while at an angle
-      island.clouds.rotation.y = motion ? time * 0.006 : 0;
+      if (island.clouds) island.clouds.rotation.y = motion ? time * 0.006 : 0;
       if (motion && turn < 0.999) applyTurn();
     }
     if (motion) {
@@ -1467,7 +1489,9 @@ export function createStage(
       });
     }
     // A sky island's shadows reach its rocks and balloons and the clouds below
-    const shadowHalf = island ? island.span * 1.6 : content.reach * 1.05;
+    const shadowHalf = island
+      ? island.span * ISLAND_SETTINGS[island.setting].shadow
+      : content.reach * 1.05;
     Object.assign(sun.shadow.camera, {
       left: -shadowHalf,
       right: shadowHalf,
@@ -1485,7 +1509,11 @@ export function createStage(
     applyPreset();
     applyBackdrop();
     if (island) applyIslandLook();
-    content.applyOptions?.({ colour: options.colour, light: options.light });
+    content.applyOptions?.({
+      backdrop: options.backdrop,
+      colour: options.colour,
+      light: options.light,
+    });
     setSky(options.sky);
     scaleEffects(viewport.height * pixelRatio);
     applyTurn();
@@ -1658,6 +1686,7 @@ export function createStage(
       applyBackdrop();
       if (current?.island) applyIslandLook();
       current?.applyOptions?.({
+        backdrop: options.backdrop,
         colour: options.colour,
         light: options.light,
       });

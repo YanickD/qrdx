@@ -1,4 +1,5 @@
 import type { BackdropId, LightId } from "./catalog";
+import type { IslandSetting } from "./scenes/types";
 
 /**
  * The sky round a sky island (stage.ts, island mode): its light and its
@@ -23,6 +24,8 @@ export interface IslandLight {
   /** Haze far off, past the island */
   fog: number;
   hemisphere: {
+    /** Its colours faced, where they differ from the angle's (a warm room at an angle) */
+    faced?: { ground: number; sky: number };
     ground: number;
     intensity: readonly [number, number];
     sky: number;
@@ -212,3 +215,166 @@ export const ISLAND_VIEW = {
   /** The focus blur's band round the island, as a share of the frame */
   focusBand: 0.2,
 } as const;
+
+/**
+ * The counter's light: a pizzeria's kitchen round a board on its counter.
+ * The angled values light the room; every faced value is the sky island's
+ * own (the same sun, sky light and exposure over the code), so the code
+ * reads as it does on the castle. Its "sky" is the room beyond the walls.
+ */
+export const COUNTER_LIGHTS: Record<LightId, IslandLight> = {
+  // A bright morning kitchen, light from a window to the left
+  day: {
+    ...ISLAND_LIGHTS.day,
+    sky: {
+      top: 0xd8_c6_ae,
+      mid: 0xe4_d4_be,
+      horizon: 0xee_e0_ca,
+      below: 0xe0_d0_b8,
+      sun: 0xff_f4_e0,
+    },
+    hemisphere: {
+      sky: 0xff_f0_dc,
+      ground: 0xc8_a8_88,
+      intensity: [1.25, 1.5],
+      faced: { sky: 0xb4_d0_ff, ground: 0xee_e0_d6 },
+    },
+    sun: {
+      azimuth: -48,
+      colour: [0xff_f2_e0, 0xff_f8_f0],
+      elevation: 34,
+      intensity: [3, 2.8],
+    },
+    fill: { colour: 0xff_e0_c0, intensity: 0.35 },
+    exposure: [0.95, 1],
+    bloom: { strength: 0.3, radius: 0.6, threshold: 2.2 },
+    fog: 0xe8_dc_c8,
+  },
+  // Late afternoon: a low warm sun through the window, the oven glowing
+  golden: {
+    ...ISLAND_LIGHTS.golden,
+    sky: {
+      top: 0xa8_74_4c,
+      mid: 0xc0_8a_62,
+      horizon: 0xdc_aa_80,
+      below: 0xc4_94_6a,
+      sun: 0xff_d8_a0,
+    },
+    hemisphere: {
+      sky: 0xff_d8_b4,
+      ground: 0xa0_6a_4a,
+      intensity: [1.05, 1.5],
+      faced: { sky: 0xac_cb_ff, ground: 0xe9_d6_cf },
+    },
+    sun: {
+      azimuth: -24,
+      colour: [0xff_c0_80, 0xff_f6_ea],
+      elevation: 22,
+      intensity: [3.3, 2.8],
+    },
+    fill: { colour: 0xff_b0_80, intensity: 0.3 },
+    exposure: [0.9, 1],
+    bloom: { strength: 0.55, radius: 0.6, threshold: 2 },
+    fog: 0xd4_a4_7c,
+  },
+  // A late-night kitchen: the room dark, the oven and the lamps lit
+  night: {
+    ...ISLAND_LIGHTS.night,
+    sky: {
+      top: 0x10_0b_09,
+      mid: 0x1c_13_0f,
+      horizon: 0x2c_1d_15,
+      below: 0x1c_13_0f,
+      sun: 0x2a_1a_10,
+    },
+    hemisphere: {
+      sky: 0x7a_56_42,
+      ground: 0x2a_1a_14,
+      intensity: [0.6, 0.8],
+      faced: { sky: 0x5a_6b_b0, ground: 0x2a_24_40 },
+    },
+    sun: {
+      azimuth: -30,
+      colour: [0xff_b8_78, 0xdf_e6_ff],
+      elevation: 38,
+      intensity: [1.5, 1.6],
+    },
+    fill: { colour: 0xff_9a_50, intensity: 0.3 },
+    exposure: [1, 2.6],
+    bloom: { strength: 0.9, radius: 0.6, threshold: 1.5 },
+    fog: 0x2a_1c_14,
+    night: 0,
+  },
+};
+
+/**
+ * The town's light: a square on the ground in an old town that goes on in
+ * every direction, fading into an evening haze at the horizon. Faced, it
+ * is the sky island's light. Night's glow is calmer than the floating
+ * island's, so the houses' shapes read through it on small canvases.
+ */
+export const TOWN_LIGHTS: Record<LightId, IslandLight> = {
+  day: {
+    ...ISLAND_LIGHTS.day,
+    sky: { ...ISLAND_LIGHTS.day.sky, horizon: 0xf2_e8_d8, below: 0xe8_e0_d0 },
+    fog: 0xe8_e0_d0,
+  },
+  golden: {
+    ...ISLAND_LIGHTS.golden,
+    sky: {
+      ...ISLAND_LIGHTS.golden.sky,
+      horizon: 0xf6_d6_b8,
+      below: 0xe6_c8_b0,
+    },
+    fog: 0xe6_c8_b0,
+  },
+  night: {
+    ...ISLAND_LIGHTS.night,
+    sky: {
+      top: 0x0a_0e_2a,
+      mid: 0x22_26_58,
+      horizon: 0x6e_52_74,
+      below: 0x40_32_52,
+      sun: 0x9f_b3_ff,
+    },
+    bloom: { strength: 0.55, radius: 0.5, threshold: 1.8 },
+    fog: 0x40_32_52,
+  },
+};
+
+/** What the stage draws round an island in each setting. */
+export interface IslandSettingLook {
+  /** How far a backdrop that isn't the light's own tints the sky (the counter's walls take it instead) */
+  backdropMix: number;
+  /** The sea of clouds under the island */
+  clouds: boolean;
+  /** The haze: where it starts and where it is whole, in spans of the island's top past the island */
+  fog: readonly [number, number];
+  lights: Record<LightId, IslandLight>;
+  /** How far round the island the sun's shadows reach, in spans of its top */
+  shadow: number;
+}
+
+export const ISLAND_SETTINGS: Record<IslandSetting, IslandSettingLook> = {
+  sky: {
+    backdropMix: ISLAND_BACKDROP_MIX,
+    clouds: true,
+    fog: [0.6, 7],
+    lights: ISLAND_LIGHTS,
+    shadow: 1.6,
+  },
+  counter: {
+    backdropMix: 0,
+    clouds: false,
+    fog: [0.8, 9],
+    lights: COUNTER_LIGHTS,
+    shadow: 2.4,
+  },
+  town: {
+    backdropMix: ISLAND_BACKDROP_MIX * 0.7,
+    clouds: false,
+    fog: [0.4, 4.5],
+    lights: TOWN_LIGHTS,
+    shadow: 1.8,
+  },
+};

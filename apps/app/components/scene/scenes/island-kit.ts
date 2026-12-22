@@ -1,7 +1,7 @@
 import * as THREE from "three";
-import type { LightId } from "../catalog";
+import type { BackdropId, LightId } from "../catalog";
 import { ISLAND_VIEW } from "../island-sky";
-import type { BuildContext, SceneDefinition } from "./types";
+import type { BuildContext, IslandSetting, SceneDefinition } from "./types";
 
 /**
  * The sky-island kit. A scene is an island floating over a sea of clouds,
@@ -546,8 +546,16 @@ export interface Kit {
   /** The aligned patterns' middles, [row, column] */
   aligns: readonly (readonly [number, number])[];
   eyes: readonly EyeSlot[];
+  /** Off the sky, how far the island's ground goes down under its top (the theme's `foot`) */
+  foot: number;
   /** The ground's height at a module (0 off the island) */
   G: (r: number, c: number) => number;
+  /**
+   * The hill's height anywhere, on or off the island (the same terraces a
+   * module's ground has): a town's streets and houses round its square
+   * stand on it
+   */
+  groundAt: (x: number, z: number) => number;
   /**
    * A merged mesh of its own (a balloon, a windmill's sails), painted with
    * the island, in `holder` (the island when left out). Untracked parts
@@ -587,6 +595,8 @@ export interface Kit {
   R: (a: number, b: number) => number;
   rand: () => number;
   role: (r: number, c: number) => Role;
+  /** Where the island stands: in the sky, on a counter, in a town */
+  setting: IslandSetting;
   /** Sails or a wheel that turn inside their own rectangle (checked) */
   sails: (
     object: THREE.Object3D,
@@ -645,17 +655,35 @@ export type IslandFlow =
 export interface IslandTheme {
   /** The default palette's name (the scene's first colour) */
   base: string;
+  /**
+   * Palettes by backdrop, laid over the colour's (a counter's wall and
+   * worktop): only for what stands round the code, never its tops
+   */
+  backdrops?: Partial<
+    Record<BackdropId, Partial<Record<string, number | readonly number[]>>>
+  >;
   /** Crystals glowing under the hanging tips */
   crystals: boolean;
   /** How deep the hanging cliff is (1 = the prototype's) */
   depth: number;
   flow: IslandFlow | null;
+  /**
+   * Off the sky, how far the island's ground goes down under its top (a
+   * pizza's thickness on its board, a square's footing in its town)
+   */
+  foot?: number;
   /** The hill: its height towards the back, the eyes' bumps, the ground's roughness */
   hill: { bumps: number; height: number; noise: number };
   /** Each colour id's palette over the kit's (keys left out keep the kit's) */
   palettes: Record<string, Partial<Record<string, number | readonly number[]>>>;
   /** The rim's width past the quiet zone, in modules */
   rim: number;
+  /**
+   * Where it stands (the stage draws the setting's sky; `"sky"` when left
+   * out): off the sky there is no hanging cliff, no flow and no floating
+   * props, and a square island's edges are straight
+   */
+  setting?: IslandSetting;
   /** A square island with ragged edges, or a round one */
   shape: "square" | "round";
   /** Vines hanging over the rim */
@@ -826,6 +854,7 @@ export interface IslandData {
     object: THREE.Object3D;
     rect: readonly [number, number, number, number];
   }[];
+  setting: IslandSetting;
   span: number;
   triangles: number;
 }
@@ -861,10 +890,11 @@ export function buildIsland(
 
   // The paints, and the palettes they resolve against
   const paints = new Paints();
-  const paletteOf = (colour: string): IslandPalette => ({
+  const paletteOf = (colour: string, backdrop?: BackdropId): IslandPalette => ({
     ...ISLAND_PALETTE,
     ...(theme.palettes[theme.base] as IslandPalette),
     ...((theme.palettes[colour] ?? {}) as IslandPalette),
+    ...((backdrop && theme.backdrops?.[backdrop]) as IslandPalette | undefined),
   });
   let palette = paletteOf(context.choice?.colour ?? theme.base);
   const p: Kit["p"] = (key, options = {}) => {
@@ -967,6 +997,7 @@ export function buildIsland(
 
   // ---------------------------------------------------------------- the island's shape and ground
   const RIM = theme.rim;
+  const setting: IslandSetting = theme.setting ?? "sky";
   const round = theme.shape === "round";
   const reachOut = round ? Math.ceil(HALF * 0.5) + RIM : RIM;
   const LO = -Q - reachOut;
@@ -984,6 +1015,8 @@ export function buildIsland(
     }
     const d = Math.max(Math.abs(x), Math.abs(z)) - (HALF - 0.5);
     if (d <= 0) return true;
+    // Standing somewhere, a square's edges are straight
+    if (setting !== "sky") return d <= RIM;
     const corner = Math.abs(x) > HALF - 0.5 && Math.abs(z) > HALF - 0.5;
     if (corner) return d <= 1 && vnoise(x * 0.3 + 11, z * 0.3) > 0.35;
     return (
@@ -1058,8 +1091,11 @@ export function buildIsland(
     X0: xOf,
     Z0: zOf,
     G,
+    foot: theme.foot ?? 1,
+    groundAt: rawGround,
     isDark,
     role,
+    setting,
     inIsland: (r, c) => ground.has(gkey(r, c)),
     eyes: EYES.map(([r, c], index) => ({
       r,
@@ -1246,6 +1282,7 @@ export function buildIsland(
     half: HALF,
     movers,
     sails: sailList,
+    setting,
     span: S,
     triangles,
     paints: {
@@ -1256,10 +1293,21 @@ export function buildIsland(
   group.userData.island = data;
   group.userData.radius = HALF * 2;
 
-  let shown = { colour: context.choice?.colour ?? theme.base, light: light0 };
-  const applyOptions = (options: { colour: string; light?: LightId }) => {
-    shown = { colour: options.colour, light: options.light ?? shown.light };
-    palette = paletteOf(shown.colour);
+  let shown: { backdrop?: BackdropId; colour: string; light: LightId } = {
+    colour: context.choice?.colour ?? theme.base,
+    light: light0,
+  };
+  const applyOptions = (options: {
+    backdrop?: BackdropId;
+    colour: string;
+    light?: LightId;
+  }) => {
+    shown = {
+      backdrop: options.backdrop ?? shown.backdrop,
+      colour: options.colour,
+      light: options.light ?? shown.light,
+    };
+    palette = paletteOf(shown.colour, shown.backdrop);
     rgb = paints.resolve(palette, shown.light);
     for (const geo of geos) geo.recolour(rgb);
     for (const hook of lightHooks) hook(shown.light);
@@ -1319,6 +1367,7 @@ function buildColumns(
     k;
   const inCode = (r: number, c: number) =>
     r >= -Q && c >= -Q && r < N + Q && c < N + Q;
+  const settled = k.setting !== "sky";
   const strata = (x: number, z: number) => {
     const j = (vnoise(x * 0.5, z * 0.5) - 0.5) * 1.2;
     return [
@@ -1380,7 +1429,9 @@ function buildColumns(
     }
     const x = X0(c) + 0.5;
     const z = Z0(r) + 0.5;
-    columns.set(key, { r, c, top, lip, topY, bottom: -depthAt(x, z) });
+    // Standing somewhere, the ground stops at its foot (no hanging cliff)
+    const bottom = settled ? -k.foot : -depthAt(x, z);
+    columns.set(key, { r, c, top, lip, topY, bottom });
   }
   void spec;
   const bands = {
@@ -1415,13 +1466,17 @@ function buildColumns(
     ];
     if (topY - 0.12 > 0)
       segments.push([0, topY - 0.12, bands.bank, bands.bankLow]);
-    const under: [number, number, number, number][] = [
-      [Math.min(0, topY - 0.12), s1, bands.soil, bands.soil],
-      [s1, s2, bands.earth, bands.earth],
-      [s2, s3, bands.sand, bands.sandLow],
-      [s3, s4, bands.rock, bands.rock],
-      [s4, bottom, bands.deep, bands.tip],
-    ];
+    // Standing somewhere: one band from the soil to the earth (a pizza's
+    // dough, a square's footing); in the sky the cliff's strata
+    const under: [number, number, number, number][] = settled
+      ? [[Math.min(0, topY - 0.12), bottom, bands.soil, bands.earth]]
+      : [
+          [Math.min(0, topY - 0.12), s1, bands.soil, bands.soil],
+          [s1, s2, bands.earth, bands.earth],
+          [s2, s3, bands.sand, bands.sandLow],
+          [s3, s4, bands.rock, bands.rock],
+          [s4, bottom, bands.deep, bands.tip],
+        ];
     for (const [ya, yb, ca, cb] of under) {
       const hi = Math.min(ya, topY - 0.12);
       const lo = Math.max(yb, bottom);
@@ -1438,17 +1493,18 @@ function buildColumns(
       [0, 1, 0],
       [top, top, top, top],
     );
-    // The bottom of the hanging tip
-    solid.quad(
-      [
-        [x0, bottom, z0],
-        [x1, bottom, z0],
-        [x1, bottom, z1],
-        [x0, bottom, z1],
-      ],
-      [0, -1, 0],
-      [bands.tip, bands.tip, bands.tip, bands.tip],
-    );
+    // The bottom of the hanging tip (standing somewhere, nothing sees it)
+    if (!settled)
+      solid.quad(
+        [
+          [x0, bottom, z0],
+          [x1, bottom, z0],
+          [x1, bottom, z1],
+          [x0, bottom, z1],
+        ],
+        [0, -1, 0],
+        [bands.tip, bands.tip, bands.tip, bands.tip],
+      );
     for (const [dx, dz] of SIDES) {
       const n = columns.get(gkey(r + dz, c + dx));
       for (const [lo, hi, ca, cb] of segments) {
@@ -2929,6 +2985,7 @@ export function islandScene(
   id: string,
   build: (context: BuildContext) => THREE.Object3D,
   turnSeconds = 2.2,
+  setting: IslandSetting = "sky",
 ): SceneDefinition {
   return {
     id,
@@ -2945,7 +3002,7 @@ export function islandScene(
     hemisphere: { bounce: 0xe9_d6_cf, intensity: 1.15, sky: 0xac_cb_ff },
     snow: 0,
     sun: { azimuth: -18, color: 0xff_c9_8f, elevation: 24, intensity: 3.4 },
-    island: { turnSeconds },
+    island: { setting, turnSeconds },
     build,
   };
 }
