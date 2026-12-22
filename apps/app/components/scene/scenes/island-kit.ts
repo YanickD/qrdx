@@ -801,6 +801,34 @@ export const ISLAND_PALETTE: IslandPalette = {
   basketSide: 0x7a_4c_2c,
   rope: 0x3b_33_30,
   lantern: 0xff_b1_5a,
+  // The town round a square on the ground (island-settings.ts, `townSetting`)
+  street: [0xd9_c7_a8, 0xdd_cc_ae, 0xd3_c0_a0],
+  lane: [0xcd_b9_9a, 0xd2_be_a0, 0xc8_b3_94],
+  streetSide: 0xb8_9c_78,
+  townWalls: [
+    0xf3_ea_d8, 0xef_d9_b4, 0xe9_c7_a0, 0xf2_e2_c8, 0xdc_d3_c0, 0xe8_cf_c0,
+  ],
+  terrace: 0xe6_d8_bf,
+  coping: 0xf6_ef_e2,
+  plinth: 0xc9_b4_93,
+  windowDark: 0x3a_34_40,
+  tank: [0x2d_31_38, 0xe9_e4_da, 0xdc_d6_ca],
+  townDome: 0xf4_ec_dc,
+  townDomeSide: 0xe2_d4_bc,
+  neemTop: [0x1f_4a_24, 0x23_4f_27, 0x1c_44_21],
+  neemSide: 0x2f_6a_30,
+  neemLow: 0x24_55_2a,
+  // The town dressed for a festival
+  marigold: [0xff_a4_1b, 0xff_7a_1a],
+  mangoLeaf: 0x2f_6b_2a,
+  kandil: [0xff_6a_3d, 0xff_b4_3a, 0xe8_45_7a, 0xff_d0_5a],
+  bulbs: [0xff_d2_7a, 0xff_9a_5a, 0xff_f0_c0, 0xff_7a_a8],
+  streetRangoli: [
+    0xe8_45_5a, 0xff_b0_2e, 0x2a_9d_8f, 0x7b_4b_b7, 0xf6_ef_e0, 0xff_6f_91,
+  ],
+  clay: 0xb5_65_3a,
+  claySide: 0x8e_4a_2a,
+  flame: 0xff_c3_5a,
 };
 
 /** Glass lit by day, at golden hour and at night (bloom catches the brightest). */

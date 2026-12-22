@@ -409,6 +409,6 @@ export const ISLAND_SETTINGS: Record<IslandSetting, IslandSettingLook> = {
     fog: [0.4, 4.5],
     lights: TOWN_LIGHTS,
     shadow: 1.8,
-    view: { closer: 1.3, wide: 1.25 },
+    view: { closer: 1.5, wide: 1.1 },
   },
 };
