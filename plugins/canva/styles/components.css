@@ -71,8 +71,9 @@
   overflow-x: auto;
   scrollbar-width: none;
   flex: 1;
-  /* Room for the focus ring inside the scroll area, which clips */
-  padding: 2px;
+  /* The scroll area clips what's outside it: leave room for the focus ring
+     (a 2px gap and a 2px ring) around every card */
+  padding: 4px;
 }
 
 .pickerScroll::-webkit-scrollbar {
@@ -106,10 +107,14 @@
   border-color: var(--ui-kit-color-control-selected-border);
 }
 
-/* Keyboard focus lands on the hidden radio button; ring its card */
+/* Keyboard focus lands on the hidden radio button; ring its card. The ring is
+   the UI kit's focus ring: its blue, outside the card's border. Keyboard focus
+   usually lands on the selected card, whose border is purple, and a focused
+   control's purple is the same color, so a ring drawn on the border wouldn't
+   show. */
 .pickerCard:has(.pickerInput:focus-visible) {
-  outline: 2px solid var(--ui-kit-color-control-border-focused);
-  outline-offset: -2px;
+  outline: 2px solid var(--ui-kit-color-ui-border-focused);
+  outline-offset: 2px;
 }
 
 /* The radio button itself: hidden, still focusable and announced */
@@ -121,6 +126,9 @@
   margin: 0;
   opacity: 0;
   cursor: pointer;
+  /* When a card scrolls into view, keep its ring in view too: the input sits
+     inside the card's 2px border, then the 2px gap and the 2px ring */
+  scroll-margin: 6px;
 }
 
 .pickerScrollBtn {
@@ -145,6 +153,6 @@
 }
 
 .pickerScrollBtn:focus-visible {
-  outline: 2px solid var(--ui-kit-color-control-border-focused);
-  outline-offset: -2px;
+  outline: 2px solid var(--ui-kit-color-ui-border-focused);
+  outline-offset: 2px;
 }
