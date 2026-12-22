@@ -11,9 +11,11 @@
  * - the rule says no deployment offers it (rules.ts, `sceneGenerate`);
  * - the scenes page shows none of it and asks the server nothing about it;
  *   a share link to a generated scene (?gen=…) opens a built-in scene;
- * - every route under apps/app/app/api/scenes answers 404, as a route that
- *   doesn't exist does, before the session, the body, the database or the
- *   model (apps/app/lib/scenes/release-gate.ts);
+ * - every route under apps/app/app/api/scenes answers 404, exactly as a
+ *   route that doesn't exist does: apps/app/next.config.ts rewrites them to
+ *   a path nothing serves, and each handler answers 404 on its own first,
+ *   before the session, the body, the database or the model
+ *   (apps/app/lib/scenes/release-gate.ts);
  * - the account export leaves generated scenes out.
  * So nothing reads or writes the generated_scene table. Turn it on only
  * after that table's SQL is applied to the live database, with the plan

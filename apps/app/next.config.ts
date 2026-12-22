@@ -2,6 +2,7 @@ import {
   assertLicensePublicKey,
   QRDX_LICENSE_PUBLIC_KEY,
 } from "@repo/auth/ee/license-public-key";
+import { SCENE_GENERATE_RELEASED } from "@repo/availability/releases";
 import {
   API_HOST,
   CANONICAL_HOST,
@@ -608,6 +609,19 @@ let nextConfig: NextConfig = {
         // The site's groups of pages, when SITE_ORIGIN is set (above): ahead
         // of this app's own copies of those pages too.
         ...siteZone,
+        // Generate's routes (app/api/scenes) until it's released
+        // (packages/availability/releases.ts): to a path nothing serves, so
+        // they answer exactly as a route that doesn't exist does, before
+        // their code loads. Each handler also answers 404 on its own
+        // (lib/scenes/release-gate.ts).
+        ...(SCENE_GENERATE_RELEASED
+          ? []
+          : [
+              {
+                source: "/api/scenes/:path*",
+                destination: "/api/not-released/scenes/:path*",
+              },
+            ]),
         // Community profiles live at /community/@handle; a folder named
         // @handle would be a parallel route slot, so they render from
         // app/(app)/(home)/community/u/[handle].
