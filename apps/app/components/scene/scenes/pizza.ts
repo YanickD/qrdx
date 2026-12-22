@@ -2,34 +2,35 @@ import * as THREE from "three";
 import {
   buildIsland,
   type EyeSlot,
-  eachModule,
+  type Geo,
   type IslandTheme,
   islandScene,
   type Kit,
-  LIT,
   MARGIN,
-  type Part,
   type Slot,
   type SlotTable,
 } from "./island-kit";
-import { quadToward } from "./island-settings";
-import { leaf, pizzaKitchen } from "./pizza-kitchen";
+import { quadToward, triToward } from "./island-settings";
+import { leaf, orb, pizzaKitchen } from "./pizza-kitchen";
 import type { SceneDefinition } from "./types";
 
 /**
  * A pizza on its board on a pizzeria's counter, a wood-fired oven glowing
- * behind it (pizza-kitchen.ts). Its top is the code: the dark
- * modules are sauce with toppings on them (pepperoni, olive rings, basil
- * leaves, sausage, a few whole tomatoes), the light modules are pale
- * melted cheese with mozzarella, mushroom slices, onion rings, dough balls,
- * pizza boxes and now and then a tiny cook with a peel. The three finder
- * eyes are brick ovens, each a dark dome over its 3×3 core with a glowing
- * mouth, on a hearth whose corner pillars carry little flames; the timing
- * rows are firewood and flour sacks, the small alignment squares basil
- * wreaths round a jar of olives. Round the code the pizza runs on freely
- * to a puffed crust, golden to browned and charred in spots, steam rising
- * off it. The colour is the sauce's: tomato, pesto or a dark truffle
- * cream; the backdrop picks the counter, the board and the wall.
+ * behind it (pizza-kitchen.ts). Its top is the code, and all of it is real
+ * pizza at a pizza's own size, nothing built and nothing in miniature. The
+ * dark modules are tomato sauce with dark food on it: pepperoni slices,
+ * black olive rings, basil leaves, sausage crumbles, strips of green and red
+ * pepper, red onion, a charred bubble. The light modules are melted
+ * mozzarella, one soft sheet over all of them with browned bubbles, and on
+ * it pale food: mushroom slices, onion rings, yellow pepper, fresh
+ * mozzarella, drops of oil. The finder eyes are food too: a square of
+ * overlapping pepperoni slices round a bare ring of mozzarella, and on the
+ * core a heap of black olives or a fat stack of pepperoni. The timing rows
+ * are lines of olive rings and the small alignment squares pepperoni
+ * rosettes. Round the code the pizza runs on to a puffed crust, golden to
+ * browned and charred in spots, steam rising off it. The colour is the
+ * sauce's (tomato, pesto or a dark truffle cream); the backdrop picks the
+ * counter, the board and the wall.
  */
 
 export const PIZZA_IDS = ["tomato", "basil", "truffle"] as const;
@@ -38,10 +39,13 @@ const theme: IslandTheme = {
   base: "tomato",
   crystals: false,
   depth: 0.8,
+  // The eyes are food piled a little higher than the toppings round them,
+  // not buildings: their cores top what's near them on the code by this much
+  eyeRise: 0.6,
   flow: null,
   foot: 1.1,
-  // A pizza's top: the cheese bulges a little round the ovens, otherwise calm
-  hill: { bumps: 0.45, height: 0.8, noise: 0.25 },
+  // A pizza is flat
+  hill: { bumps: 0, height: 0, noise: 0 },
   setting: "counter",
   // The backdrop picks the kitchen: its wall, its counter and the board,
   // each a different tone so the pizza stands out as the brightest, warmest thing
@@ -115,21 +119,26 @@ const theme: IslandTheme = {
   },
   palettes: {
     tomato: {
-      // The code: sauce on the dark modules, melted cheese on the light
-      lawn: [0x5a_1a_12, 0x60_1c_12, 0x52_16_0f],
+      // The code's ground: sauce on the dark modules, cheese on the light
+      lawn: [0x5a_1a_12, 0x60_1c_12, 0x56_18_10],
       lawnSide: 0x9a_2c_18,
       path: [0xf7_e9_bf, 0xf9_ed_c8, 0xf4_e4_b4],
       pathSide: 0xe8_c9_8a,
       quiet: [0xf8_ec_c8, 0xfa_f0_d2],
-      moat: 0xf6_f0_de,
+      // The eyes' pale rings, mozzarella: a warm cream, not white (at night
+      // white came out greyer, its blue over the top of the light, and cost
+      // the long link its read at 160 px; measured 65, 75 with these)
+      moat: 0xff_fc_d0,
       moatSide: 0xe2_cf_9e,
-      court: 0xf2_e8_cc,
-      // The crust round it and the dough under it
-      rim: 0xd8_96_4a,
-      rimSide: 0xc0_7a_34,
+      court: 0xff_ff_d0,
+      // The melted mozzarella over the light modules
+      cheese: [0xfa_ee_cc, 0xf8_e8_c0, 0xfb_f2_d8, 0xf6_e4_b6],
+      // Round the code the sauce shows between the cheese
+      rim: [0x7a_1e_12, 0x82_22_14, 0x74_1c_10],
+      rimSide: 0x5a_16_0e,
       bank: 0xe2_a8_60,
       bankLow: 0xc9_8a_44,
-      // The crust's side down to the board: golden, browned at its foot
+      // The pizza's side down to the board: golden, browned at its foot
       soil: 0xd8_9a_52,
       earth: 0xa8_66_2a,
       sand: 0xf0_d6_a0,
@@ -137,82 +146,47 @@ const theme: IslandTheme = {
       rock: 0xcf_9e_62,
       deep: 0xa8_72_3e,
       tip: 0x6e_46_24,
-      drip: 0xf8_dc_80,
-      dripLow: 0xf2_c4_58,
-      // Toppings on the sauce (dark tops)
-      pep: [0x5e_14_10, 0x66_16_12, 0x58_12_0e],
-      pepSide: 0xa8_30_1e,
-      pepSpot: 0x40_0e_0a,
+      // Dark food (dark tops; the sides, unseen from above, as bright as the food is)
+      pep: [0x84_22_14, 0x7c_1e_12, 0x8a_26_16],
+      pepRim: 0x5a_14_0c,
+      pepSide: 0xc0_3c_22,
+      pepSpot: 0x90_2a_18,
       olive: 0x22_1c_20,
       oliveSide: 0x3a_32_38,
-      // Fresh basil, as bright a green as a dark top may be
-      basil: [0x1e_5a_1e, 0x20_5e_20, 0x1c_56_1c],
-      basilSide: 0x2f_7a_2c,
-      basilTip: 0x26_62_22,
-      sausage: 0x3e_24_16,
-      sausageSide: 0x6a_42_2a,
-      tomato: 0x6e_16_0e,
-      tomatoSide: 0xc0_34_1e,
-      stem: 0x1c_3a_1a,
-      // On the cheese (pale tops)
-      // Bubbles of cheese toasted golden, still pale enough to read as light
+      oliveHole: 0x12_0e_10,
+      basil: [0x1e_5e_22, 0x22_62_24, 0x1c_58_20],
+      basilSide: 0x3a_8a_30,
+      basilTip: 0x24_62_24,
+      sausage: [0x4a_2c_1a, 0x52_32_1e],
+      sausageSide: 0x62_3c_26,
+      greenPep: 0x1e_4e_16,
+      greenPepSide: 0x4a_9a_30,
+      redPep: 0x7a_14_0e,
+      redPepSide: 0xd8_3a_22,
+      redOnion: 0x5a_1e_4a,
+      redOnionSide: 0xd8_b4_d6,
+      burnt: 0x2e_1e_16,
+      burntSide: 0x6a_44_26,
+      herb: [0x2a_3a_16, 0x30_42_1a],
+      // Pale food on the cheese (pale tops)
       toast: [0xf3_dc_aa, 0xf0_d4_9c],
       toastHigh: 0xee_d2_9c,
-      toastSide: 0xd8_a8_60,
-      mozz: [0xfb_f8_f0, 0xfa_f6_ec],
+      toastSide: 0xc8_8a_44,
+      mozz: [0xfd_fb_f6, 0xfb_f8_f0],
       mozzSide: 0xef_e6_d4,
       mushroom: [0xf0_e4_cc, 0xee_e0_c6],
-      mushroomSide: 0x9a_7a_5a,
-      onion: [0xf8_f0_f8, 0xf6_ee_f4],
-      onionSide: 0xd8_b4_d6,
-      dough: [0xf6_e6_c6, 0xf4_e2_c0],
-      doughSide: 0xe2_c8_9a,
-      board: 0xee_dc_b8,
-      boardSide: 0xb8_8a_58,
-      box: [0xf6_f2_e8, 0xf3_ee_e2],
-      boxSide: 0xdc_d2_be,
-      sack: [0xf4_ef_e4, 0xf2_ec_de],
-      sackSide: 0xd8_cc_b2,
-      sackTie: 0xf0_e8_d4,
-      jacket: 0xfa_f8_f2,
-      jacketSide: 0xe6_e2_d8,
-      skin: [0xe8_b8_90, 0xc8_8c_60, 0x9a_64_40, 0xf0_c8_a4],
-      trousers: 0x3a_3a_44,
-      peel: 0xf0_dc_b0,
-      peelSide: 0xc8_a0_68,
-      // The ovens (dark brick tops, warm brick sides)
-      brickTop: 0x4a_22_1a,
-      brick: 0x8e_44_2c,
-      brickLow: 0x6a_30_20,
-      soot: 0x2a_1e_1c,
-      sootSide: 0x4a_36_30,
-      logTop: 0x3a_24_18,
-      logEnd: 0xc8_9a_64,
-      logSide: 0x6a_44_2a,
-      jar: 0x24_30_2a,
-      jarSide: 0x4a_62_54,
-      window: 0xff_a0_40,
-      flame: 0xff_b0_40,
-      // Round the code: the pizza runs on in bright colours
-      sauceBright: [0xc8_34_1c, 0xd0_3c_20, 0xbc_30_1a],
-      cheeseBright: [0xfb_e7_b0, 0xf8_de_9c, 0xfc_ec_c0],
-      pepBright: [0xb0_2a_1a, 0xa8_26_18],
-      basilBright: [0x3a_8a_30, 0x46_9a_38],
-      tomatoBright: 0xe0_4a_2a,
-      oliveBright: 0x2a_24_2a,
+      mushroomSide: 0x8a_68_48,
+      onion: [0xf4_e6_f2, 0xf2_e2_ee],
+      onionSide: 0x9a_3a_7a,
+      yellowPep: 0xf8_e2_7a,
+      yellowPepSide: 0xd8_a8_2a,
+      oilDrop: 0xf8_d0_80,
       // The crust: pale gold at its lip, browned to its foot, charred in spots
       crustLip: 0xf2_c8_7c,
       crustGold: 0xe2_a2_4e,
       crustBrown: 0xc0_78_32,
       crustFoot: 0x8a_50_22,
       char: 0x5a_30_16,
-      // Where the kit plants trees: basil, mozzarella blossom
-      pineTop: [0x1f_4a_24, 0x23_50_26],
-      pineSide: 0x3a_8a_30,
-      pineLow: 0x2f_6a_2c,
-      bloomTop: [0xfb_f8_f0],
-      bloomSide: 0xef_e6_d4,
-      bloomLow: 0xe2_d4_b4,
       // The kitchen round the board (real size); the backdrop picks the
       // counter, the board and the wall (the golden hour's own look here)
       woodBoard: 0x6a_42_2a,
@@ -244,6 +218,8 @@ const theme: IslandTheme = {
       fire: [0xe8_4a_14, 0xff_7a_20, 0xff_a8_34, 0xff_dc_6a],
       wood: 0x5a_3a_24,
       woodEnd: 0xc0_92_5e,
+      window: 0xff_a0_40,
+      flame: 0xff_b0_40,
       // On the counter
       tomatoReal: 0xd8_2e_1c,
       tomatoRealLow: 0x9a_1e_12,
@@ -290,33 +266,25 @@ const theme: IslandTheme = {
     basil: {
       lawn: [0x1e_3a_1a, 0x22_40_1c, 0x1a_34_16],
       lawnSide: 0x3a_6a_2a,
-      pep: [0x52_14_10, 0x5a_16_12, 0x4c_12_0e],
+      rim: [0x3a_6a_22, 0x40_72_26, 0x36_64_20],
+      rimSide: 0x2a_4a_18,
       basil: [0x14_32_18, 0x18_38_1a, 0x12_2e_14],
       basilSide: 0x2a_5a_26,
-      sauceBright: [0x4a_8a_2a, 0x52_94_30, 0x44_80_26],
-      basilBright: [0x2a_6a_22, 0x34_76_28],
-      tomatoBright: 0xe6_5a_32,
-      balloon: [
-        0x4a_8a_2a, 0xfb_f4_e4, 0xe2_48_3d, 0xf6_c3_44, 0x2f_6a_2c, 0xf8_dc_80,
-        0x8a_c0_5a, 0xfb_e7_b0,
-      ],
+      basilTip: 0x16_36_18,
+      herb: [0x14_22_0e, 0x18_28_10],
     },
-    // A dark truffle cream, mushrooms on the cheese
+    // A dark truffle cream: truffle slices for pepperoni, mushrooms on the cheese
     truffle: {
       lawn: [0x2a_20_18, 0x30_24_1a, 0x26_1c_14],
       lawnSide: 0x5a_44_30,
+      rim: [0xf0_e0_c0, 0xec_da_b6, 0xf4_e6_ca],
+      rimSide: 0xc8_b4_90,
       pep: [0x3a_2a_20, 0x42_30_24, 0x36_26_1c],
+      pepRim: 0x22_18_12,
       pepSide: 0x6a_50_3a,
-      pepSpot: 0x22_18_12,
-      tomato: 0x2e_22_1a,
-      tomatoSide: 0x5a_44_32,
-      sauceBright: [0xf0_e0_c0, 0xec_da_b6, 0xf4_e6_ca],
-      pepBright: [0x3a_2a_20, 0x4a_36_28],
-      tomatoBright: 0x8a_6a_4a,
-      balloon: [
-        0x6a_4a_32, 0xfb_f4_e4, 0x3a_2a_20, 0xe6_d2_aa, 0x9a_7a_5a, 0xf8_dc_80,
-        0x2a_20_18, 0xfb_e7_b0,
-      ],
+      pepSpot: 0x4a_38_2a,
+      redPep: 0x3a_1a_14,
+      redPepSide: 0x8a_3a_22,
     },
   },
   rim: 3,
@@ -324,30 +292,256 @@ const theme: IslandTheme = {
   vines: false,
 };
 
+type V2 = readonly [number, number];
+type V3 = readonly [number, number, number];
+const UP: V3 = [0, 1, 0];
+const TAU = Math.PI * 2;
+/** How far a part keeps inside its rectangle: a little past the kit's margin. */
+const IN = MARGIN + 0.02;
+
 const centre = (s: Slot) => [(s.x0 + s.x1) / 2, (s.z0 + s.z1) / 2] as const;
 
+// ---------------------------------------------------------------- shapes
+
 /**
- * A sprig of basil lying on the pizza: three or four pointed leaves round
- * a stem's end, each with its midrib, tilted up a little. `size` is how far
- * across (a module's is 1); it stays inside its own square.
+ * A flat piece: its outline (in order round `fan`, or round its middle)
+ * from `y0` up to `y1`, its top's middle lifted `dome` and painted `mid`.
  */
-function basilSprig(
+function slab(
+  geo: Geo,
+  outline: readonly V2[],
+  y0: number,
+  y1: number,
+  top: number,
+  side: number,
+  { dome = 0, fan, mid = top }: { dome?: number; fan?: V2; mid?: number } = {},
+) {
+  const n = outline.length;
+  let fx = 0;
+  let fz = 0;
+  if (fan) {
+    [fx, fz] = fan;
+  } else {
+    for (const [x, z] of outline) {
+      fx += x / n;
+      fz += z / n;
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    const a = outline[i] as V2;
+    const b = outline[(i + 1) % n] as V2;
+    const area = (a[0] - fx) * (b[1] - fz) - (a[1] - fz) * (b[0] - fx);
+    if (Math.abs(area) > 1e-9) {
+      triToward(
+        geo,
+        [a[0], y1, a[1]],
+        [b[0], y1, b[1]],
+        [fx, y1 + dome, fz],
+        UP,
+        [top, top, mid],
+      );
+    }
+    if (y1 - y0 > 1e-4) {
+      quadToward(
+        geo,
+        [
+          [a[0], y0, a[1]],
+          [b[0], y0, b[1]],
+          [b[0], y1, b[1]],
+          [a[0], y1, a[1]],
+        ],
+        [(a[0] + b[0]) / 2 - fx, 0, (a[1] + b[1]) / 2 - fz],
+        [side, side, side, side],
+      );
+    }
+  }
+}
+
+/** A round outline, `r` across from its middle, each point pulled in up to `wobble` of it. */
+function roundOutline(
+  k: Kit,
+  x: number,
+  z: number,
+  r: number,
+  n: number,
+  wobble = 0,
+): V2[] {
+  return Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * TAU;
+    const rr = r * (1 - wobble * k.rand());
+    return [x + Math.cos(a) * rr, z + Math.sin(a) * rr] as V2;
+  });
+}
+
+/**
+ * A flat ring, or a piece of one, from `r0` to `r1` round (x, z) between the
+ * angles `a0` and `a1`: an olive ring, a strip of pepper, an onion ring.
+ */
+function arc(
+  geo: Geo,
+  x: number,
+  z: number,
+  r0: number,
+  r1: number,
+  a0: number,
+  a1: number,
+  y0: number,
+  y1: number,
+  paint: { inner?: number; side: number; top: number },
+  segments = 8,
+) {
+  const { top, side } = paint;
+  const inner = paint.inner ?? side;
+  const at = (r: number, a: number, y: number): V3 => [
+    x + Math.cos(a) * r,
+    y,
+    z + Math.sin(a) * r,
+  ];
+  for (let i = 0; i < segments; i++) {
+    const t0 = a0 + ((a1 - a0) * i) / segments;
+    const t1 = a0 + ((a1 - a0) * (i + 1)) / segments;
+    const tm = (t0 + t1) / 2;
+    quadToward(
+      geo,
+      [at(r0, t0, y1), at(r1, t0, y1), at(r1, t1, y1), at(r0, t1, y1)],
+      UP,
+      [top, top, top, top],
+    );
+    quadToward(
+      geo,
+      [at(r1, t0, y0), at(r1, t1, y0), at(r1, t1, y1), at(r1, t0, y1)],
+      [Math.cos(tm), 0, Math.sin(tm)],
+      [side, side, side, side],
+    );
+    if (r0 > 1e-3) {
+      quadToward(
+        geo,
+        [at(r0, t0, y0), at(r0, t1, y0), at(r0, t1, y1), at(r0, t0, y1)],
+        [-Math.cos(tm), 0, -Math.sin(tm)],
+        [inner, inner, inner, inner],
+      );
+    }
+  }
+  if (a1 - a0 < TAU - 1e-6) {
+    for (const [t, s] of [
+      [a0, -1],
+      [a1, 1],
+    ] as const) {
+      quadToward(
+        geo,
+        [at(r0, t, y0), at(r1, t, y0), at(r1, t, y1), at(r0, t, y1)],
+        [-Math.sin(t) * s, 0, Math.cos(t) * s],
+        [side, side, side, side],
+      );
+    }
+  }
+}
+
+/** A smooth noise, 0 to 1 (the kit's hash, eased between whole points). */
+function smooth(k: Kit, x: number, z: number) {
+  const xi = Math.floor(x);
+  const zi = Math.floor(z);
+  const ease = (t: number) => t * t * (3 - 2 * t);
+  const u = ease(x - xi);
+  const v = ease(z - zi);
+  const h = (a: number, b: number) => k.hash(a * 7 + 13, b * 11 + 5);
+  const top = h(xi, zi) + (h(xi + 1, zi) - h(xi, zi)) * u;
+  const low = h(xi, zi + 1) + (h(xi + 1, zi + 1) - h(xi, zi + 1)) * u;
+  return top + (low - top) * v;
+}
+
+// ---------------------------------------------------------------- the food
+
+/**
+ * A pepperoni slice: its middle dark red, its rim curled up a little and
+ * crisp, spots of fat on it, its cut side bright.
+ */
+function pepperoniSlice(
   k: Kit,
   x: number,
   z: number,
   y: number,
-  size: number,
-  keys: { leaf: string; side: string; tip: string } = {
-    leaf: "basil",
-    side: "basilSide",
-    tip: "basilTip",
-  },
+  r: number,
+  thick = 0.05,
 ) {
-  const n = size > 1.5 ? 4 : 3;
-  const a0 = k.rand() * Math.PI * 2;
+  const top = k.p("pep");
+  const side = k.p("pepSide");
+  const rim = k.p("pepRim");
+  const n = r > 0.7 ? 18 : 12;
+  k.solid.prism(x, z, y, y + thick, r * 0.8, n, top, side);
+  arc(
+    k.solid,
+    x,
+    z,
+    r * 0.76,
+    r,
+    0,
+    TAU,
+    y,
+    y + thick + 0.035,
+    { top: rim, side, inner: rim },
+    n,
+  );
+  const spot = k.p("pepSpot");
+  const spots = Math.round(2 + r * 5);
+  for (let i = 0; i < spots; i++) {
+    const a = k.rand() * TAU;
+    const d = k.R(0.05, 0.55) * r;
+    const s = k.R(0.05, 0.09) * Math.min(1.6, 0.6 + r);
+    k.solid.cbox(
+      x + Math.cos(a) * d,
+      z + Math.sin(a) * d,
+      s,
+      s * k.R(0.7, 1.3),
+      y + thick,
+      y + thick + 0.006,
+      { top: spot },
+    );
+  }
+  return y + thick + 0.035;
+}
+
+/** A black olive sliced into a ring, lying flat. */
+function oliveRing(k: Kit, x: number, z: number, y: number, r = 0.28) {
+  arc(
+    k.solid,
+    x,
+    z,
+    r * 0.42,
+    r,
+    0,
+    TAU,
+    y,
+    y + 0.08,
+    { top: k.p("olive"), side: k.p("oliveSide"), inner: k.p("oliveHole") },
+    10,
+  );
+}
+
+/** A whole black olive, lying on its side. */
+function wholeOlive(k: Kit, x: number, z: number, y: number, r = 0.3) {
+  const top = k.p("olive");
+  orb(
+    k.solid,
+    x,
+    y + r * 0.78,
+    z,
+    r,
+    { top, side: top, low: k.p("oliveSide") },
+    { rings: 5, segments: 10, squash: 0.78 },
+  );
+}
+
+/**
+ * A sprig of basil: leaves round a stem's end, each with its midrib,
+ * tilted up a little; `size` across (it keeps inside its own square).
+ */
+function basilSprig(k: Kit, x: number, z: number, y: number, size: number) {
+  const n = size > 1.5 ? 5 : size > 1.1 ? 4 : 3;
+  const a0 = k.rand() * TAU;
   for (let i = 0; i < n; i++) {
-    const a = a0 + (i / n) * Math.PI * 2 + k.R(-0.25, 0.25);
-    const length = size * k.R(0.37, 0.41);
+    const a = a0 + (i / n) * TAU + k.R(-0.25, 0.25);
+    const length = size * k.R(0.38, 0.42);
     leaf(
       k.solid,
       [
@@ -358,929 +552,975 @@ function basilSprig(
       a,
       length,
       length * 0.62,
-      k.R(0.1, 0.26),
-      k.p(keys.leaf),
-      k.p(keys.tip),
+      k.R(0.06, 0.18),
+      k.p("basil"),
+      k.p("basilTip"),
     );
   }
-  k.solid.cbox(x, z, 0.08 * size, 0.08 * size, y - 0.06, y + 0.05, {
-    top: k.p(keys.leaf),
-    side: k.p(keys.side),
+  k.solid.cbox(x, z, 0.07 * size, 0.07 * size, y - 0.02, y + 0.05, {
+    top: k.p("basil"),
+    side: k.p("basilSide"),
   });
 }
 
-/** A disc (an eight-sided prism). */
-function disc(
+/** A strip of pepper or a ring of onion: a piece of a ring, lying flat. */
+function strip(
   k: Kit,
   x: number,
   z: number,
-  y0: number,
-  y1: number,
+  y: number,
   r: number,
-  top: number,
-  side: number,
+  width: number,
+  span: number,
+  keys: { side: string; top: string },
 ) {
-  k.solid.prism(x, z, y0, y1, r, 8, top, side);
-}
-
-// ---------------------------------------------------------------- on the sauce
-
-/** A pepperoni slice standing proud of the sauce, its edge curled a little. */
-function pepperoniAt(k: Kit, x: number, z: number, g: number, r: number) {
-  const top = k.p("pep");
-  const side = k.p("pepSide");
-  const h = 0.16 + r * 0.22;
-  disc(k, x, z, g, g + h, r, top, side);
-  disc(k, x, z, g + h, g + h + 0.06, r * 0.94, top, side);
-  disc(k, x, z, g + h + 0.06, g + h + 0.08, r * 0.62, top, side);
-  const spot = k.p("pepSpot");
-  const spots = Math.round(2 + r * 3);
-  for (let i = 0; i < spots; i++) {
-    const a = k.rand() * Math.PI * 2;
-    const d = k.R(0.1, 0.55) * r;
-    k.solid.cbox(
-      x + Math.cos(a) * d,
-      z + Math.sin(a) * d,
-      0.07 + r * 0.06,
-      0.07 + r * 0.06,
-      g + h + 0.08,
-      g + h + 0.095,
-      { top: spot },
-    );
-  }
-}
-
-const pepperoni: Part = (k, s) =>
-  eachModule(k, s, (m) => {
-    const [x, z] = centre(m);
-    pepperoniAt(k, x + k.R(-0.03, 0.03), z + k.R(-0.03, 0.03), m.g, 0.4);
-  });
-
-/** One big slice over a joined patch of sauce (2×2 and up). */
-const bigPepperoni: Part = (k, s) => {
-  const [x, z] = centre(s);
-  const r = Math.min(s.x1 - s.x0, s.z1 - s.z0) / 2 - MARGIN - 0.06;
-  pepperoniAt(k, x, z, s.g, r);
-};
-
-/** An olive ring standing on its end: eight dark pieces round a hole. */
-function oliveRing(k: Kit, x: number, z: number, g: number, r = 0.2, h = 0.3) {
-  const top = k.p("olive");
-  const side = k.p("oliveSide");
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2;
-    k.solid.cbox(
-      x + Math.cos(a) * r,
-      z + Math.sin(a) * r,
-      0.13,
-      0.13,
-      g,
-      g + h,
-      { top, side },
-    );
-  }
-}
-
-const olives: Part = (k, s) =>
-  eachModule(k, s, (m) => {
-    const [x, z] = centre(m);
-    if (k.rand() > 0.5) oliveRing(k, x, z, m.g, 0.22);
-    else {
-      oliveRing(k, m.x0 + 0.3, m.z0 + 0.3, m.g, 0.14);
-      oliveRing(k, m.x1 - 0.3, m.z1 - 0.3, m.g, 0.14);
-    }
-  });
-
-const basil: Part = (k, s) =>
-  eachModule(k, s, (m) => {
-    const [x, z] = centre(m);
-    basilSprig(k, x, z, m.g + 0.06, 1);
-  });
-
-/** One big sprig over a joined patch of sauce (2×2 and up). */
-const bigBasil: Part = (k, s) => {
-  const [x, z] = centre(s);
-  const size = Math.min(s.x1 - s.x0, s.z1 - s.z0) - 0.1;
-  basilSprig(k, x, z, s.g + 0.06, size);
-};
-
-const sausage: Part = (k, s) =>
-  eachModule(k, s, (m) => {
-    const top = k.p("sausage");
-    const side = k.p("sausageSide");
-    for (let i = 0; i < 5; i++) {
-      const w = k.R(0.16, 0.24);
-      k.solid.cbox(
-        k.R(m.x0 + 0.18, m.x1 - 0.18),
-        k.R(m.z0 + 0.18, m.z1 - 0.18),
-        w,
-        w * k.R(0.8, 1.2),
-        m.g,
-        m.g + k.R(0.18, 0.3),
-        {
-          top,
-          side,
-        },
-      );
-    }
-  });
-
-/** A sauce module with nothing on it but its sauce, a little blistered. */
-const sauce: Part = (k, s) =>
-  eachModule(k, s, (m) => {
-    if (k.rand() > 0.5) return;
-    const [x, z] = centre(m);
-    k.solid.cbox(
-      x + k.R(-0.15, 0.15),
-      z + k.R(-0.15, 0.15),
-      0.3,
-      0.26,
-      m.g,
-      m.g + 0.05,
-      {
-        top: k.p("lawn"),
-        side: k.p("lawnSide"),
-      },
-    );
-  });
-
-/** A whole tomato, stepped round, its stem on top. */
-const tomato: Part = (k, s) => {
-  const [x, z] = centre(s);
-  const r = Math.min(s.x1 - s.x0, s.z1 - s.z0) * 0.46 - MARGIN;
-  const top = k.p("tomato");
-  const side = k.p("tomatoSide");
-  const tiers = [
-    [0, 0.2, 0.78],
-    [0.2, 0.5, 1],
-    [0.5, 0.8, 0.96],
-    [0.8, 1, 0.78],
-    [1, 1.12, 0.5],
-  ] as const;
-  const tall = r * 1.2;
-  for (const [a, b, w] of tiers)
-    disc(k, x, z, s.g + a * tall, s.g + b * tall, w * r, top, side);
-  const stem = k.p("stem");
-  k.solid.cbox(x, z, 0.08, 0.08, s.g + 1.12 * tall, s.g + 1.12 * tall + 0.16, {
-    top: stem,
-  });
-  for (const [dx, dz] of [
-    [1, 0],
-    [-1, 0],
-    [0, 1],
-    [0, -1],
-  ] as const) {
-    k.solid.cbox(
-      x + dx * 0.12,
-      z + dz * 0.12,
-      dx ? 0.2 : 0.06,
-      dz ? 0.2 : 0.06,
-      s.g + 1.12 * tall,
-      s.g + 1.12 * tall + 0.03,
-      {
-        top: stem,
-      },
-    );
-  }
-};
-
-/** A pepperoni stack and basil on a bigger patch of sauce. */
-const toppingMix: Part = (k, s) =>
-  eachModule(k, s, (m) =>
-    k.weighted<Part>([
-      [pepperoni, 3],
-      [olives, 2],
-      [basil, 2],
-      [sausage, 1.5],
-    ])(k, m),
+  const a0 = k.rand() * TAU;
+  arc(
+    k.solid,
+    x,
+    z,
+    r - width,
+    r,
+    a0,
+    a0 + span,
+    y,
+    y + 0.06,
+    { top: k.p(keys.top), side: k.p(keys.side) },
+    Math.max(4, Math.round(span * 3)),
   );
+}
 
-// ---------------------------------------------------------------- on the cheese
+/** A bubble of cheese charred black (dark: only on the sauce). */
+function burntBubble(k: Kit, x: number, z: number, y: number, r: number) {
+  const top = k.p("burnt");
+  const side = k.p("burntSide");
+  k.solid.prism(x, z, y, y + r * 0.3, r, 9, top, side);
+  k.solid.prism(x, z, y + r * 0.3, y + r * 0.5, r * 0.66, 9, top, side);
+}
 
-/** A bubble of cheese, toasted golden on top, browned round its sides. */
+/** A bubble of cheese, toasted golden on top and browned round its sides. */
 function blister(k: Kit, x: number, z: number, y: number, r: number) {
   const top = k.p("toast");
   const side = k.p("toastSide");
-  k.solid.prism(x, z, y, y + r * 0.35, r, 8, top, side);
-  k.solid.prism(x, z, y + r * 0.35, y + r * 0.6, r * 0.72, 8, top, side);
+  k.solid.prism(x, z, y, y + r * 0.35, r, 9, top, side);
+  k.solid.prism(x, z, y + r * 0.35, y + r * 0.6, r * 0.7, 9, top, side);
   k.solid.prism(
     x,
     z,
     y + r * 0.6,
     y + r * 0.7,
-    r * 0.4,
-    8,
+    r * 0.38,
+    9,
     k.p("toastHigh"),
     side,
   );
 }
 
-/** Little toasted bubbles on a pale module. */
-function bubbles(k: Kit, m: Slot, n = 3) {
-  for (let i = 0; i < n; i++) {
-    blister(
-      k,
-      k.R(m.x0 + 0.24, m.x1 - 0.24),
-      k.R(m.z0 + 0.24, m.z1 - 0.24),
-      m.g,
-      k.R(0.11, 0.18),
-    );
+/** A slice of mushroom, its cap's round and its stem, lying flat. */
+function mushroomSlice(k: Kit, x: number, z: number, y: number, R: number) {
+  const turn = k.rand() * TAU;
+  const local: V2[] = [];
+  for (let i = 0; i <= 8; i++) {
+    const a = (i / 8) * Math.PI;
+    local.push([Math.cos(a) * R, Math.sin(a) * R * 0.9]);
   }
+  local.push(
+    [-R * 0.4, -R * 0.08],
+    [-R * 0.32, -R * 0.78],
+    [R * 0.32, -R * 0.78],
+    [R * 0.4, -R * 0.08],
+  );
+  const c = Math.cos(turn);
+  const s = Math.sin(turn);
+  const outline = local.map(
+    ([u, v]) => [x + u * c - v * s, z + u * s + v * c] as V2,
+  );
+  slab(k.solid, outline, y, y + 0.06, k.p("mushroom"), k.p("mushroomSide"), {
+    fan: [x - 0.1 * R * s, z + 0.1 * R * c],
+  });
 }
 
-/** Melted cheese, calm: a bubble here and there. */
-const cheese: Part = (k, s) =>
-  eachModule(k, s, (m) => (k.rand() > 0.65 ? bubbles(k, m, 1) : undefined));
+/** Fresh mozzarella torn and melted into a soft white pool. */
+function mozzarellaPool(k: Kit, x: number, z: number, y: number, r: number) {
+  slab(
+    k.solid,
+    roundOutline(k, x, z, r, 12, 0.18),
+    y,
+    y + 0.05,
+    k.p("mozz"),
+    k.p("mozzSide"),
+    { dome: 0.05 },
+  );
+}
 
-const mozzarella: Part = (k, s) =>
-  eachModule(k, s, (m) => {
-    const n = k.rand() > 0.5 ? 1 : 2;
-    for (let i = 0; i < n; i++) {
-      const r = n === 1 ? 0.3 : 0.18;
-      const x = n === 1 ? (m.x0 + m.x1) / 2 : i ? m.x1 - 0.28 : m.x0 + 0.28;
-      const z = n === 1 ? (m.z0 + m.z1) / 2 : i ? m.z0 + 0.3 : m.z1 - 0.3;
-      const top = k.p("mozz");
-      const side = k.p("mozzSide");
-      disc(k, x, z, m.g, m.g + r * 0.5, r, top, side);
-      disc(k, x, z, m.g + r * 0.5, m.g + r * 0.85, r * 0.78, top, side);
-    }
-  });
-
-const mushrooms: Part = (k, s) =>
-  eachModule(k, s, (m) => {
-    const [x, z] = centre(m);
-    const top = k.p("mushroom");
-    const side = k.p("mushroomSide");
-    // A slice: the cap's half round and its stem
-    const flip = k.rand() > 0.5 ? 1 : -1;
-    k.solid.cbox(x, z - 0.08 * flip, 0.62, 0.24, m.g, m.g + 0.07, {
-      top,
-      side,
-    });
-    k.solid.cbox(x, z - 0.2 * flip, 0.42, 0.14, m.g, m.g + 0.07, { top, side });
-    k.solid.cbox(x, z + 0.14 * flip, 0.2, 0.26, m.g, m.g + 0.07, { top, side });
-  });
-
-const onions: Part = (k, s) =>
-  eachModule(k, s, (m) => {
-    const [x, z] = centre(m);
-    const top = k.p("onion");
-    const side = k.p("onionSide");
-    for (let i = 0; i < 10; i++) {
-      const a = (i / 10) * Math.PI * 2;
-      k.solid.cbox(
-        x + Math.cos(a) * 0.3,
-        z + Math.sin(a) * 0.3,
-        0.1,
-        0.1,
-        m.g,
-        m.g + 0.05,
-        { top, side },
-      );
-    }
-  });
-
-/** Dough balls on a floured board. */
-const doughBalls: Part = (k, s) => {
-  k.solid.box(s.x0 + 0.1, s.g, s.z0 + 0.1, s.x1 - 0.1, s.g + 0.08, s.z1 - 0.1, {
-    top: k.p("board"),
-    side: k.p("boardSide"),
-  });
-  eachModule(k, s, (m) => {
-    const [x, z] = centre(m);
-    const top = k.p("dough");
-    const side = k.p("doughSide");
-    disc(k, x, z, m.g + 0.08, m.g + 0.22, 0.3, top, side);
-    disc(k, x, z, m.g + 0.22, m.g + 0.3, 0.22, top, side);
-  });
-};
-
-/** A stack of plain pizza boxes. */
-const boxes: Part = (k, s) => {
-  const [x, z] = centre(s);
-  const w = Math.min(0.84, s.x1 - s.x0 - 0.16);
-  const d = Math.min(0.84, s.z1 - s.z0 - 0.16);
-  const n = 1 + Math.floor(k.rand() * 4);
-  const top = k.p("box");
-  const side = k.p("boxSide");
+/** Drops of oil on the cheese. */
+function oilDrops(k: Kit, m: Slot, y: (x: number, z: number) => number) {
+  const n = 2 + Math.floor(k.rand() * 3);
   for (let i = 0; i < n; i++) {
-    const t = k.R(-0.03, 0.03);
-    k.solid.cbox(x + t, z - t, w, d, s.g + i * 0.13, s.g + i * 0.13 + 0.12, {
-      top,
-      side,
-    });
-  }
-};
-
-/** A tiny cook in white with a peel: hat and shoulders white from above. */
-const cook: Part = (k, s) => {
-  const [x, z] = centre(s);
-  const g = s.g;
-  const jacket = k.p("jacket");
-  const jacketSide = k.p("jacketSide");
-  const alongX = k.rand() > 0.5;
-  k.solid.cbox(x, z, 0.1, 0.1, g, g + 0.22, { top: k.p("trousers") });
-  k.solid.cbox(
-    x,
-    z,
-    alongX ? 0.18 : 0.26,
-    alongX ? 0.26 : 0.18,
-    g + 0.2,
-    g + 0.5,
-    { top: jacket, side: jacketSide },
-  );
-  k.solid.cbox(x, z, 0.14, 0.14, g + 0.5, g + 0.64, {
-    top: jacket,
-    side: k.p("skin"),
-  });
-  k.solid.cbox(x, z, 0.16, 0.16, g + 0.64, g + 0.8, {
-    top: jacket,
-    side: jacketSide,
-  });
-  // The peel, held out to one side, its blade pale
-  const peel = { top: k.p("peel"), side: k.p("peelSide") };
-  if (alongX) {
-    k.solid.box(
-      x + 0.09,
-      g + 0.36,
-      z - 0.03,
-      x + 0.3,
-      g + 0.39,
-      z + 0.03,
-      peel,
-    );
-    k.solid.box(
-      x + 0.22,
-      g + 0.34,
-      z - 0.14,
-      x + 0.42,
-      g + 0.38,
-      z + 0.14,
-      peel,
-    );
-  } else {
-    k.solid.box(
-      x - 0.03,
-      g + 0.36,
-      z + 0.09,
-      x + 0.03,
-      g + 0.39,
-      z + 0.3,
-      peel,
-    );
-    k.solid.box(
-      x - 0.14,
-      g + 0.34,
-      z + 0.22,
-      x + 0.14,
-      g + 0.38,
-      z + 0.42,
-      peel,
-    );
-  }
-};
-
-/** A pale cheese wheel with a wedge cut out. */
-const cheeseWheel: Part = (k, s) => {
-  const [x, z] = centre(s);
-  const r = Math.min(s.x1 - s.x0, s.z1 - s.z0) / 2 - 0.12;
-  disc(
-    k,
-    x,
-    z,
-    s.g,
-    s.g + 0.5,
-    r,
-    k.p("cheeseBright", { pick: 2 }),
-    k.p("pathSide"),
-  );
-  disc(
-    k,
-    x,
-    z,
-    s.g + 0.5,
-    s.g + 0.56,
-    r * 0.92,
-    k.p("cheeseBright", { pick: 2 }),
-    k.p("pathSide"),
-  );
-};
-
-// ---------------------------------------------------------------- the ovens, timing and alignment
-
-/** A brick oven for a finder eye: a hearth wall round it, flames on its pillars, a dark dome over the core. */
-const oven = (k: Kit, eye: EyeSlot) => {
-  const { g, x0, z0, index } = eye;
-  const x1 = x0 + 7;
-  const z1 = z0 + 7;
-  const tall = index === 0 ? 1.2 : 1;
-  const i = 0.07;
-  const wall = {
-    top: k.p("brickTop"),
-    side: k.p("brick"),
-    low: k.p("brickLow"),
-  };
-  const WH = 0.9 * tall;
-  // The hearth wall on the ring, with a coping course
-  const ring = (ax0: number, az0: number, ax1: number, az1: number) => {
-    k.solid.box(ax0, g, az0, ax1, g + WH, az1, wall);
-    k.solid.box(ax0, g + WH, az0, ax1, g + WH + 0.12, az1, {
-      top: k.p("soot"),
-      side: k.p("sootSide"),
-    });
-  };
-  ring(x0 + i, z0 + i, x1 - i, z0 + 1 - i);
-  ring(x0 + i, z1 - 1 + i, x1 - i, z1 - i);
-  ring(x0 + i, z0 + 1 - i, x0 + 1 - i, z1 - 1 + i);
-  ring(x1 - 1 + i, z0 + 1 - i, x1 - i, z1 - 1 + i);
-  // Corner pillars with a flame each
-  const PH = 1.9 * tall;
-  for (const [tx, tz] of [
-    [x0, z0],
-    [x1 - 1, z0],
-    [x0, z1 - 1],
-    [x1 - 1, z1 - 1],
-  ] as const) {
-    k.solid.box(tx + i, g, tz + i, tx + 1 - i, g + PH, tz + 1 - i, wall);
-    k.solid.box(
-      tx + 0.12,
-      g + PH,
-      tz + 0.12,
-      tx + 0.88,
-      g + PH + 0.14,
-      tz + 0.88,
-      { top: k.p("soot"), side: k.p("sootSide") },
-    );
-    flame(k, tx + 0.5, tz + 0.5, g + PH + 0.14, 0.5, 0.3);
-  }
-  // The oven on the core: a plinth, a round dome of brick (a squat
-  // half-ball in tiers), its flue rising from the front over the mouth
-  const cx = x0 + 3.5;
-  const cz = z0 + 3.5;
-  const PL = 1 * tall;
-  k.solid.box(x0 + 2 + i, g, z0 + 2 + i, x0 + 5 - i, g + PL, z0 + 5 - i, wall);
-  const top = k.p("brickTop");
-  const side = k.p("brick");
-  const R = 1.5;
-  const H = 1.9 * tall;
-  const tiers = 9;
-  for (let t = 0; t < tiers; t++) {
-    const a = t / tiers;
-    const b = (t + 1) / tiers;
-    const r = R * Math.sqrt(1 - a * a * 0.92);
+    const r = k.R(0.04, 0.08);
+    const x = k.R(m.x0 + IN + r, m.x1 - IN - r);
+    const z = k.R(m.z0 + IN + r, m.z1 - IN - r);
+    const at = y(x, z);
     k.solid.prism(
-      cx,
-      cz,
-      g + PL + a * H,
-      g + PL + b * H,
-      Math.max(0.2, r),
-      12,
-      top,
-      side,
+      x,
+      z,
+      at - 0.01,
+      at + 0.012,
+      r,
+      6,
+      k.p("oilDrop"),
+      k.p("oilDrop"),
     );
   }
-  // The flue: on the dome's front shoulder, over the mouth
-  const front = index === 1 ? ([0, 0.78] as const) : ([0.78, 0] as const);
-  const fx = cx + front[0];
-  const fz = cz + front[1];
-  const soot = { top: k.p("soot"), side: k.p("sootSide") };
-  k.solid.box(
-    fx - 0.2,
-    g + PL + H * 0.5,
-    fz - 0.2,
-    fx + 0.2,
-    g + PL + H + 1.3 * tall,
-    fz + 0.2,
-    soot,
-  );
-  k.solid.box(
-    fx - 0.27,
-    g + PL + H + 1.3 * tall,
-    fz - 0.27,
-    fx + 0.27,
-    g + PL + H + 1.42 * tall,
-    fz + 0.27,
-    soot,
-  );
-  // The glowing mouth on the face towards the camera, under an arch
-  const mouth = {
-    top: k.p("windowTop"),
-    side: k.p("window", { lit: LIT.keep }),
-  };
-  const arch = { top: k.p("soot"), side: k.p("soot") };
-  if (index === 1) {
-    k.glow.box(
-      cx - 0.5,
-      g + 0.12,
-      z0 + 5 - i,
-      cx + 0.5,
-      g + PL + 0.5,
-      z0 + 5 - i + 0.02,
-      mouth,
-    );
-    k.solid.box(
-      cx - 0.62,
-      g + PL + 0.5,
-      z0 + 5 - i,
-      cx + 0.62,
-      g + PL + 0.62,
-      z0 + 5 - i + 0.02,
-      arch,
-    );
-  } else {
-    k.glow.box(
-      x0 + 5 - i,
-      g + 0.12,
-      cz - 0.5,
-      x0 + 5 - i + 0.02,
-      g + PL + 0.5,
-      cz + 0.5,
-      mouth,
-    );
-    k.solid.box(
-      x0 + 5 - i,
-      g + PL + 0.5,
-      cz - 0.62,
-      x0 + 5 - i + 0.02,
-      g + PL + 0.62,
-      cz + 0.62,
-      arch,
-    );
-  }
-};
-
-/** A flame: two crossed upright planes of glow (nothing of it seen from straight above). */
-function flame(k: Kit, x: number, z: number, y: number, h: number, w: number) {
-  const id = k.p("flame", { lit: [2.4, 3, 4] });
-  const tip = k.p("window", { lit: [1.6, 2, 3] });
-  const ids = [id, tip, tip, id] as const;
-  const a = w / 2;
-  k.glow.quad(
-    [
-      [x - a, y, z],
-      [x - a * 0.2, y + h, z],
-      [x + a * 0.2, y + h, z],
-      [x + a, y, z],
-    ],
-    [0, 0, 1],
-    ids,
-  );
-  k.glow.quad(
-    [
-      [x + a, y, z],
-      [x + a * 0.2, y + h, z],
-      [x - a * 0.2, y + h, z],
-      [x - a, y, z],
-    ],
-    [0, 0, -1],
-    ids,
-  );
-  k.glow.quad(
-    [
-      [x, y, z - a],
-      [x, y + h, z - a * 0.2],
-      [x, y + h, z + a * 0.2],
-      [x, y, z + a],
-    ],
-    [1, 0, 0],
-    ids,
-  );
-  k.glow.quad(
-    [
-      [x, y, z + a],
-      [x, y + h, z + a * 0.2],
-      [x, y + h, z - a * 0.2],
-      [x, y, z - a],
-    ],
-    [-1, 0, 0],
-    ids,
-  );
 }
 
-/** The timing rows: stacked firewood on the dark modules, flour sacks on the light. */
-const woodAndFlour = (
-  k: Kit,
-  r: number,
-  c: number,
-  g: number,
-  dark: boolean,
-) => {
-  const x0 = k.X0(c);
-  const z0 = k.Z0(r);
-  const alongX = r === 6;
-  if (dark) {
-    const logs = [
-      [0.12, 0.38, 0],
-      [0.38, 0.62, 0],
-      [0.62, 0.88, 0],
-      [0.25, 0.5, 1],
-      [0.5, 0.75, 1],
-      [0.38, 0.62, 2],
-    ] as const;
-    const o = { top: k.p("logTop"), side: k.p("logSide"), sx: k.p("logEnd") };
-    for (const [a, b, row] of logs) {
-      const y0 = g + row * 0.24;
-      if (alongX)
-        k.solid.box(x0 + 0.1, y0, z0 + a, x0 + 0.9, y0 + 0.24, z0 + b, {
-          ...o,
-          sx: k.p("logEnd"),
-        });
-      else
-        k.solid.box(x0 + a, y0, z0 + 0.1, x0 + b, y0 + 0.24, z0 + 0.9, {
-          top: o.top,
-          side: k.p("logEnd"),
-          sx: o.side,
-        });
+/** Little flecks of oregano on the sauce. */
+function herbs(k: Kit, s: Slot) {
+  const n = Math.round(s.area * 2);
+  for (let i = 0; i < n; i++) {
+    const w = k.R(0.04, 0.07);
+    k.solid.cbox(
+      k.R(s.x0 + IN + w, s.x1 - IN - w),
+      k.R(s.z0 + IN + w, s.z1 - IN - w),
+      w,
+      w * k.R(0.5, 1),
+      s.g,
+      s.g + 0.012,
+      { top: k.p("herb") },
+    );
+  }
+}
+
+// ---------------------------------------------------------------- the cheese
+
+/** The melted cheese's heights over the ground: at its edge, and in its middle. */
+const SHEET = { edge: 0.02, low: 0.06, high: 0.12, pull: 0.3 } as const;
+
+interface Sheet {
+  /** The cheese's top at a point (the ground where there's none) */
+  at: (x: number, z: number) => number;
+  cheesy: (r: number, c: number) => boolean;
+  draw: () => void;
+}
+
+const sheets = new WeakMap<Kit, Sheet>();
+
+/**
+ * The melted mozzarella: one sheet over every light module of the code,
+ * its quiet zone and the pizza round it out to the crust, soft in the middle and
+ * sloping down to the sauce at its edge, its corners rounded where it
+ * meets the sauce on two sides. It is the cheese the light modules are, so
+ * it runs on from module to module without a seam, like the ground under
+ * it (not a part placed in a module). Never on a dark module, an eye's
+ * pale moat or courtyard (kept bare), or under the crust.
+ */
+function sheetOf(k: Kit): Sheet {
+  const known = sheets.get(k);
+  if (known) return known;
+  const inside = crustInside(k);
+  const { N, Q } = k;
+  const byEye = (r: number, c: number) =>
+    k.eyes.some(
+      (e) => r >= e.r - 1 && r <= e.r + 7 && c >= e.c - 1 && c <= e.c + 7,
+    );
+  const cheesy = (r: number, c: number) => {
+    if (!k.inIsland(r, c)) return false;
+    const inCode = r >= -Q && c >= -Q && r < N + Q && c < N + Q;
+    if (!inCode) {
+      const x = k.X0(c) + 0.5;
+      const z = k.Z0(r) + 0.5;
+      // Cheese right out to the crust (under its inside edge)
+      return Math.hypot(x, z) <= inside + 0.2;
+    }
+    const role = k.role(r, c);
+    if (role === "quiet") return !byEye(r, c);
+    if (role === "data" || role === "timing" || role === "align") {
+      return !k.isDark(r, c);
+    }
+    return false;
+  };
+  const height = (i: number, j: number) => {
+    const cols = i % 2 === 0 ? [i / 2 - 1, i / 2] : [(i - 1) / 2];
+    const rows = j % 2 === 0 ? [j / 2 - 1, j / 2] : [(j - 1) / 2];
+    for (const r of rows) {
+      for (const c of cols) if (!cheesy(r, c)) return SHEET.edge;
+    }
+    const x = k.X0(0) + i / 2;
+    const z = k.Z0(0) + j / 2;
+    if (Math.hypot(x, z) > inside - 0.35) return SHEET.edge;
+    return (
+      SHEET.low +
+      (SHEET.high - SHEET.low) * smooth(k, x * 0.9 + 31, z * 0.9 + 57)
+    );
+  };
+  const at = (x: number, z: number) => {
+    const c = Math.floor(x - k.X0(0));
+    const r = Math.floor(z - k.Z0(0));
+    const g = k.G(r, c);
+    if (!cheesy(r, c)) return g;
+    const fx = (x - k.X0(c)) * 2;
+    const fz = (z - k.Z0(r)) * 2;
+    const a = Math.min(1, Math.floor(fx));
+    const b = Math.min(1, Math.floor(fz));
+    const u = fx - a;
+    const v = fz - b;
+    const i = 2 * c + a;
+    const j = 2 * r + b;
+    const h00 = height(i, j);
+    const h10 = height(i + 1, j);
+    const h01 = height(i, j + 1);
+    const h11 = height(i + 1, j + 1);
+    return (
+      g + (h00 * (1 - u) + h10 * u) * (1 - v) + (h01 * (1 - u) + h11 * u) * v
+    );
+  };
+  const paints = new Map<number, number>();
+  const paintAt = (i: number, j: number) => {
+    const key = (i + 500) * 4000 + (j + 500);
+    let id = paints.get(key);
+    if (id === undefined) {
+      id = k.p("cheese", {
+        pick: Math.min(3, Math.floor(k.hash(i * 3 + 1, j * 5 + 2) * 4)),
+      });
+      paints.set(key, id);
+    }
+    return id;
+  };
+  const draw = () => {
+    const reach = Math.ceil(k.HALF * 1.6) + 4;
+    for (let r = -reach; r < N + reach; r++) {
+      for (let c = -reach; c < N + reach; c++) {
+        if (!cheesy(r, c)) continue;
+        const g = k.G(r, c);
+        const x0 = k.X0(c);
+        const z0 = k.Z0(r);
+        const point = (a: number, b: number): V3 => [
+          x0 + a / 2,
+          g + height(2 * c + a, 2 * r + b),
+          z0 + b / 2,
+        ];
+        const pts: V3[][] = [0, 1, 2].map((a) =>
+          [0, 1, 2].map((b) => point(a, b)),
+        );
+        const ids = [0, 1, 2].map((a) =>
+          [0, 1, 2].map((b) => paintAt(2 * c + a, 2 * r + b)),
+        );
+        // A corner with sauce on both its sides is rounded off
+        for (const [a, b] of [
+          [0, 0],
+          [2, 0],
+          [0, 2],
+          [2, 2],
+        ] as const) {
+          const side = !cheesy(r, c + (a === 0 ? -1 : 1));
+          const end = !cheesy(r + (b === 0 ? -1 : 1), c);
+          if (side && end) {
+            const p = (pts[a] as V3[])[b] as V3;
+            (pts[a] as V3[])[b] = [
+              p[0] + (a === 0 ? SHEET.pull : -SHEET.pull),
+              g + SHEET.edge,
+              p[2] + (b === 0 ? SHEET.pull : -SHEET.pull),
+            ];
+          }
+        }
+        const P = (a: number, b: number) => (pts[a] as V3[])[b] as V3;
+        const I = (a: number, b: number) => (ids[a] as number[])[b] as number;
+        // Four quarters, each cut from its corner to the middle
+        for (const [qa, qb] of [
+          [0, 0],
+          [1, 0],
+          [0, 1],
+          [1, 1],
+        ] as const) {
+          const ca = qa * 2;
+          const cb = qb * 2;
+          triToward(k.solid, P(ca, cb), P(1, cb), P(1, 1), UP, [
+            I(ca, cb),
+            I(1, cb),
+            I(1, 1),
+          ]);
+          triToward(k.solid, P(ca, cb), P(1, 1), P(ca, 1), UP, [
+            I(ca, cb),
+            I(1, 1),
+            I(ca, 1),
+          ]);
+        }
+      }
+    }
+  };
+  const sheet = { at, cheesy, draw };
+  sheets.set(k, sheet);
+  return sheet;
+}
+
+// ---------------------------------------------------------------- on the sauce
+
+/** Along a rectangle's longer side: its length, how many modules, and a point at `t` of it. */
+function along(s: Slot) {
+  const long = s.x1 - s.x0 >= s.z1 - s.z0;
+  const length = long ? s.x1 - s.x0 : s.z1 - s.z0;
+  const width = long ? s.z1 - s.z0 : s.x1 - s.x0;
+  const point = (t: number): [number, number] =>
+    long ? [s.x0 + t, (s.z0 + s.z1) / 2] : [(s.x0 + s.x1) / 2, s.z0 + t];
+  return { angle: long ? 0 : Math.PI / 2, length, point, width };
+}
+
+/** Pepperoni: one slice a module, overlapping along a strip; one big slice on a square. */
+function pepperoni(k: Kit, s: Slot) {
+  herbs(k, s);
+  const { length, point, width } = along(s);
+  const r = width / 2 - IN;
+  if (width >= 2) {
+    // Big slices, overlapping along the rectangle
+    const n = Math.max(1, Math.round(length / width));
+    for (let i = 0; i < n; i++) {
+      const t =
+        n === 1 ? length / 2 : r + IN + ((length - 2 * (r + IN)) * i) / (n - 1);
+      const [x, z] = point(t);
+      pepperoniSlice(k, x, z, s.g + i * 0.06, r, 0.06);
     }
     return;
   }
-  const top = k.p("sack");
-  const side = k.p("sackSide");
-  k.solid.box(x0 + 0.2, g, z0 + 0.2, x0 + 0.8, g + 0.42, z0 + 0.8, {
-    top,
-    side,
-  });
-  k.solid.box(x0 + 0.3, g + 0.42, z0 + 0.3, x0 + 0.7, g + 0.5, z0 + 0.7, {
-    top,
-    side,
-  });
-  k.solid.box(x0 + 0.42, g + 0.5, z0 + 0.42, x0 + 0.58, g + 0.6, z0 + 0.58, {
-    top: k.p("sackTie"),
-    side: k.p("sackTie"),
-  });
-};
+  const n = Math.round(length);
+  for (let i = 0; i < n; i++) {
+    const t =
+      n === 1
+        ? 0.5
+        : r + IN + 0.08 + ((length - 2 * (r + IN + 0.08)) * i) / (n - 1);
+    const [x, z] = point(t);
+    pepperoniSlice(k, x, z, s.g + (i % 2) * 0.06, r);
+  }
+}
 
-/** An alignment square: a basil wreath, mozzarella pearls inside, a jar of olives in the middle. */
-const basilWreath = (k: Kit, ar: number, ac: number, g: number) => {
-  for (let r = ar - 2; r <= ar + 2; r++) {
-    for (let c = ac - 2; c <= ac + 2; c++) {
-      const x0 = k.X0(c);
-      const z0 = k.Z0(r);
-      const ringModule = Math.abs(r - ar) === 2 || Math.abs(c - ac) === 2;
-      if (ringModule) {
-        basilSprig(k, x0 + 0.5, z0 + 0.5, g + 0.06, 1);
-      } else if (r === ar && c === ac) {
-        const top = k.p("jar");
-        const side = k.p("jarSide");
-        disc(k, x0 + 0.5, z0 + 0.5, g, g + 0.7, 0.42, top, side);
-        disc(
+/** Black olives: rings, and a whole one now and then. */
+function olives(k: Kit, s: Slot) {
+  herbs(k, s);
+  for (let r = 0; r < s.h; r++) {
+    for (let c = 0; c < s.w; c++) {
+      const x0 = s.x0 + c;
+      const z0 = s.z0 + r;
+      if (k.rand() < 0.2) {
+        wholeOlive(k, x0 + 0.5, z0 + 0.5, s.g, 0.26);
+      } else if (k.rand() < 0.55) {
+        oliveRing(
           k,
-          x0 + 0.5,
-          z0 + 0.5,
-          g + 0.7,
-          g + 0.82,
+          x0 + 0.5 + k.R(-0.08, 0.08),
+          z0 + 0.5 + k.R(-0.08, 0.08),
+          s.g,
           0.3,
-          k.p("olive"),
-          k.p("oliveSide"),
         );
       } else {
-        const top = k.p("mozz");
-        const side = k.p("mozzSide");
-        disc(k, x0 + 0.5, z0 + 0.5, g, g + 0.14, 0.2, top, side);
-        disc(k, x0 + 0.5, z0 + 0.5, g + 0.14, g + 0.22, 0.14, top, side);
+        oliveRing(k, x0 + 0.31, z0 + 0.31, s.g, 0.22);
+        oliveRing(k, x0 + 0.69, z0 + 0.69, s.g, 0.22);
       }
     }
   }
+}
+
+/** Basil: a sprig on a module or a square, a long leaf along a strip. */
+function basil(k: Kit, s: Slot) {
+  herbs(k, s);
+  const { angle, length, point, width } = along(s);
+  if (length === width) {
+    const [x, z] = centre(s);
+    basilSprig(k, x, z, s.g + 0.03, width - 2 * IN);
+    return;
+  }
+  // Leaves along the strip, pointing out from its middle both ways
+  const [x, z] = point(length / 2);
+  const half = length / 2 - IN - 0.04;
+  for (const dir of [0, Math.PI]) {
+    leaf(
+      k.solid,
+      [x, s.g + 0.04 + (dir ? 0.012 : 0), z],
+      angle + dir,
+      half,
+      Math.min(width - 2 * IN, half * 0.85),
+      0.06,
+      k.p("basil"),
+      k.p("basilTip"),
+    );
+  }
+  k.solid.cbox(x, z, 0.08, 0.08, s.g, s.g + 0.06, {
+    top: k.p("basil"),
+    side: k.p("basilSide"),
+  });
+}
+
+/** Sausage crumbled over the sauce. */
+function sausage(k: Kit, s: Slot) {
+  herbs(k, s);
+  const n = Math.round(s.area * 4);
+  for (let i = 0; i < n; i++) {
+    const r = k.R(0.09, 0.15);
+    orb(
+      k.solid,
+      k.R(s.x0 + IN + r, s.x1 - IN - r),
+      s.g + r * 0.45,
+      k.R(s.z0 + IN + r, s.z1 - IN - r),
+      r,
+      { top: k.p("sausage"), side: k.p("sausage"), low: k.p("sausageSide") },
+      { rings: 3, segments: 6, squash: 0.7 },
+    );
+  }
+}
+
+/** Strips of green or red pepper. */
+function peppers(k: Kit, s: Slot) {
+  herbs(k, s);
+  const keys =
+    k.rand() < 0.6
+      ? { top: "greenPep", side: "greenPepSide" }
+      : { top: "redPep", side: "redPepSide" };
+  for (let r = 0; r < s.h; r++) {
+    for (let c = 0; c < s.w; c++) {
+      strip(
+        k,
+        s.x0 + c + 0.5,
+        s.z0 + r + 0.5,
+        s.g,
+        0.4,
+        0.1,
+        k.R(2, 3.2),
+        keys,
+      );
+    }
+  }
+}
+
+/** Rings of red onion on the sauce. */
+function redOnion(k: Kit, s: Slot) {
+  herbs(k, s);
+  const keys = { top: "redOnion", side: "redOnionSide" };
+  for (let r = 0; r < s.h; r++) {
+    for (let c = 0; c < s.w; c++) {
+      const x = s.x0 + c + 0.5;
+      const z = s.z0 + r + 0.5;
+      strip(k, x, z, s.g, 0.4, 0.08, k.R(2.4, 4), keys);
+      strip(k, x, z, s.g, 0.25, 0.07, k.R(2, 3.6), keys);
+    }
+  }
+}
+
+/** A bubble of cheese charred black on the sauce. */
+function charred(k: Kit, s: Slot) {
+  herbs(k, s);
+  const [x, z] = centre(s);
+  burntBubble(k, x, z, s.g, Math.min(s.x1 - s.x0, s.z1 - s.z0) / 2 - IN - 0.08);
+}
+
+// ---------------------------------------------------------------- on the cheese
+
+/** Where a light rectangle's food sits: on the cheese. */
+const onCheese = (k: Kit) => {
+  const sheet = sheetOf(k);
+  return (x: number, z: number) => sheet.at(x, z) - 0.015;
 };
 
-/** The quiet zone: cheese with a pearl, a mushroom slice or a box now and then. */
-const quietCheese = (k: Kit, r: number, c: number, g: number) => {
+/** The cheese, calm: a browned bubble here and there. */
+function cheese(k: Kit, s: Slot) {
+  const y = onCheese(k);
+  for (let r = 0; r < s.h; r++) {
+    for (let c = 0; c < s.w; c++) {
+      if (k.rand() > 0.45) continue;
+      const rr = k.R(0.11, 0.2);
+      const x = k.R(s.x0 + c + IN + rr, s.x0 + c + 1 - IN - rr);
+      const z = k.R(s.z0 + r + IN + rr, s.z0 + r + 1 - IN - rr);
+      blister(k, x, z, y(x, z), rr);
+    }
+  }
+}
+
+function mushrooms(k: Kit, s: Slot) {
+  const y = onCheese(k);
+  for (let r = 0; r < s.h; r++) {
+    for (let c = 0; c < s.w; c++) {
+      if (s.area > 1 && k.rand() < 0.35) continue;
+      const x = s.x0 + c + 0.5;
+      const z = s.z0 + r + 0.5;
+      mushroomSlice(k, x, z, y(x, z), 0.38);
+    }
+  }
+}
+
+function onions(k: Kit, s: Slot) {
+  const y = onCheese(k);
+  const keys = { top: "onion", side: "onionSide" };
+  for (let r = 0; r < s.h; r++) {
+    for (let c = 0; c < s.w; c++) {
+      const x = s.x0 + c + 0.5;
+      const z = s.z0 + r + 0.5;
+      strip(k, x, z, y(x, z), 0.4, 0.07, k.R(2.6, 4.2), keys);
+      if (k.rand() < 0.6)
+        strip(k, x, z, y(x, z), 0.26, 0.06, k.R(2, 3.6), keys);
+    }
+  }
+}
+
+function yellowPepper(k: Kit, s: Slot) {
+  const y = onCheese(k);
+  const keys = { top: "yellowPep", side: "yellowPepSide" };
+  for (let r = 0; r < s.h; r++) {
+    for (let c = 0; c < s.w; c++) {
+      const x = s.x0 + c + 0.5;
+      const z = s.z0 + r + 0.5;
+      strip(k, x, z, y(x, z), 0.4, 0.1, k.R(1.8, 2.8), keys);
+    }
+  }
+}
+
+/** Fresh mozzarella: one soft pool over the rectangle's square, or one a module. */
+function mozzarella(k: Kit, s: Slot) {
+  const y = onCheese(k);
+  const w = s.x1 - s.x0;
+  const d = s.z1 - s.z0;
+  if (w === d) {
+    const [x, z] = centre(s);
+    mozzarellaPool(k, x, z, y(x, z), w / 2 - IN - 0.02);
+    return;
+  }
+  for (let r = 0; r < s.h; r++) {
+    for (let c = 0; c < s.w; c++) {
+      const x = s.x0 + c + 0.5;
+      const z = s.z0 + r + 0.5;
+      mozzarellaPool(k, x, z, y(x, z), 0.4);
+    }
+  }
+}
+
+function oil(k: Kit, s: Slot) {
+  cheese(k, s);
+  oilDrops(k, s, onCheese(k));
+}
+
+// ---------------------------------------------------------------- the eyes, timing and alignment
+
+/**
+ * A square of pepperoni slices round a ring's middle line, `side` across
+ * from (x0, z0): a slice every half module, every other one lying over
+ * its neighbours.
+ */
+function pepperoniSquare(
+  k: Kit,
+  x0: number,
+  z0: number,
+  side: number,
+  y: number,
+  r: number,
+) {
+  const n = side * 8;
+  for (let i = 0; i < n; i++) {
+    const t = (i / n) * 4 * side;
+    const leg = Math.floor(t / side);
+    const u = t - leg * side;
+    const [x, z] =
+      leg === 0
+        ? [x0 + u, z0]
+        : leg === 1
+          ? [x0 + side, z0 + u]
+          : leg === 2
+            ? [x0 + side - u, z0 + side]
+            : [x0, z0 + side - u];
+    pepperoniSlice(k, x, z, y + (i % 2) * 0.07, r, 0.06);
+  }
+}
+
+/** A heap of black olives on an eye's core, a basil leaf tucked in its top. */
+function oliveHeap(k: Kit, x: number, z: number, y: number) {
+  const r = 0.3;
+  const layers = [
+    [1.0, 10, 0],
+    [0.42, 4, 0],
+    [0.7, 7, 0.4],
+    [0.25, 3, 0.78],
+    [0, 1, 1.12],
+  ] as const;
+  for (const [ring, count, lift] of layers) {
+    const a0 = k.rand() * TAU;
+    for (let i = 0; i < count; i++) {
+      const a = a0 + (i / count) * TAU;
+      wholeOlive(
+        k,
+        x + Math.cos(a) * ring + k.R(-0.03, 0.03),
+        z + Math.sin(a) * ring + k.R(-0.03, 0.03),
+        y + lift,
+        r,
+      );
+    }
+  }
+  leaf(
+    k.solid,
+    [x, y + 1.12 + r * 1.4, z],
+    k.rand() * TAU,
+    0.55,
+    0.34,
+    0.12,
+    k.p("basil"),
+    k.p("basilTip"),
+  );
+}
+
+/** A fat stack of pepperoni on an eye's core, olives and basil on its top. */
+function pepperoniStack(k: Kit, x: number, z: number, y: number) {
+  let at = y;
+  for (let i = 0; i < 10; i++) {
+    const r = k.R(1.12, 1.26);
+    at = pepperoniSlice(
+      k,
+      x + k.R(-0.08, 0.08),
+      z + k.R(-0.08, 0.08),
+      at - 0.01,
+      r,
+      0.05,
+    );
+  }
+  const a0 = k.rand() * TAU;
+  for (let i = 0; i < 3; i++) {
+    const a = a0 + (i / 3) * TAU;
+    wholeOlive(
+      k,
+      x + Math.cos(a) * 0.42,
+      z + Math.sin(a) * 0.42,
+      at - 0.02,
+      0.28,
+    );
+  }
+  basilSprig(k, x, z, at + 0.02, 1.1);
+}
+
+/**
+ * A finder eye in food: overlapping pepperoni slices round its dark ring,
+ * its mozzarella courtyard left bare, and on its core a heap of black
+ * olives or a fat stack of pepperoni, piled a little higher than the rest.
+ */
+const eyeFood = (k: Kit, eye: EyeSlot) => {
+  const { g, x0, z0, index } = eye;
+  pepperoniSquare(k, x0 + 0.5, z0 + 0.5, 6, g, 0.5 - IN);
+  if (index === 1) pepperoniStack(k, x0 + 3.5, z0 + 3.5, g);
+  else oliveHeap(k, x0 + 3.5, z0 + 3.5, g);
+};
+
+/** The timing rows: a line of olive rings on the dark modules (the light ones are cheese). */
+const oliveLine = (k: Kit, r: number, c: number, g: number, dark: boolean) => {
+  if (dark) oliveRing(k, k.X0(c) + 0.5, k.Z0(r) + 0.5, g, 0.34);
+};
+
+/** An alignment square: a rosette of pepperoni round it, one slice and an olive in its middle. */
+const rosette = (k: Kit, ar: number, ac: number, g: number) => {
+  pepperoniSquare(k, k.X0(ac - 2) + 0.5, k.Z0(ar - 2) + 0.5, 4, g, 0.5 - IN);
+  const x = k.X0(ac) + 0.5;
+  const z = k.Z0(ar) + 0.5;
+  const top = pepperoniSlice(k, x, z, g, 0.5 - IN, 0.06);
+  wholeOlive(k, x, z, top - 0.03, 0.24);
+};
+
+/** The quiet zone: cheese, a browned bubble or a mushroom slice now and then. */
+const quietCheese = (k: Kit, r: number, c: number, _g: number) => {
+  const h = k.hash(r * 31 + 7, c * 17 + 3);
   const x0 = k.X0(c);
   const z0 = k.Z0(r);
-  const m: Slot = {
-    r,
-    c,
-    h: 1,
-    w: 1,
-    area: 1,
-    dark: false,
-    g,
-    x0,
-    z0,
-    x1: x0 + 1,
-    z1: z0 + 1,
-    zone: "middle",
-  };
-  const h = k.hash(r * 31 + 7, c * 17 + 3);
-  if (h > 0.975) mozzarella(k, m);
-  else if (h > 0.96) cook(k, m);
-  else if (h > 0.8) bubbles(k, m, 1);
+  const y = onCheese(k);
+  if (h > 0.97) {
+    mushroomSlice(k, x0 + 0.5, z0 + 0.5, y(x0 + 0.5, z0 + 0.5), 0.36);
+  } else if (h > 0.8) {
+    const rr = k.R(0.12, 0.2);
+    const x = k.R(x0 + IN + rr, x0 + 1 - IN - rr);
+    const z = k.R(z0 + IN + rr, z0 + 1 - IN - rr);
+    blister(k, x, z, y(x, z), rr);
+  }
 };
 
 /** The crust's inside: just past the code and quiet zone's corners. */
 const crustInside = (k: Kit) => k.HALF * Math.SQRT2 + 0.15;
 
 /**
- * Round the code the pizza runs on to its crust (`crustRing`): free of the
- * code's colours, bright sauce and cheese with toppings on them, the
- * toppings clear of the crust.
+ * Round the code the pizza runs on, free of the code: the cheese sheet
+ * (`sheetOf`) out to the crust, and food on it at its own size (pepperoni
+ * as big as the code's biggest slices), close together like a well-topped
+ * pizza, kept off the quiet zone and inside the crust.
  */
-const pizzaRim = (k: Kit, r: number, c: number, g: number) => {
-  const x0 = k.X0(c);
-  const z0 = k.Z0(r);
-  const corners = [
-    Math.hypot(x0, z0),
-    Math.hypot(x0 + 1, z0),
-    Math.hypot(x0, z0 + 1),
-    Math.hypot(x0 + 1, z0 + 1),
-  ];
+function pizzaRound(k: Kit) {
+  const sheet = sheetOf(k);
+  const on = (x: number, z: number) => sheet.at(x, z) - 0.015;
   const inside = crustInside(k);
-  // Under the crust: nothing to draw
-  if (Math.min(...corners) >= inside) return;
-  // Sauce and cheese in patches, not a checkerboard
-  const cheesy =
-    Math.sin(c * 0.55 + Math.sin(r * 0.4) * 1.6) *
-      Math.cos(r * 0.47 - c * 0.18) +
-      (k.hash(r * 17 + 3, c * 19 + 5) - 0.5) * 0.5 >
-    0;
-  const base = cheesy ? k.p("cheeseBright") : k.p("sauceBright");
-  k.solid.box(x0, g, z0, x0 + 1, g + 0.05, z0 + 1, { top: base, side: base });
-  if (Math.max(...corners) > inside - 0.35) return;
-  const h = k.hash(r * 23 + 1, c * 29 + 7);
-  const y = g + 0.05;
-  if (h > 0.7) {
-    disc(
-      k,
-      x0 + 0.5,
-      z0 + 0.5,
-      y,
-      y + 0.08,
-      0.4,
-      k.p("pepBright"),
-      k.p("pepBright"),
-    );
-  } else if (h > 0.55) {
-    basilSprig(k, x0 + 0.5, z0 + 0.5, y + 0.02, 1, {
-      leaf: "basilBright",
-      side: "basilBright",
-      tip: "basilBright",
-    });
-  } else if (h > 0.45) {
-    oliveRing(k, x0 + 0.5, z0 + 0.5, y, 0.2);
-  } else if (h > 0.38) {
-    disc(
-      k,
-      x0 + 0.5,
-      z0 + 0.5,
-      y,
-      y + 0.06,
-      0.36,
-      k.p("tomatoBright"),
-      k.p("tomatoBright"),
-    );
-  } else if (cheesy && h > 0.26) {
-    blister(k, x0 + 0.5, z0 + 0.5, y, 0.16);
+  const taken = new Set<number>();
+  const key = (r: number, c: number) => (r + 500) * 2000 + (c + 500);
+  const reach = Math.ceil(k.HALF * 1.6) + 4;
+  for (let r = -reach; r < k.N + reach; r++) {
+    for (let c = -reach; c < k.N + reach; c++) {
+      if (!k.inIsland(r, c) || taken.has(key(r, c))) continue;
+      const x = k.X0(c) + 0.5 + k.R(-0.25, 0.25);
+      const z = k.Z0(r) + 0.5 + k.R(-0.25, 0.25);
+      const h = k.hash(r * 13 + 5, c * 29 + 11);
+      if (h < 0.22) continue;
+      const what = k.weighted<[string, number]>([
+        [["pepperoni", k.R(0.85, 1.2)], 5],
+        [["olives", 0.8], 2.4],
+        [["basil", k.R(0.75, 1.05)], 1.6],
+        [["mushroom", k.R(0.55, 0.75)], 2],
+        [["onion", k.R(0.5, 0.7)], 1.2],
+        [["pepper", k.R(0.5, 0.7)], 1.4],
+        [["sausage", 0.7], 1.4],
+        [["bubble", k.R(0.25, 0.4)], 1.6],
+        [["burnt", k.R(0.28, 0.4)], 0.8],
+      ]);
+      const [name, rad] = what;
+      // Off the quiet zone, inside the crust
+      if (Math.max(Math.abs(x), Math.abs(z)) - rad < k.HALF + 0.12) continue;
+      if (Math.hypot(x, z) + rad > inside + 0.05) continue;
+      const spread = Math.round(rad);
+      for (let dr = -spread; dr <= spread; dr++) {
+        for (let dc = -spread; dc <= spread; dc++)
+          taken.add(key(r + dr, c + dc));
+      }
+      const y = on(x, z);
+      if (name === "pepperoni") pepperoniSlice(k, x, z, y, rad, 0.06);
+      else if (name === "olives") {
+        const a0 = k.rand() * TAU;
+        const n = k.rand() < 0.5 ? 3 : 4;
+        for (let i = 0; i < n; i++) {
+          const a = a0 + (i / n) * TAU + k.R(-0.3, 0.3);
+          const d = k.R(0.36, 0.46);
+          const px = x + Math.cos(a) * d;
+          const pz = z + Math.sin(a) * d;
+          if (k.rand() < 0.2) wholeOlive(k, px, pz, on(px, pz), 0.27);
+          else oliveRing(k, px, pz, on(px, pz), k.R(0.3, 0.36));
+        }
+      } else if (name === "basil") basilSprig(k, x, z, y + 0.03, rad * 2);
+      else if (name === "mushroom") mushroomSlice(k, x, z, y, rad);
+      else if (name === "onion") {
+        strip(k, x, z, y, rad, 0.11, k.R(2.6, 4.2), {
+          top: "redOnion",
+          side: "redOnionSide",
+        });
+        if (k.rand() < 0.6) {
+          strip(k, x, z, y + 0.02, rad * 0.62, 0.1, k.R(2, 3.4), {
+            top: "redOnion",
+            side: "redOnionSide",
+          });
+        }
+      } else if (name === "pepper") {
+        const kind = k.pick(["greenPep", "redPep", "yellowPep"]);
+        for (let i = 0; i < 2; i++) {
+          const px = x + k.R(-0.2, 0.2);
+          const pz = z + k.R(-0.2, 0.2);
+          strip(k, px, pz, on(px, pz) + i * 0.02, rad, 0.15, k.R(1.6, 2.6), {
+            top: kind,
+            side: `${kind}Side`,
+          });
+        }
+      } else if (name === "sausage") {
+        for (let i = 0; i < 7; i++) {
+          const rr = k.R(0.13, 0.2);
+          const a = k.rand() * TAU;
+          const d = k.R(0, rad - rr);
+          const px = x + Math.cos(a) * d;
+          const pz = z + Math.sin(a) * d;
+          orb(
+            k.solid,
+            px,
+            sheet.at(px, pz) + rr * 0.3,
+            pz,
+            rr,
+            {
+              top: k.p("sausage"),
+              side: k.p("sausage"),
+              low: k.p("sausageSide"),
+            },
+            { rings: 3, segments: 6, squash: 0.7 },
+          );
+        }
+      } else if (name === "bubble") blister(k, x, z, y, rad);
+      else burntBubble(k, x, z, y, rad);
+    }
   }
-};
+}
 
-/** Sauce under the toppings: what the dark rectangles carry. */
+/** The dark rectangles: sauce with dark food on it, one kind a rectangle, sized to it. */
 const dark: SlotTable = {
   1: {
     back: [
       [pepperoni, 4],
       [olives, 2],
-      [basil, 2.5],
-      [sausage, 1.5],
-      [sauce, 0.5],
+      [basil, 1],
+      [sausage, 1.2],
+      [peppers, 1],
+      [redOnion, 0.6],
+      [charred, 0.4],
     ],
     middle: [
       [pepperoni, 4],
       [olives, 2],
-      [basil, 2],
-      [sausage, 2],
-      [sauce, 0.5],
+      [basil, 1],
+      [sausage, 1.2],
+      [peppers, 1],
+      [redOnion, 0.6],
+      [charred, 0.4],
     ],
     front: [
       [pepperoni, 4],
-      [olives, 2.5],
-      [basil, 2],
-      [sausage, 2],
-      [sauce, 0.5],
+      [olives, 2],
+      [basil, 1],
+      [sausage, 1.2],
+      [peppers, 1],
+      [redOnion, 0.6],
+      [charred, 0.4],
     ],
   },
   2: {
     back: [
-      [toppingMix, 2],
-      [pepperoni, 3],
+      [pepperoni, 4],
       [basil, 1],
+      [olives, 1.5],
+      [peppers, 1.2],
+      [sausage, 1],
     ],
     middle: [
-      [toppingMix, 2],
-      [pepperoni, 3],
+      [pepperoni, 4],
+      [basil, 1],
+      [olives, 1.5],
+      [peppers, 1.2],
       [sausage, 1],
     ],
     front: [
-      [toppingMix, 2],
-      [pepperoni, 3],
-      [olives, 1],
+      [pepperoni, 4],
+      [basil, 1],
+      [olives, 1.5],
+      [peppers, 1.2],
+      [sausage, 1],
     ],
   },
   3: {
     back: [
-      [toppingMix, 2],
-      [pepperoni, 2],
+      [pepperoni, 3],
+      [basil, 1],
+      [olives, 1.5],
+      [peppers, 1],
     ],
     middle: [
-      [toppingMix, 2],
-      [pepperoni, 2],
+      [pepperoni, 3],
+      [basil, 1],
+      [olives, 1.5],
+      [peppers, 1],
     ],
     front: [
-      [toppingMix, 2],
-      [pepperoni, 2],
+      [pepperoni, 3],
+      [basil, 1],
+      [olives, 1.5],
+      [peppers, 1],
     ],
   },
   4: {
     back: [
-      [bigPepperoni, 5],
-      [bigBasil, 1.5],
-      [tomato, 1],
-      [toppingMix, 1],
+      [pepperoni, 5],
+      [basil, 1],
+      [olives, 1.5],
+      [sausage, 1],
     ],
     middle: [
-      [bigPepperoni, 5],
-      [bigBasil, 1.5],
-      [toppingMix, 1],
+      [pepperoni, 5],
+      [basil, 1],
+      [olives, 1.5],
+      [sausage, 1],
     ],
     front: [
-      [bigPepperoni, 5],
-      [bigBasil, 1.5],
-      [toppingMix, 1],
+      [pepperoni, 5],
+      [basil, 1],
+      [olives, 1.5],
+      [sausage, 1],
     ],
   },
 };
 
-/** Melted cheese, calm, with a few pale things on it: what the light rectangles carry. */
+/** The light rectangles: the cheese, mostly calm, with pale food on it now and then. */
 const light: SlotTable = {
   1: {
     back: [
-      [cheese, 9],
-      [mozzarella, 1],
-      [mushrooms, 1],
-      [onions, 0.5],
+      [cheese, 7],
+      [mushrooms, 1.2],
+      [onions, 0.8],
+      [yellowPepper, 0.6],
+      [mozzarella, 0.8],
+      [oil, 0.6],
     ],
     middle: [
-      [cheese, 9],
-      [mozzarella, 1],
-      [mushrooms, 0.7],
-      [cook, 0.4],
+      [cheese, 7],
+      [mushrooms, 1.2],
+      [onions, 0.8],
+      [yellowPepper, 0.6],
+      [mozzarella, 0.8],
+      [oil, 0.6],
     ],
     front: [
-      [cheese, 8],
-      [mozzarella, 1],
-      [boxes, 0.5],
-      [cook, 0.8],
+      [cheese, 7],
+      [mushrooms, 1.2],
+      [onions, 0.8],
+      [yellowPepper, 0.6],
+      [mozzarella, 0.8],
+      [oil, 0.6],
     ],
   },
   2: {
     back: [
       [cheese, 5],
+      [mushrooms, 1.2],
       [mozzarella, 1],
-      [doughBalls, 0.6],
+      [onions, 0.6],
+      [yellowPepper, 0.6],
+      [oil, 0.6],
     ],
     middle: [
       [cheese, 5],
-      [doughBalls, 1],
-      [boxes, 0.4],
+      [mushrooms, 1.2],
+      [mozzarella, 1],
+      [onions, 0.6],
+      [yellowPepper, 0.6],
+      [oil, 0.6],
     ],
     front: [
-      [cheese, 4],
-      [doughBalls, 1],
-      [boxes, 0.8],
-      [cook, 0.8],
+      [cheese, 5],
+      [mushrooms, 1.2],
+      [mozzarella, 1],
+      [onions, 0.6],
+      [yellowPepper, 0.6],
+      [oil, 0.6],
     ],
   },
   3: {
     back: [
       [cheese, 4],
-      [doughBalls, 1],
+      [mushrooms, 1],
       [mozzarella, 1],
+      [onions, 0.5],
     ],
     middle: [
       [cheese, 4],
-      [doughBalls, 1],
-      [boxes, 0.5],
+      [mushrooms, 1],
+      [mozzarella, 1],
+      [onions, 0.5],
     ],
     front: [
-      [cheese, 3],
-      [doughBalls, 1],
-      [boxes, 1],
+      [cheese, 4],
+      [mushrooms, 1],
+      [mozzarella, 1],
+      [onions, 0.5],
     ],
   },
   4: {
     back: [
       [cheese, 3],
-      [cheeseWheel, 1.5],
-      [doughBalls, 1],
+      [mozzarella, 1.5],
+      [mushrooms, 1],
     ],
     middle: [
       [cheese, 3],
-      [cheeseWheel, 1.5],
-      [doughBalls, 1],
+      [mozzarella, 1.5],
+      [mushrooms, 1],
     ],
     front: [
       [cheese, 3],
-      [boxes, 1],
-      [cheeseWheel, 1],
+      [mozzarella, 1.5],
+      [mushrooms, 1],
     ],
   },
 };
@@ -1546,13 +1786,18 @@ function steam(k: Kit, crust: Crust) {
   });
 }
 
-/** The kitchen (pizza-kitchen.ts), the crust and its steam. */
+/** The kitchen (pizza-kitchen.ts), the cheese, the pizza round the code, the crust and its steam. */
 function kitchen(k: Kit) {
   // The island's round edge (island-kit.ts), the noise at its widest
   const radius = k.HALF * Math.SQRT2 + theme.rim * 0.55 + 0.9;
   pizzaKitchen(k, radius);
+  sheetOf(k).draw();
+  pizzaRound(k);
   steam(k, crustRing(k));
 }
+
+/** Round the code: drawn with the cheese (`pizzaRound`), nothing a cell. */
+const sauceRound = () => undefined;
 
 export const pizza: SceneDefinition = islandScene(
   "pizza",
@@ -1561,11 +1806,11 @@ export const pizza: SceneDefinition = islandScene(
       theme,
       dark,
       light,
-      eye: oven,
-      timing: woodAndFlour,
-      align: basilWreath,
+      eye: eyeFood,
+      timing: oliveLine,
+      align: rosette,
       quiet: quietCheese,
-      apron: pizzaRim,
+      apron: sauceRound,
       lightGround: () => undefined,
       props: kitchen,
     }),
