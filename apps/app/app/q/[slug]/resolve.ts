@@ -8,6 +8,11 @@ import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import { and, asc, eq, isNull } from "drizzle-orm";
 import { after, type NextRequest } from "next/server";
 import { CUSTOM_DOMAIN_HEADER } from "@/app/(app)/dashboard/domains/_lib/hostname";
+import { countAgeGate } from "@/lib/age-gate/counts";
+import {
+  ageGateUnavailablePage,
+  asksUnavailable,
+} from "@/lib/age-gate/screen";
 import { scanPagesIntlFor } from "@/lib/i18n/scan-pages";
 import { isLinkPreviewBot } from "@/lib/link-preview/bots";
 import { linkPreviewPage } from "@/lib/link-preview/page";
@@ -16,7 +21,11 @@ import { loadLinkPreview } from "@/lib/link-preview/server";
 import { scanSourceOf } from "@/lib/nfc/links";
 import { aliasCode } from "@/lib/path-alias-store";
 import { readyArtHref } from "@/lib/ready-art/shared";
-import { type RedirectCode, redirectCodeColumns } from "@/lib/redirect/code";
+import {
+  type RedirectCode,
+  redirectCodeColumns,
+  withAgeGateColumn,
+} from "@/lib/redirect/code";
 import {
   evaluateLifecycle,
   gateResponse,
@@ -65,20 +74,22 @@ async function findGtinCode(
   gtin: string,
   domainId: string,
 ): Promise<RedirectCode | null> {
-  const rows = await db
-    .select(redirectCodeColumns)
-    .from(qrCode)
-    .innerJoin(landingPage, eq(landingPage.id, qrCode.pageId))
-    .where(
-      and(
-        eq(qrCode.domainId, domainId),
-        eq(qrCode.kind, "page"),
-        eq(landingPage.gtin, gtin),
-        isNull(qrCode.deletedAt),
-      ),
-    )
-    .orderBy(asc(qrCode.createdAt))
-    .limit(10);
+  const rows = await withAgeGateColumn((gate) =>
+    db
+      .select({ ...redirectCodeColumns, ...gate })
+      .from(qrCode)
+      .innerJoin(landingPage, eq(landingPage.id, qrCode.pageId))
+      .where(
+        and(
+          eq(qrCode.domainId, domainId),
+          eq(qrCode.kind, "page"),
+          eq(landingPage.gtin, gtin),
+          isNull(qrCode.deletedAt),
+        ),
+      )
+      .orderBy(asc(qrCode.createdAt))
+      .limit(10),
+  );
   return rows.find((row) => row.isActive && !row.archivedAt) ?? rows[0] ?? null;
 }
 
@@ -228,11 +239,15 @@ export async function resolveShortLink(
   let code: RedirectCode | null;
   try {
     if ("slug" in lookup) {
-      [code = null] = await db
-        .select(redirectCodeColumns)
-        .from(qrCode)
-        .where(slugWhere(lookup.slug, customDomainId))
-        .limit(1);
+      const { slug } = lookup;
+      // The age gate comes in the same query (lib/age-gate).
+      [code = null] = await withAgeGateColumn((gate) =>
+        db
+          .select({ ...redirectCodeColumns, ...gate })
+          .from(qrCode)
+          .where(slugWhere(slug, customDomainId))
+          .limit(1),
+      );
     } else if ("alias" in lookup) {
       code = await aliasCode(lookup.alias, lookup.domainId);
     } else {
@@ -281,6 +296,14 @@ export async function resolveShortLink(
   );
   if (previewResponse) return previewResponse;
 
+  // The age gate's "This content isn't available" (lib/age-gate/screen.ts),
+  // after an under-age answer without the owner's own link: no scan, no
+  // count. Only gated codes look at the parameter.
+  const screenGate = lifecycle.action === "gate" && lifecycle.reason === "screen";
+  if (screenGate && request.method !== "POST" && asksUnavailable(request)) {
+    return ageGateUnavailablePage(code, await scanPagesIntlFor(request));
+  }
+
   const now = new Date();
   const scanId = createScanId();
   // resolveDestination sets `variant`; the scan is recorded after the response.
@@ -310,9 +333,16 @@ export async function resolveShortLink(
         variant: routingContext.variant,
         source: scanSourceOf(request.nextUrl),
         locationAsked: askLocation,
-      }).catch((error) => {
-        console.error("Failed to record scan:", error);
-      }),
+      })
+        // A recorded scan of a gated code saw the screen (lib/age-gate).
+        .then((recorded) =>
+          recorded && screenGate
+            ? countAgeGate(qrCodeId, "shown", now)
+            : undefined,
+        )
+        .catch((error) => {
+          console.error("Failed to record scan:", error);
+        }),
     );
   }
 

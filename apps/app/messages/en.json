@@ -1316,6 +1316,7 @@
       "checking": "Checking where this link goes…",
       "checkingBody": "Following redirects and checking the address. Nothing opens until you choose.",
       "passwordHidden": "The destination is hidden until you enter the code's password.",
+      "gatedHidden": "The destination is hidden until you answer the code's age question or notice.",
       "endsUpAt": "Ends up at",
       "redirects": "{count, plural, one {# redirect} other {# redirects}}",
       "redirectsIncomplete": "{count, plural, one {# redirect} other {# redirects}} (not followed to the end)",
@@ -1405,6 +1406,24 @@
       "waiting": "Waiting for your browser…",
       "opening": "Thanks. Opening the page…",
       "locating": "Getting your location…"
+    },
+    "ageGate": {
+      "noticeTitle": "Before you continue",
+      "ageTitle": "Are you {age} or older?",
+      "ageIntro": "You need to be {age} or older to open this.",
+      "question": "Are you {age} or older?",
+      "yes": "Yes, I'm {age} or older",
+      "no": "No",
+      "birthDate": "Date of birth",
+      "birthDateHint": "Your age is worked out on this device. Your date of birth isn't sent or saved.",
+      "birthDateInvalid": "Enter your date of birth.",
+      "continue": "Continue",
+      "leave": "Leave",
+      "agree": "I agree",
+      "agreeMissing": "Tick the box to continue.",
+      "tooManyAttempts": "Too many attempts. Please wait a minute and try again.",
+      "unavailableTitle": "This content isn't available",
+      "unavailableMessage": "The owner of this QR code limits who can open it."
     },
     "hosted": {
       "notFoundTitle": "Page not found",

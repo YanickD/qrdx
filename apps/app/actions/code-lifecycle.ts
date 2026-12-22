@@ -202,7 +202,7 @@ async function toView(
     getPlanForScope(scope),
     row.isActive ? false : isHeldForReview(row.id),
   ]);
-  const state = lifecycleState(row, { unlocked: true });
+  const state = lifecycleState(row, { unlocked: true, screenPassed: true });
   return {
     id: row.id,
     status: state.action === "ended" ? state.reason : "live",

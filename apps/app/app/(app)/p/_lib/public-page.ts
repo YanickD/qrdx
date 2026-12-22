@@ -17,7 +17,11 @@ import {
   getPlanLimits,
   type Plan,
 } from "@/lib/plans";
-import { type RedirectCode, redirectCodeColumns } from "@/lib/redirect/code";
+import {
+  type RedirectCode,
+  redirectCodeColumns,
+  withAgeGateColumn,
+} from "@/lib/redirect/code";
 import { isValidSlug } from "@/lib/short-links";
 import { slugWhere } from "@/lib/slug-claims";
 import type { LandingPageContent } from "@/types/landing";
@@ -93,12 +97,14 @@ export const loadPublicPage = cache(
       );
     }
 
-    const [row] = await db
-      .select(columns)
-      .from(qrCode)
-      .innerJoin(landingPage, eq(landingPage.id, qrCode.pageId))
-      .where(where)
-      .limit(1);
+    const [row] = await withAgeGateColumn((gate) =>
+      db
+        .select({ ...columns, ...gate })
+        .from(qrCode)
+        .innerJoin(landingPage, eq(landingPage.id, qrCode.pageId))
+        .where(where)
+        .limit(1),
+    );
     if (
       !row ||
       row.kind !== "page" ||
