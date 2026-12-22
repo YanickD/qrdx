@@ -67,6 +67,7 @@ import {
   HERO_IDS,
   type HeroId,
   hasOwnWeather,
+  isIslandHero,
   isPlainHero,
   LIGHT_BACKDROPS,
   LIGHT_IDS,
@@ -463,6 +464,8 @@ export function QrScenesTool({ heading }: { heading: string }) {
   }, [drawnLink]);
   const { colours, frames } = HERO_CHOICES[choice.scene];
   const plain = isPlainHero(choice.scene) || hasOwnWeather(choice.scene);
+  // A sky island offers the light, and draws its own sky
+  const island = isIslandHero(choice.scene);
   // The iframe snippet for "Embed on your site" (app/(app)/(embed)/playground/scenes/embed)
   const embedCode =
     typeof window === "undefined"
@@ -706,7 +709,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
               ids.frame,
             )}
           </section>
-          {plain ? null : (
+          {plain || island ? null : (
             <section className="px-4 py-4">
               <GroupLabel id={ids.sky}>{e("sky")}</GroupLabel>
               {segment<SkyId>(

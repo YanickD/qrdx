@@ -1,577 +1,737 @@
 import * as THREE from "three";
 import {
-  bodyWick,
-  DIYA_WICK,
-  diyaGeometry,
-  type FestiveLook,
-  type FestiveSetting,
-  festiveScene,
-  garland,
-  marigoldHead,
-  type RangoliLayer,
-  raisedRangoli,
-  type Wick,
-} from "./organic-festive-kit";
-import { circlePoints, ringHomes } from "./organic-food-kit";
-import {
-  airBox,
-  createDrift,
-  foliageMaterial,
-  type LeafPaint,
-  leafCardAtlas,
-  type Module,
-  ORGANIC_HERO,
-  ORGANIC_LIGHT,
-  ORGANIC_VIEW,
-} from "./organic-kit";
-import {
-  bodyMaterial,
-  clayTexture,
-  darksWithin,
-  latheBody,
-  lyingCards,
-  pieceMaterial,
-  roundedBlock,
-  shadowed,
-  spacedDarks,
-  teaLightGeometry,
-} from "./organic-solids";
-import { CLOSE_FRAMING, framedClose } from "./organic-view";
+  buildIsland,
+  bush,
+  darkHouse,
+  type EyeSlot,
+  eachModule,
+  greenRim,
+  type IslandTheme,
+  islandProps,
+  islandScene,
+  type Kit,
+  LIT,
+  lamp,
+  MARGIN,
+  type Part,
+  paleHouse,
+  pine,
+  type Slot,
+  type SlotTable,
+  stall,
+  windowsOn,
+} from "./island-kit";
 import type { SceneDefinition } from "./types";
 
 /**
- * Diwali lamps in the organic look. Seen from straight above it is a
- * plain code: the dark modules under the rangoli in its colour's family,
- * the rest in the courtyard's deep floor, the finder eyes in a third
- * colour. At an angle the tiles pale to stone and a rangoli of coloured
- * powder lies on them, raised a little in layers (scallops, petals, dots
- * and a lotus at its heart), a garland of marigolds and jasmine round its
- * edge and a ring of lit clay lamps outside it, a tiered clay lamp stand
- * at its middle with a flame on every lamp, a large clay lamp with
- * marigolds in the back finder eye, a brass bowl of water with floating
- * flowers and lamps in one side eye and a plate of sweets in the other,
- * small tea lights and loose petals on the floor. The flames flicker and
- * glow with motion on, and a few petals drift. As it turns the flames go
- * out, the rangoli, the garland and the stand fold down into the slab and
- * every lamp, flower and sweet comes down onto its module. No figures, no
- * writing. The colour choice is the rangoli's.
+ * A festival island on Diwali night. Its top is the code: the dark modules
+ * are a deep courtyard floor with clay lamps, lanterns on posts, bronze
+ * bowls of floating lamps, potted shrubs and houses under dark roofs; the
+ * light modules are a pale floor with pale rangoli, pale houses, sweet
+ * stalls, plates of sweets and white-painted lamps. The three finder eyes
+ * are lit havelis round pale courtyards: walls with rows of lit windows
+ * and strings of lights, corner towers under small domes, and a tall
+ * central hall under a domed pavilion. The timing rows are lanterns and
+ * low pale walls lined with lamps; the small alignment squares are rings
+ * of lamps round a tiered lamp stand. Round the code a garden of
+ * marigolds; under the island sandstone strata with warm lights glowing
+ * under it and marigold garlands hanging off the rim; sky lanterns rise
+ * round it and fireworks burst far behind it, never over the code. No
+ * figures, no places of worship, no writing. The colour is the rangoli's
+ * and the houses'.
  */
 
 export const DIWALI_IDS = ["kumkum", "peacock", "marigold"] as const;
-type DiwaliId = (typeof DIWALI_IDS)[number];
 
-interface DiwaliLook extends FestiveLook {
-  /** The rangoli's powders: its ground, then outside in scallops, band, petals, dots, ring, lotus, heart */
-  rangoli: readonly [
-    number,
-    number,
-    number,
-    number,
-    number,
-    number,
-    number,
-    number,
-  ];
+const theme: IslandTheme = {
+  base: "kumkum",
+  crystals: true,
+  depth: 0.9,
+  flow: {
+    kind: "fall",
+    deep: [0.32, 0.55, 0.78],
+    night: [0.12, 0.14, 0.34],
+    foam: [1, 0.93, 0.82],
+  },
+  hill: { bumps: 0.8, height: 2.4, noise: 0.7 },
+  palettes: {
+    kumkum: {
+      // The code: a deep floor, a pale one
+      lawn: [0x3a_1c_1c, 0x40_1e_1e, 0x36_1a_1a],
+      lawnSide: 0x6a_34_2c,
+      path: [0xf4_e8_d4, 0xf6_ec_da, 0xf2_e4_ce],
+      pathSide: 0xd8_c0_9a,
+      quiet: [0xf5_ea_d8, 0xf7_ee_de],
+      moat: 0xd2_e8_ee,
+      moatSide: 0xa4_c8_d2,
+      court: 0xf4_ea_d8,
+      // The rim's garden
+      rim: 0x6f_9a_48,
+      rimSide: 0x5a_82_3a,
+      bank: 0xc8_7a_4a,
+      bankLow: 0xa8_60_3a,
+      rimLeaf: 0x4f_8a_3a,
+      rimLeafSide: 0x3f_74_30,
+      rimLeafLow: 0x30_5e_26,
+      rimFlower: [0xf0_a0_20, 0xf6_c0_30, 0xe0_70_10, 0xff_f0_c0],
+      // Sandstone under it, warm lights hanging below, marigold garlands
+      soil: 0x8a_4a_2a,
+      earth: 0xc8_7a_4a,
+      sand: 0xe0_a0_70,
+      sandLow: 0xc8_8a_5a,
+      rock: 0xb0_6a_4a,
+      deep: 0x6a_3a_3a,
+      tip: 0x3a_22_30,
+      crystal: [0xff_b0_50, 0xff_7a_a8],
+      vine: 0xf0_a0_20,
+      vineLow: 0xe0_80_10,
+      vineFlower: 0xff_f0_c0,
+      stream: 0xd8_ec_f4,
+      streamSide: 0xb0_d4_e2,
+      // Clay lamps, bronze, lanterns
+      clay: [0x4a_24_18, 0x52_2a_1c, 0x44_20_16],
+      claySide: 0x9a_52_32,
+      paleClay: [0xf4_ea_dc, 0xf2_e6_d6],
+      paleClaySide: 0xe0_a8_7a,
+      bronze: 0x3a_2a_18,
+      bronzeSide: 0x9a_7a_3a,
+      water: 0x16_24_3a,
+      post: 0x2a_1e_1c,
+      postSide: 0x4a_36_30,
+      pot: 0x4a_24_18,
+      potSide: 0xb0_5a_32,
+      flame: 0xff_b0_40,
+      window: 0xff_c0_60,
+      lantern: 0xff_9a_3a,
+      // Rangoli powders on the pale floor
+      powder: [0xf8_d4_dc, 0xfb_ee_c0, 0xff_ff_ff, 0xf6_dc_c8],
+      powderSide: 0xe8_b0_bc,
+      // Sweets on pale plates
+      plate: 0xf6_f2_ea,
+      plateSide: 0xd8_cc_b8,
+      sweet: [0xf6_d2_7a, 0xfb_f4_e8, 0xf8_e0_a8],
+      sweetSide: 0xe0_a8_4a,
+      // Houses in bright limewash under dark roofs, pale ones under pale
+      walls: [0xe8_6a_7a, 0xf0_b0_3a, 0x5a_9a_c8, 0xe0_8a_5a, 0x9a_c0_6a, 0xc8_7a_b8],
+      darkRoof: [0x3a_1e_22, 0x2a_22_3a, 0x3e_24_1a, 0x22_32_30],
+      darkRoofSide: [0x6a_34_3c, 0x48_3e_66, 0x6e_3e_2a, 0x3a_5a_54],
+      // The havelis
+      haveli: 0xd8_8a_6a,
+      haveliLow: 0xb8_6a_4e,
+      haveliTop: 0x3a_24_22,
+      domeTop: 0x2e_1c_20,
+      domeSide: 0x6a_3a_3a,
+      door: 0x3a_22_18,
+      // Trees: dark-crowned, tall and narrow
+      pineTop: [0x1a_36_22, 0x1e_3c_24],
+      pineSide: 0x2e_5a_34,
+      pineLow: 0x24_4a_2a,
+      balloon: [
+        0xe8_4a_5a, 0xf6_c0_30, 0xf0_a0_20, 0xfb_f4_e4, 0xc8_3a_6a, 0xff_d0_80,
+        0x8a_3a_8a, 0xf6_e6_a8,
+      ],
+    },
+    // Peacock blues and greens
+    peacock: {
+      powder: [0xd4_ec_f4, 0xd8_f0_e0, 0xff_ff_ff, 0xe4_dc_f6],
+      powderSide: 0x9a_c8_d8,
+      walls: [0x3a_8a_b8, 0x2a_9a_8a, 0x6a_5a_c8, 0xe0_b0_3a, 0x4a_aa_7a, 0x8a_c8_d8],
+      darkRoof: [0x12_2a_3a, 0x1a_32_2a, 0x24_1e_3a, 0x14_34_36],
+      darkRoofSide: [0x2a_4e_6a, 0x2e_5a_4a, 0x48_3e_6a, 0x2a_5e_60],
+      haveli: 0x7a_a8_b8,
+      haveliLow: 0x5a_8a_9a,
+      haveliTop: 0x1a_28_30,
+      domeTop: 0x12_24_2e,
+      domeSide: 0x2a_4e_5e,
+      crystal: [0x8f_f3_ff, 0x8a_ff_c8],
+      balloon: [
+        0x2a_9a_8a, 0x3a_8a_b8, 0xf6_c0_30, 0xfb_f4_e4, 0x6a_5a_c8, 0x8a_c8_d8,
+        0x4a_aa_7a, 0xf6_e6_a8,
+      ],
+    },
+    // Marigold yellows and oranges
+    marigold: {
+      powder: [0xfb_ee_b8, 0xfc_e4_c0, 0xff_ff_ff, 0xf8_f0_cc],
+      powderSide: 0xe8_c0_6a,
+      walls: [0xf0_b0_3a, 0xe8_8a_2a, 0xf6_d0_5a, 0xd8_6a_3a, 0xe8_c0_7a, 0xc8_8a_4a],
+      darkRoof: [0x3a_22_12, 0x2e_22_1a, 0x44_26_14, 0x2a_2a_1e],
+      darkRoofSide: [0x6e_44_22, 0x5a_44_30, 0x7a_46_22, 0x4e_4e_36],
+      haveli: 0xe8_b0_6a,
+      haveliLow: 0xc8_8e_4e,
+      haveliTop: 0x3a_26_16,
+      domeTop: 0x30_20_12,
+      domeSide: 0x6e_46_22,
+      crystal: [0xff_c0_40, 0xff_e0_90],
+      balloon: [
+        0xf0_a0_20, 0xf6_c0_30, 0xe0_70_10, 0xfb_f4_e4, 0xd8_6a_3a, 0xff_d0_80,
+        0xe8_c0_7a, 0xf6_e6_a8,
+      ],
+    },
+  },
+  rim: 3,
+  shape: "square",
+  vines: true,
+};
+
+const centre = (s: Slot) => [(s.x0 + s.x1) / 2, (s.z0 + s.z1) / 2] as const;
+
+/** A flame: two crossed upright planes of glow (nothing of it seen from straight above). */
+function flame(k: Kit, x: number, z: number, y: number, h: number, w: number) {
+  const id = k.p("flame", { lit: [2.2, 2.8, 4.5] });
+  const tip = k.p("window", { lit: [1.6, 2, 3.2] });
+  const ids = [id, tip, tip, id] as const;
+  const a = w / 2;
+  k.glow.quad([[x - a, y, z], [x - a * 0.15, y + h, z], [x + a * 0.15, y + h, z], [x + a, y, z]], [0, 0, 1], ids);
+  k.glow.quad([[x + a, y, z], [x + a * 0.15, y + h, z], [x - a * 0.15, y + h, z], [x - a, y, z]], [0, 0, -1], ids);
+  k.glow.quad([[x, y, z - a], [x, y + h, z - a * 0.15], [x, y + h, z + a * 0.15], [x, y, z + a]], [1, 0, 0], ids);
+  k.glow.quad([[x, y, z + a], [x, y + h, z + a * 0.15], [x, y + h, z - a * 0.15], [x, y, z - a]], [-1, 0, 0], ids);
 }
 
-const LOOKS: Record<DiwaliId, DiwaliLook> = {
-  // Kumkum red, rose, marigold, white and leaf green
-  kumkum: {
-    canopy: [0x6e_12_20, 0x62_10_1c, 0x78_16_24, 0x5a_0e_1a],
-    ground: [0x3e_22_1c, 0x46_26_1e, 0x36_1e_18, 0x4e_2a_20],
-    eye: 0x1e_4a_2a,
-    flecks: [0xe0_a0_2a],
-    stone: [0xd8_cc_bc, 0xca_bc_aa],
-    rangoli: [
-      0xa8_12_3e, 0xff_c2_1e, 0xff_f4_e4, 0xff_7a_14, 0xff_f4_e4, 0x1e_8a_4a,
-      0xf0_3a_6a, 0xff_d2_3a,
+/** A clay lamp, dark clay (or white-painted on a pale module), its flame lit. */
+function diya(k: Kit, x: number, z: number, g: number, pale = false, size = 1) {
+  const top = k.p(pale ? "paleClay" : "clay");
+  const side = k.p(pale ? "paleClaySide" : "claySide");
+  const w = 0.2 * size;
+  k.solid.cbox(x, z, w, w * 0.8, g, g + 0.05 * size, { top, side });
+  k.solid.cbox(x, z, w * 1.2, w, g + 0.05 * size, g + 0.09 * size, { top, side });
+  flame(k, x, z, g + 0.09 * size, 0.2 * size, 0.08 * size);
+}
+
+// ---------------------------------------------------------------- on the dark floor
+
+const diyas: Part = (k, s) =>
+  eachModule(k, s, (m) => {
+    const [x, z] = centre(m);
+    const n = 3 + Math.floor(k.rand() * 3);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + k.rand() * 0.3;
+      diya(k, x + Math.cos(a) * 0.26, z + Math.sin(a) * 0.26, m.g);
+    }
+  });
+
+/** A dark post with a lantern hanging from its arm. */
+const lanternPost: Part = (k, s) => {
+  const [x, z] = centre(s);
+  const o = { top: k.p("post"), side: k.p("postSide") };
+  k.solid.cbox(x - 0.18, z, 0.08, 0.08, s.g, s.g + 1.1, o);
+  k.solid.box(x - 0.22, s.g + 1.05, z - 0.04, x + 0.22, s.g + 1.12, z + 0.04, o);
+  k.solid.cbox(x + 0.16, z, 0.03, 0.03, s.g + 0.86, s.g + 1.05, o);
+  k.glow.cbox(x + 0.16, z, 0.2, 0.2, s.g + 0.56, s.g + 0.86, {
+    top: k.p("windowTop"),
+    side: k.p("lantern", { lit: [1.4, 2.2, 4] }),
+    skipBottom: false,
+    bottom: k.p("lantern", { lit: [1.4, 2.2, 4] }),
+  });
+  k.solid.cbox(x + 0.16, z, 0.26, 0.26, s.g + 0.86, s.g + 0.92, o);
+};
+
+/** A wide bronze bowl of water with lamps floating in it. */
+const urli: Part = (k, s) => {
+  const [x, z] = centre(s);
+  const r = Math.min(s.x1 - s.x0, s.z1 - s.z0) / 2 - 0.12;
+  const top = k.p("bronze");
+  const side = k.p("bronzeSide");
+  k.solid.prism(x, z, s.g, s.g + 0.12, r * 0.7, 8, top, side);
+  k.solid.prism(x, z, s.g + 0.12, s.g + 0.3, r, 8, top, side);
+  k.solid.prism(x, z, s.g + 0.3, s.g + 0.31, r * 0.86, 8, k.p("water"), k.p("water"));
+  const n = 3 + Math.floor(r * 3);
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    diya(k, x + Math.cos(a) * r * 0.5, z + Math.sin(a) * r * 0.5, s.g + 0.31, false, 0.9);
+  }
+};
+
+/** A clay pot with a dark shrub. */
+const potted: Part = (k, s) =>
+  eachModule(k, s, (m) => {
+    const [x, z] = centre(m);
+    k.solid.prism(x, z, m.g, m.g + 0.32, 0.26, 8, k.p("pot"), k.p("potSide"));
+    const o = { top: k.p("oakTop"), side: k.p("oakSide"), low: k.p("oakLow"), sway: [m.g, 1.4] as const };
+    k.leaf.cbox(x, z, 0.62, 0.62, m.g + 0.32, m.g + 0.7, o);
+    k.leaf.cbox(x, z, 0.36, 0.36, m.g + 0.7, m.g + 0.86, o);
+  });
+
+const trees: Part = (k, s) => eachModule(k, s, (m) => pine(k, m, k.R(1, 1.5)));
+
+// ---------------------------------------------------------------- on the pale floor
+
+/** A rangoli on a pale module: petals round a dot, in pale powders. */
+function rangoliOn(k: Kit, m: Slot, y = m.g, h = 0.02) {
+  const [x, z] = centre(m);
+  const pick = Math.floor(k.rand() * 4);
+  const a = k.p("powder", { pick });
+  const b = k.p("powder", { pick: (pick + 1) % 4 });
+  const side = k.p("powderSide");
+  k.solid.cbox(x, z, 0.16, 0.16, y, y + h, { top: b, side });
+  for (let i = 0; i < 8; i++) {
+    const t = (i / 8) * Math.PI * 2;
+    const r = i % 2 ? 0.3 : 0.24;
+    k.solid.cbox(x + Math.cos(t) * r, z + Math.sin(t) * r, 0.12, 0.12, y, y + h, {
+      top: i % 2 ? a : b,
+      side,
+    });
+  }
+}
+
+const rangoli: Part = (k, s) => eachModule(k, s, (m) => rangoliOn(k, m));
+
+/** White-painted lamps on a pale module. */
+const paleDiyas: Part = (k, s) =>
+  eachModule(k, s, (m) => {
+    const [x, z] = centre(m);
+    rangoliOn(k, m);
+    for (const [dx, dz] of [
+      [-0.28, -0.28],
+      [0.28, 0.28],
+    ] as const) {
+      diya(k, x + dx, z + dz, m.g + 0.02, true);
+    }
+  });
+
+/** A pale plate of sweets. */
+const sweets: Part = (k, s) =>
+  eachModule(k, s, (m) => {
+    const [x, z] = centre(m);
+    k.solid.prism(x, z, m.g, m.g + 0.05, 0.4, 8, k.p("plate"), k.p("plateSide"));
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      k.solid.prism(x + Math.cos(a) * 0.2, z + Math.sin(a) * 0.2, m.g + 0.05, m.g + 0.15, 0.08, 6, k.p("sweet"), k.p("sweetSide"));
+    }
+    k.solid.prism(x, z, m.g + 0.05, m.g + 0.17, 0.09, 6, k.p("sweet"), k.p("sweetSide"));
+  });
+
+// ---------------------------------------------------------------- the havelis, timing and alignment
+
+/**
+ * A haveli for a finder eye: walls round its courtyard with rows of lit
+ * windows and strings of lights under the parapet, corner towers under
+ * small domes, a tall central hall on the core under a domed pavilion,
+ * the courtyard's floor laid with a flush pale rangoli.
+ */
+const haveli = (k: Kit, eye: EyeSlot) => {
+  const { g, x0, z0, index } = eye;
+  const x1 = x0 + 7;
+  const z1 = z0 + 7;
+  const tall = index === 0 ? 1.2 : 1;
+  const i = 0.07;
+  const wall = { top: k.p("haveliTop"), side: k.p("haveli"), low: k.p("haveliLow") };
+  const WH = 1.5 * tall;
+  const ring = (ax0: number, az0: number, ax1: number, az1: number) => {
+    k.solid.box(ax0, g, az0, ax1, g + WH, az1, wall);
+    windowsOn(k, ax0, az0, ax1, az1, g + 0.35 * tall, 0.26);
+    windowsOn(k, ax0, az0, ax1, az1, g + 0.95 * tall, 0.26);
+    lightsOn(k, ax0, az0, ax1, az1, g + WH - 0.08);
+  };
+  ring(x0 + i, z0 + i, x1 - i, z0 + 1 - i);
+  ring(x0 + i, z1 - 1 + i, x1 - i, z1 - i);
+  ring(x0 + i, z0 + 1 - i, x0 + 1 - i, z1 - 1 + i);
+  ring(x1 - 1 + i, z0 + 1 - i, x1 - i, z1 - 1 + i);
+  // Corner towers under small domes
+  const dome = (x: number, z: number, y: number, r: number, h: number) => {
+    const top = k.p("domeTop");
+    const side = k.p("domeSide");
+    const tiers = [
+      [1, 0.3],
+      [0.92, 0.25],
+      [0.76, 0.2],
+      [0.54, 0.15],
+      [0.3, 0.1],
+    ] as const;
+    let at = y;
+    for (const [w, t] of tiers) {
+      k.solid.prism(x, z, at, at + t * h, r * w, 8, top, side);
+      at += t * h;
+    }
+    k.solid.prism(x, z, at, at + 0.3 * h, 0.04, 6, top, side);
+    return at + 0.3 * h;
+  };
+  const TH = 2.4 * tall;
+  for (const [tx, tz] of [
+    [x0, z0],
+    [x1 - 1, z0],
+    [x0, z1 - 1],
+    [x1 - 1, z1 - 1],
+  ] as const) {
+    k.solid.box(tx + i, g, tz + i, tx + 1 - i, g + TH, tz + 1 - i, wall);
+    windowsOn(k, tx + i, tz + i, tx + 1 - i, tz + 1 - i, g + TH * 0.66, 0.22);
+    lightsOn(k, tx + i, tz + i, tx + 1 - i, tz + 1 - i, g + TH - 0.08);
+    dome(tx + 0.5, tz + 0.5, g + TH, 0.46, 1.1 * tall);
+  }
+  // The gate on the face towards the camera
+  const door = { top: k.p("door"), side: k.p("door") };
+  if (index === 1) k.solid.box(x0 + 3.1, g, z1 - i - 0.01, x0 + 3.9, g + 1, z1 - i + 0.005, door);
+  else k.solid.box(x1 - i - 0.01, g, z0 + 3.1, x1 - i + 0.005, g + 1, z0 + 3.9, door);
+  // The central hall
+  const HH = 3.4 * tall;
+  const kx0 = x0 + 2 + i;
+  const kz0 = z0 + 2 + i;
+  const kx1 = x0 + 5 - i;
+  const kz1 = z0 + 5 - i;
+  k.solid.box(kx0, g, kz0, kx1, g + HH, kz1, wall);
+  for (let f = 0; f < 3; f++) windowsOn(k, kx0, kz0, kx1, kz1, g + 0.5 + f * 1 * tall, 0.3);
+  lightsOn(k, kx0, kz0, kx1, kz1, g + HH - 0.1);
+  // Its terrace: a parapet, four slim pillars and a dome on them
+  const pillar = { top: k.p("haveliTop"), side: k.p("haveli") };
+  const y = g + HH;
+  for (const [px, pz] of [
+    [kx0 + 0.55, kz0 + 0.55],
+    [kx1 - 0.55, kz0 + 0.55],
+    [kx0 + 0.55, kz1 - 0.55],
+    [kx1 - 0.55, kz1 - 0.55],
+  ] as const) {
+    k.solid.cbox(px, pz, 0.16, 0.16, y, y + 0.9 * tall, pillar);
+  }
+  k.solid.box(kx0 + 0.3, y + 0.9 * tall, kz0 + 0.3, kx1 - 0.3, y + 1.04 * tall, kz1 - 0.3, wall);
+  const tip = dome(x0 + 3.5, z0 + 3.5, y + 1.04 * tall, 1.1, 1.9 * tall);
+  k.glow.cbox(x0 + 3.5, z0 + 3.5, 0.1, 0.1, tip, tip + 0.12, {
+    top: k.p("windowTop"),
+    side: k.p("keepLight", { lit: LIT.keep }),
+  });
+  // A rangoli laid flush in the courtyard's floor (it stays the floor from above)
+  for (let r = 1; r <= 5; r++) {
+    for (let c = 1; c <= 5; c++) {
+      const courtCell = !(r >= 2 && r <= 4 && c >= 2 && c <= 4);
+      if (!courtCell) continue;
+      const m: Slot = {
+        r: eye.r + r,
+        c: eye.c + c,
+        h: 1,
+        w: 1,
+        area: 1,
+        dark: false,
+        g,
+        x0: x0 + c,
+        z0: z0 + r,
+        x1: x0 + c + 1,
+        z1: z0 + r + 1,
+        zone: "middle",
+      };
+      rangoliOn(k, m, g, 0.004);
+    }
+  }
+};
+
+/** Small lights strung under a wall's top, on its four faces. */
+function lightsOn(k: Kit, x0: number, z0: number, x1: number, z1: number, y: number) {
+  const bulb = { top: k.p("windowTop"), side: k.p("lantern", { lit: [1.2, 2, 4.5] }) };
+  const step = 0.25;
+  for (let x = x0 + 0.12; x < x1 - 0.08; x += step) {
+    const sag = 0.05 * Math.sin(((x - x0) / step) * Math.PI);
+    k.glow.box(x - 0.03, y - sag - 0.06, z1, x + 0.03, y - sag, z1 + 0.02, bulb);
+    k.glow.box(x - 0.03, y - sag - 0.06, z0 - 0.02, x + 0.03, y - sag, z0, bulb);
+  }
+  for (let z = z0 + 0.12; z < z1 - 0.08; z += step) {
+    const sag = 0.05 * Math.sin(((z - z0) / step) * Math.PI);
+    k.glow.box(x1, y - sag - 0.06, z - 0.03, x1 + 0.02, y - sag, z + 0.03, bulb);
+    k.glow.box(x0 - 0.02, y - sag - 0.06, z - 0.03, x0, y - sag, z + 0.03, bulb);
+  }
+}
+
+/** The timing rows: lanterns on dark modules, low pale walls lined with lamps on light ones. */
+const lanternsAndWalls = (k: Kit, r: number, c: number, g: number, dark: boolean) => {
+  const x0 = k.X0(c);
+  const z0 = k.Z0(r);
+  const m: Slot = { r, c, h: 1, w: 1, area: 1, dark, g, x0, z0, x1: x0 + 1, z1: z0 + 1, zone: "middle" };
+  if (dark) {
+    lanternPost(k, m);
+    return;
+  }
+  const o = { top: k.p("wallTop"), side: k.p("wallSide") };
+  const alongX = r === 6;
+  if (alongX) k.solid.box(x0 + MARGIN, g, z0 + 0.26, x0 + 1 - MARGIN, g + 0.4, z0 + 0.74, o);
+  else k.solid.box(x0 + 0.26, g, z0 + MARGIN, x0 + 0.74, g + 0.4, z0 + 1 - MARGIN, o);
+  diya(k, x0 + 0.5, z0 + 0.5, g + 0.4, true);
+};
+
+/** An alignment square: lamps on its dark ring, pale rangoli inside, a tiered lamp stand in the middle. */
+const lampRing = (k: Kit, ar: number, ac: number, g: number) => {
+  for (let r = ar - 2; r <= ar + 2; r++) {
+    for (let c = ac - 2; c <= ac + 2; c++) {
+      const x0 = k.X0(c);
+      const z0 = k.Z0(r);
+      const m: Slot = { r, c, h: 1, w: 1, area: 1, dark: false, g, x0, z0, x1: x0 + 1, z1: z0 + 1, zone: "middle" };
+      const ringModule = Math.abs(r - ar) === 2 || Math.abs(c - ac) === 2;
+      if (ringModule) {
+        diya(k, x0 + 0.3, z0 + 0.5, g);
+        diya(k, x0 + 0.7, z0 + 0.5, g);
+      } else if (r === ar && c === ac) {
+        const x = x0 + 0.5;
+        const z = z0 + 0.5;
+        const top = k.p("bronze");
+        const side = k.p("bronzeSide");
+        let y = g;
+        for (const [rad, h] of [
+          [0.4, 0.12],
+          [0.12, 0.5],
+          [0.32, 0.06],
+          [0.1, 0.4],
+          [0.24, 0.06],
+          [0.08, 0.3],
+          [0.16, 0.05],
+        ] as const) {
+          k.solid.prism(x, z, y, y + h, rad, 8, top, side);
+          y += h;
+          if (h < 0.1 && rad > 0.15) {
+            for (let i = 0; i < 4; i++) {
+              const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
+              flame(k, x + Math.cos(a) * rad * 0.8, z + Math.sin(a) * rad * 0.8, y, 0.14, 0.06);
+            }
+          }
+        }
+        flame(k, x, z, y, 0.2, 0.08);
+      } else {
+        rangoliOn(k, m);
+      }
+    }
+  }
+};
+
+/** The quiet zone: the pale floor, dotted with rangoli and a white lamp now and then. */
+const quietFloor = (k: Kit, r: number, c: number, g: number) => {
+  const x0 = k.X0(c);
+  const z0 = k.Z0(r);
+  const m: Slot = { r, c, h: 1, w: 1, area: 1, dark: false, g, x0, z0, x1: x0 + 1, z1: z0 + 1, zone: "middle" };
+  const h = k.hash(r * 31 + 7, c * 17 + 3);
+  if (h > 0.9) paleDiyas(k, m);
+  else if (h > 0.84) sweets(k, m);
+  else if (h > 0.7) rangoliOn(k, m);
+};
+
+/** The garden round the code, a lamp post here and there. */
+const garden = (k: Kit, r: number, c: number, g: number) => {
+  const h = k.hash(r * 7 + 5, c * 11 + 3);
+  if (h > 0.93) {
+    const x0 = k.X0(c);
+    const z0 = k.Z0(r);
+    lanternPost(k, { r, c, h: 1, w: 1, area: 1, dark: true, g, x0, z0, x1: x0 + 1, z1: z0 + 1, zone: "middle" });
+    return;
+  }
+  greenRim(k, r, c, g);
+};
+
+/**
+ * Fireworks far behind the island, high in the sky: seen over it at an
+ * angle, out of the frame from straight above, never over the code. Only
+ * at night, only with motion.
+ */
+function fireworks(k: Kit) {
+  const { S, R, rand } = k;
+  const bursts = 5;
+  const sparks = 36;
+  const swarm = new THREE.InstancedMesh(
+    new THREE.BoxGeometry(0.22, 0.22, 0.22),
+    new THREE.MeshBasicMaterial({ color: 0xff_ff_ff }),
+    bursts * sparks,
+  );
+  swarm.frustumCulled = false;
+  const palette = [0xff_c0_50, 0xff_6a_8a, 0x8a_d8_ff, 0xff_f0_c0, 0xb0_ff_8a, 0xff_9a_3a];
+  const list = Array.from({ length: bursts }, (_, b) => {
+    // Behind the island (towards its back corner), far off and high
+    const a = -Math.PI * 0.75 + R(-0.7, 0.7);
+    const rad = S * R(1.35, 1.8);
+    return {
+      x: Math.cos(a) * rad,
+      z: Math.sin(a) * rad,
+      y: S * R(0.35, 0.7),
+      period: R(3.2, 4.6),
+      phase: b * 0.9 + rand(),
+      colour: palette[b % palette.length] as number,
+      dirs: Array.from({ length: sparks }, () => {
+        const u = rand() * 2 - 1;
+        const t = rand() * Math.PI * 2;
+        const s = Math.sqrt(1 - u * u);
+        return [s * Math.cos(t), u, s * Math.sin(t)] as const;
+      }),
+    };
+  });
+  const colour = new THREE.Color();
+  for (const [b, burst] of list.entries()) {
+    for (let i = 0; i < sparks; i++) swarm.setColorAt(b * sparks + i, colour.setHex(burst.colour).multiplyScalar(3));
+  }
+  let night = false;
+  k.onLight((light) => {
+    night = light === "night";
+    swarm.visible = night && k.motion;
+  });
+  const m = new THREE.Matrix4();
+  const at = new THREE.Vector3();
+  const q = new THREE.Quaternion();
+  const sc = new THREE.Vector3();
+  k.mover({
+    object: swarm,
+    update: (time) => {
+      for (const [b, burst] of list.entries()) {
+        const life = ((time + burst.phase) % burst.period) / burst.period;
+        const grow = 1 - (1 - Math.min(1, life * 1.6)) ** 3;
+        const spread = (3 + S * 0.06) * grow;
+        const fade = life < 0.75 ? 1 : 1 - (life - 0.75) / 0.25;
+        for (const [i, [dx, dy, dz]] of burst.dirs.entries()) {
+          at.set(burst.x + dx * spread, burst.y + dy * spread - life * life * 2, burst.z + dz * spread);
+          sc.setScalar(Math.max(0.001, fade));
+          swarm.setMatrixAt(b * sparks + i, m.compose(at, q, sc));
+        }
+      }
+      swarm.instanceMatrix.needsUpdate = true;
+      swarm.visible = night && k.motion;
+    },
+  });
+}
+
+const dark: SlotTable = {
+  1: {
+    back: [
+      [diyas, 4],
+      [trees, 2],
+      [bush, 1.5],
+      [potted, 1.5],
+    ],
+    middle: [
+      [diyas, 5],
+      [lanternPost, 1.5],
+      [potted, 1.5],
+      [bush, 1],
+    ],
+    front: [
+      [diyas, 5],
+      [lanternPost, 2],
+      [potted, 1.5],
     ],
   },
-  // Peacock blues and greens with gold
-  peacock: {
-    canopy: [0x0e_3e_4e, 0x0c_38_46, 0x12_46_56, 0x0a_32_40],
-    ground: [0x26_22_36, 0x2c_26_3c, 0x22_1e_30, 0x30_2a_40],
-    eye: 0x2a_1e_5a,
-    flecks: [0x2a_b0_a0],
-    stone: [0xd2_cc_c2, 0xc4_bd_b2],
-    rangoli: [
-      0x1a_3a_8a, 0x20_b8_b0, 0xff_f4_e4, 0x2e_a8_4a, 0xff_d2_4a, 0xff_c8_3a,
-      0x18_9a_c0, 0xff_f4_e4,
+  2: {
+    back: [
+      [trees, 3],
+      [darkHouse, 3],
+      [diyas, 2],
+    ],
+    middle: [
+      [darkHouse, 5],
+      [diyas, 2],
+      [urli, 1.5],
+    ],
+    front: [
+      [darkHouse, 5],
+      [diyas, 2],
+      [urli, 1.5],
     ],
   },
-  // Marigold orange and yellow with white and red
-  marigold: {
-    canopy: [0x7a_36_08, 0x6e_30_06, 0x84_3c_0a, 0x66_2c_06],
-    ground: [0x3a_24_14, 0x42_28_16, 0x34_20_12, 0x48_2c_18],
-    eye: 0x6a_12_2a,
-    flecks: [0xff_c0_2a],
-    stone: [0xd8_ce_bc, 0xca_be_aa],
-    rangoli: [
-      0xb8_1c_22, 0xff_d2_2a, 0xff_f4_e4, 0xff_8a_12, 0xff_f4_e4, 0x2a_8a_3a,
-      0xff_b0_1e, 0xff_f4_e4,
+  3: {
+    back: [
+      [darkHouse, 4],
+      [trees, 2],
+      [diyas, 1],
+    ],
+    middle: [
+      [darkHouse, 5],
+      [diyas, 2],
+    ],
+    front: [
+      [darkHouse, 5],
+      [diyas, 2],
+    ],
+  },
+  4: {
+    back: [
+      [urli, 3],
+      [darkHouse, 3],
+    ],
+    middle: [
+      [urli, 3],
+      [darkHouse, 4],
+    ],
+    front: [
+      [urli, 3],
+      [darkHouse, 4],
     ],
   },
 };
 
-/** The rangoli's layers, outside in; their colours come from the look */
-const LAYERS: readonly Omit<RangoliLayer, "colour">[] = [
-  { count: 0, from: 0, kind: "disc", lift: 0.1, to: 0.94 },
-  { count: 24, from: 0.86, kind: "round", lift: 0.16, to: 1.02 },
-  { count: 0, from: 0.76, kind: "disc", lift: 0.16, to: 0.81 },
-  { count: 12, from: 0.4, kind: "petal", lift: 0.22, to: 0.76 },
-  { count: 12, from: 0.6, kind: "dot", lift: 0.2, to: 0.68, turn: 0.5 },
-  { count: 0, from: 0.27, kind: "disc", lift: 0.26, to: 0.36 },
-  { count: 8, from: 0.08, kind: "petal", lift: 0.3, to: 0.3, turn: 0.5 },
-  { count: 0, from: 0, kind: "disc", lift: 0.34, to: 0.1 },
-];
+const light: SlotTable = {
+  1: {
+    back: [
+      [rangoli, 5],
+      [paleDiyas, 2],
+      [sweets, 1],
+      [lamp, 0.6],
+    ],
+    middle: [
+      [rangoli, 5],
+      [paleDiyas, 2],
+      [sweets, 1.5],
+      [lamp, 0.6],
+    ],
+    front: [
+      [rangoli, 4],
+      [paleDiyas, 2],
+      [paleHouse, 1.5],
+      [lamp, 1],
+    ],
+  },
+  2: {
+    back: [
+      [rangoli, 3],
+      [paleHouse, 2],
+      [stall, 1],
+    ],
+    middle: [
+      [rangoli, 2],
+      [paleHouse, 2.5],
+      [stall, 2],
+    ],
+    front: [
+      [paleHouse, 3],
+      [stall, 3],
+      [rangoli, 1],
+    ],
+  },
+  3: {
+    back: [
+      [paleHouse, 3],
+      [rangoli, 2],
+      [stall, 1],
+    ],
+    middle: [
+      [paleHouse, 3],
+      [stall, 2],
+      [rangoli, 1],
+    ],
+    front: [
+      [paleHouse, 3],
+      [stall, 2],
+      [rangoli, 1],
+    ],
+  },
+  4: {
+    back: [
+      [paleHouse, 3],
+      [rangoli, 3],
+    ],
+    middle: [
+      [paleHouse, 3],
+      [stall, 2],
+      [rangoli, 2],
+    ],
+    front: [
+      [paleHouse, 3],
+      [stall, 2],
+      [rangoli, 2],
+    ],
+  },
+};
 
-/** Marigold heads by turns: orange, yellow, deep orange */
-const MARIGOLDS = [0xf2_8a_12, 0xff_ba_1c, 0xe0_66_0c] as const;
-/** A loose marigold petal, tinted by its tone */
-const PETAL: LeafPaint = { heart: "#ffe2b8", shape: "oval", tip: "#fff8ee" };
-/** Clay lamps by turns */
-const CLAY = [0xc4_62_36, 0xb2_52_2c, 0xd2_76_46] as const;
-
-/** The sizes every part shares, for a code `half` wide. */
-function sizes({ big, grow, half }: FestiveSetting) {
-  const reach = half * 0.6;
-  const stand = 1.05 * big ** 0.85;
-  return {
-    /** The ring of clay lamps outside the rangoli */
-    ring: reach + 1.45 * big,
-    /** Where the water stands in the bowl */
-    water: 0.95 * Math.min(grow, 3.4 / 3.1),
-    /** The rangoli's radius */
-    rangoli: reach - 0.35,
-    reach,
-    /** The tiered stand's scale */
-    stand,
-    /** The tallest flame's top */
-    tallest: 4.9 * stand + 0.9 * grow,
-  };
-}
-
-/**
- * The tiered clay lamp stand: a round foot, a stem with three plates, a
- * lamp on top. Each plate's rim carries lamps (`TIERS`), about 4.4 tall
- * at scale 1.
- */
-const STAND: readonly [number, number][] = [
-  [0, 0],
-  [1.5, 0],
-  [1.55, 0.12],
-  [1.2, 0.34],
-  [0.5, 0.6],
-  [0.36, 0.9],
-  [0.34, 1.1],
-  [2.1, 1.22],
-  [2.2, 1.34],
-  [2.05, 1.42],
-  [0.42, 1.5],
-  [0.3, 1.9],
-  [0.28, 2.4],
-  [1.45, 2.52],
-  [1.55, 2.64],
-  [1.4, 2.72],
-  [0.34, 2.8],
-  [0.24, 3.2],
-  [0.22, 3.6],
-  [0.8, 3.7],
-  [0.86, 3.82],
-  [0, 3.86],
-];
-/** The plates' rims: lamps on each, where they stand */
-const TIERS = [
-  { count: 8, r: 1.78, y: 1.42 },
-  { count: 6, r: 1.18, y: 2.72 },
-  { count: 1, r: 0, y: 3.84 },
-] as const;
-
-/** A brass bowl (an urli), about 6.2 across and 1.3 tall; water stands in it at 0.95 */
-const BOWL: readonly [number, number][] = [
-  [0, 0],
-  [1.5, 0],
-  [2.3, 0.3],
-  [2.85, 0.8],
-  [3.05, 1.15],
-  [3.1, 1.28],
-  [2.96, 1.3],
-  [2.82, 1.1],
-  [2.5, 0.8],
-  [1.5, 0.45],
-  [0, 0.4],
-];
-/** A low brass plate, about 6 across */
-const PLATE: readonly [number, number][] = [
-  [0, 0],
-  [2.4, 0],
-  [2.9, 0.18],
-  [3.05, 0.34],
-  [2.95, 0.36],
-  [2.75, 0.24],
-  [0, 0.2],
-];
-
-function brass() {
-  return new THREE.MeshStandardMaterial({
-    color: 0xd8_a8_4a,
-    metalness: 0.55,
-    roughness: 0.3,
-  });
-}
-
-/** A sweet ball (a laddoo): a little bumpy round, about 1 across, standing on y = 0. */
-function laddooGeometry(): THREE.BufferGeometry {
-  const geometry = new THREE.IcosahedronGeometry(0.5, 2);
-  const position = geometry.attributes.position as THREE.BufferAttribute;
-  const v = new THREE.Vector3();
-  for (let i = 0; i < position.count; i++) {
-    v.fromBufferAttribute(position, i).normalize();
-    const r =
-      0.5 * (1 + 0.04 * (Math.sin(v.x * 17) + Math.sin(v.y * 19 + v.z * 13)));
-    position.setXYZ(i, v.x * r, v.y * r * 0.94 + 0.47, v.z * r);
-  }
-  geometry.computeVertexNormals();
-  return geometry;
-}
-
-function diwaliBody(setting: FestiveSetting) {
-  const { big, grow, motion, side, sides } = setting;
-  const size = sizes(setting);
-  const group = new THREE.Group();
-
-  // ---- The rangoli, raised a little in layers
-  const rangoli = raisedRangoli(
-    size.rangoli,
-    LAYERS.map((layer) => ({ ...layer, colour: 0xff_ff_ff })),
-  );
-  rangoli.group.scale.y = grow ** 0.5;
-  group.add(rangoli.group);
-
-  // ---- A garland of marigolds and jasmine round its edge
-  const ringPoints = circlePoints(size.rangoli + 0.55, 48, 0.5 * big);
-  const heads = new THREE.Mesh(
-    garland({
-      colours: MARIGOLDS,
-      curve: new THREE.CatmullRomCurve3(ringPoints, true),
-      jasmine: 4,
-      size: 1.15 * big,
-      step: 0.62 * big,
-    }),
-    new THREE.MeshStandardMaterial({ roughness: 0.8, vertexColors: true }),
-  );
-  group.add(shadowed(heads));
-
-  // ---- The tiered lamp stand at its middle, a lamp on every rim
-  const clay = bodyMaterial(0xff_ff_ff, clayTexture("#b4562c"), 0.85);
-  const stand = new THREE.Mesh(latheBody(STAND, 48), clay);
-  stand.scale.setScalar(size.stand);
-  stand.position.y = 0.4 * grow ** 0.5;
-  group.add(shadowed(stand));
-  const lamp = diyaGeometry();
-  const lampClay = new THREE.MeshStandardMaterial({
-    color: 0xc8_6a_3c,
-    roughness: 0.85,
-    vertexColors: true,
-  });
-  const wicks: Wick[] = [];
-  const lampMatrix = new THREE.Matrix4();
-  const lamps: THREE.Matrix4[] = [];
-  for (const tier of TIERS) {
-    for (let i = 0; i < tier.count; i++) {
-      const a = (i / tier.count) * Math.PI * 2 + 0.3;
-      const width = tier.count === 1 ? 1.5 : 0.82;
-      const at = new THREE.Vector3(
-        Math.cos(a) * tier.r * size.stand,
-        stand.position.y + tier.y * size.stand,
-        Math.sin(a) * tier.r * size.stand,
-      );
-      lampMatrix.compose(
-        at,
-        new THREE.Quaternion().setFromAxisAngle(
-          new THREE.Vector3(0, 1, 0),
-          tier.count === 1 ? Math.atan2(-side.toward.z, side.toward.x) : -a,
-        ),
-        new THREE.Vector3(1, 1, 1).multiplyScalar(width * size.stand),
-      );
-      lamps.push(lampMatrix.clone());
-      const wick = DIYA_WICK.clone().multiplyScalar(width * size.stand);
-      wicks.push(
-        bodyWick(
-          group,
-          wick
-            .applyQuaternion(
-              new THREE.Quaternion().setFromRotationMatrix(lampMatrix),
-            )
-            .add(at),
-          0.62 * (width * size.stand) ** 0.8,
-        ),
-      );
-    }
-  }
-  const tierLamps = new THREE.InstancedMesh(lamp, lampClay, lamps.length);
-  for (const [i, matrix] of lamps.entries()) tierLamps.setMatrixAt(i, matrix);
-  group.add(shadowed(tierLamps));
-
-  // ---- A brass bowl of water in one side eye, a plate in the other
-  const metal = brass();
-  const bowlEye = sides[0] as THREE.Vector3;
-  const plateEye = sides[1] as THREE.Vector3;
-  const bowlScale = Math.min(grow, 3.4 / 3.1);
-  const bowl = new THREE.Mesh(latheBody(BOWL, 48), metal);
-  bowl.scale.setScalar(bowlScale);
-  bowl.position.set(bowlEye.x, 0, bowlEye.z);
-  const water = new THREE.Mesh(
-    new THREE.CircleGeometry(2.6 * bowlScale, 40).rotateX(-Math.PI / 2),
-    new THREE.MeshStandardMaterial({
-      color: 0x2c_64_74,
-      metalness: 0.1,
-      roughness: 0.12,
-    }),
-  );
-  water.position.set(bowlEye.x, size.water, bowlEye.z);
-  water.receiveShadow = true;
-  const plate = new THREE.Mesh(latheBody(PLATE, 48), metal);
-  plate.scale.setScalar(bowlScale);
-  plate.position.set(plateEye.x, 0, plateEye.z);
-  group.add(shadowed(bowl), water, shadowed(plate));
-
-  // ---- The air: a few marigold petals (built only with motion on)
-  const effects = motion
-    ? [
-        createDrift({
-          ...airBox(setting.half, size.tallest),
-          colours: [0xff_a0_1a, 0xff_c8_3a, 0xe8_6a_0c],
-          count: Math.round(16 * big ** 0.75),
-          fall: [1.2, 2.4],
-          shape: "petal",
-          size: 0.85 * grow,
-          sway: 1.5,
-        }),
-      ]
-    : [];
-
-  return {
-    effects,
-    group,
-    paint(id: DiwaliId) {
-      for (const [i, material] of rangoli.materials.entries()) {
-        material.color.setHex(LOOKS[id].rangoli[i] as number);
-      }
+export const diwali: SceneDefinition = islandScene("diwali", (context) =>
+  buildIsland(context, {
+    theme,
+    dark,
+    light,
+    eye: haveli,
+    timing: lanternsAndWalls,
+    align: lampRing,
+    quiet: quietFloor,
+    apron: garden,
+    lightGround: () => undefined,
+    props: (k) => {
+      islandProps(k, { balloons: 3, birds: 4, rocks: 4, lanterns: 70 });
+      fireworks(k);
     },
-    tallest: size.tallest,
-    wicks,
-  };
-}
-
-const build = festiveScene<DiwaliId, DiwaliLook>({
-  body: diwaliBody,
-  canopy: (setting) => {
-    const { reach } = sizes(setting);
-    return (cell) => cell.r < reach - 0.3;
-  },
-  ids: DIWALI_IDS,
-  looks: LOOKS,
-  marks: { kind: (i) => (i % 2 === 0 ? "round" : "dot") },
-  margin: 0.3,
-  pieces(setting, _look, kit) {
-    const { back, big, grid, grow, inEye, side, sides, state } = setting;
-    const size = sizes(setting);
-    const { random } = kit;
-    const taken = new Set<number>();
-    const free = (cell: Module) => !cell.eye && !taken.has(cell.index);
-    const clayMaterial = pieceMaterial(state, {
-      roughness: 0.82,
-      vertexColors: true,
-    });
-    const lamp = diyaGeometry();
-
-    // ---- A ring of clay lamps round the rangoli, spouts out
-    const ringCount = Math.round((2 * Math.PI * size.ring) / (2.6 * big));
-    const lamps = ringHomes(
-      grid,
-      circlePoints(size.ring, ringCount, 0, 0.2),
-      free,
-    ).map(({ at, cell }, i) => {
-      taken.add(cell.index);
-      const pose = kit.pose(cell, 0, 2.05 * big, 1.5, CLAY[i % 3] as number, {
-        jitter: 0,
-      });
-      pose.position.set(at.x, 0, at.z);
-      pose.quaternion.setFromEuler(
-        new THREE.Euler(0, -Math.atan2(at.z, at.x), 0),
-      );
-      return pose;
-    });
-    // ---- The back eye: a large clay lamp, marigolds round it
-    const eyeCore = (eye: THREE.Vector3) =>
-      grid.darks
-        .filter((cell) => cell.eyeCore && inEye(cell, eye))
-        .sort(
-          (a, b) =>
-            Math.hypot(a.cx - eye.x, a.cz - eye.z) -
-            Math.hypot(b.cx - eye.x, b.cz - eye.z),
-        );
-    const middle = eyeCore(back)[0];
-    if (middle) {
-      const big1 = kit.pose(middle, 0, 3.1 * big, 2.3, CLAY[0], { jitter: 0 });
-      big1.quaternion.setFromEuler(
-        new THREE.Euler(0, Math.atan2(-side.toward.z, side.toward.x), 0),
-      );
-      lamps.push(big1);
-    }
-    // ---- Two small lamps floating in the bowl
-    const bowlEye = sides[0] as THREE.Vector3;
-    const floating = spacedDarks(eyeCore(bowlEye), 1.4, random, 6);
-    for (const cell of floating.slice(0, 2)) {
-      lamps.push(
-        kit.pose(cell, size.water - 0.05, 1.25 * big, 1.1, CLAY[1], {
-          jitter: 0.15,
-        }),
-      );
-    }
-    const lampSet = kit.solid(lamps, lamp, clayMaterial);
-    kit.flamesOn(lampSet, DIYA_WICK, (pose) => 0.72 * pose.scale.x ** 0.8);
-
-    // ---- Marigolds: round the back eye's lamp, floating in the bowl
-    const flowers = [];
-    const ring = grid.darks.filter(
-      (cell) => cell.eye && !cell.eyeCore && inEye(cell, back),
-    );
-    for (const [i, cell] of spacedDarks(ring, 2.2, random, 6).entries()) {
-      flowers.push(
-        kit.pose(cell, 0, 1.35 * big, 1.25, MARIGOLDS[i % 3] as number),
-      );
-    }
-    for (const [i, cell] of floating.slice(2).entries()) {
-      flowers.push(
-        kit.pose(
-          cell,
-          size.water - 0.2,
-          1.3 * big,
-          1,
-          MARIGOLDS[i % 3] as number,
-          {
-            jitter: 0.15,
-          },
-        ),
-      );
-    }
-    kit.solid(
-      flowers,
-      marigoldHead(),
-      pieceMaterial(state, { roughness: 0.8, vertexColors: true }),
-    );
-
-    // ---- Sweets on the plate in the other side eye: laddoos and barfi
-    const plateEye = sides[1] as THREE.Vector3;
-    const plateY = 0.22 * Math.min(grow, 3.4 / 3.1);
-    const onPlate = spacedDarks(
-      darksWithin(grid, plateEye.x, plateEye.z, 2.6).filter((cell) => cell.eye),
-      1.25 * big,
-      random,
-      7,
-    );
-    const laddoos = onPlate.slice(0, 4).map((cell) =>
-      kit.pose(cell, plateY, 1.35 * big, 1.35 * big, 0xf0_9a_1e, {
-        jitter: 0.1,
-        tip: 0.3,
-      }),
-    );
-    kit.solid(
-      laddoos,
-      laddooGeometry(),
-      pieceMaterial(state, { roughness: 0.75 }),
-    );
-    const barfi = onPlate
-      .slice(4)
-      .map((cell, i) =>
-        kit.pose(
-          cell,
-          plateY,
-          1.3 * big,
-          1.3 * big,
-          i === 1 ? 0xb8_d0_7a : 0xf4_e6_ca,
-          { jitter: 0.1, tip: 0 },
-        ),
-      );
-    kit.solid(
-      barfi,
-      roundedBlock(1, 0.45, 1, 0.1),
-      pieceMaterial(state, { roughness: 0.8 }),
-    );
-
-    // ---- Tea lights on the floor, away from the rangoli and the eyes
-    const eyes = [back, ...sides];
-    const floor = grid.darks.filter(
-      (cell) =>
-        free(cell) &&
-        cell.r > size.ring + 1.6 &&
-        cell.edge < 0.97 &&
-        eyes.every((eye) => Math.hypot(cell.cx - eye.x, cell.cz - eye.z) > 6),
-    );
-    const lightCells = spacedDarks(floor, 3.3 * big, random, 14);
-    for (const cell of lightCells) taken.add(cell.index);
-    const lights = kit.solid(
-      lightCells.map((cell) =>
-        kit.pose(cell, 0, 1.1 * big, 1.25, 0xff_ff_ff, { jitter: 0.15 }),
-      ),
-      teaLightGeometry(),
-      pieceMaterial(state, { roughness: 0.4, vertexColors: true }),
-    );
-    kit.flamesOn(lights, new THREE.Vector3(0, 0.34, 0), () => 0.5 * grow);
-
-    // ---- Loose marigold heads on the floor, the most at the front
-    const loose = spacedDarks(
-      floor.filter(
-        (cell) => free(cell) && cell.cx + cell.cz > 0 && cell.edge < 0.9,
-      ),
-      2.4 * big,
-      random,
-      Math.round(9 * big),
-    );
-    for (const cell of loose) taken.add(cell.index);
-    kit.solid(
-      loose.map((cell, i) =>
-        kit.pose(cell, 0, 1.2 * big, 1.1, MARIGOLDS[i % 3] as number, {
-          tip: 0.3,
-        }),
-      ),
-      marigoldHead(),
-      pieceMaterial(state, { roughness: 0.8, vertexColors: true }),
-    );
-
-    // ---- Loose petals on the floor between them
-    kit.cards(
-      lyingCards({
-        cells: spacedDarks(
-          grid.darks.filter((cell) => free(cell) && cell.r > size.reach + 0.6),
-          1.8 * big,
-          random,
-          Math.round(30 * big),
-        ),
-        lift: 0.2,
-        rand: random,
-        size: 0.9 * big,
-        tileOf: kit.tileOf,
-        tones: MARIGOLDS,
-        view: side.toward,
-        y: 0.04,
-      }),
-      foliageMaterial(leafCardAtlas(PETAL), state, "card"),
-    );
-  },
-});
-
-/** The scene: calm light and one soft shadow, flames and a few petals, a quick soft turn, seen closer and from higher than the other organic scenes (organic-view.ts). */
-export const diwali: SceneDefinition = framedClose(
-  {
-    id: "diwali",
-    limits: { maxW: 1, maxH: 1 },
-    angled: ORGANIC_VIEW,
-    ...ORGANIC_LIGHT,
-    hero: ORGANIC_HERO,
-    build,
-  },
-  CLOSE_FRAMING,
+  }),
 );

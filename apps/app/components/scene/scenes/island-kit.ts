@@ -1569,27 +1569,34 @@ function buildFlow(
       }
     }
     const want = Math.round(flow.count * Math.sqrt(S / 37));
+    const string = p("drip");
+    const deep = p("dripLow");
     for (let i = 0; i < want && edges.length > 0; i++) {
       const [r, c, dx, dz] = edges[Math.floor(rand() * edges.length)] as [number, number, number, number];
       const g = G(r, c) + 0.02;
-      const x = X0(c) + 0.5 + dx * 0.5 + (dx ? 0 : (rand() - 0.5) * 0.6);
-      const z = Z0(r) + 0.5 + dz * 0.5 + (dz ? 0 : (rand() - 0.5) * 0.6);
-      const len = (1.2 + rand() ** 2 * 6) * Math.sqrt(S / 37);
-      const w = 0.22 + rand() * 0.34;
-      const string = p("drip");
-      const deep = p("dripLow");
-      // A lip over the edge, then the string, thinning, then a drop
-      leaf.box(x - w / 2 - 0.04 * Math.abs(dz), g - 0.3, z - w / 2 - 0.04 * Math.abs(dx), x + w / 2 + 0.04 * Math.abs(dz), g + 0.05, z + w / 2 + 0.04 * Math.abs(dx), {
-        top: string,
-        side: string,
-      });
-      leaf.cbox(x + dx * 0.04, z + dz * 0.04, w * 0.75, w * 0.75, g - len, g - 0.2, {
-        top: string,
-        side: string,
-        low: deep,
-        sway: [g - 0.2, -len],
-      });
-      leaf.cbox(x + dx * 0.04, z + dz * 0.04, w, w, g - len - w * 0.9, g - len + 0.05, {
+      const x = X0(c) + 0.5 + dx * 0.52 + (dx ? 0 : (rand() - 0.5) * 0.5);
+      const z = Z0(r) + 0.5 + dz * 0.52 + (dz ? 0 : (rand() - 0.5) * 0.5);
+      // Mostly short drips, a few long strings; wide at the lip, tapering
+      const len = (0.5 + rand() ** 3 * 3.2) * Math.sqrt(S / 37);
+      const w = 0.3 + rand() * 0.5;
+      const steps = [
+        [1, 0, 0.3],
+        [0.7, 0.3, 0.65],
+        [0.42, 0.65, 1],
+      ] as const;
+      for (const [f, a, b] of steps) {
+        const ww = w * f;
+        leaf.cbox(x, z, dx ? 0.12 : ww, dz ? 0.12 : ww, g - len * b, g + (a === 0 ? 0.06 : -len * a), {
+          top: string,
+          side: string,
+          low: b === 1 ? deep : string,
+          skipBottom: b !== 1,
+          bottom: deep,
+          sway: [g, -len],
+        });
+      }
+      // A drop forming at its end
+      leaf.cbox(x, z, Math.max(0.12, w * 0.42), Math.max(0.12, w * 0.42), g - len - 0.18, g - len + 0.02, {
         top: deep,
         side: deep,
         skipBottom: false,
