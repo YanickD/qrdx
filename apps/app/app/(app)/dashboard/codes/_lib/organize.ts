@@ -1199,6 +1199,7 @@ export async function duplicateCode(
           expiresAt: source.expiresAt,
           scanLimit: source.scanLimit,
           fallbackUrl: source.fallbackUrl,
+          ageGate: source.ageGate,
         }),
         ...(limits.routing && { routing: source.routing, utm: source.utm }),
         ...(limits.pixels && { pixels: source.pixels }),

@@ -20,6 +20,12 @@ import {
 import { codeActionText } from "@/lib/code-actions/messages-server";
 import { snapshotCodeVersion } from "@/lib/code-versions";
 import { HttpError } from "@/lib/error-response";
+import {
+  type AgeGate,
+  ageGateSchema,
+  hasAgeGate,
+  parseAgeGate,
+} from "@/lib/age-gate/shared";
 import { assertNotFrozen } from "@/lib/freeze/server";
 import { assertCan } from "@/lib/permissions-server";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
@@ -34,7 +40,8 @@ import { UnauthorizedError, ValidationError } from "@/types/errors";
 
 /**
  * Lifecycle controls of a dynamic code (lib/redirect/lifecycle.ts). Pausing
- * works on every plan; password, schedule, scan limit and fallback URL need
+ * works on every plan; password, schedule, scan limit, fallback URL and the
+ * age gate (lib/age-gate) need
  * Pro to set or change, but can always be removed, and existing settings keep
  * working after a downgrade.
  */
@@ -51,6 +58,8 @@ export interface CodeLifecycleView {
   scanCount: number;
   pausedAt: string | null;
   fallbackUrl: string | null;
+  /** The screen before the code opens (lib/age-gate); null = none */
+  ageGate: AgeGate | null;
   /** Switched off: by an admin, or pending review of a flagged URL */
   disabled: boolean;
   /** Switched off by the automated safety check until an admin reviews it */
@@ -123,6 +132,7 @@ const updateSchema = z.object({
     .nullable()
     .optional(),
   fallbackUrl: destinationUrlSchema.nullable().optional(),
+  ageGate: ageGateSchema.nullable().optional(),
 });
 
 const pauseSchema = z.object({ id: codeIdSchema, paused: z.boolean() });
@@ -213,6 +223,7 @@ async function toView(
     scanCount: row.scanCount,
     pausedAt: row.pausedAt?.toISOString() ?? null,
     fallbackUrl: row.fallbackUrl,
+    ageGate: parseAgeGate(row.ageGate),
     disabled: !row.isActive,
     heldForReview,
     canUseControls: getPlanLimits(plan).linkControls,
@@ -269,8 +280,15 @@ export async function updateCodeLifecycle(
   return run(
     "updateCodeLifecycle",
     async (scope) => {
-      const { id, password, startsAt, expiresAt, scanLimit, fallbackUrl } =
-        parse(updateSchema, input);
+      const {
+        id,
+        password,
+        startsAt,
+        expiresAt,
+        scanLimit,
+        fallbackUrl,
+        ageGate,
+      } = parse(updateSchema, input);
       await enforceRateLimits([
         { limiter: updateLimiter, key: `code-lifecycle:user:${scope.userId}` },
       ]);
@@ -293,6 +311,14 @@ export async function updateCodeLifecycle(
       }
       if (fallbackUrl !== undefined && fallbackUrl !== row.fallbackUrl) {
         values.fallbackUrl = fallbackUrl;
+      }
+      let nextGate: AgeGate | null | undefined;
+      if (ageGate !== undefined) {
+        nextGate = hasAgeGate(ageGate) ? ageGate : null;
+        const current = parseAgeGate(row.ageGate);
+        if (JSON.stringify(nextGate) !== JSON.stringify(current)) {
+          values.ageGate = nextGate;
+        }
       }
       if (Object.keys(values).length === 0) return toView(scope, row);
       // Frozen over a Free limit (lib/freeze): its options don't change,
@@ -322,13 +348,26 @@ export async function updateCodeLifecycle(
         throw new ValidationError(ENGLISH.endBeforeStart);
       }
 
-      const hold = values.fallbackUrl
+      let hold = values.fallbackUrl
         ? await screenUrlChange(scope, row, {
             previous: row.fallbackUrl,
             next: values.fallbackUrl,
             field: "fallback URL",
           })
         : null;
+      // The age gate's links send visitors somewhere too: screened the same way.
+      const previousGate = parseAgeGate(row.ageGate);
+      for (const [next, previous, field] of [
+        [nextGate?.age?.underAgeUrl, previousGate?.age?.underAgeUrl, "under-age URL"],
+        [nextGate?.notice?.leave?.url, previousGate?.notice?.leave?.url, "leave URL"],
+      ] as const) {
+        if (hold || !next || next === previous) continue;
+        hold = await screenUrlChange(scope, row, {
+          previous: previous ?? null,
+          next,
+          field,
+        });
+      }
       if (hold) values.isActive = false;
 
       await snapshotCodeVersion(id, scope.userId);
