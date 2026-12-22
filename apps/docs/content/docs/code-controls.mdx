@@ -13,7 +13,7 @@ In a hurry? The short task pages: [Pause, schedule or limit a code](/docs/help/d
 
 ## How it works
 
-Every control lives in the **Access & schedule** panel on the code's **Settings** tab (open the code from [Codes](/dashboard?to=codes)). On each scan QRdx checks the controls in order before it redirects: is the code paused, has it started, has it ended, is it over its scan limit, does it need a password. The first check that fails decides what the scanner sees. Changes apply to the next scan; you never reprint the code.
+Every control lives in the **Access & schedule** panel on the code's **Settings** tab (open the code from [Codes](/dashboard?to=codes)). On each scan QRdx checks the controls in order before it redirects: is the code paused, has it started, has it ended, is it over its scan limit, does it need a password, does it have an [age gate](/docs/age-gate). The first check that fails decides what the scanner sees. Changes apply to the next scan; you never reprint the code.
 
 <Shot id="code-settings" />
 
@@ -25,6 +25,7 @@ Every control lives in the **Access & schedule** panel on the code's **Settings*
 | Ends | After the end: your fallback URL, or "This campaign has ended" | Pro and Business |
 | Scan limit | Once the limit is reached: your fallback URL, or the "ended" page | Pro and Business |
 | Fallback URL | Where paused, ended and over-limit codes send people | Pro and Business |
+| Age gate | An age question or a notice to accept, after any password; see [Age gate](/docs/age-gate) | Pro and Business |
 
 ## Pause
 

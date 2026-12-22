@@ -177,6 +177,8 @@ export interface paths {
          *
          *     `linkPreview` sets the card chat and social apps show when the short link is shared (title up to 70 characters, description up to 200, an https image link); `null` clears it. See [Link previews](https://qrdx.dev/docs/link-previews).
          *
+         *     `ageGate` puts a screen before the code opens (Pro and Business): an age question (`minimum` 13 to 99, answered `yes-no` or `birth-date`, with an optional under-age link), a notice the visitor accepts (with an optional checkbox and leave button), or both. Visitors answer for themselves; it isn't an ID check. `null` removes it, and a gate with neither part is stored as none. See [Age gate](https://qrdx.dev/docs/age-gate).
+         *
          *     **Scope:** `codes:write`, for API keys and OAuth tokens alike.
          */
         patch: operations["updateCode"];
