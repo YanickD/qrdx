@@ -885,6 +885,41 @@ export interface components {
                 /** @description The card's image link */
                 image: string | null;
             } | null;
+            /** @description The age gate: one screen before the code opens (an age question, a notice, or both); null when the code has none */
+            ageGate: {
+                /** @description The age question; null for none */
+                age: {
+                    /** @description The youngest age that may continue (13 to 99) */
+                    minimum: number;
+                    /**
+                     * @description How visitors answer
+                     * @enum {string}
+                     */
+                    answer: "yes-no" | "birth-date";
+                    /** @description Where an under-age visitor goes; null: a "This content isn't available" screen */
+                    underAgeUrl: string | null;
+                } | null;
+                /** @description A notice the visitor accepts; null for none */
+                notice: {
+                    /** @description The screen's title; null: the default, in the visitor's language */
+                    title: string | null;
+                    /** @description The notice, plain text with line breaks */
+                    message: string;
+                    /** @description A box the visitor must tick; null for none */
+                    checkbox: {
+                        label: string | null;
+                    } | null;
+                    /** @description The continue button's label; null: the default */
+                    continueLabel: string | null;
+                    /** @description A second button that leaves; null for none */
+                    leave: {
+                        label: string | null;
+                        url: string;
+                    } | null;
+                } | null;
+                /** @description An image link shown at the top */
+                logo: string | null;
+            } | null;
             /** @description Frozen over a Free limit: the code keeps redirecting and recording scans (`scanCount` and `lastScannedAt` stay current), but PATCH answers `402 CODE_FROZEN` for every change except `archived` (pausing and resuming in the dashboard still work), and so does `GET /v1/codes/{id}/scans`, until the workspace upgrades, archives down to the limit or keeps this code instead of another */
             frozen: boolean;
         };
@@ -909,6 +944,43 @@ export interface components {
                 description?: string | null;
                 /** @description The card's image: a full https:// link to a public image, such as an uploaded file's link. 1200×630 JPEG or PNG works best. */
                 image?: string | null;
+            } | null;
+            ageGate?: {
+                /** @description The age question; null for none */
+                age?: {
+                    /** @description The youngest age that may continue: 18, 21 or any whole number from 13 to 99 */
+                    minimum: number;
+                    /**
+                     * @description How visitors answer: yes-no (Yes and No buttons) or birth-date (a date of birth, worked out in their browser and never sent; browsers without JavaScript get the Yes and No buttons)
+                     * @default yes-no
+                     * @enum {string}
+                     */
+                    answer?: "yes-no" | "birth-date";
+                    /** @description Where an under-age visitor goes: a full https:// link. Empty or null: a plain "This content isn't available" screen */
+                    underAgeUrl?: string | null;
+                } | null;
+                /** @description A notice the visitor accepts; null for none */
+                notice?: {
+                    /** @description The screen's title, up to 80 characters. Empty: "Before you continue" in the visitor's language */
+                    title?: string | null;
+                    /** @description The notice, as plain text (no HTML or Markdown; line breaks are kept), up to 600 characters */
+                    message: string;
+                    /** @description A box the visitor must tick before continuing; null for none */
+                    checkbox?: {
+                        /** @description The box's label, up to 120 characters. Empty: "I agree" in the visitor's language */
+                        label?: string | null;
+                    } | null;
+                    /** @description The continue button's label, up to 30 characters. Empty: "Continue" in the visitor's language */
+                    continueLabel?: string | null;
+                    /** @description A second button that sends the visitor elsewhere; null for none */
+                    leave?: {
+                        /** @description Its label, up to 30 characters. Empty: "Leave" in the visitor's language */
+                        label?: string | null;
+                        url: string;
+                    } | null;
+                } | null;
+                /** @description An image shown at the top of the screen: a full https:// link, such as an uploaded file's link */
+                logo?: string | null;
             } | null;
         };
         /** @description A created code as `POST /codes` returns it with `Prefer: return=minimal`: its id, links, destination, title, status and creation time. It has none of a `Code`'s other fields (no `style`, `scanCount` or `updatedAt`); `GET /codes/{id}` returns the full code */
@@ -969,6 +1041,43 @@ export interface components {
                 description?: string | null;
                 /** @description The card's image: a full https:// link to a public image, such as an uploaded file's link. 1200×630 JPEG or PNG works best. */
                 image?: string | null;
+            } | null;
+            ageGate?: {
+                /** @description The age question; null for none */
+                age?: {
+                    /** @description The youngest age that may continue: 18, 21 or any whole number from 13 to 99 */
+                    minimum: number;
+                    /**
+                     * @description How visitors answer: yes-no (Yes and No buttons) or birth-date (a date of birth, worked out in their browser and never sent; browsers without JavaScript get the Yes and No buttons)
+                     * @default yes-no
+                     * @enum {string}
+                     */
+                    answer?: "yes-no" | "birth-date";
+                    /** @description Where an under-age visitor goes: a full https:// link. Empty or null: a plain "This content isn't available" screen */
+                    underAgeUrl?: string | null;
+                } | null;
+                /** @description A notice the visitor accepts; null for none */
+                notice?: {
+                    /** @description The screen's title, up to 80 characters. Empty: "Before you continue" in the visitor's language */
+                    title?: string | null;
+                    /** @description The notice, as plain text (no HTML or Markdown; line breaks are kept), up to 600 characters */
+                    message: string;
+                    /** @description A box the visitor must tick before continuing; null for none */
+                    checkbox?: {
+                        /** @description The box's label, up to 120 characters. Empty: "I agree" in the visitor's language */
+                        label?: string | null;
+                    } | null;
+                    /** @description The continue button's label, up to 30 characters. Empty: "Continue" in the visitor's language */
+                    continueLabel?: string | null;
+                    /** @description A second button that sends the visitor elsewhere; null for none */
+                    leave?: {
+                        /** @description Its label, up to 30 characters. Empty: "Leave" in the visitor's language */
+                        label?: string | null;
+                        url: string;
+                    } | null;
+                } | null;
+                /** @description An image shown at the top of the screen: a full https:// link, such as an uploaded file's link */
+                logo?: string | null;
             } | null;
             archived?: boolean;
             /**

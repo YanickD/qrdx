@@ -529,6 +529,7 @@ const exampleCode = {
     description: "Seasonal dishes, served until June",
     image: "https://example.com/spring-menu.png",
   },
+  ageGate: null,
   frozen: false,
 };
 

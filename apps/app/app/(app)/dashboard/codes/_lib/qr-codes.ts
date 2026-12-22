@@ -58,6 +58,7 @@ import {
 import {
   type AgeGate,
   ageGateSchema,
+  hasAgeGate,
   normalizeAgeGate,
   parseAgeGate,
 } from "@/lib/age-gate/shared";
@@ -232,6 +233,26 @@ function linkPreviewDescribed() {
   );
 }
 
+/** The screen before the code opens (lib/age-gate). */
+function ageGateDescribed() {
+  return ageGateSchema.describe(
+    "An age gate: one screen before the code opens, with an age question, a notice the visitor accepts, or both. Every scan shows it (no cookies). Needs the plan that includes the password and schedule. null removes it.",
+  );
+}
+
+/** Setting an age gate needs the plan's code controls; removing it never does. */
+function assertAgeGatePlan(limits: { linkControls: boolean }): void {
+  if (limits.linkControls) return;
+  const plan = cheapestPlanWith((each) => each.linkControls);
+  throw new HttpError(
+    402,
+    "PLAN_REQUIRED",
+    plan
+      ? `The age gate is a ${PLAN_NAMES[plan]} feature.`
+      : "Your plan can't add an age gate.",
+  );
+}
+
 export const createCodeSchema = z.object({
   destinationUrl: destinationUrlSchema,
   title: titleSchema,
@@ -240,6 +261,7 @@ export const createCodeSchema = z.object({
   /** Omitted or null = a generated 7-character slug */
   slug: slugSchema.nullish(),
   linkPreview: linkPreviewDescribed().nullish(),
+  ageGate: ageGateDescribed().nullish(),
 });
 
 /** Editable fields, all optional (extend this, not the refined schema). */
@@ -250,6 +272,7 @@ export const updateCodeFields = z.object({
   domainId: domainIdSchema.nullable().optional(),
   slug: slugSchema.optional(),
   linkPreview: linkPreviewDescribed().nullable().optional(),
+  ageGate: ageGateDescribed().nullable().optional(),
 });
 
 export const hasAnyField = (patch: Record<string, unknown>) =>
@@ -1124,6 +1147,9 @@ export async function createCodesBatch(
   const plan = await getPlanForScope(scope);
   const limits = getPlanLimits(plan);
 
+  if (inputs.some((input) => hasAgeGate(normalizeAgeGate(input.ageGate)))) {
+    assertAgeGatePlan(limits);
+  }
   if (inputs.length > 1 && !limits.bulkApi) {
     const bulkPlan = cheapestPlanWith((each) => each.bulkApi);
     throw new HttpError(
@@ -1308,6 +1334,7 @@ export async function createCodesBatch(
         style: input.style ?? defaultStyle,
         domainId: input.domainId ?? null,
         linkPreview: normalizeLinkPreview(input.linkPreview),
+        ageGate: normalizeAgeGate(input.ageGate),
         ...(input.pageId && { kind: "page" as const, pageId: input.pageId }),
         ...(via && { createdVia: via }),
         createdAt: now,
@@ -1475,6 +1502,12 @@ export async function updateCode(
   if (patch.style !== undefined) values.style = patch.style;
   if (patch.linkPreview !== undefined) {
     values.linkPreview = normalizeLinkPreview(patch.linkPreview);
+  }
+  if (patch.ageGate !== undefined) {
+    values.ageGate = normalizeAgeGate(patch.ageGate);
+    if (values.ageGate) {
+      assertAgeGatePlan(getPlanLimits(await getPlanForScope(scope)));
+    }
   }
   let domainId = current.domainId;
   if (patch.domainId !== undefined && patch.domainId !== current.domainId) {
