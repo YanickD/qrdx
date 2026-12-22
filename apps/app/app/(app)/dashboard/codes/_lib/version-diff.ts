@@ -30,6 +30,7 @@ export const VERSION_FIELDS = {
   scanLimit: { label: "Scan limit", kind: "number" },
   fallbackUrl: { label: "Fallback URL", kind: "url" },
   hasPassword: { label: "Password", kind: "flag" },
+  ageGate: { label: "Age gate", kind: "opaque" },
   routing: { label: "Routing rules", kind: "opaque" },
   utm: { label: "UTM parameters", kind: "opaque" },
   pixels: { label: "Tracking pixels", kind: "opaque" },
@@ -56,6 +57,8 @@ export interface NormalizedVersion {
   scanLimit: number | null;
   fallbackUrl: string | null;
   hasPassword: boolean;
+  /** Key-sorted JSON (lib/age-gate) */
+  ageGate: string | null;
   routing: string | null;
   utm: string | null;
   pixels: string | null;
@@ -148,6 +151,7 @@ export function normalizeVersion(
     scanLimit,
     fallbackUrl: toText(raw.fallbackUrl),
     hasPassword,
+    ageGate: json(raw.ageGate),
     routing: json(raw.routing),
     utm: json(raw.utm),
     pixels: json(raw.pixels),
@@ -210,7 +214,13 @@ export function diffVersions(
 
 /** Groups of settings a plan may not include (restores skip them then). */
 export const GATED_FIELDS = {
-  linkControls: ["startsAt", "expiresAt", "scanLimit", "fallbackUrl"],
+  linkControls: [
+    "startsAt",
+    "expiresAt",
+    "scanLimit",
+    "fallbackUrl",
+    "ageGate",
+  ],
   routing: ["routing", "utm"],
   pixels: ["pixels"],
 } as const satisfies Record<string, VersionField[]>;
@@ -229,8 +239,9 @@ export function restorableColumns(
 ): RestorableColumns {
   const normalized = normalizeVersion(snapshot);
   const date = (value: string | null) => (value ? new Date(value) : null);
-  const jsonValue = (key: "style" | "routing" | "utm" | "pixels") =>
-    isEmptyJson(snapshot[key]) ? null : snapshot[key];
+  const jsonValue = (
+    key: "style" | "routing" | "utm" | "pixels" | "ageGate",
+  ) => (isEmptyJson(snapshot[key]) ? null : snapshot[key]);
   return {
     kind: normalized.kind,
     destinationUrl: normalized.destinationUrl,
@@ -241,6 +252,7 @@ export function restorableColumns(
     expiresAt: date(normalized.expiresAt),
     scanLimit: normalized.scanLimit,
     fallbackUrl: normalized.fallbackUrl,
+    ageGate: jsonValue("ageGate"),
     routing: jsonValue("routing"),
     utm: jsonValue("utm"),
     pixels: jsonValue("pixels"),

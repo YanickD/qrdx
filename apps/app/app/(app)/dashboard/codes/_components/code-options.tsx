@@ -14,6 +14,7 @@ import {
   MoneyRecive,
   PasswordCheck,
   Routing2,
+  ShieldTick,
 } from "iconsax-reactjs";
 import { useLocale, useTranslations } from "next-intl";
 import {
@@ -38,6 +39,7 @@ import {
   codeOptionsFor,
   formatPlanList,
 } from "@/app/(app)/dashboard/codes/_lib/code-options";
+import { AgeGatePanel } from "@/app/(app)/dashboard/codes/[id]/_components/age-gate-panel";
 import { LifecyclePanelForm } from "@/app/(app)/dashboard/codes/[id]/_components/lifecycle-panel-form";
 import { PixelsPanel } from "@/app/(app)/dashboard/codes/[id]/_components/pixels-panel";
 import type { MarketingSettingsPromise } from "@/app/(app)/dashboard/codes/[id]/_components/routing-panel";
@@ -61,6 +63,7 @@ export const OPTION_ICONS: Record<CodeOptionId, Icon> = {
   ab: ChemicalGlass,
   password: PasswordCheck,
   schedule: Calendar,
+  gate: ShieldTick,
   pixels: Code1,
   conversions: MoneyRecive,
 };
@@ -281,6 +284,18 @@ export function CodeOptionPanel({
         <PanelCard
           description={lifecycle.error.message}
           title={t("accessSchedule")}
+        >
+          {null}
+        </PanelCard>
+      );
+    case "gate":
+      if (!lifecycle) return <PanelFallback title={t("copy.gate.label")} />;
+      return lifecycle.success ? (
+        <AgeGatePanel initial={lifecycle.data} plan={access.requiredPlan} />
+      ) : (
+        <PanelCard
+          description={lifecycle.error.message}
+          title={t("copy.gate.label")}
         >
           {null}
         </PanelCard>

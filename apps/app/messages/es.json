@@ -916,6 +916,7 @@
       "checking": "Comprobando adónde lleva este enlace…",
       "checkingBody": "Seguimos las redirecciones y comprobamos la dirección. No se abre nada hasta que tú lo decidas.",
       "passwordHidden": "El destino permanece oculto hasta que introduzcas la contraseña del código.",
+      "gatedHidden": "El destino permanece oculto hasta que respondas a la pregunta de edad o al aviso del código.",
       "endsUpAt": "Termina en",
       "redirects": "{count, plural, one {# redirección} other {# redirecciones}}",
       "redirectsIncomplete": "{count, plural, one {# redirección} other {# redirecciones}} (sin seguir hasta el final)",
@@ -1005,6 +1006,24 @@
       "waiting": "Esperando a tu navegador…",
       "opening": "Gracias. Abriendo la página…",
       "locating": "Obteniendo tu ubicación…"
+    },
+    "ageGate": {
+      "noticeTitle": "Antes de continuar",
+      "ageTitle": "¿Tienes {age, number} años o más?",
+      "ageIntro": "Debes tener {age, number} años o más para abrir esto.",
+      "question": "¿Tienes {age, number} años o más?",
+      "yes": "Sí, tengo {age, number} años o más",
+      "no": "No",
+      "birthDate": "Fecha de nacimiento",
+      "birthDateHint": "Tu edad se calcula en este dispositivo. Tu fecha de nacimiento no se envía ni se guarda.",
+      "birthDateInvalid": "Introduce tu fecha de nacimiento.",
+      "continue": "Continuar",
+      "leave": "Salir",
+      "agree": "Acepto",
+      "agreeMissing": "Marca la casilla para continuar.",
+      "tooManyAttempts": "Demasiados intentos. Espera un minuto e inténtalo de nuevo.",
+      "unavailableTitle": "Este contenido no está disponible",
+      "unavailableMessage": "El propietario de este código QR limita quién puede abrirlo."
     },
     "hosted": {
       "notFoundTitle": "Página no encontrada",
@@ -6518,7 +6537,8 @@
             "hasPassword": "Contraseña",
             "routing": "Reglas de redirección",
             "utm": "Parámetros UTM",
-            "pixels": "Píxeles de seguimiento"
+            "pixels": "Píxeles de seguimiento",
+            "ageGate": "Control de edad"
           },
           "empty": {
             "title": "sin título",
@@ -6952,6 +6972,11 @@
               "label": "Programación",
               "blurb": "Fechas de inicio y fin",
               "summary": "Una programación activa y desactiva el código en las fechas que elijas."
+            },
+            "gate": {
+              "label": "Control de edad",
+              "blurb": "Verificación de edad o aviso",
+              "summary": "Un control de edad pregunta la edad a los visitantes, o les pide aceptar un aviso, antes de que se abra el código."
             },
             "pixels": {
               "label": "Píxeles",
@@ -7701,6 +7726,72 @@
           "noPreviewDescription": "Las apps muestran el título, la descripción y la imagen propios del destino.",
           "peopleStillGoStraight": "Solo los bots de vista previa de las apps ven esta tarjeta. Quienes tocan o escanean el enlace siguen yendo directamente a su destino y sus visitas se cuentan como antes; las de los bots no.",
           "appsKeepCards": "Cada app conserva durante un tiempo la tarjeta que obtuvo, así que un cambio puede tardar horas en verse en los enlaces compartidos antes. La tarjeta de un código protegido con contraseña nunca muestra su destino; los códigos pausados o finalizados no muestran tarjeta."
+        },
+        "ageGateCard": {
+          "title": "Control de edad",
+          "shown": "Mostrado",
+          "shownHint": "Escaneos que vieron la pantalla",
+          "passed": "Superado",
+          "passedHint": "Continuaron al destino",
+          "declined": "Rechazado",
+          "declinedHint": "Menores, o decidieron salir",
+          "privacy": "Solo se guardan estos recuentos: sin respuestas, fechas de nacimiento ni datos de los visitantes. Los bots no se cuentan."
+        },
+        "ageGatePanel": {
+          "title": "Control de edad",
+          "description": "Una pantalla antes de que se abra el código: una pregunta sobre la edad, un aviso que aceptar, o ambos. Todos los escaneos la muestran; no se guarda nada en el navegador del visitante.",
+          "onPlan": "El control de edad está en {plan}.",
+          "onPaidPlan": "El control de edad está en los planes de pago.",
+          "keepsWorking": "Tu control actual sigue funcionando.",
+          "age": "Preguntar la edad",
+          "ageDescription": "Los visitantes confirman que tienen edad suficiente antes de continuar.",
+          "minimum": "Edad mínima",
+          "minimumHint": "18, 21 o cualquier número entero de {min, number} a {max, number}.",
+          "agePlus": "{age, number}+",
+          "answer": "Cómo responden",
+          "yesNo": "Sí o No",
+          "birthDate": "Fecha de nacimiento",
+          "yesNoHint": "Dos botones: \"Sí, tengo 18 años o más\" y \"No\".",
+          "birthDateHint": "La edad se calcula en su navegador; la fecha no se envía ni se guarda. Los navegadores sin JavaScript reciben Sí o No.",
+          "underAge": "Enlace para menores",
+          "underAgeHint": "Adónde van las personas menores de la edad mínima (https://). Vacío: una pantalla sencilla con \"Este contenido no está disponible\".",
+          "notice": "Mostrar un aviso",
+          "noticeDescription": "Tus propias palabras, que los visitantes aceptan antes de continuar.",
+          "noticeTitle": "Título",
+          "message": "Aviso",
+          "messageHint": "Texto sin formato, hasta {max, number} caracteres. Se conservan los saltos de línea.",
+          "checkbox": "Pedir que marquen una casilla",
+          "checkboxDescription": "No pueden continuar hasta que la marquen.",
+          "checkboxLabel": "Texto de la casilla",
+          "continueLabel": "Botón de continuar",
+          "leave": "Añadir un botón de salida",
+          "leaveDescription": "Un segundo botón que envía a los visitantes a otro sitio.",
+          "leaveLabel": "Texto del botón de salida",
+          "leaveUrl": "Enlace del botón de salida",
+          "logo": "Logotipo",
+          "logoHint": "Una imagen que se muestra en la parte superior de la pantalla: un enlace https:// completo, o sube una (se guarda en los archivos de tu espacio de trabajo, con los mismos límites de tamaño y tipo).",
+          "upload": "Subir",
+          "limits": "La pregunta de edad es una autodeclaración, no una verificación de edad ni de identidad, y por sí sola no hace que un código cumpla ninguna ley ni norma de plataforma. Solo se guardan recuentos: mostrados, superados y rechazados.",
+          "remove": "Quitar la barrera",
+          "save": "Guardar barrera",
+          "saving": "Guardando…",
+          "saved": "Barrera de edad guardada",
+          "savedHeld": "Guardado. El código queda retenido para una revisión de seguridad de su nuevo enlace.",
+          "preview": {
+            "caption": "En un móvil",
+            "noticeTitle": "Antes de continuar",
+            "ageTitle": "¿Tienes {age, number} años o más?",
+            "ageIntro": "Debes tener {age, number} años o más para abrir esto.",
+            "question": "¿Tienes {age, number} años o más?",
+            "yes": "Sí, tengo {age, number} años o más",
+            "no": "No",
+            "continue": "Continuar",
+            "leave": "Salir",
+            "agree": "Acepto",
+            "birthDate": "Fecha de nacimiento",
+            "datePlaceholder": "dd / mm / aaaa",
+            "messagePlaceholder": "Tu aviso aparece aquí."
+          }
         }
       },
       "files": {

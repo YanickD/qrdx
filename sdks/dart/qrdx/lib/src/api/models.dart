@@ -165,8 +165,249 @@ class QrdxDynamicCode extends QrdxCodeSummary {
         : null;
   }
 
+  /// The screen shown before the code opens, or null when it has none.
+  QrdxAgeGate? get ageGate {
+    final value = json['ageGate'];
+    return value is Map
+        ? QrdxAgeGate.fromJson(value.cast<String, Object?>())
+        : null;
+  }
+
   /// Frozen over a Free limit: redirects, but can't be changed.
   bool get frozen => _bool('frozen');
+}
+
+Map<String, Object?>? _map(Object? value) =>
+    value is Map ? value.cast<String, Object?>() : null;
+
+/// A screen shown before a code opens (the API's `ageGate`, Pro and
+/// Business): a question about the visitor's age, a notice they accept, or
+/// both. Visitors answer for themselves: it isn't an ID check. A gate with
+/// neither part is stored as none.
+///
+/// Send one with [QrdxCodeInput.ageGate], or in [QrdxClient.updateCode] as
+/// `{'ageGate': gate.toJson()}` (`{'ageGate': null}` removes it).
+class QrdxAgeGate {
+  /// An age gate.
+  const QrdxAgeGate({this.age, this.notice, this.logo});
+
+  /// An age gate from the API's JSON.
+  factory QrdxAgeGate.fromJson(Map<String, Object?> json) {
+    final age = _map(json['age']);
+    final notice = _map(json['notice']);
+    return QrdxAgeGate(
+      age: age == null ? null : QrdxAgeGateAge.fromJson(age),
+      notice: notice == null ? null : QrdxAgeGateNotice.fromJson(notice),
+      logo: json['logo'] as String?,
+    );
+  }
+
+  /// The age question, or null for none.
+  final QrdxAgeGateAge? age;
+
+  /// A notice the visitor accepts, or null for none.
+  final QrdxAgeGateNotice? notice;
+
+  /// A full https:// link to an image shown at the top, or null for none.
+  final String? logo;
+
+  /// The JSON the API takes.
+  Map<String, Object?> toJson() => {
+        'age': age?.toJson(),
+        'notice': notice?.toJson(),
+        'logo': logo,
+      };
+
+  @override
+  bool operator ==(Object other) =>
+      other is QrdxAgeGate &&
+      other.age == age &&
+      other.notice == notice &&
+      other.logo == logo;
+
+  @override
+  int get hashCode => Object.hash(age, notice, logo);
+
+  @override
+  String toString() => 'QrdxAgeGate(${jsonEncode(toJson())})';
+}
+
+/// An age gate's question.
+class QrdxAgeGateAge {
+  /// A question that lets visitors aged [minimum] or older continue.
+  const QrdxAgeGateAge({
+    required this.minimum,
+    this.answer = yesNo,
+    this.underAgeUrl,
+  });
+
+  /// An age question from the API's JSON.
+  factory QrdxAgeGateAge.fromJson(Map<String, Object?> json) => QrdxAgeGateAge(
+        minimum: (json['minimum']! as num).toInt(),
+        answer: json['answer'] as String? ?? yesNo,
+        underAgeUrl: json['underAgeUrl'] as String?,
+      );
+
+  /// Yes and No buttons.
+  static const yesNo = 'yes-no';
+
+  /// A date of birth, worked out in the visitor's browser and never sent.
+  /// Browsers without JavaScript get the Yes and No buttons.
+  static const birthDate = 'birth-date';
+
+  /// The youngest age that may continue, 13 to 99.
+  final int minimum;
+
+  /// How visitors answer: [yesNo] or [birthDate].
+  final String answer;
+
+  /// Where an under-age visitor goes (https), or null for a "This content
+  /// isn't available" screen.
+  final String? underAgeUrl;
+
+  /// The JSON the API takes.
+  Map<String, Object?> toJson() => {
+        'minimum': minimum,
+        'answer': answer,
+        'underAgeUrl': underAgeUrl,
+      };
+
+  @override
+  bool operator ==(Object other) =>
+      other is QrdxAgeGateAge &&
+      other.minimum == minimum &&
+      other.answer == answer &&
+      other.underAgeUrl == underAgeUrl;
+
+  @override
+  int get hashCode => Object.hash(minimum, answer, underAgeUrl);
+
+  @override
+  String toString() => 'QrdxAgeGateAge(${jsonEncode(toJson())})';
+}
+
+/// A notice the visitor accepts before the code opens.
+class QrdxAgeGateNotice {
+  /// A notice that shows [message].
+  const QrdxAgeGateNotice({
+    required this.message,
+    this.title,
+    this.checkbox,
+    this.continueLabel,
+    this.leave,
+  });
+
+  /// A notice from the API's JSON.
+  factory QrdxAgeGateNotice.fromJson(Map<String, Object?> json) {
+    final checkbox = _map(json['checkbox']);
+    final leave = _map(json['leave']);
+    return QrdxAgeGateNotice(
+      message: json['message']! as String,
+      title: json['title'] as String?,
+      checkbox:
+          checkbox == null ? null : QrdxAgeGateCheckbox.fromJson(checkbox),
+      continueLabel: json['continueLabel'] as String?,
+      leave: leave == null ? null : QrdxAgeGateLeave.fromJson(leave),
+    );
+  }
+
+  /// Plain text (line breaks kept), up to 600 characters.
+  final String message;
+
+  /// Up to 80 characters, or null for "Before you continue".
+  final String? title;
+
+  /// A box the visitor must tick, or null for none.
+  final QrdxAgeGateCheckbox? checkbox;
+
+  /// Up to 30 characters, or null for "Continue".
+  final String? continueLabel;
+
+  /// A second button that sends the visitor elsewhere, or null for none.
+  final QrdxAgeGateLeave? leave;
+
+  /// The JSON the API takes.
+  Map<String, Object?> toJson() => {
+        'title': title,
+        'message': message,
+        'checkbox': checkbox?.toJson(),
+        'continueLabel': continueLabel,
+        'leave': leave?.toJson(),
+      };
+
+  @override
+  bool operator ==(Object other) =>
+      other is QrdxAgeGateNotice &&
+      other.message == message &&
+      other.title == title &&
+      other.checkbox == checkbox &&
+      other.continueLabel == continueLabel &&
+      other.leave == leave;
+
+  @override
+  int get hashCode =>
+      Object.hash(message, title, checkbox, continueLabel, leave);
+
+  @override
+  String toString() => 'QrdxAgeGateNotice(${jsonEncode(toJson())})';
+}
+
+/// A box the visitor must tick before continuing.
+class QrdxAgeGateCheckbox {
+  /// A checkbox; a null [label] shows "I agree".
+  const QrdxAgeGateCheckbox({this.label});
+
+  /// A checkbox from the API's JSON.
+  factory QrdxAgeGateCheckbox.fromJson(Map<String, Object?> json) =>
+      QrdxAgeGateCheckbox(label: json['label'] as String?);
+
+  /// Up to 120 characters, or null for "I agree".
+  final String? label;
+
+  /// The JSON the API takes.
+  Map<String, Object?> toJson() => {'label': label};
+
+  @override
+  bool operator ==(Object other) =>
+      other is QrdxAgeGateCheckbox && other.label == label;
+
+  @override
+  int get hashCode => label.hashCode;
+
+  @override
+  String toString() => 'QrdxAgeGateCheckbox(${jsonEncode(toJson())})';
+}
+
+/// A notice's second button, which sends the visitor to [url].
+class QrdxAgeGateLeave {
+  /// A leave button; a null [label] shows "Leave".
+  const QrdxAgeGateLeave({required this.url, this.label});
+
+  /// A leave button from the API's JSON.
+  factory QrdxAgeGateLeave.fromJson(Map<String, Object?> json) =>
+      QrdxAgeGateLeave(
+        url: json['url']! as String,
+        label: json['label'] as String?,
+      );
+
+  /// Where the button goes (https).
+  final String url;
+
+  /// Up to 30 characters, or null for "Leave".
+  final String? label;
+
+  /// The JSON the API takes.
+  Map<String, Object?> toJson() => {'label': label, 'url': url};
+
+  @override
+  bool operator ==(Object other) =>
+      other is QrdxAgeGateLeave && other.url == url && other.label == label;
+
+  @override
+  int get hashCode => Object.hash(url, label);
+
+  @override
+  String toString() => 'QrdxAgeGateLeave(${jsonEncode(toJson())})';
 }
 
 /// The card chat and social apps show when a code's short link is shared
@@ -227,6 +468,7 @@ class QrdxCodeInput {
     this.domainId,
     this.slug,
     this.linkPreview,
+    this.ageGate,
   });
 
   /// A full http(s) URL, up to 2,048 characters.
@@ -247,6 +489,10 @@ class QrdxCodeInput {
   /// The card chat and social apps show when the short link is shared.
   final QrdxLinkPreview? linkPreview;
 
+  /// A screen before the code opens: an age question, a notice, or both
+  /// (Pro and Business).
+  final QrdxAgeGate? ageGate;
+
   /// The request body.
   Map<String, Object?> toJson() => {
         'destinationUrl': destinationUrl,
@@ -255,6 +501,7 @@ class QrdxCodeInput {
         if (domainId != null) 'domainId': domainId,
         if (slug != null) 'slug': slug,
         if (linkPreview != null) 'linkPreview': linkPreview!.toJson(),
+        if (ageGate != null) 'ageGate': ageGate!.toJson(),
       };
 }
 

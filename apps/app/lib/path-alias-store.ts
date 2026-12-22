@@ -10,7 +10,11 @@ import {
   type PathAliasClaimProblem,
   pathAliasProblem,
 } from "./path-aliases";
-import { type RedirectCode, redirectCodeColumns } from "./redirect/code";
+import {
+  type RedirectCode,
+  redirectCodeColumns,
+  withAgeGateColumn,
+} from "./redirect/code";
 import { findTakenSlugs, isUniqueViolation } from "./slug-claims";
 
 // Reads and writes of link_path_alias (lib/path-aliases.ts has the rules).
@@ -34,14 +38,19 @@ export async function aliasCode(
   domainId: string,
 ): Promise<RedirectCode | null> {
   try {
-    const [row] = await db
-      .select(redirectCodeColumns)
-      .from(linkPathAlias)
-      .innerJoin(qrCode, liveJoin)
-      .where(
-        and(eq(linkPathAlias.domainId, domainId), eq(linkPathAlias.path, path)),
-      )
-      .limit(1);
+    const [row] = await withAgeGateColumn((gate) =>
+      db
+        .select({ ...redirectCodeColumns, ...gate })
+        .from(linkPathAlias)
+        .innerJoin(qrCode, liveJoin)
+        .where(
+          and(
+            eq(linkPathAlias.domainId, domainId),
+            eq(linkPathAlias.path, path),
+          ),
+        )
+        .limit(1),
+    );
     return row ?? null;
   } catch (error) {
     if (noteMissingAliases(error)) return null;

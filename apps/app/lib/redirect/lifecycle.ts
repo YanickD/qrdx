@@ -8,23 +8,27 @@ import cuid from "cuid";
 import { cookies, headers } from "next/headers";
 import { CUSTOM_DOMAIN_HEADER } from "@/app/(app)/dashboard/domains/_lib/hostname";
 import { env } from "@/env";
+import { verifyAgeGatePass } from "@/lib/age-gate/pass";
+import { parseAgeGate } from "@/lib/age-gate/shared";
 import { type ScanPagesIntl, scanPagesIntlFor } from "@/lib/i18n/scan-pages";
 import { getClientIp } from "@/lib/request-guards";
 import { slugWhere } from "@/lib/slug-claims";
-import type { Awaitable, RedirectCode } from "./code";
+import { type Awaitable, type RedirectCode, withAgeGateColumn } from "./code";
 import { escapeHtml, neutralPage } from "./pages";
 
 /**
  * Step 1 of /q/<slug>: may this scan go through right now?
  * Inputs: password_hash, starts_at, expires_at, scan_limit, paused_at,
- * fallback_url (see RedirectCode).
+ * fallback_url, age_gate (see RedirectCode).
  *
  * - "allow": continue to routing.
  * - "gate": the route answers with `gateResponse`. Gate forms POST back to the
  *   same short link (/q/<slug>, or /<slug> on a custom domain); the route runs
  *   this pipeline again for POSTs, `gateResponse` checks the password and
  *   answers with a signed unlock cookie (scoped to the slug, also read by
- *   /p/<slug>) plus a redirect to where the scan was going.
+ *   /p/<slug>) plus a redirect to where the scan was going. The age gate
+ *   (reason "screen", lib/age-gate/screen.ts) posts back the same way, but
+ *   sets no cookie: every scan shows its screen.
  * - "ended": the route redirects to `fallbackUrl`, or shows a neutral page for
  *   `reason` without any QRdx promotion (Never-Hostage Guarantee).
  *
@@ -58,9 +62,15 @@ export function endedReason(
   return null;
 }
 
+/**
+ * Why a code shows a screen first: its password, or its age gate
+ * (lib/age-gate: an age question, a notice, or both).
+ */
+export type GateReason = "password" | "screen";
+
 export type LifecycleResult =
   | { action: "allow" }
-  | { action: "gate"; reason: "password" }
+  | { action: "gate"; reason: GateReason }
   | { action: "ended"; fallbackUrl: string | null; reason: EndedReason };
 
 export type LifecycleCode = Pick<
@@ -74,6 +84,7 @@ export type LifecycleCode = Pick<
   | "scanCount"
   | "pausedAt"
   | "fallbackUrl"
+  | "ageGate"
 >;
 
 /** Columns `enforcePageLifecycle` loads for /p/<slug>. */
@@ -104,8 +115,10 @@ function safeFallback(value: string | null): string | null {
 
 /**
  * The lifecycle rules, in order: paused, not started, expired, scan limit
- * reached, password. `scanSlack` lets a page view through when the scan that
- * opened it was the last one allowed (its count is already stored).
+ * reached, password, age gate. `scanSlack` lets a page view through when the
+ * scan that opened it was the last one allowed (its count is already
+ * stored); `screenPassed` when the visitor already passed the age gate (a
+ * hosted page opened after the screen) or the caller doesn't show it.
  */
 export function lifecycleState(
   code: LifecycleCode,
@@ -113,7 +126,13 @@ export function lifecycleState(
     now = new Date(),
     unlocked = false,
     scanSlack = 0,
-  }: { now?: Date; unlocked?: boolean; scanSlack?: number } = {},
+    screenPassed = false,
+  }: {
+    now?: Date;
+    unlocked?: boolean;
+    scanSlack?: number;
+    screenPassed?: boolean;
+  } = {},
 ): LifecycleResult {
   const ended = (reason: EndedReason): LifecycleResult => ({
     action: "ended",
@@ -127,6 +146,10 @@ export function lifecycleState(
   if (reason) return ended(reason);
   if (code.passwordHash && !unlocked) {
     return { action: "gate", reason: "password" };
+  }
+  // Only a code whose owner set one has anything to parse.
+  if (!screenPassed && code.ageGate && parseAgeGate(code.ageGate)) {
+    return { action: "gate", reason: "screen" };
   }
   return { action: "allow" };
 }
@@ -324,12 +347,19 @@ function isSecureRequest(request: Request): boolean {
   );
 }
 
-/** Response for a gated code: the password form, or its POST being checked. */
+/**
+ * Response for a gated code: the password form, or its POST being checked;
+ * or the age gate's screen, or its answer (lib/age-gate/screen.ts).
+ */
 export async function gateResponse(
   code: RedirectCode,
   request: Request,
-  _reason: "password",
+  reason: GateReason,
 ): Promise<Response> {
+  if (reason === "screen") {
+    const { ageGateResponse } = await import("@/lib/age-gate/screen");
+    return ageGateResponse(code, request);
+  }
   // The form speaks the scanner's language (Accept-Language).
   const intl = await scanPagesIntlFor(request);
   if (request.method !== "POST" || !code.passwordHash) {
@@ -374,10 +404,12 @@ export async function gateResponse(
 /**
  * Verdict for a view of a hosted page's content (reads the unlock cookie).
  * Route handlers that serve page content (vCard, calendar files, ...) should
- * answer 403 unless it is "allow".
+ * answer 403 unless it is "allow". The age gate guards the page view only
+ * (enforcePageLifecycle): files and forms are reached from the page.
  */
 export async function checkPageLifecycle(
   code: LifecycleCode,
+  { screenPassed = true }: { screenPassed?: boolean } = {},
 ): Promise<LifecycleResult> {
   const unlocked = code.passwordHash
     ? verifyUnlockToken(
@@ -385,31 +417,42 @@ export async function checkPageLifecycle(
         (await cookies()).get(unlockCookieName(code.slug))?.value,
       )
     : true;
-  return lifecycleState(code, { unlocked, scanSlack: 1 });
+  return lifecycleState(code, { unlocked, scanSlack: 1, screenPassed });
 }
 
 /**
  * Call before rendering /p/<slug>: lets the page through, or redirects to the
- * owner's fallback URL, or to the short link, which shows the password form or
- * the "ended" page. Pass the loaded code, or its slug to load it; missing
- * codes are left to the page (404).
+ * owner's fallback URL, or to the short link, which shows the password form,
+ * the age gate or the "ended" page. Pass the loaded code, or its slug to load
+ * it; missing codes are left to the page (404). `pass`: the page's `?pass=`,
+ * the age gate's signed pass (lib/age-gate/pass.ts) after its screen.
  */
 export async function enforcePageLifecycle(
   codeOrSlug: LifecycleCode | string,
+  { pass }: { pass?: string | null } = {},
 ): Promise<void> {
   let code: LifecycleCode | undefined;
   if (typeof codeOrSlug === "string") {
-    [code] = await db
-      .select(lifecycleColumns)
-      .from(qrCode)
-      .where(slugWhere(codeOrSlug, (await headers()).get(CUSTOM_DOMAIN_HEADER)))
-      .limit(1);
+    const where = slugWhere(
+      codeOrSlug,
+      (await headers()).get(CUSTOM_DOMAIN_HEADER),
+    );
+    [code] = await withAgeGateColumn((gate) =>
+      db
+        .select({ ...lifecycleColumns, ...gate })
+        .from(qrCode)
+        .where(where)
+        .limit(1),
+    );
   } else {
     code = codeOrSlug;
   }
   if (!code) return;
 
-  const result = await checkPageLifecycle(code);
+  const screenPassed = code.ageGate
+    ? verifyAgeGatePass(code, pass ?? null)
+    : true;
+  const result = await checkPageLifecycle(code, { screenPassed });
   if (result.action === "allow") return;
 
   // Loaded here so the rest of this module also runs outside Next (tests).

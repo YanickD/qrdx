@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 
 namespace Qrdx;
 
@@ -147,4 +148,31 @@ internal sealed class OmittableLinkPreviewJsonConverter : JsonConverter<Omittabl
 
     // Null reaches Read, so a JSON null becomes a set-to-null omittable
     public override bool HandleNull => true;
+}
+
+/// <summary>Writes an <see cref="Omittable{T}"/> of an <see cref="AgeGate"/> as the object or <c>null</c>; unset ones are skipped by their property's <c>JsonIgnore</c>.</summary>
+internal sealed class OmittableAgeGateJsonConverter : JsonConverter<Omittable<AgeGate?>>
+{
+    public override Omittable<AgeGate?> Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+        reader.TokenType == JsonTokenType.Null
+            ? new Omittable<AgeGate?>(null)
+            : new Omittable<AgeGate?>(JsonSerializer.Deserialize(ref reader, TypeInfo(options)));
+
+    public override void Write(Utf8JsonWriter writer, Omittable<AgeGate?> value, JsonSerializerOptions options)
+    {
+        if (value.Value is not { } gate)
+        {
+            writer.WriteNullValue();
+            return;
+        }
+
+        JsonSerializer.Serialize(writer, gate, TypeInfo(options));
+    }
+
+    // Null reaches Read, so a JSON null becomes a set-to-null omittable
+    public override bool HandleNull => true;
+
+    // The gate's own (source-generated) contract, from the options the client serializes with
+    private static JsonTypeInfo<AgeGate> TypeInfo(JsonSerializerOptions options) =>
+        (JsonTypeInfo<AgeGate>)options.GetTypeInfo(typeof(AgeGate));
 }

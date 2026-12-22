@@ -78,6 +78,7 @@ export function linkControlChanges(
     expiresAt: Date | null;
     scanLimit: number | null;
     fallbackUrl: string | null;
+    ageGate?: unknown;
   },
   values: Record<string, unknown>,
 ) {
@@ -98,6 +99,15 @@ export function linkControlChanges(
   if (values.expiresAt !== undefined) {
     before.expiresAt = when(previous.expiresAt);
     after.expiresAt = when(values.expiresAt as Date | null);
+  }
+  if (values.ageGate !== undefined) {
+    // On or off: the owner's words stay in the code's own history.
+    before.ageGate = previous.ageGate ? "On" : "Off";
+    after.ageGate = values.ageGate
+      ? previous.ageGate
+        ? "Changed"
+        : "On"
+      : "Off";
   }
   if (values.scanLimit !== undefined) {
     before.scanLimit = previous.scanLimit;

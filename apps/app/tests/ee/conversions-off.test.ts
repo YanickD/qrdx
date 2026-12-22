@@ -261,6 +261,7 @@ describe("without a valid QRDX_EE_LICENSE", () => {
     expect(app.options.codeOptionsFor("page", offered)).toEqual([
       "password",
       "schedule",
+      "gate",
       "pixels",
     ]);
     // Saved on a hosted page, it isn't named as an option kept for later.

@@ -184,6 +184,46 @@ class OperationsTest < Minitest::Test
     assert_equal({ "linkPreview" => nil }, mock.last.json)
   end
 
+  def test_age_gate_is_read_and_sent
+    assert_nil client.codes.get("cm1").age_gate
+
+    api = {
+      "age" => { "minimum" => 21, "answer" => "birth-date", "underAgeUrl" => nil },
+      "notice" => {
+        "title" => nil, "message" => "Contains alcohol", "checkbox" => { "label" => "I agree" },
+        "continueLabel" => nil, "leave" => { "label" => "Back", "url" => "https://example.com" }
+      },
+      "logo" => "https://example.com/logo.png"
+    }
+    gate = Qrdx::AgeGate.from_api(api)
+
+    assert_equal 21, gate.age.minimum
+    assert_equal "I agree", gate.notice.checkbox.label
+    assert_equal "https://example.com", gate.notice.leave.url
+
+    client.codes.create(
+      destination_url: "https://example.com",
+      age_gate: { age: { minimum: 18, under_age_url: "https://example.com/young" }, notice: nil }
+    )
+
+    assert_equal(
+      { "age" => { "minimum" => 18, "underAgeUrl" => "https://example.com/young" }, "notice" => nil },
+      mock.last.json["ageGate"]
+    )
+
+    client.codes.create_many([{ destination_url: "https://example.com/a", age_gate: gate }])
+
+    assert_equal api, mock.last.json.first["ageGate"]
+
+    client.codes.update("cm1", age_gate: gate)
+
+    assert_equal({ "ageGate" => api }, mock.last.json)
+
+    client.codes.update("cm1", age_gate: nil)
+
+    assert_equal({ "ageGate" => nil }, mock.last.json)
+  end
+
   def test_barcode_options_in_snake_case_or_as_read
     client.barcodes.create(format: "ean13", value: "4006381333931", options: { show_text: false, bar_height_mm: 15 })
 

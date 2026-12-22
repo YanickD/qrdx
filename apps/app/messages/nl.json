@@ -916,6 +916,7 @@
       "checking": "Controleren waar deze link naartoe leidt…",
       "checkingBody": "We volgen doorverwijzingen en controleren het adres. Er wordt niets geopend totdat je kiest.",
       "passwordHidden": "De bestemming blijft verborgen totdat je het wachtwoord van de code invoert.",
+      "gatedHidden": "De bestemming blijft verborgen totdat je de leeftijdsvraag of de melding van de code beantwoordt.",
       "endsUpAt": "Eindigt op",
       "redirects": "{count, plural, one {# doorverwijzing} other {# doorverwijzingen}}",
       "redirectsIncomplete": "{count, plural, one {# doorverwijzing} other {# doorverwijzingen}} (niet tot het einde gevolgd)",
@@ -1005,6 +1006,24 @@
       "waiting": "Wachten op je browser…",
       "opening": "Bedankt. De pagina wordt geopend…",
       "locating": "Je locatie ophalen…"
+    },
+    "ageGate": {
+      "noticeTitle": "Voordat je verdergaat",
+      "ageTitle": "Ben je {age, number} jaar of ouder?",
+      "ageIntro": "Je moet {age, number} jaar of ouder zijn om dit te openen.",
+      "question": "Ben je {age, number} jaar of ouder?",
+      "yes": "Ja, ik ben {age, number} jaar of ouder",
+      "no": "Nee",
+      "birthDate": "Geboortedatum",
+      "birthDateHint": "Je leeftijd wordt op dit apparaat berekend. Je geboortedatum wordt niet verzonden of opgeslagen.",
+      "birthDateInvalid": "Vul je geboortedatum in.",
+      "continue": "Doorgaan",
+      "leave": "Verlaten",
+      "agree": "Ik ga akkoord",
+      "agreeMissing": "Vink het vakje aan om door te gaan.",
+      "tooManyAttempts": "Te veel pogingen. Wacht een minuut en probeer het opnieuw.",
+      "unavailableTitle": "Deze inhoud is niet beschikbaar",
+      "unavailableMessage": "De eigenaar van deze QR-code bepaalt wie hem kan openen."
     },
     "hosted": {
       "notFoundTitle": "Pagina niet gevonden",
@@ -6518,7 +6537,8 @@
             "hasPassword": "Wachtwoord",
             "routing": "Routeringsregels",
             "utm": "UTM-parameters",
-            "pixels": "Trackingpixels"
+            "pixels": "Trackingpixels",
+            "ageGate": "Leeftijdscheck"
           },
           "empty": {
             "title": "geen titel",
@@ -6952,6 +6972,11 @@
               "label": "Planning",
               "blurb": "Start- en einddatum",
               "summary": "Met een planning zet je de code aan en uit op de datums die je kiest."
+            },
+            "gate": {
+              "label": "Leeftijdscheck",
+              "blurb": "Leeftijdscheck of melding",
+              "summary": "Een leeftijdscheck vraagt bezoekers naar hun leeftijd, of om een melding te accepteren, voordat de code opent."
             },
             "pixels": {
               "label": "Pixels",
@@ -7701,6 +7726,72 @@
           "noPreviewDescription": "Apps tonen de eigen titel, beschrijving en afbeelding van de bestemming.",
           "peopleStillGoStraight": "Alleen de previewbots van de apps zien deze kaart. Mensen die op de link tikken of hem scannen gaan nog steeds direct naar de bestemming en hun bezoeken worden geteld zoals voorheen; die van de bots niet.",
           "appsKeepCards": "Elke app bewaart de kaart die ze heeft opgehaald een tijdje, dus een wijziging kan uren duren voordat ze zichtbaar is in links die eerder zijn gedeeld. De kaart van een code met wachtwoord laat nooit zien waar de code naartoe gaat; gepauzeerde of beëindigde codes tonen geen kaart."
+        },
+        "ageGateCard": {
+          "title": "Leeftijdscheck",
+          "shown": "Getoond",
+          "shownHint": "Scans die het scherm zagen",
+          "passed": "Geslaagd",
+          "passedHint": "Gingen door naar de bestemming",
+          "declined": "Geweigerd",
+          "declinedHint": "Te jong, of liepen weg",
+          "privacy": "Alleen deze aantallen worden bewaard: geen antwoorden, geboortedatums of bezoekersgegevens. Bots worden niet meegeteld."
+        },
+        "ageGatePanel": {
+          "title": "Leeftijdscheck",
+          "description": "Eén scherm voordat de code opent: een leeftijdsvraag, een melding om te accepteren, of allebei. Elke scan toont het; er wordt niets opgeslagen in de browser van de bezoeker.",
+          "onPlan": "De leeftijdscheck zit in {plan}.",
+          "onPaidPlan": "De leeftijdscheck zit in betaalde abonnementen.",
+          "keepsWorking": "Je huidige check blijft werken.",
+          "age": "Vraag naar leeftijd",
+          "ageDescription": "Bezoekers bevestigen dat ze oud genoeg zijn voordat ze doorgaan.",
+          "minimum": "Minimumleeftijd",
+          "minimumHint": "18, 21 of een willekeurig geheel getal van {min, number} tot {max, number}.",
+          "agePlus": "{age, number}+",
+          "answer": "Hoe ze antwoorden",
+          "yesNo": "Ja of nee",
+          "birthDate": "Geboortedatum",
+          "yesNoHint": "Twee knoppen: \"Ja, ik ben 18 of ouder\" en \"Nee\".",
+          "birthDateHint": "De leeftijd wordt in de browser berekend; de datum wordt niet verstuurd of opgeslagen. Browsers zonder JavaScript krijgen Ja of Nee.",
+          "underAge": "Link voor minderjarigen",
+          "underAgeHint": "Waar mensen onder de minimumleeftijd heen gaan (https://). Leeg: een eenvoudig scherm met \"Deze inhoud is niet beschikbaar\".",
+          "notice": "Toon een melding",
+          "noticeDescription": "Je eigen woorden, die bezoekers accepteren voordat ze doorgaan.",
+          "noticeTitle": "Titel",
+          "message": "Melding",
+          "messageHint": "Platte tekst, maximaal {max, number} tekens. Regeleinden blijven behouden.",
+          "checkbox": "Vraag om een vakje aan te vinken",
+          "checkboxDescription": "Ze kunnen pas verder als ze het aanvinken.",
+          "checkboxLabel": "Label van selectievakje",
+          "continueLabel": "Knop Doorgaan",
+          "leave": "Voeg een verlaatknop toe",
+          "leaveDescription": "Een tweede knop die bezoekers ergens anders naartoe stuurt.",
+          "leaveLabel": "Label van verlaatknop",
+          "leaveUrl": "Link van verlaatknop",
+          "logo": "Logo",
+          "logoHint": "Een afbeelding bovenaan het scherm: een volledige https://-link, of upload er een (die komt in de bestanden van je workspace, met dezelfde limieten voor grootte en type).",
+          "upload": "Uploaden",
+          "limits": "De leeftijdsvraag is een zelfverklaring, geen leeftijds- of identiteitscontrole, en zorgt er op zichzelf niet voor dat een code aan een wet of platformregel voldoet. Alleen aantallen worden bewaard: getoond, geslaagd en geweigerd.",
+          "remove": "Poort verwijderen",
+          "save": "Poort opslaan",
+          "saving": "Opslaan…",
+          "saved": "Leeftijdspoort opgeslagen",
+          "savedHeld": "Opgeslagen. De code wordt vastgehouden voor een veiligheidscontrole van de nieuwe link.",
+          "preview": {
+            "caption": "Op een telefoon",
+            "noticeTitle": "Voordat je doorgaat",
+            "ageTitle": "Ben je {age, number} jaar of ouder?",
+            "ageIntro": "Je moet {age, number} jaar of ouder zijn om dit te openen.",
+            "question": "Ben je {age, number} jaar of ouder?",
+            "yes": "Ja, ik ben {age, number} jaar of ouder",
+            "no": "Nee",
+            "continue": "Doorgaan",
+            "leave": "Verlaten",
+            "agree": "Akkoord",
+            "birthDate": "Geboortedatum",
+            "datePlaceholder": "dd / mm / jjjj",
+            "messagePlaceholder": "Hier verschijnt je melding."
+          }
         }
       },
       "files": {

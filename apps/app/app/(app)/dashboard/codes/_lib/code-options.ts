@@ -20,6 +20,7 @@ export const CODE_OPTION_IDS = [
   "ab",
   "password",
   "schedule",
+  "gate",
   "pixels",
   "conversions",
 ] as const;
@@ -46,6 +47,7 @@ export const CODE_OPTION_LIMITS: Record<CodeOptionId, CodeOptionLimit> = {
   ab: "routing",
   password: "linkControls",
   schedule: "linkControls",
+  gate: "linkControls",
   pixels: "pixels",
   conversions: "conversions",
 };
@@ -60,6 +62,7 @@ export const CODE_OPTION_ANCHORS: Record<CodeOptionId, string> = {
   ab: "routing",
   password: "access",
   schedule: "access",
+  gate: "gate",
   pixels: "tracking",
   conversions: "tracking",
 };
@@ -106,6 +109,12 @@ export const CODE_OPTION_COPY: Record<CodeOptionId, CodeOptionCopy> = {
     label: "Schedule",
     blurb: "Start and end dates",
     summary: "A schedule turns the code on and off on the dates you pick.",
+  },
+  gate: {
+    label: "Age gate",
+    blurb: "Age check or notice",
+    summary:
+      "An age gate asks visitors their age, or to accept a notice, before the code opens.",
   },
   pixels: {
     label: "Pixels",
@@ -162,8 +171,8 @@ export function codeOptionsFor(
 ): CodeOptionId[] {
   const options: CodeOptionId[] =
     kind === "page"
-      ? ["password", "schedule", "pixels"]
-      : ["utm", "routing", "ab", "password", "schedule", "conversions"];
+      ? ["password", "schedule", "gate", "pixels"]
+      : ["utm", "routing", "ab", "password", "schedule", "gate", "conversions"];
   return options.filter((id) => isCodeOptionOffered(id, offered));
 }
 
@@ -257,6 +266,8 @@ export interface CodeOptionState {
 
 export interface CodeLifecycleState {
   hasPassword: boolean;
+  /** The age gate (lib/age-gate); null or missing = none */
+  ageGate?: unknown;
   startsAt: string | null;
   expiresAt: string | null;
 }
@@ -287,6 +298,7 @@ export function codeOptionStatus(
     ab: rules.some((rule) => rule.action.type === "split"),
     password: Boolean(lifecycle?.hasPassword),
     schedule: Boolean(lifecycle?.startsAt || lifecycle?.expiresAt),
+    gate: Boolean(lifecycle?.ageGate),
     pixels: Boolean(pixels && PIXEL_IDS.some((id) => pixels[id])),
     conversions: Boolean(pixels?.conversions),
   };

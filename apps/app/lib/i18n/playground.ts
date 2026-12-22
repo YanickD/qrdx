@@ -14,6 +14,7 @@ export const CODE_BUILDER_NAMESPACES = [
   "codeBuilder",
   "app.dashboard.codes.newCodeDialog",
   "app.dashboard.codes.codeOptions",
+  "app.dashboard.codes.ageGatePanel",
   "app.dashboard.codes.codeQr",
   "app.dashboard.codes.domainPicker",
   "app.dashboard.codes.lifecyclePanelForm",

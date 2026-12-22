@@ -916,6 +916,7 @@
       "checking": "正在检查此链接的去向…",
       "checkingBody": "正在跟踪重定向并检查地址。在你做出选择之前，不会打开任何内容。",
       "passwordHidden": "输入该二维码的密码后，才会显示目标地址。",
+      "gatedHidden": "在你回答该二维码的年龄提问或确认提示之前，目标地址将保持隐藏。",
       "endsUpAt": "最终跳转到",
       "redirects": "{count, plural, one {# 次重定向} other {# 次重定向}}",
       "redirectsIncomplete": "{count, plural, one {# 次重定向} other {# 次重定向}}（未跟踪到最后）",
@@ -1005,6 +1006,24 @@
       "waiting": "正在等待浏览器响应…",
       "opening": "谢谢，正在打开页面…",
       "locating": "正在获取您的位置…"
+    },
+    "ageGate": {
+      "noticeTitle": "继续之前",
+      "ageTitle": "您已年满 {age, number} 岁吗？",
+      "ageIntro": "您需要年满 {age, number} 岁才能打开此内容。",
+      "question": "您已年满 {age, number} 岁吗？",
+      "yes": "是，我已年满 {age, number} 岁",
+      "no": "否",
+      "birthDate": "出生日期",
+      "birthDateHint": "您的年龄在此设备上计算，出生日期不会被发送或保存。",
+      "birthDateInvalid": "请输入您的出生日期。",
+      "continue": "继续",
+      "leave": "离开",
+      "agree": "我同意",
+      "agreeMissing": "请勾选复选框后继续。",
+      "tooManyAttempts": "尝试次数过多，请等待一分钟后重试。",
+      "unavailableTitle": "此内容暂不可用",
+      "unavailableMessage": "此二维码的所有者限制了可打开它的人群。"
     },
     "hosted": {
       "notFoundTitle": "页面不存在",
@@ -6518,7 +6537,8 @@
             "hasPassword": "密码",
             "routing": "跳转规则",
             "utm": "UTM 参数",
-            "pixels": "跟踪像素"
+            "pixels": "跟踪像素",
+            "ageGate": "年龄验证"
           },
           "empty": {
             "title": "无标题",
@@ -6952,6 +6972,11 @@
               "label": "计划",
               "blurb": "开始和结束日期",
               "summary": "计划会在你选定的日期自动启用和停用二维码。"
+            },
+            "gate": {
+              "label": "年龄验证",
+              "blurb": "年龄核验或提示",
+              "summary": "年龄验证会在二维码打开之前，询问访客的年龄，或请访客接受一项提示。"
             },
             "pixels": {
               "label": "像素",
@@ -7701,6 +7726,72 @@
           "noPreviewDescription": "应用会显示目标页面自带的标题、描述和图片。",
           "peopleStillGoStraight": "只有各应用的预览机器人会看到这张卡片。点按或扫描链接的用户仍会直接前往目标地址，其访问照常计入统计；机器人的访问则不计入。",
           "appsKeepCards": "各应用会将抓取到的卡片保留一段时间，因此修改后，之前分享的链接可能需要数小时才会更新。受密码保护的二维码，其卡片不会显示目标地址；已暂停或已结束的二维码不显示卡片。"
+        },
+        "ageGateCard": {
+          "title": "年龄验证",
+          "shown": "展示次数",
+          "shownHint": "看到该页面的扫描次数",
+          "passed": "已通过",
+          "passedHint": "继续前往目标页面",
+          "declined": "已拒绝",
+          "declinedHint": "未满年龄，或选择离开",
+          "privacy": "仅保留这些计数：不保存答案、出生日期或访客信息。机器人不计入。"
+        },
+        "ageGatePanel": {
+          "title": "年龄验证",
+          "description": "在二维码打开之前显示一个页面：年龄问题、需要接受的提示，或两者兼有。每次扫描都会显示；不会在访客的浏览器中存储任何内容。",
+          "onPlan": "年龄验证包含在 {plan} 中。",
+          "onPaidPlan": "年龄验证包含在付费方案中。",
+          "keepsWorking": "您当前的验证页仍可继续使用。",
+          "age": "询问年龄",
+          "ageDescription": "访客需先确认已达到规定年龄，才能继续。",
+          "minimum": "最低年龄",
+          "minimumHint": "18、21，或 {min, number} 到 {max, number} 之间的任意整数。",
+          "agePlus": "{age, number}+",
+          "answer": "回答方式",
+          "yesNo": "是或否",
+          "birthDate": "出生日期",
+          "yesNoHint": "两个按钮：“是，我已年满 18 岁”和“否”。",
+          "birthDateHint": "年龄在访客的浏览器中计算；出生日期不会被发送或存储。未启用 JavaScript 的浏览器将显示“是”或“否”。",
+          "underAge": "未成年跳转链接",
+          "underAgeHint": "未达到年龄的访客将前往的地址（https://）。留空：显示默认的“此内容不可用”页面。",
+          "notice": "显示提示",
+          "noticeDescription": "由你自己撰写的文字，访客需先接受后才能继续。",
+          "noticeTitle": "标题",
+          "message": "提示内容",
+          "messageHint": "纯文本，最多 {max, number} 个字符。换行会保留。",
+          "checkbox": "要求访客勾选复选框",
+          "checkboxDescription": "勾选之前，访客无法继续。",
+          "checkboxLabel": "复选框文字",
+          "continueLabel": "继续按钮文字",
+          "leave": "添加离开按钮",
+          "leaveDescription": "第二个按钮，可将访客带往其他页面。",
+          "leaveLabel": "离开按钮文字",
+          "leaveUrl": "离开按钮链接",
+          "logo": "Logo",
+          "logoHint": "显示在屏幕顶部的图片：填写完整的 https:// 链接，或上传一张（图片会存入你工作区的文件，大小和类型限制相同）。",
+          "upload": "上传",
+          "limits": "年龄提问仅为访客自行声明，并非年龄或身份验证，也不能单凭它让二维码符合任何法律或平台规则。系统只记录次数：已显示、已通过和已拒绝。",
+          "remove": "移除验证页",
+          "save": "保存验证页",
+          "saving": "正在保存…",
+          "saved": "年龄验证页已保存",
+          "savedHeld": "已保存。该二维码因新链接需要安全审核而被暂时扣留。",
+          "preview": {
+            "caption": "手机上的效果",
+            "noticeTitle": "继续之前",
+            "ageTitle": "你已满 {age, number} 岁吗？",
+            "ageIntro": "你需要年满 {age, number} 岁才能打开此内容。",
+            "question": "你已满 {age, number} 岁吗？",
+            "yes": "是，我已满 {age, number} 岁",
+            "no": "否",
+            "continue": "继续",
+            "leave": "离开",
+            "agree": "我同意",
+            "birthDate": "出生日期",
+            "datePlaceholder": "日 / 月 / 年",
+            "messagePlaceholder": "您的提示将显示在此处。"
+          }
         }
       },
       "files": {

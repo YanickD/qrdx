@@ -1319,6 +1319,7 @@
       "checking": "Checking where this link goes…",
       "checkingBody": "Following redirects and checking the address. Nothing opens until you choose.",
       "passwordHidden": "The destination is hidden until you enter the code's password.",
+      "gatedHidden": "The destination is hidden until you answer the code's age question or notice.",
       "endsUpAt": "Ends up at",
       "redirects": "{count, plural, one {# redirect} other {# redirects}}",
       "redirectsIncomplete": "{count, plural, one {# redirect} other {# redirects}} (not followed to the end)",
@@ -1408,6 +1409,24 @@
       "waiting": "Waiting for your browser…",
       "opening": "Thanks. Opening the page…",
       "locating": "Getting your location…"
+    },
+    "ageGate": {
+      "noticeTitle": "Before you continue",
+      "ageTitle": "Are you {age, number} or older?",
+      "ageIntro": "You need to be {age, number} or older to open this.",
+      "question": "Are you {age, number} or older?",
+      "yes": "Yes, I'm {age, number} or older",
+      "no": "No",
+      "birthDate": "Date of birth",
+      "birthDateHint": "Your age is worked out on this device. Your date of birth isn't sent or saved.",
+      "birthDateInvalid": "Enter your date of birth.",
+      "continue": "Continue",
+      "leave": "Leave",
+      "agree": "I agree",
+      "agreeMissing": "Tick the box to continue.",
+      "tooManyAttempts": "Too many attempts. Please wait a minute and try again.",
+      "unavailableTitle": "This content isn't available",
+      "unavailableMessage": "The owner of this QR code limits who can open it."
     },
     "hosted": {
       "notFoundTitle": "Page not found",
@@ -6922,7 +6941,8 @@
             "hasPassword": "Password",
             "routing": "Routing rules",
             "utm": "UTM parameters",
-            "pixels": "Tracking pixels"
+            "pixels": "Tracking pixels",
+            "ageGate": "Age gate"
           },
           "empty": {
             "title": "no title",
@@ -7356,6 +7376,11 @@
               "label": "Schedule",
               "blurb": "Start and end dates",
               "summary": "A schedule turns the code on and off on the dates you pick."
+            },
+            "gate": {
+              "label": "Age gate",
+              "blurb": "Age check or notice",
+              "summary": "An age gate asks visitors their age, or to accept a notice, before the code opens."
             },
             "pixels": {
               "label": "Pixels",
@@ -8105,6 +8130,72 @@
           "noPreviewDescription": "Apps show the destination's own title, description and image.",
           "peopleStillGoStraight": "Only the apps' preview bots see this card. People who tap or scan the link still go straight to where it goes, and their visits are counted as before; the bots' visits aren't.",
           "appsKeepCards": "Each app keeps the card it fetched for a while, so a change can take hours to show in links shared before it. A password-protected code's card never shows where it goes; paused or ended codes show no card."
+        },
+        "ageGateCard": {
+          "title": "Age gate",
+          "shown": "Shown",
+          "shownHint": "Scans that saw the screen",
+          "passed": "Passed",
+          "passedHint": "Went on to the destination",
+          "declined": "Declined",
+          "declinedHint": "Under age, or chose to leave",
+          "privacy": "Only these counts are kept: no answers, birth dates or visitor details. Bots aren't counted."
+        },
+        "ageGatePanel": {
+          "title": "Age gate",
+          "description": "One screen before the code opens: an age question, a notice to accept, or both. Every scan shows it; nothing is stored in the visitor's browser.",
+          "onPlan": "The age gate is on {plan}.",
+          "onPaidPlan": "The age gate is on paid plans.",
+          "keepsWorking": "Your current gate keeps working.",
+          "age": "Ask their age",
+          "ageDescription": "Visitors confirm they're old enough before they continue.",
+          "minimum": "Minimum age",
+          "minimumHint": "18, 21, or any whole number from {min, number} to {max, number}.",
+          "agePlus": "{age, number}+",
+          "answer": "How they answer",
+          "yesNo": "Yes or No",
+          "birthDate": "Date of birth",
+          "yesNoHint": "Two buttons: \"Yes, I'm 18 or older\" and \"No\".",
+          "birthDateHint": "Their age is worked out in their browser; the date isn't sent or stored. Browsers without JavaScript get Yes or No.",
+          "underAge": "Under-age link",
+          "underAgeHint": "Where people under the age go (https://). Empty: a plain \"This content isn't available\" screen.",
+          "notice": "Show a notice",
+          "noticeDescription": "Your own words, which visitors accept before they continue.",
+          "noticeTitle": "Title",
+          "message": "Notice",
+          "messageHint": "Plain text, up to {max, number} characters. Line breaks are kept.",
+          "checkbox": "Ask them to tick a box",
+          "checkboxDescription": "They can't continue until they tick it.",
+          "checkboxLabel": "Checkbox label",
+          "continueLabel": "Continue button",
+          "leave": "Add a leave button",
+          "leaveDescription": "A second button that sends visitors elsewhere.",
+          "leaveLabel": "Leave button label",
+          "leaveUrl": "Leave button link",
+          "logo": "Logo",
+          "logoHint": "An image shown at the top of the screen: a full https:// link, or upload one (it goes in your workspace's files, with the same size and type limits).",
+          "upload": "Upload",
+          "limits": "The age question is a self-declaration, not age or ID verification, and it doesn't by itself make a code meet any law or platform rule. Only counts are kept: shown, passed and declined.",
+          "remove": "Remove gate",
+          "save": "Save gate",
+          "saving": "Saving…",
+          "saved": "Age gate saved",
+          "savedHeld": "Saved. The code is held for a safety review of its new link.",
+          "preview": {
+            "caption": "On a phone",
+            "noticeTitle": "Before you continue",
+            "ageTitle": "Are you {age, number} or older?",
+            "ageIntro": "You need to be {age, number} or older to open this.",
+            "question": "Are you {age, number} or older?",
+            "yes": "Yes, I'm {age, number} or older",
+            "no": "No",
+            "continue": "Continue",
+            "leave": "Leave",
+            "agree": "I agree",
+            "birthDate": "Date of birth",
+            "datePlaceholder": "dd / mm / yyyy",
+            "messagePlaceholder": "Your notice appears here."
+          }
         }
       },
       "files": {

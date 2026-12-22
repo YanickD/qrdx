@@ -37,6 +37,9 @@ type Code struct {
 	// LinkPreview is the card chat and social apps show when the short link
 	// is shared; nil when the code has none.
 	LinkPreview *LinkPreview `json:"linkPreview"`
+	// AgeGate is the screen shown before the code opens; nil when it has
+	// none.
+	AgeGate *AgeGate `json:"ageGate"`
 	// Frozen codes are over the plan's limit and don't redirect.
 	Frozen bool `json:"frozen"`
 }
@@ -77,6 +80,8 @@ type CodeInput struct {
 	Slug string `json:"slug,omitempty"`
 	// LinkPreview sets the card chat and social apps show for the short link.
 	LinkPreview *LinkPreview `json:"linkPreview,omitempty"`
+	// AgeGate adds a screen before the code opens (Pro and Business).
+	AgeGate *AgeGate `json:"ageGate,omitempty"`
 }
 
 // LinkPreview is the card chat and social apps show when a code's short
@@ -112,6 +117,76 @@ type CodeUpdate struct {
 	PreciseLocation *bool     `json:"preciseLocation,omitempty"`
 	// LinkPreview: [Set] a new card, or [Clear] it.
 	LinkPreview Nullable[LinkPreview] `json:"linkPreview,omitzero"`
+	// AgeGate: [Set] a new gate (Pro and Business), or [Clear] it.
+	AgeGate Nullable[AgeGate] `json:"ageGate,omitzero"`
+}
+
+// AgeGate is a screen shown before a code opens: a question about the
+// visitor's age, a notice they accept, or both. Visitors answer for
+// themselves: it isn't an ID check. A gate with neither part is stored as
+// none.
+type AgeGate struct {
+	// Age asks the visitor's age; nil for none.
+	Age *AgeGateAge `json:"age"`
+	// Notice is a notice the visitor accepts; nil for none.
+	Notice *AgeGateNotice `json:"notice"`
+	// Logo is an https link to an image shown at the top; nil for none.
+	Logo *string `json:"logo"`
+}
+
+// AgeGateAge is an age gate's question.
+type AgeGateAge struct {
+	// Minimum is the youngest age that may continue, 13 to 99.
+	Minimum int `json:"minimum"`
+	// Answer is how visitors answer: [AnswerYesNo] (the default) or
+	// [AnswerBirthDate].
+	Answer AgeGateAnswer `json:"answer,omitempty"`
+	// UnderAgeURL is where an under-age visitor goes (https); nil shows a
+	// "This content isn't available" screen.
+	UnderAgeURL *string `json:"underAgeUrl"`
+}
+
+// AgeGateAnswer is how visitors answer an age gate's question.
+type AgeGateAnswer string
+
+// The ways to answer an age gate.
+const (
+	// AnswerYesNo: Yes and No buttons.
+	AnswerYesNo AgeGateAnswer = "yes-no"
+	// AnswerBirthDate: a date of birth, worked out in the visitor's browser
+	// and never sent. Browsers without JavaScript get the Yes and No
+	// buttons.
+	AnswerBirthDate AgeGateAnswer = "birth-date"
+)
+
+// AgeGateNotice is a notice the visitor accepts before the code opens.
+type AgeGateNotice struct {
+	// Title is up to 80 characters; nil for "Before you continue" in the
+	// visitor's language.
+	Title *string `json:"title"`
+	// Message is plain text (line breaks kept), up to 600 characters.
+	Message string `json:"message"`
+	// Checkbox is a box the visitor must tick; nil for none.
+	Checkbox *AgeGateCheckbox `json:"checkbox"`
+	// ContinueLabel is up to 30 characters; nil for "Continue".
+	ContinueLabel *string `json:"continueLabel"`
+	// Leave is a second button that sends the visitor elsewhere; nil for
+	// none.
+	Leave *AgeGateLeave `json:"leave"`
+}
+
+// AgeGateCheckbox is a box the visitor must tick before continuing.
+type AgeGateCheckbox struct {
+	// Label is up to 120 characters; nil for "I agree".
+	Label *string `json:"label"`
+}
+
+// AgeGateLeave is a notice's second button.
+type AgeGateLeave struct {
+	// Label is up to 30 characters; nil for "Leave".
+	Label *string `json:"label"`
+	// URL is where the button goes (https).
+	URL string `json:"url"`
 }
 
 // CodePage is a hosted page to create for a code.

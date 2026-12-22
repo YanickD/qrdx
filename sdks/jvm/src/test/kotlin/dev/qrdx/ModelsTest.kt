@@ -39,6 +39,15 @@ class ModelsTest {
             CodeSummary.serializer().descriptor to "/components/schemas/CodeSummary",
             CodeDomain.serializer().descriptor to "/components/schemas/Code/properties/domain/anyOf/0",
             LinkPreview.serializer().descriptor to "/components/schemas/Code/properties/linkPreview/anyOf/0",
+            AgeGate.serializer().descriptor to "/components/schemas/Code/properties/ageGate/anyOf/0",
+            AgeGateAge.serializer().descriptor to
+                "/components/schemas/Code/properties/ageGate/anyOf/0/properties/age/anyOf/0",
+            AgeGateNotice.serializer().descriptor to
+                "/components/schemas/Code/properties/ageGate/anyOf/0/properties/notice/anyOf/0",
+            AgeGateCheckbox.serializer().descriptor to
+                "/components/schemas/Code/properties/ageGate/anyOf/0/properties/notice/anyOf/0/properties/checkbox/anyOf/0",
+            AgeGateLeave.serializer().descriptor to
+                "/components/schemas/Code/properties/ageGate/anyOf/0/properties/notice/anyOf/0/properties/leave/anyOf/0",
             Deleted.serializer().descriptor to responseSchema("deleteCode", "200", "properties", "data"),
             BarcodeDeleted.serializer().descriptor to responseSchema("deleteBarcode", "200", "properties", "data"),
             ScanAnalytics.serializer().descriptor to "/components/schemas/ScanAnalytics",
@@ -199,8 +208,52 @@ class ModelsTest {
             }
 
         val preview = LinkPreview("Spring menu", "Seasonal dishes", "https://example.com/card.png")
-        val code = CodeInput("https://example.com", "Menu", style, "dom_1", "menu", preview).toJson()
+        val gate =
+            AgeGate(
+                AgeGateAge(18, AgeGateAge.BIRTH_DATE, "https://example.com/young"),
+                AgeGateNotice("Contains alcohol", "Notice", AgeGateCheckbox("I agree"), "Go on", AgeGateLeave("https://example.com", "Back")),
+                "https://example.com/logo.png",
+            )
+        val code = CodeInput("https://example.com", "Menu", style, "dom_1", "menu", preview, gate).toJson()
         assertEquals(body("createCodes"), code.keys)
+
+        // The gate and each of its parts send every field their input schema has
+        fun gateSchema(vararg path: String): Set<String> {
+            var node =
+                Spec.resolve(schema("/components/schemas/CodeInput/properties/ageGate").getValue("anyOf").jsonArray[0].jsonObject, "").first
+            for (name in path) {
+                node =
+                    node
+                        .getValue("properties")
+                        .jsonObject
+                        .getValue(name)
+                        .jsonObject
+                        .getValue("anyOf")
+                        .jsonArray[0]
+                        .jsonObject
+            }
+            return node.getValue("properties").jsonObject.keys
+        }
+        val gateJson = gate.toJson()
+        assertEquals(gateSchema(), gateJson.keys)
+        assertEquals(gateSchema("age"), gateJson.getValue("age").jsonObject.keys)
+        assertEquals(gateSchema("notice"), gateJson.getValue("notice").jsonObject.keys)
+        assertEquals(
+            gateSchema("notice", "checkbox"),
+            gateJson
+                .getValue("notice")
+                .jsonObject
+                .getValue("checkbox")
+                .jsonObject.keys,
+        )
+        assertEquals(
+            gateSchema("notice", "leave"),
+            gateJson
+                .getValue("notice")
+                .jsonObject
+                .getValue("leave")
+                .jsonObject.keys,
+        )
         val previewSchema =
             Spec
                 .resolve(
@@ -220,6 +273,7 @@ class ModelsTest {
                 .domainId("d")
                 .slug("s")
                 .linkPreview(preview)
+                .ageGate(gate)
                 .archived(true)
                 .kind("page")
                 .pageId("p")

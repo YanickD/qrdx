@@ -8,6 +8,7 @@
     "---Dynamic QR codes---",
     "../dynamic-qr-codes",
     "../code-controls",
+    "../age-gate",
     "../code-health",
     "../smart-routing",
     "../precise-location",

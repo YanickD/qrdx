@@ -1,0 +1,67 @@
+---
+title: Age gate
+description: Ask visitors their age, or have them accept a notice, before a dynamic QR code opens.
+---
+
+An age gate is a screen that comes up before a [dynamic QR code](/docs/dynamic-qr-codes) opens. It can ask the visitor's age, show a notice they accept, or both. Use it for codes on drinks, tobacco or adult products, and for content that needs a warning first.
+
+<Callout type="warn" title="Visitors answer for themselves">
+  An age gate asks; it doesn't check. Anyone can tap **Yes** or type a different birthday, and nothing is compared with an ID. It doesn't make a code meet any law or platform rule on its own: what you need depends on where you sell and what you show, so check that yourself.
+</Callout>
+
+## Set one up
+
+Open the code in the dashboard and choose **Age gate** among its options. Turn on one part or both, then **Save gate**. The panel draws the screen as you type, so you can check your words before saving. **Remove gate** takes it away; the code opens straight away again.
+
+### Age question
+
+- **Minimum age**: 18+, 21+, or any whole number from 13 to 99.
+- **How visitors answer**: **Yes or No** buttons ("Yes, I'm 18 or older" and "No"), or **Date of birth**. A date of birth is worked out on the visitor's phone and only the result is sent: QRdx never receives or stores the date. Browsers with JavaScript turned off get the Yes and No buttons instead.
+- **Under-age link**: where someone who's too young goes, such as your homepage. Leave it empty and they see a plain "This content isn't available" page.
+
+### Notice
+
+- **Title**: up to 80 characters. Empty, the screen says "Before you continue".
+- **Message**: the notice, up to 600 characters of plain text. Line breaks are kept; links and formatting aren't.
+- **Checkbox**: a box the visitor must tick before going on, with your own label (up to 120 characters) or "I agree".
+- **Continue label**: your own words for the button, up to 30 characters.
+- **Leave button**: a second button, with your own label, that sends the visitor to a link you choose.
+
+With both parts on, the screen shows your notice and then the age question.
+
+### Logo
+
+An image at the top of the screen: a full `https://` link to a public image, or **Upload** one into your workspace's [files](/docs/files) (the same size and type limits apply). It's loaded by the visitor's browser without sending which page it's on.
+
+## What visitors see
+
+The gate comes after the other [code controls](/docs/code-controls): a paused, scheduled, ended or over-limit code shows that first, and a password-protected code asks for the password before the gate. Your own words appear as you typed them; the rest of the screen is in the visitor's language.
+
+- **Every scan asks again.** QRdx sets no cookies and remembers nothing about the visitor, so the next scan shows the gate again.
+- **Hosted pages** (menus, link pages, forms and the other [pages](/docs/forms-and-pages)) open with a pass that lasts 30 minutes, so a reload doesn't ask again. After that, or opened without the pass, the page sends visitors back through the gate.
+- **Link previews.** Chat and social apps get your [link preview](/docs/link-previews) card when the code has one, and the gate page when it doesn't. They never see where the code goes.
+- **Repeated answers** from one visitor are slowed down, like password guesses.
+
+The gate works on every address a code has: its short link, a [custom domain](/docs/custom-domains), old links added as path aliases and GS1 Digital Link addresses.
+
+## What's counted
+
+The code's **Analytics** tab gets an **Age gate** card with three numbers for the period you're looking at:
+
+- **Shown**: scans that got the gate. A scan is counted the way your scan analytics count it (bots and link previews aren't, and repeat scans within a minute count once).
+- **Passed**: visitors who answered Yes, entered an old enough date of birth or accepted the notice.
+- **Declined**: visitors who answered No, entered a date of birth under the minimum or chose the leave button.
+
+Answers and dates of birth aren't stored, only these daily counts. They're in your [account export](/docs/help/account-and-billing/export-your-data) too.
+
+## Through the API
+
+`ageGate` on [create](/docs/developers/api/create-codes) and [update](/docs/developers/api/update-code) sets the gate; `null` removes it, and a gate with neither an age question nor a notice is stored as none. Every code the API returns has `ageGate`, `null` when it has none. The [SDKs](/docs/developers) have it too.
+
+## Limits and plans
+
+- Setting or changing an age gate needs Pro or Business. You can remove it on any plan.
+- A downgrade never removes a gate: it keeps working as set.
+- On a hosted page, the gate covers opening the page. Files the page links to, such as a contact card or a calendar file, open for anyone who has their link.
+- A code frozen over the Free plan's limit can't be changed, its gate included, until the workspace upgrades or archives codes.
+- The gate isn't connected to your workspace's look: it uses QRdx's plain scan-page style, with your logo when you add one.

@@ -916,6 +916,7 @@
       "checking": "Bu bağlantının nereye gittiği kontrol ediliyor…",
       "checkingBody": "Yönlendirmeler izleniyor ve adres kontrol ediliyor. Siz seçene kadar hiçbir şey açılmaz.",
       "passwordHidden": "Kodun parolasını girene kadar hedef gizli kalır.",
+      "gatedHidden": "Kodun yaş sorusunu veya bildirimini yanıtlayana kadar hedef gizlenir.",
       "endsUpAt": "Vardığı yer",
       "redirects": "{count, plural, one {# yönlendirme} other {# yönlendirme}}",
       "redirectsIncomplete": "{count, plural, one {# yönlendirme} other {# yönlendirme}} (sonuna kadar izlenmedi)",
@@ -1005,6 +1006,24 @@
       "waiting": "Tarayıcınız bekleniyor…",
       "opening": "Teşekkürler. Sayfa açılıyor…",
       "locating": "Konumunuz alınıyor…"
+    },
+    "ageGate": {
+      "noticeTitle": "Devam etmeden önce",
+      "ageTitle": "{age, number} yaşında veya daha büyük müsünüz?",
+      "ageIntro": "Bunu açmak için {age, number} yaşında veya daha büyük olmanız gerekir.",
+      "question": "{age, number} yaşında veya daha büyük müsünüz?",
+      "yes": "Evet, {age, number} yaşında veya daha büyüğüm",
+      "no": "Hayır",
+      "birthDate": "Doğum tarihi",
+      "birthDateHint": "Yaşınız bu cihazda hesaplanır. Doğum tarihiniz gönderilmez ve kaydedilmez.",
+      "birthDateInvalid": "Doğum tarihinizi girin.",
+      "continue": "Devam",
+      "leave": "Ayrıl",
+      "agree": "Kabul ediyorum",
+      "agreeMissing": "Devam etmek için kutuyu işaretleyin.",
+      "tooManyAttempts": "Çok fazla deneme yapıldı. Lütfen bir dakika bekleyip tekrar deneyin.",
+      "unavailableTitle": "Bu içerik kullanılamıyor",
+      "unavailableMessage": "Bu QR kodun sahibi, kodu kimlerin açabileceğini sınırlıyor."
     },
     "hosted": {
       "notFoundTitle": "Sayfa bulunamadı",
@@ -6518,7 +6537,8 @@
             "hasPassword": "Şifre",
             "routing": "Yönlendirme kuralı",
             "utm": "UTM parametreleri",
-            "pixels": "Takip pikselleri"
+            "pixels": "Takip pikselleri",
+            "ageGate": "Yaş kapısı"
           },
           "empty": {
             "title": "başlık yok",
@@ -6952,6 +6972,11 @@
               "label": "Zamanlama",
               "blurb": "Başlangıç ve bitiş tarihleri",
               "summary": "Zamanlama, kodu seçtiğiniz tarihlerde açar ve kapatır."
+            },
+            "gate": {
+              "label": "Yaş kapısı",
+              "blurb": "Yaş kontrolü veya bildirim",
+              "summary": "Yaş kapısı, kod açılmadan önce ziyaretçilere yaşlarını sorar veya bir bildirimi kabul etmelerini ister."
             },
             "pixels": {
               "label": "Pikseller",
@@ -7701,6 +7726,72 @@
           "noPreviewDescription": "Uygulamalar hedefin kendi başlığını, açıklamasını ve görselini gösterir.",
           "peopleStillGoStraight": "Bu kartı yalnızca uygulamaların önizleme botları görür. Bağlantıya dokunan veya bağlantıyı tarayan kişiler yine doğrudan gitmesi gereken yere ulaşır ve ziyaretleri eskisi gibi sayılır; botların ziyaretleri sayılmaz.",
           "appsKeepCards": "Her uygulama aldığı kartı bir süre saklar; bu yüzden bir değişikliğin, öncesinde paylaşılan bağlantılarda görünmesi saatler sürebilir. Parola korumalı bir kodun kartı hedefini asla göstermez; duraklatılmış veya sona ermiş kodlarda kart gösterilmez."
+        },
+        "ageGateCard": {
+          "title": "Yaş kapısı",
+          "shown": "Gösterilen",
+          "shownHint": "Ekranı gören taramalar",
+          "passed": "Geçen",
+          "passedHint": "Hedefe devam etti",
+          "declined": "Reddeden",
+          "declinedHint": "Yaşı küçük veya ayrılmayı seçti",
+          "privacy": "Yalnızca bu sayılar tutulur: yanıtlar, doğum tarihleri veya ziyaretçi bilgileri tutulmaz. Botlar sayılmaz."
+        },
+        "ageGatePanel": {
+          "title": "Yaş kapısı",
+          "description": "Kod açılmadan önce tek bir ekran: bir yaş sorusu, kabul edilecek bir bildirim veya her ikisi. Her tarama bu ekranı gösterir; ziyaretçinin tarayıcısında hiçbir şey saklanmaz.",
+          "onPlan": "Yaş kapısı {plan} planında.",
+          "onPaidPlan": "Yaş kapısı ücretli planlarda bulunur.",
+          "keepsWorking": "Mevcut kapınız çalışmaya devam eder.",
+          "age": "Yaşı sor",
+          "ageDescription": "Ziyaretçiler devam etmeden önce yeterli yaşta olduklarını onaylar.",
+          "minimum": "Asgari yaş",
+          "minimumHint": "18, 21 veya {min, number} ile {max, number} arasında herhangi bir tam sayı.",
+          "agePlus": "{age, number}+",
+          "answer": "Yanıt şekli",
+          "yesNo": "Evet veya Hayır",
+          "birthDate": "Doğum tarihi",
+          "yesNoHint": "İki düğme: \"Evet, 18 yaşında veya daha büyüğüm\" ve \"Hayır\".",
+          "birthDateHint": "Yaş, ziyaretçinin tarayıcısında hesaplanır; tarih gönderilmez ve saklanmaz. JavaScript olmayan tarayıcılarda Evet veya Hayır gösterilir.",
+          "underAge": "Yaş altı bağlantısı",
+          "underAgeHint": "Yaşı küçük olanların yönlendirileceği adres (https://). Boşsa: sade bir \"Bu içerik kullanılamıyor\" ekranı.",
+          "notice": "Bildirim göster",
+          "noticeDescription": "Ziyaretçilerin devam etmeden önce kabul ettiği, sizin kendi sözleriniz.",
+          "noticeTitle": "Başlık",
+          "message": "Bildirim",
+          "messageHint": "Düz metin, en fazla {max, number} karakter. Satır sonları korunur.",
+          "checkbox": "Kutuyu işaretlemelerini iste",
+          "checkboxDescription": "Kutuyu işaretlemeden devam edemezler.",
+          "checkboxLabel": "Onay kutusu etiketi",
+          "continueLabel": "Devam düğmesi",
+          "leave": "Ayrıl düğmesi ekle",
+          "leaveDescription": "Ziyaretçileri başka bir yere yönlendiren ikinci bir düğme.",
+          "leaveLabel": "Ayrıl düğmesi etiketi",
+          "leaveUrl": "Ayrıl düğmesi bağlantısı",
+          "logo": "Logo",
+          "logoHint": "Ekranın üst kısmında gösterilen bir görsel: tam bir https:// bağlantısı girin ya da bir görsel yükleyin (çalışma alanınızın dosyalarına eklenir ve aynı boyut ile tür sınırları geçerlidir).",
+          "upload": "Yükle",
+          "limits": "Yaş sorusu bir beyandır; yaş ya da kimlik doğrulaması değildir ve tek başına bir QR kodun herhangi bir yasaya veya platform kuralına uymasını sağlamaz. Yalnızca sayılar tutulur: gösterilen, geçen ve reddeden.",
+          "remove": "Geçidi kaldır",
+          "save": "Geçidi kaydet",
+          "saving": "Kaydediliyor…",
+          "saved": "Yaş geçidi kaydedildi",
+          "savedHeld": "Kaydedildi. Kod, yeni bağlantısının güvenlik incelemesi için bekletiliyor.",
+          "preview": {
+            "caption": "Telefonda",
+            "noticeTitle": "Devam etmeden önce",
+            "ageTitle": "{age, number} yaşında veya daha büyük müsünüz?",
+            "ageIntro": "Bunu açmak için {age, number} yaşında veya daha büyük olmanız gerekir.",
+            "question": "{age, number} yaşında veya daha büyük müsünüz?",
+            "yes": "Evet, {age, number} yaşında veya daha büyüğüm",
+            "no": "Hayır",
+            "continue": "Devam",
+            "leave": "Ayrıl",
+            "agree": "Kabul ediyorum",
+            "birthDate": "Doğum tarihi",
+            "datePlaceholder": "gg / aa / yyyy",
+            "messagePlaceholder": "Bildiriminiz burada görünür."
+          }
         }
       },
       "files": {

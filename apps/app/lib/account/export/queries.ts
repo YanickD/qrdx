@@ -2,6 +2,7 @@ import "server-only";
 
 import {
   account,
+  ageGateDaily,
   aiUsage,
   barcode,
   blogComment,
@@ -171,6 +172,7 @@ export function exportQueries(userId: string) {
         routing: qrCode.routing,
         utm: qrCode.utm,
         pixels: qrCode.pixels,
+        ageGate: qrCode.ageGate,
         style: qrCode.style,
         createdAt: qrCode.createdAt,
         updatedAt: qrCode.updatedAt,
@@ -178,6 +180,20 @@ export function exportQueries(userId: string) {
       .from(qrCode)
       .where(eq(qrCode.userId, userId))
       .orderBy(asc(qrCode.createdAt)),
+
+    // The age gate's counts (lib/age-gate/counts.ts): numbers only.
+    ageGateDaily: db
+      .select({
+        codeId: ageGateDaily.qrCodeId,
+        day: ageGateDaily.day,
+        shown: ageGateDaily.shown,
+        passed: ageGateDaily.passed,
+        declined: ageGateDaily.declined,
+      })
+      .from(ageGateDaily)
+      .innerJoin(qrCode, eq(qrCode.id, ageGateDaily.qrCodeId))
+      .where(eq(qrCode.userId, userId))
+      .orderBy(asc(ageGateDaily.qrCodeId), asc(ageGateDaily.day)),
 
     codeTags: db
       .select({ codeId: qrCodeTag.qrCodeId, tagId: qrCodeTag.tagId })

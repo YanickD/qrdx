@@ -11,6 +11,7 @@ export const OPTION_KEYS: Record<CodeOptionId, string> = {
   ab: "b",
   password: "p",
   schedule: "s",
+  gate: "g",
   pixels: "x",
   conversions: "k",
 };
