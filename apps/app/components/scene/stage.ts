@@ -1074,7 +1074,9 @@ export function createStage(
       lerp(view.fit[0], view.fit[1], t) /
       2;
     const tanV = Math.tan((fov / 2) * DEG);
-    const distance = radius / Math.min(tanV, tanV * aspect);
+    // Fit the top's height, and the island's width in a narrow frame
+    const wide = lerp(view.wide[0], view.wide[1], t);
+    const distance = Math.max(radius / tanV, (radius * wide) / (tanV * aspect));
     camera.fov = fov;
     camera.aspect = aspect;
     camera.rotation.set(-pitch * DEG, yaw * DEG, 0, "YXZ");
@@ -1190,7 +1192,9 @@ export function createStage(
     // From the far side (hero.back) the view comes round 135 degrees, not 45
     const yaw = lerp(angledYaw(shown), 0, t);
     const tanV = Math.tan((fov / 2) * DEG);
-    const distance = radius / Math.min(tanV, tanV * aspect);
+    // Fit the top's height, and the island's width in a narrow frame
+    const wide = lerp(view.wide[0], view.wide[1], t);
+    const distance = Math.max(radius / tanV, (radius * wide) / (tanV * aspect));
     camera.fov = fov;
     camera.aspect = aspect;
     // A scene's small spin: the picture rolls in its plane and comes back

@@ -10,7 +10,6 @@ import {
   islandProps,
   islandScene,
   type Kit,
-  LIT,
   lamp,
   MARGIN,
   type Part,
@@ -101,7 +100,7 @@ const theme: IslandTheme = {
       pot: 0x4a_24_18,
       potSide: 0xb0_5a_32,
       flame: 0xff_b0_40,
-      window: 0xff_c0_60,
+      window: 0xe8_a0_50,
       lantern: 0xff_9a_3a,
       // Rangoli powders on the pale floor
       powder: [0xf8_d4_dc, 0xfb_ee_c0, 0xff_ff_ff, 0xf6_dc_c8],
@@ -318,32 +317,26 @@ const haveli = (k: Kit, eye: EyeSlot) => {
   const WH = 1.5 * tall;
   const ring = (ax0: number, az0: number, ax1: number, az1: number) => {
     k.solid.box(ax0, g, az0, ax1, g + WH, az1, wall);
-    windowsOn(k, ax0, az0, ax1, az1, g + 0.35 * tall, 0.26);
-    windowsOn(k, ax0, az0, ax1, az1, g + 0.95 * tall, 0.26);
+    windowsOn(k, ax0, az0, ax1, az1, g + 0.6 * tall, 0.26);
     lightsOn(k, ax0, az0, ax1, az1, g + WH - 0.08);
   };
   ring(x0 + i, z0 + i, x1 - i, z0 + 1 - i);
   ring(x0 + i, z1 - 1 + i, x1 - i, z1 - i);
   ring(x0 + i, z0 + 1 - i, x0 + 1 - i, z1 - 1 + i);
   ring(x1 - 1 + i, z0 + 1 - i, x1 - i, z1 - 1 + i);
-  // Corner towers under small domes
+  // Corner towers under small domes: round palace domes (a squat half-ball
+  // in tiers, like the oven's), never a stepped spire
   const dome = (x: number, z: number, y: number, r: number, h: number) => {
     const top = k.p("domeTop");
     const side = k.p("domeSide");
-    const tiers = [
-      [1, 0.3],
-      [0.92, 0.25],
-      [0.76, 0.2],
-      [0.54, 0.15],
-      [0.3, 0.1],
-    ] as const;
-    let at = y;
-    for (const [w, t] of tiers) {
-      k.solid.prism(x, z, at, at + t * h, r * w, 8, top, side);
-      at += t * h;
+    const tiers = 8;
+    for (let t = 0; t < tiers; t++) {
+      const a = t / tiers;
+      const b = (t + 1) / tiers;
+      k.solid.prism(x, z, y + a * h, y + b * h, Math.max(0.06, r * Math.sqrt(1 - a * a * 0.94)), 12, top, side);
     }
-    k.solid.prism(x, z, at, at + 0.3 * h, 0.04, 6, top, side);
-    return at + 0.3 * h;
+    k.solid.prism(x, z, y + h, y + h + 0.18 * h, Math.max(0.03, r * 0.06), 6, top, side);
+    return y + h * 1.18;
   };
   const TH = 2.4 * tall;
   for (const [tx, tz] of [
@@ -355,7 +348,7 @@ const haveli = (k: Kit, eye: EyeSlot) => {
     k.solid.box(tx + i, g, tz + i, tx + 1 - i, g + TH, tz + 1 - i, wall);
     windowsOn(k, tx + i, tz + i, tx + 1 - i, tz + 1 - i, g + TH * 0.66, 0.22);
     lightsOn(k, tx + i, tz + i, tx + 1 - i, tz + 1 - i, g + TH - 0.08);
-    dome(tx + 0.5, tz + 0.5, g + TH, 0.46, 1.1 * tall);
+    dome(tx + 0.5, tz + 0.5, g + TH, 0.46, 0.55 * tall);
   }
   // The gate on the face towards the camera
   const door = { top: k.p("door"), side: k.p("door") };
@@ -368,7 +361,7 @@ const haveli = (k: Kit, eye: EyeSlot) => {
   const kx1 = x0 + 5 - i;
   const kz1 = z0 + 5 - i;
   k.solid.box(kx0, g, kz0, kx1, g + HH, kz1, wall);
-  for (let f = 0; f < 3; f++) windowsOn(k, kx0, kz0, kx1, kz1, g + 0.5 + f * 1 * tall, 0.3);
+  for (let f = 0; f < 2; f++) windowsOn(k, kx0, kz0, kx1, kz1, g + 0.7 + f * 1.4 * tall, 0.3);
   lightsOn(k, kx0, kz0, kx1, kz1, g + HH - 0.1);
   // Its terrace: a parapet, four slim pillars and a dome on them
   const pillar = { top: k.p("haveliTop"), side: k.p("haveli") };
@@ -382,11 +375,7 @@ const haveli = (k: Kit, eye: EyeSlot) => {
     k.solid.cbox(px, pz, 0.16, 0.16, y, y + 0.9 * tall, pillar);
   }
   k.solid.box(kx0 + 0.3, y + 0.9 * tall, kz0 + 0.3, kx1 - 0.3, y + 1.04 * tall, kz1 - 0.3, wall);
-  const tip = dome(x0 + 3.5, z0 + 3.5, y + 1.04 * tall, 1.1, 1.9 * tall);
-  k.glow.cbox(x0 + 3.5, z0 + 3.5, 0.1, 0.1, tip, tip + 0.12, {
-    top: k.p("windowTop"),
-    side: k.p("keepLight", { lit: LIT.keep }),
-  });
+  dome(x0 + 3.5, z0 + 3.5, y + 1.04 * tall, 1.1, 1.2 * tall);
   // A rangoli laid flush in the courtyard's floor (it stays the floor from above)
   for (let r = 1; r <= 5; r++) {
     for (let c = 1; c <= 5; c++) {
@@ -413,7 +402,7 @@ const haveli = (k: Kit, eye: EyeSlot) => {
 
 /** Small lights strung under a wall's top, on its four faces. */
 function lightsOn(k: Kit, x0: number, z0: number, x1: number, z1: number, y: number) {
-  const bulb = { top: k.p("windowTop"), side: k.p("lantern", { lit: [1.2, 2, 4.5] }) };
+  const bulb = { top: k.p("windowTop"), side: k.p("lantern", { lit: [1.2, 2, 3] }) };
   const step = 0.25;
   for (let x = x0 + 0.12; x < x1 - 0.08; x += step) {
     const sag = 0.05 * Math.sin(((x - x0) / step) * Math.PI);
