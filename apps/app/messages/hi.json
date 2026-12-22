@@ -1022,7 +1022,7 @@
       "agreeMissing": "Tick the box to continue.",
       "tooManyAttempts": "Too many attempts. Please wait a minute and try again.",
       "unavailableTitle": "This content isn't available",
-      "unavailableMessage": "The owner of this QR code limits who can open it."
+      "unavailableMessage": "The owner of this QR कोड limits who can open it."
     },
     "hosted": {
       "notFoundTitle": "पेज नहीं मिला",
