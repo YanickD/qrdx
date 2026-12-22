@@ -214,7 +214,13 @@ export function diffVersions(
 
 /** Groups of settings a plan may not include (restores skip them then). */
 export const GATED_FIELDS = {
-  linkControls: ["startsAt", "expiresAt", "scanLimit", "fallbackUrl", "ageGate"],
+  linkControls: [
+    "startsAt",
+    "expiresAt",
+    "scanLimit",
+    "fallbackUrl",
+    "ageGate",
+  ],
   routing: ["routing", "utm"],
   pixels: ["pixels"],
 } as const satisfies Record<string, VersionField[]>;
@@ -235,8 +241,7 @@ export function restorableColumns(
   const date = (value: string | null) => (value ? new Date(value) : null);
   const jsonValue = (
     key: "style" | "routing" | "utm" | "pixels" | "ageGate",
-  ) =>
-    isEmptyJson(snapshot[key]) ? null : snapshot[key];
+  ) => (isEmptyJson(snapshot[key]) ? null : snapshot[key]);
   return {
     kind: normalized.kind,
     destinationUrl: normalized.destinationUrl,

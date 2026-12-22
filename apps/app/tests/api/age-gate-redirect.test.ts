@@ -263,7 +263,10 @@ describe("the order of the checks", () => {
   });
 
   it("the password comes before the screen", async () => {
-    seedCode({ passwordHash: "$2a$10$abcdefghijklmnopqrstuuJ9.MpLgP3y5lyb2QHnsG2HyYpEeZ3m" });
+    seedCode({
+      passwordHash:
+        "$2a$10$abcdefghijklmnopqrstuuJ9.MpLgP3y5lyb2QHnsG2HyYpEeZ3m",
+    });
     const html = await (await visit(PHONE)).text();
     expect(html).toContain('type="password"');
     expect(html).not.toContain('value="yes"');
@@ -276,7 +279,9 @@ describe("a notice with a checkbox and a leave button", () => {
     const response = await visit(PHONE);
     const html = await response.text();
     expect(html).toContain("<h1>Members only</h1>");
-    expect(html).toContain("This page is for trade customers.\nPrices exclude VAT.");
+    expect(html).toContain(
+      "This page is for trade customers.\nPrices exclude VAT.",
+    );
     expect(html).toContain('name="consent" type="checkbox" value="1" required');
     expect(html).toContain("I&#39;m a trade customer");
     expect(html).toContain(">Enter</button>");
@@ -304,7 +309,9 @@ describe("a notice with a checkbox and a leave button", () => {
     seedCode({ ageGate: NOTICE });
     const response = await post("answer=leave");
     expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toBe("https://www.brewery.example/");
+    expect(response.headers.get("location")).toBe(
+      "https://www.brewery.example/",
+    );
     expect(counts()).toEqual({ shown: 0, passed: 0, declined: 1 });
   });
 });
@@ -324,20 +331,26 @@ describe("birth-date mode", () => {
     expect(html).toContain('<div id="qs-dob" hidden>');
     expect(html).toContain('<div class="qs-acts" id="qs-yn">');
     expect(html).toContain('value="yes">Yes, I&#39;m 18 or older</button>');
-    expect(html).toContain('<input id="qs-answer" name="answer" type="hidden" value="" disabled>');
+    expect(html).toContain(
+      '<input id="qs-answer" name="answer" type="hidden" value="" disabled>',
+    );
     // The script is the page's only one, allowed by its nonce; it makes no requests.
     const nonce = /<script nonce="([^"]+)">/.exec(html)?.[1];
     expect(nonce).toBeTruthy();
     expect(response.headers.get("content-security-policy")).toContain(
       `script-src 'nonce-${nonce}'`,
     );
-    expect(html).not.toMatch(/fetch\(|XMLHttpRequest|sendBeacon|localStorage|cookie/);
+    expect(html).not.toMatch(
+      /fetch\(|XMLHttpRequest|sendBeacon|localStorage|cookie/,
+    );
     expect(html).not.toContain("brewery.example");
   });
 
   it("takes the outcome the script posts (the hidden field comes before a button's value)", async () => {
     seedCode({ ageGate: BIRTH_DATE });
-    expect((await post("answer=yes")).headers.get("location")).toBe(DESTINATION);
+    expect((await post("answer=yes")).headers.get("location")).toBe(
+      DESTINATION,
+    );
     expect((await post("answer=&answer=no")).headers.get("location")).toBe(
       "?unavailable",
     );
@@ -408,7 +421,9 @@ describe("before the SQL is applied", () => {
 describe("an uploaded logo", () => {
   it("lets the screen load it from storage, where the file link redirects", async () => {
     const { logoImageSources } = await import("@/lib/age-gate/screen");
-    const app = new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").origin;
+    const app = new URL(
+      process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
+    ).origin;
     const uploaded = logoImageSources(`${app}/api/files/file_1`);
     expect(uploaded.split(" ")).toEqual(
       expect.arrayContaining([app, "https://*.r2.cloudflarestorage.com"]),
@@ -418,4 +433,3 @@ describe("an uploaded logo", () => {
     );
   });
 });
-

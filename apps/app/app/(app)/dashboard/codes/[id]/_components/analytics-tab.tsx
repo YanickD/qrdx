@@ -28,8 +28,8 @@ import {
 import { codeTabHref } from "@/app/(app)/dashboard/codes/_lib/code-tabs";
 import { nfcPageHref } from "@/app/(app)/dashboard/codes/_lib/nfc";
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
-import { AnalyticsExtra } from "@/app/(app)/dashboard/codes/[id]/_components/analytics-extra";
 import { AgeGateCard } from "@/app/(app)/dashboard/codes/[id]/_components/age-gate-card";
+import { AnalyticsExtra } from "@/app/(app)/dashboard/codes/[id]/_components/analytics-extra";
 import { PreciseLocationsCard } from "@/app/(app)/dashboard/codes/[id]/_components/precise-locations-card";
 import { PageSection } from "@/components/app-shell/page-section";
 import { SheetsExport } from "@/components/data-connections/sheets-export";

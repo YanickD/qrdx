@@ -9,10 +9,7 @@ import { and, asc, eq, isNull } from "drizzle-orm";
 import { after, type NextRequest } from "next/server";
 import { CUSTOM_DOMAIN_HEADER } from "@/app/(app)/dashboard/domains/_lib/hostname";
 import { countAgeGate } from "@/lib/age-gate/counts";
-import {
-  ageGateUnavailablePage,
-  asksUnavailable,
-} from "@/lib/age-gate/screen";
+import { ageGateUnavailablePage, asksUnavailable } from "@/lib/age-gate/screen";
 import { scanPagesIntlFor } from "@/lib/i18n/scan-pages";
 import { isLinkPreviewBot } from "@/lib/link-preview/bots";
 import { linkPreviewPage } from "@/lib/link-preview/page";
@@ -299,7 +296,8 @@ export async function resolveShortLink(
   // The age gate's "This content isn't available" (lib/age-gate/screen.ts),
   // after an under-age answer without the owner's own link: no scan, no
   // count. Only gated codes look at the parameter.
-  const screenGate = lifecycle.action === "gate" && lifecycle.reason === "screen";
+  const screenGate =
+    lifecycle.action === "gate" && lifecycle.reason === "screen";
   if (screenGate && request.method !== "POST" && asksUnavailable(request)) {
     return ageGateUnavailablePage(code, await scanPagesIntlFor(request));
   }

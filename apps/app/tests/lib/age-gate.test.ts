@@ -72,9 +72,9 @@ describe("normalizeAgeGate", () => {
       continueLabel: null,
       leave: { label: null, url: "https://example.com/" },
     });
-    expect(() =>
-      normalizeAgeGate({ notice: { message: "" } }),
-    ).toThrow("Write the notice");
+    expect(() => normalizeAgeGate({ notice: { message: "" } })).toThrow(
+      "Write the notice",
+    );
     expect(() =>
       normalizeAgeGate({
         notice: { message: "x".repeat(AGE_GATE_MESSAGE_MAX + 1) },
@@ -132,7 +132,7 @@ describe("the hosted page's pass", () => {
       false,
     );
     expect(verifyAgeGatePass(code, `${pass.slice(0, -1)}A`, now)).toBe(
-      pass.endsWith("A") ? true : false,
+      pass.endsWith("A"),
     );
     expect(verifyAgeGatePass(code, null, now)).toBe(false);
     expect(verifyAgeGatePass(code, "123.abc", now)).toBe(false);

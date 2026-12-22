@@ -123,7 +123,7 @@ const ageSchema = z
       .nullish()
       .transform((value) => value ?? null)
       .describe(
-        "Where an under-age visitor goes: a full https:// link. Empty or null: a plain \"This content isn't available\" screen",
+        'Where an under-age visitor goes: a full https:// link. Empty or null: a plain "This content isn\'t available" screen',
       ),
   })
   .strict();
@@ -157,9 +157,7 @@ const noticeSchema = z
       .strict()
       .nullish()
       .transform((value) => (value ? { label: value.label ?? null } : null))
-      .describe(
-        "A box the visitor must tick before continuing; null for none",
-      ),
+      .describe("A box the visitor must tick before continuing; null for none"),
     continueLabel: line(AGE_GATE_BUTTON_MAX, "The button label").describe(
       `The continue button's label, up to ${AGE_GATE_BUTTON_MAX} characters. Empty: "Continue" in the visitor's language`,
     ),
@@ -177,7 +175,9 @@ const noticeSchema = z
       .transform((value) =>
         value ? { label: value.label ?? null, url: value.url } : null,
       )
-      .describe("A second button that sends the visitor elsewhere; null for none"),
+      .describe(
+        "A second button that sends the visitor elsewhere; null for none",
+      ),
   })
   .strict();
 
@@ -218,9 +218,7 @@ export const ageGateSchema = z
 export type AgeGateInput = z.input<typeof ageGateSchema>;
 
 /** Whether a gate asks anything; one with neither part is stored as null. */
-export function hasAgeGate(
-  gate: AgeGate | null | undefined,
-): gate is AgeGate {
+export function hasAgeGate(gate: AgeGate | null | undefined): gate is AgeGate {
   return Boolean(gate && (gate.age || gate.notice));
 }
 

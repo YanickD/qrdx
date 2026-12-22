@@ -13,6 +13,12 @@ import {
 import { codeEvents, linkControlChanges } from "@/ee/audit-log/code-events";
 import { recordAuditEvent } from "@/ee/audit-log/record";
 import {
+  type AgeGate,
+  ageGateSchema,
+  hasAgeGate,
+  parseAgeGate,
+} from "@/lib/age-gate/shared";
+import {
   CODE_ACTION_MESSAGES,
   CODE_PASSWORD_LENGTH,
   ownMessage,
@@ -20,12 +26,6 @@ import {
 import { codeActionText } from "@/lib/code-actions/messages-server";
 import { snapshotCodeVersion } from "@/lib/code-versions";
 import { HttpError } from "@/lib/error-response";
-import {
-  type AgeGate,
-  ageGateSchema,
-  hasAgeGate,
-  parseAgeGate,
-} from "@/lib/age-gate/shared";
 import { assertNotFrozen } from "@/lib/freeze/server";
 import { assertCan } from "@/lib/permissions-server";
 import { getPlanForScope, getPlanLimits } from "@/lib/plans";
@@ -358,8 +358,16 @@ export async function updateCodeLifecycle(
       // The age gate's links send visitors somewhere too: screened the same way.
       const previousGate = parseAgeGate(row.ageGate);
       for (const [next, previous, field] of [
-        [nextGate?.age?.underAgeUrl, previousGate?.age?.underAgeUrl, "under-age URL"],
-        [nextGate?.notice?.leave?.url, previousGate?.notice?.leave?.url, "leave URL"],
+        [
+          nextGate?.age?.underAgeUrl,
+          previousGate?.age?.underAgeUrl,
+          "under-age URL",
+        ],
+        [
+          nextGate?.notice?.leave?.url,
+          previousGate?.notice?.leave?.url,
+          "leave URL",
+        ],
       ] as const) {
         if (hold || !next || next === previous) continue;
         hold = await screenUrlChange(scope, row, {

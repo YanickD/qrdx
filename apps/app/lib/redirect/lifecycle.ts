@@ -8,16 +8,12 @@ import cuid from "cuid";
 import { cookies, headers } from "next/headers";
 import { CUSTOM_DOMAIN_HEADER } from "@/app/(app)/dashboard/domains/_lib/hostname";
 import { env } from "@/env";
+import { verifyAgeGatePass } from "@/lib/age-gate/pass";
+import { parseAgeGate } from "@/lib/age-gate/shared";
 import { type ScanPagesIntl, scanPagesIntlFor } from "@/lib/i18n/scan-pages";
 import { getClientIp } from "@/lib/request-guards";
 import { slugWhere } from "@/lib/slug-claims";
-import { verifyAgeGatePass } from "@/lib/age-gate/pass";
-import { parseAgeGate } from "@/lib/age-gate/shared";
-import {
-  type Awaitable,
-  type RedirectCode,
-  withAgeGateColumn,
-} from "./code";
+import { type Awaitable, type RedirectCode, withAgeGateColumn } from "./code";
 import { escapeHtml, neutralPage } from "./pages";
 
 /**

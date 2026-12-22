@@ -218,19 +218,45 @@ export const codeSchema = named(
       .object({
         age: z
           .object({
-            minimum: z.number().int().describe("The youngest age that may continue (13 to 99)"),
-            answer: z.enum(["yes-no", "birth-date"]).describe("How visitors answer"),
-            underAgeUrl: z.string().nullable().describe("Where an under-age visitor goes; null: a \"This content isn't available\" screen"),
+            minimum: z
+              .number()
+              .int()
+              .describe("The youngest age that may continue (13 to 99)"),
+            answer: z
+              .enum(["yes-no", "birth-date"])
+              .describe("How visitors answer"),
+            underAgeUrl: z
+              .string()
+              .nullable()
+              .describe(
+                'Where an under-age visitor goes; null: a "This content isn\'t available" screen',
+              ),
           })
           .nullable()
           .describe("The age question; null for none"),
         notice: z
           .object({
-            title: z.string().nullable().describe("The screen's title; null: the default, in the visitor's language"),
-            message: z.string().describe("The notice, plain text with line breaks"),
-            checkbox: z.object({ label: z.string().nullable() }).nullable().describe("A box the visitor must tick; null for none"),
-            continueLabel: z.string().nullable().describe("The continue button's label; null: the default"),
-            leave: z.object({ label: z.string().nullable(), url: z.string() }).nullable().describe("A second button that leaves; null for none"),
+            title: z
+              .string()
+              .nullable()
+              .describe(
+                "The screen's title; null: the default, in the visitor's language",
+              ),
+            message: z
+              .string()
+              .describe("The notice, plain text with line breaks"),
+            checkbox: z
+              .object({ label: z.string().nullable() })
+              .nullable()
+              .describe("A box the visitor must tick; null for none"),
+            continueLabel: z
+              .string()
+              .nullable()
+              .describe("The continue button's label; null: the default"),
+            leave: z
+              .object({ label: z.string().nullable(), url: z.string() })
+              .nullable()
+              .describe("A second button that leaves; null for none"),
           })
           .nullable()
           .describe("A notice the visitor accepts; null for none"),

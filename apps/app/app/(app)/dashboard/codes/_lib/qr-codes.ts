@@ -37,6 +37,13 @@ import {
 import { getDefaultThemeStyle } from "@/app/(app)/dashboard/themes/_lib/queries";
 import { codeEvents, codeUpdateEvents } from "@/ee/audit-log/code-events";
 import { recordAuditEvent } from "@/ee/audit-log/record";
+import {
+  type AgeGate,
+  ageGateSchema,
+  hasAgeGate,
+  normalizeAgeGate,
+  parseAgeGate,
+} from "@/lib/age-gate/shared";
 import { dynamicCodeLimit } from "@/lib/code-limit";
 import { snapshotCodeVersion } from "@/lib/code-versions";
 import {
@@ -55,13 +62,6 @@ import {
   normalizeLinkPreview,
   parseLinkPreview,
 } from "@/lib/link-preview/shared";
-import {
-  type AgeGate,
-  ageGateSchema,
-  hasAgeGate,
-  normalizeAgeGate,
-  parseAgeGate,
-} from "@/lib/age-gate/shared";
 import { baseUrl } from "@/lib/metadata";
 import { can } from "@/lib/permissions";
 import { assertCan } from "@/lib/permissions-server";
