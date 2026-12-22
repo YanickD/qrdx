@@ -18,7 +18,6 @@ export const CLEAN_PATHS = [
   "/report-abuse",
   "/scan",
   "/success",
-  "/teams",
 ] as const;
 
 /**
