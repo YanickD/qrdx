@@ -62,8 +62,8 @@ async function isAnswerRateLimited(
 const scriptJson = (value: unknown) =>
   JSON.stringify(value)
     .replace(/</g, "\\u003c")
-    .replace(/ /g, "\\u2028")
-    .replace(/ /g, "\\u2029");
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
 
 // ES5, no dependencies: birth-date mode. Runs only where the browser has a
 // date field; otherwise (and without JavaScript) the Yes and No buttons stay.
