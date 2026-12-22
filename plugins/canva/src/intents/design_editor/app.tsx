@@ -45,6 +45,13 @@ const URL_EXAMPLE = "https://example.com";
 const LOGO_URL_EXAMPLE = "https://example.com/logo.png";
 /** How far the arrow button scrolls a row of pattern choices, in pixels. */
 const PICKER_SCROLL_STEP = 160;
+/**
+ * The arrow button's text, pointing to the end of a row of patterns. In
+ * right-to-left languages the browser draws it as "‹" (Unicode bidi
+ * mirroring), so it points the right way without a flip. A symbol, not words:
+ * screen readers get the button's label instead.
+ */
+const MORE_ARROW = "›";
 
 /** Whether `element` lays out right to left, from its computed style. */
 const isRtl = (element: Element) =>
@@ -145,10 +152,7 @@ function PatternPicker<T extends PatternId>({
             onClick={scrollForward}
             type="button"
           >
-            {/* In right-to-left languages the browser draws "›" as "‹" (Unicode
-                bidi mirroring), so it points toward the end of the row without
-                a flip. */}
-            ›
+            {MORE_ARROW}
           </button>
         </div>
       )}
