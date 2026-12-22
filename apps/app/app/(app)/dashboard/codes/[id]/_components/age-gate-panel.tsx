@@ -172,7 +172,7 @@ function Preview({ draft }: { draft: Draft }) {
   }
   const logo = /^https?:\/\//.test(draft.logo.trim()) ? draft.logo.trim() : "";
   return (
-    <figure className="space-y-2 lg:sticky lg:top-6 lg:self-start">
+    <figure className="space-y-2">
       <figcaption className="text-muted-foreground text-xs font-medium">
         {t("caption")}
       </figcaption>
@@ -281,7 +281,7 @@ export function AgeGatePanel({
   const { has } = useAvailability();
   return (
     <PageSection description={t("description")} title={t("title")}>
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="space-y-8">
         <div className="space-y-6">
           {locked && (
             <PlanLock plan={plan ?? "pro"}>
