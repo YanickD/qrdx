@@ -288,6 +288,7 @@ export {
   type QR3DModel,
   type QRMesh,
 } from "./print-3d";
+export * from "./print-templates";
 export {
   getQRCodeData,
   getQRCodeSVGProps,

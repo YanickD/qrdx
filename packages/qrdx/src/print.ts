@@ -795,3 +795,80 @@ export async function downloadPrintSVG(
     options.filename ?? "qr-code-print.svg"
   );
 }
+
+export interface PDFQRPlacement {
+  /** Left edge of the QR code in millimetres */
+  x: number;
+  /** Top edge of the QR code in millimetres */
+  y: number;
+  /** Width of the QR code (quiet zone included) in millimetres */
+  width: number;
+  /** "cmyk" writes naive CMYK colors (default "rgb") */
+  colorMode?: PrintColorMode;
+  /** Rotate the QR code 180 degrees around its center (for folded table tents) */
+  rotate180?: boolean;
+}
+
+/**
+ * Paints a QR code onto an existing jsPDF page at exact millimetre coordinates
+ * as vector paths (logos stay raster images), using RGB or CMYK colors.
+ */
+export async function drawQRCodeOnPDF(
+  // Typed as object so the published declarations don't import the optional
+  // "jspdf" package; callers pass a jsPDF document.
+  pdf: object,
+  props: QRProps,
+  placement: PDFQRPlacement
+): Promise<void> {
+  const doc = pdf as JsPDF;
+  const markup = await renderPrintSVG(props);
+  const root = parseSvgMarkup(markup);
+  if (!root) {
+    throw new Error("Failed to render the QR code for printing");
+  }
+
+  const images = new Map<string, string>();
+  for (const href of collectImageHrefs(root, new Set())) {
+    if (!imageFormat(href)) {
+      const png = await rasterizeImage(href);
+      if (png) {
+        images.set(href, png);
+      }
+    }
+  }
+
+  const gradients = collectGradients(root);
+  const resources = gradients.size > 0 ? PdfShadings.attach(doc) : null;
+  const painter = new PdfPainter(
+    doc,
+    placement.colorMode === "cmyk",
+    collectGradientColors(root, new Map()),
+    resources ? { gradients, resources } : null,
+    images
+  );
+
+  setBackdrop(painter, props);
+
+  const scale = placement.width / RENDER_SIZE;
+  const rootWidth = length(root.attrs.width, RENDER_SIZE, RENDER_SIZE);
+  const rootHeight = length(root.attrs.height, RENDER_SIZE, RENDER_SIZE);
+  const widthMm = rootWidth * scale;
+  const heightMm = rootHeight * scale;
+  const matrix: Matrix = placement.rotate180
+    ? [-scale, 0, 0, -scale, placement.x + widthMm, placement.y + heightMm]
+    : [scale, 0, 0, scale, placement.x, placement.y];
+
+  const state: PaintState = {
+    matrix,
+    viewport: [rootWidth, rootHeight],
+    fill: "#000000",
+    fillRule: "nonzero",
+    stroke: "none",
+    strokeWidth: 1,
+    fontSize: 16,
+    fontWeight: "normal",
+    textAnchor: "start",
+  };
+
+  painter.walk(root, state, true);
+}

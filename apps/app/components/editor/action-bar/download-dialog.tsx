@@ -1195,6 +1195,18 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                 <TableDocument className="size-3.5 shrink-0" />
                 {t("makeManyFromACsv")}
               </Link>
+              <Link
+                className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-xs underline-offset-4 transition-colors hover:underline"
+                href={
+                  value
+                    ? `/print-studio?value=${encodeURIComponent(value)}`
+                    : "/print-studio"
+                }
+                onNavigate={() => onOpenChange(false)}
+              >
+                <Printer className="size-3.5 shrink-0" />
+                {t("openPrintStudio")}
+              </Link>
             </div>
           </Tabs>
         </div>
