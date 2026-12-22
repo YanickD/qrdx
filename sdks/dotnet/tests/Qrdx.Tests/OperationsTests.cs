@@ -149,6 +149,33 @@ public sealed class OperationsTests
     }
 
     [Fact]
+    public async Task Age_gates_are_sent_on_create_and_update_and_null_removes_one()
+    {
+        var mock = new MockApi();
+        using var client = MockApi.Client(mock);
+        var gate = new AgeGate
+        {
+            Age = new AgeGateAge { Minimum = 21, Answer = AgeGateAge.BirthDate },
+            Notice = new AgeGateNotice
+            {
+                Message = "Contains alcohol",
+                Checkbox = new AgeGateCheckbox { Label = "I agree" },
+                Leave = new AgeGateLeave { Label = "Back", Url = "https://example.com" },
+            },
+        };
+
+        await client.Codes.CreateAsync(new CodeInput { DestinationUrl = "https://example.com", AgeGate = gate }, cancellationToken: Ct);
+        await client.Codes.UpdateAsync("cmc1code", new CodeUpdate { AgeGate = gate }, Ct);
+        await client.Codes.UpdateAsync("cmc1code", new CodeUpdate { AgeGate = null }, Ct);
+
+        var requests = mock.Requests;
+        const string Sent = """{"age":{"minimum":21,"answer":"birth-date"},"notice":{"message":"Contains alcohol","checkbox":{"label":"I agree"},"leave":{"label":"Back","url":"https://example.com"}}}""";
+        Assert.Equal("""{"destinationUrl":"https://example.com","ageGate":""" + Sent + "}", requests[0].Body);
+        Assert.Equal("""{"ageGate":""" + Sent + "}", requests[1].Body);
+        Assert.Equal("""{"ageGate":null}""", requests[2].Body);
+    }
+
+    [Fact]
     public async Task Link_previews_are_sent_on_create_and_update_and_null_removes_one()
     {
         var mock = new MockApi();
