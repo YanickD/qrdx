@@ -1,4 +1,5 @@
 import "server-only";
+import { storageOrigins } from "@/lib/files/pdf-frame";
 
 import { randomBytes } from "node:crypto";
 import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
@@ -28,6 +29,26 @@ import { type AgeGate, parseAgeGate } from "./shared";
 // owner's logo (sent without a referrer).
 
 /** The query parameter of the "This content isn't available" screen. */
+// A presigned storage download (lib/storage/r2.ts), where an uploaded file's
+// link redirects when the bucket has no public address.
+const PRESIGNED_STORAGE = "https://*.r2.cloudflarestorage.com";
+
+/**
+ * The CSP img-src sources for the screen's logo: its own origin and, for a
+ * file uploaded to the workspace (\`<app>/api/files/<id>\`, which answers with
+ * a redirect to storage), the storage origins too: CSP checks the redirect's
+ * host as well.
+ */
+export function logoImageSources(logo: string): string {
+  const url = new URL(logo);
+  const sources = new Set([url.origin]);
+  if (url.origin === baseUrl.origin && url.pathname.startsWith("/api/files/")) {
+    for (const origin of storageOrigins()) sources.add(origin);
+    sources.add(PRESIGNED_STORAGE);
+  }
+  return [...sources].join(" ");
+}
+
 export const AGE_GATE_UNAVAILABLE_PARAM = "unavailable";
 
 const MAX_FORM_BYTES = 2048;
@@ -72,7 +93,7 @@ const scriptJson = (value: unknown) =>
 export const BIRTH_DATE_SCRIPT = `(function(){var d=window.__qrdxGate,f=document.getElementById("qs-gate"),yn=document.getElementById("qs-yn"),box=document.getElementById("qs-dob"),input=document.getElementById("qs-dob-input"),answer=document.getElementById("qs-answer"),err=document.getElementById("qs-dob-error"),consent=document.getElementById("qs-consent"),leave=document.getElementById("qs-leave"),leaving=false;if(!(d&&f&&yn&&box&&input&&answer&&err))return;var probe=document.createElement("input");probe.setAttribute("type","date");if(probe.type!=="date")return;yn.hidden=true;box.hidden=false;answer.disabled=false;if(leave)leave.addEventListener("click",function(){leaving=true;answer.disabled=true});function bad(){err.textContent=d.invalid;err.hidden=false;input.setAttribute("aria-invalid","true");input.focus()}f.addEventListener("submit",function(e){if(leaving){input.value="";return}e.preventDefault();var m=/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(input.value),n=new Date();if(!m){bad();return}var y=+m[1],mo=+m[2],da=+m[3],age=n.getFullYear()-y;if(n.getMonth()+1<mo||(n.getMonth()+1===mo&&n.getDate()<da))age--;if(age<0||age>130){bad();return}var ok=age>=d.minimum;if(ok&&consent&&!consent.checked){if(consent.reportValidity)consent.reportValidity();return}answer.value=ok?"yes":"no";input.value="";f.submit()});})();`;
 
 const SCREEN_CSS = `.qs-logo{display:block;width:auto;height:auto;max-width:180px;max-height:64px;margin:0 0 28px;object-fit:contain}
-.qs-box>p.qs-msg{white-space:pre-line;overflow-wrap:anywhere}
+.qs-box>p.qs-msg{white-space:pre-line;text-wrap:wrap;overflow-wrap:anywhere}
 .qs-q{margin:24px 0 0;font-size:17px;font-weight:600;line-height:24px}
 .qs-form .qs-check{display:flex;align-items:flex-start;gap:12px;margin-top:4px;font-size:15px;font-weight:400;line-height:22px;cursor:pointer;overflow-wrap:anywhere}
 .qs-form .qs-check input{flex:none;width:20px;height:20px;margin:1px 0 0;padding:0;accent-color:var(--blue);cursor:pointer}
@@ -173,7 +194,7 @@ ${birthDateBox}
 ${script}`,
   });
 
-  const logoOrigin = gate.logo ? ` ${new URL(gate.logo).origin}` : "";
+  const logoOrigin = gate.logo ? ` ${logoImageSources(gate.logo)}` : "";
   return new Response(html, {
     status,
     headers: {

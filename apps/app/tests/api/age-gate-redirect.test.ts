@@ -404,3 +404,18 @@ describe("before the SQL is applied", () => {
     error.mockRestore();
   });
 });
+
+describe("an uploaded logo", () => {
+  it("lets the screen load it from storage, where the file link redirects", async () => {
+    const { logoImageSources } = await import("@/lib/age-gate/screen");
+    const app = new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").origin;
+    const uploaded = logoImageSources(`${app}/api/files/file_1`);
+    expect(uploaded.split(" ")).toEqual(
+      expect.arrayContaining([app, "https://*.r2.cloudflarestorage.com"]),
+    );
+    expect(logoImageSources("https://cdn.example.com/logo.png")).toBe(
+      "https://cdn.example.com",
+    );
+  });
+});
+

@@ -14,6 +14,7 @@ import {
 } from "@/actions/code-lifecycle";
 import { PlanLock } from "@/app/(app)/dashboard/codes/[id]/_components/routing-panel";
 import { PageSection } from "@/components/app-shell/page-section";
+import { useAvailability } from "@/components/availability-provider";
 import { useLocaleRouter as useRouter } from "@/components/i18n/locale-link";
 import {
   AGE_GATE_BUTTON_MAX,
@@ -27,6 +28,7 @@ import {
   type AgeGateAnswer,
   type AgeGateInput,
 } from "@/lib/age-gate/shared";
+import { UploadButton } from "@/lib/files/components/upload-button";
 import { type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
 import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
 
@@ -275,6 +277,7 @@ export function AgeGatePanel({
   };
 
   const disabled = locked || isSaving;
+  const { has } = useAvailability();
   return (
     <PageSection description={t("description")} title={t("title")}>
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -470,15 +473,30 @@ export function AgeGatePanel({
 
           {(draft.ageOn || draft.noticeOn) && (
             <Field hint={t("logoHint")} id="age-gate-logo" label={t("logo")}>
-              <Input
-                disabled={disabled}
-                id="age-gate-logo"
-                inputMode="url"
-                onChange={(event) => set("logo", event.target.value)}
-                placeholder="https://"
-                type="url"
-                value={draft.logo}
-              />
+              <div className="flex gap-2">
+                <Input
+                  className="min-w-0 flex-1"
+                  disabled={disabled}
+                  id="age-gate-logo"
+                  inputMode="url"
+                  onChange={(event) => set("logo", event.target.value)}
+                  placeholder="https://"
+                  type="url"
+                  value={draft.logo}
+                />
+                {has("fileStorage") && (
+                  <UploadButton
+                    disabled={disabled}
+                    kinds={["image"]}
+                    onUploaded={([file]) => {
+                      if (file) set("logo", file.url);
+                    }}
+                    variant="outline"
+                  >
+                    {t("upload")}
+                  </UploadButton>
+                )}
+              </div>
             </Field>
           )}
 
