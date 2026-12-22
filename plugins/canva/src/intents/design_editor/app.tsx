@@ -45,6 +45,13 @@ const URL_EXAMPLE = "https://example.com";
 const LOGO_URL_EXAMPLE = "https://example.com/logo.png";
 /** How far the arrow button scrolls a row of pattern choices, in pixels. */
 const PICKER_SCROLL_STEP = 160;
+/**
+ * The arrow button's text, pointing to the end of a row of patterns. In
+ * right-to-left languages the browser draws it as "‹" (Unicode bidi
+ * mirroring), so it points the right way without a flip. A symbol, not words:
+ * screen readers get the button's label instead.
+ */
+const MORE_ARROW = "›";
 
 /** Whether `element` lays out right to left, from its computed style. */
 const isRtl = (element: Element) =>
@@ -99,10 +106,10 @@ function PatternPicker<T extends PatternId>({
 
   return (
     <FormField
-      control={({ id }) => (
+      control={({ id, ariaLabelledBy }) => (
         <div className={styles.pickerRow}>
           <div
-            aria-label={label}
+            aria-labelledby={ariaLabelledBy}
             className={styles.pickerScroll}
             id={id}
             ref={scrollRef}
@@ -119,6 +126,15 @@ function PatternPicker<T extends PatternId>({
                   className={styles.pickerInput}
                   name={groupName}
                   onChange={() => onChange(option)}
+                  // Browsers scroll a focused element into view only when
+                  // it's entirely hidden: bring a partly hidden card fully
+                  // into view, with its focus ring (the input's scroll-margin).
+                  onFocus={(e) =>
+                    e.currentTarget.scrollIntoView({
+                      block: "nearest",
+                      inline: "nearest",
+                    })
+                  }
                   type="radio"
                   value={option}
                 />
@@ -136,10 +152,7 @@ function PatternPicker<T extends PatternId>({
             onClick={scrollForward}
             type="button"
           >
-            {/* In right-to-left languages the browser draws "›" as "‹" (Unicode
-                bidi mirroring), so it points toward the end of the row without
-                a flip. */}
-            ›
+            {MORE_ARROW}
           </button>
         </div>
       )}

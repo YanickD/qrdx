@@ -23,6 +23,12 @@
     "status": "machine",
     "context": "appNav.main.main.items.3.label"
   },
+  "55898449eb74": {
+    "source": "Health",
+    "text": "Tình trạng",
+    "status": "machine",
+    "context": "appNav.main.main.items.4.label"
+  },
   "eb409b2f71a8": {
     "source": "Barcodes",
     "text": "Mã vạch",
@@ -1547,6 +1553,66 @@
     "status": "machine",
     "context": "contentTypes.list.calendar-event.description"
   },
+  "7407f0ba7643": {
+    "source": "eSIM",
+    "text": "eSIM",
+    "status": "machine",
+    "context": "contentTypes.list.esim.label"
+  },
+  "f57e04dc0cd8": {
+    "source": "Install a mobile plan on a phone",
+    "text": "Cài đặt gói di động trên điện thoại",
+    "status": "machine",
+    "context": "contentTypes.list.esim.description"
+  },
+  "58e60a34510e": {
+    "source": "2FA authenticator",
+    "text": "Xác thực 2FA",
+    "status": "machine",
+    "context": "contentTypes.list.totp.label"
+  },
+  "293d2e2a56a2": {
+    "source": "Add an account to an authenticator app",
+    "text": "Thêm tài khoản vào ứng dụng xác thực",
+    "status": "machine",
+    "context": "contentTypes.list.totp.description"
+  },
+  "6762bbf81441": {
+    "source": "Matter",
+    "text": "Matter",
+    "status": "machine",
+    "context": "contentTypes.list.matter.label"
+  },
+  "71abcbef6e3c": {
+    "source": "Set up a Matter smart-home device",
+    "text": "Thiết lập thiết bị nhà thông minh Matter",
+    "status": "machine",
+    "context": "contentTypes.list.matter.description"
+  },
+  "858a571a5fdc": {
+    "source": "Wi-Fi Easy Connect",
+    "text": "Wi-Fi Easy Connect",
+    "status": "machine",
+    "context": "contentTypes.list.wifi-dpp.label"
+  },
+  "9cb644bf2165": {
+    "source": "Connect a device to Wi-Fi with its DPP code",
+    "text": "Kết nối thiết bị với Wi-Fi bằng mã DPP",
+    "status": "machine",
+    "context": "contentTypes.list.wifi-dpp.description"
+  },
+  "db0a712d1907": {
+    "source": "Bluetooth audio",
+    "text": "Âm thanh Bluetooth",
+    "status": "machine",
+    "context": "contentTypes.list.bluetooth-audio.label"
+  },
+  "42c7fd84b43e": {
+    "source": "Join a Bluetooth audio broadcast",
+    "text": "Tham gia phát âm thanh Bluetooth",
+    "status": "machine",
+    "context": "contentTypes.list.bluetooth-audio.description"
+  },
   "76327dec9ae3": {
     "source": "Popular",
     "text": "Phổ biến",
@@ -1600,6 +1666,12 @@
     "text": "Mua sắm",
     "status": "machine",
     "context": "contentTypes.groups.shopping.label"
+  },
+  "b3c85ea62487": {
+    "source": "Devices & security",
+    "text": "Thiết bị & bảo mật",
+    "status": "machine",
+    "context": "contentTypes.groups.devices.label"
   },
   "4a9d8bf8bbf2": {
     "source": "MCP (Model Context Protocol) lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image in the chat.",
@@ -2819,9 +2891,9 @@
     "status": "machine",
     "context": "aiArt.faqs.9.question"
   },
-  "6ae28ea3daea": {
-    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 171 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
-    "text": "GPT Image 2 của OpenAI, thông qua Vercel AI Gateway, với 171 kiểu có sẵn. QRdx vẽ một mã QR đen trắng đơn giản trên máy chủ, mô hình sẽ vẽ lại nó thành khung cảnh của bạn, và bước kiểm tra quét riêng của QRdx đảm bảo kết quả vẫn giải mã được, chỉ tăng cường mã ở mức cần thiết. Ở chế độ cảnh và ảnh, hình ảnh được tạo trước (một hình từ mô tả của bạn, hoặc ảnh của bạn) rồi mã được vẽ vào giữa hình theo cách tương tự.",
+  "d07e7288a367": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "GPT Image 2 của OpenAI, thông qua Vercel AI Gateway, với 189 kiểu có sẵn. QRdx vẽ một mã QR đen trắng đơn giản trên máy chủ, mô hình sẽ vẽ lại nó thành khung cảnh của bạn, và bước kiểm tra quét riêng của QRdx đảm bảo kết quả vẫn giải mã được, chỉ tăng cường mã ở mức cần thiết. Ở chế độ cảnh và ảnh, hình ảnh được tạo trước (một hình từ mô tả của bạn, hoặc ảnh của bạn) rồi mã được vẽ vào giữa hình theo cách tương tự.",
     "status": "machine",
     "context": "aiArt.faqs.9.answer"
   },
@@ -3983,6 +4055,12 @@
     "status": "machine",
     "context": "integrations.zoho-crm.capabilities.0.description"
   },
+  "6ae28ea3daea": {
+    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 171 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
+    "text": "GPT Image 2 của OpenAI, thông qua Vercel AI Gateway, với 171 kiểu có sẵn. QRdx vẽ một mã QR đen trắng đơn giản trên máy chủ, mô hình sẽ vẽ lại nó thành khung cảnh của bạn, và bước kiểm tra quét riêng của QRdx đảm bảo kết quả vẫn giải mã được, chỉ tăng cường mã ở mức cần thiết. Ở chế độ cảnh và ảnh, hình ảnh được tạo trước (một hình từ mô tả của bạn, hoặc ảnh của bạn) rồi mã được vẽ vào giữa hình theo cách tương tự.",
+    "status": "machine",
+    "context": "aiArt.faqs.9.answer"
+  },
   "66077a227143": {
     "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
     "text": "MCP (Model Context Protocol) là tiêu chuẩn mở giúp trợ lý AI sử dụng các công cụ bên ngoài. Chỉ cần kết nối QRdx một lần, yêu cầu mã QR bằng lời thường ngày và nhận hình ảnh ngay trong cuộc trò chuyện.",
@@ -4036,11 +4114,5 @@
     "text": "QRdx giải mã mọi hình ảnh trên máy chủ. Nếu phiên bản của mô hình không quét được, QRdx chỉ tăng cường mắt ở góc, viền và các module vừa đủ cần thiết, và chỉ vẽ lại thành Image QR như giải pháp cuối cùng. Hình ảnh nào không đạt sẽ không được giao và không bị tính phí.",
     "status": "machine",
     "context": "aiArt.steps.2.description"
-  },
-  "d07e7288a367": {
-    "source": "OpenAI's GPT Image 2, through Vercel AI Gateway, with 189 style presets. QRdx draws a plain black-and-white QR code on the server, the model repaints it as your scene, and QRdx's own scan check makes sure the result decodes, strengthening the code only as much as it needs. In scene and photo modes the picture comes first (one made from your description, or your photo) and the code is painted into its middle the same way.",
-    "text": "GPT Image 2 của OpenAI, thông qua Vercel AI Gateway, với 189 kiểu có sẵn. QRdx vẽ một mã QR đen trắng đơn giản trên máy chủ, mô hình sẽ vẽ lại nó thành khung cảnh của bạn, và bước kiểm tra quét riêng của QRdx đảm bảo kết quả vẫn giải mã được, chỉ tăng cường mã ở mức cần thiết. Ở chế độ cảnh và ảnh, hình ảnh được tạo trước (một hình từ mô tả của bạn, hoặc ảnh của bạn) rồi mã được vẽ vào giữa hình theo cách tương tự.",
-    "status": "machine",
-    "context": "aiArt.faqs.9.answer"
   }
 }
