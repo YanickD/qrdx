@@ -1,11 +1,15 @@
 import "server-only";
-import { storageOrigins } from "@/lib/files/pdf-frame";
 
 import { randomBytes } from "node:crypto";
 import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import cuid from "cuid";
 import { after } from "next/server";
-import { ENGLISH_SCAN_PAGES, type ScanPagesIntl, scanPagesIntlFor } from "@/lib/i18n/scan-pages";
+import { storageOrigins } from "@/lib/files/pdf-frame";
+import {
+  ENGLISH_SCAN_PAGES,
+  type ScanPagesIntl,
+  scanPagesIntlFor,
+} from "@/lib/i18n/scan-pages";
 import { baseUrl } from "@/lib/metadata";
 import type { RedirectCode } from "@/lib/redirect/code";
 import { escapeHtml, reportAbuseUrl } from "@/lib/redirect/pages";
@@ -94,7 +98,7 @@ export const BIRTH_DATE_SCRIPT = `(function(){var d=window.__qrdxGate,f=document
 
 const SCREEN_CSS = `.qs-logo{display:block;width:auto;height:auto;max-width:180px;max-height:64px;margin:0 0 28px;object-fit:contain}
 .qs-box>p.qs-msg{white-space:pre-line;text-wrap:wrap;overflow-wrap:anywhere}
-.qs-q{margin:24px 0 0;font-size:17px;font-weight:600;line-height:24px}
+.qs-box>p.qs-q{margin:24px 0 0;color:var(--ink);font-size:17px;font-weight:600;line-height:24px}
 .qs-form .qs-check{display:flex;align-items:flex-start;gap:12px;margin-top:4px;font-size:15px;font-weight:400;line-height:22px;cursor:pointer;overflow-wrap:anywhere}
 .qs-form .qs-check input{flex:none;width:20px;height:20px;margin:1px 0 0;padding:0;accent-color:var(--blue);cursor:pointer}
 .qs-hint{margin:0;color:var(--mute);font-size:13px;line-height:20px}
@@ -123,7 +127,9 @@ export function ageGatePage(
   // age question itself is the title.
   const title =
     notice?.title ??
-    (notice || !ageValues ? t("ageGate.noticeTitle") : t("ageGate.ageTitle", ageValues));
+    (notice || !ageValues
+      ? t("ageGate.noticeTitle")
+      : t("ageGate.ageTitle", ageValues));
   const intro = notice
     ? `<p class="qs-msg">${escapeHtml(notice.message)}</p>`
     : ageValues
@@ -357,9 +363,7 @@ export async function ageGateResponse(
   }
   if (answer === "no" && gate.age) {
     count("declined");
-    return seeOther(
-      gate.age.underAgeUrl ?? `?${AGE_GATE_UNAVAILABLE_PARAM}`,
-    );
+    return seeOther(gate.age.underAgeUrl ?? `?${AGE_GATE_UNAVAILABLE_PARAM}`);
   }
   if (answer === "leave" && gate.notice?.leave) {
     count("declined");

@@ -157,7 +157,10 @@ function Preview({ draft }: { draft: Draft }) {
     : t("ageTitle", { age });
   const buttons: { label: string; primary?: boolean }[] = [];
   if (draft.ageOn && draft.answer === "yes-no") {
-    buttons.push({ label: t("yes", { age }), primary: true }, { label: t("no") });
+    buttons.push(
+      { label: t("yes", { age }), primary: true },
+      { label: t("no") },
+    );
   } else {
     buttons.push({
       label: (notice && draft.continueLabel.trim()) || t("continue"),
@@ -169,7 +172,7 @@ function Preview({ draft }: { draft: Draft }) {
   }
   const logo = /^https?:\/\//.test(draft.logo.trim()) ? draft.logo.trim() : "";
   return (
-    <figure className="space-y-2">
+    <figure className="space-y-2 lg:sticky lg:top-6 lg:self-start">
       <figcaption className="text-muted-foreground text-xs font-medium">
         {t("caption")}
       </figcaption>
@@ -270,9 +273,7 @@ export function AgeGatePanel({
       setView(result.data);
       setDraft(toDraft(result.data.ageGate));
       router.refresh();
-      toast.success(
-        result.data.heldForReview ? t("savedHeld") : t("saved"),
-      );
+      toast.success(result.data.heldForReview ? t("savedHeld") : t("saved"));
     });
   };
 
@@ -284,9 +285,7 @@ export function AgeGatePanel({
         <div className="space-y-6">
           {locked && (
             <PlanLock plan={plan ?? "pro"}>
-              {plan
-                ? t("onPlan", { plan: PLAN_NAMES[plan] })
-                : t("onPaidPlan")}
+              {plan ? t("onPlan", { plan: PLAN_NAMES[plan] }) : t("onPaidPlan")}
               {view.ageGate && ` ${t("keepsWorking")}`}
             </PlanLock>
           )}
@@ -317,7 +316,9 @@ export function AgeGatePanel({
                       key={age}
                       onClick={() => set("minimum", String(age))}
                       type="button"
-                      variant={draft.minimum === String(age) ? "default" : "outline"}
+                      variant={
+                        draft.minimum === String(age) ? "default" : "outline"
+                      }
                     >
                       {t("agePlus", { age })}
                     </Button>
