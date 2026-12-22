@@ -59,6 +59,9 @@ vi.mock("@repo/analytics", () => ({
   track: (event: string, props: Record<string, unknown>) => {
     state.events.push([event, props]);
   },
+  trackAdsConversion: (name: string) => {
+    state.events.push([`ads:${name}`, {}]);
+  },
 }));
 vi.mock("@repo/design-system", () => ({ toast: { error: () => {} } }));
 
@@ -138,6 +141,8 @@ describe("CheckoutButtons", () => {
         "checkout_started",
         { plan: "pro", interval: "year", surface: "get_pro_dialog" },
       ],
+      // Google Ads' "checkout started" (sent only with Marketing consent).
+      ["ads:checkout", {}],
     ]);
     expect(state.visited).toEqual(["https://checkout.example/session"]);
   });

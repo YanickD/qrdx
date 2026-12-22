@@ -76,6 +76,9 @@ public sealed record Code : CodeSummary
     /// <summary>The card chat and social apps show when the short link is shared; <see langword="null"/> when the code has none.</summary>
     public required LinkPreview? LinkPreview { get; init; }
 
+    /// <summary>The screen shown before the code opens; <see langword="null"/> when the code has none.</summary>
+    public required AgeGate? AgeGate { get; init; }
+
     /// <summary>Frozen over a Free limit: the code keeps redirecting, but every change except archiving answers <c>402 CODE_FROZEN</c> and its scans aren't recorded until the workspace upgrades or archives codes.</summary>
     public required bool Frozen { get; init; }
 }
@@ -96,6 +99,79 @@ public sealed record LinkPreview
 
     /// <summary>A full https:// link to a public image; 1200×630 JPEG or PNG works best.</summary>
     public string? Image { get; init; }
+}
+
+/// <summary>
+/// A screen shown before a code opens (Pro and Business): a question about the visitor's age, a
+/// notice they accept, or both. Visitors answer for themselves: it isn't an ID check. A gate with
+/// neither part is stored as none. Send one in <see cref="CodeInput.AgeGate"/> or
+/// <see cref="CodeUpdate.AgeGate"/>.
+/// </summary>
+public sealed record AgeGate
+{
+    /// <summary>The age question; <see langword="null"/> for none.</summary>
+    public AgeGateAge? Age { get; init; }
+
+    /// <summary>A notice the visitor accepts; <see langword="null"/> for none.</summary>
+    public AgeGateNotice? Notice { get; init; }
+
+    /// <summary>A full https:// link to an image shown at the top; <see langword="null"/> for none.</summary>
+    public string? Logo { get; init; }
+}
+
+/// <summary>An age gate's question.</summary>
+public sealed record AgeGateAge
+{
+    /// <summary>Yes and No buttons.</summary>
+    public const string YesNo = "yes-no";
+
+    /// <summary>A date of birth, worked out in the visitor's browser and never sent; browsers without JavaScript get the Yes and No buttons.</summary>
+    public const string BirthDate = "birth-date";
+
+    /// <summary>The youngest age that may continue, 13 to 99.</summary>
+    public required int Minimum { get; init; }
+
+    /// <summary>How visitors answer: <see cref="YesNo"/> (the default) or <see cref="BirthDate"/>.</summary>
+    public string Answer { get; init; } = YesNo;
+
+    /// <summary>Where an under-age visitor goes (https); <see langword="null"/> shows a "This content isn't available" screen.</summary>
+    public string? UnderAgeUrl { get; init; }
+}
+
+/// <summary>A notice the visitor accepts before the code opens.</summary>
+public sealed record AgeGateNotice
+{
+    /// <summary>Up to 80 characters; <see langword="null"/> for "Before you continue" in the visitor's language.</summary>
+    public string? Title { get; init; }
+
+    /// <summary>Plain text (line breaks kept), up to 600 characters.</summary>
+    public required string Message { get; init; }
+
+    /// <summary>A box the visitor must tick; <see langword="null"/> for none.</summary>
+    public AgeGateCheckbox? Checkbox { get; init; }
+
+    /// <summary>The continue button's label, up to 30 characters; <see langword="null"/> for "Continue".</summary>
+    public string? ContinueLabel { get; init; }
+
+    /// <summary>A second button that sends the visitor elsewhere; <see langword="null"/> for none.</summary>
+    public AgeGateLeave? Leave { get; init; }
+}
+
+/// <summary>A box the visitor must tick before continuing.</summary>
+public sealed record AgeGateCheckbox
+{
+    /// <summary>Up to 120 characters; <see langword="null"/> for "I agree" in the visitor's language.</summary>
+    public string? Label { get; init; }
+}
+
+/// <summary>A notice's second button, which sends the visitor elsewhere.</summary>
+public sealed record AgeGateLeave
+{
+    /// <summary>Up to 30 characters; <see langword="null"/> for "Leave" in the visitor's language.</summary>
+    public string? Label { get; init; }
+
+    /// <summary>Where the button goes (https).</summary>
+    public required string Url { get; init; }
 }
 
 /// <summary>A custom domain.</summary>
@@ -131,6 +207,9 @@ public sealed record CodeInput
 
     /// <summary>The card chat and social apps show when the short link is shared.</summary>
     public LinkPreview? LinkPreview { get; init; }
+
+    /// <summary>A screen before the code opens: an age question, a notice, or both (Pro and Business).</summary>
+    public AgeGate? AgeGate { get; init; }
 }
 
 /// <summary>Changes to a dynamic code. Only what you set is sent.</summary>
@@ -159,6 +238,11 @@ public sealed record CodeUpdate
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     [JsonConverter(typeof(OmittableLinkPreviewJsonConverter))]
     public Omittable<LinkPreview?> LinkPreview { get; init; }
+
+    /// <summary>A new age gate (Pro and Business), replacing the whole gate; <see langword="null"/> removes it.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OmittableAgeGateJsonConverter))]
+    public Omittable<AgeGate?> AgeGate { get; init; }
 
     /// <summary>True stops redirects and frees a plan slot; false restores the code.</summary>
     public bool? Archived { get; init; }

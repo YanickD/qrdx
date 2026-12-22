@@ -213,7 +213,7 @@ export const plugins: IntegrationCatalogEntry[] = [
       "Style a QR code in a Canva side panel and add it to your design in one click.",
     description: [
       "Enter a URL or text, then pick dot, eye and eye-dot patterns, colors from Canva's color picker, error correction and an optional logo. The preview updates as you go.",
-      "Add to Design places the code on your page as a 1024 px PNG with alt text.",
+      "Add to design places the code on your page as a 1024 px PNG with alt text.",
     ],
     kind: "guide",
     surface: "plugins",
@@ -260,10 +260,10 @@ export const plugins: IntegrationCatalogEntry[] = [
       {
         title: "Canva colors",
         description:
-          "Foreground, background, eye and dot colors from Canva's color picker.",
+          "Foreground, background, eye and eye dot colors from Canva's color picker.",
       },
       {
-        title: "Add to Design",
+        title: "Add to design",
         description: "A 1024 px PNG with alt text, placed on your page.",
       },
     ],

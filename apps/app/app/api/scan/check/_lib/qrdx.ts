@@ -13,7 +13,11 @@ import type {
   QrdxCodeStatus,
 } from "@/components/scanner/link-check";
 import { baseUrl } from "@/lib/metadata";
-import { type RedirectCode, redirectCodeColumns } from "@/lib/redirect/code";
+import {
+  type RedirectCode,
+  redirectCodeColumns,
+  withAgeGateColumn,
+} from "@/lib/redirect/code";
 import { evaluateLifecycle } from "@/lib/redirect/lifecycle";
 import { isValidSlug, SHORT_LINK_BASE } from "@/lib/short-links";
 import { slugWhere } from "@/lib/slug-claims";
@@ -124,12 +128,13 @@ export function createQrdxResolver() {
     const key = `${domainId ?? ""}/${slug}`;
     let pending = codes.get(key);
     if (!pending) {
-      pending = db
-        .select(redirectCodeColumns)
-        .from(qrCode)
-        .where(slugWhere(slug, domainId))
-        .limit(1)
-        .then(([code]) => code ?? null);
+      pending = withAgeGateColumn((gate) =>
+        db
+          .select({ ...redirectCodeColumns, ...gate })
+          .from(qrCode)
+          .where(slugWhere(slug, domainId))
+          .limit(1),
+      ).then(([code]) => code ?? null);
       codes.set(key, pending);
     }
     return pending;
@@ -193,7 +198,8 @@ export function createQrdxResolver() {
       return { next: null, hidden: true };
     }
     if (lifecycle.action === "gate") {
-      finish("password", verified);
+      // An age gate (lib/age-gate) hides the destination like a password.
+      finish(lifecycle.reason === "screen" ? "gated" : "password", verified);
       return { next: null, hidden: true };
     }
     if (lifecycle.action === "ended") {

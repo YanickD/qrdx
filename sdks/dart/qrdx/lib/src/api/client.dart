@@ -219,7 +219,8 @@ class QrdxClient {
 
   /// Changes a dynamic code (`PATCH /codes/{id}`): `destinationUrl`,
   /// `title`, `style`, `domainId`, `slug`, `linkPreview` (a
-  /// [QrdxLinkPreview.toJson], or null to remove it), `archived`, `kind`,
+  /// [QrdxLinkPreview.toJson], or null to remove it), `ageGate` (a
+  /// [QrdxAgeGate.toJson], or null to remove it), `archived`, `kind`,
   /// `pageId`, `page` or `preciseLocation`.
   Future<QrdxDynamicCode> updateCode(
           String id, Map<String, Object?> changes) async =>

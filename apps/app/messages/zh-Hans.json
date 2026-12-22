@@ -67,6 +67,10 @@
         "description": "议程、胸牌和场次反馈",
         "short": "议程和胸牌"
       },
+      "teams": {
+        "description": "工作区、客户门户、SSO 和自定义域名",
+        "short": "适合代理机构、印刷工作室和团队"
+      },
       "enterprise": {
         "description": "单点登录、审计日志和合同",
         "short": "SSO、审计日志、合同"
@@ -192,6 +196,7 @@
     "getProDialog": {
       "upgradeToValue": "升级到 {value}",
       "unlocksThis": "解锁此功能",
+      "teamsLink": "为代理机构、印刷工作室或团队购买？了解 QRdx 团队版 →",
       "staticQrCodesStayFree": "静态二维码保持免费，即使你取消订阅，已有的二维码也能继续使用。<link>我们的保障</link>",
       "comparePlansAndPrices": "对比方案与价格",
       "maybeLater": "以后再说",
@@ -222,8 +227,14 @@
     "checkoutButtons": {
       "month": "{plan} · {price}/月",
       "year": "{plan} · {price}/年",
+      "yearSave": "每年 {price}",
+      "savePercent": "立省 {percent, number}%",
+      "saleMonth": "每月 {price}",
+      "saleYear": "每年 {price}",
       "monthNoPrice": "{plan} 月付",
       "yearNoPrice": "{plan} 年付",
+      "winter30Badge": "{code} · 首个计费周期立减 {percent, number}%",
+      "winter30Note": "仅限首个计费周期，有效期至 2026 年 12 月 31 日。",
       "note": "结账在 Polar 上进行，可能会加收当地税费。可随时取消。",
       "switchTo": "切换到 {plan}",
       "openPortal": "打开管理门户",
@@ -246,14 +257,20 @@
         "rateLimited": "尝试次数过多，请几分钟后再试。",
         "failed": "结账页面未能打开。请稍后再试。"
       },
+      "intent": {
+        "codeCreated": "你的免费版账户已创建 {used, number} 个动态二维码，上限为 {limit, number} 个。免费试用 Pro 14 天，无需绑定银行卡。",
+        "pagePublished": "你的页面已上线。免费版包含 1 个托管页面。免费试用 Pro 14 天，无需绑定银行卡，即可使用不限数量的页面。",
+        "nearLimit": "你的免费版账户即将达到使用上限。免费试用 Pro 14 天，无需绑定银行卡。"
+      },
       "preview": {
-        "note": "无需银行卡，结束时也不会扣费。如果之后继续使用 Pro，则为每月 {month} 或每年 {year}。",
+        "note": "无需绑定银行卡，试用结束时不会扣费。如果之后继续使用 Pro，价格为每月 {month} 或每年 {year}。",
+        "noteNoPrice": "无需绑定银行卡，试用结束时不会扣费。如果之后继续使用 Pro，价格为每月 $7 或每年 $69。",
         "whenItEnds": "预览结束后，你将转为免费版，你的二维码会继续跳转；超出免费版上限的二维码会被冻结，直到你升级或选择保留哪些二维码：它们仍会记录扫描，但查看这些扫描记录需要升级。预览期间，AI 绘图和 AI 对话保持免费版额度。",
         "started": "你的 Pro 试用有效期至 {date}。",
         "errors": {
           "alreadyUsed": "你已经使用过 Pro 试用。",
           "notEligible": "Pro 试用仅限从未订阅过的账户。",
-          "notAtLimit": "当你的免费账户达到动态二维码上限时，Pro 预览才会开始。目前尚未达到上限，因此未开始预览。",
+          "notAtLimit": "Pro 预览会在你的免费版账户达到动态二维码上限时开始。你的账户尚未达到上限，因此没有开始预览。",
           "unavailable": "Pro 试用目前在此不可用。",
           "signIn": "请登录后开始 Pro 试用。",
           "rateLimited": "尝试次数过多，请几分钟后再试。",
@@ -306,6 +323,7 @@
       "typeWifi": "Wi-Fi",
       "typeVcard": "vCard",
       "typePdf": "PDF",
+      "teams": "代理商与团队",
       "enterprise": "企业版",
       "agencies": "代理机构",
       "openSource": "开源",
@@ -372,6 +390,7 @@
     "banner": {
       "title": "QRdx 的 Cookie",
       "description": "我们统计访问量时不使用 Cookie；PostHog 和反馈组件会等您同意后再启用。",
+      "descriptionWithGoogle": "我们不使用 Cookie 统计访问量；PostHog、Google 和反馈小组件会等您同意后再启用。",
       "privacyPolicy": "隐私政策"
     },
     "actions": {
@@ -400,6 +419,10 @@
       "measurement": {
         "title": "分析",
         "description": "统计哪些页面和功能被使用，帮助我们了解该改进什么。不使用 Cookie 的访问统计（Umami）无需此项即可运行。"
+      },
+      "marketing": {
+        "title": "营销",
+        "description": "当访客点击我们的广告后完成注册或购买时，会通知 Google Ads，让我们了解哪些广告有效。绝不会用于向您展示广告。"
       }
     },
     "settingsButton": "Cookie 设置"
@@ -675,6 +698,11 @@
       "payment": "付款",
       "gs1": "GS1 商品数据",
       "product": "商品条形码",
+      "esim": "eSIM",
+      "otp": "2FA 账户",
+      "matter": "Matter 设备",
+      "dpp": "Wi-Fi Easy Connect",
+      "audio": "蓝牙音频广播",
       "text": "文本"
     },
     "main": {
@@ -822,7 +850,43 @@
       "wifiEnterpriseNote": "这是企业网络：手机需要使用用户名和密码加入，无法通过此页面连接。请打开 Wi-Fi 设置，选择“{ssid}”并输入以下信息。密码可在此处复制。",
       "nameReading": "姓名读音",
       "nickname": "昵称",
-      "birthday": "生日"
+      "birthday": "生日",
+      "smdpAddress": "SM-DP+ 地址",
+      "matchingId": "匹配 ID",
+      "smdpOid": "SM-DP+ OID",
+      "confirmationCode": "确认码",
+      "confirmationCodeAsked": "下载时需要输入",
+      "esimHow": "要安装此套餐，请在手机的移动网络设置中添加 eSIM，并在那里扫描此二维码。",
+      "copyActivationCode": "复制激活码",
+      "service": "服务",
+      "account": "账户",
+      "otpCodes": "验证码",
+      "otpTimed": "{digits} 位数字，每 {period} 秒更新一次（{algorithm}）",
+      "otpCounted": "{digits} 位数字，基于计数器，从 {counter} 开始（{algorithm}）",
+      "otpHow": "请使用验证器应用扫描此二维码以添加账户。此处不会显示密钥。",
+      "vendorProduct": "厂商和产品",
+      "discriminator": "识别码",
+      "foundOver": "发现方式",
+      "manualCode": "手动配对码",
+      "matterHow": "请使用智能家居应用添加设备：在应用中扫描此二维码，或输入手动配对码。",
+      "copyManualCode": "复制配对码",
+      "macAddress": "MAC 地址",
+      "channels": "信道",
+      "information": "信息",
+      "dppVersion": "版本",
+      "ipAddress": "IP 地址",
+      "publicKey": "公钥",
+      "dppHow": "支持 Wi-Fi Easy Connect 的手机或路由器可通过扫描此二维码，将您的 Wi-Fi 信息发送给设备。",
+      "broadcastName": "广播名称",
+      "broadcastCode": "广播密码",
+      "transmitter": "发射设备",
+      "broadcastId": "广播 ID",
+      "quality": "音质",
+      "audioHow": "支持蓝牙 LE Audio 广播的手机和助听设备可通过此二维码加入音频流。",
+      "ipNetwork": "IP 网络",
+      "qualityStandard": "标准",
+      "qualityHigh": "高",
+      "notSavedCredential": "未保存到您的扫描历史记录：这是凭据。"
     },
     "link": {
       "verdicts": {
@@ -857,6 +921,7 @@
       "checking": "正在检查此链接的去向…",
       "checkingBody": "正在跟踪重定向并检查地址。在你做出选择之前，不会打开任何内容。",
       "passwordHidden": "输入该二维码的密码后，才会显示目标地址。",
+      "gatedHidden": "在你回答该二维码的年龄提问或确认提示之前，目标地址将保持隐藏。",
       "endsUpAt": "最终跳转到",
       "redirects": "{count, plural, one {# 次重定向} other {# 次重定向}}",
       "redirectsIncomplete": "{count, plural, one {# 次重定向} other {# 次重定向}}（未跟踪到最后）",
@@ -946,6 +1011,24 @@
       "waiting": "正在等待浏览器响应…",
       "opening": "谢谢，正在打开页面…",
       "locating": "正在获取您的位置…"
+    },
+    "ageGate": {
+      "noticeTitle": "继续之前",
+      "ageTitle": "您已年满 {age, number} 岁吗？",
+      "ageIntro": "您需要年满 {age, number} 岁才能打开此内容。",
+      "question": "您已年满 {age, number} 岁吗？",
+      "yes": "是，我已年满 {age, number} 岁",
+      "no": "否",
+      "birthDate": "出生日期",
+      "birthDateHint": "您的年龄在此设备上计算，出生日期不会被发送或保存。",
+      "birthDateInvalid": "请输入您的出生日期。",
+      "continue": "继续",
+      "leave": "离开",
+      "agree": "我同意",
+      "agreeMissing": "请勾选复选框后继续。",
+      "tooManyAttempts": "尝试次数过多，请等待一分钟后重试。",
+      "unavailableTitle": "此内容暂不可用",
+      "unavailableMessage": "此二维码的所有者限制了可打开它的人群。"
     },
     "hosted": {
       "notFoundTitle": "页面不存在",
@@ -1708,6 +1791,7 @@
     "aiArtStudio": {
       "linkOrText": "链接或文本",
       "shorterContentMeansFewerLarger": "内容越短，模块越少也越大：图案更清爽，扫描也更可靠。",
+      "noArtForSecrets": "2FA 密钥和 eSIM 码无法生成艺术图：它们会被发送到 QRdx 的服务器。请在编辑器中制作，这样它们会留在你的浏览器里。",
       "style": "风格",
       "variations": "变体数量",
       "eachVariationIsItsOwn": "每个变体都是独立的图片，消耗 1 个点数。每张图片在展示给你之前都会验证可扫描，并为你选出最佳的一张。",
@@ -1844,9 +1928,9 @@
         "scale": "缩放",
         "transparentBackground": "透明背景",
         "makeManyFromACsv": "用此样式从 CSV 批量生成",
-        "nudgeDynamic": "下载免费且无水印。免费账户可以保存此设计，并将其变成可编辑、可追踪的动态码。免费方案包含 {dynamic, number} 个动态码、{pages, plural, one {# 个托管页面} other {# 个托管页面}}，以及不限数量的静态码。",
+        "nudgeDynamic": "下载免费，不带水印。免费账户可以保存此设计，并将其变成可编辑、可追踪的动态二维码。免费版包含 {dynamic, number} 个动态二维码、{pages, plural, one {# 个托管页面} other {# 个托管页面}}，以及不限数量的静态二维码。",
         "nudgeDynamicCta": "保存并追踪扫描",
-        "nudgeSave": "下载免费且无水印。免费账户会在每台设备上保存此设计。免费方案包含 {dynamic, number} 个动态码、{pages, plural, one {# 个托管页面} other {# 个托管页面}}，以及不限数量的静态码。",
+        "nudgeSave": "下载免费，不带水印。免费账户可在所有设备上保存此设计。免费版包含 {dynamic, number} 个动态二维码、{pages, plural, one {# 个托管页面} other {# 个托管页面}}，以及不限数量的静态二维码。",
         "nudgeSaveCta": "保存设计",
         "scannedFromAbout": "可扫描距离约",
         "setsTheCodeWidthBelow": "将设置下方的二维码宽度。",
@@ -2349,6 +2433,7 @@
         "addYourContentFirstAi": "请先添加内容：AI 艺术图会为你正在编辑的二维码作画。",
         "addContent": "添加内容",
         "aiArtFitsUpTo": "AI 艺术图最多支持 {ART_TEXT_MAX_LENGTH, number} 个字符，而这个二维码有 {length, number} 个。更短的链接，或动态二维码的短链接，则可以使用。",
+        "aiArtSkipsSecrets": "2FA 密钥和 eSIM 二维码不提供 AI 艺术：生成艺术图会把它发送到 QRdx 的服务器。请直接生成不带艺术效果的二维码，它会在你的浏览器中绘制。",
         "encodesYourDynamicLinkValue": "编码的是你的动态链接 <span>{value}</span>，因此印刷后仍可更改它的指向。",
         "encodesValueFixedOncePrinted": "编码的是 <span>{value}</span>，印刷后无法更改。在“内容”中改为动态二维码，即可日后修改。",
         "encodesYourLabelDetailsFixed": "编码的是你的{label}详情，印刷后无法更改。",
@@ -3134,7 +3219,80 @@
           "kpghiva": "地点",
           "kv2raw1": "3 号厅，主street 1 号，Springfield",
           "khkxto5": "7 点开门，欢迎带上朋友。",
-          "k1wxsxh4": "网页"
+          "k1wxsxh4": "网页",
+          "kkjh6l1": "SM-DP+ 地址",
+          "kirrpm5": "运营商在 eSIM 详情中提供的服务器。",
+          "k18kt80j": "匹配 ID",
+          "k2ypp1": "大写字母、数字和连字符。部分运营商留空。",
+          "kg9n4at": "SM-DP+ OID",
+          "k1mnont9": "可选，例如 1.3.6.1.4.1.31746",
+          "k1uej138": "要求输入确认码",
+          "k1c36jdi": "运营商提供确认码时请开启：手机在下载套餐时会要求输入。确认码本身不在二维码中。",
+          "k1ydmsee": "激活码",
+          "k195kd6a": "完整的激活码，以 LPA:1$ 或 1$ 开头。",
+          "k1j2ormv": "服务名称",
+          "kx5zz2d": "Bloom Café",
+          "k16x4x6z": "显示在验证器应用中账户名称的上方。",
+          "k69n973": "账户名称",
+          "kjqne62": "密钥",
+          "kxaibmz": "Base32（A 到 Z，2 到 7），可在该服务的 2FA 设置页面获取。",
+          "k66iuc5": "生成新密钥",
+          "k1mqb2rf": "验证码更新方式",
+          "k10ub2nt": "每隔几秒（TOTP）",
+          "k10xioo": "每使用一次更新（HOTP）",
+          "k16iyz9m": "算法",
+          "k1t4xr33": "位数",
+          "k1llv3ly": "每个验证码的秒数",
+          "kyh2w6c": "除非服务另有说明，请保持 SHA1、6 位数字和 30 秒：有些应用只能读取这一组设置。",
+          "k1pkai2l": "起始计数器",
+          "k1kl9c7c": "厂商 ID（十六进制）",
+          "k13fdrn9": "产品 ID（十六进制）",
+          "ksuwrij": "Discriminator",
+          "kt2tg5m": "设置密码",
+          "k1b9rrb0": "配对开始时机",
+          "kdksbs5": "设备开机时",
+          "kzc9ub6": "在设备上执行操作后，例如按下按钮",
+          "kddjl3u": "按制造商的说明",
+          "k1y5jqxo": "通过低功耗蓝牙发现",
+          "k1yshdp1": "通过设备自身的 Wi-Fi 接入点发现",
+          "kszizsx": "已在网络中",
+          "kd9fd7r": "请使用设备标签上或制造商提供的设备信息：使用其他值的二维码无法配对。",
+          "k1huz7cf": "设置码",
+          "k15w69m": "设备二维码中包含的 MT: 文本。11 位手动配对码无法生成二维码，因为它缺少部分设备信息。",
+          "k1iyoq33": "公钥 (K)",
+          "k115llb1": "Base64 格式，来自设备或其制造商。只有设备持有与之匹配的私钥。",
+          "k1hlpex6": "MAC 地址 (M)",
+          "k7l214x": "信道 (C)",
+          "k12qnjhj": "设备监听的类别/信道：81/1 表示 2.4 GHz 信道 1。",
+          "k8z8vsn": "信息 (I)",
+          "k1i7cejz": "例如序列号",
+          "k1cvi8ou": "版本 (V)",
+          "k56jsa2": "1、2 或 3",
+          "k138oufj": "IP 地址 (H)",
+          "k1388561": "DPP URI",
+          "kibb7yw": "完整的 URI，从 DPP: 到结尾的 ;;",
+          "k1selpo7": "广播名称",
+          "k2m8945": "Bloom Café 电视",
+          "kj5nww": "4 到 32 个字符，与发射端为广播设定的名称一致。",
+          "keua57d": "广播密码",
+          "k16yesga": "仅用于受保护的广播",
+          "k1kvbe8a": "音频流的密码，4 到 16 个字符。任何扫描该二维码的人都可以收听。",
+          "krkj15g": "发射器地址",
+          "k16cqeau": "可选。仅限公共地址或静态随机地址，其他类型的地址会变化。",
+          "k13g41t": "地址类型",
+          "k1kufgkg": "公共",
+          "k1jlbf9g": "静态随机",
+          "k5giiy9": "广播 ID",
+          "kv2pfqo": "可选，6 位十六进制数。",
+          "k1y1wqz8": "标准音质音频流",
+          "kepthx7": "高音质音频流",
+          "k7fm5jx": "输入方式",
+          "k1mbfpzg": "输入详细信息",
+          "k1rpydlq": "粘贴激活码",
+          "k1lker6s": "输入设备的详细信息",
+          "kr7wk2z": "粘贴设置码",
+          "k1vcei5v": "填写各字段",
+          "k1stfdsd": "粘贴 DPP URI"
         }
       },
       "contactForms": {
@@ -3143,6 +3301,14 @@
       "calendarEventForm": {
         "note": "扫描后可将活动添加到手机日历。活动信息直接写入二维码本身，因此时间或地点有变动就需要重新生成二维码。",
         "longEvent": "文字过多会让二维码变得密集，需要印得更大才能扫描。描述更简短，二维码更容易扫描。"
+      },
+      "deviceForms": {
+        "staysInBrowser": "在浏览器中生成，不会发送给 QRdx。",
+        "esimNote": "支持 eSIM 的手机在移动网络设置中扫描此二维码，即可下载套餐。大多数激活码只能使用一次，因此请为每部手机各打印一个。",
+        "totpNote": "使用验证器应用扫描后会添加该账户。任何扫描该二维码的人都可以生成其登录验证码，请只与账户所有者分享。",
+        "matterNote": "支持 Matter 的智能家居应用可扫描此二维码来添加设备。制造商通常会把它印在设备上；标签丢失或磨损时，可以在这里重新制作一个。",
+        "wifiDppNote": "Wi-Fi Easy Connect 二维码包含设备的公钥，通常随设备提供，印在设备上或显示在屏幕上。在这里制作，可用于重新打印损坏的标签，或根据一批设备的 URI 列表为设备贴标。支持 Easy Connect 的手机或路由器扫描后，会把你的 Wi-Fi 信息发送给该设备。",
+        "bluetoothAudioNote": "支持 Bluetooth LE Audio 广播的手机和助听设备可扫描此二维码加入音频流。请按发射器的设置，原样输入名称和密码。"
       },
       "swissQrBill": {
         "designApplied": "SIX 的 QR-bill 规范要求纠错等级为 M、白底黑点、二维码四周不印任何内容，并在中央放置瑞士十字，因此本设计采用了这些设置。点和码眼可以使用任意形状；如果设计改动了其余部分，此提示可以帮你恢复。打印时请按 46 × 46 mm 打印二维码本体（不含边距），四周留出 5 mm 的空白。",
@@ -4521,7 +4687,9 @@
       "typePage": "页面",
       "typeKit": "套件",
       "typeCollection": "合集",
-      "typeCollectionCount": "合集 · {count, number}"
+      "typeCollectionCount": "合集 · {count, number}",
+      "typeReadyArt": "现成的 AI 艺术图",
+      "readyMade": "现成"
     },
     "itemPreviews": {
       "onATableTent": "台卡上的效果",
@@ -6374,7 +6542,8 @@
             "hasPassword": "密码",
             "routing": "跳转规则",
             "utm": "UTM 参数",
-            "pixels": "跟踪像素"
+            "pixels": "跟踪像素",
+            "ageGate": "年龄验证"
           },
           "empty": {
             "title": "无标题",
@@ -6809,6 +6978,11 @@
               "blurb": "开始和结束日期",
               "summary": "计划会在你选定的日期自动启用和停用二维码。"
             },
+            "gate": {
+              "label": "年龄验证",
+              "blurb": "年龄核验或提示",
+              "summary": "年龄验证会在二维码打开之前，询问访客的年龄，或请访客接受一项提示。"
+            },
             "pixels": {
               "label": "像素",
               "blurb": "加载广告像素",
@@ -7064,7 +7238,9 @@
           "codesKeepTheDomainThey": "二维码会沿用其已在使用的域名。",
           "manageDomainsOnTheDomains": "请在<link>域名</link>页面管理域名。",
           "movingCodesToACustom": "将二维码移至自定义域名需要 {value}。",
-          "yourPlanDoesntIncludeCustom": "您的套餐不包含自定义域名。"
+          "yourPlanDoesntIncludeCustom": "您的套餐不包含自定义域名。",
+          "useOwnDomain": "使用自有域名（{plan}）",
+          "upgradeForDomains": "升级到 {plan}"
         },
         "folderDialogs": {
           "foldersOnlyOrganizeYourList": "文件夹仅用于整理您的列表。移动二维码不会更改其链接。",
@@ -7535,6 +7711,92 @@
         "useOrganizeAction": {
           "upgrade": "升级",
           "undo": "撤销"
+        },
+        "linkPreviewPanel": {
+          "linkPreview": "链接预览",
+          "chooseTheCardChatApps": "选择有人分享此二维码的短链接时，聊天和社交应用显示的卡片。留空则显示目标页面自带的预览。<link>链接预览的工作方式</link>",
+          "title": "标题",
+          "description": "描述",
+          "image": "图片",
+          "upload": "上传",
+          "imageHint": "完整的 https:// 链接。在大多数应用中，1200×630 的 JPEG 或 PNG 效果最佳。",
+          "imageNeedsHttps": "图片需要完整的 https:// 链接。",
+          "save": "保存预览",
+          "remove": "移除预览",
+          "previewSaved": "链接预览已保存",
+          "previewRemoved": "链接预览已移除",
+          "howItLooks": "分享链接的显示效果",
+          "yourShortLink": "你的短链接",
+          "noPreviewTitle": "暂无预览",
+          "noPreviewDescription": "应用会显示目标页面自带的标题、描述和图片。",
+          "peopleStillGoStraight": "只有各应用的预览机器人会看到这张卡片。点按或扫描链接的用户仍会直接前往目标地址，其访问照常计入统计；机器人的访问则不计入。",
+          "appsKeepCards": "各应用会将抓取到的卡片保留一段时间，因此修改后，之前分享的链接可能需要数小时才会更新。受密码保护的二维码，其卡片不会显示目标地址；已暂停或已结束的二维码不显示卡片。"
+        },
+        "ageGateCard": {
+          "title": "年龄验证",
+          "shown": "展示次数",
+          "shownHint": "看到该页面的扫描次数",
+          "passed": "已通过",
+          "passedHint": "继续前往目标页面",
+          "declined": "已拒绝",
+          "declinedHint": "未满年龄，或选择离开",
+          "privacy": "仅保留这些计数：不保存答案、出生日期或访客信息。机器人不计入。"
+        },
+        "ageGatePanel": {
+          "title": "年龄验证",
+          "description": "在二维码打开之前显示一个页面：年龄问题、需要接受的提示，或两者兼有。每次扫描都会显示；不会在访客的浏览器中存储任何内容。",
+          "onPlan": "年龄验证包含在 {plan} 中。",
+          "onPaidPlan": "年龄验证包含在付费方案中。",
+          "keepsWorking": "您当前的验证页仍可继续使用。",
+          "age": "询问年龄",
+          "ageDescription": "访客需先确认已达到规定年龄，才能继续。",
+          "minimum": "最低年龄",
+          "minimumHint": "18、21，或 {min, number} 到 {max, number} 之间的任意整数。",
+          "agePlus": "{age, number}+",
+          "answer": "回答方式",
+          "yesNo": "是或否",
+          "birthDate": "出生日期",
+          "yesNoHint": "两个按钮：“是，我已年满 18 岁”和“否”。",
+          "birthDateHint": "年龄在访客的浏览器中计算；出生日期不会被发送或存储。未启用 JavaScript 的浏览器将显示“是”或“否”。",
+          "underAge": "未成年跳转链接",
+          "underAgeHint": "未达到年龄的访客将前往的地址（https://）。留空：显示默认的“此内容不可用”页面。",
+          "notice": "显示提示",
+          "noticeDescription": "由你自己撰写的文字，访客需先接受后才能继续。",
+          "noticeTitle": "标题",
+          "message": "提示内容",
+          "messageHint": "纯文本，最多 {max, number} 个字符。换行会保留。",
+          "checkbox": "要求访客勾选复选框",
+          "checkboxDescription": "勾选之前，访客无法继续。",
+          "checkboxLabel": "复选框文字",
+          "continueLabel": "继续按钮文字",
+          "leave": "添加离开按钮",
+          "leaveDescription": "第二个按钮，可将访客带往其他页面。",
+          "leaveLabel": "离开按钮文字",
+          "leaveUrl": "离开按钮链接",
+          "logo": "Logo",
+          "logoHint": "显示在屏幕顶部的图片：填写完整的 https:// 链接，或上传一张（图片会存入你工作区的文件，大小和类型限制相同）。",
+          "upload": "上传",
+          "limits": "年龄提问仅为访客自行声明，并非年龄或身份验证，也不能单凭它让二维码符合任何法律或平台规则。系统只记录次数：已显示、已通过和已拒绝。",
+          "remove": "移除验证页",
+          "save": "保存验证页",
+          "saving": "正在保存…",
+          "saved": "年龄验证页已保存",
+          "savedHeld": "已保存。该二维码因新链接需要安全审核而被暂时扣留。",
+          "preview": {
+            "caption": "手机上的效果",
+            "noticeTitle": "继续之前",
+            "ageTitle": "你已满 {age, number} 岁吗？",
+            "ageIntro": "你需要年满 {age, number} 岁才能打开此内容。",
+            "question": "你已满 {age, number} 岁吗？",
+            "yes": "是，我已满 {age, number} 岁",
+            "no": "否",
+            "continue": "继续",
+            "leave": "离开",
+            "agree": "我同意",
+            "birthDate": "出生日期",
+            "datePlaceholder": "日 / 月 / 年",
+            "messagePlaceholder": "您的提示将显示在此处。"
+          }
         }
       },
       "files": {
@@ -7597,6 +7859,127 @@
           "couldntLoadMoreFiles": "无法加载更多文件，请重试。",
           "allFilesShown": "已显示全部文件。",
           "blockedFilesArentServed": "被屏蔽的文件不会在任何地方提供访问。它们要么未通过我们的上传检查，要么在被举报后已被移除。您可以删除这些文件以释放空间。"
+        }
+      },
+      "health": {
+        "page": {
+          "title": "健康状况",
+          "description": "扫描时会出问题的在用二维码，按问题严重程度和扫描量从高到低排列。"
+        },
+        "summary": {
+          "healthy": "正常的二维码",
+          "healthyOf": "{codes, plural, other {# 个在用二维码}}中有 {healthy, number} 个",
+          "severities": {
+            "critical": "严重",
+            "warning": "警告",
+            "review": "待检查"
+          },
+          "severityHints": {
+            "critical": "扫描者现在会遇到错误或备用页面",
+            "warning": "即将失效，或可能已失效",
+            "review": "值得查看；也可能是有意为之"
+          }
+        },
+        "destinations": {
+          "lastChecked": "上次检查目标链接的时间：{when}。每个目标链接大约每天检查一次。",
+          "notYet": "尚未检查过目标链接。每个目标链接大约每天检查一次。",
+          "unchecked": "{count, plural, other {# 个目标链接正在等待首次检查。}}",
+          "unavailable": "此服务器的数据库更新后，才会开始检查目标链接。其他检查已可正常使用。"
+        },
+        "checkNow": {
+          "button": "立即检查",
+          "checking": "检查中…",
+          "done": "{checked, plural, =0 {没有需要检查的内容。} other {已检查 # 个目标链接。}}",
+          "doneQueued": "{checked, plural, =0 {检查已开始。} other {已检查 # 个目标链接。}}其余的将在几分钟内陆续检查。",
+          "rateLimited": "本小时内已检查过几次目标链接。请稍后再试。",
+          "forbidden": "只有能编辑二维码的成员才能运行检查。",
+          "failed": "检查未能运行。请一分钟后再试。"
+        },
+        "filters": {
+          "filter": "筛选",
+          "issue": "问题",
+          "severity": "严重程度",
+          "folder": "文件夹",
+          "tag": "标签",
+          "anyIssue": "所有问题",
+          "anySeverity": "所有严重程度",
+          "anyFolder": "所有文件夹",
+          "noFolder": "不在文件夹中",
+          "anyTag": "所有标签",
+          "noTagsYet": "暂无标签",
+          "removeFilter": "移除筛选",
+          "clearAll": "全部清除"
+        },
+        "types": {
+          "destination": "目标链接",
+          "domain": "自定义域名",
+          "page": "托管页面",
+          "schedule": "排期",
+          "scan-limit": "扫描次数上限",
+          "traffic": "扫描已停止"
+        },
+        "reasons": {
+          "not-found": "目标页面不存在（{status, number}）。",
+          "client-error": "目标地址返回了错误（{status, number}）。",
+          "server-error": "目标服务器出现故障（{status, number}）。",
+          "dns": "目标域名无法解析。",
+          "tls": "目标的安全连接失败。",
+          "timeout": "目标未在规定时间内响应。",
+          "network": "无法访问目标。",
+          "redirect-loop": "目标发生循环重定向。",
+          "bad-redirect": "目标重定向到了无效的地址。",
+          "refused": "目标拒绝了检查（{status, number}），但用户可能仍可正常访问。",
+          "not-checkable": "目标是私有地址、使用了非常规端口或地址中包含密码，因此不会进行检查。",
+          "long-chain": "目标重定向了 {max, number} 次或更多，检查在此停止。",
+          "qrdx-code-off": "目标是一个已删除、已归档或已关闭的 QRdx 二维码。",
+          "qrdx-code-ended": "目标是一个计划时间已结束或扫描次数已达上限的 QRdx 二维码。",
+          "domain-unverified": "{domain} 尚未验证，而此二维码的链接只能在该域名上使用。",
+          "domain-not-pointing": "上次检查时，{domain} 未指向 QRdx。",
+          "page-missing": "该二维码的页面已被删除。",
+          "page-unreadable": "无法显示该二维码的页面：已保存的内容无法加载。",
+          "page-not-published": "该二维码的页面从未发布。扫描后会显示“此页面尚未就绪”。",
+          "not-started": "将于 {at} 开始，但已有用户在扫描。",
+          "expired": "已于 {at} 结束，但仍有用户在扫描。",
+          "expiring": "将于 {at} 结束，目前仍有用户在扫描。",
+          "limit-reached": "已达到扫描次数上限（{limit, number} 次中已用 {used, number} 次），但仍有用户在扫描。",
+          "limit-near": "{limit, number} 次扫描中已用 {used, number} 次。",
+          "scans-stopped": "过去 7 天没有扫描，此前 4 周共有 {before, number} 次。"
+        },
+        "meta": {
+          "landsOn": "跳转至 {host}",
+          "checked": "检查于 {when}",
+          "failures": "{count, plural, one {失败 1 次} other {连续失败 # 次检查}}"
+        },
+        "fixes": {
+          "edit-destination": "编辑目标地址",
+          "edit-code": "编辑二维码",
+          "edit-schedule": "编辑排期",
+          "edit-limit": "编辑扫描上限",
+          "publish-page": "发布页面",
+          "open-page": "打开页面",
+          "verify-domain": "检查域名",
+          "view-analytics": "查看扫描"
+        },
+        "list": {
+          "issues": "问题",
+          "issueCount": "{count, plural, other {# 个问题}}",
+          "scans30d": "30 天内 {count, plural, other {<b>#</b> 次扫描}}",
+          "scansLocked": "扫描数据需升级",
+          "scansLockedTitle": "因超出免费版限制而冻结：其扫描会被记录，升级后即可查看。"
+        },
+        "paused": {
+          "title": "已暂停",
+          "description": "已被你的团队暂停：扫描会跳转到备用网址或中性的“已暂停”页面，不计为问题。",
+          "open": "打开二维码"
+        },
+        "empty": {
+          "healthyTitle": "所有上线的二维码均正常",
+          "healthyBody": "你的 {count, plural, other {# 个已上线二维码}}没有问题。目的地每天都会自动重新检查。",
+          "noCodesTitle": "还没有已上线的二维码",
+          "noCodesBody": "有了动态二维码后，健康检查会对它们进行检查。",
+          "noCodesAction": "前往二维码",
+          "noMatchTitle": "没有符合这些筛选条件的问题",
+          "noMatchBody": "清除筛选条件即可查看所有问题。"
         }
       },
       "loading": {
@@ -7711,7 +8094,7 @@
           "editPage": "编辑页面",
           "shortLinkCopied": "短链接已复制",
           "couldntCopyTheLink": "无法复制链接",
-          "meterNote": "免费页面会显示一个小的“Made with QRdx”页脚；Pro 和 Business 会去掉它。现有页面在所有方案中都会继续可用。"
+          "meterNote": "免费版页面底部会显示小字“Made with QRdx”；Pro 和 Business 可去除。现有页面在所有方案下都能继续使用。"
         },
         "pagesSelection": {
           "countSelected": "已选择 {count, number} 项",
@@ -7742,11 +8125,11 @@
         },
         "brandingSection": {
           "title": "品牌",
-          "footerLabel": "无 QRdx 页脚（Business）",
+          "footerLabel": "无 QRdx 页脚（Pro 和 Business）",
           "footerHintOff": "你的页面没有 QRdx 页脚。",
-          "footerHintBadge": "免费页面底部会显示一个小的“Made with QRdx”链接。Pro 和 Business 会去掉它。",
+          "footerHintBadge": "免费版页面底部会显示小字链接“Made with QRdx”。Pro 和 Business 可去除。",
           "footerHintKept": "已在你的 Pro 方案中保留：你的订阅开始于此功能划入 Business 之前。",
-          "removeFooter": "通过 Business 移除页脚"
+          "removeFooter": "用 Pro 移除页脚"
         },
         "whiteLabel": {
           "label": "白标（Business）",
@@ -8779,7 +9162,8 @@
               "title": "Pro 试用",
               "endsOn": "结束于 {date}。",
               "whenItEnds": "试用结束后，你的二维码会继续跳转，新建的内容将重新计入免费版的限额。如果试用结束时你的活跃二维码数量超过免费版包含的数量，则只有对应数量的二维码仍可编辑并保留其分析数据，其余的会被冻结，与付费方案到期时一样：它们仍会记录扫描，但查看这些扫描数据需要升级。试用期间，AI 绘图和 AI 对话的额度与免费版相同。",
-              "buyToKeep": "如需在试用结束后继续使用 Pro，请在此购买。"
+              "buyToKeep": "如需在试用结束后继续使用 Pro，请在此购买。",
+              "endsInDays": "还剩 {days, plural, other {# 天}}，将于 {date} 结束。"
             },
             "teamPlan": "此工作区的方案取决于所有者或账单成员的订阅。",
             "askToUpgrade": "请让工作区所有者或账单成员进行升级。",
@@ -8905,12 +9289,16 @@
         "codeLiveCard": {
           "title": "你的二维码已上线",
           "body": "免费版下它会持续有效，没有截止日期。如果要用于商业印刷，Pro 还提供：",
+          "milestoneTitle": "你的二维码扫描量已达 {count, number}+ 次",
+          "milestoneBody": "你印制的二维码正在获得真实扫描。升级到 Pro 即可解锁自定义域名、扫描提醒和完整历史记录：",
           "customDomain": "在短链接上使用你自己的域名",
           "customSlug": "自选链接后缀，而不是随机生成",
           "scanEmails": "二维码首次被扫描时，以及累计扫描达到 {first, number}、{second, number} 和 {third, number} 次时，都会发送邮件通知，另附每周汇总",
           "linkControls": "密码、开始和结束日期，以及扫描次数限制",
           "fullHistory": "回顾每一次扫描，而不只是最近{months, plural, one {一个月} other {# 个月}}",
           "price": "Pro 每月 {month}，或每年 {year}。",
+          "priceSale": "首个周期使用 WINTER30，Pro 每月 {saleMonth} 或每年 {saleYear}（之后每月 {month} 或每年 {year}）。",
+          "upgradeToPro": "升级到 Pro",
           "seePro": "查看 Pro",
           "hide": "隐藏",
           "invite": "或者<link>邀请好友</link>：好友制作第一个动态二维码后，你们双方都可以多获得 {count, number} 个。"
@@ -8931,6 +9319,13 @@
           "downloadHint": "SVG 在任何打印尺寸下都保持清晰。",
           "downloadAction": "下载",
           "makeFirstCode": "制作你的第一个动态二维码"
+        },
+        "teamInviteCard": {
+          "title": "邀请你的团队",
+          "body": "在此工作区与队友共享动态二维码、文件夹和扫描分析。",
+          "bodyAfterScan": "你的二维码已有人扫描。邀请队友一起查看分析数据，共同管理二维码。",
+          "cta": "邀请队友",
+          "hide": "隐藏"
         },
         "inviteCard": {
           "title": "认识会打印二维码的人吗？",
@@ -9034,6 +9429,25 @@
           "yourDnsProviderDidntAdd": "您的 DNS 服务商未添加这些记录",
           "checkingDnsForHostname": "正在检查 {hostname} 的 DNS…",
           "removedHostname": "已移除 {hostname}"
+        },
+        "appLinks": {
+          "appLinks": "应用链接",
+          "onSummary": "在安装了你的 iOS 或 Android 应用的手机上，此域名的链接会由应用打开。",
+          "offSummary": "让你自己的 iOS 或 Android 应用打开此域名的链接。",
+          "setUp": "设置",
+          "edit": "编辑",
+          "close": "关闭",
+          "whatHappens": "在已安装你的应用的手机上，点按或扫描应用所认领的链接会直接打开应用，不会经过 QRdx，因此这次访问不会计为一次扫描。未安装应用时，链接会在浏览器中打开，并照常跳转到二维码的目标地址。若要把未安装应用的用户引导到 App Store 或 Google Play，请将二维码指向你的商店页面。<link>应用链接的工作原理</link>",
+          "appleAppIds": "Apple 应用 ID",
+          "appleAppIdsHint": "每行一个：团队 ID、一个英文句点，然后是 Bundle ID。",
+          "paths": "在应用中打开的路径",
+          "pathsHint": "每行一个，* 可匹配任意内容。留空：此域名下的所有短链接（不含托管页面）。",
+          "packageNames": "Android 包名",
+          "packageNamesHint": "每行一个，例如 com.example.app。",
+          "fingerprints": "SHA-256 证书指纹",
+          "fingerprintsHint": "每行一个，来自你的应用签名密钥（Google Play Console，应用完整性）。上方的每个包名都会应用每一个指纹。",
+          "save": "保存应用链接",
+          "saved": "应用链接已保存。手机会在安装或更新你的应用时获取这些设置。"
         }
       },
       "team": {
@@ -9373,6 +9787,12 @@
         "backupCodes": "你会获得备用码，以备手机或通行密钥不在身边时使用。",
         "notNow": "暂不设置",
         "setUp": "设置两步验证"
+      },
+      "proPreviewBanner": {
+        "titleDaysLeft": "Pro 试用：还剩 {days, plural, other {# 天}}",
+        "titleLastDay": "Pro 试用：今天结束",
+        "body": "无需绑定银行卡，试用于 {date} 结束时也不会扣费。随时升级到 Pro，即可继续使用 Pro 功能和额度。",
+        "upgrade": "升级到 Pro"
       }
     },
     "workspaces": {
@@ -9627,6 +10047,7 @@
       "formResponses": "表单回复",
       "themes": "主题",
       "analytics": "数据分析",
+      "health": "健康状态",
       "settings": "设置",
       "authorizedApps": "已授权应用",
       "inviteFriends": "邀请好友",

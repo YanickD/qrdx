@@ -47,6 +47,9 @@ const analytics = vi.hoisted(() => ({
     state.calls.push(`track:${event}`);
   }),
   trackOncePerPageview: vi.fn(),
+  trackAdsConversion: vi.fn((name: string) => {
+    state.calls.push(`ads:${name}`);
+  }),
 }));
 const request = vi.hoisted(() => ({
   startCheckout: vi.fn(async (_input: Record<string, unknown>) => {
@@ -261,9 +264,11 @@ describe("the preview button's events", () => {
       offer: "trial",
     });
     expectTrialCheckout("get_pro_dialog");
-    expect(state.calls.slice(0, 2)).toEqual([
+    expect(state.calls.slice(0, 3)).toEqual([
       "track:pro_preview_clicked",
       "request",
+      // Google Ads' "checkout started", before the browser leaves for checkout.
+      "ads:checkout",
     ]);
   });
 

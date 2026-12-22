@@ -32,7 +32,7 @@ export interface DestinationOutcome {
 
 /** What createQrdxResolver learned about the first QRdx code in the chain. */
 export interface QrdxStatus {
-  status: "active" | "not-found" | "inactive" | "ended" | "password";
+  status: "active" | "not-found" | "inactive" | "ended" | "password" | "gated";
 }
 
 /** The stored outcome of one walk. */

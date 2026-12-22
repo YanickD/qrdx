@@ -42,7 +42,10 @@ import {
   type CheckoutOutcome,
   checkoutIdFrom,
   resolveVisitOutcome,
+  type SubscriptionView,
+  successConversionOf,
 } from "./_lib/outcome";
+import { AdsConversion } from "./ads-conversion";
 import { CheckAgain, CheckNowButton } from "./check-again";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -131,12 +134,17 @@ export default async function SuccessPage({
       ? rawSubscriptionId.trim()
       : null;
   const userId = await signedInUserId();
+  // Kept for the Google Ads conversion below.
+  let rows: SubscriptionView[] = [];
   const outcome = await resolveVisitOutcome({
     checkoutId,
     dodoSubscriptionId,
     userId,
     client: isPolarConfigured() ? (polar as CheckoutClient) : null,
-    load: subscriptionsOf,
+    load: async (id) => {
+      rows = await subscriptionsOf(id);
+      return rows;
+    },
     planOf: planForProductId,
     allowLookup: async () =>
       (await lookupLimiter.limit(`success-check:${userId}`)).success,
@@ -152,6 +160,13 @@ export default async function SuccessPage({
     // This app's own read (the subscription rows), not Polar.
     onLoadError: (error) =>
       logError(error as Error, { action: "success.subscriptions" }),
+  });
+
+  const conversion = successConversionOf({
+    checkoutId,
+    dodoSubscriptionId,
+    outcome,
+    subscriptions: rows,
   });
 
   const t = await getAppTranslations("app.success");
@@ -231,6 +246,7 @@ export default async function SuccessPage({
   return (
     <main className="flex w-full flex-col">
       {outcome.kind === "active" && <SoundCue name="success" />}
+      {conversion && <AdsConversion conversion={conversion} />}
       <Row inner="hc-ph qx-outcome">
         <OutcomeIcon kind={outcome.kind} />
         <h1>{title}</h1>

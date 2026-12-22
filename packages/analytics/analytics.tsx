@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { analyticsHostname } from "./config";
+import { setGoogleConsent } from "./google-tag";
 import { syncAnalyticsSession } from "./identity";
 import { setPostHogConsent, setPostHogPersonProperties } from "./posthog";
 import { trackPageview } from "./track";
@@ -19,19 +20,26 @@ export type GetAnalyticsPlan = () => Promise<string | null>;
 
 /**
  * QRdx's analytics, mounted by the consent manager (so never on customer
- * pages or the scanner). `measurement` is the visitor's Analytics choice, or
- * null while it is still unknown: PostHog waits for it, Umami doesn't need it.
+ * pages or the scanner). `measurement` is the visitor's Analytics choice and
+ * `marketing` their Marketing choice, each null while still unknown: PostHog
+ * and Google wait for them, Umami doesn't need them.
  */
 export function Analytics({
   measurement,
+  marketing = null,
   getPlan,
 }: {
   measurement: boolean | null;
+  marketing?: boolean | null;
   getPlan?: GetAnalyticsPlan;
 }) {
   useEffect(() => {
     if (measurement !== null) setPostHogConsent(measurement);
   }, [measurement]);
+
+  useEffect(() => {
+    setGoogleConsent({ measurement, marketing });
+  }, [measurement, marketing]);
 
   return (
     <>

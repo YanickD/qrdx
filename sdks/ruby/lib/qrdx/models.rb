@@ -9,13 +9,34 @@ module Qrdx
   # the card. +codes.create+ and +codes.update+ take one as +link_preview:+.
   LinkPreview = Model.define("title", "description", "image")
 
+  # An age gate's checkbox: a box the visitor must tick before continuing. A nil +label+ shows
+  # "I agree" in the visitor's language.
+  AgeGateCheckbox = Model.define("label")
+
+  # A notice's second button, which sends the visitor to +url+. A nil +label+ shows "Leave".
+  AgeGateLeave = Model.define("label", "url")
+
+  # A notice the visitor accepts before the code opens: +message+ (plain text, line breaks kept),
+  # an optional +title+, +checkbox+, +continue_label+ and +leave+ button.
+  AgeGateNotice = Model.define("title", "message", "continueLabel", checkbox: AgeGateCheckbox, leave: AgeGateLeave)
+
+  # An age gate's question: the youngest age that may continue (+minimum+, 13 to 99), how visitors
+  # answer (+answer+: "yes-no" or "birth-date") and where an under-age visitor goes
+  # (+under_age_url+; nil shows a "This content isn't available" screen).
+  AgeGateAge = Model.define("minimum", "answer", "underAgeUrl")
+
+  # A screen shown before a code opens (Pro and Business): a question about the visitor's age, a
+  # notice they accept, or both, with an optional +logo+. Visitors answer for themselves: it isn't
+  # an ID check. +codes.create+ and +codes.update+ take one as +age_gate:+.
+  AgeGate = Model.define("logo", age: AgeGateAge, notice: AgeGateNotice)
+
   # A dynamic QR code. +short_link+ is what the QR code encodes; +style+ is its design (a Hash in
   # the API's camelCase shape, which +codes.create+ and +render+ take back as it is).
   Code = Model.define(
     "id", "slug", "shortLink", "defaultShortLink", "nfcLink", "destinationUrl", "title", "contentType",
     "kind", "pageId", "status", "style", "scanCount", "lastScannedAt", "archivedAt", "createdAt", "updatedAt",
     "organizationId", "preciseLocation", "frozen",
-    domain: CodeDomain, linkPreview: LinkPreview
+    domain: CodeDomain, linkPreview: LinkPreview, ageGate: AgeGate
   )
 
   # A created code as +codes.create_many_minimal+ returns it (+Prefer: return=minimal+): these

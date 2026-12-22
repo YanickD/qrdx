@@ -436,6 +436,7 @@ export function serializeCode(code: QrCodeView) {
     preciseLocation: code.preciseLocation === true,
     // The card link-preview bots get (lib/link-preview); null = none.
     linkPreview: code.linkPreview ?? null,
+    ageGate: code.ageGate ?? null,
     // Frozen over a Free limit (lib/freeze): PATCH answers CODE_FROZEN.
     frozen: code.frozen === true,
   };

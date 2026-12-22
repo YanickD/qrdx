@@ -1745,6 +1745,11 @@ export const qrCode = pgTable(
     // NULL = none: the bots follow the redirect as before (every code before
     // 21 Dec 2026).
     linkPreview: json("link_preview").$type<unknown>(),
+    // The age gate: one screen before the code opens, with an age question,
+    // a notice to accept, or both (apps/app/lib/age-gate). Validated by the
+    // app on read and write. NULL = none (every code before 22 Dec 2026);
+    // a database without the column redirects as if every code had none.
+    ageGate: json("age_gate").$type<unknown>(),
     // Moved to the trash (restorable)
     deletedAt: timestamp("deleted_at"),
     // Large batches: set when the
@@ -1807,6 +1812,32 @@ export const qrCode = pgTable(
     index("qr_code_web_risk_recheck_at_idx")
       .on(table.webRiskRecheckAt)
       .where(sql`"web_risk_recheck_at" IS NOT NULL`),
+  ]
+);
+
+/**
+ * A gated code's screen counts per UTC day (apps/app/lib/age-gate/counts.ts):
+ * how many recorded scans were shown the screen, and how many passed it or
+ * declined it (under age, or the owner's "leave" button). Only counts: never
+ * an IP, a user agent, a birth date or an answer. Bots aren't counted.
+ */
+export const ageGateDaily = pgTable(
+  "age_gate_daily",
+  {
+    id: text("id").primaryKey(),
+    qrCodeId: text("qr_code_id")
+      .notNull()
+      .references(() => qrCode.id, { onDelete: "cascade" }),
+    day: date("day").notNull(),
+    shown: integer("shown").notNull().default(0),
+    passed: integer("passed").notNull().default(0),
+    declined: integer("declined").notNull().default(0),
+  },
+  (table) => [
+    uniqueIndex("age_gate_daily_qr_code_id_day_unique").on(
+      table.qrCodeId,
+      table.day
+    ),
   ]
 );
 

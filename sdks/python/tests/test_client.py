@@ -30,6 +30,12 @@ from spec import (
 import qrdx
 from qrdx import _http
 from qrdx.types import (
+    AgeGate,
+    AgeGateAge,
+    AgeGateAnswer,
+    AgeGateCheckbox,
+    AgeGateLeave,
+    AgeGateNotice,
     Code,
     CodeInput,
     CodeSummary,
@@ -523,6 +529,41 @@ def test_link_preview_on_create_and_update(mock: respx.MockRouter) -> None:
     assert json.loads(remove.content) == {"linkPreview": None}
 
 
+def test_age_gate_on_create_and_update(mock: respx.MockRouter) -> None:
+    gate = {
+        "age": {"minimum": 18, "answer": "birth-date", "underAgeUrl": None},
+        "notice": {
+            "title": None,
+            "message": "Contains alcohol",
+            "checkbox": {"label": "I agree"},
+            "continueLabel": None,
+            "leave": {"label": "Back", "url": "https://example.com"},
+        },
+        "logo": "https://example.com/logo.png",
+    }
+    created = mock.post(f"{BASE_URL}/codes").mock(
+        return_value=httpx.Response(201, json=_json("createCodes", "201"))
+    )
+    updated = mock.patch(f"{BASE_URL}/codes/c1").mock(
+        return_value=httpx.Response(200, json=_json("updateCode"))
+    )
+    with qrdx.Client(FAKE_KEY, base_url=BASE_URL) as client:
+        client.codes.create("https://example.com", age_gate=gate)
+        client.codes.create_many([{"destination_url": "https://e.com/a", "age_gate": gate}])
+        client.codes.update("c1", age_gate=gate)
+        client.codes.update("c1", age_gate=None)
+    single, batch = (call.request for call in created.calls)
+    check_request("createCodes", single)
+    check_request("createCodes", batch)
+    assert json.loads(single.content)["ageGate"] == gate
+    assert json.loads(batch.content)[0]["ageGate"] == gate
+    replace, remove = (call.request for call in updated.calls)
+    check_request("updateCode", replace)
+    check_request("updateCode", remove)
+    assert json.loads(replace.content) == {"ageGate": gate}
+    assert json.loads(remove.content) == {"ageGate": None}
+
+
 def test_code_type_has_the_documents_fields() -> None:
     schemas = document()["components"]["schemas"]
 
@@ -533,6 +574,17 @@ def test_code_type_has_the_documents_fields() -> None:
     assert keys(CodeInput) == set(schemas["CodeInput"]["properties"])
     preview = schemas["Code"]["properties"]["linkPreview"]["anyOf"][0]
     assert keys(LinkPreview) == set(preview["properties"])
+    gate = schemas["Code"]["properties"]["ageGate"]["anyOf"][0]
+    assert keys(AgeGate) == set(gate["properties"])
+    age = gate["properties"]["age"]["anyOf"][0]
+    assert keys(AgeGateAge) == set(age["properties"])
+    notice = gate["properties"]["notice"]["anyOf"][0]
+    assert keys(AgeGateNotice) == set(notice["properties"])
+    checkbox = notice["properties"]["checkbox"]["anyOf"][0]
+    assert keys(AgeGateCheckbox) == set(checkbox["properties"])
+    leave = notice["properties"]["leave"]["anyOf"][0]
+    assert keys(AgeGateLeave) == set(leave["properties"])
+    assert set(get_args(AgeGateAnswer)) == set(age["properties"]["answer"]["enum"])
 
 
 def test_create_many_sends_an_array(mock: respx.MockRouter) -> None:

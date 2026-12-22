@@ -71,13 +71,16 @@ module Qrdx
     # timeout returns the code the first try made.
     #
     # +link_preview:+ is the card chat and social apps show when the short link is shared: a
-    # LinkPreview or a Hash with +title+, +description+ and +image+.
+    # LinkPreview or a Hash with +title+, +description+ and +image+. +age_gate:+ is a screen before
+    # the code opens (Pro and Business): an AgeGate, or a Hash in its shape (snake_case or camelCase
+    # keys).
     def create(
-      destination_url:, title: OMIT, style: OMIT, domain_id: OMIT, slug: OMIT, link_preview: OMIT, idempotency_key: nil
+      destination_url:, title: OMIT, style: OMIT, domain_id: OMIT, slug: OMIT, link_preview: OMIT, age_gate: OMIT,
+      idempotency_key: nil
     )
       body = fields(
         destinationUrl: destination_url, title:, style: style_of(style), domainId: domain_id, slug:,
-        linkPreview: link_preview_of(link_preview)
+        linkPreview: link_preview_of(link_preview), ageGate: age_gate_of(age_gate)
       )
       perform(
         "POST", "/codes", Parse.data(Code),
@@ -103,15 +106,16 @@ module Qrdx
     end
 
     # Changes a code (+PATCH /codes/{id}+): only the fields you pass are sent. +link_preview:+
-    # replaces the whole card; +nil+ removes it.
+    # replaces the whole card and +age_gate:+ the whole gate; +nil+ removes either.
     def update(
       id, destination_url: OMIT, title: OMIT, style: OMIT, domain_id: OMIT, slug: OMIT, archived: OMIT, kind: OMIT,
-      page_id: OMIT, page: OMIT, precise_location: OMIT, link_preview: OMIT
+      page_id: OMIT, page: OMIT, precise_location: OMIT, link_preview: OMIT, age_gate: OMIT
     )
       page = page.to_h { |key, value| [Style.camel(key), value] } if page.is_a?(Hash)
       body = fields(
         destinationUrl: destination_url, title:, style: style_of(style), domainId: domain_id, slug:, archived:, kind:,
-        pageId: page_id, page:, preciseLocation: precise_location, linkPreview: link_preview_of(link_preview)
+        pageId: page_id, page:, preciseLocation: precise_location, linkPreview: link_preview_of(link_preview),
+        ageGate: age_gate_of(age_gate)
       )
       raise ArgumentError, "update needs at least one field to change" if body.empty?
 
@@ -174,7 +178,18 @@ module Qrdx
       row = code.to_h { |key, value| [Style.camel(key), value] }
       row["style"] = Style.camelize(row["style"]) if row["style"].is_a?(Hash)
       row["linkPreview"] = link_preview_of(row["linkPreview"]) if row.key?("linkPreview")
+      row["ageGate"] = age_gate_of(row["ageGate"]) if row.key?("ageGate")
       row
+    end
+
+    # An age gate as the API takes it: a model's hash, or a Hash with its keys in camelCase at
+    # every level (+under_age_url+ → +underAgeUrl+).
+    def age_gate_of(gate)
+      case gate
+      when Model then gate.raw
+      when Hash then gate.to_h { |key, value| [Style.camel(key), age_gate_of(value)] }
+      else gate
+      end
     end
 
     def link_preview_of(preview)

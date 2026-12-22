@@ -280,6 +280,70 @@ void main() {
     expect(log.last.body, {'linkPreview': null});
   });
 
+  test('age gates: read from a code, sent on create and update', () async {
+    // The document's Code.ageGate: an object with these fields, or null.
+    final code =
+        ((openApi['components']! as Map)['schemas']! as Map)['Code']! as Map;
+    Map<String, Object?> objectOf(Object? schema) =>
+        ((schema! as Map)['anyOf']! as List)
+            .cast<Map<String, Object?>>()
+            .singleWhere((s) => s['type'] == 'object');
+    List<String> keysOf(Map<String, Object?> object) =>
+        (object['properties']! as Map).keys.cast<String>().toList()..sort();
+    final gateSchema = objectOf((code['properties']! as Map)['ageGate']);
+    final gateProps = gateSchema['properties']! as Map;
+    final noticeSchema = objectOf(gateProps['notice']);
+    final noticeProps = noticeSchema['properties']! as Map;
+    const gate = QrdxAgeGate(
+      age: QrdxAgeGateAge(
+        minimum: 21,
+        answer: QrdxAgeGateAge.birthDate,
+        underAgeUrl: 'https://example.com/young',
+      ),
+      notice: QrdxAgeGateNotice(
+        message: 'Contains alcohol',
+        title: 'Notice',
+        checkbox: QrdxAgeGateCheckbox(label: 'I agree'),
+        continueLabel: 'Go on',
+        leave: QrdxAgeGateLeave(url: 'https://example.com', label: 'Back'),
+      ),
+      logo: 'https://example.com/logo.png',
+    );
+    final json = gate.toJson();
+    expect(json.keys.toList()..sort(), keysOf(gateSchema));
+    expect(
+      (json['age']! as Map).keys.toList()..sort(),
+      keysOf(objectOf(gateProps['age'])),
+    );
+    expect(
+      (json['notice']! as Map).keys.toList()..sort(),
+      keysOf(noticeSchema),
+    );
+    expect(
+      ((json['notice']! as Map)['checkbox']! as Map).keys.toList()..sort(),
+      keysOf(objectOf(noticeProps['checkbox'])),
+    );
+    expect(
+      ((json['notice']! as Map)['leave']! as Map).keys.toList()..sort(),
+      keysOf(objectOf(noticeProps['leave'])),
+    );
+
+    // Read back as sent, and none when the code has none
+    final fetched = await client.getCode('cm5code0spring0menu00001');
+    expect(fetched.ageGate, isNull);
+    expect(QrdxDynamicCode({...fetched.json, 'ageGate': json}).ageGate, gate);
+
+    await client.createCode(
+      const QrdxCodeInput(destinationUrl: 'https://example.com', ageGate: gate),
+    );
+    expect((log.last.body! as Map)['ageGate'], json);
+    await client.updateCode('c1', {'ageGate': gate.toJson()});
+    expect(log.last.operation.id, 'updateCode');
+    expect((log.last.body! as Map)['ageGate'], json);
+    await client.updateCode('c1', {'ageGate': null});
+    expect(log.last.body, {'ageGate': null});
+  });
+
   test('pages through every code', () async {
     var served = 0;
     final pages = MockClient((request) async {

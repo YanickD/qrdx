@@ -111,6 +111,14 @@ function qrdxFindings(qrdx: QrdxCodeInfo): LinkFinding[] {
           "This QRdx code is password-protected, so its destination stays hidden until you enter the password.",
       });
       break;
+    case "gated":
+      findings.push({
+        severity: "info",
+        code: "qrdx-gated",
+        message:
+          "This QRdx code shows a screen first (an age question or a notice from its owner), so its destination stays hidden until you answer it.",
+      });
+      break;
     case "ended":
       findings.push({
         severity: "info",

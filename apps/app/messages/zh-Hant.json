@@ -67,6 +67,10 @@
         "description": "議程、識別證與場次意見回饋",
         "short": "議程與識別證"
       },
+      "teams": {
+        "description": "工作區、客戶入口、SSO 與自訂網域",
+        "short": "代理商、印刷工作室、團隊"
+      },
       "enterprise": {
         "description": "單一登入、稽核紀錄與合約",
         "short": "SSO、稽核紀錄、合約"
@@ -192,6 +196,7 @@
     "getProDialog": {
       "upgradeToValue": "升級至 {value}",
       "unlocksThis": "可解鎖此功能",
+      "teamsLink": "為代理商、印刷工作室或團隊採購？來看看 QRdx Teams →",
       "staticQrCodesStayFree": "靜態 QR 碼維持免費，即使你日後取消訂閱，QR 碼也能繼續使用。<link>我們的保障</link>",
       "comparePlansAndPrices": "比較方案與價格",
       "maybeLater": "以後再說",
@@ -222,8 +227,14 @@
     "checkoutButtons": {
       "month": "{plan}・每月 {price}",
       "year": "{plan}・每年 {price}",
+      "yearSave": "每年 {price}",
+      "savePercent": "省下 {percent, number}%",
+      "saleMonth": "每月 {price}",
+      "saleYear": "每年 {price}",
       "monthNoPrice": "{plan} 月繳",
       "yearNoPrice": "{plan} 年繳",
+      "winter30Badge": "{code} · 首期折扣 {percent, number}%",
+      "winter30Note": "僅限首個計費週期，優惠至 2026 年 12 月 31 日止。",
       "note": "結帳將在 Polar 進行，可能另加當地稅費。隨時可取消。",
       "switchTo": "切換至 {plan}",
       "openPortal": "開啟管理入口",
@@ -246,14 +257,20 @@
         "rateLimited": "嘗試次數過多，請幾分鐘後再試。",
         "failed": "結帳頁面未能開啟。請稍後再試一次。"
       },
+      "intent": {
+        "codeCreated": "您的免費版帳號已建立 {used, number} 個動態 QR 碼，上限為 {limit, number} 個。可免費試用 Pro 14 天，無需信用卡。",
+        "pagePublished": "您的頁面已上線。免費版包含 1 個託管頁面。可免費試用 Pro 14 天，無需信用卡，即可使用無限數量的頁面。",
+        "nearLimit": "您的免費版帳號即將達到使用上限。可免費試用 Pro 14 天，無需信用卡。"
+      },
       "preview": {
-        "note": "不需要信用卡，結束時也不會扣款。如果之後繼續使用 Pro，則為每月 {month} 或每年 {year}。",
+        "note": "無需信用卡，試用結束時也不會扣款。若之後繼續使用 Pro，費用為每月 {month} 或每年 {year}。",
+        "noteNoPrice": "無需信用卡，試用結束時也不會扣款。若之後繼續使用 Pro，費用為每月 $7 或每年 $69。",
         "whenItEnds": "預覽結束後，你會轉為免費版，你的 QR 碼仍會持續重新導向；超出免費版上限的 QR 碼會被凍結，直到你升級或選擇要保留哪些：這些 QR 碼仍會持續記錄掃描，但要查看這些掃描資料需要升級。預覽期間，AI 藝術與 AI 對話的用量維持在免費版的額度。",
         "started": "你的 Pro 試用期至 {date}。",
         "errors": {
           "alreadyUsed": "你已經使用過 Pro 試用。",
           "notEligible": "Pro 試用僅限從未訂閱過的帳號。",
-          "notAtLimit": "Pro 預覽會在你的免費帳戶達到動態 QR 碼上限時開始。目前尚未達到上限，因此沒有啟動預覽。",
+          "notAtLimit": "Pro 預覽會在您的免費版帳號達到動態 QR 碼上限時開始。目前尚未達到，因此沒有啟動任何試用。",
           "unavailable": "目前無法在此使用 Pro 試用。",
           "signIn": "請登入以開始 Pro 試用。",
           "rateLimited": "嘗試次數過多，請幾分鐘後再試。",
@@ -306,6 +323,7 @@
       "typeWifi": "Wi-Fi",
       "typeVcard": "vCard",
       "typePdf": "PDF",
+      "teams": "代理商與團隊",
       "enterprise": "企業版",
       "agencies": "代理商",
       "openSource": "開放原始碼",
@@ -372,6 +390,7 @@
     "banner": {
       "title": "QRdx 的 Cookie 使用說明",
       "description": "我們不使用 Cookie 計算訪客數；PostHog 與意見回饋小工具會等您同意後才啟用。",
+      "descriptionWithGoogle": "我們不使用 Cookie 統計造訪次數；PostHog、Google 與意見回饋小工具會等你同意後才啟用。",
       "privacyPolicy": "隱私權政策"
     },
     "actions": {
@@ -400,6 +419,10 @@
       "measurement": {
         "title": "分析",
         "description": "統計哪些頁面和功能被使用，讓我們知道該改進什麼。不使用 Cookie 的訪客數統計（Umami）不受此項影響。"
+      },
+      "marketing": {
+        "title": "行銷",
+        "description": "當有人透過我們的廣告造訪並完成註冊或購買時，會通知 Google Ads，讓我們知道哪些廣告有效。絕不會用來向你顯示廣告。"
       }
     },
     "settingsButton": "Cookie 設定"
@@ -675,6 +698,11 @@
       "payment": "付款",
       "gs1": "GS1 產品資料",
       "product": "商品條碼",
+      "esim": "eSIM",
+      "otp": "2FA 帳號",
+      "matter": "Matter 裝置",
+      "dpp": "Wi-Fi Easy Connect",
+      "audio": "藍牙音訊廣播",
       "text": "文字"
     },
     "main": {
@@ -822,7 +850,43 @@
       "wifiEnterpriseNote": "這是企業網路：手機需使用使用者名稱和密碼加入，無法從此頁面連線。請開啟 Wi-Fi 設定，選擇「{ssid}」並輸入這些資料。密碼可從這裡複製。",
       "nameReading": "姓名讀音",
       "nickname": "暱稱",
-      "birthday": "生日"
+      "birthday": "生日",
+      "smdpAddress": "SM-DP+ 位址",
+      "matchingId": "配對 ID",
+      "smdpOid": "SM-DP+ OID",
+      "confirmationCode": "確認碼",
+      "confirmationCodeAsked": "下載時會要求輸入",
+      "esimHow": "若要安裝方案，請在手機的行動網路設定中新增 eSIM，並在該處掃描此 QR 碼。",
+      "copyActivationCode": "複製啟用碼",
+      "service": "服務",
+      "account": "帳號",
+      "otpCodes": "驗證碼",
+      "otpTimed": "{digits} 位數，每 {period} 秒更新（{algorithm}）",
+      "otpCounted": "{digits} 位數，從 {counter} 起依計數器產生（{algorithm}）",
+      "otpHow": "請用驗證器應用程式掃描此 QR 碼以新增帳號。此處不會顯示密鑰。",
+      "vendorProduct": "廠商與產品",
+      "discriminator": "Discriminator",
+      "foundOver": "發現方式",
+      "manualCode": "手動配對碼",
+      "matterHow": "請使用智慧家庭應用程式新增裝置：在應用程式中掃描此 QR 碼，或輸入手動配對碼。",
+      "copyManualCode": "複製配對碼",
+      "macAddress": "MAC 位址",
+      "channels": "頻道",
+      "information": "資訊",
+      "dppVersion": "版本",
+      "ipAddress": "IP 位址",
+      "publicKey": "公開金鑰",
+      "dppHow": "支援 Wi-Fi Easy Connect 的手機或路由器會掃描此 QR 碼，將您的 Wi-Fi 資訊傳送給該裝置。",
+      "broadcastName": "廣播名稱",
+      "broadcastCode": "廣播代碼",
+      "transmitter": "發射器",
+      "broadcastId": "廣播 ID",
+      "quality": "品質",
+      "audioHow": "支援藍牙 LE Audio 廣播的手機和助聽裝置，可透過此 QR 碼加入音訊串流。",
+      "ipNetwork": "IP 網路",
+      "qualityStandard": "標準",
+      "qualityHigh": "高",
+      "notSavedCredential": "不會儲存到您的掃描記錄：這是憑證。"
     },
     "link": {
       "verdicts": {
@@ -857,6 +921,7 @@
       "checking": "正在檢查此連結的去向…",
       "checkingBody": "正在追蹤重新導向並檢查網址。在你選擇之前不會開啟任何內容。",
       "passwordHidden": "輸入此 QR 碼的密碼後才會顯示目的地。",
+      "gatedHidden": "在你回答此 QR 碼的年齡確認問題或確認提示之前，目的地會先隱藏。",
       "endsUpAt": "最終前往",
       "redirects": "{count, plural, other {# 次重新導向}}",
       "redirectsIncomplete": "{count, plural, other {# 次重新導向}}（未追蹤到最後）",
@@ -946,6 +1011,24 @@
       "waiting": "正在等待瀏覽器回應…",
       "opening": "謝謝，正在開啟頁面…",
       "locating": "正在取得您的位置…"
+    },
+    "ageGate": {
+      "noticeTitle": "繼續之前",
+      "ageTitle": "您是否年滿 {age, number} 歲？",
+      "ageIntro": "您必須年滿 {age, number} 歲才能開啟此內容。",
+      "question": "您是否年滿 {age, number} 歲？",
+      "yes": "是，我已年滿 {age, number} 歲",
+      "no": "否",
+      "birthDate": "出生日期",
+      "birthDateHint": "您的年齡僅在此裝置上計算，出生日期不會被傳送或儲存。",
+      "birthDateInvalid": "請輸入您的出生日期。",
+      "continue": "繼續",
+      "leave": "離開",
+      "agree": "我同意",
+      "agreeMissing": "請勾選核取方塊以繼續。",
+      "tooManyAttempts": "嘗試次數過多，請稍候一分鐘後再試。",
+      "unavailableTitle": "無法檢視此內容",
+      "unavailableMessage": "此 QR 碼的擁有者限制了可開啟的對象。"
     },
     "hosted": {
       "notFoundTitle": "找不到頁面",
@@ -1708,6 +1791,7 @@
     "aiArtStudio": {
       "linkOrText": "連結或文字",
       "shorterContentMeansFewerLarger": "內容越短，模組越少也越大：圖像更乾淨，掃描也更可靠。",
+      "noArtForSecrets": "2FA 金鑰和 eSIM 代碼無法製成藝術圖：它們會被傳送到 QRdx 的伺服器。請改在編輯器中製作，內容會留在你的瀏覽器裡。",
       "style": "風格",
       "variations": "變化版本",
       "eachVariationIsItsOwn": "每個變化版本都是獨立的圖片，使用 1 點點數。每張圖片在你看到之前都已驗證可掃描，並會為你挑出最佳的一張。",
@@ -1844,9 +1928,9 @@
         "scale": "縮放",
         "transparentBackground": "透明背景",
         "makeManyFromACsv": "以此樣式從 CSV 批次製作",
-        "nudgeDynamic": "下載免費且無浮水印。免費帳戶可以儲存此設計，並把它變成可編輯、可追蹤的動態碼。免費方案包含 {dynamic, number} 個動態碼、{pages, plural, one {# 個託管頁面} other {# 個託管頁面}}，以及不限數量的靜態碼。",
+        "nudgeDynamic": "下載免費，且不含浮水印。免費帳號可儲存這個設計，並將它轉為可編輯、可追蹤的動態 QR 碼。免費版包含 {dynamic, number} 個動態 QR 碼、{pages, plural, one {# 個託管頁面} other {# 個託管頁面}}，以及不限數量的靜態 QR 碼。",
         "nudgeDynamicCta": "儲存並追蹤掃描",
-        "nudgeSave": "下載免費且無浮水印。免費帳戶會在每部裝置上儲存此設計。免費方案包含 {dynamic, number} 個動態碼、{pages, plural, one {# 個託管頁面} other {# 個託管頁面}}，以及不限數量的靜態碼。",
+        "nudgeSave": "下載免費，且不含浮水印。免費帳號可在所有裝置上保存這個設計。免費版包含 {dynamic, number} 個動態 QR 碼、{pages, plural, one {# 個託管頁面} other {# 個託管頁面}}，以及不限數量的靜態 QR 碼。",
         "nudgeSaveCta": "儲存設計",
         "scannedFromAbout": "可從約此距離掃描",
         "setsTheCodeWidthBelow": "設定下方的 QR 碼寬度。",
@@ -2349,6 +2433,7 @@
         "addYourContentFirstAi": "請先加入內容：AI 藝術圖會以你正在編輯的 QR 碼為基礎繪製。",
         "addContent": "加入內容",
         "aiArtFitsUpTo": "AI 藝術圖最多可容納 {ART_TEXT_MAX_LENGTH, number} 個字元，而這個 QR 碼有 {length, number} 個字元。較短的連結，或動態 QR 碼的短連結，就能容納。",
+        "aiArtSkipsSecrets": "AI 藝術圖不支援 2FA 金鑰與 eSIM 碼：繪製時會將其傳送到 QRdx 的伺服器。請製作不含藝術圖的 QR 碼，它會在你的瀏覽器中繪製。",
         "encodesYourDynamicLinkValue": "內容為你的動態連結 <span>{value}</span>，因此列印後仍可變更它指向的位置。",
         "encodesValueFixedOncePrinted": "內容為 <span>{value}</span>，印出後即固定。若之後想變更，請在「內容」中改為動態。",
         "encodesYourLabelDetailsFixed": "內容為你的{label}資料，印出後即固定。",
@@ -3134,7 +3219,80 @@
           "kpghiva": "地點",
           "kv2raw1": "春田市主街 1 號 3 號廳",
           "khkxto5": "7 點開放入場。歡迎帶朋友一起來。",
-          "k1wxsxh4": "網頁"
+          "k1wxsxh4": "網頁",
+          "kkjh6l1": "SM-DP+ 位址",
+          "kirrpm5": "電信業者在 eSIM 詳細資料中標明的伺服器。",
+          "k18kt80j": "配對 ID",
+          "k2ypp1": "大寫字母、數字和連字號。部分電信業者會留空。",
+          "kg9n4at": "SM-DP+ OID",
+          "k1mnont9": "選填，例如 1.3.6.1.4.1.31746",
+          "k1uej138": "要求輸入確認碼",
+          "k1c36jdi": "電信業者提供確認碼時請開啟：手機在下載方案時會要求輸入。確認碼本身不會包含在 QR 碼中。",
+          "k1ydmsee": "啟用碼",
+          "k195kd6a": "完整的啟用碼，開頭為 LPA:1$ 或 1$。",
+          "k1j2ormv": "服務名稱",
+          "kx5zz2d": "Bloom Café",
+          "k16x4x6z": "會顯示在驗證器應用程式中帳號的上方。",
+          "k69n973": "帳號名稱",
+          "kjqne62": "金鑰",
+          "kxaibmz": "Base32（A 到 Z、2 到 7），可在服務的 2FA 設定頁面取得。",
+          "k66iuc5": "產生新金鑰",
+          "k1mqb2rf": "驗證碼更換時機",
+          "k10ub2nt": "每隔幾秒（TOTP）",
+          "k10xioo": "每次使用後（HOTP）",
+          "k16iyz9m": "演算法",
+          "k1t4xr33": "位數",
+          "k1llv3ly": "每組碼的秒數",
+          "kyh2w6c": "除非服務另有指示，請保留 SHA1、6 位數和 30 秒：有些應用程式只能讀取這組設定。",
+          "k1pkai2l": "起始計數值",
+          "k1kl9c7c": "廠商 ID（十六進位）",
+          "k13fdrn9": "產品 ID（十六進位）",
+          "ksuwrij": "Discriminator",
+          "kt2tg5m": "設定通行碼",
+          "k1b9rrb0": "配對開始時機",
+          "kdksbs5": "裝置開機時",
+          "kzc9ub6": "在裝置上執行操作後，例如按下按鈕",
+          "kddjl3u": "依製造商的說明",
+          "k1y5jqxo": "透過藍牙 LE 找到",
+          "k1yshdp1": "透過裝置自己的 Wi-Fi 存取點找到",
+          "kszizsx": "已在網路上",
+          "kd9fd7r": "請使用裝置標籤上或製造商提供的裝置專屬資料：使用其他值的 QR 碼將無法配對。",
+          "k1huz7cf": "設定碼",
+          "k15w69m": "MT: 是裝置 QR 碼所含的文字。11 位數的手動配對碼無法變成 QR 碼，因為它缺少部分裝置資料。",
+          "k1iyoq33": "公開金鑰（K）",
+          "k115llb1": "Base64 格式，由裝置或其製造商提供。只有裝置持有對應的私密金鑰。",
+          "k1hlpex6": "MAC 位址（M）",
+          "k7l214x": "頻道（C）",
+          "k12qnjhj": "它監聽的等級/頻道：81/1 代表 2.4 GHz 頻道 1。",
+          "k8z8vsn": "資訊（I）",
+          "k1i7cejz": "例如序號",
+          "k1cvi8ou": "版本（V）",
+          "k56jsa2": "1、2 或 3",
+          "k138oufj": "IP 位址（H）",
+          "k1388561": "DPP URI",
+          "kibb7yw": "完整的 URI，從 DPP: 到結尾的 ;;",
+          "k1selpo7": "廣播名稱",
+          "k2m8945": "Bloom Café TV",
+          "kj5nww": "4 到 32 個字元，依發射器為其廣播命名的方式。",
+          "keua57d": "廣播密碼",
+          "k16yesga": "僅適用於受保護的廣播",
+          "k1kvbe8a": "串流的密碼，4 到 16 個字元。任何掃描此 QR 碼的人都能收聽。",
+          "krkj15g": "發射器位址",
+          "k16cqeau": "選填。僅限公開位址或靜態隨機位址，其他類型的位址會變動。",
+          "k13g41t": "位址類型",
+          "k1kufgkg": "公開",
+          "k1jlbf9g": "靜態隨機",
+          "k5giiy9": "廣播 ID",
+          "kv2pfqo": "選填，6 位十六進位數字。",
+          "k1y1wqz8": "標準音質串流",
+          "kepthx7": "高音質串流",
+          "k7fm5jx": "輸入方式",
+          "k1mbfpzg": "輸入詳細資料",
+          "k1rpydlq": "貼上啟用碼",
+          "k1lker6s": "輸入裝置的詳細資料",
+          "kr7wk2z": "貼上設定碼",
+          "k1vcei5v": "輸入各欄位",
+          "k1stfdsd": "貼上 DPP URI"
         }
       },
       "contactForms": {
@@ -3143,6 +3301,14 @@
       "calendarEventForm": {
         "note": "掃描後會提示將活動加入手機的行事曆。活動資料是直接寫入 QR 碼本身，因此更改時間或地點就需要新的 QR 碼。",
         "longEvent": "文字這麼多會讓 QR 碼變得密集，必須印得更大才能掃描。較短的說明可讓 QR 碼更容易掃描。"
+      },
+      "deviceForms": {
+        "staysInBrowser": "在你的瀏覽器中產生，不會傳送給 QRdx。",
+        "esimNote": "支援 eSIM 的手機可在行動網路設定中掃描此 QR 碼來下載方案。大多數啟用碼只能使用一次，因此請為每支手機各列印一組。",
+        "totpNote": "使用驗證器應用程式掃描後會新增帳號。任何掃描此 QR 碼的人都能產生該帳號的登入驗證碼，請只分享給帳號擁有者。",
+        "matterNote": "支援 Matter 的智慧家庭應用程式會掃描此 QR 碼來新增裝置。製造商通常會把它印在裝置上；標籤遺失或磨損時，可以在這裡重新製作。",
+        "wifiDppNote": "Wi-Fi Easy Connect 的 QR 碼內含裝置的公開金鑰，通常隨裝置附上，印在機身或顯示在螢幕上。在這裡製作，可用來重印受損的標籤，或根據一份 URI 清單為裝置製作標籤。支援 Easy Connect 的手機或路由器掃描後，就會把你的 Wi-Fi 資訊傳送給該裝置。",
+        "bluetoothAudioNote": "支援 Bluetooth LE Audio 廣播的手機和助聽裝置可掃描此 QR 碼來加入串流。請依照發射器的設定，原樣輸入名稱和密碼。"
       },
       "swissQrBill": {
         "designApplied": "SIX 的 QR-bill 規範要求錯誤修正等級 M、白底黑點、QR 碼周圍不印任何內容，且中央要有瑞士十字，因此此設計已套用這些條件。圓點與定位眼可使用任何形狀；若設計更動了其他部分，這則提示會讓你一鍵還原。請以 46 × 46 公釐列印 QR 碼本身（不含邊距），四周並留 5 公釐空白。",
@@ -4521,7 +4687,9 @@
       "typePage": "頁面",
       "typeKit": "套組",
       "typeCollection": "合集",
-      "typeCollectionCount": "合集 · {count, number}"
+      "typeCollectionCount": "合集 · {count, number}",
+      "typeReadyArt": "現成的 AI 藝術圖",
+      "readyMade": "現成"
     },
     "itemPreviews": {
       "onATableTent": "桌上立牌",
@@ -6374,7 +6542,8 @@
             "hasPassword": "密碼",
             "routing": "導向規則",
             "utm": "UTM 參數",
-            "pixels": "追蹤像素"
+            "pixels": "追蹤像素",
+            "ageGate": "年齡驗證"
           },
           "empty": {
             "title": "無標題",
@@ -6809,6 +6978,11 @@
               "blurb": "開始與結束日期",
               "summary": "排程會在您選擇的日期啟用與停用此 QR 碼。"
             },
+            "gate": {
+              "label": "年齡驗證",
+              "blurb": "年齡確認或提示",
+              "summary": "年齡驗證會在 QR 碼開啟前，詢問訪客的年齡，或請訪客接受提示。"
+            },
             "pixels": {
               "label": "像素",
               "blurb": "載入廣告像素",
@@ -7064,7 +7238,9 @@
           "codesKeepTheDomainThey": "QR 碼會沿用原本使用的網域。",
           "manageDomainsOnTheDomains": "請在<link>網域</link>頁面管理網域。",
           "movingCodesToACustom": "將 QR 碼移至自訂網域需要 {value}。",
-          "yourPlanDoesntIncludeCustom": "您的方案不包含自訂網域。"
+          "yourPlanDoesntIncludeCustom": "您的方案不包含自訂網域。",
+          "useOwnDomain": "使用自己的網域（{plan}）",
+          "upgradeForDomains": "升級至 {plan}"
         },
         "folderDialogs": {
           "foldersOnlyOrganizeYourList": "資料夾只用來整理你的清單。移動 QR 碼不會改變它的連結。",
@@ -7535,6 +7711,92 @@
         "useOrganizeAction": {
           "upgrade": "升級",
           "undo": "復原"
+        },
+        "linkPreviewPanel": {
+          "linkPreview": "連結預覽",
+          "chooseTheCardChatApps": "選擇有人分享此 QR 碼的短連結時，聊天與社群應用程式要顯示的卡片。留空的話，會顯示目的地本身的預覽。<link>連結預覽的運作方式</link>",
+          "title": "標題",
+          "description": "說明",
+          "image": "圖片",
+          "upload": "上傳",
+          "imageHint": "請輸入完整的 https:// 連結。1200×630 的 JPEG 或 PNG 在大多數應用程式中效果最佳。",
+          "imageNeedsHttps": "圖片需要完整的 https:// 連結。",
+          "save": "儲存預覽",
+          "remove": "移除預覽",
+          "previewSaved": "連結預覽已儲存",
+          "previewRemoved": "連結預覽已移除",
+          "howItLooks": "分享後的連結樣貌",
+          "yourShortLink": "你的短連結",
+          "noPreviewTitle": "尚無預覽",
+          "noPreviewDescription": "應用程式會顯示目的地本身的標題、說明和圖片。",
+          "peopleStillGoStraight": "只有各應用程式的預覽機器人會看到這張卡片。點選或掃描連結的人仍會直接前往目的地，他們的造訪會照常計算；機器人的造訪則不會。",
+          "appsKeepCards": "各應用程式會將擷取到的卡片保留一段時間，因此在變更前已分享的連結，可能要等數小時才會顯示新內容。受密碼保護的 QR 碼，其卡片不會顯示目的地；已暫停或已結束的 QR 碼則不會顯示卡片。"
+        },
+        "ageGateCard": {
+          "title": "年齡驗證",
+          "shown": "已顯示",
+          "shownHint": "看到此畫面的掃描次數",
+          "passed": "已通過",
+          "passedHint": "已前往目的地",
+          "declined": "已拒絕",
+          "declinedHint": "未成年，或選擇離開",
+          "privacy": "僅保留這些計數：不會記錄答案、出生日期或訪客資料，也不會計入機器人。"
+        },
+        "ageGatePanel": {
+          "title": "年齡驗證",
+          "description": "在 QR 碼開啟前顯示一個畫面：年齡提問、需接受的提示，或兩者並用。每次掃描都會顯示，且不會在訪客的瀏覽器中儲存任何內容。",
+          "onPlan": "{plan} 提供年齡驗證功能。",
+          "onPaidPlan": "付費方案提供年齡驗證功能。",
+          "keepsWorking": "您目前的年齡驗證仍會繼續運作。",
+          "age": "詢問年齡",
+          "ageDescription": "訪客須先確認已達年齡，才能繼續。",
+          "minimum": "最低年齡",
+          "minimumHint": "18、21，或 {min, number} 到 {max, number} 之間的任何整數。",
+          "agePlus": "{age, number} 歲以上",
+          "answer": "回答方式",
+          "yesNo": "是或否",
+          "birthDate": "出生日期",
+          "yesNoHint": "兩個按鈕：「是，我已年滿 18 歲」和「否」。",
+          "birthDateHint": "年齡會在訪客的瀏覽器中計算，日期不會傳送或儲存。未啟用 JavaScript 的瀏覽器會顯示「是」或「否」。",
+          "underAge": "未成年導向連結",
+          "underAgeHint": "未達年齡的人會前往的網址（https://）。留空則顯示單純的「此內容無法使用」畫面。",
+          "notice": "顯示提示",
+          "noticeDescription": "由你自行撰寫的內容，訪客需先接受才能繼續。",
+          "noticeTitle": "標題",
+          "message": "聲明",
+          "messageHint": "純文字，最多 {max, number} 個字元。換行會保留。",
+          "checkbox": "要求訪客勾選核取方塊",
+          "checkboxDescription": "訪客必須勾選才能繼續。",
+          "checkboxLabel": "核取方塊文字",
+          "continueLabel": "繼續按鈕文字",
+          "leave": "新增離開按鈕",
+          "leaveDescription": "第二個按鈕，會將訪客帶往其他地方。",
+          "leaveLabel": "離開按鈕文字",
+          "leaveUrl": "離開按鈕連結",
+          "logo": "Logo",
+          "logoHint": "顯示在畫面上方的圖片：可填入完整的 https:// 連結，或自行上傳（會存放在你工作區的檔案中，大小與類型限制相同）。",
+          "upload": "上傳",
+          "limits": "年齡提問僅為訪客自行聲明，並非年齡或身分驗證，也不代表 QR 碼本身就符合任何法律或平台規定。系統只會記錄次數：顯示、通過與拒絕。",
+          "remove": "移除關卡",
+          "save": "儲存關卡",
+          "saving": "儲存中…",
+          "saved": "年齡關卡已儲存",
+          "savedHeld": "已儲存。此 QR 碼的新連結正在進行安全審查，暫時保留。",
+          "preview": {
+            "caption": "手機畫面",
+            "noticeTitle": "繼續之前",
+            "ageTitle": "你是否年滿 {age, number} 歲？",
+            "ageIntro": "需年滿 {age, number} 歲才能開啟此內容。",
+            "question": "你是否年滿 {age, number} 歲？",
+            "yes": "是，我已年滿 {age, number} 歲",
+            "no": "否",
+            "continue": "繼續",
+            "leave": "離開",
+            "agree": "我同意",
+            "birthDate": "出生日期",
+            "datePlaceholder": "日 / 月 / 年",
+            "messagePlaceholder": "您的提示訊息會顯示在這裡。"
+          }
         }
       },
       "files": {
@@ -7597,6 +7859,127 @@
           "couldntLoadMoreFiles": "無法載入更多檔案，請再試一次。",
           "allFilesShown": "已顯示所有檔案。",
           "blockedFilesArentServed": "遭封鎖的檔案不會在任何地方提供存取。這些檔案可能未通過我們的上傳檢查，或在收到檢舉後被移除。您可以刪除它們以釋出空間。"
+        }
+      },
+      "health": {
+        "page": {
+          "title": "健康狀態",
+          "description": "掃描時無法正常運作的啟用中 QR 碼，依問題嚴重程度與掃描次數由高至低排列。"
+        },
+        "summary": {
+          "healthy": "正常的 QR 碼",
+          "healthyOf": "{healthy, number} / {codes, plural, other {# 個啟用中的 QR 碼}}",
+          "severities": {
+            "critical": "嚴重",
+            "warning": "警告",
+            "review": "待檢查"
+          },
+          "severityHints": {
+            "critical": "掃描者目前會看到錯誤或備用頁面",
+            "warning": "即將失效，或可能已失效",
+            "review": "值得查看，也可能是刻意設定"
+          }
+        },
+        "destinations": {
+          "lastChecked": "上次檢查目的地的時間：{when}。每個目的地約每天檢查一次。",
+          "notYet": "尚未檢查過目的地。每個目的地約每天檢查一次。",
+          "unchecked": "{count, plural, other {有 # 個目的地正在等待首次檢查。}}",
+          "unavailable": "待此伺服器的資料庫更新後，才會開始檢查目的地。其他檢查已可正常運作。"
+        },
+        "checkNow": {
+          "button": "立即檢查",
+          "checking": "檢查中…",
+          "done": "{checked, plural, =0 {目前沒有需要檢查的項目。} other {已檢查 # 個目的地。}}",
+          "doneQueued": "{checked, plural, =0 {檢查已開始。} other {已檢查 # 個目的地。}}其餘的會在幾分鐘內接著檢查。",
+          "rateLimited": "本小時內已檢查過目的地數次。請稍後再試。",
+          "forbidden": "只有可編輯 QR 碼的成員才能執行檢查。",
+          "failed": "檢查未能執行。請一分鐘後再試。"
+        },
+        "filters": {
+          "filter": "篩選",
+          "issue": "問題",
+          "severity": "嚴重程度",
+          "folder": "資料夾",
+          "tag": "標籤",
+          "anyIssue": "所有問題",
+          "anySeverity": "所有嚴重程度",
+          "anyFolder": "所有資料夾",
+          "noFolder": "不在資料夾中",
+          "anyTag": "所有標籤",
+          "noTagsYet": "尚無標籤",
+          "removeFilter": "移除篩選",
+          "clearAll": "全部清除"
+        },
+        "types": {
+          "destination": "目的地",
+          "domain": "自訂網域",
+          "page": "託管頁面",
+          "schedule": "排程",
+          "scan-limit": "掃描上限",
+          "traffic": "掃描已停止"
+        },
+        "reasons": {
+          "not-found": "目的地頁面不存在（{status, number}）。",
+          "client-error": "目的地回應錯誤（{status, number}）。",
+          "server-error": "目的地的伺服器發生故障（{status, number}）。",
+          "dns": "無法解析目的地的網域名稱。",
+          "tls": "目的地的安全連線失敗。",
+          "timeout": "目的地未在時限內回應。",
+          "network": "無法連線到目的地。",
+          "redirect-loop": "目的地重新導向形成循環。",
+          "bad-redirect": "目的地重新導向到無效的網址。",
+          "refused": "目的地拒絕了檢查（{status, number}），但使用者仍可能正常進入。",
+          "not-checkable": "目的地是私人位址、使用特殊連接埠或含有密碼，因此不會進行檢查。",
+          "long-chain": "目的地重新導向達 {max, number} 次以上，檢查在此中止。",
+          "qrdx-code-off": "目的地是已刪除、已封存或已關閉的 QRdx QR 碼。",
+          "qrdx-code-ended": "目的地是排程或掃描次數上限已結束的 QRdx QR 碼。",
+          "domain-unverified": "{domain} 尚未驗證，而此 QR 碼的連結只能在該網域上使用。",
+          "domain-not-pointing": "{domain} 在上次檢查時未指向 QRdx。",
+          "page-missing": "此 QR 碼的頁面已被刪除。",
+          "page-unreadable": "無法顯示此 QR 碼的頁面：已儲存的內容無法載入。",
+          "page-not-published": "此 QR 碼的頁面從未發佈。掃描時會顯示「This page isn't ready yet」。",
+          "not-started": "將於 {at} 開始，但已有人在掃描。",
+          "expired": "已於 {at} 結束，但仍有人在掃描。",
+          "expiring": "將於 {at} 結束，目前仍有人在掃描。",
+          "limit-reached": "已達掃描次數上限（{used, number} / {limit, number}），但仍有人在掃描。",
+          "limit-near": "{limit, number} 次掃描中已使用 {used, number} 次。",
+          "scans-stopped": "過去 7 天沒有掃描，先前 4 週共有 {before, number} 次。"
+        },
+        "meta": {
+          "landsOn": "前往 {host}",
+          "checked": "檢查時間：{when}",
+          "failures": "{count, plural, one {失敗 1 次} other {連續 # 次檢查失敗}}"
+        },
+        "fixes": {
+          "edit-destination": "編輯目的地",
+          "edit-code": "編輯 QR 碼",
+          "edit-schedule": "編輯排程",
+          "edit-limit": "編輯掃描上限",
+          "publish-page": "發佈頁面",
+          "open-page": "開啟頁面",
+          "verify-domain": "檢查網域",
+          "view-analytics": "查看掃描"
+        },
+        "list": {
+          "issues": "問題",
+          "issueCount": "{count, plural, one {# 個問題} other {# 個問題}}",
+          "scans30d": "30 天內 {count, plural, one {<b>#</b> 次掃描} other {<b>#</b> 次掃描}}",
+          "scansLocked": "升級後可查看掃描",
+          "scansLockedTitle": "已因超出免費版上限而凍結：掃描仍會記錄，升級後即可查看。"
+        },
+        "paused": {
+          "title": "已暫停",
+          "description": "已由你的團隊暫停：掃描會前往備用網址，或顯示中性的「已暫停」頁面。這些不會計為問題。",
+          "open": "開啟 QR 碼"
+        },
+        "empty": {
+          "healthyTitle": "所有運作中的 QR 碼都正常",
+          "healthyBody": "你的 {count, plural, one {# 個運作中 QR 碼} other {# 個運作中 QR 碼}}沒有任何問題。目的地每天都會自動再檢查一次。",
+          "noCodesTitle": "尚無運作中的 QR 碼",
+          "noCodesBody": "建立動態 QR 碼後，健康檢查就會開始檢查。",
+          "noCodesAction": "前往 QR 碼",
+          "noMatchTitle": "沒有符合這些篩選條件的問題",
+          "noMatchBody": "清除篩選條件即可查看所有問題。"
         }
       },
       "loading": {
@@ -7711,7 +8094,7 @@
           "editPage": "編輯頁面",
           "shortLinkCopied": "已複製短連結",
           "couldntCopyTheLink": "無法複製連結",
-          "meterNote": "免費頁面會顯示一個小的「Made with QRdx」頁尾；Pro 和 Business 會移除它。現有頁面在所有方案中都會繼續可用。"
+          "meterNote": "免費版頁面底部會顯示小小的「Made with QRdx」頁尾；Pro 和 Business 可移除。現有頁面在所有方案中都能繼續使用。"
         },
         "pagesSelection": {
           "countSelected": "已選取 {count, number} 項",
@@ -7742,11 +8125,11 @@
         },
         "brandingSection": {
           "title": "品牌",
-          "footerLabel": "不顯示 QRdx 頁尾（Business）",
+          "footerLabel": "不顯示 QRdx 頁尾（Pro 和 Business）",
           "footerHintOff": "你的頁面沒有 QRdx 頁尾。",
-          "footerHintBadge": "免費頁面底部會顯示一個小的「Made with QRdx」連結。Pro 和 Business 會移除它。",
+          "footerHintBadge": "免費版頁面底部會顯示小小的「Made with QRdx」連結。Pro 和 Business 可移除。",
           "footerHintKept": "已在你的 Pro 方案中保留：你的訂閱早於此功能納入 Business 之前開始。",
-          "removeFooter": "升級 Business 移除頁尾"
+          "removeFooter": "升級 Pro 即可移除頁尾"
         },
         "whiteLabel": {
           "label": "白標（Business）",
@@ -8779,7 +9162,8 @@
               "title": "Pro 試用",
               "endsOn": "結束於 {date}。",
               "whenItEnds": "試用結束後，你的 QR 碼仍會持續重新導向，新建立的項目也會再次計入免費版的限制。若結束時你的啟用中 QR 碼數量超過免費版所含的數量，只有該數量的 QR 碼可繼續編輯並保留分析資料，其餘會被凍結，如同付費方案結束時一樣：它們仍會記錄掃描，但要查看這些掃描需要升級。試用期間，AI 藝術與 AI 聊天維持免費版的額度。",
-              "buyToKeep": "想在之後繼續使用 Pro，請在這裡購買。"
+              "buyToKeep": "想在之後繼續使用 Pro，請在這裡購買。",
+              "endsInDays": "剩餘 {days, plural, one {# 天} other {# 天}}，將於 {date} 結束。"
             },
             "teamPlan": "此工作區的方案來自擁有者或帳務成員的訂閱。",
             "askToUpgrade": "請工作區擁有者或帳務成員進行升級。",
@@ -8905,12 +9289,16 @@
         "codeLiveCard": {
           "title": "你的 QR 碼已上線",
           "body": "免費版會讓它持續運作，沒有到期日。如果要印刷給商業用途使用，Pro 還提供：",
+          "milestoneTitle": "你的 QR 碼已累積 {count, number}+ 次掃描",
+          "milestoneBody": "你列印出的 QR 碼正在獲得真實掃描。升級至 Pro，即可解鎖自訂網域、掃描通知和完整歷史記錄：",
           "customDomain": "在短連結上使用你自己的網域",
           "customSlug": "可自行決定短連結後半段，而不是隨機產生",
           "scanEmails": "QR 碼首次被掃描，以及累計掃描達 {first, number}、{second, number} 和 {third, number} 次時發送電子郵件，另有每週摘要",
           "linkControls": "密碼、開始和結束日期，以及掃描次數上限",
           "fullHistory": "回顧每一次掃描，而不只是過去{months, plural, one {1 個月} other { # 個月}}",
           "price": "Pro 每月 {month} 或每年 {year}。",
+          "priceSale": "Pro 首期使用 WINTER30 優惠，月繳 {saleMonth} 或年繳 {saleYear}（之後月繳 {month} 或年繳 {year}）。",
+          "upgradeToPro": "升級至 Pro",
           "seePro": "了解 Pro",
           "hide": "隱藏",
           "invite": "或者<link>邀請朋友</link>：朋友建立第一個動態 QR 碼後，你們雙方都能多獲得 {count, number} 個。"
@@ -8931,6 +9319,13 @@
           "downloadHint": "SVG 無論印成多大尺寸都保持清晰。",
           "downloadAction": "下載",
           "makeFirstCode": "建立你的第一個動態 QR 碼"
+        },
+        "teamInviteCard": {
+          "title": "邀請你的團隊",
+          "body": "與此工作區的團隊成員共用動態 QR 碼、資料夾和掃描分析。",
+          "bodyAfterScan": "你的 QR 碼已有人掃描，邀請團隊成員一起查看分析並共同管理 QR 碼。",
+          "cta": "邀請團隊成員",
+          "hide": "隱藏"
         },
         "inviteCard": {
           "title": "認識會印 QR 碼的人嗎？",
@@ -9034,6 +9429,25 @@
           "yourDnsProviderDidntAdd": "你的 DNS 供應商未新增這些記錄",
           "checkingDnsForHostname": "正在檢查 {hostname} 的 DNS⋯⋯",
           "removedHostname": "已移除 {hostname}"
+        },
+        "appLinks": {
+          "appLinks": "App 連結",
+          "onSummary": "在已安裝你的 iOS 或 Android App 的手機上，由 App 開啟此網域的連結。",
+          "offSummary": "讓你自己的 iOS 或 Android App 開啟此網域的連結。",
+          "setUp": "設定",
+          "edit": "編輯",
+          "close": "關閉",
+          "whatHappens": "在已安裝你的 App 的手機上，點選或掃描 App 所認領的連結時，會直接開啟 App，不會經過 QRdx，因此這次造訪不會計為一次掃描。沒有安裝 App 時，連結會在瀏覽器中開啟，並照常重新導向至 QR 碼的目的地。若要讓沒有 App 的使用者前往 App Store 或 Google Play，請將 QR 碼指向你的商店頁面。<link>App 連結的運作方式</link>",
+          "appleAppIds": "Apple App ID",
+          "appleAppIdsHint": "每行一個：你的 Team ID、一個點，再接 bundle ID。",
+          "paths": "要在 App 中開啟的路徑",
+          "pathsHint": "每行一個，* 可比對任何內容。留空：此網域上的所有短連結（不含託管頁面）。",
+          "packageNames": "Android 套件名稱",
+          "packageNamesHint": "每行一個，例如 com.example.app。",
+          "fingerprints": "SHA-256 憑證指紋",
+          "fingerprintsHint": "每行一個，來自你的 App 簽署金鑰（Google Play Console，App integrity）。上方的每個套件都會套用每一個指紋。",
+          "save": "儲存 App 連結",
+          "saved": "App 連結已儲存。手機會在安裝或更新你的 App 時套用。"
         }
       },
       "team": {
@@ -9373,6 +9787,12 @@
         "backupCodes": "你會取得備用碼，以備手機或通行密鑰不在身邊時使用。",
         "notNow": "暫時不要",
         "setUp": "設定兩步驟驗證"
+      },
+      "proPreviewBanner": {
+        "titleDaysLeft": "Pro 試用：剩餘 {days, plural, other {# 天}}",
+        "titleLastDay": "Pro 試用：今天結束",
+        "body": "無需信用卡，試用於 {date} 結束時也不會收費。隨時可升級至 Pro，以保留 Pro 功能與額度。",
+        "upgrade": "升級至 Pro"
       }
     },
     "workspaces": {
@@ -9627,6 +10047,7 @@
       "formResponses": "表單回覆",
       "themes": "主題",
       "analytics": "分析",
+      "health": "健康狀態",
       "settings": "設定",
       "authorizedApps": "已授權的應用程式",
       "inviteFriends": "邀請朋友",
