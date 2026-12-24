@@ -187,8 +187,8 @@ export interface PlanLimits {
 
 export const PLAN_LIMITS: Record<Plan, PlanLimits> = {
   free: {
-    dynamicCodes: FREE_DYNAMIC_CODES,
-    landingPages: FREE_HOSTED_PAGES,
+    dynamicCodes: UNLIMITED,
+    landingPages: UNLIMITED,
     landingPageBadge: true,
     whiteLabel: false,
     customCss: false,
