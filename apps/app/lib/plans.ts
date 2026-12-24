@@ -5,12 +5,10 @@ import { registerPlanLimits } from "@repo/auth/plan-limits";
 import { hasActiveProPreview } from "@repo/auth/pro-preview";
 import { registerWorkspacePlanChangeListener } from "@repo/auth/workspace-plan-change";
 import { eeOnEveryPlan, type FeatureContext } from "@repo/availability";
-import { MAX_FREE_THEMES } from "@repo/config";
 import { database as db, member } from "@repo/database";
 import { and, eq, like, or } from "drizzle-orm";
 import { cache } from "react";
 import { featureContext } from "./feature-context";
-import { FREE_DYNAMIC_CODES, FREE_HOSTED_PAGES } from "./free-plan-limits";
 import { holdsPlanRole } from "./permissions";
 import {
   AI_ART_PER_MONTH,
